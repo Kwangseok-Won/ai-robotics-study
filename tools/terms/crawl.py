@@ -1,9 +1,19 @@
-"""Fetch the terminology reference sites into a JSONL corpus (one record per page).
+"""Fetch the terminology-rule sites into a JSONL corpus (one record per page).
 
-Sources: four WikiDocs books and the TT Lab blog #robotics tag. Polite: one worker, and HTTP 429
-answers are retried after the Retry-After delay.
+Sources (AGENTS.md, "Terminology-rule sites"), by group name:
+- wikidocs: five WikiDocs books (book 5942 was added on 2026-12-04)
+- ttlab: the TT Lab blog #robotics tag
+- pasus: the Deep Campus blog post the learner chose
+- pythonprogramming: the "Robotics with Python Raspberry Pi and GoPiGo" series (English)
+- jinyongjeong: posts under the SLAM, Math and Paper Review tags of Jinyong Jeong's blog
+Techrraforming is a single-page app, so tf_collect.py collects it instead.
+
+Polite: one worker, a pause before each page, and HTTP 429 answers are retried after the
+Retry-After delay. Pages already in the output file are skipped.
+Usage: python crawl.py [--only GROUP[,GROUP...]]
 Output: corpus.jsonl with {site, book, url, title, text}.
 """
+import argparse
 import concurrent.futures as cf
 import html
 import json
@@ -18,8 +28,13 @@ UA = ("Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 "
       "(KHTML, like Gecko) Chrome/140.0 Safari/537.36")
 OUT = Path(__file__).with_name("corpus.jsonl")
 BOOKS = {"22010": "robot-sw-engineer-exam", "6651": "dl-computer-vision",
-         "14021": "python-ecosystem", "9091": "dl-bible-representation-learning"}
+         "14021": "python-ecosystem", "9091": "dl-bible-representation-learning",
+         "5942": "book-5942"}
 TTLAB_TAG = "https://ttlab.hopto.org/blog/tag/robotics"
+PASUS_POSTS = ["https://pasus.tistory.com/m/35"]
+GOPIGO_INTRO = "https://pythonprogramming.net/robotics-raspberry-pi-tutorial-gopigo-introduction/"
+JINYONG = "https://jinyongjeong.github.io"
+JINYONG_TAGS = ("SLAM", "math", "paper")
 BLOCK = {"p", "div", "br", "li", "tr", "h1", "h2", "h3", "h4", "h5", "h6", "pre",
          "table", "ul", "ol", "blockquote", "section", "article", "td", "th"}
 
@@ -131,6 +146,36 @@ def ttlab_jobs():
     return [("ttlab", "robotics-tag", u) for u in urls]
 
 
+def pasus_jobs():
+    return [("pasus", "deep-campus", u) for u in PASUS_POSTS]
+
+
+def pythonprogramming_jobs():
+    # The introduction lists the other parts of the series in a collapsible menu.
+    raw = get(GOPIGO_INTRO)
+    urls = [GOPIGO_INTRO]
+    for path in re.findall(r'class="collapsible-body">\s*<p><a href="(/[^"?#]+/)"', raw):
+        full = "https://pythonprogramming.net" + path
+        if full not in urls:
+            urls.append(full)
+    return [("pythonprogramming", "gopigo-series", u) for u in urls]
+
+
+def jinyongjeong_jobs():
+    urls = []
+    for tag in JINYONG_TAGS:
+        raw = get(f"{JINYONG}/tag/{tag}/")
+        for path in re.findall(r'href="https?://jinyongjeong\.github\.io(/20\d\d/\d\d/\d\d/[^"#?]+/)"', raw, re.I):
+            full = JINYONG + path
+            if full not in urls:
+                urls.append(full)
+    return [("jinyongjeong", "jinyongjeong-blog", u) for u in urls]
+
+
+GROUPS = {"wikidocs": wikidocs_jobs, "ttlab": ttlab_jobs, "pasus": pasus_jobs,
+          "pythonprogramming": pythonprogramming_jobs, "jinyongjeong": jinyongjeong_jobs}
+
+
 def fetch(job):
     site, book, url = job
     time.sleep(1.5)
@@ -139,13 +184,28 @@ def fetch(job):
         return None
     if site == "wikidocs":
         text = extract(raw, "div", "class", r"\bpage-content\b")
+    elif site == "pasus":
+        text = extract(raw, "div", "class", r"\bblogview_content\b")
+    elif site == "pythonprogramming":
+        text = extract(raw, "div", "class", r"^col l8 m12 s12$")
+    elif site == "jinyongjeong":
+        # The blog leaves <p> elements unclosed, so Region would run past the article; cut the page there.
+        end = raw.find("</article>")
+        text = extract(raw[:end + len("</article>")] if end >= 0 else raw, "article", "class", r"\bpost\b")
     else:
         text = extract(raw, "main", "id", r"^main$", skip=("cmts", "navGroup", "siteHead", "sectionBar", "postLike"))
     return {"site": site, "book": book, "url": url, "title": title_of(raw), "text": text}
 
 
 def main():
-    jobs = wikidocs_jobs() + ttlab_jobs()
+    ap = argparse.ArgumentParser(description=__doc__.splitlines()[0])
+    ap.add_argument("--only", default=",".join(GROUPS),
+                    help="comma-separated groups to fetch (default: all): " + ", ".join(GROUPS))
+    groups = [g.strip() for g in ap.parse_args().only.split(",") if g.strip()]
+    unknown = [g for g in groups if g not in GROUPS]
+    if unknown:
+        ap.error(f"unknown group(s): {', '.join(unknown)}")
+    jobs = [j for g in groups for j in GROUPS[g]()]
     done = set()
     if OUT.exists():
         for line in OUT.read_text(encoding="utf-8").splitlines():

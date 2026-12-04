@@ -27,7 +27,7 @@ kinematics, MuJoCo, ROS 2, URDF, sensors and the Kalman filter, robot vision, hu
   - sites under the `.edu`, `.gov`, `.mil` and `.ac.kr` domains
   - arXiv: https://arxiv.org
   - English Wikipedia (https://en.wikipedia.org/), added by the learner on 2026-12-04: "학습자료를 제작할 때 영문 wikipedia.org도 참고한다". Read the article on each lesson's topic to its end, for example https://en.wikipedia.org/wiki/Kinematics for kinematics, and cite the revision you read with its `oldid` permanent link.
-  - sites the learner added by name: DigiKey (https://www.digikey.com/, parts, datasheets and technical articles) and the DigiKey YouTube channel (https://www.youtube.com/channel/UCclJCqMDAkyVGsm5oFOTXIQ). digikey.com answers plain HTTP clients with a Cloudflare challenge (403), so open it in a browser.
+  - sites the learner added by name: DigiKey (https://www.digikey.com/, parts, datasheets and technical articles), the DigiKey YouTube channel (https://www.youtube.com/channel/UCclJCqMDAkyVGsm5oFOTXIQ) and Jinyong Jeong's blog (https://jinyongjeong.github.io/about/, SLAM and robotics notes, added on 2026-12-04 as supplementary and terminology material). digikey.com answers plain HTTP clients with a Cloudflare challenge (403), so open it in a browser.
 - `content/lessons/sources.md` (a page on both sites) is the source list. The learner's words: "다른 .edu 자료로도 참고하여 학습 자료에 취합된 도메인은 다음 주제를 제작할 때에도 탐색하는 명단으로 관리한다". Search its domains first when preparing a topic, add every new domain a lesson cites with the course, semester, retrieval method and any errors found, and run `python tools/sources/check_sources.py`, which fails when a lesson cites a host the list lacks.
 - When a course was offered in several semesters, use the most recent one whose materials are complete and correct: "모든 진도가 올라와 있으면서 내용이 정확한 것 중에서 가장 최근 학기 자료 위주로". Record a source's errors in the source list and carry only correct content into lessons.
 - Papers found through ResearchGate (https://www.researchgate.net/) or ScienceDirect (https://www.sciencedirect.com/) may be used. If such a page can't be retrieved, follow [Retrieval fallback](#retrieval-fallback).
@@ -46,6 +46,24 @@ When a page needs JavaScript, answers with a 403, a CAPTCHA, a bot wall or a log
 6. OpenManus browser automation (https://github.com/FoundationAgents/OpenManus#browser-automation): OpenManus drives Browser Use CLI (`uvx browser-use --cli-mcp`) on a local browser or a Browser Use Cloud browser.
 
 In every step, use only access the learner is entitled to: open access or the learner's own account. Never type passwords, 2FA codes or payment details; stop and ask the learner. If every step fails, add the title, DOI and URL to HANDOFF.md under "needs manual retrieval" and continue with other work.
+
+### Terminology-rule sites
+
+The learner chose these sites for Korean terminology (HANDOFF.md request 3) and added the last four on 2026-12-04 (requests 17 and 18):
+
+- WikiDocs books 22010, 6651, 14021 and 9091 (https://wikidocs.net/book/22010 and so on)
+- the ttlab robotics tag: https://ttlab.hopto.org/blog/tag/robotics
+- Techrraforming: https://www.techrraforming.com/tracks
+- WikiDocs book 5942: https://wikidocs.net/book/5942 (title not checked yet: wikidocs.net answers cloud sessions with a Cloudflare challenge, so fetch WikiDocs on the learner's PC)
+- the Deep Campus blog post "[Discrete-Time] 최적제어 문제": https://pasus.tistory.com/m/35
+- the English tutorial series "Robotics with Python Raspberry Pi and GoPiGo": https://pythonprogramming.net/robotics-raspberry-pi-tutorial-gopigo-introduction/
+- Jinyong Jeong's blog, its SLAM, Math and Paper Review tags: https://jinyongjeong.github.io/about/
+
+Besides deciding terms, their content goes into a lesson wherever the core material (Modern Robotics and the Deep Learning book) is wrong, leaves something out, or is hard enough to need prerequisite knowledge. The learner's words: "용어규칙 사이트에 들어있는 내용 또한 학습자료 생성에 결합한다".
+
+- The core material stays the backbone. Say which section, page, equation or video the added content corrects, completes or prepares for.
+- Before calling the textbook wrong, compare the passage with the errata for the edition the lesson cites. The lessons cite the May 2017 preprint (https://hades.mech.northwestern.edu/index.php/Modern_Robotics_Errata,_First_Edition_Version_1); the wiki now offers the December 2019 updated first edition (https://hades.mech.northwestern.edu/index.php/Modern_Robotics_Errata).
+- Treat the added content like any other source: read the page to its end, check what you take from it, cite the page URL next to it, and list its host in `content/lessons/sources.md` (`tools/sources/check_sources.py` fails on an unlisted host).
 
 ## Stack for generated learning material
 
@@ -72,8 +90,8 @@ In every step, use only access the learner is entitled to: open access or the le
 ## Korean terminology and math
 
 - The learner's rule: "LLM식 어색한 번역 어투를 곧이곧대로 쓰지 말고 업계 관례에 알맞는 용어와 MathJax 표현을 우선시한다".
-- Use the terms in `content/lessons/glossary.md`. Its counts come from six Korean sources: the four WikiDocs books 22010, 6651, 14021 and 9091, the ttlab robotics tag (https://ttlab.hopto.org/blog/tag/robotics) and Techrraforming (https://www.techrraforming.com/tracks).
-- For a term that is not in the glossary, count its variants with `tools/terms/count_terms.py` (corpus from `tools/terms/crawl.py`, and `tools/terms/tf_collect.py` run through browser-harness for the Techrraforming single-page app), choose by the rules at the top of the glossary, and add a row with the counts.
+- Use the terms in `content/lessons/glossary.md`. Its counts come from nine of the [terminology-rule sites](#terminology-rule-sites): the four WikiDocs books 22010, 6651, 14021 and 9091, the ttlab robotics tag, Techrraforming, the pasus post, the pythonprogramming.net series and Jinyong Jeong's blog. WikiDocs book 5942 joins at the next recount on the learner's PC.
+- For a term that is not in the glossary, count its variants with `tools/terms/count_terms.py` (corpus from `tools/terms/crawl.py`, and `tools/terms/tf_collect.py` run through browser-harness for the Techrraforming single-page app), choose by the rules at the top of the glossary, and add a row with the counts. The corpora are not committed. A cloud session may fetch the sites it reaches with `crawl.py --only <groups>` and keep the saved counts of the others with `count_terms.py --carry-over`, but a new term needs every corpus, so count it on the learner's PC.
 - Never invent a Korean rendering for a term that the sources do not use. Keep the textbook's English term next to it instead.
 - Write math in LaTeX for MathJax and follow the textbook's symbols ($\{s\}$, $T_{sb}$, $\mathcal{S}$, $[\mathcal{S}]$, $e^{[\mathcal{S}]\theta}$). Number displayed equations with the textbook's numbers through `\tag{}`.
 
