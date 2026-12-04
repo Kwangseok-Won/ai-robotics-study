@@ -1,6 +1,6 @@
 # HANDOFF
 
-마지막 갱신: 2026-12-04 17:28 KST. 작업자: Claude Code(클라우드 세션).
+마지막 갱신: 2026-12-04 18:30 KST. 작업자: Hermes 데스크톱 앱.
 
 ## 진행 중인 요청
 
@@ -26,9 +26,28 @@
 12. 원격 제어를 다시 켜고(Hermes 재시작으로 꺼졌습니다), OpenManus의 Browser Use CLI(`uvx browser-use --cli-mcp`)와 WSL의 ROS 2 컨테이너(`python-book-ros:lyrical-sys`)를 실행합니다. MuJoCo 3.17.0(`C:\opt\usr\mujoco`)과 함께 AGENTS.md, README.md에 기록했습니다. 2026-12-04 16:00 KST 무렵 세 프로세스 모두 실행 중입니다. 완료했습니다.
 13. 다음 수업을 이어서 씁니다. 두 번째 수업 `content/lessons/matrix-exponential.mdx`(회전과 강체 운동의 행렬 지수)를 만들었습니다. 완료했습니다.
 14. 휴대폰에서 GNU Octave, Scilab Xcos, MuJoCo를 원격 제어할 수 있는지 확인합니다. 2026-12-04 오후에 Claude Code 클라우드 세션에서 확인했고, 사용법을 README.md 4.4절에 적었습니다. 완료했습니다.
+15. 만든 학습 자료를 미리 빌드해 두고 휴대폰에서 원격으로 바로 볼 수 있게 합니다. 학습자 원문: "제작된 학습자료를 미리 Transpile 해 놓아, 모바일에서 원격으로 바로 조회할 수 있어야 한다". 두 사이트를 GitHub Pages에 올렸습니다. 완료했습니다.
+16. 학습 자료를 만들 때 영문 위키백과("학습자료를 제작할 때 영문 wikipedia.org도 참고한다")와 다른 .edu 강의 자료도 참고합니다. 수업에 쓴 도메인은 다음 주제를 준비할 때 찾아볼 명단으로 관리합니다. MIT OCW는 "모든 진도가 올라와 있으면서 내용이 정확한 것 중에서 가장 최근 학기 자료 위주로" 씁니다. fau.edu는 Retrieval fallback이 필요할 수 있습니다. 명단과 수업 보강은 완료했습니다. AGENTS.md 반영은 학습자 승인을 기다립니다.
 
 ## 상태
 
+- 15번: 두 사이트를 GitHub Pages에 올렸습니다. main에 push할 때마다 `.github/workflows/pages.yml`이 테스트, 출처 검사, 정적 빌드, 배포를 합니다.
+  - 주소: Next.js 판 https://kwangseok-won.github.io/ai-robotics-study/lessons/, Docusaurus 판 https://kwangseok-won.github.io/ai-robotics-study/docusaurus/lessons/. 사이트 첫 주소는 Next.js 판 수업 목록으로 넘어갑니다.
+  - Pages는 17:53 KST 무렵 `gh api`로 켰습니다(build_type workflow). 첫 배포(run 47301584340, 커밋 72bfa09)는 빌드 42초, 배포 11초로 성공했습니다.
+  - 앱 변경: `STATIC_EXPORT=1`이면 Next.js가 `output: "export"`, basePath, trailingSlash로 빌드합니다. 정적 내보내기(static export)에서는 `redirect()`가 동작하지 않아서 첫 페이지는 meta refresh와 링크로 넘깁니다. Docusaurus는 `DOCS_BASE_URL`과 `trailingSlash`를 씁니다. 두 판의 머리글에 서로 가는 링크가 있습니다. 환경 변수가 없으면 로컬 `dev`, `build`, `start`는 전과 같습니다.
+  - 휴대폰 화면: Next.js 판은 좁은 화면에서 수업 목록과 목차를 접어서(details) 본문 위에 보여 줍니다. 표는 옆으로 스크롤됩니다. 위젯의 패널과 표가 화면 밖으로 넘치던 문제를 고쳤습니다.
+  - 확인: 공개 사이트 9개 페이지를 390 x 844 휴대폰 화면으로 열었습니다. 가로 넘침, MathJax 오류, 실패한 리소스가 모두 없었습니다. 두 판 모두 위젯 슬라이더를 움직이면 값이 바뀌었고(θ = 108°, 45°, -60°에서 x = -1.0428, y = 1.7137, φ = 93°), 휴대폰용 수업 목록으로 페이지를 옮길 수 있었습니다.
+  - Windows에서 만든 정적 빌드는 Next.js의 세그먼트 프리페치(prefetch) 파일을 폴더 구조로 써서, 로컬 정적 서버에서 `__next.lessons.$d$slug.__PAGE__.txt` 요청이 404가 납니다. 페이지 이동은 됩니다. GitHub Actions(Linux)가 만든 공개 사이트에는 이 404가 없습니다.
+  - 커밋은 ed33320(사이트 배포)과 72bfa09(참고 자료 명단)입니다. 14번 상태에 적힌 c4390fe는 이후 고쳐서 ed33320으로 push했습니다.
+- 16번: 참고 자료 명단 `content/lessons/sources.md`를 만들었습니다. 두 사이트에 "참고 자료 명단" 페이지로 나옵니다.
+  - 내용: 찾는 순서(교재, 영문 위키백과, 명단의 강의 자료 도메인), 도메인별 자료와 학기, 고른 이유, 가져오는 방법, 자료의 틀린 곳, 읽은 위키백과 판(oldid 6개)입니다. 판 번호와 날짜는 MediaWiki API로 다시 확인했습니다.
+  - `tools/sources/check_sources.py`는 수업에 실린 링크의 호스트가 명단에 없으면 실패합니다. 지금 11개 호스트가 모두 있습니다. Pages 워크플로도 이 검사를 돌립니다.
+  - MIT OCW: MIT Learn API로 검색했습니다. 1학기 역학(8.01 계열)에서 자료가 모두 있는 가장 최근 학기는 8.01SC Classical Mechanics(2016년 가을)입니다. 다른 판은 8.012(2008년 가을), 8.01L(2005년 가을), 8.01X(2002년 가을)입니다.
+  - fau.edu: curl로 바로 받아서 Retrieval fallback은 필요 없었습니다.
+  - UVM 실험 매뉴얼에서 틀린 곳 두 개를 찾아 명단에 적었습니다. 5쪽에 각도가 한 번 51.3°로 적혀 있습니다(앞뒤 문장은 53.1°). 11쪽은 가속도가 일정한 운동의 속도 그래프를 수평선이라고 했습니다. 같은 매뉴얼 14쪽은 $v_2 = a\Delta t + v_1$을 기울어진 직선으로 유도합니다.
+  - 수업 1: 기구학과 동역학의 정의, "링크를 벡터로 보기" 절, Octave `atan2(y, x)`와 Scilab `atan(y, x)`, 문제 5, 더 읽을거리를 넣었습니다. Scilab에는 `atan2`가 없습니다(`exists("atan2")`가 0). 두 프로그램 모두 성분 (-3, 4)의 각도로 126.8699°를 냈습니다. 수업 2: 위키백과 읽을거리 3개와 기호 차이를 넣었습니다. 새 값은 테스트 2개가 확인합니다(모두 28개).
+  - 용어집: kinematics(기구학), dynamics(동역학), component(성분), position vector(위치 벡터), kinematic chain(영어 그대로) 항목을 추가했습니다.
+  - AGENTS.md: 위키백과 출처, 명단 관리, 최근 학기 우선, Pages 배포와 휴대폰 폭 확인을 적는 변경을 만들었습니다. 18:00 KST 무렵 반영 여부를 물었지만 답이 없어서 커밋하지 않았습니다. 변경은 이 PC 저장소의 작업 트리에만 있습니다(`git diff AGENTS.md`). 승인 전에는 커밋하지 않습니다.
 - 14번: 클라우드 세션은 세 프로그램을 설치해 실행하고 결과(값, 그림, 영상)를 휴대폰으로 보낼 수 있습니다. 학습자가 허용 카드를 승인한 뒤에는 클라우드 세션이 PC에 점검 세션을 만들어 PC의 세 프로그램도 창 없이 실행했습니다. 프로그램 창(GUI)을 휴대폰에서 직접 조작하는 방법은 MuJoCo 웹 뷰어 하나만 찾았습니다.
   - 클라우드(Ubuntu 24.04): apt로 Octave 8.4.0과 Scilab 2024.0.0을 설치했고, MuJoCo 3.17.0은 PyPI에서 받았습니다. 297 MB를 내려받았고 53초가 걸렸습니다. 수업 예제 출력은 PC와 같습니다.
   - Xcos: scicos API로 만든 모델(단위 계단 입력, 전달함수 1/(s+1))을 `scilab-cli`에서 `scicos_simulate(scs_m, list(), "nw")`로 시뮬레이션했습니다. Java 없이 0.05초 걸렸고, 1초의 값은 0.6320입니다(이론값 0.6321). Java가 있는 `scilab -nw`에서는 `.zcos` 저장과 불러오기, `xcos_simulate`, `xs2png`도 됩니다. `scilab -nw`는 스크립트 끝에 `exit(0)`이 없으면 끝나지 않습니다.
@@ -68,11 +87,12 @@
 
 ## 다음 단계
 
-1. 백업 저장소 `ai-robotics-study-sha256`을 지울지는 학습자가 정합니다.
-2. 세 번째 수업 후보는 4.1.2절(말단장치 좌표계 기준 PoE)입니다. 두 번째 수업에서 $\mathrm{Rot}(\hat{\omega},\theta)$를 앞에 곱할 때와 뒤에 곱할 때의 차이를 미리 다뤘습니다. 행렬 로그(3.2.3.3절, 3.3.3.2절)는 필요할 때 다룹니다.
-3. PC에서 MuJoCo 웹 뷰어를 실제 휴대폰으로 확인합니다. PC에서 `uvx --python 3.12 --from mujoco-studio==4.1.0 mujoco-studio <모델.xml> --gfx web --port 8080`을 실행하고, 같은 Wi-Fi에 연결한 휴대폰 브라우저에서 `http://<PC의 IP>:8080`을 엽니다. 인증이 없으므로 집 Wi-Fi에서만 켜고, 다 쓰면 Ctrl+C로 끕니다. PC에 이미 있는 `C:/opt/usr/mujoco/bin/mujoco_studio.exe`에 같은 기능이 있는지도 확인합니다.
-4. 학습자가 정합니다: AGENTS.md의 Learner's PC 절에 Octave 그림 저장은 `octave.exe --no-gui`로 한다는 내용을 넣을지 정합니다. 지금은 README.md 3절에만 적었습니다.
-5. 선택: `opt` 폴더가 클라우드 세션에 제공되지 않는 원인을 확인합니다. PC의 Claude 앱을 업데이트한 뒤 다시 확인합니다. 원인이 확실하지 않아 업데이트로 해결되지 않을 수 있습니다.
+1. 학습자가 정합니다: AGENTS.md 변경(16번)을 반영할지 정합니다. 반영하면 `git add AGENTS.md`로 커밋하고 push합니다. 반영하지 않으면 `git checkout -- AGENTS.md`로 되돌립니다.
+2. 백업 저장소 `ai-robotics-study-sha256`을 지울지는 학습자가 정합니다.
+3. 세 번째 수업 후보는 4.1.2절(말단장치 좌표계 기준 PoE)입니다. 두 번째 수업에서 $\mathrm{Rot}(\hat{\omega},\theta)$를 앞에 곱할 때와 뒤에 곱할 때의 차이를 미리 다뤘습니다. 행렬 로그(3.2.3.3절, 3.3.3.2절)는 필요할 때 다룹니다. 보충 자료는 `content/lessons/sources.md`의 찾는 순서대로 찾고, 새 도메인을 명단에 추가합니다.
+4. PC에서 MuJoCo 웹 뷰어를 실제 휴대폰으로 확인합니다. PC에서 `uvx --python 3.12 --from mujoco-studio==4.1.0 mujoco-studio <모델.xml> --gfx web --port 8080`을 실행하고, 같은 Wi-Fi에 연결한 휴대폰 브라우저에서 `http://<PC의 IP>:8080`을 엽니다. 인증이 없으므로 집 Wi-Fi에서만 켜고, 다 쓰면 Ctrl+C로 끕니다. PC에 이미 있는 `C:/opt/usr/mujoco/bin/mujoco_studio.exe`에 같은 기능이 있는지도 확인합니다.
+5. 학습자가 정합니다: AGENTS.md의 Learner's PC 절에 Octave 그림 저장은 `octave.exe --no-gui`로 한다는 내용을 넣을지 정합니다. 지금은 README.md 3절에만 적었습니다.
+6. 선택: `opt` 폴더가 클라우드 세션에 제공되지 않는 원인을 확인합니다. PC의 Claude 앱을 업데이트한 뒤 다시 확인합니다. 원인이 확실하지 않아 업데이트로 해결되지 않을 수 있습니다.
 
 ## 실행 방법
 
@@ -80,6 +100,8 @@
 - 테스트: `pnpm --filter @workspace/kinematics test`
 - Next.js: `pnpm --filter web dev` 후 http://localhost:3000/lessons
 - Docusaurus: `pnpm --filter docs exec docusaurus start --port 3001` 후 http://localhost:3001/lessons/
+- 출처 검사: `python tools/sources/check_sources.py`
+- 휴대폰: https://kwangseok-won.github.io/ai-robotics-study/lessons/ (push 뒤 1분쯤 지나 반영됩니다. 상태는 `gh run list --workflow pages.yml`)
 - 원격 제어와 클라우드 사용법을 포함한 전체 안내는 README.md에 있습니다.
 
 ## 수동 조회가 필요한 자료
