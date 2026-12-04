@@ -1,9 +1,13 @@
 import MDXComponents from "@theme-original/MDXComponents"
 import { Planar3RArm } from "@workspace/widgets/planar-3r-arm"
+import { RotationExp } from "@workspace/widgets/rotation-exp"
+import { ScrewMotion } from "@workspace/widgets/screw-motion"
 
 // Interactive widgets are global MDX components, so lessons need no import lines
 // and the same MDX file also renders in apps/web.
 export default {
   ...MDXComponents,
   Planar3RArm,
+  RotationExp,
+  ScrewMotion,
 }

@@ -101,7 +101,8 @@ function add3(...ms: Mat3[]): Mat3 {
   )
 }
 
-function mulVec3(m: Mat3, v: Vec3): Vec3 {
+/** Matrix times vector for 3x3 matrices. */
+export function mulVec3(m: Mat3, v: Vec3): Vec3 {
   return [
     m[0][0] * v[0] + m[0][1] * v[1] + m[0][2] * v[2],
     m[1][0] * v[0] + m[1][1] * v[1] + m[1][2] * v[2],

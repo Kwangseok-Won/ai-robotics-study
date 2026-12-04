@@ -1,6 +1,6 @@
 # HANDOFF
 
-마지막 갱신: 2026-12-04 16:10 KST. 작업자: Hermes(데스크톱 앱).
+마지막 갱신: 2026-12-04 16:45 KST. 작업자: Hermes(데스크톱 앱).
 
 ## 진행 중인 요청
 
@@ -24,9 +24,17 @@
 10. 휴대폰에서 이 PC의 Octave, Scilab 작업을 맡길 수 있게 Claude Code 원격 제어(Remote Control)를 켭니다. 2026-12-04 15:32 KST에 `C:\opt\hermes\study`에서 `claude remote-control --name ai-robotics-study --permission-mode auto`(same-dir)로 실행했습니다. Hermes가 띄운 프로세스라 Hermes 앱을 종료하면 함께 꺼집니다. 완료했습니다.
 11. 데스크톱, 원격 제어, 클라우드에서 이 저장소를 쓰는 방법을 README.md에 씁니다. 적은 명령은 모두 실행해 확인했습니다. 완료했습니다.
 12. 원격 제어를 다시 켜고(Hermes 재시작으로 꺼졌습니다), OpenManus의 Browser Use CLI(`uvx browser-use --cli-mcp`)와 WSL의 ROS 2 컨테이너(`python-book-ros:lyrical-sys`)를 실행합니다. MuJoCo 3.17.0(`C:\opt\usr\mujoco`)과 함께 AGENTS.md, README.md에 기록했습니다. 2026-12-04 16:00 KST 무렵 세 프로세스 모두 실행 중입니다. 완료했습니다.
+13. 다음 수업을 이어서 씁니다. 두 번째 수업 `content/lessons/matrix-exponential.mdx`(회전과 강체 운동의 행렬 지수)를 만들었습니다. 완료했습니다.
 
 ## 상태
 
+- 13번: 두 번째 수업은 교재 3.2.3절(79~85쪽)과 3.3.3절(104~108쪽)을 다룹니다. 첫 수업이 행렬 지수의 계산을 3장으로 미뤘기 때문에 4.1.2절보다 먼저 썼습니다.
+  - 식 (3.30), (3.39)~(3.42), (3.49)~(3.51), (3.85)~(3.89)와 예제 3.12, 3.26의 쪽수와 번호를 공개본 PDF에서 확인했습니다.
+  - 실습 위젯은 `packages/widgets/src/rotation-exp.tsx`(로드리게스 공식과 급수의 부분합)와 `screw-motion.tsx`(스크류 운동, 수업 1의 관절 2, 예제 3.26, 피치, 순수한 평행이동)입니다. 3차원 투영과 공통 부품은 `exp-shared.tsx`에 있습니다.
+  - 계산은 `packages/kinematics/src/matrix-exp.ts`에 있습니다. 테스트는 모두 26개입니다. 새 19개는 Octave의 MatrixExp3 96건, 부분합 64건, MatrixExp6 180건, 평행이동 6건, 그리고 수업 본문에 적은 값을 비교합니다. 기준값 스크립트는 `fixtures/make_exp_fixtures.m`이고 Octave의 `expm`과도 비교합니다.
+  - Octave 11.3.0과 Scilab 2026.1.0 예제(`content/lessons/code/matrix_exp.*`)를 실행했고 수업에 적은 출력과 같습니다.
+  - 용어집에 각속도, 평행이동, 반대칭 행렬, 지수 좌표, 로드리게스 공식 등을 추가했습니다. 집계는 `tools/terms/count_terms.py`의 새 항목으로 다시 했습니다.
+  - 두 앱의 빌드가 통과했고, 브라우저에서 수식, 두 위젯의 조작, 어두운 테마를 확인했습니다.
 - 8번: 첫 수업 `content/lessons/forward-kinematics-3r.mdx`(평면 3R 로봇 팔의 정기구학)를 만들었습니다.
   - 교재 쪽수와 식 번호는 Modern Robotics 2017년 5월 공개본 PDF에서 확인했습니다. 식 (4.1)~(4.6), (4.10), (4.14)입니다.
   - 실습 위젯은 `packages/widgets/src/planar-3r-arm.tsx`입니다. 계산은 `packages/kinematics`에 있습니다.
@@ -46,7 +54,7 @@
 ## 다음 단계
 
 1. 백업 저장소 `ai-robotics-study-sha256`을 지울지는 학습자가 정합니다.
-2. 진행 중: 두 번째 수업 "행렬 지수"(교재 3.2.3절 회전의 지수 좌표, 3.3.3절 강체 운동의 지수 좌표)를 쓰고 있습니다. 첫 수업이 행렬 지수의 계산을 3장으로 미뤘기 때문에 먼저 다룹니다. 그다음 수업은 4.1.2절(말단장치 좌표계 기준 PoE)입니다.
+2. 세 번째 수업 후보는 4.1.2절(말단장치 좌표계 기준 PoE)입니다. 두 번째 수업에서 $\mathrm{Rot}(\hat{\omega},\theta)$를 앞에 곱할 때와 뒤에 곱할 때의 차이를 미리 다뤘습니다. 행렬 로그(3.2.3.3절, 3.3.3.2절)는 필요할 때 다룹니다.
 
 ## 실행 방법
 
