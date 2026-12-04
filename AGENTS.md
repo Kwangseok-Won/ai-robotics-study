@@ -4,7 +4,9 @@ Shared instructions for every coding agent in this repository: Claude Code (loca
 
 ## Purpose
 
-The learner has just started AI Robotics. This repository holds the study: notes, corrected lecture text, example code and generated learning material. The GitHub copy is `Kwangseok-Won/study` (private, branch `main`), and cloud agents work on it.
+The learner has just started AI Robotics. This repository holds the study: notes, corrected lecture text, example code and generated learning material. The GitHub copy is `Kwangseok-Won/ai-robotics-study` (public, branch `main`), and cloud agents work on it.
+
+The learner's words: "나는 초보 입문자이기 때문에 최대한 정확한 시각적 인터랙티브 실습자료와 함께 학습자료를 만들어줘야 한다". See [Learning material](#learning-material).
 
 ## Course material
 
@@ -24,26 +26,52 @@ kinematics, MuJoCo, ROS 2, URDF, sensors and the Kalman filter, robot vision, hu
 - Add supplementary material only from:
   - sites under the `.edu`, `.gov`, `.mil` and `.ac.kr` domains
   - arXiv: https://arxiv.org
+  - sites the learner added by name: DigiKey (https://www.digikey.com/, parts, datasheets and technical articles) and the DigiKey YouTube channel (https://www.youtube.com/channel/UCclJCqMDAkyVGsm5oFOTXIQ). digikey.com answers plain HTTP clients with a Cloudflare challenge (403), so open it in a browser.
 - Papers found through ResearchGate (https://www.researchgate.net/) or ScienceDirect (https://www.sciencedirect.com/) may be used. If such a page can't be retrieved, follow [Retrieval fallback](#retrieval-fallback).
 - Record the URL of every source, and the arXiv ID or DOI of every paper.
 - If an environment's network policy blocks a source, report the blocked host instead of working around the policy.
 
 ### Retrieval fallback
 
-When ResearchGate or ScienceDirect answers with a 403, a CAPTCHA, a bot wall or a login wall, first look for the same paper on an allowed source: its arXiv version, or an author or lab page under `.edu` or `.ac.kr`. If there is none, try these in order:
+When a page needs JavaScript, answers with a 403, a CAPTCHA, a bot wall or a login wall, first look for the same content on an allowed source: the arXiv version of a paper, or an author or lab page under `.edu` or `.ac.kr`. If there is none, try these in order:
 
-1. Hermes Bot Screen (https://hermes-agent.nousresearch.com/docs/user-guide/features/bot-screen): the learner takes over the bot's screen for the login, 2FA or CAPTCHA, then hands control back. It needs a Hermes gateway on a Linux host. The learner's Windows PC has no Bot Screen, so ask the learner first.
-2. Browser Use Cloud browser with automatic CAPTCHA solving (https://docs.browser-use.com/cloud/browser/captcha-handling.md). It needs a Browser Use API key: `browser-harness auth login` on the PC, or a `BROWSER_USE_API_KEY` secret in a cloud environment. With browser-harness, start a cloud browser with `start_remote_daemon(name)`, open the page, and call `solve_captcha()` while a challenge is on screen.
-3. OpenManus browser automation (https://github.com/FoundationAgents/OpenManus#browser-automation): OpenManus drives Browser Use CLI (`uvx browser-use --cli-mcp`) on a local browser or a Browser Use Cloud browser.
+1. A browser on the learner's PC through browser-harness (the default daemon is Edge, `BU_NAME=brave` is Brave). It renders JavaScript and uses the learner's own sessions.
+2. OpenCode Browse (https://opencode.ai/product/browse): an MCP server and a Chromium extension that let Claude Code, Codex and other MCP clients use the learner's real browser with its tabs and logins. For a login, 2FA or payment it hands the tab back to the learner, who clicks Continue. The learner installs the extension first; the CLI is `npm install -g @opencode/browse && browse install`.
+3. LangChain Deep Agents browser use (https://docs.langchain.com/oss/python/deepagents/browser-use, https://www.langchain.com/blog/browser-use-in-managed-deep-agents): give a deep agent browser tools. Stagehand (`StagehandMiddleware` from `langchain-stagehand`) drives a local Chrome or a Browserbase cloud browser (needs `BROWSERBASE_API_KEY`). Playwright MCP (`npx @playwright/mcp@latest`) can reuse a running Chromium through `PLAYWRIGHT_MCP_CDP_ENDPOINT`, for example `http://localhost:9222`. Managed Deep Agents in LangSmith adds `browser_handoff` for logins. Keep credentials out of prompts and tool inputs.
+4. Hermes Bot Screen (https://hermes-agent.nousresearch.com/docs/user-guide/features/bot-screen): the learner takes over the bot's screen for the login, 2FA or CAPTCHA, then hands control back. It needs a Hermes gateway on a Linux host. The learner's Windows PC has no Bot Screen, so ask the learner first.
+5. Browser Use Cloud browser with automatic CAPTCHA solving (https://docs.browser-use.com/cloud/browser/captcha-handling.md). It needs a Browser Use API key: `browser-harness auth login` on the PC, or a `BROWSER_USE_API_KEY` secret in a cloud environment. With browser-harness, start a cloud browser with `start_remote_daemon(name)`, open the page, and call `solve_captcha()` while a challenge is on screen.
+6. OpenManus browser automation (https://github.com/FoundationAgents/OpenManus#browser-automation): OpenManus drives Browser Use CLI (`uvx browser-use --cli-mcp`) on a local browser or a Browser Use Cloud browser.
 
 In every step, use only access the learner is entitled to: open access or the learner's own account. Never type passwords, 2FA codes or payment details; stop and ask the learner. If every step fails, add the title, DOI and URL to HANDOFF.md under "needs manual retrieval" and continue with other work.
 
 ## Stack for generated learning material
 
-- pnpm monorepo (pnpm workspaces). Commit `pnpm-lock.yaml`.
-- Web: Next.js with TypeScript, UI from shadcn/ui (https://ui.shadcn.com/). Create the monorepo with `pnpm dlx shadcn@latest init --monorepo` and pick the Next.js template (`apps/web`, `packages/ui`, Turborepo). Add components with `pnpm dlx shadcn@latest add <component>` run inside `apps/web`, and import them from `@workspace/ui`.
+- pnpm monorepo (pnpm workspaces, Turborepo), created with `pnpm dlx shadcn@latest init --monorepo` and the Next.js template. Commit `pnpm-lock.yaml`. Dependency build scripts are allowed or denied by name under `allowBuilds` in `pnpm-workspace.yaml`; pnpm 12 stops with `ERR_PNPM_IGNORED_BUILDS` until a new one is listed.
+- Lessons live once, in `content/lessons` (MDX), and two front ends render them so the learner can compare:
+  - `apps/web`: Next.js with TypeScript and shadcn/ui (https://ui.shadcn.com/). It compiles the MDX with `@mdx-js/mdx`, `remark-math` and `rehype-mathjax`. Add components with `pnpm dlx shadcn@latest add <component>` run inside `apps/web`, and import them from `@workspace/ui`.
+  - `apps/docs`: Docusaurus 3 (https://docusaurus.io/). Its docs plugin reads `../../content/lessons` with `remark-math` and `rehype-mathjax`.
+  - Interactive widgets live in `packages/widgets` and are global MDX components in both apps (`apps/web/components/mdx-components.tsx`, `apps/docs/src/theme/MDXComponents.tsx`), so lessons need no import lines. Use Docusaurus admonitions (`:::info[Title]`); `apps/web` renders them too.
+  - Widget math lives in `packages/kinematics` (TypeScript ports of the Modern Robotics library).
+- Formatting: Prettier with `prettier-plugin-tailwindcss` (https://github.com/tailwindlabs/prettier-plugin-tailwindcss#compatibility-with-other-prettier-plugins). That plugin must stay the last entry in `plugins`. `tailwindStylesheet` points to `packages/ui/src/styles/globals.css` (Tailwind CSS v4), and `tailwindFunctions` lists `cn` and `cva`. `.editorconfig` mirrors the Prettier options for editors; Prettier reads it, and `.prettierrc` overrides it (https://prettier.io/docs/configuration.html#editorconfig). Run `pnpm format` before committing; `pnpm format:check` must pass.
 - Python: uv (https://docs.astral.sh/uv/) for every Python project: `uv init`, `uv add`, `uv run`, `uv sync`. Commit `uv.lock`. Put each Python service in its own uv project under `apps/`, for example `apps/api`.
 - API: FastAPI with the standard extras but without `fastapi-cloud-cli`: `uv add "fastapi[standard-no-fastapi-cloud-cli]"` (https://fastapi.tiangolo.com/#without-standard-dependencies).
+
+## Learning material
+
+- Every lesson ships with at least one visual, interactive exercise. Build it in `packages/widgets`, and give the learner numbered steps that say what to change and what to watch.
+- The numbers a widget shows must be tested. Run the Modern Robotics MATLAB library (`third_party/modern-robotics/matlab`, MIT) in GNU Octave to write reference cases under `packages/kinematics/fixtures`, and compare the TypeScript results with them in vitest (`pnpm --filter @workspace/kinematics test`). Also test any value the lesson text quotes.
+- GNU Octave and Scilab replace MATLAB. Put an Octave version and, where the syntax allows, a Scilab version of each worked example under `content/lessons/code`, run both, and quote the real output in the lesson.
+- Check every page and equation number against the textbook PDF before citing it. Link the matching Modern Robotics video.
+- End each lesson with check questions whose answers are hidden in `<details>`, and where possible let the learner confirm an answer in the widget.
+- Build both apps and look at the rendered pages (math, widget, tables) in a browser before reporting a lesson as done.
+
+## Korean terminology and math
+
+- The learner's rule: "LLM식 어색한 번역 어투를 곧이곧대로 쓰지 말고 업계 관례에 알맞는 용어와 MathJax 표현을 우선시한다".
+- Use the terms in `content/lessons/glossary.md`. Its counts come from six Korean sources: the four WikiDocs books 22010, 6651, 14021 and 9091, the ttlab robotics tag (https://ttlab.hopto.org/blog/tag/robotics) and Techrraforming (https://www.techrraforming.com/tracks).
+- For a term that is not in the glossary, count its variants with `tools/terms/count_terms.py` (corpus from `tools/terms/crawl.py`, and `tools/terms/tf_collect.py` run through browser-harness for the Techrraforming single-page app), choose by the rules at the top of the glossary, and add a row with the counts.
+- Never invent a Korean rendering for a term that the sources do not use. Keep the textbook's English term next to it instead.
+- Write math in LaTeX for MathJax and follow the textbook's symbols ($\{s\}$, $T_{sb}$, $\mathcal{S}$, $[\mathcal{S}]$, $e^{[\mathcal{S}]\theta}$). Number displayed equations with the textbook's numbers through `\tag{}`.
 
 ## Workflow scripts and usage limits
 - Agents may run in parallel when "정확한 결과를 보장하며 낭비하는 토큰이 없을 조건에서"
@@ -53,21 +81,24 @@ In every step, use only access the learner is entitled to: open access or the le
 ## Rules
 - Read a source to its end before writing down what it says "글이 길더라도 정확한 내용을 보장하기 위해 노력"
 - The lecture decks must not stop at page pictures with raw text. Take the text from the cheapest accurate tool (the kit's rule: PDFium, pdftotext where lines interleave, Ghostscript for blanks inside words), correct it (order, spacing, typos, wrong numbers; a scrambled formula line becomes TeX after one look at the picture), and gather it by topic: each topic links deck pages, manuscript sections, example code and chapter notes, the search finds the corrected text, and pictures stay as links to their page. Read the text first; look at a picture only where the tools disagree or a formula, table or photo carries the meaning.
-- Learner-facing Korean (pages, notes, HANDOFF.md) uses the polite 합니다 style and short sentences: no em or en dashes, no emoji, no exclamation marks, no "A가 아니라 B" construction, and the English term in parentheses on first use, for example 야코비안(Jacobian). Source code is always English: identifiers, comments, docstrings and printed strings.
+- Learner-facing Korean (pages, notes, HANDOFF.md) uses the polite 합니다 style and short sentences: no em or en dashes, no emoji, no exclamation marks, no "A가 아니라 B" construction, and the English term in parentheses on first use, for example 자코비안(Jacobian). Source code is always English: identifiers, comments, docstrings and printed strings.
 
 ## Environments
 
 ### Learner's PC
 
-Windows 11 with Git Bash. Node 26, uv, pdftotext and Microsoft Edge (used headless) are installed. PDFium (pypdfium2), pdftotext and Ghostscript 10.08.0 are installed since 2026-12-01 at `C:/Program Files/gs/gs10.08.0/bin/gswin64c.exe` (not on PATH). Docker and ROS 2 are not installed on the Windows side; both run inside WSL.
+Windows 11 with Git Bash. Node 26, pnpm 12 (installed globally with npm), uv, pdftotext and Microsoft Edge (used headless) are installed. PDFium (pypdfium2), pdftotext and Ghostscript 10.08.0 are installed since 2026-12-01 at `C:/Program Files/gs/gs10.08.0/bin/gswin64c.exe` (not on PATH). Docker and ROS 2 are not installed on the Windows side; both run inside WSL.
 
+- GNU Octave 11.3.0: `"C:/Users/user/AppData/Local/Programs/GNU Octave/Octave-11.3.0/mingw64/bin/octave-cli.exe" --no-gui --quiet <file.m>` (packages include control 4.2.1).
+- Scilab 2026.1.0: `"C:/Program Files/scilab-2026.1.0/bin/WScilex-cli.exe" -nb -quit -f <file.sce>`. The old `-nwni` flag is no longer supported.
 - Run Python with `PYTHONIOENCODING=utf-8 PYTHONDONTWRITEBYTECODE=1`, and `MPLBACKEND=Agg` when the script plots.
-- pnpm is not installed globally, and Node 26 ships without corepack. Run `npm install -g pnpm` before the first pnpm command.
+- Some tools read `$TMPDIR=/tmp` as `C:\tmp`. Give native tools a Windows path such as `C:/Users/user/AppData/Local/hermes/cache/scratch/...` instead.
 
 ### Cloud (Claude Code cloud sessions, Codex Cloud)
 
-- Cloud tasks run on Ubuntu and clone `Kwangseok-Won/study` from GitHub, not the local checkout. Commit and push before starting a cloud task.
+- Cloud tasks run on Ubuntu and clone `Kwangseok-Won/ai-robotics-study` from GitHub, not the local checkout. Commit and push before starting a cloud task.
 - Claude Code cloud sessions set `CLAUDE_CODE_REMOTE=true`. Both cloud images include Python with uv, Node.js with pnpm, and git. The Windows paths above don't exist there.
+- Octave and Scilab are not installed in the cloud. Tests read the committed fixtures, so they run without Octave; regenerate fixtures on the learner's PC.
 - `scripts/cloud-setup.sh` installs pdftotext and Ghostscript for the lecture-deck workflow and keeps uv current. Its contents are the environment's setup script (Claude Code: **Setup script**; Codex: **Install script**).
 - `scripts/install-deps.sh` installs workspace dependencies once `pnpm-lock.yaml` or a `uv.lock` exists. Claude Code cloud sessions run it from the SessionStart hook in `.claude/settings.json`; Codex runs it from its install script.
 - `scripts/cloud-allowed-domains.txt` lists the hosts research needs: the sources above, the course sites, the stack docs, the shadcn/ui registry and Browser Use. It is the **Allowed domains** list for a Claude Code environment with **Limited** network access and **Allow package managers** checked.

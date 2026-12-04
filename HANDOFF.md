@@ -31,14 +31,13 @@
 - 6번: 두 앱이 같은 `content/lessons`를 렌더링합니다. `apps/web`(Next.js + shadcn/ui)과 `apps/docs`(Docusaurus 3)입니다. 둘 다 빌드에 성공했고 브라우저에서 수식, 위젯, 표를 확인했습니다.
 - 3번: 용어집 `content/lessons/glossary.md`를 만들었습니다. 여섯 자료의 표기 횟수와 고르는 규칙을 적었습니다. 수집과 집계 스크립트는 `tools/terms`에 있습니다.
 - 5번: `.prettierrc`의 플러그인 순서, `.editorconfig`, `.gitattributes`(LF)를 맞췄습니다. `pnpm format:check`가 통과합니다.
-- 2, 4번: AGENTS.md 반영안을 만들었습니다. 위치는 `C:/Users/user/AppData/Local/hermes/cache/scratch/study-setup/AGENTS.proposed.md`입니다. AGENTS.md 쓰기 승인 요청이 응답 없이 끝나서 아직 반영하지 않았습니다. AGENTS.md는 커밋된 내용 그대로입니다.
+- 2, 4번: 학습자 승인을 받아 AGENTS.md에 반영했습니다. DigiKey 사이트, 조회가 막힐 때의 순서(OpenCode Browse, LangChain Deep Agents 브라우저 사용 포함), Prettier, 학습 자료 규칙, 용어 규칙, Octave와 Scilab 경로입니다.
 - 7번: 상태가 바뀌지 않았습니다. 저장소 이름이 `study`에서 `ai-robotics-study`로 바뀌었습니다. Codex 환경이 옛 이름을 가리키는 것이 실패 원인일 수 있습니다. 아직 확인하지 않았습니다.
 
 ## 다음 단계
 
-1. 학습자가 승인하면 AGENTS.md 반영안을 적용합니다.
-2. Codex Cloud에서 `Kwangseok-Won/ai-robotics-study`로 환경을 새로 만들어 봅니다.
-3. 다음 수업 후보는 4.1.2절(말단장치 좌표계 기준 PoE)과 3장의 행렬 지수입니다.
+1. Codex Cloud에서 `Kwangseok-Won/ai-robotics-study`로 환경을 새로 만들어 봅니다. 학습자가 승인했습니다.
+2. 다음 수업 후보는 4.1.2절(말단장치 좌표계 기준 PoE)과 3장의 행렬 지수입니다.
 
 ## 실행 방법
 
