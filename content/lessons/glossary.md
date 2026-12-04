@@ -75,6 +75,12 @@ description: 수업에서 쓰는 한국어 용어와 그 표기를 고른 근거
 | pose                              | 자세             | 포즈           | 자세 337, 포즈 26                                                          |
 | orientation                       | 방향             | 방위           | 방향 420(일반적인 뜻 포함), 방위 8(TF)                                     |
 | point cloud                       | 포인트 클라우드  | 점군           | 포인트 클라우드 8, 점군 4                                                  |
+| angular velocity                  | 각속도           |                | 27(기사 13, TF 11, ttlab 3)                                                |
+| linear velocity                   | 선속도           |                | 9(기사 4, TF 5)                                                            |
+| rotation axis                     | 회전축           | 회전 축        | 회전축 8, 회전 축 1                                                        |
+| translation                       | 평행이동         | 병진           | 평행이동 18(기사 6, ttlab 10, TF 2), 병진 8(TF 6, ttlab 1, DLB 1)          |
+| body frame                        | 물체 좌표계      |                | ttlab 1                                                                    |
+| axis-angle representation         | 축-각 표현       |                | 축-각 2(ttlab)                                                             |
 
 ## 딥러닝
 
@@ -94,6 +100,18 @@ description: 수업에서 쓰는 한국어 용어와 그 표기를 고른 근거
 | imitation learning       | 모방학습         | 모방 학습   | 모방학습 42, 모방 학습 3                  |
 | simulation               | 시뮬레이션       |             | 326                                       |
 
+## 수학
+
+| 영어                  | 이 저장소의 표기 | 다른 표기   | 근거(횟수)                                                            |
+| --------------------- | ---------------- | ----------- | --------------------------------------------------------------------- |
+| identity matrix       | 단위행렬         |             | TF 2                                                                  |
+| unit vector           | 단위 벡터        | 단위벡터    | 단위 벡터 2, 단위벡터 1(모두 기사)                                    |
+| differential equation | 미분방정식       | 미분 방정식 | 미분방정식 17, 미분 방정식 6                                          |
+| skew-symmetric matrix | 반대칭 행렬      |             | TF 2. "반대칭" 4회 중 2회는 이항관계의 성질이라서 행렬 뜻만 셌습니다. |
+| cross product         | 외적             |             | TF 6                                                                  |
+| determinant           | 행렬식           |             | 10(TF 5, ttlab 4, 기사 1)                                             |
+| transpose             | 전치             |             | 15(여섯 자료 모두)                                                    |
+
 ## 용례가 부족해서 이 저장소가 정한 표기
 
 여섯 자료에 용례가 없거나 너무 적은 용어입니다.
@@ -105,19 +123,31 @@ description: 수업에서 쓰는 한국어 용어와 그 표기를 고른 근거
 | matrix exponential                    | 행렬 지수        | 용례가 없습니다. ttlab은 관련 개념인 exponential map을 지수사상이라고 씁니다.                |
 | space form (of the PoE formula)       | 공간 형식        | 용례가 없습니다.                                                                             |
 | pitch (of a screw)                    | 피치             | 피치 4회는 모두 롤, 피치, 요 각도의 피치입니다. 스크류의 피치는 수업에서 뜻을 함께 적습니다. |
+| exponential coordinates               | 지수 좌표        | 용례가 없습니다.                                                                             |
+| Rodrigues' formula                    | 로드리게스 공식  | 용례가 없습니다.                                                                             |
+| partial sum                           | 부분합           | 용례가 없습니다. DLB의 "부분 합" 1회는 "부분 합성"의 일부입니다.                             |
+| screw motion                          | 스크류 운동      | 용례가 없습니다. 스크류 축과 같은 표기를 씁니다.                                             |
+| matrix logarithm                      | 행렬 로그        | 용례가 없습니다. ttlab은 관련 개념인 logarithm map을 로그사상이라고 씁니다.                  |
 
 ## 수식 표기
 
 수식은 MathJax로 표시하고 기호는 Modern Robotics를 따릅니다.
 
-| 대상                      | 표시                              | MathJax 원문                      |
-| ------------------------- | --------------------------------- | --------------------------------- |
-| 좌표계                    | $\{0\}$, $\{s\}$, $\{b\}$         | `\{0\}`                           |
-| 좌표축의 단위 벡터        | $\hat{x}_0$                       | `\hat{x}_0`                       |
-| 동차변환행렬              | $T_{04}$                          | `T_{04}`                          |
-| 홈 자세의 말단장치 좌표계 | $M$                               | `M`                               |
-| 스크류 축                 | $\mathcal{S}_i = (\omega_i, v_i)$ | `\mathcal{S}_i = (\omega_i, v_i)` |
-| 스크류 축의 행렬 표현     | $[\mathcal{S}_i]$                 | `[\mathcal{S}_i]`                 |
-| 행렬 지수                 | $e^{[\mathcal{S}_i]\theta_i}$     | `e^{[\mathcal{S}_i]\theta_i}`     |
-| 동차변환행렬 전체의 집합  | $SE(3)$                           | `SE(3)`                           |
-| 식 번호                   | 교재 번호 (4.10)                  | `\tag{4.10}`                      |
+| 대상                       | 표시                                      | MathJax 원문                         |
+| -------------------------- | ----------------------------------------- | ------------------------------------ |
+| 좌표계                     | $\{0\}$, $\{s\}$, $\{b\}$                 | `\{0\}`                              |
+| 좌표축의 단위 벡터         | $\hat{x}_0$                               | `\hat{x}_0`                          |
+| 동차변환행렬               | $T_{04}$                                  | `T_{04}`                             |
+| 홈 자세의 말단장치 좌표계  | $M$                                       | `M`                                  |
+| 스크류 축                  | $\mathcal{S}_i = (\omega_i, v_i)$         | `\mathcal{S}_i = (\omega_i, v_i)`    |
+| 스크류 축의 행렬 표현      | $[\mathcal{S}_i]$                         | `[\mathcal{S}_i]`                    |
+| 행렬 지수                  | $e^{[\mathcal{S}_i]\theta_i}$             | `e^{[\mathcal{S}_i]\theta_i}`        |
+| 동차변환행렬 전체의 집합   | $SE(3)$                                   | `SE(3)`                              |
+| 식 번호                    | 교재 번호 (4.10)                          | `\tag{4.10}`                         |
+| 벡터의 반대칭 행렬         | $[\hat{\omega}]$                          | `[\hat{\omega}]`                     |
+| 축 둘레의 회전             | $\mathrm{Rot}(\hat{\omega}, \theta)$      | `\mathrm{Rot}(\hat{\omega}, \theta)` |
+| 전치                       | $R^{\mathsf T}$                           | `R^{\mathsf T}`                      |
+| 회전행렬 전체의 집합       | $SO(3)$                                   | `SO(3)`                              |
+| 반대칭 행렬 전체의 집합    | $so(3)$                                   | `so(3)`                              |
+| 스크류 축 행렬 전체의 집합 | $se(3)$                                   | `se(3)`                              |
+| 지수 좌표                  | $\hat{\omega}\theta$, $\mathcal{S}\theta$ | `\hat{\omega}\theta`                 |

@@ -1,0 +1,484 @@
+---
+title: 회전과 강체 운동의 행렬 지수
+sidebar_position: 3
+description: Modern Robotics 3.2.3절과 3.3.3절의 행렬 지수를 급수와 로드리게스 공식으로 계산하고, 지난 수업의 지수 곱 공식과 연결합니다.
+---
+
+# 회전과 강체 운동의 행렬 지수
+
+:::info[교재와 영상]
+
+- 교재: Modern Robotics 3.2.3절 79~85쪽, 3.3.3절 104~108쪽(2017년 5월 공개본)
+- 영상: [Chapter 3.2.3: Exponential Coordinates of Rotation (Part 1 of 2)](https://youtu.be/v_KBHaG0mas) (2분 3초), [(Part 2 of 2)](https://youtu.be/WHn9xJl43nY) (3분 43초)
+- 영상: [Chapter 3.3.3: Exponential Coordinates of Rigid-Body Motion](https://youtu.be/1jYMvm1U2D0) (4분 59초)
+- 3장 재생목록: [Chapter 3: Rigid-Body Motions](https://www.youtube.com/playlist?list=PLggLP4f-rq01NLHOh2vVPPJZ0rxkbVFNc)
+
+:::
+
+## 이번 수업에서 할 일
+
+[지난 수업](/lessons/forward-kinematics-3r)의 지수 곱 공식 (4.10)에는 $e^{[\mathcal{S}_1]\theta_1}$ 같은 행렬 지수(matrix exponential)가 나왔습니다.
+지난 수업은 이 행렬을 계산하는 방법을 3장으로 미뤘습니다.
+이번 수업에서 그 방법을 배웁니다.
+
+1. 지수 함수의 급수를 행렬로 넓혀서 행렬 지수를 정의합니다.
+2. 한 축을 중심으로 도는 회전을 행렬 지수로 쓰고 로드리게스 공식(Rodrigues' formula)을 얻습니다.
+3. 같은 방법을 스크류 축에 적용해서 강체 운동의 행렬 지수를 얻습니다.
+
+## 지수 함수와 미분방정식
+
+스칼라 $x(t)$에 대한 다음 선형 미분방정식(linear differential equation)부터 봅니다.
+$a$는 상수이고 초기값은 $x(0) = x_0$입니다.
+
+$$
+\dot{x}(t) = a\,x(t) \tag{3.39}
+$$
+
+해는 $x(t) = e^{at}x_0$입니다.
+지수 함수는 다음 급수(series)로 쓸 수 있습니다.
+
+$$
+e^{at} = 1 + at + \frac{(at)^2}{2!} + \frac{(at)^3}{3!} + \cdots
+$$
+
+이제 $x(t) \in \mathbb{R}^n$이 벡터이고 $A$가 $n \times n$ 상수 행렬인 경우를 봅니다.
+
+$$
+\dot{x}(t) = A\,x(t) \tag{3.40}
+$$
+
+스칼라의 경우처럼 해를 $x(t) = e^{At}x_0$로 놓습니다.
+행렬 지수 $e^{At}$는 지수 함수의 급수에서 $a$를 $A$로, $1$을 단위행렬(identity matrix) $I$로 바꿔서 정의합니다.
+
+$$
+e^{At} = I + At + \frac{(At)^2}{2!} + \frac{(At)^3}{3!} + \cdots \tag{3.42}
+$$
+
+$A$가 상수 행렬이면 이 급수는 항상 수렴합니다.
+교재 명제 3.10은 행렬 지수의 성질을 정리합니다.
+
+- $\frac{d}{dt}e^{At} = Ae^{At} = e^{At}A$입니다. 그래서 $x(t) = e^{At}x_0$는 식 (3.40)의 해입니다.
+- $AB = BA$이면 $e^{A}e^{B} = e^{A+B}$입니다.
+- $(e^{A})^{-1} = e^{-A}$입니다.
+
+두 번째 성질에는 조건이 있습니다.
+행렬 곱은 일반적으로 순서를 바꿀 수 없습니다.
+그래서 $AB \ne BA$이면 $e^{A}e^{B}$와 $e^{A+B}$는 보통 다르고, $e^{A}e^{B}$와 $e^{B}e^{A}$도 보통 다릅니다.
+지수 곱 공식에서 행렬 지수의 순서를 지켜야 하는 이유입니다.
+
+## 회전을 미분방정식으로 쓰기
+
+벡터 $p(0)$를 단위 벡터(unit vector) $\hat{\omega}$ 둘레로 $\theta$만큼 돌려서 $p(\theta)$를 얻는다고 합시다.
+교재 그림 3.11의 상황입니다.
+모든 벡터는 움직이지 않는 좌표계 $\{s\}$에서 표현합니다.
+이 회전은 $p(0)$가 $\hat{\omega}$ 둘레를 1 rad/s로 $\theta$초 동안 돈 결과로 볼 수 있습니다.
+$\hat{\omega}$의 크기가 1이므로 각속도(angular velocity)의 크기가 1 rad/s입니다.
+
+벡터 끝이 지나는 경로를 $p(t)$라고 하면 그 속도는 다음과 같습니다.
+
+$$
+\dot{p} = \hat{\omega} \times p \tag{3.49}
+$$
+
+$p$와 $\hat{\omega}$ 사이의 각을 $\phi$라고 하면 $p$의 끝은 반지름이 $\lVert p\rVert\sin\phi$인 원을 그립니다.
+속도 $\dot{p}$는 이 원의 접선 방향이고 크기는 $\lVert p\rVert\sin\phi$입니다.
+식 (3.49)의 외적(cross product)이 바로 이 방향과 크기를 줍니다.
+
+외적은 행렬과 벡터의 곱으로 바꿔 쓸 수 있습니다.
+3차원 벡터 $x = (x_1, x_2, x_3)$에 대해 다음 행렬을 정의합니다.
+
+$$
+[x] = \begin{bmatrix} 0 & -x_3 & x_2 \\ x_3 & 0 & -x_1 \\ -x_2 & x_1 & 0 \end{bmatrix} \tag{3.30}
+$$
+
+$[x]^{\mathsf T} = -[x]$이므로 $[x]$는 반대칭 행렬(skew-symmetric matrix)입니다.
+$[x]^{\mathsf T}$는 $[x]$의 전치(transpose)입니다.
+$3 \times 3$ 반대칭 행렬 전체의 집합을 $so(3)$이라고 씁니다.
+모든 벡터 $y$에 대해 $x \times y = [x]\,y$입니다.
+그래서 식 (3.49)는 다음과 같습니다.
+
+$$
+\dot{p} = [\hat{\omega}]\,p \tag{3.50}
+$$
+
+식 (3.40)에서 $A = [\hat{\omega}]$인 경우입니다.
+따라서 해는 $p(t) = e^{[\hat{\omega}]t}p(0)$입니다.
+$t$ 대신 $\theta$를 쓰면 $p(\theta) = e^{[\hat{\omega}]\theta}p(0)$입니다.
+즉 행렬 $e^{[\hat{\omega}]\theta}$는 $\hat{\omega}$ 둘레로 $\theta$만큼 돌리는 회전행렬입니다.
+
+## 로드리게스 공식
+
+$e^{[\hat{\omega}]\theta}$를 식 (3.42)의 급수로 씁니다.
+
+$$
+e^{[\hat{\omega}]\theta} = I + [\hat{\omega}]\theta + [\hat{\omega}]^2\frac{\theta^2}{2!} + [\hat{\omega}]^3\frac{\theta^3}{3!} + \cdots
+$$
+
+$\hat{\omega}$가 단위 벡터이면 직접 곱해서 $[\hat{\omega}]^3 = -[\hat{\omega}]$임을 확인할 수 있습니다.
+그러면 $[\hat{\omega}]^4 = -[\hat{\omega}]^2$, $[\hat{\omega}]^5 = [\hat{\omega}]$처럼 모든 거듭제곱이 $[\hat{\omega}]$나 $[\hat{\omega}]^2$로 바뀝니다.
+항을 두 묶음으로 모읍니다.
+
+$$
+e^{[\hat{\omega}]\theta} = I + \left(\theta - \frac{\theta^3}{3!} + \frac{\theta^5}{5!} - \cdots\right)[\hat{\omega}] + \left(\frac{\theta^2}{2!} - \frac{\theta^4}{4!} + \frac{\theta^6}{6!} - \cdots\right)[\hat{\omega}]^2
+$$
+
+첫 번째 괄호는 $\sin\theta$의 급수이고 두 번째 괄호는 $1 - \cos\theta$의 급수입니다.
+그래서 급수를 끝까지 더한 결과를 삼각함수로 바로 쓸 수 있습니다.
+이것이 교재 명제 3.11의 로드리게스 공식입니다.
+
+$$
+\mathrm{Rot}(\hat{\omega}, \theta) = e^{[\hat{\omega}]\theta} = I + \sin\theta\,[\hat{\omega}] + (1-\cos\theta)[\hat{\omega}]^2 \in SO(3) \tag{3.51}
+$$
+
+$SO(3)$은 회전행렬 전체의 집합입니다.
+회전행렬 $R$은 $R^{\mathsf T}R = I$이고 행렬식(determinant)이 $\det R = 1$입니다.
+식 (3.51)로 계산한 행렬은 항상 이 두 조건을 만족합니다.
+
+3차원 벡터 $\hat{\omega}\theta$를 회전의 지수 좌표(exponential coordinates)라고 합니다.
+세 개의 수로 회전 하나를 나타냅니다.
+$\hat{\omega}$와 $\theta$를 따로 적으면 축-각 표현(axis-angle representation)이라고 합니다.
+
+회전행렬 $R$에 $\mathrm{Rot}(\hat{\omega}, \theta)$를 곱하는 순서에 따라 뜻이 달라집니다.
+$\mathrm{Rot}(\hat{\omega}, \theta)R$은 $R$을 $\{s\}$에서 표현한 축 $\hat{\omega}$ 둘레로 돌린 결과입니다.
+$R\,\mathrm{Rot}(\hat{\omega}, \theta)$는 $R$이 나타내는 좌표계에서 표현한 축 $\hat{\omega}$ 둘레로 돌린 결과입니다.
+이 좌표계를 물체 좌표계(body frame)라고 합니다.
+이 차이는 교재 4.1.2절에서 다시 나옵니다.
+
+### 예제 3.12
+
+교재 그림 3.12의 좌표계 $\{b\}$는 $\{s\}$를 단위 벡터 $\hat{\omega}_1 = (0, 0.866, 0.5)$ 둘레로 $\theta_1 = 30^\circ = 0.524$ rad 돌린 것입니다.
+$\hat{\omega}_1$은 $(0, \cos 30^\circ, \sin 30^\circ)$를 소수 셋째 자리까지 적은 값입니다.
+식 (3.51)로 계산하면 다음과 같습니다.
+
+$$
+[\hat{\omega}_1] = \begin{bmatrix} 0 & -0.5 & 0.866 \\ 0.5 & 0 & 0 \\ -0.866 & 0 & 0 \end{bmatrix},\quad
+R = e^{[\hat{\omega}_1]\theta_1} = I + \sin\theta_1[\hat{\omega}_1] + (1-\cos\theta_1)[\hat{\omega}_1]^2 = \begin{bmatrix} 0.8660 & -0.2500 & 0.4330 \\ 0.2500 & 0.9665 & 0.0580 \\ -0.4330 & 0.0580 & 0.8995 \end{bmatrix}
+$$
+
+교재는 $1-\cos 30^\circ$를 0.134로 반올림해서 계산하고 결과를 소수 셋째 자리까지 적었습니다.
+오른쪽 아래 성분은 반올림하지 않고 계산하면 0.8995이고, 교재에는 0.899로 적혀 있습니다.
+이 회전의 지수 좌표는 $\hat{\omega}_1\theta_1 = (0, 0.453, 0.262)$입니다.
+
+## 인터랙티브 실습 1: 회전의 행렬 지수
+
+아래 실습은 식 (3.51)로 계산한 $R$과 식 (3.42)의 급수를 $N$차 항까지 더한 부분합(partial sum) $R_N$을 함께 보여 줍니다.
+
+$$
+R_N = I + [\hat{\omega}]\theta + \frac{([\hat{\omega}]\theta)^2}{2!} + \cdots + \frac{([\hat{\omega}]\theta)^N}{N!}
+$$
+
+<RotationExp />
+
+순서대로 해 보십시오.
+
+1. **예제 3.12** 버튼을 누르십시오. 표의 $R$이 위의 행렬과 같은지 확인하십시오.
+2. $\theta$를 0에서 360°까지 천천히 움직이십시오. 실선으로 그린 좌표계 $\{b\}$가 $\hat{\omega}$ 둘레로 돕니다. 각 축의 끝은 $\hat{\omega}$에 수직인 원 위를 지나갑니다. $\theta = 360^\circ$에서 $\{b\}$는 $\{s\}$와 겹칩니다.
+3. $\theta$를 30°로 되돌리고 $N = 1$로 두십시오. 점선은 $R_1 = I + [\hat{\omega}]\theta$의 열입니다. 점선이 실선에서 벗어나 있습니다. 아래 표에서 $R_1$은 회전행렬의 두 조건을 만족하지 않습니다.
+4. $N$을 하나씩 늘리십시오. 점선이 실선에 가까워지고 최대 차이가 줄어듭니다. $\theta = 30^\circ$에서는 $N = 5$부터 최대 차이가 $10^{-4}$보다 작습니다. $\theta = 180^\circ$에서는 $N = 14$가 되어야 합니다.
+5. **ẑ 축** 버튼을 누르십시오. $R$의 왼쪽 위 $2 \times 2$ 부분이 지난 수업의 $T_{01}$에 있던 평면 회전행렬과 같습니다.
+
+## 강체 운동의 행렬 지수
+
+### 스크류 축
+
+지난 수업에서는 회전 관절의 축을 스크류 축(screw axis) $\mathcal{S} = (\omega, v)$로 나타냈습니다.
+교재 정의 3.24에 따르면 스크류 축은 다음 두 경우 중 하나입니다.
+
+1. $\lVert\omega\rVert = 1$인 경우입니다. 축 위의 한 점을 $q$, 피치(pitch)를 $h$라고 하면 $v = -\omega \times q + h\omega$입니다. 피치는 축을 중심으로 1 rad 돌 때 축 방향으로 나아가는 거리입니다. 회전 관절은 피치가 0이므로 $v = -\omega \times q$입니다.
+2. $\omega = 0$이고 $\lVert v\rVert = 1$인 경우입니다. 피치가 무한대인 경우로 보고, 돌지 않고 $v$ 방향으로 평행이동(translation)만 합니다.
+
+$\mathcal{S}$의 $4 \times 4$ 행렬 표현은 다음과 같습니다.
+
+$$
+[\mathcal{S}] = \begin{bmatrix} [\omega] & v \\ 0 & 0 \end{bmatrix} \in se(3) \tag{3.85}
+$$
+
+맨 아래 행은 모두 0입니다.
+이런 꼴의 행렬 전체의 집합을 $se(3)$이라고 씁니다.
+
+### 식 (3.88)
+
+강체를 한 자세에서 다른 자세로 옮기는 운동은 모두 하나의 고정된 스크류 축을 따라 움직이는 운동으로 나타낼 수 있습니다.
+교재는 이것을 Chasles-Mozzi 정리라고 부릅니다.
+그래서 동차변환행렬 $T$를 스크류 축 $\mathcal{S}$와 그 축을 따라 움직인 양 $\theta$로 나타낼 수 있습니다.
+6차원 벡터 $\mathcal{S}\theta$를 강체 운동의 지수 좌표라고 합니다.
+피치가 유한하면 $\theta$는 축 둘레로 돈 각도이고, 피치가 무한대이면 $\theta$는 평행이동한 거리입니다.
+
+$e^{[\mathcal{S}]\theta}$도 식 (3.42)의 급수로 계산합니다.
+$k \ge 1$이면 $[\mathcal{S}]^k$의 왼쪽 위는 $[\omega]^k$이고 오른쪽 위는 $[\omega]^{k-1}v$입니다.
+그래서 다음 식을 얻습니다.
+
+$$
+e^{[\mathcal{S}]\theta} = \begin{bmatrix} e^{[\omega]\theta} & G(\theta)\,v \\ 0 & 1 \end{bmatrix},\quad G(\theta) = I\theta + [\omega]\frac{\theta^2}{2!} + [\omega]^2\frac{\theta^3}{3!} + \cdots \tag{3.86}
+$$
+
+$[\omega]^3 = -[\omega]$를 다시 쓰면 $G(\theta)$도 삼각함수로 정리됩니다.
+
+$$
+G(\theta) = I\theta + (1-\cos\theta)[\omega] + (\theta-\sin\theta)[\omega]^2 \tag{3.87}
+$$
+
+교재 명제 3.25는 이 결과를 정리합니다.
+$\lVert\omega\rVert = 1$이면 다음과 같습니다.
+
+$$
+e^{[\mathcal{S}]\theta} = \begin{bmatrix} e^{[\omega]\theta} & \left(I\theta + (1-\cos\theta)[\omega] + (\theta-\sin\theta)[\omega]^2\right)v \\ 0 & 1 \end{bmatrix} \tag{3.88}
+$$
+
+$\omega = 0$이고 $\lVert v\rVert = 1$이면 돌지 않고 평행이동만 합니다.
+
+$$
+e^{[\mathcal{S}]\theta} = \begin{bmatrix} I & v\theta \\ 0 & 1 \end{bmatrix} \tag{3.89}
+$$
+
+식 (3.88)이 스크류 운동(screw motion)을 나타내는지 기하학으로 확인할 수 있습니다.
+축은 점 $q$를 지나고 방향이 $\hat{s} = \omega$입니다.
+점 $x$를 이 축 둘레로 $\theta$만큼 돌리고 축 방향으로 $h\theta$만큼 옮기면 $x$는 $R(x - q) + q + h\theta\hat{s}$로 갑니다.
+여기서 $R = e^{[\omega]\theta}$입니다.
+따라서 변환의 위치 부분은 $(I - R)q + h\theta\hat{s}$이고, 이 값은 식 (3.88)의 $G(\theta)v$와 같습니다.
+아래 실습 2는 두 값을 계속 비교합니다.
+
+### 지난 수업과 연결하기
+
+지난 수업의 관절 2 축은 $\mathcal{S}_2 = (0, 0, 1, 0, -L_1, 0)$이었습니다.
+$\omega = (0, 0, 1)$과 $v = (0, -L_1, 0)$을 식 (3.88)에 넣습니다.
+$[\omega]v = (L_1, 0, 0)$이고 $[\omega]^2v = (0, L_1, 0)$이므로 다음과 같습니다.
+
+$$
+G(\theta_2)\,v = \theta_2\begin{bmatrix} 0 \\ -L_1 \\ 0 \end{bmatrix} + (1-\cos\theta_2)\begin{bmatrix} L_1 \\ 0 \\ 0 \end{bmatrix} + (\theta_2-\sin\theta_2)\begin{bmatrix} 0 \\ L_1 \\ 0 \end{bmatrix} = \begin{bmatrix} L_1(1-\cos\theta_2) \\ -L_1\sin\theta_2 \\ 0 \end{bmatrix}
+$$
+
+$$
+e^{[\mathcal{S}_2]\theta_2} = \begin{bmatrix} \cos\theta_2 & -\sin\theta_2 & 0 & L_1(1-\cos\theta_2) \\ \sin\theta_2 & \cos\theta_2 & 0 & -L_1\sin\theta_2 \\ 0 & 0 & 1 & 0 \\ 0 & 0 & 0 & 1 \end{bmatrix}
+$$
+
+이 변환을 점 $(L_1, 0, 0)$에 적용하면 그 점이 그대로 남습니다.
+즉 관절 2의 축을 중심으로 $\theta_2$만큼 도는 회전입니다.
+지난 수업의 실습에서 $\theta_2$만 움직이면 끝점이 관절 2를 중심으로 원을 그렸습니다.
+이 식이 그 이유입니다.
+
+### 예제 3.26
+
+교재 그림 3.20에서 평면 위의 좌표계 $\{b\}$와 $\{c\}$는 다음과 같습니다.
+
+$$
+T_{sb} = \begin{bmatrix} \cos 30^\circ & -\sin 30^\circ & 0 & 1 \\ \sin 30^\circ & \cos 30^\circ & 0 & 2 \\ 0 & 0 & 1 & 0 \\ 0 & 0 & 0 & 1 \end{bmatrix},\quad
+T_{sc} = \begin{bmatrix} \cos 60^\circ & -\sin 60^\circ & 0 & 2 \\ \sin 60^\circ & \cos 60^\circ & 0 & 1 \\ 0 & 0 & 1 & 0 \\ 0 & 0 & 0 & 1 \end{bmatrix}
+$$
+
+$\{b\}$를 $\{c\}$로 옮기는 운동은 $\hat{z}_s$ 방향 축 둘레로 $30^\circ$ 도는 피치 0인 스크류 운동입니다.
+축은 점 $q = (3.37, 3.37, 0)$을 지나고 스크류 축은 $\mathcal{S} = (0, 0, 1, 3.37, -3.37, 0)$입니다.
+그러면 $\theta = 30^\circ$일 때 $T_{sc} = e^{[\mathcal{S}]\theta}T_{sb}$입니다.
+교재의 3.37은 반올림한 값입니다.
+정확한 값은 $(5+\sqrt{3})/2 = 3.3660\ldots$이고, 아래 실습과 코드는 이 값을 씁니다.
+
+## 인터랙티브 실습 2: 스크류 운동
+
+아래 실습은 시작 자세 $T_0$에 $e^{[\mathcal{S}]\theta}$를 곱한 $T = e^{[\mathcal{S}]\theta}T_0$를 보여 줍니다.
+위의 버튼으로 예제를 고르십시오.
+
+<ScrewMotion />
+
+순서대로 해 보십시오.
+
+1. **수업 1의 관절 2**를 고르고 $\theta$를 움직이십시오. 말단장치 좌표계가 $M$에서 출발해 점 $q = (1, 0, 0)$을 중심으로 돕니다. 회색 팔은 지난 수업의 로봇 팔에서 $\theta_1 = \theta_3 = 0$인 자세입니다. 마지막 줄의 차이가 0에 가까운지 확인하십시오.
+2. 피치 $h$를 0.1로 바꾸십시오. 좌표계가 돌면서 $\hat{z}$ 방향으로 올라갑니다. 회전 관절에는 없는 움직임이어서 팔 그림은 사라집니다.
+3. **예제 3.26**을 고르고 $\theta$를 0에서 30°까지 움직이십시오. 움직이는 좌표계 $T$가 점선으로 그린 $\{c\}$와 겹칩니다. 이때 $\{c\}$와 $T$의 최대 차이가 0에 가까워집니다.
+4. **피치가 있는 스크류**를 고르십시오. $\theta = 360^\circ$에서 움직이는 좌표계의 원점은 나선을 한 바퀴 그리고 $2\pi h \approx 0.628$ m 올라갑니다.
+5. **순수한 평행이동**을 고르십시오. 좌표계가 돌지 않고 $\hat{s}$ 방향으로 $\theta$ m만큼 움직입니다. 식 (3.89)의 경우입니다.
+6. 모든 경우에 기하학으로 만든 운동과 $e^{[\mathcal{S}]\theta}$의 최대 차이가 반올림 오차 수준인지 확인하십시오.
+
+## Octave와 Scilab으로 확인하기
+
+교재의 Modern Robotics MATLAB 라이브러리에는 `MatrixExp3`(식 3.51)와 `MatrixExp6`(식 3.88)이 있습니다.
+Octave에 들어 있는 범용 행렬 지수 함수 `expm`과 결과를 비교합니다.
+저장소 루트에서 아래 파일을 실행하십시오.
+
+```matlab title="content/lessons/code/matrix_exp.m"
+% Matrix exponentials of Modern Robotics, Sections 3.2.3 and 3.3.3.
+% Run from the repository root with GNU Octave:
+%   octave-cli --no-gui --quiet content/lessons/code/matrix_exp.m
+addpath('third_party/modern-robotics/matlab');
+
+% Example 3.12: rotate 30 degrees about the unit axis (0, 0.866, 0.5).
+omghat = [0; cosd(30); sind(30)];
+theta = deg2rad(30);
+so3mat = VecToso3(omghat * theta);   % [omghat] * theta
+R = MatrixExp3(so3mat)               % Rodrigues' formula (3.51)
+diff_expm = max(max(abs(R - expm(so3mat))))   % Octave's general expm
+
+% Partial sums of the series (3.42) approach R.
+Rn = eye(3);
+term = eye(3);
+for N = 1:6
+  term = term * so3mat / N;
+  Rn = Rn + term;
+  printf('N = %d: max |R_N - R| = %.2e\n', N, max(max(abs(Rn - R))));
+end
+
+% Example 3.26: the screw motion that takes {b} to {c} (Figure 3.20).
+q = [(5 + sqrt(3)) / 2; (5 + sqrt(3)) / 2; 0];
+S = ScrewToAxis(q, [0; 0; 1], 0)'    % (omega, v) with v = -omega x q
+Tsb = [cosd(30) -sind(30) 0 1; sind(30) cosd(30) 0 2; 0 0 1 0; 0 0 0 1];
+Tsc = MatrixExp6(VecTose3(S' * deg2rad(30))) * Tsb   % Proposition 3.25
+```
+
+Octave 11.3.0의 실행 결과입니다.
+부분합의 최대 차이는 실습 1에서 **예제 3.12**를 누르고 $N$을 바꿨을 때의 값과 같습니다.
+
+```text
+R =
+
+   0.866025  -0.250000   0.433013
+   0.250000   0.966506   0.058013
+  -0.433013   0.058013   0.899519
+
+diff_expm = 1.1102e-16
+N = 1: max |R_N - R| = 1.34e-01
+N = 2: max |R_N - R| = 2.04e-02
+N = 3: max |R_N - R| = 3.10e-03
+N = 4: max |R_N - R| = 2.82e-04
+N = 5: max |R_N - R| = 2.85e-05
+N = 6: max |R_N - R| = 1.85e-06
+S =
+
+        0        0   1.0000   3.3660  -3.3660        0
+
+Tsc =
+
+   0.5000  -0.8660        0   2.0000
+   0.8660   0.5000        0   1.0000
+        0        0   1.0000        0
+        0        0        0   1.0000
+```
+
+Scilab에서는 식 (3.51)과 식 (3.88)을 직접 쓰고 Scilab의 `expm`과 비교합니다.
+
+```text title="content/lessons/code/matrix_exp.sce"
+// Rodrigues' formula (3.51) and Equation (3.88) of Modern Robotics, checked
+// against Scilab's general-purpose expm.
+// Run from the repository root with Scilab:
+//   WScilex-cli -nb -quit -f content/lessons/code/matrix_exp.sce
+function W = skew(w)
+    W = [0, -w(3), w(2); w(3), 0, -w(1); -w(2), w(1), 0];
+endfunction
+
+// Example 3.12: rotate 30 degrees about the unit axis (0, 0.866, 0.5).
+w = [0; cosd(30); sind(30)];
+th = %pi / 6;
+W = skew(w);
+R = eye(3, 3) + sin(th) * W + (1 - cos(th)) * W * W;
+mprintf("R =\n");
+mprintf("%8.4f %8.4f %8.4f\n", R);
+mprintf("max |R - expm| = %.1e\n", max(abs(R - expm(W * th))));
+
+// Example 3.26: zero-pitch screw axis along z through q, 30 degrees.
+a = (5 + sqrt(3)) / 2;
+q = [a; a; 0];
+s = [0; 0; 1];
+h = 0;
+v = -cross(s, q) + h * s;
+Ws = skew(s);
+Rs = eye(3, 3) + sin(th) * Ws + (1 - cos(th)) * Ws * Ws;
+G = eye(3, 3) * th + (1 - cos(th)) * Ws + (th - sin(th)) * Ws * Ws;
+T = [Rs, G * v; 0, 0, 0, 1];
+mprintf("max |T - expm| = %.1e\n", max(abs(T - expm([Ws * th, v * th; 0, 0, 0, 0]))));
+Tsb = [cosd(30), -sind(30), 0, 1; sind(30), cosd(30), 0, 2; 0, 0, 1, 0; 0, 0, 0, 1];
+mprintf("Tsc =\n");
+mprintf("%8.4f %8.4f %8.4f %8.4f\n", T * Tsb);
+```
+
+Scilab 2026.1.0의 실행 결과입니다.
+
+```text
+R =
+  0.8660  -0.2500   0.4330
+  0.2500   0.9665   0.0580
+ -0.4330   0.0580   0.8995
+max |R - expm| = 4.4e-16
+max |T - expm| = 4.4e-16
+Tsc =
+  0.5000  -0.8660   0.0000   2.0000
+  0.8660   0.5000   0.0000   1.0000
+  0.0000   0.0000   1.0000   0.0000
+  0.0000   0.0000   0.0000   1.0000
+```
+
+## 확인 문제
+
+**문제 1.** $\hat{\omega} = (0, 0, 1)$일 때 $[\hat{\omega}]^2$와 $[\hat{\omega}]^3$을 계산하고 $[\hat{\omega}]^3 = -[\hat{\omega}]$인지 확인하십시오.
+
+<details>
+<summary>정답 보기</summary>
+
+$$
+[\hat{\omega}] = \begin{bmatrix} 0 & -1 & 0 \\ 1 & 0 & 0 \\ 0 & 0 & 0 \end{bmatrix},\quad
+[\hat{\omega}]^2 = \begin{bmatrix} -1 & 0 & 0 \\ 0 & -1 & 0 \\ 0 & 0 & 0 \end{bmatrix},\quad
+[\hat{\omega}]^3 = \begin{bmatrix} 0 & 1 & 0 \\ -1 & 0 & 0 \\ 0 & 0 & 0 \end{bmatrix} = -[\hat{\omega}]
+$$
+
+</details>
+
+**문제 2.** 식 (3.51)에 $\hat{\omega} = (0, 0, 1)$을 넣어 $\mathrm{Rot}(\hat{z}, \theta)$를 구하십시오.
+
+<details>
+<summary>정답 보기</summary>
+
+문제 1의 행렬을 쓰면 다음과 같습니다.
+지난 수업의 $T_{01}$에 있던 회전 부분과 같습니다.
+
+$$
+\mathrm{Rot}(\hat{z}, \theta) = I + \sin\theta\,[\hat{\omega}] + (1-\cos\theta)[\hat{\omega}]^2 = \begin{bmatrix} \cos\theta & -\sin\theta & 0 \\ \sin\theta & \cos\theta & 0 \\ 0 & 0 & 1 \end{bmatrix}
+$$
+
+</details>
+
+**문제 3.** $\theta = 2\pi$이면 $e^{[\hat{\omega}]\theta}$는 무엇입니까? 그런데 실습 1에서 $\theta = 360^\circ$, $N = 3$으로 두면 $R_N$은 단위행렬과 크게 다릅니다. 이유는 무엇입니까?
+
+<details>
+<summary>정답 보기</summary>
+
+$\sin 2\pi = 0$이고 $1 - \cos 2\pi = 0$이므로 $e^{[\hat{\omega}]2\pi} = I$입니다.
+한 바퀴 돌면 처음 자세로 돌아옵니다.
+그러나 급수의 계수 $(2\pi)^k/k!$는 $k = 6$일 때 약 85까지 커집니다.
+큰 항들이 서로 지워지려면 많은 항을 더해야 합니다.
+실습에서 $N$을 늘려 보면 $N = 22$에서 최대 차이가 처음으로 $10^{-4}$보다 작아집니다.
+
+</details>
+
+**문제 4.** $\mathcal{S} = (0, 0, 0, 0, 1, 0)$이고 $\theta = 0.5$일 때 $e^{[\mathcal{S}]\theta}$는 무엇입니까?
+
+<details>
+<summary>정답 보기</summary>
+
+$\omega = 0$이고 $v = (0, 1, 0)$이므로 식 (3.89)를 씁니다.
+$\hat{y}$ 방향으로 0.5만큼 평행이동합니다.
+
+$$
+e^{[\mathcal{S}]\theta} = \begin{bmatrix} 1 & 0 & 0 & 0 \\ 0 & 1 & 0 & 0.5 \\ 0 & 0 & 1 & 0 \\ 0 & 0 & 0 & 1 \end{bmatrix}
+$$
+
+</details>
+
+**문제 5.** 예제 3.26의 스크류 축 $\mathcal{S} = (0, 0, 1, 3.37, -3.37, 0)$에서 축이 $\hat{x}_s$-$\hat{y}_s$ 평면과 만나는 점 $q$를 구하십시오.
+
+<details>
+<summary>정답 보기</summary>
+
+$q = (q_x, q_y, 0)$으로 놓으면 $\omega \times q = (-q_y, q_x, 0)$입니다.
+$v = -\omega \times q = (q_y, -q_x, 0) = (3.37, -3.37, 0)$이므로 $q = (3.37, 3.37, 0)$입니다.
+
+</details>
+
+## 더 읽을거리
+
+회전행렬이나 동차변환행렬에서 지수 좌표를 구하는 반대 방향의 계산을 행렬 로그(matrix logarithm)라고 합니다.
+회전은 교재 3.2.3.3절(85~89쪽), 강체 운동은 3.3.3.2절(106쪽)에서 다룹니다.
+예제 3.26은 원래 이 계산으로 $\mathcal{S}$와 $\theta$를 구하는 예제입니다.
+
+## 출처
+
+- Kevin M. Lynch, Frank C. Park. _Modern Robotics: Mechanics, Planning, and Control_. Cambridge University Press, 2017. 3.2.3절 79~85쪽, 3.3.3절 104~108쪽. [2017년 5월 공개본 PDF](https://hades.mech.northwestern.edu/images/7/7f/MR.pdf#page=97)
+- [Modern Robotics 강의 영상 목록](https://hades.mech.northwestern.edu/index.php/Modern_Robotics_Videos), Chapter 3.2.3과 3.3.3
+- [Modern Robotics 라이브러리](https://github.com/NxRLab/ModernRobotics), MIT License
+- 용어 표기: [용어집](/lessons/glossary)

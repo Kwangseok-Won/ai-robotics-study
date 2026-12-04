@@ -25,6 +25,7 @@ Modern Robotics(Northwestern University)와 Deep Learning(deeplearningbook.org)�
 
 - 소개: `content/lessons/intro.md`
 - 평면 3R 로봇 팔의 정기구학(forward kinematics): `content/lessons/forward-kinematics-3r.mdx`
+- 회전과 강체 운동의 행렬 지수(matrix exponential): `content/lessons/matrix-exponential.mdx`
 - 용어집: `content/lessons/glossary.md`
 
 ## 1. 이 PC에서 수업 보기
@@ -51,7 +52,7 @@ pnpm --filter docs exec docusaurus start --port 3001
 ## 2. 검사하기
 
 ```bash
-pnpm test           # 7 kinematics tests against the Octave reference values
+pnpm test           # 26 kinematics tests against the Octave reference values
 pnpm typecheck      # type check every package
 pnpm format:check   # Prettier check (pnpm format fixes it)
 pnpm build          # build both sites
@@ -68,14 +69,17 @@ SCILAB="C:/Program Files/scilab-2026.1.0/bin/WScilex-cli.exe"
 
 "$OCTAVE" --no-gui --quiet content/lessons/code/fk_planar_3r.m
 "$SCILAB" -nb -quit -f content/lessons/code/fk_planar_3r.sce
+"$OCTAVE" --no-gui --quiet content/lessons/code/matrix_exp.m
+"$SCILAB" -nb -quit -f content/lessons/code/matrix_exp.sce
 ```
 
-두 프로그램 모두 x = 1.4595, y = 1.3763, φ = 15°를 출력합니다. 수업 본문의 예제 값과 같습니다.
+`fk_planar_3r`은 두 프로그램 모두 x = 1.4595, y = 1.3763, φ = 15°를 출력합니다. `matrix_exp`는 예제 3.12의 회전행렬과 예제 3.26의 $T_{sc}$를 출력하고, 범용 함수 `expm`과의 차이가 $10^{-15}$보다 작습니다. 두 결과 모두 수업 본문에 실린 값과 같습니다.
 
-테스트의 기준값을 다시 만들 때는 저장소 루트에서 다음을 실행합니다. `packages/kinematics/fixtures/fk_planar_3r.json`이 새로 써집니다. 기준값은 이 PC의 Octave 11.3.0으로만 만듭니다. 클라우드에 설치되는 Octave 8.4.0은 일부 값을 잘못 기록합니다(4.4).
+테스트의 기준값을 다시 만들 때는 저장소 루트에서 다음을 실행합니다. `packages/kinematics/fixtures/fk_planar_3r.json`과 `matrix_exp.json`이 새로 써집니다. 기준값은 이 PC의 Octave 11.3.0으로만 만듭니다. 클라우드에 설치되는 Octave 8.4.0은 일부 값을 잘못 기록합니다(4.4).
 
 ```bash
 "$OCTAVE" --no-gui --quiet packages/kinematics/fixtures/make_fixtures.m
+"$OCTAVE" --no-gui --quiet packages/kinematics/fixtures/make_exp_fixtures.m
 pnpm test
 ```
 

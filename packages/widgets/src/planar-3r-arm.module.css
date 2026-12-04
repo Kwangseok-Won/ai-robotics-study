@@ -225,6 +225,12 @@
   border: none;
 }
 
+/* Docusaurus (Infima) stripes and rules table rows; a matrix needs neither. */
+.matrix tr:nth-child(n) {
+  background: transparent;
+  border: none;
+}
+
 .matrixName {
   white-space: nowrap;
 }

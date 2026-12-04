@@ -1427,6 +1427,321 @@
      "https://wikidocs.net/475915"
     ]
    }
+  },
+  "exponential coordinates": {},
+  "skew-symmetric matrix": {
+   "반대칭": {
+    "total": 3,
+    "by_source": {
+     "techrraforming": 3
+    },
+    "examples": [
+     "https://www.techrraforming.com/lectures/discrete-math/sets-relations-functions",
+     "https://www.techrraforming.com/lectures/dynamics/lagrangian-dynamics"
+    ]
+   },
+   "반대칭 행렬": {
+    "total": 1,
+    "by_source": {
+     "techrraforming": 1
+    },
+    "examples": [
+     "https://www.techrraforming.com/lectures/linear-algebra/vectors-matrices"
+    ]
+   }
+  },
+  "Rodrigues' formula": {},
+  "angular velocity": {
+   "각속도": {
+    "total": 27,
+    "by_source": {
+     "robot-sw-engineer-exam": 13,
+     "robotics-tag": 3,
+     "techrraforming": 11
+    },
+    "examples": [
+     "https://wikidocs.net/475932",
+     "https://wikidocs.net/475935"
+    ]
+   }
+  },
+  "linear velocity": {
+   "선속도": {
+    "total": 9,
+    "by_source": {
+     "robot-sw-engineer-exam": 4,
+     "techrraforming": 5
+    },
+    "examples": [
+     "https://wikidocs.net/475939",
+     "https://www.techrraforming.com/lectures/mobile-navigation/path-tracking-pure-pursuit"
+    ]
+   }
+  },
+  "identity matrix": {
+   "단위행렬": {
+    "total": 2,
+    "by_source": {
+     "techrraforming": 2
+    },
+    "examples": [
+     "https://www.techrraforming.com/lectures/dynamics/rigid-body-inertia",
+     "https://www.techrraforming.com/lectures/linear-algebra/vectors-matrices"
+    ]
+   }
+  },
+  "unit vector": {
+   "단위 벡터": {
+    "total": 2,
+    "by_source": {
+     "robot-sw-engineer-exam": 2
+    },
+    "examples": [
+     "https://wikidocs.net/475931"
+    ]
+   },
+   "단위벡터": {
+    "total": 1,
+    "by_source": {
+     "robot-sw-engineer-exam": 1
+    },
+    "examples": [
+     "https://wikidocs.net/475935"
+    ]
+   }
+  },
+  "differential equation": {
+   "미분방정식": {
+    "total": 17,
+    "by_source": {
+     "robot-sw-engineer-exam": 3,
+     "python-ecosystem": 1,
+     "robotics-tag": 2,
+     "techrraforming": 11
+    },
+    "examples": [
+     "https://wikidocs.net/475934",
+     "https://wikidocs.net/475943"
+    ]
+   },
+   "미분 방정식": {
+    "total": 6,
+    "by_source": {
+     "python-ecosystem": 5,
+     "robotics-tag": 1
+    },
+    "examples": [
+     "https://wikidocs.net/345055",
+     "https://wikidocs.net/345054"
+    ]
+   }
+  },
+  "series expansion": {
+   "테일러 급수": {
+    "total": 1,
+    "by_source": {
+     "python-ecosystem": 1
+    },
+    "examples": [
+     "https://wikidocs.net/227905"
+    ]
+   },
+   "테일러 전개": {
+    "total": 1,
+    "by_source": {
+     "robotics-tag": 1
+    },
+    "examples": [
+     "https://ttlab.hopto.org/blog/ai/2026-03-17-robotics-ai-complete-guide"
+    ]
+   }
+  },
+  "partial sum": {
+   "부분 합": {
+    "total": 1,
+    "by_source": {
+     "dl-bible-representation-learning": 1
+    },
+    "examples": [
+     "https://wikidocs.net/192158"
+    ]
+   }
+  },
+  "matrix logarithm": {
+   "로그사상": {
+    "total": 1,
+    "by_source": {
+     "robotics-tag": 1
+    },
+    "examples": [
+     "https://ttlab.hopto.org/blog/electronics/2026-08-02-math-you-need-for-robotics"
+    ]
+   }
+  },
+  "exponential map": {
+   "지수사상": {
+    "total": 2,
+    "by_source": {
+     "robotics-tag": 2
+    },
+    "examples": [
+     "https://ttlab.hopto.org/blog/electronics/2026-08-02-math-you-need-for-robotics"
+    ]
+   }
+  },
+  "axis-angle": {
+   "축-각": {
+    "total": 2,
+    "by_source": {
+     "robotics-tag": 2
+    },
+    "examples": [
+     "https://ttlab.hopto.org/blog/electronics/2026-08-02-forward-kinematics-explained",
+     "https://ttlab.hopto.org/blog/electronics/2026-08-02-math-you-need-for-robotics"
+    ]
+   },
+   "회전 벡터": {
+    "total": 1,
+    "by_source": {
+     "robotics-tag": 1
+    },
+    "examples": [
+     "https://ttlab.hopto.org/blog/electronics/2026-08-02-forward-kinematics-explained"
+    ]
+   }
+  },
+  "rotation axis": {
+   "회전축": {
+    "total": 8,
+    "by_source": {
+     "robot-sw-engineer-exam": 5,
+     "robotics-tag": 1,
+     "techrraforming": 2
+    },
+    "examples": [
+     "https://wikidocs.net/475925",
+     "https://wikidocs.net/475944"
+    ]
+   },
+   "회전 축": {
+    "total": 1,
+    "by_source": {
+     "robotics-tag": 1
+    },
+    "examples": [
+     "https://ttlab.hopto.org/blog/electronics/2026-08-02-robot-arm-anatomy-and-joints"
+    ]
+   }
+  },
+  "translation": {
+   "평행이동": {
+    "total": 17,
+    "by_source": {
+     "robot-sw-engineer-exam": 5,
+     "robotics-tag": 10,
+     "techrraforming": 2
+    },
+    "examples": [
+     "https://wikidocs.net/475935",
+     "https://wikidocs.net/475936"
+    ]
+   },
+   "병진": {
+    "total": 8,
+    "by_source": {
+     "dl-bible-representation-learning": 1,
+     "robotics-tag": 1,
+     "techrraforming": 6
+    },
+    "examples": [
+     "https://wikidocs.net/202069",
+     "https://ttlab.hopto.org/blog/ai/2026-03-17-robotics-ai-complete-guide"
+    ]
+   },
+   "평행 이동": {
+    "total": 1,
+    "by_source": {
+     "robot-sw-engineer-exam": 1
+    },
+    "examples": [
+     "https://wikidocs.net/475944"
+    ]
+   }
+  },
+  "helix": {
+   "나선": {
+    "total": 1,
+    "by_source": {
+     "python-ecosystem": 1
+    },
+    "examples": [
+     "https://wikidocs.net/229293"
+    ]
+   }
+  },
+  "cross product": {
+   "외적": {
+    "total": 6,
+    "by_source": {
+     "techrraforming": 6
+    },
+    "examples": [
+     "https://www.techrraforming.com/lectures/kinematics/jacobian",
+     "https://www.techrraforming.com/lectures/linear-algebra/vectors-matrices"
+    ]
+   }
+  },
+  "trace": {
+   "트레이스": {
+    "total": 17,
+    "by_source": {
+     "python-ecosystem": 17
+    },
+    "examples": [
+     "https://wikidocs.net/236287",
+     "https://wikidocs.net/230415"
+    ]
+   },
+   "대각합": {
+    "total": 1,
+    "by_source": {
+     "techrraforming": 1
+    },
+    "examples": [
+     "https://www.techrraforming.com/lectures/linear-algebra/eigenvalues-eigenvectors"
+    ]
+   }
+  },
+  "determinant": {
+   "행렬식": {
+    "total": 10,
+    "by_source": {
+     "robot-sw-engineer-exam": 1,
+     "robotics-tag": 4,
+     "techrraforming": 5
+    },
+    "examples": [
+     "https://wikidocs.net/475936",
+     "https://ttlab.hopto.org/blog/electronics/2026-08-02-inverse-kinematics-explained"
+    ]
+   }
+  },
+  "transpose": {
+   "전치": {
+    "total": 15,
+    "by_source": {
+     "robot-sw-engineer-exam": 1,
+     "dl-computer-vision": 3,
+     "python-ecosystem": 1,
+     "dl-bible-representation-learning": 4,
+     "robotics-tag": 3,
+     "techrraforming": 3
+    },
+    "examples": [
+     "https://wikidocs.net/475935",
+     "https://wikidocs.net/149326"
+    ]
+   }
   }
  }
 }
