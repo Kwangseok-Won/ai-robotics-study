@@ -1,6 +1,6 @@
 # HANDOFF
 
-마지막 갱신: 2026-12-04 14:15 KST. 작업자: Hermes(데스크톱 앱).
+마지막 갱신: 2026-12-04 14:40 KST. 작업자: Hermes(데스크톱 앱).
 
 ## 진행 중인 요청
 
@@ -34,10 +34,12 @@
 - 5번: `.prettierrc`의 플러그인 순서, `.editorconfig`, `.gitattributes`(LF)를 맞췄습니다. `pnpm format:check`가 통과합니다.
 - 2, 4번: 학습자 승인을 받아 AGENTS.md에 반영했습니다. DigiKey 사이트, 조회가 막힐 때의 순서(OpenCode Browse, LangChain Deep Agents 브라우저 사용 포함), Prettier, 학습 자료 규칙, 용어 규칙, Octave와 Scilab 경로입니다.
 - 7번: 새 이름으로 다시 시도했지만 실패했습니다. 2026-12-04 13:55 KST에 환경 `ai-robotics-study`(저장소 `Kwangseok-Won/ai-robotics-study`)의 Continue setup이 120초 만에 "Environment setup encountered a problem"으로 끝났습니다. 그래서 이름 변경은 원인이 아닙니다. GitHub의 ChatGPT Codex Connector 설치는 All repositories로 저장되어 있습니다. 같은 계정의 robo-cleaner 환경은 성공합니다. 실패한 설정 대화는 https://chatgpt.com/local/6b1245f2-0480-83e8-8f90-c7d47a21d08a 입니다.
+  - 14:40 KST 대조 실험: 새 공개 저장소 `Kwangseok-Won/codex-cloud-probe`를 만들었습니다. README만 있을 때와, ai-robotics-study와 같은 파일 149개를 넣었을 때 모두 환경 준비가 30초 안에 끝났습니다.
+  - ai-robotics-study는 SHA-256 저장소입니다. 로컬과 GitHub 모두 커밋 해시가 64자입니다. 성공한 robo-cleaner와 codex-cloud-probe는 SHA-1(40자)입니다. 파일 내용이 같아도 SHA-256 저장소만 실패하므로, 객체 형식(object format)이 원인일 가능성이 큽니다.
 
 ## 다음 단계
 
-1. Codex Cloud 실패 원인을 좁힙니다. 성공한 robo-cleaner도 공개 저장소라서 공개 여부는 원인이 아닙니다. 남은 대조 실험은 작은 새 저장소로 환경을 만들어 새 저장소 전반의 문제인지 이 저장소만의 문제인지 가리는 것입니다. 저장소 생성과 OpenAI 지원 문의는 auto mode 기준의 위험 작업이라 학습자 확인을 받고 합니다. 문의할 때는 위 대화 주소를 붙입니다.
+1. ai-robotics-study를 SHA-1 저장소로 옮깁니다. 기록은 `git fast-export --all | git fast-import`로 SHA-1 저장소에 옮깁니다. GitHub에서 기존 저장소의 이름을 바꾸고, 같은 이름의 SHA-1 저장소를 새로 만들어 push합니다. 커밋 해시가 모두 바뀌므로 학습자 확인을 받고 진행합니다. 옮긴 뒤 Codex 환경을 새로 만들어 확인합니다.
 2. 다음 수업 후보는 4.1.2절(말단장치 좌표계 기준 PoE)과 3장의 행렬 지수입니다.
 
 ## 실행 방법
