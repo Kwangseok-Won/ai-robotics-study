@@ -1,6 +1,6 @@
 # HANDOFF
 
-마지막 갱신: 2026-12-04 17:26 KST. 작업자: Claude Code(클라우드 세션).
+마지막 갱신: 2026-12-04 17:28 KST. 작업자: Claude Code(클라우드 세션).
 
 ## 진행 중인 요청
 
@@ -29,14 +29,19 @@
 
 ## 상태
 
-- 14번: 클라우드 세션은 세 프로그램을 설치해 실행하고 결과(값, 그림, 영상)를 휴대폰으로 보낼 수 있습니다. 프로그램 창(GUI)을 휴대폰에서 직접 조작하는 방법은 MuJoCo 웹 뷰어 하나만 찾았습니다.
+- 14번: 클라우드 세션은 세 프로그램을 설치해 실행하고 결과(값, 그림, 영상)를 휴대폰으로 보낼 수 있습니다. 학습자가 허용 카드를 승인한 뒤에는 클라우드 세션이 PC에 점검 세션을 만들어 PC의 세 프로그램도 창 없이 실행했습니다. 프로그램 창(GUI)을 휴대폰에서 직접 조작하는 방법은 MuJoCo 웹 뷰어 하나만 찾았습니다.
   - 클라우드(Ubuntu 24.04): apt로 Octave 8.4.0과 Scilab 2024.0.0을 설치했고, MuJoCo 3.17.0은 PyPI에서 받았습니다. 297 MB를 내려받았고 53초가 걸렸습니다. 수업 예제 출력은 PC와 같습니다.
   - Xcos: scicos API로 만든 모델(단위 계단 입력, 전달함수 1/(s+1))을 `scilab-cli`에서 `scicos_simulate(scs_m, list(), "nw")`로 시뮬레이션했습니다. Java 없이 0.05초 걸렸고, 1초의 값은 0.6320입니다(이론값 0.6321). Java가 있는 `scilab -nw`에서는 `.zcos` 저장과 불러오기, `xcos_simulate`, `xs2png`도 됩니다. `scilab -nw`는 스크립트 끝에 `exit(0)`이 없으면 끝나지 않습니다.
   - MuJoCo: GPU 없이 EGL 오프스크린 렌더링으로 평면 3R 팔을 그려 PNG와 MP4로 저장했습니다.
   - 창(GUI): 가상 화면(Xvfb)에서 Xcos 편집기와 `mujoco.viewer`가 열리고 캡처됩니다. xdotool로 보낸 키 입력에 Xcos 편집기는 반응하지 않았습니다. `mujoco.viewer`는 닫을 때 Segmentation fault로 끝났습니다.
   - 기준값 주의: Octave 8.4.0에서 `jsonencode(-0.9999999999999999)`는 `0`을 돌려줍니다. 클라우드에서 기준값 120건을 다시 만들자 2건(12번, 72번 사례의 T(1,2))이 틀어졌습니다. 기준값은 PC의 Octave 11.3.0으로만 만듭니다.
   - PC 연결: 원격 제어 목록의 `opt` 폴더(`C:\opt`)는 클라우드 세션에 제공되지 않았고 이유도 표시되지 않았습니다. 클라우드 세션에서 PC 원격 제어 환경(`C:\opt\hermes\study`)에 세션을 만드는 요청은 처음에 거절되었습니다. 17:15 KST 무렵 학습자가 허용 카드를 승인한 뒤 받아들여졌습니다. 그 클라우드 세션은 이제 신뢰하는 기기에서만 열립니다.
-  - 휴대폰에서 창 직접 조작: MuJoCo 4.1.0의 웹 뷰어(MuJoCo Studio, `--gfx web`)는 서버 하나가 HTTP와 WebSocket을 함께 제공하고, 브라우저가 WASM으로 3D 화면과 조작 패널을 그립니다. 클라우드에서 서버를 띄우고 iPhone 13 크기로 흉내 낸 Chromium으로 열었을 때 화면과 조작 패널이 나왔고 페이지 오류는 없었습니다. Windows용 패키지가 PyPI에 있습니다. 서버는 인증과 암호화가 없다고 직접 경고합니다.
+  - PC 점검(17:17부터 17:24 KST, PC의 Claude Code 2.1.332): 첫 점검 세션은 Fable 사용량 한도(12월 8일 03:00 KST 초기화)로 시작하지 못해 Opus로 다시 만들었습니다. 점검 세션은 저장소를 읽기만 했고, 만든 파일은 `C:/Users/user/AppData/Local/hermes/cache/scratch/rc-check/`에 있습니다.
+    - Octave 11.3.0: 수업 예제 출력이 같습니다. `octave-cli.exe`는 그림 저장에 실패했습니다. 기본 툴킷 fltk는 `print: rendering with fltk toolkit requires visible figure (DISPLAY='')` 오류를 냈고, `graphics_toolkit('gnuplot')`을 지정해도 figure는 fltk로 만들어졌습니다. `octave.exe --no-gui`와 qt 툴킷으로는 PNG(22,467바이트)가 저장되었습니다.
+    - Scilab 2026.1.0: 수업 예제 출력이 같습니다. `WScilex-cli.exe`의 `getscilabmode()`는 NW입니다. Xcos 모델을 scicos API로 만들어 `scicos_simulate`로 시뮬레이션했고, 1초의 값은 0.632041입니다(이론값 0.632121). 예제 다이어그램 `TRASH_f_Example.zcos`를 `importXcosDiagram`으로 불러와 `xcos_simulate(scs_m, 4)`로 실행했습니다. 스코프(scope) 블록이 있는 다이어그램은 그래프 창이 열리므로 실행하지 않았습니다.
+    - MuJoCo 3.17.0: `C:/opt/usr/mujoco/bin`에 basic, compile, dependencies, mujoco_studio, record, render, simulate, testspeed가 있습니다. `testspeed.exe --nstep=2000`으로 humanoid 모델을 초당 48,581스텝(실시간의 242.9배)으로 계산했습니다. 스텝 수를 위치 인수로 주면 `ParseXML: Error opening file '2000'`이 납니다. WSL 컨테이너의 Python mujoco 3.17.0은 EGL과 OSMesa 모두 소프트웨어 렌더러 llvmpipe로 320x240 프레임을 만들었습니다.
+    - 점검 중에 다른 작업이 PC 저장소에 커밋 c4390fe(17:19, Publish both lesson sites on GitHub Pages as static HTML)를 만들었습니다. 17:28 KST 기준으로 이 커밋은 GitHub에 없습니다. 점검 세션이 만든 변경은 없습니다.
+  - 휴대폰에서 창 직접 조작: MuJoCo 4.1.0의 웹 뷰어(MuJoCo Studio, `--gfx web`)는 서버 하나가 HTTP와 WebSocket을 함께 제공하고, 브라우저가 WASM으로 3D 화면과 조작 패널을 그립니다. 클라우드에서 서버를 띄우고 iPhone 13 크기로 흉내 낸 Chromium으로 열었을 때 화면과 조작 패널이 나왔고 페이지 오류는 없었습니다. Windows용 패키지가 PyPI에 있습니다. 서버는 인증과 암호화가 없다고 직접 경고합니다. PC의 `C:/opt/usr/mujoco/bin`에도 `mujoco_studio.exe`가 있습니다. 이 프로그램에 웹 뷰어 옵션이 있는지는 확인하지 않았습니다.
   - 결과 페이지(학습자 계정에서만 열림): https://claude.ai/artifact/8EUWydQFPTJ34FooUFkfvW
 - 13번: 두 번째 수업은 교재 3.2.3절(79~85쪽)과 3.3.3절(104~108쪽)을 다룹니다. 첫 수업이 행렬 지수의 계산을 3장으로 미뤘기 때문에 4.1.2절보다 먼저 썼습니다.
   - 식 (3.30), (3.39)~(3.42), (3.49)~(3.51), (3.85)~(3.89)와 예제 3.12, 3.26의 쪽수와 번호를 공개본 PDF에서 확인했습니다.
@@ -65,8 +70,9 @@
 
 1. 백업 저장소 `ai-robotics-study-sha256`을 지울지는 학습자가 정합니다.
 2. 세 번째 수업 후보는 4.1.2절(말단장치 좌표계 기준 PoE)입니다. 두 번째 수업에서 $\mathrm{Rot}(\hat{\omega},\theta)$를 앞에 곱할 때와 뒤에 곱할 때의 차이를 미리 다뤘습니다. 행렬 로그(3.2.3.3절, 3.3.3.2절)는 필요할 때 다룹니다.
-3. PC에서 MuJoCo 웹 뷰어를 실제 휴대폰으로 확인합니다. PC에서 `uvx --python 3.12 --from mujoco-studio==4.1.0 mujoco-studio <모델.xml> --gfx web --port 8080`을 실행하고, 같은 Wi-Fi에 연결한 휴대폰 브라우저에서 `http://<PC의 IP>:8080`을 엽니다. 인증이 없으므로 집 Wi-Fi에서만 켜고, 다 쓰면 Ctrl+C로 끕니다.
-4. 선택: `opt` 폴더가 클라우드 세션에 제공되지 않는 원인을 확인합니다. PC의 Claude 앱을 업데이트한 뒤 다시 확인합니다. 원인이 확실하지 않아 업데이트로 해결되지 않을 수 있습니다.
+3. PC에서 MuJoCo 웹 뷰어를 실제 휴대폰으로 확인합니다. PC에서 `uvx --python 3.12 --from mujoco-studio==4.1.0 mujoco-studio <모델.xml> --gfx web --port 8080`을 실행하고, 같은 Wi-Fi에 연결한 휴대폰 브라우저에서 `http://<PC의 IP>:8080`을 엽니다. 인증이 없으므로 집 Wi-Fi에서만 켜고, 다 쓰면 Ctrl+C로 끕니다. PC에 이미 있는 `C:/opt/usr/mujoco/bin/mujoco_studio.exe`에 같은 기능이 있는지도 확인합니다.
+4. 학습자가 정합니다: AGENTS.md의 Learner's PC 절에 Octave 그림 저장은 `octave.exe --no-gui`로 한다는 내용을 넣을지 정합니다. 지금은 README.md 3절에만 적었습니다.
+5. 선택: `opt` 폴더가 클라우드 세션에 제공되지 않는 원인을 확인합니다. PC의 Claude 앱을 업데이트한 뒤 다시 확인합니다. 원인이 확실하지 않아 업데이트로 해결되지 않을 수 있습니다.
 
 ## 실행 방법
 

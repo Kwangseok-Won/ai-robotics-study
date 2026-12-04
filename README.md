@@ -75,6 +75,8 @@ SCILAB="C:/Program Files/scilab-2026.1.0/bin/WScilex-cli.exe"
 
 `fk_planar_3r`은 두 프로그램 모두 x = 1.4595, y = 1.3763, φ = 15°를 출력합니다. `matrix_exp`는 예제 3.12의 회전행렬과 예제 3.26의 $T_{sc}$를 출력하고, 범용 함수 `expm`과의 차이가 $10^{-15}$보다 작습니다. 두 결과 모두 수업 본문에 실린 값과 같습니다.
 
+그림을 PNG로 저장하는 스크립트는 `octave-cli.exe` 대신 같은 폴더의 `octave.exe`로 실행하고 `--no-gui`를 붙입니다. 2026-12-04 점검에서 `octave-cli.exe`로는 보이지 않는 figure를 저장하지 못했습니다(4.4).
+
 테스트의 기준값을 다시 만들 때는 저장소 루트에서 다음을 실행합니다. `packages/kinematics/fixtures/fk_planar_3r.json`과 `matrix_exp.json`이 새로 써집니다. 기준값은 이 PC의 Octave 11.3.0으로만 만듭니다. 클라우드에 설치되는 Octave 8.4.0은 일부 값을 잘못 기록합니다(4.4).
 
 ```bash
@@ -182,6 +184,16 @@ MUJOCO_GL=egl uv run --no-project --python 3.12 --with mujoco==3.17.0 python <�
 
 - 클라우드 세션이 처음 요청하면 신뢰하는 기기의 Claude 앱에 허용 카드가 뜹니다. 학습자가 직접 승인합니다.
 - 승인한 클라우드 세션은 이후 신뢰하는 기기에서만 열립니다. 이 제한은 되돌릴 수 없습니다.
+
+2026-12-04에 이 방법으로 이 PC에 점검 세션을 만들어 세 프로그램을 창 없이 실행했습니다. 6분 26초 걸렸습니다.
+
+| 프로그램          | 확인한 결과                                                                                                                                                                                                                                     |
+| ----------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| GNU Octave 11.3.0 | 수업 예제 출력이 같습니다. 그림은 `octave.exe --no-gui`와 qt 그래픽 툴킷(graphics toolkit)으로 PNG를 저장했습니다. `octave-cli.exe`의 기본 툴킷 fltk는 보이지 않는 figure를 저장하지 못했고, gnuplot을 지정해도 figure는 fltk로 만들어졌습니다. |
+| Scilab 2026.1.0   | 수업 예제 출력이 같습니다. `WScilex-cli.exe`에서 Xcos 모델을 scicos API로 만들어 시뮬레이션했고, 1초의 값은 0.632041입니다(이론값 0.632121). Scilab에 들어 있는 예제 다이어그램도 불러와 `xcos_simulate`로 실행했습니다.                        |
+| MuJoCo 3.17.0     | `testspeed.exe --nstep=2000`이 humanoid 모델을 초당 48,581스텝으로 계산했습니다. 스텝 수를 위치 인수로 주면 파일 이름으로 읽습니다. WSL 컨테이너의 Python mujoco는 EGL과 OSMesa로 오프스크린 렌더링을 했습니다.                                 |
+
+창을 여는 `simulate.exe`, `basic.exe`, `mujoco_studio.exe`, Xcos 편집기, Octave GUI는 실행하지 않았습니다. 이 창들은 PC 모니터에 열립니다.
 
 ### 4.5 Codex Cloud
 
