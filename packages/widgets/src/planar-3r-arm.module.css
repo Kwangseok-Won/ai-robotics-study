@@ -86,12 +86,13 @@
 
 .joint {
   fill: #ffffff;
-  stroke: #1e293b;
+  stroke: currentColor;
   stroke-width: 0.025;
 }
 
+/* currentColor follows the page text color, so the tip stays visible in dark mode. */
 .tip {
-  fill: #1e293b;
+  fill: currentColor;
 }
 
 .trail {
