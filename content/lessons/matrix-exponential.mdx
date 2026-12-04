@@ -484,11 +484,29 @@ $q = (q_x, q_y, 0)$으로 놓으면 $\omega \times q = (-q_y, q_x, 0)$입니다.
 - [Axis-angle representation](https://en.wikipedia.org/wiki/Axis%E2%80%93angle_representation): $\mathbf{K}^3 = -\mathbf{K}$로 급수를 정리해 같은 공식을 얻습니다. 이 수업의 로드리게스 공식 절과 같은 순서입니다. 회전행렬에서 축과 각도를 되찾는 행렬 로그의 식도 있습니다.
 - [Screw axis](https://en.wikipedia.org/wiki/Screw_axis): 3차원의 강체 변위는 모두 한 직선 둘레의 회전과 그 직선 방향의 평행이동으로 나타낼 수 있습니다. 이 문서에 따르면 이 증명은 Chasles(1830년)의 것으로 알려져 있고, Mozzi가 1763년에 비슷한 결과를 냈습니다.
 
+선형대수가 낯설면 [Interactive Linear Algebra](https://textbooks.math.gatech.edu/ila/)(ILA)에서 아래 절을 먼저 읽습니다.
+절마다 화면에서 벡터를 끌어 보는 데모가 있습니다.
+ILA는 회전행렬을 평면의 2×2 행렬까지만 다루고, 외적과 행렬 지수, 미분방정식 $\dot{x} = Ax$는 다루지 않습니다.
+
+- [6.1절](https://textbooks.math.gatech.edu/ila/dot-product.html)과 [6.4절](https://textbooks.math.gatech.edu/ila/orthogonal-sets.html): 6.1절은 두 벡터의 dot product를 $x^{\mathsf T}y$로 씁니다. 6.4절은 서로 수직인 단위 벡터의 집합(orthonormal set)을 다룹니다. $R^{\mathsf T}R$의 $(i, j)$ 성분은 $R$의 $i$열과 $j$열의 dot product입니다. 그래서 $R^{\mathsf T}R = I$(교재 식 (3.19), 69쪽)는 $R$의 세 열이 orthonormal set이라는 뜻입니다.
+- [4.3절](https://textbooks.math.gatech.edu/ila/determinants-volumes.html)의 Remark 4.3.12: 3×3 행렬식의 부호를 right-hand rule로 정합니다. ILA는 행으로 설명하지만 전치해도 행렬식은 같습니다. 교재는 같은 이유로 right-handed 좌표계만 남기는 조건 $\det R = 1$(식 (3.21))을 둡니다.
+- [6.3절](https://textbooks.math.gatech.edu/ila/projections.html)의 예제 6.3.16: 직선 위로의 orthogonal projection을 구합니다. 위의 Rodrigues' rotation formula 문서가 벡터를 축에 평행한 성분과 수직인 성분으로 나누는 단계가 이 계산입니다.
+- [3.4절](https://textbooks.math.gatech.edu/ila/matrix-multiplication.html)의 예제 3.4.13: 두 변환을 이어 하는 순서(composition)를 바꾸면 결과가 달라지는 것을 데모로 봅니다. $AB \ne BA$이면 $e^{A}e^{B}$와 $e^{B}e^{A}$가 보통 다른 것과 같은 이유입니다.
+- [5.3절](https://textbooks.math.gatech.edu/ila/similarity.html)의 Note 5.3.10, 5.3.11과 [5.4절](https://textbooks.math.gatech.edu/ila/diagonalization.html): $A = CBC^{-1}$이면 $A$와 $B$는 좌표계만 다른 같은 작용이라고 설명합니다. 교재 명제 3.10의 (b)(82쪽)는 $A = PDP^{-1}$이면 $e^{At} = Pe^{Dt}P^{-1}$이라고 씁니다. 4.1.3절의 $[\mathcal{B}_i] = M^{-1}[\mathcal{S}_i]M$(식 (4.16) 아래, 149쪽)도 같은 꼴입니다. 5.3절 예제 5.3.3의 식은 틀렸습니다. 적힌 행렬은 $CDC^{-1}$와 다르고 $C^{-1}DC$와 같습니다.
+
+John M. Erdman의 [Exercises and Problems in Linear Algebra](https://web.pdx.edu/~erdman/LINALG/Linalg_licensepage.html)에는 손으로 풀어 볼 문제가 있습니다.
+
+- 2.3절 Problem 7: 거듭제곱이 0이 되는 5×5 행렬로 $e^{A}$를 급수로 정의해 봅니다. 이 행렬에서는 급수의 수렴을 따질 필요가 없는 이유도 묻습니다. 식 (3.42)를 직접 계산해 보는 연습입니다.
+- 15.1절의 정리 15.1.1: $A = S\Lambda S^{-1}$($\Lambda$는 대각선 밖의 성분이 모두 0인 행렬)이면 $\dot{u} = Au$의 해는 $u(t) = e^{At}u_0 = Se^{\Lambda t}S^{-1}u_0$입니다. 교재 식 (3.41)과 (3.45)를 합친 결과입니다.
+- 4장: dot product와 외적을 연습합니다.
+
 ## 출처
 
 - Kevin M. Lynch, Frank C. Park. _Modern Robotics: Mechanics, Planning, and Control_. Cambridge University Press, 2017. 3.2.3절 79~85쪽, 3.3.3절 104~108쪽. [2017년 5월 공개본 PDF](https://hades.mech.northwestern.edu/images/7/7f/MR.pdf#page=97)
 - [Modern Robotics 강의 영상 목록](https://hades.mech.northwestern.edu/index.php/Modern_Robotics_Videos), Chapter 3.2.3과 3.3.3
 - [Modern Robotics 라이브러리](https://github.com/NxRLab/ModernRobotics), MIT License
 - 영문 위키백과. [Rodrigues' rotation formula](https://en.wikipedia.org/w/index.php?title=Rodrigues%27_rotation_formula&oldid=1371698922), [Axis-angle representation](https://en.wikipedia.org/w/index.php?title=Axis%E2%80%93angle_representation&oldid=1386424888), [Screw axis](https://en.wikipedia.org/w/index.php?title=Screw_axis&oldid=1379477737). 2026년 12월 4일에 읽은 판입니다.
+- Dan Margalit, Joseph Rabinoff. [Interactive Linear Algebra](https://textbooks.math.gatech.edu/ila/). Georgia Institute of Technology, PDF판 2019년 6월 3일. 3.4절, 4.3절, 5.3절, 5.4절, 6.1절, 6.3절, 6.4절
+- John M. Erdman. [Exercises and Problems in Linear Algebra](https://web.pdx.edu/~erdman/LINALG/Linalg_licensepage.html). Portland State University, 2014년 7월 13일 판. 2.3절, 4장, 15장
 - 자료를 고른 이유와 읽은 판: [참고 자료 명단](/lessons/sources)
 - 용어 표기: [용어집](/lessons/glossary)

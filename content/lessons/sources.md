@@ -33,6 +33,7 @@ description: 수업을 만들 때 참고한 사이트를 도메인별로 모으�
 - 판: 수업의 쪽수와 PDF 링크는 2017년 5월 3일 공개본(`MR.pdf`) 기준입니다. 위키의 [Modern Robotics](https://hades.mech.northwestern.edu/index.php/Modern_Robotics) 페이지가 지금 내려받게 하는 판은 2019년 12월 30일 개정판(`MR-v2.pdf`)입니다. 2026년 12월 4일에 수업 1, 2가 인용한 곳을 두 판에서 비교했습니다. 절, 식, 예제 번호와 PDF의 쪽 번호는 같습니다. 인쇄된 쪽 번호는 개정판이 2쪽 작습니다. 예를 들어 식 (4.14)는 2017년판 142쪽, 개정판 140쪽에 있습니다. 두 판의 목차(항목 200개)를 비교하면 쪽 차이는 위치마다 다릅니다. 3장부터 8.7절까지는 개정판이 2쪽 작습니다(8.4절만 1쪽). 8.8절부터는 개정판이 1~2쪽 크고, 9장부터 13장까지는 2쪽 큽니다. 예를 들어 10.7절은 2017년판 392쪽, 개정판 394쪽입니다. 9장부터는 PDF의 쪽 번호도 4쪽 차이가 납니다. 그래서 쪽수를 다른 판으로 옮길 때는 그 판의 목차에서 다시 찾습니다.
 - 정오표: 2017년판은 [Modern Robotics Errata, First Edition Version 1](https://hades.mech.northwestern.edu/index.php/Modern_Robotics_Errata,_First_Edition_Version_1), 개정판은 [Modern Robotics Errata](https://hades.mech.northwestern.edu/index.php/Modern_Robotics_Errata)입니다. 수업 1, 2가 인용한 식과 예제에 해당하는 항목은 없습니다.
 - 틀린 곳: 2017년판 예제 4.1(4.1.2절)의 표는 관절 3의 $v_3$을 $(0, L_2, 0)$으로 적었습니다. 바로 위 본문의 계산 $v_3 = -\omega_3 \times q_3 = (0, -L_2, 0)$이 맞습니다. 개정판의 표는 고쳐져 있습니다.
+- 틀린 곳: 부록 D(Optimization and Lagrange Multipliers)의 마지막 예는 2017년판 598쪽, 개정판 600쪽에 있습니다. 등식 제약 $Ax = b$ 아래에서 $\frac{1}{2}x^{\mathsf T}Qx + c^{\mathsf T}x$를 최소로 만드는 문제입니다. 교재는 필요조건 $Qx + A^{\mathsf T}\lambda = -c$, $Ax = b$의 해를 $x = Gb + (I - GA)Q^{-1}c$, $\lambda = Bb + BAQ^{-1}c$로 적었습니다. 여기서 $B = (AQ^{-1}A^{\mathsf T})^{-1}$, $G = Q^{-1}A^{\mathsf T}B$입니다. 필요조건을 직접 풀면 $x = Gb - (I - GA)Q^{-1}c$, $\lambda = -Bb - BAQ^{-1}c$입니다. 교재의 해를 넣으면 $Ax = b$는 성립합니다. 그러나 $Qx + A^{\mathsf T}\lambda$는 $2A^{\mathsf T}Bb + c$가 되어 $-c$와 다릅니다. 2026년 12월 5일에 임의의 $Q$, $A$, $b$, $c$로 필요조건의 연립방정식을 풀어 비교했고, 고친 식과 일치했습니다. 같은 문단의 $Q \in \mathbb{R}^n$은 $Q \in \mathbb{R}^{n \times n}$이 맞습니다. positive-definite의 조건 $x^{\mathsf T}Qx > 0$도 $x \ne 0$인 $x$에만 요구합니다. 두 판의 정오표에는 이 항목이 없습니다(2026년 12월 5일 확인).
 - 선행지식: 위키의 Prerequisites 절에 교재를 읽는 데 필요한 배경 지식이 있습니다. 위키는 선형대수 복습 부록(Modern Robotics Linear Algebra Review)도 함께 제공합니다.
 
 ## 보충 자료
@@ -50,9 +51,15 @@ description: 수업을 만들 때 참고한 사이트를 도메인별로 모으�
 | [Rodrigues' rotation formula](https://en.wikipedia.org/w/index.php?title=Rodrigues%27_rotation_formula&oldid=1371698922)       | 1371698922 (2026-08-27) | 수업 2 |
 | [Axis-angle representation](https://en.wikipedia.org/w/index.php?title=Axis%E2%80%93angle_representation&oldid=1386424888)     | 1386424888 (2026-11-18) | 수업 2 |
 | [Screw axis](https://en.wikipedia.org/w/index.php?title=Screw_axis&oldid=1379477737)                                           | 1379477737 (2026-10-10) | 수업 2 |
+| [Robotics](https://en.wikipedia.org/w/index.php?title=Robotics&oldid=1389412634)                                               | 1389412634 (2026-12-03) | 수업 1 |
 
+- Robotics 문서는 학습자가 2026년 12월 5일에 보충 자료로 추가했습니다. 로봇공학 전체를 개관하는 문서입니다. 로봇 설계의 네 요소(power source, mechanical construction, control system, software), 응용 분야, 고용 문제, 연구 분야를 다룹니다. 수업 1의 더 읽을거리에 넣었습니다. 수업 2(행렬 지수)와 직접 이어지는 내용은 없습니다.
+- 틀린 곳: Robotics 문서의 Research 절은 기구학과 동역학의 용어를 교재와 다르게 설명합니다. 이 문단은 수업에 옮기지 않습니다.
+  - 정기구학(forward kinematics)을 관절을 손으로 조종해 말단장치를 움직이는 일(manual control of joints)로 설명합니다. 교재는 관절 좌표로 말단장치 좌표계의 위치와 방향을 구하는 계산으로 정의합니다(4장 도입부, 137쪽). 위키백과의 Forward kinematics 문서도 교재와 같습니다.
+  - 동역학(dynamics)을 기구학의 운동에 자연의 힘(natural forces)의 효과를 더하는 분야로 설명합니다. 교재의 동역학은 움직임을 일으키는 힘과 torque를 다룹니다(1장 6쪽). 8장 첫 식 (8.1)의 $\tau$는 관절의 힘과 torque입니다(271쪽).
+  - inverse dynamics를 원하는 말단장치 가속도를 내는 액추에이터(actuator)의 힘을 구하는 계산으로 설명합니다. 교재는 원하는 관절 위치, 속도, 가속도에 필요한 관절의 힘과 torque를 구하는 문제로 정의합니다(1장 6~7쪽, 8.3절 291쪽). 이 문장이 인용한 Modern Robotics 강의 사이트의 [8.3절 영상 페이지](https://modernrobotics.northwestern.edu/nu-gm-book-resource/8-3-newton-euler-inverse-dynamics/)도 관절 가속도에서 출발합니다.
 - 기호가 교재와 다릅니다. 예를 들어 위키백과는 $[\hat{\omega}]$를 $\mathbf{K}$나 $\hat{\omega}$로, 홈 자세의 $M$을 $g_{st}(0)$으로 씁니다. 수업에는 교재 기호로 옮깁니다.
-- 가져오는 방법: MediaWiki API(`https://en.wikipedia.org/w/api.php?action=query&prop=extracts|revisions&rvprop=ids|timestamp&explaintext=1&titles=<문서>&format=json&formatversion=2`)를 연락처를 적은 User-Agent로 부르면 본문과 판 번호를 함께 받습니다. curl로 바로 받을 수 있습니다.
+- 가져오는 방법: MediaWiki API(`https://en.wikipedia.org/w/api.php?action=query&prop=extracts|revisions&rvprop=ids|timestamp&explaintext=1&titles=<문서>&format=json&formatversion=2`)를 연락처를 적은 User-Agent로 부르면 본문과 판 번호를 함께 받습니다. curl로 바로 받을 수 있습니다. 2026년 12월 5일에 연락처를 적지 않은 일반 User-Agent로 부를 때 HTTP 429(요청 한도 초과)를 몇 번 받았습니다. 응답의 Retry-After 시간만큼 기다린 뒤 다시 부르면 받습니다. Wikimedia API의 요청 한도는 2026년에 새로 생겼고 바뀔 수 있다고 안내되어 있습니다.
 
 ### ocw.mit.edu
 
@@ -76,6 +83,79 @@ MIT OpenCourseWare입니다.
   - 25강 Symmetric matrices and positive definiteness, 27강 Positive definite matrices and minima: 5.4절 Manipulability에서 식 (5.27) 다음 문단, 197쪽. 교재는 선형대수 교재를 찾아보면 된다고 쓰고 결과만 가져옵니다.
   - 16강 Projection matrices and least squares, 33강 Left and right inverses; pseudoinverse: 6.2절 Numerical Inverse Kinematics의 Moore-Penrose pseudoinverse, 229쪽.
   - Deep Learning 교재 2장도 선형대수를 처음 배우면 선형대수만 다루는 자료를 함께 보라고 권합니다(웹판 29쪽). 2.7절 Eigendecomposition, 2.8절 Singular Value Decomposition(29강), 2.9절 The Moore-Penrose Pseudoinverse(33강)가 이어집니다.
+
+### web.mit.edu
+
+MIT 강의가 직접 운영하는 웹 페이지입니다.
+학습자가 2026년 12월 5일에 8.286의 홈페이지와 2018년 강의 노트 디렉터리를 보충 자료로 추가했습니다.
+
+- 강의: 8.286 The Early Universe입니다. 강사는 Alan H. Guth입니다. 초기 우주를 다루는 물리학 학부 강의입니다.
+- 학기: [홈페이지](https://web.mit.edu/8.286/www/index.html)에는 2022년 학기 안내가 있습니다. 강의 노트 디렉터리는 2002년부터 2022년까지 11개(lecn02, 04, 05, 07, 09, 11, 13, 16, 18, 20, 22)입니다. 2026년 12월 5일에 모두 열어 보니 [lecn18](https://web.mit.edu/8.286/www/lecn18/)만 공개되어 있었습니다. 나머지 10개는 MIT 로그인(okta.mit.edu)으로 넘어갔습니다(HTTP 302). MIT 구성원 계정이 필요하므로 로그인은 시도하지 않았습니다. MIT OpenCourseWare에는 [2013년 가을 판](https://ocw.mit.edu/courses/8-286-the-early-universe-fall-2013/) 하나가 있습니다. 강의 영상, 슬라이드, 읽을거리, 문제, 시험은 있지만 강의 노트는 없습니다. 그래서 학습자가 고른 2018년 가을 노트를 씁니다. 노트 10편이 모두 올라와 있습니다.
+- 자료: 2018년 가을 강의 노트 10편(2018년 9월 6일~12월 6일, PDF)입니다. 제목은 1 The Doppler Effect and Special Relativity, 2 The Kinematics of a Homogeneously Expanding Universe, 3 The Dynamics of Newtonian Cosmology, 4 More Dynamics of Newtonian Cosmology, 5 Introduction to Non-Euclidean Spaces, 6 Black-Body Radiation and the Early History of the Universe, 7 The Cosmological Constant, 8 Problems of the Conventional (Non-Inflationary) Cosmological Model, 9 The Magnetic Monopole Problem, 10 The New Inflationary Universe입니다.
+- 쓸 곳: 쪽수는 Modern Robotics 2017년판입니다.
+  - 노트 2와 3: 같은 팽창을 노트 2는 기구학으로, 노트 3은 중력(gravity)이 정하는 동역학으로 다룹니다. 노트 2는 움직임을 scale factor $a(t)$ 하나로 기술합니다(14쪽). 노트 3은 첫 문장에서 큰 규모의 우주의 동역학은 중력이 정하는 것으로 보인다고 씁니다. 교재가 기구학(4~6장)을 먼저 다루고 동역학(8장)을 뒤에서 다루는 구분과 같습니다. 수업 1의 더 읽을거리에 넣었습니다.
+  - 노트 5의 18쪽: 좌표계 때문에 북극($\theta = 0$)이나 원점이 특별해 보일 뿐이고 공간 자체에는 특별한 점이 없다고 설명합니다. 교재 2.3.2절(27쪽)도 같은 설명을 합니다. 위도와 경도로 구를 나타내면 극점에 특이점(singularity)이 생깁니다. 이 특이점은 구 자체와 관계가 없고 표현 방법 때문에 생깁니다. 노트 5가 3차원 구를 4차원 Euclidean space에 넣어 정의하는 방법은 교재 28쪽의 implicit representation과 같은 생각입니다. 2장(configuration space)을 다룰 때 씁니다.
+  - 노트 10의 식 (10.7), (10.8)(8쪽): 밀도가 일정하면 $\dot{a} = \chi a$가 되고 해는 $a(t) = \text{const} \times e^{\chi t}$입니다. 교재 식 (3.39)(80쪽)의 스칼라 미분방정식과 같은 꼴입니다. 수업 2의 첫 절과 이어집니다. 다만 이 식을 이해하려면 앞의 노트 9편이 필요하므로 수업에는 넣지 않았습니다.
+  - 노트 1의 Doppler 효과와 노트 2의 comoving 좌표(14쪽)는 교재와 이어지는 곳이 약합니다. comoving 좌표에서는 팽창을 따라 움직이는 물체가 정지해 있습니다. 교재 3.1절(62쪽)의 "all frames are stationary"는 매 순간 물체와 겹치는 정지 좌표계를 쓴다는 뜻으로, 서로 다른 개념입니다. 수업에는 옮기지 않습니다.
+- 틀린 곳:
+  - 노트 2의 6쪽은 Hubble의 그래프 맨 위인 1000 km/s가 $z \approx 0.03$에 해당한다고 적었습니다. $z \approx v/c = 1000/299792 \approx 0.0033$입니다.
+  - 노트 5의 식 (5.16)(13쪽)은 둘째 줄 끝의 $d\theta$가 빠졌습니다. 바로 위 식 (5.15)의 둘째 줄은 $d\psi$로 끝납니다.
+  - 노트 5의 식 (5.17)(14쪽)은 괄호 안 첫 항을 $\sin\theta\cos\theta\cos^2\psi$로 적었습니다. 식 (5.15)와 (5.16)의 성분으로 dot product를 계산하면 $\sin\theta\cos\theta\cos^2\phi$입니다. 그래야 둘째 항 $\sin\theta\cos\theta\sin^2\phi$와 더해 셋째 항 $-\sin\theta\cos\theta$를 지우고 결과가 0이 됩니다.
+  - 그 밖의 오류 후보(노트 5의 13쪽 문장과 식 (5.78) 등)는 그 부분을 수업에 쓸 때 다시 확인합니다.
+- 가져오는 방법: 2026년 12월 5일 클라우드 세션에서 curl로 받았습니다. 홈페이지와 지난 학기 페이지에는 강사와 조교의 연락처가 있으므로 저장소에 옮기지 않습니다.
+
+### textbooks.math.gatech.edu
+
+Georgia Institute of Technology의 공개 교재 사이트입니다.
+학습자가 2026년 12월 5일에 보충 자료로 추가했습니다.
+
+- 자료: Dan Margalit, Joseph Rabinoff의 [Interactive Linear Algebra](https://textbooks.math.gatech.edu/ila/)(ILA)입니다. 웹판과 PDF판(455쪽)이 있습니다. 2026년 12월 5일에 받은 PDF판의 날짜는 2019년 6월 3일입니다. 라이선스는 GNU Free Documentation License 1.2 이상입니다. 6장 32절이고, 장 제목은 Systems of Linear Equations: Algebra, Systems of Linear Equations: Geometry, Linear Transformations and Matrix Algebra, Determinants, Eigenvalues and Eigenvectors, Orthogonality입니다.
+- 특징: 절마다 화면에서 벡터를 끌어 결과를 보는 데모가 있습니다. 2026년 12월 5일에 센 데모는 156개입니다. 웹판의 예제는 눌러야 펼쳐집니다. 부록 C(Hints and Solutions to Selected Exercises)는 제목만 있고 비어 있습니다.
+- 다루지 않는 것: 회전행렬은 평면의 2×2 행렬만 다룹니다. 외적(cross product), symmetric matrix의 성질, 행렬 지수, 미분방정식 $\dot{x} = Ax$는 다루지 않습니다. 이런 내용은 위의 MIT 18.06이나 아래 Erdman의 교재로 보충합니다.
+- 쓸 곳: 쪽수는 Modern Robotics 2017년판입니다.
+  - 3.1절 예제 3.1.21, 3.2절 예제 3.2.4와 3.2.18: 평면 3관절 로봇 팔을 관절 각도 $(\theta, \phi, \psi)$에서 손의 위치 $(x, y)$로 가는 변환으로 봅니다. 같은 위치에 닿는 관절 각도가 여럿이고, 아주 먼 점에는 닿지 못합니다. 교재 6장 도입부(219쪽)의 해의 개수와 workspace입니다. 수업 1.
+  - 3.3절 예제 3.3.8: 평행이동은 원점을 원점으로 보내지 않으므로 linear transformation이 될 수 없습니다. 동차변환행렬(3.3.1절, 정의 3.13, 89쪽)이 성분을 하나 늘리는 이유입니다. 수업 1.
+  - 3.4절 정의 3.4.1, 예제 3.4.13, 3.4.27: composition $T \circ U$는 $U$를 먼저 적용하고, 순서를 바꾸면 결과가 달라집니다. 평면 회전 두 개의 composition은 각도를 더한 회전입니다. 수업 1의 식 (4.4)와 수업 2의 $e^{A}e^{B} \ne e^{B}e^{A}$.
+  - 4.3절 정리 4.3.14와 Remark 4.3.12: $|\det A|$는 부피의 배율이고, 3×3 행렬식의 부호는 right-hand rule로 정해집니다. 교재 식 (3.20), (3.21)(69쪽). 수업 2.
+  - 5.3절 Note 5.3.10, 5.3.11과 5.4절: $A = CBC^{-1}$이면 $A$와 $B$는 좌표계만 다른 같은 작용입니다. 교재 식 (3.45)(81쪽), 명제 3.10 (b)(82쪽), 식 (4.16) 아래의 $[\mathcal{B}_i] = M^{-1}[\mathcal{S}_i]M$(149쪽)의 바탕입니다. 수업 2.
+  - 5.1~5.2절(eigenvalue, eigenvector, characteristic polynomial): 교재 5.4절(197쪽)의 manipulability ellipsoid를 읽기 전에 봅니다. symmetric matrix의 성질은 MIT 18.06의 25강, 27강이나 Erdman의 20장, 26장으로 보충합니다.
+  - 5.5절 Note 5.5.13: 벡터의 회전각을 $\tan^{-1}(b/a)$로만 구하면 2사분면과 3사분면에서 틀린다고 경고합니다. 수업 1의 $(-3, 4)$ 예와 교재 219쪽의 atan2. 수업 1.
+  - 6.1절과 6.4절: dot product를 $x^{\mathsf T}y$로 쓰고(6.1절), orthonormal set을 다룹니다(6.4절). $R^{\mathsf T}R$의 $(i, j)$ 성분은 $R$의 $i$열과 $j$열의 dot product입니다. 그래서 교재 식 (3.17)~(3.19)(69쪽)의 $R^{\mathsf T}R = I$는 $R$의 열이 orthonormal set이라는 뜻입니다. 수업 2.
+  - 6.3절 예제 6.3.16: 직선 위로의 orthogonal projection입니다. 위키백과 Rodrigues' rotation formula 문서가 벡터를 축에 평행한 성분과 수직인 성분으로 나누는 단계입니다. 수업 2.
+  - 6.5절 정리 6.5.11: $A$의 열이 linearly independent이면 least-squares 해는 $(A^{\mathsf T}A)^{-1}A^{\mathsf T}b$ 하나입니다. 교재 6.2절의 tall Jacobian에 쓰는 pseudoinverse $J^\dagger = (J^{\mathsf T}J)^{-1}J^{\mathsf T}$(229쪽)와 부록 D의 식 (D.1)(598쪽).
+- 틀린 곳:
+  - 5.3절 예제 5.3.3은 $\begin{pmatrix} -12 & 15 \\ -10 & 13 \end{pmatrix} = CDC^{-1}$이라고 적었습니다. 여기서 $C = \begin{pmatrix} -2 & 3 \\ 1 & -1 \end{pmatrix}$, $D = \begin{pmatrix} 3 & 0 \\ 0 & -2 \end{pmatrix}$입니다. 계산하면 $CDC^{-1} = \begin{pmatrix} -12 & -30 \\ 5 & 13 \end{pmatrix}$이고, 적힌 행렬은 $C^{-1}DC$와 같습니다. 두 행렬이 similar라는 결론은 맞습니다. 5.4절 예제 5.4.3도 같은 식을 다시 씁니다.
+  - 6.3절 예제 6.3.31은 $x = (1, 0, 0)$일 때 $x_W = (2, 1, -1)$이라고 적었습니다(PDF판 367쪽). 바로 위의 식에 넣으면 $x_W = \frac{1}{3}(2, 1, -1)$입니다. $(2, 1, -1)$을 쓰면 $x - x_W$가 $W$에 수직이 되지 않습니다.
+  - 그 밖의 오류 후보는 그 절을 수업에 쓸 때 다시 확인합니다.
+- 가져오는 방법: 2026년 12월 5일 클라우드 세션에서 curl로 받았습니다. 펼쳐지는 예제와 풀이는 `knowl/` 아래의 HTML 조각으로 따로 받습니다. 웹판의 수식은 미리 그린 SVG라서, 글자로 옮길 때는 PDF판과 함께 확인합니다.
+
+### web.pdx.edu
+
+Portland State University의 개인 페이지 도메인입니다.
+학습자가 2026년 12월 5일에 John M. Erdman의 [페이지](https://web.pdx.edu/~erdman/)를 보충 자료로 추가했습니다.
+
+- 페이지: Erdman은 이 대학 Department of Mathematics and Statistics의 Emeritus Associate Professor이고, 전공은 Functional Analysis와 Operator Algebras입니다. 페이지에 적힌 마지막 갱신일은 2015년 10월 7일입니다. 연습문제 교재와 강의 노트를 공개합니다.
+- 자료: 학부 수준의 세 권을 씁니다. 이 절에서는 각각 LA, CALC, PTAC로 줄여 씁니다.
+  - LA: [Exercises and Problems in Linear Algebra](https://web.pdx.edu/~erdman/LINALG/Linalg_licensepage.html), 2014년 7월 13일 판, PDF 196쪽, CC BY-NC-SA 3.0 US. 장마다 Background, Exercises, Problems, 홀수 번 연습문제의 답이 있습니다.
+  - CALC: [Exercises and Problems in Calculus](https://web.pdx.edu/~erdman/CALCULUS/CALCULUSlicensepage.html), 2013년 8월 1일 판, PDF 374쪽, CC BY-NC-SA 3.0 Unported.
+  - PTAC: [A ProblemText in Advanced Calculus](https://web.pdx.edu/~erdman/PTAC/problemtext_pdf.pdf), 2014년 7월 1일 판, PDF 377쪽, CC BY 4.0.
+  - 같은 페이지의 A Companion to Real Analysis와 Functional Analysis and Operator Algebras는 학부 고학년과 대학원 수준이어서 지금은 쓰지 않습니다. Elements of Linear and Multilinear Algebra의 PDF 링크는 2026년 12월 5일에 HTTP 404를 돌려주었습니다.
+- 쓸 곳: 쪽수는 Modern Robotics 2017년판입니다.
+  - LA 2.3절 Problem 6(13쪽): 평면 회전행렬 $A(\theta)$에 대해 $A(\theta_1)A(\theta_2) = A(\theta_1 + \theta_2)$를 확인합니다. 수업 1에서 링크의 각도가 관절 각도의 합이 되는 이유입니다. 수업 1.
+  - LA 2.3절 Problem 7: 거듭제곱이 0이 되는 5×5 행렬로 $e^{A}$와 $\ln(I + A)$를 급수로 정의해 보고, $e^{A}e^{A} = e^{2A}$ 같은 성질이 성립하는지 묻습니다. 교재 식 (3.42)의 급수 정의를 손으로 계산해 보는 문제입니다. 수업 2.
+  - LA 3장과 정의 24.1.1: 행렬식과 orthogonal matrix($T^{t} = T^{-1}$)입니다. 교재 식 (3.19)~(3.21)(69~70쪽).
+  - LA 4장: dot product, cross product, 3차원의 직선과 평면입니다. 교재 식 (3.20)(69쪽)의 $\det M = a^{\mathsf T}(b \times c)$와 수업 2의 외적을 읽기 전에 봅니다. 수업 2.
+  - LA 정리 15.1.1(97쪽): $A = S\Lambda S^{-1}$이면 $\dot{u} = Au$의 해는 $u(t) = e^{At}u_0 = Se^{\Lambda t}S^{-1}u_0$입니다. 교재 식 (3.41)과 (3.45)(80~81쪽)를 합친 결과입니다. 수업 2.
+  - LA 20장(Quadratic Forms)과 26장(Spectral Theorem for Real Inner Product Spaces): 교재 5.4절(197쪽)의 manipulability ellipsoid.
+  - LA 23~25장(The Four Fundamental Subspaces, Orthogonal Projections, Least Squares Approximation): 교재 6.2절의 pseudoinverse(229쪽)와 부록 D의 식 (D.1)(598쪽).
+  - PTAC 27.3절(The Jacobian Matrix), 27.4절(The Chain Rule)과 CALC 28~29장: 교재 5장 도입부의 자코비안(Jacobian) $J(\theta)$와 식 (5.1), (5.2)(171~172쪽).
+  - CALC 12장(Newton's method 포함)과 PTAC 29장(The Inverse Function Theorem, The Implicit Function Theorem): 교재 6.2.1절의 Newton-Raphson 방법(226~229쪽).
+  - CALC 30.3절 Problems (3)~(6): Lagrange multiplier 문제입니다. 교재 부록 D(597~598쪽).
+- 틀린 곳:
+  - LA 정리 20.1.2(133쪽)는 "$A$가 $n \times n$ 행렬이면" 다섯 조건이 동치라고 씁니다. 바로 위 정의 20.1.1처럼 $A$가 symmetric이어야 합니다. 예를 들어 $A = \begin{pmatrix} 1 & -3 \\ 0 & 1 \end{pmatrix}$의 eigenvalue는 모두 1이지만, $x = (1, 1)$에서 $x^{\mathsf T}Ax = -1$입니다.
+  - CALC 12.3절 Problem (9)(83쪽)는 $x_1$을 아무 값으로 두어도 $x_{n+1} = \frac{1}{2}(x_n + a/x_n)$이 $\sqrt{a}$로 수렴한다고 씁니다. $x_1 > 0$이어야 합니다. $x_1 < 0$이면 $-\sqrt{a}$로 수렴하고, $x_1 = 0$이면 다음 항을 계산할 수 없습니다.
+  - 그 밖의 오류 후보는 그 부분을 수업에 쓸 때 다시 확인합니다.
+- 가져오는 방법: 2026년 12월 5일 클라우드 세션에서 curl로 받았습니다. 교재 PDF의 링크는 각 라이선스 페이지에 있습니다. 페이지와 PDF에 적힌 연락처는 저장소에 옮기지 않습니다.
 
 ### www.uvm.edu
 

@@ -343,14 +343,32 @@ Octave 출력의 $x$, $y$와 같습니다.
 - University of Vermont의 [Kinematics 실험 매뉴얼](https://www.uvm.edu/~ldonfort/P21S20/2_Kinematics.pdf): 휴대폰으로 찍은 영상에서 물체의 위치와 시간을 읽어 그래프를 그리는 실험입니다. 11쪽에서 가속도가 일정한 운동의 시간에 따른 속도 그래프를 수평선이라고 한 문장은 틀렸습니다. 가속도가 일정하면 기울어진 직선이 됩니다.
 - 영문 위키백과의 [Kinematics](https://en.wikipedia.org/wiki/Kinematics): 점의 위치, 속도, 가속도부터 평면과 3차원 강체의 움직임, kinematic chain까지 한 문서에서 정리합니다.
 
+선형대수로 이 수업을 다시 보려면 Georgia Tech의 [Interactive Linear Algebra](https://textbooks.math.gatech.edu/ila/)(ILA)를 읽습니다.
+절마다 화면에서 벡터를 끌어 보는 데모가 있습니다.
+
+- ILA [3.1절](https://textbooks.math.gatech.edu/ila/matrix-transformations.html)의 예제 3.1.21과 [3.2절](https://textbooks.math.gatech.edu/ila/one-to-one-onto.html)의 예제 3.2.4, 3.2.18: 이 수업과 같은 평면 3관절 로봇 팔을 관절 각도 $(\theta, \phi, \psi)$에서 손의 위치 $(x, y)$로 가는 변환으로 봅니다. 같은 위치에 닿는 관절 각도가 여럿이고, 아주 먼 점에는 닿지 못한다고 설명합니다. [교재 6장 도입부](https://hades.mech.northwestern.edu/images/7/7f/MR.pdf#page=237)(219쪽)가 다루는 역기구학(inverse kinematics) 해의 개수와 workspace입니다. ILA의 $\phi$는 관절 각도이고, 이 수업의 $\phi$는 말단장치의 방향입니다.
+- ILA [3.4절](https://textbooks.math.gatech.edu/ila/matrix-multiplication.html): 두 변환의 composition $T \circ U$는 $U$를 먼저 적용합니다. 예제 3.4.13의 데모에서 순서를 바꾸면 결과가 달라지는 것을 볼 수 있습니다. 식 (4.4)의 곱 $T_{01}T_{12}T_{23}T_{34}$도 순서를 바꿀 수 없습니다. 예제 3.4.27은 평면 회전 두 개를 이어 하면 각도를 더한 회전이 된다는 것을 행렬 곱으로 확인합니다.
+- ILA [3.3절](https://textbooks.math.gatech.edu/ila/linear-transformations.html)의 예제 3.3.8: 평행이동(translation)은 원점을 원점으로 보내지 않으므로 linear transformation이 될 수 없습니다. 동차변환행렬은 성분을 하나 늘려서 회전과 평행이동을 행렬 곱 하나로 씁니다.
+- ILA [5.5절](https://textbooks.math.gatech.edu/ila/complex-eigenvalues.html)의 Note 5.5.13: 벡터의 회전각을 $\tan^{-1}(b/a)$로만 구하면 2사분면과 3사분면에서 틀린다고 경고합니다. 위의 $(-3, 4)$ 예가 이 경우입니다. 교재 219쪽도 사분면을 따지는 atan2를 씁니다.
+- John M. Erdman의 [Exercises and Problems in Linear Algebra](https://web.pdx.edu/~erdman/LINALG/Linalg_licensepage.html) 2.3절 Problem 6: 평면 회전행렬 $A(\theta)$에 대해 $A(\theta_1)A(\theta_2) = A(\theta_1+\theta_2)$를 확인하는 문제입니다. 링크의 각도가 관절 각도의 합이 되는 위의 표와 같은 성질입니다.
+
+로봇공학 전체를 개관하거나 다른 분야의 기구학을 보려면 아래 자료를 읽습니다.
+
+- 영문 위키백과의 [Robotics](https://en.wikipedia.org/wiki/Robotics): 로봇의 설계 요소, 응용 분야, 연구 분야를 개관합니다. Research 절은 정기구학을 관절을 손으로 조종해 말단장치를 움직이는 일(manual control of joints)로 설명하고, 동역학을 자연의 힘(natural forces)의 효과로 설명합니다. 교재의 정의와 다르므로 이 수업은 교재를 따릅니다. 정기구학은 관절 좌표로 말단장치 좌표계의 위치와 방향을 구하는 계산이고(137쪽), 동역학은 움직임을 일으키는 힘과 torque까지 따집니다([교재 6쪽](https://hades.mech.northwestern.edu/images/7/7f/MR.pdf#page=24)).
+- MIT 8.286 The Early Universe의 [2018년 가을 강의 노트](https://web.mit.edu/8.286/www/lecn18/) 2와 3: 팽창하는 우주를 노트 2는 기구학으로, 노트 3은 중력(gravity)이 정하는 동역학으로 다룹니다. 노트 2는 움직임을 scale factor $a(t)$ 하나로 기술하고(14쪽), 노트 3은 그 움직임을 정하는 힘을 다룹니다. 교재도 기구학(4~6장)을 먼저 다루고 동역학(8장)을 뒤에서 다룹니다.
+
 ## 출처
 
 - Kevin M. Lynch, Frank C. Park. _Modern Robotics: Mechanics, Planning, and Control_. Cambridge University Press, 2017. 4장 도입부와 4.1.1절, 137~142쪽. [2017년 5월 공개본 PDF](https://hades.mech.northwestern.edu/images/7/7f/MR.pdf#page=155)
 - [Modern Robotics 강의 영상 목록](https://hades.mech.northwestern.edu/index.php/Modern_Robotics_Videos), Chapter 4.1.1
 - [Modern Robotics 라이브러리](https://github.com/NxRLab/ModernRobotics), MIT License
 - 영문 위키백과. [Kinematics](https://en.wikipedia.org/w/index.php?title=Kinematics&oldid=1383498860), [Forward kinematics](https://en.wikipedia.org/w/index.php?title=Forward_kinematics&oldid=1384651947), [Product of exponentials formula](https://en.wikipedia.org/w/index.php?title=Product_of_exponentials_formula&oldid=1356253030). 2026년 12월 4일에 읽은 판입니다.
+- 영문 위키백과. [Robotics](https://en.wikipedia.org/w/index.php?title=Robotics&oldid=1389412634). 2026년 12월 5일에 읽은 판입니다.
 - MIT OpenCourseWare. [8.01SC Classical Mechanics](https://ocw.mit.edu/courses/8-01sc-classical-mechanics-fall-2016/), 2016년 가을. Review: Vectors 0.5절과 0.6절, Week 1 3.1절
 - Yaouen Fily. [Kinematics](https://home.fau.edu/yfily/web/teaching/General%20Physics/PHY2048%20Lecture%20Notes/PHY2048_2-Kinematics.pdf). Florida Atlantic University PHY2048 강의 노트, 2022년 10월 19일
 - Carolina Biological Supply Company. [Kinematics Investigation Manual](https://www.uvm.edu/~ldonfort/P21S20/2_Kinematics.pdf), 2019. University of Vermont Physics 21(2020년 여름) 실험 자료
+- Dan Margalit, Joseph Rabinoff. [Interactive Linear Algebra](https://textbooks.math.gatech.edu/ila/). Georgia Institute of Technology, PDF판 2019년 6월 3일. 3.1~3.4절, 5.5절
+- John M. Erdman. [Exercises and Problems in Linear Algebra](https://web.pdx.edu/~erdman/LINALG/Linalg_licensepage.html). Portland State University, 2014년 7월 13일 판. 2.3절
+- Alan H. Guth. [8.286 The Early Universe 강의 노트](https://web.mit.edu/8.286/www/lecn18/). MIT, 2018년 가을. 노트 2, 3
 - 자료를 고른 이유와 읽은 판: [참고 자료 명단](/lessons/sources)
 - 용어 표기: [용어집](/lessons/glossary)

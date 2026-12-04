@@ -1,6 +1,6 @@
 # HANDOFF
 
-마지막 갱신: 2026-12-05 01:11 KST. 작업자: Claude Code(클라우드 세션).
+마지막 갱신: 2026-12-05 02:19 KST. 작업자: Claude Code(클라우드 세션).
 
 ## 진행 중인 요청
 
@@ -35,7 +35,7 @@
 17. 용어 규칙 사이트(3번)에 세 곳을 추가합니다. 핵심 교재(Modern Robotics, Deep Learning)의 내용이 틀렸거나, 빠졌거나, 어려워서 선행지식이 필요하면 용어 규칙 사이트의 내용도 학습 자료에 결합합니다. compmath.korea.ac.kr도 학습 참고 자료로 명단에 넣습니다. 학습자 원문: "용어규칙 사이트에 들어있는 내용 또한 학습자료 생성에 결합한다", "https://compmath.korea.ac.kr 도 학습 참고자료로써 .ac.kr 규칙에 따라 관리목록에 넣는다". 규칙과 명단 반영은 완료했습니다. 새 사이트 가운데 클라우드에서 열리는 두 곳의 확인과 재집계는 18번에서 했습니다. WikiDocs 책 5942는 남았습니다.
 18. 학습자가 클라우드 환경의 네트워크를 모든 호스트 허용으로 바꿨습니다. MIT OCW 18.06 Linear Algebra(2010년 봄)를 선행지식 보충 자료 후보로, Jinyong Jeong의 블로그를 보충 자료이자 용어 자료로 추가합니다. 학습자 원문: "잠재적 선행 보충 자료 https://ocw.mit.edu/courses/18-06-linear-algebra-spring-2010/", "보충 및 용어자료 https://jinyongjeong.github.io/about/". 명단 반영과 용어 재집계는 완료했습니다. WikiDocs 책 5942는 학습자 PC에서 셉니다.
 19. wikidocs.net의 Cloudflare 확인 화면을 우회해 WikiDocs 책 5942를 받아 봅니다. 학습자 원문: "wikidocs.net에 우회 시도". 사이트의 보호 장치를 무력화하지 않는 경로는 클라우드에서 모두 막혀 있었습니다. 웹 검색으로 제목만 확인했습니다. 책 내용은 학습자 PC에서 받습니다.
-20. 다음 페이지를 학습 보강 자료로 씁니다. 학습자 원문: "아래의 내용도 학습 보강 자료로 사용". 진행 중입니다.
+20. 다음 페이지를 학습 보강 자료로 씁니다. 학습자 원문: "아래의 내용도 학습 보강 자료로 사용". 명단과 수업 1, 2에 반영했습니다. main에는 아직 합치지 않았습니다.
     - https://en.wikipedia.org/wiki/Robotics
     - https://web.pdx.edu/~erdman/
     - https://textbooks.math.gatech.edu/ila/
@@ -44,10 +44,16 @@
 
 ## 상태
 
-- 20번: 2026-12-05 01:11 KST에 Claude Code 클라우드 세션에서 시작했습니다. 브랜치 `claude/keen-davinci-l8if32`에서 합니다.
-  - 계획: 네 자료(위키백과 Robotics, Erdman의 교재, Interactive Linear Algebra, MIT 8.286)를 서브에이전트 4개가 나눠 끝까지 읽습니다. 교재(Modern Robotics 2017년판)의 어느 절, 쪽, 식을 보충하는지 PDF에서 확인합니다. 결과를 참고 자료 명단에 넣고, 맞는 곳은 수업 1, 2의 더 읽을거리에 보탭니다.
-  - 모델: Fable 사용량 한도(12월 8일 03:00 KST 초기화)에 걸려 서브에이전트를 Opus로 바꿔 실행했습니다.
-  - 중단되면: 이 줄의 계획부터 다시 합니다. 받은 원문은 클라우드 세션의 임시 폴더에만 있으므로 다시 받습니다.
+- 20번: 2026-12-05 01:11부터 02:19 KST까지 Claude Code 클라우드 세션에서 했습니다. 브랜치 `claude/keen-davinci-l8if32`에 push했고 main에는 아직 합치지 않았습니다.
+  - 읽기: 서브에이전트 4개가 자료를 나눠 끝까지 읽었습니다. Fable 사용량 한도(12월 8일 03:00 KST 초기화)에 걸려 Opus로 실행했습니다. 명단과 수업에 옮긴 문장은 저장한 원문과 교재 PDF에서 다시 확인했습니다.
+  - 위키백과 Robotics: 2026-12-03 판(oldid 1389412634)입니다. Research 절의 정기구학, 동역학, inverse dynamics 설명이 교재와 다릅니다. 명단에 차이를 적고, 수업 1에는 주의 문장과 함께 넣었습니다. MediaWiki API가 일반 User-Agent에 HTTP 429를 몇 번 돌려주어 Retry-After만큼 기다려 받았습니다.
+  - Interactive Linear Algebra: 6장 32절과 부록, 펼쳐지는 예제(knowl)까지 읽었습니다(PDF판 2019-06-03, 455쪽, 데모 156개). 예제 5.3.3과 6.3.31의 틀린 식을 명단에 적었습니다.
+  - Erdman: 홈페이지(2015-10-07 갱신)와 학부 교재 세 권(Linear Algebra, Calculus, A ProblemText in Advanced Calculus)을 읽었습니다. Linear Algebra 정리 20.1.2(symmetric 조건이 빠짐)와 Calculus 12.3절 Problem (9)($x_1 > 0$ 조건이 빠짐)를 명단에 적었습니다.
+  - MIT 8.286: 강의 노트 디렉터리 11개 가운데 2018년 가을(lecn18)만 공개되어 있었습니다. 나머지 10개는 MIT 로그인(okta.mit.edu)으로 넘어가서 시도하지 않았습니다. OCW의 2013년 가을 판에는 강의 노트가 없습니다. 2018년 노트 10편을 읽었고, 노트 2(6쪽의 $z$ 값)와 노트 5(식 (5.16), (5.17))의 틀린 곳을 명단에 적었습니다. 두 식은 PDF 그림으로 확인했습니다.
+  - 교재 오류: 부록 D의 마지막 예(2017년판 598쪽, 개정판 600쪽)는 등식 제약이 있는 최적화 문제의 해를 부호가 틀리게 적었습니다. 두 판의 정오표에 없습니다. 고친 식과 수치 확인 결과를 명단의 교재 절에 적었습니다.
+  - 수업: 수업 1에 ILA 3.1~3.4절과 5.5절, Erdman Linear Algebra 2.3절, 위키백과 Robotics, 8.286 노트 2와 3을 더했습니다. 수업 2에 ILA 3.4절, 4.3절, 5.3~5.4절, 6.1절, 6.3절, 6.4절과 Erdman Linear Algebra 2.3절, 4장, 15장을 더했습니다. 용어집에 없는 용어(dot product, orthonormal set, composition 등)는 영어로 두었습니다.
+  - 위젯: Docusaurus의 수업 1이 390px 폭에서 가로로 19px 넘쳤습니다. 배포된 main에도 있던 문제입니다. 평면 3R 실습의 패널과 관절 각도 입력 칸이 결과 표의 폭만큼 넓어졌기 때문입니다. 수업 2의 위젯과 같은 방법(패널 열 폭 제한, fieldset의 min-width 0, 좁은 폭에서 표 제목 줄바꿈)으로 `packages/widgets/src/planar-3r-arm.module.css`를 고쳤습니다.
+  - 확인: `pnpm format:check`, `python3 tools/sources/check_sources.py`(호스트 17개), 테스트 28개, 두 앱의 빌드가 통과했습니다. 두 사이트에서 참고 자료 명단과 수업 1, 2를 390px 폭으로 열어 새 문장, 수식(오류 0), 링크, 가로 넘침 없음을 확인했습니다. Docusaurus의 하이드레이션 오류 #418은 17번에 적은 기존 문제입니다.
 
 - 19번: 2026-12-04 21:05부터 21:13 KST까지 Claude Code 클라우드 세션에서 했습니다. 브랜치 `claude/keen-davinci-l8if32`에 push했습니다. 학습자 요청에 따라 PR #2(https://github.com/Kwangseok-Won/ai-robotics-study/pull/2)로 main에 합쳤습니다.
   - 시도한 경로: curl은 403(`cf-mitigated: challenge`)을 받았습니다. 자동화 표시를 그대로 둔 브라우저(Playwright의 Chromium)는 사람 확인 화면(Turnstile)을 받았고, 25초를 기다려도 저절로 풀리지 않았습니다. 위키독스 공식 API(`https://wikidocs.net/api/v1/toc/5942`)도 같은 확인 화면을 받았습니다. archive.org 조회 API로는 2026-03-09에 저장한 사본이 있지만, 사본을 내려주는 web.archive.org는 클라우드 환경에서 세 번 모두 연결이 끊겼습니다.
@@ -146,6 +152,9 @@
 8. 학습자가 정합니다: 수업의 교재 판을 2017년 5월판으로 둘지, 위키가 지금 제공하는 2019년 개정판으로 바꿀지 정합니다. 바꾸면 수업 1, 2가 인용한 곳(3, 4장)의 인쇄 쪽 번호가 2씩 줄고 PDF 링크가 `MR-v2.pdf`로 바뀝니다. 그 곳의 PDF 쪽 번호(`#page=`)는 그대로입니다. 9장부터는 쪽 차이가 다릅니다(18번).
 9. PC에서 용어를 다시 셉니다. main을 받은 뒤 `python tools/terms/crawl.py`로 WikiDocs 책 5942와 새 사이트를 받고(이미 받은 쪽은 건너뜁니다), `python tools/terms/count_terms.py`로 모든 자료를 셉니다. 이때 책 5942의 제목(검색 결과로는 "인공지능(AI) & 머신러닝(ML) 사전"), 언어, 내용을 확인해 명단과 용어집에 적습니다. PC에서도 확인 화면이 나오면 브라우저로 직접 열어 확인합니다. 같은 때에 "자세" 후보가 "자세히", "자세한"을 세지 않도록 `count_terms.py`를 고치면 용어집의 자세 횟수가 정확해집니다.
 10. 18번 자료를 수업에 씁니다. 다음 수업이나 수업 2를 보강할 때 18.06의 21~23강(행렬 지수의 선행지식)과 Jinyong Jeong 블로그의 SE(3) 글을 명단의 "쓸 곳 후보"대로 검토합니다. 칼만 필터와 SLAM 주제에서는 블로그의 강의 정리 글을 끝까지 읽고 씁니다.
+11. 20번에서 영어로 둔 용어의 한국어 표기를 PC에서 셉니다(9번과 함께 합니다). 후보는 eigenvalue, eigenvector, characteristic polynomial, dot product, orthonormal set, orthogonal projection, least squares, linear transformation, composition, similar, diagonalizable, right-hand rule, configuration space, workspace, Lagrange multiplier, symmetric, positive definite, inverse dynamics, torque, scale factor입니다. 고른 표기는 용어집에 넣고 수업의 영어 표기를 바꿉니다.
+12. 20번 자료에서 확인하지 않은 오류 후보(ILA의 다른 예제, Erdman 교재의 답, 8.286 노트 5의 13쪽 문장과 식 (5.78) 등)는 그 부분을 수업에 쓸 때 다시 확인합니다.
+13. 학습자가 정합니다: 20번 작업을 main에 합칠지 정합니다. 합쳐야 Pages에 반영됩니다.
 
 ## 실행 방법
 
