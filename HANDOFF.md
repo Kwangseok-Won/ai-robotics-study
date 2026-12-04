@@ -1,6 +1,6 @@
 # HANDOFF
 
-마지막 갱신: 2026-12-04 19:00 KST. 작업자: Claude Code(클라우드 세션).
+마지막 갱신: 2026-12-04 19:10 KST. 작업자: Claude Code(클라우드 세션).
 
 ## 진행 중인 요청
 
@@ -35,7 +35,7 @@
 
 ## 상태
 
-- 17번: 2026-12-04 18:40부터 19:00 KST까지 Claude Code 클라우드 세션에서 했습니다. 브랜치 `claude/keen-davinci-l8if32`에 push했고 main에는 아직 합치지 않았습니다.
+- 17번: 2026-12-04 18:40부터 19:10 KST까지 Claude Code 클라우드 세션에서 했습니다. 브랜치 `claude/keen-davinci-l8if32`에 push했고 main에는 아직 합치지 않았습니다.
   - 규칙: AGENTS.md의 Sources 절에 "Terminology-rule sites" 소절을 만들었습니다. 아홉 사이트를 적고, 교재가 틀렸거나 빠졌거나 선행지식이 필요한 곳에 그 내용을 함께 쓰게 했습니다. 보충하는 교재의 절, 쪽, 식을 적고, 페이지 주소를 붙이고, 호스트를 명단에 넣습니다. 교재가 틀렸다고 쓰기 전에는 수업이 인용한 판의 정오표(errata)를 봅니다. Korean terminology 절은 이 소절을 가리키게 고쳤습니다. 16번의 미반영 변경과 충돌을 줄이려고 기존 줄은 한 줄만 바꿨습니다.
   - 명단(`content/lessons/sources.md`): 찾는 순서에 4단계를 넣었습니다. "용어 조사에만 쓰는 곳" 절을 "용어 규칙 사이트"로 바꾸고 세 곳을 더했습니다. 보충 자료에 compmath.korea.ac.kr 절을 만들었습니다. 교재 표 아래에 판, 정오표, 틀린 곳, 선행지식 메모를 넣었습니다.
   - compmath.korea.ac.kr: 첫 페이지는 2018년부터 2026년까지의 강의 자료 사이트 맵입니다. 이 학습에 가까운 자료는 딥러닝 개론 및 연습(2023년, 2024년)과 데이터과학(2025년, 2026년)입니다. `*.ac.kr`이 허용되어 있어 클라우드에서 curl로 받았습니다.
@@ -43,7 +43,9 @@
   - 정오표: 2017년판 정오표(Modern Robotics Errata, First Edition Version 1, 2020-04-14 수정)를 끝까지 읽었습니다. 수업 1, 2가 인용한 식과 예제에 해당하는 항목은 없습니다. 예제 4.1의 표는 관절 3의 $v_3$을 $(0, L_2, 0)$으로 적었고 $(0, -L_2, 0)$이 맞습니다. 명단의 교재 절에 적었습니다.
   - 수업 2 고침: "이 차이는 교재 4.1.2절에서 다시 나옵니다"를 "4.1.3절의 식 (4.16)"으로 고쳤습니다. 2017년판에서 4.1.2절은 Examples이고, 물체 좌표계 형태의 PoE(식 (4.16))는 4.1.3절 Second Formulation: Screw Axes in the End-Effector Frame에 있습니다. 다음 단계 3번도 같이 고쳤습니다.
   - 용어집: 세 곳이 추가되었고 다음 집계 때 확인한다는 문단을 넣었습니다.
-  - 접속: 이 세션의 환경은 기본 환경(Default)입니다. 허용 호스트는 `*.anthropic.com`, `*.claude.ai`, `*.edu`, `*.ac.kr`와 패키지 저장소입니다. pythonprogramming.net, wikidocs.net, pasus.tistory.com, www.deeplearningbook.org는 프록시가 403으로 막았습니다. 규칙에 따라 우회하지 않았습니다. `scripts/cloud-allowed-domains.txt`에 용어 규칙 사이트의 호스트 6줄을 추가했습니다.
+  - 접속: 이 세션의 환경은 기본 환경(Default)입니다. 허용 호스트는 `*.anthropic.com`, `*.claude.ai`, `*.edu`, `*.ac.kr`와 패키지 저장소입니다. pythonprogramming.net, wikidocs.net, pasus.tistory.com, www.deeplearningbook.org는 프록시가 403으로 막았습니다. 규칙에 따라 우회하지 않았습니다. `scripts/cloud-allowed-domains.txt`에 용어 규칙 사이트의 호스트 6줄을 추가했습니다. ttlab.hopto.org와 www.techrraforming.com도 같은 이유로 막혀 있습니다.
+  - 확인: `pnpm format:check`, `python3 tools/sources/check_sources.py`(호스트 11개), 테스트 28개, 두 앱의 빌드가 통과했습니다. 두 사이트에서 참고 자료 명단, 용어집, 수업 2를 390px 폭으로 열어 고친 문장, 수식(오류 0), 링크, 가로 넘침 없음을 확인했습니다. Docusaurus는 수식이 있는 모든 페이지에서 React 하이드레이션 오류 #418을 콘솔에 냅니다. 이번에 고치지 않은 수업 1에도 있어서 이번 변경과 무관합니다.
+  - 결과 페이지(학습자 계정에서만 열림): https://claude.ai/artifact/XyVAjJBqcg4Hc7bXFJyfRm. 예제 4.1의 $v_3$를 L₂ 값을 바꾸며 계산해 보는 그림, 교재 상태별 찾는 순서, 두 판의 쪽 번호표, 사이트 접속 상태가 있습니다.
 
 - 15번: 두 사이트를 GitHub Pages에 올렸습니다. main에 push할 때마다 `.github/workflows/pages.yml`이 테스트, 출처 검사, 정적 빌드, 배포를 합니다.
   - 주소: Next.js 판 https://kwangseok-won.github.io/ai-robotics-study/lessons/, Docusaurus 판 https://kwangseok-won.github.io/ai-robotics-study/docusaurus/lessons/. 사이트 첫 주소는 Next.js 판 수업 목록으로 넘어갑니다.
