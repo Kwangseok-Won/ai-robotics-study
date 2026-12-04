@@ -13,7 +13,7 @@
     "fixtures": "octave-cli --no-gui --quiet fixtures/make_fixtures.m"
   },
   "devDependencies": {
-    "@types/node": "^20",
+    "@types/node": "^24.19.4",
     "@workspace/typescript-config": "workspace:*",
     "typescript": "^5",
     "vitest": "^5.1.2"
