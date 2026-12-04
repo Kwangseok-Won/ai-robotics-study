@@ -1,6 +1,6 @@
 # HANDOFF
 
-마지막 갱신: 2026-12-04 15:01 KST. 작업자: Hermes(데스크톱 앱).
+마지막 갱신: 2026-12-04 15:09 KST. 작업자: Hermes(데스크톱 앱).
 
 ## 진행 중인 요청
 
@@ -38,11 +38,11 @@
   - ai-robotics-study는 SHA-256 저장소입니다. 로컬과 GitHub 모두 커밋 해시가 64자입니다. 성공한 robo-cleaner와 codex-cloud-probe는 SHA-1(40자)입니다. 파일 내용이 같아도 SHA-256 저장소만 실패하므로, 객체 형식(object format)이 원인일 가능성이 큽니다.
   - 14:45 KST: 학습자 승인을 받아 SHA-1 저장소로 옮겼습니다. 기존 SHA-256 저장소는 `Kwangseok-Won/ai-robotics-study-sha256`으로 이름을 바꿔 보존했습니다. 커밋 9개의 작성자, 날짜, 메시지와 파일 149개가 같은 것을 확인했습니다. 커밋 해시만 바뀌었습니다(예: 67aea85는 ad65db2).
   - 새 Codex 환경 `ai-robotics-study`의 설정 대화가 성공했습니다. 의존성 설치, 테스트 7개, lint, 타입 검사, 포맷, 두 앱의 화면 확인, Docusaurus 빌드가 통과했습니다. Next.js 빌드는 Google Fonts 차단으로 막혔습니다. 그래서 Geist 글꼴을 `geist` 패키지에서 읽도록 바꿨고(c106812), 기본 네트워크 정책에서 통과했습니다.
-  - 남은 일은 게시(publish)입니다. 설정 대화(https://chatgpt.com/local/6b12535b-07c8-83e8-be3f-e13691dcc0af)에서 "Needs attention 1"을 열어 확인하고 "Save for future chats"를 누르면 됩니다. Codex 설정 에이전트는 이 단계에 사용자 클릭이 필요하다고 답했습니다.
+  - 15:09 KST: 학습자가 "Set up ai-robotics-study" 대화에서 환경을 게시했습니다. 환경 목록에서 Unpublished 표시가 사라진 것을 확인했습니다. 대조용 `codex-cloud-probe` 저장소는 학습자 요청으로 GitHub 웹에서 삭제했습니다(gh 토큰에는 delete_repo 권한이 없습니다).
 
 ## 다음 단계
 
-1. 학습자가 Codex 환경을 게시합니다(위 7번의 마지막 항목). 대조용 `codex-cloud-probe` 저장소와 `ai-robotics-study-sha256` 저장소를 지울지는 학습자가 정합니다.
+1. 백업 저장소 `ai-robotics-study-sha256`을 지울지는 학습자가 정합니다.
 2. 다음 수업 후보는 4.1.2절(말단장치 좌표계 기준 PoE)과 3장의 행렬 지수입니다.
 
 ## 실행 방법
