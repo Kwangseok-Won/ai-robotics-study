@@ -59,7 +59,7 @@ pnpm build          # build both sites
 
 ## 3. Octave와 Scilab 예제 실행
 
-수업 예제는 이 PC에서만 실행할 수 있습니다. 클라우드에는 Octave와 Scilab이 없습니다.
+수업 예제는 이 PC에서 실행합니다. 클라우드 세션에는 Octave와 Scilab이 기본으로 없습니다. 세션마다 설치해서 실행할 수는 있습니다(4.4).
 
 ```bash
 cd C:/opt/hermes/study
@@ -72,7 +72,7 @@ SCILAB="C:/Program Files/scilab-2026.1.0/bin/WScilex-cli.exe"
 
 두 프로그램 모두 x = 1.4595, y = 1.3763, φ = 15°를 출력합니다. 수업 본문의 예제 값과 같습니다.
 
-테스트의 기준값을 다시 만들 때는 저장소 루트에서 다음을 실행합니다. `packages/kinematics/fixtures/fk_planar_3r.json`이 새로 써집니다.
+테스트의 기준값을 다시 만들 때는 저장소 루트에서 다음을 실행합니다. `packages/kinematics/fixtures/fk_planar_3r.json`이 새로 써집니다. 기준값은 이 PC의 Octave 11.3.0으로만 만듭니다. 클라우드에 설치되는 Octave 8.4.0은 일부 값을 잘못 기록합니다(4.4).
 
 ```bash
 "$OCTAVE" --no-gui --quiet packages/kinematics/fixtures/make_fixtures.m
@@ -83,14 +83,14 @@ pnpm test
 
 어떤 에이전트를 쓰든 규칙은 AGENTS.md 하나를 따릅니다. Claude Code는 CLAUDE.md를 거쳐 AGENTS.md를 읽고, Codex는 AGENTS.md를 직접 읽습니다. 새 대화를 시작하면 먼저 "HANDOFF.md를 읽고 이어서 진행해 줘"라고 하면 됩니다.
 
-| 방법                                  | 실행되는 곳        | Octave, Scilab | 시작하는 곳                      |
-| ------------------------------------- | ------------------ | -------------- | -------------------------------- |
-| Hermes 데스크톱 앱                    | 이 PC              | 사용 가능      | Hermes 앱                        |
-| Claude Code (터미널, VS Code)         | 이 PC              | 사용 가능      | 저장소 폴더에서 `claude`         |
-| Claude Code 원격 제어(Remote Control) | 이 PC              | 사용 가능      | 휴대폰 Claude 앱, claude.ai/code |
-| Claude Code 클라우드 세션             | Anthropic 클라우드 | 없음           | claude.ai/code                   |
-| Codex (CLI, 앱)                       | 이 PC              | 사용 가능      | 저장소 폴더에서 `codex`          |
-| Codex Cloud                           | OpenAI 클라우드    | 없음           | chatgpt.com/codex                |
+| 방법                                  | 실행되는 곳        | Octave, Scilab     | 시작하는 곳                      |
+| ------------------------------------- | ------------------ | ------------------ | -------------------------------- |
+| Hermes 데스크톱 앱                    | 이 PC              | 사용 가능          | Hermes 앱                        |
+| Claude Code (터미널, VS Code)         | 이 PC              | 사용 가능          | 저장소 폴더에서 `claude`         |
+| Claude Code 원격 제어(Remote Control) | 이 PC              | 사용 가능          | 휴대폰 Claude 앱, claude.ai/code |
+| Claude Code 클라우드 세션             | Anthropic 클라우드 | 세션마다 설치(4.4) | claude.ai/code                   |
+| Codex (CLI, 앱)                       | 이 PC              | 사용 가능          | 저장소 폴더에서 `codex`          |
+| Codex Cloud                           | OpenAI 클라우드    | 없음               | chatgpt.com/codex                |
 
 클라우드 작업은 GitHub에 있는 저장소를 받아서 실행합니다. 이 PC에서 고친 내용은 commit과 push를 해야 클라우드에 보입니다.
 
@@ -141,7 +141,43 @@ Octave, Scilab 실행이나 기준값 생성처럼 이 PC에서만 되는 일을
   - Setup script: `scripts/cloud-setup.sh`의 내용
   - 네트워크: Limited를 고르고 Allow package managers를 켭니다.
   - Allowed domains: `scripts/cloud-allowed-domains.txt`의 목록
-- Octave와 Scilab은 없습니다. 테스트는 커밋된 기준값을 읽으므로 클라우드에서도 통과합니다.
+- Octave와 Scilab은 기본으로 설치되어 있지 않습니다. 테스트는 커밋된 기준값을 읽으므로 클라우드에서도 통과합니다.
+
+#### Octave, Scilab, MuJoCo 설치와 실행
+
+2026-12-04에 클라우드 세션(Ubuntu 24.04)에서 세 프로그램을 설치하고 수업 예제를 실행했습니다. 설치한 프로그램은 세션이 끝나면 사라지므로 세션마다 다시 설치합니다. 처음 설치할 때 297 MB를 내려받았고 약 1분이 걸렸습니다.
+
+```bash
+apt-get update
+apt-get install -y --no-install-recommends octave gnuplot-nox scilab ghostscript fonts-freefont-otf libegl1 libegl-mesa0 libgl1-mesa-dri libglx-mesa0
+```
+
+저장소 루트에서 다음처럼 실행합니다. MuJoCo는 실행할 때 PyPI에서 받아 옵니다.
+
+```bash
+octave-cli --no-gui --quiet content/lessons/code/fk_planar_3r.m
+scilab-cli -nb -quit -f content/lessons/code/fk_planar_3r.sce
+MUJOCO_GL=egl uv run --no-project --python 3.12 --with mujoco==3.17.0 python <스크립트.py>
+```
+
+| 프로그램   | 버전            | 확인한 결과                                                                                                                                                                                                                                                         |
+| ---------- | --------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| GNU Octave | 8.4.0           | 수업 예제가 이 PC와 같은 x = 1.4595, y = 1.3763, φ = 15°를 출력합니다. 그림은 `figure("visible", "off")`로 그리고 `print`로 PNG를 저장합니다.                                                                                                                       |
+| Scilab     | 2024.0.0        | 수업 예제가 같은 값을 출력합니다. Xcos 모델은 scicos API로 만들고 `scicos_simulate(scs_m, list(), "nw")`로 편집기 없이 시뮬레이션합니다. 전달함수(transfer function) 1/(s+1)에 단위 계단(unit step) 입력을 넣으면 1초에서 0.6320이 나옵니다. 이론값은 0.6321입니다. |
+| MuJoCo     | 3.17.0 (Python) | GPU 없이 EGL로 오프스크린 렌더링(offscreen rendering)을 합니다. 관절각을 수업 값으로 두면 끝점이 x = 1.4595, y = 1.3763입니다. 렌더링한 프레임은 ffmpeg로 MP4 영상을 만들 수 있습니다.                                                                              |
+
+주의할 점입니다.
+
+- 클라우드에서 기준값을 다시 만들지 않습니다. Octave 8.4.0의 `jsonencode`는 -0.9999999999999999를 0으로 씁니다. 기준값 120건을 다시 만들었더니 2건이 틀어졌습니다.
+- 프로그램 창(GUI)은 가상 화면(Xvfb)에서 열리고 화면 캡처까지 됩니다. 클라우드 컨테이너에는 휴대폰이 접속할 주소가 없습니다. 그래서 창을 휴대폰에서 직접 조작할 수 없습니다.
+- 창을 휴대폰에서 직접 조작하는 후보는 이 PC에서 실행하는 MuJoCo 4.1의 웹 뷰어입니다. 이 PC에서는 아직 확인하지 않았습니다. 자세한 내용은 HANDOFF.md에 있습니다.
+
+#### 클라우드 세션에서 이 PC에 작업 맡기기
+
+클라우드 세션의 에이전트가 이 PC의 원격 제어 환경에 새 세션을 만들어 작업을 맡길 수 있습니다. PC가 켜져 있고 원격 제어가 실행 중이어야 합니다(4.3).
+
+- 클라우드 세션이 처음 요청하면 신뢰하는 기기의 Claude 앱에 허용 카드가 뜹니다. 학습자가 직접 승인합니다.
+- 승인한 클라우드 세션은 이후 신뢰하는 기기에서만 열립니다. 이 제한은 되돌릴 수 없습니다.
 
 ### 4.5 Codex Cloud
 
