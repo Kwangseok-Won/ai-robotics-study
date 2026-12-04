@@ -44,6 +44,23 @@ When a page needs JavaScript, answers with a 403, a CAPTCHA, a bot wall or a log
 
 In every step, use only access the learner is entitled to: open access or the learner's own account. Never type passwords, 2FA codes or payment details; stop and ask the learner. If every step fails, add the title, DOI and URL to HANDOFF.md under "needs manual retrieval" and continue with other work.
 
+### Terminology-rule sites
+
+The learner chose these sites for Korean terminology (HANDOFF.md request 3) and added the last three on 2026-12-04:
+
+- WikiDocs books 22010, 6651, 14021 and 9091 (https://wikidocs.net/book/22010 and so on)
+- the ttlab robotics tag: https://ttlab.hopto.org/blog/tag/robotics
+- Techrraforming: https://www.techrraforming.com/tracks
+- WikiDocs book 5942: https://wikidocs.net/book/5942
+- https://pasus.tistory.com/m/35
+- https://pythonprogramming.net/robotics-raspberry-pi-tutorial-gopigo-introduction/
+
+Besides deciding terms, their content goes into a lesson wherever the core material (Modern Robotics and the Deep Learning book) is wrong, leaves something out, or is hard enough to need prerequisite knowledge. The learner's words: "용어규칙 사이트에 들어있는 내용 또한 학습자료 생성에 결합한다".
+
+- The core material stays the backbone. Say which section, page, equation or video the added content corrects, completes or prepares for.
+- Before calling the textbook wrong, compare the passage with the errata for the edition the lesson cites. The lessons cite the May 2017 preprint (https://hades.mech.northwestern.edu/index.php/Modern_Robotics_Errata,_First_Edition_Version_1); the wiki now offers the December 2019 updated first edition (https://hades.mech.northwestern.edu/index.php/Modern_Robotics_Errata).
+- Treat the added content like any other source: read the page to its end, check what you take from it, cite the page URL next to it, and list its host in `content/lessons/sources.md` (`tools/sources/check_sources.py` fails on an unlisted host).
+
 ## Stack for generated learning material
 
 - pnpm monorepo (pnpm workspaces, Turborepo), created with `pnpm dlx shadcn@latest init --monorepo` and the Next.js template. Commit `pnpm-lock.yaml`. Dependency build scripts are allowed or denied by name under `allowBuilds` in `pnpm-workspace.yaml`; pnpm 12 stops with `ERR_PNPM_IGNORED_BUILDS` until a new one is listed.
@@ -68,7 +85,7 @@ In every step, use only access the learner is entitled to: open access or the le
 ## Korean terminology and math
 
 - The learner's rule: "LLM식 어색한 번역 어투를 곧이곧대로 쓰지 말고 업계 관례에 알맞는 용어와 MathJax 표현을 우선시한다".
-- Use the terms in `content/lessons/glossary.md`. Its counts come from six Korean sources: the four WikiDocs books 22010, 6651, 14021 and 9091, the ttlab robotics tag (https://ttlab.hopto.org/blog/tag/robotics) and Techrraforming (https://www.techrraforming.com/tracks).
+- Use the terms in `content/lessons/glossary.md`. Its counts come from six of the [terminology-rule sites](#terminology-rule-sites): the four WikiDocs books 22010, 6651, 14021 and 9091, the ttlab robotics tag and Techrraforming. The three sites added on 2026-12-04 join at the next recount.
 - For a term that is not in the glossary, count its variants with `tools/terms/count_terms.py` (corpus from `tools/terms/crawl.py`, and `tools/terms/tf_collect.py` run through browser-harness for the Techrraforming single-page app), choose by the rules at the top of the glossary, and add a row with the counts.
 - Never invent a Korean rendering for a term that the sources do not use. Keep the textbook's English term next to it instead.
 - Write math in LaTeX for MathJax and follow the textbook's symbols ($\{s\}$, $T_{sb}$, $\mathcal{S}$, $[\mathcal{S}]$, $e^{[\mathcal{S}]\theta}$). Number displayed equations with the textbook's numbers through `\tag{}`.

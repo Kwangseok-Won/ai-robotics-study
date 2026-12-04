@@ -16,8 +16,9 @@ description: 수업을 만들 때 참고한 사이트를 도메인별로 모으�
 1. 교재의 해당 절을 끝까지 읽습니다. 교재는 Modern Robotics와 Deep Learning(deeplearningbook.org)입니다.
 2. 영문 위키백과(en.wikipedia.org)에서 같은 주제의 문서를 찾아 끝까지 읽습니다. 문서는 계속 고쳐지므로 읽은 판의 고정 링크(oldid)를 이 명단에 적습니다.
 3. 아래 강의 자료 도메인에서 같은 주제를 찾습니다. 같은 강의가 여러 학기에 있으면, 모든 진도의 자료가 올라와 있고 내용이 정확한 학기 가운데 가장 최근 학기를 고릅니다.
-4. 자료에서 틀린 곳을 찾으면 이 명단의 메모에 적습니다. 수업에는 맞는 내용만 옮깁니다.
-5. 수업을 고친 뒤 저장소 루트에서 `python tools/sources/check_sources.py`를 실행합니다. 수업에 실린 링크의 도메인이 이 명단에 없으면 실패합니다.
+4. 교재의 내용이 틀렸거나, 빠졌거나, 어려워서 선행지식이 필요하면 아래 용어 규칙 사이트에서 같은 주제를 찾아 그 내용도 수업에 넣습니다. 수업에는 교재의 어느 절, 쪽, 식을 고치거나 채우거나 준비하는 내용인지 적고, 가져온 페이지의 주소를 붙입니다. 교재가 틀렸다고 쓰기 전에 아래 교재 절의 정오표(errata)를 확인합니다.
+5. 자료에서 틀린 곳을 찾으면 이 명단의 메모에 적습니다. 수업에는 맞는 내용만 옮깁니다.
+6. 수업을 고친 뒤 저장소 루트에서 `python tools/sources/check_sources.py`를 실행합니다. 수업에 실린 링크의 도메인이 이 명단에 없으면 실패합니다.
 
 ## 교재
 
@@ -28,6 +29,11 @@ description: 수업을 만들 때 참고한 사이트를 도메인별로 모으�
 | www.youtube.com, youtu.be       | Modern Robotics 강의 영상(Northwestern 공식 재생목록)           | 수업 1, 2 |
 | github.com                      | Modern Robotics 라이브러리(NxRLab/ModernRobotics, MIT 라이선스) | 수업 1, 2 |
 | www.deeplearningbook.org        | Deep Learning 교재                                              | 아직 없음 |
+
+- 판: 수업의 쪽수와 PDF 링크는 2017년 5월 3일 공개본(`MR.pdf`) 기준입니다. 위키의 [Modern Robotics](https://hades.mech.northwestern.edu/index.php/Modern_Robotics) 페이지가 지금 내려받게 하는 판은 2019년 12월 30일 개정판(`MR-v2.pdf`)입니다. 2026년 12월 4일에 수업 1, 2가 인용한 곳을 두 판에서 비교했습니다. 절, 식, 예제 번호와 PDF의 쪽 번호는 같습니다. 인쇄된 쪽 번호는 개정판이 2쪽 작습니다. 예를 들어 식 (4.14)는 2017년판 142쪽, 개정판 140쪽에 있습니다.
+- 정오표: 2017년판은 [Modern Robotics Errata, First Edition Version 1](https://hades.mech.northwestern.edu/index.php/Modern_Robotics_Errata,_First_Edition_Version_1), 개정판은 [Modern Robotics Errata](https://hades.mech.northwestern.edu/index.php/Modern_Robotics_Errata)입니다. 수업 1, 2가 인용한 식과 예제에 해당하는 항목은 없습니다.
+- 틀린 곳: 2017년판 예제 4.1(4.1.2절)의 표는 관절 3의 $v_3$을 $(0, L_2, 0)$으로 적었습니다. 바로 위 본문의 계산 $v_3 = -\omega_3 \times q_3 = (0, -L_2, 0)$이 맞습니다. 개정판의 표는 고쳐져 있습니다.
+- 선행지식: 위키의 Prerequisites 절에 교재를 읽는 데 필요한 배경 지식이 있습니다. 위키는 선형대수 복습 부록(Modern Robotics Linear Algebra Review)도 함께 제공합니다.
 
 ## 보충 자료
 
@@ -76,14 +82,34 @@ Florida Atlantic University입니다.
 - 수업 1에 쓴 곳: 1.1절(변위를 이어 붙이기), 2.1절(평면의 위치 벡터), 2.8절(원 위를 움직이는 점의 위치와 각속도)입니다.
 - 가져오는 방법: 2026년 12월 4일에는 curl로 바로 받았습니다. 막히면 `AGENTS.md`의 Retrieval fallback 순서를 따릅니다.
 
-## 용어 조사에만 쓰는 곳
+### compmath.korea.ac.kr
 
-아래 사이트는 한국어 용어의 표기를 세는 데만 씁니다.
-수업 내용의 출처로는 쓰지 않습니다.
-자세한 내용은 [용어집](/lessons/glossary)에 있습니다.
+고려대학교 도메인(korea.ac.kr)에 있는 강의 자료 사이트입니다.
+학습자가 2026년 12월 4일에 학습 참고 자료로 추가했습니다.
+`AGENTS.md`의 `.ac.kr` 도메인 규칙에 해당합니다.
 
-| 도메인                 | 자료                                 |
-| ---------------------- | ------------------------------------ |
-| wikidocs.net           | WikiDocs 책 22010, 6651, 14021, 9091 |
-| ttlab.hopto.org        | ttlab 블로그 robotics 태그           |
-| www.techrraforming.com | Techrraforming 학습 트랙             |
+- 구성: 첫 페이지가 사이트 맵입니다. 2018년부터 2026년까지 연도별 강의 자료와 프로그래밍 언어(파이썬, 자바스크립트, 리액트 네이티브) 자료를 링크합니다. 확인한 강의 자료의 저작권 표시는 Daeki Yoon입니다.
+- [딥러닝 개론 및 연습](https://compmath.korea.ac.kr/deeplearning/index.html): 사이트 맵의 2023년과 2024년에 있습니다. 강의 목표는 파이썬 프로그래밍과 기계학습에 필요한 수학적 배경 지식을 익히는 것입니다. 파이썬과 NumPy, 퍼셉트론(perceptron), 신경망, 경사하강법, 역전파, 컨볼루션 신경망을 다룹니다. 참고 문서로 "밑바닥부터 시작하는 딥러닝"과 오일석의 "기계학습"을 적었습니다. 사이트 맵에는 응용수학(딥러닝 기초) 2019년, 2021년, 2022년 자료도 있습니다. 2022년 자료의 목차는 딥러닝 개론 및 연습과 같습니다.
+- [데이터과학](https://compmath.korea.ac.kr/data-science/index.html): 사이트 맵의 2025년과 2026년에 있습니다. 파이썬 기초, 함수, NumPy 배열 연산과 그래프 그리기, 무작위수를 다룹니다.
+- 쓰는 곳: Deep Learning 교재의 앞부분(파이썬, NumPy, 신경망 기초)을 준비할 때 찾아봅니다. 아직 쓴 수업은 없습니다.
+- 가져오는 방법: 2026년 12월 4일 클라우드 세션에서 curl로 바로 받았습니다.
+
+## 용어 규칙 사이트
+
+아래 사이트는 한국어 용어의 표기를 정하는 데 씁니다.
+표기 횟수와 고르는 규칙은 [용어집](/lessons/glossary)에 있습니다.
+2026년 12월 4일부터는 수업 내용에도 씁니다.
+교재의 내용이 틀렸거나, 빠졌거나, 어려워서 선행지식이 필요한 곳에 이 사이트의 내용을 함께 넣습니다(찾는 순서 4).
+
+| 도메인                 | 자료                                                                                                                                                                           | 용어 집계               |
+| ---------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ | ----------------------- |
+| wikidocs.net           | WikiDocs 책 [22010](https://wikidocs.net/book/22010), [6651](https://wikidocs.net/book/6651), [14021](https://wikidocs.net/book/14021), [9091](https://wikidocs.net/book/9091) | 반영했습니다            |
+| ttlab.hopto.org        | [ttlab 블로그 robotics 태그](https://ttlab.hopto.org/blog/tag/robotics)                                                                                                        | 반영했습니다            |
+| www.techrraforming.com | [Techrraforming 학습 트랙](https://www.techrraforming.com/tracks)                                                                                                              | 반영했습니다            |
+| wikidocs.net           | WikiDocs 책 [5942](https://wikidocs.net/book/5942)                                                                                                                             | 다음 집계 때 확인합니다 |
+| pasus.tistory.com      | [pasus 블로그 글 35](https://pasus.tistory.com/m/35)                                                                                                                           | 다음 집계 때 확인합니다 |
+| pythonprogramming.net  | [Raspberry Pi와 GoPiGo 로봇 튜토리얼 소개](https://pythonprogramming.net/robotics-raspberry-pi-tutorial-gopigo-introduction/)                                                  | 다음 집계 때 확인합니다 |
+
+마지막 세 곳은 2026년 12월 4일에 추가했습니다.
+같은 날 클라우드 세션에서는 세 곳 모두 접속이 막혀서 제목과 내용을 아직 확인하지 못했습니다.
+그래서 세 곳의 이름은 주소를 보고 붙였습니다.

@@ -13,6 +13,12 @@ researchgate.net
 *.researchgate.net
 sciencedirect.com
 *.sciencedirect.com
+wikidocs.net
+ttlab.hopto.org
+techrraforming.com
+*.techrraforming.com
+pasus.tistory.com
+pythonprogramming.net
 ui.shadcn.com
 nextjs.org
 docs.astral.sh

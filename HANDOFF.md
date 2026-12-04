@@ -1,6 +1,6 @@
 # HANDOFF
 
-마지막 갱신: 2026-12-04 18:30 KST. 작업자: Hermes 데스크톱 앱.
+마지막 갱신: 2026-12-04 19:00 KST. 작업자: Claude Code(클라우드 세션).
 
 ## 진행 중인 요청
 
@@ -15,6 +15,9 @@
    - https://wikidocs.net/book/6651
    - https://wikidocs.net/book/14021
    - https://wikidocs.net/book/9091
+   - https://pythonprogramming.net/robotics-raspberry-pi-tutorial-gopigo-introduction/ (17번에서 추가)
+   - https://wikidocs.net/book/5942 (17번에서 추가)
+   - https://pasus.tistory.com/m/35 (17번에서 추가)
 4. 사이트 조회가 막히면 시도할 방법을 추가합니다. LangChain Deep Agents의 브라우저 사용과 OpenCode Browse입니다.
 5. 페이지 스택에 Prettier 설정을 추가합니다. prettier-plugin-tailwindcss(다른 플러그인보다 마지막에 로드)와 `.editorconfig`입니다.
 6. Next.js + shadcn/ui 결과물과 Docusaurus 결과물을 같은 수업 하나로 비교합니다.
@@ -28,8 +31,19 @@
 14. 휴대폰에서 GNU Octave, Scilab Xcos, MuJoCo를 원격 제어할 수 있는지 확인합니다. 2026-12-04 오후에 Claude Code 클라우드 세션에서 확인했고, 사용법을 README.md 4.4절에 적었습니다. 완료했습니다.
 15. 만든 학습 자료를 미리 빌드해 두고 휴대폰에서 원격으로 바로 볼 수 있게 합니다. 학습자 원문: "제작된 학습자료를 미리 Transpile 해 놓아, 모바일에서 원격으로 바로 조회할 수 있어야 한다". 두 사이트를 GitHub Pages에 올렸습니다. 완료했습니다.
 16. 학습 자료를 만들 때 영문 위키백과("학습자료를 제작할 때 영문 wikipedia.org도 참고한다")와 다른 .edu 강의 자료도 참고합니다. 수업에 쓴 도메인은 다음 주제를 준비할 때 찾아볼 명단으로 관리합니다. MIT OCW는 "모든 진도가 올라와 있으면서 내용이 정확한 것 중에서 가장 최근 학기 자료 위주로" 씁니다. fau.edu는 Retrieval fallback이 필요할 수 있습니다. 명단과 수업 보강은 완료했습니다. AGENTS.md 반영은 학습자 승인을 기다립니다.
+17. 용어 규칙 사이트(3번)에 세 곳을 추가합니다. 핵심 교재(Modern Robotics, Deep Learning)의 내용이 틀렸거나, 빠졌거나, 어려워서 선행지식이 필요하면 용어 규칙 사이트의 내용도 학습 자료에 결합합니다. compmath.korea.ac.kr도 학습 참고 자료로 명단에 넣습니다. 학습자 원문: "용어규칙 사이트에 들어있는 내용 또한 학습자료 생성에 결합한다", "https://compmath.korea.ac.kr 도 학습 참고자료로써 .ac.kr 규칙에 따라 관리목록에 넣는다". 규칙과 명단 반영은 완료했습니다. 새 세 사이트의 내용 확인과 용어 재집계는 남았습니다.
 
 ## 상태
+
+- 17번: 2026-12-04 18:40부터 19:00 KST까지 Claude Code 클라우드 세션에서 했습니다. 브랜치 `claude/keen-davinci-l8if32`에 push했고 main에는 아직 합치지 않았습니다.
+  - 규칙: AGENTS.md의 Sources 절에 "Terminology-rule sites" 소절을 만들었습니다. 아홉 사이트를 적고, 교재가 틀렸거나 빠졌거나 선행지식이 필요한 곳에 그 내용을 함께 쓰게 했습니다. 보충하는 교재의 절, 쪽, 식을 적고, 페이지 주소를 붙이고, 호스트를 명단에 넣습니다. 교재가 틀렸다고 쓰기 전에는 수업이 인용한 판의 정오표(errata)를 봅니다. Korean terminology 절은 이 소절을 가리키게 고쳤습니다. 16번의 미반영 변경과 충돌을 줄이려고 기존 줄은 한 줄만 바꿨습니다.
+  - 명단(`content/lessons/sources.md`): 찾는 순서에 4단계를 넣었습니다. "용어 조사에만 쓰는 곳" 절을 "용어 규칙 사이트"로 바꾸고 세 곳을 더했습니다. 보충 자료에 compmath.korea.ac.kr 절을 만들었습니다. 교재 표 아래에 판, 정오표, 틀린 곳, 선행지식 메모를 넣었습니다.
+  - compmath.korea.ac.kr: 첫 페이지는 2018년부터 2026년까지의 강의 자료 사이트 맵입니다. 이 학습에 가까운 자료는 딥러닝 개론 및 연습(2023년, 2024년)과 데이터과학(2025년, 2026년)입니다. `*.ac.kr`이 허용되어 있어 클라우드에서 curl로 받았습니다.
+  - 교재 판: 수업은 2017년 5월 3일 공개본(`MR.pdf`)을 인용합니다. 위키가 지금 내려받게 하는 판은 2019년 12월 30일 개정판(`MR-v2.pdf`)입니다. 수업이 인용한 식 22개, 예제 3개, 절 4개를 두 판에서 비교했습니다. 절, 식, 예제 번호와 PDF 쪽 번호는 같고, 인쇄된 쪽 번호는 개정판이 2쪽 작습니다.
+  - 정오표: 2017년판 정오표(Modern Robotics Errata, First Edition Version 1, 2020-04-14 수정)를 끝까지 읽었습니다. 수업 1, 2가 인용한 식과 예제에 해당하는 항목은 없습니다. 예제 4.1의 표는 관절 3의 $v_3$을 $(0, L_2, 0)$으로 적었고 $(0, -L_2, 0)$이 맞습니다. 명단의 교재 절에 적었습니다.
+  - 수업 2 고침: "이 차이는 교재 4.1.2절에서 다시 나옵니다"를 "4.1.3절의 식 (4.16)"으로 고쳤습니다. 2017년판에서 4.1.2절은 Examples이고, 물체 좌표계 형태의 PoE(식 (4.16))는 4.1.3절 Second Formulation: Screw Axes in the End-Effector Frame에 있습니다. 다음 단계 3번도 같이 고쳤습니다.
+  - 용어집: 세 곳이 추가되었고 다음 집계 때 확인한다는 문단을 넣었습니다.
+  - 접속: 이 세션의 환경은 기본 환경(Default)입니다. 허용 호스트는 `*.anthropic.com`, `*.claude.ai`, `*.edu`, `*.ac.kr`와 패키지 저장소입니다. pythonprogramming.net, wikidocs.net, pasus.tistory.com, www.deeplearningbook.org는 프록시가 403으로 막았습니다. 규칙에 따라 우회하지 않았습니다. `scripts/cloud-allowed-domains.txt`에 용어 규칙 사이트의 호스트 6줄을 추가했습니다.
 
 - 15번: 두 사이트를 GitHub Pages에 올렸습니다. main에 push할 때마다 `.github/workflows/pages.yml`이 테스트, 출처 검사, 정적 빌드, 배포를 합니다.
   - 주소: Next.js 판 https://kwangseok-won.github.io/ai-robotics-study/lessons/, Docusaurus 판 https://kwangseok-won.github.io/ai-robotics-study/docusaurus/lessons/. 사이트 첫 주소는 Next.js 판 수업 목록으로 넘어갑니다.
@@ -87,12 +101,16 @@
 
 ## 다음 단계
 
-1. 학습자가 정합니다: AGENTS.md 변경(16번)을 반영할지 정합니다. 반영하면 `git add AGENTS.md`로 커밋하고 push합니다. 반영하지 않으면 `git checkout -- AGENTS.md`로 되돌립니다.
+1. 학습자가 정합니다: AGENTS.md 변경(16번)을 반영할지 정합니다. 반영하면 `git add AGENTS.md`로 커밋하고 push합니다. 반영하지 않으면 `git checkout -- AGENTS.md`로 되돌립니다. 17번의 AGENTS.md 변경이 main에 먼저 합쳐지면, 16번 변경을 커밋한 뒤 `git pull`로 합칩니다. 충돌이 나면 두 변경을 모두 남깁니다.
 2. 백업 저장소 `ai-robotics-study-sha256`을 지울지는 학습자가 정합니다.
-3. 세 번째 수업 후보는 4.1.2절(말단장치 좌표계 기준 PoE)입니다. 두 번째 수업에서 $\mathrm{Rot}(\hat{\omega},\theta)$를 앞에 곱할 때와 뒤에 곱할 때의 차이를 미리 다뤘습니다. 행렬 로그(3.2.3.3절, 3.3.3.2절)는 필요할 때 다룹니다. 보충 자료는 `content/lessons/sources.md`의 찾는 순서대로 찾고, 새 도메인을 명단에 추가합니다.
+3. 세 번째 수업 후보는 4.1.3절(말단장치 좌표계 기준 PoE, 식 (4.16))입니다. 그 앞의 4.1.2절은 예제 모음입니다. 예제 4.1을 쓰면 2017년판 표의 $v_3$ 부호 오류를 함께 적습니다(17번). 두 번째 수업에서 $\mathrm{Rot}(\hat{\omega},\theta)$를 앞에 곱할 때와 뒤에 곱할 때의 차이를 미리 다뤘습니다. 행렬 로그(3.2.3.3절, 3.3.3.2절)는 필요할 때 다룹니다. 보충 자료는 `content/lessons/sources.md`의 찾는 순서대로 찾고, 새 도메인을 명단에 추가합니다.
 4. PC에서 MuJoCo 웹 뷰어를 실제 휴대폰으로 확인합니다. PC에서 `uvx --python 3.12 --from mujoco-studio==4.1.0 mujoco-studio <모델.xml> --gfx web --port 8080`을 실행하고, 같은 Wi-Fi에 연결한 휴대폰 브라우저에서 `http://<PC의 IP>:8080`을 엽니다. 인증이 없으므로 집 Wi-Fi에서만 켜고, 다 쓰면 Ctrl+C로 끕니다. PC에 이미 있는 `C:/opt/usr/mujoco/bin/mujoco_studio.exe`에 같은 기능이 있는지도 확인합니다.
 5. 학습자가 정합니다: AGENTS.md의 Learner's PC 절에 Octave 그림 저장은 `octave.exe --no-gui`로 한다는 내용을 넣을지 정합니다. 지금은 README.md 3절에만 적었습니다.
 6. 선택: `opt` 폴더가 클라우드 세션에 제공되지 않는 원인을 확인합니다. PC의 Claude 앱을 업데이트한 뒤 다시 확인합니다. 원인이 확실하지 않아 업데이트로 해결되지 않을 수 있습니다.
+7. 17번에서 추가한 용어 규칙 사이트 세 곳(WikiDocs 책 5942, https://pasus.tistory.com/m/35, pythonprogramming.net 튜토리얼)을 열어 제목, 언어, 내용을 확인하고 명단의 이름을 고칩니다. 그 다음 `tools/terms/crawl.py`에 넣어 용어를 다시 세고 용어집을 갱신합니다. 클라우드의 기본 환경에서는 접속이 막혀 있으므로 PC에서 하거나, 클라우드 환경의 Allowed domains에 `scripts/cloud-allowed-domains.txt`를 반영한 뒤에 합니다.
+8. 17번 규칙을 수업 1, 2에 적용합니다. 교재가 틀렸거나, 빠졌거나, 선행지식이 필요한 곳을 찾고, 용어 규칙 사이트와 명단의 자료로 보충할지 정합니다.
+9. 학습자가 정합니다: 수업의 교재 판을 2017년 5월판으로 둘지, 위키가 지금 제공하는 2019년 개정판으로 바꿀지 정합니다. 바꾸면 인용한 곳의 인쇄 쪽 번호가 2씩 줄고 PDF 링크가 `MR-v2.pdf`로 바뀝니다. PDF 쪽 번호(`#page=`)는 그대로입니다.
+10. 17번 변경을 main에 합칩니다. 지금은 브랜치 `claude/keen-davinci-l8if32`에만 있습니다.
 
 ## 실행 방법
 
