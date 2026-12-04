@@ -1,6 +1,6 @@
 # HANDOFF
 
-마지막 갱신: 2026-12-04 22:31 KST. 작업자: Claude Code(클라우드 세션).
+마지막 갱신: 2026-12-05 01:11 KST. 작업자: Claude Code(클라우드 세션).
 
 ## 진행 중인 요청
 
@@ -35,8 +35,19 @@
 17. 용어 규칙 사이트(3번)에 세 곳을 추가합니다. 핵심 교재(Modern Robotics, Deep Learning)의 내용이 틀렸거나, 빠졌거나, 어려워서 선행지식이 필요하면 용어 규칙 사이트의 내용도 학습 자료에 결합합니다. compmath.korea.ac.kr도 학습 참고 자료로 명단에 넣습니다. 학습자 원문: "용어규칙 사이트에 들어있는 내용 또한 학습자료 생성에 결합한다", "https://compmath.korea.ac.kr 도 학습 참고자료로써 .ac.kr 규칙에 따라 관리목록에 넣는다". 규칙과 명단 반영은 완료했습니다. 새 사이트 가운데 클라우드에서 열리는 두 곳의 확인과 재집계는 18번에서 했습니다. WikiDocs 책 5942는 남았습니다.
 18. 학습자가 클라우드 환경의 네트워크를 모든 호스트 허용으로 바꿨습니다. MIT OCW 18.06 Linear Algebra(2010년 봄)를 선행지식 보충 자료 후보로, Jinyong Jeong의 블로그를 보충 자료이자 용어 자료로 추가합니다. 학습자 원문: "잠재적 선행 보충 자료 https://ocw.mit.edu/courses/18-06-linear-algebra-spring-2010/", "보충 및 용어자료 https://jinyongjeong.github.io/about/". 명단 반영과 용어 재집계는 완료했습니다. WikiDocs 책 5942는 학습자 PC에서 셉니다.
 19. wikidocs.net의 Cloudflare 확인 화면을 우회해 WikiDocs 책 5942를 받아 봅니다. 학습자 원문: "wikidocs.net에 우회 시도". 사이트의 보호 장치를 무력화하지 않는 경로는 클라우드에서 모두 막혀 있었습니다. 웹 검색으로 제목만 확인했습니다. 책 내용은 학습자 PC에서 받습니다.
+20. 다음 페이지를 학습 보강 자료로 씁니다. 학습자 원문: "아래의 내용도 학습 보강 자료로 사용". 진행 중입니다.
+    - https://en.wikipedia.org/wiki/Robotics
+    - https://web.pdx.edu/~erdman/
+    - https://textbooks.math.gatech.edu/ila/
+    - https://web.mit.edu/8.286/www/lecn18/
+    - https://web.mit.edu/8.286/www/index.html
 
 ## 상태
+
+- 20번: 2026-12-05 01:11 KST에 Claude Code 클라우드 세션에서 시작했습니다. 브랜치 `claude/keen-davinci-l8if32`에서 합니다.
+  - 계획: 네 자료(위키백과 Robotics, Erdman의 교재, Interactive Linear Algebra, MIT 8.286)를 서브에이전트 4개가 나눠 끝까지 읽습니다. 교재(Modern Robotics 2017년판)의 어느 절, 쪽, 식을 보충하는지 PDF에서 확인합니다. 결과를 참고 자료 명단에 넣고, 맞는 곳은 수업 1, 2의 더 읽을거리에 보탭니다.
+  - 모델: Fable 사용량 한도(12월 8일 03:00 KST 초기화)에 걸려 서브에이전트를 Opus로 바꿔 실행했습니다.
+  - 중단되면: 이 줄의 계획부터 다시 합니다. 받은 원문은 클라우드 세션의 임시 폴더에만 있으므로 다시 받습니다.
 
 - 19번: 2026-12-04 21:05부터 21:13 KST까지 Claude Code 클라우드 세션에서 했습니다. 브랜치 `claude/keen-davinci-l8if32`에 push했습니다. 학습자 요청에 따라 PR #2(https://github.com/Kwangseok-Won/ai-robotics-study/pull/2)로 main에 합쳤습니다.
   - 시도한 경로: curl은 403(`cf-mitigated: challenge`)을 받았습니다. 자동화 표시를 그대로 둔 브라우저(Playwright의 Chromium)는 사람 확인 화면(Turnstile)을 받았고, 25초를 기다려도 저절로 풀리지 않았습니다. 위키독스 공식 API(`https://wikidocs.net/api/v1/toc/5942`)도 같은 확인 화면을 받았습니다. archive.org 조회 API로는 2026-03-09에 저장한 사본이 있지만, 사본을 내려주는 web.archive.org는 클라우드 환경에서 세 번 모두 연결이 끊겼습니다.
