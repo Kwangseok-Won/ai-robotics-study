@@ -36,6 +36,9 @@ mjx-container[display="true"] {
   overflow-x: auto;
   overflow-y: hidden;
   margin: 1em 0;
+  /* Equations with \tag{} carry an inline min-width as wide as the formula; drop it so
+     the box keeps the column width and the formula scrolls inside it on phones. */
+  min-width: 0 !important;
 }
 
 mjx-container svg {

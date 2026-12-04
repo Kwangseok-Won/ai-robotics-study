@@ -6,6 +6,11 @@
   overflow-wrap: break-word;
 }
 
+/* Keep headings clear of the sticky header (h-14) after a table-of-contents jump. */
+.lesson :is(h2, h3) {
+  scroll-margin-top: 4.5rem;
+}
+
 /* MathJax SVG output: keep wide display equations scrollable on small screens.
    Tailwind preflight makes every svg a block, which would put inline math on its own line. */
 .lesson mjx-container[display="true"] {
@@ -13,11 +18,20 @@
   overflow-x: auto;
   overflow-y: hidden;
   margin: 1em 0;
+  /* Equations with \tag{} carry an inline min-width as wide as the formula; drop it so
+     the box keeps the column width and the formula scrolls inside it on phones. */
+  min-width: 0 !important;
 }
 
 .lesson mjx-container svg {
   display: inline;
   max-width: none;
+}
+
+/* Markdown tables (glossary) scroll sideways instead of widening the page on phones. */
+.lesson > table {
+  display: block;
+  overflow-x: auto;
 }
 
 /* Docusaurus-style admonitions rendered by lib/remark-callouts.ts. */

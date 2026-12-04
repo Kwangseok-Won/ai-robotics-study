@@ -5,7 +5,20 @@
     "build": {
       "dependsOn": ["^build"],
       "inputs": ["$TURBO_DEFAULT$", ".env*", "$TURBO_ROOT$/content/**"],
-      "outputs": [".next/**", "!.next/cache/**", "!.next/dev/**", "build/**"]
+      "env": [
+        "STATIC_EXPORT",
+        "BASE_PATH",
+        "DOCS_BASE_URL",
+        "DOCUSAURUS_URL",
+        "NEXTJS_URL"
+      ],
+      "outputs": [
+        ".next/**",
+        "!.next/cache/**",
+        "!.next/dev/**",
+        "out/**",
+        "build/**"
+      ]
     },
     "test": {
       "dependsOn": ["^test"]
