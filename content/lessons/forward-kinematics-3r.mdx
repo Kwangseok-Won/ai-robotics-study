@@ -16,8 +16,14 @@ description: Modern Robotics 4장 도입부의 평면 3R 로봇 팔을 삼각함
 
 ## 정기구학이란
 
+기구학(kinematics)은 물체의 움직임을 기하학적으로 기술하는 분야입니다.
+움직임을 일으키는 힘은 따지지 않습니다.
+힘이 움직임에 주는 영향은 동역학(dynamics)에서 다룹니다.
+영문 위키백과의 [Kinematics](https://en.wikipedia.org/wiki/Kinematics) 문서는 로봇 팔처럼 여러 부품이 관절로 이어진 시스템의 움직임을 기술하는 데도 기구학을 쓴다고 설명합니다.
+
 정기구학(forward kinematics)은 관절 변수(joint variable) 값으로 말단장치 좌표계의 위치와 방향을 구하는 계산입니다.
 순기구학이라고도 부릅니다.
+위키백과의 [Forward kinematics](https://en.wikipedia.org/wiki/Forward_kinematics) 문서는 관절 변수 값으로 말단장치의 위치를 구하는 계산이라고 정의합니다.
 말단장치(end-effector)는 로봇 팔 끝에 달린 그리퍼나 공구입니다.
 엔드이펙터라고도 부릅니다.
 회전 관절에서는 관절 변수가 관절 각도입니다.
@@ -26,6 +32,7 @@ description: Modern Robotics 4장 도입부의 평면 3R 로봇 팔을 삼각함
 3R은 회전 관절(revolute joint)이 세 개라는 뜻입니다.
 관절과 링크가 한 줄로 이어진 직렬 로봇(serial robot)입니다.
 교재는 이런 구조를 open chain이라고 부릅니다.
+위키백과의 Kinematics 문서는 링크를 관절로 이은 구조를 kinematic chain이라고 부르고, 로봇을 그 예로 듭니다.
 그림은 [교재 138쪽](https://hades.mech.northwestern.edu/images/7/7f/MR.pdf#page=156)에 있습니다.
 
 - 링크(link) 길이는 $L_1$, $L_2$, $L_3$입니다.
@@ -54,6 +61,44 @@ $$
 이때 정기구학은 식 (4.1)과 (4.2)입니다.
 위치와 방향이 모두 필요하면 세 식을 모두 씁니다.
 
+### 링크를 벡터로 보기
+
+식 (4.1)과 (4.2)는 벡터의 합으로 이해할 수 있습니다.
+물리학 입문 강의도 기구학을 점의 위치에서 시작합니다.
+MIT 8.01SC [Week 1의 3.1절](https://ocw.mit.edu/courses/8-01sc-classical-mechanics-fall-2016/pages/week-1-kinematics/3-1-coordinate-system-and-position-vector-in-2d/)은 좌표계를 원점 하나와 축 두 개로 정합니다.
+원점에서 물체까지 그린 벡터를 위치 벡터(position vector)라고 부릅니다.
+평면에서는 위치 벡터를 $\vec{r} = x\,\hat{x} + y\,\hat{y}$처럼 성분(component) 두 개로 씁니다.
+
+길이가 $L$이고 $\hat{x}$ 축에서 잰 각도가 $\alpha$인 벡터의 성분은 $(L\cos\alpha,\ L\sin\alpha)$입니다.
+반대로 성분 $(x, y)$에서 길이 $\sqrt{x^2+y^2}$와 각도를 구합니다.
+각도는 $\tan\alpha = y/x$를 만족합니다.
+$x < 0$이면 $\tan^{-1}(y/x)$에 $180^\circ$를 더해야 맞는 방향이 나옵니다.
+사분면을 따져 각도를 돌려주는 함수는 Octave의 `atan2(y, x)`와 Scilab의 `atan(y, x)`입니다.
+예를 들어 성분이 $(-3, 4)$이면 $\tan^{-1}(4/(-3)) = -53.13^\circ$이고, 맞는 각도는 여기에 $180^\circ$를 더한 $126.87^\circ$입니다.
+두 함수 모두 바로 $126.87^\circ$(라디안으로는 2.2143)를 돌려줍니다.
+같은 강의의 [Review: Vectors](https://ocw.mit.edu/courses/8-01sc-classical-mechanics-fall-2016/pages/review-vectors/) 0.5절과 0.6절이 이 변환을 다룹니다.
+
+벡터는 이어 붙여서 더합니다.
+A에서 B로, B에서 C로, C에서 D로 간 결과는 A에서 D로 간 것과 같습니다.
+Florida Atlantic University의 [Kinematics 강의 노트](https://home.fau.edu/yfily/web/teaching/General%20Physics/PHY2048%20Lecture%20Notes/PHY2048_2-Kinematics.pdf) 1.1절에 나오는 설명입니다.
+University of Vermont 물리 실험의 [Kinematics 매뉴얼](https://www.uvm.edu/~ldonfort/P21S20/2_Kinematics.pdf) 5쪽에도 예가 있습니다.
+$\hat{x}$ 방향으로 3 m, $\hat{y}$ 방향으로 4 m를 이어 가면 길이 5 m, 각도 $53.1^\circ$인 벡터가 됩니다.
+$\sqrt{3^2+4^2} = 5$이고 $\tan^{-1}(4/3) = 53.13^\circ$입니다.
+
+평면 3R 로봇 팔의 링크 세 개도 이렇게 벡터로 봅니다.
+$\theta_2$와 $\theta_3$은 앞 링크의 연장선에서 잰 각도입니다.
+그래서 $\hat{x}_0$ 축에서 잰 링크의 각도는 관절 각도를 차례로 더한 값입니다.
+
+| 링크 | 길이  | $\hat{x}_0$ 축에서 잰 각도   | 성분                                                                          |
+| ---- | ----- | ---------------------------- | ----------------------------------------------------------------------------- |
+| 1    | $L_1$ | $\theta_1$                   | $(L_1\cos\theta_1,\ L_1\sin\theta_1)$                                         |
+| 2    | $L_2$ | $\theta_1+\theta_2$          | $(L_2\cos(\theta_1+\theta_2),\ L_2\sin(\theta_1+\theta_2))$                   |
+| 3    | $L_3$ | $\theta_1+\theta_2+\theta_3$ | $(L_3\cos(\theta_1+\theta_2+\theta_3),\ L_3\sin(\theta_1+\theta_2+\theta_3))$ |
+
+원점에서 말단장치까지의 위치 벡터는 세 링크 벡터의 합입니다.
+$x$ 성분끼리 더하면 식 (4.1), $y$ 성분끼리 더하면 식 (4.2)입니다.
+말단장치의 방향 $\phi$는 마지막 링크의 각도이므로 식 (4.3)입니다.
+
 ## 방법 2. 동차변환행렬의 곱
 
 3차원 공간에서 움직이는 로봇은 삼각함수만으로 식을 세우기가 금방 어려워집니다.
@@ -77,6 +122,21 @@ $$
 
 $T_{34}$는 상수입니다.
 나머지 $T_{i-1,i}$는 관절 변수 $\theta_i$ 하나에만 의존합니다.
+
+위키백과의 Forward kinematics 문서도 직렬 로봇의 정기구학을 관절과 링크의 변환을 차례로 곱한 식으로 씁니다.
+링크 좌표계를 붙이는 규칙으로는 Denavit-Hartenberg 규칙이 널리 쓰입니다.
+DH 파라미터는 [교재 부록 C](https://hades.mech.northwestern.edu/images/7/7f/MR.pdf#page=603)(585쪽)에서 다룹니다.
+
+평면 운동만 다룰 때는 3×3 행렬로도 충분합니다.
+위키백과의 Kinematics 문서는 평면의 회전과 평행이동을 다음 행렬로 씁니다.
+
+$$
+T(\phi, d) = \begin{bmatrix} \cos\phi & -\sin\phi & d_x \\ \sin\phi & \cos\phi & d_y \\ 0 & 0 & 1 \end{bmatrix}
+$$
+
+식 (4.5)의 4×4 행렬에서 셋째 행과 셋째 열을 지우면 이 꼴이 됩니다.
+지운 행과 열은 $\hat{z}$ 방향 성분입니다.
+교재는 3차원 로봇과 같은 4×4 형식을 평면 로봇에도 씁니다.
 
 ## 방법 3. 지수 곱 공식 미리 보기
 
@@ -127,7 +187,13 @@ $$
 
 스크류 축을 고정된 베이스 좌표계에서 표현합니다.
 그래서 교재는 이 식을 PoE 공식의 공간 형식(space form)이라고 부릅니다.
-행렬 지수의 계산 방법은 교재 3장에서 다룹니다.
+
+위키백과의 [Product of exponentials formula](https://en.wikipedia.org/wiki/Product_of_exponentials_formula) 문서는 이 방법을 Roger W. Brockett이 1984년에 도입했다고 적습니다.
+장점으로는 좌표계를 베이스와 말단장치 두 개만 정한다는 점과 회전 관절과 직동 관절을 같은 방식으로 다룬다는 점을 듭니다.
+이 문서는 교재와 기호가 다릅니다.
+$M$ 자리에 $g_{st}(0)$을, 스크류 축 $\mathcal{S}_i$ 자리에 twist $\xi_i$를 씁니다.
+
+행렬 지수의 계산 방법은 교재 3장과 [다음 수업](/lessons/matrix-exponential)에서 다룹니다.
 이 수업에서는 결과가 방법 1과 같은지 확인합니다.
 
 ## 인터랙티브 실습
@@ -247,9 +313,44 @@ $x = L_1 = 1.0$, $y = L_2+L_3 = 1.2$, $\phi = 90^\circ$입니다. 첫 번째 링
 
 </details>
 
+**문제 5.** 실습의 **예제 자세** $\theta = (30^\circ, 45^\circ, -60^\circ)$에서 세 링크 벡터의 성분을 구하고 더하십시오. 링크 길이는 $L_1 = 1.0$, $L_2 = 0.8$, $L_3 = 0.4$입니다.
+
+<details>
+<summary>정답 보기</summary>
+
+$\hat{x}_0$ 축에서 잰 링크의 각도는 $30^\circ$, $30^\circ + 45^\circ = 75^\circ$, $75^\circ - 60^\circ = 15^\circ$입니다.
+
+| 링크 | 성분                                                        |
+| ---- | ----------------------------------------------------------- |
+| 1    | $(1.0\cos 30^\circ,\ 1.0\sin 30^\circ) = (0.8660,\ 0.5000)$ |
+| 2    | $(0.8\cos 75^\circ,\ 0.8\sin 75^\circ) = (0.2071,\ 0.7727)$ |
+| 3    | $(0.4\cos 15^\circ,\ 0.4\sin 15^\circ) = (0.3864,\ 0.1035)$ |
+
+세 벡터의 합은 $(1.4595,\ 1.3763)$입니다.
+Octave 출력의 $x$, $y$와 같습니다.
+표의 반올림한 값을 그대로 더하면 $y$가 1.3762로 나옵니다.
+반올림하기 전의 값을 더해야 1.3763이 됩니다.
+
+</details>
+
+## 더 읽을거리
+
+이 수업은 위치만 다룹니다.
+속도와 가속도를 아래 자료로 먼저 익혀 두면 교재 5장의 속도 기구학을 읽기 쉽습니다.
+
+- MIT 8.01SC의 [Week 1: Kinematics](https://ocw.mit.edu/courses/8-01sc-classical-mechanics-fall-2016/pages/week-1-kinematics/): 1차원과 2차원에서 위치, 속도, 가속도를 짧은 영상과 예제로 다룹니다.
+- Florida Atlantic University의 [Kinematics 강의 노트](https://home.fau.edu/yfily/web/teaching/General%20Physics/PHY2048%20Lecture%20Notes/PHY2048_2-Kinematics.pdf) 2.8절: 원 위를 움직이는 점의 위치를 $(R\cos\theta,\ R\sin\theta)$로 쓰고, 각속도를 $\omega = d\theta/dt$로 정의합니다. 실습 4단계에서 $\theta_2$만 움직일 때 끝점이 그리는 원이 이 경우입니다.
+- University of Vermont의 [Kinematics 실험 매뉴얼](https://www.uvm.edu/~ldonfort/P21S20/2_Kinematics.pdf): 휴대폰으로 찍은 영상에서 물체의 위치와 시간을 읽어 그래프를 그리는 실험입니다. 11쪽에서 가속도가 일정한 운동의 시간에 따른 속도 그래프를 수평선이라고 한 문장은 틀렸습니다. 가속도가 일정하면 기울어진 직선이 됩니다.
+- 영문 위키백과의 [Kinematics](https://en.wikipedia.org/wiki/Kinematics): 점의 위치, 속도, 가속도부터 평면과 3차원 강체의 움직임, kinematic chain까지 한 문서에서 정리합니다.
+
 ## 출처
 
 - Kevin M. Lynch, Frank C. Park. _Modern Robotics: Mechanics, Planning, and Control_. Cambridge University Press, 2017. 4장 도입부와 4.1.1절, 137~142쪽. [2017년 5월 공개본 PDF](https://hades.mech.northwestern.edu/images/7/7f/MR.pdf#page=155)
 - [Modern Robotics 강의 영상 목록](https://hades.mech.northwestern.edu/index.php/Modern_Robotics_Videos), Chapter 4.1.1
 - [Modern Robotics 라이브러리](https://github.com/NxRLab/ModernRobotics), MIT License
+- 영문 위키백과. [Kinematics](https://en.wikipedia.org/w/index.php?title=Kinematics&oldid=1383498860), [Forward kinematics](https://en.wikipedia.org/w/index.php?title=Forward_kinematics&oldid=1384651947), [Product of exponentials formula](https://en.wikipedia.org/w/index.php?title=Product_of_exponentials_formula&oldid=1356253030). 2026년 12월 4일에 읽은 판입니다.
+- MIT OpenCourseWare. [8.01SC Classical Mechanics](https://ocw.mit.edu/courses/8-01sc-classical-mechanics-fall-2016/), 2016년 가을. Review: Vectors 0.5절과 0.6절, Week 1 3.1절
+- Yaouen Fily. [Kinematics](https://home.fau.edu/yfily/web/teaching/General%20Physics/PHY2048%20Lecture%20Notes/PHY2048_2-Kinematics.pdf). Florida Atlantic University PHY2048 강의 노트, 2022년 10월 19일
+- Carolina Biological Supply Company. [Kinematics Investigation Manual](https://www.uvm.edu/~ldonfort/P21S20/2_Kinematics.pdf), 2019. University of Vermont Physics 21(2020년 여름) 실험 자료
+- 자료를 고른 이유와 읽은 판: [참고 자료 명단](/lessons/sources)
 - 용어 표기: [용어집](/lessons/glossary)

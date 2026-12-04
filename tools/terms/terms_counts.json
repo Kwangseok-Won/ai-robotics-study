@@ -72,6 +72,50 @@
     ]
    }
   },
+  "dynamics": {
+   "동역학": {
+    "total": 110,
+    "by_source": {
+     "robot-sw-engineer-exam": 10,
+     "python-ecosystem": 4,
+     "dl-bible-representation-learning": 1,
+     "robotics-tag": 36,
+     "techrraforming": 59
+    },
+    "examples": [
+     "https://wikidocs.net/475941",
+     "https://wikidocs.net/345050"
+    ]
+   },
+   "다이내믹스": {
+    "total": 1,
+    "by_source": {
+     "robotics-tag": 1
+    },
+    "examples": [
+     "https://ttlab.hopto.org/blog/culture/2026-05-16-ros2-robotics-stack-2026-jazzy-kilted-gazebo-moveit-isaac-sim-drake-foxglove-nav2-deep-dive"
+    ]
+   }
+  },
+  "position vector": {},
+  "vector component": {
+   "성분": {
+    "total": 50,
+    "by_source": {
+     "robot-sw-engineer-exam": 6,
+     "dl-computer-vision": 1,
+     "python-ecosystem": 1,
+     "dl-bible-representation-learning": 7,
+     "robotics-tag": 9,
+     "techrraforming": 26
+    },
+    "examples": [
+     "https://wikidocs.net/475911",
+     "https://wikidocs.net/475935"
+    ]
+   }
+  },
+  "kinematic chain": {},
   "Jacobian": {
    "자코비안": {
     "total": 82,

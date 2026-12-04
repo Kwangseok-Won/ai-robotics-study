@@ -28,8 +28,9 @@
   max-width: none;
 }
 
-/* Markdown tables (glossary) scroll sideways instead of widening the page on phones. */
-.lesson > table {
+/* Markdown tables (glossary, answers) scroll sideways instead of widening the page on phones. */
+.lesson > table,
+.lesson details > table {
   display: block;
   overflow-x: auto;
 }

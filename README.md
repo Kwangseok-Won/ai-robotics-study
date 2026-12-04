@@ -3,6 +3,7 @@
 Modern Robotics(Northwestern University)와 Deep Learning(deeplearningbook.org)을 따라가는 입문자용 학습 노트입니다. 수업마다 계산을 검증한 인터랙티브 실습 위젯과 GNU Octave, Scilab 예제를 함께 둡니다.
 
 - GitHub: https://github.com/Kwangseok-Won/ai-robotics-study
+- 휴대폰에서 보기: https://kwangseok-won.github.io/ai-robotics-study/ (1.1절)
 - 진행 상황과 다음 할 일: [HANDOFF.md](HANDOFF.md)
 - 에이전트가 따르는 작업 규칙: [AGENTS.md](AGENTS.md)
 
@@ -18,17 +19,37 @@ Modern Robotics(Northwestern University)와 Deep Learning(deeplearningbook.org)�
 | `packages/widgets/`            | 수업에 들어가는 인터랙티브 위젯입니다.                                                       |
 | `packages/ui/`                 | 두 사이트가 함께 쓰는 shadcn/ui 컴포넌트입니다.                                              |
 | `tools/terms/`                 | 한국어 용어 표기를 정할 때 쓴 수집, 집계 스크립트입니다.                                     |
+| `tools/sources/`               | 수업에 실린 링크가 참고 자료 명단에 있는지 검사하는 스크립트입니다.                          |
 | `third_party/modern-robotics/` | Modern Robotics 공식 MATLAB 코드입니다. 기준값을 만들 때 씁니다.                             |
 | `scripts/`                     | 클라우드 환경 설정 스크립트와 허용 도메인 목록입니다.                                        |
+| `.github/workflows/pages.yml`  | 두 사이트를 정적 HTML로 빌드해 GitHub Pages에 올리는 워크플로입니다.                         |
 
 지금 있는 수업은 다음과 같습니다.
 
 - 소개: `content/lessons/intro.md`
 - 평면 3R 로봇 팔의 정기구학(forward kinematics): `content/lessons/forward-kinematics-3r.mdx`
 - 회전과 강체 운동의 행렬 지수(matrix exponential): `content/lessons/matrix-exponential.mdx`
+- 참고 자료 명단: `content/lessons/sources.md`
 - 용어집: `content/lessons/glossary.md`
 
-## 1. 이 PC에서 수업 보기
+## 1. 수업 보기
+
+### 1.1 휴대폰이나 다른 기기에서 보기
+
+`main`에 push할 때마다 GitHub Actions가 테스트를 돌리고, 두 사이트를 정적 HTML로 미리 빌드해 GitHub Pages에 올립니다(`.github/workflows/pages.yml`). 휴대폰 브라우저로 바로 열 수 있고, 이 PC가 꺼져 있어도 됩니다.
+
+- Next.js 판: https://kwangseok-won.github.io/ai-robotics-study/lessons/
+- Docusaurus 판: https://kwangseok-won.github.io/ai-robotics-study/docusaurus/lessons/
+
+좁은 화면에서는 Next.js 판의 위쪽 **수업 목록**과 **이 페이지의 목차**를 눌러 펼칩니다. Docusaurus 판은 왼쪽 위 메뉴 버튼을 씁니다. 머리글의 **Docusaurus 판**, **Next.js 판** 링크로 두 사이트를 오갑니다.
+
+push한 뒤 사이트에 반영되기까지 몇 분 걸립니다. 진행 상황은 저장소의 Actions 탭이나 다음 명령으로 봅니다.
+
+```bash
+gh run list --workflow pages.yml --limit 3
+```
+
+### 1.2 이 PC에서 띄우기
 
 준비물은 Node.js 20.9 이상과 pnpm 12.26.0입니다. 이 PC에는 Node 26과 pnpm 12가 설치되어 있습니다. pnpm이 없으면 `npm install -g pnpm@12.26.0`으로 설치합니다.
 
@@ -52,10 +73,11 @@ pnpm --filter docs exec docusaurus start --port 3001
 ## 2. 검사하기
 
 ```bash
-pnpm test           # 26 kinematics tests against the Octave reference values
+pnpm test           # 28 kinematics tests against the Octave reference values
 pnpm typecheck      # type check every package
 pnpm format:check   # Prettier check (pnpm format fixes it)
 pnpm build          # build both sites
+python tools/sources/check_sources.py   # every cited host is in content/lessons/sources.md
 ```
 
 ## 3. Octave와 Scilab 예제 실행
@@ -208,6 +230,7 @@ MUJOCO_GL=egl uv run --no-project --python 3.12 --with mujoco==3.17.0 python <�
 | -------------------------------------------------------------------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
 | Codex Cloud 환경 준비가 "Environment setup encountered a problem"으로 끝남 | 저장소가 SHA-256 형식이면 Codex Cloud가 준비하지 못합니다. `git rev-parse --show-object-format`의 결과가 `sha1`인지 확인합니다. 이 저장소는 2026-12-04에 SHA-1로 옮겼고, 원래 저장소는 `ai-robotics-study-sha256`으로 보관했습니다. |
 | 휴대폰에서 이 PC 환경이 오프라인으로 보임                                  | 원격 제어가 꺼져 있습니다. 4.3의 명령으로 다시 켭니다.                                                                                                                                                                              |
+| 휴대폰 사이트에 새 수업이 보이지 않음                                      | 배포가 아직 끝나지 않았거나 실패했습니다. `gh run list --workflow pages.yml`로 상태를 보고, 실패했으면 `gh run view <id> --log-failed`로 원인을 봅니다.                                                                             |
 | Next.js 빌드가 글꼴을 내려받지 못함                                        | `next/font/google` 대신 `geist` 패키지의 로컬 글꼴을 씁니다.                                                                                                                                                                        |
 | 도구가 `/tmp`를 `C:\tmp`로 읽음                                            | `C:/Users/user/AppData/Local/...`처럼 Windows 경로를 넘깁니다.                                                                                                                                                                      |
 | Scilab에서 `-nwni` 옵션 오류                                               | 지원이 끝난 옵션입니다. `-nb -quit -f`를 씁니다.                                                                                                                                                                                    |

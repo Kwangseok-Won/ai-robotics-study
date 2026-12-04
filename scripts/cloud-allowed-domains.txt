@@ -2,6 +2,7 @@
 *.gov
 *.mil
 *.ac.kr
+en.wikipedia.org
 arxiv.org
 *.arxiv.org
 deeplearningbook.org

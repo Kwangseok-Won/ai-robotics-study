@@ -9,6 +9,7 @@ import {
   planar3rJointPoints,
   planar3rPoE,
   planar3rTrig,
+  radToDeg,
   wrapToPi,
   type JointAngles,
   type LinkLengths,
@@ -80,6 +81,36 @@ describe("planar 3R forward kinematics", () => {
     expect(t[1][3].toFixed(4)).toBe("1.3763")
     expect(t[0][0].toFixed(4)).toBe("0.9659")
     expect(t[1][0].toFixed(4)).toBe("0.2588")
+  })
+
+  it("link vectors of the example pose add up to the tip (lesson 1, problem 5)", () => {
+    const points = planar3rJointPoints([1, 0.8, 0.4], toRad([30, 45, -60]))
+    const links = [0, 1, 2].map((i) => {
+      const a = points[i]!
+      const b = points[i + 1]!
+      return [b[0] - a[0], b[1] - a[1]]
+    })
+    const shown = links.map(([x, y]) => [x!.toFixed(4), y!.toFixed(4)])
+    expect(shown).toEqual([
+      ["0.8660", "0.5000"],
+      ["0.2071", "0.7727"],
+      ["0.3864", "0.1035"],
+    ])
+    const sum = links.reduce((s, [x, y]) => [s[0]! + x!, s[1]! + y!], [0, 0])
+    expect(sum[0]!.toFixed(4)).toBe("1.4595")
+    expect(sum[1]!.toFixed(4)).toBe("1.3763")
+    // Adding the rounded components gives 1.3762, as the answer warns.
+    const roundedY = shown.reduce((s, [, y]) => s + Number(y), 0)
+    expect(roundedY.toFixed(4)).toBe("1.3762")
+  })
+
+  it("a 5 m vector at 53.13 degrees has components (3, 4) (lesson 1, link vectors)", () => {
+    const angle = Math.atan2(4, 3)
+    expect(radToDeg(angle).toFixed(2)).toBe("53.13")
+    expect(radToDeg(angle).toFixed(1)).toBe("53.1")
+    const p = planar3rTrig([5, 0, 0], [angle, 0, 0])
+    expect(p.x).toBeCloseTo(3, 12)
+    expect(p.y).toBeCloseTo(4, 12)
   })
 })
 
