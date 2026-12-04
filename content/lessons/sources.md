@@ -135,18 +135,25 @@ Jinyong Jeong의 블로그입니다.
 | wikidocs.net           | WikiDocs 책 [22010](https://wikidocs.net/book/22010), [6651](https://wikidocs.net/book/6651), [14021](https://wikidocs.net/book/14021), [9091](https://wikidocs.net/book/9091) | 한국어                     | 반영했습니다                   |
 | ttlab.hopto.org        | [ttlab 블로그 robotics 태그](https://ttlab.hopto.org/blog/tag/robotics)                                                                                                        | 한국어                     | 반영했습니다                   |
 | www.techrraforming.com | [Techrraforming 학습 트랙](https://www.techrraforming.com/tracks)                                                                                                              | 한국어                     | 반영했습니다                   |
-| wikidocs.net           | WikiDocs 책 [5942](https://wikidocs.net/book/5942)                                                                                                                             | 확인하지 못했습니다        | 학습자 PC에서 셉니다           |
+| wikidocs.net           | WikiDocs 책 [5942](https://wikidocs.net/book/5942), 검색 결과의 제목은 "인공지능(AI) & 머신러닝(ML) 사전"                                                                      | 한국어(검색 결과 기준)     | 학습자 PC에서 셉니다           |
 | pasus.tistory.com      | Deep Campus 블로그의 글 ["\[Discrete-Time\] 최적제어 문제"](https://pasus.tistory.com/m/35)                                                                                    | 한국어                     | 반영했습니다                   |
 | pythonprogramming.net  | [Robotics with Python Raspberry Pi and GoPiGo](https://pythonprogramming.net/robotics-raspberry-pi-tutorial-gopigo-introduction/) 7편                                          | 영어                       | 반영했습니다(한국어 표기 없음) |
 | jinyongjeong.github.io | [Jinyong Jeong 블로그](https://jinyongjeong.github.io/about/)의 SLAM, Math, Paper Review 태그 글 24편(위 보충 자료 절)                                                         | 한국어, 용어는 대부분 영어 | 반영했습니다                   |
 
 아래 네 곳은 2026년 12월 4일에 추가했습니다.
 같은 날 클라우드 환경의 네트워크 제한을 푼 뒤에 제목과 내용을 확인했습니다.
+책 5942는 웹 검색으로 제목만 확인했습니다.
 
 ### wikidocs.net 책 5942
 
-- 2026년 12월 4일 클라우드 세션에서 wikidocs.net은 책 5942와 이미 센 책 22010의 목차 페이지에 Cloudflare 확인 화면(HTTP 403)을 돌려주었습니다. 네트워크 제한을 푼 뒤의 결과입니다. 웹 검색에서도 책 제목을 찾지 못했습니다. 제목과 내용은 학습자 PC에서 확인합니다.
-- robots.txt는 모든 사용자 에이전트(`User-agent: *`)의 수집을 허용하고, Content-Signal로 AI 학습(ai-train)은 허용하지 않습니다. 이 저장소는 받은 본문을 저장소에 올리지 않고 용어 횟수만 올립니다.
+- 제목: 웹 검색 결과에 나온 제목은 "인공지능(AI) & 머신러닝(ML) 사전"입니다. 검색 결과의 소개 문구는 "머신러닝, 딥러닝 등 인공지능 분야의 주요 용어를 정리합니다"입니다. 검색 결과로 보면 영어 용어와 한국어 번역을 함께 적은 사전입니다. 본문은 아직 읽지 못했으므로 학습자 PC에서 확인합니다.
+- 클라우드 접속: 2026년 12월 4일 클라우드 세션에서 wikidocs.net은 책 5942와 이미 센 책 22010의 목차 페이지에 Cloudflare 확인 화면(HTTP 403)을 돌려주었습니다. 네트워크 제한을 푼 뒤의 결과입니다.
+- 다른 경로: 같은 날 학습자의 요청으로 다른 경로도 시도했습니다.
+  - 자동화 표시를 그대로 둔 브라우저(Playwright의 Chromium)는 사람 확인 화면(Turnstile)을 받았습니다. 25초를 기다려도 저절로 풀리지 않았습니다.
+  - 위키독스의 공식 API 주소(`https://wikidocs.net/api/v1/toc/5942`)도 같은 확인 화면을 돌려주었습니다.
+  - 인터넷 아카이브에는 2026년 3월 9일에 저장한 사본이 있습니다(archive.org 조회 API). 사본을 내려주는 web.archive.org는 클라우드 환경에서 세 번 모두 연결이 끊겼습니다.
+  - 확인 화면을 자동으로 풀거나 자동화 도구를 사람의 브라우저처럼 꾸미는 방법은 쓰지 않았습니다. 이 확인 화면은 자동화된 접속을 걸러 내려고 사이트가 둔 장치입니다.
+- robots.txt: 모든 사용자 에이전트(`User-agent: *`)의 수집을 허용합니다. Content-Signal은 `search=yes,ai-train=no,use=reference`입니다. AI 학습용 수집기(ClaudeBot, GPTBot 등)는 막고, 사이트가 "AI 검색/답변 봇"으로 묶은 PerplexityBot, ChatGPT-User, Claude-SearchBot 등은 허용합니다. 이 저장소는 받은 본문을 저장소에 올리지 않고 용어 횟수만 올립니다.
 
 ### pasus.tistory.com
 
