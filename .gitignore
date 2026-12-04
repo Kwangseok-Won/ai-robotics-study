@@ -1,2 +1,26 @@
 # Personal Claude Code instructions stay on this machine.
 CLAUDE.local.md
+
+# Dependencies and build output
+node_modules/
+.pnpm-store/
+.turbo/
+.next/
+out/
+build/
+dist/
+coverage/
+*.tsbuildinfo
+next-env.d.ts
+
+# Local environment files
+.env
+.env*.local
+
+# Terminology corpus: copies of third-party pages, rebuilt by tools/terms/crawl.py
+tools/terms/*.jsonl
+
+# Editors and OS
+.DS_Store
+.vscode/
+.idea/

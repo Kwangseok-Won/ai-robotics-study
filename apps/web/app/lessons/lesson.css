@@ -1,0 +1,87 @@
+/* Lesson content styles that Tailwind Typography does not cover. */
+
+/* Korean line breaking: break between words, never inside a word. */
+.lesson {
+  word-break: keep-all;
+  overflow-wrap: break-word;
+}
+
+/* MathJax SVG output: keep wide display equations scrollable on small screens.
+   Tailwind preflight makes every svg a block, which would put inline math on its own line. */
+.lesson mjx-container[display="true"] {
+  display: block;
+  overflow-x: auto;
+  overflow-y: hidden;
+  margin: 1em 0;
+}
+
+.lesson mjx-container svg {
+  display: inline;
+  max-width: none;
+}
+
+/* Docusaurus-style admonitions rendered by lib/remark-callouts.ts. */
+.lesson .callout {
+  --callout: #64748b;
+  margin: 1.5rem 0;
+  padding: 0.75rem 1rem;
+  border-left: 4px solid var(--callout);
+  border-radius: 0.5rem;
+  background: color-mix(in srgb, var(--callout) 8%, transparent);
+}
+
+.lesson .callout-info {
+  --callout: #3b82f6;
+}
+
+.lesson .callout-tip {
+  --callout: #16a34a;
+}
+
+.lesson .callout-warning,
+.lesson .callout-caution {
+  --callout: #d97706;
+}
+
+.lesson .callout-danger {
+  --callout: #dc2626;
+}
+
+.lesson .callout > :first-child {
+  margin-top: 0;
+}
+
+.lesson .callout > :last-child {
+  margin-bottom: 0;
+}
+
+.lesson .callout-title {
+  font-weight: 600;
+}
+
+/* Collapsible answers. */
+.lesson details {
+  margin: 0.75rem 0 1.5rem;
+  padding: 0.5rem 1rem;
+  border: 1px solid var(--border);
+  border-radius: 0.5rem;
+}
+
+.lesson summary {
+  cursor: pointer;
+  font-weight: 600;
+}
+
+/* Shiki dual themes: switch token colors with the dark class from next-themes. */
+.dark .lesson .shiki,
+.dark .lesson .shiki span {
+  color: var(--shiki-dark) !important;
+  background-color: var(--shiki-dark-bg) !important;
+  font-style: var(--shiki-dark-font-style) !important;
+  font-weight: var(--shiki-dark-font-weight) !important;
+  text-decoration: var(--shiki-dark-text-decoration) !important;
+}
+
+.lesson pre.shiki {
+  border: 1px solid var(--border);
+}

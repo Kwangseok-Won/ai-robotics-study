@@ -1,0 +1,255 @@
+---
+title: 평면 3R 로봇 팔의 정기구학
+sidebar_position: 2
+description: Modern Robotics 4장 도입부의 평면 3R 로봇 팔을 삼각함수, 동차변환행렬, 지수 곱 공식으로 풀고 세 결과가 같은지 확인합니다.
+---
+
+# 평면 3R 로봇 팔의 정기구학
+
+:::info[교재와 영상]
+
+- 교재: Modern Robotics 4장 도입부와 4.1.1절, 137~142쪽(2017년 5월 공개본)
+- 영상: [Chapter 4.1.1: Product of Exponentials Formula in the Space Frame](https://youtu.be/hE_Duih_7JE) (6분 31초)
+- 4장 재생목록: [Chapter 4: Forward Kinematics](https://www.youtube.com/playlist?list=PLggLP4f-rq00efLcgMcG1m4k5CKlgRcGh)
+
+:::
+
+## 정기구학이란
+
+정기구학(forward kinematics)은 관절 변수(joint variable) 값으로 말단장치 좌표계의 위치와 방향을 구하는 계산입니다.
+순기구학이라고도 부릅니다.
+말단장치(end-effector)는 로봇 팔 끝에 달린 그리퍼나 공구입니다.
+엔드이펙터라고도 부릅니다.
+회전 관절에서는 관절 변수가 관절 각도입니다.
+
+이 수업은 교재 그림 4.1의 평면 3R 로봇 팔을 다룹니다.
+3R은 회전 관절(revolute joint)이 세 개라는 뜻입니다.
+관절과 링크가 한 줄로 이어진 직렬 로봇(serial robot)입니다.
+교재는 이런 구조를 open chain이라고 부릅니다.
+그림은 [교재 138쪽](https://hades.mech.northwestern.edu/images/7/7f/MR.pdf#page=156)에 있습니다.
+
+- 링크(link) 길이는 $L_1$, $L_2$, $L_3$입니다.
+- 베이스 좌표계 $\{0\}$의 원점은 첫 번째 관절에 있습니다.
+- 말단장치 좌표계 $\{4\}$는 세 번째 링크 끝에 붙어 있습니다.
+- 관절 각도는 $\theta_1$, $\theta_2$, $\theta_3$입니다. $\theta_1$은 $\hat{x}_0$ 축에서 잰 각도입니다. $\theta_2$와 $\theta_3$은 앞 링크의 연장선에서 잰 각도입니다.
+- 모든 좌표계의 $\hat{z}$ 축은 서로 평행하고 화면 밖을 향합니다.
+
+## 방법 1. 삼각함수
+
+말단장치의 위치 $(x, y)$와 방향 $\phi$는 관절 각도의 함수입니다.
+
+$$
+x = L_1\cos\theta_1 + L_2\cos(\theta_1+\theta_2) + L_3\cos(\theta_1+\theta_2+\theta_3) \tag{4.1}
+$$
+
+$$
+y = L_1\sin\theta_1 + L_2\sin(\theta_1+\theta_2) + L_3\sin(\theta_1+\theta_2+\theta_3) \tag{4.2}
+$$
+
+$$
+\phi = \theta_1+\theta_2+\theta_3 \tag{4.3}
+$$
+
+위치만 필요하면 로봇의 작업공간(task space)은 $x$-$y$ 평면입니다.
+이때 정기구학은 식 (4.1)과 (4.2)입니다.
+위치와 방향이 모두 필요하면 세 식을 모두 씁니다.
+
+## 방법 2. 동차변환행렬의 곱
+
+3차원 공간에서 움직이는 로봇은 삼각함수만으로 식을 세우기가 금방 어려워집니다.
+더 체계적인 방법은 링크마다 좌표계를 붙이는 것입니다.
+그림 4.1의 링크 좌표계는 $\{1\}$, $\{2\}$, $\{3\}$입니다.
+그러면 정기구학은 동차변환행렬(homogeneous transformation matrix) 네 개의 곱입니다.
+
+$$
+T_{04} = T_{01}T_{12}T_{23}T_{34} \tag{4.4}
+$$
+
+$$
+T_{01} = \begin{bmatrix} \cos\theta_1 & -\sin\theta_1 & 0 & 0 \\ \sin\theta_1 & \cos\theta_1 & 0 & 0 \\ 0 & 0 & 1 & 0 \\ 0 & 0 & 0 & 1 \end{bmatrix},\quad
+T_{12} = \begin{bmatrix} \cos\theta_2 & -\sin\theta_2 & 0 & L_1 \\ \sin\theta_2 & \cos\theta_2 & 0 & 0 \\ 0 & 0 & 1 & 0 \\ 0 & 0 & 0 & 1 \end{bmatrix},
+$$
+
+$$
+T_{23} = \begin{bmatrix} \cos\theta_3 & -\sin\theta_3 & 0 & L_2 \\ \sin\theta_3 & \cos\theta_3 & 0 & 0 \\ 0 & 0 & 1 & 0 \\ 0 & 0 & 0 & 1 \end{bmatrix},\quad
+T_{34} = \begin{bmatrix} 1 & 0 & 0 & L_3 \\ 0 & 1 & 0 & 0 \\ 0 & 0 & 1 & 0 \\ 0 & 0 & 0 & 1 \end{bmatrix} \tag{4.5}
+$$
+
+$T_{34}$는 상수입니다.
+나머지 $T_{i-1,i}$는 관절 변수 $\theta_i$ 하나에만 의존합니다.
+
+## 방법 3. 지수 곱 공식 미리 보기
+
+모든 관절 각도가 0인 자세를 홈 자세(home position)라고 합니다.
+교재는 zero position이라고도 부릅니다.
+홈 자세에서 $\{4\}$의 위치와 방향을 $M$이라고 합니다.
+
+$$
+M = \begin{bmatrix} 1 & 0 & 0 & L_1+L_2+L_3 \\ 0 & 1 & 0 & 0 \\ 0 & 0 & 1 & 0 \\ 0 & 0 & 0 & 1 \end{bmatrix} \tag{4.6}
+$$
+
+각 회전 관절의 축을 피치(pitch)가 0인 스크류 축(screw axis)으로 봅니다.
+피치는 축을 중심으로 1 rad 돌 때 축 방향으로 나아가는 거리입니다.
+회전 관절은 돌기만 하고 축 방향으로 나아가지 않으므로 피치가 0입니다.
+홈 자세에서 $\{0\}$ 기준으로 표현한 세 축은 다음과 같습니다.
+각 벡터는 각속도 부분 $\omega_i$를 먼저, 선속도 부분 $v_i$를 나중에 씁니다.
+
+$$
+\mathcal{S}_1 = (0, 0, 1, 0, 0, 0),\quad
+\mathcal{S}_2 = (0, 0, 1, 0, -L_1, 0),\quad
+\mathcal{S}_3 = (0, 0, 1, 0, -(L_1+L_2), 0)
+$$
+
+관절 $i$의 축 위의 한 점을 $q_i$라고 하면 $v_i = -\omega_i \times q_i$입니다.
+예를 들어 관절 3의 축은 $q_3 = (L_1+L_2, 0, 0)$을 지나므로 $v_3 = (0, -(L_1+L_2), 0)$입니다.
+
+이 축으로 정기구학을 행렬 지수(matrix exponential)의 곱으로 씁니다.
+이것이 지수 곱(product of exponentials, PoE) 공식입니다.
+
+$$
+T_{04} = e^{[\mathcal{S}_1]\theta_1}\, e^{[\mathcal{S}_2]\theta_2}\, e^{[\mathcal{S}_3]\theta_3}\, M \tag{4.10}
+$$
+
+이 방법에는 링크 좌표계가 필요 없습니다.
+$\{0\}$과 $M$만 정하면 됩니다.
+관절이 $n$개인 직렬 로봇도 같은 형태입니다.
+필요한 것은 세 가지입니다.
+
+1. 홈 자세에서 말단장치의 위치와 방향 $M \in SE(3)$
+2. 홈 자세에서 베이스 좌표계로 표현한 스크류 축 $\mathcal{S}_1, \dots, \mathcal{S}_n$
+3. 관절 변수 $\theta_1, \dots, \theta_n$
+
+$SE(3)$는 동차변환행렬 전체의 집합입니다.
+
+$$
+T(\theta) = e^{[\mathcal{S}_1]\theta_1} \cdots e^{[\mathcal{S}_{n-1}]\theta_{n-1}} e^{[\mathcal{S}_n]\theta_n} M \tag{4.14}
+$$
+
+스크류 축을 고정된 베이스 좌표계에서 표현합니다.
+그래서 교재는 이 식을 PoE 공식의 공간 형식(space form)이라고 부릅니다.
+행렬 지수의 계산 방법은 교재 3장에서 다룹니다.
+이 수업에서는 결과가 방법 1과 같은지 확인합니다.
+
+## 인터랙티브 실습
+
+아래 실습에서 세 관절 각도를 바꿔 보십시오.
+링크 길이는 $L_1 = 1.0$, $L_2 = 0.8$, $L_3 = 0.4$이고 단위는 m입니다.
+표는 같은 자세를 두 방법으로 계산한 값입니다.
+점선 원은 팔을 끝까지 폈을 때 끝점이 닿는 거리 $L_1+L_2+L_3$입니다.
+
+<Planar3RArm />
+
+순서대로 해 보십시오.
+
+1. **홈 자세** 버튼을 누르십시오. 팔이 $\hat{x}_0$ 축을 따라 펴집니다. 이때 $x = L_1+L_2+L_3 = 2.2$, $y = 0$, $\phi = 0$입니다. $T_{04}$는 식 (4.6)의 $M$과 같습니다.
+2. $\theta_1$만 바꾸십시오. 팔 전체가 원점을 중심으로 돌고, $\phi$도 $\theta_1$의 변화량만큼 바뀝니다.
+3. $\theta_3$만 바꾸십시오. 마지막 링크만 돕니다. 말단장치의 위치와 $\phi$가 함께 바뀝니다.
+4. **궤적 표시**를 켜고 $\theta_2$만 천천히 움직이십시오. 끝점은 관절 2를 중심으로 하는 원 위를 지나갑니다.
+5. 표의 두 열이 항상 같은지 확인하십시오. 최대 차이는 컴퓨터의 반올림 오차 수준입니다.
+
+## Octave와 Scilab으로 확인하기
+
+교재의 Modern Robotics MATLAB 라이브러리는 GNU Octave에서 그대로 실행됩니다.
+이 저장소의 `third_party/modern-robotics/matlab`에 라이브러리 사본이 있습니다.
+저장소 루트에서 아래 파일을 실행하십시오.
+
+```matlab title="content/lessons/code/fk_planar_3r.m"
+% Forward kinematics of the planar 3R arm in Modern Robotics, Figure 4.1.
+% Run from the repository root with GNU Octave:
+%   octave-cli --no-gui --quiet content/lessons/code/fk_planar_3r.m
+addpath('third_party/modern-robotics/matlab');
+
+L1 = 1.0; L2 = 0.8; L3 = 0.4;
+M = [1 0 0 L1+L2+L3; 0 1 0 0; 0 0 1 0; 0 0 0 1];
+Slist = [[0; 0; 1; 0; 0; 0], ...
+         [0; 0; 1; 0; -L1; 0], ...
+         [0; 0; 1; 0; -(L1+L2); 0]];
+thetalist = deg2rad([30; 45; -60]);
+
+T = FKinSpace(M, Slist, thetalist)
+
+% Equations 4.1 to 4.3 give the same position and orientation.
+th = thetalist;
+x = L1*cos(th(1)) + L2*cos(th(1)+th(2)) + L3*cos(sum(th))
+y = L1*sin(th(1)) + L2*sin(th(1)+th(2)) + L3*sin(sum(th))
+phi_deg = rad2deg(sum(th))
+```
+
+Octave 11.3.0의 실행 결과입니다.
+실습의 **예제 자세** 버튼과 같은 각도이므로 표의 값과 비교할 수 있습니다.
+
+```text
+T =
+
+   0.9659  -0.2588        0   1.4595
+   0.2588   0.9659        0   1.3763
+        0        0   1.0000        0
+        0        0        0   1.0000
+
+x = 1.4595
+y = 1.3763
+phi_deg = 15.000
+```
+
+Scilab은 문법이 MATLAB과 달라서 Modern Robotics 라이브러리를 그대로 실행할 수 없습니다.
+식 (4.1)~(4.3)은 Scilab으로 직접 계산할 수 있습니다.
+
+```text title="content/lessons/code/fk_planar_3r.sce"
+// Equations 4.1 to 4.3 of Modern Robotics for the planar 3R arm (Figure 4.1).
+// Run from the repository root with Scilab:
+//   WScilex-cli -nb -quit -f content/lessons/code/fk_planar_3r.sce
+L = [1.0, 0.8, 0.4];
+th = [30, 45, -60] * %pi / 180;
+x = L(1)*cos(th(1)) + L(2)*cos(th(1)+th(2)) + L(3)*cos(sum(th));
+y = L(1)*sin(th(1)) + L(2)*sin(th(1)+th(2)) + L(3)*sin(sum(th));
+phi_deg = sum(th) * 180 / %pi;
+mprintf("x = %.4f, y = %.4f, phi = %.1f deg\n", x, y, phi_deg);
+```
+
+Scilab 2026.1.0의 실행 결과는 `x = 1.4595, y = 1.3763, phi = 15.0 deg`입니다.
+
+## 확인 문제
+
+**문제 1.** 세 관절 각도가 모두 0일 때 말단장치의 위치와 방향은 무엇입니까?
+
+<details>
+<summary>정답 보기</summary>
+
+$x = L_1+L_2+L_3$, $y = 0$, $\phi = 0$입니다. 이때 $T_{04} = M$입니다.
+
+</details>
+
+**문제 2.** $\theta_1 = 90^\circ$이고 $\theta_2 = \theta_3 = 0$이면 말단장치의 위치와 방향은 무엇입니까?
+
+<details>
+<summary>정답 보기</summary>
+
+$x = 0$, $y = L_1+L_2+L_3$, $\phi = 90^\circ$입니다. 팔 전체가 원점을 중심으로 $90^\circ$ 돈 자세입니다.
+
+</details>
+
+**문제 3.** $\theta = (0^\circ, 90^\circ, 0^\circ)$이면 끝점은 어디에 있습니까? 실습에 각도를 입력해 답을 확인하십시오.
+
+<details>
+<summary>정답 보기</summary>
+
+$x = L_1 = 1.0$, $y = L_2+L_3 = 1.2$, $\phi = 90^\circ$입니다. 첫 번째 링크는 $\hat{x}_0$ 방향에 있고, 나머지 두 링크는 위쪽을 향합니다.
+
+</details>
+
+**문제 4.** $\mathcal{S}_2$의 선속도 부분이 $(0, -L_1, 0)$인 이유는 무엇입니까?
+
+<details>
+<summary>정답 보기</summary>
+
+관절 2의 축 방향은 $\omega_2 = (0, 0, 1)$이고, 축은 점 $q_2 = (L_1, 0, 0)$을 지납니다.
+따라서 $v_2 = -\omega_2 \times q_2 = (0, -L_1, 0)$입니다.
+
+</details>
+
+## 출처
+
+- Kevin M. Lynch, Frank C. Park. _Modern Robotics: Mechanics, Planning, and Control_. Cambridge University Press, 2017. 4장 도입부와 4.1.1절, 137~142쪽. [2017년 5월 공개본 PDF](https://hades.mech.northwestern.edu/images/7/7f/MR.pdf#page=155)
+- [Modern Robotics 강의 영상 목록](https://hades.mech.northwestern.edu/index.php/Modern_Robotics_Videos), Chapter 4.1.1
+- [Modern Robotics 라이브러리](https://github.com/NxRLab/ModernRobotics), MIT License
+- 용어 표기: [용어집](/lessons/glossary)

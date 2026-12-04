@@ -1,0 +1,235 @@
+/* Neutral styles that work inside both Next.js (Tailwind) and Docusaurus (Infima). */
+.root {
+  --arm-border: color-mix(in srgb, currentColor 18%, transparent);
+  --arm-muted: color-mix(in srgb, currentColor 60%, transparent);
+  --arm-surface: color-mix(in srgb, currentColor 4%, transparent);
+  --arm-link: #2563eb;
+  --arm-x: #dc2626;
+  --arm-y: #16a34a;
+  --arm-trail: #9333ea;
+  container-type: inline-size;
+  margin: 1.5rem 0;
+  padding: 1rem;
+  border: 1px solid var(--arm-border);
+  border-radius: 0.75rem;
+  background: var(--arm-surface);
+  font-size: 0.9rem;
+}
+
+/* Stack the drawing above the controls unless the widget itself is wide. */
+.layout {
+  display: grid;
+  gap: 1rem;
+  grid-template-columns: minmax(0, 1fr);
+}
+
+@container (min-width: 820px) {
+  .layout {
+    grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr);
+    align-items: start;
+  }
+}
+
+.canvas {
+  width: 100%;
+  max-width: 460px;
+  aspect-ratio: 1;
+  justify-self: center;
+  touch-action: none;
+}
+
+.grid line {
+  stroke: var(--arm-border);
+  stroke-width: 0.006;
+}
+
+.reach {
+  fill: none;
+  stroke: var(--arm-muted);
+  stroke-width: 0.01;
+  stroke-dasharray: 0.05 0.04;
+}
+
+.axisX,
+.axisY {
+  stroke-width: 0.03;
+  stroke-linecap: round;
+}
+
+.axisX {
+  stroke: var(--arm-x);
+}
+
+.axisY {
+  stroke: var(--arm-y);
+}
+
+.extension {
+  stroke: var(--arm-muted);
+  stroke-width: 0.01;
+  stroke-dasharray: 0.04 0.03;
+}
+
+.arc {
+  fill: none;
+  stroke: var(--arm-muted);
+  stroke-width: 0.014;
+}
+
+.links {
+  fill: none;
+  stroke: var(--arm-link);
+  stroke-width: 0.07;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.joint {
+  fill: #ffffff;
+  stroke: #1e293b;
+  stroke-width: 0.025;
+}
+
+.tip {
+  fill: #1e293b;
+}
+
+.trail {
+  fill: none;
+  stroke: var(--arm-trail);
+  stroke-width: 0.015;
+  opacity: 0.7;
+}
+
+.label {
+  fill: currentColor;
+  font-family: inherit;
+}
+
+.panel {
+  display: grid;
+  gap: 0.75rem;
+}
+
+.controls {
+  margin: 0;
+  padding: 0.75rem;
+  border: 1px solid var(--arm-border);
+  border-radius: 0.5rem;
+}
+
+.controls legend {
+  padding: 0 0.25rem;
+  font-weight: 600;
+}
+
+.control {
+  display: grid;
+  grid-template-columns: 2.25rem minmax(0, 1fr) 4.5rem;
+  gap: 0.5rem;
+  align-items: center;
+  margin: 0.35rem 0;
+}
+
+.control input[type="range"] {
+  width: 100%;
+  accent-color: var(--arm-link);
+}
+
+.number {
+  width: 100%;
+  padding: 0.2rem 0.35rem;
+  border: 1px solid var(--arm-border);
+  border-radius: 0.375rem;
+  background: transparent;
+  color: inherit;
+  font: inherit;
+  font-variant-numeric: tabular-nums;
+}
+
+.buttons {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+  margin-top: 0.5rem;
+}
+
+.buttons button {
+  padding: 0.3rem 0.75rem;
+  border: 1px solid var(--arm-border);
+  border-radius: 0.375rem;
+  background: transparent;
+  color: inherit;
+  font: inherit;
+  cursor: pointer;
+}
+
+.buttons button:hover,
+.buttons button[aria-pressed="true"] {
+  background: color-mix(in srgb, var(--arm-link) 14%, transparent);
+}
+
+.readout {
+  width: 100%;
+  border-collapse: collapse;
+  font-variant-numeric: tabular-nums;
+  display: table;
+  margin: 0;
+}
+
+.readout caption {
+  caption-side: top;
+  text-align: left;
+  color: var(--arm-muted);
+  padding-bottom: 0.35rem;
+}
+
+.readout th,
+.readout td {
+  padding: 0.3rem 0.5rem;
+  border: 1px solid var(--arm-border);
+  text-align: right;
+  white-space: nowrap;
+}
+
+.readout thead th,
+.readout tbody th {
+  text-align: left;
+  font-weight: 600;
+}
+
+.check {
+  margin: 0;
+  color: var(--arm-muted);
+}
+
+.matrix {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  font-variant-numeric: tabular-nums;
+}
+
+.matrix table {
+  border-collapse: collapse;
+  border-left: 2px solid currentColor;
+  border-right: 2px solid currentColor;
+  display: table;
+  margin: 0;
+}
+
+.matrix td {
+  padding: 0.1rem 0.5rem;
+  text-align: right;
+  border: none;
+}
+
+.matrixName {
+  white-space: nowrap;
+}
+
+.caption {
+  margin-top: 0.75rem;
+  color: var(--arm-muted);
+  font-size: 0.85rem;
+}

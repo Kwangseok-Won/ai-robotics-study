@@ -1,0 +1,31 @@
+# EditorConfig: https://editorconfig.org
+# Prettier reads this file and maps end_of_line, indent_style, indent_size and
+# max_line_length to its own options; .prettierrc overrides them.
+root = true
+
+[*]
+charset = utf-8
+end_of_line = lf
+insert_final_newline = true
+indent_style = space
+indent_size = 2
+max_line_length = 80
+trim_trailing_whitespace = true
+
+# Two trailing spaces are a line break in Markdown.
+[*.{md,mdx}]
+trim_trailing_whitespace = false
+
+# Octave and Scilab examples follow the Modern Robotics MATLAB library style.
+[*.{m,sce,sci}]
+indent_size = 4
+
+# The vendored library keeps its upstream formatting.
+[third_party/**]
+charset = unset
+end_of_line = unset
+insert_final_newline = unset
+indent_style = unset
+indent_size = unset
+max_line_length = unset
+trim_trailing_whitespace = unset

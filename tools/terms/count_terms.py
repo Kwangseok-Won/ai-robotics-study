@@ -1,0 +1,145 @@
+"""Count Korean term variants in the terminology corpus.
+
+- Variants of one concept are matched longest first with a single alternation, so a
+  short variant (for example "자코비") is not counted again inside a longer one ("자코비안").
+- Reads corpus.jsonl (crawl.py) and techrraforming.jsonl (tf_collect.py) next to this file.
+- The result backs content/lessons/glossary.md.
+
+Output: terms_counts.json and a printout sorted by total count.
+"""
+import json
+import re
+from collections import defaultdict
+from pathlib import Path
+
+HERE = Path(__file__).parent
+
+SOURCE_LABELS = {
+    "robotics-tag": "ttlab #robotics",
+    "robot-sw-engineer-exam": "WikiDocs 22010",
+    "dl-cv-encyclopedia": "WikiDocs 6651",
+    "python-ecosystem": "WikiDocs 14021",
+    "dl-bible-representation-learning": "WikiDocs 9091",
+    "techrraforming": "Techrraforming",
+}
+
+CANDIDATES = {
+    "forward kinematics": ["순기구학", "정기구학", "전방 기구학", "순방향 기구학", "포워드 키네마틱스"],
+    "inverse kinematics": ["역기구학", "역방향 기구학", "인버스 키네마틱스"],
+    "kinematics": ["기구학", "운동학", "키네마틱스"],
+    "Jacobian": ["자코비안", "야코비안", "자코비", "야코비"],
+    "degrees of freedom": ["자유도"],
+    "configuration space": ["형상 공간", "구성 공간", "배위 공간", "컨피규레이션 공간", "C-space"],
+    "task space": ["태스크 공간", "작업 공간", "작업공간"],
+    "workspace": ["워크스페이스", "작업 영역", "도달 영역"],
+    "joint space": ["관절 공간", "조인트 공간"],
+    "joint": ["관절", "조인트"],
+    "joint angle": ["관절 각도", "관절각", "조인트 각도"],
+    "joint variable": ["관절 변수", "관절변수"],
+    "joint coordinates": ["관절 좌표"],
+    "revolute joint": ["회전 관절", "회전관절", "회전 조인트", "레볼루트"],
+    "prismatic joint": ["직동 관절", "직동관절", "직선 관절", "선형 관절", "병진 관절", "프리즈매틱", "미끄럼 관절"],
+    "link": ["링크"],
+    "end-effector": ["엔드 이펙터", "엔드이펙터", "말단 장치", "끝단 장치", "말단부"],
+    "manipulator": ["매니퓰레이터", "머니퓰레이터", "조작기"],
+    "robot arm": ["로봇팔", "로봇 팔", "로봇 암", "로봇암"],
+    "open chain": ["개방 사슬", "개방형 사슬", "개방 체인", "개방형 체인", "오픈 체인", "직렬 체인", "직렬형"],
+    "home position": ["영 위치", "영위치", "홈 위치", "홈 포지션", "영점 자세", "초기 자세", "기준 자세", "제로 위치"],
+    "coordinate frame": ["좌표계", "좌표 프레임"],
+    "space frame": ["고정 좌표계", "공간 좌표계", "기준 좌표계", "월드 좌표계", "베이스 좌표계", "전역 좌표계"],
+    "body frame": ["물체 좌표계", "바디 좌표계", "몸체 좌표계", "물체 고정 좌표계"],
+    "rigid body": ["강체"],
+    "rotation matrix": ["회전 행렬", "회전행렬"],
+    "homogeneous transformation matrix": ["동차변환행렬", "동차 변환 행렬", "동차변환 행렬", "동차 변환행렬", "균질 변환 행렬"],
+    "homogeneous transformation": ["동차 변환", "동차변환", "균질 변환"],
+    "homogeneous coordinates": ["동차 좌표", "동차좌표"],
+    "transformation matrix": ["변환 행렬", "변환행렬"],
+    "matrix exponential": ["행렬 지수", "지수 행렬", "행렬지수"],
+    "screw axis": ["스크루 축", "스크류 축", "나선 축", "나사 축"],
+    "screw motion": ["스크루 운동", "스크류 운동", "나선 운동"],
+    "pitch (screw)": ["피치"],
+    "twist": ["트위스트"],
+    "wrench": ["렌치"],
+    "product of exponentials": ["지수 곱", "지수곱", "PoE"],
+    "Denavit-Hartenberg": ["DH 파라미터", "D-H 파라미터", "DH 매개변수", "D-H 매개변수", "DH 표기", "데나비트"],
+    "singularity": ["특이점", "특이 자세", "특이자세", "특이형상"],
+    "trajectory": ["궤적", "궤도"],
+    "path planning": ["경로 계획", "경로계획", "경로 탐색"],
+    "motion planning": ["모션 계획", "동작 계획", "운동 계획", "모션 플래닝"],
+    "localization": ["위치 추정", "위치추정", "로컬라이제이션"],
+    "SLAM": ["SLAM", "동시적 위치 추정", "동시 위치 추정"],
+    "odometry": ["오도메트리", "주행 거리 측정", "주행거리계"],
+    "Kalman filter": ["칼만 필터", "칼만필터", "칼먼 필터"],
+    "particle filter": ["파티클 필터", "입자 필터"],
+    "feedback control": ["피드백 제어", "되먹임 제어"],
+    "actuator": ["액추에이터", "액츄에이터", "구동기"],
+    "encoder": ["엔코더", "인코더"],
+    "servo motor": ["서보 모터", "서보모터"],
+    "pose": ["포즈", "자세"],
+    "orientation": ["방향", "배향", "방위"],
+    "point cloud": ["포인트 클라우드", "점군"],
+    "convolution": ["합성곱", "컨볼루션", "콘볼루션"],
+    "object detection": ["객체 탐지", "객체 검출", "물체 검출", "물체 탐지"],
+    "semantic segmentation": ["의미론적 분할", "시맨틱 세그멘테이션", "의미 분할"],
+    "feature map": ["특징 맵", "특성 맵", "피처 맵"],
+    "representation learning": ["표현 학습", "표현학습"],
+    "backpropagation": ["역전파"],
+    "gradient descent": ["경사 하강법", "경사하강법", "기울기 하강법"],
+    "loss function": ["손실 함수", "손실함수", "비용 함수"],
+    "overfitting": ["과적합", "과대적합"],
+    "activation function": ["활성화 함수", "활성 함수"],
+    "reinforcement learning": ["강화 학습", "강화학습"],
+    "imitation learning": ["모방 학습", "모방학습"],
+    "simulation": ["시뮬레이션", "모의실험"],
+}
+
+
+def load_records():
+    recs, seen = [], set()
+    for name in ("corpus.jsonl", "techrraforming.jsonl"):
+        path = HERE / name
+        if not path.exists():
+            continue
+        for line in path.read_text(encoding="utf-8").splitlines():
+            if not line.strip():
+                continue
+            r = json.loads(line)
+            if r["url"] not in seen:
+                seen.add(r["url"])
+                recs.append(r)
+    return recs
+
+
+def main():
+    recs = load_records()
+    pages = defaultdict(int)
+    for r in recs:
+        pages[r["book"]] += 1
+    out = {"_pages": dict(pages), "concepts": {}}
+    for concept, variants in CANDIDATES.items():
+        ordered = sorted(variants, key=len, reverse=True)
+        pat = re.compile("|".join(re.escape(v) for v in ordered))
+        row = {}
+        for r in recs:
+            for m in pat.finditer(r["text"]):
+                v = m.group(0)
+                d = row.setdefault(v, {"total": 0, "by_source": defaultdict(int), "examples": []})
+                d["total"] += 1
+                d["by_source"][r["book"]] += 1
+                if r["url"] not in d["examples"] and len(d["examples"]) < 2:
+                    d["examples"].append(r["url"])
+        for d in row.values():
+            d["by_source"] = dict(d["by_source"])
+        out["concepts"][concept] = dict(sorted(row.items(), key=lambda kv: -kv[1]["total"]))
+    (HERE / "terms_counts.json").write_text(json.dumps(out, ensure_ascii=False, indent=1), encoding="utf-8")
+    print("pages:", dict(pages))
+    for concept, row in out["concepts"].items():
+        parts = []
+        for v, d in row.items():
+            src = ",".join(f"{SOURCE_LABELS.get(k, k)}:{n}" for k, n in d["by_source"].items())
+            parts.append(f"{v}={d['total']}({src})")
+        print(f"{concept}: " + ("; ".join(parts) if parts else "-"))
+
+
+if __name__ == "__main__":
+    main()

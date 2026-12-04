@@ -1,0 +1,21 @@
+dist/
+node_modules/
+.next/
+.turbo/
+coverage/
+pnpm-lock.yaml
+.pnpm-store/
+
+# Docusaurus output
+apps/docs/build/
+apps/docs/.docusaurus/
+
+# Vendored and generated files keep their own layout
+third_party/
+packages/kinematics/fixtures/*.json
+tools/terms/*.json
+tools/terms/*.jsonl
+
+# Agent instruction files are edited only with the learner's approval
+AGENTS.md
+CLAUDE.md
