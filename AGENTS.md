@@ -26,7 +26,10 @@ kinematics, MuJoCo, ROS 2, URDF, sensors and the Kalman filter, robot vision, hu
 - Add supplementary material only from:
   - sites under the `.edu`, `.gov`, `.mil` and `.ac.kr` domains
   - arXiv: https://arxiv.org
+  - English Wikipedia (https://en.wikipedia.org/), added by the learner on 2026-12-04: "학습자료를 제작할 때 영문 wikipedia.org도 참고한다". Read the article on each lesson's topic to its end, for example https://en.wikipedia.org/wiki/Kinematics for kinematics, and cite the revision you read with its `oldid` permanent link.
   - sites the learner added by name: DigiKey (https://www.digikey.com/, parts, datasheets and technical articles) and the DigiKey YouTube channel (https://www.youtube.com/channel/UCclJCqMDAkyVGsm5oFOTXIQ). digikey.com answers plain HTTP clients with a Cloudflare challenge (403), so open it in a browser.
+- `content/lessons/sources.md` (a page on both sites) is the source list. The learner's words: "다른 .edu 자료로도 참고하여 학습 자료에 취합된 도메인은 다음 주제를 제작할 때에도 탐색하는 명단으로 관리한다". Search its domains first when preparing a topic, add every new domain a lesson cites with the course, semester, retrieval method and any errors found, and run `python tools/sources/check_sources.py`, which fails when a lesson cites a host the list lacks.
+- When a course was offered in several semesters, use the most recent one whose materials are complete and correct: "모든 진도가 올라와 있으면서 내용이 정확한 것 중에서 가장 최근 학기 자료 위주로". Record a source's errors in the source list and carry only correct content into lessons.
 - Papers found through ResearchGate (https://www.researchgate.net/) or ScienceDirect (https://www.sciencedirect.com/) may be used. If such a page can't be retrieved, follow [Retrieval fallback](#retrieval-fallback).
 - Record the URL of every source, and the arXiv ID or DOI of every paper.
 - If an environment's network policy blocks a source, report the blocked host instead of working around the policy.
@@ -52,6 +55,7 @@ In every step, use only access the learner is entitled to: open access or the le
   - `apps/docs`: Docusaurus 3 (https://docusaurus.io/). Its docs plugin reads `../../content/lessons` with `remark-math` and `rehype-mathjax`.
   - Interactive widgets live in `packages/widgets` and are global MDX components in both apps (`apps/web/components/mdx-components.tsx`, `apps/docs/src/theme/MDXComponents.tsx`), so lessons need no import lines. Use Docusaurus admonitions (`:::info[Title]`); `apps/web` renders them too.
   - Widget math lives in `packages/kinematics` (TypeScript ports of the Modern Robotics library).
+- Publishing: every push to `main` runs `.github/workflows/pages.yml`. It tests, builds both sites as static HTML (`STATIC_EXPORT=1`, base path `/ai-robotics-study`) and deploys them to GitHub Pages, so the learner reads pre-built pages on a phone: "제작된 학습자료를 미리 Transpile 해 놓아, 모바일에서 원격으로 바로 조회할 수 있어야 한다". Next.js: https://kwangseok-won.github.io/ai-robotics-study/lessons/, Docusaurus: https://kwangseok-won.github.io/ai-robotics-study/docusaurus/lessons/. Write lesson links as `/lessons/...`; both apps add the base path, so never hard-code it.
 - Formatting: Prettier with `prettier-plugin-tailwindcss` (https://github.com/tailwindlabs/prettier-plugin-tailwindcss#compatibility-with-other-prettier-plugins). That plugin must stay the last entry in `plugins`. `tailwindStylesheet` points to `packages/ui/src/styles/globals.css` (Tailwind CSS v4), and `tailwindFunctions` lists `cn` and `cva`. `.editorconfig` mirrors the Prettier options for editors; Prettier reads it, and `.prettierrc` overrides it (https://prettier.io/docs/configuration.html#editorconfig). Run `pnpm format` before committing; `pnpm format:check` must pass.
 - Python: uv (https://docs.astral.sh/uv/) for every Python project: `uv init`, `uv add`, `uv run`, `uv sync`. Commit `uv.lock`. Put each Python service in its own uv project under `apps/`, for example `apps/api`.
 - API: FastAPI with the standard extras but without `fastapi-cloud-cli`: `uv add "fastapi[standard-no-fastapi-cloud-cli]"` (https://fastapi.tiangolo.com/#without-standard-dependencies).
@@ -63,7 +67,7 @@ In every step, use only access the learner is entitled to: open access or the le
 - GNU Octave and Scilab replace MATLAB. Put an Octave version and, where the syntax allows, a Scilab version of each worked example under `content/lessons/code`, run both, and quote the real output in the lesson.
 - Check every page and equation number against the textbook PDF before citing it. Link the matching Modern Robotics video.
 - End each lesson with check questions whose answers are hidden in `<details>`, and where possible let the learner confirm an answer in the widget.
-- Build both apps and look at the rendered pages (math, widget, tables) in a browser before reporting a lesson as done.
+- Build both apps and look at the rendered pages (math, widget, tables) in a browser before reporting a lesson as done, also at phone width (390 px) where nothing may scroll the page sideways. After pushing, check that the Pages workflow succeeded and the lesson is online.
 
 ## Korean terminology and math
 
