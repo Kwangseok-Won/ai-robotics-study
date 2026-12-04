@@ -1,6 +1,6 @@
 # HANDOFF
 
-마지막 갱신: 2026-12-04 15:09 KST. 작업자: Hermes(데스크톱 앱).
+마지막 갱신: 2026-12-04 15:37 KST. 작업자: Hermes(데스크톱 앱).
 
 ## 진행 중인 요청
 
@@ -21,6 +21,8 @@
 7. Codex Cloud 환경 오류를 브라우저(Brave)에서 대신 해결합니다.
 8. 학습자는 입문자입니다. 학습 자료에는 정확한 시각적 인터랙티브 실습 자료를 함께 만듭니다. MATLAB 대신 GNU Octave와 Scilab을 씁니다.
 9. 위험 작업(dangerous)이 아니면 승인을 묻지 않고 실행합니다. 기준은 Claude Code의 auto mode입니다. Hermes의 `approvals.smart_policy`에 이 기준을 넣었고 `approvals.timeout`을 1800초로 늘렸습니다. 완료했습니다.
+10. 휴대폰에서 이 PC의 Octave, Scilab 작업을 맡길 수 있게 Claude Code 원격 제어(Remote Control)를 켭니다. 2026-12-04 15:32 KST부터 `C:\opt\hermes\study`에서 `claude remote-control --name ai-robotics-study --permission-mode auto`(same-dir)로 실행 중입니다. Hermes가 띄운 프로세스라 Hermes 앱을 종료하면 함께 꺼집니다. 완료했습니다.
+11. 데스크톱, 원격 제어, 클라우드에서 이 저장소를 쓰는 방법을 README.md에 씁니다. 적은 명령은 모두 실행해 확인했습니다. 완료했습니다.
 
 ## 상태
 
@@ -51,6 +53,7 @@
 - 테스트: `pnpm --filter @workspace/kinematics test`
 - Next.js: `pnpm --filter web dev` 후 http://localhost:3000/lessons
 - Docusaurus: `pnpm --filter docs exec docusaurus start --port 3001` 후 http://localhost:3001/lessons/
+- 원격 제어와 클라우드 사용법을 포함한 전체 안내는 README.md에 있습니다.
 
 ## 수동 조회가 필요한 자료
 

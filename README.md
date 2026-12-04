@@ -1,0 +1,162 @@
+# AI 로보틱스 학습 저장소
+
+Modern Robotics(Northwestern University)와 Deep Learning(deeplearningbook.org)을 따라가는 입문자용 학습 노트입니다. 수업마다 계산을 검증한 인터랙티브 실습 위젯과 GNU Octave, Scilab 예제를 함께 둡니다.
+
+- GitHub: https://github.com/Kwangseok-Won/ai-robotics-study
+- 진행 상황과 다음 할 일: [HANDOFF.md](HANDOFF.md)
+- 에이전트가 따르는 작업 규칙: [AGENTS.md](AGENTS.md)
+
+## 구성
+
+| 경로                           | 내용                                                                                         |
+| ------------------------------ | -------------------------------------------------------------------------------------------- |
+| `content/lessons/`             | 수업 원본(MDX)입니다. 두 사이트가 같은 파일을 보여 줍니다.                                   |
+| `content/lessons/code/`        | 수업의 Octave(`.m`), Scilab(`.sce`) 예제입니다.                                              |
+| `apps/web/`                    | Next.js + shadcn/ui 사이트입니다.                                                            |
+| `apps/docs/`                   | Docusaurus 3 사이트입니다.                                                                   |
+| `packages/kinematics/`         | 기구학 계산(TypeScript)과 테스트입니다. 테스트는 Octave로 만든 기준값(fixture)과 비교합니다. |
+| `packages/widgets/`            | 수업에 들어가는 인터랙티브 위젯입니다.                                                       |
+| `packages/ui/`                 | 두 사이트가 함께 쓰는 shadcn/ui 컴포넌트입니다.                                              |
+| `tools/terms/`                 | 한국어 용어 표기를 정할 때 쓴 수집, 집계 스크립트입니다.                                     |
+| `third_party/modern-robotics/` | Modern Robotics 공식 MATLAB 코드입니다. 기준값을 만들 때 씁니다.                             |
+| `scripts/`                     | 클라우드 환경 설정 스크립트와 허용 도메인 목록입니다.                                        |
+
+지금 있는 수업은 다음과 같습니다.
+
+- 소개: `content/lessons/intro.md`
+- 평면 3R 로봇 팔의 정기구학(forward kinematics): `content/lessons/forward-kinematics-3r.mdx`
+- 용어집: `content/lessons/glossary.md`
+
+## 1. 이 PC에서 수업 보기
+
+준비물은 Node.js 20.9 이상과 pnpm 12.26.0입니다. 이 PC에는 Node 26과 pnpm 12가 설치되어 있습니다. pnpm이 없으면 `npm install -g pnpm@12.26.0`으로 설치합니다.
+
+```bash
+cd C:/opt/hermes/study
+pnpm install
+```
+
+두 사이트는 같은 수업을 보여 줍니다. 둘 중 하나만 띄워도 됩니다.
+
+```bash
+# Next.js site: http://localhost:3000/lessons
+pnpm --filter web dev
+
+# Docusaurus site: http://localhost:3001/lessons/
+pnpm --filter docs exec docusaurus start --port 3001
+```
+
+서버는 터미널에서 Ctrl+C를 눌러 끕니다.
+
+## 2. 검사하기
+
+```bash
+pnpm test           # 7 kinematics tests against the Octave reference values
+pnpm typecheck      # type check every package
+pnpm format:check   # Prettier check (pnpm format fixes it)
+pnpm build          # build both sites
+```
+
+## 3. Octave와 Scilab 예제 실행
+
+수업 예제는 이 PC에서만 실행할 수 있습니다. 클라우드에는 Octave와 Scilab이 없습니다.
+
+```bash
+cd C:/opt/hermes/study
+OCTAVE="C:/Users/user/AppData/Local/Programs/GNU Octave/Octave-11.3.0/mingw64/bin/octave-cli.exe"
+SCILAB="C:/Program Files/scilab-2026.1.0/bin/WScilex-cli.exe"
+
+"$OCTAVE" --no-gui --quiet content/lessons/code/fk_planar_3r.m
+"$SCILAB" -nb -quit -f content/lessons/code/fk_planar_3r.sce
+```
+
+두 프로그램 모두 x = 1.4595, y = 1.3763, φ = 15°를 출력합니다. 수업 본문의 예제 값과 같습니다.
+
+테스트의 기준값을 다시 만들 때는 저장소 루트에서 다음을 실행합니다. `packages/kinematics/fixtures/fk_planar_3r.json`이 새로 써집니다.
+
+```bash
+"$OCTAVE" --no-gui --quiet packages/kinematics/fixtures/make_fixtures.m
+pnpm test
+```
+
+## 4. AI 에이전트로 작업하기
+
+어떤 에이전트를 쓰든 규칙은 AGENTS.md 하나를 따릅니다. Claude Code는 CLAUDE.md를 거쳐 AGENTS.md를 읽고, Codex는 AGENTS.md를 직접 읽습니다. 새 대화를 시작하면 먼저 "HANDOFF.md를 읽고 이어서 진행해 줘"라고 하면 됩니다.
+
+| 방법                                  | 실행되는 곳        | Octave, Scilab | 시작하는 곳                      |
+| ------------------------------------- | ------------------ | -------------- | -------------------------------- |
+| Hermes 데스크톱 앱                    | 이 PC              | 사용 가능      | Hermes 앱                        |
+| Claude Code (터미널, VS Code)         | 이 PC              | 사용 가능      | 저장소 폴더에서 `claude`         |
+| Claude Code 원격 제어(Remote Control) | 이 PC              | 사용 가능      | 휴대폰 Claude 앱, claude.ai/code |
+| Claude Code 클라우드 세션             | Anthropic 클라우드 | 없음           | claude.ai/code                   |
+| Codex (CLI, 앱)                       | 이 PC              | 사용 가능      | 저장소 폴더에서 `codex`          |
+| Codex Cloud                           | OpenAI 클라우드    | 없음           | chatgpt.com/codex                |
+
+클라우드 작업은 GitHub에 있는 저장소를 받아서 실행합니다. 이 PC에서 고친 내용은 commit과 push를 해야 클라우드에 보입니다.
+
+### 4.1 Hermes 데스크톱 앱
+
+- Hermes의 기본 작업 폴더는 `C:\opt\hermes`입니다. 이 폴더에는 AGENTS.md가 없으므로 첫 메시지에서 저장소 경로를 알려 줍니다. 예: "C:\opt\hermes\study\HANDOFF.md를 읽고 이어서 진행해 줘"
+- 위험한 작업이 아니면 승인을 묻지 않고 실행합니다. 기준은 Claude Code의 auto mode입니다.
+- 대화가 길어져 앱이 느려지면 `/new`로 새 대화를 시작합니다. 진행 상황은 HANDOFF.md에 남아 있습니다.
+
+### 4.2 이 PC에서 Claude Code와 Codex 쓰기
+
+```bash
+cd C:/opt/hermes/study
+claude   # Claude Code
+codex    # Codex CLI
+```
+
+VS Code의 Claude Code 확장이나 Codex 앱에서 이 폴더를 열어도 됩니다.
+
+### 4.3 휴대폰에서 이 PC에 맡기기(Claude Code 원격 제어)
+
+Octave, Scilab 실행이나 기준값 생성처럼 이 PC에서만 되는 일을 휴대폰에서 맡길 때 씁니다.
+
+1. 이 PC에서 원격 제어를 켭니다.
+
+   ```bash
+   cd C:/opt/hermes/study
+   claude remote-control --name ai-robotics-study --permission-mode auto
+   ```
+
+   이 폴더에서 처음 실행하면 세션을 만드는 방식을 묻습니다. `1`(same-dir)을 고르면 세션이 이 폴더에서 바로 작업합니다. `2`(worktree)를 고르면 세션마다 별도의 작업 트리(git worktree)를 만듭니다.
+
+2. 휴대폰의 Claude 앱이나 https://claude.ai/code 에서 환경 `ai-robotics-study`를 고르고 새 세션을 시작합니다. 원격 제어 터미널에서 스페이스 키를 누르면 접속용 QR 코드가 나옵니다.
+3. 예를 들어 "content/lessons/code/fk_planar_3r.m을 Octave로 실행하고 결과를 알려 줘"라고 맡깁니다.
+
+주의할 점입니다.
+
+- PC가 켜져 있고 원격 제어가 실행 중이어야 합니다. PC가 절전 모드에 들어가면 작업이 멈춥니다.
+- Hermes가 띄운 원격 제어는 Hermes 앱을 종료하거나 PC를 다시 시작하면 함께 꺼집니다. 위 명령으로 다시 켭니다. 꺼진 지 약 4시간 안이면 `-c`를 붙여 마지막 세션에 다시 연결할 수 있습니다.
+- `--permission-mode auto`로 시작한 세션은 자동 모드(auto mode)로 동작합니다. 위험한 작업은 막히고 나머지는 묻지 않고 실행됩니다.
+- 끄려면 원격 제어 터미널에서 Ctrl+C를 누릅니다.
+
+### 4.4 Claude Code 클라우드 세션
+
+- https://claude.ai/code 에서 저장소 `Kwangseok-Won/ai-robotics-study`를 고르고 세션을 시작합니다.
+- 세션이 시작되면 `.claude/settings.json`의 SessionStart 훅(hook)이 `scripts/install-deps.sh`로 의존성을 설치합니다.
+- 클라우드 환경을 새로 만들거나 고칠 때는 다음처럼 설정합니다.
+  - Setup script: `scripts/cloud-setup.sh`의 내용
+  - 네트워크: Limited를 고르고 Allow package managers를 켭니다.
+  - Allowed domains: `scripts/cloud-allowed-domains.txt`의 목록
+- Octave와 Scilab은 없습니다. 테스트는 커밋된 기준값을 읽으므로 클라우드에서도 통과합니다.
+
+### 4.5 Codex Cloud
+
+- https://chatgpt.com/codex 에서 게시된 환경 `ai-robotics-study`를 골라 작업을 맡깁니다.
+- 환경의 Install script가 `scripts/cloud-setup.sh`를 실행하고, package.json에 적힌 pnpm 12.26.0과 의존성을 설치합니다.
+- 네트워크는 패키지 관리자 도메인만 허용합니다. 자료 사이트를 조회해야 하면 환경 설정의 Additional allowed domains에 필요한 도메인을 추가합니다.
+- Google Fonts도 막혀 있어서 Next.js 사이트는 Geist 글꼴을 `geist` 패키지에서 읽습니다.
+
+## 5. 문제 해결
+
+| 증상                                                                       | 원인과 해결                                                                                                                                                                                                                         |
+| -------------------------------------------------------------------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| Codex Cloud 환경 준비가 "Environment setup encountered a problem"으로 끝남 | 저장소가 SHA-256 형식이면 Codex Cloud가 준비하지 못합니다. `git rev-parse --show-object-format`의 결과가 `sha1`인지 확인합니다. 이 저장소는 2026-12-04에 SHA-1로 옮겼고, 원래 저장소는 `ai-robotics-study-sha256`으로 보관했습니다. |
+| 휴대폰에서 이 PC 환경이 오프라인으로 보임                                  | 원격 제어가 꺼져 있습니다. 4.3의 명령으로 다시 켭니다.                                                                                                                                                                              |
+| Next.js 빌드가 글꼴을 내려받지 못함                                        | `next/font/google` 대신 `geist` 패키지의 로컬 글꼴을 씁니다.                                                                                                                                                                        |
+| 도구가 `/tmp`를 `C:\tmp`로 읽음                                            | `C:/Users/user/AppData/Local/...`처럼 Windows 경로를 넘깁니다.                                                                                                                                                                      |
+| Scilab에서 `-nwni` 옵션 오류                                               | 지원이 끝난 옵션입니다. `-nb -quit -f`를 씁니다.                                                                                                                                                                                    |
+| `pnpm install`이 빌드 스크립트를 건너뛰었다고 경고함                       | `pnpm-workspace.yaml`의 `allowBuilds`에 패키지별 허용 여부를 적습니다.                                                                                                                                                              |
