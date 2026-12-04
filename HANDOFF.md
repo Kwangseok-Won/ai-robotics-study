@@ -1,6 +1,6 @@
 # HANDOFF
 
-마지막 갱신: 2026-12-04 21:13 KST. 작업자: Claude Code(클라우드 세션).
+마지막 갱신: 2026-12-04 22:31 KST. 작업자: Claude Code(클라우드 세션).
 
 ## 진행 중인 요청
 
@@ -38,13 +38,13 @@
 
 ## 상태
 
-- 19번: 2026-12-04 21:05부터 21:13 KST까지 Claude Code 클라우드 세션에서 했습니다. 브랜치 `claude/keen-davinci-l8if32`에 push했고 main에는 아직 합치지 않았습니다.
+- 19번: 2026-12-04 21:05부터 21:13 KST까지 Claude Code 클라우드 세션에서 했습니다. 브랜치 `claude/keen-davinci-l8if32`에 push했습니다. 학습자 요청에 따라 PR #2(https://github.com/Kwangseok-Won/ai-robotics-study/pull/2)로 main에 합쳤습니다.
   - 시도한 경로: curl은 403(`cf-mitigated: challenge`)을 받았습니다. 자동화 표시를 그대로 둔 브라우저(Playwright의 Chromium)는 사람 확인 화면(Turnstile)을 받았고, 25초를 기다려도 저절로 풀리지 않았습니다. 위키독스 공식 API(`https://wikidocs.net/api/v1/toc/5942`)도 같은 확인 화면을 받았습니다. archive.org 조회 API로는 2026-03-09에 저장한 사본이 있지만, 사본을 내려주는 web.archive.org는 클라우드 환경에서 세 번 모두 연결이 끊겼습니다.
   - robots.txt: 모든 사용자 에이전트의 수집을 허용하고 Content-Signal은 `search=yes,ai-train=no,use=reference`입니다. AI 학습용 수집기(ClaudeBot, GPTBot 등)는 막고, 사이트가 "AI 검색/답변 봇"으로 묶은 PerplexityBot, ChatGPT-User, Claude-SearchBot 등은 허용합니다.
   - 확인한 것: 웹 검색 결과에서 책 5942의 제목은 "인공지능(AI) & 머신러닝(ML) 사전"입니다. 영어 용어와 한국어 번역을 함께 적은 AI 용어 사전으로 보입니다. 위키독스 안내서에 "위키독스 API"와 "위키독스 MCP" 페이지가 있다는 것도 검색 결과에서 보았습니다. 두 페이지의 내용은 클라우드에서 읽지 못했습니다.
   - 기록: 명단의 책 5942 절과 용어 규칙 사이트 표, 이 파일의 "수동 조회가 필요한 자료"에 적었습니다. 결과 페이지의 사이트 절에 시도한 경로 표를 더했습니다.
 
-- 18번: 2026-12-04 19:20부터 19:57 KST까지 Claude Code 클라우드 세션에서 했습니다. 브랜치 `claude/keen-davinci-l8if32`에 push했고 main에는 아직 합치지 않았습니다.
+- 18번: 2026-12-04 19:20부터 19:57 KST까지 Claude Code 클라우드 세션에서 했습니다. 브랜치 `claude/keen-davinci-l8if32`에 push했습니다. 학습자 요청에 따라 PR #2로 main에 합쳤습니다.
   - 접속: 환경이 모든 호스트 허용(unrestricted)으로 바뀐 것을 확인했습니다. pasus.tistory.com, pythonprogramming.net, jinyongjeong.github.io, ocw.mit.edu, ttlab.hopto.org, www.techrraforming.com이 200으로 열렸습니다. wikidocs.net은 네트워크 제한과 관계없이 클라우드 IP에 Cloudflare 확인 화면(403, `cf-mitigated: challenge`)을 돌려줍니다. 이미 센 책 22010도 같습니다. 원격 제어 목록의 PC 폴더 `opt`는 여전히 클라우드 세션에 제공되지 않아서(not_available) PC로 넘기지 못했습니다.
   - 새 사이트 확인: pasus 글은 Deep Campus 블로그의 "[Discrete-Time] 최적제어 문제"(2020-10-27)입니다. 식 (13), (14)의 설명이 서로 바뀐 곳과 $J_i'$, $J_t'$ 표기가 섞인 곳을 명단에 적었습니다. pythonprogramming.net은 영어 튜토리얼 "Robotics with Python Raspberry Pi and GoPiGo" 7편이고 코드가 Python 2 문법입니다. Jinyong Jeong 블로그에서는 SLAM, Math, Paper Review 태그의 글 24편을 셌습니다. 그중 15편은 University Freiburg의 Robot Mapping 강의를 정리한 글입니다. WikiDocs 책 5942는 웹 검색으로도 제목을 찾지 못했습니다(19번에서 찾았습니다).
   - MIT 18.06: 강의 계획과 영상 목록(35개, 1999년 가을 녹화)을 읽었습니다. MIT Learn 검색에서 18.06 계열의 다른 판은 18.06SC(2011년 가을)와 18.06CI(2004년 봄)입니다. 학습자가 정한 2010년 봄 판을 기본으로 적고, 혼자 공부하도록 만든 18.06SC를 문제 풀이용으로 적었습니다. 교재에서 선형대수를 안다고 보고 지나가는 곳(3.2.1절 69쪽, 3.2.3.1절 80~81쪽, 5.4절 197쪽, 6.2절 229쪽)과 Deep Learning 교재 2장에 대응하는 강의를 명단에 적었습니다.
@@ -56,7 +56,7 @@
   - 확인: `pnpm format:check`, `python3 tools/sources/check_sources.py`(호스트 14개), 테스트 28개, 두 앱의 빌드가 통과했습니다. 두 사이트에서 참고 자료 명단과 용어집을 390px 폭으로 열어 새 문장, 수식(오류 0), 표의 링크, 가로 넘침 없음을 확인했습니다. 명단에 적은 쪽 번호는 두 판의 PDF 본문에서 다시 찾아 맞췄습니다. Docusaurus의 하이드레이션 오류 #418은 17번에 적은 기존 문제입니다.
   - 결과 페이지(17번과 같은 주소, 학습자 계정에서만 열림): https://claude.ai/artifact/XyVAjJBqcg4Hc7bXFJyfRm. 두 판의 쪽 번호표에 보충 후보 7곳을 더했습니다. 10.7절과 13.4절은 판마다 PDF 쪽이 다릅니다. 사이트 접속 상태와 용어 집계의 변화(바뀐 횟수, 블로그의 영어 표기)도 볼 수 있습니다.
 
-- 17번: 2026-12-04 18:40부터 19:10 KST까지 Claude Code 클라우드 세션에서 했습니다. 브랜치 `claude/keen-davinci-l8if32`에 push했고 main에는 아직 합치지 않았습니다.
+- 17번: 2026-12-04 18:40부터 19:10 KST까지 Claude Code 클라우드 세션에서 했습니다. 브랜치 `claude/keen-davinci-l8if32`에 push했습니다. 학습자 요청에 따라 PR #2로 main에 합쳤습니다.
   - 규칙: AGENTS.md의 Sources 절에 "Terminology-rule sites" 소절을 만들었습니다. 아홉 사이트를 적고, 교재가 틀렸거나 빠졌거나 선행지식이 필요한 곳에 그 내용을 함께 쓰게 했습니다. 보충하는 교재의 절, 쪽, 식을 적고, 페이지 주소를 붙이고, 호스트를 명단에 넣습니다. 교재가 틀렸다고 쓰기 전에는 수업이 인용한 판의 정오표(errata)를 봅니다. Korean terminology 절은 이 소절을 가리키게 고쳤습니다. 16번의 미반영 변경과 충돌을 줄이려고 기존 줄은 한 줄만 바꿨습니다.
   - 명단(`content/lessons/sources.md`): 찾는 순서에 4단계를 넣었습니다. "용어 조사에만 쓰는 곳" 절을 "용어 규칙 사이트"로 바꾸고 세 곳을 더했습니다. 보충 자료에 compmath.korea.ac.kr 절을 만들었습니다. 교재 표 아래에 판, 정오표, 틀린 곳, 선행지식 메모를 넣었습니다.
   - compmath.korea.ac.kr: 첫 페이지는 2018년부터 2026년까지의 강의 자료 사이트 맵입니다. 이 학습에 가까운 자료는 딥러닝 개론 및 연습(2023년, 2024년)과 데이터과학(2025년, 2026년)입니다. `*.ac.kr`이 허용되어 있어 클라우드에서 curl로 받았습니다.
