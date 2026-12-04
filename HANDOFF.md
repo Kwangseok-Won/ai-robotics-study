@@ -150,4 +150,4 @@
 
 ## 수동 조회가 필요한 자료
 
-- WikiDocs 책 5942, "인공지능(AI) & 머신러닝(ML) 사전"(웹 검색 결과의 제목), https://wikidocs.net/book/5942. 클라우드 세션에서는 Cloudflare 확인 화면 때문에 열리지 않습니다(19번). 학습자 PC에서 `python tools/terms/crawl.py --only wikidocs`로 받습니다. PC에서도 확인 화면이 나오면 브라우저로 직접 열어 제목, 언어, 내용을 확인합니다.
+- WikiDocs 책 5942, "인공지능(AI) & 머신러닝(ML) 사전"(웹 검색 결과의 제목), https://wikidocs.net/book/5942. 클라우드 세션에서는 Cloudflare 확인 화면 때문에 열리지 않습니다(19번). 학습자 PC에서 `python tools/terms/crawl.py`로 받고 `python tools/terms/count_terms.py`로 셉니다(다음 단계 11). 새 세 곳의 원문도 함께 받아야 집계가 멈추지 않습니다. PC에서도 확인 화면이 나오면 브라우저로 직접 열어 제목, 언어, 내용을 확인합니다.
