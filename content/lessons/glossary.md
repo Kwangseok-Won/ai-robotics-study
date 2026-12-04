@@ -7,28 +7,35 @@ description: 수업에서 쓰는 한국어 용어와 그 표기를 고른 근거
 # 용어집
 
 수업에서 쓰는 한국어 용어를 정리합니다.
-표기는 아래 여섯 자료에서 실제로 쓰는 횟수를 세어 정했습니다.
+표기는 아래 아홉 자료에서 실제로 쓰는 횟수를 세어 정했습니다.
 영어 용어는 수업에서 처음 나올 때 괄호 안에 함께 적습니다.
 
 ## 조사한 자료
 
-| 약칭  | 자료                                                                                       | 조사한 글 수 |
-| ----- | ------------------------------------------------------------------------------------------ | -----------: |
-| 기사  | [피지컬 AI 시대의 로봇소프트웨어개발기사 필기](https://wikidocs.net/book/22010) (WikiDocs) |           50 |
-| TF    | [Techrraforming 학습 트랙](https://www.techrraforming.com/tracks)                          |           69 |
-| ttlab | [ttlab 블로그 robotics 태그](https://ttlab.hopto.org/blog/tag/robotics)                    |           25 |
-| CV    | [한땀한땀 딥러닝 컴퓨터 비전 백과사전](https://wikidocs.net/book/6651) (WikiDocs)          |          101 |
-| DLB   | [DL Bible 11. Representation Learning 한글](https://wikidocs.net/book/9091) (WikiDocs)     |          111 |
-| Py    | [함께해요 파이썬 생태계](https://wikidocs.net/book/14021) (WikiDocs)                       |          524 |
+| 약칭  | 자료                                                                                                                                     | 조사한 글 수 |
+| ----- | ---------------------------------------------------------------------------------------------------------------------------------------- | -----------: |
+| 기사  | [피지컬 AI 시대의 로봇소프트웨어개발기사 필기](https://wikidocs.net/book/22010) (WikiDocs)                                               |           50 |
+| TF    | [Techrraforming 학습 트랙](https://www.techrraforming.com/tracks)                                                                        |           69 |
+| ttlab | [ttlab 블로그 robotics 태그](https://ttlab.hopto.org/blog/tag/robotics)                                                                  |           25 |
+| CV    | [한땀한땀 딥러닝 컴퓨터 비전 백과사전](https://wikidocs.net/book/6651) (WikiDocs)                                                        |          101 |
+| DLB   | [DL Bible 11. Representation Learning 한글](https://wikidocs.net/book/9091) (WikiDocs)                                                   |          111 |
+| Py    | [함께해요 파이썬 생태계](https://wikidocs.net/book/14021) (WikiDocs)                                                                     |          524 |
+| pasus | [Deep Campus 블로그의 최적제어 글](https://pasus.tistory.com/m/35)                                                                       |            1 |
+| PPN   | [Robotics with Python Raspberry Pi and GoPiGo](https://pythonprogramming.net/robotics-raspberry-pi-tutorial-gopigo-introduction/) (영어) |            7 |
+| JJ    | [Jinyong Jeong 블로그](https://jinyongjeong.github.io/about/)의 SLAM, Math, Paper Review 태그                                            |           24 |
 
 조사일은 2026년 12월 4일입니다.
 표의 숫자는 각 자료 본문에서 그 표기가 나온 횟수입니다.
 한 개념의 후보 표기는 긴 것부터 맞춰서 셌습니다.
 그래서 "자코비안" 안의 "자코비"는 따로 세지 않습니다.
 
-같은 날 학습자가 용어를 확인할 사이트 세 곳을 더 정했습니다.
-WikiDocs 책 5942, pasus.tistory.com의 글, pythonprogramming.net의 로봇 튜토리얼입니다.
-세 곳은 아직 세지 않았고 다음 집계 때 확인합니다.
+같은 날 학습자가 용어를 확인할 사이트 네 곳을 더 정했습니다.
+그중 pasus, PPN, JJ의 세 곳을 클라우드 세션에서 세어 표에 더했습니다.
+클라우드 세션에는 앞의 여섯 자료의 원문이 없어서, 여섯 자료의 횟수는 이전 집계의 값을 그대로 이어받았습니다(`count_terms.py --carry-over`).
+WikiDocs 책 5942는 클라우드 세션에서 열리지 않아서 학습자 PC에서 다시 셀 때 더합니다.
+PPN은 영어 자료라서 한국어 표기가 나오지 않습니다.
+JJ는 용어를 대부분 영어 그대로 씁니다. 예를 들어 Kalman은 69회 쓰고 칼만은 쓰지 않습니다.
+그래서 세 곳을 더해도 고른 표기는 바뀌지 않았습니다.
 전체 목록은 [참고 자료 명단](/lessons/sources)의 "용어 규칙 사이트" 절에 있습니다.
 
 ## 표기를 고르는 규칙
@@ -40,54 +47,54 @@ WikiDocs 책 5942, pasus.tistory.com의 글, pythonprogramming.net의 로봇 튜
 
 ## 로봇공학
 
-| 영어                              | 이 저장소의 표기 | 다른 표기      | 근거(횟수)                                                                 |
-| --------------------------------- | ---------------- | -------------- | -------------------------------------------------------------------------- |
-| forward kinematics                | 정기구학         | 순기구학       | 정기구학: 기사 20, TF 15. 순기구학: ttlab 37. 규칙 3을 적용했습니다.       |
-| inverse kinematics                | 역기구학         |                | 기사 29, ttlab 37, TF 16                                                   |
-| kinematics                        | 기구학           | 운동학         | 기구학 201(정기구학 같은 합성어 포함), 운동학 10                           |
-| dynamics                          | 동역학           | 다이내믹스     | 동역학 110, 다이내믹스 1(ttlab)                                            |
-| end-effector                      | 말단장치         | 엔드이펙터     | 말단장치: 기사 3, TF 3. 엔드이펙터: ttlab 16. 규칙 3을 적용했습니다.       |
-| robot arm                         | 로봇 팔          | 로봇팔         | 로봇 팔 63, 로봇팔 6                                                       |
-| serial robot (open chain)         | 직렬 로봇        |                | 기사 6, TF 1. "개방 사슬" 같은 직역은 여섯 자료에 없습니다.                |
-| joint                             | 관절             | 조인트         | 관절 464, 조인트 27                                                        |
-| revolute joint                    | 회전 관절        | 회전 조인트    | 회전 관절 15(붙여 쓴 4 포함), 회전 조인트 7(ttlab)                         |
-| prismatic joint                   | 직동 관절        | 직선 관절      | 직동 관절 5(기사, ttlab, TF), 직선 관절 4(기사)                            |
-| joint angle                       | 관절 각도        | 관절각         | 관절 각도 30, 관절각 18                                                    |
-| joint variable                    | 관절 변수        |                | 12(기사, ttlab, TF)                                                        |
-| link                              | 링크             |                | 187                                                                        |
-| degrees of freedom                | 자유도           |                | 94                                                                         |
-| home position (zero position)     | 홈 자세          |                | ttlab 2. "초기 자세"(7)는 시작 자세를 뜻해서 고르지 않았습니다.            |
-| task space                        | 작업공간         | 작업 공간      | 작업공간 47, 작업 공간 10                                                  |
-| coordinate frame                  | 좌표계           | 좌표 프레임    | 좌표계 104, 좌표 프레임 1                                                  |
-| fixed (base) frame                | 베이스 좌표계    | 월드 좌표계    | 베이스 좌표계 6(기사, ttlab), 월드 좌표계 2(ttlab)                         |
-| rigid body                        | 강체             |                | 43                                                                         |
-| rotation matrix                   | 회전행렬         | 회전 행렬      | 회전행렬 41, 회전 행렬 3                                                   |
-| homogeneous transformation        | 동차변환         | 동차 변환      | 동차변환 25, 동차 변환 5                                                   |
-| homogeneous transformation matrix | 동차변환행렬     | 동차 변환 행렬 | 동차변환행렬 13, 동차 변환 행렬 4                                          |
-| transformation matrix             | 변환행렬         | 변환 행렬      | 변환행렬 19, 변환 행렬 14                                                  |
-| screw axis                        | 스크류 축        | 스크루 축      | 스크류 4(ttlab: 스크류 이론 3, 볼스크류 1). 스크루는 여섯 자료에 없습니다. |
-| Jacobian                          | 자코비안         | 야코비안       | 자코비안 82, 야코비안 21                                                   |
-| singularity                       | 특이점           |                | 88                                                                         |
-| Denavit-Hartenberg parameters     | DH 파라미터      | D-H 파라미터   | DH 파라미터 12, D-H 파라미터 7(기사)                                       |
-| trajectory                        | 궤적             | 궤도           | 궤적 198, 궤도 9                                                           |
-| path planning                     | 경로계획         | 경로 계획      | 경로계획 89, 경로 계획 25                                                  |
-| motion planning                   | 모션 플래닝      | 모션 계획      | 모션 플래닝 17, 모션 계획 8                                                |
-| localization                      | 위치 추정        | 위치추정       | 위치 추정 33, 위치추정 19                                                  |
-| odometry                          | 오도메트리       |                | 32                                                                         |
-| Kalman filter                     | 칼만 필터        | 칼만필터       | 칼만 필터 63, 칼만필터 3                                                   |
-| particle filter                   | 파티클 필터      |                | 22                                                                         |
-| actuator                          | 액추에이터       | 구동기         | 액추에이터 194, 구동기 22                                                  |
-| encoder (sensor)                  | 엔코더           |                | 엔코더 79(기사 59, ttlab 15, TF 4, CV 1)                                   |
-| servo motor                       | 서보모터         | 서보 모터      | 서보모터 9, 서보 모터 1                                                    |
-| pose                              | 자세             | 포즈           | 자세 337, 포즈 26                                                          |
-| orientation                       | 방향             | 방위           | 방향 420(일반적인 뜻 포함), 방위 8(TF)                                     |
-| point cloud                       | 포인트 클라우드  | 점군           | 포인트 클라우드 8, 점군 4                                                  |
-| angular velocity                  | 각속도           |                | 27(기사 13, TF 11, ttlab 3)                                                |
-| linear velocity                   | 선속도           |                | 9(기사 4, TF 5)                                                            |
-| rotation axis                     | 회전축           | 회전 축        | 회전축 8, 회전 축 1                                                        |
-| translation                       | 평행이동         | 병진           | 평행이동 18(기사 6, ttlab 10, TF 2), 병진 8(TF 6, ttlab 1, DLB 1)          |
-| body frame                        | 물체 좌표계      |                | ttlab 1                                                                    |
-| axis-angle representation         | 축-각 표현       |                | 축-각 2(ttlab)                                                             |
+| 영어                              | 이 저장소의 표기 | 다른 표기      | 근거(횟수)                                                                                   |
+| --------------------------------- | ---------------- | -------------- | -------------------------------------------------------------------------------------------- |
+| forward kinematics                | 정기구학         | 순기구학       | 정기구학: 기사 20, TF 15. 순기구학: ttlab 37. 규칙 3을 적용했습니다.                         |
+| inverse kinematics                | 역기구학         |                | 기사 29, ttlab 37, TF 16                                                                     |
+| kinematics                        | 기구학           | 운동학         | 기구학 201(정기구학 같은 합성어 포함), 운동학 10                                             |
+| dynamics                          | 동역학           | 다이내믹스     | 동역학 114, 다이내믹스 1(ttlab)                                                              |
+| end-effector                      | 말단장치         | 엔드이펙터     | 말단장치: 기사 3, TF 3. 엔드이펙터: ttlab 16. 규칙 3을 적용했습니다.                         |
+| robot arm                         | 로봇 팔          | 로봇팔         | 로봇 팔 63, 로봇팔 6                                                                         |
+| serial robot (open chain)         | 직렬 로봇        |                | 기사 6, TF 1. "개방 사슬" 같은 직역은 아홉 자료에 없습니다.                                  |
+| joint                             | 관절             | 조인트         | 관절 464, 조인트 27                                                                          |
+| revolute joint                    | 회전 관절        | 회전 조인트    | 회전 관절 15(붙여 쓴 4 포함), 회전 조인트 7(ttlab)                                           |
+| prismatic joint                   | 직동 관절        | 직선 관절      | 직동 관절 5(기사, ttlab, TF), 직선 관절 4(기사)                                              |
+| joint angle                       | 관절 각도        | 관절각         | 관절 각도 30, 관절각 18                                                                      |
+| joint variable                    | 관절 변수        |                | 12(기사, ttlab, TF)                                                                          |
+| link                              | 링크             |                | 190(JJ의 3회는 웹 링크)                                                                      |
+| degrees of freedom                | 자유도           |                | 94                                                                                           |
+| home position (zero position)     | 홈 자세          |                | ttlab 2. "초기 자세"(7)는 시작 자세를 뜻해서 고르지 않았습니다.                              |
+| task space                        | 작업공간         | 작업 공간      | 작업공간 47, 작업 공간 10                                                                    |
+| coordinate frame                  | 좌표계           | 좌표 프레임    | 좌표계 105, 좌표 프레임 1                                                                    |
+| fixed (base) frame                | 베이스 좌표계    | 월드 좌표계    | 베이스 좌표계 6(기사, ttlab), 월드 좌표계 2(ttlab)                                           |
+| rigid body                        | 강체             |                | 43                                                                                           |
+| rotation matrix                   | 회전행렬         | 회전 행렬      | 회전행렬 41, 회전 행렬 3                                                                     |
+| homogeneous transformation        | 동차변환         | 동차 변환      | 동차변환 25, 동차 변환 5                                                                     |
+| homogeneous transformation matrix | 동차변환행렬     | 동차 변환 행렬 | 동차변환행렬 13, 동차 변환 행렬 4                                                            |
+| transformation matrix             | 변환행렬         | 변환 행렬      | 변환행렬 19, 변환 행렬 14                                                                    |
+| screw axis                        | 스크류 축        | 스크루 축      | 스크류 4(ttlab: 스크류 이론 3, 볼스크류 1). 스크루는 아홉 자료에 없습니다.                   |
+| Jacobian                          | 자코비안         | 야코비안       | 자코비안 82, 야코비안 21                                                                     |
+| singularity                       | 특이점           |                | 88                                                                                           |
+| Denavit-Hartenberg parameters     | DH 파라미터      | D-H 파라미터   | DH 파라미터 12, D-H 파라미터 7(기사)                                                         |
+| trajectory                        | 궤적             | 궤도           | 궤적 198, 궤도 9                                                                             |
+| path planning                     | 경로계획         | 경로 계획      | 경로계획 89, 경로 계획 25                                                                    |
+| motion planning                   | 모션 플래닝      | 모션 계획      | 모션 플래닝 17, 모션 계획 8                                                                  |
+| localization                      | 위치 추정        | 위치추정       | 위치 추정 37, 위치추정 21                                                                    |
+| odometry                          | 오도메트리       |                | 32                                                                                           |
+| Kalman filter                     | 칼만 필터        | 칼만필터       | 칼만 필터 63, 칼만필터 3                                                                     |
+| particle filter                   | 파티클 필터      |                | 22                                                                                           |
+| actuator                          | 액추에이터       | 구동기         | 액추에이터 194, 구동기 22                                                                    |
+| encoder (sensor)                  | 엔코더           |                | 엔코더 79(기사 59, ttlab 15, TF 4, CV 1)                                                     |
+| servo motor                       | 서보모터         | 서보 모터      | 서보모터 9, 서보 모터 1                                                                      |
+| pose                              | 자세             | 포즈           | 자세 351, 포즈 27. 자세의 횟수에는 자세히, 자세한도 섞여 있습니다(JJ의 14회는 모두 이 경우). |
+| orientation                       | 방향             | 방위           | 방향 440(일반적인 뜻 포함), 방위 8(TF)                                                       |
+| point cloud                       | 포인트 클라우드  | 점군           | 포인트 클라우드 8, 점군 4                                                                    |
+| angular velocity                  | 각속도           |                | 28(기사 13, TF 11, ttlab 3, JJ 1)                                                            |
+| linear velocity                   | 선속도           |                | 10(기사 4, TF 5, JJ 1)                                                                       |
+| rotation axis                     | 회전축           | 회전 축        | 회전축 8, 회전 축 1                                                                          |
+| translation                       | 평행이동         | 병진           | 평행이동 18(기사 6, ttlab 10, TF 2), 병진 8(TF 6, ttlab 1, DLB 1)                            |
+| body frame                        | 물체 좌표계      |                | ttlab 1                                                                                      |
+| axis-angle representation         | 축-각 표현       |                | 축-각 2(ttlab)                                                                               |
 
 ## 딥러닝
 
@@ -105,7 +112,7 @@ WikiDocs 책 5942, pasus.tistory.com의 글, pythonprogramming.net의 로봇 튜
 | feature map              | 피처 맵          | 특징 맵     | 피처 맵 3, 특징 맵 1                      |
 | reinforcement learning   | 강화학습         | 강화 학습   | 강화학습 134, 강화 학습 26                |
 | imitation learning       | 모방학습         | 모방 학습   | 모방학습 42, 모방 학습 3                  |
-| simulation               | 시뮬레이션       |             | 326                                       |
+| simulation               | 시뮬레이션       |             | 327                                       |
 
 ## 수학
 
@@ -113,21 +120,21 @@ WikiDocs 책 5942, pasus.tistory.com의 글, pythonprogramming.net의 로봇 튜
 | ----------------------- | ---------------- | ----------- | --------------------------------------------------------------------- |
 | identity matrix         | 단위행렬         |             | TF 2                                                                  |
 | unit vector             | 단위 벡터        | 단위벡터    | 단위 벡터 2, 단위벡터 1(모두 기사)                                    |
-| component (of a vector) | 성분             |             | 50(일반적인 뜻 포함)                                                  |
+| component (of a vector) | 성분             |             | 51(일반적인 뜻 포함)                                                  |
 | differential equation   | 미분방정식       | 미분 방정식 | 미분방정식 17, 미분 방정식 6                                          |
 | skew-symmetric matrix   | 반대칭 행렬      |             | TF 2. "반대칭" 4회 중 2회는 이항관계의 성질이라서 행렬 뜻만 셌습니다. |
 | cross product           | 외적             |             | TF 6                                                                  |
 | determinant             | 행렬식           |             | 10(TF 5, ttlab 4, 기사 1)                                             |
-| transpose               | 전치             |             | 15(여섯 자료 모두)                                                    |
+| transpose               | 전치             |             | 15(기사 1, CV 3, Py 1, DLB 4, ttlab 3, TF 3)                          |
 
 ## 용례가 부족해서 이 저장소가 정한 표기
 
-여섯 자료에 용례가 없거나 너무 적은 용어입니다.
+아홉 자료에 용례가 없거나 너무 적은 용어입니다.
 교재의 영어 용어를 괄호 안에 꼭 함께 적습니다.
 
 | 영어                                  | 이 저장소의 표기 | 이유                                                                                         |
 | ------------------------------------- | ---------------- | -------------------------------------------------------------------------------------------- |
-| product of exponentials (PoE) formula | 지수 곱 공식     | 여섯 자료에 용례가 없습니다. 교재 약어 PoE를 함께 씁니다.                                    |
+| product of exponentials (PoE) formula | 지수 곱 공식     | 아홉 자료에 용례가 없습니다. 교재 약어 PoE를 함께 씁니다.                                    |
 | matrix exponential                    | 행렬 지수        | 용례가 없습니다. ttlab은 관련 개념인 exponential map을 지수사상이라고 씁니다.                |
 | space form (of the PoE formula)       | 공간 형식        | 용례가 없습니다.                                                                             |
 | pitch (of a screw)                    | 피치             | 피치 4회는 모두 롤, 피치, 요 각도의 피치입니다. 스크류의 피치는 수업에서 뜻을 함께 적습니다. |
@@ -137,7 +144,7 @@ WikiDocs 책 5942, pasus.tistory.com의 글, pythonprogramming.net의 로봇 튜
 | screw motion                          | 스크류 운동      | 용례가 없습니다. 스크류 축과 같은 표기를 씁니다.                                             |
 | matrix logarithm                      | 행렬 로그        | 용례가 없습니다. ttlab은 관련 개념인 logarithm map을 로그사상이라고 씁니다.                  |
 | position vector                       | 위치 벡터        | 용례가 없습니다. 위치와 벡터를 그대로 이은 표기입니다.                                       |
-| kinematic chain                       | kinematic chain  | "기구학적 연쇄", "키네마틱 체인" 같은 표기가 여섯 자료에 없어서 영어로 씁니다.               |
+| kinematic chain                       | kinematic chain  | "기구학적 연쇄", "키네마틱 체인" 같은 표기가 아홉 자료에 없어서 영어로 씁니다.               |
 
 ## 수식 표기
 

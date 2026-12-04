@@ -19,6 +19,7 @@ techrraforming.com
 *.techrraforming.com
 pasus.tistory.com
 pythonprogramming.net
+jinyongjeong.github.io
 ui.shadcn.com
 nextjs.org
 docs.astral.sh

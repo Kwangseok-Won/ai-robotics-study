@@ -3,24 +3,34 @@
 - Variants of one concept are matched longest first with a single alternation, so a
   short variant (for example "자코비") is not counted again inside a longer one ("자코비안").
 - Reads corpus.jsonl (crawl.py) and techrraforming.jsonl (tf_collect.py) next to this file.
+  The corpora are not committed. A source that terms_counts.json counts but whose pages are
+  not in the local corpora stops the run, unless --carry-over keeps its saved counts.
 - The result backs content/lessons/glossary.md.
 
+Usage: python count_terms.py [--carry-over]
 Output: terms_counts.json and a printout sorted by total count.
 """
+import argparse
 import json
 import re
+import sys
 from collections import defaultdict
 from pathlib import Path
 
 HERE = Path(__file__).parent
+COUNTS = HERE / "terms_counts.json"
 
 SOURCE_LABELS = {
     "robotics-tag": "ttlab #robotics",
     "robot-sw-engineer-exam": "WikiDocs 22010",
-    "dl-cv-encyclopedia": "WikiDocs 6651",
+    "dl-computer-vision": "WikiDocs 6651",
     "python-ecosystem": "WikiDocs 14021",
     "dl-bible-representation-learning": "WikiDocs 9091",
+    "book-5942": "WikiDocs 5942",
     "techrraforming": "Techrraforming",
+    "deep-campus": "Deep Campus (pasus)",
+    "gopigo-series": "pythonprogramming GoPiGo",
+    "jinyongjeong-blog": "Jinyong Jeong blog",
 }
 
 CANDIDATES = {
@@ -138,12 +148,38 @@ def load_records():
     return recs
 
 
+def carry_over(out, old, missing):
+    """Add the saved counts of the sources in `missing` (their pages are not in the local corpora)."""
+    for concept, row in out["concepts"].items():
+        for v, d in (old["concepts"].get(concept) or {}).items():
+            add = {s: n for s, n in d["by_source"].items() if s in missing}
+            if not add:
+                continue
+            e = row.setdefault(v, {"total": 0, "by_source": {}, "examples": []})
+            e["by_source"] = {**add, **e["by_source"]}
+            e["total"] += sum(add.values())
+            e["examples"] = (d["examples"] + [u for u in e["examples"] if u not in d["examples"]])[:2]
+        out["concepts"][concept] = dict(sorted(row.items(), key=lambda kv: -kv[1]["total"]))
+
+
 def main():
+    ap = argparse.ArgumentParser(description="Count Korean term variants in the terminology corpus.")
+    ap.add_argument("--carry-over", action="store_true",
+                    help="keep the saved counts of sources whose pages are not in the local corpora")
+    args = ap.parse_args()
     recs = load_records()
     pages = defaultdict(int)
     for r in recs:
         pages[r["book"]] += 1
-    out = {"_pages": dict(pages), "concepts": {}}
+    old = json.loads(COUNTS.read_text(encoding="utf-8")) if COUNTS.exists() else {"_pages": {}, "concepts": {}}
+    missing = [s for s in old["_pages"] if s not in pages]
+    if missing and not args.carry_over:
+        sys.exit("terms_counts.json counts sources that are not in the local corpora: "
+                 + ", ".join(SOURCE_LABELS.get(s, s) for s in missing)
+                 + ". Rebuild them with crawl.py and tf_collect.py, or pass --carry-over to keep their saved counts.")
+    out = {"_pages": {**{s: old["_pages"][s] for s in missing}, **pages}, "concepts": {}}
+    if missing:
+        out["_carried_over"] = missing
     for concept, variants in CANDIDATES.items():
         ordered = sorted(variants, key=len, reverse=True)
         pat = re.compile("|".join(re.escape(v) for v in ordered))
@@ -159,8 +195,12 @@ def main():
         for d in row.values():
             d["by_source"] = dict(d["by_source"])
         out["concepts"][concept] = dict(sorted(row.items(), key=lambda kv: -kv[1]["total"]))
-    (HERE / "terms_counts.json").write_text(json.dumps(out, ensure_ascii=False, indent=1), encoding="utf-8")
-    print("pages:", dict(pages))
+    if missing:
+        carry_over(out, old, missing)
+    COUNTS.write_text(json.dumps(out, ensure_ascii=False, indent=1), encoding="utf-8")
+    print("pages:", out["_pages"])
+    if missing:
+        print("carried over from the previous terms_counts.json:", ", ".join(SOURCE_LABELS.get(s, s) for s in missing))
     for concept, row in out["concepts"].items():
         parts = []
         for v, d in row.items():

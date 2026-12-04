@@ -1,6 +1,6 @@
 # HANDOFF
 
-마지막 갱신: 2026-12-04 19:10 KST. 작업자: Claude Code(클라우드 세션).
+마지막 갱신: 2026-12-04 19:57 KST. 작업자: Claude Code(클라우드 세션).
 
 ## 진행 중인 요청
 
@@ -18,6 +18,7 @@
    - https://pythonprogramming.net/robotics-raspberry-pi-tutorial-gopigo-introduction/ (17번에서 추가)
    - https://wikidocs.net/book/5942 (17번에서 추가)
    - https://pasus.tistory.com/m/35 (17번에서 추가)
+   - https://jinyongjeong.github.io/about/ (18번에서 추가)
 4. 사이트 조회가 막히면 시도할 방법을 추가합니다. LangChain Deep Agents의 브라우저 사용과 OpenCode Browse입니다.
 5. 페이지 스택에 Prettier 설정을 추가합니다. prettier-plugin-tailwindcss(다른 플러그인보다 마지막에 로드)와 `.editorconfig`입니다.
 6. Next.js + shadcn/ui 결과물과 Docusaurus 결과물을 같은 수업 하나로 비교합니다.
@@ -31,9 +32,22 @@
 14. 휴대폰에서 GNU Octave, Scilab Xcos, MuJoCo를 원격 제어할 수 있는지 확인합니다. 2026-12-04 오후에 Claude Code 클라우드 세션에서 확인했고, 사용법을 README.md 4.4절에 적었습니다. 완료했습니다.
 15. 만든 학습 자료를 미리 빌드해 두고 휴대폰에서 원격으로 바로 볼 수 있게 합니다. 학습자 원문: "제작된 학습자료를 미리 Transpile 해 놓아, 모바일에서 원격으로 바로 조회할 수 있어야 한다". 두 사이트를 GitHub Pages에 올렸습니다. 완료했습니다.
 16. 학습 자료를 만들 때 영문 위키백과("학습자료를 제작할 때 영문 wikipedia.org도 참고한다")와 다른 .edu 강의 자료도 참고합니다. 수업에 쓴 도메인은 다음 주제를 준비할 때 찾아볼 명단으로 관리합니다. MIT OCW는 "모든 진도가 올라와 있으면서 내용이 정확한 것 중에서 가장 최근 학기 자료 위주로" 씁니다. fau.edu는 Retrieval fallback이 필요할 수 있습니다. 명단과 수업 보강은 완료했습니다. AGENTS.md 반영은 학습자 승인을 기다립니다.
-17. 용어 규칙 사이트(3번)에 세 곳을 추가합니다. 핵심 교재(Modern Robotics, Deep Learning)의 내용이 틀렸거나, 빠졌거나, 어려워서 선행지식이 필요하면 용어 규칙 사이트의 내용도 학습 자료에 결합합니다. compmath.korea.ac.kr도 학습 참고 자료로 명단에 넣습니다. 학습자 원문: "용어규칙 사이트에 들어있는 내용 또한 학습자료 생성에 결합한다", "https://compmath.korea.ac.kr 도 학습 참고자료로써 .ac.kr 규칙에 따라 관리목록에 넣는다". 규칙과 명단 반영은 완료했습니다. 새 세 사이트의 내용 확인과 용어 재집계는 남았습니다.
+17. 용어 규칙 사이트(3번)에 세 곳을 추가합니다. 핵심 교재(Modern Robotics, Deep Learning)의 내용이 틀렸거나, 빠졌거나, 어려워서 선행지식이 필요하면 용어 규칙 사이트의 내용도 학습 자료에 결합합니다. compmath.korea.ac.kr도 학습 참고 자료로 명단에 넣습니다. 학습자 원문: "용어규칙 사이트에 들어있는 내용 또한 학습자료 생성에 결합한다", "https://compmath.korea.ac.kr 도 학습 참고자료로써 .ac.kr 규칙에 따라 관리목록에 넣는다". 규칙과 명단 반영은 완료했습니다. 새 사이트 가운데 클라우드에서 열리는 두 곳의 확인과 재집계는 18번에서 했습니다. WikiDocs 책 5942는 남았습니다.
+18. 학습자가 클라우드 환경의 네트워크를 모든 호스트 허용으로 바꿨습니다. MIT OCW 18.06 Linear Algebra(2010년 봄)를 선행지식 보충 자료 후보로, Jinyong Jeong의 블로그를 보충 자료이자 용어 자료로 추가합니다. 학습자 원문: "잠재적 선행 보충 자료 https://ocw.mit.edu/courses/18-06-linear-algebra-spring-2010/", "보충 및 용어자료 https://jinyongjeong.github.io/about/". 명단 반영과 용어 재집계는 완료했습니다. WikiDocs 책 5942는 학습자 PC에서 셉니다.
 
 ## 상태
+
+- 18번: 2026-12-04 19:20부터 19:57 KST까지 Claude Code 클라우드 세션에서 했습니다. 브랜치 `claude/keen-davinci-l8if32`에 push했고 main에는 아직 합치지 않았습니다.
+  - 접속: 환경이 모든 호스트 허용(unrestricted)으로 바뀐 것을 확인했습니다. pasus.tistory.com, pythonprogramming.net, jinyongjeong.github.io, ocw.mit.edu, ttlab.hopto.org, www.techrraforming.com이 200으로 열렸습니다. wikidocs.net은 네트워크 제한과 관계없이 클라우드 IP에 Cloudflare 확인 화면(403, `cf-mitigated: challenge`)을 돌려줍니다. 이미 센 책 22010도 같습니다. 원격 제어 목록의 PC 폴더 `opt`는 여전히 클라우드 세션에 제공되지 않아서(not_available) PC로 넘기지 못했습니다.
+  - 새 사이트 확인: pasus 글은 Deep Campus 블로그의 "[Discrete-Time] 최적제어 문제"(2020-10-27)입니다. 식 (13), (14)의 설명이 서로 바뀐 곳과 $J_i'$, $J_t'$ 표기가 섞인 곳을 명단에 적었습니다. pythonprogramming.net은 영어 튜토리얼 "Robotics with Python Raspberry Pi and GoPiGo" 7편이고 코드가 Python 2 문법입니다. Jinyong Jeong 블로그에서는 SLAM, Math, Paper Review 태그의 글 24편을 셌습니다. 그중 15편은 University Freiburg의 Robot Mapping 강의를 정리한 글입니다. WikiDocs 책 5942는 웹 검색으로도 제목을 찾지 못했습니다.
+  - MIT 18.06: 강의 계획과 영상 목록(35개, 1999년 가을 녹화)을 읽었습니다. MIT Learn 검색에서 18.06 계열의 다른 판은 18.06SC(2011년 가을)와 18.06CI(2004년 봄)입니다. 학습자가 정한 2010년 봄 판을 기본으로 적고, 혼자 공부하도록 만든 18.06SC를 문제 풀이용으로 적었습니다. 교재에서 선형대수를 안다고 보고 지나가는 곳(3.2.1절 69쪽, 3.2.3.1절 80~81쪽, 5.4절 197쪽, 6.2절 229쪽)과 Deep Learning 교재 2장에 대응하는 강의를 명단에 적었습니다.
+  - 교재 판: 두 판의 목차 200항목을 비교했습니다. 쪽 차이는 3장부터 8.7절까지 개정판이 2쪽 작고, 8.8절부터 1~2쪽 크며, 9장부터 13장까지 2쪽 큽니다. 9장부터는 PDF 쪽 번호도 4쪽 다릅니다. 명단의 판 메모에 넣었습니다.
+  - 집계 도구: `crawl.py`에 WikiDocs 책 5942, pasus 글, GoPiGo 튜토리얼, Jinyong Jeong 블로그를 넣고 `--only`로 묶음을 고르게 했습니다. 이 블로그는 `<p>`를 닫지 않아서 `</article>`에서 잘라 읽습니다. `count_terms.py`는 로컬 원문이 없는 자료가 있으면 멈추고, `--carry-over`를 주면 이전 집계의 값을 이어받습니다. 새 쪽이 없을 때 결과가 이전 `terms_counts.json`과 완전히 같은 것을 확인했습니다. 6651의 출처 이름표 키가 크롤러와 달라서 맞췄습니다.
+  - 재집계: 새 세 곳에서 글 32편을 받아 이전 여섯 자료의 값에 더했습니다. 바뀐 횟수는 동역학, 성분, 링크, 좌표계, 위치 추정, 자세, 포즈, 방향, 시뮬레이션, 각속도, 선속도와 영어 약어 SLAM입니다. 고른 표기는 바뀌지 않았습니다. "자세"는 "자세히", "자세한" 안에서도 세어집니다. 새 자료의 14회가 모두 이 경우여서 용어집에 적었습니다.
+  - AGENTS.md: Jinyong Jeong 블로그를 학습자가 이름으로 추가한 사이트와 용어 규칙 사이트에 넣었습니다. 용어 집계가 아홉 자료에서 나온다고 고치고, 클라우드에서는 `--only`와 `--carry-over`로 세되 새 용어는 PC에서 센다고 적었습니다.
+  - `scripts/cloud-allowed-domains.txt`에 jinyongjeong.github.io를 넣었습니다. ocw.mit.edu와 api.learn.mit.edu는 `*.edu`에 들어 있습니다.
+  - 확인: `pnpm format:check`, `python3 tools/sources/check_sources.py`(호스트 14개), 테스트 28개, 두 앱의 빌드가 통과했습니다. 두 사이트에서 참고 자료 명단과 용어집을 390px 폭으로 열어 새 문장, 수식(오류 0), 표의 링크, 가로 넘침 없음을 확인했습니다. 명단에 적은 쪽 번호는 두 판의 PDF 본문에서 다시 찾아 맞췄습니다. Docusaurus의 하이드레이션 오류 #418은 17번에 적은 기존 문제입니다.
+  - 결과 페이지(17번과 같은 주소, 학습자 계정에서만 열림): https://claude.ai/artifact/XyVAjJBqcg4Hc7bXFJyfRm. 두 판의 쪽 번호표에 보충 후보 7곳을 더했습니다. 10.7절과 13.4절은 판마다 PDF 쪽이 다릅니다. 사이트 접속 상태와 용어 집계의 변화(바뀐 횟수, 블로그의 영어 표기)도 볼 수 있습니다.
 
 - 17번: 2026-12-04 18:40부터 19:10 KST까지 Claude Code 클라우드 세션에서 했습니다. 브랜치 `claude/keen-davinci-l8if32`에 push했고 main에는 아직 합치지 않았습니다.
   - 규칙: AGENTS.md의 Sources 절에 "Terminology-rule sites" 소절을 만들었습니다. 아홉 사이트를 적고, 교재가 틀렸거나 빠졌거나 선행지식이 필요한 곳에 그 내용을 함께 쓰게 했습니다. 보충하는 교재의 절, 쪽, 식을 적고, 페이지 주소를 붙이고, 호스트를 명단에 넣습니다. 교재가 틀렸다고 쓰기 전에는 수업이 인용한 판의 정오표(errata)를 봅니다. Korean terminology 절은 이 소절을 가리키게 고쳤습니다. 16번의 미반영 변경과 충돌을 줄이려고 기존 줄은 한 줄만 바꿨습니다.
@@ -109,10 +123,12 @@
 4. PC에서 MuJoCo 웹 뷰어를 실제 휴대폰으로 확인합니다. PC에서 `uvx --python 3.12 --from mujoco-studio==4.1.0 mujoco-studio <모델.xml> --gfx web --port 8080`을 실행하고, 같은 Wi-Fi에 연결한 휴대폰 브라우저에서 `http://<PC의 IP>:8080`을 엽니다. 인증이 없으므로 집 Wi-Fi에서만 켜고, 다 쓰면 Ctrl+C로 끕니다. PC에 이미 있는 `C:/opt/usr/mujoco/bin/mujoco_studio.exe`에 같은 기능이 있는지도 확인합니다.
 5. 학습자가 정합니다: AGENTS.md의 Learner's PC 절에 Octave 그림 저장은 `octave.exe --no-gui`로 한다는 내용을 넣을지 정합니다. 지금은 README.md 3절에만 적었습니다.
 6. 선택: `opt` 폴더가 클라우드 세션에 제공되지 않는 원인을 확인합니다. PC의 Claude 앱을 업데이트한 뒤 다시 확인합니다. 원인이 확실하지 않아 업데이트로 해결되지 않을 수 있습니다.
-7. 17번에서 추가한 용어 규칙 사이트 세 곳(WikiDocs 책 5942, https://pasus.tistory.com/m/35, pythonprogramming.net 튜토리얼)을 열어 제목, 언어, 내용을 확인하고 명단의 이름을 고칩니다. 그 다음 `tools/terms/crawl.py`에 넣어 용어를 다시 세고 용어집을 갱신합니다. 클라우드의 기본 환경에서는 접속이 막혀 있으므로 PC에서 하거나, 클라우드 환경의 Allowed domains에 `scripts/cloud-allowed-domains.txt`를 반영한 뒤에 합니다.
+7. 17번에서 추가한 세 곳 가운데 pasus 글과 pythonprogramming.net 튜토리얼은 18번에서 확인하고 셌습니다. WikiDocs 책 5942는 11번 단계에서 PC로 합니다.
 8. 17번 규칙을 수업 1, 2에 적용합니다. 교재가 틀렸거나, 빠졌거나, 선행지식이 필요한 곳을 찾고, 용어 규칙 사이트와 명단의 자료로 보충할지 정합니다.
-9. 학습자가 정합니다: 수업의 교재 판을 2017년 5월판으로 둘지, 위키가 지금 제공하는 2019년 개정판으로 바꿀지 정합니다. 바꾸면 인용한 곳의 인쇄 쪽 번호가 2씩 줄고 PDF 링크가 `MR-v2.pdf`로 바뀝니다. PDF 쪽 번호(`#page=`)는 그대로입니다.
-10. 학습자가 정합니다: 17번 변경을 main에 합칠지 정합니다. 지금은 브랜치 `claude/keen-davinci-l8if32`에만 있습니다. AGENTS.md는 학습자 승인으로만 고치는 파일이므로(`.prettierignore`의 주석), main에 합치는 것이 17번 규칙의 승인입니다.
+9. 학습자가 정합니다: 수업의 교재 판을 2017년 5월판으로 둘지, 위키가 지금 제공하는 2019년 개정판으로 바꿀지 정합니다. 바꾸면 수업 1, 2가 인용한 곳(3, 4장)의 인쇄 쪽 번호가 2씩 줄고 PDF 링크가 `MR-v2.pdf`로 바뀝니다. 그 곳의 PDF 쪽 번호(`#page=`)는 그대로입니다. 9장부터는 쪽 차이가 다릅니다(18번).
+10. 학습자가 정합니다: 17번과 18번 변경을 main에 합칠지 정합니다. 지금은 브랜치 `claude/keen-davinci-l8if32`에만 있습니다. AGENTS.md는 학습자 승인으로만 고치는 파일이므로(`.prettierignore`의 주석), main에 합치는 것이 두 변경의 승인입니다.
+11. PC에서 용어를 다시 셉니다. 이 브랜치를 받은 뒤 `python tools/terms/crawl.py`로 WikiDocs 책 5942와 새 사이트를 받고(이미 받은 쪽은 건너뜁니다), `python tools/terms/count_terms.py`로 모든 자료를 셉니다. 이때 책 5942의 제목, 언어, 내용을 확인해 명단과 용어집에 적습니다. 같은 때에 "자세" 후보가 "자세히", "자세한"을 세지 않도록 `count_terms.py`를 고치면 용어집의 자세 횟수가 정확해집니다.
+12. 18번 자료를 수업에 씁니다. 다음 수업이나 수업 2를 보강할 때 18.06의 21~23강(행렬 지수의 선행지식)과 Jinyong Jeong 블로그의 SE(3) 글을 명단의 "쓸 곳 후보"대로 검토합니다. 칼만 필터와 SLAM 주제에서는 블로그의 강의 정리 글을 끝까지 읽고 씁니다.
 
 ## 실행 방법
 

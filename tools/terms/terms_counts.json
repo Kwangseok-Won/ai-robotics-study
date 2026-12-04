@@ -5,7 +5,10 @@
   "python-ecosystem": 524,
   "dl-bible-representation-learning": 111,
   "robotics-tag": 25,
-  "techrraforming": 69
+  "techrraforming": 69,
+  "deep-campus": 1,
+  "gopigo-series": 7,
+  "jinyongjeong-blog": 24
  },
  "concepts": {
   "forward kinematics": {
@@ -74,13 +77,14 @@
   },
   "dynamics": {
    "동역학": {
-    "total": 110,
+    "total": 114,
     "by_source": {
      "robot-sw-engineer-exam": 10,
      "python-ecosystem": 4,
      "dl-bible-representation-learning": 1,
      "robotics-tag": 36,
-     "techrraforming": 59
+     "techrraforming": 59,
+     "deep-campus": 4
     },
     "examples": [
      "https://wikidocs.net/475941",
@@ -100,14 +104,15 @@
   "position vector": {},
   "vector component": {
    "성분": {
-    "total": 50,
+    "total": 51,
     "by_source": {
      "robot-sw-engineer-exam": 6,
      "dl-computer-vision": 1,
      "python-ecosystem": 1,
      "dl-bible-representation-learning": 7,
      "robotics-tag": 9,
-     "techrraforming": 26
+     "techrraforming": 26,
+     "jinyongjeong-blog": 1
     },
     "examples": [
      "https://wikidocs.net/475911",
@@ -387,12 +392,13 @@
   },
   "link": {
    "링크": {
-    "total": 187,
+    "total": 190,
     "by_source": {
      "robot-sw-engineer-exam": 75,
      "python-ecosystem": 18,
      "robotics-tag": 81,
-     "techrraforming": 13
+     "techrraforming": 13,
+     "jinyongjeong-blog": 3
     },
     "examples": [
      "https://wikidocs.net/475914",
@@ -504,12 +510,13 @@
   },
   "coordinate frame": {
    "좌표계": {
-    "total": 104,
+    "total": 105,
     "by_source": {
      "robot-sw-engineer-exam": 37,
      "python-ecosystem": 12,
      "robotics-tag": 49,
-     "techrraforming": 6
+     "techrraforming": 6,
+     "jinyongjeong-blog": 1
     },
     "examples": [
      "https://wikidocs.net/475908",
@@ -862,12 +869,13 @@
   },
   "localization": {
    "위치 추정": {
-    "total": 33,
+    "total": 37,
     "by_source": {
      "robot-sw-engineer-exam": 4,
      "python-ecosystem": 2,
      "robotics-tag": 3,
-     "techrraforming": 24
+     "techrraforming": 24,
+     "jinyongjeong-blog": 4
     },
     "examples": [
      "https://wikidocs.net/475939",
@@ -875,11 +883,12 @@
     ]
    },
    "위치추정": {
-    "total": 19,
+    "total": 21,
     "by_source": {
      "robot-sw-engineer-exam": 6,
      "robotics-tag": 4,
-     "techrraforming": 9
+     "techrraforming": 9,
+     "jinyongjeong-blog": 2
     },
     "examples": [
      "https://wikidocs.net/475923",
@@ -898,12 +907,13 @@
   },
   "SLAM": {
    "SLAM": {
-    "total": 239,
+    "total": 386,
     "by_source": {
      "robot-sw-engineer-exam": 60,
      "python-ecosystem": 2,
      "robotics-tag": 54,
-     "techrraforming": 123
+     "techrraforming": 123,
+     "jinyongjeong-blog": 147
     },
     "examples": [
      "https://wikidocs.net/475928",
@@ -1071,14 +1081,15 @@
   },
   "pose": {
    "자세": {
-    "total": 337,
+    "total": 351,
     "by_source": {
      "robot-sw-engineer-exam": 71,
      "dl-computer-vision": 30,
      "python-ecosystem": 10,
      "dl-bible-representation-learning": 22,
      "robotics-tag": 113,
-     "techrraforming": 91
+     "techrraforming": 91,
+     "jinyongjeong-blog": 14
     },
     "examples": [
      "https://wikidocs.net/475923",
@@ -1086,13 +1097,14 @@
     ]
    },
    "포즈": {
-    "total": 26,
+    "total": 27,
     "by_source": {
      "robot-sw-engineer-exam": 2,
      "dl-computer-vision": 1,
      "dl-bible-representation-learning": 14,
      "robotics-tag": 8,
-     "techrraforming": 1
+     "techrraforming": 1,
+     "jinyongjeong-blog": 1
     },
     "examples": [
      "https://wikidocs.net/475940",
@@ -1102,14 +1114,16 @@
   },
   "orientation": {
    "방향": {
-    "total": 420,
+    "total": 440,
     "by_source": {
      "robot-sw-engineer-exam": 86,
      "dl-computer-vision": 28,
      "python-ecosystem": 37,
      "dl-bible-representation-learning": 45,
      "robotics-tag": 131,
-     "techrraforming": 93
+     "techrraforming": 93,
+     "deep-campus": 3,
+     "jinyongjeong-blog": 17
     },
     "examples": [
      "https://wikidocs.net/475912",
@@ -1457,14 +1471,15 @@
   },
   "simulation": {
    "시뮬레이션": {
-    "total": 326,
+    "total": 327,
     "by_source": {
      "robot-sw-engineer-exam": 14,
      "dl-computer-vision": 1,
      "python-ecosystem": 118,
      "dl-bible-representation-learning": 9,
      "robotics-tag": 167,
-     "techrraforming": 17
+     "techrraforming": 17,
+     "deep-campus": 1
     },
     "examples": [
      "https://wikidocs.net/475913",
@@ -1497,11 +1512,12 @@
   "Rodrigues' formula": {},
   "angular velocity": {
    "각속도": {
-    "total": 27,
+    "total": 28,
     "by_source": {
      "robot-sw-engineer-exam": 13,
      "robotics-tag": 3,
-     "techrraforming": 11
+     "techrraforming": 11,
+     "jinyongjeong-blog": 1
     },
     "examples": [
      "https://wikidocs.net/475932",
@@ -1511,10 +1527,11 @@
   },
   "linear velocity": {
    "선속도": {
-    "total": 9,
+    "total": 10,
     "by_source": {
      "robot-sw-engineer-exam": 4,
-     "techrraforming": 5
+     "techrraforming": 5,
+     "jinyongjeong-blog": 1
     },
     "examples": [
      "https://wikidocs.net/475939",
@@ -1787,5 +1804,13 @@
     ]
    }
   }
- }
+ },
+ "_carried_over": [
+  "robot-sw-engineer-exam",
+  "dl-computer-vision",
+  "python-ecosystem",
+  "dl-bible-representation-learning",
+  "robotics-tag",
+  "techrraforming"
+ ]
 }

@@ -26,7 +26,7 @@ kinematics, MuJoCo, ROS 2, URDF, sensors and the Kalman filter, robot vision, hu
 - Add supplementary material only from:
   - sites under the `.edu`, `.gov`, `.mil` and `.ac.kr` domains
   - arXiv: https://arxiv.org
-  - sites the learner added by name: DigiKey (https://www.digikey.com/, parts, datasheets and technical articles) and the DigiKey YouTube channel (https://www.youtube.com/channel/UCclJCqMDAkyVGsm5oFOTXIQ). digikey.com answers plain HTTP clients with a Cloudflare challenge (403), so open it in a browser.
+  - sites the learner added by name: DigiKey (https://www.digikey.com/, parts, datasheets and technical articles), the DigiKey YouTube channel (https://www.youtube.com/channel/UCclJCqMDAkyVGsm5oFOTXIQ) and Jinyong Jeong's blog (https://jinyongjeong.github.io/about/, SLAM and robotics notes, added on 2026-12-04 as supplementary and terminology material). digikey.com answers plain HTTP clients with a Cloudflare challenge (403), so open it in a browser.
 - Papers found through ResearchGate (https://www.researchgate.net/) or ScienceDirect (https://www.sciencedirect.com/) may be used. If such a page can't be retrieved, follow [Retrieval fallback](#retrieval-fallback).
 - Record the URL of every source, and the arXiv ID or DOI of every paper.
 - If an environment's network policy blocks a source, report the blocked host instead of working around the policy.
@@ -46,14 +46,15 @@ In every step, use only access the learner is entitled to: open access or the le
 
 ### Terminology-rule sites
 
-The learner chose these sites for Korean terminology (HANDOFF.md request 3) and added the last three on 2026-12-04:
+The learner chose these sites for Korean terminology (HANDOFF.md request 3) and added the last four on 2026-12-04 (requests 17 and 18):
 
 - WikiDocs books 22010, 6651, 14021 and 9091 (https://wikidocs.net/book/22010 and so on)
 - the ttlab robotics tag: https://ttlab.hopto.org/blog/tag/robotics
 - Techrraforming: https://www.techrraforming.com/tracks
-- WikiDocs book 5942: https://wikidocs.net/book/5942
-- https://pasus.tistory.com/m/35
-- https://pythonprogramming.net/robotics-raspberry-pi-tutorial-gopigo-introduction/
+- WikiDocs book 5942: https://wikidocs.net/book/5942 (title not checked yet: wikidocs.net answers cloud sessions with a Cloudflare challenge, so fetch WikiDocs on the learner's PC)
+- the Deep Campus blog post "[Discrete-Time] 최적제어 문제": https://pasus.tistory.com/m/35
+- the English tutorial series "Robotics with Python Raspberry Pi and GoPiGo": https://pythonprogramming.net/robotics-raspberry-pi-tutorial-gopigo-introduction/
+- Jinyong Jeong's blog, its SLAM, Math and Paper Review tags: https://jinyongjeong.github.io/about/
 
 Besides deciding terms, their content goes into a lesson wherever the core material (Modern Robotics and the Deep Learning book) is wrong, leaves something out, or is hard enough to need prerequisite knowledge. The learner's words: "용어규칙 사이트에 들어있는 내용 또한 학습자료 생성에 결합한다".
 
@@ -85,8 +86,8 @@ Besides deciding terms, their content goes into a lesson wherever the core mater
 ## Korean terminology and math
 
 - The learner's rule: "LLM식 어색한 번역 어투를 곧이곧대로 쓰지 말고 업계 관례에 알맞는 용어와 MathJax 표현을 우선시한다".
-- Use the terms in `content/lessons/glossary.md`. Its counts come from six of the [terminology-rule sites](#terminology-rule-sites): the four WikiDocs books 22010, 6651, 14021 and 9091, the ttlab robotics tag and Techrraforming. The three sites added on 2026-12-04 join at the next recount.
-- For a term that is not in the glossary, count its variants with `tools/terms/count_terms.py` (corpus from `tools/terms/crawl.py`, and `tools/terms/tf_collect.py` run through browser-harness for the Techrraforming single-page app), choose by the rules at the top of the glossary, and add a row with the counts.
+- Use the terms in `content/lessons/glossary.md`. Its counts come from nine of the [terminology-rule sites](#terminology-rule-sites): the four WikiDocs books 22010, 6651, 14021 and 9091, the ttlab robotics tag, Techrraforming, the pasus post, the pythonprogramming.net series and Jinyong Jeong's blog. WikiDocs book 5942 joins at the next recount on the learner's PC.
+- For a term that is not in the glossary, count its variants with `tools/terms/count_terms.py` (corpus from `tools/terms/crawl.py`, and `tools/terms/tf_collect.py` run through browser-harness for the Techrraforming single-page app), choose by the rules at the top of the glossary, and add a row with the counts. The corpora are not committed. A cloud session may fetch the sites it reaches with `crawl.py --only <groups>` and keep the saved counts of the others with `count_terms.py --carry-over`, but a new term needs every corpus, so count it on the learner's PC.
 - Never invent a Korean rendering for a term that the sources do not use. Keep the textbook's English term next to it instead.
 - Write math in LaTeX for MathJax and follow the textbook's symbols ($\{s\}$, $T_{sb}$, $\mathcal{S}$, $[\mathcal{S}]$, $e^{[\mathcal{S}]\theta}$). Number displayed equations with the textbook's numbers through `\tag{}`.
 

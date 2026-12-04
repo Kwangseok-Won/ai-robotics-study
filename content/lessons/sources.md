@@ -15,7 +15,7 @@ description: 수업을 만들 때 참고한 사이트를 도메인별로 모으�
 
 1. 교재의 해당 절을 끝까지 읽습니다. 교재는 Modern Robotics와 Deep Learning(deeplearningbook.org)입니다.
 2. 영문 위키백과(en.wikipedia.org)에서 같은 주제의 문서를 찾아 끝까지 읽습니다. 문서는 계속 고쳐지므로 읽은 판의 고정 링크(oldid)를 이 명단에 적습니다.
-3. 아래 강의 자료 도메인에서 같은 주제를 찾습니다. 같은 강의가 여러 학기에 있으면, 모든 진도의 자료가 올라와 있고 내용이 정확한 학기 가운데 가장 최근 학기를 고릅니다.
+3. 아래 강의 자료 도메인에서 같은 주제를 찾습니다. 같은 강의가 여러 학기에 있으면, 모든 진도의 자료가 올라와 있고 내용이 정확한 학기 가운데 가장 최근 학기를 고릅니다. 학습자가 학기를 정한 강의는 그 학기를 씁니다.
 4. 교재의 내용이 틀렸거나, 빠졌거나, 어려워서 선행지식이 필요하면 아래 용어 규칙 사이트에서 같은 주제를 찾아 그 내용도 수업에 넣습니다. 수업에는 교재의 어느 절, 쪽, 식을 고치거나 채우거나 준비하는 내용인지 적고, 가져온 페이지의 주소를 붙입니다. 교재가 틀렸다고 쓰기 전에 아래 교재 절의 정오표(errata)를 확인합니다.
 5. 자료에서 틀린 곳을 찾으면 이 명단의 메모에 적습니다. 수업에는 맞는 내용만 옮깁니다.
 6. 수업을 고친 뒤 저장소 루트에서 `python tools/sources/check_sources.py`를 실행합니다. 수업에 실린 링크의 도메인이 이 명단에 없으면 실패합니다.
@@ -30,7 +30,7 @@ description: 수업을 만들 때 참고한 사이트를 도메인별로 모으�
 | github.com                      | Modern Robotics 라이브러리(NxRLab/ModernRobotics, MIT 라이선스) | 수업 1, 2 |
 | www.deeplearningbook.org        | Deep Learning 교재                                              | 아직 없음 |
 
-- 판: 수업의 쪽수와 PDF 링크는 2017년 5월 3일 공개본(`MR.pdf`) 기준입니다. 위키의 [Modern Robotics](https://hades.mech.northwestern.edu/index.php/Modern_Robotics) 페이지가 지금 내려받게 하는 판은 2019년 12월 30일 개정판(`MR-v2.pdf`)입니다. 2026년 12월 4일에 수업 1, 2가 인용한 곳을 두 판에서 비교했습니다. 절, 식, 예제 번호와 PDF의 쪽 번호는 같습니다. 인쇄된 쪽 번호는 개정판이 2쪽 작습니다. 예를 들어 식 (4.14)는 2017년판 142쪽, 개정판 140쪽에 있습니다.
+- 판: 수업의 쪽수와 PDF 링크는 2017년 5월 3일 공개본(`MR.pdf`) 기준입니다. 위키의 [Modern Robotics](https://hades.mech.northwestern.edu/index.php/Modern_Robotics) 페이지가 지금 내려받게 하는 판은 2019년 12월 30일 개정판(`MR-v2.pdf`)입니다. 2026년 12월 4일에 수업 1, 2가 인용한 곳을 두 판에서 비교했습니다. 절, 식, 예제 번호와 PDF의 쪽 번호는 같습니다. 인쇄된 쪽 번호는 개정판이 2쪽 작습니다. 예를 들어 식 (4.14)는 2017년판 142쪽, 개정판 140쪽에 있습니다. 두 판의 목차(항목 200개)를 비교하면 쪽 차이는 위치마다 다릅니다. 3장부터 8.7절까지는 개정판이 2쪽 작습니다(8.4절만 1쪽). 8.8절부터는 개정판이 1~2쪽 크고, 9장부터 13장까지는 2쪽 큽니다. 예를 들어 10.7절은 2017년판 392쪽, 개정판 394쪽입니다. 9장부터는 PDF의 쪽 번호도 4쪽 차이가 납니다. 그래서 쪽수를 다른 판으로 옮길 때는 그 판의 목차에서 다시 찾습니다.
 - 정오표: 2017년판은 [Modern Robotics Errata, First Edition Version 1](https://hades.mech.northwestern.edu/index.php/Modern_Robotics_Errata,_First_Edition_Version_1), 개정판은 [Modern Robotics Errata](https://hades.mech.northwestern.edu/index.php/Modern_Robotics_Errata)입니다. 수업 1, 2가 인용한 식과 예제에 해당하는 항목은 없습니다.
 - 틀린 곳: 2017년판 예제 4.1(4.1.2절)의 표는 관절 3의 $v_3$을 $(0, L_2, 0)$으로 적었습니다. 바로 위 본문의 계산 $v_3 = -\omega_3 \times q_3 = (0, -L_2, 0)$이 맞습니다. 개정판의 표는 고쳐져 있습니다.
 - 선행지식: 위키의 Prerequisites 절에 교재를 읽는 데 필요한 배경 지식이 있습니다. 위키는 선형대수 복습 부록(Modern Robotics Linear Algebra Review)도 함께 제공합니다.
@@ -57,11 +57,25 @@ description: 수업을 만들 때 참고한 사이트를 도메인별로 모으�
 ### ocw.mit.edu
 
 MIT OpenCourseWare입니다.
+가져오는 방법은 두 강의가 같습니다. 페이지와 자막 PDF는 브라우저 User-Agent를 붙인 curl로 받습니다. 강의 검색은 MIT Learn API(`https://api.learn.mit.edu/api/v1/learning_resources_search/?platform=ocw&resource_type=course&q=<검색어>`)를 씁니다. 결과에 강의 번호와 학기가 함께 나옵니다.
+
+8.01SC Classical Mechanics는 수업 1에 썼습니다.
 
 - 강의: [8.01SC Classical Mechanics](https://ocw.mit.edu/courses/8-01sc-classical-mechanics-fall-2016/), 2016년 가을. 강사는 Deepto Chakrabarty, Peter Dourmashkin, Michelle Tomasik, Anna Frebel, Vladan Vuletic입니다.
 - 고른 이유: 2026년 12월 4일 MIT Learn 검색 기준으로, OCW에 있는 MIT 1학기 역학(8.01 계열) 가운데 가장 최근 학기입니다. 다른 판은 8.012(2008년 가을), 8.01L(2005년 가을), 8.01X(2002년 가을)입니다. 강의 계획, 온라인 교재, 과제, Review: Vectors, 1~12주 차 페이지가 모두 있습니다. 영상마다 자막(transcript) PDF가 있어서 영상의 말을 글로 확인할 수 있습니다.
 - 수업 1에 쓴 곳: [Review: Vectors](https://ocw.mit.edu/courses/8-01sc-classical-mechanics-fall-2016/pages/review-vectors/)의 0.5절과 0.6절, [Week 1: Kinematics](https://ocw.mit.edu/courses/8-01sc-classical-mechanics-fall-2016/pages/week-1-kinematics/)의 3.1절입니다.
-- 가져오는 방법: 페이지와 자막 PDF는 브라우저 User-Agent를 붙인 curl로 받습니다. 강의 검색은 MIT Learn API(`https://api.learn.mit.edu/api/v1/learning_resources_search/?platform=ocw&resource_type=course&q=<검색어>`)를 씁니다. 결과에 강의 번호와 학기가 함께 나옵니다.
+
+18.06 Linear Algebra는 선행지식을 보충할 후보입니다. 아직 쓴 수업은 없습니다.
+
+- 강의: [18.06 Linear Algebra](https://ocw.mit.edu/courses/18-06-linear-algebra-spring-2010/), 2010년 봄. 강사는 Gilbert Strang입니다. 선수 과목은 다변수 미적분(18.02)입니다. 교재는 Strang의 Introduction to Linear Algebra 4판(2009)이고, 5판(2016)의 읽을 곳도 함께 적혀 있습니다. 숙제의 일부는 MATLAB을 씁니다. 이 저장소에서는 GNU Octave로 풉니다.
+- 고른 이유: 학습자가 2026년 12월 4일에 선행 보충 자료 후보로 정했습니다. [강의 영상](https://ocw.mit.edu/courses/18-06-linear-algebra-spring-2010/video_galleries/video-lectures/) 35개(1~34강과 24b강)는 1999년 가을에 녹화한 Strang의 강의입니다.
+- 다른 판: 같은 날 MIT Learn 검색에서 18.06 계열은 [18.06SC](https://ocw.mit.edu/courses/18-06sc-linear-algebra-fall-2011/)(2011년 가을)와 18.06CI(2004년 봄)가 더 나옵니다. 찾는 순서 3의 기준으로는 18.06SC가 더 최근 학기입니다. 18.06SC는 혼자 공부하도록 만든 판입니다. Strang의 강의 영상 전체에 요약 노트, 조교의 문제 풀이 영상, 풀이가 있는 문제 세트, 시험과 풀이를 더했습니다. 학습자가 정한 2010년 봄 판을 기본으로 쓰고, 문제 풀이가 필요하면 18.06SC를 함께 봅니다.
+- 쓸 곳 후보: Modern Robotics가 선형대수를 안다고 보고 지나가는 곳입니다. 쪽수는 2017년판입니다.
+  - 17강 Orthogonal matrices and Gram-Schmidt, 18강 Properties of determinants: 3.2.1절의 $R^{\mathsf T}R = I$(식 (3.19))와 $\det R = 1$(식 (3.21)), 69쪽.
+  - 21강 Eigenvalues and eigenvectors, 22강 Diagonalization and powers of A, 23강 Differential equations and exp(At): 3.2.3.1절의 식 (3.40)~(3.45), 80~81쪽. 수업 2의 행렬 지수가 이 절에서 시작합니다.
+  - 25강 Symmetric matrices and positive definiteness, 27강 Positive definite matrices and minima: 5.4절 Manipulability에서 식 (5.27) 다음 문단, 197쪽. 교재는 선형대수 교재를 찾아보면 된다고 쓰고 결과만 가져옵니다.
+  - 16강 Projection matrices and least squares, 33강 Left and right inverses; pseudoinverse: 6.2절 Numerical Inverse Kinematics의 Moore-Penrose pseudoinverse, 229쪽.
+  - Deep Learning 교재 2장도 선형대수를 처음 배우면 선형대수만 다루는 자료를 함께 보라고 권합니다(웹판 29쪽). 2.7절 Eigendecomposition, 2.8절 Singular Value Decomposition(29강), 2.9절 The Moore-Penrose Pseudoinverse(33강)가 이어집니다.
 
 ### www.uvm.edu
 
@@ -94,6 +108,21 @@ Florida Atlantic University입니다.
 - 쓰는 곳: Deep Learning 교재의 앞부분(파이썬, NumPy, 신경망 기초)을 준비할 때 찾아봅니다. 아직 쓴 수업은 없습니다.
 - 가져오는 방법: 2026년 12월 4일 클라우드 세션에서 curl로 바로 받았습니다.
 
+### jinyongjeong.github.io
+
+Jinyong Jeong의 블로그입니다.
+학습자가 2026년 12월 4일에 보충 자료이자 용어 규칙 사이트로 추가했습니다.
+`AGENTS.md`의 Sources 절에 학습자가 이름으로 추가한 사이트로 적었습니다.
+
+- 글쓴이: [About](https://jinyongjeong.github.io/about/) 페이지에 KAIST 석사 과정(2012~2014)과 박사 과정(2016~2020)이 적혀 있습니다. 관심 분야는 SLAM, Localization, Mapping, Place Recognition, Computer Vision, Sensor Fusion 등입니다. 논문 목록에는 Complex Urban Dataset(International Journal of Robotics Research, 2019)이 있습니다.
+- 용어 집계에 쓴 글: SLAM 태그 21편, Math 태그 1편, Paper Review 태그 2편, 모두 24편입니다. 개발 환경 글(Ubuntu, Android, Jekyll 태그)은 세지 않았습니다. 수업에 쓸 글은 그때 끝까지 읽습니다.
+- SLAM 강의 정리 15편(2017년 2~3월): 글마다 첫머리에 University Freiburg의 Robot Mapping 강의를 바탕으로 정리했다고 적었습니다. 차례는 Bayes filter, Motion Model & Observation model, Kalman filter and EKF, EKF 예제, EKF SLAM, UKF, EIF, SEIF 2편, Occupancy Grid Maps, Particle Filter and Monte Carlo Localization, Least Squares, Graph-based SLAM 2편, Robust Graph SLAM입니다.
+- [SE(3) and SO(3) transformation](https://jinyongjeong.github.io/2016/06/07/se3_so3_transformation/)(Math 태그, 2016년 6월): $GL(3, \mathbb{R})$, $O(3)$, $SO(3)$, $SE(3)$의 포함 관계를 짧게 정리합니다.
+- 그 밖의 SLAM 글: "Bundle Adjustment의 Jacobian 계산", "Camera Models and distortion", "Opencv Camera model 정리", "IMU Filter (AHRS)", KAIST Urban 데이터셋으로 한 Visual SLAM 비교, Ceres Solver 튜토리얼입니다. IMU Filter와 Ceres Solver 글은 슬라이드와 외부 자료를 가리키는 짧은 글입니다.
+- 용어: 글 대부분이 용어를 영어 그대로 씁니다. 대소문자를 가리지 않고 세면 24편에서 Kalman은 69회, 칼만은 0회입니다. Jacobian은 78회, 자코비안은 0회입니다. landmark는 145회, 랜드마크는 0회입니다. 한국어 표기 후보와 맞은 횟수는 [용어집](/lessons/glossary)에 더했습니다.
+- 쓸 곳 후보: Modern Robotics 13.4절(Odometry, 2017년판 546쪽)은 오도메트리 추정값을 다른 센서와 함께 칼만 필터(Kalman filter)나 파티클 필터(particle filter) 같은 추정 틀에서 다루는 편이 낫다고만 쓰고, 필터는 설명하지 않습니다. 칼만 필터, 파티클 필터, SLAM 주제에서 이 빈 곳을 강의 정리 글로 채웁니다. SE(3) 글은 교재 3.2.1절(식 (3.19)~(3.21), 69쪽)과 3.3.1절의 정의 3.13(89쪽) 앞에 놓을 선행지식입니다.
+- 가져오는 방법: 2026년 12월 4일 클라우드 세션에서 curl로 바로 받았습니다. robots.txt는 모든 경로를 허용합니다. `tools/terms/crawl.py`가 태그 페이지(`/tag/SLAM/`, `/tag/math/`, `/tag/paper/`)에서 글 주소를 모읍니다.
+
 ## 용어 규칙 사이트
 
 아래 사이트는 한국어 용어의 표기를 정하는 데 씁니다.
@@ -101,15 +130,35 @@ Florida Atlantic University입니다.
 2026년 12월 4일부터는 수업 내용에도 씁니다.
 교재의 내용이 틀렸거나, 빠졌거나, 어려워서 선행지식이 필요한 곳에 이 사이트의 내용을 함께 넣습니다(찾는 순서 4).
 
-| 도메인                 | 자료                                                                                                                                                                           | 용어 집계               |
-| ---------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ | ----------------------- |
-| wikidocs.net           | WikiDocs 책 [22010](https://wikidocs.net/book/22010), [6651](https://wikidocs.net/book/6651), [14021](https://wikidocs.net/book/14021), [9091](https://wikidocs.net/book/9091) | 반영했습니다            |
-| ttlab.hopto.org        | [ttlab 블로그 robotics 태그](https://ttlab.hopto.org/blog/tag/robotics)                                                                                                        | 반영했습니다            |
-| www.techrraforming.com | [Techrraforming 학습 트랙](https://www.techrraforming.com/tracks)                                                                                                              | 반영했습니다            |
-| wikidocs.net           | WikiDocs 책 [5942](https://wikidocs.net/book/5942)                                                                                                                             | 다음 집계 때 확인합니다 |
-| pasus.tistory.com      | [pasus 블로그 글 35](https://pasus.tistory.com/m/35)                                                                                                                           | 다음 집계 때 확인합니다 |
-| pythonprogramming.net  | [Raspberry Pi와 GoPiGo 로봇 튜토리얼 소개](https://pythonprogramming.net/robotics-raspberry-pi-tutorial-gopigo-introduction/)                                                  | 다음 집계 때 확인합니다 |
+| 도메인                 | 자료                                                                                                                                                                           | 언어                       | 용어 집계                      |
+| ---------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ | -------------------------- | ------------------------------ |
+| wikidocs.net           | WikiDocs 책 [22010](https://wikidocs.net/book/22010), [6651](https://wikidocs.net/book/6651), [14021](https://wikidocs.net/book/14021), [9091](https://wikidocs.net/book/9091) | 한국어                     | 반영했습니다                   |
+| ttlab.hopto.org        | [ttlab 블로그 robotics 태그](https://ttlab.hopto.org/blog/tag/robotics)                                                                                                        | 한국어                     | 반영했습니다                   |
+| www.techrraforming.com | [Techrraforming 학습 트랙](https://www.techrraforming.com/tracks)                                                                                                              | 한국어                     | 반영했습니다                   |
+| wikidocs.net           | WikiDocs 책 [5942](https://wikidocs.net/book/5942)                                                                                                                             | 확인하지 못했습니다        | 학습자 PC에서 셉니다           |
+| pasus.tistory.com      | Deep Campus 블로그의 글 ["\[Discrete-Time\] 최적제어 문제"](https://pasus.tistory.com/m/35)                                                                                    | 한국어                     | 반영했습니다                   |
+| pythonprogramming.net  | [Robotics with Python Raspberry Pi and GoPiGo](https://pythonprogramming.net/robotics-raspberry-pi-tutorial-gopigo-introduction/) 7편                                          | 영어                       | 반영했습니다(한국어 표기 없음) |
+| jinyongjeong.github.io | [Jinyong Jeong 블로그](https://jinyongjeong.github.io/about/)의 SLAM, Math, Paper Review 태그 글 24편(위 보충 자료 절)                                                         | 한국어, 용어는 대부분 영어 | 반영했습니다                   |
 
-마지막 세 곳은 2026년 12월 4일에 추가했습니다.
-같은 날 클라우드 세션에서는 세 곳 모두 접속이 막혀서 제목과 내용을 아직 확인하지 못했습니다.
-그래서 세 곳의 이름은 주소를 보고 붙였습니다.
+아래 네 곳은 2026년 12월 4일에 추가했습니다.
+같은 날 클라우드 환경의 네트워크 제한을 푼 뒤에 제목과 내용을 확인했습니다.
+
+### wikidocs.net 책 5942
+
+- 2026년 12월 4일 클라우드 세션에서 wikidocs.net은 책 5942와 이미 센 책 22010의 목차 페이지에 Cloudflare 확인 화면(HTTP 403)을 돌려주었습니다. 네트워크 제한을 푼 뒤의 결과입니다. 웹 검색에서도 책 제목을 찾지 못했습니다. 제목과 내용은 학습자 PC에서 확인합니다.
+- robots.txt는 모든 사용자 에이전트(`User-agent: *`)의 수집을 허용하고, Content-Signal로 AI 학습(ai-train)은 허용하지 않습니다. 이 저장소는 받은 본문을 저장소에 올리지 않고 용어 횟수만 올립니다.
+
+### pasus.tistory.com
+
+- 자료: 블로그 이름은 Deep Campus이고 글쓴이 표시는 깊은대학입니다. "유도항법제어/최적제어" 분류의 글 ["\[Discrete-Time\] 최적제어 문제"](https://pasus.tistory.com/m/35)(2020년 10월 27일)입니다. 학습자가 고른 이 글 하나만 셉니다.
+- 내용: 이산시간 비선형 시스템 $\mathbf{x}_{t+1} = \mathbf{f}_t(\mathbf{x}_t, \mathbf{u}_t)$의 최적제어 문제를 Lagrange multiplier로 제약이 없는 문제로 바꾸고, 필요조건을 유도합니다. 글의 표현으로 결과는 상태변수 차분 방정식(식 (9)), 코스테이트(costate) 방정식(식 (10)), 정정조건(stationary condition, 식 (11)), 최종 상태변수 제약조건(식 (12)), 경계조건(식 (13), (14))입니다. 글은 Lagrange multiplier를 "라그랑지 곱수"라고 씁니다.
+- 틀린 곳: 식 (13)과 (14)를 "각각 상태변수의 최종값과 초기값에 관한 식"이라고 적었습니다. 식 (13)은 초기값($d\mathbf{x}_i$), 식 (14)는 최종값($d\mathbf{x}_N$, $dN$)에 관한 식입니다. 바로 뒤 문장도 초기값이 정해져 있으면 식 (13)을 무시한다고 씁니다. 또 본문은 목적함수를 $J_i'$로 쓰는데, 식 (2), (4), (5), (8)은 $J_t$, $J_t'$로 씁니다.
+- 쓸 곳 후보: Modern Robotics 10.7절(Nonlinear Optimization, 2017년판 392쪽)은 운동 계획을 식 (10.6)~(10.12)의 최적화 문제로 쓰고, 이산화한 뒤 수치 해법에 맡깁니다. 이 글은 같은 꼴의 문제에서 필요조건을 직접 유도하므로 그 절을 보충합니다. Lagrange multiplier 자체는 교재 부록 D(Optimization and Lagrange Multipliers, 597쪽)에 있습니다.
+
+### pythonprogramming.net
+
+- 자료: PythonProgramming.net의 영어 튜토리얼 "Robotics with Python Raspberry Pi and GoPiGo" 7편입니다. 소개 페이지가 나머지 6편을 링크합니다.
+- 내용: Raspberry Pi(Model B+ 또는 Pi 2)에 GoPiGo 키트를 얹은 바퀴 로봇을 파이썬으로 움직입니다. 부품 목록(2편), `fwd()`, `bwd()` 같은 기본 동작(3편), 키보드 원격 조종(4편), 장난감 폼 미사일 발사기 조종(5편), 초음파 거리 센서 HC-SR04로 벽을 피하는 자율 주행(6편), Raspberry Pi 카메라와 OpenCV Haar cascade 얼굴 검출(7편)을 다룹니다. 2편은 HC-SR04가 소리를 보내고 반사파가 돌아오는 시간으로 거리를 구한다고 설명합니다.
+- 주의: 코드는 Python 2 문법입니다(4편의 `import Tkinter`, 5편의 `except Exception, e`, 7편의 괄호 없는 `print`). 지금의 Python 3에서는 고쳐야 실행됩니다.
+- 용어: 영어 자료라서 한국어 표기 횟수에 더해진 것이 없습니다. 영어 용어의 쓰임을 확인할 때 씁니다.
+- 쓸 곳 후보: Modern Robotics 13.4절(546쪽)이 오도메트리를 보정할 센서로 든 초음파 거리 측정(ultrasonic range sensing)을 2편과 6편이 실제 부품으로 보여 줍니다. 센서 주제와 로봇 비전 주제의 실습 예로 씁니다.
