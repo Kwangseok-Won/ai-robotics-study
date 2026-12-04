@@ -32,11 +32,11 @@
 - 3번: 용어집 `content/lessons/glossary.md`를 만들었습니다. 여섯 자료의 표기 횟수와 고르는 규칙을 적었습니다. 수집과 집계 스크립트는 `tools/terms`에 있습니다.
 - 5번: `.prettierrc`의 플러그인 순서, `.editorconfig`, `.gitattributes`(LF)를 맞췄습니다. `pnpm format:check`가 통과합니다.
 - 2, 4번: 학습자 승인을 받아 AGENTS.md에 반영했습니다. DigiKey 사이트, 조회가 막힐 때의 순서(OpenCode Browse, LangChain Deep Agents 브라우저 사용 포함), Prettier, 학습 자료 규칙, 용어 규칙, Octave와 Scilab 경로입니다.
-- 7번: 상태가 바뀌지 않았습니다. 저장소 이름이 `study`에서 `ai-robotics-study`로 바뀌었습니다. Codex 환경이 옛 이름을 가리키는 것이 실패 원인일 수 있습니다. 아직 확인하지 않았습니다.
+- 7번: 새 이름으로 다시 시도했지만 실패했습니다. 2026-12-04 13:55 KST에 환경 `ai-robotics-study`(저장소 `Kwangseok-Won/ai-robotics-study`)의 Continue setup이 120초 만에 "Environment setup encountered a problem"으로 끝났습니다. 그래서 이름 변경은 원인이 아닙니다. GitHub의 ChatGPT Codex Connector 설치는 All repositories로 저장되어 있습니다. 같은 계정의 robo-cleaner 환경은 성공합니다. 실패한 설정 대화는 https://chatgpt.com/local/6b1245f2-0480-83e8-8f90-c7d47a21d08a 입니다.
 
 ## 다음 단계
 
-1. Codex Cloud에서 `Kwangseok-Won/ai-robotics-study`로 환경을 새로 만들어 봅니다. 학습자가 승인했습니다.
+1. Codex Cloud 실패 원인을 좁힙니다. 새로 만든 작은 공개 저장소로 환경을 만들어 보면 새 저장소 전반의 문제인지 이 저장소만의 문제인지 가릴 수 있습니다. 학습자 승인이 필요합니다. 안 되면 위 대화 주소를 붙여 OpenAI 지원에 문의합니다.
 2. 다음 수업 후보는 4.1.2절(말단장치 좌표계 기준 PoE)과 3장의 행렬 지수입니다.
 
 ## 실행 방법
