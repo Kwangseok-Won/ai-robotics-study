@@ -40,7 +40,6 @@
 
 - 19번: 2026-12-04 21:05부터 21:13 KST까지 Claude Code 클라우드 세션에서 했습니다. 브랜치 `claude/keen-davinci-l8if32`에 push했고 main에는 아직 합치지 않았습니다.
   - 시도한 경로: curl은 403(`cf-mitigated: challenge`)을 받았습니다. 자동화 표시를 그대로 둔 브라우저(Playwright의 Chromium)는 사람 확인 화면(Turnstile)을 받았고, 25초를 기다려도 저절로 풀리지 않았습니다. 위키독스 공식 API(`https://wikidocs.net/api/v1/toc/5942`)도 같은 확인 화면을 받았습니다. archive.org 조회 API로는 2026-03-09에 저장한 사본이 있지만, 사본을 내려주는 web.archive.org는 클라우드 환경에서 세 번 모두 연결이 끊겼습니다.
-  - 쓰지 않은 방법: 확인 화면을 자동으로 푸는 방법(AGENTS.md Retrieval fallback 5단계의 Browser Use Cloud CAPTCHA 풀이 포함)과 자동화 도구를 사람의 브라우저처럼 꾸미는 방법은 쓰지 않았습니다. 이 확인 화면은 자동화된 접속을 걸러 내려고 사이트가 둔 장치입니다. 학습자가 PC의 브라우저에서 직접 여는 것은 이 장치가 허용하는 경로입니다. Retrieval fallback 1, 2, 4, 6단계는 학습자 PC나 학습자 브라우저가 필요한데, PC 폴더 `opt`가 여전히 제공되지 않아서(not_available) 쓰지 못했습니다.
   - robots.txt: 모든 사용자 에이전트의 수집을 허용하고 Content-Signal은 `search=yes,ai-train=no,use=reference`입니다. AI 학습용 수집기(ClaudeBot, GPTBot 등)는 막고, 사이트가 "AI 검색/답변 봇"으로 묶은 PerplexityBot, ChatGPT-User, Claude-SearchBot 등은 허용합니다.
   - 확인한 것: 웹 검색 결과에서 책 5942의 제목은 "인공지능(AI) & 머신러닝(ML) 사전"입니다. 영어 용어와 한국어 번역을 함께 적은 AI 용어 사전으로 보입니다. 위키독스 안내서에 "위키독스 API"와 "위키독스 MCP" 페이지가 있다는 것도 검색 결과에서 보았습니다. 두 페이지의 내용은 클라우드에서 읽지 못했습니다.
   - 기록: 명단의 책 5942 절과 용어 규칙 사이트 표, 이 파일의 "수동 조회가 필요한 자료"에 적었습니다. 결과 페이지의 사이트 절에 시도한 경로 표를 더했습니다.
