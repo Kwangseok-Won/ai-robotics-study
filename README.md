@@ -160,3 +160,20 @@ Octave, Scilab 실행이나 기준값 생성처럼 이 PC에서만 되는 일을
 | 도구가 `/tmp`를 `C:\tmp`로 읽음                                            | `C:/Users/user/AppData/Local/...`처럼 Windows 경로를 넘깁니다.                                                                                                                                                                      |
 | Scilab에서 `-nwni` 옵션 오류                                               | 지원이 끝난 옵션입니다. `-nb -quit -f`를 씁니다.                                                                                                                                                                                    |
 | `pnpm install`이 빌드 스크립트를 건너뛰었다고 경고함                       | `pnpm-workspace.yaml`의 `allowBuilds`에 패키지별 허용 여부를 적습니다.                                                                                                                                                              |
+
+## 6. 이 PC에 있는 다른 도구
+
+이후 수업(MuJoCo, ROS 2)과 자료 조회에서 쓰는 도구입니다.
+
+- MuJoCo 3.17.0: `C:/opt/usr/mujoco/bin/simulate.exe <모델.xml>`로 시뮬레이터 화면을 엽니다. 예제 모델은 `C:/opt/usr/mujoco/model`에 있습니다. Windows의 Python에는 `mujoco` 모듈이 없으므로 Python에서 쓸 때는 아래 ROS 2 컨테이너를 씁니다.
+- ROS 2 Lyrical(WSL의 Docker): WSL에서 프로젝트 폴더로 이동한 뒤 다음을 실행합니다. 컨테이너에는 Python 3.14와 `mujoco` 3.17.0이 있고, 네트워크는 끊겨 있습니다.
+
+  ```bash
+  docker run -it --rm --network none -v "${PWD}:/src" -w /src python-book-ros:lyrical-sys
+  ```
+
+- OpenManus와 Browser Use CLI: 자료 조회가 막혔을 때 쓰는 마지막 방법입니다(AGENTS.md의 Retrieval fallback 6번).
+
+  ```bash
+  cd /c/opt/OpenManus && . .venv/Scripts/activate && uvx browser-use --cli-mcp
+  ```

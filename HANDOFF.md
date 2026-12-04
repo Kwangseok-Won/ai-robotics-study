@@ -1,6 +1,6 @@
 # HANDOFF
 
-마지막 갱신: 2026-12-04 15:37 KST. 작업자: Hermes(데스크톱 앱).
+마지막 갱신: 2026-12-04 16:10 KST. 작업자: Hermes(데스크톱 앱).
 
 ## 진행 중인 요청
 
@@ -21,8 +21,9 @@
 7. Codex Cloud 환경 오류를 브라우저(Brave)에서 대신 해결합니다.
 8. 학습자는 입문자입니다. 학습 자료에는 정확한 시각적 인터랙티브 실습 자료를 함께 만듭니다. MATLAB 대신 GNU Octave와 Scilab을 씁니다.
 9. 위험 작업(dangerous)이 아니면 승인을 묻지 않고 실행합니다. 기준은 Claude Code의 auto mode입니다. Hermes의 `approvals.smart_policy`에 이 기준을 넣었고 `approvals.timeout`을 1800초로 늘렸습니다. 완료했습니다.
-10. 휴대폰에서 이 PC의 Octave, Scilab 작업을 맡길 수 있게 Claude Code 원격 제어(Remote Control)를 켭니다. 2026-12-04 15:32 KST부터 `C:\opt\hermes\study`에서 `claude remote-control --name ai-robotics-study --permission-mode auto`(same-dir)로 실행 중입니다. Hermes가 띄운 프로세스라 Hermes 앱을 종료하면 함께 꺼집니다. 완료했습니다.
+10. 휴대폰에서 이 PC의 Octave, Scilab 작업을 맡길 수 있게 Claude Code 원격 제어(Remote Control)를 켭니다. 2026-12-04 15:32 KST에 `C:\opt\hermes\study`에서 `claude remote-control --name ai-robotics-study --permission-mode auto`(same-dir)로 실행했습니다. Hermes가 띄운 프로세스라 Hermes 앱을 종료하면 함께 꺼집니다. 완료했습니다.
 11. 데스크톱, 원격 제어, 클라우드에서 이 저장소를 쓰는 방법을 README.md에 씁니다. 적은 명령은 모두 실행해 확인했습니다. 완료했습니다.
+12. 원격 제어를 다시 켜고(Hermes 재시작으로 꺼졌습니다), OpenManus의 Browser Use CLI(`uvx browser-use --cli-mcp`)와 WSL의 ROS 2 컨테이너(`python-book-ros:lyrical-sys`)를 실행합니다. MuJoCo 3.17.0(`C:\opt\usr\mujoco`)과 함께 AGENTS.md, README.md에 기록했습니다. 2026-12-04 16:00 KST 무렵 세 프로세스 모두 실행 중입니다. 완료했습니다.
 
 ## 상태
 
@@ -45,7 +46,7 @@
 ## 다음 단계
 
 1. 백업 저장소 `ai-robotics-study-sha256`을 지울지는 학습자가 정합니다.
-2. 다음 수업 후보는 4.1.2절(말단장치 좌표계 기준 PoE)과 3장의 행렬 지수입니다.
+2. 진행 중: 두 번째 수업 "행렬 지수"(교재 3.2.3절 회전의 지수 좌표, 3.3.3절 강체 운동의 지수 좌표)를 쓰고 있습니다. 첫 수업이 행렬 지수의 계산을 3장으로 미뤘기 때문에 먼저 다룹니다. 그다음 수업은 4.1.2절(말단장치 좌표계 기준 PoE)입니다.
 
 ## 실행 방법
 

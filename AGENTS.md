@@ -91,6 +91,9 @@ Windows 11 with Git Bash. Node 26, pnpm 12 (installed globally with npm), uv, pd
 
 - GNU Octave 11.3.0: `"C:/Users/user/AppData/Local/Programs/GNU Octave/Octave-11.3.0/mingw64/bin/octave-cli.exe" --no-gui --quiet <file.m>` (packages include control 4.2.1).
 - Scilab 2026.1.0: `"C:/Program Files/scilab-2026.1.0/bin/WScilex-cli.exe" -nb -quit -f <file.sce>`. The old `-nwni` flag is no longer supported.
+- MuJoCo 3.17.0 (C library and tools) at `C:/opt/usr/mujoco`: `bin/simulate.exe <model.xml>` opens the interactive viewer, and sample models are in `model/`. The Windows Python has no `mujoco` module; use the ROS 2 container below for the Python bindings.
+- WSL: Docker 29.10.1 with the image `python-book-ros:lyrical-sys` (ROS 2 Lyrical, Python 3.14, `mujoco` 3.17.0). Start it from a project folder with `docker run -it --rm --network none -v "${PWD}:/src" -w /src python-book-ros:lyrical-sys`. The container has no network.
+- OpenManus is at `C:/opt/OpenManus` with its own `.venv`. Start Browser Use CLI for it (retrieval fallback step 6) with `cd /c/opt/OpenManus && . .venv/Scripts/activate && uvx browser-use --cli-mcp`.
 - Run Python with `PYTHONIOENCODING=utf-8 PYTHONDONTWRITEBYTECODE=1`, and `MPLBACKEND=Agg` when the script plots.
 - Some tools read `$TMPDIR=/tmp` as `C:\tmp`. Give native tools a Windows path such as `C:/Users/user/AppData/Local/hermes/cache/scratch/...` instead.
 
