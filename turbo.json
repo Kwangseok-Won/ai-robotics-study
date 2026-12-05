@@ -1,8 +1,9 @@
 {
-  "$schema": "https://turbo.build/schema.json",
+  "$schema": "https://v2-11-13.turborepo.dev/schema.json",
   "ui": "tui",
   "tasks": {
     "build": {
+      "description": "Builds the two lesson sites from content/lessons: apps/web (Next.js) and apps/docs (Docusaurus). With STATIC_EXPORT=1 both write static HTML for GitHub Pages.",
       "dependsOn": ["^build"],
       "inputs": ["$TURBO_DEFAULT$", ".env*", "$TURBO_ROOT$/content/**"],
       "env": [
@@ -21,18 +22,23 @@
       ]
     },
     "test": {
+      "description": "Runs vitest: packages/kinematics checks the TypeScript ports against the Octave reference fixtures.",
       "dependsOn": ["^test"]
     },
     "lint": {
+      "description": "Runs ESLint in apps/web and packages/ui.",
       "dependsOn": ["^lint"]
     },
     "format": {
+      "description": "Runs Prettier on the TypeScript files of apps/web and packages/ui. The root script pnpm format formats the whole repository without turbo.",
       "dependsOn": ["^format"]
     },
     "typecheck": {
+      "description": "Type-checks every TypeScript package with tsc.",
       "dependsOn": ["^typecheck"]
     },
     "dev": {
+      "description": "Starts the Next.js development server of apps/web.",
       "cache": false,
       "persistent": true
     }

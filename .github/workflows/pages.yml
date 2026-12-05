@@ -19,6 +19,12 @@ concurrency:
   group: pages
   cancel-in-progress: false
 
+# Turborepo and Next.js send anonymous usage data unless these are set.
+# turbo passes NEXT_* and TURBO_* variables to every task even in strict mode, and they change no task hash.
+env:
+  TURBO_TELEMETRY_DISABLED: "1"
+  NEXT_TELEMETRY_DISABLED: "1"
+
 jobs:
   build:
     runs-on: ubuntu-latest
@@ -35,6 +41,8 @@ jobs:
         run: pnpm test
       - name: Check that every site cited in a lesson is in the source list
         run: python3 tools/sources/check_sources.py
+      - name: Check that no tilde in a lesson turns into strikethrough
+        run: python3 tools/lessons/check_tildes.py
       - id: pages
         uses: actions/configure-pages@v6
       - name: Build both sites as static HTML

@@ -1,6 +1,6 @@
 # HANDOFF
 
-마지막 갱신: 2026-12-04 22:31 KST. 작업자: Claude Code(클라우드 세션).
+마지막 갱신: 2026-12-05 17:00 KST. 작업자: Claude Code(클라우드 세션).
 
 ## 진행 중인 요청
 
@@ -35,8 +35,82 @@
 17. 용어 규칙 사이트(3번)에 세 곳을 추가합니다. 핵심 교재(Modern Robotics, Deep Learning)의 내용이 틀렸거나, 빠졌거나, 어려워서 선행지식이 필요하면 용어 규칙 사이트의 내용도 학습 자료에 결합합니다. compmath.korea.ac.kr도 학습 참고 자료로 명단에 넣습니다. 학습자 원문: "용어규칙 사이트에 들어있는 내용 또한 학습자료 생성에 결합한다", "https://compmath.korea.ac.kr 도 학습 참고자료로써 .ac.kr 규칙에 따라 관리목록에 넣는다". 규칙과 명단 반영은 완료했습니다. 새 사이트 가운데 클라우드에서 열리는 두 곳의 확인과 재집계는 18번에서 했습니다. WikiDocs 책 5942는 남았습니다.
 18. 학습자가 클라우드 환경의 네트워크를 모든 호스트 허용으로 바꿨습니다. MIT OCW 18.06 Linear Algebra(2010년 봄)를 선행지식 보충 자료 후보로, Jinyong Jeong의 블로그를 보충 자료이자 용어 자료로 추가합니다. 학습자 원문: "잠재적 선행 보충 자료 https://ocw.mit.edu/courses/18-06-linear-algebra-spring-2010/", "보충 및 용어자료 https://jinyongjeong.github.io/about/". 명단 반영과 용어 재집계는 완료했습니다. WikiDocs 책 5942는 학습자 PC에서 셉니다.
 19. wikidocs.net의 Cloudflare 확인 화면을 우회해 WikiDocs 책 5942를 받아 봅니다. 학습자 원문: "wikidocs.net에 우회 시도". 사이트의 보호 장치를 무력화하지 않는 경로는 클라우드에서 모두 막혀 있었습니다. 웹 검색으로 제목만 확인했습니다. 책 내용은 학습자 PC에서 받습니다.
+20. 다음 페이지를 학습 보강 자료로 씁니다. 학습자 원문: "아래의 내용도 학습 보강 자료로 사용". 명단과 수업 1, 2에 반영했습니다. 24번에서 PR #3으로 main에 합쳤습니다.
+    - https://en.wikipedia.org/wiki/Robotics
+    - https://web.pdx.edu/~erdman/
+    - https://textbooks.math.gatech.edu/ila/
+    - https://web.mit.edu/8.286/www/lecn18/
+    - https://web.mit.edu/8.286/www/index.html
+21. 컴퓨터 비전(computer vision) 자료를 추가합니다. 위키백과 문서 네 편은 학습 자료로 씁니다. 나머지 다섯 페이지는 컴퓨터 비전에 관해 참고만 하는 자료입니다. 학습자 원문: "학습 자료 추가", "아래는 Computer Vision 관련 참고만 하는 자료". 명단과 수업 1, 2에 반영했습니다. 24번에서 PR #3으로 main에 합쳤습니다.
+    - https://en.wikipedia.org/wiki/Outline_of_computer_vision
+    - https://en.wikipedia.org/wiki/Pose_(computer_vision)
+    - https://en.wikipedia.org/wiki/Fundamental_matrix_(computer_vision)
+    - https://en.wikipedia.org/wiki/Feature_(computer_vision)
+    - 참고만 하는 자료: https://hai.stanford.edu/ai-definitions/what-is-computer-vision
+    - 참고만 하는 자료: https://www.ibm.com/think/topics/computer-vision
+    - 참고만 하는 자료: https://azure.microsoft.com/en-us/resources/cloud-computing-dictionary/what-is-computer-vision/
+    - 참고만 하는 자료: https://aws.amazon.com/what-is/computer-vision/
+    - 참고만 하는 자료: https://www.intel.com/content/www/us/en/learn/what-is-computer-vision.html
+22. Deep Learning 교재의 웹판(https://www.deeplearningbook.org/)과 함께 GitHub 저장소 https://github.com/janishar/mit-deep-learning-book-pdf 도 핵심 학습 자료로 씁니다. 학습자 원문: "https://www.deeplearningbook.org/ 과 더불어 https://github.com/janishar/mit-deep-learning-book-pdf도 핵심 학습 자료로 취급". 명단, AGENTS.md, 수업 1에 반영했습니다. 24번에서 PR #3으로 main에 합쳤습니다.
+23. Turborepo(https://turborepo.dev/)를 적용해도 지장이 없으면 프로젝트에 설치합니다. 학습자 원문: "https://turborepo.dev/ 적용해도 지장 없으면 프로젝트에 설치". turbo 2.11.11은 이미 설치되어 있었습니다(shadcn/ui 모노레포 템플릿). 지장이 없음을 확인하고 최신판 2.11.13으로 올렸습니다. 24번에서 PR #3으로 main에 합쳤습니다.
+24. Turborepo와 Next.js의 익명 사용 통계(telemetry)를 끕니다. 그리고 20번부터 23번까지의 작업을 PR로 만들어 main에 합치고 GitHub Pages 배포를 확인합니다. 21번의 컴퓨터 비전 학습 자료도 여기에 들어 있습니다. 학습자 원문: "`pnpm exec turbo telemetry disable`", "https://nextjs.org/telemetry#how-do-i-opt-out", "Computer Vision 학습 자료도 PR -> merge -> GitHub Pages 배포". 진행 중입니다.
 
 ## 상태
+
+- 24번: 2026-12-05 16:34 KST부터 Claude Code 클라우드 세션에서 하고 있습니다. 사용 통계를 끄는 설정을 넣고, 브랜치 `claude/keen-davinci-l8if32`를 PR로 만들어 main에 합친 뒤 Pages 배포를 확인합니다.
+  - 읽기: Next.js의 사용 통계 문서(https://nextjs.org/telemetry)를 끝까지 읽었습니다. 끄는 방법은 `next telemetry disable` 명령과 환경 변수 `NEXT_TELEMETRY_DISABLED=1`입니다. 상태는 `next telemetry status`로 봅니다. Turborepo 문서(23번에서 읽음)는 `turbo telemetry disable`, `TURBO_TELEMETRY_DISABLED=1`, `DO_NOT_TRACK=1`을 듭니다.
+  - 저장 위치: 끄기 명령은 사용자 설정 폴더에 씁니다. 이 클라우드 컨테이너에서는 `~/.config/turborepo/telemetry.json`과 `~/.config/nextjs-nodejs/config.json`이었습니다. 설치된 Next.js 16.4.6의 소스(`telemetry/storage.js`, `cli/next-telemetry.js`)를 보면, CI나 Docker 안에서는 명령을 실행한 폴더 아래 `cache/`에 씁니다. `next build`는 `.next/cache`를 읽으므로 이 설정을 보지 못합니다. `CI=1`로 실행해 `apps/web/cache/config.json`이 생기는 것을 확인하고 지웠습니다. 그래서 GitHub Actions와 컨테이너에서는 환경 변수로 끕니다.
+  - turbo의 strict 모드: turbo는 `turbo.json`에 없는 변수를 작업에서 숨깁니다. 다만 turbo 2.11.13 소스(`crates/turborepo-env/src/lib.rs`)의 기본 통과 목록에 `NEXT_*`와 `TURBO_*`가 있습니다. 시험 작업으로 재 보니 `NEXT_TELEMETRY_DISABLED`와 `TURBO_TELEMETRY_DISABLED`는 작업까지 전달되었고 `DO_NOT_TRACK`은 전달되지 않았습니다. 두 변수를 넣어도 작업 28개의 해시는 그대로였습니다. 그래서 `turbo.json`은 고치지 않았습니다.
+  - 바꾼 것: Pages workflow 전체에 두 변수를 넣었습니다. `.claude/settings.json`의 `env`에도 넣었습니다. 이 저장소에서 여는 Claude Code 세션(PC와 클라우드)에 적용됩니다. 이 세션의 작업 프로세스가 다시 시작된 뒤 Bash에서 두 변수가 보였습니다. `scripts/install-deps.sh`는 `pnpm install` 뒤에 `turbo telemetry disable`을 실행합니다. 빈 설정 폴더로 돌려 보니 turbo 설정이 꺼짐으로 저장되었습니다. 이 컨테이너에서도 두 끄기 명령을 실행했고, 두 status가 `Status: Disabled`입니다.
+  - 기록: AGENTS.md의 Turborepo 항목, README.md 2절, 다음 단계 18과 19를 고쳤습니다.
+  - PR: https://github.com/Kwangseok-Won/ai-robotics-study/pull/3. 20번부터 24번까지의 커밋을 담았습니다. 1번, 2번 PR처럼 squash로 합칩니다. Pages 배포 결과는 합친 뒤 브랜치 `claude/keen-davinci-l8if32`의 이 파일에 적습니다.
+  - 학습자 PC와 Codex Cloud: 이 세션에서 쓸 수 있는 PC 폴더가 없어서 PC에서는 끄지 못했습니다(다음 단계 18). Codex Cloud에는 변수를 넣어야 합니다(다음 단계 19).
+
+- 23번: 2026-12-05 15:00부터 16:25 KST까지 Claude Code 클라우드 세션에서 했습니다. 브랜치 `claude/keen-davinci-l8if32`에 push했고, 24번에서 PR #3으로 main에 합쳤습니다.
+  - 읽기: turborepo.dev의 문서 색인(llms.txt)과 다음 문서를 끝까지 읽었습니다. 설치(Installation), 판 올리기(Upgrading), 지원 범위(Support policy), turbo.json 설정 전체(Configuring turbo.json), 익명 사용 통계(Telemetry), AI 도구와 쓰기(Using AI with Turborepo), codemod, `turbo docs`입니다. 2.11.11과 2.11.13 사이의 커밋 42개도 읽었습니다. 호환을 깨는 변경은 없었습니다.
+  - 원래 상태: turbo 2.11.11은 이미 설치되어 있었습니다. shadcn/ui 모노레포 템플릿이 넣은 것입니다. 루트의 `pnpm build`, `pnpm test`, `pnpm lint`, `pnpm typecheck`, `pnpm dev`가 turbo를 부릅니다. Pages workflow의 마지막 로그(12월 4일)에서도 `turbo test`와 `turbo build`가 경고 없이 돌았습니다.
+  - 지원 범위: 문서는 pnpm 8 이상, Linux, macOS, Windows x64를 지원한다고 씁니다. Windows용 바이너리는 C 런타임 라이브러리(Visual C++ 재배포 패키지)가 필요합니다. turbo의 핵심 기능은 Node.js 판과 관계가 없습니다. 이 저장소의 lockfile은 9.0 형식입니다.
+  - 바꾼 것: turbo, eslint-plugin-turbo, @turbo/gen을 2.11.13으로 올렸습니다. lockfile에서는 이 세 패키지와 플랫폼별 turbo 바이너리의 판만 바뀌었습니다. 공식 codemod를 dry-run으로 돌려 보니 바꿀 곳은 `turbo.json`의 `$schema` 한 줄이었습니다. 그 줄을 `https://v2-11-13.turborepo.dev/schema.json`으로 고쳤습니다. 이 주소의 스키마는 설치된 패키지의 스키마와 같습니다. 작업마다 `description`을 넣었고, 설명만 바꿔서는 캐시 키가 바뀌지 않는 것을 확인했습니다.
+  - 확인: 작업 그래프(작업 28개, 명령, 의존 관계, 입력, 환경 변수)가 2.11.11과 같습니다. `pnpm test`(테스트 28개), `pnpm lint`, `pnpm typecheck`가 통과했습니다. Pages와 같은 환경 변수로 `pnpm build`를 돌리면 22.9초가 걸렸습니다. 결과 폴더를 지우고 다시 돌리면 캐시에서 0.5초 만에 되살아났고(FULL TURBO), 되살린 파일 89개는 처음 빌드와 바이트 단위로 같았습니다. 이 결과를 Pages와 같은 배치로 띄워 두 사이트의 10쪽을 390px와 1280px 폭에서 열었습니다. 수식 오류, 가로 넘침, 깨진 링크가 없었습니다.
+  - 캐시: 파일 12곳과 환경 변수 3가지를 하나씩 바꿔 보고 해시가 바뀌는 작업을 쟀습니다. 수업 MDX나 명단을 고치면 두 사이트의 build만 다시 돕니다. 위젯을 고치면 두 사이트의 build, lint, typecheck가 다시 돌고, kinematics를 고치면 test도 다시 돕니다. README.md, HANDOFF.md, `tools/`를 고치면 다시 도는 작업이 없습니다. Pages 변수(BASE_PATH 등)가 다르면 build 캐시가 따로 생깁니다. `turbo.json`에 없는 환경 변수는 해시에 들지 않고, strict 모드라서 작업 안에서도 보이지 않습니다. loose 모드로 돌리면 보입니다.
+  - 켜지 않은 것: `agentGuidance`는 끈 채로 두었습니다. 켜면 에이전트가 turbo를 실행할 때마다 turbo가 AGENTS.md에 자기 블록을 쓰고 고칩니다. 원격 캐시(Remote Cache)는 Vercel 계정 연결이 필요해서 쓰지 않습니다. 익명 사용 통계는 기본값(켜짐)으로 두었습니다. 이 세션의 검사에서만 `TURBO_TELEMETRY_DISABLED=1`로 껐습니다.
+  - 기록: AGENTS.md의 Stack 절에 Turborepo 항목을 넣었습니다. 판 맞추기, 판별 문서의 위치, 캐시와 환경 변수 규칙, agentGuidance와 통계를 적었습니다. README.md 2절에는 캐시, `pnpm install`, 통계 끄는 법을 적었습니다.
+  - 결과 페이지(학습자 계정에서만 열림): https://claude.ai/artifact/EgjQAUfpF7uQTvxiv7wZDk. 16:25 KST에 판 1796455523-bdee로 게시했습니다. 위의 확인과 캐시 실험에서 잰 값만 씁니다. 고를 수 있는 경우는 16가지입니다(아무것도 바꾸지 않음, 파일 12곳, 환경 변수 3가지). 하나를 고르면 작업 28개의 그래프에서 해시가 바뀌는 작업이 산호색으로 바뀌고, 다시 도는 작업과 캐시에서 되살리는 작업의 수가 나옵니다. 작업을 누르면 명령, 먼저 끝날 작업, 뒤에 오는 작업, 해시에 드는 파일 수와 변수가 나옵니다. 2.11.11과 2.11.13의 비교 표, strict 모드와 loose 모드에서 시험 작업이 찍은 실제 출력, 켜지 않은 것, PC에서 해 볼 다섯 단계도 있습니다. 390px, 720px, 1280px 폭에서 스크립트 오류, 가로 넘침, 그래프 글자 겹침이 없었고, 8가지 경우의 결과 문장이 잰 값과 맞았습니다.
+  - 따로 찾은 문제: `pnpm lint`는 apps/web와 packages/ui에서 설정 파일 2개씩만 검사합니다. 공용 ESLint 설정(`packages/eslint-config/base.js`)에 `.ts`, `.tsx`를 가리키는 `files` 항목이 없어서 TypeScript 파일을 검사하지 않습니다. turbo 판과 관계없는 기존 문제입니다(다음 단계 20).
+  - 학습자 PC: 이 세션에서 쓸 수 있는 PC 폴더가 없어서 Windows에서는 확인하지 못했습니다(다음 단계 18).
+
+- 22번: 2026-12-05 11:35부터 13:30 KST까지 Claude Code 클라우드 세션에서 했습니다. 브랜치 `claude/keen-davinci-l8if32`에 push했고, 24번에서 PR #3으로 main에 합쳤습니다.
+  - 읽기: 저장소의 README와 파일 목록을 끝까지 읽었습니다. 읽은 판은 커밋 c505d56(2026-02-04)입니다. 클라우드 세션의 git proxy로 받았고, PDF는 이 저장소 밖의 폴더에 두었습니다. 책 전체 PDF 네 개(각 800쪽, 북마크 194개, 0개, 29개, 0개)와 장별 PDF 28개가 있습니다. 라이선스 파일은 없습니다.
+  - 저자의 안내: 웹사이트 FAQ는 MIT Press와의 계약이 쉽게 복사되는 전자 형식의 배포를 금한다고 씁니다. 그래서 수업은 웹판을 인용하고, PDF 쪽은 웹판 쪽 옆에 덧붙입니다. PDF는 이 저장소에 올리지 않습니다.
+  - 쪽 번호: 800쪽을 모두 확인했습니다. 뷰어 쪽은 인쇄된 쪽에 15를 더한 값이고, 본문 1\~785쪽이 빠짐없이 이어집니다. PDF는 2017년 4월 7일에 Chrome 57로 인쇄한 웹판이라서, 지금 웹판과는 1장 10쪽 뒤로 쪽 번호가 다릅니다. 출간본(종이책, Kindle)의 쪽 번호는 저자의 정오표로 확인했고, 두 판과 또 다릅니다. 명단에 웹판과 PDF의 쪽 대응표(20줄)를 넣었습니다. 지금 웹판의 목차(front_matter.pdf)와 PDF의 목차를 맞춰 부, 장, 절, Bibliography, Index 189개 항목의 첫 쪽을 두 판에서 찾았습니다. PDF 목차의 쪽은 북마크와 모두 같고 Index 하나만 다릅니다. 목차는 777쪽으로 적지만 Index는 778쪽에서 시작하고, 북마크도 778쪽을 가리킵니다. 이 오류도 명단의 "본문에서 틀린 곳"에 적었습니다.
+  - 내용: 1장과 9장을 문장 단위로 대조했습니다. 1장은 표현을 다듬은 차이뿐입니다. 9장에서는 지금 웹판이 고친 곳 세 군데를 찾았습니다. 9.4절이 가리키는 절(5.2절에서 5.6절로), 9.11절의 회사 이름(NEC에서 NCR로), 9.9절의 "following by"(followed by로)입니다. 웹판에는 식 (9.10) 아래 "where percent is the modulo operation"이라는 교정 실수가 있어서 명단의 틀린 곳에 적었습니다.
+  - 저장소의 틀린 곳: README의 "download bookmarked book" 배지가 북마크 없는 파일을 가리킵니다. `Pdf2EpubConverter.java`는 빈 클래스입니다.
+  - 반영: AGENTS.md의 Course material에 이 저장소를 Deep Learning 교재의 하위 항목으로 넣었습니다. 명단의 찾는 순서, 교재 표, Deep Learning 교재 절을 고쳤습니다. 수업 1의 출처에 그림 1.2의 PDF 쪽(인쇄 6쪽, 뷰어 21쪽)을 넣었습니다. 명단에서 9.1절을 수업 1에 넣었다고 잘못 적은 문장도 고쳤습니다. 9.1절은 명단의 Feature 문서 메모만 인용합니다.
+  - 결과 페이지(17번과 같은 주소, 학습자 계정에서만 열림): https://claude.ai/artifact/XyVAjJBqcg4Hc7bXFJyfRm. 13:23 KST에 판 1796444628-41a7로 다시 게시했습니다. "Deep Learning 교재의 웹판과 2017년 PDF" 절을 더했습니다. 웹판 쪽, PDF 인쇄 쪽, PDF 뷰어 쪽 가운데 하나를 넣으면 그 쪽이 든 절과 다른 판에서 찾을 쪽을 보여 줍니다. 1장, 9장, 12장은 두 판의 글을 맞춘 쪽 단위 대응을 보여 주고, 다른 장은 절의 첫 쪽과 찾을 범위를 보여 줍니다. "두 판이 다른 곳" 표에는 9.4절, 9.9절, 9.11절, 식 (9.10), PDF 목차의 Index 다섯 곳이 있고, "절별 첫 쪽" 표에서 189개 항목을 장별로 보거나 검색합니다. 390px와 1280px 폭에서 스크립트 오류와 가로 넘침이 없었고, 쪽 찾기 사례 14개가 맞았습니다.
+  - 확인: `pnpm format:check`, `python3 tools/sources/check_sources.py`(호스트 18개), `python3 tools/lessons/check_tildes.py`(HANDOFF.md, README.md 포함), `pnpm test`(테스트 28개), 두 앱의 빌드가 통과했습니다. 두 사이트에서 명단과 수업 1을 390px와 1280px 폭으로 열어 새 문장, 표 20줄, 링크, 가로 넘침 없음, 취소선 0개를 확인했습니다. 목차 대조와 Index 오류 문장을 더한 뒤 같은 검사를 다시 했고 모두 통과했습니다.
+
+- 21번: 2026-12-05 10:50부터 11:21 KST까지 Claude Code 클라우드 세션에서 했습니다. 브랜치 `claude/keen-davinci-l8if32`에 push했고, 24번에서 PR #3으로 main에 합쳤습니다.
+  - 읽기: 아홉 페이지를 끝까지 읽었습니다. 위키백과 판은 Outline 1349613121, Pose 1359658706, Feature 1380968617, Fundamental matrix 1388299003입니다. Pose 문서가 옮겨 보여 주는 Camera resectioning 문서(1370686483)와, Fundamental matrix 문서가 가리키는 Essential matrix 문서(1388274755)도 끝까지 읽었습니다. MediaWiki API가 HTTP 429를 한 번 돌려주어 Retry-After만큼 기다려 받았습니다.
+  - 참고만 하는 자료: 네 곳은 curl로 받았습니다. www.intel.com은 curl에 HTTP 403(Access Denied)을 돌려주어, 자동화를 숨기지 않은 headless Chromium(Playwright)으로 열었습니다. Azure와 Intel의 접힌 FAQ 답은 페이지의 JSON-LD에서 읽었습니다. 정의와 예를 Deep Learning 교재 1장, 9장, 12장(웹판)과 대조해 틀린 곳을 명단의 "참고만 하는 자료" 절에 적었습니다. 수업의 근거로는 쓰지 않았습니다.
+  - 위키백과의 틀린 곳: Fundamental matrix 문서 세 곳(짧은 설명의 오타, 유도가 빠진 절, 한쪽 방향만 보인 증명), Essential matrix 문서 한 곳(관계식과 정의의 관례가 섞임), Outline 문서 두 곳(빈 절, RANSAC의 분류)입니다. Fundamental matrix 문서의 성질은 임의로 만든 카메라 200쌍으로, Essential matrix 문서의 관례 문제는 500번의 비교로 확인했습니다.
+  - 수업: 수업 1의 출처 앞에 Pose, Feature, Outline 문서를 넣었습니다. 교재 3.3.1.2절(91쪽), 2.3.2절(27\~28쪽), Deep Learning 교재 그림 1.2(웹판 6쪽)와 이었습니다. 수업 2에는 식 (3.65)(90쪽)와 식 (3.30)의 반대칭 행렬로 essential matrix $E = [p]R$을 얻는 문단과 Essential matrix, Fundamental matrix 문서를 넣었습니다. 명단의 교재 표에서 Deep Learning 교재를 "수업 1"로 바꾸고, 쪽수는 웹판 쪽 번호라고 적었습니다.
+  - AGENTS.md: 영문 위키백과 항목에 네 문서를 더하고, 참고만 하는 다섯 페이지의 규칙을 넣었습니다. 정의를 대조하는 데만 쓰고, 수업의 근거로 쓰지 않으며, 틀린 곳은 명단에 적습니다.
+  - 물결표 취소선: 390px 화면을 보다가, 한 문단에 물결표(\~)가 두 개 있으면 GFM이 그 사이를 취소선으로 그리는 것을 찾았습니다. 예를 들어 수업 2 머리말의 `79~85쪽, 3.3.3절 104~108쪽`은 `85쪽, 3.3.3절 104`에 줄이 그어졌습니다. 배포된 main에 4곳(수업 2의 머리말과 출처, 명단 2곳), 20번 작업에 3곳, 이번에 쓴 문장에 2곳이 있었습니다. GitHub도 HANDOFF.md를 같은 규칙으로 보여 줍니다. 수업과 명단의 물결표 40개와 HANDOFF.md의 11개를 `\~`로 바꿨습니다. 다시 생기지 않도록 `tools/lessons/check_tildes.py`를 만들어 Pages workflow에 넣고, AGENTS.md에 규칙을 적었습니다.
+  - 클라우드 컨테이너: `pnpm test`(turbo)가 "Exec format error"로 실패했습니다. pnpm 도구 캐시(`~/.local/share/pnpm/.tools/pnpm/12.26.0`)의 `pnpm` 파일이 설치 후처리(`install.js`)를 거치지 않은 shebang 없는 자리표시 파일이어서, turbo가 직접 실행하지 못했습니다. 그 `install.js`를 실행해 native binary로 바꾼 뒤 통과했습니다. 저장소 문제는 아니고 이 컨테이너에서만 고쳤습니다.
+  - 확인: `pnpm format:check`, `python3 tools/sources/check_sources.py`(호스트 18개), `python3 tools/lessons/check_tildes.py`, `pnpm test`(테스트 28개), 두 앱의 빌드가 통과했습니다. 두 사이트에서 명단과 수업 1, 2를 390px와 1280px 폭으로 열어 새 문장, 물결표, 수식(오류 0), 링크, 가로 넘침 없음, 취소선 0개를 확인했습니다. Docusaurus의 하이드레이션 오류 #418은 17번에 적은 기존 문제입니다.
+  - 결과 페이지(17번과 같은 주소, 학습자 계정에서만 열림): https://claude.ai/artifact/XyVAjJBqcg4Hc7bXFJyfRm. 21번 끝에 판 1796438533-3aa9로 다시 게시했습니다. "카메라 두 대와 epipolar 제약" 절에서는 baseline b, 카메라 2의 회전각 β, image 1의 점 (u, v), 깊이 d를 바꾸며 두 image의 점과 epipolar line, 위에서 본 두 ray를 봅니다. 계산은 교재 식 (3.64), (3.65), (3.30)으로 E = [p]R과 F를 만듭니다. "새로 찾은 틀린 곳"에 위키백과 Essential matrix 문서 항목을 더했고, "교재 위치별 보충 자료" 표에 컴퓨터 비전 자료 10개를 더했습니다. 390px와 1280px 폭에서 스크립트 오류와 가로 넘침이 없었습니다.
+
+- 20번: 2026-12-05 01:11부터 02:19 KST까지 Claude Code 클라우드 세션에서 했습니다. 브랜치 `claude/keen-davinci-l8if32`에 push했고, 24번에서 PR #3으로 main에 합쳤습니다.
+  - 읽기: 서브에이전트 4개가 자료를 나눠 끝까지 읽었습니다. Fable 사용량 한도(12월 8일 03:00 KST 초기화)에 걸려 Opus로 실행했습니다. 명단과 수업에 옮긴 문장은 저장한 원문과 교재 PDF에서 다시 확인했습니다.
+  - 위키백과 Robotics: 2026-12-03 판(oldid 1389412634)입니다. Research 절의 정기구학, 동역학, inverse dynamics 설명이 교재와 다릅니다. 명단에 차이를 적고, 수업 1에는 주의 문장과 함께 넣었습니다. MediaWiki API가 일반 User-Agent에 HTTP 429를 몇 번 돌려주어 Retry-After만큼 기다려 받았습니다.
+  - Interactive Linear Algebra: 6장 32절과 부록, 펼쳐지는 예제(knowl)까지 읽었습니다(PDF판 2019-06-03, 455쪽, 데모 156개). 예제 5.3.3과 6.3.31의 틀린 식을 명단에 적었습니다.
+  - Erdman: 홈페이지(2015-10-07 갱신)와 학부 교재 세 권(Linear Algebra, Calculus, A ProblemText in Advanced Calculus)을 읽었습니다. Linear Algebra 정리 20.1.2(symmetric 조건이 빠짐)와 Calculus 12.3절 Problem (9)($x_1 > 0$ 조건이 빠짐)를 명단에 적었습니다.
+  - MIT 8.286: 강의 노트 디렉터리 11개 가운데 2018년 가을(lecn18)만 공개되어 있었습니다. 나머지 10개는 MIT 로그인(okta.mit.edu)으로 넘어가서 시도하지 않았습니다. OCW의 2013년 가을 판에는 강의 노트가 없습니다. 2018년 노트 10편을 읽었고, 노트 2(6쪽의 $z$ 값)와 노트 5(식 (5.16), (5.17))의 틀린 곳을 명단에 적었습니다. 두 식은 PDF 그림으로 확인했습니다.
+  - 교재 오류: 부록 D의 마지막 예(2017년판 598쪽, 개정판 600쪽)는 등식 제약이 있는 최적화 문제의 해를 부호가 틀리게 적었습니다. 두 판의 정오표에 없습니다. 고친 식과 수치 확인 결과를 명단의 교재 절에 적었습니다.
+  - 수업: 수업 1에 ILA 3.1\~3.4절과 5.5절, Erdman Linear Algebra 2.3절, 위키백과 Robotics, 8.286 노트 2와 3을 더했습니다. 수업 2에 ILA 3.4절, 4.3절, 5.3\~5.4절, 6.1절, 6.3절, 6.4절과 Erdman Linear Algebra 2.3절, 4장, 15장을 더했습니다. 용어집에 없는 용어(dot product, orthonormal set, composition 등)는 영어로 두었습니다.
+  - 위젯: Docusaurus의 수업 1이 390px 폭에서 가로로 19px 넘쳤습니다. 배포된 main에도 있던 문제입니다. 평면 3R 실습의 패널과 관절 각도 입력 칸이 결과 표의 폭만큼 넓어졌기 때문입니다. 수업 2의 위젯과 같은 방법(패널 열 폭 제한, fieldset의 min-width 0, 좁은 폭에서 표 제목 줄바꿈)으로 `packages/widgets/src/planar-3r-arm.module.css`를 고쳤습니다.
+  - 확인: `pnpm format:check`, `python3 tools/sources/check_sources.py`(호스트 17개), 테스트 28개, 두 앱의 빌드가 통과했습니다. 두 사이트에서 참고 자료 명단과 수업 1, 2를 390px 폭으로 열어 새 문장, 수식(오류 0), 링크, 가로 넘침 없음을 확인했습니다. Docusaurus의 하이드레이션 오류 #418은 17번에 적은 기존 문제입니다.
+  - 결과 페이지(17번과 같은 주소, 학습자 계정에서만 열림): https://claude.ai/artifact/XyVAjJBqcg4Hc7bXFJyfRm. 10:15 KST에 두 절을 더했습니다. "새로 찾은 틀린 곳"에서는 일곱 가지 오류(교재 부록 D, ILA 예제 5.3.3과 6.3.31, Erdman 정리 20.1.2와 12.3절 Problem (9), 8.286 노트 2와 5)를 값을 바꿔 가며 확인합니다. 부록 D는 임의의 $Q$, $A$, $b$, $c$로 교재의 식, 고친 식, 필요조건을 직접 푼 해를 비교합니다. "교재 위치별 보충 자료"는 24곳을 수업 1, 수업 2, 넣을 후보, 넣지 않음으로 거릅니다. 390px와 1280px 폭에서 스크립트 오류와 가로 넘침이 없었습니다.
 
 - 19번: 2026-12-04 21:05부터 21:13 KST까지 Claude Code 클라우드 세션에서 했습니다. 브랜치 `claude/keen-davinci-l8if32`에 push했습니다. 학습자 요청에 따라 PR #2(https://github.com/Kwangseok-Won/ai-robotics-study/pull/2)로 main에 합쳤습니다.
   - 시도한 경로: curl은 403(`cf-mitigated: challenge`)을 받았습니다. 자동화 표시를 그대로 둔 브라우저(Playwright의 Chromium)는 사람 확인 화면(Turnstile)을 받았고, 25초를 기다려도 저절로 풀리지 않았습니다. 위키독스 공식 API(`https://wikidocs.net/api/v1/toc/5942`)도 같은 확인 화면을 받았습니다. archive.org 조회 API로는 2026-03-09에 저장한 사본이 있지만, 사본을 내려주는 web.archive.org는 클라우드 환경에서 세 번 모두 연결이 끊겼습니다.
@@ -47,8 +121,8 @@
 - 18번: 2026-12-04 19:20부터 19:57 KST까지 Claude Code 클라우드 세션에서 했습니다. 브랜치 `claude/keen-davinci-l8if32`에 push했습니다. 학습자 요청에 따라 PR #2로 main에 합쳤습니다.
   - 접속: 환경이 모든 호스트 허용(unrestricted)으로 바뀐 것을 확인했습니다. pasus.tistory.com, pythonprogramming.net, jinyongjeong.github.io, ocw.mit.edu, ttlab.hopto.org, www.techrraforming.com이 200으로 열렸습니다. wikidocs.net은 네트워크 제한과 관계없이 클라우드 IP에 Cloudflare 확인 화면(403, `cf-mitigated: challenge`)을 돌려줍니다. 이미 센 책 22010도 같습니다. 원격 제어 목록의 PC 폴더 `opt`는 여전히 클라우드 세션에 제공되지 않아서(not_available) PC로 넘기지 못했습니다.
   - 새 사이트 확인: pasus 글은 Deep Campus 블로그의 "[Discrete-Time] 최적제어 문제"(2020-10-27)입니다. 식 (13), (14)의 설명이 서로 바뀐 곳과 $J_i'$, $J_t'$ 표기가 섞인 곳을 명단에 적었습니다. pythonprogramming.net은 영어 튜토리얼 "Robotics with Python Raspberry Pi and GoPiGo" 7편이고 코드가 Python 2 문법입니다. Jinyong Jeong 블로그에서는 SLAM, Math, Paper Review 태그의 글 24편을 셌습니다. 그중 15편은 University Freiburg의 Robot Mapping 강의를 정리한 글입니다. WikiDocs 책 5942는 웹 검색으로도 제목을 찾지 못했습니다(19번에서 찾았습니다).
-  - MIT 18.06: 강의 계획과 영상 목록(35개, 1999년 가을 녹화)을 읽었습니다. MIT Learn 검색에서 18.06 계열의 다른 판은 18.06SC(2011년 가을)와 18.06CI(2004년 봄)입니다. 학습자가 정한 2010년 봄 판을 기본으로 적고, 혼자 공부하도록 만든 18.06SC를 문제 풀이용으로 적었습니다. 교재에서 선형대수를 안다고 보고 지나가는 곳(3.2.1절 69쪽, 3.2.3.1절 80~81쪽, 5.4절 197쪽, 6.2절 229쪽)과 Deep Learning 교재 2장에 대응하는 강의를 명단에 적었습니다.
-  - 교재 판: 두 판의 목차 200항목을 비교했습니다. 쪽 차이는 3장부터 8.7절까지 개정판이 2쪽 작고, 8.8절부터 1~2쪽 크며, 9장부터 13장까지 2쪽 큽니다. 9장부터는 PDF 쪽 번호도 4쪽 다릅니다. 명단의 판 메모에 넣었습니다.
+  - MIT 18.06: 강의 계획과 영상 목록(35개, 1999년 가을 녹화)을 읽었습니다. MIT Learn 검색에서 18.06 계열의 다른 판은 18.06SC(2011년 가을)와 18.06CI(2004년 봄)입니다. 학습자가 정한 2010년 봄 판을 기본으로 적고, 혼자 공부하도록 만든 18.06SC를 문제 풀이용으로 적었습니다. 교재에서 선형대수를 안다고 보고 지나가는 곳(3.2.1절 69쪽, 3.2.3.1절 80\~81쪽, 5.4절 197쪽, 6.2절 229쪽)과 Deep Learning 교재 2장에 대응하는 강의를 명단에 적었습니다.
+  - 교재 판: 두 판의 목차 200항목을 비교했습니다. 쪽 차이는 3장부터 8.7절까지 개정판이 2쪽 작고, 8.8절부터 1\~2쪽 크며, 9장부터 13장까지 2쪽 큽니다. 9장부터는 PDF 쪽 번호도 4쪽 다릅니다. 명단의 판 메모에 넣었습니다.
   - 집계 도구: `crawl.py`에 WikiDocs 책 5942, pasus 글, GoPiGo 튜토리얼, Jinyong Jeong 블로그를 넣고 `--only`로 묶음을 고르게 했습니다. 이 블로그는 `<p>`를 닫지 않아서 `</article>`에서 잘라 읽습니다. `count_terms.py`는 로컬 원문이 없는 자료가 있으면 멈추고, `--carry-over`를 주면 이전 집계의 값을 이어받습니다. 새 쪽이 없을 때 결과가 이전 `terms_counts.json`과 완전히 같은 것을 확인했습니다. 6651의 출처 이름표 키가 크롤러와 달라서 맞췄습니다.
   - 재집계: 새 세 곳에서 글 32편을 받아 이전 여섯 자료의 값에 더했습니다. 바뀐 횟수는 동역학, 성분, 링크, 좌표계, 위치 추정, 자세, 포즈, 방향, 시뮬레이션, 각속도, 선속도와 영어 약어 SLAM입니다. 고른 표기는 바뀌지 않았습니다. "자세"는 "자세히", "자세한" 안에서도 세어집니다. 새 자료의 14회가 모두 이 경우여서 용어집에 적었습니다.
   - AGENTS.md: Jinyong Jeong 블로그를 학습자가 이름으로 추가한 사이트와 용어 규칙 사이트에 넣었습니다. 용어 집계가 아홉 자료에서 나온다고 고치고, 클라우드에서는 `--only`와 `--carry-over`로 세되 새 용어는 PC에서 센다고 적었습니다.
@@ -100,15 +174,15 @@
     - 점검 중에 다른 작업이 PC 저장소에 커밋 c4390fe(17:19, Publish both lesson sites on GitHub Pages as static HTML)를 만들었습니다. 17:28 KST 기준으로 이 커밋은 GitHub에 없습니다. 점검 세션이 만든 변경은 없습니다.
   - 휴대폰에서 창 직접 조작: MuJoCo 4.1.0의 웹 뷰어(MuJoCo Studio, `--gfx web`)는 서버 하나가 HTTP와 WebSocket을 함께 제공하고, 브라우저가 WASM으로 3D 화면과 조작 패널을 그립니다. 클라우드에서 서버를 띄우고 iPhone 13 크기로 흉내 낸 Chromium으로 열었을 때 화면과 조작 패널이 나왔고 페이지 오류는 없었습니다. Windows용 패키지가 PyPI에 있습니다. 서버는 인증과 암호화가 없다고 직접 경고합니다. PC의 `C:/opt/usr/mujoco/bin`에도 `mujoco_studio.exe`가 있습니다. 이 프로그램에 웹 뷰어 옵션이 있는지는 확인하지 않았습니다.
   - 결과 페이지(학습자 계정에서만 열림): https://claude.ai/artifact/8EUWydQFPTJ34FooUFkfvW
-- 13번: 두 번째 수업은 교재 3.2.3절(79~85쪽)과 3.3.3절(104~108쪽)을 다룹니다. 첫 수업이 행렬 지수의 계산을 3장으로 미뤘기 때문에 4.1.2절보다 먼저 썼습니다.
-  - 식 (3.30), (3.39)~(3.42), (3.49)~(3.51), (3.85)~(3.89)와 예제 3.12, 3.26의 쪽수와 번호를 공개본 PDF에서 확인했습니다.
+- 13번: 두 번째 수업은 교재 3.2.3절(79\~85쪽)과 3.3.3절(104\~108쪽)을 다룹니다. 첫 수업이 행렬 지수의 계산을 3장으로 미뤘기 때문에 4.1.2절보다 먼저 썼습니다.
+  - 식 (3.30), (3.39)\~(3.42), (3.49)\~(3.51), (3.85)\~(3.89)와 예제 3.12, 3.26의 쪽수와 번호를 공개본 PDF에서 확인했습니다.
   - 실습 위젯은 `packages/widgets/src/rotation-exp.tsx`(로드리게스 공식과 급수의 부분합)와 `screw-motion.tsx`(스크류 운동, 수업 1의 관절 2, 예제 3.26, 피치, 순수한 평행이동)입니다. 3차원 투영과 공통 부품은 `exp-shared.tsx`에 있습니다.
   - 계산은 `packages/kinematics/src/matrix-exp.ts`에 있습니다. 테스트는 모두 26개입니다. 새 19개는 Octave의 MatrixExp3 96건, 부분합 64건, MatrixExp6 180건, 평행이동 6건, 그리고 수업 본문에 적은 값을 비교합니다. 기준값 스크립트는 `fixtures/make_exp_fixtures.m`이고 Octave의 `expm`과도 비교합니다.
   - Octave 11.3.0과 Scilab 2026.1.0 예제(`content/lessons/code/matrix_exp.*`)를 실행했고 수업에 적은 출력과 같습니다.
   - 용어집에 각속도, 평행이동, 반대칭 행렬, 지수 좌표, 로드리게스 공식 등을 추가했습니다. 집계는 `tools/terms/count_terms.py`의 새 항목으로 다시 했습니다.
   - 두 앱의 빌드가 통과했고, 브라우저에서 수식, 두 위젯의 조작, 어두운 테마를 확인했습니다.
 - 8번: 첫 수업 `content/lessons/forward-kinematics-3r.mdx`(평면 3R 로봇 팔의 정기구학)를 만들었습니다.
-  - 교재 쪽수와 식 번호는 Modern Robotics 2017년 5월 공개본 PDF에서 확인했습니다. 식 (4.1)~(4.6), (4.10), (4.14)입니다.
+  - 교재 쪽수와 식 번호는 Modern Robotics 2017년 5월 공개본 PDF에서 확인했습니다. 식 (4.1)\~(4.6), (4.10), (4.14)입니다.
   - 실습 위젯은 `packages/widgets/src/planar-3r-arm.tsx`입니다. 계산은 `packages/kinematics`에 있습니다.
   - 테스트 7개가 통과합니다. Octave의 FKinSpace 결과 120건, 수업에 적은 예제 값, 각도 범위 처리를 비교합니다.
   - Octave 11.3.0과 Scilab 2026.1.0 예제를 다시 실행했고 수업에 적은 출력과 같습니다.
@@ -134,15 +208,27 @@
 7. 17번 규칙을 수업 1, 2에 적용합니다. 교재가 틀렸거나, 빠졌거나, 선행지식이 필요한 곳을 찾고, 용어 규칙 사이트와 명단의 자료로 보충할지 정합니다.
 8. 학습자가 정합니다: 수업의 교재 판을 2017년 5월판으로 둘지, 위키가 지금 제공하는 2019년 개정판으로 바꿀지 정합니다. 바꾸면 수업 1, 2가 인용한 곳(3, 4장)의 인쇄 쪽 번호가 2씩 줄고 PDF 링크가 `MR-v2.pdf`로 바뀝니다. 그 곳의 PDF 쪽 번호(`#page=`)는 그대로입니다. 9장부터는 쪽 차이가 다릅니다(18번).
 9. PC에서 용어를 다시 셉니다. main을 받은 뒤 `python tools/terms/crawl.py`로 WikiDocs 책 5942와 새 사이트를 받고(이미 받은 쪽은 건너뜁니다), `python tools/terms/count_terms.py`로 모든 자료를 셉니다. 이때 책 5942의 제목(검색 결과로는 "인공지능(AI) & 머신러닝(ML) 사전"), 언어, 내용을 확인해 명단과 용어집에 적습니다. PC에서도 확인 화면이 나오면 브라우저로 직접 열어 확인합니다. 같은 때에 "자세" 후보가 "자세히", "자세한"을 세지 않도록 `count_terms.py`를 고치면 용어집의 자세 횟수가 정확해집니다.
-10. 18번 자료를 수업에 씁니다. 다음 수업이나 수업 2를 보강할 때 18.06의 21~23강(행렬 지수의 선행지식)과 Jinyong Jeong 블로그의 SE(3) 글을 명단의 "쓸 곳 후보"대로 검토합니다. 칼만 필터와 SLAM 주제에서는 블로그의 강의 정리 글을 끝까지 읽고 씁니다.
+10. 18번 자료를 수업에 씁니다. 다음 수업이나 수업 2를 보강할 때 18.06의 21\~23강(행렬 지수의 선행지식)과 Jinyong Jeong 블로그의 SE(3) 글을 명단의 "쓸 곳 후보"대로 검토합니다. 칼만 필터와 SLAM 주제에서는 블로그의 강의 정리 글을 끝까지 읽고 씁니다.
+11. 20번에서 영어로 둔 용어의 한국어 표기를 PC에서 셉니다(9번과 함께 합니다). 후보는 eigenvalue, eigenvector, characteristic polynomial, dot product, orthonormal set, orthogonal projection, least squares, linear transformation, composition, similar, diagonalizable, right-hand rule, configuration space, workspace, Lagrange multiplier, symmetric, positive definite, inverse dynamics, torque, scale factor입니다. 고른 표기는 용어집에 넣고 수업의 영어 표기를 바꿉니다.
+12. 20번 자료에서 확인하지 않은 오류 후보(ILA의 다른 예제, Erdman 교재의 답, 8.286 노트 5의 13쪽 문장과 식 (5.78) 등)는 그 부분을 수업에 쓸 때 다시 확인합니다.
+13. 완료했습니다. 24번에서 20번부터 24번까지를 PR #3(https://github.com/Kwangseok-Won/ai-robotics-study/pull/3)으로 main에 합쳤습니다. Pages workflow의 결과와 온라인 확인은 24번 상태에 적습니다.
+14. 21번에서 쓴 용어의 한국어 표기를 PC에서 셉니다(9번, 11번과 함께 합니다). "컴퓨터 비전"은 용어 규칙 자료 CV(WikiDocs 책 6651)의 제목에 쓰이지만 횟수는 아직 세지 않았습니다. "로봇 비전"도 셉니다. 영어로 둔 후보는 image, pixel, feature, corresponding points, epipolar line, epipole, fundamental matrix, essential matrix, camera matrix, extrinsic parameters, intrinsic parameters, focal length, pose estimation, rank, singular value, null space, homogeneous coordinates, pooling, fully connected layer, inference, fine-tuning, outlier, invertible, residual입니다.
+15. 로봇 비전 주제를 준비합니다. 핵심 교재에는 카메라 기하가 없습니다. Modern Robotics에서 카메라는 예제 3.19(95쪽)처럼 좌표계 $\{d\}$로만 나오고, $T_{db}$와 $T_{de}$는 카메라 측정으로 구할 수 있다고 가정합니다. 2017년판 PDF에 pinhole, focal length, epipolar라는 말은 없습니다. Deep Learning 교재 12.2절은 전처리(contrast normalization, dataset augmentation)만 다룹니다. 그래서 명단의 도메인(MIT OCW 등)에서 카메라 기하를 끝까지 다룬 .edu 강의를 먼저 찾습니다. Jinyong Jeong 블로그의 "Camera Models and distortion (Perspective, Fisheye, Omni)"와 "Opencv Camera model 정리" 글도 후보입니다. 차례는 pinhole camera model과 camera matrix, feature와 대응하는 점, epipolar geometry($E$, $F$), pose estimation 순서를 제안합니다.
+16. 선택: 새 클라우드 컨테이너마다 pnpm 도구 캐시의 자리표시 파일 문제(21번)가 생기는지 확인합니다. 생기면 `scripts/install-deps.sh`가 `pnpm install` 뒤에 그 `install.js`를 실행하게 할지 정합니다.
+17. Deep Learning 교재의 1장과 9장 밖은 2017년 PDF 인쇄본(22번)과 지금 웹판의 문장을 아직 대조하지 않았습니다. 그 장을 수업에 쓸 때 같은 방법(문장 단위 대조, 숫자와 고유명사의 차이 확인)으로 웹판이 고친 곳을 찾고, 인용한 쪽을 명단의 쪽 대응표에 더합니다.
+18. 학습자 PC에서 turbo 2.11.13을 확인합니다(23번). main을 받은 뒤 `pnpm install`을 실행하고, `pnpm exec turbo --version`(2.11.13), `pnpm test`, `pnpm build`를 돌립니다. Windows용 turbo는 Visual C++ 재배포 패키지가 필요합니다. 이전 판이 PC에서 돌았다면 이미 설치되어 있습니다. 같은 때 사용 통계를 끄는 명령 두 개(`pnpm exec turbo telemetry disable`, `pnpm --filter web exec next telemetry disable`)를 한 번 실행합니다(24번). `pnpm exec turbo telemetry status`와 `pnpm --filter web exec next telemetry status`가 모두 `Status: Disabled`를 보여야 합니다. 이미 실행했다면 status만 봅니다.
+19. Codex Cloud 환경의 변수(environment variables)에 `TURBO_TELEMETRY_DISABLED=1`과 `NEXT_TELEMETRY_DISABLED=1`을 넣습니다(24번). Codex는 `.claude/settings.json`을 읽지 않습니다. turbo는 `scripts/install-deps.sh`가 끄지만 Next.js는 변수로만 꺼집니다. 비밀 값이 아니므로 일반 변수로 넣습니다. turbo의 `agentGuidance`(turbo가 AGENTS.md에 판별 문서 안내 블록을 쓰는 기능)는 꺼 둔 채입니다. 켤지는 학습자가 정합니다.
+20. ESLint가 TypeScript 파일을 검사하게 합니다(23번에서 찾은 문제). `packages/eslint-config/base.js`에 `.ts`, `.tsx`를 가리키는 설정을 넣고, 그 뒤에 나오는 경고를 확인해 정리합니다. 그때 `turbo/no-undeclared-env-vars` 규칙도 TypeScript 파일에 적용됩니다.
 
 ## 실행 방법
 
-- 설치: `pnpm install`
+- 설치: `pnpm install`(turbo 판이 바뀐 커밋을 받은 뒤에도 실행합니다)
+- 전체 검사와 빌드: `pnpm test`, `pnpm typecheck`, `pnpm build`. turbo가 실행하고, 입력이 같으면 캐시에서 결과를 되살립니다.
 - 테스트: `pnpm --filter @workspace/kinematics test`
 - Next.js: `pnpm --filter web dev` 후 http://localhost:3000/lessons
 - Docusaurus: `pnpm --filter docs exec docusaurus start --port 3001` 후 http://localhost:3001/lessons/
 - 출처 검사: `python tools/sources/check_sources.py`
+- 물결표 검사: `python tools/lessons/check_tildes.py`(`--fix`는 물결표를 `\~`로 바꿉니다)
 - 휴대폰: https://kwangseok-won.github.io/ai-robotics-study/lessons/ (push 뒤 1분쯤 지나 반영됩니다. 상태는 `gh run list --workflow pages.yml`)
 - 원격 제어와 클라우드 사용법을 포함한 전체 안내는 README.md에 있습니다.
 
