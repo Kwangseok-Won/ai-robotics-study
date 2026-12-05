@@ -1,12 +1,32 @@
-/* Neutral styles that work inside both Next.js (Tailwind) and Docusaurus (Infima). */
+/*
+ * Neutral styles that work inside both Next.js (Tailwind) and Docusaurus (Infima).
+ *
+ * Colours are custom properties on .root. Light values go in .root; dark values go
+ * in the block right after it, which matches the dark theme of both sites (Next.js
+ * puts class="dark" on <html>, Docusaurus data-theme="dark"):
+ *
+ *   :global(.dark) .root,
+ *   :global([data-theme="dark"]) .root {
+ *     --arm-link: #60a5fa;
+ *   }
+ *
+ * Borders, surfaces and muted text mix currentColor, so they follow the page text
+ * in both themes and at every brightness. A fixed colour must keep 3:1 against the
+ * widget surface (strokes and fills) or 4.5:1 (text: names ending in -text or
+ * -muted) in both themes over the whole brightness range (light 70 % to 100 %, dark
+ * 60 % to 140 %). Names ending in -surface, -border, -faint or -bg are backgrounds
+ * and guide lines without a contrast rule. packages/display/test/contrast.test.ts
+ * checks every *.module.css in this folder.
+ */
 .root {
   --arm-border: color-mix(in srgb, currentColor 18%, transparent);
-  --arm-muted: color-mix(in srgb, currentColor 60%, transparent);
+  --arm-muted: color-mix(in srgb, currentColor 75%, transparent);
   --arm-surface: color-mix(in srgb, currentColor 4%, transparent);
   --arm-link: #2563eb;
   --arm-x: #dc2626;
-  --arm-y: #16a34a;
+  --arm-y: #15803d;
   --arm-trail: #9333ea;
+  --arm-joint-bg: #ffffff;
   container-type: inline-size;
   margin: 1.5rem 0;
   padding: 1rem;
@@ -14,6 +34,16 @@
   border-radius: 0.75rem;
   background: var(--arm-surface);
   font-size: 0.9rem;
+}
+
+/* Tailwind 400 shades: the 600 shades of the light theme are too dark on black. */
+:global(.dark) .root,
+:global([data-theme="dark"]) .root {
+  --arm-link: #60a5fa;
+  --arm-x: #f87171;
+  --arm-y: #4ade80;
+  --arm-trail: #c084fc;
+  --arm-joint-bg: #171717;
 }
 
 /* Stack the drawing above the controls unless the widget itself is wide. */
@@ -85,7 +115,7 @@
 }
 
 .joint {
-  fill: #ffffff;
+  fill: var(--arm-joint-bg);
   stroke: currentColor;
   stroke-width: 0.025;
 }
