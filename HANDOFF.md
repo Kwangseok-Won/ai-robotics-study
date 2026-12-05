@@ -1,6 +1,6 @@
 # HANDOFF
 
-마지막 갱신: 2026-12-05 17:04 KST. 작업자: Claude Code(클라우드 세션).
+마지막 갱신: 2026-12-05 17:08 KST. 작업자: Claude Code(클라우드 세션).
 
 ## 진행 중인 요청
 
@@ -57,7 +57,7 @@
 
 ## 상태
 
-- 24번: 2026-12-05 16:34부터 17:04 KST까지 Claude Code 클라우드 세션에서 했습니다. 사용 통계를 끄는 설정을 넣고, 20번부터 24번까지를 PR #3으로 main에 합친 뒤 Pages 배포를 확인했습니다.
+- 24번: 2026-12-05 16:34부터 17:08 KST까지 Claude Code 클라우드 세션에서 했습니다. 사용 통계를 끄는 설정을 넣고, 20번부터 24번까지를 PR #3으로 main에 합친 뒤 Pages 배포를 확인했습니다.
   - 읽기: Next.js의 사용 통계 문서(https://nextjs.org/telemetry)를 끝까지 읽었습니다. 끄는 방법은 `next telemetry disable` 명령과 환경 변수 `NEXT_TELEMETRY_DISABLED=1`입니다. 상태는 `next telemetry status`로 봅니다. Turborepo 문서(23번에서 읽음)는 `turbo telemetry disable`, `TURBO_TELEMETRY_DISABLED=1`, `DO_NOT_TRACK=1`을 듭니다.
   - 저장 위치: 끄기 명령은 사용자 설정 폴더에 씁니다. 이 클라우드 컨테이너에서는 `~/.config/turborepo/telemetry.json`과 `~/.config/nextjs-nodejs/config.json`이었습니다. 설치된 Next.js 16.4.6의 소스(`telemetry/storage.js`, `cli/next-telemetry.js`)를 보면, CI나 Docker 안에서는 명령을 실행한 폴더 아래 `cache/`에 씁니다. `next build`는 `.next/cache`를 읽으므로 이 설정을 보지 못합니다. `CI=1`로 실행해 `apps/web/cache/config.json`이 생기는 것을 확인하고 지웠습니다. 그래서 GitHub Actions와 컨테이너에서는 환경 변수로 끕니다.
   - turbo의 strict 모드: turbo는 `turbo.json`에 없는 변수를 작업에서 숨깁니다. 다만 turbo 2.11.13 소스(`crates/turborepo-env/src/lib.rs`)의 기본 통과 목록에 `NEXT_*`와 `TURBO_*`가 있습니다. 시험 작업으로 재 보니 `NEXT_TELEMETRY_DISABLED`와 `TURBO_TELEMETRY_DISABLED`는 작업까지 전달되었고 `DO_NOT_TRACK`은 전달되지 않았습니다. 두 변수를 넣어도 작업 28개의 해시는 그대로였습니다. 그래서 `turbo.json`은 고치지 않았습니다.
@@ -67,6 +67,7 @@
   - 합치기: 17:01 KST에 1번, 2번 PR처럼 squash로 합쳤습니다. main은 4934b78입니다. 합치기 전 브랜치(1201cbc)와 main의 파일 내용이 같은 것을 확인하고, 브랜치 `claude/keen-davinci-l8if32`를 main에서 다시 시작했습니다. 이 기록은 다음 PR로 main에 들어갑니다.
   - Pages: 합친 커밋의 Pages workflow(https://github.com/Kwangseok-Won/ai-robotics-study/actions/runs/47496920592)가 17:01부터 17:02 KST까지 돌아 성공했습니다. 로그에서 turbo 2.11.13 바이너리 설치, 테스트 28개 통과, 출처 검사(호스트 18개), 물결표 검사를 확인했습니다. 12월 4일 배포 로그에는 `turbo test`와 `next build` 뒤에 Turborepo와 Next.js의 사용 통계 안내문("Attention: ... now collects completely anonymous telemetry regarding usage.")이 찍혀 있었습니다. 이번 로그에는 둘 다 없습니다.
   - 온라인 확인: 배포된 두 사이트에서 수업 목록, 수업 1, 수업 2, 참고 자료 명단, 용어집을 390px와 1280px 폭으로 열었습니다. 두 폭에서 10쪽 모두 200으로 열렸고, 가로 넘침, 수식 오류, 취소선이 없었습니다. 수업 1의 Pose, Feature, Outline 문서 항목, 수업 2의 Fundamental matrix와 Essential matrix 문서 항목, 명단의 컴퓨터 비전 표와 참고만 하는 자료 절, 22번의 PDF 쪽 대응이 보였습니다. Docusaurus의 하이드레이션 오류 #418은 17번에 적은 기존 문제입니다.
+  - 결과 페이지(23번과 같은 주소, 학습자 계정에서만 열림): https://claude.ai/artifact/EgjQAUfpF7uQTvxiv7wZDk. 17:07 KST에 판 1796458078-a440으로 다시 게시했습니다. "사용 통계 끄기" 절에서 실행 환경(GitHub Actions, Claude Code 클라우드, Claude Code(PC), Codex Cloud, PC 터미널)을 고르면 turbo와 Next.js의 통계를 무엇이 끄는지와 확인 결과가 나옵니다. "배포 로그 비교" 절은 12월 4일과 12월 5일 Pages 로그의 같은 부분을 바꿔 보여 주고, "배포" 절은 PR #3, workflow 실행, 배포된 컴퓨터 비전 쪽으로 연결합니다. 통계가 기본으로 켜져 있다고 적었던 문장과 PC 확인 단계도 고쳤습니다. 390px, 720px, 1280px 폭에서 스크립트 오류와 가로 넘침이 없었습니다.
   - 학습자 PC와 Codex Cloud: 이 세션에서 쓸 수 있는 PC 폴더가 없어서 PC에서는 끄지 못했습니다(다음 단계 18). Codex Cloud에는 변수를 넣어야 합니다(다음 단계 19).
 
 - 23번: 2026-12-05 15:00부터 16:25 KST까지 Claude Code 클라우드 세션에서 했습니다. 브랜치 `claude/keen-davinci-l8if32`에 push했고, 24번에서 PR #3으로 main에 합쳤습니다.
