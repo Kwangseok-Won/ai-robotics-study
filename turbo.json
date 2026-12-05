@@ -22,8 +22,20 @@
       ]
     },
     "test": {
-      "description": "Runs vitest: packages/kinematics checks the TypeScript ports against the Octave reference fixtures.",
+      "description": "Runs vitest: packages/kinematics checks the TypeScript ports against the Octave reference fixtures, packages/display the theme and brightness settings.",
       "dependsOn": ["^test"]
+    },
+    "@workspace/display#test": {
+      "description": "Runs vitest in packages/display. Its contrast test reads the stylesheets of both sites, the widgets and the installed Infima and Tailwind Typography, so those files are inputs too.",
+      "dependsOn": ["^test"],
+      "inputs": [
+        "$TURBO_DEFAULT$",
+        "$TURBO_ROOT$/packages/ui/src/styles/globals.css",
+        "$TURBO_ROOT$/apps/web/app/lessons/lesson.css",
+        "$TURBO_ROOT$/apps/docs/src/css/custom.css",
+        "$TURBO_ROOT$/packages/widgets/src/*.module.css",
+        "$TURBO_ROOT$/pnpm-lock.yaml"
+      ]
     },
     "lint": {
       "description": "Runs ESLint in apps/web and packages/ui.",

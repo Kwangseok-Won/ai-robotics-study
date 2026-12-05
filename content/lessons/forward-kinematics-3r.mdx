@@ -358,7 +358,8 @@ Octave 출력의 $x$, $y$와 같습니다.
 - MIT 8.286 The Early Universe의 [2018년 가을 강의 노트](https://web.mit.edu/8.286/www/lecn18/) 2와 3: 팽창하는 우주를 노트 2는 기구학으로, 노트 3은 중력(gravity)이 정하는 동역학으로 다룹니다. 노트 2는 움직임을 scale factor $a(t)$ 하나로 기술하고(14쪽), 노트 3은 그 움직임을 정하는 힘을 다룹니다. 교재도 기구학(4\~6장)을 먼저 다루고 동역학(8장)을 뒤에서 다룹니다.
 
 카메라로 물체의 자세를 알아내는 컴퓨터 비전(computer vision)도 이 수업의 동차변환행렬을 씁니다.
-다음 주제인 로봇 비전(robot vision)을 준비하려면 아래 문서를 읽습니다.
+로봇 비전(robot vision)은 [수업 3](/lessons/robot-vision)에서 다룹니다.
+미리 읽으려면 아래 문서를 봅니다.
 
 - 영문 위키백과의 [Pose (computer vision)](https://en.wikipedia.org/wiki/Pose_%28computer_vision%29): 자세(pose)를 물체의 위치와 방향으로 정의하고, 보통 변환행렬로 저장한다고 씁니다. 이 수업의 $T_{04}$는 $\{0\}$에서 본 말단장치 좌표계 $\{4\}$의 자세입니다. 교재도 동차변환행렬의 첫째 쓰임으로 강체의 위치와 방향을 나타내는 일을 듭니다([3.3.1.2절](https://hades.mech.northwestern.edu/images/7/7f/MR.pdf#page=109), 91쪽). 문서의 Camera pose 절은 Camera resectioning 문서에서 옮겨 온 부분입니다. 카메라의 자세를 extrinsic parameters라고 부르고, focal length 같은 카메라 자체의 값(intrinsic parameters)과 나눕니다.
 - 영문 위키백과의 [Feature (computer vision)](https://en.wikipedia.org/wiki/Feature_%28computer_vision%29): image에서 edge, corner, blob 같은 feature를 찾고 기술하는 방법을 정리합니다. Deep Learning 교재의 [그림 1.2](https://www.deeplearningbook.org/contents/intro.html)(6쪽)는 deep learning 모델이 hidden layer를 거치며 edge, corner와 contour, 물체의 부분을 차례로 찾는 모습을 그립니다. 문서의 Representation 절은 edge의 방향을 각도 하나로 나타내면 최댓값에서 최솟값으로 넘어가는 곳에서 값이 끊긴다고 씁니다. 예를 들어 350°와 10°는 20°만 차이 나는 방향이지만, 두 수를 그냥 평균하면 두 방향의 가운데인 0°와 정반대인 180°가 나옵니다. 이 수업의 말단장치 방향 $\phi$도 각도 하나이므로 같은 점을 조심합니다. [교재 2.3.2절](https://hades.mech.northwestern.edu/images/7/7f/MR.pdf#page=45)(27\~28쪽)은 위도와 경도 같은 explicit parametrization에 특이점(singularity)이 생기는 이유를 설명합니다. 교재는 회전행렬처럼 제약을 둔 implicit representation으로 이 문제를 피합니다.

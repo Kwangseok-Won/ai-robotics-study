@@ -21,6 +21,7 @@ description: AI 로보틱스 학습 노트의 구성과 읽는 방법을 안내�
 
 1. [평면 3R 로봇 팔의 정기구학](/lessons/forward-kinematics-3r)
 2. [회전과 강체 운동의 행렬 지수](/lessons/matrix-exponential)
+3. [로봇 비전과 카메라 기하](/lessons/robot-vision)
 
 ## 용어
 

@@ -1,0 +1,18 @@
+{
+  "theme.colorToggle.ariaLabel": {
+    "message": "테마 전환 (현재 {mode})",
+    "description": "The ARIA label for the color mode toggle"
+  },
+  "theme.colorToggle.ariaLabel.mode.dark": {
+    "message": "다크 테마",
+    "description": "The name for the dark color mode"
+  },
+  "theme.colorToggle.ariaLabel.mode.light": {
+    "message": "라이트 테마",
+    "description": "The name for the light color mode"
+  },
+  "theme.colorToggle.ariaLabel.mode.system": {
+    "message": "시스템 테마",
+    "description": "The name for the system color mode"
+  }
+}

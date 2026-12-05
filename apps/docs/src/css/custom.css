@@ -1,6 +1,25 @@
 /* Global styles for the Docusaurus comparison build. */
+
+/*
+ * Brightness, per theme (packages/display): an inline script in <head> copies the
+ * stored values to --brightness-light and --brightness-dark on <html> (1 = 100 %),
+ * the same way as on the Next.js site. Surfaces multiply the OKLCH lightness and
+ * chroma of Infima's colours by --surface-scale; text adds --text-shift to its
+ * lightness, just enough to keep 4.5:1 over the whole range
+ * (packages/display/test/contrast.test.ts). At 100 % the colours are Infima's.
+ *
+ * These rules sit outside Docusaurus's cascade layers, so they also win over
+ * Infima's dark theme: every colour set in :root is set again in the dark block,
+ * which must stay after it.
+ */
 :root {
-  --ifm-color-primary: #2563eb;
+  /* 70 % to 100 %: surfaces 0.88 to 1 times as light, text 0.096 darker at 70 %. */
+  --brightness: var(--brightness-light, 1);
+  --surface-scale: calc(0.6 + 0.4 * var(--brightness));
+  --text-shift: calc(0.32 * var(--brightness) - 0.32);
+
+  /* Links and the active menu item: #2563eb at 100 %. */
+  --ifm-color-primary: oklch(calc(0.5461 + var(--text-shift)) 0.2152 262.88);
   --ifm-color-primary-dark: #1d4ed8;
   --ifm-color-primary-darker: #1e40af;
   --ifm-color-primary-darkest: #1e3a8a;
@@ -9,10 +28,92 @@
   --ifm-color-primary-lightest: #93c5fd;
   --ifm-code-font-size: 95%;
   --docusaurus-highlighted-code-line-bg: rgba(0, 0, 0, 0.1);
+
+  /* Page, navbar, sidebar, dropdowns: white (Infima leaves the page transparent). */
+  --ifm-background-color: oklch(var(--surface-scale) 0 0);
+  --ifm-background-surface-color: oklch(var(--surface-scale) 0 0);
+  /* Footer, buttons, borders: gray-100 to gray-500. */
+  --ifm-color-emphasis-100: oklch(
+    calc(0.9727 * var(--surface-scale)) calc(0.0017 * var(--surface-scale))
+      247.84
+  );
+  --ifm-color-emphasis-200: oklch(
+    calc(0.9454 * var(--surface-scale)) calc(0.0046 * var(--surface-scale))
+      258.32
+  );
+  --ifm-color-emphasis-300: oklch(
+    calc(0.8964 * var(--surface-scale)) calc(0.0064 * var(--surface-scale))
+      255.48
+  );
+  --ifm-color-emphasis-400: oklch(
+    calc(0.856 * var(--surface-scale)) calc(0.0082 * var(--surface-scale))
+      253.86
+  );
+  --ifm-color-emphasis-500: oklch(
+    calc(0.8151 * var(--surface-scale)) calc(0.0101 * var(--surface-scale))
+      252.83
+  );
+  /* Text: gray-600 to gray-900 (menu, blockquotes, body text). */
+  --ifm-color-emphasis-600: oklch(
+    calc(0.6641 + var(--text-shift)) 0.0169 257.22
+  );
+  --ifm-color-emphasis-700: oklch(
+    calc(0.5109 + var(--text-shift)) 0.0167 254.69
+  );
+  --ifm-color-emphasis-800: oklch(
+    calc(0.4034 + var(--text-shift)) 0.0135 256.76
+  );
+  --ifm-color-emphasis-900: oklch(
+    calc(0.2342 + var(--text-shift)) 0.0065 258.36
+  );
+  --ifm-color-content-secondary: oklch(
+    calc(0.4579 + var(--text-shift)) 0.0151 255.58
+  );
+  --ifm-code-background: oklch(
+    calc(0.9757 * var(--surface-scale)) calc(0.0017 * var(--surface-scale))
+      247.84
+  );
+  /* Admonitions and <details>; their dark text keeps 7:1 or more unchanged. */
+  --ifm-color-primary-contrast-background: oklch(
+    calc(0.9588 * var(--surface-scale)) calc(0.0154 * var(--surface-scale))
+      257.2
+  );
+  --ifm-color-secondary-contrast-background: oklch(
+    calc(0.9943 * var(--surface-scale)) calc(0.0013 * var(--surface-scale))
+      286.38
+  );
+  --ifm-color-success-contrast-background: oklch(
+    calc(0.9569 * var(--surface-scale)) calc(0.0271 * var(--surface-scale))
+      145.36
+  );
+  --ifm-color-info-contrast-background: oklch(
+    calc(0.9751 * var(--surface-scale)) calc(0.0128 * var(--surface-scale))
+      221.42
+  );
+  --ifm-color-warning-contrast-background: oklch(
+    calc(0.9798 * var(--surface-scale)) calc(0.0248 * var(--surface-scale))
+      89.21
+  );
+  --ifm-color-danger-contrast-background: oklch(
+    calc(0.9563 * var(--surface-scale)) calc(0.0218 * var(--surface-scale))
+      14.06
+  );
 }
 
 [data-theme="dark"] {
-  --ifm-color-primary: #60a5fa;
+  /* 60 % to 140 %: surfaces 0.6 to 1.4 times as light, text 0.06 darker to
+     0.06 lighter (CSS clamps lightness at 1). */
+  --brightness: var(--brightness-dark, 1);
+  --surface-scale: var(--brightness);
+  --text-shift: calc(0.15 * var(--brightness) - 0.15);
+
+  /* Links and the active menu item: #60a5fa up to 100 %, then mixed with up to
+     20 % white so that they keep 4.5:1 on the lighter navbar. */
+  --ifm-color-primary: color-mix(
+    in srgb,
+    #60a5fa,
+    white max(0%, calc((var(--brightness) - 1) * 50%))
+  );
   --ifm-color-primary-dark: #3b82f6;
   --ifm-color-primary-darker: #2563eb;
   --ifm-color-primary-darkest: #1d4ed8;
@@ -20,6 +121,79 @@
   --ifm-color-primary-lighter: #bfdbfe;
   --ifm-color-primary-lightest: #dbeafe;
   --docusaurus-highlighted-code-line-bg: rgba(0, 0, 0, 0.3);
+
+  /* Page #1b1b1d and navbar #242526 at 100 %. */
+  --ifm-background-color: oklch(
+    calc(0.223 * var(--surface-scale)) calc(0.0038 * var(--surface-scale))
+      286.08
+  );
+  --ifm-background-surface-color: oklch(
+    calc(0.2638 * var(--surface-scale)) calc(0.0024 * var(--surface-scale))
+      247.92
+  );
+  /* Footer, buttons and borders: gray-900 to gray-700. */
+  --ifm-color-emphasis-100: oklch(
+    calc(0.2342 * var(--surface-scale)) calc(0.0065 * var(--surface-scale))
+      258.36
+  );
+  --ifm-color-emphasis-200: oklch(
+    calc(0.4034 * var(--surface-scale)) calc(0.0135 * var(--surface-scale))
+      256.76
+  );
+  --ifm-color-emphasis-300: oklch(
+    calc(0.5109 * var(--surface-scale)) calc(0.0167 * var(--surface-scale))
+      254.69
+  );
+  /* Lines and text: gray-600 to gray-100. The two lightest only get darker: lifted,
+     they would leave sRGB, and they keep 4.5:1 without it. */
+  --ifm-color-emphasis-400: oklch(
+    calc(0.6641 + var(--text-shift)) 0.0169 257.22
+  );
+  --ifm-color-emphasis-500: oklch(
+    calc(0.8151 + var(--text-shift)) 0.0101 252.83
+  );
+  --ifm-color-emphasis-600: oklch(
+    calc(0.856 + var(--text-shift)) 0.0082 253.86
+  );
+  --ifm-color-emphasis-700: oklch(
+    calc(0.8964 + var(--text-shift)) 0.0064 255.48
+  );
+  --ifm-color-emphasis-800: oklch(
+    min(0.9454, calc(0.9454 + var(--text-shift))) 0.0046 258.32
+  );
+  --ifm-color-emphasis-900: oklch(
+    min(0.9727, calc(0.9727 + var(--text-shift))) 0.0017 247.84
+  );
+  --ifm-color-content: oklch(calc(0.9158 + var(--text-shift)) 0 0);
+  --ifm-color-content-secondary: oklch(calc(1 + var(--text-shift)) 0 0);
+  --ifm-code-background: rgba(255, 255, 255, 0.1);
+  /* Admonitions and <details>: at most 1.2 times as light, so that the light text
+     of the lightest one (note) keeps 4.5:1 over inline code. */
+  --admonition-scale: min(var(--surface-scale), 1.2);
+  --ifm-color-primary-contrast-background: oklch(
+    calc(0.2637 * var(--admonition-scale))
+      calc(0.0672 * var(--admonition-scale)) 259.88
+  );
+  --ifm-color-secondary-contrast-background: oklch(
+    calc(0.3983 * var(--admonition-scale))
+      calc(0.0017 * var(--admonition-scale)) 286.32
+  );
+  --ifm-color-success-contrast-background: oklch(
+    calc(0.2713 * var(--admonition-scale))
+      calc(0.0923 * var(--admonition-scale)) 142.5
+  );
+  --ifm-color-info-contrast-background: oklch(
+    calc(0.3354 * var(--admonition-scale))
+      calc(0.0446 * var(--admonition-scale)) 221.18
+  );
+  --ifm-color-warning-contrast-background: oklch(
+    calc(0.3547 * var(--admonition-scale))
+      calc(0.0727 * var(--admonition-scale)) 85.04
+  );
+  --ifm-color-danger-contrast-background: oklch(
+    calc(0.2795 * var(--admonition-scale))
+      calc(0.0872 * var(--admonition-scale)) 23.01
+  );
 }
 
 /* Korean line breaking: break between words, never inside a word. */

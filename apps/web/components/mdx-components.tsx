@@ -1,6 +1,8 @@
 import type { MDXComponents } from "mdx/types"
 import Link from "next/link"
 
+import { EpipolarGeometry } from "@workspace/widgets/epipolar-geometry"
+import { PinholeCamera } from "@workspace/widgets/pinhole-camera"
 import { Planar3RArm } from "@workspace/widgets/planar-3r-arm"
 import { RotationExp } from "@workspace/widgets/rotation-exp"
 import { ScrewMotion } from "@workspace/widgets/screw-motion"
@@ -20,6 +22,16 @@ export const mdxComponents: MDXComponents = {
   ScrewMotion: () => (
     <div className="not-prose">
       <ScrewMotion />
+    </div>
+  ),
+  PinholeCamera: () => (
+    <div className="not-prose">
+      <PinholeCamera />
+    </div>
+  ),
+  EpipolarGeometry: () => (
+    <div className="not-prose">
+      <EpipolarGeometry />
     </div>
   ),
   a: ({ href = "", children, ...props }) =>

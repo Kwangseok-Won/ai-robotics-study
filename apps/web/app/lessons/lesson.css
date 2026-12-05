@@ -6,6 +6,46 @@
   overflow-wrap: break-word;
 }
 
+/* Typography colours follow the brightness of the theme (globals.css): text adds
+   --text-shift to its lightness and rules scale with --surface-scale. At 100 % they
+   equal prose-neutral and prose-invert. These rules sit outside any cascade layer,
+   so they win over both palettes. */
+.lesson {
+  --tw-prose-body: oklch(calc(0.371 + var(--text-shift)) 0 0);
+  --tw-prose-headings: oklch(calc(0.205 + var(--text-shift)) 0 0);
+  --tw-prose-lead: oklch(calc(0.439 + var(--text-shift)) 0 0);
+  --tw-prose-links: oklch(calc(0.205 + var(--text-shift)) 0 0);
+  --tw-prose-bold: oklch(calc(0.205 + var(--text-shift)) 0 0);
+  --tw-prose-counters: var(--muted-foreground);
+  --tw-prose-bullets: oklch(calc(0.87 * var(--surface-scale)) 0 0);
+  --tw-prose-hr: oklch(calc(0.922 * var(--surface-scale)) 0 0);
+  --tw-prose-quotes: oklch(calc(0.205 + var(--text-shift)) 0 0);
+  --tw-prose-quote-borders: oklch(calc(0.922 * var(--surface-scale)) 0 0);
+  --tw-prose-captions: var(--muted-foreground);
+  --tw-prose-kbd: oklch(calc(0.205 + var(--text-shift)) 0 0);
+  --tw-prose-code: oklch(calc(0.205 + var(--text-shift)) 0 0);
+  --tw-prose-th-borders: oklch(calc(0.87 * var(--surface-scale)) 0 0);
+  --tw-prose-td-borders: oklch(calc(0.922 * var(--surface-scale)) 0 0);
+}
+
+.dark .lesson {
+  --tw-prose-body: oklch(calc(0.87 + var(--text-shift)) 0 0);
+  --tw-prose-headings: oklch(calc(1 + var(--text-shift)) 0 0);
+  --tw-prose-lead: oklch(calc(0.708 + var(--text-shift)) 0 0);
+  --tw-prose-links: oklch(calc(1 + var(--text-shift)) 0 0);
+  --tw-prose-bold: oklch(calc(1 + var(--text-shift)) 0 0);
+  --tw-prose-counters: var(--muted-foreground);
+  --tw-prose-bullets: oklch(calc(0.439 * var(--surface-scale)) 0 0);
+  --tw-prose-hr: oklch(calc(0.371 * var(--surface-scale)) 0 0);
+  --tw-prose-quotes: oklch(calc(0.97 + var(--text-shift)) 0 0);
+  --tw-prose-quote-borders: oklch(calc(0.371 * var(--surface-scale)) 0 0);
+  --tw-prose-captions: var(--muted-foreground);
+  --tw-prose-kbd: oklch(calc(1 + var(--text-shift)) 0 0);
+  --tw-prose-code: oklch(calc(1 + var(--text-shift)) 0 0);
+  --tw-prose-th-borders: oklch(calc(0.439 * var(--surface-scale)) 0 0);
+  --tw-prose-td-borders: oklch(calc(0.371 * var(--surface-scale)) 0 0);
+}
+
 /* Keep headings clear of the sticky header (h-14) after a table-of-contents jump. */
 .lesson :is(h2, h3) {
   scroll-margin-top: 4.5rem;

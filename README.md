@@ -18,6 +18,7 @@ Modern Robotics(Northwestern University)와 Deep Learning(deeplearningbook.org)�
 | `packages/kinematics/`         | 기구학 계산(TypeScript)과 테스트입니다. 테스트는 Octave로 만든 기준값(fixture)과 비교합니다. |
 | `packages/widgets/`            | 수업에 들어가는 인터랙티브 위젯입니다.                                                       |
 | `packages/ui/`                 | 두 사이트가 함께 쓰는 shadcn/ui 컴포넌트입니다.                                              |
+| `packages/display/`            | 두 사이트가 함께 쓰는 테마와 밝기 설정, 그리고 명암비 테스트입니다.                          |
 | `tools/terms/`                 | 한국어 용어 표기를 정할 때 쓴 수집, 집계 스크립트입니다.                                     |
 | `tools/sources/`               | 수업에 실린 링크가 참고 자료 명단에 있는지 검사하는 스크립트입니다.                          |
 | `third_party/modern-robotics/` | Modern Robotics 공식 MATLAB 코드입니다. 기준값을 만들 때 씁니다.                             |
@@ -29,6 +30,7 @@ Modern Robotics(Northwestern University)와 Deep Learning(deeplearningbook.org)�
 - 소개: `content/lessons/intro.md`
 - 평면 3R 로봇 팔의 정기구학(forward kinematics): `content/lessons/forward-kinematics-3r.mdx`
 - 회전과 강체 운동의 행렬 지수(matrix exponential): `content/lessons/matrix-exponential.mdx`
+- 로봇 비전(robot vision)과 카메라 기하: `content/lessons/robot-vision.mdx`
 - 참고 자료 명단: `content/lessons/sources.md`
 - 용어집: `content/lessons/glossary.md`
 
@@ -70,10 +72,24 @@ pnpm --filter docs exec docusaurus start --port 3001
 
 서버는 터미널에서 Ctrl+C를 눌러 끕니다.
 
+### 1.3 다크 테마와 밝기
+
+두 사이트 모두 라이트, 다크, 시스템(기기 설정을 따름) 테마 중 하나를 고릅니다. 밝기는 테마마다 따로 조절합니다.
+
+- Next.js 판: 머리글 오른쪽의 **화면 설정** 버튼을 누르면 테마 선택과 밝기 슬라이더가 열립니다. 입력창 밖에서 `d` 키를 누르면 라이트와 다크가 바뀝니다.
+- Docusaurus 판: 머리글의 테마 버튼을 누를 때마다 라이트, 다크, 시스템 테마가 차례로 바뀝니다. 그 옆의 **밝기** 버튼이 슬라이더를 엽니다.
+- Docusaurus 판을 좁은 화면에서 볼 때는 왼쪽 위 메뉴 버튼을 누릅니다. 수업 페이지에서는 메뉴 위쪽의 **← 메인 메뉴로 돌아가기**를 한 번 더 누르면 밝기 슬라이더가 보입니다.
+
+밝기는 라이트 테마에서 70%에서 100%까지, 다크 테마에서 60%에서 140%까지 바꿉니다. 기본값은 둘 다 100%이고, **기본값** 버튼으로 되돌립니다. 슬라이더를 선택한 뒤 화살표 키를 누르면 1%씩, Page Up과 Page Down 키를 누르면 10%씩 움직입니다.
+
+설정은 브라우저 저장소(localStorage)에 남습니다. 두 사이트는 같은 주소(kwangseok-won.github.io)를 쓰므로 한쪽에서 바꾼 설정이 다른 쪽에도 적용됩니다. 열려 있는 다른 탭도 바로 바뀝니다. 페이지를 처음 그릴 때부터 저장된 설정을 쓰므로 화면이 깜박이지 않습니다.
+
+어느 밝기에서도 본문 글자는 배경과 4.5:1 이상, 위젯의 선과 점은 3:1 이상의 명암비(contrast ratio)를 유지합니다. `pnpm test`가 실행하는 `packages/display/test/contrast.test.ts`가 두 사이트의 색을 1% 간격으로 모두 계산해 확인합니다.
+
 ## 2. 검사하기
 
 ```bash
-pnpm test           # 28 kinematics tests against the Octave reference values
+pnpm test           # 47 kinematics tests against the Octave reference values, 51 display tests (theme, brightness, contrast)
 pnpm typecheck      # type check every package
 pnpm format:check   # Prettier check (pnpm format fixes it)
 pnpm build          # build both sites
