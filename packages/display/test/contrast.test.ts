@@ -38,6 +38,7 @@ import {
   evalColor,
   isColorValue,
   parseRules,
+  type Rule,
 } from "./css"
 
 const ROOT = resolve(dirname(fileURLToPath(import.meta.url)), "../../..")
@@ -370,6 +371,36 @@ const BACKGROUND_SUFFIXES = ["-surface", "-border", "-faint", "-bg"]
 const TEXT_SUFFIXES = ["-text", "-muted"]
 
 /**
+ * A module whose .root sets no background is used on the same element as the .root
+ * of this module (the robot vision widgets), so it starts from these declarations.
+ */
+const SHARED_ROOT = "exp-widgets.module.css"
+
+/**
+ * Translucent SVG fills and the colours drawn over them, the fills listed from the
+ * bottom up. In the pinhole camera's top view the ray and the axis of camera 1 and
+ * the chosen corner cross the floor area in view, and the corner also lies on the
+ * cube's footprint, which sits on that floor area.
+ */
+const DRAWN_OVER: Record<string, { fills: string[]; colors: string[] }[]> = {
+  "vision-widgets.module.css": [
+    { fills: [".floor"], colors: ["--vis-cam1", "--vis-point"] },
+    { fills: [".floor", ".cubeFloor"], colors: ["--vis-cam1", "--vis-point"] },
+  ],
+}
+
+/** .root declarations of a module in the page's theme. */
+function rootDeclarations(
+  rules: Rule[],
+  theme: ThemeName
+): Map<string, string> {
+  return cascade(
+    declarationsFor(rules, ".root"),
+    theme === "dark" ? declarationsFor(rules, ...DARK_ROOT) : NONE
+  )
+}
+
+/**
  * Every colour of every widget module against the widget's own surface: text
  * colours (-text, -muted) and currentColor text on each tinted background at
  * 4.5:1, the other colours (strokes and fills) at 3:1.
@@ -377,11 +408,13 @@ const TEXT_SUFFIXES = ["-text", "-muted"]
 function widgetPairs(page: Page, issues: Issues): Pair[] {
   const { background, text } = basics(page, issues)
   const pairs: Pair[] = []
+  const shared = widgets.find((w) => w.name === SHARED_ROOT)
+  if (!shared) throw new Error(`${SHARED_ROOT} is missing`)
   for (const { name: file, rules } of widgets) {
-    const declared = cascade(
-      declarationsFor(rules, ".root"),
-      page.theme === "dark" ? declarationsFor(rules, ...DARK_ROOT) : NONE
-    )
+    const own = rootDeclarations(rules, page.theme)
+    const declared = own.has("background")
+      ? own
+      : cascade(rootDeclarations(shared.rules, page.theme), own)
     const scope = new Scope(declared, page.content)
     // undefined for anything that is not a colour (sizes, gradients, none).
     const color = (value: string) => {
@@ -412,6 +445,23 @@ function widgetPairs(page: Page, issues: Issues): Pair[] {
         ratio: contrastRatio(fg.rgba, surface),
         min: TEXT_SUFFIXES.some((s) => name.endsWith(s)) ? TEXT : GRAPHIC,
       })
+    }
+    for (const { fills, colors } of DRAWN_OVER[file] ?? []) {
+      let under = surface
+      for (const selector of fills) {
+        const fill = color(declarationsFor(rules, selector).get("fill") ?? "")
+        if (!fill) throw new Error(`${file}: ${selector} has no fill colour`)
+        under = composite(fill.rgba, under)
+      }
+      for (const name of colors) {
+        const fg = color(declared.get(name) ?? "")
+        if (!fg) throw new Error(`${file}: ${name} is not a colour`)
+        pairs.push({
+          name: `${file} ${name} over ${fills.join(" and ")}`,
+          ratio: contrastRatio(fg.rgba, under),
+          min: GRAPHIC,
+        })
+      }
     }
     // Tinted backgrounds such as pressed buttons, with currentColor text.
     for (const rule of rules) {

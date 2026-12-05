@@ -88,7 +88,7 @@ pnpm --filter docs exec docusaurus start --port 3001
 ## 2. 검사하기
 
 ```bash
-pnpm test           # 28 kinematics tests against the Octave reference values, display tests (theme, brightness, contrast)
+pnpm test           # 47 kinematics tests against the Octave reference values, 51 display tests (theme, brightness, contrast)
 pnpm typecheck      # type check every package
 pnpm format:check   # Prettier check (pnpm format fixes it)
 pnpm build          # build both sites
