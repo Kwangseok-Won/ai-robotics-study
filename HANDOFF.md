@@ -1,6 +1,6 @@
 # HANDOFF
 
-마지막 갱신: 2026-12-05 17:00 KST. 작업자: Claude Code(클라우드 세션).
+마지막 갱신: 2026-12-05 17:04 KST. 작업자: Claude Code(클라우드 세션).
 
 ## 진행 중인 요청
 
@@ -53,17 +53,20 @@
     - 참고만 하는 자료: https://www.intel.com/content/www/us/en/learn/what-is-computer-vision.html
 22. Deep Learning 교재의 웹판(https://www.deeplearningbook.org/)과 함께 GitHub 저장소 https://github.com/janishar/mit-deep-learning-book-pdf 도 핵심 학습 자료로 씁니다. 학습자 원문: "https://www.deeplearningbook.org/ 과 더불어 https://github.com/janishar/mit-deep-learning-book-pdf도 핵심 학습 자료로 취급". 명단, AGENTS.md, 수업 1에 반영했습니다. 24번에서 PR #3으로 main에 합쳤습니다.
 23. Turborepo(https://turborepo.dev/)를 적용해도 지장이 없으면 프로젝트에 설치합니다. 학습자 원문: "https://turborepo.dev/ 적용해도 지장 없으면 프로젝트에 설치". turbo 2.11.11은 이미 설치되어 있었습니다(shadcn/ui 모노레포 템플릿). 지장이 없음을 확인하고 최신판 2.11.13으로 올렸습니다. 24번에서 PR #3으로 main에 합쳤습니다.
-24. Turborepo와 Next.js의 익명 사용 통계(telemetry)를 끕니다. 그리고 20번부터 23번까지의 작업을 PR로 만들어 main에 합치고 GitHub Pages 배포를 확인합니다. 21번의 컴퓨터 비전 학습 자료도 여기에 들어 있습니다. 학습자 원문: "`pnpm exec turbo telemetry disable`", "https://nextjs.org/telemetry#how-do-i-opt-out", "Computer Vision 학습 자료도 PR -> merge -> GitHub Pages 배포". 진행 중입니다.
+24. Turborepo와 Next.js의 익명 사용 통계(telemetry)를 끕니다. 그리고 20번부터 23번까지의 작업을 PR로 만들어 main에 합치고 GitHub Pages 배포를 확인합니다. 21번의 컴퓨터 비전 학습 자료도 여기에 들어 있습니다. 학습자 원문: "`pnpm exec turbo telemetry disable`", "https://nextjs.org/telemetry#how-do-i-opt-out", "Computer Vision 학습 자료도 PR -> merge -> GitHub Pages 배포". PR #3으로 합쳤고 Pages 배포를 확인했습니다. 학습자 PC의 통계 끄기(다음 단계 18)와 Codex Cloud의 변수(다음 단계 19)가 남았습니다.
 
 ## 상태
 
-- 24번: 2026-12-05 16:34 KST부터 Claude Code 클라우드 세션에서 하고 있습니다. 사용 통계를 끄는 설정을 넣고, 브랜치 `claude/keen-davinci-l8if32`를 PR로 만들어 main에 합친 뒤 Pages 배포를 확인합니다.
+- 24번: 2026-12-05 16:34부터 17:04 KST까지 Claude Code 클라우드 세션에서 했습니다. 사용 통계를 끄는 설정을 넣고, 20번부터 24번까지를 PR #3으로 main에 합친 뒤 Pages 배포를 확인했습니다.
   - 읽기: Next.js의 사용 통계 문서(https://nextjs.org/telemetry)를 끝까지 읽었습니다. 끄는 방법은 `next telemetry disable` 명령과 환경 변수 `NEXT_TELEMETRY_DISABLED=1`입니다. 상태는 `next telemetry status`로 봅니다. Turborepo 문서(23번에서 읽음)는 `turbo telemetry disable`, `TURBO_TELEMETRY_DISABLED=1`, `DO_NOT_TRACK=1`을 듭니다.
   - 저장 위치: 끄기 명령은 사용자 설정 폴더에 씁니다. 이 클라우드 컨테이너에서는 `~/.config/turborepo/telemetry.json`과 `~/.config/nextjs-nodejs/config.json`이었습니다. 설치된 Next.js 16.4.6의 소스(`telemetry/storage.js`, `cli/next-telemetry.js`)를 보면, CI나 Docker 안에서는 명령을 실행한 폴더 아래 `cache/`에 씁니다. `next build`는 `.next/cache`를 읽으므로 이 설정을 보지 못합니다. `CI=1`로 실행해 `apps/web/cache/config.json`이 생기는 것을 확인하고 지웠습니다. 그래서 GitHub Actions와 컨테이너에서는 환경 변수로 끕니다.
   - turbo의 strict 모드: turbo는 `turbo.json`에 없는 변수를 작업에서 숨깁니다. 다만 turbo 2.11.13 소스(`crates/turborepo-env/src/lib.rs`)의 기본 통과 목록에 `NEXT_*`와 `TURBO_*`가 있습니다. 시험 작업으로 재 보니 `NEXT_TELEMETRY_DISABLED`와 `TURBO_TELEMETRY_DISABLED`는 작업까지 전달되었고 `DO_NOT_TRACK`은 전달되지 않았습니다. 두 변수를 넣어도 작업 28개의 해시는 그대로였습니다. 그래서 `turbo.json`은 고치지 않았습니다.
   - 바꾼 것: Pages workflow 전체에 두 변수를 넣었습니다. `.claude/settings.json`의 `env`에도 넣었습니다. 이 저장소에서 여는 Claude Code 세션(PC와 클라우드)에 적용됩니다. 이 세션의 작업 프로세스가 다시 시작된 뒤 Bash에서 두 변수가 보였습니다. `scripts/install-deps.sh`는 `pnpm install` 뒤에 `turbo telemetry disable`을 실행합니다. 빈 설정 폴더로 돌려 보니 turbo 설정이 꺼짐으로 저장되었습니다. 이 컨테이너에서도 두 끄기 명령을 실행했고, 두 status가 `Status: Disabled`입니다.
   - 기록: AGENTS.md의 Turborepo 항목, README.md 2절, 다음 단계 18과 19를 고쳤습니다.
-  - PR: https://github.com/Kwangseok-Won/ai-robotics-study/pull/3. 20번부터 24번까지의 커밋을 담았습니다. 1번, 2번 PR처럼 squash로 합칩니다. Pages 배포 결과는 합친 뒤 브랜치 `claude/keen-davinci-l8if32`의 이 파일에 적습니다.
+  - PR: https://github.com/Kwangseok-Won/ai-robotics-study/pull/3. 20번부터 24번까지의 커밋 14개를 담았습니다.
+  - 합치기: 17:01 KST에 1번, 2번 PR처럼 squash로 합쳤습니다. main은 4934b78입니다. 합치기 전 브랜치(1201cbc)와 main의 파일 내용이 같은 것을 확인하고, 브랜치 `claude/keen-davinci-l8if32`를 main에서 다시 시작했습니다. 이 기록은 다음 PR로 main에 들어갑니다.
+  - Pages: 합친 커밋의 Pages workflow(https://github.com/Kwangseok-Won/ai-robotics-study/actions/runs/47496920592)가 17:01부터 17:02 KST까지 돌아 성공했습니다. 로그에서 turbo 2.11.13 바이너리 설치, 테스트 28개 통과, 출처 검사(호스트 18개), 물결표 검사를 확인했습니다. 12월 4일 배포 로그에는 `turbo test`와 `next build` 뒤에 Turborepo와 Next.js의 사용 통계 안내문("Attention: ... now collects completely anonymous telemetry regarding usage.")이 찍혀 있었습니다. 이번 로그에는 둘 다 없습니다.
+  - 온라인 확인: 배포된 두 사이트에서 수업 목록, 수업 1, 수업 2, 참고 자료 명단, 용어집을 390px와 1280px 폭으로 열었습니다. 두 폭에서 10쪽 모두 200으로 열렸고, 가로 넘침, 수식 오류, 취소선이 없었습니다. 수업 1의 Pose, Feature, Outline 문서 항목, 수업 2의 Fundamental matrix와 Essential matrix 문서 항목, 명단의 컴퓨터 비전 표와 참고만 하는 자료 절, 22번의 PDF 쪽 대응이 보였습니다. Docusaurus의 하이드레이션 오류 #418은 17번에 적은 기존 문제입니다.
   - 학습자 PC와 Codex Cloud: 이 세션에서 쓸 수 있는 PC 폴더가 없어서 PC에서는 끄지 못했습니다(다음 단계 18). Codex Cloud에는 변수를 넣어야 합니다(다음 단계 19).
 
 - 23번: 2026-12-05 15:00부터 16:25 KST까지 Claude Code 클라우드 세션에서 했습니다. 브랜치 `claude/keen-davinci-l8if32`에 push했고, 24번에서 PR #3으로 main에 합쳤습니다.
