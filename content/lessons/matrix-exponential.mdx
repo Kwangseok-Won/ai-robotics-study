@@ -514,7 +514,8 @@ $p \times Rx_{c_1}$은 $Rx_{c_1}$과 $p$에 모두 수직이기 때문입니다.
 행렬 $E = [p]R$을 essential matrix라고 합니다.
 $p \ne 0$이면 $[p]y = p \times y$가 0이 되는 $y$는 $p$와 평행한 벡터뿐이므로 $[p]$의 rank는 2입니다.
 회전행렬을 곱해도 rank는 그대로이므로 $E$의 rank도 2입니다.
-다음 주제인 로봇 비전(robot vision)을 준비하려면 아래 문서를 읽습니다.
+[다음 수업](/lessons/robot-vision)인 로봇 비전(robot vision)에서 이 식을 pixel 좌표로 옮겨 계산하고 실습합니다.
+미리 읽으려면 아래 문서를 봅니다.
 
 - 영문 위키백과의 [Essential matrix](https://en.wikipedia.org/wiki/Essential_matrix): 위의 $E$를 다루고, $[p]$를 $[\mathbf{t}]_\times$로 씁니다. 서로 대응하는 점에서 $E$를 추정한 뒤 두 카메라의 상대적인 회전과 평행이동을 구하는 방법도 있습니다. Derivation and definition 절은 관계식을 $\tilde{\mathbf{x}}' = R(\tilde{\mathbf{x}} - \mathbf{t})$로 두고도 $E = [\mathbf{t}]_\times R$로 정의해서 두 식이 맞지 않습니다. 그 관계식에는 $E = R[\mathbf{t}]_\times$가 맞습니다. 위처럼 $x_{c_2} = Rx_{c_1} + p$로 두면 $E = [p]R$이 맞습니다.
 - 영문 위키백과의 [Fundamental matrix (computer vision)](https://en.wikipedia.org/wiki/Fundamental_matrix_%28computer_vision%29): pixel 좌표로 쓴 대응하는 두 점 $\mathbf{x}$, $\mathbf{x}'$(homogeneous coordinates)은 $\mathbf{x}'^{\mathsf T}F\mathbf{x} = 0$을 만족합니다. $F\mathbf{x}$는 둘째 image에서 $\mathbf{x}'$이 놓이는 직선(epipolar line)입니다. $F$와 $E$는 $E = K'^{\mathsf T}FK$로 이어집니다. $K$, $K'$은 두 카메라의 focal length, pixel size, image 원점 같은 intrinsic parameters를 담은 행렬입니다. 문서는 $F$의 rank가 2라고 씁니다. $F = K'^{-\mathsf T}EK^{-1}$이므로 이 rank는 $[p]$의 rank에서 옵니다.

@@ -297,6 +297,77 @@ describe("two cameras: essential and fundamental matrices", () => {
   })
 })
 
+describe("numbers in the lesson's check questions", () => {
+  const k = intrinsicMatrix({ fx: 500, fy: 500, cx: 320, cy: 240 })
+  const tsc1 = floorCameraPose([0, 0, 0.8], 0, 0)
+
+  it("question 2: the corner (4, 0.25, 0.5) lands at (288.75, 277.5)", () => {
+    const r = projectPoint(k, tsc1, [4, 0.25, 0.5])
+    expect(maxAbsDiff(row(r.pixel), row([288.75, 277.5]))).toBeLessThan(1e-12)
+    expect(maxAbsDiff(row(r.normalized), row([-0.0625, 0.075]))).toBeLessThan(
+      1e-15
+    )
+    // The lesson's step 3: f = 1000 moves the corner (2, 0.25, 0.5) to (195, 390).
+    const k1000 = intrinsicMatrix({ fx: 1000, fy: 1000, cx: 320, cy: 240 })
+    const r1000 = projectPoint(k1000, tsc1, [2, 0.25, 0.5])
+    expect(maxAbsDiff(row(r1000.pixel), row([195, 390]))).toBeLessThan(1e-12)
+  })
+
+  it("question 4: P maps the camera position to zero, and its last column is K p_cs", () => {
+    const pm = cameraMatrix(k, tsc1)
+    const h = pm.map((r) => r[0] * 0 + r[1] * 0 + r[2] * 0.8 + r[3])
+    expect(maxAbsDiff(row(h), row([0, 0, 0]))).toBeLessThan(1e-15)
+    expect(pm.map((r) => r[3])).toEqual([0, 400, 0])
+    const tcs = transInv(tsc1)
+    expect(
+      maxAbsDiff(row(tcs.slice(0, 3).map((r) => r[3]!)), row([0, 0.8, 0]))
+    ).toBeLessThan(1e-15)
+    // p_sc = -R_cs^T p_cs gives back the camera position.
+    const back = transInv(tcs)
+    expect(
+      maxAbsDiff(row(back.slice(0, 3).map((r) => r[3]!)), row([0, 0, 0.8]))
+    ).toBeLessThan(1e-15)
+  })
+
+  it("question 5: a disparity of 50 pixels means a depth of 5 m", () => {
+    const tsc2 = floorCameraPose([0, -0.5, 0.8], 0, 0)
+    const t21 = transInv(mul4(transInv(tsc1), tsc2))
+    const x1c = backProject(intrinsicInverse(k), [257.5, 315], 5)
+    const x2 = projectPoint(k, transInv(t21), x1c).pixel
+    expect(maxAbsDiff(row(x2), row([207.5, 315]))).toBeLessThan(1e-12)
+    const disparity = 257.5 - x2[0]
+    expect(Math.abs(disparity - 50)).toBeLessThan(1e-12)
+    expect(Math.abs((500 * 0.5) / disparity - 5)).toBeLessThan(1e-12)
+  })
+
+  it("question 6: forward 1 m and b = 0.1 m put both epipoles at (370, 240)", () => {
+    const tsc2 = floorCameraPose([1, -0.1, 0.8], 0, 0)
+    const t21 = transInv(mul4(transInv(tsc1), tsc2))
+    const ep = epipoles(k, k, t21)
+    expect(maxAbsDiff(row(dehomogenize(ep.e1)!), row([370, 240]))).toBeLessThan(
+      1e-12
+    )
+    expect(maxAbsDiff(row(dehomogenize(ep.e2)!), row([370, 240]))).toBeLessThan(
+      1e-12
+    )
+    // Camera 2's origin seen from camera 1: 0.1 m to the right, 1 m ahead.
+    const c2 = transformPoint(transInv(tsc1), [1, -0.1, 0.8])
+    expect(maxAbsDiff(row(c2), row([0.1, 0, 1]))).toBeLessThan(1e-15)
+  })
+
+  it("step 4 of exercise 2: panning camera 2 by 20 degrees tilts the line and keeps the residual near zero", () => {
+    const tsc2 = floorCameraPose([0, -0.5, 0.8], degToRad(20), 0)
+    const t21 = transInv(mul4(transInv(tsc1), tsc2))
+    const f = fundamentalMatrix(k, k, essentialMatrix(t21))
+    const x1c = backProject(intrinsicInverse(k), [257.5, 315], 2)
+    const x2 = projectPoint(k, transInv(t21), x1c).pixel
+    const l2 = epipolarLine(f, [257.5, 315])
+    expect(Math.abs(l2[0])).toBeGreaterThan(1e-5)
+    expect(Math.abs(epipolarResidual(f, [257.5, 315], x2))).toBeLessThan(1e-15)
+    expect(pointLineDistance(l2, x2)).toBeLessThan(1e-12)
+  })
+})
+
 describe("drawing helpers", () => {
   it("clipLineToRect keeps the part of a line inside the image", () => {
     expect(clipLineToRect([1, 0, -100], 640, 480)).toEqual([
