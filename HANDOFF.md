@@ -1,6 +1,6 @@
 # HANDOFF
 
-마지막 갱신: 2026-12-05 13:30 KST. 작업자: Claude Code(클라우드 세션).
+마지막 갱신: 2026-12-05 15:25 KST. 작업자: Claude Code(클라우드 세션).
 
 ## 진행 중인 요청
 
@@ -52,6 +52,7 @@
     - 참고만 하는 자료: https://aws.amazon.com/what-is/computer-vision/
     - 참고만 하는 자료: https://www.intel.com/content/www/us/en/learn/what-is-computer-vision.html
 22. Deep Learning 교재의 웹판(https://www.deeplearningbook.org/)과 함께 GitHub 저장소 https://github.com/janishar/mit-deep-learning-book-pdf 도 핵심 학습 자료로 씁니다. 학습자 원문: "https://www.deeplearningbook.org/ 과 더불어 https://github.com/janishar/mit-deep-learning-book-pdf도 핵심 학습 자료로 취급". 명단, AGENTS.md, 수업 1에 반영했습니다. main에는 아직 합치지 않았습니다.
+23. Turborepo(https://turborepo.dev/)를 적용해도 지장이 없으면 프로젝트에 설치합니다. 학습자 원문: "https://turborepo.dev/ 적용해도 지장 없으면 프로젝트에 설치". 진행 중입니다. turbo 2.11.11은 이미 설치되어 있었고(shadcn/ui 모노레포 템플릿), 최신판 2.11.13으로 올려 검사합니다.
 
 ## 상태
 
