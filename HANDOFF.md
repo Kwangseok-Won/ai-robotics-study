@@ -1,6 +1,6 @@
 # HANDOFF
 
-마지막 갱신: 2026-12-05 15:25 KST. 작업자: Claude Code(클라우드 세션).
+마지막 갱신: 2026-12-05 16:12 KST. 작업자: Claude Code(클라우드 세션).
 
 ## 진행 중인 요청
 
@@ -52,9 +52,21 @@
     - 참고만 하는 자료: https://aws.amazon.com/what-is/computer-vision/
     - 참고만 하는 자료: https://www.intel.com/content/www/us/en/learn/what-is-computer-vision.html
 22. Deep Learning 교재의 웹판(https://www.deeplearningbook.org/)과 함께 GitHub 저장소 https://github.com/janishar/mit-deep-learning-book-pdf 도 핵심 학습 자료로 씁니다. 학습자 원문: "https://www.deeplearningbook.org/ 과 더불어 https://github.com/janishar/mit-deep-learning-book-pdf도 핵심 학습 자료로 취급". 명단, AGENTS.md, 수업 1에 반영했습니다. main에는 아직 합치지 않았습니다.
-23. Turborepo(https://turborepo.dev/)를 적용해도 지장이 없으면 프로젝트에 설치합니다. 학습자 원문: "https://turborepo.dev/ 적용해도 지장 없으면 프로젝트에 설치". 진행 중입니다. turbo 2.11.11은 이미 설치되어 있었고(shadcn/ui 모노레포 템플릿), 최신판 2.11.13으로 올려 검사합니다.
+23. Turborepo(https://turborepo.dev/)를 적용해도 지장이 없으면 프로젝트에 설치합니다. 학습자 원문: "https://turborepo.dev/ 적용해도 지장 없으면 프로젝트에 설치". turbo 2.11.11은 이미 설치되어 있었습니다(shadcn/ui 모노레포 템플릿). 지장이 없음을 확인하고 최신판 2.11.13으로 올렸습니다. main에는 아직 합치지 않았습니다.
 
 ## 상태
+
+- 23번: 2026-12-05 15:00부터 16:12 KST까지 Claude Code 클라우드 세션에서 했습니다. 브랜치 `claude/keen-davinci-l8if32`에 push했고 main에는 아직 합치지 않았습니다.
+  - 읽기: turborepo.dev의 문서 색인(llms.txt)과 다음 문서를 끝까지 읽었습니다. 설치(Installation), 판 올리기(Upgrading), 지원 범위(Support policy), turbo.json 설정 전체(Configuring turbo.json), 익명 사용 통계(Telemetry), AI 도구와 쓰기(Using AI with Turborepo), codemod, `turbo docs`입니다. 2.11.11과 2.11.13 사이의 커밋 42개도 읽었습니다. 호환을 깨는 변경은 없었습니다.
+  - 원래 상태: turbo 2.11.11은 이미 설치되어 있었습니다. shadcn/ui 모노레포 템플릿이 넣은 것입니다. 루트의 `pnpm build`, `pnpm test`, `pnpm lint`, `pnpm typecheck`, `pnpm dev`가 turbo를 부릅니다. Pages workflow의 마지막 로그(12월 4일)에서도 `turbo test`와 `turbo build`가 경고 없이 돌았습니다.
+  - 지원 범위: 문서는 pnpm 8 이상, Linux, macOS, Windows x64를 지원한다고 씁니다. Windows용 바이너리는 C 런타임 라이브러리(Visual C++ 재배포 패키지)가 필요합니다. turbo의 핵심 기능은 Node.js 판과 관계가 없습니다. 이 저장소의 lockfile은 9.0 형식입니다.
+  - 바꾼 것: turbo, eslint-plugin-turbo, @turbo/gen을 2.11.13으로 올렸습니다. lockfile에서는 이 세 패키지와 플랫폼별 turbo 바이너리의 판만 바뀌었습니다. 공식 codemod를 dry-run으로 돌려 보니 바꿀 곳은 `turbo.json`의 `$schema` 한 줄이었습니다. 그 줄을 `https://v2-11-13.turborepo.dev/schema.json`으로 고쳤습니다. 이 주소의 스키마는 설치된 패키지의 스키마와 같습니다. 작업마다 `description`을 넣었고, 설명만 바꿔서는 캐시 키가 바뀌지 않는 것을 확인했습니다.
+  - 확인: 작업 그래프(작업 28개, 명령, 의존 관계, 입력, 환경 변수)가 2.11.11과 같습니다. `pnpm test`(테스트 28개), `pnpm lint`, `pnpm typecheck`가 통과했습니다. Pages와 같은 환경 변수로 `pnpm build`를 돌리면 22.9초가 걸렸습니다. 결과 폴더를 지우고 다시 돌리면 캐시에서 0.5초 만에 되살아났고(FULL TURBO), 되살린 파일 89개는 처음 빌드와 바이트 단위로 같았습니다. 이 결과를 Pages와 같은 배치로 띄워 두 사이트의 10쪽을 390px와 1280px 폭에서 열었습니다. 수식 오류, 가로 넘침, 깨진 링크가 없었습니다.
+  - 캐시: 파일 12곳과 환경 변수 3가지를 하나씩 바꿔 보고 해시가 바뀌는 작업을 쟀습니다. 수업 MDX나 명단을 고치면 두 사이트의 build만 다시 돕니다. 위젯을 고치면 두 사이트의 build, lint, typecheck가 다시 돌고, kinematics를 고치면 test도 다시 돕니다. README.md, HANDOFF.md, `tools/`를 고치면 다시 도는 작업이 없습니다. Pages 변수(BASE_PATH 등)가 다르면 build 캐시가 따로 생깁니다. `turbo.json`에 없는 환경 변수는 해시에 들지 않고, strict 모드라서 작업 안에서도 보이지 않습니다. loose 모드로 돌리면 보입니다.
+  - 켜지 않은 것: `agentGuidance`는 끈 채로 두었습니다. 켜면 에이전트가 turbo를 실행할 때마다 turbo가 AGENTS.md에 자기 블록을 쓰고 고칩니다. 원격 캐시(Remote Cache)는 Vercel 계정 연결이 필요해서 쓰지 않습니다. 익명 사용 통계는 기본값(켜짐)으로 두었습니다. 이 세션의 검사에서만 `TURBO_TELEMETRY_DISABLED=1`로 껐습니다.
+  - 기록: AGENTS.md의 Stack 절에 Turborepo 항목을 넣었습니다. 판 맞추기, 판별 문서의 위치, 캐시와 환경 변수 규칙, agentGuidance와 통계를 적었습니다. README.md 2절에는 캐시, `pnpm install`, 통계 끄는 법을 적었습니다.
+  - 따로 찾은 문제: `pnpm lint`는 apps/web와 packages/ui에서 설정 파일 2개씩만 검사합니다. 공용 ESLint 설정(`packages/eslint-config/base.js`)에 `.ts`, `.tsx`를 가리키는 `files` 항목이 없어서 TypeScript 파일을 검사하지 않습니다. turbo 판과 관계없는 기존 문제입니다(다음 단계 20).
+  - 학습자 PC: 이 세션에서 쓸 수 있는 PC 폴더가 없어서 Windows에서는 확인하지 못했습니다(다음 단계 18).
 
 - 22번: 2026-12-05 11:35부터 13:30 KST까지 Claude Code 클라우드 세션에서 했습니다. 브랜치 `claude/keen-davinci-l8if32`에 push했고 main에는 아직 합치지 않았습니다.
   - 읽기: 저장소의 README와 파일 목록을 끝까지 읽었습니다. 읽은 판은 커밋 c505d56(2026-02-04)입니다. 클라우드 세션의 git proxy로 받았고, PDF는 이 저장소 밖의 폴더에 두었습니다. 책 전체 PDF 네 개(각 800쪽, 북마크 194개, 0개, 29개, 0개)와 장별 PDF 28개가 있습니다. 라이선스 파일은 없습니다.
@@ -188,15 +200,19 @@
 10. 18번 자료를 수업에 씁니다. 다음 수업이나 수업 2를 보강할 때 18.06의 21\~23강(행렬 지수의 선행지식)과 Jinyong Jeong 블로그의 SE(3) 글을 명단의 "쓸 곳 후보"대로 검토합니다. 칼만 필터와 SLAM 주제에서는 블로그의 강의 정리 글을 끝까지 읽고 씁니다.
 11. 20번에서 영어로 둔 용어의 한국어 표기를 PC에서 셉니다(9번과 함께 합니다). 후보는 eigenvalue, eigenvector, characteristic polynomial, dot product, orthonormal set, orthogonal projection, least squares, linear transformation, composition, similar, diagonalizable, right-hand rule, configuration space, workspace, Lagrange multiplier, symmetric, positive definite, inverse dynamics, torque, scale factor입니다. 고른 표기는 용어집에 넣고 수업의 영어 표기를 바꿉니다.
 12. 20번 자료에서 확인하지 않은 오류 후보(ILA의 다른 예제, Erdman 교재의 답, 8.286 노트 5의 13쪽 문장과 식 (5.78) 등)는 그 부분을 수업에 쓸 때 다시 확인합니다.
-13. 학습자가 정합니다: 20번, 21번, 22번 작업을 main에 합칠지 정합니다. 합쳐야 Pages에 반영됩니다.
+13. 학습자가 정합니다: 20번, 21번, 22번, 23번 작업을 main에 합칠지 정합니다. 합쳐야 Pages에 반영됩니다. 23번을 합친 뒤에는 Pages workflow의 로그에서 turbo 2.11.13이 `turbo test`와 `turbo build`를 돌렸는지 확인합니다.
 14. 21번에서 쓴 용어의 한국어 표기를 PC에서 셉니다(9번, 11번과 함께 합니다). "컴퓨터 비전"은 용어 규칙 자료 CV(WikiDocs 책 6651)의 제목에 쓰이지만 횟수는 아직 세지 않았습니다. "로봇 비전"도 셉니다. 영어로 둔 후보는 image, pixel, feature, corresponding points, epipolar line, epipole, fundamental matrix, essential matrix, camera matrix, extrinsic parameters, intrinsic parameters, focal length, pose estimation, rank, singular value, null space, homogeneous coordinates, pooling, fully connected layer, inference, fine-tuning, outlier, invertible, residual입니다.
 15. 로봇 비전 주제를 준비합니다. 핵심 교재에는 카메라 기하가 없습니다. Modern Robotics에서 카메라는 예제 3.19(95쪽)처럼 좌표계 $\{d\}$로만 나오고, $T_{db}$와 $T_{de}$는 카메라 측정으로 구할 수 있다고 가정합니다. 2017년판 PDF에 pinhole, focal length, epipolar라는 말은 없습니다. Deep Learning 교재 12.2절은 전처리(contrast normalization, dataset augmentation)만 다룹니다. 그래서 명단의 도메인(MIT OCW 등)에서 카메라 기하를 끝까지 다룬 .edu 강의를 먼저 찾습니다. Jinyong Jeong 블로그의 "Camera Models and distortion (Perspective, Fisheye, Omni)"와 "Opencv Camera model 정리" 글도 후보입니다. 차례는 pinhole camera model과 camera matrix, feature와 대응하는 점, epipolar geometry($E$, $F$), pose estimation 순서를 제안합니다.
 16. 선택: 새 클라우드 컨테이너마다 pnpm 도구 캐시의 자리표시 파일 문제(21번)가 생기는지 확인합니다. 생기면 `scripts/install-deps.sh`가 `pnpm install` 뒤에 그 `install.js`를 실행하게 할지 정합니다.
 17. Deep Learning 교재의 1장과 9장 밖은 2017년 PDF 인쇄본(22번)과 지금 웹판의 문장을 아직 대조하지 않았습니다. 그 장을 수업에 쓸 때 같은 방법(문장 단위 대조, 숫자와 고유명사의 차이 확인)으로 웹판이 고친 곳을 찾고, 인용한 쪽을 명단의 쪽 대응표에 더합니다.
+18. 학습자 PC에서 turbo 2.11.13을 확인합니다(23번). 23번 커밋을 받은 뒤 `pnpm install`을 실행하고, `pnpm exec turbo --version`(2.11.13), `pnpm test`, `pnpm build`를 돌립니다. Windows용 turbo는 Visual C++ 재배포 패키지가 필요합니다. 이전 판이 PC에서 돌았다면 이미 설치되어 있습니다.
+19. 학습자가 정합니다: turbo의 `agentGuidance`(turbo가 AGENTS.md에 판별 문서 안내 블록을 쓰는 기능)를 켤지, 익명 사용 통계를 끌지 정합니다. PC의 통계는 `pnpm exec turbo telemetry disable`로 끕니다. Pages workflow에서도 끄려면 workflow의 환경 변수에 `TURBO_TELEMETRY_DISABLED: 1`을 넣습니다.
+20. ESLint가 TypeScript 파일을 검사하게 합니다(23번에서 찾은 문제). `packages/eslint-config/base.js`에 `.ts`, `.tsx`를 가리키는 설정을 넣고, 그 뒤에 나오는 경고를 확인해 정리합니다. 그때 `turbo/no-undeclared-env-vars` 규칙도 TypeScript 파일에 적용됩니다.
 
 ## 실행 방법
 
-- 설치: `pnpm install`
+- 설치: `pnpm install`(turbo 판이 바뀐 커밋을 받은 뒤에도 실행합니다)
+- 전체 검사와 빌드: `pnpm test`, `pnpm typecheck`, `pnpm build`. turbo가 실행하고, 입력이 같으면 캐시에서 결과를 되살립니다.
 - 테스트: `pnpm --filter @workspace/kinematics test`
 - Next.js: `pnpm --filter web dev` 후 http://localhost:3000/lessons
 - Docusaurus: `pnpm --filter docs exec docusaurus start --port 3001` 후 http://localhost:3001/lessons/

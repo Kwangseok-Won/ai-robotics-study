@@ -80,6 +80,8 @@ pnpm build          # build both sites
 python tools/sources/check_sources.py   # every cited host is in content/lessons/sources.md
 ```
 
+`pnpm test`, `pnpm typecheck`, `pnpm build`는 Turborepo(`turbo`, https://turborepo.dev/)로 실행합니다. 입력 파일과 환경 변수가 지난번과 같으면 turbo는 작업을 다시 돌리지 않고, 결과와 로그를 캐시(`.turbo/cache`)에서 되살립니다. 이때 마지막 줄에 `FULL TURBO`가 나옵니다. 수업 MDX를 고치면 두 사이트의 build만 다시 돌고, README.md나 HANDOFF.md만 고쳤다면 다시 도는 작업이 없습니다. turbo 판이 바뀐 커밋을 받은 뒤에는 `pnpm install`을 먼저 실행합니다. turbo는 익명 사용 통계(telemetry)를 보냅니다. 끄려면 `pnpm exec turbo telemetry disable`을 실행합니다.
+
 ## 3. Octave와 Scilab 예제 실행
 
 수업 예제는 이 PC에서 실행합니다. 클라우드 세션에는 Octave와 Scilab이 기본으로 없습니다. 세션마다 설치해서 실행할 수는 있습니다(4.4).
