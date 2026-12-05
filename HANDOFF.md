@@ -1,6 +1,6 @@
 # HANDOFF
 
-마지막 갱신: 2026-12-05 10:16 KST. 작업자: Claude Code(클라우드 세션).
+마지막 갱신: 2026-12-05 10:50 KST. 작업자: Claude Code(클라우드 세션).
 
 ## 진행 중인 요청
 
@@ -41,8 +41,20 @@
     - https://textbooks.math.gatech.edu/ila/
     - https://web.mit.edu/8.286/www/lecn18/
     - https://web.mit.edu/8.286/www/index.html
+21. 컴퓨터 비전(computer vision) 자료를 추가합니다. 위키백과 문서 네 편은 학습 자료로 씁니다. 나머지 다섯 페이지는 컴퓨터 비전에 관해 참고만 하는 자료입니다. 학습자 원문: "학습 자료 추가", "아래는 Computer Vision 관련 참고만 하는 자료". 진행 중입니다.
+    - https://en.wikipedia.org/wiki/Outline_of_computer_vision
+    - https://en.wikipedia.org/wiki/Pose_(computer_vision)
+    - https://en.wikipedia.org/wiki/Fundamental_matrix_(computer_vision)
+    - https://en.wikipedia.org/wiki/Feature_(computer_vision)
+    - 참고만 하는 자료: https://hai.stanford.edu/ai-definitions/what-is-computer-vision
+    - 참고만 하는 자료: https://www.ibm.com/think/topics/computer-vision
+    - 참고만 하는 자료: https://azure.microsoft.com/en-us/resources/cloud-computing-dictionary/what-is-computer-vision/
+    - 참고만 하는 자료: https://aws.amazon.com/what-is/computer-vision/
+    - 참고만 하는 자료: https://www.intel.com/content/www/us/en/learn/what-is-computer-vision.html
 
 ## 상태
+
+- 21번: 2026-12-05 10:50 KST에 Claude Code 클라우드 세션에서 시작했습니다. 아홉 페이지를 끝까지 읽고, 명단에 판과 틀린 곳을 적습니다. 위키백과 문서는 교재(Modern Robotics, Deep Learning)와 이어지는 곳을 찾아 수업과 다음 주제(로봇 비전)에 씁니다. 참고만 하는 다섯 페이지는 수업의 근거로 쓰지 않고 정의를 대조하는 데만 씁니다.
 
 - 20번: 2026-12-05 01:11부터 02:19 KST까지 Claude Code 클라우드 세션에서 했습니다. 브랜치 `claude/keen-davinci-l8if32`에 push했고 main에는 아직 합치지 않았습니다.
   - 읽기: 서브에이전트 4개가 자료를 나눠 끝까지 읽었습니다. Fable 사용량 한도(12월 8일 03:00 KST 초기화)에 걸려 Opus로 실행했습니다. 명단과 수업에 옮긴 문장은 저장한 원문과 교재 PDF에서 다시 확인했습니다.
