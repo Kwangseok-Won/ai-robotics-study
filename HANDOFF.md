@@ -1,6 +1,6 @@
 # HANDOFF
 
-마지막 갱신: 2026-12-05 17:08 KST. 작업자: Claude Code(클라우드 세션).
+마지막 갱신: 2026-12-05 18:59 KST. 작업자: Claude Code(클라우드 세션).
 
 ## 진행 중인 요청
 
@@ -54,12 +54,23 @@
 22. Deep Learning 교재의 웹판(https://www.deeplearningbook.org/)과 함께 GitHub 저장소 https://github.com/janishar/mit-deep-learning-book-pdf 도 핵심 학습 자료로 씁니다. 학습자 원문: "https://www.deeplearningbook.org/ 과 더불어 https://github.com/janishar/mit-deep-learning-book-pdf도 핵심 학습 자료로 취급". 명단, AGENTS.md, 수업 1에 반영했습니다. 24번에서 PR #3으로 main에 합쳤습니다.
 23. Turborepo(https://turborepo.dev/)를 적용해도 지장이 없으면 프로젝트에 설치합니다. 학습자 원문: "https://turborepo.dev/ 적용해도 지장 없으면 프로젝트에 설치". turbo 2.11.11은 이미 설치되어 있었습니다(shadcn/ui 모노레포 템플릿). 지장이 없음을 확인하고 최신판 2.11.13으로 올렸습니다. 24번에서 PR #3으로 main에 합쳤습니다.
 24. Turborepo와 Next.js의 익명 사용 통계(telemetry)를 끕니다. 그리고 20번부터 23번까지의 작업을 PR로 만들어 main에 합치고 GitHub Pages 배포를 확인합니다. 21번의 컴퓨터 비전 학습 자료도 여기에 들어 있습니다. 학습자 원문: "`pnpm exec turbo telemetry disable`", "https://nextjs.org/telemetry#how-do-i-opt-out", "Computer Vision 학습 자료도 PR -> merge -> GitHub Pages 배포". PR #3으로 합쳤고 Pages 배포를 확인했습니다. 학습자 PC의 통계 끄기(다음 단계 18)와 Codex Cloud의 변수(다음 단계 19)가 남았습니다.
-25. 다음 주제인 로봇 비전(robot vision) 수업을 만들고, PR로 main에 합친 뒤 배포합니다. 두 사이트에 다크 테마(dark theme)를 넣고 밝기도 조절할 수 있게 합니다. 학습자 원문: "다음 주제인 로봇 비전(robot vision) 제작 - PR - merge - 배포", "다크 테마를 추가하되, 밝기 조절도 할 수 있도록". 진행 중입니다.
+25. 다음 주제인 로봇 비전(robot vision) 수업을 만들고, PR로 main에 합친 뒤 배포합니다. 두 사이트에 다크 테마(dark theme)를 넣고 밝기도 조절할 수 있게 합니다. 학습자 원문: "다음 주제인 로봇 비전(robot vision) 제작 - PR - merge - 배포", "다크 테마를 추가하되, 밝기 조절도 할 수 있도록". 수업과 테마를 만들었고, PR #4로 main에 합칩니다.
 
 ## 상태
 
-- 25번: 2026-12-05 17:31 KST에 Claude Code 클라우드 세션에서 시작했습니다. 진행 중입니다.
+- 25번: 2026-12-05 17:31부터 18:59 KST까지 Claude Code 클라우드 세션에서 했습니다. 로봇 비전 수업(수업 3)을 만들고, 두 사이트에 다크 테마와 밝기 조절을 넣었습니다.
   - 계획: 다크 테마와 밝기 조절은 두 사이트(Next.js, Docusaurus)와 위젯의 색에 넣습니다. 로봇 비전 수업은 다음 단계 15의 차례를 따릅니다. 카메라 기하는 핵심 교재에 없으므로 Modern Robotics 예제 3.19에서 시작하고, 명단의 .edu 강의와 영문 위키백과로 보강합니다. 위젯의 수치는 Octave로 만든 기준값과 비교해 시험합니다.
+  - 수업 3: `content/lessons/robot-vision.mdx`입니다. Modern Robotics 예제 3.19(95\~97쪽)의 카메라 좌표계에서 시작해 pinhole camera model, intrinsic matrix $K$와 camera matrix $P$, 자세 추정(pose estimation)과 Perspective-n-Point, 두 카메라의 essential matrix $E = [p]R$와 fundamental matrix $F$, 스테레오의 disparity와 깊이를 다룹니다. 위젯 두 개(PinholeCamera, EpipolarGeometry)와 번호를 붙인 실습 단계, 확인 문제 6개가 있습니다. 수업 1, 수업 2, 소개 페이지, README의 수업 목록에서 수업 3으로 이어집니다.
+  - 계산과 시험: `packages/kinematics`에 카메라 계산(`camera.ts`)과 RpToTrans, TransToRp, TransInv를 옮겼습니다. 기준값 `fixtures/camera.json`은 Modern Robotics MATLAB 라이브러리를 Octave에서 실행해 만들었습니다. 예제 3.19의 $T_{ce}$는 정오표대로 $160/\sqrt{2}$가 나옵니다. 위젯과 본문이 보여 주는 값은 모두 vitest로 비교하고, kinematics 시험은 28개에서 47개가 되었습니다.
+  - 예제 코드: `content/lessons/code/robot_vision.m`과 `robot_vision.sce`입니다. 클라우드 세션에서 apt의 Octave 8.4.0과 Scilab 2024.0.0으로 실행한 출력을 수업에 실었습니다. 학습자 PC에서 다시 실행하는 일은 다음 단계 21에 있습니다.
+  - 자료: 영문 위키백과 문서 10편을 oldid로 인용했고, 그중 6편은 이번에 새로 끝까지 읽었습니다. .edu 자료 네 곳을 비교해 MIT의 Foundations of Computer Vision(visionbook.mit.edu, 2024)을 주 자료로 골랐습니다. 이 교재의 $F$ 식($K^{-\mathsf T}EK^{\mathsf T}$)이 틀려서, $F$는 CMU 16-385(2020년 봄) 12강 슬라이드 85쪽으로 확인했습니다. Stanford CS231A(2025년 봄)와 MIT 6.801/6.866(2020년 가을)은 대조만 했습니다. Jinyong Jeong 블로그의 카메라 모델 글 두 편은 축의 방향과 렌즈 왜곡 모델에 썼습니다. 각 자료에서 찾은 틀린 곳은 참고 자료 명단에 적었고, 수업이 인용하는 호스트는 20개가 되었습니다.
+  - 영상: YouTube의 영상 페이지가 CAPTCHA로 막혀서, 영상 길이(6분 22초)는 위키의 영상 목록 값을 적었습니다(다음 단계 22).
+  - 다크 테마와 밝기: 서브에이전트가 별도 worktree에서 만들었고, 검토한 뒤 합쳤습니다. 새 패키지 `packages/display`가 저장 키, 밝기 범위, `<head>`의 인라인 스크립트, 탭 사이의 동기화를 맡습니다. Next.js 판은 머리글 오른쪽의 **화면 설정** 버튼(shadcn/ui의 popover, toggle-group, slider)에서 바꿉니다. Docusaurus 판은 테마 버튼과 **밝기** 버튼에서 바꿉니다. 사용법은 README 1.3절에 적었습니다.
+  - 밝기의 범위와 식: 라이트 테마는 70%에서 100%까지, 다크 테마는 60%에서 140%까지이고 기본값은 100%입니다. 밝기를 $b$라 하면 라이트 테마는 바탕의 OKLCH 명도(lightness)에 $0.6 + 0.4b$를 곱하고 글자의 명도에 $0.32b - 0.32$를 더합니다. 다크 테마는 바탕의 명도에 $b$를 곱하고 글자의 명도에 $0.15b - 0.15$를 더합니다. 필터(filter)나 덮개는 쓰지 않고 색 변수만 바꿉니다. 100%에서는 예전 색과 같습니다.
+  - 저장: 설정은 localStorage의 `ai-robotics-study:theme`, `ai-robotics-study:brightness:light`, `ai-robotics-study:brightness:dark`에 남습니다. 두 사이트는 같은 주소(kwangseok-won.github.io)를 쓰므로 설정을 함께 씁니다. 페이지를 처음 그리기 전에 적용하므로 화면이 깜박이지 않습니다. next-themes의 예전 키 `theme`은 옮기지 않았습니다. 그래서 Next.js 판에서 예전에 고른 테마는 한 번 시스템 테마로 돌아갑니다.
+  - 명암비(contrast ratio): `packages/display/test/contrast.test.ts`가 두 사이트의 색을 밝기 1% 간격으로 모두 계산합니다. 글자는 4.5:1, 위젯의 선과 점은 3:1 이상이어야 통과합니다. 합칠 때 수업 3 위젯의 점과 카메라 1의 선이 위에서 본 바닥의 옅은 채움 위에서 2.22:1까지 내려가는 것을 찾았습니다. 시험이 반투명 채움 위의 색도 보게 고쳤습니다. 라이트 테마의 카메라 1과 점은 Tailwind 700 색(#1d4ed8, #b91c1c)으로, 바닥과 정육면체의 채움은 8%와 6%로 바꿨습니다. 가장 낮은 값은 글자 4.58:1과 선, 점 3.10:1(둘 다 Docusaurus 라이트 70%)입니다.
+  - 확인: `pnpm format:check`, `python3 tools/sources/check_sources.py`(호스트 20개), `python3 tools/lessons/check_tildes.py`(README.md, HANDOFF.md 포함), `pnpm test`(kinematics 47개, display 51개), `pnpm lint`, `pnpm typecheck`가 통과했습니다. Pages와 같은 배치로 두 사이트를 빌드했습니다(26.6초). Playwright로 여섯 페이지를 두 사이트, 두 폭(390 px, 1280 px), 두 테마에서 열어 48번 확인했습니다. 상태 200, 가로 스크롤 없음, 수식 오류 0, 취소선 없음, 위젯 수, 기대한 문장, 테마 적용을 봤습니다. 밝기의 양 끝(라이트 70%와 100%, 다크 60%와 140%)도 두 사이트에서 첫 화면부터 적용되었습니다. 수업 3의 실습 단계를 두 사이트에서 따라 한 값은 서로 같습니다. 콘솔 오류는 이미 알려진 React #418뿐입니다.
+  - 남은 점: 코드 블록(Next.js의 Shiki, Docusaurus의 Prism)의 배경은 밝기를 따르지 않습니다(다음 단계 23). Docusaurus 판을 휴대폰에서 볼 때 밝기 슬라이더는 메뉴의 메인 메뉴 쪽에 있어서, 수업 페이지에서는 한 번 더 눌러야 합니다. 360 px와 375 px 폭에서는 Next.js 판의 제목이 두 줄이 됩니다.
 
 - 24번: 2026-12-05 16:34부터 17:08 KST까지 Claude Code 클라우드 세션에서 했습니다. 사용 통계를 끄는 설정을 넣고, 20번부터 24번까지를 PR #3으로 main에 합친 뒤 Pages 배포를 확인했습니다.
   - 읽기: Next.js의 사용 통계 문서(https://nextjs.org/telemetry)를 끝까지 읽었습니다. 끄는 방법은 `next telemetry disable` 명령과 환경 변수 `NEXT_TELEMETRY_DISABLED=1`입니다. 상태는 `next telemetry status`로 봅니다. Turborepo 문서(23번에서 읽음)는 `turbo telemetry disable`, `TURBO_TELEMETRY_DISABLED=1`, `DO_NOT_TRACK=1`을 듭니다.
@@ -229,6 +240,7 @@
 20. ESLint가 TypeScript 파일을 검사하게 합니다(23번에서 찾은 문제). `packages/eslint-config/base.js`에 `.ts`, `.tsx`를 가리키는 설정을 넣고, 그 뒤에 나오는 경고를 확인해 정리합니다. 그때 `turbo/no-undeclared-env-vars` 규칙도 TypeScript 파일에 적용됩니다.
 21. 학습자 PC에서 수업 3의 기준값과 예제를 다시 실행합니다(25번). 클라우드 세션에는 Octave 11.3.0과 Scilab 2026.1.0이 없어서 apt의 Octave 8.4.0과 Scilab 2024.0.0을 썼습니다. main을 받은 뒤 `packages/kinematics` 폴더에서 Octave 11.3.0으로 `fixtures/make_camera_fixtures.m`을 실행해 `fixtures/camera.json`을 다시 만들고, `pnpm --filter @workspace/kinematics test`가 통과하는지 확인합니다. `content/lessons/code/robot_vision.m`과 `robot_vision.sce`도 실행해 수업에 실린 출력과 같은지 보고, 같으면 수업의 버전 표기를 11.3.0과 2026.1.0으로 바꿉니다.
 22. 학습자 PC의 브라우저에서 Modern Robotics 영상 Chapter 3.3.1(https://youtu.be/vlb3P7arbkU)의 길이를 확인합니다(25번). 클라우드 세션에서는 YouTube의 영상 페이지가 CAPTCHA로 막혀서, 수업 3은 위키의 영상 목록에 적힌 6분 22초를 적었습니다. 영상 목록의 길이가 YouTube보다 1초 긴 경우가 있으므로, YouTube가 6:21을 보여 주면 수업 3과 명단의 길이를 고칩니다.
+23. 선택: 코드 블록의 배경도 밝기를 따르게 할지 정합니다(25번). 지금은 Next.js 판(Shiki)과 Docusaurus 판(Prism)의 코드 블록이 정해진 배경색을 씁니다. 따르게 하려면 두 하이라이터의 색을 CSS 변수로 바꾸고, 명암비 시험(`packages/display/test/contrast.test.ts`)에 코드 색을 넣습니다.
 
 ## 실행 방법
 

@@ -30,6 +30,7 @@ Modern Robotics(Northwestern University)와 Deep Learning(deeplearningbook.org)�
 - 소개: `content/lessons/intro.md`
 - 평면 3R 로봇 팔의 정기구학(forward kinematics): `content/lessons/forward-kinematics-3r.mdx`
 - 회전과 강체 운동의 행렬 지수(matrix exponential): `content/lessons/matrix-exponential.mdx`
+- 로봇 비전(robot vision)과 카메라 기하: `content/lessons/robot-vision.mdx`
 - 참고 자료 명단: `content/lessons/sources.md`
 - 용어집: `content/lessons/glossary.md`
 
