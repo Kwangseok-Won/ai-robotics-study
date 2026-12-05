@@ -1,6 +1,6 @@
 # HANDOFF
 
-마지막 갱신: 2026-12-05 18:59 KST. 작업자: Claude Code(클라우드 세션).
+마지막 갱신: 2026-12-05 21:15 KST. 작업자: Claude Code(클라우드 세션).
 
 ## 진행 중인 요청
 
@@ -54,11 +54,11 @@
 22. Deep Learning 교재의 웹판(https://www.deeplearningbook.org/)과 함께 GitHub 저장소 https://github.com/janishar/mit-deep-learning-book-pdf 도 핵심 학습 자료로 씁니다. 학습자 원문: "https://www.deeplearningbook.org/ 과 더불어 https://github.com/janishar/mit-deep-learning-book-pdf도 핵심 학습 자료로 취급". 명단, AGENTS.md, 수업 1에 반영했습니다. 24번에서 PR #3으로 main에 합쳤습니다.
 23. Turborepo(https://turborepo.dev/)를 적용해도 지장이 없으면 프로젝트에 설치합니다. 학습자 원문: "https://turborepo.dev/ 적용해도 지장 없으면 프로젝트에 설치". turbo 2.11.11은 이미 설치되어 있었습니다(shadcn/ui 모노레포 템플릿). 지장이 없음을 확인하고 최신판 2.11.13으로 올렸습니다. 24번에서 PR #3으로 main에 합쳤습니다.
 24. Turborepo와 Next.js의 익명 사용 통계(telemetry)를 끕니다. 그리고 20번부터 23번까지의 작업을 PR로 만들어 main에 합치고 GitHub Pages 배포를 확인합니다. 21번의 컴퓨터 비전 학습 자료도 여기에 들어 있습니다. 학습자 원문: "`pnpm exec turbo telemetry disable`", "https://nextjs.org/telemetry#how-do-i-opt-out", "Computer Vision 학습 자료도 PR -> merge -> GitHub Pages 배포". PR #3으로 합쳤고 Pages 배포를 확인했습니다. 학습자 PC의 통계 끄기(다음 단계 18)와 Codex Cloud의 변수(다음 단계 19)가 남았습니다.
-25. 다음 주제인 로봇 비전(robot vision) 수업을 만들고, PR로 main에 합친 뒤 배포합니다. 두 사이트에 다크 테마(dark theme)를 넣고 밝기도 조절할 수 있게 합니다. 학습자 원문: "다음 주제인 로봇 비전(robot vision) 제작 - PR - merge - 배포", "다크 테마를 추가하되, 밝기 조절도 할 수 있도록". 수업과 테마를 만들었고, PR #4로 main에 합칩니다.
+25. 다음 주제인 로봇 비전(robot vision) 수업을 만들고, PR로 main에 합친 뒤 배포합니다. 두 사이트에 다크 테마(dark theme)를 넣고 밝기도 조절할 수 있게 합니다. 학습자 원문: "다음 주제인 로봇 비전(robot vision) 제작 - PR - merge - 배포", "다크 테마를 추가하되, 밝기 조절도 할 수 있도록". PR #4로 합쳤고 Pages 배포를 확인했습니다.
 
 ## 상태
 
-- 25번: 2026-12-05 17:31부터 18:59 KST까지 Claude Code 클라우드 세션에서 했습니다. 로봇 비전 수업(수업 3)을 만들고, 두 사이트에 다크 테마와 밝기 조절을 넣었습니다.
+- 25번: 2026-12-05 17:31부터 21:15 KST까지 Claude Code 클라우드 세션에서 했습니다. 중간에 작업 프로세스가 다시 시작되어 결과 페이지는 21:14 KST에 올렸습니다. 로봇 비전 수업(수업 3)을 만들고, 두 사이트에 다크 테마와 밝기 조절을 넣었습니다.
   - 계획: 다크 테마와 밝기 조절은 두 사이트(Next.js, Docusaurus)와 위젯의 색에 넣습니다. 로봇 비전 수업은 다음 단계 15의 차례를 따릅니다. 카메라 기하는 핵심 교재에 없으므로 Modern Robotics 예제 3.19에서 시작하고, 명단의 .edu 강의와 영문 위키백과로 보강합니다. 위젯의 수치는 Octave로 만든 기준값과 비교해 시험합니다.
   - 수업 3: `content/lessons/robot-vision.mdx`입니다. Modern Robotics 예제 3.19(95\~97쪽)의 카메라 좌표계에서 시작해 pinhole camera model, intrinsic matrix $K$와 camera matrix $P$, 자세 추정(pose estimation)과 Perspective-n-Point, 두 카메라의 essential matrix $E = [p]R$와 fundamental matrix $F$, 스테레오의 disparity와 깊이를 다룹니다. 위젯 두 개(PinholeCamera, EpipolarGeometry)와 번호를 붙인 실습 단계, 확인 문제 6개가 있습니다. 수업 1, 수업 2, 소개 페이지, README의 수업 목록에서 수업 3으로 이어집니다.
   - 계산과 시험: `packages/kinematics`에 카메라 계산(`camera.ts`)과 RpToTrans, TransToRp, TransInv를 옮겼습니다. 기준값 `fixtures/camera.json`은 Modern Robotics MATLAB 라이브러리를 Octave에서 실행해 만들었습니다. 예제 3.19의 $T_{ce}$는 정오표대로 $160/\sqrt{2}$가 나옵니다. 위젯과 본문이 보여 주는 값은 모두 vitest로 비교하고, kinematics 시험은 28개에서 47개가 되었습니다.
@@ -72,6 +72,11 @@
   - 확인: `pnpm format:check`, `python3 tools/sources/check_sources.py`(호스트 20개), `python3 tools/lessons/check_tildes.py`(README.md, HANDOFF.md 포함), `pnpm test`(kinematics 47개, display 51개), `pnpm lint`, `pnpm typecheck`가 통과했습니다. Pages와 같은 배치로 두 사이트를 빌드했습니다(26.6초). Playwright로 여섯 페이지를 두 사이트, 두 폭(390 px, 1280 px), 두 테마에서 열어 48번 확인했습니다. 상태 200, 가로 스크롤 없음, 수식 오류 0, 취소선 없음, 위젯 수, 기대한 문장, 테마 적용을 봤습니다. 밝기의 양 끝(라이트 70%와 100%, 다크 60%와 140%)도 두 사이트에서 첫 화면부터 적용되었습니다. 수업 3의 실습 단계를 두 사이트에서 따라 한 값은 서로 같습니다. 콘솔 오류는 이미 알려진 React #418뿐입니다.
   - 남은 점: 코드 블록(Next.js의 Shiki, Docusaurus의 Prism)의 배경은 밝기를 따르지 않습니다(다음 단계 23). Docusaurus 판을 휴대폰에서 볼 때 밝기 슬라이더는 메뉴의 메인 메뉴 쪽에 있어서, 수업 페이지에서는 한 번 더 눌러야 합니다. 360 px와 375 px 폭에서는 Next.js 판의 제목이 두 줄이 됩니다.
   - PR: https://github.com/Kwangseok-Won/ai-robotics-study/pull/4. 25번의 수업, 자료, 테마를 한 PR에 담았습니다.
+  - 합치기: 19:01 KST에 1번부터 3번 PR처럼 squash로 합쳤습니다. main은 f85a536입니다. 작업 브랜치는 합친 main에서 다시 시작했습니다.
+  - Pages: 합친 커밋의 Pages workflow(https://github.com/Kwangseok-Won/ai-robotics-study/actions/runs/47507176314)가 성공했습니다. 빌드는 1분, 배포는 11초 걸렸고 19:02 KST에 끝났습니다.
+  - 온라인 확인: 배포된 두 사이트에서 로컬 빌드와 같은 Playwright 검사 56개 항목(페이지 48개, 밝기 8개)이 통과했습니다. 수업 3의 실습 단계를 따라 한 값도 로컬 빌드와 같습니다. 콘솔 오류는 이미 알려진 React #418뿐입니다.
+  - 결과 페이지(학습자 계정에서만 열림): https://claude.ai/artifact/XaqdwJFkcd2PviN8a5hCJP. 두 자료의 카메라 축, 두 $F$ 식의 epipolar line, 밝기에 따른 색과 명암비를 직접 움직여 봅니다.
+  - 이 기록은 합친 뒤에 쓴 것이라 작업 브랜치에만 있고, 다음 PR에서 main에 들어갑니다.
 
 - 24번: 2026-12-05 16:34부터 17:08 KST까지 Claude Code 클라우드 세션에서 했습니다. 사용 통계를 끄는 설정을 넣고, 20번부터 24번까지를 PR #3으로 main에 합친 뒤 Pages 배포를 확인했습니다.
   - 읽기: Next.js의 사용 통계 문서(https://nextjs.org/telemetry)를 끝까지 읽었습니다. 끄는 방법은 `next telemetry disable` 명령과 환경 변수 `NEXT_TELEMETRY_DISABLED=1`입니다. 상태는 `next telemetry status`로 봅니다. Turborepo 문서(23번에서 읽음)는 `turbo telemetry disable`, `TURBO_TELEMETRY_DISABLED=1`, `DO_NOT_TRACK=1`을 듭니다.
