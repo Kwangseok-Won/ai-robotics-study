@@ -1,6 +1,6 @@
 # HANDOFF
 
-마지막 갱신: 2026-12-05 16:37 KST. 작업자: Claude Code(클라우드 세션).
+마지막 갱신: 2026-12-05 16:59 KST. 작업자: Claude Code(클라우드 세션).
 
 ## 진행 중인 요청
 
@@ -58,6 +58,12 @@
 ## 상태
 
 - 24번: 2026-12-05 16:34 KST부터 Claude Code 클라우드 세션에서 하고 있습니다. 사용 통계를 끄는 설정을 넣고, 브랜치 `claude/keen-davinci-l8if32`를 PR로 만들어 main에 합친 뒤 Pages 배포를 확인합니다.
+  - 읽기: Next.js의 사용 통계 문서(https://nextjs.org/telemetry)를 끝까지 읽었습니다. 끄는 방법은 `next telemetry disable` 명령과 환경 변수 `NEXT_TELEMETRY_DISABLED=1`입니다. 상태는 `next telemetry status`로 봅니다. Turborepo 문서(23번에서 읽음)는 `turbo telemetry disable`, `TURBO_TELEMETRY_DISABLED=1`, `DO_NOT_TRACK=1`을 듭니다.
+  - 저장 위치: 끄기 명령은 사용자 설정 폴더에 씁니다. 이 클라우드 컨테이너에서는 `~/.config/turborepo/telemetry.json`과 `~/.config/nextjs-nodejs/config.json`이었습니다. 설치된 Next.js 16.4.6의 소스(`telemetry/storage.js`, `cli/next-telemetry.js`)를 보면, CI나 Docker 안에서는 명령을 실행한 폴더 아래 `cache/`에 씁니다. `next build`는 `.next/cache`를 읽으므로 이 설정을 보지 못합니다. `CI=1`로 실행해 `apps/web/cache/config.json`이 생기는 것을 확인하고 지웠습니다. 그래서 GitHub Actions와 컨테이너에서는 환경 변수로 끕니다.
+  - turbo의 strict 모드: turbo는 `turbo.json`에 없는 변수를 작업에서 숨깁니다. 다만 turbo 2.11.13 소스(`crates/turborepo-env/src/lib.rs`)의 기본 통과 목록에 `NEXT_*`와 `TURBO_*`가 있습니다. 시험 작업으로 재 보니 `NEXT_TELEMETRY_DISABLED`와 `TURBO_TELEMETRY_DISABLED`는 작업까지 전달되었고 `DO_NOT_TRACK`은 전달되지 않았습니다. 두 변수를 넣어도 작업 28개의 해시는 그대로였습니다. 그래서 `turbo.json`은 고치지 않았습니다.
+  - 바꾼 것: Pages workflow 전체에 두 변수를 넣었습니다. `.claude/settings.json`의 `env`에도 넣었습니다. 이 저장소에서 여는 Claude Code 세션(PC와 클라우드)에 적용됩니다. 이 세션의 작업 프로세스가 다시 시작된 뒤 Bash에서 두 변수가 보였습니다. `scripts/install-deps.sh`는 `pnpm install` 뒤에 `turbo telemetry disable`을 실행합니다. 빈 설정 폴더로 돌려 보니 turbo 설정이 꺼짐으로 저장되었습니다. 이 컨테이너에서도 두 끄기 명령을 실행했고, 두 status가 `Status: Disabled`입니다.
+  - 기록: AGENTS.md의 Turborepo 항목, README.md 2절, 다음 단계 18과 19를 고쳤습니다.
+  - 학습자 PC와 Codex Cloud: 이 세션에서 쓸 수 있는 PC 폴더가 없어서 PC에서는 끄지 못했습니다(다음 단계 18). Codex Cloud에는 변수를 넣어야 합니다(다음 단계 19).
 
 - 23번: 2026-12-05 15:00부터 16:25 KST까지 Claude Code 클라우드 세션에서 했습니다. 브랜치 `claude/keen-davinci-l8if32`에 push했고 main에는 아직 합치지 않았습니다.
   - 읽기: turborepo.dev의 문서 색인(llms.txt)과 다음 문서를 끝까지 읽었습니다. 설치(Installation), 판 올리기(Upgrading), 지원 범위(Support policy), turbo.json 설정 전체(Configuring turbo.json), 익명 사용 통계(Telemetry), AI 도구와 쓰기(Using AI with Turborepo), codemod, `turbo docs`입니다. 2.11.11과 2.11.13 사이의 커밋 42개도 읽었습니다. 호환을 깨는 변경은 없었습니다.
@@ -209,8 +215,8 @@
 15. 로봇 비전 주제를 준비합니다. 핵심 교재에는 카메라 기하가 없습니다. Modern Robotics에서 카메라는 예제 3.19(95쪽)처럼 좌표계 $\{d\}$로만 나오고, $T_{db}$와 $T_{de}$는 카메라 측정으로 구할 수 있다고 가정합니다. 2017년판 PDF에 pinhole, focal length, epipolar라는 말은 없습니다. Deep Learning 교재 12.2절은 전처리(contrast normalization, dataset augmentation)만 다룹니다. 그래서 명단의 도메인(MIT OCW 등)에서 카메라 기하를 끝까지 다룬 .edu 강의를 먼저 찾습니다. Jinyong Jeong 블로그의 "Camera Models and distortion (Perspective, Fisheye, Omni)"와 "Opencv Camera model 정리" 글도 후보입니다. 차례는 pinhole camera model과 camera matrix, feature와 대응하는 점, epipolar geometry($E$, $F$), pose estimation 순서를 제안합니다.
 16. 선택: 새 클라우드 컨테이너마다 pnpm 도구 캐시의 자리표시 파일 문제(21번)가 생기는지 확인합니다. 생기면 `scripts/install-deps.sh`가 `pnpm install` 뒤에 그 `install.js`를 실행하게 할지 정합니다.
 17. Deep Learning 교재의 1장과 9장 밖은 2017년 PDF 인쇄본(22번)과 지금 웹판의 문장을 아직 대조하지 않았습니다. 그 장을 수업에 쓸 때 같은 방법(문장 단위 대조, 숫자와 고유명사의 차이 확인)으로 웹판이 고친 곳을 찾고, 인용한 쪽을 명단의 쪽 대응표에 더합니다.
-18. 학습자 PC에서 turbo 2.11.13을 확인합니다(23번). 23번 커밋을 받은 뒤 `pnpm install`을 실행하고, `pnpm exec turbo --version`(2.11.13), `pnpm test`, `pnpm build`를 돌립니다. Windows용 turbo는 Visual C++ 재배포 패키지가 필요합니다. 이전 판이 PC에서 돌았다면 이미 설치되어 있습니다.
-19. 학습자가 정합니다: turbo의 `agentGuidance`(turbo가 AGENTS.md에 판별 문서 안내 블록을 쓰는 기능)를 켤지, 익명 사용 통계를 끌지 정합니다. PC의 통계는 `pnpm exec turbo telemetry disable`로 끕니다. Pages workflow에서도 끄려면 workflow의 환경 변수에 `TURBO_TELEMETRY_DISABLED: 1`을 넣습니다.
+18. 학습자 PC에서 turbo 2.11.13을 확인합니다(23번). main을 받은 뒤 `pnpm install`을 실행하고, `pnpm exec turbo --version`(2.11.13), `pnpm test`, `pnpm build`를 돌립니다. Windows용 turbo는 Visual C++ 재배포 패키지가 필요합니다. 이전 판이 PC에서 돌았다면 이미 설치되어 있습니다. 같은 때 사용 통계를 끄는 명령 두 개(`pnpm exec turbo telemetry disable`, `pnpm --filter web exec next telemetry disable`)를 한 번 실행합니다(24번). `pnpm exec turbo telemetry status`와 `pnpm --filter web exec next telemetry status`가 모두 `Status: Disabled`를 보여야 합니다. 이미 실행했다면 status만 봅니다.
+19. Codex Cloud 환경의 변수(environment variables)에 `TURBO_TELEMETRY_DISABLED=1`과 `NEXT_TELEMETRY_DISABLED=1`을 넣습니다(24번). Codex는 `.claude/settings.json`을 읽지 않습니다. turbo는 `scripts/install-deps.sh`가 끄지만 Next.js는 변수로만 꺼집니다. 비밀 값이 아니므로 일반 변수로 넣습니다. turbo의 `agentGuidance`(turbo가 AGENTS.md에 판별 문서 안내 블록을 쓰는 기능)는 꺼 둔 채입니다. 켤지는 학습자가 정합니다.
 20. ESLint가 TypeScript 파일을 검사하게 합니다(23번에서 찾은 문제). `packages/eslint-config/base.js`에 `.ts`, `.tsx`를 가리키는 설정을 넣고, 그 뒤에 나오는 경고를 확인해 정리합니다. 그때 `turbo/no-undeclared-env-vars` 규칙도 TypeScript 파일에 적용됩니다.
 
 ## 실행 방법
