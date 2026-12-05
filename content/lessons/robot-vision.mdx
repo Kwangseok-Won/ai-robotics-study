@@ -9,9 +9,9 @@ description: Modern Robotics 예제 3.19의 카메라 좌표계에서 시작해 
 :::info[교재와 영상]
 
 - 교재: Modern Robotics 3.3.1절 89\~97쪽, 예제 3.19(95\~97쪽), 식 (3.30), (3.64), (3.65)(2017년 5월 공개본)
-- 영상: TODO_VIDEO
+- 영상: [Chapter 3.3.1: Homogeneous Transformation Matrices](https://youtu.be/vlb3P7arbkU) (6분 22초)
 - 3장 재생목록: [Chapter 3: Rigid-Body Motions](https://www.youtube.com/playlist?list=PLggLP4f-rq01NLHOh2vVPPJZ0rxkbVFNc)
-- 카메라 기하는 교재에 없습니다. 영문 위키백과와 TODO_EDU로 보충합니다.
+- 카메라 기하는 교재에 없습니다. 영문 위키백과, MIT의 교재 Foundations of Computer Vision, CMU 16-385 강의 슬라이드로 보충합니다.
 
 :::
 
@@ -87,7 +87,12 @@ $$
 - $\hat{z}_c$는 카메라가 바라보는 방향입니다. 이 축을 optical axis라고 합니다.
 - $\hat{x}_c$는 image의 오른쪽, $\hat{y}_c$는 image의 아래쪽입니다.
 
-TODO_CONVENTION_SOURCE
+축의 방향은 자료마다 다릅니다.
+MIT의 교재 [Foundations of Computer Vision](https://visionbook.mit.edu/imaging_geometry.html) 39.3.1절과 그림 39.5는 카메라의 $X$축을 왼쪽, $Y$축을 위쪽으로 둡니다.
+같은 절은 image를 배열로 다루면 원점이 왼쪽 위에 오고, Python과 OpenCV가 이렇게 둔다고 적습니다.
+그 교재의 축으로는 이때 $f_x$, $f_y$에 해당하는 값 $a$, $b$가 음수가 됩니다.
+그 좌표계를 $\hat{z}_c$ 축으로 180° 돌리면 이 수업의 축이 되고, 두 값이 양수가 됩니다.
+Jinyong Jeong의 [Opencv Camera model 정리](https://jinyongjeong.github.io/2020/06/19/SLAM-Opencv-Camera-model-%EC%A0%95%EB%A6%AC/)도 image의 원점을 왼쪽 위에 두고 아래의 $u$, $v$ 식을 씁니다.
 
 카메라 앞의 점 $x_c = (x_c, y_c, z_c)$, $z_c > 0$에서 원점으로 가는 직선을 생각합니다.
 실제 카메라에서는 이 직선이 원점 뒤의 평면에 닿아 image가 생깁니다.
@@ -281,6 +286,8 @@ $$
 $$
 
 $F$를 fundamental matrix라고 합니다.
+[Foundations of Computer Vision](https://visionbook.mit.edu/3d_scene_understanding_stereo.html) 40.3.4절의 식 (40.3)\~(40.6)도 $E$를 이 수업과 같은 방향으로 유도합니다.
+CMU 16-385(2020년 봄)의 [12강 슬라이드](https://www.cs.cmu.edu/~16385/lectures/lecture12.pdf) 85쪽도 $F$를 같은 꼴로 유도합니다.
 
 ### epipolar line
 
@@ -326,6 +333,7 @@ $0.001v - 0.315 = 0$, 곧 $v = 315$인 수평선입니다.
 
 두 image에서 같은 점의 $u$ 차이 $u_1 - u_2 = 125$ pixel을 disparity라고 합니다.
 두 카메라 사이의 거리(baseline)를 $b$라고 하면 $u_1 - u_2 = f b / z_c$이므로 깊이를 구할 수 있습니다.
+Foundations of Computer Vision 40.3.1절은 이 관계를 닮은 삼각형으로 유도합니다(식 (40.1)).
 
 $$
 z_c = \frac{f b}{u_1 - u_2} = \frac{500 \times 0.5}{125} = 2\ \text{m}
@@ -620,13 +628,33 @@ image 1의 epipole은 카메라 2의 원점이 image 1에 찍힌 점입니다.
 카메라 1의 좌표로는 오른쪽 0.1 m, 앞쪽 1 m이므로 $x_{c_1} = (0.1, 0, 1)$입니다.
 $u = 500 \times 0.1/1 + 320 = 370$, $v = 500 \times 0/1 + 240 = 240$입니다.
 image 2의 epipole도 $(370, 240)$입니다.
-카메라 1의 원점은 카메라 2의 1 m 뒤에 있지만, 두 원점을 잇는 직선이 image plane과 만나는 점으로 epipole을 정의하므로 뒤쪽 점에도 epipole이 있습니다.
+카메라 1의 원점은 카메라 2의 1 m 뒤에 있습니다.
+Foundations of Computer Vision 40.3.3절은 두 원점을 잇는 직선이 image plane과 만나는 점을 epipole로 정의하므로, 이 경우에도 image 2에 epipole이 있습니다.
 
 </details>
 
 ## 더 읽을거리
 
-TODO_EDU_FURTHER
+MIT의 [Foundations of Computer Vision](https://visionbook.mit.edu/)은 Antonio Torralba, Phillip Isola, William T. Freeman이 쓴 교재입니다(MIT Press, 2024).
+웹에서 모든 장을 읽을 수 있습니다.
+이 수업과 이어지는 곳은 다음과 같습니다.
+
+- [5.3절](https://visionbook.mit.edu/imaging.html): pinhole camera로 image가 생기는 과정과 virtual image plane을 설명합니다.
+- [38장](https://visionbook.mit.edu/homogeneous_coordinates.html): homogeneous coordinates를 처음부터 설명합니다.
+- [39장](https://visionbook.mit.edu/imaging_geometry.html): intrinsic parameters, extrinsic parameters, camera matrix, calibration을 다룹니다. 39.4절의 $T$는 카메라의 위치입니다. 그래서 이 수업의 $p_{cs}$는 그 절의 기호로 $-RT$입니다.
+- [40.3절](https://visionbook.mit.edu/3d_scene_understanding_stereo.html): disparity와 깊이, essential matrix, fundamental matrix, epipole, image rectification을 다룹니다. 40.3.4.1절은 $F = K^{-\mathsf T}EK^{\mathsf T}$로 적었습니다. pixel 좌표는 $\tilde{x} = K\hat{x}$이므로 $F = K^{-\mathsf T}EK^{-1}$이 맞습니다.
+
+CMU의 [16-385 Computer Vision](https://www.cs.cmu.edu/~16385/)은 2020년 봄에 Ioannis Gkioulekas가 강의했습니다.
+슬라이드는 식을 그림과 함께 한 단계씩 보여 줍니다.
+[10강](https://www.cs.cmu.edu/~16385/lectures/lecture10.pdf)은 camera matrix와 calibration을 다룹니다.
+[12강](https://www.cs.cmu.edu/~16385/lectures/lecture12.pdf)은 epipolar geometry, essential matrix, fundamental matrix, eight-point algorithm을 다룹니다.
+두 강의에서 찾은 틀린 곳은 [참고 자료 명단](/lessons/sources)에 모았습니다.
+
+예제 3.19(95\~97쪽)는 카메라가 자세를 잰다고 가정만 합니다.
+실제 카메라로 재려면 렌즈의 왜곡도 계산에 넣어야 합니다.
+Jinyong Jeong의 [Camera Models and distortion](https://jinyongjeong.github.io/2020/06/15/Camera_and_distortion_model/) 글은 렌즈의 왜곡을 radial distortion과 tangential distortion의 식으로 정리합니다.
+이 글의 omni model 부분은 새 좌표계의 중심을 $(0, 0, \epsilon)$으로 적었습니다.
+바로 아래 식 $P_\epsilon = (x_s, y_s, z_s + \epsilon)$에 맞는 중심은 $(0, 0, -\epsilon)$입니다.
 
 영문 위키백과에서도 이 수업의 내용을 읽을 수 있습니다.
 문서마다 기호와 좌표 변환의 방향이 달라서, 수업은 교재 기호로 옮겨 썼습니다.
@@ -645,8 +673,13 @@ image에서 점을 찾는 단계는 9장의 convolutional network(웹판 326\~36
 ## 출처
 
 - Kevin M. Lynch, Frank C. Park. _Modern Robotics: Mechanics, Planning, and Control_. Cambridge University Press, 2017. 3.3.1절 89\~97쪽, 예제 3.19. [2017년 5월 공개본 PDF](https://hades.mech.northwestern.edu/images/7/7f/MR.pdf#page=107)
+- [Modern Robotics 강의 영상 목록](https://hades.mech.northwestern.edu/index.php/Modern_Robotics_Videos), Chapter 3.3.1
 - [Modern Robotics 정오표(1판 첫 공개본)](https://hades.mech.northwestern.edu/index.php/Modern_Robotics_Errata,_First_Edition_Version_1)
 - [Modern Robotics 라이브러리](https://github.com/NxRLab/ModernRobotics), MIT License
-- TODO_SOURCES
+- 영문 위키백과. [Pinhole camera model](https://en.wikipedia.org/w/index.php?title=Pinhole_camera_model&oldid=1364592852), [Camera matrix](https://en.wikipedia.org/w/index.php?title=Camera_matrix&oldid=1308050758), [Camera resectioning](https://en.wikipedia.org/w/index.php?title=Camera_resectioning&oldid=1370686483), [Pose (computer vision)](https://en.wikipedia.org/w/index.php?title=Pose_%28computer_vision%29&oldid=1359658706), [Perspective-n-Point](https://en.wikipedia.org/w/index.php?title=Perspective-n-Point&oldid=1361824110), [Feature (computer vision)](https://en.wikipedia.org/w/index.php?title=Feature_%28computer_vision%29&oldid=1380968617), [Epipolar geometry](https://en.wikipedia.org/w/index.php?title=Epipolar_geometry&oldid=1339202506), [Essential matrix](https://en.wikipedia.org/w/index.php?title=Essential_matrix&oldid=1388274755), [Fundamental matrix (computer vision)](https://en.wikipedia.org/w/index.php?title=Fundamental_matrix_%28computer_vision%29&oldid=1388299003), [Eight-point algorithm](https://en.wikipedia.org/w/index.php?title=Eight-point_algorithm&oldid=1379516489). 2026년 12월 5일에 읽은 판입니다.
+- Antonio Torralba, Phillip Isola, William T. Freeman. _Foundations of Computer Vision_. MIT Press, 2024. [웹판](https://visionbook.mit.edu/) 5.3절, 38장, 39장, 40.3절. CC BY-NC-ND 4.0
+- Ioannis Gkioulekas. [16-385 Computer Vision](https://www.cs.cmu.edu/~16385/). Carnegie Mellon University, 2020년 봄. 10강, 12강 슬라이드
+- Jinyong Jeong. [Opencv Camera model 정리](https://jinyongjeong.github.io/2020/06/19/SLAM-Opencv-Camera-model-%EC%A0%95%EB%A6%AC/), 2020년 6월 19일. [Camera Models and distortion (Perspective, Fisheye, Omni)](https://jinyongjeong.github.io/2020/06/15/Camera_and_distortion_model/), 2020년 6월 15일
+- Ian Goodfellow, Yoshua Bengio, Aaron Courville. _Deep Learning_. MIT Press, 2016. [웹판](https://www.deeplearningbook.org/) 9장(326\~366쪽), 9.1절(328쪽). 2017년 4월의 PDF 인쇄본에서는 330\~372쪽, 332쪽입니다.
 - 자료를 고른 이유와 읽은 판: [참고 자료 명단](/lessons/sources)
 - 용어 표기: [용어집](/lessons/glossary)

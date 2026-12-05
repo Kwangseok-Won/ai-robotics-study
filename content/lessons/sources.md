@@ -28,11 +28,12 @@ description: 수업을 만들 때 참고한 사이트를 도메인별로 모으�
 | modernrobotics.northwestern.edu | Modern Robotics 강의 사이트                                          | 아직 없음    |
 | www.youtube.com, youtu.be       | Modern Robotics 강의 영상(Northwestern 공식 재생목록)                | 수업 1, 2, 3 |
 | github.com                      | Modern Robotics 라이브러리(NxRLab/ModernRobotics, MIT 라이선스)      | 수업 1, 2, 3 |
-| www.deeplearningbook.org        | Deep Learning 교재                                                   | 수업 1       |
-| github.com                      | Deep Learning 교재의 PDF 인쇄본(janishar/mit-deep-learning-book-pdf) | 수업 1       |
+| www.deeplearningbook.org        | Deep Learning 교재                                                   | 수업 1, 3    |
+| github.com                      | Deep Learning 교재의 PDF 인쇄본(janishar/mit-deep-learning-book-pdf) | 수업 1, 3    |
 
 - 판: 수업의 쪽수와 PDF 링크는 2017년 5월 3일 공개본(`MR.pdf`) 기준입니다. 위키의 [Modern Robotics](https://hades.mech.northwestern.edu/index.php/Modern_Robotics) 페이지가 지금 내려받게 하는 판은 2019년 12월 30일 개정판(`MR-v2.pdf`)입니다. 2026년 12월 4일에 수업 1, 2가 인용한 곳을 두 판에서 비교했습니다. 절, 식, 예제 번호와 PDF의 쪽 번호는 같습니다. 인쇄된 쪽 번호는 개정판이 2쪽 작습니다. 예를 들어 식 (4.14)는 2017년판 142쪽, 개정판 140쪽에 있습니다. 두 판의 목차(항목 200개)를 비교하면 쪽 차이는 위치마다 다릅니다. 3장부터 8.7절까지는 개정판이 2쪽 작습니다(8.4절만 1쪽). 8.8절부터는 개정판이 1\~2쪽 크고, 9장부터 13장까지는 2쪽 큽니다. 예를 들어 10.7절은 2017년판 392쪽, 개정판 394쪽입니다. 9장부터는 PDF의 쪽 번호도 4쪽 차이가 납니다. 그래서 쪽수를 다른 판으로 옮길 때는 그 판의 목차에서 다시 찾습니다.
 - 정오표: 2017년판은 [Modern Robotics Errata, First Edition Version 1](https://hades.mech.northwestern.edu/index.php/Modern_Robotics_Errata,_First_Edition_Version_1), 개정판은 [Modern Robotics Errata](https://hades.mech.northwestern.edu/index.php/Modern_Robotics_Errata)입니다. 수업 1, 2가 인용한 식과 예제에 해당하는 항목은 없습니다. 수업 3이 인용한 예제 3.19에는 항목이 있습니다. 2017년판 97쪽의 $T_{ce}$는 셋째 행 넷째 열을 $130/\sqrt{2}$로 적었고, 정오표는 $160/\sqrt{2}$가 맞다고 적습니다. 정오표는 이 예제에 $T_{ad}$가 필요 없다는 점도 덧붙입니다. 2026년 12월 5일에 Octave로 다시 계산해 $160/\sqrt{2}$를 얻었고, 개정판 95쪽은 고쳐져 있습니다.
+- 영상 길이: 수업 3의 Chapter 3.3.1 영상(6분 22초)은 위키의 [영상 목록](https://hades.mech.northwestern.edu/index.php/Modern_Robotics_Videos)에 적힌 길이입니다. 2026년 12월 5일 클라우드 세션에서는 YouTube의 영상 페이지가 CAPTCHA로 막혀서 YouTube에 보이는 길이를 확인하지 못했습니다. 영상 목록의 길이는 수업 2에 적은 길이보다 1초 긴 곳이 있습니다. 3.2.3절 Part 1은 2:04와 2분 3초, 3.3.3절은 5:00과 4분 59초입니다. 그래서 학습자의 PC에서 YouTube의 길이를 다시 확인합니다.
 - 틀린 곳: 2017년판 예제 4.1(4.1.2절)의 표는 관절 3의 $v_3$을 $(0, L_2, 0)$으로 적었습니다. 바로 위 본문의 계산 $v_3 = -\omega_3 \times q_3 = (0, -L_2, 0)$이 맞습니다. 개정판의 표는 고쳐져 있습니다.
 - 틀린 곳: 부록 D(Optimization and Lagrange Multipliers)의 마지막 예는 2017년판 598쪽, 개정판 600쪽에 있습니다. 등식 제약 $Ax = b$ 아래에서 $\frac{1}{2}x^{\mathsf T}Qx + c^{\mathsf T}x$를 최소로 만드는 문제입니다. 교재는 필요조건 $Qx + A^{\mathsf T}\lambda = -c$, $Ax = b$의 해를 $x = Gb + (I - GA)Q^{-1}c$, $\lambda = Bb + BAQ^{-1}c$로 적었습니다. 여기서 $B = (AQ^{-1}A^{\mathsf T})^{-1}$, $G = Q^{-1}A^{\mathsf T}B$입니다. 필요조건을 직접 풀면 $x = Gb - (I - GA)Q^{-1}c$, $\lambda = -Bb - BAQ^{-1}c$입니다. 교재의 해를 넣으면 $Ax = b$는 성립합니다. 그러나 $Qx + A^{\mathsf T}\lambda$는 $2A^{\mathsf T}Bb + c$가 되어 $-c$와 다릅니다. 2026년 12월 5일에 임의의 $Q$, $A$, $b$, $c$로 필요조건의 연립방정식을 풀어 비교했고, 고친 식과 일치했습니다. 같은 문단의 $Q \in \mathbb{R}^n$은 $Q \in \mathbb{R}^{n \times n}$이 맞습니다. positive-definite의 조건 $x^{\mathsf T}Qx > 0$도 $x \ne 0$인 $x$에만 요구합니다. 두 판의 정오표에는 이 항목이 없습니다(2026년 12월 5일 확인).
 - 선행지식: 위키의 Prerequisites 절에 교재를 읽는 데 필요한 배경 지식이 있습니다. 위키는 선형대수 복습 부록(Modern Robotics Linear Algebra Review)도 함께 제공합니다.
@@ -173,6 +174,13 @@ MIT OpenCourseWare입니다.
   - 16강 Projection matrices and least squares, 33강 Left and right inverses; pseudoinverse: 6.2절 Numerical Inverse Kinematics의 Moore-Penrose pseudoinverse, 229쪽.
   - Deep Learning 교재 2장도 선형대수를 처음 배우면 선형대수만 다루는 자료를 함께 보라고 권합니다(웹판 29쪽). 2.7절 Eigendecomposition, 2.8절 Singular Value Decomposition(29강), 2.9절 The Moore-Penrose Pseudoinverse(33강)가 이어집니다.
 
+6.801/6.866 Machine Vision은 수업 3을 준비하며 2026년 12월 5일에 대조했습니다. 수업에는 링크하지 않았습니다.
+
+- 강의: [6.801 Machine Vision](https://ocw.mit.edu/courses/6-801-machine-vision-fall-2020/), 2020년 가을. 강사는 Berthold Horn이고, 강의 요약(lecture summaries)은 Ryan Sander와 Tadayuki Yoshitake가 썼습니다. 라이선스는 CC BY-NC-SA 4.0입니다. 2, 17, 21, 22강의 요약을 읽었습니다.
+- 내용: photogrammetry의 관점에서 relative, interior, exterior orientation을 다룹니다. 21강은 Tsai 방식의 calibration입니다. 22강 1.1절은 interior orientation($x_0$, $y_0$, $f$)을 알 때 대응점 3개로 카메라의 위치와 방향을 구하는 exterior orientation이고, 수업 3의 P3P와 같은 문제입니다. intrinsic matrix, essential matrix, fundamental matrix를 행렬로 쓰지 않아서 수업 3의 기호와 맞추기 어렵습니다. 그래서 링크하지 않았습니다.
+- 틀린 곳: 22강 1.1절은 구 세 개의 교점이 답 2개를 준다는 이유로 대응점 3개의 답이 2개라고 씁니다. 그 전에 세 ray 위의 거리를 푸는 단계에서 답이 여럿 나올 수 있어서, P3P의 답은 최대 4개입니다(영문 위키백과 Perspective-n-Point). 같은 강의의 "2D points in the image plane that correspond to points in the image"는 문장이 어긋났습니다.
+- 가져오는 방법: 2026년 12월 5일 클라우드 세션에서 curl로 받았습니다.
+
 ### web.mit.edu
 
 MIT 강의가 직접 운영하는 웹 페이지입니다.
@@ -192,6 +200,63 @@ MIT 강의가 직접 운영하는 웹 페이지입니다.
   - 노트 5의 식 (5.17)(14쪽)은 괄호 안 첫 항을 $\sin\theta\cos\theta\cos^2\psi$로 적었습니다. 식 (5.15)와 (5.16)의 성분으로 dot product를 계산하면 $\sin\theta\cos\theta\cos^2\phi$입니다. 그래야 둘째 항 $\sin\theta\cos\theta\sin^2\phi$와 더해 셋째 항 $-\sin\theta\cos\theta$를 지우고 결과가 0이 됩니다.
   - 그 밖의 오류 후보(노트 5의 13쪽 문장과 식 (5.78) 등)는 그 부분을 수업에 쓸 때 다시 확인합니다.
 - 가져오는 방법: 2026년 12월 5일 클라우드 세션에서 curl로 받았습니다. 홈페이지와 지난 학기 페이지에는 강사와 조교의 연락처가 있으므로 저장소에 옮기지 않습니다.
+
+### visionbook.mit.edu
+
+MIT에서 쓴 컴퓨터 비전 교재의 웹판입니다.
+수업 3을 만들며 2026년 12월 5일에 추가했습니다.
+`AGENTS.md`의 `.edu` 도메인 규칙에 해당합니다.
+
+- 자료: Antonio Torralba, Phillip Isola, William T. Freeman의 [Foundations of Computer Vision](https://visionbook.mit.edu/)(MIT Press, 2024)입니다. 55장이 모두 웹에 있고, 절, 식, 그림에 번호가 있습니다. [저작권 페이지](https://visionbook.mit.edu/copyright.html)는 Creative Commons BY-NC-ND 4.0 라이선스와 ISBN 978-0-262-04897-2를 적습니다.
+- 고른 이유: 수업 3의 주제를 다루는 `.edu` 자료 네 가지를 비교했습니다. 이 교재, 아래의 CMU 16-385(2020년 봄)와 Stanford CS231A(2025년 봄), 위 ocw.mit.edu의 6.801(2020년 가을)입니다. 이 교재가 가장 최근이고, 모든 장이 공개되어 있고, 라이선스가 있습니다. pinhole camera(5.3절), homogeneous coordinates(38장), intrinsic parameters와 extrinsic parameters와 calibration(39장), epipolar geometry(40.3절), bundle adjustment(44장)를 한 교재에서 다룹니다.
+- 다루지 않는 것: Perspective-n-Point와 eight-point algorithm은 이름으로 나오지 않고, 점의 정규화도 없습니다. 렌즈 왜곡은 39.3.4절에서 말로만 설명합니다. 이런 내용은 아래 CMU 16-385 슬라이드와 영문 위키백과로 보충합니다.
+- 좌표계: 카메라 좌표계는 $X$가 왼쪽, $Y$가 위쪽, $Z$가 앞쪽입니다(그림 39.5). 39.3.1절은 image 배열처럼 원점을 왼쪽 위에 두면 $a$, $b$가 음수가 되고, Python과 OpenCV가 이렇게 둔다고 씁니다. 이 좌표계를 $Z$축으로 180° 돌리면 수업 3의 카메라 좌표계가 되고 $a$, $b$가 양수가 됩니다. 39.4절은 $P_C = R(P_W - T)$로 쓰고 $T$를 카메라의 위치라고 씁니다. Modern Robotics 기호로는 $R = R_{cs}$, $T = p_{sc}$, $p_{cs} = -RT$입니다. 40.3.4절의 $P_2 = RP_1 + T$, $E = T_\times R$, $p_2^{\mathsf T}Ep_1 = 0$(식 (40.3)\~(40.6))은 수업 3과 같은 방향입니다.
+- 수업 3에 쓴 곳: 39.3.1절과 그림 39.5(축의 방향과 pixel 좌표의 원점), 40.3.1절의 식 (40.1)(disparity와 깊이), 40.3.3절(epipole의 정의), 40.3.4절의 식 (40.3)\~(40.6)(essential matrix)입니다. 더 읽을거리에 5.3절, 38장, 39장, 40.3절을 넣었습니다.
+- 틀린 곳: 2026년 12월 5일에 식과 숫자를 numpy로 다시 계산해 확인했습니다.
+  - 40.3.4.1절의 $F = K^{-\mathsf T}EK^{\mathsf T}$는 틀렸습니다. pixel 좌표가 $c = Kp$이므로 $F = K^{-\mathsf T}EK^{-1}$이 맞고, 두 카메라의 $K$가 다르면 $K_2^{-\mathsf T}EK_1^{-1}$입니다. 임의의 카메라로 계산하면 바른 식의 상대 residual은 $4 \times 10^{-20}$, 교재의 식은 $4.4 \times 10^{-3}$이었습니다. 수업 3은 $F$를 아래 CMU 16-385 12강 슬라이드로 확인했습니다.
+  - 40.3.4.3절은 잡음이 있는 $E$에서 epipole을 $E$와 $E^{\mathsf T}$의 가장 작은 eigenvalue의 eigenvector로 구한다고 씁니다. 잡음이 있으면 $\lVert Ee \rVert$를 가장 작게 하는 답은 SVD의 singular vector입니다.
+  - 40.3.2.1절은 $\lambda_{\min} > \lambda_c$로 corner를 고르는 기준을 Harris corner detector로 소개합니다. 이 기준은 Shi와 Tomasi의 기준입니다.
+  - 40.4.1절은 disparity가 카메라 parameter와 관계없다고 쓰지만, 식 (40.1)에 따라 disparity는 $fT/Z$입니다. 이어서 깊이를 $z = 1/d$로 적었는데, $fT$가 빠졌습니다.
+  - 39.6절은 $y_h = -798$에서 $\theta = \arctan(y_h/a) = 14.6°$로 적었습니다. $a \simeq 3103$으로 계산하면 $-14.4°$입니다. 같은 문단은 두 그림을 모두 "on the right"로 부릅니다.
+  - 39.7.2절은 분해의 부호를 고칠 때 $K$의 열 $i$와 $R$의 열 $i$의 부호를 함께 바꾼다고 씁니다. $KR$이 그대로이려면 $K$의 열 $i$와 $R$의 행 $i$를 바꿔야 합니다.
+  - 39.7.5절은 projection matrix를 구하는 데 대응점이 적어도 8개 필요하다고 쓰지만, 39.7.1절은 6개라고 씁니다. 같은 절이 구한 회전행렬은 행렬식이 $-1$입니다. $\arccos(-0.9368)$을 20.5°로 적었지만 이 값은 159.5°이고, 20.5°는 그 보각입니다.
+  - 38.3.3절의 회전행렬 $\begin{bmatrix} \cos\theta & \sin\theta \\ -\sin\theta & \cos\theta \end{bmatrix}$는 $(1, 0)$을 $(\cos\theta, -\sin\theta)$로 보냅니다. $y$축이 위쪽이면 시계 방향의 회전이므로 그림 38.5의 설명(counterclockwise)과 맞지 않습니다.
+  - 5.3.1절은 $m$이 pixel의 열(column), $n$이 행(row)을 가리킨다고 씁니다. 바로 아래 식 $n = -ax + n_0$, $m = ay + m_0$과 그림 39.5에서는 $n$이 가로, $m$이 세로입니다.
+  - 그 밖에 오타와 깨진 참조가 많습니다. 예를 들어 38.2절 제목의 "Heteregenous", 39장의 "intrisic"입니다.
+- 가져오는 방법: 2026년 12월 5일 클라우드 세션에서 curl로 받았습니다. 그림은 HTML이 가리키는 PNG를 따로 받아 확인했습니다.
+
+### www.cs.cmu.edu
+
+Carnegie Mellon University입니다.
+수업 3을 만들며 2026년 12월 5일에 추가했습니다.
+
+- 강의: [16-385 Computer Vision](https://www.cs.cmu.edu/~16385/), 2020년 봄. 강사는 Ioannis Gkioulekas입니다. 강의 자료는 PDF와 PPTX 슬라이드이고, 라이선스는 적혀 있지 않습니다.
+- 고른 이유: cmu.edu에 있는 이 강의 가운데 자료가 모두 올라온 가장 최근 학기입니다. 2025년 가을 학기의 페이지는 sites.google.com에, 슬라이드는 Dropbox에 있어서 `AGENTS.md`의 Sources 절이 허용하는 도메인이 아닙니다.
+- 수업 3에 쓴 곳: [12강](https://www.cs.cmu.edu/~16385/lectures/lecture12.pdf)(114쪽) 85쪽의 $x'^{\mathsf T}Fx = 0$, $F = K'^{-\mathsf T}EK^{-1}$입니다. 위 Foundations of Computer Vision이 $F$를 틀리게 적었으므로 $F$는 이 슬라이드로 확인했습니다. 더 읽을거리에 [10강](https://www.cs.cmu.edu/~16385/lectures/lecture10.pdf)(174쪽, camera matrix와 calibration)과 12강을 넣었습니다. 12강 104쪽은 eight-point algorithm의 단계(점의 정규화, $A$의 SVD, rank 2로 맞추기, 정규화 되돌리기)를 정리합니다.
+- 방향: 12강은 $x' = R(x - t)$, $E = R[t_\times]$로 씁니다(66쪽, 76쪽). 수업 3의 $E = [p]R$과 부호가 반대이고, 같은 조건을 줍니다. $F$의 식은 수업 3과 같은 방향입니다.
+- 틀린 곳:
+  - 10강 153쪽은 $Pc = 0$의 $c$를 "Eigenvector corresponding to smallest Eigenvalue"라고 적었습니다. $3 \times 4$ 행렬 $P$에는 eigenvalue가 없고, 가장 작은 singular value의 right singular vector가 맞습니다. 같은 쪽은 $M = KR$을 QR decomposition으로 구한다고 적었지만, 위 삼각행렬이 앞에 오는 RQ decomposition입니다.
+  - 10강은 "Camera Calibration (a.k.a. Pose Estimation)"이라고 써서, $K$를 모를 때의 calibration과 $K$를 알 때의 자세 추정(PnP)을 한 이름으로 묶습니다.
+  - 12강 85쪽 아래 상자의 첫 줄 $K'^{-\mathsf T}EK^{-1}x = 0$은 앞의 $x'^{\mathsf T}$가 빠졌습니다. 다음 줄 $x'^{\mathsf T}(K'^{-\mathsf T}EK^{-1})x = 0$이 바른 식입니다.
+  - 강의 첫 페이지의 일정표는 3월 30일(W)을 "Bag of works"로 적었습니다. "Bag of words"가 맞고, 2020년 3월 30일은 월요일입니다.
+- 가져오는 방법: 2026년 12월 5일 클라우드 세션에서 curl로 받았습니다. 수식은 슬라이드 그림에 있으므로 pdftotext로 뽑은 글과 함께 쪽 그림을 확인합니다.
+
+### web.stanford.edu
+
+Stanford University입니다.
+수업 3을 준비하며 2026년 12월 5일에 대조했습니다. 수업에는 링크하지 않았습니다.
+
+- 강의: [CS231A Computer Vision, From 3D Perception to 3D Reconstruction and beyond](https://web.stanford.edu/class/cs231a/), 2025년 봄. 강사는 Silvio Savarese와 Jeannette Bohg입니다. 강의 슬라이드가 모두 올라와 있습니다. Kenji Hata와 Silvio Savarese가 쓴 [강의 노트](https://web.stanford.edu/class/cs231a/course_notes.html) 1(Camera Models)과 3(Epipolar Geometry), 2025년 2, 3, 5강 슬라이드를 읽었습니다. 노트 PDF는 2021년 2월에 만들어졌습니다. 라이선스는 적혀 있지 않습니다.
+- 내용: skew가 있는 $K$, DLT와 closed-form 분해, 렌즈 왜곡의 모델, essential matrix와 fundamental matrix, eight-point algorithm과 점의 정규화, rectification을 자세히 다룹니다.
+- 링크하지 않은 이유: 노트 3은 $p^{\mathsf T}Fp' = 0$처럼 수업 3과 반대 방향으로 쓰고, 아래처럼 식의 오류가 여럿 있습니다.
+- 용어가 다른 곳: 노트 1은 $K$를 camera matrix라고 부릅니다. CMU 16-385와 영문 위키백과는 $3 \times 4$ 행렬 $P$를 camera matrix라고 부르고, 수업 3도 그렇게 씁니다. 노트 1은 디지털 image 좌표의 원점을 보통 왼쪽 아래에 둔다고 씁니다. Foundations of Computer Vision 39.3.1절은 image 배열의 원점이 왼쪽 위에 있다고 씁니다.
+- 틀린 곳: 2026년 12월 5일에 임의의 카메라와 점으로 다시 계산해 확인했습니다.
+  - 노트 3에서 식 (9) 다음 문장의 $F = K'^{-\mathsf T}[T_\times]RK^{-1}$은 $K$와 $K'$이 바뀌었습니다. 노트의 방향으로는 $F = K^{-\mathsf T}[T_\times]RK'^{-1}$입니다. 두 카메라의 $K$가 다를 때 적힌 식의 평균 epipolar 거리는 46.1 pixel이었습니다.
+  - 노트 3 식 (11)의 셋째 열은 $u'_i$로 적었지만 식 (10)처럼 $u_i$가 맞습니다.
+  - 노트 3 식 (16)의 $F = T'^{\mathsf T}F_qT$는 $T^{\mathsf T}F_qT'$가 맞습니다. 2025년 5강 슬라이드 44쪽은 바르게 적었습니다. 적힌 식의 평균 epipolar 거리는 49.3 pixel, 바른 식은 0.64 pixel이었습니다.
+  - 노트 3은 정규화한 점에서 원점까지의 평균 제곱 거리를 "2 pixels"라고 쓰지만, 정규화한 좌표에는 단위가 없습니다.
+  - 노트 1은 rigid transformation에 scaling을 넣었습니다. scaling은 거리를 바꾸므로 rigid transformation이 아닙니다. 식 (17)의 $\lambda$는 정의되지 않았습니다. closed-form 분해의 $\rho = \pm$는 부호를 정하지 않았는데, $T_z > 0$이 되도록 고르면 맞습니다.
+- 가져오는 방법: 2026년 12월 5일 클라우드 세션에서 curl로 받았습니다.
 
 ### textbooks.math.gatech.edu
 
@@ -290,6 +355,13 @@ Jinyong Jeong의 블로그입니다.
 - 그 밖의 SLAM 글: "Bundle Adjustment의 Jacobian 계산", "Camera Models and distortion", "Opencv Camera model 정리", "IMU Filter (AHRS)", KAIST Urban 데이터셋으로 한 Visual SLAM 비교, Ceres Solver 튜토리얼입니다. IMU Filter와 Ceres Solver 글은 슬라이드와 외부 자료를 가리키는 짧은 글입니다.
 - 용어: 글 대부분이 용어를 영어 그대로 씁니다. 대소문자를 가리지 않고 세면 24편에서 Kalman은 69회, 칼만은 0회입니다. Jacobian은 78회, 자코비안은 0회입니다. landmark는 145회, 랜드마크는 0회입니다. 한국어 표기 후보와 맞은 횟수는 [용어집](/lessons/glossary)에 더했습니다.
 - 쓸 곳 후보: Modern Robotics 13.4절(Odometry, 2017년판 546쪽)은 오도메트리 추정값을 다른 센서와 함께 칼만 필터(Kalman filter)나 파티클 필터(particle filter) 같은 추정 틀에서 다루는 편이 낫다고만 쓰고, 필터는 설명하지 않습니다. 칼만 필터, 파티클 필터, SLAM 주제에서 이 빈 곳을 강의 정리 글로 채웁니다. SE(3) 글은 교재 3.2.1절(식 (3.19)\~(3.21), 69쪽)과 3.3.1절의 정의 3.13(89쪽) 앞에 놓을 선행지식입니다.
+- 수업 3에 쓴 글: 2026년 12월 5일에 SLAM 태그의 두 편을 끝까지 읽었습니다. 교재 예제 3.19(2017년판 95\~97쪽)는 카메라가 자세를 잰다고 가정만 하고 카메라의 모델은 다루지 않습니다. 두 글이 그 빈 곳을 채웁니다.
+  - [Opencv Camera model 정리](https://jinyongjeong.github.io/2020/06/19/SLAM-Opencv-Camera-model-%EC%A0%95%EB%A6%AC/)(2020년 6월 19일): $[x\ y\ z]^{\mathsf T} = R[X\ Y\ Z]^{\mathsf T} + t$, $x' = x/z$, $u = f_x x' + c_x$, $v = f_y y' + c_y$로 쓰고, image의 원점은 보통 왼쪽 위에 있다고 씁니다. normalized image plane은 원점에서 거리가 1인 평면이라고 설명합니다. 렌즈 왜곡을 넣은 식과 fisheye(equidistant) 모델의 식도 있습니다. 수업 3의 pinhole camera model 절이 축의 방향을 설명하며 인용합니다. 글의 참고 문헌은 OpenCV 문서(docs.opencv.org)입니다.
+    - 틀린 곳: 본문 제목이 "[SLAM\} Opencv Camera model 정리"입니다. "global coordinate에서 카메라의 rotation과 translation이 각각 $R$, $t$라면"이라고 쓰지만, 위 식의 $t$는 세계 좌표계의 원점을 카메라 좌표계에서 본 좌표이고 카메라의 위치는 $-R^{\mathsf T}t$입니다. 영문 위키백과 Camera resectioning 문서가 경고하는 혼동과 같습니다. 둘째 식은 $R[X\ Y\ z]^{\mathsf T}$처럼 $Z$를 소문자로 적었습니다. normalized image plane의 $x'$, $y'$을 pixel의 좌표라고 부르는 곳이 있습니다. fisheye 모델의 $u = f_x(x' + ay') + c_x$에서 $a$는 OpenCV의 skew 계수 $\alpha$인데, 같은 절에서 쓴 $a = x/z$와 글자가 같습니다. 오타로 "lay"(ray), "초첨거리", "입시각"이 있습니다.
+  - [Camera Models and distortion (Perspective, Fisheye, Omni)](https://jinyongjeong.github.io/2020/06/15/Camera_and_distortion_model/)(2020년 6월 15일): perspective, stereographic, equidistance, equisolid angle, orthogonal 투영의 식($r = f\tan\theta$ 등), unified(omni) 모델, radial distortion과 tangential distortion의 식을 정리합니다. 수업 3의 더 읽을거리에 넣었습니다.
+    - 틀린 곳: omni 모델은 새 좌표계의 중심을 $C_\epsilon = (0, 0, \epsilon)$으로 적었지만, 바로 아래 식 $P_\epsilon = (x_s, y_s, z_s + \epsilon)$에 맞는 중심은 $(0, 0, -\epsilon)$입니다. 수업 3의 더 읽을거리에도 적었습니다. $\epsilon$을 정하는 $d$를 conic의 foci라고 부르지만, $d$는 두 초점 사이의 거리입니다. normalized image coordinates의 점을 pixel이라고 부릅니다. 수식의 곱셈 기호 몇 개가 위첨자 별표($k_{1}^{*}$)로 보입니다. 오타로 "VIsual", "Catadioptic", "Pincusion"이 있습니다.
+    - 부정확한 곳: radial distortion을 렌즈 중앙부와 바깥 영역의 굴절률 차이로 설명합니다. Stanford CS231A 노트 1의 6절과 2025년 3강 슬라이드는 optical axis에서 멀어질수록 배율이 달라지는 현상으로 설명합니다.
+  - 왜곡 모델의 꼴: 두 글은 OpenCV처럼 $x_d = x(1 + k_1r^2 + k_2r^4 + k_3r^6)$으로 곱합니다. CMU 16-385 10강과 Stanford CS231A는 $x'' = x'/\lambda$, $\lambda = 1 + k_1r^2 + \cdots$처럼 나눕니다. 같은 $k_1 > 0$이 두 꼴에서 점을 반대 방향으로 옮깁니다. $k_1 = 0.1$, $r = 0.8$이면 곱하는 꼴은 0.8512, 나누는 꼴은 0.7519입니다. 계수를 옮겨 쓸 때는 어느 꼴인지 먼저 확인합니다.
 - 가져오는 방법: 2026년 12월 4일 클라우드 세션에서 curl로 바로 받았습니다. robots.txt는 모든 경로를 허용합니다. `tools/terms/crawl.py`가 태그 페이지(`/tag/SLAM/`, `/tag/math/`, `/tag/paper/`)에서 글 주소를 모읍니다.
 
 ## 참고만 하는 자료
