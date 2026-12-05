@@ -1,6 +1,6 @@
 # HANDOFF
 
-마지막 갱신: 2026-12-05 16:25 KST. 작업자: Claude Code(클라우드 세션).
+마지막 갱신: 2026-12-05 16:37 KST. 작업자: Claude Code(클라우드 세션).
 
 ## 진행 중인 요청
 
@@ -53,8 +53,11 @@
     - 참고만 하는 자료: https://www.intel.com/content/www/us/en/learn/what-is-computer-vision.html
 22. Deep Learning 교재의 웹판(https://www.deeplearningbook.org/)과 함께 GitHub 저장소 https://github.com/janishar/mit-deep-learning-book-pdf 도 핵심 학습 자료로 씁니다. 학습자 원문: "https://www.deeplearningbook.org/ 과 더불어 https://github.com/janishar/mit-deep-learning-book-pdf도 핵심 학습 자료로 취급". 명단, AGENTS.md, 수업 1에 반영했습니다. main에는 아직 합치지 않았습니다.
 23. Turborepo(https://turborepo.dev/)를 적용해도 지장이 없으면 프로젝트에 설치합니다. 학습자 원문: "https://turborepo.dev/ 적용해도 지장 없으면 프로젝트에 설치". turbo 2.11.11은 이미 설치되어 있었습니다(shadcn/ui 모노레포 템플릿). 지장이 없음을 확인하고 최신판 2.11.13으로 올렸습니다. main에는 아직 합치지 않았습니다.
+24. Turborepo와 Next.js의 익명 사용 통계(telemetry)를 끕니다. 그리고 20번부터 23번까지의 작업을 PR로 만들어 main에 합치고 GitHub Pages 배포를 확인합니다. 21번의 컴퓨터 비전 학습 자료도 여기에 들어 있습니다. 학습자 원문: "`pnpm exec turbo telemetry disable`", "https://nextjs.org/telemetry#how-do-i-opt-out", "Computer Vision 학습 자료도 PR -> merge -> GitHub Pages 배포". 진행 중입니다.
 
 ## 상태
+
+- 24번: 2026-12-05 16:34 KST부터 Claude Code 클라우드 세션에서 하고 있습니다. 사용 통계를 끄는 설정을 넣고, 브랜치 `claude/keen-davinci-l8if32`를 PR로 만들어 main에 합친 뒤 Pages 배포를 확인합니다.
 
 - 23번: 2026-12-05 15:00부터 16:25 KST까지 Claude Code 클라우드 세션에서 했습니다. 브랜치 `claude/keen-davinci-l8if32`에 push했고 main에는 아직 합치지 않았습니다.
   - 읽기: turborepo.dev의 문서 색인(llms.txt)과 다음 문서를 끝까지 읽었습니다. 설치(Installation), 판 올리기(Upgrading), 지원 범위(Support policy), turbo.json 설정 전체(Configuring turbo.json), 익명 사용 통계(Telemetry), AI 도구와 쓰기(Using AI with Turborepo), codemod, `turbo docs`입니다. 2.11.11과 2.11.13 사이의 커밋 42개도 읽었습니다. 호환을 깨는 변경은 없었습니다.
