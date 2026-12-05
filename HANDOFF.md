@@ -1,6 +1,6 @@
 # HANDOFF
 
-마지막 갱신: 2026-12-05 11:30 KST. 작업자: Claude Code(클라우드 세션).
+마지막 갱신: 2026-12-05 11:35 KST. 작업자: Claude Code(클라우드 세션).
 
 ## 진행 중인 요청
 
@@ -51,10 +51,13 @@
     - 참고만 하는 자료: https://azure.microsoft.com/en-us/resources/cloud-computing-dictionary/what-is-computer-vision/
     - 참고만 하는 자료: https://aws.amazon.com/what-is/computer-vision/
     - 참고만 하는 자료: https://www.intel.com/content/www/us/en/learn/what-is-computer-vision.html
+22. Deep Learning 교재의 웹판(https://www.deeplearningbook.org/)과 함께 GitHub 저장소 https://github.com/janishar/mit-deep-learning-book-pdf 도 핵심 학습 자료로 씁니다. 학습자 원문: "https://www.deeplearningbook.org/ 과 더불어 https://github.com/janishar/mit-deep-learning-book-pdf도 핵심 학습 자료로 취급". 진행 중입니다.
 
 ## 상태
 
-- 21번: 2026-12-05 10:50부터 11:30 KST까지 Claude Code 클라우드 세션에서 했습니다. 브랜치 `claude/keen-davinci-l8if32`에 push했고 main에는 아직 합치지 않았습니다.
+- 22번: 2026-12-05 11:35 KST에 Claude Code 클라우드 세션에서 시작했습니다. 저장소의 README와 파일 목록을 끝까지 읽고, PDF의 쪽 번호와 내용을 웹판과 대조합니다. 결과는 명단의 교재 절과 AGENTS.md의 Course material에 적습니다.
+
+- 21번: 2026-12-05 10:50부터 11:21 KST까지 Claude Code 클라우드 세션에서 했습니다. 브랜치 `claude/keen-davinci-l8if32`에 push했고 main에는 아직 합치지 않았습니다.
   - 읽기: 아홉 페이지를 끝까지 읽었습니다. 위키백과 판은 Outline 1349613121, Pose 1359658706, Feature 1380968617, Fundamental matrix 1388299003입니다. Pose 문서가 옮겨 보여 주는 Camera resectioning 문서(1370686483)와, Fundamental matrix 문서가 가리키는 Essential matrix 문서(1388274755)도 끝까지 읽었습니다. MediaWiki API가 HTTP 429를 한 번 돌려주어 Retry-After만큼 기다려 받았습니다.
   - 참고만 하는 자료: 네 곳은 curl로 받았습니다. www.intel.com은 curl에 HTTP 403(Access Denied)을 돌려주어, 자동화를 숨기지 않은 headless Chromium(Playwright)으로 열었습니다. Azure와 Intel의 접힌 FAQ 답은 페이지의 JSON-LD에서 읽었습니다. 정의와 예를 Deep Learning 교재 1장, 9장, 12장(웹판)과 대조해 틀린 곳을 명단의 "참고만 하는 자료" 절에 적었습니다. 수업의 근거로는 쓰지 않았습니다.
   - 위키백과의 틀린 곳: Fundamental matrix 문서 세 곳(짧은 설명의 오타, 유도가 빠진 절, 한쪽 방향만 보인 증명), Essential matrix 문서 한 곳(관계식과 정의의 관례가 섞임), Outline 문서 두 곳(빈 절, RANSAC의 분류)입니다. Fundamental matrix 문서의 성질은 임의로 만든 카메라 200쌍으로, Essential matrix 문서의 관례 문제는 500번의 비교로 확인했습니다.
