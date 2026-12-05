@@ -1,6 +1,6 @@
 # HANDOFF
 
-마지막 갱신: 2026-12-05 16:12 KST. 작업자: Claude Code(클라우드 세션).
+마지막 갱신: 2026-12-05 16:25 KST. 작업자: Claude Code(클라우드 세션).
 
 ## 진행 중인 요청
 
@@ -56,7 +56,7 @@
 
 ## 상태
 
-- 23번: 2026-12-05 15:00부터 16:12 KST까지 Claude Code 클라우드 세션에서 했습니다. 브랜치 `claude/keen-davinci-l8if32`에 push했고 main에는 아직 합치지 않았습니다.
+- 23번: 2026-12-05 15:00부터 16:25 KST까지 Claude Code 클라우드 세션에서 했습니다. 브랜치 `claude/keen-davinci-l8if32`에 push했고 main에는 아직 합치지 않았습니다.
   - 읽기: turborepo.dev의 문서 색인(llms.txt)과 다음 문서를 끝까지 읽었습니다. 설치(Installation), 판 올리기(Upgrading), 지원 범위(Support policy), turbo.json 설정 전체(Configuring turbo.json), 익명 사용 통계(Telemetry), AI 도구와 쓰기(Using AI with Turborepo), codemod, `turbo docs`입니다. 2.11.11과 2.11.13 사이의 커밋 42개도 읽었습니다. 호환을 깨는 변경은 없었습니다.
   - 원래 상태: turbo 2.11.11은 이미 설치되어 있었습니다. shadcn/ui 모노레포 템플릿이 넣은 것입니다. 루트의 `pnpm build`, `pnpm test`, `pnpm lint`, `pnpm typecheck`, `pnpm dev`가 turbo를 부릅니다. Pages workflow의 마지막 로그(12월 4일)에서도 `turbo test`와 `turbo build`가 경고 없이 돌았습니다.
   - 지원 범위: 문서는 pnpm 8 이상, Linux, macOS, Windows x64를 지원한다고 씁니다. Windows용 바이너리는 C 런타임 라이브러리(Visual C++ 재배포 패키지)가 필요합니다. turbo의 핵심 기능은 Node.js 판과 관계가 없습니다. 이 저장소의 lockfile은 9.0 형식입니다.
@@ -65,6 +65,7 @@
   - 캐시: 파일 12곳과 환경 변수 3가지를 하나씩 바꿔 보고 해시가 바뀌는 작업을 쟀습니다. 수업 MDX나 명단을 고치면 두 사이트의 build만 다시 돕니다. 위젯을 고치면 두 사이트의 build, lint, typecheck가 다시 돌고, kinematics를 고치면 test도 다시 돕니다. README.md, HANDOFF.md, `tools/`를 고치면 다시 도는 작업이 없습니다. Pages 변수(BASE_PATH 등)가 다르면 build 캐시가 따로 생깁니다. `turbo.json`에 없는 환경 변수는 해시에 들지 않고, strict 모드라서 작업 안에서도 보이지 않습니다. loose 모드로 돌리면 보입니다.
   - 켜지 않은 것: `agentGuidance`는 끈 채로 두었습니다. 켜면 에이전트가 turbo를 실행할 때마다 turbo가 AGENTS.md에 자기 블록을 쓰고 고칩니다. 원격 캐시(Remote Cache)는 Vercel 계정 연결이 필요해서 쓰지 않습니다. 익명 사용 통계는 기본값(켜짐)으로 두었습니다. 이 세션의 검사에서만 `TURBO_TELEMETRY_DISABLED=1`로 껐습니다.
   - 기록: AGENTS.md의 Stack 절에 Turborepo 항목을 넣었습니다. 판 맞추기, 판별 문서의 위치, 캐시와 환경 변수 규칙, agentGuidance와 통계를 적었습니다. README.md 2절에는 캐시, `pnpm install`, 통계 끄는 법을 적었습니다.
+  - 결과 페이지(학습자 계정에서만 열림): https://claude.ai/artifact/EgjQAUfpF7uQTvxiv7wZDk. 16:25 KST에 판 1796455523-bdee로 게시했습니다. 위의 확인과 캐시 실험에서 잰 값만 씁니다. 고를 수 있는 경우는 16가지입니다(아무것도 바꾸지 않음, 파일 12곳, 환경 변수 3가지). 하나를 고르면 작업 28개의 그래프에서 해시가 바뀌는 작업이 산호색으로 바뀌고, 다시 도는 작업과 캐시에서 되살리는 작업의 수가 나옵니다. 작업을 누르면 명령, 먼저 끝날 작업, 뒤에 오는 작업, 해시에 드는 파일 수와 변수가 나옵니다. 2.11.11과 2.11.13의 비교 표, strict 모드와 loose 모드에서 시험 작업이 찍은 실제 출력, 켜지 않은 것, PC에서 해 볼 다섯 단계도 있습니다. 390px, 720px, 1280px 폭에서 스크립트 오류, 가로 넘침, 그래프 글자 겹침이 없었고, 8가지 경우의 결과 문장이 잰 값과 맞았습니다.
   - 따로 찾은 문제: `pnpm lint`는 apps/web와 packages/ui에서 설정 파일 2개씩만 검사합니다. 공용 ESLint 설정(`packages/eslint-config/base.js`)에 `.ts`, `.tsx`를 가리키는 `files` 항목이 없어서 TypeScript 파일을 검사하지 않습니다. turbo 판과 관계없는 기존 문제입니다(다음 단계 20).
   - 학습자 PC: 이 세션에서 쓸 수 있는 PC 폴더가 없어서 Windows에서는 확인하지 못했습니다(다음 단계 18).
 
