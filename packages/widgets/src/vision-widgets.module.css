@@ -1,0 +1,251 @@
+/*
+ * Robot vision widgets (pinhole camera, epipolar geometry). The root element also
+ * carries .root from exp-widgets.module.css for the shared layout, controls and
+ * readouts. Colours are variables on .root here; dark themes override them on
+ * `:global(.dark) .root` (Next.js, next-themes) and `:global([data-theme="dark"]) .root`
+ * (Docusaurus). Light colours keep at least 3:1 contrast on a dimmed light background.
+ */
+.root {
+  --vis-cam1: #2563eb;
+  --vis-cam2: #c2410c;
+  --vis-point: #dc2626;
+  --vis-epi: #9333ea;
+}
+
+:global(.dark) .root,
+:global([data-theme="dark"]) .root {
+  --vis-cam1: #60a5fa;
+  --vis-cam2: #fb923c;
+  --vis-point: #f87171;
+  --vis-epi: #c084fc;
+}
+
+.views {
+  display: grid;
+  gap: 0.75rem;
+  grid-template-columns: minmax(0, 1fr);
+  justify-items: center;
+}
+
+.view {
+  display: grid;
+  gap: 0.25rem;
+  width: 100%;
+  max-width: 460px;
+  margin: 0;
+}
+
+.view figcaption {
+  color: var(--exp-muted);
+  font-size: 0.8rem;
+  text-align: center;
+}
+
+.topView,
+.image {
+  width: 100%;
+  touch-action: none;
+  border-radius: 0.5rem;
+}
+
+.topView {
+  aspect-ratio: 1;
+}
+
+.image {
+  aspect-ratio: 4 / 3;
+}
+
+.draggable {
+  cursor: crosshair;
+}
+
+.topView:focus-visible,
+.image:focus-visible {
+  outline: 2px solid var(--vis-cam1);
+  outline-offset: 2px;
+}
+
+/* Lines keep the same on-screen width whatever the scene size. */
+.topView line,
+.topView polyline,
+.topView polygon,
+.topView path,
+.topView circle,
+.image line,
+.image polyline,
+.image polygon,
+.image path,
+.image circle {
+  vector-effect: non-scaling-stroke;
+}
+
+.frame {
+  fill: color-mix(in srgb, currentColor 3%, transparent);
+  stroke: var(--exp-faint);
+  stroke-width: 1.5px;
+}
+
+.grid {
+  stroke: var(--exp-border);
+  stroke-width: 1px;
+}
+
+.principal {
+  stroke: var(--exp-muted);
+  stroke-width: 1px;
+}
+
+.floor {
+  fill: color-mix(in srgb, var(--vis-cam1) 12%, transparent);
+  stroke: color-mix(in srgb, var(--vis-cam1) 45%, transparent);
+  stroke-width: 1px;
+}
+
+.cubeFloor {
+  fill: color-mix(in srgb, currentColor 10%, transparent);
+  stroke: currentColor;
+  stroke-width: 1.5px;
+}
+
+.edge {
+  stroke: currentColor;
+  stroke-width: 1.75px;
+  stroke-linecap: round;
+}
+
+.edgeHidden {
+  stroke: var(--exp-faint);
+  stroke-width: 1px;
+  stroke-dasharray: 4 3;
+}
+
+.cam1 {
+  fill: var(--vis-cam1);
+  stroke: var(--vis-cam1);
+}
+
+.cam2 {
+  fill: var(--vis-cam2);
+  stroke: var(--vis-cam2);
+}
+
+.axisCam1,
+.axisCam2,
+.ray1,
+.ray2,
+.edgeRay {
+  fill: none;
+  stroke-linecap: round;
+}
+
+.axisCam1 {
+  stroke: var(--vis-cam1);
+  stroke-width: 2.5px;
+}
+
+.axisCam2 {
+  stroke: var(--vis-cam2);
+  stroke-width: 2.5px;
+}
+
+.ray1 {
+  stroke: var(--vis-cam1);
+  stroke-width: 1.5px;
+}
+
+.ray2 {
+  stroke: var(--vis-cam2);
+  stroke-width: 1.5px;
+}
+
+.edgeRay {
+  stroke: var(--exp-muted);
+  stroke-width: 1px;
+  stroke-dasharray: 5 4;
+}
+
+.baseline {
+  stroke: currentColor;
+  stroke-width: 1.5px;
+  stroke-dasharray: 2 3;
+}
+
+.point {
+  fill: var(--vis-point);
+  stroke: var(--exp-surface);
+  stroke-width: 1px;
+}
+
+.pointHollow {
+  fill: none;
+  stroke: var(--vis-point);
+  stroke-width: 2px;
+}
+
+.epiLine {
+  stroke: var(--vis-epi);
+  stroke-width: 2px;
+}
+
+.epiTrace {
+  fill: none;
+  stroke: var(--vis-point);
+  stroke-width: 3px;
+  stroke-linecap: round;
+  opacity: 0.35;
+}
+
+.epipole {
+  fill: none;
+  stroke: var(--vis-epi);
+  stroke-width: 2px;
+}
+
+.label {
+  fill: currentColor;
+  font-family: inherit;
+}
+
+.labelMuted {
+  fill: var(--exp-muted);
+  font-family: inherit;
+}
+
+.labelEpi {
+  fill: var(--vis-epi);
+  font-family: inherit;
+}
+
+.select {
+  width: 100%;
+  padding: 0.25rem 0.35rem;
+  border: 1px solid var(--exp-border);
+  border-radius: 0.375rem;
+  background: transparent;
+  color: inherit;
+  font: inherit;
+}
+
+.select option {
+  color: initial;
+}
+
+.note {
+  margin: 0;
+  color: var(--exp-muted);
+  font-size: 0.85rem;
+}
+
+.warn {
+  margin: 0;
+  color: var(--vis-point);
+  font-size: 0.85rem;
+}
+
+/* Wide widgets: the drawings on the left, controls and numbers on the right. */
+@container (min-width: 820px) {
+  .views {
+    justify-items: stretch;
+  }
+}

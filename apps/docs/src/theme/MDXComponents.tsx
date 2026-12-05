@@ -1,4 +1,6 @@
 import MDXComponents from "@theme-original/MDXComponents"
+import { EpipolarGeometry } from "@workspace/widgets/epipolar-geometry"
+import { PinholeCamera } from "@workspace/widgets/pinhole-camera"
 import { Planar3RArm } from "@workspace/widgets/planar-3r-arm"
 import { RotationExp } from "@workspace/widgets/rotation-exp"
 import { ScrewMotion } from "@workspace/widgets/screw-motion"
@@ -10,4 +12,6 @@ export default {
   Planar3RArm,
   RotationExp,
   ScrewMotion,
+  PinholeCamera,
+  EpipolarGeometry,
 }
