@@ -175,3 +175,37 @@ export function fkInSpace(m: Mat4, screwAxes: Vec6[], thetas: number[]): Mat4 {
   }
   return t
 }
+
+/** RpToTrans.m: rotation matrix and position vector to a 4x4 transformation matrix. */
+export function rpToTrans(r: Mat3, p: Vec3): Mat4 {
+  return [
+    [r[0][0], r[0][1], r[0][2], p[0]],
+    [r[1][0], r[1][1], r[1][2], p[1]],
+    [r[2][0], r[2][1], r[2][2], p[2]],
+    [0, 0, 0, 1],
+  ]
+}
+
+/** TransToRp.m: split a transformation matrix into its rotation and position. */
+export function transToRp(t: Mat4): { r: Mat3; p: Vec3 } {
+  return {
+    r: [
+      [t[0][0], t[0][1], t[0][2]],
+      [t[1][0], t[1][1], t[1][2]],
+      [t[2][0], t[2][1], t[2][2]],
+    ],
+    p: [t[0][3], t[1][3], t[2][3]],
+  }
+}
+
+/** TransInv.m: inverse of a transformation matrix, [R^T, -R^T p; 0, 1] (Eq. 3.64). */
+export function transInv(t: Mat4): Mat4 {
+  const { r, p } = transToRp(t)
+  const rt: Mat3 = [
+    [r[0][0], r[1][0], r[2][0]],
+    [r[0][1], r[1][1], r[2][1]],
+    [r[0][2], r[1][2], r[2][2]],
+  ]
+  const q = mulVec3(rt, p)
+  return rpToTrans(rt, [-q[0], -q[1], -q[2]])
+}
