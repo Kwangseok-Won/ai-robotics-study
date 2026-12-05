@@ -2,6 +2,7 @@ import Link from "next/link"
 
 import { Badge } from "@workspace/ui/components/badge"
 
+import { DisplayMenu } from "@/components/display-menu"
 import { LessonNav } from "@/components/lesson-nav"
 import { MobileLessonNav } from "@/components/mobile-lesson-nav"
 import { listLessons } from "@/lib/lessons"
@@ -21,14 +22,19 @@ export default async function LessonsLayout({
   return (
     <div className="min-h-svh">
       <header className="sticky top-0 z-20 border-b bg-background/90 backdrop-blur">
-        <div className="mx-auto flex h-14 max-w-7xl items-center gap-3 px-4">
-          <Link href="/lessons" className="font-semibold">
+        {/* Narrow gaps on phones keep the title, the links and the display menu on
+            one line at 390 px; narrower screens wrap the title between words. */}
+        <div className="mx-auto flex h-14 max-w-7xl items-center gap-2 px-4 sm:gap-3">
+          <Link
+            href="/lessons"
+            className="font-semibold text-balance break-keep"
+          >
             AI 로보틱스 학습 노트
           </Link>
           <Badge variant="secondary" className="hidden sm:inline-flex">
             Next.js + shadcn/ui
           </Badge>
-          <nav className="ml-auto flex items-center gap-4 text-sm text-muted-foreground">
+          <nav className="ml-auto flex items-center gap-3 text-sm whitespace-nowrap text-muted-foreground sm:gap-4">
             {docusaurusUrl && (
               <a className="hover:text-foreground" href={docusaurusUrl}>
                 Docusaurus 판
@@ -41,6 +47,7 @@ export default async function LessonsLayout({
               GitHub
             </a>
           </nav>
+          <DisplayMenu />
         </div>
       </header>
       <div className="mx-auto grid max-w-7xl grid-cols-1 gap-8 px-4 lg:grid-cols-[14rem_minmax(0,1fr)]">

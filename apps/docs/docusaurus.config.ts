@@ -1,6 +1,7 @@
 import { themes as prismThemes } from "prism-react-renderer"
-import type { Config } from "@docusaurus/types"
+import type { Config, LoadContext, Plugin } from "@docusaurus/types"
 import type * as Preset from "@docusaurus/preset-classic"
+import { displayInlineScript } from "@workspace/display"
 import remarkMath from "remark-math"
 import rehypeMathjax from "rehype-mathjax/svg"
 
@@ -9,6 +10,30 @@ import rehypeMathjax from "rehype-mathjax/svg"
 // /ai-robotics-study/docusaurus/ (DOCS_BASE_URL) next to the Next.js site
 // (NEXTJS_URL). Local builds keep "/" and leave the cross link out.
 const nextjsUrl = process.env.NEXTJS_URL
+
+// Theme and brightness are shared with the Next.js site (packages/display). The
+// script in <head> runs before Docusaurus's own colour-mode script in <body>: it
+// applies the stored brightness and copies the shared theme choice into
+// Docusaurus's key ("theme" plus the site's storage namespace).
+function displaySettings({ siteStorage }: LoadContext): Plugin {
+  return {
+    name: "display-settings",
+    injectHtmlTags() {
+      return {
+        headTags: [
+          {
+            tagName: "script",
+            innerHTML: displayInlineScript(
+              siteStorage.type === "localStorage"
+                ? { docusaurusThemeKey: `theme${siteStorage.namespace}` }
+                : {}
+            ),
+          },
+        ],
+      }
+    },
+  }
+}
 
 const config: Config = {
   title: "AI 로보틱스 학습 노트",
@@ -32,6 +57,9 @@ const config: Config = {
     defaultLocale: "ko",
     locales: ["ko"],
   },
+
+  plugins: [displaySettings],
+  clientModules: ["./src/display-sync.ts"],
 
   presets: [
     [
@@ -80,6 +108,9 @@ const config: Config = {
           label: "GitHub",
           position: "right",
         },
+        // Brightness of the theme in use, next to the colour-mode button
+        // (src/theme/NavbarItem/ComponentTypes.tsx).
+        { type: "custom-brightness", position: "right" },
       ],
     },
     footer: {

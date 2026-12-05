@@ -3,6 +3,7 @@ import localFont from "next/font/local"
 
 import "@workspace/ui/globals.css"
 import { ThemeProvider } from "@/components/theme-provider"
+import { displayInlineScript } from "@workspace/display"
 import { cn } from "@workspace/ui/lib/utils"
 
 // Geist comes from the `geist` package, so builds need no access to Google Fonts
@@ -41,6 +42,10 @@ export default function RootLayout({
         geist.variable
       )}
     >
+      <head>
+        {/* Applies the stored brightness before the first paint. */}
+        <script dangerouslySetInnerHTML={{ __html: displayInlineScript() }} />
+      </head>
       <body>
         <ThemeProvider>{children}</ThemeProvider>
       </body>

@@ -15,6 +15,7 @@ const nextConfig: NextConfig = {
     "@workspace/ui",
     "@workspace/widgets",
     "@workspace/kinematics",
+    "@workspace/display",
   ],
   // MathJax reads its own package.json at run time, which breaks when it is bundled.
   serverExternalPackages: ["rehype-mathjax", "mathjax-full"],

@@ -1,0 +1,76 @@
+/* The brightness control of the navbar; Infima supplies the dropdown itself. */
+
+.dropdown {
+  padding-left: 0.25rem;
+  padding-right: 0.25rem;
+}
+
+/* Same size and hover as the colour-mode button next to it. */
+.trigger {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 2rem;
+  height: 2rem;
+  border-radius: 50%;
+  color: var(--ifm-navbar-link-color);
+  transition: background var(--ifm-transition-fast);
+  -webkit-tap-highlight-color: transparent;
+}
+
+.trigger:hover {
+  background: var(--ifm-color-emphasis-200);
+}
+
+.panel {
+  width: 17rem;
+  padding: 0.75rem 1rem;
+  font-weight: normal;
+}
+
+.controls {
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+}
+
+.header,
+.footer {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem;
+}
+
+.label {
+  font-size: 0.875rem;
+  font-weight: var(--ifm-font-weight-semibold);
+}
+
+.value {
+  font-variant-numeric: tabular-nums;
+}
+
+.slider {
+  width: 100%;
+  margin: 0.25rem 0;
+  accent-color: var(--ifm-color-primary);
+}
+
+.hint {
+  font-size: 0.8rem;
+  line-height: 1.4;
+  color: var(--ifm-font-color-secondary);
+  /* Wrap Korean between words, not inside one. */
+  word-break: keep-all;
+}
+
+.footer .hint {
+  flex: 1;
+}
+
+/* Inside the mobile sidebar, aligned with the menu links. */
+.mobile {
+  padding: var(--ifm-menu-link-padding-vertical)
+    var(--ifm-menu-link-padding-horizontal);
+}

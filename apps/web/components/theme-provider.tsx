@@ -3,6 +3,8 @@
 import * as React from "react"
 import { ThemeProvider as NextThemesProvider, useTheme } from "next-themes"
 
+import { THEME_STORAGE_KEY, syncBrightnessAcrossTabs } from "@workspace/display"
+
 function ThemeProvider({
   children,
   ...props
@@ -13,12 +15,21 @@ function ThemeProvider({
       defaultTheme="system"
       enableSystem
       disableTransitionOnChange
+      // Shared with the Docusaurus site (packages/display).
+      storageKey={THEME_STORAGE_KEY}
       {...props}
     >
       <ThemeHotkey />
+      <BrightnessSync />
       {children}
     </NextThemesProvider>
   )
+}
+
+/** Follow brightness changes made in other tabs of either site. */
+function BrightnessSync() {
+  React.useEffect(() => syncBrightnessAcrossTabs(), [])
+  return null
 }
 
 function isTypingTarget(target: EventTarget | null) {
