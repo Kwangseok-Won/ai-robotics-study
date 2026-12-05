@@ -1,6 +1,6 @@
 # HANDOFF
 
-마지막 갱신: 2026-12-05 02:19 KST. 작업자: Claude Code(클라우드 세션).
+마지막 갱신: 2026-12-05 10:16 KST. 작업자: Claude Code(클라우드 세션).
 
 ## 진행 중인 요청
 
@@ -54,6 +54,7 @@
   - 수업: 수업 1에 ILA 3.1~3.4절과 5.5절, Erdman Linear Algebra 2.3절, 위키백과 Robotics, 8.286 노트 2와 3을 더했습니다. 수업 2에 ILA 3.4절, 4.3절, 5.3~5.4절, 6.1절, 6.3절, 6.4절과 Erdman Linear Algebra 2.3절, 4장, 15장을 더했습니다. 용어집에 없는 용어(dot product, orthonormal set, composition 등)는 영어로 두었습니다.
   - 위젯: Docusaurus의 수업 1이 390px 폭에서 가로로 19px 넘쳤습니다. 배포된 main에도 있던 문제입니다. 평면 3R 실습의 패널과 관절 각도 입력 칸이 결과 표의 폭만큼 넓어졌기 때문입니다. 수업 2의 위젯과 같은 방법(패널 열 폭 제한, fieldset의 min-width 0, 좁은 폭에서 표 제목 줄바꿈)으로 `packages/widgets/src/planar-3r-arm.module.css`를 고쳤습니다.
   - 확인: `pnpm format:check`, `python3 tools/sources/check_sources.py`(호스트 17개), 테스트 28개, 두 앱의 빌드가 통과했습니다. 두 사이트에서 참고 자료 명단과 수업 1, 2를 390px 폭으로 열어 새 문장, 수식(오류 0), 링크, 가로 넘침 없음을 확인했습니다. Docusaurus의 하이드레이션 오류 #418은 17번에 적은 기존 문제입니다.
+  - 결과 페이지(17번과 같은 주소, 학습자 계정에서만 열림): https://claude.ai/artifact/XyVAjJBqcg4Hc7bXFJyfRm. 10:15 KST에 두 절을 더했습니다. "새로 찾은 틀린 곳"에서는 일곱 가지 오류(교재 부록 D, ILA 예제 5.3.3과 6.3.31, Erdman 정리 20.1.2와 12.3절 Problem (9), 8.286 노트 2와 5)를 값을 바꿔 가며 확인합니다. 부록 D는 임의의 $Q$, $A$, $b$, $c$로 교재의 식, 고친 식, 필요조건을 직접 푼 해를 비교합니다. "교재 위치별 보충 자료"는 24곳을 수업 1, 수업 2, 넣을 후보, 넣지 않음으로 거릅니다. 390px와 1280px 폭에서 스크립트 오류와 가로 넘침이 없었습니다.
 
 - 19번: 2026-12-04 21:05부터 21:13 KST까지 Claude Code 클라우드 세션에서 했습니다. 브랜치 `claude/keen-davinci-l8if32`에 push했습니다. 학습자 요청에 따라 PR #2(https://github.com/Kwangseok-Won/ai-robotics-study/pull/2)로 main에 합쳤습니다.
   - 시도한 경로: curl은 403(`cf-mitigated: challenge`)을 받았습니다. 자동화 표시를 그대로 둔 브라우저(Playwright의 Chromium)는 사람 확인 화면(Turnstile)을 받았고, 25초를 기다려도 저절로 풀리지 않았습니다. 위키독스 공식 API(`https://wikidocs.net/api/v1/toc/5942`)도 같은 확인 화면을 받았습니다. archive.org 조회 API로는 2026-03-09에 저장한 사본이 있지만, 사본을 내려주는 web.archive.org는 클라우드 환경에서 세 번 모두 연결이 끊겼습니다.
