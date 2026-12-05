@@ -13,7 +13,7 @@ description: 수업을 만들 때 참고한 사이트를 도메인별로 모으�
 
 ## 찾는 순서
 
-1. 교재의 해당 절을 끝까지 읽습니다. 교재는 Modern Robotics와 Deep Learning(deeplearningbook.org)입니다.
+1. 교재의 해당 절을 끝까지 읽습니다. 교재는 Modern Robotics와 Deep Learning(deeplearningbook.org 웹판과 그 PDF 인쇄본)입니다.
 2. 영문 위키백과(en.wikipedia.org)에서 같은 주제의 문서를 찾아 끝까지 읽습니다. 문서는 계속 고쳐지므로 읽은 판의 고정 링크(oldid)를 이 명단에 적습니다.
 3. 아래 강의 자료 도메인에서 같은 주제를 찾습니다. 같은 강의가 여러 학기에 있으면, 모든 진도의 자료가 올라와 있고 내용이 정확한 학기 가운데 가장 최근 학기를 고릅니다. 학습자가 학기를 정한 강의는 그 학기를 씁니다.
 4. 교재의 내용이 틀렸거나, 빠졌거나, 어려워서 선행지식이 필요하면 아래 용어 규칙 사이트에서 같은 주제를 찾아 그 내용도 수업에 넣습니다. 수업에는 교재의 어느 절, 쪽, 식을 고치거나 채우거나 준비하는 내용인지 적고, 가져온 페이지의 주소를 붙입니다. 교재가 틀렸다고 쓰기 전에 아래 교재 절의 정오표(errata)를 확인합니다.
@@ -22,20 +22,55 @@ description: 수업을 만들 때 참고한 사이트를 도메인별로 모으�
 
 ## 교재
 
-| 도메인                          | 자료                                                            | 쓴 수업   |
-| ------------------------------- | --------------------------------------------------------------- | --------- |
-| hades.mech.northwestern.edu     | Modern Robotics 교재 PDF(2017년 5월 공개본), 영상 목록          | 수업 1, 2 |
-| modernrobotics.northwestern.edu | Modern Robotics 강의 사이트                                     | 아직 없음 |
-| www.youtube.com, youtu.be       | Modern Robotics 강의 영상(Northwestern 공식 재생목록)           | 수업 1, 2 |
-| github.com                      | Modern Robotics 라이브러리(NxRLab/ModernRobotics, MIT 라이선스) | 수업 1, 2 |
-| www.deeplearningbook.org        | Deep Learning 교재                                              | 수업 1    |
+| 도메인                          | 자료                                                                 | 쓴 수업   |
+| ------------------------------- | -------------------------------------------------------------------- | --------- |
+| hades.mech.northwestern.edu     | Modern Robotics 교재 PDF(2017년 5월 공개본), 영상 목록               | 수업 1, 2 |
+| modernrobotics.northwestern.edu | Modern Robotics 강의 사이트                                          | 아직 없음 |
+| www.youtube.com, youtu.be       | Modern Robotics 강의 영상(Northwestern 공식 재생목록)                | 수업 1, 2 |
+| github.com                      | Modern Robotics 라이브러리(NxRLab/ModernRobotics, MIT 라이선스)      | 수업 1, 2 |
+| www.deeplearningbook.org        | Deep Learning 교재                                                   | 수업 1    |
+| github.com                      | Deep Learning 교재의 PDF 인쇄본(janishar/mit-deep-learning-book-pdf) | 수업 1    |
 
 - 판: 수업의 쪽수와 PDF 링크는 2017년 5월 3일 공개본(`MR.pdf`) 기준입니다. 위키의 [Modern Robotics](https://hades.mech.northwestern.edu/index.php/Modern_Robotics) 페이지가 지금 내려받게 하는 판은 2019년 12월 30일 개정판(`MR-v2.pdf`)입니다. 2026년 12월 4일에 수업 1, 2가 인용한 곳을 두 판에서 비교했습니다. 절, 식, 예제 번호와 PDF의 쪽 번호는 같습니다. 인쇄된 쪽 번호는 개정판이 2쪽 작습니다. 예를 들어 식 (4.14)는 2017년판 142쪽, 개정판 140쪽에 있습니다. 두 판의 목차(항목 200개)를 비교하면 쪽 차이는 위치마다 다릅니다. 3장부터 8.7절까지는 개정판이 2쪽 작습니다(8.4절만 1쪽). 8.8절부터는 개정판이 1\~2쪽 크고, 9장부터 13장까지는 2쪽 큽니다. 예를 들어 10.7절은 2017년판 392쪽, 개정판 394쪽입니다. 9장부터는 PDF의 쪽 번호도 4쪽 차이가 납니다. 그래서 쪽수를 다른 판으로 옮길 때는 그 판의 목차에서 다시 찾습니다.
 - 정오표: 2017년판은 [Modern Robotics Errata, First Edition Version 1](https://hades.mech.northwestern.edu/index.php/Modern_Robotics_Errata,_First_Edition_Version_1), 개정판은 [Modern Robotics Errata](https://hades.mech.northwestern.edu/index.php/Modern_Robotics_Errata)입니다. 수업 1, 2가 인용한 식과 예제에 해당하는 항목은 없습니다.
 - 틀린 곳: 2017년판 예제 4.1(4.1.2절)의 표는 관절 3의 $v_3$을 $(0, L_2, 0)$으로 적었습니다. 바로 위 본문의 계산 $v_3 = -\omega_3 \times q_3 = (0, -L_2, 0)$이 맞습니다. 개정판의 표는 고쳐져 있습니다.
 - 틀린 곳: 부록 D(Optimization and Lagrange Multipliers)의 마지막 예는 2017년판 598쪽, 개정판 600쪽에 있습니다. 등식 제약 $Ax = b$ 아래에서 $\frac{1}{2}x^{\mathsf T}Qx + c^{\mathsf T}x$를 최소로 만드는 문제입니다. 교재는 필요조건 $Qx + A^{\mathsf T}\lambda = -c$, $Ax = b$의 해를 $x = Gb + (I - GA)Q^{-1}c$, $\lambda = Bb + BAQ^{-1}c$로 적었습니다. 여기서 $B = (AQ^{-1}A^{\mathsf T})^{-1}$, $G = Q^{-1}A^{\mathsf T}B$입니다. 필요조건을 직접 풀면 $x = Gb - (I - GA)Q^{-1}c$, $\lambda = -Bb - BAQ^{-1}c$입니다. 교재의 해를 넣으면 $Ax = b$는 성립합니다. 그러나 $Qx + A^{\mathsf T}\lambda$는 $2A^{\mathsf T}Bb + c$가 되어 $-c$와 다릅니다. 2026년 12월 5일에 임의의 $Q$, $A$, $b$, $c$로 필요조건의 연립방정식을 풀어 비교했고, 고친 식과 일치했습니다. 같은 문단의 $Q \in \mathbb{R}^n$은 $Q \in \mathbb{R}^{n \times n}$이 맞습니다. positive-definite의 조건 $x^{\mathsf T}Qx > 0$도 $x \ne 0$인 $x$에만 요구합니다. 두 판의 정오표에는 이 항목이 없습니다(2026년 12월 5일 확인).
 - 선행지식: 위키의 Prerequisites 절에 교재를 읽는 데 필요한 배경 지식이 있습니다. 위키는 선형대수 복습 부록(Modern Robotics Linear Algebra Review)도 함께 제공합니다.
-- Deep Learning 교재: 쪽수는 deeplearningbook.org 웹판(HTML)에 찍힌 쪽 번호입니다. 2026년 12월 5일에 1장, 9장, 12장을 받아 쪽 번호를 확인했습니다. 9장은 326\~366쪽, 12장은 438\~481쪽이고, 12.2절(Computer Vision)은 447쪽에서 시작합니다. 수업 1의 더 읽을거리에 그림 1.2(6쪽)와 9.1절(328쪽)을 넣었습니다. 아래 참고만 하는 자료의 설명을 대조할 때도 이 교재를 썼습니다.
+- Deep Learning 교재: 쪽수는 deeplearningbook.org 웹판(HTML)에 찍힌 쪽 번호입니다. 2026년 12월 5일에 1장, 9장, 12장을 받아 쪽 번호를 확인했습니다. 9장은 326\~366쪽, 12장은 438\~481쪽이고, 12.2절(Computer Vision)은 447쪽에서 시작합니다. 수업 1의 더 읽을거리에 그림 1.2(6쪽)를 넣었습니다. 9.1절(328쪽)은 아래 위키백과 Feature (computer vision) 문서의 메모에서 인용합니다. 아래 참고만 하는 자료의 설명을 대조할 때도 이 교재를 썼습니다. 같은 곳의 PDF 인쇄본 쪽은 아래 표에 있습니다.
+- 틀린 곳: Deep Learning 웹판에서 식 (9.10) 바로 아래 문장(347쪽)은 "where percent is the modulo operation"입니다. 식 (9.10)의 %는 modulo operation을 나타내는 기호이므로 "where % is the modulo operation"이 맞습니다. 2017년 PDF 인쇄본(356쪽)은 그렇게 적었습니다. 웹판은 2017년 4월 뒤에 본문의 %를 percent로 바꾸었습니다. 9.11절의 "10 percent"(365쪽)가 그 예입니다. 같은 교정이 기호를 설명하는 이 문장에도 들어간 것으로 보입니다. 저자의 정오표 문서는 웹판의 오류를 기록하지 않고 발견하는 대로 고친다고 씁니다. 그래서 이 항목은 정오표에 없습니다(2026년 12월 5일 확인).
+- Deep Learning 교재의 PDF 인쇄본: 학습자가 2026년 12월 5일에 웹판과 함께 핵심 학습 자료로 정했습니다. 학습자 원문: "https://www.deeplearningbook.org/ 과 더불어 https://github.com/janishar/mit-deep-learning-book-pdf도 핵심 학습 자료로 취급".
+  - 자료: [janishar/mit-deep-learning-book-pdf](https://github.com/janishar/mit-deep-learning-book-pdf)는 저자가 아닌 사람이 웹판을 Chrome으로 인쇄해 묶은 PDF를 올린 저장소입니다. 읽은 판은 커밋(commit) [c505d56](https://github.com/janishar/mit-deep-learning-book-pdf/tree/c505d561d8e5a359ff2230baf5558ad0e231e825)(2026-02-04)입니다. 책 전체 PDF는 네 개입니다. 북마크(bookmark) 194개가 있는 것, 북마크가 없는 것, 파일 이름에 저자가 들어간 것(북마크 29개), 태블릿용(북마크 없음)입니다. 장별 PDF는 28개입니다. PDF의 메타데이터는 모두 Chrome 57이 2017년 4월 7일에 만든 파일이라고 적습니다. 저장소에 라이선스 파일은 없습니다.
+  - 저자의 안내: 웹사이트 첫 화면의 FAQ는 "Can I get a PDF of this book?"에 MIT Press와의 계약이 쉽게 복사되는 전자 형식의 배포를 금한다고 답합니다. HTML 형식은 무단 복사를 막으려는 약한 DRM이라고도 씁니다. 같은 FAQ는 인쇄할 때 Chrome을 쓰라고 권하고, README는 이 문장을 인쇄의 근거로 듭니다. 그래서 수업의 링크와 쪽 번호는 웹판을 기준으로 하고, PDF는 이 저장소에 올리거나 다시 배포하지 않습니다.
+  - 쪽 번호: 2026년 12월 5일에 책 전체 PDF 800쪽을 모두 확인했습니다. 앞쪽 15쪽(제목 1쪽과 로마 숫자 i\~xiv)이 있어서, 뷰어에 보이는 PDF 쪽은 인쇄된 쪽에 15를 더한 값입니다. 본문 1\~785쪽은 빠지거나 겹친 쪽 없이 이어집니다. 장별 PDF 28개를 차례로 합치면 책 전체 PDF와 같은 800쪽이 됩니다. 태블릿용 PDF는 여백을 잘라서 쪽 머리말과 쪽 번호가 없습니다.
+  - 웹판과 다른 곳: 이 PDF는 2017년 4월의 웹판을 인쇄한 것입니다. 쪽 번호는 1장 10쪽까지 같고 그 뒤로 달라집니다. 예를 들어 9장은 이 PDF의 330\~372쪽, 지금 웹판의 326\~366쪽이고, 12장은 443\~485쪽과 438\~481쪽입니다. 절, 그림, 식 번호는 같습니다. 문장은 그 뒤 웹판에서 다듬어졌습니다. 1장의 "are only recently matching"은 지금 웹판에서 "only recently have begun matching"이고, 9장의 "we will first describe"는 "we first describe"입니다. 1장과 9장 전체를 문장 단위로 비교했습니다. 1장의 차이는 모두 표현을 다듬은 것이거나 그림 안 글자의 순서 차이입니다. 9장에서는 그 밖에 내용을 고친 곳 세 군데를 찾았습니다. 아래 본문에서 틀린 곳에 적습니다.
+  - 출간본과 다른 곳: 웹사이트 첫 화면이 링크한 [출간본 정오표](https://docs.google.com/document/d/1ABlp7FluwZ0B82_fjNOFVQ2uOZkfuF8elbofhZmNXag/edit?usp=sharing)는 출간본(종이책과 Kindle)의 쪽 번호로 그림 11개를 적습니다. 그 쪽 번호는 두 판과 모두 다릅니다. 예를 들어 그림 9.18은 출간본 358쪽, 지금 웹판 363쪽, 이 PDF 370쪽입니다. 그림 12.2는 445쪽, 452쪽, 457쪽입니다. 그래서 출간본으로 읽을 때는 절, 그림, 식 번호로 찾습니다.
+  - 본문에서 틀린 곳: 9장에서 찾은 세 곳이고, 지금 웹판은 모두 고쳤습니다. 괄호 안의 쪽은 앞이 이 PDF, 뒤가 웹판입니다. 9.4절 첫 문장(345쪽, 339쪽)은 prior probability distribution을 5.2절에서 찾으라고 합니다. 이 개념은 5.6절 Bayesian Statistics(135쪽, 133쪽)에서 나오고, 웹판은 5.6절로 고쳤습니다. 9.11절(371쪽, 365쪽)은 수표를 읽는 시스템을 배포한 회사를 NEC로 적었고, 웹판은 NCR로 고쳤습니다. 9.9절(363쪽, 357쪽)의 "convolution following by pooling"은 웹판에서 "convolution followed by pooling"입니다. 그래서 이 PDF로 읽을 때도 내용은 웹판으로 확인합니다.
+  - 저장소에서 틀린 곳: README의 "download bookmarked book" 배지(badge)는 북마크가 없는 `complete-book-pdf/deeplearningbook.pdf`를 가리킵니다. 북마크 194개가 있는 파일은 `complete-book-bookmarked-pdf/deeplearningbook.pdf`입니다. README는 PDF를 "flawless"라고 쓰지만, 위와 같이 지금의 웹판과 쪽 번호와 문장이 다릅니다. `Pdf2EpubConverter.java`는 내용이 없는 빈 클래스입니다.
+
+이 명단과 수업이 인용한 Deep Learning 교재의 쪽을 두 판에서 찾은 결과입니다. 2017년 PDF의 쪽은 인쇄된 쪽 번호이고, 뷰어의 쪽은 여기에 15를 더합니다.
+
+| 인용한 곳                      |     웹판 | 2017년 PDF |
+| ------------------------------ | -------: | ---------: |
+| 그림 1.2                       |        6 |          6 |
+| 그림 1.4                       |        9 |          9 |
+| 2장 도입(선형대수 자료 권장)   |       29 |         31 |
+| 5.6절 첫 쪽                    |      133 |        135 |
+| 9장                            | 326\~366 |   330\~372 |
+| 9.1절의 feature map            |      328 |        332 |
+| 식 (9.6)                       |      329 |        333 |
+| 9.3절                          |      335 |        339 |
+| 그림 9.7                       |      336 |        341 |
+| 9.4절 첫 쪽                    |      339 |        345 |
+| 식 (9.10)                      |      347 |        356 |
+| 9.9절의 Saxe et al.(2011) 문장 |      357 |        363 |
+| 9.10절 첫 쪽                   |      358 |        364 |
+| 9.10절의 neocognitron          |      361 |        367 |
+| 그림 9.18                      |      363 |        370 |
+| 9.11절                         | 365\~366 |   371\~372 |
+| 그림 9.19                      |      365 |        371 |
+| 12장                           | 438\~481 |   443\~485 |
+| 12.2절 첫 쪽                   |      447 |        452 |
+| 그림 12.2                      |      452 |        457 |
 
 ## 보충 자료
 

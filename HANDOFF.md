@@ -1,6 +1,6 @@
 # HANDOFF
 
-마지막 갱신: 2026-12-05 11:35 KST. 작업자: Claude Code(클라우드 세션).
+마지막 갱신: 2026-12-05 12:10 KST. 작업자: Claude Code(클라우드 세션).
 
 ## 진행 중인 요청
 
@@ -51,11 +51,18 @@
     - 참고만 하는 자료: https://azure.microsoft.com/en-us/resources/cloud-computing-dictionary/what-is-computer-vision/
     - 참고만 하는 자료: https://aws.amazon.com/what-is/computer-vision/
     - 참고만 하는 자료: https://www.intel.com/content/www/us/en/learn/what-is-computer-vision.html
-22. Deep Learning 교재의 웹판(https://www.deeplearningbook.org/)과 함께 GitHub 저장소 https://github.com/janishar/mit-deep-learning-book-pdf 도 핵심 학습 자료로 씁니다. 학습자 원문: "https://www.deeplearningbook.org/ 과 더불어 https://github.com/janishar/mit-deep-learning-book-pdf도 핵심 학습 자료로 취급". 진행 중입니다.
+22. Deep Learning 교재의 웹판(https://www.deeplearningbook.org/)과 함께 GitHub 저장소 https://github.com/janishar/mit-deep-learning-book-pdf 도 핵심 학습 자료로 씁니다. 학습자 원문: "https://www.deeplearningbook.org/ 과 더불어 https://github.com/janishar/mit-deep-learning-book-pdf도 핵심 학습 자료로 취급". 명단, AGENTS.md, 수업 1에 반영했습니다. main에는 아직 합치지 않았습니다.
 
 ## 상태
 
-- 22번: 2026-12-05 11:35 KST에 Claude Code 클라우드 세션에서 시작했습니다. 저장소의 README와 파일 목록을 끝까지 읽고, PDF의 쪽 번호와 내용을 웹판과 대조합니다. 결과는 명단의 교재 절과 AGENTS.md의 Course material에 적습니다.
+- 22번: 2026-12-05 11:35부터 12:10 KST까지 Claude Code 클라우드 세션에서 했습니다. 브랜치 `claude/keen-davinci-l8if32`에 push했고 main에는 아직 합치지 않았습니다.
+  - 읽기: 저장소의 README와 파일 목록을 끝까지 읽었습니다. 읽은 판은 커밋 c505d56(2026-02-04)입니다. 클라우드 세션의 git proxy로 받았고, PDF는 이 저장소 밖의 폴더에 두었습니다. 책 전체 PDF 네 개(각 800쪽, 북마크 194개, 0개, 29개, 0개)와 장별 PDF 28개가 있습니다. 라이선스 파일은 없습니다.
+  - 저자의 안내: 웹사이트 FAQ는 MIT Press와의 계약이 쉽게 복사되는 전자 형식의 배포를 금한다고 씁니다. 그래서 수업은 웹판을 인용하고, PDF 쪽은 웹판 쪽 옆에 덧붙입니다. PDF는 이 저장소에 올리지 않습니다.
+  - 쪽 번호: 800쪽을 모두 확인했습니다. 뷰어 쪽은 인쇄된 쪽에 15를 더한 값이고, 본문 1\~785쪽이 빠짐없이 이어집니다. PDF는 2017년 4월 7일에 Chrome 57로 인쇄한 웹판이라서, 지금 웹판과는 1장 10쪽 뒤로 쪽 번호가 다릅니다. 출간본(종이책, Kindle)의 쪽 번호는 저자의 정오표로 확인했고, 두 판과 또 다릅니다. 명단에 웹판과 PDF의 쪽 대응표(20줄)를 넣었습니다.
+  - 내용: 1장과 9장을 문장 단위로 대조했습니다. 1장은 표현을 다듬은 차이뿐입니다. 9장에서는 지금 웹판이 고친 곳 세 군데를 찾았습니다. 9.4절이 가리키는 절(5.2절에서 5.6절로), 9.11절의 회사 이름(NEC에서 NCR로), 9.9절의 "following by"(followed by로)입니다. 웹판에는 식 (9.10) 아래 "where percent is the modulo operation"이라는 교정 실수가 있어서 명단의 틀린 곳에 적었습니다.
+  - 저장소의 틀린 곳: README의 "download bookmarked book" 배지가 북마크 없는 파일을 가리킵니다. `Pdf2EpubConverter.java`는 빈 클래스입니다.
+  - 반영: AGENTS.md의 Course material에 이 저장소를 Deep Learning 교재의 하위 항목으로 넣었습니다. 명단의 찾는 순서, 교재 표, Deep Learning 교재 절을 고쳤습니다. 수업 1의 출처에 그림 1.2의 PDF 쪽(인쇄 6쪽, 뷰어 21쪽)을 넣었습니다. 명단에서 9.1절을 수업 1에 넣었다고 잘못 적은 문장도 고쳤습니다. 9.1절은 명단의 Feature 문서 메모만 인용합니다.
+  - 확인: `pnpm format:check`, `python3 tools/sources/check_sources.py`(호스트 18개), `python3 tools/lessons/check_tildes.py`(HANDOFF.md, README.md 포함), `pnpm test`(테스트 28개), 두 앱의 빌드가 통과했습니다. 두 사이트에서 명단과 수업 1을 390px와 1280px 폭으로 열어 새 문장, 표 20줄, 링크, 가로 넘침 없음, 취소선 0개를 확인했습니다.
 
 - 21번: 2026-12-05 10:50부터 11:21 KST까지 Claude Code 클라우드 세션에서 했습니다. 브랜치 `claude/keen-davinci-l8if32`에 push했고 main에는 아직 합치지 않았습니다.
   - 읽기: 아홉 페이지를 끝까지 읽었습니다. 위키백과 판은 Outline 1349613121, Pose 1359658706, Feature 1380968617, Fundamental matrix 1388299003입니다. Pose 문서가 옮겨 보여 주는 Camera resectioning 문서(1370686483)와, Fundamental matrix 문서가 가리키는 Essential matrix 문서(1388274755)도 끝까지 읽었습니다. MediaWiki API가 HTTP 429를 한 번 돌려주어 Retry-After만큼 기다려 받았습니다.
@@ -66,6 +73,7 @@
   - 물결표 취소선: 390px 화면을 보다가, 한 문단에 물결표(\~)가 두 개 있으면 GFM이 그 사이를 취소선으로 그리는 것을 찾았습니다. 예를 들어 수업 2 머리말의 `79~85쪽, 3.3.3절 104~108쪽`은 `85쪽, 3.3.3절 104`에 줄이 그어졌습니다. 배포된 main에 4곳(수업 2의 머리말과 출처, 명단 2곳), 20번 작업에 3곳, 이번에 쓴 문장에 2곳이 있었습니다. GitHub도 HANDOFF.md를 같은 규칙으로 보여 줍니다. 수업과 명단의 물결표 40개와 HANDOFF.md의 11개를 `\~`로 바꿨습니다. 다시 생기지 않도록 `tools/lessons/check_tildes.py`를 만들어 Pages workflow에 넣고, AGENTS.md에 규칙을 적었습니다.
   - 클라우드 컨테이너: `pnpm test`(turbo)가 "Exec format error"로 실패했습니다. pnpm 도구 캐시(`~/.local/share/pnpm/.tools/pnpm/12.26.0`)의 `pnpm` 파일이 설치 후처리(`install.js`)를 거치지 않은 shebang 없는 자리표시 파일이어서, turbo가 직접 실행하지 못했습니다. 그 `install.js`를 실행해 native binary로 바꾼 뒤 통과했습니다. 저장소 문제는 아니고 이 컨테이너에서만 고쳤습니다.
   - 확인: `pnpm format:check`, `python3 tools/sources/check_sources.py`(호스트 18개), `python3 tools/lessons/check_tildes.py`, `pnpm test`(테스트 28개), 두 앱의 빌드가 통과했습니다. 두 사이트에서 명단과 수업 1, 2를 390px와 1280px 폭으로 열어 새 문장, 물결표, 수식(오류 0), 링크, 가로 넘침 없음, 취소선 0개를 확인했습니다. Docusaurus의 하이드레이션 오류 #418은 17번에 적은 기존 문제입니다.
+  - 결과 페이지(17번과 같은 주소, 학습자 계정에서만 열림): https://claude.ai/artifact/XyVAjJBqcg4Hc7bXFJyfRm. 21번 끝에 판 1796438533-3aa9로 다시 게시했습니다. "카메라 두 대와 epipolar 제약" 절에서는 baseline b, 카메라 2의 회전각 β, image 1의 점 (u, v), 깊이 d를 바꾸며 두 image의 점과 epipolar line, 위에서 본 두 ray를 봅니다. 계산은 교재 식 (3.64), (3.65), (3.30)으로 E = [p]R과 F를 만듭니다. "새로 찾은 틀린 곳"에 위키백과 Essential matrix 문서 항목을 더했고, "교재 위치별 보충 자료" 표에 컴퓨터 비전 자료 10개를 더했습니다. 390px와 1280px 폭에서 스크립트 오류와 가로 넘침이 없었습니다.
 
 - 20번: 2026-12-05 01:11부터 02:19 KST까지 Claude Code 클라우드 세션에서 했습니다. 브랜치 `claude/keen-davinci-l8if32`에 push했고 main에는 아직 합치지 않았습니다.
   - 읽기: 서브에이전트 4개가 자료를 나눠 끝까지 읽었습니다. Fable 사용량 한도(12월 8일 03:00 KST 초기화)에 걸려 Opus로 실행했습니다. 명단과 수업에 옮긴 문장은 저장한 원문과 교재 PDF에서 다시 확인했습니다.
@@ -178,10 +186,11 @@
 10. 18번 자료를 수업에 씁니다. 다음 수업이나 수업 2를 보강할 때 18.06의 21\~23강(행렬 지수의 선행지식)과 Jinyong Jeong 블로그의 SE(3) 글을 명단의 "쓸 곳 후보"대로 검토합니다. 칼만 필터와 SLAM 주제에서는 블로그의 강의 정리 글을 끝까지 읽고 씁니다.
 11. 20번에서 영어로 둔 용어의 한국어 표기를 PC에서 셉니다(9번과 함께 합니다). 후보는 eigenvalue, eigenvector, characteristic polynomial, dot product, orthonormal set, orthogonal projection, least squares, linear transformation, composition, similar, diagonalizable, right-hand rule, configuration space, workspace, Lagrange multiplier, symmetric, positive definite, inverse dynamics, torque, scale factor입니다. 고른 표기는 용어집에 넣고 수업의 영어 표기를 바꿉니다.
 12. 20번 자료에서 확인하지 않은 오류 후보(ILA의 다른 예제, Erdman 교재의 답, 8.286 노트 5의 13쪽 문장과 식 (5.78) 등)는 그 부분을 수업에 쓸 때 다시 확인합니다.
-13. 학습자가 정합니다: 20번과 21번 작업을 main에 합칠지 정합니다. 합쳐야 Pages에 반영됩니다.
+13. 학습자가 정합니다: 20번, 21번, 22번 작업을 main에 합칠지 정합니다. 합쳐야 Pages에 반영됩니다.
 14. 21번에서 쓴 용어의 한국어 표기를 PC에서 셉니다(9번, 11번과 함께 합니다). "컴퓨터 비전"은 용어 규칙 자료 CV(WikiDocs 책 6651)의 제목에 쓰이지만 횟수는 아직 세지 않았습니다. "로봇 비전"도 셉니다. 영어로 둔 후보는 image, pixel, feature, corresponding points, epipolar line, epipole, fundamental matrix, essential matrix, camera matrix, extrinsic parameters, intrinsic parameters, focal length, pose estimation, rank, singular value, null space, homogeneous coordinates, pooling, fully connected layer, inference, fine-tuning, outlier, invertible, residual입니다.
 15. 로봇 비전 주제를 준비합니다. 핵심 교재에는 카메라 기하가 없습니다. Modern Robotics에서 카메라는 예제 3.19(95쪽)처럼 좌표계 $\{d\}$로만 나오고, $T_{db}$와 $T_{de}$는 카메라 측정으로 구할 수 있다고 가정합니다. 2017년판 PDF에 pinhole, focal length, epipolar라는 말은 없습니다. Deep Learning 교재 12.2절은 전처리(contrast normalization, dataset augmentation)만 다룹니다. 그래서 명단의 도메인(MIT OCW 등)에서 카메라 기하를 끝까지 다룬 .edu 강의를 먼저 찾습니다. Jinyong Jeong 블로그의 "Camera Models and distortion (Perspective, Fisheye, Omni)"와 "Opencv Camera model 정리" 글도 후보입니다. 차례는 pinhole camera model과 camera matrix, feature와 대응하는 점, epipolar geometry($E$, $F$), pose estimation 순서를 제안합니다.
 16. 선택: 새 클라우드 컨테이너마다 pnpm 도구 캐시의 자리표시 파일 문제(21번)가 생기는지 확인합니다. 생기면 `scripts/install-deps.sh`가 `pnpm install` 뒤에 그 `install.js`를 실행하게 할지 정합니다.
+17. Deep Learning 교재의 1장과 9장 밖은 2017년 PDF 인쇄본(22번)과 지금 웹판의 문장을 아직 대조하지 않았습니다. 그 장을 수업에 쓸 때 같은 방법(문장 단위 대조, 숫자와 고유명사의 차이 확인)으로 웹판이 고친 곳을 찾고, 인용한 쪽을 명단의 쪽 대응표에 더합니다.
 
 ## 실행 방법
 
