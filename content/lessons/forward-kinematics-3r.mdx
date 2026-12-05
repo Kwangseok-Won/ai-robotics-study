@@ -8,7 +8,7 @@ description: Modern Robotics 4장 도입부의 평면 3R 로봇 팔을 삼각함
 
 :::info[교재와 영상]
 
-- 교재: Modern Robotics 4장 도입부와 4.1.1절, 137~142쪽(2017년 5월 공개본)
+- 교재: Modern Robotics 4장 도입부와 4.1.1절, 137\~142쪽(2017년 5월 공개본)
 - 영상: [Chapter 4.1.1: Product of Exponentials Formula in the Space Frame](https://youtu.be/hE_Duih_7JE) (6분 31초)
 - 4장 재생목록: [Chapter 4: Forward Kinematics](https://www.youtube.com/playlist?list=PLggLP4f-rq00efLcgMcG1m4k5CKlgRcGh)
 
@@ -258,7 +258,7 @@ phi_deg = 15.000
 ```
 
 Scilab은 문법이 MATLAB과 달라서 Modern Robotics 라이브러리를 그대로 실행할 수 없습니다.
-식 (4.1)~(4.3)은 Scilab으로 직접 계산할 수 있습니다.
+식 (4.1)\~(4.3)은 Scilab으로 직접 계산할 수 있습니다.
 
 ```text title="content/lessons/code/fk_planar_3r.sce"
 // Equations 4.1 to 4.3 of Modern Robotics for the planar 3R arm (Figure 4.1).
@@ -355,19 +355,27 @@ Octave 출력의 $x$, $y$와 같습니다.
 로봇공학 전체를 개관하거나 다른 분야의 기구학을 보려면 아래 자료를 읽습니다.
 
 - 영문 위키백과의 [Robotics](https://en.wikipedia.org/wiki/Robotics): 로봇의 설계 요소, 응용 분야, 연구 분야를 개관합니다. Research 절은 정기구학을 관절을 손으로 조종해 말단장치를 움직이는 일(manual control of joints)로 설명하고, 동역학을 자연의 힘(natural forces)의 효과로 설명합니다. 교재의 정의와 다르므로 이 수업은 교재를 따릅니다. 정기구학은 관절 좌표로 말단장치 좌표계의 위치와 방향을 구하는 계산이고(137쪽), 동역학은 움직임을 일으키는 힘과 torque까지 따집니다([교재 6쪽](https://hades.mech.northwestern.edu/images/7/7f/MR.pdf#page=24)).
-- MIT 8.286 The Early Universe의 [2018년 가을 강의 노트](https://web.mit.edu/8.286/www/lecn18/) 2와 3: 팽창하는 우주를 노트 2는 기구학으로, 노트 3은 중력(gravity)이 정하는 동역학으로 다룹니다. 노트 2는 움직임을 scale factor $a(t)$ 하나로 기술하고(14쪽), 노트 3은 그 움직임을 정하는 힘을 다룹니다. 교재도 기구학(4~6장)을 먼저 다루고 동역학(8장)을 뒤에서 다룹니다.
+- MIT 8.286 The Early Universe의 [2018년 가을 강의 노트](https://web.mit.edu/8.286/www/lecn18/) 2와 3: 팽창하는 우주를 노트 2는 기구학으로, 노트 3은 중력(gravity)이 정하는 동역학으로 다룹니다. 노트 2는 움직임을 scale factor $a(t)$ 하나로 기술하고(14쪽), 노트 3은 그 움직임을 정하는 힘을 다룹니다. 교재도 기구학(4\~6장)을 먼저 다루고 동역학(8장)을 뒤에서 다룹니다.
+
+카메라로 물체의 자세를 알아내는 컴퓨터 비전(computer vision)도 이 수업의 동차변환행렬을 씁니다.
+다음 주제인 로봇 비전(robot vision)을 준비하려면 아래 문서를 읽습니다.
+
+- 영문 위키백과의 [Pose (computer vision)](https://en.wikipedia.org/wiki/Pose_%28computer_vision%29): 자세(pose)를 물체의 위치와 방향으로 정의하고, 보통 변환행렬로 저장한다고 씁니다. 이 수업의 $T_{04}$는 $\{0\}$에서 본 말단장치 좌표계 $\{4\}$의 자세입니다. 교재도 동차변환행렬의 첫째 쓰임으로 강체의 위치와 방향을 나타내는 일을 듭니다([3.3.1.2절](https://hades.mech.northwestern.edu/images/7/7f/MR.pdf#page=109), 91쪽). 문서의 Camera pose 절은 Camera resectioning 문서에서 옮겨 온 부분입니다. 카메라의 자세를 extrinsic parameters라고 부르고, focal length 같은 카메라 자체의 값(intrinsic parameters)과 나눕니다.
+- 영문 위키백과의 [Feature (computer vision)](https://en.wikipedia.org/wiki/Feature_%28computer_vision%29): image에서 edge, corner, blob 같은 feature를 찾고 기술하는 방법을 정리합니다. Deep Learning 교재의 [그림 1.2](https://www.deeplearningbook.org/contents/intro.html)(6쪽)는 deep learning 모델이 hidden layer를 거치며 edge, corner와 contour, 물체의 부분을 차례로 찾는 모습을 그립니다. 문서의 Representation 절은 edge의 방향을 각도 하나로 나타내면 최댓값에서 최솟값으로 넘어가는 곳에서 값이 끊긴다고 씁니다. 예를 들어 350°와 10°는 20°만 차이 나는 방향이지만, 두 수를 그냥 평균하면 두 방향의 가운데인 0°와 정반대인 180°가 나옵니다. 이 수업의 말단장치 방향 $\phi$도 각도 하나이므로 같은 점을 조심합니다. [교재 2.3.2절](https://hades.mech.northwestern.edu/images/7/7f/MR.pdf#page=45)(27\~28쪽)은 위도와 경도 같은 explicit parametrization에 특이점(singularity)이 생기는 이유를 설명합니다. 교재는 회전행렬처럼 제약을 둔 implicit representation으로 이 문제를 피합니다.
+- 영문 위키백과의 [Outline of computer vision](https://en.wikipedia.org/wiki/Outline_of_computer_vision): 컴퓨터 비전의 하위 주제를 모은 목록 문서입니다. Pose estimation 묶음에 pinhole camera model, epipolar geometry, fundamental matrix, bundle adjustment가 있습니다. 로봇 비전 주제에서 다룰 개념의 목록으로 씁니다.
 
 ## 출처
 
-- Kevin M. Lynch, Frank C. Park. _Modern Robotics: Mechanics, Planning, and Control_. Cambridge University Press, 2017. 4장 도입부와 4.1.1절, 137~142쪽. [2017년 5월 공개본 PDF](https://hades.mech.northwestern.edu/images/7/7f/MR.pdf#page=155)
+- Kevin M. Lynch, Frank C. Park. _Modern Robotics: Mechanics, Planning, and Control_. Cambridge University Press, 2017. 4장 도입부와 4.1.1절, 137\~142쪽. [2017년 5월 공개본 PDF](https://hades.mech.northwestern.edu/images/7/7f/MR.pdf#page=155)
 - [Modern Robotics 강의 영상 목록](https://hades.mech.northwestern.edu/index.php/Modern_Robotics_Videos), Chapter 4.1.1
 - [Modern Robotics 라이브러리](https://github.com/NxRLab/ModernRobotics), MIT License
 - 영문 위키백과. [Kinematics](https://en.wikipedia.org/w/index.php?title=Kinematics&oldid=1383498860), [Forward kinematics](https://en.wikipedia.org/w/index.php?title=Forward_kinematics&oldid=1384651947), [Product of exponentials formula](https://en.wikipedia.org/w/index.php?title=Product_of_exponentials_formula&oldid=1356253030). 2026년 12월 4일에 읽은 판입니다.
-- 영문 위키백과. [Robotics](https://en.wikipedia.org/w/index.php?title=Robotics&oldid=1389412634). 2026년 12월 5일에 읽은 판입니다.
+- 영문 위키백과. [Robotics](https://en.wikipedia.org/w/index.php?title=Robotics&oldid=1389412634), [Pose (computer vision)](https://en.wikipedia.org/w/index.php?title=Pose_%28computer_vision%29&oldid=1359658706), [Feature (computer vision)](https://en.wikipedia.org/w/index.php?title=Feature_%28computer_vision%29&oldid=1380968617), [Outline of computer vision](https://en.wikipedia.org/w/index.php?title=Outline_of_computer_vision&oldid=1349613121). 2026년 12월 5일에 읽은 판입니다. Pose 문서의 Camera pose 절은 [Camera resectioning](https://en.wikipedia.org/w/index.php?title=Camera_resectioning&oldid=1370686483)에서 옮겨 온 부분입니다.
+- Ian Goodfellow, Yoshua Bengio, Aaron Courville. _Deep Learning_. MIT Press, 2016. [웹판](https://www.deeplearningbook.org/) 1장 그림 1.2(6쪽)
 - MIT OpenCourseWare. [8.01SC Classical Mechanics](https://ocw.mit.edu/courses/8-01sc-classical-mechanics-fall-2016/), 2016년 가을. Review: Vectors 0.5절과 0.6절, Week 1 3.1절
 - Yaouen Fily. [Kinematics](https://home.fau.edu/yfily/web/teaching/General%20Physics/PHY2048%20Lecture%20Notes/PHY2048_2-Kinematics.pdf). Florida Atlantic University PHY2048 강의 노트, 2022년 10월 19일
 - Carolina Biological Supply Company. [Kinematics Investigation Manual](https://www.uvm.edu/~ldonfort/P21S20/2_Kinematics.pdf), 2019. University of Vermont Physics 21(2020년 여름) 실험 자료
-- Dan Margalit, Joseph Rabinoff. [Interactive Linear Algebra](https://textbooks.math.gatech.edu/ila/). Georgia Institute of Technology, PDF판 2019년 6월 3일. 3.1~3.4절, 5.5절
+- Dan Margalit, Joseph Rabinoff. [Interactive Linear Algebra](https://textbooks.math.gatech.edu/ila/). Georgia Institute of Technology, PDF판 2019년 6월 3일. 3.1\~3.4절, 5.5절
 - John M. Erdman. [Exercises and Problems in Linear Algebra](https://web.pdx.edu/~erdman/LINALG/Linalg_licensepage.html). Portland State University, 2014년 7월 13일 판. 2.3절
 - Alan H. Guth. [8.286 The Early Universe 강의 노트](https://web.mit.edu/8.286/www/lecn18/). MIT, 2018년 가을. 노트 2, 3
 - 자료를 고른 이유와 읽은 판: [참고 자료 명단](/lessons/sources)

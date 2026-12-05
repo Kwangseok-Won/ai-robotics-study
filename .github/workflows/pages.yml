@@ -35,6 +35,8 @@ jobs:
         run: pnpm test
       - name: Check that every site cited in a lesson is in the source list
         run: python3 tools/sources/check_sources.py
+      - name: Check that no tilde in a lesson turns into strikethrough
+        run: python3 tools/lessons/check_tildes.py
       - id: pages
         uses: actions/configure-pages@v6
       - name: Build both sites as static HTML

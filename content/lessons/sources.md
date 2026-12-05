@@ -28,13 +28,14 @@ description: 수업을 만들 때 참고한 사이트를 도메인별로 모으�
 | modernrobotics.northwestern.edu | Modern Robotics 강의 사이트                                     | 아직 없음 |
 | www.youtube.com, youtu.be       | Modern Robotics 강의 영상(Northwestern 공식 재생목록)           | 수업 1, 2 |
 | github.com                      | Modern Robotics 라이브러리(NxRLab/ModernRobotics, MIT 라이선스) | 수업 1, 2 |
-| www.deeplearningbook.org        | Deep Learning 교재                                              | 아직 없음 |
+| www.deeplearningbook.org        | Deep Learning 교재                                              | 수업 1    |
 
-- 판: 수업의 쪽수와 PDF 링크는 2017년 5월 3일 공개본(`MR.pdf`) 기준입니다. 위키의 [Modern Robotics](https://hades.mech.northwestern.edu/index.php/Modern_Robotics) 페이지가 지금 내려받게 하는 판은 2019년 12월 30일 개정판(`MR-v2.pdf`)입니다. 2026년 12월 4일에 수업 1, 2가 인용한 곳을 두 판에서 비교했습니다. 절, 식, 예제 번호와 PDF의 쪽 번호는 같습니다. 인쇄된 쪽 번호는 개정판이 2쪽 작습니다. 예를 들어 식 (4.14)는 2017년판 142쪽, 개정판 140쪽에 있습니다. 두 판의 목차(항목 200개)를 비교하면 쪽 차이는 위치마다 다릅니다. 3장부터 8.7절까지는 개정판이 2쪽 작습니다(8.4절만 1쪽). 8.8절부터는 개정판이 1~2쪽 크고, 9장부터 13장까지는 2쪽 큽니다. 예를 들어 10.7절은 2017년판 392쪽, 개정판 394쪽입니다. 9장부터는 PDF의 쪽 번호도 4쪽 차이가 납니다. 그래서 쪽수를 다른 판으로 옮길 때는 그 판의 목차에서 다시 찾습니다.
+- 판: 수업의 쪽수와 PDF 링크는 2017년 5월 3일 공개본(`MR.pdf`) 기준입니다. 위키의 [Modern Robotics](https://hades.mech.northwestern.edu/index.php/Modern_Robotics) 페이지가 지금 내려받게 하는 판은 2019년 12월 30일 개정판(`MR-v2.pdf`)입니다. 2026년 12월 4일에 수업 1, 2가 인용한 곳을 두 판에서 비교했습니다. 절, 식, 예제 번호와 PDF의 쪽 번호는 같습니다. 인쇄된 쪽 번호는 개정판이 2쪽 작습니다. 예를 들어 식 (4.14)는 2017년판 142쪽, 개정판 140쪽에 있습니다. 두 판의 목차(항목 200개)를 비교하면 쪽 차이는 위치마다 다릅니다. 3장부터 8.7절까지는 개정판이 2쪽 작습니다(8.4절만 1쪽). 8.8절부터는 개정판이 1\~2쪽 크고, 9장부터 13장까지는 2쪽 큽니다. 예를 들어 10.7절은 2017년판 392쪽, 개정판 394쪽입니다. 9장부터는 PDF의 쪽 번호도 4쪽 차이가 납니다. 그래서 쪽수를 다른 판으로 옮길 때는 그 판의 목차에서 다시 찾습니다.
 - 정오표: 2017년판은 [Modern Robotics Errata, First Edition Version 1](https://hades.mech.northwestern.edu/index.php/Modern_Robotics_Errata,_First_Edition_Version_1), 개정판은 [Modern Robotics Errata](https://hades.mech.northwestern.edu/index.php/Modern_Robotics_Errata)입니다. 수업 1, 2가 인용한 식과 예제에 해당하는 항목은 없습니다.
 - 틀린 곳: 2017년판 예제 4.1(4.1.2절)의 표는 관절 3의 $v_3$을 $(0, L_2, 0)$으로 적었습니다. 바로 위 본문의 계산 $v_3 = -\omega_3 \times q_3 = (0, -L_2, 0)$이 맞습니다. 개정판의 표는 고쳐져 있습니다.
 - 틀린 곳: 부록 D(Optimization and Lagrange Multipliers)의 마지막 예는 2017년판 598쪽, 개정판 600쪽에 있습니다. 등식 제약 $Ax = b$ 아래에서 $\frac{1}{2}x^{\mathsf T}Qx + c^{\mathsf T}x$를 최소로 만드는 문제입니다. 교재는 필요조건 $Qx + A^{\mathsf T}\lambda = -c$, $Ax = b$의 해를 $x = Gb + (I - GA)Q^{-1}c$, $\lambda = Bb + BAQ^{-1}c$로 적었습니다. 여기서 $B = (AQ^{-1}A^{\mathsf T})^{-1}$, $G = Q^{-1}A^{\mathsf T}B$입니다. 필요조건을 직접 풀면 $x = Gb - (I - GA)Q^{-1}c$, $\lambda = -Bb - BAQ^{-1}c$입니다. 교재의 해를 넣으면 $Ax = b$는 성립합니다. 그러나 $Qx + A^{\mathsf T}\lambda$는 $2A^{\mathsf T}Bb + c$가 되어 $-c$와 다릅니다. 2026년 12월 5일에 임의의 $Q$, $A$, $b$, $c$로 필요조건의 연립방정식을 풀어 비교했고, 고친 식과 일치했습니다. 같은 문단의 $Q \in \mathbb{R}^n$은 $Q \in \mathbb{R}^{n \times n}$이 맞습니다. positive-definite의 조건 $x^{\mathsf T}Qx > 0$도 $x \ne 0$인 $x$에만 요구합니다. 두 판의 정오표에는 이 항목이 없습니다(2026년 12월 5일 확인).
 - 선행지식: 위키의 Prerequisites 절에 교재를 읽는 데 필요한 배경 지식이 있습니다. 위키는 선형대수 복습 부록(Modern Robotics Linear Algebra Review)도 함께 제공합니다.
+- Deep Learning 교재: 쪽수는 deeplearningbook.org 웹판(HTML)에 찍힌 쪽 번호입니다. 2026년 12월 5일에 1장, 9장, 12장을 받아 쪽 번호를 확인했습니다. 9장은 326\~366쪽, 12장은 438\~481쪽이고, 12.2절(Computer Vision)은 447쪽에서 시작합니다. 수업 1의 더 읽을거리에 그림 1.2(6쪽)와 9.1절(328쪽)을 넣었습니다. 아래 참고만 하는 자료의 설명을 대조할 때도 이 교재를 썼습니다.
 
 ## 보충 자료
 
@@ -43,22 +44,45 @@ description: 수업을 만들 때 참고한 사이트를 도메인별로 모으�
 영문 위키백과입니다.
 학습자가 2026년 12월 4일에 모든 수업의 참고 자료로 추가했습니다.
 
-| 문서                                                                                                                           | 읽은 판                 | 수업   |
-| ------------------------------------------------------------------------------------------------------------------------------ | ----------------------- | ------ |
-| [Kinematics](https://en.wikipedia.org/w/index.php?title=Kinematics&oldid=1383498860)                                           | 1383498860 (2026-11-03) | 수업 1 |
-| [Forward kinematics](https://en.wikipedia.org/w/index.php?title=Forward_kinematics&oldid=1384651947)                           | 1384651947 (2026-11-09) | 수업 1 |
-| [Product of exponentials formula](https://en.wikipedia.org/w/index.php?title=Product_of_exponentials_formula&oldid=1356253030) | 1356253030 (2026-05-26) | 수업 1 |
-| [Rodrigues' rotation formula](https://en.wikipedia.org/w/index.php?title=Rodrigues%27_rotation_formula&oldid=1371698922)       | 1371698922 (2026-08-27) | 수업 2 |
-| [Axis-angle representation](https://en.wikipedia.org/w/index.php?title=Axis%E2%80%93angle_representation&oldid=1386424888)     | 1386424888 (2026-11-18) | 수업 2 |
-| [Screw axis](https://en.wikipedia.org/w/index.php?title=Screw_axis&oldid=1379477737)                                           | 1379477737 (2026-10-10) | 수업 2 |
-| [Robotics](https://en.wikipedia.org/w/index.php?title=Robotics&oldid=1389412634)                                               | 1389412634 (2026-12-03) | 수업 1 |
+| 문서                                                                                                                                         | 읽은 판                 | 수업   |
+| -------------------------------------------------------------------------------------------------------------------------------------------- | ----------------------- | ------ |
+| [Kinematics](https://en.wikipedia.org/w/index.php?title=Kinematics&oldid=1383498860)                                                         | 1383498860 (2026-11-03) | 수업 1 |
+| [Forward kinematics](https://en.wikipedia.org/w/index.php?title=Forward_kinematics&oldid=1384651947)                                         | 1384651947 (2026-11-09) | 수업 1 |
+| [Product of exponentials formula](https://en.wikipedia.org/w/index.php?title=Product_of_exponentials_formula&oldid=1356253030)               | 1356253030 (2026-05-26) | 수업 1 |
+| [Rodrigues' rotation formula](https://en.wikipedia.org/w/index.php?title=Rodrigues%27_rotation_formula&oldid=1371698922)                     | 1371698922 (2026-08-27) | 수업 2 |
+| [Axis-angle representation](https://en.wikipedia.org/w/index.php?title=Axis%E2%80%93angle_representation&oldid=1386424888)                   | 1386424888 (2026-11-18) | 수업 2 |
+| [Screw axis](https://en.wikipedia.org/w/index.php?title=Screw_axis&oldid=1379477737)                                                         | 1379477737 (2026-10-10) | 수업 2 |
+| [Robotics](https://en.wikipedia.org/w/index.php?title=Robotics&oldid=1389412634)                                                             | 1389412634 (2026-12-03) | 수업 1 |
+| [Outline of computer vision](https://en.wikipedia.org/w/index.php?title=Outline_of_computer_vision&oldid=1349613121)                         | 1349613121 (2026-04-18) | 수업 1 |
+| [Pose (computer vision)](https://en.wikipedia.org/w/index.php?title=Pose_%28computer_vision%29&oldid=1359658706)                             | 1359658706 (2026-06-16) | 수업 1 |
+| [Feature (computer vision)](https://en.wikipedia.org/w/index.php?title=Feature_%28computer_vision%29&oldid=1380968617)                       | 1380968617 (2026-10-19) | 수업 1 |
+| [Fundamental matrix (computer vision)](https://en.wikipedia.org/w/index.php?title=Fundamental_matrix_%28computer_vision%29&oldid=1388299003) | 1388299003 (2026-11-27) | 수업 2 |
+| [Essential matrix](https://en.wikipedia.org/w/index.php?title=Essential_matrix&oldid=1388274755)                                             | 1388274755 (2026-11-27) | 수업 2 |
 
 - Robotics 문서는 학습자가 2026년 12월 5일에 보충 자료로 추가했습니다. 로봇공학 전체를 개관하는 문서입니다. 로봇 설계의 네 요소(power source, mechanical construction, control system, software), 응용 분야, 고용 문제, 연구 분야를 다룹니다. 수업 1의 더 읽을거리에 넣었습니다. 수업 2(행렬 지수)와 직접 이어지는 내용은 없습니다.
 - 틀린 곳: Robotics 문서의 Research 절은 기구학과 동역학의 용어를 교재와 다르게 설명합니다. 이 문단은 수업에 옮기지 않습니다.
   - 정기구학(forward kinematics)을 관절을 손으로 조종해 말단장치를 움직이는 일(manual control of joints)로 설명합니다. 교재는 관절 좌표로 말단장치 좌표계의 위치와 방향을 구하는 계산으로 정의합니다(4장 도입부, 137쪽). 위키백과의 Forward kinematics 문서도 교재와 같습니다.
   - 동역학(dynamics)을 기구학의 운동에 자연의 힘(natural forces)의 효과를 더하는 분야로 설명합니다. 교재의 동역학은 움직임을 일으키는 힘과 torque를 다룹니다(1장 6쪽). 8장 첫 식 (8.1)의 $\tau$는 관절의 힘과 torque입니다(271쪽).
-  - inverse dynamics를 원하는 말단장치 가속도를 내는 액추에이터(actuator)의 힘을 구하는 계산으로 설명합니다. 교재는 원하는 관절 위치, 속도, 가속도에 필요한 관절의 힘과 torque를 구하는 문제로 정의합니다(1장 6~7쪽, 8.3절 291쪽). 이 문장이 인용한 Modern Robotics 강의 사이트의 [8.3절 영상 페이지](https://modernrobotics.northwestern.edu/nu-gm-book-resource/8-3-newton-euler-inverse-dynamics/)도 관절 가속도에서 출발합니다.
-- 기호가 교재와 다릅니다. 예를 들어 위키백과는 $[\hat{\omega}]$를 $\mathbf{K}$나 $\hat{\omega}$로, 홈 자세의 $M$을 $g_{st}(0)$으로 씁니다. 수업에는 교재 기호로 옮깁니다.
+  - inverse dynamics를 원하는 말단장치 가속도를 내는 액추에이터(actuator)의 힘을 구하는 계산으로 설명합니다. 교재는 원하는 관절 위치, 속도, 가속도에 필요한 관절의 힘과 torque를 구하는 문제로 정의합니다(1장 6\~7쪽, 8.3절 291쪽). 이 문장이 인용한 Modern Robotics 강의 사이트의 [8.3절 영상 페이지](https://modernrobotics.northwestern.edu/nu-gm-book-resource/8-3-newton-euler-inverse-dynamics/)도 관절 가속도에서 출발합니다.
+- 컴퓨터 비전(computer vision) 문서 네 편은 학습자가 2026년 12월 5일에 학습 자료로 추가했습니다. Outline of computer vision, Pose (computer vision), Fundamental matrix (computer vision), Feature (computer vision)입니다. 지금은 수업 1, 2의 더 읽을거리에 넣었고, 다음 주제인 로봇 비전(robot vision)의 바탕으로 씁니다. Essential matrix 문서는 네 편에 없습니다. Pose 문서의 See also와 Fundamental matrix 문서가 이 문서를 가리키고, 수업 2의 반대칭 행렬이 나오는 식 $E = [\mathbf{t}]_\times R$이 이 문서에 있어서 함께 읽었습니다.
+- Outline of computer vision: 하위 주제의 이름만 모은 목록 문서(outline)입니다. 컴퓨터 비전을 사람의 시각 시스템이 하는 일을 자동화하려는 분야로 정의합니다. 하위 주제를 image enhancement, transformations, feature extraction, pose estimation, registration, visual recognition 등으로 나눕니다. Pose estimation 묶음에 pinhole camera model, epipolar geometry, fundamental matrix, bundle adjustment가 있습니다. 로봇 비전 주제의 차례를 정할 때 씁니다.
+  - 틀린 곳: Persons influential in computer vision 절은 제목만 있고 비어 있습니다. RANSAC을 Feature extraction 묶음에 넣었습니다. RANSAC은 outlier가 섞인 관측값에 모델을 맞추는 방법입니다. 원 논문의 부제도 "a paradigm for model fitting with applications to image analysis and automated cartography"입니다(Fischler, Bolles, Communications of the ACM 24(6), 1981, [doi:10.1145/358669.358692](https://doi.org/10.1145/358669.358692)).
+- Pose (computer vision): 자세(pose)를 물체의 위치와 방향으로 정의하고, 보통 변환행렬로 저장한다고 씁니다. transform은 scale을 포함할 수 있고 pose는 포함하지 않는다고 구분합니다. 교재의 동차변환행렬 $T = (R, p) \in SE(3)$(정의 3.13, 89쪽)가 이 뜻의 자세입니다. 교재 3.3.1.2절(91쪽)도 $T$의 첫째 쓰임으로 강체의 위치와 방향을 나타내는 일을 듭니다. 수업 1의 $T_{04}$가 그 예입니다. Pose estimation 절은 image에서 물체의 자세를 구하는 방법을 analytic or geometric, genetic algorithm, learning-based의 세 가지로 나눕니다.
+  - Camera pose 절은 Camera resectioning 문서의 첫 부분을 옮겨 와 보여 줍니다(excerpt). 읽은 시점의 판은 [1370686483](https://en.wikipedia.org/w/index.php?title=Camera_resectioning&oldid=1370686483)(2026-08-22)입니다. 카메라의 값을 3×4 camera matrix로 나타내고, extrinsic parameters가 카메라의 자세를, intrinsic parameters가 focal length, pixel size, image origin을 정한다고 씁니다. 원문의 excerpt는 그 문서가 고쳐지면 함께 바뀌므로 판 번호를 따로 적었습니다.
+  - 틀린 곳은 찾지 못했습니다.
+- Fundamental matrix (computer vision): 같은 장면을 찍은 image 두 장에서 서로 대응하는 점(corresponding points) $\mathbf{x}$, $\mathbf{x}'$(homogeneous coordinates)이 $\mathbf{x}'^{\mathsf T}F\mathbf{x} = 0$을 만족하는 3×3 행렬 $F$입니다. $F\mathbf{x}$는 둘째 image에서 $\mathbf{x}'$이 놓이는 epipolar line입니다. rank가 2이고 상수배를 정할 수 없으므로 대응하는 점 7쌍 이상으로 추정할 수 있고, kernel은 epipole이라고 씁니다. essential matrix와는 $E = K'^{\mathsf T}FK$로 이어집니다. $K$, $K'$은 두 카메라의 intrinsic calibration matrix입니다.
+  - 확인: 2026년 12월 5일에 임의로 만든 카메라 200쌍으로 계산했습니다. $\mathbf{x}'$과 $F\mathbf{x}$ 사이의 거리는 $10^{-12}$ pixel 이하였습니다. 크기를 1로 맞춘 $F$의 가장 작은 singular value는 $10^{-16}$ 이하였습니다. $Fe = 0$, $F^{\mathsf T}e' = 0$, $E = K'^{\mathsf T}FK$도 반올림 오차 안에서 맞았습니다.
+  - 틀린 곳: 문서 맨 위의 짧은 설명(short description)이 "Matrix in computer version"입니다. computer vision이 맞습니다.
+  - 틀린 곳: "Derivation of the fundamental matrix using coplanarity condition" 절은 유도 없이 참고 문헌 하나(Ohio State University 학위 논문, 2011)만 가리킵니다.
+  - 틀린 곳: Projective reconstruction theorem 절의 Proof는 한쪽 방향만 보입니다. 공간을 homography $H$로 바꾸고 camera matrix를 $PH^{-1}$, $P'H^{-1}$로 바꿔도 같은 image 점이 나온다는 것입니다. 정리의 내용인 반대 방향, 곧 같은 $F$에서 얻은 reconstruction은 모두 실제 장면과 projective transformation만큼만 다르다는 것은 증명하지 않습니다.
+- Feature (computer vision): image의 내용에 관한 정보 조각을 feature라고 하고, 정확한 정의는 문제마다 다르다고 씁니다. 종류로 edge, corner(interest point), blob, ridge를 들고, feature detector(Canny, Sobel, Harris, Shi-Tomasi, FAST, LoG, DoG, MSER 등)가 어떤 종류를 찾는지 표로 정리합니다. feature 주변을 기술한 값을 feature descriptor(feature vector)라고 하고, 여러 image의 descriptor를 맞춰 서로 대응하는 점을 찾습니다(Matching 절). Fundamental matrix 문서가 쓰는 점의 짝이 이 단계에서 나옵니다.
+  - Deep Learning 교재와 이어지는 곳: 그림 1.2(웹판 6쪽)는 deep learning 모델의 첫 hidden layer가 edge를, 둘째가 corner와 contour를, 셋째가 물체의 부분을 찾는 모습으로 그립니다. 9.1절(328쪽)은 컨볼루션(convolution)의 출력을 피처 맵(feature map)이라고 부릅니다. 이 문서의 feature image와 비슷한 개념입니다.
+  - Modern Robotics와 이어지는 곳: Representation 절의 averageability는 edge의 방향을 각도 하나로 나타내면 최댓값에서 최솟값으로 넘어가는 곳에서 값이 끊긴다고 씁니다. 그래서 비슷한 두 방향의 평균이 두 방향 어디에도 가깝지 않을 수 있습니다. 교재 2.3.2절(27\~28쪽)은 위도와 경도 같은 explicit parametrization에서 작은 이동이 좌표의 큰 변화가 되는 특이점(singularity)이 생긴다고 설명합니다. 경도의 범위를 [−180°, 180°)로 두는 예도 같은 쪽에 있습니다. 교재는 회전행렬처럼 제약을 둔 implicit representation으로 이 문제를 피합니다. 수업 1의 말단장치 방향 $\phi$도 각도 하나입니다.
+  - 틀린 곳은 찾지 못했습니다. Corners 절과 Averageability 절에 citation needed 표시가 하나씩 있습니다.
+- Essential matrix: intrinsic parameters를 아는(calibrated) 카메라 두 대의 normalized image coordinates $\mathbf{y}$, $\mathbf{y}'$이 $\mathbf{y}'^{\mathsf T}E\mathbf{y} = 0$을 만족하는 3×3 행렬입니다. 회전행렬과 반대칭 행렬의 곱이므로 singular value 두 개가 같고 하나는 0입니다. 서로 대응하는 점에서 $E$를 추정한 뒤 SVD로 두 카메라의 상대적인 회전과 평행이동(translation)을 구하는 방법도 있습니다.
+  - 수업 2와 이어지는 곳: 두 카메라 좌표계의 관계를 교재 기호로 $T_{c_2c_1} = (R, p)$라고 하면, 같은 점의 좌표는 $x_{c_2} = Rx_{c_1} + p$입니다(식 (3.65), 90쪽과 93쪽의 $T_{ab}v_b = v_a$). 이때 $E = [p]R$이고, $[p]$는 식 (3.30)(77쪽)의 반대칭 행렬입니다. $p \ne 0$이면 $[p]y = p \times y$가 0이 되는 $y$는 $p$와 평행한 벡터뿐이므로 $[p]$의 rank는 2입니다. 회전행렬 $R$이나 $K$, $K'$처럼 invertible한 행렬을 곱해도 rank는 그대로입니다. 그래서 $E = [p]R$과 $F = K'^{-\mathsf T}EK^{-1}$의 rank도 2입니다.
+  - 틀린 곳: Derivation and definition 절은 두 좌표의 관계를 $\tilde{\mathbf{x}}' = R(\tilde{\mathbf{x}} - \mathbf{t})$로 두고 $E = [\mathbf{t}]_\times R$로 정의합니다. 이 두 식을 함께 쓰면 $\tilde{\mathbf{x}}'^{\mathsf T}E\tilde{\mathbf{x}} = 0$이 일반적으로 성립하지 않습니다. 바로 아래 식의 첫 단계와 Finding all solutions 절의 $E\mathbf{t} = R[\mathbf{t}]_\times\mathbf{t} = 0$은 $E = R[\mathbf{t}]_\times$를 씁니다. 그 관계식에는 $E = R[\mathbf{t}]_\times$가 맞습니다. 관계식을 $\tilde{\mathbf{x}}' = R\tilde{\mathbf{x}} + \mathbf{t}$로 두면 $E = [\mathbf{t}]_\times R$이 맞고, 이때 $\mathbf{t}$는 $E$의 left null space에 있습니다. SVD로는 $U$의 셋째 열(left singular vector)입니다. 문서는 right singular vector라고 적었습니다. 2026년 12월 5일에 임의의 $R$, $\mathbf{t}$, 점으로 500번 비교했습니다. 문서의 관계식과 정의를 함께 쓴 residual은 최대 2.0이었고, 나머지 두 조합은 $10^{-15}$ 이하였습니다.
+- 기호가 교재와 다릅니다. 예를 들어 위키백과는 $[\hat{\omega}]$를 $\mathbf{K}$나 $\hat{\omega}$로, 홈 자세의 $M$을 $g_{st}(0)$으로 씁니다. 컴퓨터 비전 문서는 $[p]$를 $[\mathbf{t}]_\times$로 씁니다. 수업에는 교재 기호로 옮깁니다.
 - 가져오는 방법: MediaWiki API(`https://en.wikipedia.org/w/api.php?action=query&prop=extracts|revisions&rvprop=ids|timestamp&explaintext=1&titles=<문서>&format=json&formatversion=2`)를 연락처를 적은 User-Agent로 부르면 본문과 판 번호를 함께 받습니다. curl로 바로 받을 수 있습니다. 2026년 12월 5일에 연락처를 적지 않은 일반 User-Agent로 부를 때 HTTP 429(요청 한도 초과)를 몇 번 받았습니다. 응답의 Retry-After 시간만큼 기다린 뒤 다시 부르면 받습니다. Wikimedia API의 요청 한도는 2026년에 새로 생겼고 바뀔 수 있다고 안내되어 있습니다.
 
 ### ocw.mit.edu
@@ -69,17 +93,17 @@ MIT OpenCourseWare입니다.
 8.01SC Classical Mechanics는 수업 1에 썼습니다.
 
 - 강의: [8.01SC Classical Mechanics](https://ocw.mit.edu/courses/8-01sc-classical-mechanics-fall-2016/), 2016년 가을. 강사는 Deepto Chakrabarty, Peter Dourmashkin, Michelle Tomasik, Anna Frebel, Vladan Vuletic입니다.
-- 고른 이유: 2026년 12월 4일 MIT Learn 검색 기준으로, OCW에 있는 MIT 1학기 역학(8.01 계열) 가운데 가장 최근 학기입니다. 다른 판은 8.012(2008년 가을), 8.01L(2005년 가을), 8.01X(2002년 가을)입니다. 강의 계획, 온라인 교재, 과제, Review: Vectors, 1~12주 차 페이지가 모두 있습니다. 영상마다 자막(transcript) PDF가 있어서 영상의 말을 글로 확인할 수 있습니다.
+- 고른 이유: 2026년 12월 4일 MIT Learn 검색 기준으로, OCW에 있는 MIT 1학기 역학(8.01 계열) 가운데 가장 최근 학기입니다. 다른 판은 8.012(2008년 가을), 8.01L(2005년 가을), 8.01X(2002년 가을)입니다. 강의 계획, 온라인 교재, 과제, Review: Vectors, 1\~12주 차 페이지가 모두 있습니다. 영상마다 자막(transcript) PDF가 있어서 영상의 말을 글로 확인할 수 있습니다.
 - 수업 1에 쓴 곳: [Review: Vectors](https://ocw.mit.edu/courses/8-01sc-classical-mechanics-fall-2016/pages/review-vectors/)의 0.5절과 0.6절, [Week 1: Kinematics](https://ocw.mit.edu/courses/8-01sc-classical-mechanics-fall-2016/pages/week-1-kinematics/)의 3.1절입니다.
 
 18.06 Linear Algebra는 선행지식을 보충할 후보입니다. 아직 쓴 수업은 없습니다.
 
 - 강의: [18.06 Linear Algebra](https://ocw.mit.edu/courses/18-06-linear-algebra-spring-2010/), 2010년 봄. 강사는 Gilbert Strang입니다. 선수 과목은 다변수 미적분(18.02)입니다. 교재는 Strang의 Introduction to Linear Algebra 4판(2009)이고, 5판(2016)의 읽을 곳도 함께 적혀 있습니다. 숙제의 일부는 MATLAB을 씁니다. 이 저장소에서는 GNU Octave로 풉니다.
-- 고른 이유: 학습자가 2026년 12월 4일에 선행 보충 자료 후보로 정했습니다. [강의 영상](https://ocw.mit.edu/courses/18-06-linear-algebra-spring-2010/video_galleries/video-lectures/) 35개(1~34강과 24b강)는 1999년 가을에 녹화한 Strang의 강의입니다.
+- 고른 이유: 학습자가 2026년 12월 4일에 선행 보충 자료 후보로 정했습니다. [강의 영상](https://ocw.mit.edu/courses/18-06-linear-algebra-spring-2010/video_galleries/video-lectures/) 35개(1\~34강과 24b강)는 1999년 가을에 녹화한 Strang의 강의입니다.
 - 다른 판: 같은 날 MIT Learn 검색에서 18.06 계열은 [18.06SC](https://ocw.mit.edu/courses/18-06sc-linear-algebra-fall-2011/)(2011년 가을)와 18.06CI(2004년 봄)가 더 나옵니다. 찾는 순서 3의 기준으로는 18.06SC가 더 최근 학기입니다. 18.06SC는 혼자 공부하도록 만든 판입니다. Strang의 강의 영상 전체에 요약 노트, 조교의 문제 풀이 영상, 풀이가 있는 문제 세트, 시험과 풀이를 더했습니다. 학습자가 정한 2010년 봄 판을 기본으로 쓰고, 문제 풀이가 필요하면 18.06SC를 함께 봅니다.
 - 쓸 곳 후보: Modern Robotics가 선형대수를 안다고 보고 지나가는 곳입니다. 쪽수는 2017년판입니다.
   - 17강 Orthogonal matrices and Gram-Schmidt, 18강 Properties of determinants: 3.2.1절의 $R^{\mathsf T}R = I$(식 (3.19))와 $\det R = 1$(식 (3.21)), 69쪽.
-  - 21강 Eigenvalues and eigenvectors, 22강 Diagonalization and powers of A, 23강 Differential equations and exp(At): 3.2.3.1절의 식 (3.40)~(3.45), 80~81쪽. 수업 2의 행렬 지수가 이 절에서 시작합니다.
+  - 21강 Eigenvalues and eigenvectors, 22강 Diagonalization and powers of A, 23강 Differential equations and exp(At): 3.2.3.1절의 식 (3.40)\~(3.45), 80\~81쪽. 수업 2의 행렬 지수가 이 절에서 시작합니다.
   - 25강 Symmetric matrices and positive definiteness, 27강 Positive definite matrices and minima: 5.4절 Manipulability에서 식 (5.27) 다음 문단, 197쪽. 교재는 선형대수 교재를 찾아보면 된다고 쓰고 결과만 가져옵니다.
   - 16강 Projection matrices and least squares, 33강 Left and right inverses; pseudoinverse: 6.2절 Numerical Inverse Kinematics의 Moore-Penrose pseudoinverse, 229쪽.
   - Deep Learning 교재 2장도 선형대수를 처음 배우면 선형대수만 다루는 자료를 함께 보라고 권합니다(웹판 29쪽). 2.7절 Eigendecomposition, 2.8절 Singular Value Decomposition(29강), 2.9절 The Moore-Penrose Pseudoinverse(33강)가 이어집니다.
@@ -91,9 +115,9 @@ MIT 강의가 직접 운영하는 웹 페이지입니다.
 
 - 강의: 8.286 The Early Universe입니다. 강사는 Alan H. Guth입니다. 초기 우주를 다루는 물리학 학부 강의입니다.
 - 학기: [홈페이지](https://web.mit.edu/8.286/www/index.html)에는 2022년 학기 안내가 있습니다. 강의 노트 디렉터리는 2002년부터 2022년까지 11개(lecn02, 04, 05, 07, 09, 11, 13, 16, 18, 20, 22)입니다. 2026년 12월 5일에 모두 열어 보니 [lecn18](https://web.mit.edu/8.286/www/lecn18/)만 공개되어 있었습니다. 나머지 10개는 MIT 로그인(okta.mit.edu)으로 넘어갔습니다(HTTP 302). MIT 구성원 계정이 필요하므로 로그인은 시도하지 않았습니다. MIT OpenCourseWare에는 [2013년 가을 판](https://ocw.mit.edu/courses/8-286-the-early-universe-fall-2013/) 하나가 있습니다. 강의 영상, 슬라이드, 읽을거리, 문제, 시험은 있지만 강의 노트는 없습니다. 그래서 학습자가 고른 2018년 가을 노트를 씁니다. 노트 10편이 모두 올라와 있습니다.
-- 자료: 2018년 가을 강의 노트 10편(2018년 9월 6일~12월 6일, PDF)입니다. 제목은 1 The Doppler Effect and Special Relativity, 2 The Kinematics of a Homogeneously Expanding Universe, 3 The Dynamics of Newtonian Cosmology, 4 More Dynamics of Newtonian Cosmology, 5 Introduction to Non-Euclidean Spaces, 6 Black-Body Radiation and the Early History of the Universe, 7 The Cosmological Constant, 8 Problems of the Conventional (Non-Inflationary) Cosmological Model, 9 The Magnetic Monopole Problem, 10 The New Inflationary Universe입니다.
+- 자료: 2018년 가을 강의 노트 10편(2018년 9월 6일\~12월 6일, PDF)입니다. 제목은 1 The Doppler Effect and Special Relativity, 2 The Kinematics of a Homogeneously Expanding Universe, 3 The Dynamics of Newtonian Cosmology, 4 More Dynamics of Newtonian Cosmology, 5 Introduction to Non-Euclidean Spaces, 6 Black-Body Radiation and the Early History of the Universe, 7 The Cosmological Constant, 8 Problems of the Conventional (Non-Inflationary) Cosmological Model, 9 The Magnetic Monopole Problem, 10 The New Inflationary Universe입니다.
 - 쓸 곳: 쪽수는 Modern Robotics 2017년판입니다.
-  - 노트 2와 3: 같은 팽창을 노트 2는 기구학으로, 노트 3은 중력(gravity)이 정하는 동역학으로 다룹니다. 노트 2는 움직임을 scale factor $a(t)$ 하나로 기술합니다(14쪽). 노트 3은 첫 문장에서 큰 규모의 우주의 동역학은 중력이 정하는 것으로 보인다고 씁니다. 교재가 기구학(4~6장)을 먼저 다루고 동역학(8장)을 뒤에서 다루는 구분과 같습니다. 수업 1의 더 읽을거리에 넣었습니다.
+  - 노트 2와 3: 같은 팽창을 노트 2는 기구학으로, 노트 3은 중력(gravity)이 정하는 동역학으로 다룹니다. 노트 2는 움직임을 scale factor $a(t)$ 하나로 기술합니다(14쪽). 노트 3은 첫 문장에서 큰 규모의 우주의 동역학은 중력이 정하는 것으로 보인다고 씁니다. 교재가 기구학(4\~6장)을 먼저 다루고 동역학(8장)을 뒤에서 다루는 구분과 같습니다. 수업 1의 더 읽을거리에 넣었습니다.
   - 노트 5의 18쪽: 좌표계 때문에 북극($\theta = 0$)이나 원점이 특별해 보일 뿐이고 공간 자체에는 특별한 점이 없다고 설명합니다. 교재 2.3.2절(27쪽)도 같은 설명을 합니다. 위도와 경도로 구를 나타내면 극점에 특이점(singularity)이 생깁니다. 이 특이점은 구 자체와 관계가 없고 표현 방법 때문에 생깁니다. 노트 5가 3차원 구를 4차원 Euclidean space에 넣어 정의하는 방법은 교재 28쪽의 implicit representation과 같은 생각입니다. 2장(configuration space)을 다룰 때 씁니다.
   - 노트 10의 식 (10.7), (10.8)(8쪽): 밀도가 일정하면 $\dot{a} = \chi a$가 되고 해는 $a(t) = \text{const} \times e^{\chi t}$입니다. 교재 식 (3.39)(80쪽)의 스칼라 미분방정식과 같은 꼴입니다. 수업 2의 첫 절과 이어집니다. 다만 이 식을 이해하려면 앞의 노트 9편이 필요하므로 수업에는 넣지 않았습니다.
   - 노트 1의 Doppler 효과와 노트 2의 comoving 좌표(14쪽)는 교재와 이어지는 곳이 약합니다. comoving 좌표에서는 팽창을 따라 움직이는 물체가 정지해 있습니다. 교재 3.1절(62쪽)의 "all frames are stationary"는 매 순간 물체와 겹치는 정지 좌표계를 쓴다는 뜻으로, 서로 다른 개념입니다. 수업에는 옮기지 않습니다.
@@ -118,9 +142,9 @@ Georgia Institute of Technology의 공개 교재 사이트입니다.
   - 3.4절 정의 3.4.1, 예제 3.4.13, 3.4.27: composition $T \circ U$는 $U$를 먼저 적용하고, 순서를 바꾸면 결과가 달라집니다. 평면 회전 두 개의 composition은 각도를 더한 회전입니다. 수업 1의 식 (4.4)와 수업 2의 $e^{A}e^{B} \ne e^{B}e^{A}$.
   - 4.3절 정리 4.3.14와 Remark 4.3.12: $|\det A|$는 부피의 배율이고, 3×3 행렬식의 부호는 right-hand rule로 정해집니다. 교재 식 (3.20), (3.21)(69쪽). 수업 2.
   - 5.3절 Note 5.3.10, 5.3.11과 5.4절: $A = CBC^{-1}$이면 $A$와 $B$는 좌표계만 다른 같은 작용입니다. 교재 식 (3.45)(81쪽), 명제 3.10 (b)(82쪽), 식 (4.16) 아래의 $[\mathcal{B}_i] = M^{-1}[\mathcal{S}_i]M$(149쪽)의 바탕입니다. 수업 2.
-  - 5.1~5.2절(eigenvalue, eigenvector, characteristic polynomial): 교재 5.4절(197쪽)의 manipulability ellipsoid를 읽기 전에 봅니다. symmetric matrix의 성질은 MIT 18.06의 25강, 27강이나 Erdman의 20장, 26장으로 보충합니다.
+  - 5.1\~5.2절(eigenvalue, eigenvector, characteristic polynomial): 교재 5.4절(197쪽)의 manipulability ellipsoid를 읽기 전에 봅니다. symmetric matrix의 성질은 MIT 18.06의 25강, 27강이나 Erdman의 20장, 26장으로 보충합니다.
   - 5.5절 Note 5.5.13: 벡터의 회전각을 $\tan^{-1}(b/a)$로만 구하면 2사분면과 3사분면에서 틀린다고 경고합니다. 수업 1의 $(-3, 4)$ 예와 교재 219쪽의 atan2. 수업 1.
-  - 6.1절과 6.4절: dot product를 $x^{\mathsf T}y$로 쓰고(6.1절), orthonormal set을 다룹니다(6.4절). $R^{\mathsf T}R$의 $(i, j)$ 성분은 $R$의 $i$열과 $j$열의 dot product입니다. 그래서 교재 식 (3.17)~(3.19)(69쪽)의 $R^{\mathsf T}R = I$는 $R$의 열이 orthonormal set이라는 뜻입니다. 수업 2.
+  - 6.1절과 6.4절: dot product를 $x^{\mathsf T}y$로 쓰고(6.1절), orthonormal set을 다룹니다(6.4절). $R^{\mathsf T}R$의 $(i, j)$ 성분은 $R$의 $i$열과 $j$열의 dot product입니다. 그래서 교재 식 (3.17)\~(3.19)(69쪽)의 $R^{\mathsf T}R = I$는 $R$의 열이 orthonormal set이라는 뜻입니다. 수업 2.
   - 6.3절 예제 6.3.16: 직선 위로의 orthogonal projection입니다. 위키백과 Rodrigues' rotation formula 문서가 벡터를 축에 평행한 성분과 수직인 성분으로 나누는 단계입니다. 수업 2.
   - 6.5절 정리 6.5.11: $A$의 열이 linearly independent이면 least-squares 해는 $(A^{\mathsf T}A)^{-1}A^{\mathsf T}b$ 하나입니다. 교재 6.2절의 tall Jacobian에 쓰는 pseudoinverse $J^\dagger = (J^{\mathsf T}J)^{-1}J^{\mathsf T}$(229쪽)와 부록 D의 식 (D.1)(598쪽).
 - 틀린 곳:
@@ -143,14 +167,14 @@ Portland State University의 개인 페이지 도메인입니다.
 - 쓸 곳: 쪽수는 Modern Robotics 2017년판입니다.
   - LA 2.3절 Problem 6(13쪽): 평면 회전행렬 $A(\theta)$에 대해 $A(\theta_1)A(\theta_2) = A(\theta_1 + \theta_2)$를 확인합니다. 수업 1에서 링크의 각도가 관절 각도의 합이 되는 이유입니다. 수업 1.
   - LA 2.3절 Problem 7: 거듭제곱이 0이 되는 5×5 행렬로 $e^{A}$와 $\ln(I + A)$를 급수로 정의해 보고, $e^{A}e^{A} = e^{2A}$ 같은 성질이 성립하는지 묻습니다. 교재 식 (3.42)의 급수 정의를 손으로 계산해 보는 문제입니다. 수업 2.
-  - LA 3장과 정의 24.1.1: 행렬식과 orthogonal matrix($T^{t} = T^{-1}$)입니다. 교재 식 (3.19)~(3.21)(69~70쪽).
+  - LA 3장과 정의 24.1.1: 행렬식과 orthogonal matrix($T^{t} = T^{-1}$)입니다. 교재 식 (3.19)\~(3.21)(69\~70쪽).
   - LA 4장: dot product, cross product, 3차원의 직선과 평면입니다. 교재 식 (3.20)(69쪽)의 $\det M = a^{\mathsf T}(b \times c)$와 수업 2의 외적을 읽기 전에 봅니다. 수업 2.
-  - LA 정리 15.1.1(97쪽): $A = S\Lambda S^{-1}$이면 $\dot{u} = Au$의 해는 $u(t) = e^{At}u_0 = Se^{\Lambda t}S^{-1}u_0$입니다. 교재 식 (3.41)과 (3.45)(80~81쪽)를 합친 결과입니다. 수업 2.
+  - LA 정리 15.1.1(97쪽): $A = S\Lambda S^{-1}$이면 $\dot{u} = Au$의 해는 $u(t) = e^{At}u_0 = Se^{\Lambda t}S^{-1}u_0$입니다. 교재 식 (3.41)과 (3.45)(80\~81쪽)를 합친 결과입니다. 수업 2.
   - LA 20장(Quadratic Forms)과 26장(Spectral Theorem for Real Inner Product Spaces): 교재 5.4절(197쪽)의 manipulability ellipsoid.
-  - LA 23~25장(The Four Fundamental Subspaces, Orthogonal Projections, Least Squares Approximation): 교재 6.2절의 pseudoinverse(229쪽)와 부록 D의 식 (D.1)(598쪽).
-  - PTAC 27.3절(The Jacobian Matrix), 27.4절(The Chain Rule)과 CALC 28~29장: 교재 5장 도입부의 자코비안(Jacobian) $J(\theta)$와 식 (5.1), (5.2)(171~172쪽).
-  - CALC 12장(Newton's method 포함)과 PTAC 29장(The Inverse Function Theorem, The Implicit Function Theorem): 교재 6.2.1절의 Newton-Raphson 방법(226~229쪽).
-  - CALC 30.3절 Problems (3)~(6): Lagrange multiplier 문제입니다. 교재 부록 D(597~598쪽).
+  - LA 23\~25장(The Four Fundamental Subspaces, Orthogonal Projections, Least Squares Approximation): 교재 6.2절의 pseudoinverse(229쪽)와 부록 D의 식 (D.1)(598쪽).
+  - PTAC 27.3절(The Jacobian Matrix), 27.4절(The Chain Rule)과 CALC 28\~29장: 교재 5장 도입부의 자코비안(Jacobian) $J(\theta)$와 식 (5.1), (5.2)(171\~172쪽).
+  - CALC 12장(Newton's method 포함)과 PTAC 29장(The Inverse Function Theorem, The Implicit Function Theorem): 교재 6.2.1절의 Newton-Raphson 방법(226\~229쪽).
+  - CALC 30.3절 Problems (3)\~(6): Lagrange multiplier 문제입니다. 교재 부록 D(597\~598쪽).
 - 틀린 곳:
   - LA 정리 20.1.2(133쪽)는 "$A$가 $n \times n$ 행렬이면" 다섯 조건이 동치라고 씁니다. 바로 위 정의 20.1.1처럼 $A$가 symmetric이어야 합니다. 예를 들어 $A = \begin{pmatrix} 1 & -3 \\ 0 & 1 \end{pmatrix}$의 eigenvalue는 모두 1이지만, $x = (1, 1)$에서 $x^{\mathsf T}Ax = -1$입니다.
   - CALC 12.3절 Problem (9)(83쪽)는 $x_1$을 아무 값으로 두어도 $x_{n+1} = \frac{1}{2}(x_n + a/x_n)$이 $\sqrt{a}$로 수렴한다고 씁니다. $x_1 > 0$이어야 합니다. $x_1 < 0$이면 $-\sqrt{a}$로 수렴하고, $x_1 = 0$이면 다음 항을 계산할 수 없습니다.
@@ -194,14 +218,47 @@ Jinyong Jeong의 블로그입니다.
 학습자가 2026년 12월 4일에 보충 자료이자 용어 규칙 사이트로 추가했습니다.
 `AGENTS.md`의 Sources 절에 학습자가 이름으로 추가한 사이트로 적었습니다.
 
-- 글쓴이: [About](https://jinyongjeong.github.io/about/) 페이지에 KAIST 석사 과정(2012~2014)과 박사 과정(2016~2020)이 적혀 있습니다. 관심 분야는 SLAM, Localization, Mapping, Place Recognition, Computer Vision, Sensor Fusion 등입니다. 논문 목록에는 Complex Urban Dataset(International Journal of Robotics Research, 2019)이 있습니다.
+- 글쓴이: [About](https://jinyongjeong.github.io/about/) 페이지에 KAIST 석사 과정(2012\~2014)과 박사 과정(2016\~2020)이 적혀 있습니다. 관심 분야는 SLAM, Localization, Mapping, Place Recognition, Computer Vision, Sensor Fusion 등입니다. 논문 목록에는 Complex Urban Dataset(International Journal of Robotics Research, 2019)이 있습니다.
 - 용어 집계에 쓴 글: SLAM 태그 21편, Math 태그 1편, Paper Review 태그 2편, 모두 24편입니다. 개발 환경 글(Ubuntu, Android, Jekyll 태그)은 세지 않았습니다. 수업에 쓸 글은 그때 끝까지 읽습니다.
-- SLAM 강의 정리 15편(2017년 2~3월): 글마다 첫머리에 University Freiburg의 Robot Mapping 강의를 바탕으로 정리했다고 적었습니다. 차례는 Bayes filter, Motion Model & Observation model, Kalman filter and EKF, EKF 예제, EKF SLAM, UKF, EIF, SEIF 2편, Occupancy Grid Maps, Particle Filter and Monte Carlo Localization, Least Squares, Graph-based SLAM 2편, Robust Graph SLAM입니다.
+- SLAM 강의 정리 15편(2017년 2\~3월): 글마다 첫머리에 University Freiburg의 Robot Mapping 강의를 바탕으로 정리했다고 적었습니다. 차례는 Bayes filter, Motion Model & Observation model, Kalman filter and EKF, EKF 예제, EKF SLAM, UKF, EIF, SEIF 2편, Occupancy Grid Maps, Particle Filter and Monte Carlo Localization, Least Squares, Graph-based SLAM 2편, Robust Graph SLAM입니다.
 - [SE(3) and SO(3) transformation](https://jinyongjeong.github.io/2016/06/07/se3_so3_transformation/)(Math 태그, 2016년 6월): $GL(3, \mathbb{R})$, $O(3)$, $SO(3)$, $SE(3)$의 포함 관계를 짧게 정리합니다.
 - 그 밖의 SLAM 글: "Bundle Adjustment의 Jacobian 계산", "Camera Models and distortion", "Opencv Camera model 정리", "IMU Filter (AHRS)", KAIST Urban 데이터셋으로 한 Visual SLAM 비교, Ceres Solver 튜토리얼입니다. IMU Filter와 Ceres Solver 글은 슬라이드와 외부 자료를 가리키는 짧은 글입니다.
 - 용어: 글 대부분이 용어를 영어 그대로 씁니다. 대소문자를 가리지 않고 세면 24편에서 Kalman은 69회, 칼만은 0회입니다. Jacobian은 78회, 자코비안은 0회입니다. landmark는 145회, 랜드마크는 0회입니다. 한국어 표기 후보와 맞은 횟수는 [용어집](/lessons/glossary)에 더했습니다.
-- 쓸 곳 후보: Modern Robotics 13.4절(Odometry, 2017년판 546쪽)은 오도메트리 추정값을 다른 센서와 함께 칼만 필터(Kalman filter)나 파티클 필터(particle filter) 같은 추정 틀에서 다루는 편이 낫다고만 쓰고, 필터는 설명하지 않습니다. 칼만 필터, 파티클 필터, SLAM 주제에서 이 빈 곳을 강의 정리 글로 채웁니다. SE(3) 글은 교재 3.2.1절(식 (3.19)~(3.21), 69쪽)과 3.3.1절의 정의 3.13(89쪽) 앞에 놓을 선행지식입니다.
+- 쓸 곳 후보: Modern Robotics 13.4절(Odometry, 2017년판 546쪽)은 오도메트리 추정값을 다른 센서와 함께 칼만 필터(Kalman filter)나 파티클 필터(particle filter) 같은 추정 틀에서 다루는 편이 낫다고만 쓰고, 필터는 설명하지 않습니다. 칼만 필터, 파티클 필터, SLAM 주제에서 이 빈 곳을 강의 정리 글로 채웁니다. SE(3) 글은 교재 3.2.1절(식 (3.19)\~(3.21), 69쪽)과 3.3.1절의 정의 3.13(89쪽) 앞에 놓을 선행지식입니다.
 - 가져오는 방법: 2026년 12월 4일 클라우드 세션에서 curl로 바로 받았습니다. robots.txt는 모든 경로를 허용합니다. `tools/terms/crawl.py`가 태그 페이지(`/tag/SLAM/`, `/tag/math/`, `/tag/paper/`)에서 글 주소를 모읍니다.
+
+## 참고만 하는 자료
+
+학습자가 2026년 12월 5일에 컴퓨터 비전에 관해 참고만 하는 자료로 정한 다섯 페이지입니다.
+학습자 원문: "아래는 Computer Vision 관련 참고만 하는 자료".
+수업의 근거로 쓰지 않습니다.
+정의와 예를 교재와 위키백과에 대조하는 데만 쓰고, 대조해서 찾은 틀린 곳을 아래에 적습니다.
+
+| 도메인              | 페이지                                                                                                                                                                                 | 읽은 판                                                       |
+| ------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ------------------------------------------------------------- |
+| hai.stanford.edu    | Stanford HAI(Stanford Institute for Human-Centered Artificial Intelligence)의 AI 용어 정의 [What is Computer Vision?](https://hai.stanford.edu/ai-definitions/what-is-computer-vision) | 날짜 표시 없음                                                |
+| www.ibm.com         | IBM Think의 글 [What is computer vision?](https://www.ibm.com/think/topics/computer-vision)                                                                                            | 본문에 2025-09-17 게시로 표시, 메타데이터의 수정일 2026-05-14 |
+| azure.microsoft.com | Microsoft Azure 용어 사전의 [What is computer vision?](https://azure.microsoft.com/en-us/resources/cloud-computing-dictionary/what-is-computer-vision/)                                | 메타데이터의 수정일 2026-10-19                                |
+| aws.amazon.com      | AWS의 [What is Computer Vision?](https://aws.amazon.com/what-is/computer-vision/)                                                                                                      | 메타데이터의 갱신일 2026-11-17                                |
+| www.intel.com       | Intel의 [What Is Computer Vision?](https://www.intel.com/content/www/us/en/learn/what-is-computer-vision.html)                                                                         | 메타데이터의 수정일 2025-06-15                                |
+
+- 가져오는 방법: 2026년 12월 5일 클라우드 세션에서 받았습니다. 네 곳은 curl로 받았습니다. www.intel.com은 curl에 HTTP 403(Access Denied)을 돌려주었고, 자동화 표시를 그대로 둔 headless Chromium(Playwright)으로는 열렸습니다(HTTP 200). 다섯 페이지 모두 이 브라우저로 그린 화면의 글을 끝까지 읽었습니다. Azure와 Intel의 FAQ 답은 접혀 있어서 HTML 안의 구조화 데이터(JSON-LD)에서 읽었습니다.
+- 공통: 다섯 페이지 모두 deep learning으로 image를 분류하고 물체를 찾는 일을 중심으로 설명합니다. 카메라의 기하(camera matrix, epipolar geometry)는 거의 다루지 않습니다. 로봇 비전 주제의 기하 부분은 교재와 위의 위키백과 문서로 준비합니다.
+- hai.stanford.edu: 컴퓨터 비전을 컴퓨터가 image와 video의 시각 정보를 보고, 알아보고, 이해하게 하는 AI 분야로 정의합니다. machine learning으로 물체를 알아보고, 얼굴을 찾고, 글자를 읽고, 움직임을 따라간다고 씁니다. 나머지는 관련 소식과 연구의 링크입니다. 틀린 곳은 찾지 못했습니다.
+- www.ibm.com: 흉부 X선 image로 폐렴 여부를 분류하는 예를 들어 학습의 흐름(data gathering, preprocessing, model selection, model training)을 설명합니다. 이어서 과제, 응용, 도구, 짧은 역사를 다룹니다. 역사 부분의 고양이 실험(1950\~60년대), neocognitron(Fukushima, 1980), AlexNet(2012)은 Deep Learning 교재 9.10절(358쪽, 361쪽)과 9.11절(365\~366쪽)의 서술과 맞습니다.
+  - 빠진 곳: CNN의 layer를 convolutional layer, pooling layer, fully connected layer의 세 가지로 듭니다. 교재 9.3절(335쪽)과 그림 9.7(336쪽)은 컨볼루션 단계와 pooling 단계 사이에 활성화 함수(activation function)를 적용하는 detector stage를 둡니다.
+  - 틀린 곳: pooling을 "또 다른 filter(another filter)"가 입력 전체를 훑는 일로 적었습니다. 같은 글은 filter를 weights의 행렬로 정의하므로, pooling에도 학습하는 weights가 있는 것처럼 읽힙니다. 교재 9.3절(335쪽)의 pooling 함수는 한 위치의 출력을 주변 출력의 summary statistic(최댓값, 평균 등)으로 바꿉니다.
+  - 정의 차이: pose estimation을 몸의 각 부분의 위치를 재는 일로 설명합니다. 같은 문단의 예인 국제우주정거장 로봇 팔의 목표물 잡기는 물체의 자세를 구하는 일입니다. 위키백과 Pose (computer vision) 문서는 자세를 물체의 위치와 방향으로 정의합니다.
+  - 참고: filter를 옮겨 가며 곱해 더하는 연산을 convolution이라고 부릅니다. 교재 식 (9.6)(329쪽)은 이 연산을 cross-correlation이라고 하고, 많은 machine learning 라이브러리가 cross-correlation을 컨볼루션이라고 부르며 교재도 이 관례를 따른다고 씁니다.
+- azure.microsoft.com: 개요, 기능, 쓰임, 앞으로의 흐름, FAQ로 이루어진 소개 글입니다.
+  - 부정확한 곳: deep learning 시스템은 data를 계속 처리하면서 나아지고, image를 많이 분석할수록 정확해진다고 적었습니다. 모델의 weights는 학습할 때 바뀌고, image를 분석하는 동안(inference)에는 바뀌지 않습니다. 그래서 분석한 image가 늘어나는 것만으로 정확해지지 않고, 새 data로 다시 학습하거나 fine-tuning해야 합니다. 같은 날 읽은 Intel 페이지도 학습 단계와 배포 후의 inference를 나누고, 모델은 필요하면 fine-tuning하거나 다시 학습한다고 씁니다.
+  - 보충: deep learning을 "a subset of AI"라고만 씁니다. 교재 그림 1.4(9쪽)는 deep learning을 표현 학습(representation learning)의 한 종류로, 표현 학습을 machine learning의 한 종류로 그립니다.
+- aws.amazon.com: 학습의 흐름(data gathering, preprocessing, model selection, model training), 쓰임, image processing과의 차이, 과제를 다룹니다.
+  - 틀린 곳: 한 페이지에서 "visual transformers (ViTs)"와 "vision transformers (ViTs)"를 섞어 씁니다. ViT라는 이름을 붙인 논문은 Vision Transformer라고 씁니다(Dosovitskiy 외, [arXiv:2010.11929](https://arxiv.org/abs/2010.11929), v2 2021년 6월 3일). 같은 논문은 image를 patch의 sequence로 나눠 transformer에 넣습니다. 이 페이지는 ViT가 image 전체를 한 번에 처리한다고만 씁니다.
+  - 틀린 곳: CNN이 윤곽과 질감을 먼저 찾은 뒤 색 같은 세부를 예측한다고 적었습니다. 교재 그림 9.19(365쪽)는 첫 layer에서 배운 kernel이 edge나 특정한 색의 edge를 검출한다고 설명합니다. 색은 첫 layer에서 이미 쓰입니다.
+- www.intel.com: 산업별 쓰임, CNN의 역할, 학습과 배포(edge AI)를 다룹니다. 학습은 data center나 cloud에서 하고, 배포한 모델이 inference를 하며, 모델은 필요하면 fine-tuning하거나 다시 학습한다고 구분합니다.
+  - 틀린 곳: "medical imagining technology"는 medical imaging의 오타입니다.
+  - 부정확한 곳: 컴퓨터 비전 시스템이 CNN 계열의 deep learning 모델을 쓴다고만 씁니다. 위키백과 Feature (computer vision) 문서의 feature detector 표에는 CNN이 아닌 방법(Canny, Harris 등)이 있고, IBM과 AWS 페이지는 vision transformer도 소개합니다.
 
 ## 용어 규칙 사이트
 
@@ -240,7 +297,7 @@ Jinyong Jeong의 블로그입니다.
 - 자료: 블로그 이름은 Deep Campus이고 글쓴이 표시는 깊은대학입니다. "유도항법제어/최적제어" 분류의 글 ["\[Discrete-Time\] 최적제어 문제"](https://pasus.tistory.com/m/35)(2020년 10월 27일)입니다. 학습자가 고른 이 글 하나만 셉니다.
 - 내용: 이산시간 비선형 시스템 $\mathbf{x}_{t+1} = \mathbf{f}_t(\mathbf{x}_t, \mathbf{u}_t)$의 최적제어 문제를 Lagrange multiplier로 제약이 없는 문제로 바꾸고, 필요조건을 유도합니다. 글의 표현으로 결과는 상태변수 차분 방정식(식 (9)), 코스테이트(costate) 방정식(식 (10)), 정정조건(stationary condition, 식 (11)), 최종 상태변수 제약조건(식 (12)), 경계조건(식 (13), (14))입니다. 글은 Lagrange multiplier를 "라그랑지 곱수"라고 씁니다.
 - 틀린 곳: 식 (13)과 (14)를 "각각 상태변수의 최종값과 초기값에 관한 식"이라고 적었습니다. 식 (13)은 초기값($d\mathbf{x}_i$), 식 (14)는 최종값($d\mathbf{x}_N$, $dN$)에 관한 식입니다. 바로 뒤 문장도 초기값이 정해져 있으면 식 (13)을 무시한다고 씁니다. 또 본문은 목적함수를 $J_i'$로 쓰는데, 식 (2), (4), (5), (8)은 $J_t$, $J_t'$로 씁니다.
-- 쓸 곳 후보: Modern Robotics 10.7절(Nonlinear Optimization, 2017년판 392쪽)은 운동 계획을 식 (10.6)~(10.12)의 최적화 문제로 쓰고, 이산화한 뒤 수치 해법에 맡깁니다. 이 글은 같은 꼴의 문제에서 필요조건을 직접 유도하므로 그 절을 보충합니다. Lagrange multiplier 자체는 교재 부록 D(Optimization and Lagrange Multipliers, 597쪽)에 있습니다.
+- 쓸 곳 후보: Modern Robotics 10.7절(Nonlinear Optimization, 2017년판 392쪽)은 운동 계획을 식 (10.6)\~(10.12)의 최적화 문제로 쓰고, 이산화한 뒤 수치 해법에 맡깁니다. 이 글은 같은 꼴의 문제에서 필요조건을 직접 유도하므로 그 절을 보충합니다. Lagrange multiplier 자체는 교재 부록 D(Optimization and Lagrange Multipliers, 597쪽)에 있습니다.
 
 ### pythonprogramming.net
 
