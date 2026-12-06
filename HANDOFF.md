@@ -59,8 +59,8 @@
 23. Turborepo(https://turborepo.dev/)를 적용해도 지장이 없으면 프로젝트에 설치합니다. 학습자 원문: "https://turborepo.dev/ 적용해도 지장 없으면 프로젝트에 설치". turbo 2.11.11은 이미 설치되어 있었습니다(shadcn/ui 모노레포 템플릿). 지장이 없음을 확인하고 최신판 2.11.13으로 올렸습니다. 24번에서 PR #3으로 main에 합쳤습니다.
 24. Turborepo와 Next.js의 익명 사용 통계(telemetry)를 끕니다. 그리고 20번부터 23번까지의 작업을 PR로 만들어 main에 합치고 GitHub Pages 배포를 확인합니다. 21번의 컴퓨터 비전 학습 자료도 여기에 들어 있습니다. 학습자 원문: "`pnpm exec turbo telemetry disable`", "https://nextjs.org/telemetry#how-do-i-opt-out", "Computer Vision 학습 자료도 PR -> merge -> GitHub Pages 배포". PR #3으로 합쳤고 Pages 배포를 확인했습니다. 학습자 PC의 통계 끄기(다음 단계 18)와 Codex Cloud의 변수(다음 단계 19)가 남았습니다.
 25. 다음 주제인 로봇 비전(robot vision) 수업을 만들고, PR로 main에 합친 뒤 배포합니다. 두 사이트에 다크 테마(dark theme)를 넣고 밝기도 조절할 수 있게 합니다. 학습자 원문: "다음 주제인 로봇 비전(robot vision) 제작 - PR - merge - 배포", "다크 테마를 추가하되, 밝기 조절도 할 수 있도록". PR #4로 합쳤고 Pages 배포를 확인했습니다.
-26. 로봇 팔(robot arm)에 Ultralytics YOLO(COCO로 학습한 객체 검출 모델)를 적용한 예제를 만듭니다. 학습자 원문: "Robot Arm에 YOLO/COCO (https://www.ultralytics.com/)를 적용한 예제 제작". 수업 4와 Python 예제 `apps/yolo-arm`을 만들어 브랜치 `claude/keen-davinci-l8if32`에 push했습니다. 27번에서 PR #5로 main에 합칩니다.
-27. 26번의 수업 4와 예제를 PR로 main에 합치고 사이트에 올립니다. 학습자 원문: "PR 및 merge하여 사이트에 올릴 것". PR #5로 main에 합칩니다.
+26. 로봇 팔(robot arm)에 Ultralytics YOLO(COCO로 학습한 객체 검출 모델)를 적용한 예제를 만듭니다. 학습자 원문: "Robot Arm에 YOLO/COCO (https://www.ultralytics.com/)를 적용한 예제 제작". 수업 4와 Python 예제 `apps/yolo-arm`을 만들어 브랜치 `claude/keen-davinci-l8if32`에 push했습니다. 27번에서 PR #5로 main에 합쳤고 사이트에 올렸습니다.
+27. 26번의 수업 4와 예제를 PR로 main에 합치고 사이트에 올립니다. 학습자 원문: "PR 및 merge하여 사이트에 올릴 것". PR #5로 합쳤고 Pages 배포와 온라인 확인을 마쳤습니다.
 28. 학습 자료를 만들 때 참고하는 wikidocs.net 주소들을 Hermes에서 Retrieval fallback으로 조회합니다. 학습자 원문: "학습자료 생성에 참고하는 wikidocs.net 주소들을 hermes를 통해서 Retrieval fallback으로 조회". 클라우드 세션(Codex)에서는 프록시가 wikidocs.net을 막아서, 학습자가 그 대화를 학습자 PC의 Hermes로 옮겼습니다. 완료했습니다.
 
 ## 상태
@@ -73,10 +73,14 @@
   - 책 5942: 제목은 "인공지능(AI) & 머신러닝(ML) 사전"이고, 엮은이는 최용(전뇌해커)입니다. 목차 항목은 462개(머리말, A부터 Z까지의 묶음 26개, 용어 항목 435개)입니다. 항목 제목은 영어 용어 뒤의 괄호에 한국어 번역을 적습니다. 머리말에 따르면 2021년에 인용 모음으로 시작했고, 그 뒤 ChatGPT의 도움으로 정의를 더했습니다. 용어 항목의 본문은 받지 않았습니다(다음 단계 9).
   - 확인 화면: 11:45부터 8분쯤 동안 페이지를 93번 요청한 뒤, 11:55부터 curl과 Edge 탭의 fetch가 모두 HTTP 403(`cf-mitigated: challenge`)을 받았습니다. 11:56에 Edge에서 페이지를 직접 열었을 때는 "보안 확인 수행 중" 화면이 10초 넘게 남았습니다. 그 탭은 손대지 않았는데, 12:01에 보니 책 페이지로 넘어가 있었습니다. 확인 화면을 풀려고 하지 않고 조회를 멈췄습니다. 필요한 자료는 그 전에 모두 받았습니다.
   - 기록: AGENTS.md의 용어 규칙 사이트 목록에 책 5942의 제목과 이 확인 화면을 적었습니다. 명단의 "용어 규칙 사이트" 절과 책 5942 절, 이 파일의 다음 단계 6, 9와 "수동 조회가 필요한 자료"를 고쳤습니다. 받은 목차와 본문은 저장소에 올리지 않았습니다.
-- 27번: 2026-12-06 14:24 KST에 학습자가 요청했고, Claude Code 클라우드 세션에서 합니다. 26번의 작업을 PR로 main에 합치고 GitHub Pages 배포를 확인합니다.
+- 27번: 2026-12-06 14:24부터 14:36 KST까지 Claude Code 클라우드 세션에서 했습니다. 26번의 작업을 PR #5로 main에 합치고 GitHub Pages 배포를 확인했습니다.
   - PR: https://github.com/Kwangseok-Won/ai-robotics-study/pull/5. 25번의 합치기 기록(54a28d0), 26번의 커밋 3개(ebbf004, c84ecc3, 7a84fba), 이 기록을 담았습니다. main(f85a536)에는 브랜치에 없는 커밋이 없습니다.
   - 확인: 26번에서 마지막으로 확인한 7a84fba 뒤로는 HANDOFF.md만 바뀌었습니다. 그 확인의 결과는 26번 상태와 PR 본문에 있습니다.
-  - 합친 뒤의 Pages 배포와 온라인 확인은 작업 브랜치의 이 항목에 적고, 다음 PR로 main에 들어갑니다.
+  - 합치기: 14:29 KST에 1번부터 4번 PR처럼 squash로 합쳤습니다. main은 0428883입니다. 합친 main의 파일 내용이 합치기 전 브랜치(84d9055)와 같은 것을 확인하고, 작업 브랜치를 main에서 다시 시작했습니다.
+  - Pages: 합친 커밋의 Pages workflow(https://github.com/Kwangseok-Won/ai-robotics-study/actions/runs/47613351004)가 성공했습니다. 빌드는 1분, 배포는 13초 걸렸고 14:31 KST에 끝났습니다. 로그에서 시험 133개(kinematics 82개, display 51개), 출처 검사(호스트 27개), 물결표 검사(파일 7개)가 통과한 것을 확인했습니다.
+  - 온라인 확인: 배포된 두 사이트에서 로컬 빌드와 같은 Playwright 검사 72개 항목(페이지 56개, 그림 8개, 실습 단계 8개)이 통과했습니다. 페이지 검사는 일곱 페이지를 390 px와 1280 px, 밝은 테마와 다크 테마에서 열고 확인 문제의 답을 모두 펼칩니다. 그림 검사는 수업 4의 그림 7장이 base path 아래에서 열리는지 봅니다. 실습 단계 검사는 7단계에 적은 숫자 23개를 화면의 값과 맞춰 봅니다. 콘솔 오류는 이미 알려진 React #418뿐입니다.
+  - 미리 보기 페이지(https://claude.ai/artifact/UN61Px3beo6eZiMtMcXECU): 두 사이트의 수업 링크를 넣고 "남은 일"에서 합치기 항목을 지우려 했습니다. 고치는 도구가 승인을 요구해서 고치지 못했습니다. 그 페이지의 머리말과 "남은 일" 첫 항목은 합치기 전의 내용입니다.
+  - 이 기록은 합친 뒤에 쓴 것이라 작업 브랜치에만 있고, 다음 PR에서 main에 들어갑니다.
 - 26번: 2026-12-06 11:44부터 14:20 KST까지 Claude Code 클라우드 세션에서 했습니다. 브랜치 `claude/keen-davinci-l8if32`에 push했습니다. PR과 merge는 27번에서 합니다.
   - 수업 4: `content/lessons/yolo-robot-arm.mdx`(YOLO 객체 검출과 로봇 팔의 역기구학)를 만들었습니다. MuJoCo로 그린 탁자 장면의 카메라 image에 Ultralytics YOLO26s(COCO로 학습, `ultralytics` 8.4.228, CPU)를 적용합니다. box 중심의 pixel은 수업 3의 camera model로 탁자 위의 점으로 되돌립니다(back-projection). 물체의 높이를 알려 주어 ray 위의 점 하나를 고릅니다. 그 점에 RRRP 팔의 손끝을 보내는 관절 값은 그림 6.1의 2R 풀이를 쓴 analytic solution과 6.2절의 Newton-Raphson(`IKinSpace`)으로 구합니다. IoU, confidence threshold, NMS, COCO, 첫 YOLO 논문의 생각도 설명합니다. `intro.md`의 수업 목록과 수업 3의 끝(다음 수업)에 링크를 넣었습니다.
   - 위젯: `DetectAndReach`는 conf threshold, 물체 높이 h, elbow, 말단장치 방향 φ를 바꾸며 box, ray, 탁자 위의 점, 팔을 보여 줍니다. `YoloArmScenes`는 고른 물체에 닿은 팔을 MuJoCo가 그린 그림으로 보여 줍니다. 그림은 WebP 7장(약 130 KB)입니다.
@@ -287,7 +291,7 @@
 25. 학습자 PC(Windows)에서 `apps/yolo-arm`을 실행해 봅니다(26번). 먼저 `uv --directory apps/yolo-arm run yolo-arm --reuse-detections`가 카메라 투영 검사를 통과하고 그림을 저장하는지 봅니다. 그다음 `uv --directory apps/yolo-arm run --group detect yolo-arm`으로 YOLO를 돌려 여섯 물체를 같은 class로 찾는지 봅니다. Windows에서는 MuJoCo가 GLFW로 그리므로 pixel이 조금 달라질 수 있습니다. 결과가 다르면 차이를 이 파일에 적습니다. `--publish`는 위젯의 그림과 숫자를 바꾸므로, 수업의 표와 함께 고칠 때만 씁니다.
 26. 학습자 PC의 브라우저에서 수업 4의 영상 네 편의 길이를 YouTube로 확인합니다(26번, 22번과 같은 방법). 수업에는 위키의 영상 목록에 적힌 4분 3초, 5분 4초, 4분 47초, 1분 35초를 적었습니다.
 27. 수업 4에서 영어로 둔 용어의 한국어 표기를 PC에서 셉니다(9번, 11번, 14번과 함께 합니다). 후보는 bounding box, confidence, threshold, IoU, NMS, back-projection, analytic solution, basin of attraction, pseudoinverse, workspace, configuration, twist입니다.
-28. 27번에서 PR #5(https://github.com/Kwangseok-Won/ai-robotics-study/pull/5)로 main에 합칩니다. Pages workflow의 결과와 온라인 확인은 27번 상태에 적습니다.
+28. 완료했습니다. 27번에서 PR #5(https://github.com/Kwangseok-Won/ai-robotics-study/pull/5)로 main에 합쳤습니다. Pages workflow의 결과와 온라인 확인은 27번 상태에 적었습니다.
 
 ## 실행 방법
 
