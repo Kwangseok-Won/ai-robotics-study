@@ -1,6 +1,6 @@
 # HANDOFF
 
-마지막 갱신: 2026-12-06 14:20 KST. 작업자: Claude Code(클라우드 세션).
+마지막 갱신: 2026-12-06 14:29 KST. 작업자: Claude Code(클라우드 세션).
 
 ## 진행 중인 요청
 
@@ -55,11 +55,16 @@
 23. Turborepo(https://turborepo.dev/)를 적용해도 지장이 없으면 프로젝트에 설치합니다. 학습자 원문: "https://turborepo.dev/ 적용해도 지장 없으면 프로젝트에 설치". turbo 2.11.11은 이미 설치되어 있었습니다(shadcn/ui 모노레포 템플릿). 지장이 없음을 확인하고 최신판 2.11.13으로 올렸습니다. 24번에서 PR #3으로 main에 합쳤습니다.
 24. Turborepo와 Next.js의 익명 사용 통계(telemetry)를 끕니다. 그리고 20번부터 23번까지의 작업을 PR로 만들어 main에 합치고 GitHub Pages 배포를 확인합니다. 21번의 컴퓨터 비전 학습 자료도 여기에 들어 있습니다. 학습자 원문: "`pnpm exec turbo telemetry disable`", "https://nextjs.org/telemetry#how-do-i-opt-out", "Computer Vision 학습 자료도 PR -> merge -> GitHub Pages 배포". PR #3으로 합쳤고 Pages 배포를 확인했습니다. 학습자 PC의 통계 끄기(다음 단계 18)와 Codex Cloud의 변수(다음 단계 19)가 남았습니다.
 25. 다음 주제인 로봇 비전(robot vision) 수업을 만들고, PR로 main에 합친 뒤 배포합니다. 두 사이트에 다크 테마(dark theme)를 넣고 밝기도 조절할 수 있게 합니다. 학습자 원문: "다음 주제인 로봇 비전(robot vision) 제작 - PR - merge - 배포", "다크 테마를 추가하되, 밝기 조절도 할 수 있도록". PR #4로 합쳤고 Pages 배포를 확인했습니다.
-26. 로봇 팔(robot arm)에 Ultralytics YOLO(COCO로 학습한 객체 검출 모델)를 적용한 예제를 만듭니다. 학습자 원문: "Robot Arm에 YOLO/COCO (https://www.ultralytics.com/)를 적용한 예제 제작". 수업 4와 Python 예제 `apps/yolo-arm`을 만들어 브랜치 `claude/keen-davinci-l8if32`에 push했습니다. 학습자가 PR을 요청하지 않아서 main에 합치지 않았습니다. 그래서 GitHub Pages에는 아직 없습니다(다음 단계 28).
+26. 로봇 팔(robot arm)에 Ultralytics YOLO(COCO로 학습한 객체 검출 모델)를 적용한 예제를 만듭니다. 학습자 원문: "Robot Arm에 YOLO/COCO (https://www.ultralytics.com/)를 적용한 예제 제작". 수업 4와 Python 예제 `apps/yolo-arm`을 만들어 브랜치 `claude/keen-davinci-l8if32`에 push했습니다. 27번에서 PR #5로 main에 합칩니다.
+27. 26번의 수업 4와 예제를 PR로 main에 합치고 사이트에 올립니다. 학습자 원문: "PR 및 merge하여 사이트에 올릴 것". PR #5로 main에 합칩니다.
 
 ## 상태
 
-- 26번: 2026-12-06 11:44부터 14:20 KST까지 Claude Code 클라우드 세션에서 했습니다. 브랜치 `claude/keen-davinci-l8if32`에 push했습니다. 학습자가 PR을 요청하지 않아서 PR과 merge는 하지 않았습니다.
+- 27번: 2026-12-06 14:24 KST에 학습자가 요청했고, Claude Code 클라우드 세션에서 합니다. 26번의 작업을 PR로 main에 합치고 GitHub Pages 배포를 확인합니다.
+  - PR: https://github.com/Kwangseok-Won/ai-robotics-study/pull/5. 25번의 합치기 기록(54a28d0), 26번의 커밋 3개(ebbf004, c84ecc3, 7a84fba), 이 기록을 담았습니다. main(f85a536)에는 브랜치에 없는 커밋이 없습니다.
+  - 확인: 26번에서 마지막으로 확인한 7a84fba 뒤로는 HANDOFF.md만 바뀌었습니다. 그 확인의 결과는 26번 상태와 PR 본문에 있습니다.
+  - 합친 뒤의 Pages 배포와 온라인 확인은 작업 브랜치의 이 항목에 적고, 다음 PR로 main에 들어갑니다.
+- 26번: 2026-12-06 11:44부터 14:20 KST까지 Claude Code 클라우드 세션에서 했습니다. 브랜치 `claude/keen-davinci-l8if32`에 push했습니다. PR과 merge는 27번에서 합니다.
   - 수업 4: `content/lessons/yolo-robot-arm.mdx`(YOLO 객체 검출과 로봇 팔의 역기구학)를 만들었습니다. MuJoCo로 그린 탁자 장면의 카메라 image에 Ultralytics YOLO26s(COCO로 학습, `ultralytics` 8.4.228, CPU)를 적용합니다. box 중심의 pixel은 수업 3의 camera model로 탁자 위의 점으로 되돌립니다(back-projection). 물체의 높이를 알려 주어 ray 위의 점 하나를 고릅니다. 그 점에 RRRP 팔의 손끝을 보내는 관절 값은 그림 6.1의 2R 풀이를 쓴 analytic solution과 6.2절의 Newton-Raphson(`IKinSpace`)으로 구합니다. IoU, confidence threshold, NMS, COCO, 첫 YOLO 논문의 생각도 설명합니다. `intro.md`의 수업 목록과 수업 3의 끝(다음 수업)에 링크를 넣었습니다.
   - 위젯: `DetectAndReach`는 conf threshold, 물체 높이 h, elbow, 말단장치 방향 φ를 바꾸며 box, ray, 탁자 위의 점, 팔을 보여 줍니다. `YoloArmScenes`는 고른 물체에 닿은 팔을 MuJoCo가 그린 그림으로 보여 줍니다. 그림은 WebP 7장(약 130 KB)입니다.
   - 계산과 시험: `packages/kinematics`에 `inverse-kinematics.ts`(2R, RRRP의 역기구학과 정기구학), `detection.ts`(box 중심, 넓이, IoU)를 넣고 `camera.ts`에 ray와 평면의 교점을 더했습니다. Octave로 만든 기준값 `fixtures/yolo_arm.json`(`make_yolo_arm_fixtures.m`)과 비교하는 시험을 더해 kinematics 시험이 82개가 됐습니다. 명암비 시험에 위젯의 색을 더해 display 시험은 51개입니다. `apps/yolo-arm`의 pytest 8개(카메라, back-projection, 역기구학)도 통과합니다.
@@ -74,7 +79,7 @@
   - `scripts/cloud-allowed-domains.txt`: ultralytics.com, `*.ultralytics.com`, mujoco.org, download.pytorch.org(CPU용 PyTorch), github.com과 release-assets.githubusercontent.com(가중치)을 넣었습니다. AGENTS.md의 Cloud 절은 이 파일을 연구용 호스트 목록이라고 설명합니다. 예제를 내려받는 호스트도 들어 있다는 설명은 학습자가 승인하면 넣습니다.
   - `.prettierignore`: `pnpm format`이 `apps/yolo-arm/.venv`의 설치 파일까지 고쳐 써서 `.venv/`와 `.pytest_cache/`를 뺐습니다. 고쳐 쓴 패키지는 uv 캐시에서 다시 설치했습니다. 위젯이 읽는 `packages/widgets/src/yolo-arm/*.json`은 Python이 쓴 모양 그대로 둡니다.
   - 막힌 곳: release 정보를 GitHub API(api.github.com)로 받으려는 요청은 프록시가 HTTP 403으로 막았습니다. 우회하지 않고 github.com의 내려받기 주소에 HEAD 요청을 보내 크기와 날짜를 확인했습니다. hades 위키의 정오표 판 번호 주소(`oldid=`)는 curl에 HTTP 403을 주어서 번호만 적었습니다. slazebni.cs.illinois.edu는 가끔 접속자를 확인하는 화면을 주었고, 우회하지 않고 나중에 다시 요청했습니다.
-  - 계획: MuJoCo로 탁자, 로봇 팔, 물체, 고정 카메라가 있는 장면을 그리고, 카메라 image에 COCO로 학습한 YOLO를 적용합니다. 검출 상자의 pixel을 수업 3의 camera model로 탁자 위의 점으로 되돌리고, 역기구학(inverse kinematics, Modern Robotics 6장)으로 관절 각을 구해 팔을 물체 위로 보냅니다. Python 예제는 uv 프로젝트로 두고, 위젯, Octave와 Scilab 예제, 기준값 시험은 수업 규칙대로 만듭니다. 학습자가 요청하지 않았으므로 PR은 만들지 않습니다.
+  - 계획: MuJoCo로 탁자, 로봇 팔, 물체, 고정 카메라가 있는 장면을 그리고, 카메라 image에 COCO로 학습한 YOLO를 적용합니다. 검출 상자의 pixel을 수업 3의 camera model로 탁자 위의 점으로 되돌리고, 역기구학(inverse kinematics, Modern Robotics 6장)으로 관절 각을 구해 팔을 물체 위로 보냅니다. Python 예제는 uv 프로젝트로 두고, 위젯, Octave와 Scilab 예제, 기준값 시험은 수업 규칙대로 만듭니다. PR은 학습자가 요청할 때 만듭니다(27번).
 
 - 25번: 2026-12-05 17:31부터 21:15 KST까지 Claude Code 클라우드 세션에서 했습니다. 중간에 작업 프로세스가 다시 시작되어 결과 페이지는 21:14 KST에 올렸습니다. 로봇 비전 수업(수업 3)을 만들고, 두 사이트에 다크 테마와 밝기 조절을 넣었습니다.
   - 계획: 다크 테마와 밝기 조절은 두 사이트(Next.js, Docusaurus)와 위젯의 색에 넣습니다. 로봇 비전 수업은 다음 단계 15의 차례를 따릅니다. 카메라 기하는 핵심 교재에 없으므로 Modern Robotics 예제 3.19에서 시작하고, 명단의 .edu 강의와 영문 위키백과로 보강합니다. 위젯의 수치는 Octave로 만든 기준값과 비교해 시험합니다.
@@ -269,7 +274,7 @@
 25. 학습자 PC(Windows)에서 `apps/yolo-arm`을 실행해 봅니다(26번). 먼저 `uv --directory apps/yolo-arm run yolo-arm --reuse-detections`가 카메라 투영 검사를 통과하고 그림을 저장하는지 봅니다. 그다음 `uv --directory apps/yolo-arm run --group detect yolo-arm`으로 YOLO를 돌려 여섯 물체를 같은 class로 찾는지 봅니다. Windows에서는 MuJoCo가 GLFW로 그리므로 pixel이 조금 달라질 수 있습니다. 결과가 다르면 차이를 이 파일에 적습니다. `--publish`는 위젯의 그림과 숫자를 바꾸므로, 수업의 표와 함께 고칠 때만 씁니다.
 26. 학습자 PC의 브라우저에서 수업 4의 영상 네 편의 길이를 YouTube로 확인합니다(26번, 22번과 같은 방법). 수업에는 위키의 영상 목록에 적힌 4분 3초, 5분 4초, 4분 47초, 1분 35초를 적었습니다.
 27. 수업 4에서 영어로 둔 용어의 한국어 표기를 PC에서 셉니다(9번, 11번, 14번과 함께 합니다). 후보는 bounding box, confidence, threshold, IoU, NMS, back-projection, analytic solution, basin of attraction, pseudoinverse, workspace, configuration, twist입니다.
-28. 수업 4를 GitHub Pages에 올리려면 브랜치 `claude/keen-davinci-l8if32`를 PR로 main에 합칩니다. 학습자가 요청하면 합니다.
+28. 27번에서 PR #5(https://github.com/Kwangseok-Won/ai-robotics-study/pull/5)로 main에 합칩니다. Pages workflow의 결과와 온라인 확인은 27번 상태에 적습니다.
 
 ## 실행 방법
 
