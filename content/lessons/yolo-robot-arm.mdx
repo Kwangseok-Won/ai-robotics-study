@@ -1,7 +1,7 @@
 ---
 title: YOLO 객체 검출과 로봇 팔의 역기구학
 sidebar_position: 5
-description: MuJoCo로 그린 탁자 장면에서 Ultralytics YOLO26이 COCO class의 물체를 찾고, box의 중심을 탁자 위의 점으로 되돌린 뒤, RRRP 로봇 팔의 관절 값을 역기구학으로 구합니다.
+description: MuJoCo로 그린 탁자 Scene에서 Ultralytics YOLO26이 COCO class의 물체를 찾고, box의 중심을 탁자 위의 점으로 되돌린 뒤, RRRP 로봇 팔의 joint 값을 역기구학으로 구합니다.
 ---
 
 # YOLO 객체 검출과 로봇 팔의 역기구학
@@ -23,21 +23,29 @@ description: MuJoCo로 그린 탁자 장면에서 Ultralytics YOLO26이 COCO cla
 
 1. Ultralytics의 YOLO26이 image에서 COCO class의 물체를 찾습니다. 결과는 bounding box, class, confidence입니다.
 2. box 중심의 pixel을 탁자 위의 점으로 되돌립니다. 이 계산을 back-projection이라고 부릅니다.
-3. 그 점에 말단장치(end-effector)를 보내는 관절 값을 역기구학(inverse kinematics)으로 구합니다.
-4. MuJoCo에서 그 관절 값으로 팔을 움직여 결과를 확인합니다.
+3. 그 점에 End-effector를 보내는 joint 값을 역기구학(inverse kinematics)으로 구합니다.
+4. MuJoCo에서 그 joint 값으로 팔을 움직여 결과를 확인합니다.
 
-장면은 물리 엔진 MuJoCo로 그렸습니다.
+Scene은 물리 엔진 MuJoCo로 그렸습니다.
 그래서 물체의 정답 위치를 알고, 단계마다 오차를 잴 수 있습니다.
-장면과 계산은 저장소의 `apps/yolo-arm`(Python)에 있고, 실습의 숫자는 그 실행 결과입니다.
+Scene과 계산은 저장소의 `apps/yolo-arm`(Python)에 있고, 실습의 숫자는 그 실행 결과입니다.
 
-## 장면과 로봇 팔
+## Scene과 로봇 팔
 
 ### 탁자와 카메라
 
-좌표계(coordinate frame) $\{s\}$는 탁자 윗면, 로봇 팔의 관절 1 바로 아래에 둡니다.
-$\hat{z}_s$는 위를 향합니다.
-카메라는 관절 1의 0.6 m 위에 있고, $\hat{x}_s$ 방향을 보면서 50° 아래로 숙였습니다.
-로봇 비전 수업의 실습 1과 같은 방법으로 자세를 정했습니다.
+**로봇 비전 실습 1.** 아래는 [로봇 비전 수업](/lessons/robot-vision)의 pinhole camera 실습입니다.
+바닥에서 0.8 m 높이에 놓인 카메라가 한 변이 0.5 m인 정육면체를 수평으로 바라봅니다.
+실습 화면은 바닥을 위에서 본 모습과 카메라가 찍은 image를 함께 보여 줍니다. 두 그림에서 선택한 점은 같은 꼭짓점입니다.
+
+1. 처음 선택된 꼭짓점은 카메라에서 왼쪽으로 0.25 m, 아래로 0.3 m, 앞으로 2 m 떨어져 있습니다. **고른 꼭짓점의 투영** 표에서 이 점이 pixel $(257.5, 315)$에 찍히는지 확인하십시오.
+2. **가까운 면까지 x**를 2 m에서 4 m로 바꾸십시오. 정육면체가 작아지면서 꼭짓점이 image 가운데의 십자 $(320, 240)$에 가까워집니다.
+3. **수업 예제로 되돌리기**를 누르고 **아래로 숙이기**를 0°에서 20°로 바꾸십시오. 정육면체는 그대로인데 꼭짓점이 image에서 위로 움직입니다. 카메라의 자세가 달라져도 intrinsic matrix $K$는 그대로입니다.
+
+<PinholeCamera />
+
+**YOLO 실습의 탁자.** 이번에는 좌표계(coordinate frame) $\{s\}$의 원점을 탁자 윗면의 joint 1 바로 아래에 둡니다. $\hat{z}_s$는 위를 향합니다.
+카메라는 원점에서 0.6 m 위에 있습니다. 처음에 $\hat{x}_s$ 방향을 보는 카메라를 아래로 50° 숙여 탁자 위의 물체를 찍습니다.
 
 $$
 R_{sc} = \begin{bmatrix} 0 & 0 & 1 \\ -1 & 0 & 0 \\ 0 & -1 & 0 \end{bmatrix} \mathrm{Rot}(\hat{x}, -50^\circ), \qquad
@@ -46,8 +54,7 @@ $$
 
 앞의 행렬은 숙이기 전의 카메라입니다. 열이 차례로 $\hat{x}_c$, $\hat{y}_c$, $\hat{z}_c$이고, 카메라는 $\hat{x}_s$ 방향을 봅니다.
 $T_{sc}$의 셋째 열 $\hat{z}_c = (0.6428, 0, -0.7660)$이 카메라가 보는 방향입니다.
-intrinsic matrix는 로봇 비전 수업과 같습니다.
-focal length는 500 pixel이고 principal point는 $(320, 240)$이며 image는 640 × 480 pixel입니다.
+두 실습 모두 focal length는 500 pixel이고 principal point는 $(320, 240)$이며 image는 640 × 480 pixel입니다. 이 값으로 정해지는 $K$는 다음과 같습니다.
 
 $$
 K = \begin{bmatrix} 500 & 0 & 320 \\ 0 & 500 & 240 \\ 0 & 0 & 1 \end{bmatrix}
@@ -74,21 +81,23 @@ MuJoCo가 그린 image가 이 $K$와 $T_{sc}$를 따르는지 먼저 확인했�
 
 ### RRRP 로봇 팔
 
-로봇 팔은 [정기구학(forward kinematics) 수업](/lessons/forward-kinematics-3r)의 평면 3R 로봇 팔을 탁자와 나란한 평면에서 움직이도록 놓은 것입니다.
-링크 길이 $(1.0, 0.8, 0.4)$를 0.3배 해서 $L_1 = 0.30$, $L_2 = 0.24$, $L_3 = 0.12$ m로 썼습니다.
-관절 1\~3은 회전 관절(revolute joint)이고 축이 모두 $\hat{z}_s$와 평행합니다.
-끝에 직동 관절(prismatic joint)인 관절 4를 달아서 말단장치를 아래로 내립니다.
-교재의 그림 2.13과 연습문제 4.2처럼 직동 관절의 변수도 $\theta_4$로 씁니다.
+**그림 2.13에서 RRRP 읽기.** 탁자 위의 물체를 집어 다른 곳에 놓는 SCARA 로봇입니다. 왼쪽 기둥부터 그리퍼까지 따라가 보십시오. $\theta_1,\theta_2,\theta_3$의 둥근 화살표는 수직축 주위로 도는 세 회전 joint(R)를 나타냅니다. 끝의 곧은 화살표는 그리퍼를 아래로 내리는 직동 joint(P)입니다. 네 번째 변수도 $\theta_4$라고 쓰지만 단위는 길이입니다. [예제 2.9, 34쪽](https://hades.mech.northwestern.edu/images/7/7f/MR.pdf#page=52)
 
-이 구성은 [예제 2.9](https://hades.mech.northwestern.edu/images/7/7f/MR.pdf#page=52)(34쪽)의 SCARA 로봇과 같습니다.
-교재는 SCARA를 탁자 위의 pick-and-place에 널리 쓰는 RRRP 직렬 로봇으로 소개합니다.
-말단장치의 configuration은 네 값 $(x, y, z, \phi)$로 정해지고, $\phi$는 수평면에서 말단장치가 향하는 방향입니다.
-[그림 2.13](https://hades.mech.northwestern.edu/images/7/7f/MR.pdf#page=53)(35쪽)에서 관절 4의 화살표도 아래를 향합니다.
+<TextbookFigure number="2.13" />
 
-$\theta = 0$인 홈 자세(home position)에서 말단장치는 $\hat{x}_s$ 방향으로 $L_1 + L_2 + L_3 = 0.66$ m 나가 있고, 높이는 0.17 m입니다.
-관절 1\~3의 스크류 축(screw axis)은 정기구학 수업에서 구한 평면 3R 로봇 팔의 스크류 축과 같습니다.
-교재의 [예제 4.2](https://hades.mech.northwestern.edu/images/7/7f/MR.pdf#page=162)(144쪽)도 같은 값을 줍니다.
-관절 4는 회전이 없으므로 $\omega_4 = 0$이고, $v_4$는 관절이 미는 방향인 $-\hat{z}_s$입니다.
+그리퍼 옆의 $(x,y,z)$는 End-effector 중심의 위치이고, $\phi$는 탁자와 나란한 평면에서 그리퍼가 향하는 방향입니다. 그림처럼 팔을 옆으로 돌리면 물체에 접근하는 위치나 방향이 바뀝니다. 나머지 joint를 고정하고 $\theta_4$만 늘리면 높이만 낮아집니다.
+
+**연습문제 4.2에서 구할 것.** 이번에는 아래 그림 4.12에서 시작합니다. 네 joint의 변수가 모두 0일 때 두 링크는 $+\hat{y}_0$ 방향으로 펴져 있습니다. $\ell_1,\ell_2$는 수평 링크 길이이고, $\ell_0$는 바닥 좌표계 $\{0\}$에서 잰 End-effector 좌표계 $\{b\}$의 초기 높이입니다. 이 그림에서는 $\theta_4$가 커지면 End-effector가 **위로** 움직입니다. [연습문제 4.2, 160쪽](https://hades.mech.northwestern.edu/images/7/7f/MR.pdf#page=178)
+
+<TextbookFigure number="4.12" />
+
+1. 그림의 홈 자세에서 $\{0\}$에 대한 $\{b\}$의 자세를 행렬 $M$으로 쓰십시오.
+2. 각 joint의 스크류 축을 $\{0\}$에서 본 $\mathcal S_i$와 $\{b\}$에서 본 $\mathcal B_i$로 각각 구하십시오.
+3. $\ell_0=\ell_1=\ell_2=1$, $\theta=(0,\pi/2,-\pi/2,1)$을 넣어 `FKinSpace`와 `FKinBody`로 최종 자세 $T$를 각각 계산하십시오. 같은 팔의 같은 자세를 계산했으므로 두 결과가 일치해야 합니다.
+
+**YOLO 실습의 RRRP 팔.** [정기구학 수업의 평면 3R 팔](/lessons/forward-kinematics-3r)의 링크 길이 $(1.0,0.8,0.4)$를 0.3배 한 뒤, 끝에 아래로 움직이는 직동 joint를 붙였습니다. 홈 자세에서 팔은 $+\hat{x}_s$ 방향으로 $L_1+L_2+L_3=0.66$ m 뻗고 End-effector 높이는 0.17 m입니다. 따라서 이 실습에서 $\theta_4$는 그림 2.13과 같이 아래가 양의 방향이고, End-effector 높이는 $0.17-\theta_4$입니다.
+
+아래 식에서 $\mathcal S_1,\mathcal S_2,\mathcal S_3$는 [예제 4.2의 평면 3R 팔](https://hades.mech.northwestern.edu/images/7/7f/MR.pdf#page=162)(144쪽)과 같습니다. 세 축 모두 $+\hat{z}_s$를 중심으로 회전합니다. 네 번째 축 $\mathcal S_4$는 회전 성분이 0이고 직선운동 방향이 $-\hat{z}_s$입니다.
 
 $$
 M = \begin{bmatrix} 1 & 0 & 0 & 0.66 \\ 0 & 1 & 0 & 0 \\ 0 & 0 & 1 & 0.17 \\ 0 & 0 & 0 & 1 \end{bmatrix}, \qquad
@@ -103,9 +112,6 @@ $$
 $$
 T(\theta) = e^{[\mathcal{S}_1]\theta_1}\, e^{[\mathcal{S}_2]\theta_2}\, e^{[\mathcal{S}_3]\theta_3}\, e^{[\mathcal{S}_4]\theta_4}\, M \tag{4.14}
 $$
-
-[연습문제 4.2](https://hades.mech.northwestern.edu/images/7/7f/MR.pdf#page=178)(160쪽)와 [그림 4.12](https://hades.mech.northwestern.edu/images/7/7f/MR.pdf#page=179)(161쪽)도 RRRP SCARA 로봇의 $M$과 스크류 축을 구하게 합니다.
-그 그림은 팔이 $\hat{y}_0$ 방향으로 뻗고 관절 4가 위로 움직이므로 축의 성분이 이 수업과 다릅니다.
 
 카메라가 image를 찍는 동안 팔은 $\theta = (180^\circ, 150^\circ, 0^\circ, 0)$으로 뒤로 접어 둡니다.
 그래야 팔이 물체를 가리지 않습니다.
@@ -206,7 +212,7 @@ confidence 0.82가 맞을 확률 82%를 뜻하지는 않습니다.
 
 COCO(Common Objects in Context)는 Microsoft가 2014년에 공개한 데이터셋입니다([arXiv:1405.0312](https://arxiv.org/abs/1405.0312v3)).
 논문은 91개 category, 328,000장의 image, 250만 개의 물체 instance를 적었습니다.
-물체 하나가 가운데에 크게 찍힌 사진 대신, 여러 물체가 섞인 일상 장면을 모았습니다.
+물체 하나가 가운데에 크게 찍힌 사진 대신, 여러 물체가 섞인 일상 Scene을 모았습니다.
 2014년 공개판은 91개 가운데 80개 category에만 segmentation을 붙였고(7쪽), 검출기들이 쓰는 80개 class가 이것입니다.
 Ultralytics의 [COCO 문서](https://docs.ultralytics.com/datasets/detect/coco)는 학습용 118,287장과 검증용 5,000장(val2017)을 씁니다.
 COCO의 원래 annotation 파일은 class 번호가 다릅니다. 예를 들어 apple은 53입니다.
@@ -218,9 +224,9 @@ class마다 구한 AP의 평균이 mAP입니다(CS 444 12강 슬라이드 20\~30
 Ultralytics는 YOLO26s의 COCO val2017 성적을 mAP50-95 48.6(one-to-many head와 NMS)과 47.8(one-to-one head)로 적었습니다.
 mAP50-95는 정답으로 칠 IoU 기준을 0.50부터 0.95까지 0.05씩 바꾼 10가지 기준에서 mAP를 구해 다시 평균한 값입니다(슬라이드 37의 "AP at IoU=.50:.05:.95").
 
-## 이 장면에서 YOLO가 찾은 것
+## 이 Scene에서 YOLO가 찾은 것
 
-YOLO26s(`yolo26s.pt`, Ultralytics 8.4.228, CPU)에 장면의 image를 넣었습니다.
+YOLO26s(`yolo26s.pt`, Ultralytics 8.4.228, CPU)에 Scene의 image를 넣었습니다.
 confidence threshold는 낮은 box까지 보려고 0.05로 내렸고, IoU threshold는 기본값 0.5, 입력 크기는 640입니다.
 
 | class (번호)     | confidence | box $(x_1, y_1, x_2, y_2)$       | 정답 box와의 IoU |
@@ -232,7 +238,7 @@ confidence threshold는 낮은 box까지 보려고 0.05로 내렸고, IoU thresh
 | orange (49)      |     0.4435 | (262.70, 215.27, 327.95, 282.53) |            0.759 |
 | bottle (39)      |     0.3038 | (137.80, 37.43, 191.85, 154.30)  |            0.986 |
 
-- threshold를 0.05까지 내려도 box는 여섯 개이고, class가 모두 맞습니다. 물체가 적고 배경이 단순한 장면이기 때문입니다.
+- threshold를 0.05까지 내려도 box는 여섯 개이고, class가 모두 맞습니다. 물체가 적고 배경이 단순한 Scene이기 때문입니다.
 - 기본값 0.25에서는 여섯 개가 모두 남습니다. 0.45로 올리면 orange와 bottle이 빠집니다. threshold를 올리면 틀린 box는 줄지만, 맞는 box도 잃습니다.
 - apple, sports ball, orange의 box에는 물체 왼쪽 아래의 그림자가 들어가서 정답 box보다 큽니다. 그래서 IoU가 0.76\~0.79에 머뭅니다.
 - banana는 IoU가 0.961로 높지만, 아래에서 보듯이 box의 중심이 바나나 위에 있지 않습니다.
@@ -252,8 +258,9 @@ $$
 
 $t$가 0보다 큰 모든 점이 같은 pixel에 찍힙니다.
 카메라의 원점에서 나가는 이 반직선을 ray라고 부릅니다.
-로봇 비전 수업의 확인 문제 3에서 본 것처럼, image 한 장으로는 ray 위의 점을 구별할 수 없습니다.
-조건이 하나 더 있어야 점이 정해집니다.
+로봇 비전 실습 1의 수평 카메라를 예로 들어 봅시다. 확인 문제 3은 카메라 좌표가 $(-0.25, 0.3, 2)$ m인 꼭짓점과 그 두 배인 $(-0.5, 0.6, 4)$ m의 점이 각각 어디에 찍히는지 묻습니다.
+두 점 모두 깊이로 나누면 $(x_c/z_c, y_c/z_c) = (-0.125, 0.15)$이므로 같은 pixel $(257.5, 315)$에 찍힙니다.
+그래서 이 수업에서는 물체의 높이를 조건으로 더해 ray 위의 점 하나를 고릅니다.
 
 ### 높이를 알면 점이 정해집니다
 
@@ -294,7 +301,7 @@ apple을 $h = 0$으로 계산하면 $t = 0.6745$, $p = (0.3344, 0.1853, 0)$입�
 ### 2R 평면 체인: 그림 6.1
 
 [교재 6장 도입부](https://hades.mech.northwestern.edu/images/7/7f/MR.pdf#page=237)(219쪽)는 역기구학을 "주어진 $X \in SE(3)$에 대해 $T(\theta) = X$인 $\theta$를 찾는 문제"로 정의하고, 링크 두 개인 평면 로봇 팔로 시작합니다.
-말단장치의 방향은 따지지 않고 위치만 봅니다.
+여기서는 End-effector의 목표 위치 $(x,y)$를 줍니다. 그 점에 닿으면 어느 방향을 향해도 됩니다.
 
 $$
 \begin{bmatrix} x \\ y \end{bmatrix} = \begin{bmatrix} L_1\cos\theta_1 + L_2\cos(\theta_1+\theta_2) \\ L_1\sin\theta_1 + L_2\sin(\theta_1+\theta_2) \end{bmatrix} \tag{6.1}
@@ -302,10 +309,12 @@ $$
 
 $L_1 > L_2$이면 닿는 점의 집합(workspace)은 안쪽 반지름 $L_1 - L_2$, 바깥 반지름 $L_1 + L_2$인 고리입니다.
 점이 고리 밖에 있으면 해가 없고, 경계 위에 있으면 하나, 안쪽에 있으면 둘입니다.
-두 해는 관절 2의 각도 부호가 다르고, 교재는 lefty와 righty, 또는 elbow-up과 elbow-down이라고 부릅니다.
+**그림 6.1(a).** 회색 고리는 End-effector가 닿는 영역입니다. 검은 목표점 $(x,y)$은 그대로 두고 가운데 joint의 위치를 비교하십시오. 실선과 점선으로 그린 두 자세에서 링크의 길이는 같습니다. 팔꿈치를 어느 쪽으로 굽혔는지에 따라 $\theta_2$의 부호가 달라집니다.
 
-[그림 6.1](https://hades.mech.northwestern.edu/images/7/7f/MR.pdf#page=238)(220쪽)의 삼각형에 코사인 법칙을 쓰면 해가 나옵니다.
-$\beta$는 관절 2에서 두 링크가 이루는 안쪽 각이고, $\alpha$는 관절 1에서 링크 1과 목표점 방향이 이루는 각입니다.
+<TextbookFigure number="6.1" />
+
+**그림 6.1(b).** 밑동에서 목표점까지 직선을 그으면 두 링크와 함께 삼각형이 생깁니다. 수평인 $+x$축에서 목표점 방향까지 잰 각이 $\gamma$입니다.
+$\beta$는 joint 2에서 두 링크가 이루는 안쪽 각이고, $\alpha$는 joint 1에서 링크 1과 목표점 방향이 이루는 각입니다. 두 링크와 점선이 만든 삼각형에 코사인 법칙을 적용합니다.
 
 $$
 \beta = \cos^{-1}\left(\frac{L_1^2 + L_2^2 - x^2 - y^2}{2L_1L_2}\right), \qquad
@@ -327,23 +336,23 @@ $L_1 < L_2$인 경우까지 쓰면 해가 있는 조건은 $|L_1 - L_2| \le \sqr
 
 :::
 
-### RRRP 팔: 관절 3의 위치를 거쳐서
+### RRRP 팔: joint 3의 위치를 거쳐서
 
 평면 3R 로봇 팔은 점 $(x, y)$만 정하면 해가 무수히 많습니다.
 교재는 이런 팔을 kinematically redundant하다고 부릅니다(221쪽).
-SCARA처럼 말단장치의 방향 $\phi$까지 정하면 해가 다시 유한해집니다.
-[연습문제 6.1](https://hades.mech.northwestern.edu/images/7/7f/MR.pdf#page=254)(236쪽)은 링크 길이가 3, 2, 1인 평면 3R 로봇 팔로 같은 문제를 냅니다.
+SCARA처럼 End-effector의 방향 $\phi$까지 정하면 해가 다시 유한해집니다.
+**교재 연습문제 6.1.** 길이가 각각 3, 2, 1인 세 링크와 회전 범위 제한이 없는 세 joint가 있습니다. 목표 위치 $(x,y)$와 끝 링크의 방향 $\phi$를 입력받아 가능한 자세를 모두 구하고, 각 해의 joint 각도를 출력한 뒤 그 자세를 그리는 문제입니다. 교재의 시험 입력은 $(x,y,\phi)=(4,2,0)$입니다. 마지막 링크가 오른쪽으로 1만큼 뻗으므로 앞선 두 링크가 도달해야 할 점은 $(3,2)$입니다. [교재 236쪽](https://hades.mech.northwestern.edu/images/7/7f/MR.pdf#page=254)
 
 식 (4.3)에서 $\phi = \theta_1 + \theta_2 + \theta_3$이므로, 링크 3은 수평면에서 $\phi$ 방향으로 놓입니다.
-그래서 관절 3의 위치 $w$가 바로 정해집니다.
+그래서 joint 3의 위치 $w$가 바로 정해집니다.
 
 1. $w = (p_x, p_y) - L_3(\cos\phi, \sin\phi)$를 계산합니다.
 2. $w$에 2R 평면 체인의 해를 써서 $\theta_1, \theta_2$를 구합니다.
 3. $\theta_3 = \phi - \theta_1 - \theta_2$입니다.
-4. 관절 4는 높이만 맞추면 되므로 $\theta_4 = 0.17 - p_z$입니다.
+4. joint 4는 높이만 맞추면 되므로 $\theta_4 = 0.17 - p_z$입니다.
 
 $\phi$는 로봇이 정할 수 있습니다.
-이 수업은 $\phi = \operatorname{atan2}(p_y, p_x)$로 두어 말단장치가 관절 1에서 물체 쪽을 향하게 합니다.
+이 수업은 $\phi = \operatorname{atan2}(p_y, p_x)$로 두어 End-effector가 joint 1에서 물체 쪽을 향하게 합니다.
 이때 $w$는 $p$와 같은 방향에 있으므로 $\gamma = \phi$입니다.
 $\phi$에 따라 $w$가 움직이므로, 닿는 점의 고리도 중심이 $L_3(\cos\phi, \sin\phi)$로 옮겨 갑니다.
 
@@ -357,7 +366,7 @@ apple의 점 $p = (0.3121, 0.1729, 0.04)$로 계산하면 다음과 같습니다
 | righty | $-22.49^\circ$ |  $129.47^\circ$ | $-77.98^\circ$ |     0.13 m |
 | lefty  |  $80.48^\circ$ | $-129.47^\circ$ |  $77.98^\circ$ |     0.13 m |
 
-두 해를 식 (4.14)에 넣으면 말단장치가 $p$에 놓이고, 위치의 차이는 $10^{-16}$ m 크기의 반올림 오차입니다.
+두 해를 식 (4.14)에 넣으면 End-effector가 $p$에 놓이고, 위치의 차이는 $10^{-16}$ m 크기의 반올림 오차입니다.
 
 bottle의 점은 $p = (0.7881, 0.2832, 0.07)$이고 $|w| = 0.7175$ m입니다.
 $L_1 + L_2 = 0.54$ m보다 커서 해가 없습니다.
@@ -378,7 +387,7 @@ Modern Robotics 라이브러리의 `IKinSpace`가 이 형식입니다.
 apple의 목표 $T_{sd}$를 주고 $\theta^0 = (0, 90^\circ, 0, 0)$에서 시작하면 위의 righty 해에 도착합니다.
 교재는 이 방법이 초기 추정에 가장 가까운 해로 가는 경향이 있고, 해마다 basin of attraction이 있다고 볼 수 있다고 설명합니다(229쪽).
 $\theta^0$의 $\theta_2 = 90^\circ$가 righty 쪽에 있습니다.
-강의 사이트의 [대본](https://modernrobotics.northwestern.edu/nu-gm-book-resource/6-2-numerical-inverse-kinematics-part-2-of-2/)에 따르면 [6.2 Part 2 영상](https://youtu.be/24cXvgQl-nk)도 관절 4개인 RRRP 팔로 이 방법을 보여 주고, 4번 반복해서 수렴합니다.
+강의 사이트의 [대본](https://modernrobotics.northwestern.edu/nu-gm-book-resource/6-2-numerical-inverse-kinematics-part-2-of-2/)에 따르면 [6.2 Part 2 영상](https://youtu.be/24cXvgQl-nk)도 joint 4개인 RRRP 팔로 이 방법을 보여 주고, 4번 반복해서 수렴합니다.
 
 ## 인터랙티브 실습
 
@@ -394,16 +403,16 @@ $\theta^0$의 $\theta_2 = 90^\circ$가 righty 쪽에 있습니다.
 2. **conf threshold**를 0.45로 올리십시오. orange와 bottle의 box가 사라지고 4개가 남습니다. 목록에서 orange를 고르면 이 box가 버려진다는 문장이 나오고, 팔은 접은 자세에 머뭅니다. 0.55로 올리면 cup도 사라집니다.
 3. threshold를 0.25로 되돌리고 banana를 고른 뒤 **정답 보기**를 누르십시오. 초록 점선의 정답 box와 YOLO box가 거의 겹쳐서 IoU가 0.961입니다. 그런데 십자로 표시한 box 중심은 바나나 위에 있지 않고, 추정 오차는 53.0 mm입니다.
 4. apple을 고르고 **물체 높이 h**를 0.04에서 0으로 바꾸십시오. 아래 그림에서 $p$가 보라 점선의 ray를 따라 카메라에서 멀어지고, 오차가 45.2 mm로 커집니다.
-5. h를 0.04로 되돌리고 **elbow**를 lefty로 바꾸십시오. 말단장치는 같은 점에 있고 팔이 반대쪽으로 굽습니다. $\theta_2$는 크기가 같고 부호만 바뀝니다.
-6. righty로 되돌리고 cup을 고르십시오. φ는 $-20.6^\circ$입니다. **말단장치 방향 φ**의 숫자 칸에 0, 30, 65를 차례로 넣으십시오. 점선 고리가 돌아도 cup은 고리 안에 있습니다. 66을 넣으면 cup이 고리 밖으로 나가고, 닿지 않는다는 문장이 나옵니다. **φ = atan2(y, x)** 버튼을 누르면 처음 방향으로 돌아갑니다.
+5. h를 0.04로 되돌리고 **elbow**를 lefty로 바꾸십시오. End-effector는 같은 점에 있고 팔이 반대쪽으로 굽습니다. $\theta_2$는 크기가 같고 부호만 바뀝니다.
+6. righty로 되돌리고 cup을 고르십시오. φ는 $-20.6^\circ$입니다. **End-effector 방향 φ**의 숫자 칸에 0, 30, 65를 차례로 넣으십시오. 점선 고리가 돌아도 cup은 고리 안에 있습니다. 66을 넣으면 cup이 고리 밖으로 나가고, 닿지 않는다는 문장이 나옵니다. **φ = atan2(y, x)** 버튼을 누르면 처음 방향으로 돌아갑니다.
 7. bottle을 고르십시오. $|w| = 0.7175$ m가 $L_1 + L_2 = 0.54$ m보다 커서 닿지 않습니다. φ를 바꿔도 닿지 않는 이유는 확인 문제 5에서 생각해 봅니다.
 
 ## MuJoCo로 확인하기
 
-같은 관절 값을 MuJoCo의 팔에 넣고, 탁자 건너편 오른쪽 위의 $(1.30, -0.90, 0.90)$ m에 둔 다른 카메라로 그렸습니다.
+같은 joint 값을 MuJoCo의 팔에 넣고, 탁자 건너편 오른쪽 위의 $(1.30, -0.90, 0.90)$ m에 둔 다른 카메라로 그렸습니다.
 그림 왼쪽 위에서 천장에 매단 물체가 YOLO에 image를 준 카메라입니다.
 버튼으로 물체를 고르십시오.
-MuJoCo가 계산한 말단장치 끝의 위치와 back-projection으로 구한 점 $p$는 $10^{-9}$ m 안에서 같습니다.
+MuJoCo가 계산한 End-effector 끝의 위치와 back-projection으로 구한 점 $p$는 $10^{-9}$ m 안에서 같습니다.
 `apps/yolo-arm`은 이 차이가 더 크면 멈추도록 만들었습니다.
 
 <YoloArmScenes />
@@ -718,7 +727,7 @@ $h = 0.04$일 때의 점보다 ray를 따라 더 멀리 있고, 수평 거리로
 <details>
 <summary>정답 보기</summary>
 
-관절 1에서 bottle의 점까지 수평 거리는 $\sqrt{0.78815^2 + 0.28323^2} = 0.8375$ m입니다.
+joint 1에서 bottle의 점까지 수평 거리는 $\sqrt{0.78815^2 + 0.28323^2} = 0.8375$ m입니다.
 삼각 부등식에서 $|w| \ge |p| - L_3$입니다. $|p| - L_3 = 0.8375 - 0.12 = 0.7175$ m이므로, 어떤 $\phi$에서도 $|w| > L_1 + L_2 = 0.54$ m입니다.
 팔을 끝까지 펴도 닿는 거리는 $L_1 + L_2 + L_3 = 0.66$ m입니다.
 
@@ -731,7 +740,7 @@ $h = 0.04$일 때의 점보다 ray를 따라 더 멀리 있고, 수평 거리로
 
 righty는 $\theta_1 = \gamma - \alpha$, lefty는 $\theta_1 = \gamma + \alpha$이므로 $2\alpha = 102.97^\circ$ 다릅니다.
 실제로 $80.48^\circ - (-22.49^\circ) = 102.97^\circ$입니다.
-두 해는 관절 1과 $w$를 잇는 선분에 대해 대칭인 삼각형입니다.
+두 해는 joint 1과 $w$를 잇는 선분에 대해 대칭인 삼각형입니다.
 $\theta_2 = \pm(\pi - \beta) = \pm 129.47^\circ$이고, $\theta_3 = \phi - \theta_1 - \theta_2$는 $\mp 77.98^\circ$입니다.
 
 </details>
@@ -777,7 +786,7 @@ Ultralytics의 블로그 글 가운데에는 문서와 다른 곳이 있습니�
 
 - [Object detection](https://en.wikipedia.org/wiki/Object_detection): 검출 방법의 역사와 평가 방법을 개관합니다. Benchmarks 절은 IoU가 가장 큰 예측을 true positive로 친다고 적었지만, CS 444 12강(슬라이드 21\~28)은 confidence가 큰 검출부터 차례로 정답 box와 맞추고 맞춘 정답 box는 목록에서 지웁니다.
 - [You Only Look Once](https://en.wikipedia.org/wiki/You_Only_Look_Once): YOLO의 버전마다 달라진 점을 정리합니다. YOLOv1 절은 $S^2$개의 조각에 같은 convolution을 따로 적용한다고 적었지만, 논문의 출력은 image 전체의 피처 맵을 받는 두 fully connected layer에서 나옵니다. 위키백과는 confidence를 예측한 IoU로 설명하지만, 논문은 $\Pr(\text{Object}) \cdot \text{IOU}$로 정의해서 물체가 없는 cell에서는 0입니다.
-- [Inverse kinematics](https://en.wikipedia.org/wiki/Inverse_kinematics): analytic solution과 자코비안을 쓰는 수치 방법을 소개합니다. Generic solutions 절은 로봇의 자유도가 말단장치의 자유도와 "같거나 크면" 해가 무수히 많고 analytic solution이 없다고 적었습니다. 이 문단 끝에는 출처 요청 표시(citation needed)가 붙어 있습니다. 같은 문단은 바로 앞에서 6자유도 로봇을 analytic solution이 있는 예로 들고, 다음 문단은 analytic solver가 주는 해가 유한하다고 씁니다. 해가 무수히 많아지는 대표적인 경우는 로봇의 자유도가 말단장치의 자유도보다 클 때이고, 교재는 이런 로봇 팔을 kinematically redundant하다고 부릅니다(221쪽).
+- [Inverse kinematics](https://en.wikipedia.org/wiki/Inverse_kinematics): analytic solution과 자코비안을 쓰는 수치 방법을 소개합니다. Generic solutions 절은 로봇의 자유도가 End-effector의 자유도와 "같거나 크면" 해가 무수히 많고 analytic solution이 없다고 적었습니다. 이 문단 끝에는 출처 요청 표시(citation needed)가 붙어 있습니다. 같은 문단은 바로 앞에서 6자유도 로봇을 analytic solution이 있는 예로 들고, 다음 문단은 analytic solver가 주는 해가 유한하다고 씁니다. 해가 무수히 많아지는 대표적인 경우는 로봇의 자유도가 End-effector의 자유도보다 클 때이고, 교재는 이런 로봇 팔을 kinematically redundant하다고 부릅니다(221쪽).
 
 ## 출처
 

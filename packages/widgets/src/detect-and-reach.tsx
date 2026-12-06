@@ -248,7 +248,7 @@ export function DetectAndReach() {
   return (
     <figure
       className={`${expStyles.root} ${styles.root}`}
-      aria-label="YOLO box에서 로봇 팔의 관절 값까지 계산하는 실습"
+      aria-label="YOLO box에서 로봇 팔의 joint 값까지 계산하는 실습"
     >
       <div className={`${expStyles.layout} ${styles.layout}`}>
         <div className={styles.views}>
@@ -521,7 +521,7 @@ export function DetectAndReach() {
                 fontSize={TOP_FONT}
                 textAnchor="end"
               >
-                카메라 · 관절 1
+                카메라 · joint 1
               </text>
               <text
                 className={styles.labelMuted}
@@ -534,7 +534,7 @@ export function DetectAndReach() {
             </svg>
             <figcaption>
               위에서 본 탁자. 옅은 영역은 카메라에 보이는 탁자, 점선 고리는 지금
-              φ에서 말단장치가 닿는 범위입니다. 보라 점선이 box 중심의
+              φ에서 End-effector가 닿는 범위입니다. 보라 점선이 box 중심의
               ray입니다.
             </figcaption>
           </figure>
@@ -587,7 +587,7 @@ export function DetectAndReach() {
             />
             <SliderRow
               id={`${id}-phi`}
-              label="말단장치 방향 φ (°)"
+              label="End-effector 방향 φ (°)"
               value={shownPhi}
               min={-180}
               max={180}
@@ -780,7 +780,7 @@ export function YoloArmScenes() {
   return (
     <figure
       className={`${expStyles.root} ${styles.root}`}
-      aria-label="MuJoCo에서 계산한 관절 값으로 팔을 움직인 결과"
+      aria-label="MuJoCo에서 계산한 joint 값으로 팔을 움직인 결과"
     >
       <div
         className={expStyles.buttons}
@@ -808,7 +808,7 @@ export function YoloArmScenes() {
           alt={
             shot === "parked"
               ? "MuJoCo가 그린 탁자, 물체 여섯 개, 카메라와 접은 자세의 팔"
-              : `MuJoCo가 그린 탁자와 팔. 팔의 말단장치가 ${label}의 추정 위치에 닿아 있습니다.`
+              : `MuJoCo가 그린 탁자와 팔. 팔의 End-effector가 ${label}의 추정 위치에 닿아 있습니다.`
           }
         />
         <table className={expStyles.readout}>

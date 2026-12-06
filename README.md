@@ -9,22 +9,22 @@ Modern Robotics(Northwestern University)와 Deep Learning(deeplearningbook.org)�
 
 ## 구성
 
-| 경로                           | 내용                                                                                         |
-| ------------------------------ | -------------------------------------------------------------------------------------------- |
-| `content/lessons/`             | 수업 원본(MDX)입니다. 두 사이트가 같은 파일을 보여 줍니다.                                   |
-| `content/lessons/code/`        | 수업의 Octave(`.m`), Scilab(`.sce`) 예제입니다.                                              |
-| `apps/web/`                    | Next.js + shadcn/ui 사이트입니다.                                                            |
-| `apps/docs/`                   | Docusaurus 3 사이트입니다.                                                                   |
-| `apps/yolo-arm/`               | 수업 4의 Python 예제(uv 프로젝트)입니다. MuJoCo 장면, Ultralytics YOLO, 역기구학을 잇습니다. |
-| `packages/kinematics/`         | 기구학 계산(TypeScript)과 테스트입니다. 테스트는 Octave로 만든 기준값(fixture)과 비교합니다. |
-| `packages/widgets/`            | 수업에 들어가는 인터랙티브 위젯입니다.                                                       |
-| `packages/ui/`                 | 두 사이트가 함께 쓰는 shadcn/ui 컴포넌트입니다.                                              |
-| `packages/display/`            | 두 사이트가 함께 쓰는 테마와 밝기 설정, 그리고 명암비 테스트입니다.                          |
-| `tools/terms/`                 | 한국어 용어 표기를 정할 때 쓴 수집, 집계 스크립트입니다.                                     |
-| `tools/sources/`               | 수업에 실린 링크가 참고 자료 명단에 있는지 검사하는 스크립트입니다.                          |
-| `third_party/modern-robotics/` | Modern Robotics 공식 MATLAB 코드입니다. 기준값을 만들 때 씁니다.                             |
-| `scripts/`                     | 클라우드 환경 설정 스크립트와 허용 도메인 목록입니다.                                        |
-| `.github/workflows/pages.yml`  | 두 사이트를 정적 HTML로 빌드해 GitHub Pages에 올리는 워크플로입니다.                         |
+| 경로                           | 내용                                                                                          |
+| ------------------------------ | --------------------------------------------------------------------------------------------- |
+| `content/lessons/`             | 수업 원본(MDX)입니다. 두 사이트가 같은 파일을 보여 줍니다.                                    |
+| `content/lessons/code/`        | 수업의 Octave(`.m`), Scilab(`.sce`) 예제입니다.                                               |
+| `apps/web/`                    | Next.js + shadcn/ui 사이트입니다.                                                             |
+| `apps/docs/`                   | Docusaurus 3 사이트입니다.                                                                    |
+| `apps/yolo-arm/`               | 수업 4의 Python 예제(uv 프로젝트)입니다. MuJoCo Scene, Ultralytics YOLO, 역기구학을 잇습니다. |
+| `packages/kinematics/`         | 기구학 계산(TypeScript)과 테스트입니다. 테스트는 Octave로 만든 기준값(fixture)과 비교합니다.  |
+| `packages/widgets/`            | 수업에 들어가는 인터랙티브 위젯입니다.                                                        |
+| `packages/ui/`                 | 두 사이트가 함께 쓰는 shadcn/ui 컴포넌트입니다.                                               |
+| `packages/display/`            | 두 사이트가 함께 쓰는 테마와 밝기 설정, 그리고 명암비 테스트입니다.                           |
+| `tools/terms/`                 | 한국어 용어 표기를 정할 때 쓴 수집, 집계 스크립트입니다.                                      |
+| `tools/sources/`               | 수업에 실린 링크가 참고 자료 명단에 있는지 검사하는 스크립트입니다.                           |
+| `third_party/modern-robotics/` | Modern Robotics 공식 MATLAB 코드입니다. 기준값을 만들 때 씁니다.                              |
+| `scripts/`                     | 클라우드 환경 설정 스크립트와 허용 도메인 목록입니다.                                         |
+| `.github/workflows/pages.yml`  | 두 사이트를 정적 HTML로 빌드해 GitHub Pages에 올리는 워크플로입니다.                          |
 
 지금 있는 수업은 다음과 같습니다.
 
@@ -145,7 +145,7 @@ pnpm test
 
 ### 3.1 수업 4의 Python 예제(`apps/yolo-arm`)
 
-MuJoCo로 탁자, 로봇 팔, 물체, 고정 카메라를 그리고, 카메라 image에 COCO로 학습한 Ultralytics YOLO26s를 적용합니다. 찾은 box의 중심을 탁자 위의 점으로 되돌리고, 역기구학으로 관절 값을 구해 팔을 그 점에 보냅니다. 준비물은 uv(https://docs.astral.sh/uv/)입니다. uv가 Python 3.13과 패키지를 프로젝트 폴더의 `.venv`에 설치합니다.
+MuJoCo로 탁자, 로봇 팔, 물체, 고정 카메라를 그리고, 카메라 image에 COCO로 학습한 Ultralytics YOLO26s를 적용합니다. 찾은 box의 중심을 탁자 위의 점으로 되돌리고, 역기구학으로 joint 값을 구해 팔을 그 점에 보냅니다. 준비물은 uv(https://docs.astral.sh/uv/)입니다. uv가 Python 3.13과 패키지를 프로젝트 폴더의 `.venv`에 설치합니다.
 
 ```bash
 uv --directory apps/yolo-arm run yolo-arm --reuse-detections
@@ -157,7 +157,7 @@ uv --directory apps/yolo-arm run yolo-arm --reuse-detections
 uv --directory apps/yolo-arm run --group detect yolo-arm
 ```
 
-- 결과는 `apps/yolo-arm/out`에 저장됩니다. `scene.png`는 카메라 image, `overview*.webp`는 팔이 물체에 닿은 모습, `yolo-arm.json`은 box, 탁자 위의 점, 오차, 관절 값입니다. `--publish`를 붙이면 위젯이 쓰는 `packages/widgets/src/yolo-arm`에도 복사합니다.
+- 결과는 `apps/yolo-arm/out`에 저장됩니다. `scene.png`는 카메라 image, `overview*.webp`는 팔이 물체에 닿은 모습, `yolo-arm.json`은 box, 탁자 위의 점, 오차, joint 값입니다. `--publish`를 붙이면 위젯이 쓰는 `packages/widgets/src/yolo-arm`에도 복사합니다.
 - 처음 실행할 때 YOLO26s의 가중치(`yolo26s.pt`, 20,422,725바이트)를 GitHub의 Ultralytics release에서 `apps/yolo-arm/weights`로 받고 SHA-256을 확인합니다. 가중치는 AGPL-3.0이고 저장소에 올리지 않습니다(`.gitignore`).
 - 예제는 `YOLO_OFFLINE=1`로 Ultralytics의 네트워크 확인과 익명 사용 통계를 끕니다. 다른 프로그램에서도 끄려면 `yolo settings sync=False`를 한 번 실행합니다. 이 명령은 이 PC의 Ultralytics 설정 파일을 바꿉니다.
 - 그림은 Linux에서 화면이 없으면 EGL로 그립니다. Windows에서는 MuJoCo의 기본값인 GLFW가 보이지 않는 창을 만들어 그 안에 그립니다. Windows에서는 아직 실행해 보지 않았습니다. 그래픽 드라이버가 다르면 pixel 값이 조금 달라질 수 있고, 그러면 YOLO의 confidence와 box도 조금 달라집니다. 실행할 때마다 카메라 모델의 투영 검사(표시 구 6개, 허용 오차 0.25 pixel)를 먼저 하고, 맞지 않으면 멈춥니다.
@@ -248,7 +248,7 @@ MUJOCO_GL=egl uv run --no-project --python 3.12 --with mujoco==3.17.0 python <�
 | ---------- | --------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
 | GNU Octave | 8.4.0           | 수업 예제가 이 PC와 같은 x = 1.4595, y = 1.3763, φ = 15°를 출력합니다. 그림은 `figure("visible", "off")`로 그리고 `print`로 PNG를 저장합니다.                                                                                                                       |
 | Scilab     | 2024.0.0        | 수업 예제가 같은 값을 출력합니다. Xcos 모델은 scicos API로 만들고 `scicos_simulate(scs_m, list(), "nw")`로 편집기 없이 시뮬레이션합니다. 전달함수(transfer function) 1/(s+1)에 단위 계단(unit step) 입력을 넣으면 1초에서 0.6320이 나옵니다. 이론값은 0.6321입니다. |
-| MuJoCo     | 3.17.0 (Python) | GPU 없이 EGL로 오프스크린 렌더링(offscreen rendering)을 합니다. 관절각을 수업 값으로 두면 끝점이 x = 1.4595, y = 1.3763입니다. 렌더링한 프레임은 ffmpeg로 MP4 영상을 만들 수 있습니다.                                                                              |
+| MuJoCo     | 3.17.0 (Python) | GPU 없이 EGL로 오프스크린 렌더링(offscreen rendering)을 합니다. joint 각도를 수업 값으로 두면 끝점이 x = 1.4595, y = 1.3763입니다. 렌더링한 프레임은 ffmpeg로 MP4 영상을 만들 수 있습니다.                                                                          |
 
 주의할 점입니다.
 

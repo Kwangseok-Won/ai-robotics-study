@@ -19,31 +19,31 @@ description: Modern Robotics 4장 도입부의 평면 3R 로봇 팔을 삼각함
 기구학(kinematics)은 물체의 움직임을 기하학적으로 기술하는 분야입니다.
 움직임을 일으키는 힘은 따지지 않습니다.
 힘이 움직임에 주는 영향은 동역학(dynamics)에서 다룹니다.
-영문 위키백과의 [Kinematics](https://en.wikipedia.org/wiki/Kinematics) 문서는 로봇 팔처럼 여러 부품이 관절로 이어진 시스템의 움직임을 기술하는 데도 기구학을 쓴다고 설명합니다.
+영문 위키백과의 [Kinematics](https://en.wikipedia.org/wiki/Kinematics) 문서는 로봇 팔처럼 여러 부품이 joint로 이어진 시스템의 움직임을 기술하는 데도 기구학을 쓴다고 설명합니다.
 
-정기구학(forward kinematics)은 관절 변수(joint variable) 값으로 말단장치 좌표계의 위치와 방향을 구하는 계산입니다.
+정기구학(forward kinematics)은 joint 변수(joint variable) 값으로 End-effector 좌표계의 위치와 방향을 구하는 계산입니다.
 순기구학이라고도 부릅니다.
-위키백과의 [Forward kinematics](https://en.wikipedia.org/wiki/Forward_kinematics) 문서는 관절 변수 값으로 말단장치의 위치를 구하는 계산이라고 정의합니다.
-말단장치(end-effector)는 로봇 팔 끝에 달린 그리퍼나 공구입니다.
+위키백과의 [Forward kinematics](https://en.wikipedia.org/wiki/Forward_kinematics) 문서는 joint 변수 값으로 End-effector의 위치를 구하는 계산이라고 정의합니다.
+End-effector는 로봇 팔 끝에 달린 그리퍼나 공구입니다.
 엔드이펙터라고도 부릅니다.
-회전 관절에서는 관절 변수가 관절 각도입니다.
+회전 joint에서는 두 링크 사이의 회전 각도를 joint 변수로 씁니다.
 
 이 수업은 교재 그림 4.1의 평면 3R 로봇 팔을 다룹니다.
-3R은 회전 관절(revolute joint)이 세 개라는 뜻입니다.
-관절과 링크가 한 줄로 이어진 직렬 로봇(serial robot)입니다.
+3R은 회전 joint(revolute joint)가 세 개라는 뜻입니다.
+joint와 링크가 한 줄로 이어진 직렬 로봇(serial robot)입니다.
 교재는 이런 구조를 open chain이라고 부릅니다.
-위키백과의 Kinematics 문서는 링크를 관절로 이은 구조를 kinematic chain이라고 부르고, 로봇을 그 예로 듭니다.
+위키백과의 Kinematics 문서는 링크를 joint로 이은 구조를 kinematic chain이라고 부르고, 로봇을 그 예로 듭니다.
 그림은 [교재 138쪽](https://hades.mech.northwestern.edu/images/7/7f/MR.pdf#page=156)에 있습니다.
 
 - 링크(link) 길이는 $L_1$, $L_2$, $L_3$입니다.
-- 베이스 좌표계 $\{0\}$의 원점은 첫 번째 관절에 있습니다.
-- 말단장치 좌표계 $\{4\}$는 세 번째 링크 끝에 붙어 있습니다.
-- 관절 각도는 $\theta_1$, $\theta_2$, $\theta_3$입니다. $\theta_1$은 $\hat{x}_0$ 축에서 잰 각도입니다. $\theta_2$와 $\theta_3$은 앞 링크의 연장선에서 잰 각도입니다.
+- 베이스 좌표계 $\{0\}$의 원점은 첫 번째 joint에 있습니다.
+- End-effector 좌표계 $\{4\}$는 세 번째 링크 끝에 붙어 있습니다.
+- joint 각도는 $\theta_1$, $\theta_2$, $\theta_3$입니다. $\theta_1$은 $\hat{x}_0$ 축에서 잰 각도입니다. $\theta_2$와 $\theta_3$은 앞 링크의 연장선에서 잰 각도입니다.
 - 모든 좌표계의 $\hat{z}$ 축은 서로 평행하고 화면 밖을 향합니다.
 
 ## 방법 1. 삼각함수
 
-말단장치의 위치 $(x, y)$와 방향 $\phi$는 관절 각도의 함수입니다.
+End-effector의 위치 $(x, y)$와 방향 $\phi$는 joint 각도의 함수입니다.
 
 $$
 x = L_1\cos\theta_1 + L_2\cos(\theta_1+\theta_2) + L_3\cos(\theta_1+\theta_2+\theta_3) \tag{4.1}
@@ -87,7 +87,7 @@ $\sqrt{3^2+4^2} = 5$이고 $\tan^{-1}(4/3) = 53.13^\circ$입니다.
 
 평면 3R 로봇 팔의 링크 세 개도 이렇게 벡터로 봅니다.
 $\theta_2$와 $\theta_3$은 앞 링크의 연장선에서 잰 각도입니다.
-그래서 $\hat{x}_0$ 축에서 잰 링크의 각도는 관절 각도를 차례로 더한 값입니다.
+그래서 $\hat{x}_0$ 축에서 잰 링크의 각도는 joint 각도를 차례로 더한 값입니다.
 
 | 링크 | 길이  | $\hat{x}_0$ 축에서 잰 각도   | 성분                                                                          |
 | ---- | ----- | ---------------------------- | ----------------------------------------------------------------------------- |
@@ -95,9 +95,9 @@ $\theta_2$와 $\theta_3$은 앞 링크의 연장선에서 잰 각도입니다.
 | 2    | $L_2$ | $\theta_1+\theta_2$          | $(L_2\cos(\theta_1+\theta_2),\ L_2\sin(\theta_1+\theta_2))$                   |
 | 3    | $L_3$ | $\theta_1+\theta_2+\theta_3$ | $(L_3\cos(\theta_1+\theta_2+\theta_3),\ L_3\sin(\theta_1+\theta_2+\theta_3))$ |
 
-원점에서 말단장치까지의 위치 벡터는 세 링크 벡터의 합입니다.
+원점에서 End-effector까지의 위치 벡터는 세 링크 벡터의 합입니다.
 $x$ 성분끼리 더하면 식 (4.1), $y$ 성분끼리 더하면 식 (4.2)입니다.
-말단장치의 방향 $\phi$는 마지막 링크의 각도이므로 식 (4.3)입니다.
+End-effector의 방향 $\phi$는 마지막 링크의 각도이므로 식 (4.3)입니다.
 
 ## 방법 2. 동차변환행렬의 곱
 
@@ -121,9 +121,9 @@ T_{34} = \begin{bmatrix} 1 & 0 & 0 & L_3 \\ 0 & 1 & 0 & 0 \\ 0 & 0 & 1 & 0 \\ 0 
 $$
 
 $T_{34}$는 상수입니다.
-나머지 $T_{i-1,i}$는 관절 변수 $\theta_i$ 하나에만 의존합니다.
+나머지 $T_{i-1,i}$는 joint 변수 $\theta_i$ 하나에만 의존합니다.
 
-위키백과의 Forward kinematics 문서도 직렬 로봇의 정기구학을 관절과 링크의 변환을 차례로 곱한 식으로 씁니다.
+위키백과의 Forward kinematics 문서도 직렬 로봇의 정기구학을 joint와 링크의 변환을 차례로 곱한 식으로 씁니다.
 링크 좌표계를 붙이는 규칙으로는 Denavit-Hartenberg 규칙이 널리 쓰입니다.
 DH 파라미터는 [교재 부록 C](https://hades.mech.northwestern.edu/images/7/7f/MR.pdf#page=603)(585쪽)에서 다룹니다.
 
@@ -140,7 +140,7 @@ $$
 
 ## 방법 3. 지수 곱 공식 미리 보기
 
-모든 관절 각도가 0인 자세를 홈 자세(home position)라고 합니다.
+모든 joint 각도가 0인 자세를 홈 자세(home position)라고 합니다.
 교재는 zero position이라고도 부릅니다.
 홈 자세에서 $\{4\}$의 위치와 방향을 $M$이라고 합니다.
 
@@ -148,9 +148,9 @@ $$
 M = \begin{bmatrix} 1 & 0 & 0 & L_1+L_2+L_3 \\ 0 & 1 & 0 & 0 \\ 0 & 0 & 1 & 0 \\ 0 & 0 & 0 & 1 \end{bmatrix} \tag{4.6}
 $$
 
-각 회전 관절의 축을 피치(pitch)가 0인 스크류 축(screw axis)으로 봅니다.
+각 회전 joint의 축을 피치(pitch)가 0인 스크류 축(screw axis)으로 봅니다.
 피치는 축을 중심으로 1 rad 돌 때 축 방향으로 나아가는 거리입니다.
-회전 관절은 돌기만 하고 축 방향으로 나아가지 않으므로 피치가 0입니다.
+회전 joint는 돌기만 하고 축 방향으로 나아가지 않으므로 피치가 0입니다.
 홈 자세에서 $\{0\}$ 기준으로 표현한 세 축은 다음과 같습니다.
 각 벡터는 각속도 부분 $\omega_i$를 먼저, 선속도 부분 $v_i$를 나중에 씁니다.
 
@@ -160,8 +160,8 @@ $$
 \mathcal{S}_3 = (0, 0, 1, 0, -(L_1+L_2), 0)
 $$
 
-관절 $i$의 축 위의 한 점을 $q_i$라고 하면 $v_i = -\omega_i \times q_i$입니다.
-예를 들어 관절 3의 축은 $q_3 = (L_1+L_2, 0, 0)$을 지나므로 $v_3 = (0, -(L_1+L_2), 0)$입니다.
+joint $i$의 축 위의 한 점을 $q_i$라고 하면 $v_i = -\omega_i \times q_i$입니다.
+예를 들어 joint 3의 축은 $q_3 = (L_1+L_2, 0, 0)$을 지나므로 $v_3 = (0, -(L_1+L_2), 0)$입니다.
 
 이 축으로 정기구학을 행렬 지수(matrix exponential)의 곱으로 씁니다.
 이것이 지수 곱(product of exponentials, PoE) 공식입니다.
@@ -172,12 +172,12 @@ $$
 
 이 방법에는 링크 좌표계가 필요 없습니다.
 $\{0\}$과 $M$만 정하면 됩니다.
-관절이 $n$개인 직렬 로봇도 같은 형태입니다.
+joint가 $n$개인 직렬 로봇도 같은 형태입니다.
 필요한 것은 세 가지입니다.
 
-1. 홈 자세에서 말단장치의 위치와 방향 $M \in SE(3)$
+1. 홈 자세에서 End-effector의 위치와 방향 $M \in SE(3)$
 2. 홈 자세에서 베이스 좌표계로 표현한 스크류 축 $\mathcal{S}_1, \dots, \mathcal{S}_n$
-3. 관절 변수 $\theta_1, \dots, \theta_n$
+3. joint 변수 $\theta_1, \dots, \theta_n$
 
 $SE(3)$는 동차변환행렬 전체의 집합입니다.
 
@@ -189,7 +189,7 @@ $$
 그래서 교재는 이 식을 PoE 공식의 공간 형식(space form)이라고 부릅니다.
 
 위키백과의 [Product of exponentials formula](https://en.wikipedia.org/wiki/Product_of_exponentials_formula) 문서는 이 방법을 Roger W. Brockett이 1984년에 도입했다고 적습니다.
-장점으로는 좌표계를 베이스와 말단장치 두 개만 정한다는 점과 회전 관절과 직동 관절을 같은 방식으로 다룬다는 점을 듭니다.
+장점으로는 좌표계를 베이스와 End-effector 두 개만 정한다는 점과 회전 joint와 직동 joint를 같은 방식으로 다룬다는 점을 듭니다.
 이 문서는 교재와 기호가 다릅니다.
 $M$ 자리에 $g_{st}(0)$을, 스크류 축 $\mathcal{S}_i$ 자리에 twist $\xi_i$를 씁니다.
 
@@ -198,7 +198,7 @@ $M$ 자리에 $g_{st}(0)$을, 스크류 축 $\mathcal{S}_i$ 자리에 twist $\xi
 
 ## 인터랙티브 실습
 
-아래 실습에서 세 관절 각도를 바꿔 보십시오.
+아래 실습에서 각 joint의 각도를 바꿔 보십시오.
 링크 길이는 $L_1 = 1.0$, $L_2 = 0.8$, $L_3 = 0.4$이고 단위는 m입니다.
 표는 같은 자세를 두 방법으로 계산한 값입니다.
 점선 원은 팔을 끝까지 폈을 때 끝점이 닿는 거리 $L_1+L_2+L_3$입니다.
@@ -209,8 +209,8 @@ $M$ 자리에 $g_{st}(0)$을, 스크류 축 $\mathcal{S}_i$ 자리에 twist $\xi
 
 1. **홈 자세** 버튼을 누르십시오. 팔이 $\hat{x}_0$ 축을 따라 펴집니다. 이때 $x = L_1+L_2+L_3 = 2.2$, $y = 0$, $\phi = 0$입니다. $T_{04}$는 식 (4.6)의 $M$과 같습니다.
 2. $\theta_1$만 바꾸십시오. 팔 전체가 원점을 중심으로 돌고, $\phi$도 $\theta_1$의 변화량만큼 바뀝니다.
-3. $\theta_3$만 바꾸십시오. 마지막 링크만 돕니다. 말단장치의 위치와 $\phi$가 함께 바뀝니다.
-4. **궤적 표시**를 켜고 $\theta_2$만 천천히 움직이십시오. 끝점은 관절 2를 중심으로 하는 원 위를 지나갑니다.
+3. $\theta_3$만 바꾸십시오. 마지막 링크만 돕니다. End-effector의 위치와 $\phi$가 함께 바뀝니다.
+4. **궤적 표시**를 켜고 $\theta_2$만 천천히 움직이십시오. 끝점은 joint 2를 중심으로 하는 원 위를 지나갑니다.
 5. 표의 두 열이 항상 같은지 확인하십시오. 최대 차이는 컴퓨터의 반올림 오차 수준입니다.
 
 ## Octave와 Scilab으로 확인하기
@@ -276,7 +276,7 @@ Scilab 2026.1.0의 실행 결과는 `x = 1.4595, y = 1.3763, phi = 15.0 deg`입�
 
 ## 확인 문제
 
-**문제 1.** 세 관절 각도가 모두 0일 때 말단장치의 위치와 방향은 무엇입니까?
+**문제 1.** 세 joint의 각도가 모두 0일 때 End-effector의 위치와 방향은 무엇입니까?
 
 <details>
 <summary>정답 보기</summary>
@@ -285,7 +285,7 @@ $x = L_1+L_2+L_3$, $y = 0$, $\phi = 0$입니다. 이때 $T_{04} = M$입니다.
 
 </details>
 
-**문제 2.** $\theta_1 = 90^\circ$이고 $\theta_2 = \theta_3 = 0$이면 말단장치의 위치와 방향은 무엇입니까?
+**문제 2.** $\theta_1 = 90^\circ$이고 $\theta_2 = \theta_3 = 0$이면 End-effector의 위치와 방향은 무엇입니까?
 
 <details>
 <summary>정답 보기</summary>
@@ -308,7 +308,7 @@ $x = L_1 = 1.0$, $y = L_2+L_3 = 1.2$, $\phi = 90^\circ$입니다. 첫 번째 링
 <details>
 <summary>정답 보기</summary>
 
-관절 2의 축 방향은 $\omega_2 = (0, 0, 1)$이고, 축은 점 $q_2 = (L_1, 0, 0)$을 지납니다.
+joint 2의 축 방향은 $\omega_2 = (0, 0, 1)$이고, 축은 점 $q_2 = (L_1, 0, 0)$을 지납니다.
 따라서 $v_2 = -\omega_2 \times q_2 = (0, -L_1, 0)$입니다.
 
 </details>
@@ -346,23 +346,23 @@ Octave 출력의 $x$, $y$와 같습니다.
 선형대수로 이 수업을 다시 보려면 Georgia Tech의 [Interactive Linear Algebra](https://textbooks.math.gatech.edu/ila/)(ILA)를 읽습니다.
 절마다 화면에서 벡터를 끌어 보는 데모가 있습니다.
 
-- ILA [3.1절](https://textbooks.math.gatech.edu/ila/matrix-transformations.html)의 예제 3.1.21과 [3.2절](https://textbooks.math.gatech.edu/ila/one-to-one-onto.html)의 예제 3.2.4, 3.2.18: 이 수업과 같은 평면 3관절 로봇 팔을 관절 각도 $(\theta, \phi, \psi)$에서 손의 위치 $(x, y)$로 가는 변환으로 봅니다. 같은 위치에 닿는 관절 각도가 여럿이고, 아주 먼 점에는 닿지 못한다고 설명합니다. [교재 6장 도입부](https://hades.mech.northwestern.edu/images/7/7f/MR.pdf#page=237)(219쪽)가 다루는 역기구학(inverse kinematics) 해의 개수와 workspace입니다. ILA의 $\phi$는 관절 각도이고, 이 수업의 $\phi$는 말단장치의 방향입니다.
+- ILA [3.1절](https://textbooks.math.gatech.edu/ila/matrix-transformations.html)의 예제 3.1.21과 [3.2절](https://textbooks.math.gatech.edu/ila/one-to-one-onto.html)의 예제 3.2.4, 3.2.18: 이 수업과 같은 joint가 세 개인 평면 로봇 팔을 joint 각도 $(\theta, \phi, \psi)$에서 손의 위치 $(x, y)$로 가는 변환으로 봅니다. 같은 위치에 닿는 joint 각도가 여럿이고, 아주 먼 점에는 닿지 못한다고 설명합니다. [교재 6장 도입부](https://hades.mech.northwestern.edu/images/7/7f/MR.pdf#page=237)(219쪽)가 다루는 역기구학(inverse kinematics) 해의 개수와 workspace입니다. ILA의 $\phi$는 joint 각도이고, 이 수업의 $\phi$는 End-effector의 방향입니다.
 - ILA [3.4절](https://textbooks.math.gatech.edu/ila/matrix-multiplication.html): 두 변환의 composition $T \circ U$는 $U$를 먼저 적용합니다. 예제 3.4.13의 데모에서 순서를 바꾸면 결과가 달라지는 것을 볼 수 있습니다. 식 (4.4)의 곱 $T_{01}T_{12}T_{23}T_{34}$도 순서를 바꿀 수 없습니다. 예제 3.4.27은 평면 회전 두 개를 이어 하면 각도를 더한 회전이 된다는 것을 행렬 곱으로 확인합니다.
 - ILA [3.3절](https://textbooks.math.gatech.edu/ila/linear-transformations.html)의 예제 3.3.8: 평행이동(translation)은 원점을 원점으로 보내지 않으므로 linear transformation이 될 수 없습니다. 동차변환행렬은 성분을 하나 늘려서 회전과 평행이동을 행렬 곱 하나로 씁니다.
 - ILA [5.5절](https://textbooks.math.gatech.edu/ila/complex-eigenvalues.html)의 Note 5.5.13: 벡터의 회전각을 $\tan^{-1}(b/a)$로만 구하면 2사분면과 3사분면에서 틀린다고 경고합니다. 위의 $(-3, 4)$ 예가 이 경우입니다. 교재 219쪽도 사분면을 따지는 atan2를 씁니다.
-- John M. Erdman의 [Exercises and Problems in Linear Algebra](https://web.pdx.edu/~erdman/LINALG/Linalg_licensepage.html) 2.3절 Problem 6: 평면 회전행렬 $A(\theta)$에 대해 $A(\theta_1)A(\theta_2) = A(\theta_1+\theta_2)$를 확인하는 문제입니다. 링크의 각도가 관절 각도의 합이 되는 위의 표와 같은 성질입니다.
+- John M. Erdman의 [Exercises and Problems in Linear Algebra](https://web.pdx.edu/~erdman/LINALG/Linalg_licensepage.html) 2.3절 Problem 6: 평면 회전행렬 $A(\theta)$에 대해 $A(\theta_1)A(\theta_2) = A(\theta_1+\theta_2)$를 확인하는 문제입니다. 링크의 각도가 joint 각도의 합이 되는 위의 표와 같은 성질입니다.
 
 로봇공학 전체를 개관하거나 다른 분야의 기구학을 보려면 아래 자료를 읽습니다.
 
-- 영문 위키백과의 [Robotics](https://en.wikipedia.org/wiki/Robotics): 로봇의 설계 요소, 응용 분야, 연구 분야를 개관합니다. Research 절은 정기구학을 관절을 손으로 조종해 말단장치를 움직이는 일(manual control of joints)로 설명하고, 동역학을 자연의 힘(natural forces)의 효과로 설명합니다. 교재의 정의와 다르므로 이 수업은 교재를 따릅니다. 정기구학은 관절 좌표로 말단장치 좌표계의 위치와 방향을 구하는 계산이고(137쪽), 동역학은 움직임을 일으키는 힘과 torque까지 따집니다([교재 6쪽](https://hades.mech.northwestern.edu/images/7/7f/MR.pdf#page=24)).
+- 영문 위키백과의 [Robotics](https://en.wikipedia.org/wiki/Robotics): 로봇의 설계 요소, 응용 분야, 연구 분야를 개관합니다. Research 절은 정기구학을 joint를 손으로 조종해 End-effector를 움직이는 일(manual control of joints)로 설명하고, 동역학을 자연의 힘(natural forces)의 효과로 설명합니다. 교재의 정의와 다르므로 이 수업은 교재를 따릅니다. 정기구학은 joint 좌표로 End-effector 좌표계의 위치와 방향을 구하는 계산이고(137쪽), 동역학은 움직임을 일으키는 힘과 torque까지 따집니다([교재 6쪽](https://hades.mech.northwestern.edu/images/7/7f/MR.pdf#page=24)).
 - MIT 8.286 The Early Universe의 [2018년 가을 강의 노트](https://web.mit.edu/8.286/www/lecn18/) 2와 3: 팽창하는 우주를 노트 2는 기구학으로, 노트 3은 중력(gravity)이 정하는 동역학으로 다룹니다. 노트 2는 움직임을 scale factor $a(t)$ 하나로 기술하고(14쪽), 노트 3은 그 움직임을 정하는 힘을 다룹니다. 교재도 기구학(4\~6장)을 먼저 다루고 동역학(8장)을 뒤에서 다룹니다.
 
 카메라로 물체의 자세를 알아내는 컴퓨터 비전(computer vision)도 이 수업의 동차변환행렬을 씁니다.
 로봇 비전(robot vision)은 [수업 3](/lessons/robot-vision)에서 다룹니다.
 미리 읽으려면 아래 문서를 봅니다.
 
-- 영문 위키백과의 [Pose (computer vision)](https://en.wikipedia.org/wiki/Pose_%28computer_vision%29): 자세(pose)를 물체의 위치와 방향으로 정의하고, 보통 변환행렬로 저장한다고 씁니다. 이 수업의 $T_{04}$는 $\{0\}$에서 본 말단장치 좌표계 $\{4\}$의 자세입니다. 교재도 동차변환행렬의 첫째 쓰임으로 강체의 위치와 방향을 나타내는 일을 듭니다([3.3.1.2절](https://hades.mech.northwestern.edu/images/7/7f/MR.pdf#page=109), 91쪽). 문서의 Camera pose 절은 Camera resectioning 문서에서 옮겨 온 부분입니다. 카메라의 자세를 extrinsic parameters라고 부르고, focal length 같은 카메라 자체의 값(intrinsic parameters)과 나눕니다.
-- 영문 위키백과의 [Feature (computer vision)](https://en.wikipedia.org/wiki/Feature_%28computer_vision%29): image에서 edge, corner, blob 같은 feature를 찾고 기술하는 방법을 정리합니다. Deep Learning 교재의 [그림 1.2](https://www.deeplearningbook.org/contents/intro.html)(6쪽)는 deep learning 모델이 hidden layer를 거치며 edge, corner와 contour, 물체의 부분을 차례로 찾는 모습을 그립니다. 문서의 Representation 절은 edge의 방향을 각도 하나로 나타내면 최댓값에서 최솟값으로 넘어가는 곳에서 값이 끊긴다고 씁니다. 예를 들어 350°와 10°는 20°만 차이 나는 방향이지만, 두 수를 그냥 평균하면 두 방향의 가운데인 0°와 정반대인 180°가 나옵니다. 이 수업의 말단장치 방향 $\phi$도 각도 하나이므로 같은 점을 조심합니다. [교재 2.3.2절](https://hades.mech.northwestern.edu/images/7/7f/MR.pdf#page=45)(27\~28쪽)은 위도와 경도 같은 explicit parametrization에 특이점(singularity)이 생기는 이유를 설명합니다. 교재는 회전행렬처럼 제약을 둔 implicit representation으로 이 문제를 피합니다.
+- 영문 위키백과의 [Pose (computer vision)](https://en.wikipedia.org/wiki/Pose_%28computer_vision%29): 자세(pose)를 물체의 위치와 방향으로 정의하고, 보통 변환행렬로 저장한다고 씁니다. 이 수업의 $T_{04}$는 $\{0\}$에서 본 End-effector 좌표계 $\{4\}$의 자세입니다. 교재도 동차변환행렬의 첫째 쓰임으로 강체의 위치와 방향을 나타내는 일을 듭니다([3.3.1.2절](https://hades.mech.northwestern.edu/images/7/7f/MR.pdf#page=109), 91쪽). 문서의 Camera pose 절은 Camera resectioning 문서에서 옮겨 온 부분입니다. 카메라의 자세를 extrinsic parameters라고 부르고, focal length 같은 카메라 자체의 값(intrinsic parameters)과 나눕니다.
+- 영문 위키백과의 [Feature (computer vision)](https://en.wikipedia.org/wiki/Feature_%28computer_vision%29): image에서 edge, corner, blob 같은 feature를 찾고 기술하는 방법을 정리합니다. Deep Learning 교재의 [그림 1.2](https://www.deeplearningbook.org/contents/intro.html)(6쪽)는 deep learning 모델이 hidden layer를 거치며 edge, corner와 contour, 물체의 부분을 차례로 찾는 모습을 그립니다. 문서의 Representation 절은 edge의 방향을 각도 하나로 나타내면 최댓값에서 최솟값으로 넘어가는 곳에서 값이 끊긴다고 씁니다. 예를 들어 350°와 10°는 20°만 차이 나는 방향이지만, 두 수를 그냥 평균하면 두 방향의 가운데인 0°와 정반대인 180°가 나옵니다. 이 수업의 End-effector 방향 $\phi$도 각도 하나이므로 같은 점을 조심합니다. [교재 2.3.2절](https://hades.mech.northwestern.edu/images/7/7f/MR.pdf#page=45)(27\~28쪽)은 위도와 경도 같은 explicit parametrization에 특이점(singularity)이 생기는 이유를 설명합니다. 교재는 회전행렬처럼 제약을 둔 implicit representation으로 이 문제를 피합니다.
 - 영문 위키백과의 [Outline of computer vision](https://en.wikipedia.org/wiki/Outline_of_computer_vision): 컴퓨터 비전의 하위 주제를 모은 목록 문서입니다. Pose estimation 묶음에 pinhole camera model, epipolar geometry, fundamental matrix, bundle adjustment가 있습니다. 로봇 비전 주제에서 다룰 개념의 목록으로 씁니다.
 
 ## 출처

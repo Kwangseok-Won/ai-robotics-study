@@ -79,7 +79,7 @@ const SIDE_VIEW: View = { az: 30 * DEG, el: 20 * DEG }
 const PRESETS: Preset[] = [
   {
     key: "joint2",
-    label: "수업 1의 관절 2",
+    label: "수업 1의 joint 2",
     kind: "rotation",
     q: [1, 0, 0],
     s: [0, 0, 1],
