@@ -1,6 +1,6 @@
 # HANDOFF
 
-마지막 갱신: 2026-12-05 21:15 KST. 작업자: Claude Code(클라우드 세션).
+마지막 갱신: 2026-12-06 11:44 KST. 작업자: Claude Code(클라우드 세션).
 
 ## 진행 중인 요청
 
@@ -55,8 +55,12 @@
 23. Turborepo(https://turborepo.dev/)를 적용해도 지장이 없으면 프로젝트에 설치합니다. 학습자 원문: "https://turborepo.dev/ 적용해도 지장 없으면 프로젝트에 설치". turbo 2.11.11은 이미 설치되어 있었습니다(shadcn/ui 모노레포 템플릿). 지장이 없음을 확인하고 최신판 2.11.13으로 올렸습니다. 24번에서 PR #3으로 main에 합쳤습니다.
 24. Turborepo와 Next.js의 익명 사용 통계(telemetry)를 끕니다. 그리고 20번부터 23번까지의 작업을 PR로 만들어 main에 합치고 GitHub Pages 배포를 확인합니다. 21번의 컴퓨터 비전 학습 자료도 여기에 들어 있습니다. 학습자 원문: "`pnpm exec turbo telemetry disable`", "https://nextjs.org/telemetry#how-do-i-opt-out", "Computer Vision 학습 자료도 PR -> merge -> GitHub Pages 배포". PR #3으로 합쳤고 Pages 배포를 확인했습니다. 학습자 PC의 통계 끄기(다음 단계 18)와 Codex Cloud의 변수(다음 단계 19)가 남았습니다.
 25. 다음 주제인 로봇 비전(robot vision) 수업을 만들고, PR로 main에 합친 뒤 배포합니다. 두 사이트에 다크 테마(dark theme)를 넣고 밝기도 조절할 수 있게 합니다. 학습자 원문: "다음 주제인 로봇 비전(robot vision) 제작 - PR - merge - 배포", "다크 테마를 추가하되, 밝기 조절도 할 수 있도록". PR #4로 합쳤고 Pages 배포를 확인했습니다.
+26. 로봇 팔(robot arm)에 Ultralytics YOLO(COCO로 학습한 물체 검출 모델)를 적용한 예제를 만듭니다. 학습자 원문: "Robot Arm에 YOLO/COCO (https://www.ultralytics.com/)를 적용한 예제 제작". 진행 중입니다.
 
 ## 상태
+
+- 26번: 2026-12-06 11:44 KST에 Claude Code 클라우드 세션에서 시작했습니다. 진행 중입니다.
+  - 계획: MuJoCo로 탁자, 로봇 팔, 물체, 고정 카메라가 있는 장면을 그리고, 카메라 image에 COCO로 학습한 YOLO를 적용합니다. 검출 상자의 pixel을 수업 3의 camera model로 탁자 위의 점으로 되돌리고, 역기구학(inverse kinematics, Modern Robotics 6장)으로 관절 각을 구해 팔을 물체 위로 보냅니다. Python 예제는 uv 프로젝트로 두고, 위젯, Octave와 Scilab 예제, 기준값 시험은 수업 규칙대로 만듭니다. 학습자가 요청하지 않았으므로 PR은 만들지 않습니다.
 
 - 25번: 2026-12-05 17:31부터 21:15 KST까지 Claude Code 클라우드 세션에서 했습니다. 중간에 작업 프로세스가 다시 시작되어 결과 페이지는 21:14 KST에 올렸습니다. 로봇 비전 수업(수업 3)을 만들고, 두 사이트에 다크 테마와 밝기 조절을 넣었습니다.
   - 계획: 다크 테마와 밝기 조절은 두 사이트(Next.js, Docusaurus)와 위젯의 색에 넣습니다. 로봇 비전 수업은 다음 단계 15의 차례를 따릅니다. 카메라 기하는 핵심 교재에 없으므로 Modern Robotics 예제 3.19에서 시작하고, 명단의 .edu 강의와 영문 위키백과로 보강합니다. 위젯의 수치는 Octave로 만든 기준값과 비교해 시험합니다.
