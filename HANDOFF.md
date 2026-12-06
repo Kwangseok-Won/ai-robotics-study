@@ -1,6 +1,6 @@
 # HANDOFF
 
-마지막 갱신: 2026-12-06 13:27 KST. 작업자: Claude Code(클라우드 세션).
+마지막 갱신: 2026-12-06 14:20 KST. 작업자: Claude Code(클라우드 세션).
 
 ## 진행 중인 요청
 
@@ -59,13 +59,15 @@
 
 ## 상태
 
-- 26번: 2026-12-06 11:44부터 13:27 KST까지 Claude Code 클라우드 세션에서 했습니다. 브랜치 `claude/keen-davinci-l8if32`에 push했습니다. 학습자가 PR을 요청하지 않아서 PR과 merge는 하지 않았습니다.
+- 26번: 2026-12-06 11:44부터 14:20 KST까지 Claude Code 클라우드 세션에서 했습니다. 브랜치 `claude/keen-davinci-l8if32`에 push했습니다. 학습자가 PR을 요청하지 않아서 PR과 merge는 하지 않았습니다.
   - 수업 4: `content/lessons/yolo-robot-arm.mdx`(YOLO 객체 검출과 로봇 팔의 역기구학)를 만들었습니다. MuJoCo로 그린 탁자 장면의 카메라 image에 Ultralytics YOLO26s(COCO로 학습, `ultralytics` 8.4.228, CPU)를 적용합니다. box 중심의 pixel은 수업 3의 camera model로 탁자 위의 점으로 되돌립니다(back-projection). 물체의 높이를 알려 주어 ray 위의 점 하나를 고릅니다. 그 점에 RRRP 팔의 손끝을 보내는 관절 값은 그림 6.1의 2R 풀이를 쓴 analytic solution과 6.2절의 Newton-Raphson(`IKinSpace`)으로 구합니다. IoU, confidence threshold, NMS, COCO, 첫 YOLO 논문의 생각도 설명합니다. `intro.md`의 수업 목록과 수업 3의 끝(다음 수업)에 링크를 넣었습니다.
   - 위젯: `DetectAndReach`는 conf threshold, 물체 높이 h, elbow, 말단장치 방향 φ를 바꾸며 box, ray, 탁자 위의 점, 팔을 보여 줍니다. `YoloArmScenes`는 고른 물체에 닿은 팔을 MuJoCo가 그린 그림으로 보여 줍니다. 그림은 WebP 7장(약 130 KB)입니다.
   - 계산과 시험: `packages/kinematics`에 `inverse-kinematics.ts`(2R, RRRP의 역기구학과 정기구학), `detection.ts`(box 중심, 넓이, IoU)를 넣고 `camera.ts`에 ray와 평면의 교점을 더했습니다. Octave로 만든 기준값 `fixtures/yolo_arm.json`(`make_yolo_arm_fixtures.m`)과 비교하는 시험을 더해 kinematics 시험이 82개가 됐습니다. 명암비 시험에 위젯의 색을 더해 display 시험은 51개입니다. `apps/yolo-arm`의 pytest 8개(카메라, back-projection, 역기구학)도 통과합니다.
   - Python 예제: `apps/yolo-arm`(uv 프로젝트, Python 3.13, `mujoco` 4.1.0)입니다. 실행 방법은 README.md 3.1절에 있습니다. 가중치 `yolo26s.pt`(AGPL-3.0, 20,422,725바이트)는 처음 실행할 때 받고 SHA-256을 확인합니다. 가중치는 저장소에 올리지 않습니다. 예제는 `YOLO_OFFLINE=1`로 Ultralytics의 온라인 확인과 사용 통계를 끕니다. Ultralytics의 전역 설정은 바꾸지 않았습니다.
   - 결과: confidence threshold를 0.05로 내려도 box는 여섯 개이고, 여섯 물체(apple, sports ball, banana, cup, orange, bottle)의 class가 모두 맞습니다. 탁자 위의 점의 오차는 2.2\~53.0 mm입니다. banana는 box 중심이 바나나 위에 있지 않아 오차가 가장 큽니다. bottle은 팔이 닿지 않습니다. MuJoCo가 계산한 손끝의 위치와 구한 점은 $10^{-9}$ m 안에서 같습니다.
   - 확인: 두 사이트를 Pages 구성(`STATIC_EXPORT=1`, base path `/ai-robotics-study`)으로 빌드하고, 모든 수업 페이지를 390 px와 1280 px, 밝은 테마와 다크 테마에서 열었습니다. 확인 문제의 답을 모두 펼친 상태에서도 페이지가 옆으로 밀리지 않습니다. 이 확인에서 화면보다 넓은 인라인 수식을 찾아, 수업 4의 다섯 곳과 수업 3의 확인 문제 1 답을 나누거나 표로 바꿨습니다. 그림 7장이 두 사이트의 base path 아래에서 열리고, 실습의 7단계에 적은 숫자 23개가 화면의 값과 같습니다. 7단계가 가리키는 확인 문제 번호를 4에서 5로 고쳤습니다. 확인 문제 4, 5의 답은 반올림한 중간값으로 다시 곱하면 마지막 자리가 1 달라져서, 중간값을 한 자리 더 적었습니다. 이 손계산도 시험에 넣었습니다.
+  - 위젯 보완: bottle을 고를 때 나오는 문장의 $|w|$를 수업과 같이 소수 넷째 자리(0.7175)로 보여 줍니다. 위젯 폭이 820 px 이상이면 그림과 숫자 표를 두 열로 놓는데, 1180 px보다 좁으면 숫자 표가 패널 밖으로 나가서 그 폭까지는 한 열로 둡니다. 수업 페이지의 위젯은 이보다 좁아서 화면에는 나타나지 않던 문제입니다.
+  - 미리 보기: 수업이 사이트에 올라가기 전에 실습을 써 볼 수 있게 위젯 두 개와 결과 표를 담은 페이지를 올렸습니다: https://claude.ai/artifact/UN61Px3beo6eZiMtMcXECU (지금은 학습자만 열 수 있습니다).
   - Octave와 Scilab: `content/lessons/code/yolo_arm.m`, `yolo_arm.sce`입니다. 이 컨테이너에 apt로 설치된 Octave 8.4.0과 Scilab 2024.0.0으로 실행한 출력을 수업에 실었습니다(다음 단계 24).
   - 출처: 명단에 Ultralytics(www.ultralytics.com, docs.ultralytics.com), arXiv(YOLO, COCO, YOLO26 논문), 일리노이 대학교 CS 444(slazebni.cs.illinois.edu), Modern Robotics 강의 사이트의 대본(modernrobotics.northwestern.edu), 도구 문서(mujoco.org, docs.astral.sh)를 더했습니다. 영문 위키백과 세 편(Object detection, You Only Look Once, Inverse kinematics)과 MIT의 Foundations of Computer Vision 50장, 24장도 넣었습니다. 자료마다 틀린 곳을 적었습니다. 수업이 인용한 호스트 27곳이 모두 명단에 있습니다.
   - AGENTS.md: 학습자가 이름을 든 사이트에 Ultralytics를 넣었습니다. 가중치를 올리지 않는다는 것과 `YOLO_OFFLINE=1`도 적었습니다.

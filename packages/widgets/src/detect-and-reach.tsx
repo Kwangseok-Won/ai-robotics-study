@@ -241,8 +241,8 @@ export function DetectAndReach() {
       ? "ray가 높이 h의 평면과 만나지 않습니다."
       : !solution
         ? wristDistance > L1 + L2
-          ? `|w| = ${fmt(wristDistance, 3)} m가 L1 + L2 = ${fmt(L1 + L2, 2)} m보다 커서 닿지 않습니다.`
-          : `|w| = ${fmt(wristDistance, 3)} m가 |L1 − L2| = ${fmt(Math.abs(L1 - L2), 2)} m보다 작아서 닿지 않습니다.`
+          ? `|w| = ${fmt(wristDistance, 4)} m가 L1 + L2 = ${fmt(L1 + L2, 2)} m보다 커서 닿지 않습니다.`
+          : `|w| = ${fmt(wristDistance, 4)} m가 |L1 − L2| = ${fmt(Math.abs(L1 - L2), 2)} m보다 작아서 닿지 않습니다.`
         : null
 
   return (
@@ -250,7 +250,7 @@ export function DetectAndReach() {
       className={`${expStyles.root} ${styles.root}`}
       aria-label="YOLO box에서 로봇 팔의 관절 값까지 계산하는 실습"
     >
-      <div className={expStyles.layout}>
+      <div className={`${expStyles.layout} ${styles.layout}`}>
         <div className={styles.views}>
           <figure className={styles.view}>
             <svg

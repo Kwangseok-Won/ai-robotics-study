@@ -315,3 +315,11 @@
     justify-items: stretch;
   }
 }
+
+/* The readout table needs about 520 px beside the drawings. The shared layout splits at
+   820 px, so this widget keeps one column until both halves fit. */
+@container (max-width: 1179px) {
+  .root .layout {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
