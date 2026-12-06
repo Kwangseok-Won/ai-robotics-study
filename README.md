@@ -15,6 +15,7 @@ Modern Robotics(Northwestern University)와 Deep Learning(deeplearningbook.org)�
 | `content/lessons/code/`        | 수업의 Octave(`.m`), Scilab(`.sce`) 예제입니다.                                              |
 | `apps/web/`                    | Next.js + shadcn/ui 사이트입니다.                                                            |
 | `apps/docs/`                   | Docusaurus 3 사이트입니다.                                                                   |
+| `apps/yolo-arm/`               | 수업 4의 Python 예제(uv 프로젝트)입니다. MuJoCo 장면, Ultralytics YOLO, 역기구학을 잇습니다. |
 | `packages/kinematics/`         | 기구학 계산(TypeScript)과 테스트입니다. 테스트는 Octave로 만든 기준값(fixture)과 비교합니다. |
 | `packages/widgets/`            | 수업에 들어가는 인터랙티브 위젯입니다.                                                       |
 | `packages/ui/`                 | 두 사이트가 함께 쓰는 shadcn/ui 컴포넌트입니다.                                              |
@@ -31,6 +32,7 @@ Modern Robotics(Northwestern University)와 Deep Learning(deeplearningbook.org)�
 - 평면 3R 로봇 팔의 정기구학(forward kinematics): `content/lessons/forward-kinematics-3r.mdx`
 - 회전과 강체 운동의 행렬 지수(matrix exponential): `content/lessons/matrix-exponential.mdx`
 - 로봇 비전(robot vision)과 카메라 기하: `content/lessons/robot-vision.mdx`
+- YOLO 객체 검출(object detection)과 로봇 팔의 역기구학(inverse kinematics): `content/lessons/yolo-robot-arm.mdx`
 - 참고 자료 명단: `content/lessons/sources.md`
 - 용어집: `content/lessons/glossary.md`
 
@@ -89,11 +91,12 @@ pnpm --filter docs exec docusaurus start --port 3001
 ## 2. 검사하기
 
 ```bash
-pnpm test           # 47 kinematics tests against the Octave reference values, 51 display tests (theme, brightness, contrast)
+pnpm test           # 82 kinematics tests against the Octave reference values, 51 display tests (theme, brightness, contrast)
 pnpm typecheck      # type check every package
 pnpm format:check   # Prettier check (pnpm format fixes it)
 pnpm build          # build both sites
 python tools/sources/check_sources.py   # every cited host is in content/lessons/sources.md
+uv --directory apps/yolo-arm run pytest  # 8 tests of the lesson 4 Python example (camera, back-projection, IK)
 ```
 
 `pnpm test`, `pnpm typecheck`, `pnpm build`는 Turborepo(`turbo`, https://turborepo.dev/)로 실행합니다. 입력 파일과 환경 변수가 지난번과 같으면 turbo는 작업을 다시 돌리지 않고, 결과와 로그를 캐시(`.turbo/cache`)에서 되살립니다. 이때 마지막 줄에 `FULL TURBO`가 나옵니다. 수업 MDX를 고치면 두 사이트의 build만 다시 돌고, README.md나 HANDOFF.md만 고쳤다면 다시 도는 작업이 없습니다. turbo 판이 바뀐 커밋을 받은 뒤에는 `pnpm install`을 먼저 실행합니다.
@@ -120,19 +123,45 @@ SCILAB="C:/Program Files/scilab-2026.1.0/bin/WScilex-cli.exe"
 "$SCILAB" -nb -quit -f content/lessons/code/fk_planar_3r.sce
 "$OCTAVE" --no-gui --quiet content/lessons/code/matrix_exp.m
 "$SCILAB" -nb -quit -f content/lessons/code/matrix_exp.sce
+"$OCTAVE" --no-gui --quiet content/lessons/code/robot_vision.m
+"$SCILAB" -nb -quit -f content/lessons/code/robot_vision.sce
+"$OCTAVE" --no-gui --quiet content/lessons/code/yolo_arm.m
+"$SCILAB" -nb -quit -f content/lessons/code/yolo_arm.sce
 ```
 
-`fk_planar_3r`은 두 프로그램 모두 x = 1.4595, y = 1.3763, φ = 15°를 출력합니다. `matrix_exp`는 예제 3.12의 회전행렬과 예제 3.26의 $T_{sc}$를 출력하고, 범용 함수 `expm`과의 차이가 $10^{-15}$보다 작습니다. 두 결과 모두 수업 본문에 실린 값과 같습니다.
+`fk_planar_3r`은 두 프로그램 모두 x = 1.4595, y = 1.3763, φ = 15°를 출력합니다. `matrix_exp`는 예제 3.12의 회전행렬과 예제 3.26의 $T_{sc}$를 출력하고, 범용 함수 `expm`과의 차이가 $10^{-15}$보다 작습니다. 두 결과 모두 수업 본문에 실린 값과 같습니다. `yolo_arm`은 YOLO가 찾은 apple의 box에서 탁자 위의 점 (0.312067, 0.172932, 0.040000)과 역기구학의 두 해를 구하고, 실제 점과의 거리 8.4579 mm를 출력합니다. `robot_vision`과 `yolo_arm`의 출력은 클라우드의 Octave 8.4.0과 Scilab 2024.0.0으로 실행한 값이라서, 이 PC에서 다시 실행해 수업과 같은지 확인합니다(HANDOFF.md 다음 단계).
 
 그림을 PNG로 저장하는 스크립트는 `octave-cli.exe` 대신 같은 폴더의 `octave.exe`로 실행하고 `--no-gui`를 붙입니다. 2026-12-04 점검에서 `octave-cli.exe`로는 보이지 않는 figure를 저장하지 못했습니다(4.4).
 
-테스트의 기준값을 다시 만들 때는 저장소 루트에서 다음을 실행합니다. `packages/kinematics/fixtures/fk_planar_3r.json`과 `matrix_exp.json`이 새로 써집니다. 기준값은 이 PC의 Octave 11.3.0으로만 만듭니다. 클라우드에 설치되는 Octave 8.4.0은 일부 값을 잘못 기록합니다(4.4).
+테스트의 기준값을 다시 만들 때는 저장소 루트에서 다음을 실행합니다. `packages/kinematics/fixtures`의 `fk_planar_3r.json`, `matrix_exp.json`, `camera.json`, `yolo_arm.json`이 새로 써집니다. 기준값은 이 PC의 Octave 11.3.0으로만 만듭니다. 클라우드에 설치되는 Octave 8.4.0은 일부 값을 잘못 기록합니다(4.4).
 
 ```bash
 "$OCTAVE" --no-gui --quiet packages/kinematics/fixtures/make_fixtures.m
 "$OCTAVE" --no-gui --quiet packages/kinematics/fixtures/make_exp_fixtures.m
+"$OCTAVE" --no-gui --quiet packages/kinematics/fixtures/make_camera_fixtures.m
+"$OCTAVE" --no-gui --quiet packages/kinematics/fixtures/make_yolo_arm_fixtures.m
 pnpm test
 ```
+
+### 3.1 수업 4의 Python 예제(`apps/yolo-arm`)
+
+MuJoCo로 탁자, 로봇 팔, 물체, 고정 카메라를 그리고, 카메라 image에 COCO로 학습한 Ultralytics YOLO26s를 적용합니다. 찾은 box의 중심을 탁자 위의 점으로 되돌리고, 역기구학으로 관절 값을 구해 팔을 그 점에 보냅니다. 준비물은 uv(https://docs.astral.sh/uv/)입니다. uv가 Python 3.13과 패키지를 프로젝트 폴더의 `.venv`에 설치합니다.
+
+```bash
+uv --directory apps/yolo-arm run yolo-arm --reuse-detections
+```
+
+`--reuse-detections`는 저장소에 있는 YOLO의 결과를 다시 쓰므로 PyTorch가 필요 없습니다. YOLO도 직접 실행하려면 `detect` 묶음을 함께 설치합니다. CPU용 PyTorch(수백 MB)와 `ultralytics` 8.4.228을 받습니다.
+
+```bash
+uv --directory apps/yolo-arm run --group detect yolo-arm
+```
+
+- 결과는 `apps/yolo-arm/out`에 저장됩니다. `scene.png`는 카메라 image, `overview*.webp`는 팔이 물체에 닿은 모습, `yolo-arm.json`은 box, 탁자 위의 점, 오차, 관절 값입니다. `--publish`를 붙이면 위젯이 쓰는 `packages/widgets/src/yolo-arm`에도 복사합니다.
+- 처음 실행할 때 YOLO26s의 가중치(`yolo26s.pt`, 20,422,725바이트)를 GitHub의 Ultralytics release에서 `apps/yolo-arm/weights`로 받고 SHA-256을 확인합니다. 가중치는 AGPL-3.0이고 저장소에 올리지 않습니다(`.gitignore`).
+- 예제는 `YOLO_OFFLINE=1`로 Ultralytics의 네트워크 확인과 익명 사용 통계를 끕니다. 다른 프로그램에서도 끄려면 `yolo settings sync=False`를 한 번 실행합니다. 이 명령은 이 PC의 Ultralytics 설정 파일을 바꿉니다.
+- 그림은 Linux에서 화면이 없으면 EGL로 그립니다. Windows에서는 MuJoCo의 기본값인 GLFW가 보이지 않는 창을 만들어 그 안에 그립니다. Windows에서는 아직 실행해 보지 않았습니다. 그래픽 드라이버가 다르면 pixel 값이 조금 달라질 수 있고, 그러면 YOLO의 confidence와 box도 조금 달라집니다. 실행할 때마다 카메라 모델의 투영 검사(표시 구 6개, 허용 오차 0.25 pixel)를 먼저 하고, 맞지 않으면 멈춥니다.
+- WSL의 ROS 2 컨테이너는 네트워크가 끊겨 있으므로 가중치와 패키지를 미리 받아 두어야 합니다.
 
 ## 4. AI 에이전트로 작업하기
 

@@ -1,0 +1,38 @@
+[project]
+name = "yolo-arm"
+version = "0.1.0"
+description = "Detect COCO objects in a MuJoCo camera image with Ultralytics YOLO and reach them with an RRRP arm."
+requires-python = ">=3.13"
+license = "AGPL-3.0-only"
+dependencies = [
+    "mujoco>=4.1",
+    "numpy>=2.2",
+    "pillow>=11",
+]
+
+[project.scripts]
+yolo-arm = "yolo_arm.pipeline:main"
+
+[dependency-groups]
+# Not installed by a plain `uv sync`: torch alone is several hundred megabytes.
+# Run the detector with `uv run --group detect yolo-arm`.
+detect = [
+    "ultralytics==8.4.228",
+    "torch>=2.9",
+    "torchvision>=0.24",
+]
+dev = ["pytest>=8"]
+
+# CPU-only PyTorch wheels (https://docs.astral.sh/uv/guides/integration/pytorch/).
+[tool.uv.sources]
+torch = { index = "pytorch-cpu" }
+torchvision = { index = "pytorch-cpu" }
+
+[[tool.uv.index]]
+name = "pytorch-cpu"
+url = "https://download.pytorch.org/whl/cpu"
+explicit = true
+
+[build-system]
+requires = ["uv_build>=0.11.32,<0.12.0"]
+build-backend = "uv_build"

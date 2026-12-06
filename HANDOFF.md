@@ -1,6 +1,6 @@
 # HANDOFF
 
-마지막 갱신: 2026-12-06 11:44 KST. 작업자: Claude Code(클라우드 세션).
+마지막 갱신: 2026-12-06 13:27 KST. 작업자: Claude Code(클라우드 세션).
 
 ## 진행 중인 요청
 
@@ -55,11 +55,23 @@
 23. Turborepo(https://turborepo.dev/)를 적용해도 지장이 없으면 프로젝트에 설치합니다. 학습자 원문: "https://turborepo.dev/ 적용해도 지장 없으면 프로젝트에 설치". turbo 2.11.11은 이미 설치되어 있었습니다(shadcn/ui 모노레포 템플릿). 지장이 없음을 확인하고 최신판 2.11.13으로 올렸습니다. 24번에서 PR #3으로 main에 합쳤습니다.
 24. Turborepo와 Next.js의 익명 사용 통계(telemetry)를 끕니다. 그리고 20번부터 23번까지의 작업을 PR로 만들어 main에 합치고 GitHub Pages 배포를 확인합니다. 21번의 컴퓨터 비전 학습 자료도 여기에 들어 있습니다. 학습자 원문: "`pnpm exec turbo telemetry disable`", "https://nextjs.org/telemetry#how-do-i-opt-out", "Computer Vision 학습 자료도 PR -> merge -> GitHub Pages 배포". PR #3으로 합쳤고 Pages 배포를 확인했습니다. 학습자 PC의 통계 끄기(다음 단계 18)와 Codex Cloud의 변수(다음 단계 19)가 남았습니다.
 25. 다음 주제인 로봇 비전(robot vision) 수업을 만들고, PR로 main에 합친 뒤 배포합니다. 두 사이트에 다크 테마(dark theme)를 넣고 밝기도 조절할 수 있게 합니다. 학습자 원문: "다음 주제인 로봇 비전(robot vision) 제작 - PR - merge - 배포", "다크 테마를 추가하되, 밝기 조절도 할 수 있도록". PR #4로 합쳤고 Pages 배포를 확인했습니다.
-26. 로봇 팔(robot arm)에 Ultralytics YOLO(COCO로 학습한 물체 검출 모델)를 적용한 예제를 만듭니다. 학습자 원문: "Robot Arm에 YOLO/COCO (https://www.ultralytics.com/)를 적용한 예제 제작". 진행 중입니다.
+26. 로봇 팔(robot arm)에 Ultralytics YOLO(COCO로 학습한 객체 검출 모델)를 적용한 예제를 만듭니다. 학습자 원문: "Robot Arm에 YOLO/COCO (https://www.ultralytics.com/)를 적용한 예제 제작". 수업 4와 Python 예제 `apps/yolo-arm`을 만들어 브랜치 `claude/keen-davinci-l8if32`에 push했습니다. 학습자가 PR을 요청하지 않아서 main에 합치지 않았습니다. 그래서 GitHub Pages에는 아직 없습니다(다음 단계 28).
 
 ## 상태
 
-- 26번: 2026-12-06 11:44 KST에 Claude Code 클라우드 세션에서 시작했습니다. 진행 중입니다.
+- 26번: 2026-12-06 11:44부터 13:27 KST까지 Claude Code 클라우드 세션에서 했습니다. 브랜치 `claude/keen-davinci-l8if32`에 push했습니다. 학습자가 PR을 요청하지 않아서 PR과 merge는 하지 않았습니다.
+  - 수업 4: `content/lessons/yolo-robot-arm.mdx`(YOLO 객체 검출과 로봇 팔의 역기구학)를 만들었습니다. MuJoCo로 그린 탁자 장면의 카메라 image에 Ultralytics YOLO26s(COCO로 학습, `ultralytics` 8.4.228, CPU)를 적용합니다. box 중심의 pixel은 수업 3의 camera model로 탁자 위의 점으로 되돌립니다(back-projection). 물체의 높이를 알려 주어 ray 위의 점 하나를 고릅니다. 그 점에 RRRP 팔의 손끝을 보내는 관절 값은 그림 6.1의 2R 풀이를 쓴 analytic solution과 6.2절의 Newton-Raphson(`IKinSpace`)으로 구합니다. IoU, confidence threshold, NMS, COCO, 첫 YOLO 논문의 생각도 설명합니다. `intro.md`의 수업 목록과 수업 3의 끝(다음 수업)에 링크를 넣었습니다.
+  - 위젯: `DetectAndReach`는 conf threshold, 물체 높이 h, elbow, 말단장치 방향 φ를 바꾸며 box, ray, 탁자 위의 점, 팔을 보여 줍니다. `YoloArmScenes`는 고른 물체에 닿은 팔을 MuJoCo가 그린 그림으로 보여 줍니다. 그림은 WebP 7장(약 130 KB)입니다.
+  - 계산과 시험: `packages/kinematics`에 `inverse-kinematics.ts`(2R, RRRP의 역기구학과 정기구학), `detection.ts`(box 중심, 넓이, IoU)를 넣고 `camera.ts`에 ray와 평면의 교점을 더했습니다. Octave로 만든 기준값 `fixtures/yolo_arm.json`(`make_yolo_arm_fixtures.m`)과 비교하는 시험을 더해 kinematics 시험이 82개가 됐습니다. 명암비 시험에 위젯의 색을 더해 display 시험은 51개입니다. `apps/yolo-arm`의 pytest 8개(카메라, back-projection, 역기구학)도 통과합니다.
+  - Python 예제: `apps/yolo-arm`(uv 프로젝트, Python 3.13, `mujoco` 4.1.0)입니다. 실행 방법은 README.md 3.1절에 있습니다. 가중치 `yolo26s.pt`(AGPL-3.0, 20,422,725바이트)는 처음 실행할 때 받고 SHA-256을 확인합니다. 가중치는 저장소에 올리지 않습니다. 예제는 `YOLO_OFFLINE=1`로 Ultralytics의 온라인 확인과 사용 통계를 끕니다. Ultralytics의 전역 설정은 바꾸지 않았습니다.
+  - 결과: confidence threshold를 0.05로 내려도 box는 여섯 개이고, 여섯 물체(apple, sports ball, banana, cup, orange, bottle)의 class가 모두 맞습니다. 탁자 위의 점의 오차는 2.2\~53.0 mm입니다. banana는 box 중심이 바나나 위에 있지 않아 오차가 가장 큽니다. bottle은 팔이 닿지 않습니다. MuJoCo가 계산한 손끝의 위치와 구한 점은 $10^{-9}$ m 안에서 같습니다.
+  - 확인: 두 사이트를 Pages 구성(`STATIC_EXPORT=1`, base path `/ai-robotics-study`)으로 빌드하고, 모든 수업 페이지를 390 px와 1280 px, 밝은 테마와 다크 테마에서 열었습니다. 확인 문제의 답을 모두 펼친 상태에서도 페이지가 옆으로 밀리지 않습니다. 이 확인에서 화면보다 넓은 인라인 수식을 찾아, 수업 4의 다섯 곳과 수업 3의 확인 문제 1 답을 나누거나 표로 바꿨습니다. 그림 7장이 두 사이트의 base path 아래에서 열리고, 실습의 7단계에 적은 숫자 23개가 화면의 값과 같습니다. 7단계가 가리키는 확인 문제 번호를 4에서 5로 고쳤습니다. 확인 문제 4, 5의 답은 반올림한 중간값으로 다시 곱하면 마지막 자리가 1 달라져서, 중간값을 한 자리 더 적었습니다. 이 손계산도 시험에 넣었습니다.
+  - Octave와 Scilab: `content/lessons/code/yolo_arm.m`, `yolo_arm.sce`입니다. 이 컨테이너에 apt로 설치된 Octave 8.4.0과 Scilab 2024.0.0으로 실행한 출력을 수업에 실었습니다(다음 단계 24).
+  - 출처: 명단에 Ultralytics(www.ultralytics.com, docs.ultralytics.com), arXiv(YOLO, COCO, YOLO26 논문), 일리노이 대학교 CS 444(slazebni.cs.illinois.edu), Modern Robotics 강의 사이트의 대본(modernrobotics.northwestern.edu), 도구 문서(mujoco.org, docs.astral.sh)를 더했습니다. 영문 위키백과 세 편(Object detection, You Only Look Once, Inverse kinematics)과 MIT의 Foundations of Computer Vision 50장, 24장도 넣었습니다. 자료마다 틀린 곳을 적었습니다. 수업이 인용한 호스트 27곳이 모두 명단에 있습니다.
+  - AGENTS.md: 학습자가 이름을 든 사이트에 Ultralytics를 넣었습니다. 가중치를 올리지 않는다는 것과 `YOLO_OFFLINE=1`도 적었습니다.
+  - `scripts/cloud-allowed-domains.txt`: ultralytics.com, `*.ultralytics.com`, mujoco.org, download.pytorch.org(CPU용 PyTorch), github.com과 release-assets.githubusercontent.com(가중치)을 넣었습니다. AGENTS.md의 Cloud 절은 이 파일을 연구용 호스트 목록이라고 설명합니다. 예제를 내려받는 호스트도 들어 있다는 설명은 학습자가 승인하면 넣습니다.
+  - `.prettierignore`: `pnpm format`이 `apps/yolo-arm/.venv`의 설치 파일까지 고쳐 써서 `.venv/`와 `.pytest_cache/`를 뺐습니다. 고쳐 쓴 패키지는 uv 캐시에서 다시 설치했습니다. 위젯이 읽는 `packages/widgets/src/yolo-arm/*.json`은 Python이 쓴 모양 그대로 둡니다.
+  - 막힌 곳: release 정보를 GitHub API(api.github.com)로 받으려는 요청은 프록시가 HTTP 403으로 막았습니다. 우회하지 않고 github.com의 내려받기 주소에 HEAD 요청을 보내 크기와 날짜를 확인했습니다. hades 위키의 정오표 판 번호 주소(`oldid=`)는 curl에 HTTP 403을 주어서 번호만 적었습니다. slazebni.cs.illinois.edu는 가끔 접속자를 확인하는 화면을 주었고, 우회하지 않고 나중에 다시 요청했습니다.
   - 계획: MuJoCo로 탁자, 로봇 팔, 물체, 고정 카메라가 있는 장면을 그리고, 카메라 image에 COCO로 학습한 YOLO를 적용합니다. 검출 상자의 pixel을 수업 3의 camera model로 탁자 위의 점으로 되돌리고, 역기구학(inverse kinematics, Modern Robotics 6장)으로 관절 각을 구해 팔을 물체 위로 보냅니다. Python 예제는 uv 프로젝트로 두고, 위젯, Octave와 Scilab 예제, 기준값 시험은 수업 규칙대로 만듭니다. 학습자가 요청하지 않았으므로 PR은 만들지 않습니다.
 
 - 25번: 2026-12-05 17:31부터 21:15 KST까지 Claude Code 클라우드 세션에서 했습니다. 중간에 작업 프로세스가 다시 시작되어 결과 페이지는 21:14 KST에 올렸습니다. 로봇 비전 수업(수업 3)을 만들고, 두 사이트에 다크 테마와 밝기 조절을 넣었습니다.
@@ -251,6 +263,11 @@
 21. 학습자 PC에서 수업 3의 기준값과 예제를 다시 실행합니다(25번). 클라우드 세션에는 Octave 11.3.0과 Scilab 2026.1.0이 없어서 apt의 Octave 8.4.0과 Scilab 2024.0.0을 썼습니다. main을 받은 뒤 `packages/kinematics` 폴더에서 Octave 11.3.0으로 `fixtures/make_camera_fixtures.m`을 실행해 `fixtures/camera.json`을 다시 만들고, `pnpm --filter @workspace/kinematics test`가 통과하는지 확인합니다. `content/lessons/code/robot_vision.m`과 `robot_vision.sce`도 실행해 수업에 실린 출력과 같은지 보고, 같으면 수업의 버전 표기를 11.3.0과 2026.1.0으로 바꿉니다.
 22. 학습자 PC의 브라우저에서 Modern Robotics 영상 Chapter 3.3.1(https://youtu.be/vlb3P7arbkU)의 길이를 확인합니다(25번). 클라우드 세션에서는 YouTube의 영상 페이지가 CAPTCHA로 막혀서, 수업 3은 위키의 영상 목록에 적힌 6분 22초를 적었습니다. 영상 목록의 길이가 YouTube보다 1초 긴 경우가 있으므로, YouTube가 6:21을 보여 주면 수업 3과 명단의 길이를 고칩니다.
 23. 선택: 코드 블록의 배경도 밝기를 따르게 할지 정합니다(25번). 지금은 Next.js 판(Shiki)과 Docusaurus 판(Prism)의 코드 블록이 정해진 배경색을 씁니다. 따르게 하려면 두 하이라이터의 색을 CSS 변수로 바꾸고, 명암비 시험(`packages/display/test/contrast.test.ts`)에 코드 색을 넣습니다.
+24. 학습자 PC에서 수업 4의 기준값과 예제를 다시 실행합니다(26번, 21번과 함께 합니다). `packages/kinematics` 폴더에서 Octave 11.3.0으로 `fixtures/make_yolo_arm_fixtures.m`을 실행해 `fixtures/yolo_arm.json`을 다시 만들고, `pnpm --filter @workspace/kinematics test`가 통과하는지 확인합니다. `content/lessons/code/yolo_arm.m`과 `yolo_arm.sce`도 실행해 수업에 실린 출력과 같은지 보고, 같으면 수업의 버전 표기를 11.3.0과 2026.1.0으로 바꿉니다. 클라우드의 Octave 8.4.0은 `jsonencode`가 -0.9999999999999999를 0으로 씁니다. `make_camera_fixtures.m`과 `make_yolo_arm_fixtures.m`은 숫자를 `%.17g`로 직접 쓰므로 영향이 없습니다. `jsonencode`를 쓰는 `make_fixtures.m`과 `make_exp_fixtures.m`은 PC에서만 다시 만듭니다.
+25. 학습자 PC(Windows)에서 `apps/yolo-arm`을 실행해 봅니다(26번). 먼저 `uv --directory apps/yolo-arm run yolo-arm --reuse-detections`가 카메라 투영 검사를 통과하고 그림을 저장하는지 봅니다. 그다음 `uv --directory apps/yolo-arm run --group detect yolo-arm`으로 YOLO를 돌려 여섯 물체를 같은 class로 찾는지 봅니다. Windows에서는 MuJoCo가 GLFW로 그리므로 pixel이 조금 달라질 수 있습니다. 결과가 다르면 차이를 이 파일에 적습니다. `--publish`는 위젯의 그림과 숫자를 바꾸므로, 수업의 표와 함께 고칠 때만 씁니다.
+26. 학습자 PC의 브라우저에서 수업 4의 영상 네 편의 길이를 YouTube로 확인합니다(26번, 22번과 같은 방법). 수업에는 위키의 영상 목록에 적힌 4분 3초, 5분 4초, 4분 47초, 1분 35초를 적었습니다.
+27. 수업 4에서 영어로 둔 용어의 한국어 표기를 PC에서 셉니다(9번, 11번, 14번과 함께 합니다). 후보는 bounding box, confidence, threshold, IoU, NMS, back-projection, analytic solution, basin of attraction, pseudoinverse, workspace, configuration, twist입니다.
+28. 수업 4를 GitHub Pages에 올리려면 브랜치 `claude/keen-davinci-l8if32`를 PR로 main에 합칩니다. 학습자가 요청하면 합니다.
 
 ## 실행 방법
 

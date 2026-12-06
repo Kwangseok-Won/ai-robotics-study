@@ -387,6 +387,26 @@ const DRAWN_OVER: Record<string, { fills: string[]; colors: string[] }[]> = {
     { fills: [".floor"], colors: ["--vis-cam1", "--vis-point"] },
     { fills: [".floor", ".cubeFloor"], colors: ["--vis-cam1", "--vis-point"] },
   ],
+  // The YOLO arm's top view: the arm, the estimate and the true points lie on the
+  // table, and most of them also on the part of the table the camera sees.
+  "detect-and-reach.module.css": [
+    { fills: [".table"], colors: ["--ya-arm", "--ya-estimate", "--ya-truth"] },
+    {
+      fills: [".table", ".seen"],
+      colors: ["--ya-arm", "--ya-estimate", "--ya-truth"],
+    },
+  ],
+}
+
+/**
+ * Labels drawn on opaque chips over a picture that does not change with the theme
+ * (the YOLO boxes over the camera image): the text fill of one rule on the fill of
+ * each chip rule, 4.5:1 in both themes.
+ */
+const CHIPS: Record<string, { text: string; chips: string[] }[]> = {
+  "detect-and-reach.module.css": [
+    { text: ".chipText", chips: [".chip", ".chipPicked"] },
+  ],
 }
 
 /** .root declarations of a module in the page's theme. */
@@ -460,6 +480,22 @@ function widgetPairs(page: Page, issues: Issues): Pair[] {
           name: `${file} ${name} over ${fills.join(" and ")}`,
           ratio: contrastRatio(fg.rgba, under),
           min: GRAPHIC,
+        })
+      }
+    }
+    for (const { text: textRule, chips } of CHIPS[file] ?? []) {
+      const ink = color(declarationsFor(rules, textRule).get("fill") ?? "")
+      if (!ink) throw new Error(`${file}: ${textRule} has no fill colour`)
+      for (const selector of chips) {
+        const fill = color(declarationsFor(rules, selector).get("fill") ?? "")
+        if (!fill) throw new Error(`${file}: ${selector} has no fill colour`)
+        if (fill.rgba.alpha < 1 || ink.rgba.alpha < 1) {
+          issues.push(`${where(page)}: ${file} ${selector} is not opaque`)
+        }
+        pairs.push({
+          name: `${file} ${textRule} on ${selector}`,
+          ratio: contrastRatio(ink.rgba, fill.rgba),
+          min: TEXT,
         })
       }
     }

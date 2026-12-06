@@ -561,7 +561,7 @@ disparity = 125, depth = 2
 <summary>정답 보기</summary>
 
 틀려지지 않습니다.
-$T_{ce} = (T_{ad}T_{db}T_{bc})^{-1}T_{ad}T_{de} = T_{bc}^{-1}T_{db}^{-1}T_{ad}^{-1}T_{ad}T_{de}$에서 $T_{ad}^{-1}T_{ad} = I$가 지워집니다.
+$T_{ce} = (T_{ad}T_{db}T_{bc})^{-1}T_{ad}T_{de}$를 풀어 쓰면 $T_{bc}^{-1}T_{db}^{-1}T_{ad}^{-1}T_{ad}T_{de}$이고, $T_{ad}^{-1}T_{ad} = I$가 지워집니다.
 카메라가 잰 $T_{db}$, $T_{de}$와 관절 각도로 구한 $T_{bc}$만 있으면 됩니다.
 정오표도 이 예제에 $T_{ad}$가 필요 없다고 적습니다.
 
@@ -632,6 +632,12 @@ image 2의 epipole도 $(370, 240)$입니다.
 Foundations of Computer Vision 40.3.3절은 두 원점을 잇는 직선이 image plane과 만나는 점을 epipole로 정의하므로, 이 경우에도 image 2에 epipole이 있습니다.
 
 </details>
+
+## 다음 수업
+
+[YOLO 객체 검출과 로봇 팔의 역기구학](/lessons/yolo-robot-arm)은 이 수업의 카메라를 탁자 위에 놓고, 객체 검출(object detection) 모델 YOLO가 찾은 box의 pixel에서 탁자 위의 점을 거꾸로 구합니다.
+확인 문제 3처럼 pixel 하나는 ray 하나만 정하므로, 물체의 높이를 알려 주어 점 하나를 고릅니다.
+그 점에 로봇 팔의 손끝을 보내는 관절 값은 역기구학(inverse kinematics)으로 구합니다.
 
 ## 더 읽을거리
 

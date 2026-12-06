@@ -1,6 +1,10 @@
 import type { MDXComponents } from "mdx/types"
 import Link from "next/link"
 
+import {
+  DetectAndReach,
+  YoloArmScenes,
+} from "@workspace/widgets/detect-and-reach"
 import { EpipolarGeometry } from "@workspace/widgets/epipolar-geometry"
 import { PinholeCamera } from "@workspace/widgets/pinhole-camera"
 import { Planar3RArm } from "@workspace/widgets/planar-3r-arm"
@@ -32,6 +36,16 @@ export const mdxComponents: MDXComponents = {
   EpipolarGeometry: () => (
     <div className="not-prose">
       <EpipolarGeometry />
+    </div>
+  ),
+  DetectAndReach: () => (
+    <div className="not-prose">
+      <DetectAndReach />
+    </div>
+  ),
+  YoloArmScenes: () => (
+    <div className="not-prose">
+      <YoloArmScenes />
     </div>
   ),
   a: ({ href = "", children, ...props }) =>
