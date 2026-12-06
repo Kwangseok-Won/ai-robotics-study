@@ -1,0 +1,7 @@
+# Virtual environment, caches and run output
+.venv/
+__pycache__/
+.pytest_cache/
+out/
+# YOLO weights are downloaded at run time (AGPL-3.0, about 20 MB); never commit them.
+weights/

@@ -10,9 +10,15 @@ pnpm-lock.yaml
 apps/docs/build/
 apps/docs/.docusaurus/
 
+# Python projects (uv): virtual environments, test caches and downloaded weights
+.venv/
+.pytest_cache/
+apps/yolo-arm/weights/
+
 # Vendored and generated files keep their own layout
 third_party/
 packages/kinematics/fixtures/*.json
+packages/widgets/src/yolo-arm/*.json
 tools/terms/*.json
 tools/terms/*.jsonl
 

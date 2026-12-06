@@ -1,0 +1,799 @@
+---
+title: YOLO 객체 검출과 로봇 팔의 역기구학
+sidebar_position: 5
+description: MuJoCo로 그린 탁자 장면에서 Ultralytics YOLO26이 COCO class의 물체를 찾고, box의 중심을 탁자 위의 점으로 되돌린 뒤, RRRP 로봇 팔의 관절 값을 역기구학으로 구합니다.
+---
+
+# YOLO 객체 검출과 로봇 팔의 역기구학
+
+:::info[교재와 영상]
+
+- 교재: Modern Robotics 6장 도입부 219\~221쪽과 그림 6.1(220쪽), 6.2절 226\~232쪽, 예제 2.9(34쪽)와 그림 2.13(35쪽), 예제 4.2(144쪽), 연습문제 4.2와 그림 4.12(160\~161쪽), 연습문제 6.1(236쪽) (2017년 5월 공개본)
+- 영상: [Chapter 6: Inverse Kinematics of Open Chains](https://youtu.be/nin2TbMuhR0) (4분 3초), [Chapter 6.2: Numerical Inverse Kinematics (Part 1 of 2)](https://youtu.be/VhUA0jf7tI8) (5분 4초), [Part 2 of 2](https://youtu.be/24cXvgQl-nk) (4분 47초), [Chapter 2.5: Task Space and Workspace](https://youtu.be/hTuW51CpUg4) (1분 35초)
+- 6장 재생목록: [Chapter 6: Inverse Kinematics](https://www.youtube.com/playlist?list=PLggLP4f-rq01fi62ek1BoV1yiPHLL3Vt-) (모두 13분 54초)
+- 객체 검출(object detection)은 교재에 없습니다. YOLO와 COCO의 논문, Ultralytics 문서, 일리노이 대학교의 CS 444 강의, MIT의 교재 Foundations of Computer Vision, 영문 위키백과로 보충합니다.
+
+:::
+
+## 이번 수업에서 할 일
+
+[로봇 비전 수업](/lessons/robot-vision)에서는 3차원 점이 image의 어느 pixel에 찍히는지 계산했습니다.
+이번 수업은 그 반대 방향으로 갑니다.
+카메라 image에서 물체를 찾고, 그 물체가 탁자 위 어디에 있는지 구한 다음, 로봇 팔을 그 점으로 보냅니다.
+
+1. Ultralytics의 YOLO26이 image에서 COCO class의 물체를 찾습니다. 결과는 bounding box, class, confidence입니다.
+2. box 중심의 pixel을 탁자 위의 점으로 되돌립니다. 이 계산을 back-projection이라고 부릅니다.
+3. 그 점에 말단장치(end-effector)를 보내는 관절 값을 역기구학(inverse kinematics)으로 구합니다.
+4. MuJoCo에서 그 관절 값으로 팔을 움직여 결과를 확인합니다.
+
+장면은 물리 엔진 MuJoCo로 그렸습니다.
+그래서 물체의 정답 위치를 알고, 단계마다 오차를 잴 수 있습니다.
+장면과 계산은 저장소의 `apps/yolo-arm`(Python)에 있고, 실습의 숫자는 그 실행 결과입니다.
+
+## 장면과 로봇 팔
+
+### 탁자와 카메라
+
+좌표계(coordinate frame) $\{s\}$는 탁자 윗면, 로봇 팔의 관절 1 바로 아래에 둡니다.
+$\hat{z}_s$는 위를 향합니다.
+카메라는 관절 1의 0.6 m 위에 있고, $\hat{x}_s$ 방향을 보면서 50° 아래로 숙였습니다.
+로봇 비전 수업의 실습 1과 같은 방법으로 자세를 정했습니다.
+
+$$
+R_{sc} = \begin{bmatrix} 0 & 0 & 1 \\ -1 & 0 & 0 \\ 0 & -1 & 0 \end{bmatrix} \mathrm{Rot}(\hat{x}, -50^\circ), \qquad
+T_{sc} = \begin{bmatrix} 0 & -0.7660 & 0.6428 & 0 \\ -1 & 0 & 0 & 0 \\ 0 & -0.6428 & -0.7660 & 0.6 \\ 0 & 0 & 0 & 1 \end{bmatrix}
+$$
+
+앞의 행렬은 숙이기 전의 카메라입니다. 열이 차례로 $\hat{x}_c$, $\hat{y}_c$, $\hat{z}_c$이고, 카메라는 $\hat{x}_s$ 방향을 봅니다.
+$T_{sc}$의 셋째 열 $\hat{z}_c = (0.6428, 0, -0.7660)$이 카메라가 보는 방향입니다.
+intrinsic matrix는 로봇 비전 수업과 같습니다.
+focal length는 500 pixel이고 principal point는 $(320, 240)$이며 image는 640 × 480 pixel입니다.
+
+$$
+K = \begin{bmatrix} 500 & 0 & 320 \\ 0 & 500 & 240 \\ 0 & 0 & 1 \end{bmatrix}
+$$
+
+MuJoCo가 그린 image가 이 $K$와 $T_{sc}$를 따르는지 먼저 확인했습니다.
+탁자 위 여섯 곳에 작은 구를 놓고 image에서 구의 중심 pixel을 쟀습니다.
+계산한 pixel과 가장 크게 다른 곳도 0.14 pixel 차이였습니다.
+
+### 물체
+
+탁자에는 COCO의 80개 class에 들어 있는 물체 여섯 개를 놓았습니다.
+잡을 점은 물체 몸통의 중심이고, 로봇은 class마다 그 점의 높이 $h$를 안다고 가정합니다.
+번호는 Ultralytics가 돌려주는 0부터 센 class 번호입니다.
+
+| 물체        | class 번호 | 잡을 점 (m)          | 높이 $h$ (m) |
+| ----------- | ---------: | -------------------- | -----------: |
+| apple       |         47 | (0.32, 0.17, 0.04)   |        0.040 |
+| orange      |         49 | (0.46, 0.03, 0.042)  |        0.042 |
+| banana      |         46 | (0.28, -0.16, 0.02)  |        0.020 |
+| cup         |         41 | (0.50, -0.19, 0.045) |        0.045 |
+| sports ball |         32 | (0.24, 0.05, 0.033)  |        0.033 |
+| bottle      |         39 | (0.74, 0.27, 0.07)   |        0.070 |
+
+### RRRP 로봇 팔
+
+로봇 팔은 [정기구학(forward kinematics) 수업](/lessons/forward-kinematics-3r)의 평면 3R 로봇 팔을 탁자와 나란한 평면에서 움직이도록 놓은 것입니다.
+링크 길이 $(1.0, 0.8, 0.4)$를 0.3배 해서 $L_1 = 0.30$, $L_2 = 0.24$, $L_3 = 0.12$ m로 썼습니다.
+관절 1\~3은 회전 관절(revolute joint)이고 축이 모두 $\hat{z}_s$와 평행합니다.
+끝에 직동 관절(prismatic joint)인 관절 4를 달아서 말단장치를 아래로 내립니다.
+교재의 그림 2.13과 연습문제 4.2처럼 직동 관절의 변수도 $\theta_4$로 씁니다.
+
+이 구성은 [예제 2.9](https://hades.mech.northwestern.edu/images/7/7f/MR.pdf#page=52)(34쪽)의 SCARA 로봇과 같습니다.
+교재는 SCARA를 탁자 위의 pick-and-place에 널리 쓰는 RRRP 직렬 로봇으로 소개합니다.
+말단장치의 configuration은 네 값 $(x, y, z, \phi)$로 정해지고, $\phi$는 수평면에서 말단장치가 향하는 방향입니다.
+[그림 2.13](https://hades.mech.northwestern.edu/images/7/7f/MR.pdf#page=53)(35쪽)에서 관절 4의 화살표도 아래를 향합니다.
+
+$\theta = 0$인 홈 자세(home position)에서 말단장치는 $\hat{x}_s$ 방향으로 $L_1 + L_2 + L_3 = 0.66$ m 나가 있고, 높이는 0.17 m입니다.
+관절 1\~3의 스크류 축(screw axis)은 정기구학 수업에서 구한 평면 3R 로봇 팔의 스크류 축과 같습니다.
+교재의 [예제 4.2](https://hades.mech.northwestern.edu/images/7/7f/MR.pdf#page=162)(144쪽)도 같은 값을 줍니다.
+관절 4는 회전이 없으므로 $\omega_4 = 0$이고, $v_4$는 관절이 미는 방향인 $-\hat{z}_s$입니다.
+
+$$
+M = \begin{bmatrix} 1 & 0 & 0 & 0.66 \\ 0 & 1 & 0 & 0 \\ 0 & 0 & 1 & 0.17 \\ 0 & 0 & 0 & 1 \end{bmatrix}, \qquad
+\begin{aligned}
+\mathcal{S}_1 &= (0, 0, 1, 0, 0, 0), & \mathcal{S}_2 &= (0, 0, 1, 0, -L_1, 0), \\
+\mathcal{S}_3 &= (0, 0, 1, 0, -(L_1+L_2), 0), & \mathcal{S}_4 &= (0, 0, 0, 0, 0, -1)
+\end{aligned}
+$$
+
+정기구학은 지수 곱 공식(product of exponentials formula, PoE)의 공간 형식으로 씁니다.
+
+$$
+T(\theta) = e^{[\mathcal{S}_1]\theta_1}\, e^{[\mathcal{S}_2]\theta_2}\, e^{[\mathcal{S}_3]\theta_3}\, e^{[\mathcal{S}_4]\theta_4}\, M \tag{4.14}
+$$
+
+[연습문제 4.2](https://hades.mech.northwestern.edu/images/7/7f/MR.pdf#page=178)(160쪽)와 [그림 4.12](https://hades.mech.northwestern.edu/images/7/7f/MR.pdf#page=179)(161쪽)도 RRRP SCARA 로봇의 $M$과 스크류 축을 구하게 합니다.
+그 그림은 팔이 $\hat{y}_0$ 방향으로 뻗고 관절 4가 위로 움직이므로 축의 성분이 이 수업과 다릅니다.
+
+카메라가 image를 찍는 동안 팔은 $\theta = (180^\circ, 150^\circ, 0^\circ, 0)$으로 뒤로 접어 둡니다.
+그래야 팔이 물체를 가리지 않습니다.
+
+## 객체 검출과 YOLO
+
+### 검출기가 내놓는 것
+
+COCO 논문은 물체를 검출한다는 것을 두 가지로 설명합니다(Lin et al., 2쪽).
+어떤 class의 물체가 있다고 말하는 것과, 그 물체의 위치를 image에서 찾는 것입니다.
+위치는 보통 bounding box로 나타냅니다.
+일리노이 대학교 CS 444의 [12강](https://slazebni.cs.illinois.edu/spring26/lec12_detection_intro.pdf) 슬라이드 3도 검출기의 출력을 bounding box, class label, confidence score 세 가지로 정리합니다.
+
+이 수업의 box는 $(x_1, y_1, x_2, y_2)$로 씁니다.
+$(x_1, y_1)$은 왼쪽 위 꼭짓점, $(x_2, y_2)$는 오른쪽 아래 꼭짓점입니다.
+좌표는 로봇 비전 수업의 pixel 좌표와 같아서, $u$는 오른쪽으로, $v$는 아래로 커집니다.
+Ultralytics의 [Predict 문서](https://docs.ultralytics.com/modes/predict)는 이 값을 `boxes.xyxy`, confidence를 `boxes.conf`, class 번호를 `boxes.cls`로 돌려준다고 설명합니다.
+box의 중심은 $\left(\frac{x_1 + x_2}{2}, \frac{y_1 + y_2}{2}\right)$입니다.
+
+### 첫 YOLO의 생각
+
+YOLO는 2015년에 Redmon, Divvala, Girshick, Farhadi가 발표한 검출기입니다([arXiv:1506.02640](https://arxiv.org/abs/1506.02640v5)).
+이름은 "you only look once"에서 왔습니다.
+image를 신경망에 한 번 통과시켜 모든 box와 class를 한꺼번에 예측한다는 뜻입니다.
+논문은 1절에서 빠르고 정확한 객체 검출 알고리즘이 범용이면서 즉각 반응하는 로봇 시스템의 가능성을 열 것이라고 적었습니다.
+
+논문 2절의 방법은 다음과 같습니다.
+
+1. image를 $S \times S$ grid로 나눕니다. 물체의 중심이 들어간 cell이 그 물체를 맡습니다.
+2. cell마다 box $B$개를 예측합니다. box 하나는 $x, y, w, h$와 confidence의 다섯 값입니다. $(x, y)$는 cell 안에서 잰 box의 중심이고, $w, h$는 image 전체의 폭과 높이에 대한 비율입니다.
+3. confidence는 $\Pr(\text{Object}) \cdot \text{IOU}^{\text{truth}}_{\text{pred}}$로 정의합니다. cell에 물체가 없으면 0이고, 있으면 예측한 box와 정답 box의 IoU가 되도록 학습합니다.
+4. cell마다 class 확률 $\Pr(\text{Class}_i \mid \text{Object})$를 $C$개 예측합니다. box가 몇 개든 class 확률은 cell마다 한 벌입니다.
+
+시험할 때는 둘을 곱해 box마다 class별 점수를 얻습니다(논문의 식 (1)).
+
+$$
+\Pr(\text{Class}_i \mid \text{Object}) \cdot \Pr(\text{Object}) \cdot \text{IOU}^{\text{truth}}_{\text{pred}} = \Pr(\text{Class}_i) \cdot \text{IOU}^{\text{truth}}_{\text{pred}}
+$$
+
+PASCAL VOC에서는 $S = 7$, $B = 2$, $C = 20$이어서 출력이 $7 \times 7 \times (2 \cdot 5 + 20) = 7 \times 7 \times 30$입니다.
+image 한 장에서 box 98개가 나옵니다.
+큰 물체나 여러 cell의 경계에 걸친 물체는 여러 cell이 함께 잡을 수 있습니다.
+그래서 non-maximum suppression(NMS)으로 겹친 box를 지우고, 논문은 NMS가 mAP를 2\~3% 올린다고 적었습니다.
+2.4절은 한계도 적었습니다.
+cell마다 box 두 개와 class 하나만 예측하므로, 새 떼처럼 모여 있는 작은 물체에 약합니다.
+가장 큰 오차의 원인은 box의 위치가 틀리는 것입니다.
+
+이 설명은 2016년 판의 첫 YOLO에 해당합니다.
+이 수업의 YOLO26은 Ultralytics가 2025년 9월 25일에 발표하고 2026년 1월 14일에 공개한 모델입니다([YOLO26 문서](https://docs.ultralytics.com/models/yolo26), [arXiv:2606.03748](https://arxiv.org/abs/2606.03748v1)).
+YOLO26에는 출력 head가 두 개 있습니다.
+one-to-many head는 640 × 640 입력에서 8400개 위치마다 box 좌표 4개와 class 점수 80개를 냅니다(논문 3.2.1절의 출력 크기 $(N, n_c + 4, 8400)$).
+한 물체에 box가 여러 개 나오므로 NMS로 정리해야 합니다.
+one-to-one head는 정답 물체마다 예측 하나만 맞추도록 학습해서 NMS 없이 쓸 수 있습니다.
+8400은 stride 8, 16, 32인 피처 맵(feature map)의 크기 $80^2 + 40^2 + 20^2$입니다. 이 계산은 수업에서 덧붙였습니다.
+피처 맵과 컨볼루션(convolution)은 Deep Learning 교재 9장(웹판 326\~366쪽, 2017년 PDF 330\~372쪽)에서 다룹니다.
+
+### IoU
+
+두 box가 얼마나 겹치는지는 intersection over union(IoU)으로 잽니다.
+
+$$
+\mathrm{IoU}(A, B) = \frac{\text{area}(A \cap B)}{\text{area}(A \cup B)} = \frac{\text{area}(A \cap B)}{\text{area}(A) + \text{area}(B) - \text{area}(A \cap B)}
+$$
+
+IoU는 0과 1 사이의 값입니다.
+겹치지 않으면 0이고 두 box가 같으면 1입니다.
+CS 444 12강(슬라이드 5\~10)은 IoU가 0.5를 넘으면 "decent", 0.7을 넘으면 "pretty good", 0.9를 넘으면 "almost perfect"라고 소개합니다.
+
+이 수업은 MuJoCo의 segmentation image로 정답 box를 만듭니다.
+segmentation image는 pixel마다 어느 물체가 찍혔는지 알려 줍니다.
+물체의 pixel을 모두 감싸는 가장 작은 box가 정답 box입니다.
+예를 들어 apple의 YOLO box는 $(147.45, 298.77, 217.87, 373.27)$이고 정답 box는 $(153, 299, 218, 363)$입니다.
+겹친 부분은 $64.87 \times 64 = 4151.68$이고 두 넓이는 $70.42 \times 74.50 = 5246.29$, $65 \times 64 = 4160$입니다.
+분모는 $5246.29 + 4160 - 4151.68 = 5254.61$이므로 IoU는 $4151.68 / 5254.61 = 0.790$입니다.
+
+### confidence threshold와 NMS
+
+검출기는 같은 물체에 box를 여러 개 내고, confidence가 낮은 box도 냅니다.
+그래서 두 단계로 걸러 냅니다.
+
+1. confidence가 threshold보다 큰 box만 남깁니다. Ultralytics의 predict는 기본값이 0.25입니다. 설치한 8.4.228의 코드는 `conf > conf_thres`로 비교하므로 threshold와 같은 값은 버립니다.
+2. NMS로 겹친 box를 지웁니다. MIT의 [Foundations of Computer Vision 50.4.1.2절](https://visionbook.mit.edu/object_recognition_v3.html#object-localization)과 CS 444 12강(슬라이드 11\~17)은 같은 순서를 씁니다.
+   1. 남은 box 가운데 confidence가 가장 큰 것을 결과에 넣습니다.
+   2. 그 box와 IoU가 threshold보다 큰 box를 지웁니다.
+   3. box가 남아 있으면 1로 돌아갑니다.
+
+Ultralytics의 predict는 NMS의 IoU threshold가 기본값 0.5이고, class마다 따로 NMS를 합니다(`agnostic_nms=False`).
+[end-to-end 검출 안내](https://docs.ultralytics.com/guides/end2end-detection)와 설치한 8.4.228의 코드에서 predict의 기본값은 one-to-many head와 NMS입니다.
+`nms=False`로 두면 NMS 없이 one-to-one head를 씁니다.
+YOLO26 논문 3.2.1절은 one-to-one head에 "(default)"를 붙였지만, 패키지의 기본값은 이와 다릅니다.
+이 수업은 패키지의 기본값으로 실행했습니다.
+
+confidence는 box의 순위를 매기는 점수입니다.
+Ultralytics의 [IoU threshold 글](https://www.ultralytics.com/blog/iou-threshold-nms)은 YOLO26의 confidence를 calibrated probability로 읽으면 안 된다고 적었습니다.
+confidence 0.82가 맞을 확률 82%를 뜻하지는 않습니다.
+
+### COCO
+
+COCO(Common Objects in Context)는 Microsoft가 2014년에 공개한 데이터셋입니다([arXiv:1405.0312](https://arxiv.org/abs/1405.0312v3)).
+논문은 91개 category, 328,000장의 image, 250만 개의 물체 instance를 적었습니다.
+물체 하나가 가운데에 크게 찍힌 사진 대신, 여러 물체가 섞인 일상 장면을 모았습니다.
+2014년 공개판은 91개 가운데 80개 category에만 segmentation을 붙였고(7쪽), 검출기들이 쓰는 80개 class가 이것입니다.
+Ultralytics의 [COCO 문서](https://docs.ultralytics.com/datasets/detect/coco)는 학습용 118,287장과 검증용 5,000장(val2017)을 씁니다.
+COCO의 원래 annotation 파일은 class 번호가 다릅니다. 예를 들어 apple은 53입니다.
+
+검출기의 성적은 precision과 recall로 잽니다.
+precision은 검출한 box 가운데 맞은 것의 비율이고, recall은 정답 물체 가운데 찾은 것의 비율입니다.
+한 class의 검출을 confidence가 큰 것부터 하나씩 더해 가며 precision-recall 곡선을 그리면, 그 곡선 아래의 넓이가 average precision(AP)입니다.
+class마다 구한 AP의 평균이 mAP입니다(CS 444 12강 슬라이드 20\~30).
+Ultralytics는 YOLO26s의 COCO val2017 성적을 mAP50-95 48.6(one-to-many head와 NMS)과 47.8(one-to-one head)로 적었습니다.
+mAP50-95는 정답으로 칠 IoU 기준을 0.50부터 0.95까지 0.05씩 바꾼 10가지 기준에서 mAP를 구해 다시 평균한 값입니다(슬라이드 37의 "AP at IoU=.50:.05:.95").
+
+## 이 장면에서 YOLO가 찾은 것
+
+YOLO26s(`yolo26s.pt`, Ultralytics 8.4.228, CPU)에 장면의 image를 넣었습니다.
+confidence threshold는 낮은 box까지 보려고 0.05로 내렸고, IoU threshold는 기본값 0.5, 입력 크기는 640입니다.
+
+| class (번호)     | confidence | box $(x_1, y_1, x_2, y_2)$       | 정답 box와의 IoU |
+| ---------------- | ---------: | -------------------------------- | ---------------: |
+| apple (47)       |     0.8219 | (147.45, 298.77, 217.87, 373.27) |            0.790 |
+| sports ball (32) |     0.8100 | (242.30, 364.87, 305.64, 432.86) |            0.759 |
+| banana (46)      |     0.8026 | (356.65, 315.83, 488.03, 476.26) |            0.961 |
+| cup (41)         |     0.5039 | (409.39, 181.92, 482.18, 262.84) |            0.896 |
+| orange (49)      |     0.4435 | (262.70, 215.27, 327.95, 282.53) |            0.759 |
+| bottle (39)      |     0.3038 | (137.80, 37.43, 191.85, 154.30)  |            0.986 |
+
+- threshold를 0.05까지 내려도 box는 여섯 개이고, class가 모두 맞습니다. 물체가 적고 배경이 단순한 장면이기 때문입니다.
+- 기본값 0.25에서는 여섯 개가 모두 남습니다. 0.45로 올리면 orange와 bottle이 빠집니다. threshold를 올리면 틀린 box는 줄지만, 맞는 box도 잃습니다.
+- apple, sports ball, orange의 box에는 물체 왼쪽 아래의 그림자가 들어가서 정답 box보다 큽니다. 그래서 IoU가 0.76\~0.79에 머뭅니다.
+- banana는 IoU가 0.961로 높지만, 아래에서 보듯이 box의 중심이 바나나 위에 있지 않습니다.
+
+## box에서 탁자 위의 점으로
+
+### pixel 하나가 정하는 ray
+
+로봇 비전 수업의 투영 식은 $z_c \begin{bmatrix} u & v & 1 \end{bmatrix}^{\mathsf T} = K x_c$입니다.
+$K^{-1}$을 곱하면 $x_c = z_c K^{-1} \begin{bmatrix} u & v & 1 \end{bmatrix}^{\mathsf T}$입니다.
+$K^{-1}(u, v, 1)$의 셋째 성분은 1이므로 $z_c$가 그대로 깊이입니다.
+이것을 $\{s\}$로 옮기면 $x_s = p_{sc} + R_{sc} x_c$이므로 다음 식이 됩니다.
+
+$$
+x_s = p_{sc} + t\, d, \qquad d = R_{sc} K^{-1} \begin{bmatrix} u \\ v \\ 1 \end{bmatrix}, \qquad t = z_c > 0
+$$
+
+$t$가 0보다 큰 모든 점이 같은 pixel에 찍힙니다.
+카메라의 원점에서 나가는 이 반직선을 ray라고 부릅니다.
+로봇 비전 수업의 확인 문제 3에서 본 것처럼, image 한 장으로는 ray 위의 점을 구별할 수 없습니다.
+조건이 하나 더 있어야 점이 정해집니다.
+
+### 높이를 알면 점이 정해집니다
+
+로봇이 물체의 높이 $h$를 안다면, ray가 평면 $z_s = h$와 만나는 점이 답입니다.
+$p_z + t\, d_z = h$에서 $t$를 구합니다.
+
+$$
+t = \frac{h - p_z}{d_z}, \qquad p = p_{sc} + t\, d
+$$
+
+$p_z = 0.6$이고 image의 모든 ray는 아래를 향하므로($d_z < 0$), $h < 0.6$이면 $t > 0$입니다.
+apple의 box 중심은 $(182.66, 336.02)$입니다.
+
+$$
+K^{-1} \begin{bmatrix} 182.66 \\ 336.02 \\ 1 \end{bmatrix} = \begin{bmatrix} -0.27468 \\ 0.19204 \\ 1 \end{bmatrix}, \qquad
+d = R_{sc} \begin{bmatrix} -0.27468 \\ 0.19204 \\ 1 \end{bmatrix} = \begin{bmatrix} 0.49568 \\ 0.27468 \\ -0.88949 \end{bmatrix}
+$$
+
+$$
+t = \frac{0.04 - 0.6}{-0.88949} = 0.6296, \qquad p = (0.3121,\ 0.1729,\ 0.04)
+$$
+
+정답 $(0.32, 0.17, 0.04)$와는 8.5 mm 다릅니다.
+box에 그림자가 들어가서 중심이 image의 왼쪽 아래로 밀렸고, 그만큼 점이 카메라 쪽과 $+\hat{y}_s$ 쪽으로 옮겨졌습니다.
+다른 물체의 오차는 sports ball 7.6 mm, orange 10.0 mm, cup 2.2 mm입니다.
+
+두 물체는 오차가 큽니다.
+
+- banana는 53.0 mm입니다. 휜 물체의 box 중심은 물체 밖의 탁자에 찍힙니다. Foundations of Computer Vision 50.4.4절은 "Bounding boxes are also an insufficient object description if the task is robot manipulation."이라고 적었습니다. 이어서 로봇이 물체를 다루려면 물체의 자세와 모양을 더 자세히 알아야 한다고 설명합니다.
+- bottle은 49.9 mm입니다. box에 병목까지 들어가서 box의 중심이 잡을 점보다 높은 곳에 찍힙니다. 그 ray를 높이 0.07 m에서 자르면 실제보다 먼 점이 나옵니다.
+
+높이 $h$를 틀려도 오차가 생깁니다.
+apple을 $h = 0$으로 계산하면 $t = 0.6745$, $p = (0.3344, 0.1853, 0)$입니다.
+점이 ray를 따라 수평으로 25.5 mm 밀려나고, 정답과의 거리는 45.2 mm가 됩니다.
+
+## 로봇 팔의 역기구학
+
+### 2R 평면 체인: 그림 6.1
+
+[교재 6장 도입부](https://hades.mech.northwestern.edu/images/7/7f/MR.pdf#page=237)(219쪽)는 역기구학을 "주어진 $X \in SE(3)$에 대해 $T(\theta) = X$인 $\theta$를 찾는 문제"로 정의하고, 링크 두 개인 평면 로봇 팔로 시작합니다.
+말단장치의 방향은 따지지 않고 위치만 봅니다.
+
+$$
+\begin{bmatrix} x \\ y \end{bmatrix} = \begin{bmatrix} L_1\cos\theta_1 + L_2\cos(\theta_1+\theta_2) \\ L_1\sin\theta_1 + L_2\sin(\theta_1+\theta_2) \end{bmatrix} \tag{6.1}
+$$
+
+$L_1 > L_2$이면 닿는 점의 집합(workspace)은 안쪽 반지름 $L_1 - L_2$, 바깥 반지름 $L_1 + L_2$인 고리입니다.
+점이 고리 밖에 있으면 해가 없고, 경계 위에 있으면 하나, 안쪽에 있으면 둘입니다.
+두 해는 관절 2의 각도 부호가 다르고, 교재는 lefty와 righty, 또는 elbow-up과 elbow-down이라고 부릅니다.
+
+[그림 6.1](https://hades.mech.northwestern.edu/images/7/7f/MR.pdf#page=238)(220쪽)의 삼각형에 코사인 법칙을 쓰면 해가 나옵니다.
+$\beta$는 관절 2에서 두 링크가 이루는 안쪽 각이고, $\alpha$는 관절 1에서 링크 1과 목표점 방향이 이루는 각입니다.
+
+$$
+\beta = \cos^{-1}\left(\frac{L_1^2 + L_2^2 - x^2 - y^2}{2L_1L_2}\right), \qquad
+\alpha = \cos^{-1}\left(\frac{x^2 + y^2 + L_1^2 - L_2^2}{2L_1\sqrt{x^2 + y^2}}\right), \qquad
+\gamma = \operatorname{atan2}(y, x)
+$$
+
+righty 해는 $\theta_1 = \gamma - \alpha$, $\theta_2 = \pi - \beta$입니다.
+lefty 해는 $\theta_1 = \gamma + \alpha$, $\theta_2 = \beta - \pi$입니다([221쪽](https://hades.mech.northwestern.edu/images/7/7f/MR.pdf#page=239)).
+atan2는 $(-\pi, \pi]$의 각을 돌려주므로 사분면을 구별합니다(219쪽).
+
+:::warning[교재의 실수]
+
+221쪽은 해가 없는 조건을 "If $x^2 + y^2$ lies outside the range $[L_1 - L_2, L_1 + L_2]$ then no solution exists."라고 적었습니다.
+제곱한 길이를 길이와 비교했으므로 맞지 않습니다.
+219쪽의 고리 반지름과 맞추려면 $\sqrt{x^2 + y^2}$를 비교해야 합니다.
+$L_1 < L_2$인 경우까지 쓰면 해가 있는 조건은 $|L_1 - L_2| \le \sqrt{x^2 + y^2} \le L_1 + L_2$입니다.
+2019년 12월 개정판(219쪽)도 같은 문장이고, 두 판의 정오표에 모두 없습니다.
+
+:::
+
+### RRRP 팔: 관절 3의 위치를 거쳐서
+
+평면 3R 로봇 팔은 점 $(x, y)$만 정하면 해가 무수히 많습니다.
+교재는 이런 팔을 kinematically redundant하다고 부릅니다(221쪽).
+SCARA처럼 말단장치의 방향 $\phi$까지 정하면 해가 다시 유한해집니다.
+[연습문제 6.1](https://hades.mech.northwestern.edu/images/7/7f/MR.pdf#page=254)(236쪽)은 링크 길이가 3, 2, 1인 평면 3R 로봇 팔로 같은 문제를 냅니다.
+
+식 (4.3)에서 $\phi = \theta_1 + \theta_2 + \theta_3$이므로, 링크 3은 수평면에서 $\phi$ 방향으로 놓입니다.
+그래서 관절 3의 위치 $w$가 바로 정해집니다.
+
+1. $w = (p_x, p_y) - L_3(\cos\phi, \sin\phi)$를 계산합니다.
+2. $w$에 2R 평면 체인의 해를 써서 $\theta_1, \theta_2$를 구합니다.
+3. $\theta_3 = \phi - \theta_1 - \theta_2$입니다.
+4. 관절 4는 높이만 맞추면 되므로 $\theta_4 = 0.17 - p_z$입니다.
+
+$\phi$는 로봇이 정할 수 있습니다.
+이 수업은 $\phi = \operatorname{atan2}(p_y, p_x)$로 두어 말단장치가 관절 1에서 물체 쪽을 향하게 합니다.
+이때 $w$는 $p$와 같은 방향에 있으므로 $\gamma = \phi$입니다.
+$\phi$에 따라 $w$가 움직이므로, 닿는 점의 고리도 중심이 $L_3(\cos\phi, \sin\phi)$로 옮겨 갑니다.
+
+apple의 점 $p = (0.3121, 0.1729, 0.04)$로 계산하면 다음과 같습니다.
+
+- $\phi = 28.99^\circ$, $w = (0.2071, 0.1148)$, $|w| = 0.2368$ m
+- $\beta = 50.53^\circ$, $\alpha = 51.49^\circ$, $\gamma = 28.99^\circ$
+
+| elbow  |     $\theta_1$ |      $\theta_2$ |     $\theta_3$ | $\theta_4$ |
+| ------ | -------------: | --------------: | -------------: | ---------: |
+| righty | $-22.49^\circ$ |  $129.47^\circ$ | $-77.98^\circ$ |     0.13 m |
+| lefty  |  $80.48^\circ$ | $-129.47^\circ$ |  $77.98^\circ$ |     0.13 m |
+
+두 해를 식 (4.14)에 넣으면 말단장치가 $p$에 놓이고, 위치의 차이는 $10^{-16}$ m 크기의 반올림 오차입니다.
+
+bottle의 점은 $p = (0.7881, 0.2832, 0.07)$이고 $|w| = 0.7175$ m입니다.
+$L_1 + L_2 = 0.54$ m보다 커서 해가 없습니다.
+
+### Newton-Raphson으로 다시 풀기: 6.2절
+
+[6.2절](https://hades.mech.northwestern.edu/images/7/7f/MR.pdf#page=244)(226\~232쪽)은 역기구학 식에 analytic solution이 없을 때 쓰는 반복 수치 방법입니다.
+교재는 analytic solution이 있어도 정확도를 높이려고 수치 방법을 쓰고, 그때 analytic solution을 초기 추정으로 쓴다고 설명합니다(226쪽).
+$x_d = f(\theta)$를 초기 추정 $\theta^0$ 근처에서 1차 근사하고(식 (6.3)), 자코비안(Jacobian)의 pseudoinverse로 $\theta$를 고칩니다([230쪽](https://hades.mech.northwestern.edu/images/7/7f/MR.pdf#page=248)).
+
+$$
+\Delta\theta = J^{\dagger}(\theta^0)\big(x_d - f(\theta^0)\big) \tag{6.6}
+$$
+
+231쪽은 같은 방법을 공간 좌표계의 자코비안 $J_s$와 twist $\mathcal{V}_s$로도 쓸 수 있다고 적었습니다.
+Modern Robotics 라이브러리의 `IKinSpace`가 이 형식입니다.
+오차 twist $\mathcal{V}_s$로 $\theta^{i+1} = \theta^i + J_s^{\dagger}(\theta^i)\mathcal{V}_s$를 계산하고, 오차가 허용값보다 작아지면 멈춥니다.
+apple의 목표 $T_{sd}$를 주고 $\theta^0 = (0, 90^\circ, 0, 0)$에서 시작하면 위의 righty 해에 도착합니다.
+교재는 이 방법이 초기 추정에 가장 가까운 해로 가는 경향이 있고, 해마다 basin of attraction이 있다고 볼 수 있다고 설명합니다(229쪽).
+$\theta^0$의 $\theta_2 = 90^\circ$가 righty 쪽에 있습니다.
+강의 사이트의 [대본](https://modernrobotics.northwestern.edu/nu-gm-book-resource/6-2-numerical-inverse-kinematics-part-2-of-2/)에 따르면 [6.2 Part 2 영상](https://youtu.be/24cXvgQl-nk)도 관절 4개인 RRRP 팔로 이 방법을 보여 주고, 4번 반복해서 수렴합니다.
+
+## 인터랙티브 실습
+
+위 그림은 MuJoCo가 그린 카메라 image와 YOLO의 box입니다.
+아래 그림은 탁자를 위에서 본 모습이고, 계산한 점 $p$와 팔을 보여 줍니다.
+처음 상태는 위의 apple 계산과 같습니다.
+
+<DetectAndReach />
+
+순서대로 해 보십시오.
+
+1. 표의 중심 $(182.660, 336.020)$, $t = 0.6296$, $p = (0.3121, 0.1729, 0.0400)$, $\theta_1, \theta_2, \theta_3 = (-22.49, 129.47, -77.98)$, $\theta_4 = 0.1300$을 위의 계산과 비교하십시오. 정기구학 검산은 0에 가까운 값입니다.
+2. **conf threshold**를 0.45로 올리십시오. orange와 bottle의 box가 사라지고 4개가 남습니다. 목록에서 orange를 고르면 이 box가 버려진다는 문장이 나오고, 팔은 접은 자세에 머뭅니다. 0.55로 올리면 cup도 사라집니다.
+3. threshold를 0.25로 되돌리고 banana를 고른 뒤 **정답 보기**를 누르십시오. 초록 점선의 정답 box와 YOLO box가 거의 겹쳐서 IoU가 0.961입니다. 그런데 십자로 표시한 box 중심은 바나나 위에 있지 않고, 추정 오차는 53.0 mm입니다.
+4. apple을 고르고 **물체 높이 h**를 0.04에서 0으로 바꾸십시오. 아래 그림에서 $p$가 보라 점선의 ray를 따라 카메라에서 멀어지고, 오차가 45.2 mm로 커집니다.
+5. h를 0.04로 되돌리고 **elbow**를 lefty로 바꾸십시오. 말단장치는 같은 점에 있고 팔이 반대쪽으로 굽습니다. $\theta_2$는 크기가 같고 부호만 바뀝니다.
+6. righty로 되돌리고 cup을 고르십시오. φ는 $-20.6^\circ$입니다. **말단장치 방향 φ**의 숫자 칸에 0, 30, 65를 차례로 넣으십시오. 점선 고리가 돌아도 cup은 고리 안에 있습니다. 66을 넣으면 cup이 고리 밖으로 나가고, 닿지 않는다는 문장이 나옵니다. **φ = atan2(y, x)** 버튼을 누르면 처음 방향으로 돌아갑니다.
+7. bottle을 고르십시오. $|w| = 0.7175$ m가 $L_1 + L_2 = 0.54$ m보다 커서 닿지 않습니다. φ를 바꿔도 닿지 않는 이유는 확인 문제 5에서 생각해 봅니다.
+
+## MuJoCo로 확인하기
+
+같은 관절 값을 MuJoCo의 팔에 넣고, 탁자 건너편 오른쪽 위의 $(1.30, -0.90, 0.90)$ m에 둔 다른 카메라로 그렸습니다.
+그림 왼쪽 위에서 천장에 매단 물체가 YOLO에 image를 준 카메라입니다.
+버튼으로 물체를 고르십시오.
+MuJoCo가 계산한 말단장치 끝의 위치와 back-projection으로 구한 점 $p$는 $10^{-9}$ m 안에서 같습니다.
+`apps/yolo-arm`은 이 차이가 더 크면 멈추도록 만들었습니다.
+
+<YoloArmScenes />
+
+직접 실행하려면 [uv](https://docs.astral.sh/uv/)가 필요합니다.
+저장소 루트에서 다음 명령을 실행합니다.
+
+```bash
+uv --directory apps/yolo-arm run --group detect yolo-arm
+```
+
+- 처음 실행할 때 YOLO26s의 가중치 `yolo26s.pt`(20.4 MB)를 Ultralytics의 GitHub 릴리스 v8.4.0에서 받아 SHA-256을 확인합니다. 가중치는 `apps/yolo-arm/weights/`에 두고 저장소에는 넣지 않습니다.
+- `--group detect`는 Ultralytics와 CPU용 PyTorch를 설치합니다. PyTorch 없이 저장된 검출 결과로 나머지 계산만 하려면 `uv --directory apps/yolo-arm run yolo-arm --reuse-detections`를 실행합니다. 앞서 실행한 결과가 없으면 이 수업의 위젯에 실린 검출 결과를 읽습니다.
+- 결과는 `apps/yolo-arm/out/`에 저장됩니다. 다른 컴퓨터에서 그리면 그림의 pixel 값이 조금 다를 수 있고, 그러면 YOLO의 box와 confidence도 조금 달라집니다.
+- Ultralytics 패키지와 YOLO26의 가중치는 AGPL-3.0으로 배포됩니다([License](https://www.ultralytics.com/license)). 이 저장소도 AGPL-3.0입니다.
+- Ultralytics는 기본 설정에서 익명 사용 통계를 보냅니다([Privacy 문서](https://docs.ultralytics.com/help/privacy)). 이 예제는 `YOLO_OFFLINE=1`을 켜서 Ultralytics가 오프라인으로 판단하게 하므로 통계를 보내지 않습니다. 다른 프로그램에서도 끄려면 `yolo settings sync=False`를 한 번 실행합니다.
+
+## Octave와 Scilab으로 확인하기
+
+Modern Robotics 라이브러리의 `MatrixExp3`, `RpToTrans`, `TransInv`, `FKinSpace`, `IKinSpace`로 apple의 계산을 다시 합니다.
+저장소 루트에서 아래 파일을 실행하십시오.
+
+```matlab title="content/lessons/code/yolo_arm.m"
+% YOLO on a robot arm: from the apple's detection box to the joint values of an RRRP arm.
+% The box is the one YOLO26s returned for the MuJoCo render of apps/yolo-arm.
+% Run from the repository root with GNU Octave:
+%   octave-cli --no-gui --quiet content/lessons/code/yolo_arm.m
+addpath('third_party/modern-robotics/matlab');
+
+% 1. The camera: K and T_sc (0.6 m above joint 1, tilted 50 degrees down).
+K = [500 0 320; 0 500 240; 0 0 1];
+R0 = [0 0 1; -1 0 0; 0 -1 0];                   % x_c = -y_s, y_c = -z_s, z_c = x_s
+Rsc = R0 * MatrixExp3(VecToso3([1; 0; 0]) * (-50 * pi / 180));
+psc = [0; 0; 0.6];
+Tsc = RpToTrans(Rsc, psc);
+
+% 2. The apple's box (x1, y1, x2, y2) and its centre (u, v).
+box = [147.45 298.77 217.87 373.27];             % conf 0.8219, class 47 (apple)
+uv = [(box(1) + box(3)) / 2, (box(2) + box(4)) / 2]
+
+% 3. Back-projection: the ray x_s = p_sc + t R_sc K^{-1} (u, v, 1) meets z_s = h.
+dc = (K \ [uv'; 1])'                             % the ray in {c}, z_c = 1
+ds = (Rsc * dc')'                                % the same ray in {s}
+h = 0.04;                                        % the apple's centre is 4 cm above the table
+t = (h - psc(3)) / ds(3)
+p = psc' + t * ds
+xc = TransInv(Tsc) * [p'; 1];                    % check: p projects to the box centre
+uv_check = (K * xc(1:3) / xc(3))';
+uv_check = uv_check(1:2)
+error_mm = norm(p - [0.32 0.17 0.04]) * 1000     % against the true centre in MuJoCo
+
+% 4. Inverse kinematics of the RRRP arm (Figure 6.1 for joints 1 and 2).
+L = [0.30 0.24 0.12];
+zt = 0.17;                                       % tool height when theta4 = 0
+phi = atan2(p(2), p(1));
+phi_deg = phi * 180 / pi
+w = p(1:2) - L(3) * [cos(phi), sin(phi)]         % joint 3 must sit here
+r = norm(w);
+beta = acos((L(1)^2 + L(2)^2 - r^2) / (2 * L(1) * L(2)));
+alpha = acos((r^2 + L(1)^2 - L(2)^2) / (2 * L(1) * r));
+gamma = atan2(w(2), w(1));
+beta_alpha_gamma_deg = [beta, alpha, gamma] * 180 / pi
+righty = [gamma - alpha, pi - beta];
+lefty = [gamma + alpha, beta - pi];
+theta_righty = [righty, phi - sum(righty), zt - p(3)];
+theta_lefty = [lefty, phi - sum(lefty), zt - p(3)];
+righty_deg = [theta_righty(1:3) * 180 / pi, theta_righty(4)]
+lefty_deg = [theta_lefty(1:3) * 180 / pi, theta_lefty(4)]
+
+% 5. Forward kinematics with the product of exponentials checks both solutions.
+M = [1 0 0 sum(L); 0 1 0 0; 0 0 1 zt; 0 0 0 1];
+Slist = [[0; 0; 1; 0; 0; 0], [0; 0; 1; 0; -L(1); 0], ...
+         [0; 0; 1; 0; -(L(1) + L(2)); 0], [0; 0; 0; 0; 0; -1]];
+T = FKinSpace(M, Slist, theta_righty');
+fk_error_righty = norm(T(1:3, 4)' - p)
+T = FKinSpace(M, Slist, theta_lefty');
+fk_error_lefty = norm(T(1:3, 4)' - p)
+
+% 6. Newton-Raphson (Section 6.2) reaches the same pose from a guess.
+Tsd = [cos(phi) -sin(phi) 0 p(1); sin(phi) cos(phi) 0 p(2); 0 0 1 p(3); 0 0 0 1];
+[theta, success] = IKinSpace(Slist, M, Tsd, [0; pi / 2; 0; 0], 1e-10, 1e-12);
+success
+newton_deg = [theta(1:3)' * 180 / pi, theta(4)]
+
+% 7. The bottle's box: the point is out of reach.
+box = [137.8 37.43 191.85 154.3];                % conf 0.3038, class 39 (bottle)
+dc = K \ [(box(1) + box(3)) / 2; (box(2) + box(4)) / 2; 1];
+ds = Rsc * dc;
+p = psc + (0.07 - psc(3)) / ds(3) * ds;
+phi = atan2(p(2), p(1));
+w = p(1:2)' - L(3) * [cos(phi), sin(phi)];
+bottle_wrist_distance = norm(w)
+reach_limit = L(1) + L(2)
+```
+
+Octave 8.4.0의 실행 결과입니다.
+`uv_check`가 box 중심과 같으므로 $p$는 그 pixel에 찍힙니다.
+`IKinSpace`의 결과 `newton_deg`는 righty 해와 같습니다.
+
+```text
+uv =
+
+   182.66   336.02
+
+dc =
+
+  -0.2747   0.1920   1.0000
+
+ds =
+
+   0.4957   0.2747  -0.8895
+
+t = 0.6296
+p =
+
+   0.312067   0.172932   0.040000
+
+uv_check =
+
+   182.66   336.02
+
+error_mm = 8.4579
+phi_deg = 28.993
+w =
+
+   0.2071   0.1148
+
+beta_alpha_gamma_deg =
+
+   50.531   51.487   28.993
+
+righty_deg =
+
+   -22.4939   129.4693   -77.9823     0.1300
+
+lefty_deg =
+
+    80.4801  -129.4693    77.9823     0.1300
+
+fk_error_righty = 1.0007e-16
+fk_error_lefty = 1.1444e-16
+success = 1
+newton_deg =
+
+   -22.4939   129.4693   -77.9823     0.1300
+
+bottle_wrist_distance = 0.7175
+reach_limit = 0.5400
+```
+
+Scilab에는 Modern Robotics 라이브러리가 없습니다.
+행렬 지수는 Scilab의 `expm`으로 계산하고, 식 (4.14)를 함수로 직접 씁니다.
+
+```text title="content/lessons/code/yolo_arm.sce"
+// YOLO on a robot arm: from the apple's detection box to the joint values of an RRRP arm.
+// Scilab has no Modern Robotics library: expm gives the matrix exponentials.
+// Run from the repository root with Scilab:
+//   WScilex-cli -nb -quit -f content/lessons/code/yolo_arm.sce
+function W = skew(w)
+    W = [0, -w(3), w(2); w(3), 0, -w(1); -w(2), w(1), 0];   // Eq. (3.30)
+endfunction
+
+function T = fk_space(M, Slist, theta)
+    // Product of exponentials, space form (Eq. 4.14)
+    T = eye(4, 4);
+    for i = 1:size(Slist, 2)
+        S = Slist(:, i);
+        T = T * expm([skew(S(1:3)), S(4:6); 0, 0, 0, 0] * theta(i));
+    end
+    T = T * M;
+endfunction
+
+// 1. The camera: K and R_sc (0.6 m above joint 1, tilted 50 degrees down).
+K = [500, 0, 320; 0, 500, 240; 0, 0, 1];
+R0 = [0, 0, 1; -1, 0, 0; 0, -1, 0];
+Rsc = R0 * expm(skew([1; 0; 0]) * (-50 * %pi / 180));
+psc = [0; 0; 0.6];
+
+// 2. The apple's box (x1, y1, x2, y2) and its centre (u, v).
+box = [147.45, 298.77, 217.87, 373.27];
+uv = [(box(1) + box(3)) / 2; (box(2) + box(4)) / 2];
+mprintf("uv = %.2f %.2f\n", uv');
+
+// 3. Back-projection to the plane z_s = h.
+dc = K \ [uv; 1];
+ds = Rsc * dc;
+h = 0.04;
+t = (h - psc(3)) / ds(3);
+p = psc + t * ds;
+mprintf("dc = %.5f %.5f %.5f\n", dc');
+mprintf("ds = %.5f %.5f %.5f\n", ds');
+mprintf("t = %.4f\n", t);
+mprintf("p = %.6f %.6f %.6f\n", p');
+xc = Rsc' * (p - psc);
+uv_check = K * xc / xc(3);
+mprintf("uv_check = %.2f %.2f\n", uv_check(1:2)');
+mprintf("error_mm = %.4f\n", norm(p - [0.32; 0.17; 0.04]) * 1000);
+
+// 4. Inverse kinematics of the RRRP arm.
+L = [0.30, 0.24, 0.12];
+zt = 0.17;
+phi = atan(p(2), p(1));
+w = p(1:2) - L(3) * [cos(phi); sin(phi)];
+r = norm(w);
+bet = acos((L(1)^2 + L(2)^2 - r^2) / (2 * L(1) * L(2)));
+alp = acos((r^2 + L(1)^2 - L(2)^2) / (2 * L(1) * r));
+gam = atan(w(2), w(1));
+mprintf("phi_deg = %.4f\n", phi * 180 / %pi);
+mprintf("w = %.4f %.4f\n", w');
+mprintf("beta alpha gamma (deg) = %.4f %.4f %.4f\n", [bet, alp, gam] * 180 / %pi);
+righty = [gam - alp, %pi - bet];
+lefty = [gam + alp, bet - %pi];
+theta_r = [righty, phi - sum(righty), zt - p(3)];
+theta_l = [lefty, phi - sum(lefty), zt - p(3)];
+mprintf("righty = %.4f %.4f %.4f deg, theta4 = %.4f m\n", theta_r(1:3) * 180 / %pi, theta_r(4));
+mprintf("lefty = %.4f %.4f %.4f deg, theta4 = %.4f m\n", theta_l(1:3) * 180 / %pi, theta_l(4));
+
+// 5. Forward kinematics checks both solutions.
+M = [1, 0, 0, sum(L); 0, 1, 0, 0; 0, 0, 1, zt; 0, 0, 0, 1];
+Slist = [[0; 0; 1; 0; 0; 0], [0; 0; 1; 0; -L(1); 0], ..
+         [0; 0; 1; 0; -(L(1) + L(2)); 0], [0; 0; 0; 0; 0; -1]];
+T = fk_space(M, Slist, theta_r);
+mprintf("fk_error_righty = %.1e\n", norm(T(1:3, 4) - p));
+T = fk_space(M, Slist, theta_l);
+mprintf("fk_error_lefty = %.1e\n", norm(T(1:3, 4) - p));
+
+// 6. The bottle's box: the point is out of reach.
+box = [137.8, 37.43, 191.85, 154.3];
+dc = K \ [(box(1) + box(3)) / 2; (box(2) + box(4)) / 2; 1];
+ds = Rsc * dc;
+p = psc + (0.07 - psc(3)) / ds(3) * ds;
+phi = atan(p(2), p(1));
+w = p(1:2) - L(3) * [cos(phi); sin(phi)];
+mprintf("bottle_wrist_distance = %.4f, reach_limit = %.2f\n", norm(w), L(1) + L(2));
+```
+
+Scilab 2024.0.0의 실행 결과입니다.
+Octave와 같은 값이 나옵니다.
+정기구학 검산의 차이는 `expm`의 수치 오차여서 Octave와 조금 다릅니다.
+
+```text
+uv = 182.66 336.02
+dc = -0.27468 0.19204 1.00000
+ds = 0.49568 0.27468 -0.88949
+t = 0.6296
+p = 0.312067 0.172932 0.040000
+uv_check = 182.66 336.02
+error_mm = 8.4579
+phi_deg = 28.9931
+w = 0.2071 0.1148
+beta alpha gamma (deg) = 50.5307 51.4870 28.9931
+righty = -22.4939 129.4693 -77.9823 deg, theta4 = 0.1300 m
+lefty = 80.4801 -129.4693 77.9823 deg, theta4 = 0.1300 m
+fk_error_righty = 5.0e-16
+fk_error_lefty = 2.0e-16
+bottle_wrist_distance = 0.7175, reach_limit = 0.54
+```
+
+## 확인 문제
+
+**문제 1.** 두 box $A = (0, 0, 2, 2)$와 $B = (1, 1, 3, 3)$의 IoU를 구하십시오.
+
+<details>
+<summary>정답 보기</summary>
+
+겹친 부분은 $(1, 1, 2, 2)$이므로 넓이가 1입니다.
+두 box의 넓이는 각각 4입니다.
+$\mathrm{IoU} = 1 / (4 + 4 - 1) = 1/7 \approx 0.143$입니다.
+한 변의 절반씩 어긋났을 뿐인데 IoU는 0.5보다 한참 작습니다.
+
+</details>
+
+**문제 2.** 같은 class의 box 세 개가 있습니다. confidence는 $A$가 0.9, $B$가 0.8, $C$가 0.7입니다. IoU는 $A$와 $B$가 0.6, $A$와 $C$가 0.3, $B$와 $C$가 0.55입니다. IoU threshold 0.5로 NMS를 하면 어느 box가 남습니까?
+
+<details>
+<summary>정답 보기</summary>
+
+$A$와 $C$가 남습니다.
+먼저 confidence가 가장 큰 $A$를 결과에 넣습니다.
+$A$와의 IoU가 0.5보다 큰 $B$를 지우고, 0.3인 $C$는 남깁니다.
+남은 $C$를 결과에 넣고 끝납니다.
+$B$는 이미 지워졌으므로 $B$와 $C$의 IoU 0.55는 쓰이지 않습니다.
+
+</details>
+
+**문제 3.** confidence threshold를 0.45와 0.50으로 두면 이 수업의 box 가운데 각각 무엇이 남습니까? 실습에서 **conf threshold**를 바꿔 확인하십시오.
+
+<details>
+<summary>정답 보기</summary>
+
+두 경우 모두 apple, sports ball, banana, cup의 네 개가 남습니다.
+orange(0.4435)와 bottle(0.3038)은 0.45보다 작습니다.
+cup은 0.5039라서 0.50보다 조금 커서 남습니다.
+threshold를 0.55로 올려야 cup이 빠집니다.
+
+</details>
+
+**문제 4.** apple의 box 중심을 높이 $h = 0$의 평면으로 되돌리면 $t$와 $p$는 얼마입니까? 실습에서 **물체 높이 h**를 0으로 두어 확인하십시오.
+
+<details>
+<summary>정답 보기</summary>
+
+$d_z = -0.88949$이므로 $t = (0 - 0.6)/(-0.88949) = 0.67454$입니다.
+$p = p_{sc} + t\,d$이고 $p_{sc} = (0, 0, 0.6)$이므로 $p_x = 0.67454 \times 0.49568 = 0.3344$, $p_y = 0.67454 \times 0.27468 = 0.1853$입니다.
+$p_z$는 평면의 높이 0이므로 $p = (0.3344, 0.1853, 0)$입니다.
+$h = 0.04$일 때의 점보다 ray를 따라 더 멀리 있고, 수평 거리로 25.5 mm 밀려났습니다.
+
+</details>
+
+**문제 5.** bottle은 $\phi$를 어떻게 정해도 닿지 않습니다. 이유를 설명하십시오.
+
+<details>
+<summary>정답 보기</summary>
+
+관절 1에서 bottle의 점까지 수평 거리는 $\sqrt{0.78815^2 + 0.28323^2} = 0.8375$ m입니다.
+삼각 부등식에서 $|w| \ge |p| - L_3$입니다. $|p| - L_3 = 0.8375 - 0.12 = 0.7175$ m이므로, 어떤 $\phi$에서도 $|w| > L_1 + L_2 = 0.54$ m입니다.
+팔을 끝까지 펴도 닿는 거리는 $L_1 + L_2 + L_3 = 0.66$ m입니다.
+
+</details>
+
+**문제 6.** apple의 righty 해와 lefty 해에서 $\theta_2$는 크기가 같고 부호가 반대입니다. $\theta_1$은 얼마나 다릅니까? 그림 6.1의 각으로 설명하십시오.
+
+<details>
+<summary>정답 보기</summary>
+
+righty는 $\theta_1 = \gamma - \alpha$, lefty는 $\theta_1 = \gamma + \alpha$이므로 $2\alpha = 102.97^\circ$ 다릅니다.
+실제로 $80.48^\circ - (-22.49^\circ) = 102.97^\circ$입니다.
+두 해는 관절 1과 $w$를 잇는 선분에 대해 대칭인 삼각형입니다.
+$\theta_2 = \pm(\pi - \beta) = \pm 129.47^\circ$이고, $\theta_3 = \phi - \theta_1 - \theta_2$는 $\mp 77.98^\circ$입니다.
+
+</details>
+
+**문제 7.** 이 수업은 $\phi = \operatorname{atan2}(p_y, p_x)$로 정했습니다. 이때 그림 6.1의 $\gamma$가 $\phi$와 같은 이유는 무엇입니까?
+
+<details>
+<summary>정답 보기</summary>
+
+$w = (p_x, p_y) - L_3(\cos\phi, \sin\phi)$에서 $(\cos\phi, \sin\phi)$는 $(p_x, p_y)$ 방향의 단위 벡터입니다.
+그래서 $w = (|p| - L_3)(\cos\phi, \sin\phi)$이고, $|p| > L_3$이면 $w$도 같은 방향입니다.
+$\gamma = \operatorname{atan2}(w_y, w_x) = \phi$입니다.
+apple의 계산에서도 $\gamma = \phi = 28.99^\circ$입니다.
+
+</details>
+
+## 더 읽을거리
+
+일리노이 대학교 [CS 444/ECE 494 Deep Learning for Computer Vision](https://slazebni.cs.illinois.edu/spring26/)은 2026년 봄에 Svetlana Lazebnik이 강의했습니다.
+[12강](https://slazebni.cs.illinois.edu/spring26/lec12_detection_intro.pdf)은 검출기의 출력, IoU, NMS, precision과 recall, AP와 mAP, YOLO를 다룹니다.
+[13강](https://slazebni.cs.illinois.edu/spring26/lec13_detection.pdf)은 anchor box, Faster R-CNN, anchor를 쓰지 않는 검출기를 다룹니다.
+12강의 AP 예제는 슬라이드에 0.86으로 적혀 있지만, 정확한 값은 $13/15 \approx 0.867$입니다.
+이 사이트는 가끔 JavaScript로 접속을 확인하는 화면을 보여 줍니다. 그때는 잠시 뒤에 다시 여십시오.
+
+MIT의 [Foundations of Computer Vision](https://visionbook.mit.edu/) [50.4절](https://visionbook.mit.edu/object_recognition_v3.html#object-localization)은 box의 두 표기, NMS, IoU, AP를 차례로 설명합니다.
+50.4.3절의 recall 식은 분모가 검출 결과 가운데 맞은 것의 수여서, threshold를 가장 낮추면 recall이 언제나 1이 됩니다.
+같은 절의 글과 그림 50.19처럼 recall은 정답 물체 가운데 찾은 비율이므로, 분모는 놓친 것까지 포함한 정답 box의 수여야 합니다.
+[24장](https://visionbook.mit.edu/convolutional_neural_nets.html) 24.8절은 convolutional network가 image 전체에 대한 답 하나 대신 위치마다 답을 내도록 만드는 방법을 설명합니다.
+
+Ultralytics 문서는 YOLO26과 사용법을 자세히 설명합니다.
+
+- [YOLO26](https://docs.ultralytics.com/models/yolo26): 모델별 성능 표와 새 구조를 소개합니다.
+- [Predict](https://docs.ultralytics.com/modes/predict): `conf`, `iou`, `imgsz` 같은 인수와 `Results`, `Boxes`의 내용을 설명합니다.
+- [End-to-end detection](https://docs.ultralytics.com/guides/end2end-detection): one-to-many head와 one-to-one head를 비교합니다.
+- [COCO](https://docs.ultralytics.com/datasets/detect/coco): 80개 class의 번호와 데이터셋 구성을 보여 줍니다. "Test2017: 20,288 test-dev images"라는 문장은 test-dev(20,288장)와 test2017 전체(40,670장)를 섞었습니다.
+
+Ultralytics의 블로그 글 가운데에는 문서와 다른 곳이 있습니다.
+[YOLO26의 학습을 다룬 글](https://www.ultralytics.com/blog/how-ultralytics-yolo26-trains-smarter-with-progloss-stal-and-musgd)은 추론에 one-to-one head만 쓴다고 적었지만, 문서와 설치한 코드는 기본값에서 one-to-many head와 NMS를 씁니다.
+[IoU threshold를 다룬 글](https://www.ultralytics.com/blog/iou-threshold-nms)은 `max_det`의 기본값을 300이라고 적었지만, predict의 기본값은 1000입니다. 300은 학습과 검증의 기본값입니다.
+찾은 차이는 [참고 자료 명단](/lessons/sources)에 모았습니다.
+
+영문 위키백과에서도 이 수업의 내용을 읽을 수 있습니다.
+
+- [Object detection](https://en.wikipedia.org/wiki/Object_detection): 검출 방법의 역사와 평가 방법을 개관합니다. Benchmarks 절은 IoU가 가장 큰 예측을 true positive로 친다고 적었지만, CS 444 12강(슬라이드 21\~28)은 confidence가 큰 검출부터 차례로 정답 box와 맞추고 맞춘 정답 box는 목록에서 지웁니다.
+- [You Only Look Once](https://en.wikipedia.org/wiki/You_Only_Look_Once): YOLO의 버전마다 달라진 점을 정리합니다. YOLOv1 절은 $S^2$개의 조각에 같은 convolution을 따로 적용한다고 적었지만, 논문의 출력은 image 전체의 피처 맵을 받는 두 fully connected layer에서 나옵니다. 위키백과는 confidence를 예측한 IoU로 설명하지만, 논문은 $\Pr(\text{Object}) \cdot \text{IOU}$로 정의해서 물체가 없는 cell에서는 0입니다.
+- [Inverse kinematics](https://en.wikipedia.org/wiki/Inverse_kinematics): analytic solution과 자코비안을 쓰는 수치 방법을 소개합니다. Generic solutions 절은 로봇의 자유도가 말단장치의 자유도와 "같거나 크면" 해가 무수히 많고 analytic solution이 없다고 적었습니다. 이 문단 끝에는 출처 요청 표시(citation needed)가 붙어 있습니다. 같은 문단은 바로 앞에서 6자유도 로봇을 analytic solution이 있는 예로 들고, 다음 문단은 analytic solver가 주는 해가 유한하다고 씁니다. 해가 무수히 많아지는 대표적인 경우는 로봇의 자유도가 말단장치의 자유도보다 클 때이고, 교재는 이런 로봇 팔을 kinematically redundant하다고 부릅니다(221쪽).
+
+## 출처
+
+- Kevin M. Lynch, Frank C. Park. _Modern Robotics: Mechanics, Planning, and Control_. Cambridge University Press, 2017. 예제 2.9(34\~35쪽), 예제 4.2(144쪽), 연습문제 4.2(160\~161쪽), 6장 도입부(219\~221쪽), 6.2절(226\~232쪽), 연습문제 6.1(236쪽). [2017년 5월 공개본 PDF](https://hades.mech.northwestern.edu/images/7/7f/MR.pdf#page=237)
+- [Modern Robotics 강의 영상 목록](https://hades.mech.northwestern.edu/index.php/Modern_Robotics_Videos), Chapter 2.5, Chapter 6, Chapter 6.2. 6.2 Part 2 영상의 [대본](https://modernrobotics.northwestern.edu/nu-gm-book-resource/6-2-numerical-inverse-kinematics-part-2-of-2/)
+- [Modern Robotics 정오표(1판 첫 공개본)](https://hades.mech.northwestern.edu/index.php/Modern_Robotics_Errata,_First_Edition_Version_1), [정오표(개정판)](https://hades.mech.northwestern.edu/index.php/Modern_Robotics_Errata)
+- [Modern Robotics 라이브러리](https://github.com/NxRLab/ModernRobotics), MIT License
+- Joseph Redmon, Santosh Divvala, Ross Girshick, Ali Farhadi. You Only Look Once: Unified, Real-Time Object Detection. CVPR 2016. [arXiv:1506.02640v5](https://arxiv.org/abs/1506.02640v5), DOI 10.48550/arXiv.1506.02640
+- Tsung-Yi Lin 외. Microsoft COCO: Common Objects in Context. [arXiv:1405.0312v3](https://arxiv.org/abs/1405.0312v3), DOI 10.48550/arXiv.1405.0312
+- Glenn Jocher 외. Ultralytics YOLO26: Unified Real-Time End-to-End Vision Models. [arXiv:2606.03748v1](https://arxiv.org/abs/2606.03748v1), DOI 10.48550/arXiv.2606.03748
+- Ultralytics 문서. [YOLO26](https://docs.ultralytics.com/models/yolo26), [Predict](https://docs.ultralytics.com/modes/predict), [End-to-end detection](https://docs.ultralytics.com/guides/end2end-detection), [COCO](https://docs.ultralytics.com/datasets/detect/coco), [Privacy](https://docs.ultralytics.com/help/privacy), [License](https://www.ultralytics.com/license). 2026년 12월 6일에 읽었습니다. 코드의 동작은 설치한 ultralytics 8.4.228로 확인했습니다.
+- Ultralytics 블로그. [IoU threshold](https://www.ultralytics.com/blog/iou-threshold-nms)(2026년 11월 9일), [YOLO26의 학습](https://www.ultralytics.com/blog/how-ultralytics-yolo26-trains-smarter-with-progloss-stal-and-musgd)(2026년 1월 20일)
+- Svetlana Lazebnik. [CS 444/ECE 494 Deep Learning for Computer Vision](https://slazebni.cs.illinois.edu/spring26/). University of Illinois Urbana-Champaign, 2026년 봄. 12강, 13강 슬라이드
+- Antonio Torralba, Phillip Isola, William T. Freeman. _Foundations of Computer Vision_. MIT Press, 2024. [웹판](https://visionbook.mit.edu/) 24장, 50.4절. CC BY-NC-ND 4.0
+- 영문 위키백과. [Object detection](https://en.wikipedia.org/w/index.php?title=Object_detection&oldid=1385954532), [You Only Look Once](https://en.wikipedia.org/w/index.php?title=You_Only_Look_Once&oldid=1388602079), [Inverse kinematics](https://en.wikipedia.org/w/index.php?title=Inverse_kinematics&oldid=1380700181). 2026년 12월 6일에 읽은 판입니다.
+- Ian Goodfellow, Yoshua Bengio, Aaron Courville. _Deep Learning_. MIT Press, 2016. [웹판](https://www.deeplearningbook.org/) 9장(326\~366쪽). 2017년 4월의 PDF 인쇄본에서는 330\~372쪽입니다.
+- [MuJoCo](https://mujoco.org/) 4.1.0, [uv](https://docs.astral.sh/uv/)
+- 자료를 고른 이유와 읽은 판: [참고 자료 명단](/lessons/sources)
+- 용어 표기: [용어집](/lessons/glossary)

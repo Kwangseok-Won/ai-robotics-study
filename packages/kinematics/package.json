@@ -10,7 +10,7 @@
   "scripts": {
     "test": "vitest run",
     "typecheck": "tsc --noEmit",
-    "fixtures": "octave-cli --no-gui --quiet fixtures/make_fixtures.m && octave-cli --no-gui --quiet fixtures/make_exp_fixtures.m && octave-cli --no-gui --quiet fixtures/make_camera_fixtures.m"
+    "fixtures": "octave-cli --no-gui --quiet fixtures/make_fixtures.m && octave-cli --no-gui --quiet fixtures/make_exp_fixtures.m && octave-cli --no-gui --quiet fixtures/make_camera_fixtures.m && octave-cli --no-gui --quiet fixtures/make_yolo_arm_fixtures.m"
   },
   "devDependencies": {
     "@types/node": "^24.19.4",

@@ -1,4 +1,8 @@
 import MDXComponents from "@theme-original/MDXComponents"
+import {
+  DetectAndReach,
+  YoloArmScenes,
+} from "@workspace/widgets/detect-and-reach"
 import { EpipolarGeometry } from "@workspace/widgets/epipolar-geometry"
 import { PinholeCamera } from "@workspace/widgets/pinhole-camera"
 import { Planar3RArm } from "@workspace/widgets/planar-3r-arm"
@@ -14,4 +18,6 @@ export default {
   ScrewMotion,
   PinholeCamera,
   EpipolarGeometry,
+  DetectAndReach,
+  YoloArmScenes,
 }

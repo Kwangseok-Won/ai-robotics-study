@@ -8,5 +8,7 @@
     "ignoreDeprecations": "6.0",
     "strict": true
   },
+  // The widgets import WebP images; Docusaurus declares no module type for them.
+  "include": ["**/*", "../../packages/widgets/src/image-modules.d.ts"],
   "exclude": [".docusaurus", "build"]
 }

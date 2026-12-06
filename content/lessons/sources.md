@@ -22,18 +22,25 @@ description: 수업을 만들 때 참고한 사이트를 도메인별로 모으�
 
 ## 교재
 
-| 도메인                          | 자료                                                                 | 쓴 수업      |
-| ------------------------------- | -------------------------------------------------------------------- | ------------ |
-| hades.mech.northwestern.edu     | Modern Robotics 교재 PDF(2017년 5월 공개본), 영상 목록, 정오표       | 수업 1, 2, 3 |
-| modernrobotics.northwestern.edu | Modern Robotics 강의 사이트                                          | 아직 없음    |
-| www.youtube.com, youtu.be       | Modern Robotics 강의 영상(Northwestern 공식 재생목록)                | 수업 1, 2, 3 |
-| github.com                      | Modern Robotics 라이브러리(NxRLab/ModernRobotics, MIT 라이선스)      | 수업 1, 2, 3 |
-| www.deeplearningbook.org        | Deep Learning 교재                                                   | 수업 1, 3    |
-| github.com                      | Deep Learning 교재의 PDF 인쇄본(janishar/mit-deep-learning-book-pdf) | 수업 1, 3    |
+| 도메인                          | 자료                                                                 | 쓴 수업         |
+| ------------------------------- | -------------------------------------------------------------------- | --------------- |
+| hades.mech.northwestern.edu     | Modern Robotics 교재 PDF(2017년 5월 공개본), 영상 목록, 정오표       | 수업 1, 2, 3, 4 |
+| modernrobotics.northwestern.edu | Modern Robotics 강의 사이트(영상마다 대본이 있음)                    | 수업 4          |
+| www.youtube.com, youtu.be       | Modern Robotics 강의 영상(Northwestern 공식 재생목록)                | 수업 1, 2, 3, 4 |
+| github.com                      | Modern Robotics 라이브러리(NxRLab/ModernRobotics, MIT 라이선스)      | 수업 1, 2, 3, 4 |
+| www.deeplearningbook.org        | Deep Learning 교재                                                   | 수업 1, 3, 4    |
+| github.com                      | Deep Learning 교재의 PDF 인쇄본(janishar/mit-deep-learning-book-pdf) | 수업 1, 3, 4    |
 
 - 판: 수업의 쪽수와 PDF 링크는 2017년 5월 3일 공개본(`MR.pdf`) 기준입니다. 위키의 [Modern Robotics](https://hades.mech.northwestern.edu/index.php/Modern_Robotics) 페이지가 지금 내려받게 하는 판은 2019년 12월 30일 개정판(`MR-v2.pdf`)입니다. 2026년 12월 4일에 수업 1, 2가 인용한 곳을 두 판에서 비교했습니다. 절, 식, 예제 번호와 PDF의 쪽 번호는 같습니다. 인쇄된 쪽 번호는 개정판이 2쪽 작습니다. 예를 들어 식 (4.14)는 2017년판 142쪽, 개정판 140쪽에 있습니다. 두 판의 목차(항목 200개)를 비교하면 쪽 차이는 위치마다 다릅니다. 3장부터 8.7절까지는 개정판이 2쪽 작습니다(8.4절만 1쪽). 8.8절부터는 개정판이 1\~2쪽 크고, 9장부터 13장까지는 2쪽 큽니다. 예를 들어 10.7절은 2017년판 392쪽, 개정판 394쪽입니다. 9장부터는 PDF의 쪽 번호도 4쪽 차이가 납니다. 그래서 쪽수를 다른 판으로 옮길 때는 그 판의 목차에서 다시 찾습니다.
 - 정오표: 2017년판은 [Modern Robotics Errata, First Edition Version 1](https://hades.mech.northwestern.edu/index.php/Modern_Robotics_Errata,_First_Edition_Version_1), 개정판은 [Modern Robotics Errata](https://hades.mech.northwestern.edu/index.php/Modern_Robotics_Errata)입니다. 수업 1, 2가 인용한 식과 예제에 해당하는 항목은 없습니다. 수업 3이 인용한 예제 3.19에는 항목이 있습니다. 2017년판 97쪽의 $T_{ce}$는 셋째 행 넷째 열을 $130/\sqrt{2}$로 적었고, 정오표는 $160/\sqrt{2}$가 맞다고 적습니다. 정오표는 이 예제에 $T_{ad}$가 필요 없다는 점도 덧붙입니다. 2026년 12월 5일에 Octave로 다시 계산해 $160/\sqrt{2}$를 얻었고, 개정판 95쪽은 고쳐져 있습니다.
-- 영상 길이: 수업 3의 Chapter 3.3.1 영상(6분 22초)은 위키의 [영상 목록](https://hades.mech.northwestern.edu/index.php/Modern_Robotics_Videos)에 적힌 길이입니다. 2026년 12월 5일 클라우드 세션에서는 YouTube의 영상 페이지가 CAPTCHA로 막혀서 YouTube에 보이는 길이를 확인하지 못했습니다. 영상 목록의 길이는 수업 2에 적은 길이보다 1초 긴 곳이 있습니다. 3.2.3절 Part 1은 2:04와 2분 3초, 3.3.3절은 5:00과 4분 59초입니다. 그래서 학습자의 PC에서 YouTube의 길이를 다시 확인합니다.
+- 영상 길이: 수업 3의 Chapter 3.3.1 영상(6분 22초)은 위키의 [영상 목록](https://hades.mech.northwestern.edu/index.php/Modern_Robotics_Videos)에 적힌 길이입니다. 2026년 12월 5일 클라우드 세션에서는 YouTube의 영상 페이지가 CAPTCHA로 막혀서 YouTube에 보이는 길이를 확인하지 못했습니다. 영상 목록의 길이는 수업 2에 적은 길이보다 1초 긴 곳이 있습니다. 3.2.3절 Part 1은 2:04와 2분 3초, 3.3.3절은 5:00과 4분 59초입니다. 그래서 학습자의 PC에서 YouTube의 길이를 다시 확인합니다. 수업 4의 6장 영상 세 편(4분 3초, 5분 4초, 4분 47초)과 2.5절 영상(1분 35초)도 영상 목록에 적힌 길이입니다. 6장 재생목록의 13분 54초는 세 편의 합과 같습니다. 2026년 12월 6일에도 YouTube는 열어 보지 않았습니다.
+- 수업 4의 쪽: 2026년 12월 6일에 수업 4가 인용한 2장, 4장, 6장의 쪽을 두 판에서 비교했습니다. 2017년판의 PDF 쪽은 인쇄된 쪽에 18을 더한 값이고, 개정판은 20을 더한 값입니다. 그래서 4장과 6장은 PDF 쪽이 두 판에서 같고, 인쇄된 쪽은 개정판이 2쪽 작습니다. 예를 들어 6장 도입부는 2017년판 219쪽, 개정판 217쪽이고, PDF는 둘 다 237쪽입니다. 2장은 다릅니다. 예제 2.9와 그림 2.13은 두 판 모두 34쪽과 35쪽에 인쇄되어 있고, PDF 쪽은 2017년판 52, 53쪽, 개정판 54, 55쪽입니다. pdftotext로 뽑은 6장의 글을 쪽마다 비교했습니다. 두 판이 다른 곳은 그림 6.7의 첨자와 6.3절에서 식 (6.7) 다음 첫 문단뿐이고, 둘 다 아래 정오표의 항목을 고친 것입니다.
+- 수업 4와 정오표: 2026년 12월 6일에 두 정오표를 끝까지 읽었습니다. 2017년판 정오표는 판 번호(oldid) 25785(2020년 4월 14일 마지막 수정), 개정판 정오표는 26871(2024년 6월 25일)입니다. 이 위키는 판 번호를 붙인 주소(`index.php?title=...&oldid=...`)에 curl로 접속하면 HTTP 403을 돌려주어서 번호만 적습니다. 6장의 항목은 6.3절 식 (6.7) 다음 첫 문장(twist라고 부른 행렬은 twist의 se(3) 행렬 표현이라는 것), 그림 6.7의 첨자($\theta_0$은 $\theta^0$), 인쇄판의 쉼표 하나와 겹쳐 쓴 단어("corresponds to to")입니다. 수업 4가 인용한 그림 6.1, 식 (6.1)\~(6.6), 예제 2.9, 그림 2.13, 예제 4.2, 연습문제 4.2, 그림 4.12, 연습문제 6.1에 해당하는 항목은 없습니다.
+- 강의 사이트: modernrobotics.northwestern.edu의 영상 페이지마다 영상의 대본(transcript)이 있습니다. 수업 4는 [6.2절 Part 2 페이지](https://modernrobotics.northwestern.edu/nu-gm-book-resource/6-2-numerical-inverse-kinematics-part-2-of-2/)를 링크합니다. 대본은 수치 역기구학을 "a 4-joint RRRP arm"에 적용하고, 4번 반복한 뒤 남은 오차가 눈에 보이지 않는다고 말합니다. 이 팔을 SCARA라고 부르지는 않습니다. 2026년 12월 6일 클라우드 세션에서 curl로 받았습니다.
+- 틀린 곳: 6장에서 찾은 세 곳이고, 두 정오표 모두에 없습니다(2026년 12월 6일 확인). 앞의 두 곳은 쪽 그림에서 문장을 확인했습니다.
+  - 2017년판 221쪽(개정판 219쪽)의 "If $x^2 + y^2$ lies outside the range $[L_1 - L_2, L_1 + L_2]$ then no solution exists."는 길이의 제곱을 길이와 비교합니다. 219쪽이 적은 workspace의 반지름과 맞추면, $\sqrt{x^2 + y^2}$가 이 범위 밖에 있을 때 해가 없습니다. $L_1 < L_2$이면 안쪽 반지름이 $L_2 - L_1$이므로 $|L_1 - L_2| \le \sqrt{x^2 + y^2} \le L_1 + L_2$로 씁니다. 수업 4는 근호를 넣어 적고 이 문장을 경고 상자에 실었습니다.
+  - 6.5절 Summary(2017년판 235쪽, 개정판 233쪽)는 반복식을 $\dot\theta^{i+1} = \theta^i + J^\dagger(\theta^i)\mathcal{V}$로 적었습니다. 왼쪽의 점(dot)이 잘못 들어갔습니다. 230\~231쪽과 부록 A는 $\theta^{i+1}$로 씁니다.
+  - 예제 6.1의 표(2017년판 232쪽)는 둘째 반복($i = 2$)의 $\mathcal{V}_b$를 $(-0.004, 0.000, -0.004)$로 적었습니다. Octave 8.4.0에서 저장소의 `IKinBody`와 같은 반복을 하면 $(-0.003486, 0.000349, -0.003486)$이고, 셋째 자리에서 반올림하면 $-0.003$입니다. 교재처럼 반올림한 $T_{sd}$로 계산해도 $(-0.003495, 0.000348, -0.003474)$입니다. 셋째 자리의 반올림 차이이고, 세 번 반복한 뒤 허용 오차 안에 든다는 결론은 같습니다.
 - 틀린 곳: 2017년판 예제 4.1(4.1.2절)의 표는 관절 3의 $v_3$을 $(0, L_2, 0)$으로 적었습니다. 바로 위 본문의 계산 $v_3 = -\omega_3 \times q_3 = (0, -L_2, 0)$이 맞습니다. 개정판의 표는 고쳐져 있습니다.
 - 틀린 곳: 부록 D(Optimization and Lagrange Multipliers)의 마지막 예는 2017년판 598쪽, 개정판 600쪽에 있습니다. 등식 제약 $Ax = b$ 아래에서 $\frac{1}{2}x^{\mathsf T}Qx + c^{\mathsf T}x$를 최소로 만드는 문제입니다. 교재는 필요조건 $Qx + A^{\mathsf T}\lambda = -c$, $Ax = b$의 해를 $x = Gb + (I - GA)Q^{-1}c$, $\lambda = Bb + BAQ^{-1}c$로 적었습니다. 여기서 $B = (AQ^{-1}A^{\mathsf T})^{-1}$, $G = Q^{-1}A^{\mathsf T}B$입니다. 필요조건을 직접 풀면 $x = Gb - (I - GA)Q^{-1}c$, $\lambda = -Bb - BAQ^{-1}c$입니다. 교재의 해를 넣으면 $Ax = b$는 성립합니다. 그러나 $Qx + A^{\mathsf T}\lambda$는 $2A^{\mathsf T}Bb + c$가 되어 $-c$와 다릅니다. 2026년 12월 5일에 임의의 $Q$, $A$, $b$, $c$로 필요조건의 연립방정식을 풀어 비교했고, 고친 식과 일치했습니다. 같은 문단의 $Q \in \mathbb{R}^n$은 $Q \in \mathbb{R}^{n \times n}$이 맞습니다. positive-definite의 조건 $x^{\mathsf T}Qx > 0$도 $x \ne 0$인 $x$에만 요구합니다. 두 판의 정오표에는 이 항목이 없습니다(2026년 12월 5일 확인).
 - 선행지식: 위키의 Prerequisites 절에 교재를 읽는 데 필요한 배경 지식이 있습니다. 위키는 선형대수 복습 부록(Modern Robotics Linear Algebra Review)도 함께 제공합니다.
@@ -100,6 +107,9 @@ description: 수업을 만들 때 참고한 사이트를 도메인별로 모으�
 | [Epipolar geometry](https://en.wikipedia.org/w/index.php?title=Epipolar_geometry&oldid=1339202506)                                           | 1339202506 (2026-02-19) | 수업 3    |
 | [Perspective-n-Point](https://en.wikipedia.org/w/index.php?title=Perspective-n-Point&oldid=1361824110)                                       | 1361824110 (2026-06-30) | 수업 3    |
 | [Eight-point algorithm](https://en.wikipedia.org/w/index.php?title=Eight-point_algorithm&oldid=1379516489)                                   | 1379516489 (2026-10-10) | 수업 3    |
+| [Object detection](https://en.wikipedia.org/w/index.php?title=Object_detection&oldid=1385954532)                                             | 1385954532 (2026-11-16) | 수업 4    |
+| [You Only Look Once](https://en.wikipedia.org/w/index.php?title=You_Only_Look_Once&oldid=1388602079)                                         | 1388602079 (2026-11-29) | 수업 4    |
+| [Inverse kinematics](https://en.wikipedia.org/w/index.php?title=Inverse_kinematics&oldid=1380700181)                                         | 1380700181 (2026-10-17) | 수업 4    |
 
 - Robotics 문서는 학습자가 2026년 12월 5일에 보충 자료로 추가했습니다. 로봇공학 전체를 개관하는 문서입니다. 로봇 설계의 네 요소(power source, mechanical construction, control system, software), 응용 분야, 고용 문제, 연구 분야를 다룹니다. 수업 1의 더 읽을거리에 넣었습니다. 수업 2(행렬 지수)와 직접 이어지는 내용은 없습니다.
 - 틀린 곳: Robotics 문서의 Research 절은 기구학과 동역학의 용어를 교재와 다르게 설명합니다. 이 문단은 수업에 옮기지 않습니다.
@@ -148,6 +158,22 @@ description: 수업을 만들 때 참고한 사이트를 도메인별로 모으�
   - 틀린 곳: Step 3은 두 singular value가 같고 하나가 0이라는 조건을 맞춘다고 하면서 $\mathrm{diag}(s_1, s_2, 0)$을 씁니다. 이것은 rank만 2로 맞추고, $F$에 맞는 단계입니다. $E$에 가장 가까운 essential matrix는 $\mathrm{diag}((s_1+s_2)/2, (s_1+s_2)/2, 0)$으로 만듭니다.
   - 틀린 곳: 점 5쌍으로 충분하다고 쓰면서 그때 답이 최대 10개라는 것을 빠뜨렸습니다. "Hartley et al."은 인용한 논문의 저자(Li, Hartley)와 다릅니다. Nistér(2004)의 쪽 번호가 이 문서(756\~770)와 Essential matrix 문서(756\~777)에서 다릅니다.
 - 문서끼리 다른 곳: Camera matrix, Camera resectioning, Perspective-n-Point는 $x_c = Rx_w + t$로 써서 $t$가 카메라에서 본 세계 좌표계의 원점입니다. Essential matrix와 Eight-point algorithm은 $x' = R(x - t)$로 써서 $t$가 첫째 카메라에서 본 둘째 카메라의 원점입니다. camera matrix를 $C$, $M$, $P$로, image의 점을 $y$, $x$, $p_c$로 쓰는 등 기호도 다릅니다. pixel 좌표의 원점과 $v$의 방향은 어느 문서에도 없습니다.
+- 수업 4의 문서 세 편은 2026년 12월 6일에 처음부터 끝까지 읽었습니다. Object detection, You Only Look Once, Inverse kinematics입니다. 세 편 모두 수업 4의 더 읽을거리에 넣었고, 아래 논문이나 교재와 다른 곳은 더 읽을거리에도 적었습니다.
+- Object detection: 정의, 쓰임, Benchmarks 절, Methods 절로 이루어져 있습니다. Benchmarks 절은 IoU가 0.5를 넘는 예측을 true positive로 치고, AP를 precision-recall 곡선 아래 넓이로, mAP를 class마다 구한 AP의 평균으로 설명합니다. Methods 절은 신경망을 쓰지 않는 방법(Viola-Jones, SIFT, HOG)과 신경망을 쓰는 방법(R-CNN 계열, YOLO, SSD, RetinaNet, DETR 등)을 나눕니다. 첫 그림의 설명은 COCO로 학습한 YOLOv3가 80개 class를 검출한다고 씁니다.
+  - 틀린 곳: Benchmarks 절은 "The prediction with the highest IoU is a true positive if it is above threshold, else it is a false positive."라고 씁니다. 아래 CS 444 12강(슬라이드 21\~28)과 Foundations of Computer Vision 50.4.3절은 confidence가 큰 검출부터 차례로 정답 box와 맞추고, 맞춘 정답 box는 목록에서 지웁니다.
+  - 부정확한 곳: Methods 절은 신경망 방법이 feature를 따로 정하지 않고 end-to-end로 검출한다고 쓰면서 R-CNN을 그 목록에 넣었습니다. YOLO v1 논문(5쪽)은 R-CNN을 selective search, convolutional network, SVM, linear model, NMS가 이어진 여러 단계의 파이프라인으로 설명하고, 단계마다 따로 맞춰야 한다고 씁니다.
+  - 부정확한 곳: true positive의 조건을 IoU가 0.5 "above"라고 씁니다. COCO 논문(9쪽)은 "at least 0.5", YOLO v1 논문(6쪽)은 "IOU > .5"로 씁니다. 경계에서만 다릅니다. 이 문서의 mAP는 IoU threshold 하나로 구하므로, Ultralytics가 쓰는 mAP50-95(threshold 0.50\~0.95의 평균)는 이 문서만으로 설명되지 않습니다. 수업 4는 CS 444 12강의 슬라이드 37로 설명했습니다.
+  - 빠진 곳: 첫 문단의 정의는 물체의 위치를 찾는 일을 말하지 않습니다. COCO 논문(2쪽)은 검출이 어떤 class의 물체가 있다고 말하는 일과 image에서 그 위치를 찾는 일을 함께 뜻하고, 위치는 보통 bounding box로 나타낸다고 씁니다.
+  - 깨진 링크: 문서의 COCO (dataset) 링크는 List of datasets for machine-learning research 문서의 COCO 위치로 넘어가지만, 그 문서(판 1388386094, 2026-11-27)에는 지금 COCO 항목이 없습니다. COCO 행은 List of datasets in computer vision and image processing 문서(판 1388439296, 2026-11-28)에 있습니다. 그 목록은 COCO 행만 읽었으므로 수업에 인용하지 않습니다. 그 행의 Created 2015는 COCO 논문(6쪽)이 적은 2014년 공개와 다릅니다.
+- You Only Look Once: YOLO 계열의 이름의 뜻, 개요, 버전별 변화(YOLOv1, YOLOv2와 YOLO9000, YOLOv3, YOLOv4 이후)를 다룹니다. "As of 2026, versions up to YOLO26 have been released"라고 쓰고 Ultralytics 문서를 인용합니다. 아래 YOLO v1 논문(arXiv:1506.02640v5)과 대조했습니다.
+  - 틀린 곳: YOLOv1 절은 network가 $S^2$개의 조각(patch)에 같은 convolution을 따로 적용한다고 씁니다. 논문의 7×7×30 출력은 24개의 convolutional layer 뒤에 있는 두 fully connected layer에서 나오고, 논문은 box마다 image 전체의 feature를 쓴다고 씁니다(2쪽). 같은 절도 바로 뒤에서 "24 convolutional layers followed by 2 fully connected layers"라고 씁니다.
+  - 틀린 곳: confidence $c_j$를 예측한 box와 정답 box의 IoU라고 설명합니다. 논문(2쪽)은 confidence를 $\Pr(\text{Object}) \cdot \text{IOU}^{\text{truth}}_{\text{pred}}$로 정의하므로 물체가 없는 cell에서는 0입니다. 시험할 때 쓰는 class별 점수(식 (1)), 7×7×30 출력, NMS도 이 절에 없습니다.
+  - 부정확한 곳: $x_j, y_j, w_j, h_j$를 box의 중심 좌표와 폭, 높이라고만 씁니다. 논문(2\~3쪽)에서 $x, y$는 grid cell 안에서 잰 중심이고, $w, h$는 image 전체에 대한 비율이며, 넷 다 0과 1 사이의 값입니다. loss는 $\sqrt{w}$, $\sqrt{h}$를 씁니다.
+  - 부정확한 곳: 학습 문단은 정답 box를 맡은 예측 box에서 $x_j, y_j, w_j, h_j$와 class 확률 $p_i$만 학습한다고 씁니다. 논문의 loss(식 (3), 4쪽)는 그 box의 confidence도 학습하고, $\lambda_{\text{coord}} = 5$, $\lambda_{\text{noobj}} = 0.5$로 항의 무게를 정합니다. 가는 물체와 뭉툭한 물체를 $j = 2$와 $j = 1$이 나눠 맡는 예는 문서가 만든 설명이고, 논문(3쪽)은 예측 box마다 특정한 크기, 비율, class를 더 잘 맞히게 된다고만 씁니다.
+  - 틀린 곳: 정보 상자는 programming language를 Python으로 적었지만, 논문은 C로 쓴 Darknet을 썼습니다(3쪽, 참고 문헌 [26]). 정보 상자의 latest release는 YOLOv12(2025-02-20)여서 본문의 "versions up to YOLO26"과 맞지 않습니다.
+  - 확인하지 못한 곳: OverFeat의 설명, YOLOv2의 "over 9000", Apache 2.0 라이선스 문장은 인용한 자료를 읽지 않아서 확인하지 못했습니다.
+- Inverse kinematics: Generic solutions 절(analytic solution), Ortho-parallel basis and a spherical wrist 절, Numerical solutions 절(Jacobian inverse technique, heuristic methods)로 이루어져 있습니다. Jacobian inverse technique 절은 자코비안의 Moore-Penrose pseudoinverse로 $\Delta x \approx J_p^+(x_0)\Delta p$를 반복합니다. 교재 6.2절의 식 (6.6)(230쪽)과 같은 생각입니다. Ortho-parallel basis 절은 이런 산업용 로봇이 한 자세에 대해 해를 최대 8개 가질 수 있다고 씁니다.
+  - 틀린 곳: Generic solutions 절은 "If the DOF of the robot equals or exceeds that of the end effector, for example with a 7-DoF robot with 7 revolute joints, then there exist infinitely many solutions to the IK problem and an analytical solution does not exist."라고 씁니다. 같은 문단은 바로 앞에서 6자유도 로봇을 analytic solution이 있는 예로 들고, 다음 문단은 analytic solver가 주는 해가 유한하다고 씁니다. 해가 무수히 많아지는 대표적인 경우는 로봇의 자유도가 말단장치의 자유도보다 클 때이고, 교재는 이런 로봇 팔을 kinematically redundant하다고 부릅니다(221쪽). 이 문단 끝에는 2026년 2월에 붙은 출처 요청 표시(citation needed)가 있습니다.
 - 기호가 교재와 다릅니다. 예를 들어 위키백과는 $[\hat{\omega}]$를 $\mathbf{K}$나 $\hat{\omega}$로, 홈 자세의 $M$을 $g_{st}(0)$으로 씁니다. 컴퓨터 비전 문서는 $[p]$를 $[\mathbf{t}]_\times$로 씁니다. 수업에는 교재 기호로 옮깁니다.
 - 가져오는 방법: MediaWiki API(`https://en.wikipedia.org/w/api.php?action=query&prop=extracts|revisions&rvprop=ids|timestamp&explaintext=1&titles=<문서>&format=json&formatversion=2`)를 연락처를 적은 User-Agent로 부르면 본문과 판 번호를 함께 받습니다. curl로 바로 받을 수 있습니다. 2026년 12월 5일에 연락처를 적지 않은 일반 User-Agent로 부를 때 HTTP 429(요청 한도 초과)를 몇 번 받았습니다. 응답의 Retry-After 시간만큼 기다린 뒤 다시 부르면 받습니다. Wikimedia API의 요청 한도는 2026년에 새로 생겼고 바뀔 수 있다고 안내되어 있습니다.
 
@@ -223,7 +249,19 @@ MIT에서 쓴 컴퓨터 비전 교재의 웹판입니다.
   - 38.3.3절의 회전행렬 $\begin{bmatrix} \cos\theta & \sin\theta \\ -\sin\theta & \cos\theta \end{bmatrix}$는 $(1, 0)$을 $(\cos\theta, -\sin\theta)$로 보냅니다. $y$축이 위쪽이면 시계 방향의 회전이므로 그림 38.5의 설명(counterclockwise)과 맞지 않습니다.
   - 5.3.1절은 $m$이 pixel의 열(column), $n$이 행(row)을 가리킨다고 씁니다. 바로 아래 식 $n = -ax + n_0$, $m = ay + m_0$과 그림 39.5에서는 $n$이 가로, $m$이 세로입니다.
   - 그 밖에 오타와 깨진 참조가 많습니다. 예를 들어 38.2절 제목의 "Heteregenous", 39장의 "intrisic"입니다.
-- 가져오는 방법: 2026년 12월 5일 클라우드 세션에서 curl로 받았습니다. 그림은 HTML이 가리키는 PNG를 따로 받아 확인했습니다.
+- 수업 4에 쓴 곳: 2026년 12월 6일에 [50장 Object Recognition](https://visionbook.mit.edu/object_recognition_v3.html)과 [24장 Convolutional Neural Nets](https://visionbook.mit.edu/convolutional_neural_nets.html)을 참고 문헌까지 끝까지 읽었습니다. 50.4.1절(box를 두 모서리나 중심, 폭, 높이로 나타내는 두 표기), 50.4.1.2절(NMS의 순서), 50.4.2절(IoU), 50.4.4절(로봇 팔이 물체를 잡으려면 bounding box보다 자세한 자세와 모양이 필요하다는 문장), 24.8절(위치마다 답을 내는 convolutional network)입니다. 더 읽을거리에 50.4절과 24장을 넣었습니다.
+- 다루지 않는 것(수업 4): 책 전체의 검색 색인(`search.json`)으로 확인하면 YOLO는 50.4.1.4절의 한 문장에만 나옵니다. mAP, COCO의 AP@[.50:.05:.95], anchor box, DETR은 나오지 않습니다. 이런 내용은 아래 CS 444 슬라이드로 보충합니다.
+- 맞는 것으로 확인한 곳(수업 4): 50.4.1.2절의 NMS 순서, 50.4.3절에서 검출과 정답 box를 짝짓는 순서, 그림 50.18(IoU loss와 L2 loss의 비교, 수치로 다시 계산)입니다.
+- 틀린 곳(50장, 24장): 2026년 12월 6일에 찾았습니다.
+  - 50.4.3절의 recall 식은 $\sum_i \mathbb{1}(\hat{\mathbf{y}}_i > \beta)\,\mathbf{y}_i / \sum_i \mathbf{y}_i$입니다. 여기서 $i$는 검출을 세므로 분모는 맞은 검출의 수이고, 가장 낮은 threshold에서 recall이 언제나 1이 됩니다. 본문의 정의("the proportion of ground truth instances that are detected")와 그림 50.19(recall이 0.5 근처에서 멈춤)에 맞추려면 분모는 놓친 것까지 센 정답 box의 수여야 합니다.
+  - 그림 50.12의 설명은 selective search 알고리즘인데, 그림은 알고리즘 50.1(scanning window)을 다시 보여 줍니다. 그림 50.15의 설명은 cascade of classifiers인데, 그림은 알고리즘 50.2(selective search)입니다. cascade의 의사 코드는 페이지 어디에도 없습니다. 알고리즘 50.2는 후보를 $B'$개 만들고 "for i = 1, …, B"로 돕니다. 알고리즘 50.1은 $B'$까지 돕니다.
+  - 50.3.1.1절에서 식 (50.2) 다음의 "where $0>\hat{y}_c>1$"은 성립할 수 없는 조건입니다. $0 \le \hat{y}_c \le 1$이 맞습니다.
+  - 50.4.2절의 L2 box loss는 box의 모서리를 $\hat{y}_1, y_1, \hat{y}_2, y_2$로 써서, 같은 절에서 class 벡터로 쓰는 $\hat{\mathbf{y}}_i$와 기호가 겹칩니다.
+  - 50장 참고 문헌 [18]은 INRIA의 프로젝트 이름인 "P. Robotique, P. Syntim"을 저자로 적었고, "Intelligence Articielle"(Artificielle)의 철자가 틀렸습니다. [20]은 2015년의 SegNet 예비 논문(Badrinarayanan, Handa, Cipolla)과 TPAMI 39권 2481\~2495쪽의 논문(Badrinarayanan, Kendall, Cipolla, 2017)을 섞었습니다. [16]은 CVPR 2001을 "IEEE/CVF"라고 적었는데, 그때는 쓰지 않던 이름입니다.
+  - 24.8절은 둘째 convolution을 $\mathbf{w}_2 \star \mathbf{x}$로 적었습니다. 그 입력은 ReLU의 출력이므로 $\mathbf{w}_2 \star h$가 맞습니다.
+  - softmax의 부호: 24장(24.4절, 24.8절)과 9.7.3절은 softmax를 $e^{-\tau z}$, $e^{-z_j}$처럼 음의 지수로 씁니다. 9.7.3절은 $z$를 "the unnormalized log probabilities of each class"라고 부르므로 $e^{+z}$여야 합니다. PyTorch도 $e^{+z}$를 씁니다. 9.7.3절의 합은 첨자 $i$와 $k$를 섞었습니다.
+  - 오타: 50.4절의 "we apply an classifier the image patch", "does the predicted label matches", "might not appropriate", 그림 50.18 설명의 "the the", 24장의 "pointwies"(24.9절), "priniciple"(24.6절)입니다. 24.7절의 "(MLPs, Chapter 12,"는 괄호가 닫히지 않았습니다. 24장 참고 문헌 [5]는 Lamott의 Bird by Bird를 1980년 책으로 적었습니다. 이 책은 1994년에 나왔습니다.
+- 가져오는 방법: 2026년 12월 5일 클라우드 세션에서 curl로 받았습니다. 그림은 HTML이 가리키는 PNG를 따로 받아 확인했습니다. 2026년 12월 6일에도 같은 방법으로 받았습니다.
 
 ### www.cs.cmu.edu
 
@@ -240,6 +278,32 @@ Carnegie Mellon University입니다.
   - 12강 85쪽 아래 상자의 첫 줄 $K'^{-\mathsf T}EK^{-1}x = 0$은 앞의 $x'^{\mathsf T}$가 빠졌습니다. 다음 줄 $x'^{\mathsf T}(K'^{-\mathsf T}EK^{-1})x = 0$이 바른 식입니다.
   - 강의 첫 페이지의 일정표는 3월 30일(W)을 "Bag of works"로 적었습니다. "Bag of words"가 맞고, 2020년 3월 30일은 월요일입니다.
 - 가져오는 방법: 2026년 12월 5일 클라우드 세션에서 curl로 받았습니다. 수식은 슬라이드 그림에 있으므로 pdftotext로 뽑은 글과 함께 쪽 그림을 확인합니다.
+- 수업 4: 16-385(2020년 봄)에는 객체 검출 강의가 없습니다. 이름에 detection이 들어간 강의는 "Feature and corner detection" 하나입니다.
+
+### slazebni.cs.illinois.edu
+
+University of Illinois Urbana-Champaign의 Svetlana Lazebnik이 강의 자료를 올리는 페이지입니다.
+수업 4를 만들며 2026년 12월 6일에 추가했습니다.
+`AGENTS.md`의 `.edu` 도메인 규칙에 해당합니다.
+
+- 강의: [CS 444/ECE 494 Deep Learning for Computer Vision](https://slazebni.cs.illinois.edu/spring26/), 2026년 봄. 강사는 Svetlana Lazebnik입니다. 일정표가 강의 슬라이드 20개(1\~20강)를 PDF와 PPTX로 링크합니다. 라이선스는 페이지와 슬라이드 어디에도 적혀 있지 않으므로 링크만 하고 그림은 옮기지 않습니다. 슬라이드 여러 장에 "Source: J. Johnson"이 적혀 있습니다. 강의 녹화는 illinois.edu 로그인이 필요해서 받지 않았습니다.
+- 고른 이유: 검출기의 출력, IoU, NMS, precision과 recall, AP, mAP, COCO의 AP@[.50:.05:.95], two-stage와 single-stage 검출기, YOLO의 7×7×30 출력을 한 강의(12강)에서 모두 다루는 자료는 이것뿐이었습니다. 2026년 봄이 가장 최근 학기이고 20강이 모두 올라와 있습니다. 강사의 홈페이지는 이 학기를 이 강의의 페이지로 링크합니다. 앞선 학기의 페이지로 2024년 봄 판이 있습니다.
+- 비교한 다른 자료: 2026년 12월 6일에 확인했습니다.
+  - Stanford CS231n(cs231n.stanford.edu): 강의 18개의 슬라이드가 모두 올라온 가장 최근 학기는 2020년 봄입니다. 그 12강(Detection and Segmentation)은 IoU와 AP의 정의, NMS의 순서가 없습니다. single-stage 검출기 슬라이드는 SSD의 base box(anchor)를 YOLO에 섞어서, YOLO v1이 예측하지 않는 box 보정값과 배경 class를 YOLO의 출력처럼 적었습니다. 2025년 봄과 2026년 봄의 9강도 같은 슬라이드를 씁니다.
+  - CMU 16-824 Visual Learning and Recognition(2026년 가을): 검출 강의 슬라이드가 CMU 로그인이 필요한 canvas.cmu.edu에만 있어서 받지 않았습니다.
+  - Michigan EECS 498/598(Justin Johnson): 강의 페이지와 슬라이드가 HTTP 404였습니다.
+  - MIT OCW 6.8300 Advances in Computer Vision(2025년 봄): 강의 소개에 객체 검출이 없습니다. 위 Stanford CS231A(2025년 봄)와 CMU 16-385(2020년 봄)에도 객체 검출 강의가 없습니다.
+- 수업 4에 쓴 곳: [12강 Object detection: Introduction](https://slazebni.cs.illinois.edu/spring26/lec12_detection_intro.pdf)(2026년 3월 24일, 슬라이드 47장)의 슬라이드 3(검출기의 출력은 bounding box, class label, confidence score), 5\~10(IoU), 11\~17(NMS), 20\~30(precision, recall, AP, mAP), 37(COCO의 AP@[.50:.05:.95])입니다. 더 읽을거리에 12강과 [13강 Object detection cont.](https://slazebni.cs.illinois.edu/spring26/lec13_detection.pdf)(2026년 3월 26일, 슬라이드 53장)을 넣었습니다. 13강은 anchor box, Faster R-CNN, anchor를 쓰지 않는 검출기(FCOS, CornerNet, CenterNet)를 다룹니다. 두 강의를 끝까지 읽었고, 식, 표, 사진이 있는 슬라이드는 그림으로 확인했습니다.
+- AP 예의 확인: 12강 슬라이드 21\~28은 점수가 0.99, 0.95, 0.90, 0.5, 0.10인 검출 5개와 정답 box 3개로 precision-recall 곡선을 한 점씩 그립니다. 맞은 검출은 0.99, 0.95, 0.10입니다. 다시 계산하면 (precision, recall) 점은 (1, 1/3), (1, 2/3), (2/3, 2/3), (1/2, 2/3), (3/5, 1)이고 슬라이드와 같습니다. AP는 모든 점을 쓰는 interpolation으로 13/15 = 0.8667, VOC 2007의 11점 방식으로 0.8545, COCO의 101점 방식으로 0.8653입니다.
+- 틀린 곳:
+  - 12강 슬라이드 21\~28의 recall 식은 분모를 "true positive test instances"라고 적었습니다. 예는 정답 box 전체(3개)로 나누므로 분모는 정답 box의 수입니다.
+  - 12강 슬라이드 29와 30의 "AP = 0.86"은 13/15 = 0.8667을 버림한 값입니다. 반올림하면 0.87입니다.
+  - 12강 슬라이드 47의 "7x speedup over Faster R-CNN (45-155 FPS vs. 7-18 FPS)"은 대략의 값입니다. YOLO v1 논문의 숫자로는 45/7 ≈ 6.4, 155/18 ≈ 8.6입니다.
+  - 12강 슬라이드 37은 COCO의 "AP"가 이미 80개 class에 대해 평균한 값, 곧 VOC의 mAP에 해당하는 값이라는 것을 적지 않았습니다. Ultralytics가 쓰는 mAP50-95도 이 값입니다.
+  - 12강 슬라이드 44는 "Add two FC layers to predict, at each location"이라고 씁니다. YOLO v1의 두 fully connected layer는 7×7×1024 피처 맵 전체를 받으므로 cell마다의 예측이 image 전체를 봅니다(arXiv:1506.02640v5 2.1절, 그림 3). 간단히 줄인 설명으로 볼 수 있습니다.
+  - 13강 슬라이드 45와 46은 FCOS가 정답 box의 네 변까지의 거리를 L2 loss로 학습한다고 씁니다. FCOS 논문은 IoU loss를 씁니다([arXiv:1904.01355v5](https://arxiv.org/abs/1904.01355v5) 3.1절, "Lreg is the IOU loss as in UnitBox").
+  - 13강 슬라이드 15의 RPN loss는 regression 항에서 positive anchor일 때만 켜지는 계수 $p_i^*$를 빠뜨렸습니다(Faster R-CNN, [arXiv:1506.01497v3](https://arxiv.org/abs/1506.01497v3) 3.1.2절).
+- 가져오는 방법: 2026년 12월 6일 클라우드 세션에서 curl로 받고 pdftotext로 글을 뽑았습니다. 이 호스트는 가끔 JavaScript로 접속자를 확인하는 화면("One moment, please...", HTTP 200)을 돌려줍니다. 2025년 봄 페이지, 13강의 첫 요청, 몇몇 강의의 HEAD 요청이 그랬습니다. 확인 화면을 우회하지 않았고, 13강은 나중에 한 번 더 요청해서 받았습니다. 학습자의 브라우저에서도 같은 화면이 잠깐 나올 수 있습니다.
 
 ### web.stanford.edu
 
@@ -363,6 +427,78 @@ Jinyong Jeong의 블로그입니다.
     - 부정확한 곳: radial distortion을 렌즈 중앙부와 바깥 영역의 굴절률 차이로 설명합니다. Stanford CS231A 노트 1의 6절과 2025년 3강 슬라이드는 optical axis에서 멀어질수록 배율이 달라지는 현상으로 설명합니다.
   - 왜곡 모델의 꼴: 두 글은 OpenCV처럼 $x_d = x(1 + k_1r^2 + k_2r^4 + k_3r^6)$으로 곱합니다. CMU 16-385 10강과 Stanford CS231A는 $x'' = x'/\lambda$, $\lambda = 1 + k_1r^2 + \cdots$처럼 나눕니다. 같은 $k_1 > 0$이 두 꼴에서 점을 반대 방향으로 옮깁니다. $k_1 = 0.1$, $r = 0.8$이면 곱하는 꼴은 0.8512, 나누는 꼴은 0.7519입니다. 계수를 옮겨 쓸 때는 어느 꼴인지 먼저 확인합니다.
 - 가져오는 방법: 2026년 12월 4일 클라우드 세션에서 curl로 바로 받았습니다. robots.txt는 모든 경로를 허용합니다. `tools/terms/crawl.py`가 태그 페이지(`/tag/SLAM/`, `/tag/math/`, `/tag/paper/`)에서 글 주소를 모읍니다.
+
+### www.ultralytics.com, docs.ultralytics.com
+
+Ultralytics의 웹사이트와 문서 사이트입니다.
+학습자가 2026년 12월 6일에 수업 4의 요청에서 이름으로 정했습니다.
+학습자 원문: "Robot Arm에 YOLO/COCO (https://www.ultralytics.com/)를 적용한 예제 제작".
+`AGENTS.md`의 Sources 절에 학습자가 이름으로 추가한 사이트로 적었습니다.
+
+- 자료: 회사가 만든 Python 패키지 `ultralytics`와 사전 학습한 YOLO 모델의 문서, 라이선스, 블로그입니다. 수업 4의 예제(`apps/yolo-arm`)는 `ultralytics` 8.4.228과 YOLO26s의 가중치(`yolo26s.pt`)를 씁니다. 회사가 쓴 자료이므로 설명은 아래 arxiv.org의 논문과 설치한 패키지의 코드로 확인했습니다.
+- 읽은 페이지: 2026년 12월 6일에 아래 페이지를 끝까지 읽었습니다. 괄호 안은 페이지에 적힌 수정일이나 게시일입니다.
+  - 문서: [YOLO26](https://docs.ultralytics.com/models/yolo26)(2025-09-25 작성, 2026-12-06 수정), [Models](https://docs.ultralytics.com/models)(2026-10-31), [Detect](https://docs.ultralytics.com/tasks/detect)(2026-11-25), [End-to-end detection](https://docs.ultralytics.com/guides/end2end-detection)(2026-12-06), [YOLO26 training recipe](https://docs.ultralytics.com/guides/yolo26-training-recipe)(2026-10-31), [COCO](https://docs.ultralytics.com/datasets/detect/coco)(2026-11-23), [Predict](https://docs.ultralytics.com/modes/predict)(2026-11-27), [Configuration](https://docs.ultralytics.com/usage/cfg)(2026-11-30), [Quickstart](https://docs.ultralytics.com/quickstart)(2026-11-03), [FAQ](https://docs.ultralytics.com/help/FAQ)(2026-11-15), [Privacy](https://docs.ultralytics.com/help/privacy)(2026-10-31), [Contributing](https://docs.ultralytics.com/help/contributing)(2026-11-15).
+  - 웹사이트: [License](https://www.ultralytics.com/license)(날짜 없음), [AGPL-3.0 본문](https://www.ultralytics.com/legal/agpl-3-0-software-license)(2025-11-05), [Terms of Service](https://www.ultralytics.com/legal/terms-of-service)(2026-11-30).
+  - 블로그: [IoU threshold](https://www.ultralytics.com/blog/iou-threshold-nms)(2026-11-09), [YOLO26의 학습](https://www.ultralytics.com/blog/how-ultralytics-yolo26-trains-smarter-with-progloss-stal-and-musgd)(2026-01-20), [NMS를 없앤 이유](https://www.ultralytics.com/blog/why-ultralytics-yolo26-removes-nms-and-how-that-changes-deployment)(2026-01-21), [YOLO26 소개](https://www.ultralytics.com/blog/meet-ultralytics-yolo26-a-better-faster-smaller-yolo-model)(2026-04-17).
+- 수업 4에 쓴 곳: YOLO26의 발표일(2025년 9월 25일, 런던의 YOLO Vision 2025)과 공개일(2026년 1월 14일), one-to-many head와 one-to-one head의 차이, predict의 기본값(`conf` 0.25, `iou` 0.5, `max_det` 1000), `Results`와 `Boxes`의 내용, COCO의 class 번호와 데이터 구성(학습용 118,287장, 검증용 5,000장), 라이선스, 사용 통계를 끄는 방법입니다. class 번호(apple 47, orange 49, banana 46, cup 41, sports ball 32, bottle 39)는 문서의 YAML, 설치한 패키지의 `coco.yaml`, 가중치 파일에 저장된 `names` 세 곳에서 같았습니다.
+- 코드로 확인한 것: 설치한 8.4.228에서 확인했습니다.
+  - predict는 confidence가 threshold보다 큰(`>`) box만 남깁니다. `iou`의 기본값은 8.4.208(2026년 11월 8일)부터 0.5이고, 그 전에는 0.7이었습니다.
+  - box의 좌표는 원래 image의 pixel이고, 원점은 왼쪽 위, x는 오른쪽, y는 아래쪽입니다.
+  - NumPy 배열은 BGR 순서로 받습니다. MuJoCo가 그린 RGB 배열은 채널 순서를 뒤집어서 넘깁니다.
+  - 환경 변수 `YOLO_OFFLINE`을 켜면(`1`, `true`, `yes`, `on` 등) 패키지가 오프라인으로 판단해서 네트워크 확인과 사용 통계 전송을 하지 않습니다. 사용 통계는 기본으로 켜져 있고, `yolo settings sync=False`로 끕니다(Privacy 문서).
+- 가중치: 패키지는 `yolo26s.pt`를 GitHub의 [v8.4.0 release](https://github.com/ultralytics/assets/releases/download/v8.4.0/yolo26s.pt)에서 받습니다. 2026년 12월 6일에 받은 파일은 20,422,725바이트이고, SHA-256은 `646f8bc3fe0a656803d95c294f7852321748cb29d13466a1af8862e2db384a1b`입니다. `apps/yolo-arm`은 이 값이 맞을 때만 파일을 씁니다. 가중치 파일 안의 정보는 pickle 명령을 실행하지 않고 읽었습니다. 날짜 2026-01-05, 저장한 패키지 8.3.222, 라이선스 AGPL-3.0, COCO 학습 70 epoch입니다. 가중치는 저장소에 올리지 않습니다.
+- 라이선스: 패키지와 가중치는 AGPL-3.0입니다. License 페이지는 AGPL-3.0으로 쓰려면 프로젝트 전체를 AGPL-3.0으로 공개해야 하고, 공개하지 않으려면 Enterprise License가 필요하다고 씁니다. 같은 페이지의 FAQ는 내부 연구에만 써도 같다고 씁니다. AGPL-3.0 본문은 조건을 복사본의 전달(conveying, 2절)과 네트워크로 쓰게 하는 수정본(13절)에 붙입니다. 이 저장소는 AGPL-3.0으로 공개되어 있습니다. 법률 자문은 아닙니다.
+- 이용 약관: Terms of Service 7.1(7)은 허락 없이 crawler, scraper 같은 자동화 도구로 서비스와 콘텐츠를 수집하거나 저장하는 것을 금합니다. 그래서 페이지를 하나씩 받아 읽었고, 수업에는 링크만 하고 문서를 옮기지 않았습니다. YOLO26 문서의 댓글에서 Ultralytics 직원은 문서의 그림을 다시 쓰려면 허락이 필요하다고 답했습니다(2026년 11월 17일). 그래서 성능 그래프는 옮기지 않습니다. Terms of Service 14.2는 YOLO 모델의 검출 결과를 쓰기 전에 사용자가 직접 확인할 책임이 있다고 씁니다.
+- 틀린 곳과 서로 다른 곳: 2026년 12월 6일에 찾았습니다.
+  1. [COCO 문서](https://docs.ultralytics.com/datasets/detect/coco)의 "Test2017: 20,288 test-dev images"는 test-dev(20,288장)와 test2017 전체(40,670장)를 섞었습니다. 같은 페이지의 YAML은 `test-dev2017.txt # 20288 of 40670 images`로 바르게 적었습니다. 수업 4의 더 읽을거리에도 적었습니다.
+  2. [Detect 문서](https://docs.ultralytics.com/tasks/detect)는 모델을 최신 release에서 받는다고 쓰지만, 코드는 `v8.4.0` release로 고정되어 있습니다.
+  3. [IoU threshold 글](https://www.ultralytics.com/blog/iou-threshold-nms)은 `max_det`의 기본값을 300, export의 출력을 `(N, 300, 6)`으로 적었습니다. Predict 문서, End-to-end detection 문서, 코드의 `default.yaml`에서 predict와 export의 기본값은 1000입니다. 300은 학습과 검증의 기본값입니다.
+  4. 추론에 쓰는 head: YOLO26 문서, End-to-end detection 문서, training recipe, 코드는 `nms=False`를 주지 않으면 one-to-many head와 NMS를 씁니다. [YOLO26의 학습 글](https://www.ultralytics.com/blog/how-ultralytics-yolo26-trains-smarter-with-progloss-stal-and-musgd)은 추론에 one-to-one head를 쓰고 one-to-many head는 학습에만 쓴다고 적었습니다. YOLO26 문서도 한 곳에서 one-to-one head를 "the inference-time head"라고 부릅니다. NMS 글의 소제목 "Ultralytics YOLO26 is NMS-free and easy to deploy"는 `nms=False`일 때만 맞고, 같은 글이 바로 뒤에서 그 조건을 적습니다. 아래 YOLO26 논문(6쪽)은 one-to-one head에 "(default)"를 붙였습니다. 수업 4는 설치한 패키지의 동작을 따랐습니다.
+  5. 날짜: YOLO26 소개 글은 본문의 날짜가 2025년 9월 25일이지만 게시 정보의 날짜는 2026년 4월 17일이고, 본문에 2026년 1월의 공개가 적혀 있어서 나중에 고친 글입니다. NMS 글(본문 1월 15일, 게시 정보 1월 21일)과 학습 글(1월 19일, 1월 20일)도 두 날짜가 다릅니다.
+  6. 이름: 문서는 "Progressive Loss", 두 블로그 글은 "Progressive Loss Balancing (ProgLoss)"이라고 씁니다.
+  7. `Boxes` 클래스의 설명은 `xywh`를 "[x, y, width, height]"라고만 쓰고, 속성의 설명과 Detect 문서는 x, y가 중심이라고 씁니다. 코드(`xyxy2xywh`)에서도 중심입니다.
+  8. Predict 문서는 `boxes.data`를 "Raw `[x1,y1,x2,y2,conf,cls]`, plus optional track ID"라고 써서 track ID가 끝에 붙는 것처럼 읽힙니다. 코드에서 track ID는 다섯째 열(`[x1,y1,x2,y2,id,conf,cls]`)입니다. 그래서 `.xyxy`, `.conf`, `.cls`, `.id`로 읽습니다.
+  9. `save_txt`: Predict 문서와 `default.yaml`은 값이 정규화된다는 것을 적지 않았습니다. 코드는 image 크기로 나눈 `xywhn`을 쓰고, confidence는 `save_conf=True`일 때만 씁니다.
+  10. YOLO26 문서의 성능 표: 속도는 `nms=False`로 쟀지만 첫 mAP 열은 NMS를 쓴 값입니다. 각주에 CPU의 이름이 없습니다.
+  11. STAL: 학습 글은 폭이나 높이가 8 pixel보다 작은 box를 16 pixel로 늘린다고 씁니다. 설치한 코드(`utils/tal.py`)는 두 번째 stride(16 pixel)보다 작은 변을 늘리므로 8\~16 pixel인 변도 늘립니다. 학습에만 쓰는 단계입니다.
+  12. 기본값의 변화: 8.4.208(2026년 11월 8일) 전에 쓴 자료는 predict의 `iou`를 0.7로 적습니다. 지금의 기본값은 0.5입니다.
+  13. 라이선스의 범위: License 페이지의 FAQ(내부 연구에도 적용)는 회사의 정책이고, AGPL-3.0 본문은 위처럼 전달과 네트워크 사용에 조건을 붙입니다. 두 문장을 함께 적습니다.
+- 가져오는 방법: 2026년 12월 6일 클라우드 세션에서 curl로 한 페이지씩 받았습니다. 문서 사이트에는 `llms.txt`가 가리키는 Markdown 판(예: `https://docs.ultralytics.com/models/yolo26.md`)도 있습니다. 두 사이트 모두 JavaScript 없이 열리고, robots.txt는 `Allow: /`입니다. release 정보를 GitHub API(api.github.com)로 받으려는 요청은 이 세션의 GitHub 프록시가 HTTP 403으로 막았고, 우회하지 않았습니다. 가중치의 크기와 날짜는 github.com의 내려받기 주소에 보낸 HEAD 요청으로 확인했습니다.
+
+### arxiv.org
+
+논문의 공개 판(preprint)을 모은 사이트입니다.
+`AGENTS.md`의 Sources 절이 허용하는 도메인입니다.
+수업 4에서 처음으로 논문 세 편을 읽고 인용했습니다. 쪽은 PDF의 쪽이고, 세 PDF 모두 인쇄된 쪽 번호와 같습니다.
+
+- YOLO v1: Joseph Redmon, Santosh Divvala, Ross Girshick, Ali Farhadi, "You Only Look Once: Unified, Real-Time Object Detection", CVPR 2016. [arXiv:1506.02640v5](https://arxiv.org/abs/1506.02640v5)(2016년 5월 9일, 마지막 판), DOI [10.48550/arXiv.1506.02640](https://doi.org/10.48550/arXiv.1506.02640). 10쪽을 참고 문헌까지 읽었습니다.
+  - 수업 4에 쓴 곳: 1절의 robotics 문장(1쪽), $S \times S$ grid와 confidence의 정의, 식 (1)의 class별 점수, 7×7×30 출력(2쪽), box 좌표의 표현(2\~3쪽), 큰 물체와 cell 경계의 물체에서 생기는 중복 검출을 NMS로 지운다는 2.3절(4쪽)입니다.
+  - 논문 안에서 서로 다른 곳: 그림 1의 셋째 단계는 "Non-max suppression"인데, 그림 설명은 confidence로 걸러 낸다(thresholds)고 씁니다. 3절(4쪽)은 network가 NMS까지 한꺼번에 한다고 쓰지만, 2.3절과 그림 1은 NMS를 따로 둡니다. 4쪽의 "For the first epochs"는 epoch 수를 적지 않았습니다.
+  - 주의: arXiv 초록 페이지의 초록은 v5 PDF의 초록보다 예전 문장입니다. 수업은 PDF를 인용합니다. pdftotext의 기본 출력은 4쪽의 "2-3%"를 줄바꿈 때문에 "23%"로 붙입니다.
+- COCO: Tsung-Yi Lin, Michael Maire, Serge Belongie, Lubomir Bourdev, Ross Girshick, James Hays, Pietro Perona, Deva Ramanan, C. Lawrence Zitnick, Piotr Dollár, "Microsoft COCO: Common Objects in Context". [arXiv:1405.0312v3](https://arxiv.org/abs/1405.0312v3)(2015년 2월 21일, 마지막 판), DOI [10.48550/arXiv.1405.0312](https://doi.org/10.48550/arXiv.1405.0312). 15쪽을 끝까지 읽었습니다.
+  - 수업 4에 쓴 곳: 일상 장면에서 물체를 모은 이유(1쪽), 검출은 class와 위치를 함께 말하는 일이라는 정의(2쪽), 91개 category와 2014년 공개본의 80개 category(6절, 7쪽)입니다. 이 논문은 COCO의 AP@[.50:.05:.95]를 정의하지 않습니다. 7쪽은 평가 방법을 평가 서버가 완성되면 덧붙인다고 씁니다.
+  - 틀린 곳: 2쪽은 category별 개수를 "Fig. 6"에서 보라고 하지만, 그 그래프는 그림 5(a)(7쪽)입니다. 그림 6(8쪽)은 주석을 단 image의 예입니다. 8쪽 각주의 "intro"는 "into"의 오타입니다. 참고 문헌 [13]의 저자 칸이 ". Hoiem, D,"로 깨졌습니다. 초록의 "objects types"는 논문의 표현 그대로입니다.
+- YOLO26: Glenn Jocher, Jing Qiu, Mengyu Liu, Shuai Lyu, Fatih Cagatay Akyon, Muhammet Esat Kalfaoglu, "Ultralytics YOLO26: Unified Real-Time End-to-End Vision Models". [arXiv:2606.03748v1](https://arxiv.org/abs/2606.03748v1)(2026년 6월 2일, 유일한 판), DOI [10.48550/arXiv.2606.03748](https://doi.org/10.48550/arXiv.2606.03748). 저자는 모두 Ultralytics 소속입니다. 31쪽(본문 1\~17쪽, 참고 문헌 18\~21쪽, 보충 자료 S1\~S7 22\~31쪽)을 끝까지 읽었습니다.
+  - 수업 4에 쓴 곳: one-to-one head와 one-to-many head(3.2.1절, 6쪽), one-to-many head의 출력 모양 $(N, n_c + 4, 8400)$, 표 7(14쪽)의 COCO val mAP 50-95입니다. YOLO26s는 one-to-many head와 NMS로 48.6, one-to-one head로 47.8입니다. 8400은 640×640 입력과 stride 8, 16, 32에서 $80^2 + 40^2 + 20^2$입니다. 논문에 적힌 식은 아니고, 4.1절의 stride로 계산한 값입니다.
+  - 패키지와 다른 곳: 논문은 one-to-one head에 "(default)"를 붙였지만, 설치한 8.4.228과 문서는 predict의 기본값으로 one-to-many head와 NMS를 씁니다.
+  - 빠진 곳: YOLO v1 논문과 COCO 논문을 인용하지 않고(COCO 결과는 Ultralytics 문서를 인용), COCO의 class 수, 모델의 공개일, 검출의 confidence가 무엇인지 적지 않았습니다.
+  - 틀린 곳: 초록의 지연 시간 범위는 단위 앞에 쉼표가 들어가 "11.8,ms"로 깨졌습니다. 보충 자료의 표 S7은 공개한 가중치의 `o2m` 1.00/0.71과 `topk` 8/5를 적었는데, 본문(손실 가중치 0.8에서 0.1로, topk 10과 7/1)은 이 값을 설명하지 않습니다.
+  - 같은 이름의 다른 논문: arXiv에는 Ultralytics가 쓰지 않은 YOLO26 분석 논문도 있습니다(arXiv:2509.25164v5, arXiv:2601.12882v2). 첫 쪽만 읽었고 수업에는 쓰지 않았습니다.
+- 가져오는 방법: 2026년 12월 6일 클라우드 세션에서 curl로 받고 pdftotext로 글을 뽑았습니다. 줄바꿈의 하이픈과 분수는 `-layout`, `-raw` 출력과 쪽 그림으로 확인했습니다. 논문 검색은 arXiv API(`https://export.arxiv.org/api/query?search_query=all:YOLO26`)를 썼습니다.
+
+## 도구 문서
+
+수업의 예제를 설치하고 실행하는 방법을 안내하려고 링크하는 도구의 공식 문서입니다.
+수업 내용의 근거로는 쓰지 않습니다.
+
+| 도메인         | 문서                                   | 쓴 수업 |
+| -------------- | -------------------------------------- | ------- |
+| mujoco.org     | [MuJoCo](https://mujoco.org/) 홈페이지 | 수업 4  |
+| docs.astral.sh | [uv](https://docs.astral.sh/uv/) 문서  | 수업 4  |
+
+- mujoco.org: 수업 4의 장면을 그린 물리 시뮬레이터 MuJoCo의 홈페이지입니다. MuJoCo는 `AGENTS.md`가 든 로봇공학 학습 주제의 하나입니다. 예제는 PyPI의 `mujoco` 4.1.0을 씁니다.
+- docs.astral.sh: Python 프로젝트 관리 도구 uv의 문서입니다. `AGENTS.md`의 Stack 절이 모든 Python 프로젝트에 uv를 쓰도록 정하고 이 문서를 가리킵니다.
+- 가져오는 방법: 2026년 12월 6일에 두 주소가 HTTP 200으로 열리는 것을 curl로 확인했습니다.
 
 ## 참고만 하는 자료
 

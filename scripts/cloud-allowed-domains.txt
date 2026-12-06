@@ -25,3 +25,9 @@ nextjs.org
 docs.astral.sh
 fastapi.tiangolo.com
 *.browser-use.com
+ultralytics.com
+*.ultralytics.com
+mujoco.org
+download.pytorch.org
+github.com
+release-assets.githubusercontent.com

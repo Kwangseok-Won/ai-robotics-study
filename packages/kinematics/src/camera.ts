@@ -127,6 +127,47 @@ export function backProject(kInv: Mat3, pixel: Vec2, depth: number): Vec3 {
   return [ray[0] * depth, ray[1] * depth, ray[2] * depth]
 }
 
+export interface PixelRay {
+  /** The camera's origin p_sc, where every ray starts. */
+  origin: Vec3
+  /** R_sc K^{-1} (u, v, 1): the ray direction in {s}, scaled so that its z_c is 1. */
+  direction: Vec3
+  /** K^{-1} (u, v, 1): the same direction in {c}. */
+  directionCamera: Vec3
+}
+
+/**
+ * The ray of points that project to pixel (u, v): x_s = p_sc + t R_sc K^{-1} (u, v, 1)
+ * for t > 0. Because the third entry of K^{-1} (u, v, 1) is 1, t is the depth z_c.
+ */
+export function pixelRay(kInv: Mat3, tsc: Mat4, pixel: Vec2): PixelRay {
+  const { r, p } = transToRp(tsc)
+  const directionCamera = mulVec3(kInv, [pixel[0], pixel[1], 1])
+  return { origin: p, direction: mulVec3(r, directionCamera), directionCamera }
+}
+
+/**
+ * Where the ray meets the plane z_s = height: t = (height - p_z) / d_z. Returns null
+ * when the ray is parallel to the plane or meets it behind the camera (t <= 0).
+ */
+export function intersectPlaneZ(
+  ray: PixelRay,
+  height: number
+): { point: Vec3; t: number } | null {
+  const dz = ray.direction[2]
+  if (Math.abs(dz) < 1e-12) return null
+  const t = (height - ray.origin[2]) / dz
+  if (!(t > 0)) return null
+  return {
+    point: [
+      ray.origin[0] + t * ray.direction[0],
+      ray.origin[1] + t * ray.direction[1],
+      ray.origin[2] + t * ray.direction[2],
+    ],
+    t,
+  }
+}
+
 /**
  * Pose T_sc of a camera standing in a floor frame {s} (z_s up). With pan = tilt = 0 the
  * camera looks along x_s, the image x axis points along -y_s and the image y axis along
