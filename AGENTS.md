@@ -87,6 +87,7 @@ Besides deciding terms, their content goes into a lesson wherever the core mater
 
 ## Learning material
 
+- When a lesson relies on a reference, teach the part the learner needs at the point of use. Explain the concept in your own words and include the relevant equation, worked step or diagram. Cite the original section, page or timestamp there so the learner can verify it and continue reading.
 - Every lesson ships with at least one visual, interactive exercise. Build it in `packages/widgets`, and give the learner numbered steps that say what to change and what to watch.
 - The numbers a widget shows must be tested. Run the Modern Robotics MATLAB library (`third_party/modern-robotics/matlab`, MIT) in GNU Octave to write reference cases under `packages/kinematics/fixtures`, and compare the TypeScript results with them in vitest (`pnpm --filter @workspace/kinematics test`). Also test any value the lesson text quotes.
 - GNU Octave and Scilab replace MATLAB. Put an Octave version and, where the syntax allows, a Scilab version of each worked example under `content/lessons/code`, run both, and quote the real output in the lesson.
@@ -97,6 +98,7 @@ Besides deciding terms, their content goes into a lesson wherever the core mater
 ## Korean terminology and math
 
 - The learner's rule: "LLM식 어색한 번역 어투를 곧이곧대로 쓰지 말고 업계 관례에 알맞는 용어와 MathJax 표현을 우선시한다".
+- Use the learner's exact spellings `Scene` (장면), `joint` (관절) and `End-effector` (말단장치 or 말단 장치) throughout learner-facing prose, headings, figures, exercises and widget controls, including accessible labels. Apply them in compound terms as well, for example `joint 각도` and `End-effector 좌표계`. Explain their meaning in Korean on first use where needed. Keep source titles, verbatim quotations, corpus counts and code identifiers in their original form.
 - Use the terms in `content/lessons/glossary.md`. Its counts come from nine of the [terminology-rule sites](#terminology-rule-sites): the four WikiDocs books 22010, 6651, 14021 and 9091, the ttlab robotics tag, Techrraforming, the pasus post, the pythonprogramming.net series and Jinyong Jeong's blog. WikiDocs book 5942 joins at the next recount on the learner's PC.
 - For a term that is not in the glossary, count its variants with `tools/terms/count_terms.py` (corpus from `tools/terms/crawl.py`, and `tools/terms/tf_collect.py` run through browser-harness for the Techrraforming single-page app), choose by the rules at the top of the glossary, and add a row with the counts. The corpora are not committed. A cloud session may fetch the sites it reaches with `crawl.py --only <groups>` and keep the saved counts of the others with `count_terms.py --carry-over`, but a new term needs every corpus, so count it on the learner's PC.
 - Never invent a Korean rendering for a term that the sources do not use. Keep the textbook's English term next to it instead.

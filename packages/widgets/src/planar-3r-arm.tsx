@@ -133,7 +133,7 @@ export function Planar3RArm({
           className={styles.canvas}
           viewBox={`${-half} ${-half} ${2 * half} ${2 * half}`}
           role="img"
-          aria-label={`말단장치 위치 x ${fmt(pose.x, 3)}, y ${fmt(pose.y, 3)}, 방향 ${fmtDeg(pose.phi, 1)}도`}
+          aria-label={`End-effector 위치 x ${fmt(pose.x, 3)}, y ${fmt(pose.y, 3)}, 방향 ${fmtDeg(pose.phi, 1)}도`}
         >
           <g transform="scale(1,-1)">
             {gridLines.map((g) => (
@@ -233,7 +233,7 @@ export function Planar3RArm({
 
         <div className={styles.panel}>
           <fieldset className={styles.controls}>
-            <legend>관절 각도 (도)</legend>
+            <legend>joint 각도 (도)</legend>
             {JOINT_LABELS.map((n, i) => (
               <div key={n} className={styles.control}>
                 <label htmlFor={`${id}-range-${n}`}>
@@ -334,8 +334,8 @@ export function Planar3RArm({
         </div>
       </div>
       <figcaption className={styles.caption}>
-        φ는 말단장치 좌표계 {"{4}"}의 방향입니다. 화면의 φ는 −180도에서 180도
-        사이로 줄여서 보여 줍니다.
+        φ는 End-effector 좌표계 {"{4}"}의 방향입니다. 화면의 φ는 −180도에서
+        180도 사이로 줄여서 보여 줍니다.
       </figcaption>
     </figure>
   )
