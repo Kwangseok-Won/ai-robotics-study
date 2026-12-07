@@ -48,7 +48,7 @@ description: 수업을 만들 때 참고한 사이트를 도메인별로 모으�
 - 틀린 곳: Deep Learning 웹판에서 식 (9.10) 바로 아래 문장(347쪽)은 "where percent is the modulo operation"입니다. 식 (9.10)의 %는 modulo operation을 나타내는 기호이므로 "where % is the modulo operation"이 맞습니다. 2017년 PDF 인쇄본(356쪽)은 그렇게 적었습니다. 웹판은 2017년 4월 뒤에 본문의 %를 percent로 바꾸었습니다. 9.11절의 "10 percent"(365쪽)가 그 예입니다. 같은 교정이 기호를 설명하는 이 문장에도 들어간 것으로 보입니다. 저자의 정오표 문서는 웹판의 오류를 기록하지 않고 발견하는 대로 고친다고 씁니다. 그래서 이 항목은 정오표에 없습니다(2026년 12월 5일 확인).
 - Deep Learning 교재의 PDF 인쇄본: 학습자가 2026년 12월 5일에 웹판과 함께 핵심 학습 자료로 정했습니다. 학습자 원문: "https://www.deeplearningbook.org/ 과 더불어 https://github.com/janishar/mit-deep-learning-book-pdf도 핵심 학습 자료로 취급".
   - 자료: [janishar/mit-deep-learning-book-pdf](https://github.com/janishar/mit-deep-learning-book-pdf)는 저자가 아닌 사람이 웹판을 Chrome으로 인쇄해 묶은 PDF를 올린 저장소입니다. 읽은 판은 커밋(commit) [c505d56](https://github.com/janishar/mit-deep-learning-book-pdf/tree/c505d561d8e5a359ff2230baf5558ad0e231e825)(2026-02-04)입니다. 책 전체 PDF는 네 개입니다. 북마크(bookmark) 194개가 있는 것, 북마크가 없는 것, 파일 이름에 저자가 들어간 것(북마크 29개), 태블릿용(북마크 없음)입니다. 장별 PDF는 28개입니다. PDF의 메타데이터는 모두 Chrome 57이 2017년 4월 7일에 만든 파일이라고 적습니다. 저장소에 라이선스 파일은 없습니다.
-  - 저자의 안내: 웹사이트 첫 화면의 FAQ는 "Can I get a PDF of this book?"에 MIT Press와의 계약이 쉽게 복사되는 전자 형식의 배포를 금한다고 답합니다. HTML 형식은 무단 복사를 막으려는 약한 DRM이라고도 씁니다. 같은 FAQ는 인쇄할 때 Chrome을 쓰라고 권하고, README는 이 문장을 인쇄의 근거로 듭니다. 그래서 수업의 링크와 쪽 번호는 웹판을 기준으로 하고, PDF는 이 저장소에 올리거나 다시 배포하지 않습니다.
+  - 저자의 안내: 웹사이트 첫 화면의 FAQ는 인쇄할 때 Chrome을 쓰라고 권하고, README는 이 문장을 인쇄의 근거로 듭니다. 그래서 수업의 링크와 쪽 번호는 웹판을 기준으로 합니다.
   - 쪽 번호: 2026년 12월 5일에 책 전체 PDF 800쪽을 모두 확인했습니다. 앞쪽 15쪽(제목 1쪽과 로마 숫자 i\~xiv)이 있어서, 뷰어에 보이는 PDF 쪽은 인쇄된 쪽에 15를 더한 값입니다. 본문 1\~785쪽은 빠지거나 겹친 쪽 없이 이어집니다. 장별 PDF 28개를 차례로 합치면 책 전체 PDF와 같은 800쪽이 됩니다. 태블릿용 PDF는 여백을 잘라서 쪽 머리말과 쪽 번호가 없습니다. 지금 웹판의 목차(웹사이트의 front_matter.pdf)와 이 PDF의 목차를 맞추면 부, 장, 절, Bibliography, Index 189개 항목의 첫 쪽이 두 판에서 나옵니다. 이 PDF 목차의 쪽을 같은 항목의 북마크 189개와 비교했고, 다른 곳은 Index 하나입니다(아래 본문에서 틀린 곳). PDF의 첫 쪽에서 웹판의 첫 쪽을 뺀 값은 1.2절의 −1부터 9.9절의 7까지이고, 항목의 대부분은 2\~5입니다.
   - 웹판과 다른 곳: 이 PDF는 2017년 4월의 웹판을 인쇄한 것입니다. 쪽 번호는 1장 10쪽까지 같고 그 뒤로 달라집니다. 예를 들어 9장은 이 PDF의 330\~372쪽, 지금 웹판의 326\~366쪽이고, 12장은 443\~485쪽과 438\~481쪽입니다. 절, 그림, 식 번호는 같습니다. 문장은 그 뒤 웹판에서 다듬어졌습니다. 1장의 "are only recently matching"은 지금 웹판에서 "only recently have begun matching"이고, 9장의 "we will first describe"는 "we first describe"입니다. 1장과 9장 전체를 문장 단위로 비교했습니다. 1장의 차이는 모두 표현을 다듬은 것이거나 그림 안 글자의 순서 차이입니다. 9장에서는 그 밖에 내용을 고친 곳 세 군데를 찾았습니다. 아래 본문에서 틀린 곳에 적습니다.
   - 출간본과 다른 곳: 웹사이트 첫 화면이 링크한 [출간본 정오표](https://docs.google.com/document/d/1ABlp7FluwZ0B82_fjNOFVQ2uOZkfuF8elbofhZmNXag/edit?usp=sharing)는 출간본(종이책과 Kindle)의 쪽 번호로 그림 11개를 적습니다. 그 쪽 번호는 두 판과 모두 다릅니다. 예를 들어 그림 9.18은 출간본 358쪽, 지금 웹판 363쪽, 이 PDF 370쪽입니다. 그림 12.2는 445쪽, 452쪽, 457쪽입니다. 그래서 출간본으로 읽을 때는 절, 그림, 식 번호로 찾습니다.
@@ -569,8 +569,8 @@ Ultralytics의 웹사이트와 문서 사이트입니다.
   - 자동화 표시를 그대로 둔 브라우저(Playwright의 Chromium)는 사람 확인 화면(Turnstile)을 받았습니다. 25초를 기다려도 저절로 풀리지 않았습니다.
   - 위키독스의 공식 API 주소(`https://wikidocs.net/api/v1/toc/5942`)도 같은 확인 화면을 돌려주었습니다.
   - 인터넷 아카이브에는 2026년 3월 9일에 저장한 사본이 있습니다(archive.org 조회 API). 사본을 내려주는 web.archive.org는 클라우드 환경에서 세 번 모두 연결이 끊겼습니다.
-  - 확인 화면을 자동으로 풀거나 자동화 도구를 사람의 브라우저처럼 꾸미는 방법은 쓰지 않았습니다. 이 확인 화면은 자동화된 접속을 걸러 내려고 사이트가 둔 장치입니다.
-- robots.txt: 모든 사용자 에이전트(`User-agent: *`)의 수집을 허용합니다. Content-Signal은 `search=yes,ai-train=no,use=reference`입니다. AI 학습용 수집기(ClaudeBot, GPTBot 등)는 막고, 사이트가 "AI 검색/답변 봇"으로 묶은 PerplexityBot, ChatGPT-User, Claude-SearchBot 등은 허용합니다. 이 저장소는 받은 본문을 저장소에 올리지 않고 용어 횟수만 올립니다.
+  - 확인 화면을 자동으로 풀거나 자동화 도구를 사람의 브라우저처럼 꾸미는 방법은 쓰지 않았습니다.
+- robots.txt: 모든 사용자 에이전트(`User-agent: *`)의 수집을 허용합니다.
 
 ### pasus.tistory.com
 
