@@ -88,6 +88,72 @@ pnpm --filter docs exec docusaurus start --port 3001
 
 어느 밝기에서도 본문 글자는 배경과 4.5:1 이상, 위젯의 선과 점은 3:1 이상의 명암비(contrast ratio)를 유지합니다. `pnpm test`가 실행하는 `packages/display/test/contrast.test.ts`가 두 사이트의 색을 1% 간격으로 모두 계산해 확인합니다.
 
+### 1.4 styled-jsx와 편집기의 구문 강조
+
+두 판(`apps/web`, `apps/docs`)과 공유 위젯(`packages/widgets`)의 컴포넌트에는 styled-jsx(https://github.com/vercel/styled-jsx)로 CSS를 직접 쓸 수 있습니다. styled-jsx는 Next.js에 들어 있는 CSS-in-JS 라이브러리입니다. Docusaurus 판과 위젯 패키지에는 Next.js 16.4.6에 들어 있는 것과 같은 5.1.6을 의존성으로 넣었습니다. `<style jsx>` 안의 규칙은 그 컴포넌트가 그린 요소에만 적용됩니다. 빌드할 때 styled-jsx가 그 요소와 선택자에 `jsx-`로 시작하는 클래스를 붙이기 때문입니다. Next.js의 안내서는 https://nextjs.org/docs/app/guides/css-in-js#styled-jsx 입니다. 실제로 쓰는 곳은 수업 4의 교재 그림을 그리는 `packages/widgets/src/textbook-figure.tsx`입니다. 그림 칸의 격자 배치를 `<style jsx>`로 정합니다.
+
+```tsx
+"use client"
+
+import css from "styled-jsx/css"
+
+// Rules kept outside the component. The editor extensions highlight them too.
+const frame = css`
+  .card {
+    border: 1px solid var(--border);
+    border-radius: 0.5rem;
+  }
+`
+
+export function Card({ title }: { title: string }) {
+  return (
+    <div className="card">
+      <p>{title}</p>
+      <style jsx>{frame}</style>
+      <style jsx>{`
+        p {
+          margin: 0;
+          color: var(--muted-foreground);
+        }
+      `}</style>
+    </div>
+  )
+}
+```
+
+쓸 때 지킬 점은 다음과 같습니다.
+
+- 파일 첫 줄에 `"use client"`를 씁니다. Next.js 판에서 styled-jsx는 클라이언트 컴포넌트(Client Component)에서만 동작합니다. 서버 컴포넌트(Server Component)에서 쓰면 `pnpm build`가 `'styled-jsx' cannot be imported from a Server Component module` 오류를 내고 멈춥니다. 공유 위젯도 Next.js 판에서 그려지므로 같은 줄을 씁니다. 수업 본문을 그리는 `components/lesson-view.tsx`는 서버 컴포넌트입니다. 그래서 수업 본문의 CSS는 지금처럼 `app/lessons/lesson.css`에 둡니다.
+- `jsx-` 클래스는 그 컴포넌트의 JSX에 직접 쓴 요소에만 붙습니다. 자식 컴포넌트가 그린 요소에는 붙지 않으므로, 그 요소를 꾸미려면 `:global()`로 감싸거나 자식 컴포넌트에 스타일을 둡니다.
+- `<style jsx global>`의 규칙은 페이지 전체에 적용됩니다. 선택자 하나만 전역으로 쓰려면 `.card :global(.btn)`처럼 `:global()`로 감쌉니다.
+- 위젯은 CSS Modules(`*.module.css`)를 그대로 써도 됩니다. 이미 있는 CSS Modules를 옮길 필요는 없습니다.
+- 위젯 패키지의 `src/styled-jsx.d.ts`가 `<style>`에 `jsx`, `global` 속성의 타입을 더합니다. 그래서 `pnpm typecheck`가 위젯의 `<style jsx>`를 받아들입니다.
+
+정적 HTML에 CSS를 넣는 방법은 두 판이 다릅니다. 이 단계가 있어서 정적 HTML이 열리자마자, JavaScript가 꺼져 있어도 스타일이 적용됩니다.
+
+- Next.js 판: `app/layout.tsx`의 `StyledJsxRegistry`(`components/styled-jsx-registry.tsx`)가 빌드 중에 모은 CSS를 HTML의 `<head>`에 넣습니다. 이것을 빼면 HTML에는 클래스 이름만 남고 CSS는 JavaScript 파일에만 들어갑니다.
+- Docusaurus 판: JavaScript를 Babel로 변환합니다. `apps/docs/babel.config.js`에 styled-jsx의 Babel 플러그인을 넣었습니다. Docusaurus의 `future.v4`가 켜는 SWC 변환에는 styled-jsx 변환이 없어서, `docusaurus.config.ts`에서 `future.faster.swcJsLoader`만 껐습니다. Rspack 같은 다른 Docusaurus Faster 설정은 그대로입니다.
+- Docusaurus 판: `src/theme/Root.tsx`가 서버 렌더링 중에 모은 CSS를 페이지 내용 뒤에 `<style id="__jsx-...">`로 씁니다. JavaScript가 켜지면 `src/styled-jsx-client.ts`가 하이드레이션(hydration) 전에 이 요소를 `<head>`로 옮깁니다. styled-jsx는 id로 이 요소를 찾고, 같은 CSS를 다시 넣지 않습니다.
+- Docusaurus 판: pnpm은 `apps/docs`와 `packages/widgets`에 styled-jsx를 한 벌씩 따로 설치합니다. 서버 렌더링에서 CSS를 모으려면 모든 컴포넌트가 같은 벌을 써야 합니다. 그래서 `docusaurus.config.ts`의 `styled-jsx` 플러그인이 번들(bundle) 안의 모든 `styled-jsx` import를 `apps/docs`의 것으로 보냅니다.
+
+편집기마다 템플릿 문자열 안의 CSS에 색을 입히는 방법이 있습니다. styled-jsx README의 Syntax Highlighting 절이 그 목록입니다. 이 저장소는 그중 VS Code 확장(extension) 두 개를 권장 확장(recommended extensions)으로 `.vscode/extensions.json`에 적어 두었습니다. 이 저장소를 VS Code로 처음 열면 설치를 권하는 알림이 뜹니다. 알림을 닫았다면 명령 팔레트(Ctrl+Shift+P)에서 **Extensions: Show Recommended Extensions**를 실행합니다(https://code.visualstudio.com/docs/configure/extensions/extension-marketplace#_workspace-recommended-extensions). 터미널에서 설치해도 됩니다.
+
+```bash
+code --install-extension Divlo.vscode-styled-jsx-syntax
+code --install-extension Divlo.vscode-styled-jsx-languageserver
+```
+
+| 확장                                     | 하는 일                                                                                                                                                       |
+| ---------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `Divlo.vscode-styled-jsx-syntax`         | 구문 강조(syntax highlighting). `<style jsx>`, `<style jsx global>`, `<style global jsx>`와 `css`, `css.global`, `css.resolve` 태그 안의 CSS에 색을 입힙니다. |
+| `Divlo.vscode-styled-jsx-languageserver` | 같은 자리에서 CSS 자동 완성, 마우스를 올리면 나오는 설명, 색 선택기, 빠른 수정을 제공합니다.                                                                  |
+
+- 구문 강조는 위의 세 가지 `<style>` 태그를 그 모양 그대로 쓸 때 적용됩니다. 속성을 더 붙이면 강조되지 않습니다.
+- styled-jsx에는 `/* css */` 주석을 붙이는 방법이 없습니다. 이 확장도 그런 템플릿 문자열은 강조하지 않습니다. 컴포넌트 밖에 CSS를 둘 때는 `styled-jsx/css`의 `css` 태그를 씁니다.
+- Prettier(`pnpm format`)는 `<style jsx>`와 `css` 태그 안의 CSS도 들여쓰기와 줄바꿈을 정리합니다. `/* css */` 주석을 붙인 템플릿 문자열은 정리하지 않습니다.
+- WebStorm 같은 JetBrains IDE에서는 `<style jsx>` 바로 위 줄에 `{/*language=CSS*/}` 주석을 씁니다. 그러면 그 블록에 CSS 강조와 자동 완성이 계속 적용됩니다.
+- 두 확장의 마지막 판은 2022-02-19에 나온 1.3.1입니다. 라이선스는 MIT이고 VS Code 1.50 이상에 설치됩니다. VSCodium처럼 Open VSX(https://open-vsx.org/)를 쓰는 편집기에서도 같은 이름으로 설치됩니다.
+
 ## 2. 검사하기
 
 ```bash
@@ -265,6 +331,8 @@ MUJOCO_GL=egl uv run --no-project --python 3.12 --with mujoco==3.17.0 python <�
 
 2026-12-04에 이 방법으로 이 PC에 점검 세션을 만들어 세 프로그램을 창 없이 실행했습니다. 6분 26초 걸렸습니다.
 
+2026-12-07에는 이 PC의 원격 제어 환경이 `C:\opt` 폴더였습니다. 이 환경은 Claude 데스크톱 앱 18.35363.2.0이 제공합니다. 이 앱은 Microsoft Store를 거치지 않고 설치 파일로 설치한 MSIX 패키지(Windows 앱 설치 형식)입니다. 클라우드 세션이 이 환경에 점검 세션을 만들었고, 그 세션은 데스크톱 앱에 들어 있는 Claude Code 2.1.335로 실행되어 2분 남짓 만에 끝났습니다. 이 PC의 폴더를 클라우드 세션에 직접 연결하는 방법은 아직 쓸 수 없습니다. 원격 제어 목록의 `opt` 폴더가 클라우드 세션에 제공되지 않기 때문입니다(5절).
+
 | 프로그램          | 확인한 결과                                                                                                                                                                                                                                     |
 | ----------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
 | GNU Octave 11.3.0 | 수업 예제 출력이 같습니다. 그림은 `octave.exe --no-gui`와 qt 그래픽 툴킷(graphics toolkit)으로 PNG를 저장했습니다. `octave-cli.exe`의 기본 툴킷 fltk는 보이지 않는 figure를 저장하지 못했고, gnuplot을 지정해도 figure는 fltk로 만들어졌습니다. |
@@ -282,15 +350,16 @@ MUJOCO_GL=egl uv run --no-project --python 3.12 --with mujoco==3.17.0 python <�
 
 ## 5. 문제 해결
 
-| 증상                                                                       | 원인과 해결                                                                                                                                                                                                                         |
-| -------------------------------------------------------------------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| Codex Cloud 환경 준비가 "Environment setup encountered a problem"으로 끝남 | 저장소가 SHA-256 형식이면 Codex Cloud가 준비하지 못합니다. `git rev-parse --show-object-format`의 결과가 `sha1`인지 확인합니다. 이 저장소는 2026-12-04에 SHA-1로 옮겼고, 원래 저장소는 `ai-robotics-study-sha256`으로 보관했습니다. |
-| 휴대폰에서 이 PC 환경이 오프라인으로 보임                                  | 원격 제어가 꺼져 있습니다. 4.3의 명령으로 다시 켭니다.                                                                                                                                                                              |
-| 휴대폰 사이트에 새 수업이 보이지 않음                                      | 배포가 아직 끝나지 않았거나 실패했습니다. `gh run list --workflow pages.yml`로 상태를 보고, 실패했으면 `gh run view <id> --log-failed`로 원인을 봅니다.                                                                             |
-| Next.js 빌드가 글꼴을 내려받지 못함                                        | `next/font/google` 대신 `geist` 패키지의 로컬 글꼴을 씁니다.                                                                                                                                                                        |
-| 도구가 `/tmp`를 `C:\tmp`로 읽음                                            | `C:/Users/user/AppData/Local/...`처럼 Windows 경로를 넘깁니다.                                                                                                                                                                      |
-| Scilab에서 `-nwni` 옵션 오류                                               | 지원이 끝난 옵션입니다. `-nb -quit -f`를 씁니다.                                                                                                                                                                                    |
-| `pnpm install`이 빌드 스크립트를 건너뛰었다고 경고함                       | `pnpm-workspace.yaml`의 `allowBuilds`에 패키지별 허용 여부를 적습니다.                                                                                                                                                              |
+| 증상                                                                       | 원인과 해결                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                              |
+| -------------------------------------------------------------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| Codex Cloud 환경 준비가 "Environment setup encountered a problem"으로 끝남 | 저장소가 SHA-256 형식이면 Codex Cloud가 준비하지 못합니다. `git rev-parse --show-object-format`의 결과가 `sha1`인지 확인합니다. 이 저장소는 2026-12-04에 SHA-1로 옮겼고, 원래 저장소는 `ai-robotics-study-sha256`으로 보관했습니다.                                                                                                                                                                                                                                                                                                                                                      |
+| 클라우드 세션이 원격 제어 목록의 `opt` 폴더를 쓰지 못함(not_available)     | 이 PC가 그 폴더를 클라우드 세션에 제공하지 않는 상태입니다. 원인은 확실하지 않습니다. `C:\opt`는 숨김 폴더가 아니고 홈 폴더 아래도 아니므로, 남은 원인 후보는 두 가지입니다. Claude 데스크톱 앱을 최신 판으로 업데이트합니다. 앱의 업데이트 확인 기능을 쓰거나, https://claude.ai/download 의 설치 파일로 다시 설치합니다. 그리고 Claude 데스크톱 앱의 Settings, Claude Code, Remote Control 화면에서 `opt` 폴더 항목과, 클라우드 세션이 이 PC에서 명령을 실행하도록 허용되어 있는지 확인합니다. 그동안에는 클라우드 세션이 이 PC의 원격 제어 환경에 세션을 만들어 작업을 맡깁니다(4.4). |
+| 휴대폰에서 이 PC 환경이 오프라인으로 보임                                  | 원격 제어가 꺼져 있습니다. 4.3의 명령으로 다시 켭니다.                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                   |
+| 휴대폰 사이트에 새 수업이 보이지 않음                                      | 배포가 아직 끝나지 않았거나 실패했습니다. `gh run list --workflow pages.yml`로 상태를 보고, 실패했으면 `gh run view <id> --log-failed`로 원인을 봅니다.                                                                                                                                                                                                                                                                                                                                                                                                                                  |
+| Next.js 빌드가 글꼴을 내려받지 못함                                        | `next/font/google` 대신 `geist` 패키지의 로컬 글꼴을 씁니다.                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                             |
+| 도구가 `/tmp`를 `C:\tmp`로 읽음                                            | `C:/Users/user/AppData/Local/...`처럼 Windows 경로를 넘깁니다.                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                           |
+| Scilab에서 `-nwni` 옵션 오류                                               | 지원이 끝난 옵션입니다. `-nb -quit -f`를 씁니다.                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                         |
+| `pnpm install`이 빌드 스크립트를 건너뛰었다고 경고함                       | `pnpm-workspace.yaml`의 `allowBuilds`에 패키지별 허용 여부를 적습니다.                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                   |
 
 ## 6. 이 PC에 있는 다른 도구
 

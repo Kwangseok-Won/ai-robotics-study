@@ -1,0 +1,8 @@
+{
+  // styled-jsx (apps/web): CSS highlighting and completion inside <style jsx>
+  // and the css tags of styled-jsx/css. README section 1.4 explains them.
+  "recommendations": [
+    "Divlo.vscode-styled-jsx-syntax",
+    "Divlo.vscode-styled-jsx-languageserver"
+  ]
+}
