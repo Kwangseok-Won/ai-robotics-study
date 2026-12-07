@@ -1,6 +1,6 @@
 # HANDOFF
 
-마지막 갱신: 2026-12-07 12:01 KST. 작업자: Hermes(데스크톱 앱).
+마지막 갱신: 2026-12-07 17:56 KST. 작업자: Claude Code 클라우드 세션(29번 진행 중).
 
 ## YOLO 로봇 팔 수업 수정 (2026-12-06)
 
@@ -62,8 +62,13 @@
 26. 로봇 팔(robot arm)에 Ultralytics YOLO(COCO로 학습한 객체 검출 모델)를 적용한 예제를 만듭니다. 학습자 원문: "Robot Arm에 YOLO/COCO (https://www.ultralytics.com/)를 적용한 예제 제작". 수업 4와 Python 예제 `apps/yolo-arm`을 만들어 브랜치 `claude/keen-davinci-l8if32`에 push했습니다. 27번에서 PR #5로 main에 합칩니다.
 27. 26번의 수업 4와 예제를 PR로 main에 합치고 사이트에 올립니다. 학습자 원문: "PR 및 merge하여 사이트에 올릴 것". PR #5로 main에 합칩니다.
 28. 학습 자료를 만들 때 참고하는 wikidocs.net 주소들을 Hermes에서 Retrieval fallback으로 조회합니다. 학습자 원문: "학습자료 생성에 참고하는 wikidocs.net 주소들을 hermes를 통해서 Retrieval fallback으로 조회". 클라우드 세션(Codex)에서는 프록시가 wikidocs.net을 막아서, 학습자가 그 대화를 학습자 PC의 Hermes로 옮겼습니다. 완료했습니다.
+29. Docusaurus 판(`apps/docs`)에서 수식이 있는 페이지마다 콘솔에 나는 React 하이드레이션(hydration) 오류 #418의 원인을 고칩니다. 수식은 두 사이트에서 지금과 똑같이 보여야 합니다. 요청 원문: "Fix the cause so the pages hydrate without errors."
 
 ## 상태
+
+- 29번: 2026-12-07 17:45 KST부터 Claude Code 클라우드 세션에서 합니다. 브랜치는 `claude/dazzling-lamport-ocido7`입니다.
+  - 원인: rehype-mathjax가 수식이 있는 문서의 끝에 MathJax CSS를 담은 `<style>`을 넣습니다. Docusaurus의 HTML 최소화(swc, `minifyCss: true`)가 정적 HTML 안의 이 CSS만 줄이고, 클라이언트 번들에는 원래 글자가 남습니다. 그래서 하이드레이션 때 두 글자가 달라 #418이 납니다. `docusaurus build --dev`로 만든 빌드의 오류 문구에서 두 글자를 확인했습니다.
+  - 진행: `<style>`을 MDX 트리에서 빼고 같은 CSS를 모든 페이지의 `<head>`에 넣는 수정을 하고 있습니다.
 
 - 28번: 2026-12-07 11:44부터 12:01 KST까지 학습자 PC의 Hermes(데스크톱 앱)에서 했습니다.
   - 대상: 용어 규칙 사이트인 WikiDocs 책 다섯 권(22010, 6651, 14021, 9091, 5942)의 목차와, `tools/terms/terms_counts.json`이 표기의 예로 적은 WikiDocs 81쪽입니다.
