@@ -1,3 +1,5 @@
+import { createRequire } from "node:module"
+import path from "node:path"
 import { themes as prismThemes } from "prism-react-renderer"
 import type { Config, LoadContext, Plugin } from "@docusaurus/types"
 import type * as Preset from "@docusaurus/preset-classic"
@@ -110,6 +112,26 @@ function mathjaxStyleSheet(): Plugin {
   }
 }
 
+// styled-jsx (README section 1.4). Babel scopes <style jsx> blocks
+// (babel.config.js), src/theme/Root.tsx writes their CSS into the static HTML,
+// and src/styled-jsx-client.ts moves it into <head> before hydration. The registry
+// of Root.tsx collects only the CSS of components that import the same copy of
+// styled-jsx, but pnpm installs one copy per set of resolved peer dependencies
+// (apps/docs and packages/widgets get different ones), so every import of
+// styled-jsx in the bundle goes to the copy of this app.
+const styledJsxDir = path.dirname(
+  createRequire(import.meta.url).resolve("styled-jsx/package.json")
+)
+
+function styledJsx(): Plugin {
+  return {
+    name: "styled-jsx",
+    configureWebpack() {
+      return { resolve: { alias: { "styled-jsx": styledJsxDir } } }
+    },
+  }
+}
+
 const config: Config = {
   title: "AI 로보틱스 학습 노트",
   tagline: "Modern Robotics와 Deep Learning을 따라가는 학습 노트",
@@ -117,6 +139,9 @@ const config: Config = {
 
   future: {
     v4: true,
+    // Babel in place of SWC for JavaScript, for styled-jsx (babel.config.js).
+    // The other Docusaurus Faster options stay on with v4.
+    faster: { swcJsLoader: false },
   },
 
   url: "https://kwangseok-won.github.io",
@@ -133,8 +158,8 @@ const config: Config = {
     locales: ["ko"],
   },
 
-  plugins: [displaySettings, mathjaxStyleSheet],
-  clientModules: ["./src/display-sync.ts"],
+  plugins: [displaySettings, mathjaxStyleSheet, styledJsx],
+  clientModules: ["./src/display-sync.ts", "./src/styled-jsx-client.ts"],
 
   presets: [
     [

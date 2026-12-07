@@ -10,7 +10,8 @@
     "typecheck": "tsc --noEmit"
   },
   "dependencies": {
-    "@workspace/kinematics": "workspace:*"
+    "@workspace/kinematics": "workspace:*",
+    "styled-jsx": "5.1.6"
   },
   "peerDependencies": {
     "react": ">=19"

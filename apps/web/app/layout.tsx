@@ -2,6 +2,7 @@ import type { Metadata } from "next"
 import localFont from "next/font/local"
 
 import "@workspace/ui/globals.css"
+import { StyledJsxRegistry } from "@/components/styled-jsx-registry"
 import { ThemeProvider } from "@/components/theme-provider"
 import { displayInlineScript } from "@workspace/display"
 import { cn } from "@workspace/ui/lib/utils"
@@ -47,7 +48,9 @@ export default function RootLayout({
         <script dangerouslySetInnerHTML={{ __html: displayInlineScript() }} />
       </head>
       <body>
-        <ThemeProvider>{children}</ThemeProvider>
+        <StyledJsxRegistry>
+          <ThemeProvider>{children}</ThemeProvider>
+        </StyledJsxRegistry>
       </body>
     </html>
   )

@@ -1,3 +1,5 @@
+"use client"
+
 import example from "./modern-robotics/figure-2-13.webp"
 import exercise from "./modern-robotics/figure-4-12.webp"
 
@@ -53,23 +55,13 @@ export function TextbookFigure({ number }: { number: keyof typeof figures }) {
   const { page, pdfPage, panels } = figures[number]
   return (
     <figure>
-      <div
-        style={{
-          display: "grid",
-          gridTemplateColumns:
-            "repeat(auto-fit, minmax(min(100%, 15rem), 1fr))",
-          maxWidth: panels.length === 1 ? "27rem" : "38rem",
-          gap: "0.75rem",
-          alignItems: "end",
-        }}
-      >
+      <div className={panels.length === 1 ? "panels single" : "panels"}>
         {panels.map(({ image, width, height, alt }) => (
           <img
             key={alt}
             src={typeof image === "string" ? image : image.src}
             width={width}
             height={height}
-            style={{ width: "100%", height: "auto" }}
             alt={alt}
             loading="lazy"
           />
@@ -84,6 +76,26 @@ export function TextbookFigure({ number }: { number: keyof typeof figures }) {
           2017년 5월 공개본 {page}쪽, 그림 {number}
         </a>
       </figcaption>
+      {/* styled-jsx (README section 1.4): these rules apply to this component only. */}
+      <style jsx>{`
+        .panels {
+          display: grid;
+          grid-template-columns: repeat(
+            auto-fit,
+            minmax(min(100%, 15rem), 1fr)
+          );
+          gap: 0.75rem;
+          align-items: end;
+          max-width: 38rem;
+        }
+        .single {
+          max-width: 27rem;
+        }
+        .panels img {
+          width: 100%;
+          height: auto;
+        }
+      `}</style>
     </figure>
   )
 }
