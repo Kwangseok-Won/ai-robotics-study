@@ -1,6 +1,6 @@
 # HANDOFF
 
-마지막 갱신: 2026-12-07 20:01 KST. 작업자: Claude Code(클라우드 세션).
+마지막 갱신: 2026-12-07 20:02 KST. 작업자: Claude Code(클라우드 세션).
 
 ## YOLO 로봇 팔 수업 수정 (2026-12-06)
 
@@ -63,7 +63,7 @@
 27. 26번의 수업 4와 예제를 PR로 main에 합치고 사이트에 올립니다. 학습자 원문: "PR 및 merge하여 사이트에 올릴 것". PR #5로 합쳤고 Pages 배포와 온라인 확인을 마쳤습니다.
 28. 학습 자료를 만들 때 참고하는 wikidocs.net 주소들을 Hermes에서 Retrieval fallback으로 조회합니다. 학습자 원문: "학습자료 생성에 참고하는 wikidocs.net 주소들을 hermes를 통해서 Retrieval fallback으로 조회". 클라우드 세션(Codex)에서는 프록시가 wikidocs.net을 막아서, 학습자가 그 대화를 학습자 PC의 Hermes로 옮겼습니다. 완료했습니다.
 29. styled-jsx가 구문 강조(syntax highlighting)를 해 주는 확장이나 `/* css */` 같은 방법을 제공하면 이 프로젝트에 도입합니다. 학습자 원문: "[styled-jsx](https://nextjs.org/blog/styling-next-with-styled-jsx)가 syntax highlighting을 해 주는 Extension이나 /* css */ 같은 방법을 제공한다면, `ai-robotics-study` 프로젝트에 도입". 함께 준 문서는 https://nextjs.org/docs/app/guides/css-in-js#styled-jsx 입니다. Next.js 판에 도입하고 VS Code 권장 확장을 더해 브랜치에 push했습니다. 30번에서 PR #7로 main에 합쳤습니다.
-30. 29번의 작업을 PR로 main에 합치고 배포합니다. Docusaurus 판에도 styled-jsx를 넣습니다. 18번 상태에 적은 `opt` 폴더 문제를 해결합니다. 학습자 원문: "PR - merge - 배포", "docusaurus 판에도 styled-jsx", "`HANDOFF.md` 상태 18번 접속: 에서 원격 제어 목록의 PC 폴더 `opt`는 여전히 클라우드 세션에 제공되지 않아서(not_available) PC로 넘기지 못했습니다. 해결하시오". PR #7(https://github.com/Kwangseok-Won/ai-robotics-study/pull/7)로 main에 합치고 배포를 확인했습니다. Copilot 리뷰가 찾은 규칙 문장은 후속 PR로 고칩니다.
+30. 29번의 작업을 PR로 main에 합치고 배포합니다. Docusaurus 판에도 styled-jsx를 넣습니다. 18번 상태에 적은 `opt` 폴더 문제를 해결합니다. 학습자 원문: "PR - merge - 배포", "docusaurus 판에도 styled-jsx", "`HANDOFF.md` 상태 18번 접속: 에서 원격 제어 목록의 PC 폴더 `opt`는 여전히 클라우드 세션에 제공되지 않아서(not_available) PC로 넘기지 못했습니다. 해결하시오". PR #7(https://github.com/Kwangseok-Won/ai-robotics-study/pull/7)로 main에 합치고 배포를 확인했습니다. Copilot 리뷰가 찾은 규칙 문장은 PR #8(https://github.com/Kwangseok-Won/ai-robotics-study/pull/8)로 고칩니다.
 
 ## 상태
 
@@ -91,6 +91,7 @@
   - Pages: 합친 커밋의 Pages workflow(https://github.com/Kwangseok-Won/ai-robotics-study/actions/runs/47804506978)가 성공했습니다. 빌드는 56초, 배포는 15초 걸렸고 19:54 KST에 끝났습니다. 로그에서 시험 133개(kinematics 82개, display 51개), 출처 검사(호스트 27개), 물결표 검사(파일 7개)가 통과한 것을 확인했습니다. Docusaurus 빌드가 내는 `localStorage` 경고(ExperimentalWarning)는 바꾸기 전 실행에도 있던 Node.js 경고입니다.
   - 온라인 확인: 배포된 두 사이트에서 Playwright 검사 72개 항목(페이지 56개, 그림 8개, 실습 단계 8개)이 통과했습니다. 콘솔 오류는 이미 알려진 React #418뿐입니다. 수업 4의 교재 그림도 두 사이트, JavaScript 켬과 끔, 밝은 테마와 다크 테마, 390 px와 1280 px에서 읽었습니다. Next.js 판은 `<head>`에 `__jsx-396545e119c8c1b8`을 두었습니다. Docusaurus 판은 JavaScript를 끄면 `#__docusaurus` 안에, 켜면 `<head>`에 `__jsx-2367011271`을 두었습니다. 읽은 값 2,628개 가운데 2,624개가 로컬 빌드와 같았습니다. 나머지 4개는 #418 오류 메시지이고, 메시지에 든 주소(127.0.0.1과 github.io)만 다릅니다.
   - Copilot 리뷰: PR을 만들자 GitHub의 Copilot 코드 리뷰(https://github.com/Kwangseok-Won/ai-robotics-study/actions/runs/47804376761)가 자동으로 돌았고, 합친 뒤인 19:59 KST에 의견 하나를 남겼습니다(https://github.com/Kwangseok-Won/ai-robotics-study/pull/7#discussion_r4824297929). AGENTS.md가 styled-jsx를 쓰는 모든 파일에 `"use client"`를 쓰라고 하는데, `apps/docs`에서는 이 줄이 아무 뜻이 없다는 지적입니다. 맞는 지적입니다. `apps/docs/src/theme/Root.tsx`도 styled-jsx를 쓰지만 이 줄이 없습니다. AGENTS.md는 `apps/web`과 `packages/widgets`의 파일에만 쓰라고 고치고, README 1.4절에 Docusaurus 판에서는 이 줄이 아무 일도 하지 않는다고 더했습니다.
+  - 후속 PR: https://github.com/Kwangseok-Won/ai-robotics-study/pull/8 (20:02 KST). 위의 규칙 고침과 합친 뒤의 기록(7309b23), 이 기록을 담았습니다. 빌드가 읽지 않는 AGENTS.md, README.md, HANDOFF.md만 바뀝니다. PR #7처럼 squash로 합칩니다.
 - 29번: 2026-12-07 18:14부터 18:43 KST까지 Claude Code 클라우드 세션에서 했습니다. styled-jsx를 Next.js 판에 도입하고 VS Code 권장 확장을 더했습니다. 브랜치 `claude/keen-davinci-l8if32`에 push했습니다.
   - 계획: styled-jsx 5.1.6의 README, Next.js의 CSS-in-JS 안내서와 블로그 글을 끝까지 읽고, README가 든 편집기 확장을 확인합니다. 지원이 있으면 Next.js 판에 안내서의 style registry를 넣고, VS Code 권장 확장 목록(`.vscode/extensions.json`)을 더합니다. Docusaurus 판과 공유 위젯(`packages/widgets`)에서 `<style jsx>`가 어떻게 되는지 빌드로 확인합니다.
   - 조사: styled-jsx 5.1.6의 README(설치된 판, https://github.com/vercel/styled-jsx)를 끝까지 읽었습니다. Syntax Highlighting 절이 편집기별 방법을 듭니다. VS Code는 구문 강조 확장 `Divlo.vscode-styled-jsx-syntax`와 자동 완성 확장 `Divlo.vscode-styled-jsx-languageserver`, JetBrains IDE는 `{/*language=CSS*/}` 주석입니다. 그 밖에 Atom, Emmet, Vim 항목이 있습니다. `/* css */` 주석 방식은 없습니다.
