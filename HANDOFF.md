@@ -1,6 +1,6 @@
 # HANDOFF
 
-마지막 갱신: 2026-12-07 18:14 KST. 작업자: Claude Code(클라우드 세션).
+마지막 갱신: 2026-12-07 18:36 KST. 작업자: Claude Code(클라우드 세션).
 
 ## YOLO 로봇 팔 수업 수정 (2026-12-06)
 
@@ -62,12 +62,24 @@
 26. 로봇 팔(robot arm)에 Ultralytics YOLO(COCO로 학습한 객체 검출 모델)를 적용한 예제를 만듭니다. 학습자 원문: "Robot Arm에 YOLO/COCO (https://www.ultralytics.com/)를 적용한 예제 제작". 수업 4와 Python 예제 `apps/yolo-arm`을 만들어 브랜치 `claude/keen-davinci-l8if32`에 push했습니다. 27번에서 PR #5로 main에 합쳤고 사이트에 올렸습니다.
 27. 26번의 수업 4와 예제를 PR로 main에 합치고 사이트에 올립니다. 학습자 원문: "PR 및 merge하여 사이트에 올릴 것". PR #5로 합쳤고 Pages 배포와 온라인 확인을 마쳤습니다.
 28. 학습 자료를 만들 때 참고하는 wikidocs.net 주소들을 Hermes에서 Retrieval fallback으로 조회합니다. 학습자 원문: "학습자료 생성에 참고하는 wikidocs.net 주소들을 hermes를 통해서 Retrieval fallback으로 조회". 클라우드 세션(Codex)에서는 프록시가 wikidocs.net을 막아서, 학습자가 그 대화를 학습자 PC의 Hermes로 옮겼습니다. 완료했습니다.
-29. styled-jsx가 문법 강조(syntax highlighting)를 해 주는 확장이나 `/* css */` 같은 방법을 제공하면 이 프로젝트에 도입합니다. 학습자 원문: "[styled-jsx](https://nextjs.org/blog/styling-next-with-styled-jsx)가 syntax highlighting을 해 주는 Extension이나 /* css */ 같은 방법을 제공한다면, `ai-robotics-study` 프로젝트에 도입". 함께 준 문서는 https://nextjs.org/docs/app/guides/css-in-js#styled-jsx 입니다.
+29. styled-jsx가 구문 강조(syntax highlighting)를 해 주는 확장이나 `/* css */` 같은 방법을 제공하면 이 프로젝트에 도입합니다. 학습자 원문: "[styled-jsx](https://nextjs.org/blog/styling-next-with-styled-jsx)가 syntax highlighting을 해 주는 Extension이나 /* css */ 같은 방법을 제공한다면, `ai-robotics-study` 프로젝트에 도입". 함께 준 문서는 https://nextjs.org/docs/app/guides/css-in-js#styled-jsx 입니다. Next.js 판에 도입하고 VS Code 권장 확장을 더해 브랜치에 push했습니다. PR은 학습자가 요청할 때 만듭니다.
 
 ## 상태
 
-- 29번: 2026-12-07 18:14 KST부터 Claude Code 클라우드 세션에서 합니다.
+- 29번: 2026-12-07 18:14부터 18:36 KST까지 Claude Code 클라우드 세션에서 했습니다. styled-jsx를 Next.js 판에 도입하고 VS Code 권장 확장을 더했습니다. 브랜치 `claude/keen-davinci-l8if32`에 push했습니다.
   - 계획: styled-jsx 5.1.6의 README, Next.js의 CSS-in-JS 안내서와 블로그 글을 끝까지 읽고, README가 든 편집기 확장을 확인합니다. 지원이 있으면 Next.js 판에 안내서의 style registry를 넣고, VS Code 권장 확장 목록(`.vscode/extensions.json`)을 더합니다. Docusaurus 판과 공유 위젯(`packages/widgets`)에서 `<style jsx>`가 어떻게 되는지 빌드로 확인합니다.
+  - 조사: styled-jsx 5.1.6의 README(설치된 판, https://github.com/vercel/styled-jsx)를 끝까지 읽었습니다. Syntax Highlighting 절이 편집기별 방법을 듭니다. VS Code는 구문 강조 확장 `Divlo.vscode-styled-jsx-syntax`와 자동 완성 확장 `Divlo.vscode-styled-jsx-languageserver`, JetBrains IDE는 `{/*language=CSS*/}` 주석입니다. 그 밖에 Atom, Emmet, Vim 항목이 있습니다. `/* css */` 주석 방식은 없습니다.
+  - 조사: Next.js 안내서(https://nextjs.org/docs/app/guides/css-in-js#styled-jsx)와 블로그 글(https://nextjs.org/blog/styling-next-with-styled-jsx, 2019-03-28)을 끝까지 읽었습니다. nextjs.org는 curl에 403(Vercel challenge)으로 답해서, 설치된 Next.js 16.4.6의 문서와 일반 headless Chromium으로 읽었습니다.
+  - 조사: 두 확장의 Marketplace 정보와 VSIX를 받아 읽었습니다. 둘 다 2022-02-19의 1.3.1이고 MIT 라이선스이며 VS Code 1.50 이상에 설치됩니다. Marketplace 설치 수는 15,883과 24,773, Open VSX 내려받기 수는 9,624와 3,738입니다(Open VSX에서 둘 다 verified). 구문 강조 확장의 문법 파일(`syntaxes/jsx-styled.json`)에는 규칙이 두 개뿐입니다. 하나는 `<style jsx>`, `<style global jsx>`, `<style jsx global>`이고, 다른 하나는 `css`, `css.global`, `css.resolve` 태그입니다. 이 문법은 `.js`, `.ts`, `.jsx`, `.tsx` 문법에 주입됩니다.
+  - 조사: VS Code 문서(https://code.visualstudio.com/docs/configure/extensions/extension-marketplace)에서 `.vscode/extensions.json`의 권장 확장은 저장소를 처음 열 때 설치 알림을 띄운다는 것을 확인했습니다. 표기 "구문 강조"는 Microsoft Learn 한국어판(https://learn.microsoft.com/ko-kr/visualstudio/extensibility/language-configuration)을 따랐고, 29번 요청 줄의 "문법 강조"도 고쳤습니다.
+  - 시험(임시 파일로 빌드하고 지웠습니다): registry 없이 `<style jsx>`를 쓰면 Next.js 판의 정적 HTML에는 `jsx-` 클래스만 있고 CSS는 없었습니다. CSS는 JavaScript chunk에만 들어갔습니다. 안내서의 registry를 넣으니 `<head>`에 `<style id="__jsx-...">` 두 개가 들어갔습니다. JavaScript를 끈 Chromium에서도 켰을 때와 같은 색이 계산되었고, 범위 밖 문단의 색은 그대로였습니다.
+  - 시험: 서버 컴포넌트에서 쓰면 `next build`가 `'styled-jsx' cannot be imported from a Server Component module` 오류로 멈춥니다. 공유 위젯에 `<style jsx>`를 넣고 Docusaurus 판을 빌드하니 빌드는 성공했습니다. 그러나 위젯 안의 `p { color }`가 위젯 밖 문단에도 적용되었습니다(둘 다 rgb(7, 8, 9)). 같은 코드에서 `@workspace/widgets`와 `docs`의 typecheck는 `Property 'jsx' does not exist` 오류를 냅니다. Pages workflow는 typecheck를 돌리지 않으므로, 이 오류는 push 전의 `pnpm typecheck`에서 잡힙니다.
+  - 시험: Prettier 3.10.1은 `<style jsx>`와 `css` 태그 안의 CSS를 정리했습니다. `/* css */` 주석을 붙인 템플릿 문자열은 그대로 두었습니다. registry를 넣으면 Next.js 판의 JavaScript가 853,743바이트에서 862,296바이트로 8,553바이트 늘어납니다. 수업 4 페이지가 받는 스크립트도 같은 양만큼 늘어납니다. 지금은 styled-jsx를 쓰는 컴포넌트가 없어서 HTML에 들어가는 스타일은 없습니다.
+  - 바꾼 파일: `apps/web/components/styled-jsx-registry.tsx`(새 파일), `apps/web/app/layout.tsx`, `.vscode/extensions.json`(새 파일), `.gitignore`(`.vscode` 안에서는 `extensions.json`만 공유), README 1.4절, AGENTS.md의 스택 규칙입니다.
+  - 결정: 기존 스타일은 옮기지 않았습니다. 수업 본문의 CSS(`apps/web/app/lessons/lesson.css`)는 서버 컴포넌트가 그리는 MDX에 적용되고, 클라이언트 컴포넌트 네 개는 Tailwind 클래스만 씁니다. 공유 위젯은 CSS Modules를 그대로 씁니다. Docusaurus 판에서도 쓰는 방법은 다음 단계 29에 적었습니다.
+  - 확인: `pnpm format:check`, 물결표 검사(수업 7개, README와 HANDOFF), 출처 검사(호스트 27개), `pnpm test`(kinematics 82개, display 51개), `pnpm lint`, `pnpm typecheck`, `apps/yolo-arm`의 pytest 8개가 통과했습니다. README의 예제 코드는 `apps/web`에 임시로 넣어 `tsc`와 Prettier 검사를 통과시킨 뒤 지웠습니다.
+  - 확인: 두 사이트를 Pages 경로로 새로 빌드하고 Playwright 검사 72개 항목(페이지 56개, 그림 8개, 실습 단계 8개)을 통과했습니다. 26번의 검사 스크립트는 PR #6에서 바뀐 표기(joint, End-effector)와 수업 4의 실습 두 개에 맞게 고쳐 썼습니다. 콘솔 오류는 이미 알려진 React #418뿐입니다.
+  - 자료의 오류: 블로그 글의 Alert 예제는 `props.type`을 읽는데, 사용 예는 `variant="warning"`을 넘깁니다. 그대로 쓰면 배경이 회색으로 남습니다. 글은 그 배경 `#fff3cd`를 orange라고 부르지만 실제로는 연한 노란색(색상각 46°)입니다. theme 예제는 정의하지 않은 `theme.colors.light`를 씁니다. `pages/_app.js` 예제의 `Container`는 지금의 `next/app`(16.4.6)에 없습니다. styled-jsx README에는 "let us now"(know) 오타가 있습니다.
 - 28번: 2026-12-07 11:44부터 12:01 KST까지 학습자 PC의 Hermes(데스크톱 앱)에서 했습니다.
   - 대상: 용어 규칙 사이트인 WikiDocs 책 다섯 권(22010, 6651, 14021, 9091, 5942)의 목차와, `tools/terms/terms_counts.json`이 표기의 예로 적은 WikiDocs 81쪽입니다.
   - 경로: 학습자 요청대로 Retrieval fallback 1단계(browser-harness의 기본 데몬인 Edge)로 열었습니다. 목차는 탭에서 열고, 81쪽은 같은 탭에서 같은 출처 요청(fetch)으로 1.5초 간격으로 받았습니다. 본문은 `tools/terms/crawl.py`와 같은 함수로 뽑았습니다. 이때 확인 화면은 나오지 않았습니다. 처음에 curl로 보낸 요청 여섯 번도 HTTP 200이었습니다.
@@ -295,6 +307,8 @@
 26. 학습자 PC의 브라우저에서 수업 4의 영상 네 편의 길이를 YouTube로 확인합니다(26번, 22번과 같은 방법). 수업에는 위키의 영상 목록에 적힌 4분 3초, 5분 4초, 4분 47초, 1분 35초를 적었습니다.
 27. 수업 4에서 영어로 둔 용어의 한국어 표기를 PC에서 셉니다(9번, 11번, 14번과 함께 합니다). 후보는 bounding box, confidence, threshold, IoU, NMS, back-projection, analytic solution, basin of attraction, pseudoinverse, workspace, configuration, twist입니다.
 28. 완료했습니다. 27번에서 PR #5(https://github.com/Kwangseok-Won/ai-robotics-study/pull/5)로 main에 합쳤습니다. Pages workflow의 결과와 온라인 확인은 27번 상태에 적었습니다.
+29. 선택: Docusaurus 판과 공유 위젯에서도 styled-jsx를 쓸지 정합니다(29번). 쓰려면 Docusaurus의 JS loader에 styled-jsx 변환을 넣어야 합니다. 예를 들어 `future.v4`가 켠 `future.faster.swcJsLoader`를 끄고 Babel 설정에 `styled-jsx/babel`을 더합니다. 그리고 서버 렌더링 때 모은 CSS를 HTML에 넣는 코드를 `src/theme/Root`에 더하고, 위젯 패키지에 styled-jsx 타입을 더합니다. 지금은 CSS Modules로 충분해서 하지 않았습니다.
+30. 학습자 PC의 VS Code에서 이 저장소를 열고 권장 확장 두 개를 설치합니다(29번). README 1.4절의 예제를 `.tsx` 파일에 붙여 CSS에 색이 입혀지고 자동 완성이 뜨는지 확인합니다. 클라우드 세션에는 VS Code가 없어서 확장의 문법 파일만 확인했습니다.
 
 ## 실행 방법
 

@@ -88,6 +88,64 @@ pnpm --filter docs exec docusaurus start --port 3001
 
 어느 밝기에서도 본문 글자는 배경과 4.5:1 이상, 위젯의 선과 점은 3:1 이상의 명암비(contrast ratio)를 유지합니다. `pnpm test`가 실행하는 `packages/display/test/contrast.test.ts`가 두 사이트의 색을 1% 간격으로 모두 계산해 확인합니다.
 
+### 1.4 styled-jsx와 편집기의 구문 강조
+
+Next.js 판(`apps/web`)의 컴포넌트에는 styled-jsx(https://github.com/vercel/styled-jsx)로 CSS를 직접 쓸 수 있습니다. styled-jsx는 Next.js에 들어 있는 CSS-in-JS 라이브러리입니다. 따로 설치하지 않습니다. `<style jsx>` 안의 규칙은 그 컴포넌트가 그린 요소에만 적용됩니다. 빌드할 때 styled-jsx가 그 요소와 선택자에 `jsx-`로 시작하는 클래스를 붙이기 때문입니다. Next.js의 안내서는 https://nextjs.org/docs/app/guides/css-in-js#styled-jsx 입니다.
+
+```tsx
+"use client"
+
+import css from "styled-jsx/css"
+
+// Rules kept outside the component. The editor extensions highlight them too.
+const frame = css`
+  .card {
+    border: 1px solid var(--border);
+    border-radius: 0.5rem;
+  }
+`
+
+export function Card({ title }: { title: string }) {
+  return (
+    <div className="card">
+      <p>{title}</p>
+      <style jsx>{frame}</style>
+      <style jsx>{`
+        p {
+          margin: 0;
+          color: var(--muted-foreground);
+        }
+      `}</style>
+    </div>
+  )
+}
+```
+
+쓸 때 지킬 점은 다음과 같습니다.
+
+- 파일 첫 줄에 `"use client"`를 씁니다. styled-jsx는 클라이언트 컴포넌트(Client Component)에서만 동작합니다. 서버 컴포넌트(Server Component)에서 쓰면 `pnpm build`가 `'styled-jsx' cannot be imported from a Server Component module` 오류를 내고 멈춥니다. 수업 본문을 그리는 `components/lesson-view.tsx`는 서버 컴포넌트입니다. 그래서 수업 본문의 CSS는 지금처럼 `app/lessons/lesson.css`에 둡니다.
+- `<style jsx global>`의 규칙은 페이지 전체에 적용됩니다. 선택자 하나만 전역으로 쓰려면 `.card :global(.btn)`처럼 `:global()`로 감쌉니다.
+- `app/layout.tsx`의 `StyledJsxRegistry`(`components/styled-jsx-registry.tsx`)가 빌드 중에 모은 CSS를 HTML의 `<head>`에 넣습니다. 그래서 정적 HTML이 열리자마자 스타일이 적용됩니다. 이것을 빼면 HTML에는 클래스 이름만 남고 CSS는 JavaScript 파일에만 들어갑니다.
+- 공유 위젯(`packages/widgets`)과 Docusaurus 판에서는 쓰지 않습니다. 위젯은 지금처럼 CSS Modules(`*.module.css`)를 씁니다. Docusaurus 판은 `<style jsx>`를 변환하지 않으므로, 그 안의 CSS가 범위 없이 페이지 전체에 퍼집니다. 위젯 안에 `p { color: ... }`를 넣어 빌드해 보니 위젯 밖 문단의 색까지 바뀌었습니다. 이런 코드는 `pnpm typecheck`가 `Property 'jsx' does not exist` 오류로 알려 줍니다.
+
+편집기마다 템플릿 문자열 안의 CSS에 색을 입히는 방법이 있습니다. styled-jsx README의 Syntax Highlighting 절이 그 목록입니다. 이 저장소는 그중 VS Code 확장(extension) 두 개를 권장 확장(recommended extensions)으로 `.vscode/extensions.json`에 적어 두었습니다. 이 저장소를 VS Code로 처음 열면 설치를 권하는 알림이 뜹니다. 알림을 닫았다면 명령 팔레트(Ctrl+Shift+P)에서 **Extensions: Show Recommended Extensions**를 실행합니다(https://code.visualstudio.com/docs/configure/extensions/extension-marketplace#_workspace-recommended-extensions). 터미널에서 설치해도 됩니다.
+
+```bash
+code --install-extension Divlo.vscode-styled-jsx-syntax
+code --install-extension Divlo.vscode-styled-jsx-languageserver
+```
+
+| 확장                                     | 하는 일                                                                                                                                                       |
+| ---------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `Divlo.vscode-styled-jsx-syntax`         | 구문 강조(syntax highlighting). `<style jsx>`, `<style jsx global>`, `<style global jsx>`와 `css`, `css.global`, `css.resolve` 태그 안의 CSS에 색을 입힙니다. |
+| `Divlo.vscode-styled-jsx-languageserver` | 같은 자리에서 CSS 자동 완성, 마우스를 올리면 나오는 설명, 색 선택기, 빠른 수정을 제공합니다.                                                                  |
+
+- 구문 강조는 위의 세 가지 `<style>` 태그를 그 모양 그대로 쓸 때 적용됩니다. 속성을 더 붙이면 강조되지 않습니다.
+- styled-jsx에는 `/* css */` 주석을 붙이는 방법이 없습니다. 이 확장도 그런 템플릿 문자열은 강조하지 않습니다. 컴포넌트 밖에 CSS를 둘 때는 `styled-jsx/css`의 `css` 태그를 씁니다.
+- Prettier(`pnpm format`)는 `<style jsx>`와 `css` 태그 안의 CSS도 들여쓰기와 줄바꿈을 정리합니다. `/* css */` 주석을 붙인 템플릿 문자열은 정리하지 않습니다.
+- WebStorm 같은 JetBrains IDE에서는 `<style jsx>` 바로 위 줄에 `{/*language=CSS*/}` 주석을 씁니다. 그러면 그 블록에 CSS 강조와 자동 완성이 계속 적용됩니다.
+- 두 확장의 마지막 판은 2022-02-19에 나온 1.3.1입니다. 라이선스는 MIT이고 VS Code 1.50 이상에 설치됩니다. VSCodium처럼 Open VSX(https://open-vsx.org/)를 쓰는 편집기에서도 같은 이름으로 설치됩니다.
+
 ## 2. 검사하기
 
 ```bash
