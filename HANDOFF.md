@@ -1,6 +1,6 @@
 # HANDOFF
 
-마지막 갱신: 2026-12-07 12:01 KST. 작업자: Hermes(데스크톱 앱).
+마지막 갱신: 2026-12-07 18:14 KST. 작업자: Claude Code(클라우드 세션).
 
 ## YOLO 로봇 팔 수업 수정 (2026-12-06)
 
@@ -62,9 +62,12 @@
 26. 로봇 팔(robot arm)에 Ultralytics YOLO(COCO로 학습한 객체 검출 모델)를 적용한 예제를 만듭니다. 학습자 원문: "Robot Arm에 YOLO/COCO (https://www.ultralytics.com/)를 적용한 예제 제작". 수업 4와 Python 예제 `apps/yolo-arm`을 만들어 브랜치 `claude/keen-davinci-l8if32`에 push했습니다. 27번에서 PR #5로 main에 합쳤고 사이트에 올렸습니다.
 27. 26번의 수업 4와 예제를 PR로 main에 합치고 사이트에 올립니다. 학습자 원문: "PR 및 merge하여 사이트에 올릴 것". PR #5로 합쳤고 Pages 배포와 온라인 확인을 마쳤습니다.
 28. 학습 자료를 만들 때 참고하는 wikidocs.net 주소들을 Hermes에서 Retrieval fallback으로 조회합니다. 학습자 원문: "학습자료 생성에 참고하는 wikidocs.net 주소들을 hermes를 통해서 Retrieval fallback으로 조회". 클라우드 세션(Codex)에서는 프록시가 wikidocs.net을 막아서, 학습자가 그 대화를 학습자 PC의 Hermes로 옮겼습니다. 완료했습니다.
+29. styled-jsx가 문법 강조(syntax highlighting)를 해 주는 확장이나 `/* css */` 같은 방법을 제공하면 이 프로젝트에 도입합니다. 학습자 원문: "[styled-jsx](https://nextjs.org/blog/styling-next-with-styled-jsx)가 syntax highlighting을 해 주는 Extension이나 /* css */ 같은 방법을 제공한다면, `ai-robotics-study` 프로젝트에 도입". 함께 준 문서는 https://nextjs.org/docs/app/guides/css-in-js#styled-jsx 입니다.
 
 ## 상태
 
+- 29번: 2026-12-07 18:14 KST부터 Claude Code 클라우드 세션에서 합니다.
+  - 계획: styled-jsx 5.1.6의 README, Next.js의 CSS-in-JS 안내서와 블로그 글을 끝까지 읽고, README가 든 편집기 확장을 확인합니다. 지원이 있으면 Next.js 판에 안내서의 style registry를 넣고, VS Code 권장 확장 목록(`.vscode/extensions.json`)을 더합니다. Docusaurus 판과 공유 위젯(`packages/widgets`)에서 `<style jsx>`가 어떻게 되는지 빌드로 확인합니다.
 - 28번: 2026-12-07 11:44부터 12:01 KST까지 학습자 PC의 Hermes(데스크톱 앱)에서 했습니다.
   - 대상: 용어 규칙 사이트인 WikiDocs 책 다섯 권(22010, 6651, 14021, 9091, 5942)의 목차와, `tools/terms/terms_counts.json`이 표기의 예로 적은 WikiDocs 81쪽입니다.
   - 경로: 학습자 요청대로 Retrieval fallback 1단계(browser-harness의 기본 데몬인 Edge)로 열었습니다. 목차는 탭에서 열고, 81쪽은 같은 탭에서 같은 출처 요청(fetch)으로 1.5초 간격으로 받았습니다. 본문은 `tools/terms/crawl.py`와 같은 함수로 뽑았습니다. 이때 확인 화면은 나오지 않았습니다. 처음에 curl로 보낸 요청 여섯 번도 HTTP 200이었습니다.
