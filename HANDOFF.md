@@ -1,6 +1,6 @@
 # HANDOFF
 
-마지막 갱신: 2026-12-07 19:48 KST. 작업자: Claude Code(클라우드 세션).
+마지막 갱신: 2026-12-07 19:52 KST. 작업자: Claude Code(클라우드 세션).
 
 ## YOLO 로봇 팔 수업 수정 (2026-12-06)
 
@@ -63,11 +63,11 @@
 27. 26번의 수업 4와 예제를 PR로 main에 합치고 사이트에 올립니다. 학습자 원문: "PR 및 merge하여 사이트에 올릴 것". PR #5로 합쳤고 Pages 배포와 온라인 확인을 마쳤습니다.
 28. 학습 자료를 만들 때 참고하는 wikidocs.net 주소들을 Hermes에서 Retrieval fallback으로 조회합니다. 학습자 원문: "학습자료 생성에 참고하는 wikidocs.net 주소들을 hermes를 통해서 Retrieval fallback으로 조회". 클라우드 세션(Codex)에서는 프록시가 wikidocs.net을 막아서, 학습자가 그 대화를 학습자 PC의 Hermes로 옮겼습니다. 완료했습니다.
 29. styled-jsx가 구문 강조(syntax highlighting)를 해 주는 확장이나 `/* css */` 같은 방법을 제공하면 이 프로젝트에 도입합니다. 학습자 원문: "[styled-jsx](https://nextjs.org/blog/styling-next-with-styled-jsx)가 syntax highlighting을 해 주는 Extension이나 /* css */ 같은 방법을 제공한다면, `ai-robotics-study` 프로젝트에 도입". 함께 준 문서는 https://nextjs.org/docs/app/guides/css-in-js#styled-jsx 입니다. Next.js 판에 도입하고 VS Code 권장 확장을 더해 브랜치에 push했습니다. 30번에서 PR로 main에 합칩니다.
-30. 29번의 작업을 PR로 main에 합치고 배포합니다. Docusaurus 판에도 styled-jsx를 넣습니다. 18번 상태에 적은 `opt` 폴더 문제를 해결합니다. 학습자 원문: "PR - merge - 배포", "docusaurus 판에도 styled-jsx", "`HANDOFF.md` 상태 18번 접속: 에서 원격 제어 목록의 PC 폴더 `opt`는 여전히 클라우드 세션에 제공되지 않아서(not_available) PC로 넘기지 못했습니다. 해결하시오". 진행 중입니다.
+30. 29번의 작업을 PR로 main에 합치고 배포합니다. Docusaurus 판에도 styled-jsx를 넣습니다. 18번 상태에 적은 `opt` 폴더 문제를 해결합니다. 학습자 원문: "PR - merge - 배포", "docusaurus 판에도 styled-jsx", "`HANDOFF.md` 상태 18번 접속: 에서 원격 제어 목록의 PC 폴더 `opt`는 여전히 클라우드 세션에 제공되지 않아서(not_available) PC로 넘기지 못했습니다. 해결하시오". PR #7(https://github.com/Kwangseok-Won/ai-robotics-study/pull/7)로 main에 합칩니다.
 
 ## 상태
 
-- 30번: 2026-12-07 19:16부터 19:48 KST까지 Claude Code 클라우드 세션에서 했습니다. Docusaurus 판과 공유 위젯에서 styled-jsx를 쓰게 하고, `opt` 폴더 문제를 PC에서 점검했습니다. 브랜치 `claude/keen-davinci-l8if32`에 push했습니다.
+- 30번: 2026-12-07 19:16부터 19:48 KST까지 Claude Code 클라우드 세션에서 했습니다. Docusaurus 판과 공유 위젯에서 styled-jsx를 쓰게 하고, `opt` 폴더 문제를 PC에서 점검했습니다. 브랜치 `claude/keen-davinci-l8if32`에 push하고 PR #7을 만들었습니다.
   - 계획: Docusaurus 판의 JavaScript 변환에 styled-jsx의 Babel 플러그인을 넣고, 서버 렌더링 때 모은 CSS를 정적 HTML에 넣습니다. 공유 위젯(`packages/widgets`)에서도 쓸 수 있게 의존성과 타입을 더하고, 두 사이트에서 CSS가 위젯 안에만 적용되는지 빌드로 확인합니다. `opt` 폴더는 원격 제어 목록과 PC 환경을 다시 확인하고, 클라우드 세션에서 PC로 작업을 넘기는 방법을 찾습니다. 끝나면 29번과 30번의 작업을 PR로 main에 합치고, Pages 배포와 온라인 페이지를 확인합니다.
   - 조사(Docusaurus 3.10.2 설치본): `future.faster.swcJsLoader`를 끄면 JavaScript 변환이 babel-loader로 바뀌고, 사이트 폴더의 `babel.config.js`를 씁니다(`@docusaurus/bundler`의 `lib/loaders/jsLoader.js`, `@docusaurus/babel`의 `lib/utils.js`). `future.faster`에 적지 않은 다른 설정은 `future.v4`를 따라 켜진 채로 남습니다(`@docusaurus/core`의 `lib/server/configValidation.js`). 클라이언트 모듈은 `App.js`가 맨 앞에서 불러오므로, `clientEntry.js`가 하이드레이션(hydration)을 시작하기 전에 실행됩니다. 서버 렌더링은 `renderToPipeableStream`의 `onAllReady`를 기다린 뒤 HTML을 씁니다.
   - 조사(styled-jsx 5.1.6 설치본): 서버에서는 `<style jsx>`가 React context로 받은 registry에 CSS를 더합니다. 브라우저에서는 모듈에 하나 있는 registry가 CSS를 `<head>`에 넣습니다. 이 registry는 처음 CSS를 넣을 때 문서에서 id가 `__jsx-`로 시작하는 요소를 모두 찾고, 같은 id의 CSS는 다시 넣지 않습니다. 프로덕션 빌드의 Babel 플러그인은 규칙을 하나씩 나눠 넣습니다.
@@ -86,6 +86,7 @@
   - PC 점검(19:19부터 19:21 KST): 이 클라우드 세션이 PC 원격 제어 환경(`C:\opt`)에 읽기만 하는 점검 세션을 만들었습니다. 12월 4일에 받은 승인으로 새 승인 없이 실행되었습니다. `C:\opt`의 속성은 Directory, Archive이고 숨김 폴더가 아닙니다. 이 환경은 Claude 데스크톱 앱 18.35363.2.0이 제공하고, 점검 세션은 앱에 들어 있는 Claude Code 2.1.335로 실행되었습니다. 앱은 MSIX 패키지이고 SignatureKind가 Developer여서, Microsoft Store가 아닌 설치 파일로 설치한 판입니다. 점검 세션은 Store 판이라고 추정했지만 이 값에 맞춰 고쳐 적었습니다. 독립 실행 CLI(`C:\Users\user\.local\bin\claude.exe`)는 2.1.332, VS Code 확장은 2.1.337이고, `claude remote-control` 프로세스는 없었습니다. Windows는 10.0.26300.9974입니다. PC 저장소 `C:\opt\hermes\study`는 main과 같은 a747866입니다.
   - 결론: 첫 번째 원인 후보는 빠집니다. 남은 두 후보는 PC에서만 확인할 수 있어서 README 5절과 다음 단계 5에 적었습니다. 원인이 확실하지 않으므로 그 조치로 풀리지 않을 수 있습니다. PC에 작업을 넘기는 일은 이번처럼 원격 제어 환경에 세션을 만들면 됩니다. README 4.4절에 적었습니다.
   - 다른 세션의 브랜치: `claude/dazzling-lamport-ocido7`(2026-12-07 17:45부터 18:12 KST, PR 없음)가 Docusaurus 수식 페이지의 React #418을 고쳤습니다. 그 브랜치의 HANDOFF는 그 일을 "29번"이라 적어서 이 파일의 29번(styled-jsx)과 번호가 겹칩니다. `apps/docs/docusaurus.config.ts`와 AGENTS.md의 같은 자리를 고쳐서 합치면 글자 충돌이 납니다. 두 플러그인을 모두 남기면 됩니다(`plugins: [displaySettings, mathjaxStyleSheet, styledJsx]`). 이렇게 합친 설정으로 빌드한 수업 4에서 콘솔 오류가 0건이었습니다(다음 단계 31).
+  - PR: https://github.com/Kwangseok-Won/ai-robotics-study/pull/7 (19:51 KST). 27번의 합친 뒤 기록(25178f1), 29번의 커밋 3개(5fbea23, cc47897, 0568df0), 30번의 커밋 3개(5b91b8a, a93397c, 4ddc87a)와 이 기록을 담았습니다. main(a747866)에는 브랜치에 없는 커밋이 없습니다. 1번부터 6번 PR처럼 squash로 합칩니다.
 - 29번: 2026-12-07 18:14부터 18:43 KST까지 Claude Code 클라우드 세션에서 했습니다. styled-jsx를 Next.js 판에 도입하고 VS Code 권장 확장을 더했습니다. 브랜치 `claude/keen-davinci-l8if32`에 push했습니다.
   - 계획: styled-jsx 5.1.6의 README, Next.js의 CSS-in-JS 안내서와 블로그 글을 끝까지 읽고, README가 든 편집기 확장을 확인합니다. 지원이 있으면 Next.js 판에 안내서의 style registry를 넣고, VS Code 권장 확장 목록(`.vscode/extensions.json`)을 더합니다. Docusaurus 판과 공유 위젯(`packages/widgets`)에서 `<style jsx>`가 어떻게 되는지 빌드로 확인합니다.
   - 조사: styled-jsx 5.1.6의 README(설치된 판, https://github.com/vercel/styled-jsx)를 끝까지 읽었습니다. Syntax Highlighting 절이 편집기별 방법을 듭니다. VS Code는 구문 강조 확장 `Divlo.vscode-styled-jsx-syntax`와 자동 완성 확장 `Divlo.vscode-styled-jsx-languageserver`, JetBrains IDE는 `{/*language=CSS*/}` 주석입니다. 그 밖에 Atom, Emmet, Vim 항목이 있습니다. `/* css */` 주석 방식은 없습니다.
