@@ -123,7 +123,7 @@ export function Card({ title }: { title: string }) {
 
 쓸 때 지킬 점은 다음과 같습니다.
 
-- 파일 첫 줄에 `"use client"`를 씁니다. Next.js 판에서 styled-jsx는 클라이언트 컴포넌트(Client Component)에서만 동작합니다. 서버 컴포넌트(Server Component)에서 쓰면 `pnpm build`가 `'styled-jsx' cannot be imported from a Server Component module` 오류를 내고 멈춥니다. 공유 위젯도 Next.js 판에서 그려지므로 같은 줄을 씁니다. 수업 본문을 그리는 `components/lesson-view.tsx`는 서버 컴포넌트입니다. 그래서 수업 본문의 CSS는 지금처럼 `app/lessons/lesson.css`에 둡니다.
+- `apps/web`과 공유 위젯의 파일은 첫 줄에 `"use client"`를 씁니다. Next.js 판에서 styled-jsx는 클라이언트 컴포넌트(Client Component)에서만 동작합니다. 서버 컴포넌트(Server Component)에서 쓰면 `pnpm build`가 `'styled-jsx' cannot be imported from a Server Component module` 오류를 내고 멈춥니다. 공유 위젯도 Next.js 판에서 그려지므로 같은 줄이 필요합니다. 수업 본문을 그리는 `components/lesson-view.tsx`는 서버 컴포넌트입니다. 그래서 수업 본문의 CSS는 지금처럼 `app/lessons/lesson.css`에 둡니다. Docusaurus 판에는 서버 컴포넌트가 없어서, `apps/docs`의 파일에서는 이 줄이 아무 일도 하지 않습니다.
 - `jsx-` 클래스는 그 컴포넌트의 JSX에 직접 쓴 요소에만 붙습니다. 자식 컴포넌트가 그린 요소에는 붙지 않으므로, 그 요소를 꾸미려면 `:global()`로 감싸거나 자식 컴포넌트에 스타일을 둡니다.
 - `<style jsx global>`의 규칙은 페이지 전체에 적용됩니다. 선택자 하나만 전역으로 쓰려면 `.card :global(.btn)`처럼 `:global()`로 감쌉니다.
 - 위젯은 CSS Modules(`*.module.css`)를 그대로 써도 됩니다. 이미 있는 CSS Modules를 옮길 필요는 없습니다.
