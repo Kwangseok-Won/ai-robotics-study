@@ -545,18 +545,25 @@ Ultralytics의 웹사이트와 문서 사이트입니다.
 | wikidocs.net           | WikiDocs 책 [22010](https://wikidocs.net/book/22010), [6651](https://wikidocs.net/book/6651), [14021](https://wikidocs.net/book/14021), [9091](https://wikidocs.net/book/9091) | 한국어                     | 반영했습니다                   |
 | ttlab.hopto.org        | [ttlab 블로그 robotics 태그](https://ttlab.hopto.org/blog/tag/robotics)                                                                                                        | 한국어                     | 반영했습니다                   |
 | www.techrraforming.com | [Techrraforming 학습 트랙](https://www.techrraforming.com/tracks)                                                                                                              | 한국어                     | 반영했습니다                   |
-| wikidocs.net           | WikiDocs 책 [5942](https://wikidocs.net/book/5942), 검색 결과의 제목은 "인공지능(AI) & 머신러닝(ML) 사전"                                                                      | 한국어(검색 결과 기준)     | 학습자 PC에서 셉니다           |
+| wikidocs.net           | WikiDocs 책 [5942](https://wikidocs.net/book/5942) "인공지능(AI) & 머신러닝(ML) 사전"                                                                                          | 영어 용어와 한국어 번역    | 학습자 PC에서 셉니다           |
 | pasus.tistory.com      | Deep Campus 블로그의 글 ["\[Discrete-Time\] 최적제어 문제"](https://pasus.tistory.com/m/35)                                                                                    | 한국어                     | 반영했습니다                   |
 | pythonprogramming.net  | [Robotics with Python Raspberry Pi and GoPiGo](https://pythonprogramming.net/robotics-raspberry-pi-tutorial-gopigo-introduction/) 7편                                          | 영어                       | 반영했습니다(한국어 표기 없음) |
 | jinyongjeong.github.io | [Jinyong Jeong 블로그](https://jinyongjeong.github.io/about/)의 SLAM, Math, Paper Review 태그 글 24편(위 보충 자료 절)                                                         | 한국어, 용어는 대부분 영어 | 반영했습니다                   |
 
+2026년 12월 7일에 학습자 PC에서 WikiDocs 네 책(22010, 6651, 14021, 9091)의 목차를 다시 열었습니다.
+쪽 수와 쪽 제목이 12월 4일 수집과 같았습니다.
+용어 집계 파일(`tools/terms/terms_counts.json`)이 표기의 예로 적은 WikiDocs 81쪽은 본문도 같았습니다.
+
 아래 네 곳은 2026년 12월 4일에 추가했습니다.
 같은 날 클라우드 환경의 네트워크 제한을 푼 뒤에 제목과 내용을 확인했습니다.
-책 5942는 웹 검색으로 제목만 확인했습니다.
+책 5942는 그날 웹 검색으로 제목만 확인했고, 12월 7일에 학습자 PC에서 목차와 머리말을 읽었습니다.
 
 ### wikidocs.net 책 5942
 
-- 제목: 웹 검색 결과에 나온 제목은 "인공지능(AI) & 머신러닝(ML) 사전"입니다. 검색 결과의 소개 문구는 "머신러닝, 딥러닝 등 인공지능 분야의 주요 용어를 정리합니다"입니다. 검색 결과로 보면 영어 용어와 한국어 번역을 함께 적은 사전입니다. 본문은 아직 읽지 못했으므로 학습자 PC에서 확인합니다.
+- 제목: "인공지능(AI) & 머신러닝(ML) 사전"입니다. 2026년 12월 7일에 학습자 PC의 Edge에서 목차 페이지를 열어 확인했습니다. 소개 문구는 "머신러닝, 딥러닝 등 인공지능 분야의 주요 용어를 정리합니다."입니다.
+- 구성: 목차 항목은 462개입니다. 머리말 1편, 알파벳 A부터 Z까지의 묶음 26개, 용어 항목 435개입니다. 항목 제목은 영어 용어 뒤의 괄호에 한국어 번역을 적습니다. 예를 들어 "gradient descent (경사 하강법, 경사 감소법, 그래디언트 디센트)"입니다. 머신러닝과 딥러닝 용어가 대부분입니다. 로봇공학과 이어지는 항목은 목차 제목에서 trajectory (궤적), computer vision (컴퓨터 비전, 컴퓨터비전, 컴퓨터 시각) 정도입니다. 용어 항목의 본문은 다음 용어 집계 때 받습니다.
+- 머리말: 엮은이는 최용(전뇌해커)입니다. 2021년에 읽은 자료의 인용을 용어별로 모으는 작업으로 시작했고, 그 뒤 ChatGPT의 도움을 받아 각 용어의 정의를 더했다고 적었습니다. 머리말은 2023년 11월에 썼습니다. 머리말 페이지의 마지막 편집일은 2024년 8월 23일입니다.
+- 학습자 PC 접속: 2026년 12월 7일에 Retrieval fallback 1단계인 browser-harness로 학습자 PC의 Edge를 써서 목차와 머리말을 열었습니다. 같은 날 curl(일반 HTTP 요청)도 처음 몇 번은 HTTP 200으로 받았습니다. 8분쯤 동안 90쪽쯤 요청한 뒤에는 curl과 Edge의 요청도 확인 화면(HTTP 403)을 받았습니다. Edge에서 직접 연 페이지는 손대지 않아도 5분 안에 본문으로 넘어갔습니다.
 - 클라우드 접속: 2026년 12월 4일 클라우드 세션에서 wikidocs.net은 책 5942와 이미 센 책 22010의 목차 페이지에 Cloudflare 확인 화면(HTTP 403)을 돌려주었습니다. 네트워크 제한을 푼 뒤의 결과입니다.
 - 다른 경로: 같은 날 학습자의 요청으로 다른 경로도 시도했습니다.
   - 자동화 표시를 그대로 둔 브라우저(Playwright의 Chromium)는 사람 확인 화면(Turnstile)을 받았습니다. 25초를 기다려도 저절로 풀리지 않았습니다.

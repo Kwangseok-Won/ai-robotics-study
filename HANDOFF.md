@@ -1,6 +1,6 @@
 # HANDOFF
 
-마지막 갱신: 2026-12-06 KST. 작업자: Codex(클라우드 세션).
+마지막 갱신: 2026-12-07 12:01 KST. 작업자: Hermes(데스크톱 앱).
 
 ## YOLO 로봇 팔 수업 수정 (2026-12-06)
 
@@ -61,9 +61,18 @@
 25. 다음 주제인 로봇 비전(robot vision) 수업을 만들고, PR로 main에 합친 뒤 배포합니다. 두 사이트에 다크 테마(dark theme)를 넣고 밝기도 조절할 수 있게 합니다. 학습자 원문: "다음 주제인 로봇 비전(robot vision) 제작 - PR - merge - 배포", "다크 테마를 추가하되, 밝기 조절도 할 수 있도록". PR #4로 합쳤고 Pages 배포를 확인했습니다.
 26. 로봇 팔(robot arm)에 Ultralytics YOLO(COCO로 학습한 객체 검출 모델)를 적용한 예제를 만듭니다. 학습자 원문: "Robot Arm에 YOLO/COCO (https://www.ultralytics.com/)를 적용한 예제 제작". 수업 4와 Python 예제 `apps/yolo-arm`을 만들어 브랜치 `claude/keen-davinci-l8if32`에 push했습니다. 27번에서 PR #5로 main에 합칩니다.
 27. 26번의 수업 4와 예제를 PR로 main에 합치고 사이트에 올립니다. 학습자 원문: "PR 및 merge하여 사이트에 올릴 것". PR #5로 main에 합칩니다.
+28. 학습 자료를 만들 때 참고하는 wikidocs.net 주소들을 Hermes에서 Retrieval fallback으로 조회합니다. 학습자 원문: "학습자료 생성에 참고하는 wikidocs.net 주소들을 hermes를 통해서 Retrieval fallback으로 조회". 클라우드 세션(Codex)에서는 프록시가 wikidocs.net을 막아서, 학습자가 그 대화를 학습자 PC의 Hermes로 옮겼습니다. 완료했습니다.
 
 ## 상태
 
+- 28번: 2026-12-07 11:44부터 12:01 KST까지 학습자 PC의 Hermes(데스크톱 앱)에서 했습니다.
+  - 대상: 용어 규칙 사이트인 WikiDocs 책 다섯 권(22010, 6651, 14021, 9091, 5942)의 목차와, `tools/terms/terms_counts.json`이 표기의 예로 적은 WikiDocs 81쪽입니다.
+  - 경로: 학습자 요청대로 Retrieval fallback 1단계(browser-harness의 기본 데몬인 Edge)로 열었습니다. 목차는 탭에서 열고, 81쪽은 같은 탭에서 같은 출처 요청(fetch)으로 1.5초 간격으로 받았습니다. 본문은 `tools/terms/crawl.py`와 같은 함수로 뽑았습니다. 이때 확인 화면은 나오지 않았습니다. 처음에 curl로 보낸 요청 여섯 번도 HTTP 200이었습니다.
+  - 네 책: 목차가 50, 101, 524, 111쪽으로 12월 4일 수집과 같습니다. 쪽 번호와 쪽 제목도 모두 같습니다.
+  - 81쪽(22010 34쪽, 6651 20쪽, 14021 18쪽, 9091 9쪽): 모두 HTTP 200으로 열렸습니다. 뽑은 본문이 `corpus.jsonl`에 있는 12월 4일 본문과 글자 하나까지 같습니다. 이 쪽들을 예로 든 표기 181건이 모두 그 쪽에 같은 횟수로 있습니다. 나머지 705쪽의 본문은 다시 받지 않았습니다.
+  - 책 5942: 제목은 "인공지능(AI) & 머신러닝(ML) 사전"이고, 엮은이는 최용(전뇌해커)입니다. 목차 항목은 462개(머리말, A부터 Z까지의 묶음 26개, 용어 항목 435개)입니다. 항목 제목은 영어 용어 뒤의 괄호에 한국어 번역을 적습니다. 머리말에 따르면 2021년에 인용 모음으로 시작했고, 그 뒤 ChatGPT의 도움으로 정의를 더했습니다. 용어 항목의 본문은 받지 않았습니다(다음 단계 9).
+  - 확인 화면: 11:45부터 8분쯤 동안 페이지를 93번 요청한 뒤, 11:55부터 curl과 Edge 탭의 fetch가 모두 HTTP 403(`cf-mitigated: challenge`)을 받았습니다. 11:56에 Edge에서 페이지를 직접 열었을 때는 "보안 확인 수행 중" 화면이 10초 넘게 남았습니다. 그 탭은 손대지 않았는데, 12:01에 보니 책 페이지로 넘어가 있었습니다. 확인 화면을 풀려고 하지 않고 조회를 멈췄습니다. 필요한 자료는 그 전에 모두 받았습니다.
+  - 기록: AGENTS.md의 용어 규칙 사이트 목록에 책 5942의 제목과 이 확인 화면을 적었습니다. 명단의 "용어 규칙 사이트" 절과 책 5942 절, 이 파일의 다음 단계 6, 9와 "수동 조회가 필요한 자료"를 고쳤습니다. 받은 목차와 본문은 저장소에 올리지 않았습니다.
 - 27번: 2026-12-06 14:24 KST에 학습자가 요청했고, Claude Code 클라우드 세션에서 합니다. 26번의 작업을 PR로 main에 합치고 GitHub Pages 배포를 확인합니다.
   - PR: https://github.com/Kwangseok-Won/ai-robotics-study/pull/5. 25번의 합치기 기록(54a28d0), 26번의 커밋 3개(ebbf004, c84ecc3, 7a84fba), 이 기록을 담았습니다. main(f85a536)에는 브랜치에 없는 커밋이 없습니다.
   - 확인: 26번에서 마지막으로 확인한 7a84fba 뒤로는 HANDOFF.md만 바뀌었습니다. 그 확인의 결과는 26번 상태와 PR 본문에 있습니다.
@@ -256,10 +265,10 @@
 3. PC에서 MuJoCo 웹 뷰어를 실제 휴대폰으로 확인합니다. PC에서 `uvx --python 3.12 --from mujoco-studio==4.1.0 mujoco-studio <모델.xml> --gfx web --port 8080`을 실행하고, 같은 Wi-Fi에 연결한 휴대폰 브라우저에서 `http://<PC의 IP>:8080`을 엽니다. 인증이 없으므로 집 Wi-Fi에서만 켜고, 다 쓰면 Ctrl+C로 끕니다. PC에 이미 있는 `C:/opt/usr/mujoco/bin/mujoco_studio.exe`에 같은 기능이 있는지도 확인합니다.
 4. AGENTS.md에 두 가지를 넣습니다. Learner's PC 절의 Octave 줄에는 그림을 PNG로 저장할 때 `octave.exe --no-gui`(qt 툴킷)로 실행한다는 내용을 넣습니다. Cloud 절에는 클라우드 세션이 세 프로그램을 설치해 쓸 수 있다는 것(README.md 4.4)과, 기준값은 PC의 Octave 11.3.0으로만 만든다는 것을 넣습니다. Hermes는 AGENTS.md를 쓸 때마다 승인 창을 띄웁니다. 학습자가 그 창에서 허용하면 됩니다. 지금은 README.md 3절과 4.4절에만 적혀 있습니다.
 5. 선택: `opt` 폴더가 클라우드 세션에 제공되지 않는 원인을 확인합니다. PC의 Claude 앱을 업데이트한 뒤 다시 확인합니다. 원인이 확실하지 않아 업데이트로 해결되지 않을 수 있습니다.
-6. 17번에서 추가한 세 곳 가운데 pasus 글과 pythonprogramming.net 튜토리얼은 18번에서 확인하고 셌습니다. WikiDocs 책 5942는 19번에서 클라우드 경로를 모두 시도했고, 9번 단계에서 PC로 합니다.
+6. 17번에서 추가한 세 곳 가운데 pasus 글과 pythonprogramming.net 튜토리얼은 18번에서 확인하고 셌습니다. WikiDocs 책 5942는 19번에서 클라우드 경로를 모두 시도했고, 28번에서 PC로 제목과 목차를 확인했습니다. 용어 집계는 9번 단계에서 합니다.
 7. 17번 규칙을 수업 1, 2에 적용합니다. 교재가 틀렸거나, 빠졌거나, 선행지식이 필요한 곳을 찾고, 용어 규칙 사이트와 명단의 자료로 보충할지 정합니다.
 8. 학습자가 정합니다: 수업의 교재 판을 2017년 5월판으로 둘지, 위키가 지금 제공하는 2019년 개정판으로 바꿀지 정합니다. 바꾸면 수업 1, 2가 인용한 곳(3, 4장)의 인쇄 쪽 번호가 2씩 줄고 PDF 링크가 `MR-v2.pdf`로 바뀝니다. 그 곳의 PDF 쪽 번호(`#page=`)는 그대로입니다. 9장부터는 쪽 차이가 다릅니다(18번).
-9. PC에서 용어를 다시 셉니다. main을 받은 뒤 `python tools/terms/crawl.py`로 WikiDocs 책 5942와 새 사이트를 받고(이미 받은 쪽은 건너뜁니다), `python tools/terms/count_terms.py`로 모든 자료를 셉니다. 이때 책 5942의 제목(검색 결과로는 "인공지능(AI) & 머신러닝(ML) 사전"), 언어, 내용을 확인해 명단과 용어집에 적습니다. PC에서도 확인 화면이 나오면 브라우저로 직접 열어 확인합니다. 같은 때에 "자세" 후보가 "자세히", "자세한"을 세지 않도록 `count_terms.py`를 고치면 용어집의 자세 횟수가 정확해집니다.
+9. PC에서 용어를 다시 셉니다. main을 받은 뒤 `python tools/terms/crawl.py`로 WikiDocs 책 5942와 새 사이트를 받고(이미 받은 쪽은 건너뜁니다), `python tools/terms/count_terms.py`로 모든 자료를 셉니다. 책 5942의 제목, 언어, 구성은 28번에서 확인해 명단에 적었습니다. 집계한 뒤 용어집의 조사한 자료 표에 책 5942를 더합니다. 28번에서는 PC에서도 8분쯤 동안 93쪽을 요청한 뒤 확인 화면이 나왔고, 책 5942만 해도 462쪽입니다. 먼저 일반 브라우저로 wikidocs.net이 열리는지 보고, `crawl.py`의 간격(1.5초)을 늘려서 받습니다. `crawl.py`는 403을 받은 쪽을 FAIL로 적고 다음 쪽으로 넘어가므로, 확인 화면이 나오면 직접 멈추고 받은 쪽 수를 목차의 쪽 수와 맞춰 봅니다. 같은 때에 "자세" 후보가 "자세히", "자세한"을 세지 않도록 `count_terms.py`를 고치면 용어집의 자세 횟수가 정확해집니다.
 10. 18번 자료를 수업에 씁니다. 다음 수업이나 수업 2를 보강할 때 18.06의 21\~23강(행렬 지수의 선행지식)과 Jinyong Jeong 블로그의 SE(3) 글을 명단의 "쓸 곳 후보"대로 검토합니다. 칼만 필터와 SLAM 주제에서는 블로그의 강의 정리 글을 끝까지 읽고 씁니다.
 11. 20번에서 영어로 둔 용어의 한국어 표기를 PC에서 셉니다(9번과 함께 합니다). 후보는 eigenvalue, eigenvector, characteristic polynomial, dot product, orthonormal set, orthogonal projection, least squares, linear transformation, composition, similar, diagonalizable, right-hand rule, configuration space, workspace, Lagrange multiplier, symmetric, positive definite, inverse dynamics, torque, scale factor입니다. 고른 표기는 용어집에 넣고 수업의 영어 표기를 바꿉니다.
 12. 20번 자료에서 확인하지 않은 오류 후보(ILA의 다른 예제, Erdman 교재의 답, 8.286 노트 5의 13쪽 문장과 식 (5.78) 등)는 그 부분을 수업에 쓸 때 다시 확인합니다.
@@ -294,4 +303,4 @@
 
 ## 수동 조회가 필요한 자료
 
-- WikiDocs 책 5942, "인공지능(AI) & 머신러닝(ML) 사전"(웹 검색 결과의 제목), https://wikidocs.net/book/5942. 클라우드 세션에서는 Cloudflare 확인 화면 때문에 열리지 않습니다(19번). 학습자 PC에서 `python tools/terms/crawl.py`로 받고 `python tools/terms/count_terms.py`로 셉니다(다음 단계 9). 새 세 곳의 원문도 함께 받아야 집계가 멈추지 않습니다. PC에서도 확인 화면이 나오면 브라우저로 직접 열어 제목, 언어, 내용을 확인합니다.
+- WikiDocs 책 5942, "인공지능(AI) & 머신러닝(ML) 사전", https://wikidocs.net/book/5942. 클라우드 세션에서는 Cloudflare 확인 화면 때문에 열리지 않습니다(19번). 28번에서 학습자 PC의 Edge로 제목, 목차, 머리말을 확인했습니다. 용어 항목 435개의 본문은 아직 받지 않았습니다. 학습자 PC에서 `python tools/terms/crawl.py`로 받고 `python tools/terms/count_terms.py`로 셉니다(다음 단계 9). 새 세 곳의 원문도 함께 받아야 집계가 멈추지 않습니다. 28번 조회 뒤로 PC에도 확인 화면이 나왔으므로, 받기 전에 브라우저로 열리는지 먼저 봅니다.

@@ -56,7 +56,7 @@ The learner chose these sites for Korean terminology (HANDOFF.md request 3) and 
 - WikiDocs books 22010, 6651, 14021 and 9091 (https://wikidocs.net/book/22010 and so on)
 - the ttlab robotics tag: https://ttlab.hopto.org/blog/tag/robotics
 - Techrraforming: https://www.techrraforming.com/tracks
-- WikiDocs book 5942: https://wikidocs.net/book/5942 (title not checked yet: wikidocs.net answers cloud sessions with a Cloudflare challenge, so fetch WikiDocs on the learner's PC)
+- WikiDocs book 5942, "인공지능(AI) & 머신러닝(ML) 사전", English AI and machine learning terms with Korean translations: https://wikidocs.net/book/5942. wikidocs.net answers cloud sessions with a Cloudflare challenge, so fetch WikiDocs on the learner's PC. On 2026-12-07 the PC got the challenge as well (curl and Edge) after about 90 page requests in eight minutes.
 - the Deep Campus blog post "[Discrete-Time] 최적제어 문제": https://pasus.tistory.com/m/35
 - the English tutorial series "Robotics with Python Raspberry Pi and GoPiGo": https://pythonprogramming.net/robotics-raspberry-pi-tutorial-gopigo-introduction/
 - Jinyong Jeong's blog, its SLAM, Math and Paper Review tags: https://jinyongjeong.github.io/about/
