@@ -37,6 +37,81 @@ function displaySettings({ siteStorage }: LoadContext): Plugin {
   }
 }
 
+// MathJax CSS. rehype-mathjax ends every document that has math with a <style>
+// element holding the CSS of its SVG output. In a lesson that element is part of
+// the React tree, and the HTML minifier of the production build (swc, minifyCss)
+// rewrites its text in the static HTML only, so the client render no longer
+// matches and React reports a hydration mismatch (#418) on every page with math.
+// The lessons are therefore compiled without that element, and the same CSS goes
+// once into <head> of every page, outside the React tree. The CSS of the SVG output
+// covers every MathJax element whatever the formulas, so one rendering serves all
+// pages; rehypeMathjaxWithoutStyle checks this on every document it compiles.
+type MathjaxTransform = ReturnType<typeof rehypeMathjax>
+type HastRoot = Parameters<MathjaxTransform>[0]
+type HastFile = Parameters<MathjaxTransform>[1]
+
+function styleText(node: HastRoot["children"][number] | undefined) {
+  if (node?.type !== "element" || node.tagName !== "style") return undefined
+  return node.children
+    .map((child) => (child.type === "text" ? child.value : ""))
+    .join("")
+}
+
+// Renders one formula with rehype-mathjax and keeps the CSS it appends.
+function renderMathjaxCss(): string {
+  const tree: HastRoot = {
+    type: "root",
+    children: [
+      {
+        type: "element",
+        tagName: "code",
+        properties: { className: ["language-math", "math-inline"] },
+        children: [{ type: "text", value: "x" }],
+      },
+    ],
+  }
+  // rehype-mathjax uses the file only to report a formula it cannot render.
+  const file = {
+    message(reason: string) {
+      throw new Error(`MathJax could not render the CSS probe: ${reason}`)
+    },
+  } as unknown as HastFile
+  rehypeMathjax()(tree, file)
+  const css = styleText(tree.children[tree.children.length - 1])
+  if (css === undefined) {
+    throw new Error("rehype-mathjax appended no <style> element to the probe")
+  }
+  return css
+}
+
+const mathjaxCss = renderMathjaxCss()
+
+// rehype-mathjax (SVG output) without the <style> element it appends.
+function rehypeMathjaxWithoutStyle() {
+  const transform = rehypeMathjax()
+  return function (tree: HastRoot, file: HastFile) {
+    const count = tree.children.length
+    transform(tree, file)
+    // Each formula is replaced by one element, so an extra child is the style sheet.
+    if (tree.children.length === count) return
+    if (styleText(tree.children[tree.children.length - 1]) !== mathjaxCss) {
+      file.fail(
+        "rehype-mathjax appended CSS that differs from the MathJax CSS in <head> (apps/docs/docusaurus.config.ts)"
+      )
+    }
+    tree.children.pop()
+  }
+}
+
+function mathjaxStyleSheet(): Plugin {
+  return {
+    name: "mathjax-style-sheet",
+    injectHtmlTags() {
+      return { headTags: [{ tagName: "style", innerHTML: mathjaxCss }] }
+    },
+  }
+}
+
 // styled-jsx (README section 1.4). Babel scopes <style jsx> blocks
 // (babel.config.js), src/theme/Root.tsx writes their CSS into the static HTML,
 // and src/styled-jsx-client.ts moves it into <head> before hydration. The registry
@@ -83,7 +158,7 @@ const config: Config = {
     locales: ["ko"],
   },
 
-  plugins: [displaySettings, styledJsx],
+  plugins: [displaySettings, mathjaxStyleSheet, styledJsx],
   clientModules: ["./src/display-sync.ts", "./src/styled-jsx-client.ts"],
 
   presets: [
@@ -95,7 +170,7 @@ const config: Config = {
           routeBasePath: "lessons",
           sidebarPath: "./sidebars.ts",
           remarkPlugins: [remarkMath],
-          rehypePlugins: [rehypeMathjax],
+          rehypePlugins: [rehypeMathjaxWithoutStyle],
         },
         blog: false,
         theme: {
