@@ -1,6 +1,6 @@
 # HANDOFF
 
-마지막 갱신: 2026-12-07 18:43 KST. 작업자: Claude Code(클라우드 세션).
+마지막 갱신: 2026-12-07 19:17 KST. 작업자: Claude Code(클라우드 세션).
 
 ## YOLO 로봇 팔 수업 수정 (2026-12-06)
 
@@ -63,9 +63,12 @@
 27. 26번의 수업 4와 예제를 PR로 main에 합치고 사이트에 올립니다. 학습자 원문: "PR 및 merge하여 사이트에 올릴 것". PR #5로 합쳤고 Pages 배포와 온라인 확인을 마쳤습니다.
 28. 학습 자료를 만들 때 참고하는 wikidocs.net 주소들을 Hermes에서 Retrieval fallback으로 조회합니다. 학습자 원문: "학습자료 생성에 참고하는 wikidocs.net 주소들을 hermes를 통해서 Retrieval fallback으로 조회". 클라우드 세션(Codex)에서는 프록시가 wikidocs.net을 막아서, 학습자가 그 대화를 학습자 PC의 Hermes로 옮겼습니다. 완료했습니다.
 29. styled-jsx가 구문 강조(syntax highlighting)를 해 주는 확장이나 `/* css */` 같은 방법을 제공하면 이 프로젝트에 도입합니다. 학습자 원문: "[styled-jsx](https://nextjs.org/blog/styling-next-with-styled-jsx)가 syntax highlighting을 해 주는 Extension이나 /* css */ 같은 방법을 제공한다면, `ai-robotics-study` 프로젝트에 도입". 함께 준 문서는 https://nextjs.org/docs/app/guides/css-in-js#styled-jsx 입니다. Next.js 판에 도입하고 VS Code 권장 확장을 더해 브랜치에 push했습니다. PR은 학습자가 요청할 때 만듭니다.
+30. 29번의 작업을 PR로 main에 합치고 배포합니다. Docusaurus 판에도 styled-jsx를 넣습니다. 18번 상태에 적은 `opt` 폴더 문제를 해결합니다. 학습자 원문: "PR - merge - 배포", "docusaurus 판에도 styled-jsx", "`HANDOFF.md` 상태 18번 접속: 에서 원격 제어 목록의 PC 폴더 `opt`는 여전히 클라우드 세션에 제공되지 않아서(not_available) PC로 넘기지 못했습니다. 해결하시오". 진행 중입니다.
 
 ## 상태
 
+- 30번: 2026-12-07 19:16 KST부터 Claude Code 클라우드 세션에서 하고 있습니다.
+  - 계획: Docusaurus 판의 JavaScript 변환에 styled-jsx의 Babel 플러그인을 넣고, 서버 렌더링 때 모은 CSS를 정적 HTML에 넣습니다. 공유 위젯(`packages/widgets`)에서도 쓸 수 있게 의존성과 타입을 더하고, 두 사이트에서 CSS가 위젯 안에만 적용되는지 빌드로 확인합니다. `opt` 폴더는 원격 제어 목록과 PC 환경을 다시 확인하고, 클라우드 세션에서 PC로 작업을 넘기는 방법을 찾습니다. 끝나면 29번과 30번의 작업을 PR로 main에 합치고, Pages 배포와 온라인 페이지를 확인합니다.
 - 29번: 2026-12-07 18:14부터 18:43 KST까지 Claude Code 클라우드 세션에서 했습니다. styled-jsx를 Next.js 판에 도입하고 VS Code 권장 확장을 더했습니다. 브랜치 `claude/keen-davinci-l8if32`에 push했습니다.
   - 계획: styled-jsx 5.1.6의 README, Next.js의 CSS-in-JS 안내서와 블로그 글을 끝까지 읽고, README가 든 편집기 확장을 확인합니다. 지원이 있으면 Next.js 판에 안내서의 style registry를 넣고, VS Code 권장 확장 목록(`.vscode/extensions.json`)을 더합니다. Docusaurus 판과 공유 위젯(`packages/widgets`)에서 `<style jsx>`가 어떻게 되는지 빌드로 확인합니다.
   - 조사: styled-jsx 5.1.6의 README(설치된 판, https://github.com/vercel/styled-jsx)를 끝까지 읽었습니다. Syntax Highlighting 절이 편집기별 방법을 듭니다. VS Code는 구문 강조 확장 `Divlo.vscode-styled-jsx-syntax`와 자동 완성 확장 `Divlo.vscode-styled-jsx-languageserver`, JetBrains IDE는 `{/*language=CSS*/}` 주석입니다. 그 밖에 Atom, Emmet, Vim 항목이 있습니다. `/* css */` 주석 방식은 없습니다.
