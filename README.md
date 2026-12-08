@@ -264,7 +264,7 @@ VS Code의 Claude Code 확장이나 Codex 앱에서 이 폴더를 열어도 됩�
 
 Octave, Scilab 실행이나 기준값 생성처럼 이 PC에서만 되는 일을 휴대폰에서 맡길 때 씁니다.
 
-1. 이 PC에서 원격 제어를 켭니다.
+1. 원격 제어는 Windows에 로그인하면 자동으로 켜집니다(7절). 자동 시작을 끈 상태라면 이 PC에서 다음을 실행합니다.
 
    ```bash
    cd C:/opt/hermes/study
@@ -273,15 +273,15 @@ Octave, Scilab 실행이나 기준값 생성처럼 이 PC에서만 되는 일을
 
    이 폴더에서 처음 실행하면 세션을 만드는 방식을 묻습니다. `1`(same-dir)을 고르면 세션이 이 폴더에서 바로 작업합니다. `2`(worktree)를 고르면 세션마다 별도의 작업 트리(git worktree)를 만듭니다.
 
-2. 휴대폰의 Claude 앱이나 https://claude.ai/code 에서 환경 `ai-robotics-study`를 고르고 새 세션을 시작합니다. 원격 제어 터미널에서 스페이스 키를 누르면 접속용 QR 코드가 나옵니다.
+2. 휴대폰의 Claude 앱이나 https://claude.ai/code 에서 환경 `ai-robotics-study`를 고르고 새 세션을 시작합니다. 직접 켠 원격 제어는 터미널에서 스페이스 키를 누르면 접속용 QR 코드가 나옵니다. 자동으로 켠 원격 제어는 창이 없으므로 접속 주소를 `C:\opt\hermes\autostart\logs\remote-control.log`에서 봅니다.
 3. 예를 들어 "content/lessons/code/fk_planar_3r.m을 Octave로 실행하고 결과를 알려 줘"라고 맡깁니다.
 
 주의할 점입니다.
 
 - PC가 켜져 있고 원격 제어가 실행 중이어야 합니다. PC가 절전 모드에 들어가면 작업이 멈춥니다.
-- Hermes가 띄운 원격 제어는 Hermes 앱을 종료하거나 PC를 다시 시작하면 함께 꺼집니다. 위 명령으로 다시 켭니다. 꺼진 지 약 4시간 안이면 `-c`를 붙여 마지막 세션에 다시 연결할 수 있습니다.
+- 자동으로 켠 원격 제어는 Hermes 앱과 상관없이 돕니다. PC를 다시 시작하면 로그인 뒤에 다시 켜지고, 같은 환경 `ai-robotics-study`로 보입니다. 직접 켠 원격 제어는 그 터미널을 닫으면 꺼집니다. 꺼진 지 약 4시간 안이면 `-c`를 붙여 마지막 세션에 다시 연결할 수 있습니다.
 - `--permission-mode auto`로 시작한 세션은 자동 모드(auto mode)로 동작합니다. 위험한 작업은 막히고 나머지는 묻지 않고 실행됩니다.
-- 끄려면 원격 제어 터미널에서 Ctrl+C를 누릅니다.
+- 끄려면 `ai-study-services.ps1 stop remote-control`을 실행합니다(7절). 직접 켰다면 그 터미널에서 Ctrl+C를 누릅니다.
 
 ### 4.4 Claude Code 클라우드 세션
 
@@ -348,13 +348,34 @@ MUJOCO_GL=egl uv run --no-project --python 3.12 --with mujoco==3.17.0 python <�
 - 네트워크는 패키지 관리자 도메인만 허용합니다. 자료 사이트를 조회해야 하면 환경 설정의 Additional allowed domains에 필요한 도메인을 추가합니다.
 - Google Fonts도 막혀 있어서 Next.js 사이트는 Geist 글꼴을 `geist` 패키지에서 읽습니다.
 
+### 4.6 Hermes와 Claude Code의 대화 기록 공유
+
+Hermes와 이 PC의 Claude Code는 서로의 대화 기록을 읽을 수 있습니다. 공유는 이 PC 안에서만 합니다. 이 저장소는 공개 저장소이므로 대화 기록을 저장소에 올리지 않습니다.
+
+| 방향                 | 방법                                                                                                                                                                                                                                                                                                               |
+| -------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
+| Claude Code → Hermes | Hermes 스킬 `session-sharing`이 Claude Code의 대화 기록(`~/.claude/projects`)을 바로 읽고 검색합니다. Hermes 예약 작업(cron) `claude-code-session-import`가 한 시간마다 돌면서, 6시간 동안 바뀌지 않은 대화를 Hermes 세션 목록으로 가져옵니다. 대상 폴더는 `C:\opt\hermes\study`, `C:\opt\hermes`, `C:\opt`입니다. |
+| Hermes → Claude Code | Claude Code 사용자 스킬 `hermes-history`(`~/.claude/skills/hermes-history`)가 Hermes 대화를 Markdown으로 내보내 읽고 검색합니다. 내보낼 때 API 키와 토큰 같은 비밀 값을 가립니다(`--redact`).                                                                                                                      |
+
+쓰는 방법입니다.
+
+- Hermes에게 "Claude Code 원격 제어 세션에서 Octave를 점검한 결과를 찾아 줘"처럼 말하면 됩니다. 가져온 대화는 Hermes 앱의 세션 목록에 "Imported from Claude Code"로 보이고, 그 세션에서 이어서 대화할 수 있습니다.
+- Claude Code(터미널, VS Code, 데스크톱 앱, 원격 제어)에게 "Hermes에서 PR #9를 배포한 기록을 확인해 줘"처럼 말하면 됩니다.
+- 직접 가져오려면 `hermes sessions import --from claude`를 실행합니다. 목록에서 대화를 고르면 Hermes 세션이 하나 생깁니다.
+
+주의할 점입니다.
+
+- 클라우드 세션(claude.ai/code)의 대화는 Anthropic 클라우드에만 있어서 이 PC에서 읽을 수 없습니다. 클라우드 세션에서 Hermes 기록이 필요하면, 이 PC의 원격 제어 세션에 맡기는 방법(4.4)으로 물어봅니다. 원격 제어 세션도 `hermes-history` 스킬을 씁니다. 클라우드 세션의 결과는 지금처럼 HANDOFF.md와 git 기록으로 넘깁니다.
+- 가져온 Claude Code 대화는 가져온 때까지의 내용만 담습니다. 그 뒤의 내용은 Hermes가 원본 기록에서 읽습니다.
+- 예약 작업은 `hermes cron list`로 보고, `hermes cron pause 5347e27e1cc6`으로 멈추고, `hermes cron remove 5347e27e1cc6`으로 지웁니다.
+
 ## 5. 문제 해결
 
 | 증상                                                                       | 원인과 해결                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                              |
 | -------------------------------------------------------------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
 | Codex Cloud 환경 준비가 "Environment setup encountered a problem"으로 끝남 | 저장소가 SHA-256 형식이면 Codex Cloud가 준비하지 못합니다. `git rev-parse --show-object-format`의 결과가 `sha1`인지 확인합니다. 이 저장소는 2026-12-04에 SHA-1로 옮겼고, 원래 저장소는 `ai-robotics-study-sha256`으로 보관했습니다.                                                                                                                                                                                                                                                                                                                                                      |
 | 클라우드 세션이 원격 제어 목록의 `opt` 폴더를 쓰지 못함(not_available)     | 이 PC가 그 폴더를 클라우드 세션에 제공하지 않는 상태입니다. 원인은 확실하지 않습니다. `C:\opt`는 숨김 폴더가 아니고 홈 폴더 아래도 아니므로, 남은 원인 후보는 두 가지입니다. Claude 데스크톱 앱을 최신 판으로 업데이트합니다. 앱의 업데이트 확인 기능을 쓰거나, https://claude.ai/download 의 설치 파일로 다시 설치합니다. 그리고 Claude 데스크톱 앱의 Settings, Claude Code, Remote Control 화면에서 `opt` 폴더 항목과, 클라우드 세션이 이 PC에서 명령을 실행하도록 허용되어 있는지 확인합니다. 그동안에는 클라우드 세션이 이 PC의 원격 제어 환경에 세션을 만들어 작업을 맡깁니다(4.4). |
-| 휴대폰에서 이 PC 환경이 오프라인으로 보임                                  | 원격 제어가 꺼져 있습니다. 4.3의 명령으로 다시 켭니다.                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                   |
+| 휴대폰에서 이 PC 환경이 오프라인으로 보임                                  | 원격 제어가 꺼져 있습니다. 7절의 `status`로 확인하고 `start`로 다시 켭니다.                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                              |
 | 휴대폰 사이트에 새 수업이 보이지 않음                                      | 배포가 아직 끝나지 않았거나 실패했습니다. `gh run list --workflow pages.yml`로 상태를 보고, 실패했으면 `gh run view <id> --log-failed`로 원인을 봅니다.                                                                                                                                                                                                                                                                                                                                                                                                                                  |
 | Next.js 빌드가 글꼴을 내려받지 못함                                        | `next/font/google` 대신 `geist` 패키지의 로컬 글꼴을 씁니다.                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                             |
 | 도구가 `/tmp`를 `C:\tmp`로 읽음                                            | `C:/Users/user/AppData/Local/...`처럼 Windows 경로를 넘깁니다.                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                           |
@@ -366,14 +387,46 @@ MUJOCO_GL=egl uv run --no-project --python 3.12 --with mujoco==3.17.0 python <�
 이후 수업(MuJoCo, ROS 2)과 자료 조회에서 쓰는 도구입니다.
 
 - MuJoCo 3.17.0: `C:/opt/usr/mujoco/bin/simulate.exe <모델.xml>`로 시뮬레이터 화면을 엽니다. 예제 모델은 `C:/opt/usr/mujoco/model`에 있습니다. Windows의 Python에는 `mujoco` 모듈이 없으므로 Python에서 쓸 때는 아래 ROS 2 컨테이너를 씁니다.
-- ROS 2 Lyrical(WSL의 Docker): WSL에서 프로젝트 폴더로 이동한 뒤 다음을 실행합니다. 컨테이너에는 Python 3.14와 `mujoco` 3.17.0이 있고, 네트워크는 끊겨 있습니다.
+- ROS 2 Lyrical(WSL의 Docker): WSL에서 프로젝트 폴더로 이동한 뒤 다음을 실행합니다. 컨테이너에는 Python 3.14와 `mujoco` 3.17.0이 있고, 네트워크는 끊겨 있습니다. robo-cleaner 폴더를 여는 컨테이너 `ros2-robo-cleaner`는 Windows에 로그인하면 자동으로 켜집니다(7절).
 
   ```bash
   docker run -it --rm --network none -v "${PWD}:/src" -w /src python-book-ros:lyrical-sys
   ```
 
-- OpenManus와 Browser Use CLI: 자료 조회가 막혔을 때 쓰는 마지막 방법입니다(AGENTS.md의 Retrieval fallback 6번).
+- FlareSolverr 3.5.2: Cloudflare나 DDoS-GUARD의 확인 화면("Just a moment...") 때문에 curl로 받지 못하는 공개 페이지를 대신 열어서 HTML을 받아 옵니다(AGENTS.md의 Retrieval fallback 2번). WSL의 Docker 컨테이너 `flaresolverr`이고, 이 PC 안(`127.0.0.1:8191`)에서만 접속할 수 있습니다. 평소에는 꺼 두고 쓸 때만 켭니다. 로그인이 필요한 페이지는 열지 못하고, CAPTCHA도 풀지 못합니다. 아래 첫 줄로 켜고, 둘째 줄이 "FlareSolverr is ready!"를 돌려주면 쓸 수 있습니다. 다 쓰면 셋째 줄로 끕니다.
+
+  ```bash
+  wsl -e docker start flaresolverr
+  curl -s http://localhost:8191/
+  wsl -e docker stop flaresolverr
+  ```
+
+- OpenManus와 Browser Use CLI: 자료 조회가 막혔을 때 쓰는 마지막 방법입니다(AGENTS.md의 Retrieval fallback 7번). Windows에 로그인하면 자동으로 켜집니다(7절). 직접 켤 때는 다음을 실행합니다.
 
   ```bash
   cd /c/opt/OpenManus && . .venv/Scripts/activate && uvx browser-use --cli-mcp
   ```
+
+## 7. Windows에 로그인하면 자동으로 켜지는 작업
+
+PC를 다시 시작해도 아래 다섯 작업이 다시 켜집니다. Windows 작업 스케줄러(Task Scheduler)의 작업 `AI-Robotics-Study-Services`가 로그인 45초 뒤에 `C:\opt\hermes\autostart\ai-study-services.ps1 start`를 실행합니다. Hermes 앱을 켜지 않아도 돌고, Hermes 앱을 꺼도 계속 돕니다. 창은 보이지 않습니다.
+
+| 이름              | 하는 일                                                                                  |
+| ----------------- | ---------------------------------------------------------------------------------------- |
+| `next-dev`        | Next.js 개발 서버, http://localhost:3000/lessons/                                        |
+| `docs-dev`        | Docusaurus 개발 서버, http://localhost:3001/lessons/                                     |
+| `remote-control`  | Claude Code 원격 제어(4.3절), 환경 이름 `ai-robotics-study`                              |
+| `browser-use-mcp` | OpenManus의 Browser Use CLI(6절)                                                         |
+| `ros2-container`  | WSL의 ROS 2 컨테이너 `ros2-robo-cleaner`. `C:\opt\sesac\robo-cleaner`를 `/src`로 엽니다. |
+
+상태를 보거나 켜고 끌 때는 아래 명령을 씁니다. 첫 줄은 상태를 보여 주고, 둘째 줄은 Docusaurus 개발 서버를 다시 켜고, 셋째 줄은 원격 제어를 끕니다. 이름을 빼면 다섯 작업 모두에 적용합니다. `start`는 이미 돌고 있는 작업을 하나 더 켜지 않습니다.
+
+```powershell
+powershell -NoProfile -ExecutionPolicy Bypass -File C:\opt\hermes\autostart\ai-study-services.ps1 status
+powershell -NoProfile -ExecutionPolicy Bypass -File C:\opt\hermes\autostart\ai-study-services.ps1 restart docs-dev
+powershell -NoProfile -ExecutionPolicy Bypass -File C:\opt\hermes\autostart\ai-study-services.ps1 stop remote-control
+```
+
+- 작업마다 기록(log)이 `C:\opt\hermes\autostart\logs`에 남습니다. 원격 제어의 접속 주소도 `remote-control.log`에 있습니다.
+- ROS 2 컨테이너의 셸은 `wsl -e docker exec -it ros2-robo-cleaner bash`로 엽니다. 이 컨테이너가 도는 동안 WSL도 꺼지지 않습니다.
+- 자동 시작을 멈추려면 `schtasks /Change /TN AI-Robotics-Study-Services /DISABLE`을 실행합니다. 다시 쓰려면 `/ENABLE`로 바꿔 실행합니다.

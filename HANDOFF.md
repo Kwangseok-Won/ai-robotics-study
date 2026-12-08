@@ -1,6 +1,6 @@
 # HANDOFF
 
-마지막 갱신: 2026-12-08 12:31 KST. 작업자: Claude Code(클라우드 세션).
+마지막 갱신: 2026-12-08 14:55 KST. 작업자: Hermes 데스크톱 앱.
 
 ## YOLO 로봇 팔 수업 수정 (2026-12-06)
 
@@ -77,9 +77,40 @@
     - https://en.wikipedia.org/wiki/Distance_transform
     - https://en.wikipedia.org/wiki/Metric_space
 34. VS Code 권장 확장을 설치한 일과 다른 세션의 브랜치를 합친 일을 기록하고, 작업 브랜치의 기록을 PR로 main에 합친 뒤 배포합니다. 학습자 원문: "VS Code 권장 확장 두 개를 설치했음", "31: 다른 세션이 만든 브랜치 `claude/dazzling-lamport-ocido7` 을 git pull 하여 합쳤음", "PR - merge - 배포할 것". PR #10(https://github.com/Kwangseok-Won/ai-robotics-study/pull/10)로 main에 합칩니다.
+35. Hermes와 Claude Code가 서로의 세션 대화 기록을 볼 수 있게 합니다. 학습자 원문: "Hermes와 Claude (Code)끼리 세션 대화 내역을 공유했으면 좋겠다". 이 PC 안에서만 공유합니다. 방법은 README 4.6절에 있습니다.
+36. 자료 조회가 막힐 때 시도하는 순서(AGENTS.md의 Retrieval fallback)에 FlareSolverr를 추가합니다. 학습자 원문: "Retrieval fallback에 @url:`https://github.com/FlareSolverr/FlareSolverr` 추가". 학습자 PC의 WSL에 설치해 시험했고 2번에 넣었습니다. 완료했습니다.
+37. PC를 다시 시작해도 돌던 백그라운드 작업이 다시 켜지게 합니다. 학습자 원문: "시스템 재부팅에 대비하여 지금 돌고 있는 일곱 Background 작업을", "Hermes를 켰을 때 자동으로 같이 실행", "시스템이 켜질 때 자동으로 Startup". Windows에 로그인할 때 켜는 작업 스케줄러 작업으로 만들었습니다. 다섯 개를 등록했고, 검증용 임시 서버 두 개는 껐습니다. 완료했습니다.
+38. 32번 이후의 기록, 33번의 용어 집계, 35번부터 37번까지의 문서를 커밋하고 PR로 main에 합친 뒤 배포합니다. 학습자 원문: "commit - PR - merge - 배포 할 것". 수업 5, 6의 작업 중인 코드는 넣지 않습니다.
 
 ## 상태
 
+- 38번: 2026-12-08 14:45 KST부터 학습자 PC의 Hermes에서 했습니다.
+  - 넣은 것: AGENTS.md(36번의 Retrieval fallback 2번, 37번의 자동 시작), README.md(35번의 4.6절, 36번의 6절, 37번의 4.3절과 7절), HANDOFF.md, 33번의 용어 집계(`tools/terms/count_terms.py`, `tools/terms/terms_counts.json`)입니다.
+  - 넣지 않은 것: 수업 5, 6의 작업 중인 코드와 수업 5의 임시 MDX입니다. 학습자 PC에만 있습니다(33번).
+  - 번호: 그사이 main에 PR #10(49990dc, 34번)이 들어와서 HANDOFF.md의 번호가 겹쳤습니다. 34번은 PR #10의 기록으로 두고, 이 PC에서 34번부터 36번으로 적었던 요청을 35번부터 37번으로 바꿨습니다.
+  - 브랜치: 로컬 main에는 2026-12-08 12:20 KST에 이 폴더에서 실행된 `git pull origin claude/dazzling-lamport-ocido7`가 만든 병합 커밋(f528221)이 있었습니다. 파일 내용은 2a55bf3과 같아서, PR 브랜치는 origin/main(49990dc)에서 만들었습니다.
+  - 리뷰: PR #11(https://github.com/Kwangseok-Won/ai-robotics-study/pull/11)의 Copilot 리뷰가 의견 하나를 남겼습니다(https://github.com/Kwangseok-Won/ai-robotics-study/pull/11#discussion_r4836640441). `count_terms.py`에 새로 넣은 개념 `workspace (reachable set)`이 `task space`, `workspace`와 같은 표기를 다시 세어서 같은 수가 두 번 실린다는 지적입니다. 맞는 지적이라 그 개념을 빼고, 두 행을 함께 보라는 주석을 달았습니다. 다시 센 `terms_counts.json`은 그 개념이 빠진 것 말고는 같습니다.
+- 37번: 2026-12-08 14:20부터 14:40 KST까지 학습자 PC의 Hermes에서 했습니다.
+  - 방법: 학습자가 준 두 방법 가운데 Windows 로그인 때 켜는 쪽을 골랐습니다. Hermes 앱을 열지 않아도 휴대폰에서 원격 제어를 쓸 수 있기 때문입니다. 작업 스케줄러(Task Scheduler)의 작업 `AI-Robotics-Study-Services`가 로그인 45초 뒤에 `C:\opt\hermes\autostart\run-hidden.vbs`로 `ai-study-services.ps1 start`를 창 없이 실행합니다. 로그인한 사용자 세션에서만 돌아서 비밀번호를 저장하지 않습니다. 사용법은 README 7절과 AGENTS.md의 학습자 PC 환경에 있습니다.
+  - 대상: 일곱 작업 가운데 다섯 개입니다. Next.js 개발 서버(3000), Docusaurus 개발 서버(3001), 원격 제어 `ai-robotics-study`, OpenManus의 Browser Use CLI, ROS 2 컨테이너입니다. 나머지 두 개는 12월 7일 PR #9 검증 때 Hermes가 띄운 임시 서버라서 껐습니다. scratch 폴더의 정적 빌드를 보여 주던 `python -m http.server 3100`과 페이지 검사용 headless Edge(9333 포트)입니다. scratch 폴더는 하루 동안 쓰지 않으면 지워지므로 다음 부팅 때는 보여 줄 파일이 없을 수 있습니다.
+  - 옮기기: Hermes가 띄운 다섯 작업을 끄고 작업 스케줄러 작업을 직접 실행했습니다. 결과 코드는 0x0이었고, 작업이 끝난 뒤에도 다섯 작업이 계속 돌았습니다. 두 개발 서버에서 `/lessons/robot-vision`이 HTTP 200을 돌려주었습니다. 원격 제어는 같은 환경(env_01F4FnMLA4K48P5CQmpaiXSR)으로 "Connected"가 되었습니다. ROS 2 컨테이너는 `ros2-robo-cleaner`라는 이름을 붙여 다시 만들었고, 안에서 `ROS_DISTRO=lyrical`을 확인했습니다.
+  - 시험: `start`를 한 번 더 실행하면 다섯 작업을 모두 건너뜁니다. `restart browser-use-mcp`, `restart ros2-container`, `stop docs-dev` 뒤의 `start docs-dev`가 모두 동작했습니다. 로그인 때 실제로 켜지는지는 다음 재부팅 때 확인합니다.
+  - 남은 것: OpenManus의 Browser Use CLI는 표준 입출력(stdio)으로 말하는 MCP 서버라서, 이렇게 따로 띄운 프로세스에는 붙는 클라이언트가 없습니다. Codex 앱은 자기 Browser Use MCP 서버를 따로 띄웁니다. Hermes 게이트웨이와 예약 작업(35번)은 Hermes 앱을 열어야 돕니다.
+- 36번: 2026-12-08 14:05부터 14:20 KST까지 학습자 PC의 Hermes에서 했습니다. FlareSolverr(https://github.com/FlareSolverr/FlareSolverr, MIT 라이선스)는 Cloudflare와 DDoS-GUARD의 확인 화면을 자기 헤드리스(headless) Chromium으로 통과하고, 받은 HTML과 쿠키(cookie)를 돌려주는 프록시 서버입니다.
+  - 설치: WSL의 Docker에 `ghcr.io/flaresolverr/flaresolverr:latest`(v3.5.2, 2026-09-12 빌드, Chromium 152)를 받아 컨테이너 `flaresolverr`를 만들었습니다. FlareSolverr README가 밖에 열면 악용될 수 있다고 경고하므로 `127.0.0.1:8191`에만 열었습니다. 자동 재시작은 넣지 않았습니다. 켜면 3초 뒤에 응답합니다. 시험한 뒤에는 꺼 두었습니다. 켜고 끄는 명령은 README 6절과 AGENTS.md의 학습자 PC 환경에 있습니다.
+  - 시험: curl이 HTTP 403을 받은 네 주소에 한 번씩 요청했습니다.
+    - www.digikey.com: 확인 화면을 18.0초 만에 통과하고 DigiKey 첫 페이지를 받았습니다.
+    - ScienceDirect의 공개 논문 페이지(Procedia Computer Science, `pii/S1877050926008033`): 29.5초 만에 통과하고 논문 제목이 있는 본문을 받았습니다.
+    - wikidocs.net/book/5942: 15.4초 만에 통과하고 책 목차 페이지를 받았습니다.
+    - www.researchgate.net: 받지 못했습니다. 이 사이트는 DataDome 확인 화면을 씁니다. FlareSolverr는 이 화면을 알아보지 못하고 "Challenge not detected!", HTTP 200과 함께 2.8 KB짜리 확인 화면을 돌려주었습니다. 5초를 더 기다려도 같았습니다.
+    - 통과한 세 곳에서는 FlareSolverr가 돌려준 쿠키와 User-Agent를 curl에 넣으면 curl도 HTTP 200을 받았습니다.
+  - 순서: 학습자 브라우저(1번) 바로 다음에 두었습니다. 사람이 손대지 않아도 되고, API 키나 비용이 들지 않기 때문입니다. 원래 2번부터 6번은 3번부터 7번이 되었습니다. OpenManus를 가리키던 README와 AGENTS.md의 번호도 고쳤습니다.
+  - 지킬 점: 계정 없이 읽을 수 있는 페이지에만 씁니다. 학습자의 로그인 정보는 넘기지 않습니다. 같은 사이트에서 여러 쪽을 받을 때는 몇 초씩 쉬고, 확인 화면이 다시 나오면 멈춥니다.
+- 35번: 2026-12-07 20:50부터 21:15 KST까지 학습자 PC의 Hermes에서 했습니다. 공유는 이 PC 안에서만 합니다. 이 저장소는 공개 저장소라서 대화 기록을 올리지 않습니다.
+  - Claude Code에서 Hermes로: Hermes 스킬 `session-sharing`(Hermes 홈의 `skills/autonomous-ai-agents/session-sharing`)의 `cc_history.py`가 `~/.claude/projects`의 대화 기록을 읽기 전용으로 보여 주고 검색합니다. Hermes 예약 작업 `claude-code-session-import`(id 5347e27e1cc6, 한 시간마다, 모델을 부르지 않는 스크립트 작업)가 `C--opt-hermes-study`, `C--opt-hermes`, `C--opt` 폴더에서 6시간 동안 바뀌지 않은 대화를 `hermes sessions import`로 Hermes 세션 목록에 한 번씩 가져옵니다. 처음 실행에서 여섯 개를 가져왔고, 대화가 없는 기록 하나는 건너뛰었습니다. Hermes의 `session_search`가 가져온 대화의 글을 찾는 것을 확인했습니다.
+  - Hermes에서 Claude Code로: Claude Code 사용자 스킬 `hermes-history`(`~/.claude/skills/hermes-history`)가 `hermes sessions list`와 `hermes sessions export --format md --redact`로 Hermes 대화를 `~/.claude/hermes-sessions`에 Markdown으로 내보내고 검색합니다. `claude -p`로 연 새 Claude Code 세션이 이 스킬을 찾아 Hermes 세션 세 개의 제목과 id를 답했습니다.
+  - 확인한 제약: 같은 기록을 두 번 가져오면 Hermes 사본이 둘 생깁니다(Hermes 문서에는 기존 사본을 연다고 적혀 있습니다). 그래서 예약 작업은 가져온 경로를 기억합니다. 처음 시험에서 생긴 중복 사본 하나는 지웠습니다. 가져온 사본은 그 뒤에 이어진 대화를 담지 않으므로, 최신 내용은 `cc_history.py`가 원본에서 읽습니다.
+  - 남은 범위: 클라우드 세션(claude.ai/code)의 대화는 이 PC에 없습니다. 클라우드 세션이 Hermes 기록을 봐야 하면 이 PC의 원격 제어 세션에 물어보게 합니다. 원격 제어 세션에도 `hermes-history` 스킬이 있습니다.
 - 34번: 2026-12-08 12:22부터 12:31 KST까지 Claude Code 클라우드 세션에서 했습니다. PR #10을 만들었습니다. 33번은 학습자 PC의 Hermes가 진행 중이어서 이 요청은 34번입니다.
   - 계획: main(2a55bf3, PR #9)을 작업 브랜치에 합칩니다. 학습자가 알린 설치를 다음 단계 30에 적습니다. 32번이 다음 PR에서 기록하겠다고 한 PR #9의 Pages 실행과 온라인 확인을 여기에 적습니다. 30번 설명 페이지에서 #418을 다룬 문장을 고치고, PR로 main에 합친 뒤 Pages 배포와 온라인 페이지를 확인합니다.
   - 합치기(브랜치): 12:25 KST에 main(2a55bf3)을 작업 브랜치에 합쳤습니다(1a21712). HANDOFF.md의 두 곳에서 글자 충돌이 났습니다. 마지막 갱신 줄은 새로 적었습니다. 30번 요청 줄과 30번 상태의 첫 줄은 브랜치 쪽을, 31번부터 33번까지의 요청과 31번, 32번 상태는 main 쪽을 남겼습니다.
@@ -87,13 +118,19 @@
   - PR #9의 온라인 확인(12:27 KST): 배포된 두 사이트에서 30번과 같은 Playwright 검사 72개 항목(페이지 56개, 그림 8개, 실습 단계 8개)이 통과했습니다. React #418은 밝은 테마와 다크 테마, 390 px와 1280 px의 네 가지 경우에서 모두 0건입니다. PR #9 전에는 경우마다 6건이었습니다. 수업 4의 교재 그림에서 16가지 설정으로 읽은 배치와 styled-jsx 값 2,624개가 30번의 로컬 빌드와 같았습니다. 달라진 것은 사라진 #418 오류 4건뿐입니다. styled-jsx CSS는 JavaScript를 켜면 `<head>`에, 끄면 `#__docusaurus` 안에 있습니다.
   - 설명 페이지: 30번 설명 페이지(https://claude.ai/artifact/8boRVmdK7V92G9hc7YzCyf)를 고쳤습니다. 수업 4에 #418이 난다는 문장을 고치고, PR #9 전후에 MathJax CSS가 문서 어디에 있었는지 보여 주는 단면 두 개와 PR #9의 일정을 더했습니다. 390 px와 1280 px, 밝은 테마와 다크 테마에서 가로 넘침과 콘솔 오류가 없었습니다.
   - PR: https://github.com/Kwangseok-Won/ai-robotics-study/pull/10 (12:30 KST). 30번의 합친 뒤 기록(810463d), main을 합친 커밋(1a21712), 34번 기록을 담았습니다. main과 다른 파일은 HANDOFF.md뿐입니다. 1번부터 9번 PR처럼 squash로 합칩니다.
-- 32번: 2026-12-07 20:16부터 학습자 PC의 Hermes(데스크톱 앱)에서 했습니다. 브랜치 `claude/dazzling-lamport-ocido7`(31번)에 main(b47b4d3)을 합치고, PR #9(https://github.com/Kwangseok-Won/ai-robotics-study/pull/9)로 main에 합칩니다. 1번부터 8번 PR처럼 squash로 합칩니다.
+- 33번: 2026-12-07 20:45부터 학습자 PC의 Hermes에서 하고 있습니다. 자료를 두 수업으로 나눕니다. 수업 5는 "형상공간의 위상"(`configuration-space-topology`, Modern Robotics 2.3절과 10.2.1절)이고, 수업 6은 "격자 탐색의 휴리스틱과 거리"(`grid-search-heuristics`, 10.2.4절과 10.4절)입니다.
+  - 실습: 두 수업이 같은 장면을 씁니다. 원판 장애물 세 개(A, B, C) 사이의 2R 로봇 팔이고, 형상공간은 joint 각도마다 10° 간격의 36×36 격자입니다. 수업 5의 위젯은 작업공간, 형상공간 정사각형, 정사각형을 접어 토러스로 만드는 3D 그림을 함께 보여 줍니다. 수업 6의 위젯은 같은 격자에서 A* 알고리즘의 휴리스틱, wavefront, 거리 변환을 비교합니다. 수치는 `packages/kinematics/src/cspace.ts`에 있고, Octave 기준값(`fixtures/make_cspace_fixtures.m`)과 vitest로 비교합니다.
+  - 용어: 학습자 PC에서 pasus, PPN, JJ의 글 32편을 받아 아홉 자료를 모두 갖추고 `count_terms.py`로 셌습니다(`--carry-over` 없이). 형상공간 17(기사), 형상공간 장애물 8(기사), 옥타일 거리 5(기사), 허용적 9(기사 3, TF 6), 간선 26 등입니다. 거리 공간, 거리 변환, 토러스, 연결 성분은 용례가 없습니다.
+  - 자료: 학습자가 준 아홉 곳을 받아 두었습니다(`C:\opt\hermes\work\cspace`). WPI RBE550은 학습자가 준 2017년판과 함께 2018년판(L06, L07)이 있고, Illinois ECE 470은 학습자가 준 2025년 가을 34강과 함께 진행 중인 2026년 가을 학기가 있어서 어느 학기를 쓸지 비교합니다.
+  - 진행(2026-12-08 14:50 KST): 출처 정리 노트 `factsheet.md`는 끝났습니다. 수치 모듈(`packages/kinematics/src/cspace.ts`, vitest 8개 통과)과 수업 5 위젯(`CSpaceTorus`)의 일부는 학습자 PC에만 있고 아직 커밋하지 않았습니다. 위젯을 맡긴 서브에이전트는 사용량 한도(HTTP 429)로 멈췄습니다. 수업 6 위젯, 본문, Octave와 Scilab 예제, 두 사이트의 빌드 확인이 남았습니다. 받아 둔 자료와 노트는 하루 뒤 지워지는 scratch 폴더에서 `C:\opt\hermes\work\cspace`로 옮겼습니다.
+- 32번: 2026-12-07 20:16부터 학습자 PC의 Hermes(데스크톱 앱)에서 했습니다. 브랜치 `claude/dazzling-lamport-ocido7`(31번)에 main(b47b4d3)을 합치고, PR #9(https://github.com/Kwangseok-Won/ai-robotics-study/pull/9)로 main에 합쳤습니다. 1번부터 8번 PR처럼 squash로 합쳤습니다(2a55bf3).
   - 합치기: 그 브랜치는 a747866에서 갈라졌고, main에는 그 뒤로 PR #7과 #8(styled-jsx)이 들어왔습니다. `apps/docs/docusaurus.config.ts`와 HANDOFF.md에서 글자 충돌이 났습니다. 설정은 두 플러그인 정의를 모두 남기고 `plugins: [displaySettings, mathjaxStyleSheet, styledJsx]`, `clientModules: ["./src/display-sync.ts", "./src/styled-jsx-client.ts"]`로 했습니다(30번 상태와 다음 단계 31의 안내). HANDOFF는 그 브랜치의 29번을 31번으로, 그 브랜치의 다음 단계 30을 32로 바꿨고, 그 브랜치가 맨 위에 둔 요약은 31번 상태에 내용이 모두 있어서 뺐습니다. AGENTS.md는 충돌 없이 합쳐졌습니다(`apps/docs` 항목의 MathJax CSS 문장).
   - 합치기 전: 배포된 Docusaurus 판의 수업 1, 2와 명단을 20:25 KST에 열었더니 세 페이지 모두 콘솔에 "Minified React error #418"이 났습니다.
   - 확인(검사): `pnpm format:check`, 출처 검사(호스트 27개), 물결표 검사(파일 7개), `pnpm test`(kinematics 82개, display 51개), `pnpm typecheck`, `pnpm lint`가 통과했습니다. Pages workflow와 같은 변수로 `pnpm build --force`를 했습니다(171초).
   - 확인(정적 빌드): 두 사이트의 일곱 페이지(학습 안내, 수업 네 편, 명단, 용어집)를 별도 headless Edge에서 390 px로 열었습니다. 열네 페이지 모두 콘솔 오류, 수식 오류, 가로 넘침이 0이었습니다. Docusaurus 판은 MathJax CSS가 `<head>`에만 있고 본문에는 없습니다. Next.js 판은 바뀌지 않았습니다(본문의 `<style>` 하나).
-  - PC 저장소 `C:\opt\hermes\study`는 20:16 KST에 main(b47b4d3)으로 당겨 오고 `pnpm install`을 했습니다(다음 단계 30의 앞부분).
-  - 합친 뒤의 Pages 실행과 온라인 확인은 다음 PR(33번)에서 기록합니다.
+  - PC 저장소 `C:\opt\hermes\study`는 20:16 KST에 main(b47b4d3)으로 당겨 오고 `pnpm install`을 했습니다(다음 단계 30의 앞부분). 합친 뒤에는 2a55bf3으로 당겨 오고 Docusaurus 개발 서버를 다시 켰습니다. `docusaurus.config.ts`가 바뀌었기 때문입니다.
+  - 리뷰: Copilot 리뷰가 "Approval recommended", "No open issues"였고 줄 단위 의견은 없었습니다. PR의 Pages 빌드(실행 47810793523)도 성공했습니다.
+  - 배포: main의 Pages 실행 47811679564가 성공했습니다(build 56초, deploy 21초). 20:40 KST에 배포된 두 사이트의 일곱 페이지씩, 모두 열네 페이지를 390 px로 열었습니다. 콘솔 오류, 수식 오류, 가로 넘침이 모두 0이었습니다. Docusaurus 판의 #418이 사라졌고 MathJax CSS는 `<head>`에만 있습니다.
 - 31번: 2026-12-07 17:45부터 18:12 KST까지 Claude Code 클라우드 세션에서 했습니다. 그 브랜치의 HANDOFF에서는 29번이었습니다. 브랜치 `claude/dazzling-lamport-ocido7`에 push했고, 32번에서 main에 합쳤습니다.
   - 원인: rehype-mathjax는 수식이 있는 문서의 끝에 MathJax CSS를 담은 `<style>` 요소를 넣습니다. Docusaurus에서는 이 요소가 React 트리의 일부입니다. 프로덕션 빌드의 HTML 최소화(swc, `minifyCss: true`)가 정적 HTML 안의 이 CSS만 줄이고, 클라이언트 번들에는 원래 글자가 남습니다. 그래서 하이드레이션 때 두 글자가 달라 #418이 났습니다. `docusaurus build --dev`로 만든 빌드의 오류 문구가 두 글자를 보여 줍니다. 클라이언트 쪽은 `mjx-container[jax="SVG"] {` 뒤에 줄바꿈과 들여쓰기가 있는 원래 CSS이고, 서버 쪽은 `mjx-container[jax=SVG]{direction:ltr}`처럼 줄인 CSS입니다. 개발 서버(`pnpm --filter docs start`)는 서버 렌더링을 하지 않아서 이 오류가 나지 않습니다.
   - 수정: `apps/docs/docusaurus.config.ts`가 rehype-mathjax를 감싼 플러그인 `rehypeMathjaxWithoutStyle`로 수업을 컴파일합니다. 이 플러그인은 rehype-mathjax가 붙인 `<style>`을 트리에서 뺍니다. 같은 CSS는 설정을 읽을 때 rehype-mathjax로 한 번 만들고, 플러그인 `mathjax-style-sheet`가 모든 페이지의 `<head>`에 넣습니다. SVG 출력의 CSS는 MathJax의 모든 요소를 다루고 수식 내용과 관계없이 같습니다. 문서마다 뺀 CSS가 `<head>`의 CSS와 다르면 빌드가 멈춥니다. 일부러 다르게 만든 임시 설정으로 빌드가 멈추는 것을 확인했습니다. AGENTS.md의 `apps/docs` 항목에 이 플러그인을 유지하라고 적었습니다. `apps/web`과 수업 파일은 바꾸지 않았습니다.
@@ -355,7 +392,7 @@
 6. 17번에서 추가한 세 곳 가운데 pasus 글과 pythonprogramming.net 튜토리얼은 18번에서 확인하고 셌습니다. WikiDocs 책 5942는 19번에서 클라우드 경로를 모두 시도했고, 28번에서 PC로 제목과 목차를 확인했습니다. 용어 집계는 9번 단계에서 합니다.
 7. 17번 규칙을 수업 1, 2에 적용합니다. 교재가 틀렸거나, 빠졌거나, 선행지식이 필요한 곳을 찾고, 용어 규칙 사이트와 명단의 자료로 보충할지 정합니다.
 8. 학습자가 정합니다: 수업의 교재 판을 2017년 5월판으로 둘지, 위키가 지금 제공하는 2019년 개정판으로 바꿀지 정합니다. 바꾸면 수업 1, 2가 인용한 곳(3, 4장)의 인쇄 쪽 번호가 2씩 줄고 PDF 링크가 `MR-v2.pdf`로 바뀝니다. 그 곳의 PDF 쪽 번호(`#page=`)는 그대로입니다. 9장부터는 쪽 차이가 다릅니다(18번).
-9. PC에서 용어를 다시 셉니다. main을 받은 뒤 `python tools/terms/crawl.py`로 WikiDocs 책 5942와 새 사이트를 받고(이미 받은 쪽은 건너뜁니다), `python tools/terms/count_terms.py`로 모든 자료를 셉니다. 책 5942의 제목, 언어, 구성은 28번에서 확인해 명단에 적었습니다. 집계한 뒤 용어집의 조사한 자료 표에 책 5942를 더합니다. 28번에서는 PC에서도 8분쯤 동안 93쪽을 요청한 뒤 확인 화면이 나왔고, 책 5942만 해도 462쪽입니다. 먼저 일반 브라우저로 wikidocs.net이 열리는지 보고, `crawl.py`의 간격(1.5초)을 늘려서 받습니다. `crawl.py`는 403을 받은 쪽을 FAIL로 적고 다음 쪽으로 넘어가므로, 확인 화면이 나오면 직접 멈추고 받은 쪽 수를 목차의 쪽 수와 맞춰 봅니다. 같은 때에 "자세" 후보가 "자세히", "자세한"을 세지 않도록 `count_terms.py`를 고치면 용어집의 자세 횟수가 정확해집니다.
+9. PC에서 용어를 다시 셉니다. main을 받은 뒤 `python tools/terms/crawl.py`로 WikiDocs 책 5942와 새 사이트를 받고(이미 받은 쪽은 건너뜁니다), `python tools/terms/count_terms.py`로 모든 자료를 셉니다. 책 5942의 제목, 언어, 구성은 28번에서 확인해 명단에 적었습니다. 집계한 뒤 용어집의 조사한 자료 표에 책 5942를 더합니다. 28번에서는 PC에서도 8분쯤 동안 93쪽을 요청한 뒤 확인 화면이 나왔고, 책 5942만 해도 462쪽입니다. 먼저 일반 브라우저로 wikidocs.net이 열리는지 보고, `crawl.py`의 간격(1.5초)을 늘려서 받습니다. 2026-12-08에는 curl이 책 5942 목차에서 확인 화면을 받았고, FlareSolverr(Retrieval fallback 2번)는 그 화면을 통과했습니다(36번). 브라우저도 막히면 FlareSolverr가 돌려준 쿠키와 User-Agent로 받을 수 있는지 봅니다. 이때도 간격을 늘리고, 확인 화면이 다시 나오면 멈춥니다. `crawl.py`는 403을 받은 쪽을 FAIL로 적고 다음 쪽으로 넘어가므로, 확인 화면이 나오면 직접 멈추고 받은 쪽 수를 목차의 쪽 수와 맞춰 봅니다. 같은 때에 "자세" 후보가 "자세히", "자세한"을 세지 않도록 `count_terms.py`를 고치면 용어집의 자세 횟수가 정확해집니다.
 10. 18번 자료를 수업에 씁니다. 다음 수업이나 수업 2를 보강할 때 18.06의 21\~23강(행렬 지수의 선행지식)과 Jinyong Jeong 블로그의 SE(3) 글을 명단의 "쓸 곳 후보"대로 검토합니다. 칼만 필터와 SLAM 주제에서는 블로그의 강의 정리 글을 끝까지 읽고 씁니다.
 11. 20번에서 영어로 둔 용어의 한국어 표기를 PC에서 셉니다(9번과 함께 합니다). 후보는 eigenvalue, eigenvector, characteristic polynomial, dot product, orthonormal set, orthogonal projection, least squares, linear transformation, composition, similar, diagonalizable, right-hand rule, configuration space, workspace, Lagrange multiplier, symmetric, positive definite, inverse dynamics, torque, scale factor입니다. 고른 표기는 용어집에 넣고 수업의 영어 표기를 바꿉니다.
 12. 20번 자료에서 확인하지 않은 오류 후보(ILA의 다른 예제, Erdman 교재의 답, 8.286 노트 5의 13쪽 문장과 식 (5.78) 등)는 그 부분을 수업에 쓸 때 다시 확인합니다.
@@ -379,6 +416,8 @@
 30. 완료(34번): PC 저장소는 32번에서 main(b47b4d3)으로 당겨 왔고, 학습자가 2026-12-08에 VS Code 권장 확장 두 개를 설치했다고 알렸습니다(29번). 색과 자동 완성은 README 1.4절의 예제를 `.tsx` 파일에 붙여 확인합니다.
 31. 완료(32번): 다른 세션의 브랜치 `claude/dazzling-lamport-ocido7`(31번, Docusaurus 수식 페이지의 React #418 수정)를 main에 합쳤습니다. 그 브랜치의 29번은 31번으로 바꿨고, 플러그인 목록은 `[displaySettings, mathjaxStyleSheet, styledJsx]`입니다.
 32. 선택: 위젯이 SVG 속성에 쓰는 좌표를 서버와 브라우저에서 같은 글자로 만들지 정합니다(31번). 지금은 개발 모드에서만 `ScrewMotion`의 경고가 나고, 프로덕션 화면에는 차이가 없습니다. 고친다면 `packages/widgets`가 SVG 좌표를 쓸 때 적당한 자리수로 반올림하고, 두 사이트의 개발 모드 빌드(`docusaurus build --dev`, `next dev`)에서 경고가 사라지는지 봅니다. 위젯이 보여 주는 숫자의 시험(`pnpm --filter @workspace/kinematics test`)은 그대로 통과해야 합니다.
+33. 다음 재부팅 뒤에 `ai-study-services.ps1 status`로 다섯 작업이 로그인 때 켜졌는지 봅니다(37번). 켜지지 않았으면 `C:\opt\hermes\autostart\logs\launcher.log`와 작업 스케줄러의 마지막 실행 결과를 봅니다.
+34. 수업 5, 6을 마칩니다(33번). 학습자 PC에 있는 수치 모듈과 수업 5 위젯을 이어서 만들고, 수업 6 위젯, 본문, Octave와 Scilab 예제를 만든 뒤 두 사이트를 빌드해 확인합니다. 출처 노트는 `C:\opt\hermes\work\cspace\factsheet.md`에 있습니다.
 
 ## 실행 방법
 
