@@ -22,14 +22,14 @@ description: 수업을 만들 때 참고한 사이트를 도메인별로 모으�
 
 ## 교재
 
-| 도메인                          | 자료                                                                 | 쓴 수업         |
-| ------------------------------- | -------------------------------------------------------------------- | --------------- |
-| hades.mech.northwestern.edu     | Modern Robotics 교재 PDF(2017년 5월 공개본), 영상 목록, 정오표       | 수업 1, 2, 3, 4 |
-| modernrobotics.northwestern.edu | Modern Robotics 강의 사이트(영상마다 대본이 있음)                    | 수업 4          |
-| www.youtube.com, youtu.be       | Modern Robotics 강의 영상(Northwestern 공식 재생목록)                | 수업 1, 2, 3, 4 |
-| github.com                      | Modern Robotics 라이브러리(NxRLab/ModernRobotics, MIT 라이선스)      | 수업 1, 2, 3, 4 |
-| www.deeplearningbook.org        | Deep Learning 교재                                                   | 수업 1, 3, 4    |
-| github.com                      | Deep Learning 교재의 PDF 인쇄본(janishar/mit-deep-learning-book-pdf) | 수업 1, 3, 4    |
+| 도메인                          | 자료                                                                 | 쓴 수업               |
+| ------------------------------- | -------------------------------------------------------------------- | --------------------- |
+| hades.mech.northwestern.edu     | Modern Robotics 교재 PDF(2017년 5월 공개본), 영상 목록, 정오표       | 수업 1, 2, 3, 4, 5, 6 |
+| modernrobotics.northwestern.edu | Modern Robotics 강의 사이트(영상마다 대본이 있음)                    | 수업 4, 5, 6          |
+| www.youtube.com, youtu.be       | Modern Robotics 강의 영상(Northwestern 공식 재생목록)                | 수업 1, 2, 3, 4       |
+| github.com                      | Modern Robotics 라이브러리(NxRLab/ModernRobotics, MIT 라이선스)      | 수업 1, 2, 3, 4, 5, 6 |
+| www.deeplearningbook.org        | Deep Learning 교재                                                   | 수업 1, 3, 4          |
+| github.com                      | Deep Learning 교재의 PDF 인쇄본(janishar/mit-deep-learning-book-pdf) | 수업 1, 3, 4          |
 
 - 판: 수업의 쪽수와 PDF 링크는 2017년 5월 3일 공개본(`MR.pdf`) 기준입니다. 위키의 [Modern Robotics](https://hades.mech.northwestern.edu/index.php/Modern_Robotics) 페이지가 지금 내려받게 하는 판은 2019년 12월 30일 개정판(`MR-v2.pdf`)입니다. 2026년 12월 4일에 수업 1, 2가 인용한 곳을 두 판에서 비교했습니다. 절, 식, 예제 번호와 PDF의 쪽 번호는 같습니다. 인쇄된 쪽 번호는 개정판이 2쪽 작습니다. 예를 들어 식 (4.14)는 2017년판 142쪽, 개정판 140쪽에 있습니다. 두 판의 목차(항목 200개)를 비교하면 쪽 차이는 위치마다 다릅니다. 3장부터 8.7절까지는 개정판이 2쪽 작습니다(8.4절만 1쪽). 8.8절부터는 개정판이 1\~2쪽 크고, 9장부터 13장까지는 2쪽 큽니다. 예를 들어 10.7절은 2017년판 392쪽, 개정판 394쪽입니다. 9장부터는 PDF의 쪽 번호도 4쪽 차이가 납니다. 그래서 쪽수를 다른 판으로 옮길 때는 그 판의 목차에서 다시 찾습니다.
 - 정오표: 2017년판은 [Modern Robotics Errata, First Edition Version 1](https://hades.mech.northwestern.edu/index.php/Modern_Robotics_Errata,_First_Edition_Version_1), 개정판은 [Modern Robotics Errata](https://hades.mech.northwestern.edu/index.php/Modern_Robotics_Errata)입니다. 수업 1, 2가 인용한 식과 예제에 해당하는 항목은 없습니다. 수업 3이 인용한 예제 3.19에는 항목이 있습니다. 2017년판 97쪽의 $T_{ce}$는 셋째 행 넷째 열을 $130/\sqrt{2}$로 적었고, 정오표는 $160/\sqrt{2}$가 맞다고 적습니다. 정오표는 이 예제에 $T_{ad}$가 필요 없다는 점도 덧붙입니다. 2026년 12월 5일에 Octave로 다시 계산해 $160/\sqrt{2}$를 얻었고, 개정판 95쪽은 고쳐져 있습니다.
@@ -43,6 +43,16 @@ description: 수업을 만들 때 참고한 사이트를 도메인별로 모으�
   - 예제 6.1의 표(2017년판 232쪽)는 둘째 반복($i = 2$)의 $\mathcal{V}_b$를 $(-0.004, 0.000, -0.004)$로 적었습니다. Octave 8.4.0에서 저장소의 `IKinBody`와 같은 반복을 하면 $(-0.003486, 0.000349, -0.003486)$이고, 셋째 자리에서 반올림하면 $-0.003$입니다. 교재처럼 반올림한 $T_{sd}$로 계산해도 $(-0.003495, 0.000348, -0.003474)$입니다. 셋째 자리의 반올림 차이이고, 세 번 반복한 뒤 허용 오차 안에 든다는 결론은 같습니다.
 - 틀린 곳: 2017년판 예제 4.1(4.1.2절)의 표는 관절 3의 $v_3$을 $(0, L_2, 0)$으로 적었습니다. 바로 위 본문의 계산 $v_3 = -\omega_3 \times q_3 = (0, -L_2, 0)$이 맞습니다. 개정판의 표는 고쳐져 있습니다.
 - 틀린 곳: 부록 D(Optimization and Lagrange Multipliers)의 마지막 예는 2017년판 598쪽, 개정판 600쪽에 있습니다. 등식 제약 $Ax = b$ 아래에서 $\frac{1}{2}x^{\mathsf T}Qx + c^{\mathsf T}x$를 최소로 만드는 문제입니다. 교재는 필요조건 $Qx + A^{\mathsf T}\lambda = -c$, $Ax = b$의 해를 $x = Gb + (I - GA)Q^{-1}c$, $\lambda = Bb + BAQ^{-1}c$로 적었습니다. 여기서 $B = (AQ^{-1}A^{\mathsf T})^{-1}$, $G = Q^{-1}A^{\mathsf T}B$입니다. 필요조건을 직접 풀면 $x = Gb - (I - GA)Q^{-1}c$, $\lambda = -Bb - BAQ^{-1}c$입니다. 교재의 해를 넣으면 $Ax = b$는 성립합니다. 그러나 $Qx + A^{\mathsf T}\lambda$는 $2A^{\mathsf T}Bb + c$가 되어 $-c$와 다릅니다. 2026년 12월 5일에 임의의 $Q$, $A$, $b$, $c$로 필요조건의 연립방정식을 풀어 비교했고, 고친 식과 일치했습니다. 같은 문단의 $Q \in \mathbb{R}^n$은 $Q \in \mathbb{R}^{n \times n}$이 맞습니다. positive-definite의 조건 $x^{\mathsf T}Qx > 0$도 $x \ne 0$인 $x$에만 요구합니다. 두 판의 정오표에는 이 항목이 없습니다(2026년 12월 5일 확인).
+- 수업 5, 6의 쪽: 2017년판의 PDF 쪽은 인쇄된 쪽에 18을 더한 값입니다. 수업 5는 1장 3쪽, 정의 2.1(12쪽), 2.3절(23\~28쪽), 표 2.2(26쪽), 2.5절의 workspace 정의(33쪽), 10.1절(353쪽), 10.2.1절과 그림 10.2(358\~359쪽), 연습문제 10.2(398쪽)를 인용합니다. 수업 6은 10.2.3절(364쪽), 10.2.4절과 Algorithm 10.1(365\~368쪽), 10.4절(369\~370쪽), 그림 10.10과 10.11(371쪽), 10.6.2절(389쪽)을 인용합니다. 개정판의 쪽은 아직 비교하지 않았습니다.
+- 수업 5, 6과 정오표: 2026년 12월 8일에 두 정오표를 다시 끝까지 읽었습니다. 이날은 위키의 API와 curl이 HTTP 403을 돌려주었고, headless Chromium으로는 열렸습니다. 2017년판 정오표의 2장 항목은 명제 2.2(Grübler 공식)와 예제 2.3의 철자이고, 10장 항목은 식 (10.4)와 10.6.4절의 부호입니다. 개정판 정오표의 2장 항목은 그림 2.9의 왼쪽 그림에서 굵은 선분이 b의 괄호 밖으로 나가면 안 된다는 것이고, 10장 항목은 10.6.3절의 식입니다. 수업 5는 그림 2.9를 열린 구간과 직선의 위상이 같다는 설명에만 씁니다. 아래 수업 5, 6의 틀린 곳은 두 정오표에 없습니다.
+- 틀린 곳(수업 5): 2017년판 25쪽(2.3.1절)은 3차원 공간 속 강체의 형상공간을 $\mathbb{R}^3 \times S^2 \times S^1$로, 28쪽 각주 4는 회전 전체의 공간을 $S^2 \times S^1$로 씁니다. 차원 6은 맞지만 위상이 다릅니다. $SO(3)$는 3차원 실사영공간 $\mathbb{RP}^3$과 위상이 같고 기본군(fundamental group)의 원소가 2개입니다. $S^2 \times S^1$의 기본군은 정수 전체 $\mathbb{Z}$입니다(아래 영문 위키백과 3D rotation group). 영문 위키백과 Configuration space (physics), WPI RBE 550 L06 10쪽, Illinois ECE 470 1강의 5번 슬라이드는 $\mathbb{R}^3 \times SO(3)$로 씁니다. 수업 5는 이 내용을 경고 상자에 실었습니다.
+- 틀린 곳(수업 5): 27쪽의 "theses choices"는 "these choices"의 오타입니다. 4쪽과 2장 요약(37쪽)은 "implicit parametrization", 2.3.2절은 "implicit representation"이라고 써서 이름이 섞여 있습니다. 수업 5는 implicit representation(암시적 표현)으로 씁니다.
+- 틀린 곳(수업 6): 366쪽은 낙관적인 남은 비용을 쓰면 가장 짧은 경로를 얻는다고 씁니다("Using an optimistic cost-to-go ensures an optimal solution"). Algorithm 10.1의 9행은 CLOSED의 노드를 다시 열지 않으므로, 허용성(admissibility)만으로는 이것이 보장되지 않고 일관성(consistency)이 필요합니다. 노드 네 개의 반례(S와 A 사이 6, S와 B 사이 3, A와 B 사이 2, A와 G 사이 2, $h(B) = 4$, 나머지 $h = 0$)에서 Algorithm 10.1은 비용 8의 경로를 돌려주고, 가장 짧은 경로의 비용은 7입니다. 2026년 12월 8일에 Octave와 저장소의 TypeScript 구현으로 돌려 확인했습니다. 교재가 예로 드는 직선거리와 4방향 격자의 맨해튼 거리는 일관적이라서 교재의 예에는 영향이 없습니다. 수업 6의 반례 절에 실었습니다.
+- 부정확한 곳(수업 6): 366쪽은 남은 비용을 정확히 알면 A*가 꼭 필요한 만큼의 노드만 탐색한다고 씁니다. OPEN에서 값이 같은 노드를 꺼내는 순서에 따라 달라지는 말입니다. 수업 6은 $h$가 작은 노드를 먼저 꺼내므로 경로 위의 노드만 확장합니다.
+- 부정확한 곳(수업 6): 370쪽은 정수 계산을 위해 비용 5와 7을 쓸 수 있다고 씁니다. $7/5 = 1.4$는 $\sqrt{2}$보다 1.0% 작아서, 이때 유클리드 거리의 5배를 휴리스틱으로 쓰면 대각선 한 걸음을 $5\sqrt{2} \approx 7.07 > 7$로 크게 어림합니다. 옥타일 거리를 같은 비용으로 바꾼 식을 써야 합니다. 수업 6의 확인 문제 2입니다.
+- 빠진 곳(수업 6): 10.4절의 글은 joint 각도가 0과 $2\pi$에서 이어지는 것을 휴리스틱에 넣으라고 쓰지 않습니다. 10.4절 영상과 Illinois ECE 470 20강의 13번 슬라이드는 넣습니다. 수업 6은 각 축의 차이를 짧은 쪽으로 잽니다.
+- 수업 5, 6의 Scene: 그림 10.2의 장애물 A, B, C는 삼각형입니다. 수업 5, 6은 원판 장애물을 그리는 Illinois ECE 470 20강을 따랐습니다. 그래서 형상공간 장애물의 모양과 격자점의 개수는 수업의 Scene에서 잰 값이고, 교재 그림과 비교하지 않습니다.
+- 수업 5, 6의 영상: 2.3.1절(4분 36초), 2.3.2절(3분 51초), 10.2.1절(4분 43초), 10.2.3절(2분 24초), 10.2.4절(9분 25초), 10.4절(4분 25초)입니다. 강의 사이트의 영상 페이지에는 길이가 없어서 2026년 12월 7일에 YouTube의 lengthSeconds 값을 적었습니다. 10.2.1절 영상은 그림 10.2의 연결 성분 세 개가 가장자리를 붙여 어떻게 이어지는지 설명합니다. 10.2.1절 페이지의 주소는 `10-2-c-space-obstacles/`이고 제목은 "10.2.1."로 시작합니다. 2.3.1절 영상은 위상이 같다는 것을 "smoothly deformed"로 말하고, 교재는 "continuously deformed"로 씁니다. 수업은 교재의 정의를 씁니다.
 - 선행지식: 위키의 Prerequisites 절에 교재를 읽는 데 필요한 배경 지식이 있습니다. 위키는 선형대수 복습 부록(Modern Robotics Linear Algebra Review)도 함께 제공합니다.
 - Deep Learning 교재: 쪽수는 deeplearningbook.org 웹판(HTML)에 찍힌 쪽 번호입니다. 2026년 12월 5일에 1장, 9장, 12장을 받아 쪽 번호를 확인했습니다. 9장은 326\~366쪽, 12장은 438\~481쪽이고, 12.2절(Computer Vision)은 447쪽에서 시작합니다. 수업 1의 더 읽을거리에 그림 1.2(6쪽)를 넣었습니다. 9.1절(328쪽)은 아래 위키백과 Feature (computer vision) 문서의 메모에서 인용합니다. 아래 참고만 하는 자료의 설명을 대조할 때도 이 교재를 썼습니다. 같은 곳의 PDF 인쇄본 쪽은 아래 표에 있습니다.
 - 틀린 곳: Deep Learning 웹판에서 식 (9.10) 바로 아래 문장(347쪽)은 "where percent is the modulo operation"입니다. 식 (9.10)의 %는 modulo operation을 나타내는 기호이므로 "where % is the modulo operation"이 맞습니다. 2017년 PDF 인쇄본(356쪽)은 그렇게 적었습니다. 웹판은 2017년 4월 뒤에 본문의 %를 percent로 바꾸었습니다. 9.11절의 "10 percent"(365쪽)가 그 예입니다. 같은 교정이 기호를 설명하는 이 문장에도 들어간 것으로 보입니다. 저자의 정오표 문서는 웹판의 오류를 기록하지 않고 발견하는 대로 고친다고 씁니다. 그래서 이 항목은 정오표에 없습니다(2026년 12월 5일 확인).
@@ -110,6 +120,14 @@ description: 수업을 만들 때 참고한 사이트를 도메인별로 모으�
 | [Object detection](https://en.wikipedia.org/w/index.php?title=Object_detection&oldid=1385954532)                                             | 1385954532 (2026-11-16) | 수업 4    |
 | [You Only Look Once](https://en.wikipedia.org/w/index.php?title=You_Only_Look_Once&oldid=1388602079)                                         | 1388602079 (2026-11-29) | 수업 4    |
 | [Inverse kinematics](https://en.wikipedia.org/w/index.php?title=Inverse_kinematics&oldid=1380700181)                                         | 1380700181 (2026-10-17) | 수업 4    |
+| [Configuration space (physics)](https://en.wikipedia.org/w/index.php?title=Configuration_space_%28physics%29&oldid=1383107182)               | 1383107182 (2026-11-01) | 수업 5    |
+| [3D rotation group](https://en.wikipedia.org/w/index.php?title=3D_rotation_group&oldid=1387252307)                                           | 1387252307 (2026-11-23) | 수업 5    |
+| [Metric space](https://en.wikipedia.org/w/index.php?title=Metric_space&oldid=1382363198)                                                     | 1382363198 (2026-10-28) | 수업 6    |
+| [Distance transform](https://en.wikipedia.org/w/index.php?title=Distance_transform&oldid=1330308298)                                         | 1330308298 (2025-12-30) | 수업 6    |
+| [Heuristic](https://en.wikipedia.org/w/index.php?title=Heuristic&oldid=1389435946)                                                           | 1389435946 (2026-12-03) | 수업 6    |
+| [A* search algorithm](https://en.wikipedia.org/w/index.php?title=A*_search_algorithm&oldid=1389390175)                                       | 1389390175 (2026-12-03) | 수업 6    |
+| [Admissible heuristic](https://en.wikipedia.org/w/index.php?title=Admissible_heuristic&oldid=1376833995)                                     | 1376833995 (2026-09-26) | 수업 6    |
+| [Consistent heuristic](https://en.wikipedia.org/w/index.php?title=Consistent_heuristic&oldid=1307549552)                                     | 1307549552 (2025-08-24) | 수업 6    |
 
 - Robotics 문서는 학습자가 2026년 12월 5일에 보충 자료로 추가했습니다. 로봇공학 전체를 개관하는 문서입니다. 로봇 설계의 네 요소(power source, mechanical construction, control system, software), 응용 분야, 고용 문제, 연구 분야를 다룹니다. 수업 1의 더 읽을거리에 넣었습니다. 수업 2(행렬 지수)와 직접 이어지는 내용은 없습니다.
 - 틀린 곳: Robotics 문서의 Research 절은 기구학과 동역학의 용어를 교재와 다르게 설명합니다. 이 문단은 수업에 옮기지 않습니다.
@@ -174,6 +192,18 @@ description: 수업을 만들 때 참고한 사이트를 도메인별로 모으�
   - 확인하지 못한 곳: OverFeat의 설명, YOLOv2의 "over 9000", Apache 2.0 라이선스 문장은 인용한 자료를 읽지 않아서 확인하지 못했습니다.
 - Inverse kinematics: Generic solutions 절(analytic solution), Ortho-parallel basis and a spherical wrist 절, Numerical solutions 절(Jacobian inverse technique, heuristic methods)로 이루어져 있습니다. Jacobian inverse technique 절은 자코비안의 Moore-Penrose pseudoinverse로 $\Delta x \approx J_p^+(x_0)\Delta p$를 반복합니다. 교재 6.2절의 식 (6.6)(230쪽)과 같은 생각입니다. Ortho-parallel basis 절은 이런 산업용 로봇이 한 자세에 대해 해를 최대 8개 가질 수 있다고 씁니다.
   - 틀린 곳: Generic solutions 절은 "If the DOF of the robot equals or exceeds that of the end effector, for example with a 7-DoF robot with 7 revolute joints, then there exist infinitely many solutions to the IK problem and an analytical solution does not exist."라고 씁니다. 같은 문단은 바로 앞에서 6자유도 로봇을 analytic solution이 있는 예로 들고, 다음 문단은 analytic solver가 주는 해가 유한하다고 씁니다. 해가 무수히 많아지는 대표적인 경우는 로봇의 자유도가 말단장치의 자유도보다 클 때이고, 교재는 이런 로봇 팔을 kinematically redundant하다고 부릅니다(221쪽). 이 문단 끝에는 2026년 2월에 붙은 출처 요청 표시(citation needed)가 있습니다.
+- 수업 5, 6의 문서 여덟 편은 2026년 12월 7일에 MediaWiki API로 받아 읽었습니다. 표의 날짜는 API가 돌려준 그 판의 저장 시각(UTC)입니다. Heuristic (computer science)(판 1356039027, 2026-05-25)도 읽었지만 수업에 링크하지 않았습니다.
+- Configuration space (physics): 강체의 형상공간을 $\mathbb{R}^3 \times SO(3)$로 씁니다. 수업 5가 교재 25쪽의 $\mathbb{R}^3 \times S^2 \times S^1$을 고치는 근거의 하나입니다.
+  - 틀린 곳: Robotic arm 문단은 End-effector가 닿을 수 있는 위치의 집합도 configuration space라고 부를 수 있다고 씁니다("the set of reachable positions by a robot's end-effector"). 교재 2.5절(33쪽)은 이 집합을 workspace라고 부르고 형상공간과 구별합니다. 같은 문단의 holonomy라는 말도 이 뜻과 맞지 않게 쓰였다고 판단합니다. 수업 5의 더 읽을거리에 이 차이를 적었습니다.
+- 3D rotation group: $SO(3)$가 3차원 실사영공간과 위상이 같고 기본군의 원소가 2개라는 것을 확인하는 데 썼습니다.
+- Metric space: Definition 절의 네 조건, 맨해튼, 유클리드, 체비쇼프 거리, 평면에서의 부등식 $d_\infty \le d_2 \le d_1 \le 2d_\infty$, 그래프의 shortest-path distance를 수업 6에 썼습니다.
+  - 문서 안에서 다른 곳: Pseudometrics 절은 둘째 조건을 identity of indiscernibles라고 부르고, Definition 절은 Positivity라고 부릅니다. 이 문서의 topologically equivalent는 두 메트릭에 관한 말이고, 교재 2.3.1절의 topologically equivalent는 두 공간에 관한 말입니다.
+  - 가져오는 방법의 주의: API의 explaintext 출력은 유클리드 거리 식의 근호를 빠뜨리므로 식은 wikitext에서 확인했습니다.
+- Distance transform: 정의, 메트릭에 따른 이름, 쓰임, 격자에서 정확한 유클리드 거리 변환을 구하는 어려움을 수업 6에 썼습니다. 2014년 8월부터 more footnotes 표시가 붙어 있고, "A most common type"은 어색한 표현입니다. 이 문서의 거리 변환은 장애물이 길을 막지 않는 거리라서, 수업 6은 자유 격자점만 지나는 wavefront와 구별해서 씁니다.
+- Heuristic: 일반적인 정의만 있고, 탐색에서 쓰는 뜻은 Artificial intelligence 절의 한 문장뿐입니다.
+  - 틀린 곳: 첫 문단은 휴리스틱이 최적이라는 보장 없이 쓸 만한 방법이라고 쓰지만, 다른 문단은 "Heuristics are strategies based on rules to generate optimal decisions, like the anchoring effect"라고 써서 서로 맞지 않습니다.
+- A* search algorithm: 의사 코드 아래의 문장(허용적이지만 일관적이지 않은 휴리스틱에서는 다시 여는 것이 가장 짧은 경로를 보장하는 데 꼭 필요하다는 것)을 수업 6의 반례 절에 인용했습니다. 교재 366쪽의 문장과 다른 곳은 위 교재 절에 적었습니다.
+- Admissible heuristic, Consistent heuristic: 두 정의와 "While all consistent heuristics are admissible, not all admissible heuristics are consistent."를 수업 6에 썼습니다. Consistent heuristic 문서는 $h(G) = 0$도 조건에 넣습니다.
 - 기호가 교재와 다릅니다. 예를 들어 위키백과는 $[\hat{\omega}]$를 $\mathbf{K}$나 $\hat{\omega}$로, 홈 자세의 $M$을 $g_{st}(0)$으로 씁니다. 컴퓨터 비전 문서는 $[p]$를 $[\mathbf{t}]_\times$로 씁니다. 수업에는 교재 기호로 옮깁니다.
 - 가져오는 방법: MediaWiki API(`https://en.wikipedia.org/w/api.php?action=query&prop=extracts|revisions&rvprop=ids|timestamp&explaintext=1&titles=<문서>&format=json&formatversion=2`)를 연락처를 적은 User-Agent로 부르면 본문과 판 번호를 함께 받습니다. curl로 바로 받을 수 있습니다. 2026년 12월 5일에 연락처를 적지 않은 일반 User-Agent로 부를 때 HTTP 429(요청 한도 초과)를 몇 번 받았습니다. 응답의 Retry-After 시간만큼 기다린 뒤 다시 부르면 받습니다. Wikimedia API의 요청 한도는 2026년에 새로 생겼고 바뀔 수 있다고 안내되어 있습니다.
 
@@ -485,6 +515,61 @@ Ultralytics의 웹사이트와 문서 사이트입니다.
   - 틀린 곳: 초록의 지연 시간 범위는 단위 앞에 쉼표가 들어가 "11.8,ms"로 깨졌습니다. 보충 자료의 표 S7은 공개한 가중치의 `o2m` 1.00/0.71과 `topk` 8/5를 적었는데, 본문(손실 가중치 0.8에서 0.1로, topk 10과 7/1)은 이 값을 설명하지 않습니다.
   - 같은 이름의 다른 논문: arXiv에는 Ultralytics가 쓰지 않은 YOLO26 분석 논문도 있습니다(arXiv:2509.25164v5, arXiv:2601.12882v2). 첫 쪽만 읽었고 수업에는 쓰지 않았습니다.
 - 가져오는 방법: 2026년 12월 6일 클라우드 세션에서 curl로 받고 pdftotext로 글을 뽑았습니다. 줄바꿈의 하이픈과 분수는 `-layout`, `-raw` 출력과 쪽 그림으로 확인했습니다. 논문 검색은 arXiv API(`https://export.arxiv.org/api/query?search_query=all:YOLO26`)를 썼습니다.
+
+### users.wpi.edu
+
+WPI(Worcester Polytechnic Institute)의 강의 자료입니다.
+수업 5, 6을 만들며 2026년 12월 7일에 추가했습니다.
+
+- 강의: RBE 550 Motion Planning입니다. 강사는 Jane (Zhi) Li입니다.
+- 고른 학기: 2018년 봄입니다. [L06 Configuration Space](https://users.wpi.edu/~zli11/teaching/rbe550_2018/LectureSlide_PDF/L06-Cspace.pdf)(2018년 1월 31일, 40쪽)와 [L07 Discrete Planning](https://users.wpi.edu/~zli11/teaching/rbe550_2018/LectureSlide_PDF/L07-DiscretePlanning.pdf)(2018년 2월 2일, 57쪽)을 씁니다. 같은 디렉터리의 L01\~L20이 빠짐없이 HTTP 200으로 열리고, L20의 쪽 아래 날짜는 2018년 4월 27일까지 이어집니다. 강의 페이지(`rbe550_2018.html`)는 비어 있고 과제는 올라와 있지 않습니다.
+- 다른 학기: 2017년 봄의 [3-Cspace](https://users.wpi.edu/~zli11/teaching/rbe550_2017/slides/3-Cspace.pdf)(2017년 1월 20일, 32쪽)와 4-Discrete Planning(41쪽)을 비교했습니다. 2018년판은 Minkowski sum $A \oplus B = \{a + b \mid a \in A, b \in B\}$, 위상동형(homeomorphism) 슬라이드, 거리 그림, 이산화를 더했고, 퍼텐셜 함수 복습, L1, L2, L∞ 식, 아래의 틀린 32쪽을 뺐습니다. 그래서 2018년판을 인용합니다.
+- 수업 5, 6에 쓴 곳: L06 10쪽($\mathbb{R}^3 \times SO(3)$), 29쪽(homeomorphism), 31쪽(형상공간의 메트릭 조건), L07 38쪽과 41\~43쪽(다익스트라 알고리즘, greedy best-first search, A*)입니다.
+- 틀린 곳:
+  - L07 44쪽은 허용적인 휴리스틱을 "never overestimate the true cost-to-come"으로 정의합니다. 목표까지 남은 비용이므로 cost-to-go가 맞습니다. 2017년판 4-Discrete Planning 30쪽은 "cost to reach the goal from x"로 맞게 썼습니다. 두 해 모두 $h(x) < h^*(x)$는 $\le$, "$h(x) > 0$ (so $h(G) = 0$ …)"는 $\ge$가 맞습니다. 수업 6은 이 쪽을 인용하지 않습니다.
+  - L07 35쪽(2017년판 21쪽)은 BFS가 가장 짧은 경로를 찾는다고 씁니다. 모든 엣지의 비용이 같을 때만 맞습니다(교재 10.2.4.2절).
+  - L06 27쪽과 L07 6쪽(2017년판 23쪽)의 "Two paths with the same endpoints is homotopic if one path can be deformed into continuously deformed into the other"는 문장이 깨졌습니다. 두 해 모두 "Euclidian"은 Euclidean의 오타이고, 2017년판 15\~22쪽의 "University of Singapore"는 National University of Singapore입니다.
+  - 2017년판 3-Cspace 32쪽은 두 형상의 거리를 $\max_{a \in A} \lVert a(q) - a(q') \rVert = \max_{a \in A} \sqrt{(x - x')^2 + (y - y')^2} + \alpha r_a$로 적었습니다. 현의 길이 $2 r_a \sin(\alpha / 2)$는 호의 길이 $\alpha r_a$ 이하이므로 등호 자리에 $\le$를 써야 합니다. 오른쪽 식은 메트릭이지만 왼쪽의 상한입니다. 2018년판에서는 빠졌습니다.
+- 가져오는 방법: 2026년 12월 7일에 학습자 PC에서 curl로 받아 pypdfium2로 글을 뽑았습니다. 그림으로 된 슬라이드는 쪽 그림을 렌더링해 읽었습니다.
+
+### publish.illinois.edu
+
+University of Illinois Urbana-Champaign의 강의 사이트입니다.
+수업 5, 6을 만들며 2026년 12월 7일에 추가했습니다.
+
+- 강의: ECE 470 Introduction to Robotics, 2026년 가을입니다. [일정표](https://publish.illinois.edu/ece470-intro-robotics/schedule-fall-2026/)가 강의마다 슬라이드를 링크합니다.
+- 고른 학기: 2026년 가을입니다. 기말고사(12월 10\~17일) 전이지만 12월 1일 복습 강의까지 모든 강의의 슬라이드가 올라와 있습니다. 2025년 가을은 일정표가 11월 18일에서 끝나고, 11월 11일 운동 계획 강의에는 슬라이드가 없고, "Motion planning I"은 2025년 봄 파일을 다시 쓰고, 10월 7일\~11월 6일은 Box 링크입니다. 2025년 가을의 [3\~4강 필기본](https://publish.illinois.edu/ece470-intro-robotics/files/2025/09/ECE470FA25Lec34Ann.pdf)(41쪽)은 대부분 손글씨라서 글을 뽑을 수 없습니다.
+- 수업 5, 6에 쓴 곳: [1강](https://publish.illinois.edu/ece470-intro-robotics/files/2026/08/ECE470FA26Lec1.pdf)(8월 27일, 34쪽)의 5번 슬라이드, [2강](https://publish.illinois.edu/ece470-intro-robotics/files/2026/08/ECE470FA26Lec2.pdf)(9월 1일, 21쪽)의 3번 슬라이드, [20강](https://publish.illinois.edu/ece470-intro-robotics/files/2026/11/ECE470FA26Lec20.pdf)(11월 10일, 22쪽)의 3, 5, 6, 11, 13, 14, 18번 슬라이드, [21강](https://publish.illinois.edu/ece470-intro-robotics/files/2026/11/ECE470FA26Lec21.pdf)(11월 12일, 26쪽)입니다. 수업 5, 6의 원판 장애물은 20강의 5\~7번 슬라이드를 따랐습니다.
+- 슬라이드 번호: 슬라이드 아래에 찍힌 번호입니다. 표지 때문에 PDF의 쪽 번호와 다를 수 있습니다.
+- 틀린 곳:
+  - 2강 4번 슬라이드는 $\mathbb{R}^n$과 위상이 같지 않은 형상공간에는 어디서나 연속이고 일대일인 명시적 매개변수화가 없다고 씁니다. 지나친 말입니다. $[0, 2\pi)$에서 $\theta \mapsto (\cos\theta, \sin\theta)$는 연속이고 일대일이며, 끊기는 것은 역함수입니다. $\mathbb{R}^1 \times S^1$은 원점을 뺀 평면과 같아서 좌표 한 장으로 덮을 수 있습니다. 맞는 말은 "경계가 없는 콤팩트 다양체(예: $S^1$, $T^2$, $S^2$, $SO(3)$)는 $\mathbb{R}^n$의 열린 집합으로 가는 좌표 한 장(양쪽으로 연속인 사상)으로 덮을 수 없다"입니다. 3번 슬라이드의 "S¹ × S¹ ≠ S². This is why angle coordinates wrap around"도 원인과 결과를 느슨하게 이었습니다.
+  - 20강 2, 6번 슬라이드와 21강 2, 19번 슬라이드는 시간 스케일링(time scaling)을 "Lecture 17"에서 찾으라고 씁니다. 그 내용의 덱은 제목이 "Lecture 15 | Trajectory Generation"이고, 16강과 17강 파일은 없으며, "Lecture 15"라는 제목의 덱이 두 개입니다. 일정표의 주 번호는 2에서 5로 건너뛰고, "9.28"을 화요일로 적었지만 2026년 9월 28일은 월요일입니다.
+  - 2025년 가을 필기본 1쪽의 "then is the C-space is ℝⁿ?"는 문장이 깨졌습니다. 8쪽은 1816년의 Rodrigues formula를 Ivory–Jacobi formula와 함께 적었는데, 이것은 Legendre 다항식의 공식입니다. 손글씨로 이은 exponential coordinates의 회전 공식과는 다른 공식입니다.
+- 가져오는 방법: 2026년 12월 7일에 학습자 PC에서 curl로 받아 pypdfium2로 글을 뽑았습니다. 인용한 슬라이드는 쪽 그림을 렌더링해 확인했습니다.
+
+### math.uchicago.edu
+
+University of Chicago 수학과의 여름 연구 프로그램(VIGRE REU) 논문 모음입니다.
+수업 5를 만들며 2026년 12월 7일에 추가했습니다.
+
+- 자료: Emily Mackevicius, [Configuration Spaces](https://math.uchicago.edu/~may/VIGRE/VIGRE2009/REUPapers/Mackevicius.pdf)(2009년, PDF 2009년 8월 21일, 11쪽)입니다. 학생 논문이고 동료 심사(peer review)를 거치지 않았습니다.
+- 수업 5에 쓴 곳: 4절(9\~10쪽)의 구성만 씁니다. 원 위의 점 두 개의 형상공간은 마주 보는 변을 붙인 정사각형(2차원 토러스)이고, 점 세 개이면 마주 보는 면을 붙인 정육면체(3차원 토러스)입니다.
+- 틀린 곳:
+  - 9쪽의 "n distinct points is a n-torus"는 초록처럼 이름이 붙고 겹쳐도 되는 점으로 읽어야 맞습니다. 점이 서로 달라야 하면 대각선을 빼야 해서 토러스가 되지 않습니다. 영문 위키백과 Configuration space (physics)가 restricted configuration space라고 부르는 경우입니다.
+  - Remark 4.5는 지나치게 일반화합니다. 토러스로 덮이는 것은 경계가 없는 평평한(flat) 다양체뿐이고, 같은 논문의 Construction 4.3은 경계가 있는 Möbius 띠를 만듭니다. "Three-Dimentional"은 오타이고, "fiber product"는 "fiber sum"이 맞습니다.
+- 가져오는 방법: 2026년 12월 7일에 학습자 PC에서 curl로 받아 pypdfium2로 글을 뽑았습니다.
+
+### theory.stanford.edu
+
+Stanford의 이론 전산 그룹 서버에 있는 개인 페이지입니다.
+수업 6을 만들며 2026년 12월 7일에 추가했습니다.
+`AGENTS.md`의 `.edu` 도메인 규칙에 해당합니다.
+
+- 자료: Amit Patel의 [Heuristics](https://theory.stanford.edu/~amitp/GameProgramming/Heuristics.html)입니다. 게임의 경로 찾기를 다루는 "Amit's Thoughts on Pathfinding" 13쪽 가운데 둘째 쪽입니다. 페이지는 "Written in 1997, updated through 2026"이라고 쓰고, 마지막 수정일은 2026년 5월 25일입니다. 강의 자료는 아니고 개인이 쓴 설명입니다. 그래도 격자에서 휴리스틱을 고르는 법을 가장 자세히 다룹니다.
+- 수업 6에 쓴 곳: 옥타일 거리의 이름과 식(곧은 걸음 $D = 1$, 대각선 $D_2 = \sqrt{2}$), 움직임에 따른 휴리스틱(4방향은 맨해튼, 8방향은 대각선 거리), 휴리스틱과 비용의 단위 맞추기, 유클리드 거리의 제곱을 휴리스틱으로 쓰지 말라는 경고, 값이 같은 노드를 꺼내는 순서입니다.
+- 틀린 곳: 8방향의 휴리스틱을 "Diagonal distance (L∞)"라고 적었습니다. 대각선 비용 $D_2$가 $D$와 같을 때만 L∞(체비쇼프 거리)이고, $D_2 = \sqrt{2}$인 옥타일 거리는 L∞가 아닙니다.
+- 확인하지 못한 곳: 휴리스틱이 실제 비용보다 작게 어림하면 그냥 A라고 불러야 한다는 문장("should be called simply A if the heuristic is an underestimate")은 거꾸로 적힌 것으로 보입니다. A*는 algorithm A 가운데 허용적인 휴리스틱을 쓰는 경우를 가리키는 이름입니다. 근거가 검색 결과의 짧은 인용(Trinity College 강의 노트)뿐이고 원문을 열지 못해서 수업에는 옮기지 않았습니다.
+- 가져오는 방법: 2026년 12월 7일에 curl로 HTML을 받아 글로 바꿨습니다.
 
 ## 도구 문서
 

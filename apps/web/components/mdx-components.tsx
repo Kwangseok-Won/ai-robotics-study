@@ -1,6 +1,9 @@
 import type { MDXComponents } from "mdx/types"
 import Link from "next/link"
 
+import { CSpaceDistanceMaps } from "@workspace/widgets/cspace-distance"
+import { CSpaceAStar } from "@workspace/widgets/cspace-search"
+import { CSpaceTorus } from "@workspace/widgets/cspace-torus"
 import {
   DetectAndReach,
   YoloArmScenes,
@@ -48,6 +51,21 @@ export const mdxComponents: MDXComponents = {
   YoloArmScenes: () => (
     <div className="not-prose">
       <YoloArmScenes />
+    </div>
+  ),
+  CSpaceTorus: () => (
+    <div className="not-prose">
+      <CSpaceTorus />
+    </div>
+  ),
+  CSpaceDistanceMaps: () => (
+    <div className="not-prose">
+      <CSpaceDistanceMaps />
+    </div>
+  ),
+  CSpaceAStar: () => (
+    <div className="not-prose">
+      <CSpaceAStar />
     </div>
   ),
   a: ({ href = "", children, ...props }) =>

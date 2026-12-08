@@ -1,0 +1,847 @@
+---
+title: 격자 탐색의 휴리스틱과 거리
+sidebar_position: 7
+description: 수업 5의 형상공간 격자에서 A* 알고리즘으로 경로를 찾고, 격자 위의 거리, 휴리스틱의 허용성과 일관성, wavefront와 거리 변환을 실습합니다.
+---
+
+# 격자 탐색의 휴리스틱과 거리
+
+:::info[교재와 영상]
+
+- 교재: Modern Robotics 10.2.3절 364쪽, 10.2.4절 365\~368쪽과 Algorithm 10.1(367쪽), 10.4절 369\~371쪽과 그림 10.10, 10.11(371쪽)(2017년 5월 공개본)
+- 영상: [10.2.3. Graphs and Trees](https://modernrobotics.northwestern.edu/nu-gm-book-resource/10-2-3-graphs-and-trees/) (2분 24초), [10.2.4. Graph Search](https://modernrobotics.northwestern.edu/nu-gm-book-resource/10-2-4-graph-search/) (9분 25초), [10.4. Grid Methods for Motion Planning](https://modernrobotics.northwestern.edu/nu-gm-book-resource/10-4-grid-methods-for-motion-planning/) (4분 25초)
+- 보충 자료: 영문 위키백과, Illinois ECE 470(2026년 가을), WPI RBE 550(2018년 봄), Amit Patel의 Heuristics 페이지(theory.stanford.edu)
+
+:::
+
+## 이번 수업에서 할 일
+
+[수업 5](/lessons/configuration-space-topology)는 2R 로봇 팔의 형상공간을 $36 \times 36$ 격자로 나누고, 자유 격자점이 연결 성분 세 개로 나뉘는 것을 보았습니다.
+이번 수업은 같은 격자에서 출발 형상과 목표 형상을 잇는 가장 짧은 경로를 찾습니다.
+
+1. 격자를 그래프로 바꾸고, 이웃과 엣지(edge)의 비용을 정합니다.
+2. 거리를 재는 함수인 메트릭(metric)의 조건을 보고, 격자에서 쓰는 거리 네 가지를 비교합니다. 토러스에서는 각 축의 차이를 짧은 쪽으로 잽니다.
+3. 교재의 A\* 알고리즘(Algorithm 10.1)을 따라가고, 휴리스틱(heuristic)에 따라 탐색이 달라지는 모습을 봅니다.
+4. 휴리스틱의 허용성(admissibility)과 일관성(consistency)을 구별합니다. 일관성이 깨지면 교재의 알고리즘이 가장 짧은 경로를 놓칠 수 있는 예를 봅니다.
+5. 목표에서 퍼져 나가는 wavefront와, 장애물에서 재는 거리 변환(distance transform)을 비교합니다.
+
+## 격자를 그래프로 보기
+
+교재 10.2.3절(364쪽)은 그래프를 이렇게 정의합니다.
+
+> A graph consists of a collection of nodes N and a collection of edges E, where each edge e connects two nodes.
+
+운동 계획에서 노드(node)는 보통 형상 하나를 나타냅니다.
+두 노드 사이의 엣지는 장애물을 파고들지 않고 한 형상에서 다른 형상으로 움직일 수 있다는 뜻입니다.
+엣지마다 양의 비용이 붙은 그래프를 가중 그래프(weighted graph)라고 합니다(364쪽).
+
+이 수업의 그래프는 다음과 같습니다.
+
+- 노드: 수업 5의 자유 격자점 946개입니다. 격자점 $(\theta_1, \theta_2)$의 번호는 $36 i_1 + i_2$입니다. 여기서 $i_1 = \theta_1 / 10°$, $i_2 = \theta_2 / 10°$입니다.
+- 이웃: 교재 10.4절(370쪽)과 그림 10.10(a)처럼 두 가지를 씁니다. 4방향(4-connected)은 한 joint만 10° 바꾼 격자점 4개입니다. 8방향(8-connected)은 두 joint를 함께 10°씩 바꾼 대각선 격자점 4개를 더합니다.
+- 비용: 한 joint를 10° 바꾸는 엣지의 비용은 1칸입니다. 교재(370쪽)는 대각선 이웃의 비용을 $\sqrt{2}$로 둘 수 있다고 쓰고, 이 수업도 그렇게 합니다. 각도로 바꾸려면 10°를 곱합니다. 위젯은 "12칸 (120°)"처럼 둘 다 보여 줍니다.
+- 가장자리: 토러스이므로 350°와 0°도 이웃입니다. Illinois ECE 470 [20강](https://publish.illinois.edu/ece470-intro-robotics/files/2026/11/ECE470FA26Lec20.pdf)의 11번 슬라이드도 엣지 비용을 한 joint의 한 칸 $2\pi / k$, 두 joint의 한 칸 $\sqrt{2} \cdot 2\pi / k$로 두고 격자의 가장자리를 붙입니다.
+
+교재(370쪽)는 current에서 nbr로 가는 한 걸음이 충돌하지 않을 때만 nbr을 OPEN에 넣으라고 씁니다.
+이 수업은 격자점에서만 충돌을 판정하므로, 이웃한 두 자유 격자점 사이의 움직임은 충돌하지 않는다고 봅니다.
+수업 5의 끝에서 말한 것처럼, 실제 로봇에서는 두 격자점 사이도 확인해야 합니다.
+
+격자 방법은 차원이 낮을 때만 씁니다.
+한 축에 격자점이 $k$개이면 $n$차원 형상공간의 격자점은 $k^n$개입니다(370쪽).
+교재의 예로 $k = 100$이면 $n = 3$에서 100만 개, $n = 5$에서 100억 개, $n = 7$에서 100조 개입니다.
+이 수업은 $k = 36$, $n = 2$라서 $36^2 = 1296$개입니다.
+
+## 거리를 재는 규칙: 메트릭
+
+영문 위키백과의 [Metric space](https://en.wikipedia.org/w/index.php?title=Metric_space&oldid=1382363198) 문서는 메트릭 $d$가 모든 점 $x$, $y$, $z$에서 다음 네 조건을 만족해야 한다고 정의합니다.
+메트릭이 정해진 집합을 거리 공간(metric space)이라고 합니다.
+
+$$
+\begin{aligned}
+d(x, x) &= 0 \\
+d(x, y) &> 0 \quad (x \ne y) \\
+d(x, y) &= d(y, x) \\
+d(x, z) &\le d(x, y) + d(y, z)
+\end{aligned}
+$$
+
+차례로 자기 자신까지의 거리는 0이고, 서로 다른 두 점의 거리는 양수이고, 거리는 재는 방향과 상관없고, 다른 점을 거쳐 가는 길은 바로 가는 길보다 짧을 수 없다는 뜻입니다.
+마지막 조건을 삼각 부등식(triangle inequality)이라고 합니다.
+WPI RBE 550(2018년 봄)의 [L06 슬라이드](https://users.wpi.edu/~zli11/teaching/rbe550_2018/LectureSlide_PDF/L06-Cspace.pdf) 31쪽도 형상공간의 거리 $d(q, q')$에 같은 조건을 둡니다.
+
+격자점 두 개가 $\theta_1$ 방향으로 $\Delta_1$칸, $\theta_2$ 방향으로 $\Delta_2$칸 떨어져 있을 때, 이 수업은 다음 네 거리를 씁니다.
+
+$$
+\begin{aligned}
+d_1 &= |\Delta_1| + |\Delta_2| \\
+d_2 &= \sqrt{\Delta_1^2 + \Delta_2^2} \\
+d_\infty &= \max(|\Delta_1|, |\Delta_2|) \\
+d_\mathrm{oct} &= \max(|\Delta_1|, |\Delta_2|) + (\sqrt{2} - 1) \min(|\Delta_1|, |\Delta_2|)
+\end{aligned}
+$$
+
+- 맨해튼 거리(Manhattan distance) $d_1$은 바둑판 모양의 길을 따라 가로와 세로로만 갈 때의 거리입니다. 위키백과는 taxicab distance라고도 부릅니다.
+- 유클리드 거리(Euclidean distance) $d_2$는 직선거리입니다.
+- 체비쇼프 거리(Chebyshev distance) $d_\infty$는 대각선 한 걸음도 1로 칠 때의 거리입니다. 위키백과는 체스의 킹이 움직이는 횟수라고 설명합니다.
+- 옥타일 거리(octile distance) $d_\mathrm{oct}$는 대각선 한 걸음을 $\sqrt{2}$로 칠 때의 거리입니다. Amit Patel의 [Heuristics](https://theory.stanford.edu/~amitp/GameProgramming/Heuristics.html) 페이지가 이 이름을 씁니다.
+
+교재 그림 10.10(b)(371쪽)는 가로로 2칸, 세로로 1칸 떨어진 두 점을 예로 들어 유클리드 거리가 $\sqrt{5}$, 맨해튼 거리가 3이라고 씁니다.
+같은 두 점의 체비쇼프 거리는 2, 옥타일 거리는 $1 + \sqrt{2} \approx 2.414$입니다.
+위키백과는 평면에서 늘 $d_\infty \le d_2 \le d_1 \le 2 d_\infty$라고 씁니다.
+이 예에서도 $2 \le 2.236 \le 2.414 \le 3$입니다.
+
+장애물이 없는 격자에서 4방향으로만 움직이면 가장 짧은 경로의 길이는 맨해튼 거리와 같습니다.
+대각선을 $\sqrt{2}$로 치는 8방향이면 옥타일 거리와 같습니다.
+장애물이 있으면 돌아가야 하므로 실제 경로는 이보다 길거나 같습니다.
+위키백과는 그래프에서 두 노드를 잇는 가장 짧은 경로의 길이도 메트릭이라고 쓰고, 이를 shortest-path distance 또는 geodesic distance라고 부릅니다.
+
+**토러스에서 재기.**
+형상공간이 토러스이므로 각 축의 차이는 짧은 쪽으로 잽니다.
+격자 번호 $i$와 $j$의 차이는 다음과 같습니다.
+
+$$
+\Delta = \min\left(|i - j|,\ 36 - |i - j|\right)
+$$
+
+예를 들어 $\theta_2 = 300°$와 $\theta_2 = 60°$는 정사각형에서 24칸 떨어져 있지만, 0°를 지나가면 12칸입니다.
+Illinois ECE 470 20강의 13번 슬라이드도 토러스에서는 목표까지의 각도 차이를 $-\pi$와 $\pi$ 사이로 바꾸어 잰다고 씁니다.
+10.4절 영상도 각 joint의 0과 $2\pi$가 이어지는 것을 계산에 넣은 직선거리를 휴리스틱으로 씁니다.
+교재 10.4절의 글에는 이 내용이 없습니다.
+그래서 이 수업은 위의 네 거리에 이 $\Delta$를 넣어 씁니다.
+
+## A\* 알고리즘
+
+교재 10.2.4절(365\~366쪽)의 A\* 알고리즘은 다음 자료를 씁니다.
+
+- OPEN: 아직 탐색할 노드를 정렬해 둔 목록입니다.
+- CLOSED: 이미 탐색한 노드의 목록입니다.
+- `past_cost[node]`: 출발 노드에서 그 노드까지 지금까지 찾은 가장 싼 비용입니다.
+- `parent[node]`: 그 비용의 경로에서 바로 앞 노드입니다. 목표에 닿은 뒤 경로를 거꾸로 따라가는 데 씁니다.
+
+OPEN은 다음 값이 작은 순서로 정렬합니다(366쪽).
+
+$$
+\mathtt{est\_total\_cost}[\mathrm{node}] = \mathtt{past\_cost}[\mathrm{node}] + \mathtt{heuristic\_cost\_to\_go}(\mathrm{node})
+$$
+
+교재는 `heuristic_cost_to_go(node)`를 그 노드에서 목표까지 실제로 남은 비용을 낙관적으로(작게) 어림한 값이라고 설명합니다.
+이 어림값이 휴리스틱입니다.
+교재의 예는 장애물을 무시한 목표까지의 직선거리입니다.
+이 수업은 위젯과 같이 남은 비용을 $h$로 줄여 씁니다.
+
+교재의 Algorithm 10.1(367쪽)은 다음과 같습니다.
+
+```text title="Modern Robotics, Algorithm 10.1 A* search"
+ 1: OPEN ← {1}
+ 2: past_cost[1] ← 0, past_cost[node] ← infinity for node ∈ {2, ..., N}
+ 3: while OPEN is not empty do
+ 4:   current ← first node in OPEN, remove from OPEN
+ 5:   add current to CLOSED
+ 6:   if current is in the goal set then
+ 7:     return SUCCESS and the path to current
+ 8:   end if
+ 9:   for each nbr of current not in CLOSED do
+10:     tentative_past_cost ← past_cost[current] + cost[current, nbr]
+11:     if tentative_past_cost < past_cost[nbr] then
+12:       past_cost[nbr] ← tentative_past_cost
+13:       parent[nbr] ← current
+14:       put (or move) nbr in sorted list OPEN according to
+            est_total_cost[nbr] ← past_cost[nbr] + heuristic_cost_to_go(nbr)
+15:     end if
+16:   end for
+17: end while
+18: return FAILURE
+```
+
+4행에서 노드를 꺼내 이웃을 살피는 일을 확장(expand)이라고 합니다.
+9행은 CLOSED에 든 이웃을 다시 보지 않습니다.
+한 번 CLOSED에 들어간 노드는 더 싼 경로가 나중에 나와도 다시 열리지 않습니다.
+이 점이 아래의 반례에서 중요합니다.
+10.2.4절 영상은 노드 6개짜리 그래프에서 이 알고리즘을 한 단계씩 따라가고, 가장 짧은 경로 1 → 4 → 5 → 6(비용 30)을 찾습니다.
+
+OPEN의 값이 같은 노드가 여럿이면 교재는 순서를 정하지 않습니다.
+이 수업은 $h$가 작은 노드를 먼저, 그것도 같으면 번호가 작은 노드를 먼저 꺼냅니다.
+
+교재 10.2.4.2절(367\~368쪽)은 휴리스틱을 바꾸면 다른 알고리즘이 된다고 정리합니다.
+
+- 다익스트라 알고리즘(Dijkstra's algorithm): $h = 0$이면 지나온 비용이 가장 작은 노드부터 꺼냅니다. 역시 가장 짧은 경로를 찾지만, 많은 문제에서 A\*보다 느립니다.
+- BFS(breadth-first search): 모든 엣지의 비용이 같으면 다익스트라 알고리즘은 출발점에서 가까운 노드부터 차례로 넓혀 가는 BFS가 됩니다. 처음 찾은 경로가 가장 짧은 경로입니다.
+- Suboptimal A\*: 낙관적인 휴리스틱에 상수 $\eta > 1$을 곱하면 목표에 가까운 노드부터 탐색합니다. 더 빨리 끝날 수 있지만 가장 짧은 경로를 찾는다는 보장은 없습니다. 교재는 $\eta$를 차례로 줄여 가며 다시 돌리라고 권합니다.
+
+## 휴리스틱의 허용성과 일관성
+
+$h^*(n)$을 노드 $n$에서 목표까지 실제로 남은 가장 작은 비용이라고 합시다.
+$c(n, m)$은 이웃한 두 노드 $n$, $m$ 사이 엣지의 비용입니다.
+
+- 허용적(admissible) 휴리스틱: 모든 노드에서 $h(n) \le h^*(n)$입니다. 영문 위키백과의 [Admissible heuristic](https://en.wikipedia.org/w/index.php?title=Admissible_heuristic&oldid=1376833995) 문서는 목표까지의 비용을 "never overestimates"라고 씁니다. 교재의 낙관적(optimistic) 어림과 같은 뜻입니다.
+- 일관적(consistent) 휴리스틱: 모든 엣지에서 $h(n) \le c(n, m) + h(m)$이고 $h(\text{goal}) = 0$입니다. [Consistent heuristic](https://en.wikipedia.org/w/index.php?title=Consistent_heuristic&oldid=1307549552) 문서의 정의입니다. 한 걸음 가서 줄어드는 어림값이 그 걸음의 비용보다 크지 않다는 뜻입니다.
+
+일관적인 휴리스틱은 늘 허용적입니다.
+가장 짧은 경로 $n = n_0, n_1, \dots, n_k = \text{goal}$을 따라 부등식을 더하면 다음과 같습니다.
+
+$$
+h(n) \le c(n_0, n_1) + h(n_1) \le \cdots \le \sum_{j=0}^{k-1} c(n_j, n_{j+1}) + h(\text{goal}) = h^*(n)
+$$
+
+거꾸로, 허용적이어도 일관적이지 않은 휴리스틱이 있습니다.
+Admissible heuristic 문서도 "While all consistent heuristics are admissible, not all admissible heuristics are consistent."라고 씁니다.
+
+휴리스틱이 일관적이면 OPEN에서 꺼낸 노드의 `past_cost`는 이미 가장 작은 값입니다.
+그래서 9행처럼 CLOSED의 노드를 다시 열지 않아도 됩니다.
+허용적이기만 하면 이 성질이 깨질 수 있습니다.
+
+날개 돌아가기와 가장자리 건너기 문제(아래 실습 1)에서 이 수업의 휴리스틱을 위젯과 같은 계산으로 검사한 결과입니다.
+위젯은 목표에 갈 수 있는 모든 격자점에서 $\eta h(n) \le h^*(n)$을, 모든 이웃 쌍에서 $\eta h(n) \le c(n, m) + \eta h(m)$을 확인합니다.
+
+| 이웃                     | 휴리스틱(토러스에서 잼)                                 | 허용적 | 일관적 |
+| ------------------------ | ------------------------------------------------------- | ------ | ------ |
+| 4방향                    | 0, 맨해튼, 유클리드, 체비쇼프, 옥타일, 정확한 남은 비용 | 예     | 예     |
+| 8방향                    | 0, 유클리드, 체비쇼프, 옥타일, 정확한 남은 비용         | 예     | 예     |
+| 8방향                    | 맨해튼                                                  | 아니요 | 아니요 |
+| 4방향, 8방향             | 정사각형에서 잰 거리                                    | 아니요 | 아니요 |
+| 4방향, 8방향, $\eta > 1$ | 0이 아닌 거리                                           | 아니요 | 아니요 |
+
+8방향에서 맨해튼 거리가 허용적이지 않은 까닭은 대각선 한 걸음에 있습니다.
+실제 비용은 $\sqrt{2} \approx 1.414$인데 맨해튼 거리는 2로 셉니다.
+정사각형에서 잰 거리는 0°를 지나는 짧은 길을 모르므로 가장자리 근처에서 남은 비용을 크게 어림합니다.
+교재(370쪽)가 4방향에서는 휴리스틱을 맨해튼 거리로 두라고 한 것도 같은 맥락입니다.
+4방향에서는 유클리드 거리도 허용적이지만, 맨해튼 거리보다 작아서 탐색하는 노드가 늘어납니다.
+
+## 반례: 다시 열지 않는 A\*
+
+교재(366쪽)는 낙관적인 휴리스틱을 쓰면 가장 짧은 경로를 얻는다고 씁니다("Using an optimistic cost-to-go ensures an optimal solution").
+9행처럼 CLOSED의 노드를 다시 열지 않는 Algorithm 10.1에서는 허용성만으로 이것이 보장되지 않습니다.
+노드 네 개짜리 그래프로 확인합니다.
+
+- 엣지: S와 A 사이 6, S와 B 사이 3, A와 B 사이 2, A와 G 사이 2
+- 휴리스틱: $h(S) = 0$, $h(A) = 0$, $h(B) = 4$, $h(G) = 0$
+
+가장 짧은 경로는 S → B → A → G이고 비용은 $3 + 2 + 2 = 7$입니다.
+각 노드에서 실제로 남은 비용은 $h^*(S) = 7$, $h^*(A) = 2$, $h^*(B) = 4$, $h^*(G) = 0$이므로 이 휴리스틱은 허용적입니다.
+그러나 B에서 A로 가는 엣지에서 $h(B) = 4 > c(B, A) + h(A) = 2$이므로 일관적이지 않습니다.
+
+Algorithm 10.1을 그대로 따라가면 다음과 같습니다.
+괄호 안은 `est_total_cost`입니다.
+
+| 단계 | 꺼낸 노드 | 하는 일                                                           | 단계가 끝난 뒤의 OPEN |
+| ---: | --------- | ----------------------------------------------------------------- | --------------------- |
+|    1 | S         | A의 비용 6, B의 비용 3                                            | A (6), B (7)          |
+|    2 | A         | G의 비용 8. B는 $6 + 2 = 8 > 3$이라서 그대로                      | B (7), G (8)          |
+|    3 | B         | A는 CLOSED에 있으므로 9행에서 건너뜀. $3 + 2 = 5 < 6$인 길을 버림 | G (8)                 |
+|    4 | G         | 목표. 경로 S → A → G, 비용 8                                      |                       |
+
+3단계에서 A를 다시 열면 A의 비용이 5가 되고, 4단계에서 A를 꺼내 G의 비용을 7로 고칩니다.
+그러면 5단계에서 비용 7인 S → B → A → G를 찾습니다.
+$h = 0$인 다익스트라 알고리즘도 비용 7을 찾습니다.
+영문 위키백과의 [A\* search algorithm](https://en.wikipedia.org/w/index.php?title=A*_search_algorithm&oldid=1389390175) 문서도 의사 코드 아래에서 이렇게 씁니다.
+
+> This is essential to guarantee that the path returned is optimal if the heuristic function is admissible but not consistent.
+
+Illinois ECE 470 20강의 14번 슬라이드에 있는 A\*는 CLOSED의 노드도 더 싼 경로가 나오면 다시 엽니다.
+교재가 예로 드는 직선거리와 4방향 격자의 맨해튼 거리는 일관적이라서 교재의 예에는 영향이 없습니다.
+2026년 12월 8일에 확인한 두 판의 정오표에는 이 항목이 없습니다.
+
+정리하면 다음과 같습니다.
+
+- 휴리스틱이 일관적이면 Algorithm 10.1이 가장 짧은 경로를 찾습니다.
+- 허용적이기만 하면 CLOSED의 노드를 다시 여는 A\*를 씁니다.
+- 일관적이지 않은 휴리스틱으로도 문제에 따라 가장 짧은 경로가 나올 수 있습니다. 다만 보장은 없습니다.
+
+## 인터랙티브 실습 1: A\* 탐색
+
+위젯은 수업 5의 Scene에서 A\* 알고리즘을 돌립니다.
+정사각형의 칸 색은 탐색이 멈춘 때의 상태입니다.
+CLOSED는 확장한 노드, OPEN은 아직 기다리는 노드입니다.
+**확장한 노드 수**를 줄이면 탐색을 그 횟수에서 멈춘 모습을 보여 줍니다.
+
+<CSpaceAStar />
+
+순서대로 해 보십시오.
+
+1. 처음 화면은 **날개 돌아가기**, 4방향, 맨해튼 거리, $\eta = 1$입니다. 출발 형상 $(140°, 80°)$에서 목표 형상 $(140°, 160°)$까지 $\theta_2$만 바꾸면 8칸이지만, 그 사이를 B의 날개가 막습니다. 날개를 피하려면 $\theta_1$을 90°까지 5칸 줄였다가 다시 5칸 늘려야 하므로 경로 비용은 $8 + 10 = 18$칸입니다. 상태 줄은 "목표에 도달했습니다. 경로 비용 18칸 (180°)"이고, CLOSED는 38개입니다. **경로 위의 위치**를 움직이면 작업공간의 팔이 경로를 따라 움직입니다.
+2. **확장한 노드 수**를 0부터 한 칸씩 늘려 보십시오. **마지막으로 꺼낸 노드**의 "합"이 `est_total_cost`입니다. 이 휴리스틱은 일관적이라서 합이 줄어들지 않습니다.
+3. **휴리스틱 h**를 바꾸며 CLOSED의 개수를 비교하십시오. h = 0(다익스트라)은 320개, 유클리드 거리는 58개, 체비쇼프 거리는 64개, 옥타일 거리는 55개, 맨해튼 거리는 38개, 정확한 남은 비용은 19개입니다. 경로 비용은 모두 18칸입니다. 이 문제에서는 허용적인 휴리스틱이 실제 남은 비용에 가까울수록 확장하는 노드가 줄어듭니다. 정확한 남은 비용을 쓰면 경로 위의 노드 19개만 확장합니다.
+4. 맨해튼 거리로 두고 **이웃**을 8방향으로 바꾸십시오. 경로 비용은 14.49칸($6 + 6\sqrt{2}$)이고, **허용적인가**는 "아니요. 644개 격자점에서 과대 추정 (최대 10.54칸, (320°, 340°))"입니다. 이 문제에서는 그래도 가장 짧은 경로가 나왔습니다. 옥타일 거리로 바꾸면 허용적이고 일관적이며, CLOSED는 34개입니다.
+5. 4방향, 맨해튼 거리로 돌아가 **가장자리 건너기**를 고르십시오. $(50°, 300°)$에서 $(50°, 60°)$까지 0°를 지나 12칸에 가고, CLOSED는 13개입니다.
+6. 이어서 **h의 거리도 토러스에서 잽니다**를 끄십시오. A\*는 여전히 토러스 위에서 움직이지만, 휴리스틱만 정사각형에서 잽니다. 경로 비용이 24칸으로 늘어납니다. **출발점의 η·h와 실제 남은 비용**이 24.00칸 / 12칸이고, 허용적이지도 일관적이지도 않습니다. 가장자리 쪽 노드의 남은 비용을 크게 어림해서, 짧은 길을 탐색하기 전에 긴 길로 목표에 닿았습니다.
+7. 다시 켜고 **날개 돌아가기**에서 **가중치 η**를 2로 올리십시오. 경로 비용은 18칸 그대로이고 CLOSED는 32개로 줄어듭니다. 허용적인가는 "아니요"입니다. $\eta = 5$에서는 CLOSED가 26개입니다. 이 문제에서는 $\eta$를 키워도 가장 짧은 경로를 찾았지만, 교재가 말하듯 보장은 없습니다.
+8. **다른 연결 성분**을 고르십시오. 출발 형상은 수업 5의 연결 성분 3번, 목표 형상은 2번에 있습니다. 상태 줄은 "OPEN이 비었습니다. 목표로 가는 경로가 없습니다."이고, 어느 휴리스틱을 골라도 CLOSED는 46개입니다. 성분 3번의 격자점 46개를 모두 확장한 뒤에야 길이 없다는 것을 압니다. 수업 5처럼 연결 성분을 먼저 세어 두면 탐색하기 전에 알 수 있습니다.
+
+교재(370쪽)는 격자 위의 A\*가 해상도 완전(resolution-complete)하다고 씁니다.
+그 격자 간격에서 해가 있으면 찾고, 찾은 경로는 허용한 움직임 안에서 가장 짧다는 뜻입니다.
+8번처럼 해가 없으면 FAILURE를 돌려줍니다.
+
+## wavefront와 거리 변환
+
+목표가 하나로 정해져 있고 출발 형상만 여러 번 바뀐다면, 격자 전체에 목표까지의 남은 비용을 미리 적어 둘 수 있습니다.
+교재 10.4절(370쪽)은 이것을 wavefront planner라고 부릅니다.
+그림 10.11(371쪽)의 설명은 다음과 같습니다.
+
+> The goal configuration is given a score of 0. Then all collision-free 4-neighbors are given a score of 1. The process continues, breadth-first, with each free neighbor (that does not have a score already) assigned the score of its parent plus 1.
+
+목표에서 BFS로 퍼져 나가며 점수를 매깁니다.
+그러면 목표와 같은 연결 성분의 어느 격자점에서든 점수가 더 낮은 이웃으로 내려가기만 하면 목표에 닿습니다.
+교재 10.6.2절(389쪽)은 이 점수가 지역 최솟값(local minimum)이 없는 퍼텐셜(potential) 함수라고 씁니다.
+wavefront의 점수는 자유 격자점만 지나 4방향으로 센 가장 짧은 경로의 길이입니다.
+그래서 A\* 실습의 "정확한 남은 비용"과 같은 값입니다.
+장애물을 돌아가는 비용이 들어가므로 직선 맨해튼 거리보다 클 수 있습니다.
+
+영문 위키백과의 [Distance transform](https://en.wikipedia.org/w/index.php?title=Distance_transform&oldid=1330308298) 문서는 거리 변환을 image의 pixel마다 가장 가까운 장애물 pixel까지의 거리를 적은 지도라고 정의합니다.
+쓰는 메트릭에 따라 맨해튼, 유클리드, 체비쇼프 거리 변환이라고 부르고, 쓰임으로 로봇의 운동 계획과 경로 찾기를 듭니다.
+같은 문서는 격자에서 정확한 유클리드 거리 변환을 구하려면 따로 처리할 것이 있다고 씁니다.
+
+두 지도는 0인 곳과 거리를 재는 길이 다릅니다.
+
+| 지도      | 0인 곳               | 거리를 재는 길                      | 값이 없는 곳                   |
+| --------- | -------------------- | ----------------------------------- | ------------------------------ |
+| wavefront | 목표 격자점 하나     | 자유 격자점만 지나는 가장 짧은 경로 | 목표와 다른 연결 성분의 격자점 |
+| 거리 변환 | 형상공간 장애물 전체 | 격자 위의 메트릭으로 바로 잰 거리   | 없음                           |
+
+wavefront는 목표까지 어떻게 갈지 알려 주고, 거리 변환은 지금 형상이 충돌에서 얼마나 떨어져 있는지 알려 줍니다.
+
+## 인터랙티브 실습 2: 두 지도 비교
+
+위젯은 두 지도를 같은 정사각형에 그립니다.
+칸이 어두울수록 값이 작습니다.
+**탐침 θ₁**, **탐침 θ₂**로 고른 격자점의 값과 그 형상의 팔을 보여 줍니다.
+
+<CSpaceDistanceMaps />
+
+순서대로 해 보십시오.
+
+1. 처음 화면은 **목표까지 남은 비용**, 목표 $(140°, 160°)$, 4방향, 탐침 $(140°, 80°)$입니다. 상태 줄은 "목표까지 남은 비용 18칸. 내리막을 따라가면 18걸음에 목표에 닿습니다."입니다. A\* 실습 1번의 경로 비용과 같습니다. 값이 있는 자유 격자점은 946개 가운데 802개이고, 가장 큰 값은 40칸입니다.
+2. **이웃**을 8방향으로 바꾸십시오. 탐침의 값은 14.49칸이고, 내리막을 따라 12걸음에 목표에 닿습니다.
+3. 4방향으로 돌아가 목표 $(50°, 60°)$를 고르고 탐침을 $(50°, 300°)$에 두십시오. 남은 비용은 12칸이고, 내리막 경로는 $\theta_2 = 0°$ 가장자리를 건너갑니다. 교재 그림 10.10(c)의 경로도 $\theta_2$ 가장자리를 건너갑니다.
+4. 목표 $(220°, 280°)$를 고르십시오. 수업 5의 연결 성분 2번에 있는 목표라서 값이 있는 자유 격자점은 98개입니다. 탐침을 $(140°, 80°)$에 두면 "목표와 다른 연결 성분이라서 값이 없습니다(도달 불가)."가 나옵니다.
+5. **장애물까지 거리**로 바꾸십시오. 0인 곳은 형상공간 장애물 격자점 350개입니다. 탐침을 $(30°, 60°)$에 두고 **거리**를 바꾸십시오. 맨해튼(4방향) 12칸, 체비쇼프(8방향) 7칸, 유클리드 9.22칸입니다. 메트릭이 달라지면 같은 형상의 값도 달라지고, $d_\infty \le d_2 \le d_1$의 순서도 그대로 보입니다. 가장 큰 값은 맨해튼 12칸, 체비쇼프 10칸, 유클리드 12.00칸입니다.
+
+## Octave와 Scilab으로 확인하기
+
+아래 스크립트는 수업 5의 Scene에서 위젯과 같은 계산을 합니다.
+A*의 OPEN 정렬 순서도 위젯과 같아서 확장한 노드 수까지 같습니다.
+날개 돌아가기 문제에서 휴리스틱별로 A*를 돌리고, 가장자리 건너기 문제에서 휴리스틱을 토러스와 정사각형에서 잰 결과를 비교합니다.
+다른 연결 성분 문제, wavefront, 반례 그래프도 확인합니다.
+저장소 루트에서 실행하십시오.
+
+```matlab title="content/lessons/code/grid_search.m"
+% Grid search on the 36 x 36 C-space of lesson 5 (lesson 6): A* with several
+% heuristics, the wavefront, and the regression graph of the lesson.
+% Run from the repository root with GNU Octave:
+%   octave-cli --no-gui --quiet content/lessons/code/grid_search.m
+1;
+
+function d = seg_dist(a, b, p)
+  % Distance from point p to the segment from a to b.
+  ab = b - a;
+  t = max(0, min(1, dot(p - a, ab) / dot(ab, ab)));
+  d = norm(a + t * ab - p);
+end
+
+function n = node(t1, t2)
+  % Node number of the grid point (t1, t2) in degrees: 36 * i1 + i2.
+  n = 36 * round(t1 / 10) + round(t2 / 10);
+end
+
+function nb = neighbours(n, conn)
+  % Neighbours on the torus (indices wrap mod 36) and the step costs.
+  steps = [1 0; -1 0; 0 1; 0 -1; 1 1; 1 -1; -1 1; -1 -1];
+  steps = steps(1:conn, :);
+  i1 = mod(floor(n / 36) + steps(:, 1), 36);
+  i2 = mod(mod(n, 36) + steps(:, 2), 36);
+  nb = [36 * i1 + i2, 1 + (sqrt(2) - 1) * all(steps, 2)];
+end
+
+function h = estimate(kind, goal, wrap)
+  % Distance formula from every node to the goal, in grid steps. With wrap each
+  % axis is measured the short way round the torus.
+  n = 0:36 * 36 - 1;
+  d1 = abs(floor(n / 36) - floor(goal / 36));
+  d2 = abs(mod(n, 36) - mod(goal, 36));
+  if wrap
+    d1 = min(d1, 36 - d1);
+    d2 = min(d2, 36 - d2);
+  end
+  switch kind
+    case 'zero'
+      h = zeros(size(n));
+    case 'manhattan'
+      h = d1 + d2;
+    case 'euclidean'
+      h = sqrt(d1 .^ 2 + d2 .^ 2);
+    case 'chebyshev'
+      h = max(d1, d2);
+    case 'octile'
+      h = max(d1, d2) + (sqrt(2) - 1) * min(d1, d2);
+  end
+end
+
+function dist = wavefront(free, goal)
+  % Breadth-first search from the goal over free nodes (4 neighbours).
+  dist = Inf(1, 36 * 36);
+  dist(goal + 1) = 0;
+  queue = goal;
+  head = 1;
+  while head <= numel(queue)
+    n = queue(head);
+    head = head + 1;
+    nb = neighbours(n, 4);
+    for k = 1:4
+      m = nb(k, 1);
+      if free(m + 1) && isinf(dist(m + 1))
+        dist(m + 1) = dist(n + 1) + 1;
+        queue(end + 1) = m;
+      end
+    end
+  end
+end
+
+function [cost, expanded] = astar(free, start, goal, conn, h, w)
+  % Algorithm 10.1. OPEN is sorted by past_cost + w * h, then by w * h, then by
+  % the node number. A node in CLOSED is never reopened.
+  N = 36 * 36;
+  past = Inf(1, N);
+  closed = false(1, N);
+  open = false(1, N);
+  past(start + 1) = 0;
+  open(start + 1) = true;
+  cost = Inf;
+  expanded = 0;
+  while any(open)
+    cand = find(open);
+    f = floor((past(cand) + w * h(cand)) * 1e9 + 0.5);
+    cand = cand(f == min(f));
+    g = floor(w * h(cand) * 1e9 + 0.5);
+    cand = cand(g == min(g));
+    cur = cand(1) - 1;
+    open(cur + 1) = false;
+    closed(cur + 1) = true;
+    expanded = expanded + 1;
+    if cur == goal
+      cost = past(goal + 1);
+      return;
+    end
+    nb = neighbours(cur, conn);
+    for k = 1:rows(nb)
+      m = nb(k, 1);
+      if ~free(m + 1) || closed(m + 1)
+        continue;
+      end
+      t = past(cur + 1) + nb(k, 2);
+      if t < past(m + 1) - 1e-9
+        past(m + 1) = t;
+        open(m + 1) = true;
+      end
+    end
+  end
+end
+
+function cost = graph_astar(E, h, start, goal, reopen)
+  % Algorithm 10.1 on a small undirected graph; E rows are [a b cost].
+  N = numel(h);
+  past = Inf(1, N);
+  closed = false(1, N);
+  open = false(1, N);
+  past(start) = 0;
+  open(start) = true;
+  cost = Inf;
+  while any(open)
+    cand = find(open);
+    [~, k] = min(past(cand) + h(cand) + 1e-6 * h(cand));
+    cur = cand(k);
+    open(cur) = false;
+    closed(cur) = true;
+    if cur == goal
+      cost = past(goal);
+      return;
+    end
+    for e = find(E(:, 1) == cur | E(:, 2) == cur)'
+      nb = E(e, 1) + E(e, 2) - cur;
+      if closed(nb) && ~reopen
+        continue;
+      end
+      if past(cur) + E(e, 3) < past(nb)
+        past(nb) = past(cur) + E(e, 3);
+        closed(nb) = false;
+        open(nb) = true;
+      end
+    end
+  end
+end
+
+% The scene of lesson 5: free(n + 1) is true when node n is collision-free.
+disks = [-1.25 -1.55 0.3; -0.90 0.10 0.2; -0.10 -0.95 0.2];   % A, B, C
+free = false(1, 36 * 36);
+for n = 0:36 * 36 - 1
+  t1 = floor(n / 36) * pi / 18;
+  t2 = mod(n, 36) * pi / 18;
+  elbow = [cos(t1) sin(t1)];
+  tip = elbow + [cos(t1 + t2) sin(t1 + t2)];
+  clear_all = true;
+  for k = 1:3
+    c = disks(k, 1:2);
+    if min(seg_dist([0 0], elbow, c), seg_dist(elbow, tip, c)) <= disks(k, 3) + 0.05
+      clear_all = false;
+    end
+  end
+  free(n + 1) = clear_all;
+end
+
+% 1. Near: (140, 80) -> (140, 160), with a wing of B in between.
+s = node(140, 80);
+g = node(140, 160);
+printf('near, 4 neighbours (cost in grid steps of 10 deg)\n');
+for kind = {'zero', 'manhattan', 'euclidean', 'chebyshev', 'octile'}
+  [c, e] = astar(free, s, g, 4, estimate(kind{1}, g, true), 1);
+  printf('  %-10s cost %g, expanded %d\n', kind{1}, c, e);
+end
+[c, e] = astar(free, s, g, 4, wavefront(free, g), 1);
+printf('  %-10s cost %g, expanded %d\n', 'exact', c, e);
+[c, e] = astar(free, s, g, 4, estimate('manhattan', g, true), 5);
+printf('  manhattan, eta = 5: cost %g, expanded %d\n', c, e);
+[c, e] = astar(free, s, g, 8, estimate('octile', g, true), 1);
+printf('near, 8 neighbours, octile: cost %.4f = 6 + 6 sqrt(2), expanded %d\n', c, e);
+
+% 2. Seam: (50, 300) -> (50, 60). The shortest path crosses theta2 = 0.
+s = node(50, 300);
+g = node(50, 60);
+[c, e] = astar(free, s, g, 4, estimate('manhattan', g, true), 1);
+printf('seam, manhattan measured on the torus: cost %g, expanded %d\n', c, e);
+[c, e] = astar(free, s, g, 4, estimate('manhattan', g, false), 1);
+printf('seam, manhattan measured on the square: cost %g, expanded %d\n', c, e);
+
+% 3. Blocked: (220, 180) -> (220, 280) lie in different components.
+[c, e] = astar(free, node(220, 180), node(220, 280), 4, ...
+               estimate('manhattan', node(220, 280), true), 1);
+printf('blocked: cost %g, expanded %d\n', c, e);
+
+% 4. Wavefront from the near goal.
+dist = wavefront(free, node(140, 160));
+printf('wavefront from (140, 160): at (140, 80) %d, largest %d, unreachable free %d\n', ...
+       dist(node(140, 80) + 1), max(dist(isfinite(dist))), sum(free & isinf(dist)));
+
+% 5. Regression graph S, A, B, G: h never overestimates but h(B) > cost(B,A) + h(A).
+E = [1 2 6; 1 3 3; 2 3 2; 2 4 2];      % S = 1, A = 2, B = 3, G = 4
+h = [0 0 4 0];
+printf('regression graph: without reopening %g, with reopening %g\n', ...
+       graph_astar(E, h, 1, 4, false), graph_astar(E, h, 1, 4, true));
+```
+
+Octave 11.3.0의 실행 결과입니다.
+
+```text
+near, 4 neighbours (cost in grid steps of 10 deg)
+  zero       cost 18, expanded 320
+  manhattan  cost 18, expanded 38
+  euclidean  cost 18, expanded 58
+  chebyshev  cost 18, expanded 64
+  octile     cost 18, expanded 55
+  exact      cost 18, expanded 19
+  manhattan, eta = 5: cost 18, expanded 26
+near, 8 neighbours, octile: cost 14.4853 = 6 + 6 sqrt(2), expanded 34
+seam, manhattan measured on the torus: cost 12, expanded 13
+seam, manhattan measured on the square: cost 24, expanded 25
+blocked: cost Inf, expanded 46
+wavefront from (140, 160): at (140, 80) 18, largest 40, unreachable free 144
+regression graph: without reopening 8, with reopening 7
+```
+
+wavefront에서 값이 없는 자유 격자점 144개는 연결 성분 2번(98개)과 3번(46개)입니다.
+
+Scilab에서는 `mod` 대신 음수에도 0 이상의 나머지를 돌려주는 `pmodulo`를 씁니다.
+
+```text title="content/lessons/code/grid_search.sce"
+// Grid search on the 36 x 36 C-space of lesson 5 (lesson 6): A* with several
+// heuristics, the wavefront, and the regression graph of the lesson.
+// Run from the repository root with Scilab:
+//   WScilex-cli -nb -quit -f content/lessons/code/grid_search.sce
+function d = seg_dist(a, b, p)
+    // Distance from point p to the segment from a to b.
+    ab = b - a;
+    t = max(0, min(1, ((p - a) * ab') / (ab * ab')));
+    d = norm(a + t * ab - p);
+endfunction
+
+function n = node(t1, t2)
+    // Node number of the grid point (t1, t2) in degrees: 36 * i1 + i2.
+    n = 36 * round(t1 / 10) + round(t2 / 10);
+endfunction
+
+function nb = neighbours(n, conn)
+    // Neighbours on the torus (indices wrap mod 36) and the step costs.
+    steps = [1 0; -1 0; 0 1; 0 -1; 1 1; 1 -1; -1 1; -1 -1];
+    steps = steps(1:conn, :);
+    i1 = pmodulo(floor(n / 36) + steps(:, 1), 36);
+    i2 = pmodulo(pmodulo(n, 36) + steps(:, 2), 36);
+    diag = bool2s(steps(:, 1) <> 0 & steps(:, 2) <> 0);
+    nb = [36 * i1 + i2, 1 + (sqrt(2) - 1) * diag];
+endfunction
+
+function h = estimate(kind, goal, wrap)
+    // Distance formula from every node to the goal, in grid steps. With wrap each
+    // axis is measured the short way round the torus.
+    n = 0:36 * 36 - 1;
+    d1 = abs(floor(n / 36) - floor(goal / 36));
+    d2 = abs(pmodulo(n, 36) - pmodulo(goal, 36));
+    if wrap then
+        d1 = min(d1, 36 - d1);
+        d2 = min(d2, 36 - d2);
+    end
+    select kind
+    case "zero" then
+        h = zeros(n);
+    case "manhattan" then
+        h = d1 + d2;
+    case "euclidean" then
+        h = sqrt(d1 .^ 2 + d2 .^ 2);
+    case "chebyshev" then
+        h = max(d1, d2);
+    case "octile" then
+        h = max(d1, d2) + (sqrt(2) - 1) * min(d1, d2);
+    end
+endfunction
+
+function dist = wavefront(free, goal)
+    // Breadth-first search from the goal over free nodes (4 neighbours).
+    dist = %inf * ones(1, 36 * 36);
+    dist(goal + 1) = 0;
+    queue = goal;
+    head = 1;
+    while head <= size(queue, "*")
+        n = queue(head);
+        head = head + 1;
+        nb = neighbours(n, 4);
+        for k = 1:4
+            m = nb(k, 1);
+            if free(m + 1) & isinf(dist(m + 1)) then
+                dist(m + 1) = dist(n + 1) + 1;
+                queue($ + 1) = m;
+            end
+        end
+    end
+endfunction
+
+function [cost, expanded] = astar(free, start, goal, conn, h, w)
+    // Algorithm 10.1. OPEN is sorted by past_cost + w * h, then by w * h, then by
+    // the node number. A node in CLOSED is never reopened.
+    N = 36 * 36;
+    past = %inf * ones(1, N);
+    closed = %f(ones(1, N));
+    open = %f(ones(1, N));
+    past(start + 1) = 0;
+    open(start + 1) = %t;
+    cost = %inf;
+    expanded = 0;
+    while or(open)
+        cand = find(open);
+        f = floor((past(cand) + w * h(cand)) * 1e9 + 0.5);
+        cand = cand(f == min(f));
+        g = floor(w * h(cand) * 1e9 + 0.5);
+        cand = cand(g == min(g));
+        cur = cand(1) - 1;
+        open(cur + 1) = %f;
+        closed(cur + 1) = %t;
+        expanded = expanded + 1;
+        if cur == goal then
+            cost = past(goal + 1);
+            return;
+        end
+        nb = neighbours(cur, conn);
+        for k = 1:size(nb, 1)
+            m = nb(k, 1);
+            if ~free(m + 1) | closed(m + 1) then
+                continue;
+            end
+            t = past(cur + 1) + nb(k, 2);
+            if t < past(m + 1) - 1e-9 then
+                past(m + 1) = t;
+                open(m + 1) = %t;
+            end
+        end
+    end
+endfunction
+
+function cost = graph_astar(E, h, start, goal, reopen)
+    // Algorithm 10.1 on a small undirected graph; E rows are [a b cost].
+    N = size(h, "*");
+    past = %inf * ones(1, N);
+    closed = %f(ones(1, N));
+    open = %f(ones(1, N));
+    past(start) = 0;
+    open(start) = %t;
+    cost = %inf;
+    while or(open)
+        cand = find(open);
+        [v, k] = min(past(cand) + h(cand) + 1e-6 * h(cand));
+        cur = cand(k);
+        open(cur) = %f;
+        closed(cur) = %t;
+        if cur == goal then
+            cost = past(goal);
+            return;
+        end
+        for e = find(E(:, 1) == cur | E(:, 2) == cur)
+            nb = E(e, 1) + E(e, 2) - cur;
+            if closed(nb) & ~reopen then
+                continue;
+            end
+            if past(cur) + E(e, 3) < past(nb) then
+                past(nb) = past(cur) + E(e, 3);
+                closed(nb) = %f;
+                open(nb) = %t;
+            end
+        end
+    end
+endfunction
+
+// The scene of lesson 5: free(n + 1) is true when node n is collision-free.
+disks = [-1.25, -1.55, 0.3; -0.90, 0.10, 0.2; -0.10, -0.95, 0.2];   // A, B, C
+free = %f(ones(1, 36 * 36));
+for n = 0:36 * 36 - 1
+    t1 = floor(n / 36) * %pi / 18;
+    t2 = pmodulo(n, 36) * %pi / 18;
+    elbow = [cos(t1), sin(t1)];
+    tip = elbow + [cos(t1 + t2), sin(t1 + t2)];
+    clear_all = %t;
+    for k = 1:3
+        c = disks(k, 1:2);
+        if min(seg_dist([0, 0], elbow, c), seg_dist(elbow, tip, c)) <= disks(k, 3) + 0.05 then
+            clear_all = %f;
+        end
+    end
+    free(n + 1) = clear_all;
+end
+
+// 1. Near: (140, 80) -> (140, 160), with a wing of B in between.
+s = node(140, 80);
+g = node(140, 160);
+mprintf("near, 4 neighbours (cost in grid steps of 10 deg)\n");
+for kind = ["zero", "manhattan", "euclidean", "chebyshev", "octile"]
+    [c, e] = astar(free, s, g, 4, estimate(kind, g, %t), 1);
+    mprintf("  %-10s cost %g, expanded %d\n", kind, c, e);
+end
+[c, e] = astar(free, s, g, 4, wavefront(free, g), 1);
+mprintf("  %-10s cost %g, expanded %d\n", "exact", c, e);
+[c, e] = astar(free, s, g, 4, estimate("manhattan", g, %t), 5);
+mprintf("  manhattan, eta = 5: cost %g, expanded %d\n", c, e);
+[c, e] = astar(free, s, g, 8, estimate("octile", g, %t), 1);
+mprintf("near, 8 neighbours, octile: cost %.4f = 6 + 6 sqrt(2), expanded %d\n", c, e);
+
+// 2. Seam: (50, 300) -> (50, 60). The shortest path crosses theta2 = 0.
+s = node(50, 300);
+g = node(50, 60);
+[c, e] = astar(free, s, g, 4, estimate("manhattan", g, %t), 1);
+mprintf("seam, manhattan measured on the torus: cost %g, expanded %d\n", c, e);
+[c, e] = astar(free, s, g, 4, estimate("manhattan", g, %f), 1);
+mprintf("seam, manhattan measured on the square: cost %g, expanded %d\n", c, e);
+
+// 3. Blocked: (220, 180) -> (220, 280) lie in different components.
+[c, e] = astar(free, node(220, 180), node(220, 280), 4, estimate("manhattan", node(220, 280), %t), 1);
+mprintf("blocked: cost %g, expanded %d\n", c, e);
+
+// 4. Wavefront from the near goal.
+dist = wavefront(free, node(140, 160));
+mprintf("wavefront from (140, 160): at (140, 80) %d, largest %d, unreachable free %d\n", ..
+        dist(node(140, 80) + 1), max(dist(~isinf(dist))), sum(bool2s(free & isinf(dist))));
+
+// 5. Regression graph S, A, B, G: h never overestimates but h(B) > cost(B,A) + h(A).
+E = [1 2 6; 1 3 3; 2 3 2; 2 4 2];      // S = 1, A = 2, B = 3, G = 4
+h = [0 0 4 0];
+mprintf("regression graph: without reopening %g, with reopening %g\n", ..
+        graph_astar(E, h, 1, 4, %f), graph_astar(E, h, 1, 4, %t));
+```
+
+Scilab 2026.1.0의 출력은 Octave의 출력과 글자 하나까지 같습니다.
+
+위젯과 테스트는 TypeScript로 같은 계산을 합니다(`packages/kinematics/src/cspace.ts`).
+테스트의 기준값은 Octave로 따로 만듭니다(`packages/kinematics/fixtures/make_cspace_fixtures.m`).
+A\* 104가지(경로, 확장 순서, 마지막 OPEN), 허용성 검사 492가지, 일관성 검사 114가지, wavefront, 거리 변환, 내리막 경로, 반례 그래프를 위젯의 계산과 비교합니다.
+
+## 확인 문제
+
+**문제 1.** 그림 10.10(b)처럼 가로로 3칸, 세로로 1칸 떨어진 두 격자점이 있습니다. 맨해튼, 유클리드, 체비쇼프, 옥타일 거리를 구하고 크기 순서로 놓으십시오.
+
+<details>
+<summary>정답 보기</summary>
+
+맨해튼 거리는 $3 + 1 = 4$, 유클리드 거리는 $\sqrt{10} \approx 3.162$, 체비쇼프 거리는 3, 옥타일 거리는 $3 + (\sqrt{2} - 1) \approx 3.414$입니다.
+순서는 체비쇼프 3 ≤ 유클리드 3.162 ≤ 옥타일 3.414 ≤ 맨해튼 4입니다.
+
+</details>
+
+**문제 2.** 교재(370쪽)는 정수 계산을 위해 곧은 한 걸음에 5, 대각선 한 걸음에 7을 쓸 수 있다고 씁니다. 이때 휴리스틱으로 유클리드 거리의 5배를 쓰면 허용적입니까?
+
+<details>
+<summary>정답 보기</summary>
+
+허용적이지 않습니다.
+대각선 한 걸음 떨어진 격자점에서 휴리스틱은 $5\sqrt{2} \approx 7.07$인데 실제 비용은 7입니다.
+$7/5 = 1.4$가 $\sqrt{2} \approx 1.414$보다 조금 작아서 생기는 일입니다.
+옥타일 거리를 같은 비용으로 바꾼 $5 \max(|\Delta_1|, |\Delta_2|) + 2 \min(|\Delta_1|, |\Delta_2|)$를 쓰면 장애물이 없을 때의 실제 비용과 같으므로 허용적입니다.
+
+</details>
+
+**문제 3.** 가장자리 건너기 문제에서 휴리스틱을 정사각형에서 잰 맨해튼 거리로 두면, 격자점 $(50°, 350°)$의 휴리스틱과 실제 남은 비용은 각각 얼마입니까?
+
+<details>
+<summary>정답 보기</summary>
+
+목표는 $(50°, 60°)$입니다.
+정사각형에서 잰 맨해튼 거리는 $|35 - 6| = 29$칸입니다.
+실제로는 0°를 지나 $1 + 6 = 7$칸이면 닿습니다($\theta_1 = 50°$의 세로줄은 모두 자유 격자점입니다).
+휴리스틱이 22칸이나 크게 어림하므로 허용적이지 않습니다.
+
+</details>
+
+**문제 4.** 반례 그래프에서 $h(B)$를 얼마 이하로 바꾸면 휴리스틱이 일관적이 됩니까? 그때 Algorithm 10.1을 따라가면 어떤 경로를 찾습니까?
+
+<details>
+<summary>정답 보기</summary>
+
+B의 엣지는 S와 A로 이어지므로 $h(B) \le c(B, S) + h(S) = 3$과 $h(B) \le c(B, A) + h(A) = 2$가 필요합니다.
+그래서 $h(B) \le 2$이면 일관적입니다.
+다른 엣지에서는 $h$가 모두 0이라서 조건이 맞습니다.
+예를 들어 $h(B) = 2$이면 S를 꺼낸 뒤 OPEN은 B (5), A (6)입니다.
+B를 꺼내면 A의 비용이 5가 되고, A를 꺼내면 G의 비용이 7이 됩니다.
+마지막으로 G를 꺼내 비용 7인 S → B → A → G를 찾습니다.
+
+</details>
+
+**문제 5.** 다른 연결 성분 문제에서 휴리스틱을 바꾸어도 CLOSED가 늘 46개인 까닭은 무엇입니까?
+
+<details>
+<summary>정답 보기</summary>
+
+목표에 갈 수 없으면 A\*는 OPEN이 빌 때까지 출발점에서 갈 수 있는 노드를 모두 확장합니다.
+출발 형상이 속한 연결 성분 3번에는 격자점이 46개 있으므로, 휴리스틱은 확장하는 순서만 바꾸고 개수는 바꾸지 못합니다.
+
+</details>
+
+## 더 읽을거리
+
+Illinois ECE 470 [20강](https://publish.illinois.edu/ece470-intro-robotics/files/2026/11/ECE470FA26Lec20.pdf)은 2R 로봇 팔의 형상공간 장애물에서 격자 A*까지 이 수업과 같은 흐름입니다.
+11번 슬라이드는 토러스 격자의 엣지 비용, 13번은 토러스에서 잰 휴리스틱, 14번은 다시 여는 A*입니다.
+18번 슬라이드는 $72 \times 72$ 격자에서 $h = 0$이면 노드 3891개, 목표까지의 각도 차이의 크기를 휴리스틱으로 쓰면 1009개를 확장하고, 두 경우 모두 같은 4.30 rad의 경로를 찾는다고 보여 줍니다.
+[21강](https://publish.illinois.edu/ece470-intro-robotics/files/2026/11/ECE470FA26Lec21.pdf)은 차원이 높아 격자를 쓰기 어려울 때의 표본 기반 계획(sampling methods)과 퍼텐셜 함수를 다룹니다.
+
+WPI RBE 550의 [L07 슬라이드](https://users.wpi.edu/~zli11/teaching/rbe550_2018/LectureSlide_PDF/L07-DiscretePlanning.pdf)(2018년 봄) 38쪽과 41\~43쪽은 다익스트라 알고리즘, 휴리스틱만 보는 greedy best-first search, A\*를 차례로 비교합니다.
+44쪽의 허용성 정의에는 틀린 곳이 있어서 이 수업은 인용하지 않습니다. 자세한 내용은 [참고 자료 명단](/lessons/sources)에 있습니다.
+
+Amit Patel의 [Heuristics](https://theory.stanford.edu/~amitp/GameProgramming/Heuristics.html) 페이지는 게임의 경로 찾기에서 휴리스틱을 고르는 법을 설명합니다.
+4방향에는 맨해튼 거리, 8방향에는 대각선 거리를 권하고, 휴리스틱과 비용의 단위를 맞추라고 씁니다.
+유클리드 거리의 제곱은 크게 어림하는 휴리스틱이 되므로 쓰지 말라고 합니다.
+값이 같은 노드를 꺼내는 순서(tie-breaking)도 다룹니다.
+
+영문 위키백과의 [A\* search algorithm](https://en.wikipedia.org/w/index.php?title=A*_search_algorithm&oldid=1389390175), [Admissible heuristic](https://en.wikipedia.org/w/index.php?title=Admissible_heuristic&oldid=1376833995), [Consistent heuristic](https://en.wikipedia.org/w/index.php?title=Consistent_heuristic&oldid=1307549552), [Metric space](https://en.wikipedia.org/w/index.php?title=Metric_space&oldid=1382363198), [Distance transform](https://en.wikipedia.org/w/index.php?title=Distance_transform&oldid=1330308298) 문서를 함께 읽으십시오.
+[Heuristic](https://en.wikipedia.org/w/index.php?title=Heuristic&oldid=1389435946) 문서는 휴리스틱을 완벽하지 않아도 쓸 만한 답을 얻는 실용적인 문제 풀이 방법 전반으로 설명하고, 탐색에서 쓰는 뜻은 짧게만 다룹니다.
+
+## 출처
+
+- Kevin M. Lynch, Frank C. Park. _Modern Robotics: Mechanics, Planning, and Control_. Cambridge University Press, 2017. 10.2.3절 364쪽, 10.2.4절 365\~368쪽과 Algorithm 10.1(367쪽), 10.4절 369\~371쪽과 그림 10.10, 10.11(371쪽), 10.6.2절 389쪽. [2017년 5월 공개본 PDF](https://hades.mech.northwestern.edu/images/7/7f/MR.pdf#page=382)
+- Modern Robotics 강의 사이트의 영상 페이지: [10.2.3](https://modernrobotics.northwestern.edu/nu-gm-book-resource/10-2-3-graphs-and-trees/), [10.2.4](https://modernrobotics.northwestern.edu/nu-gm-book-resource/10-2-4-graph-search/), [10.4](https://modernrobotics.northwestern.edu/nu-gm-book-resource/10-4-grid-methods-for-motion-planning/)
+- [Modern Robotics 정오표(1판 첫 공개본)](https://hades.mech.northwestern.edu/index.php/Modern_Robotics_Errata,_First_Edition_Version_1), [Modern Robotics 정오표(개정판)](https://hades.mech.northwestern.edu/index.php/Modern_Robotics_Errata)
+- 영문 위키백과. [A\* search algorithm](https://en.wikipedia.org/w/index.php?title=A*_search_algorithm&oldid=1389390175), [Admissible heuristic](https://en.wikipedia.org/w/index.php?title=Admissible_heuristic&oldid=1376833995), [Consistent heuristic](https://en.wikipedia.org/w/index.php?title=Consistent_heuristic&oldid=1307549552), [Metric space](https://en.wikipedia.org/w/index.php?title=Metric_space&oldid=1382363198), [Distance transform](https://en.wikipedia.org/w/index.php?title=Distance_transform&oldid=1330308298), [Heuristic](https://en.wikipedia.org/w/index.php?title=Heuristic&oldid=1389435946). 2026년 12월 7일에 읽은 판입니다.
+- ECE 470 Introduction to Robotics. University of Illinois Urbana-Champaign, 2026년 가을. [20강](https://publish.illinois.edu/ece470-intro-robotics/files/2026/11/ECE470FA26Lec20.pdf), [21강](https://publish.illinois.edu/ece470-intro-robotics/files/2026/11/ECE470FA26Lec21.pdf) 슬라이드
+- Jane (Zhi) Li. RBE 550 Motion Planning. Worcester Polytechnic Institute, 2018년 봄. [L06 Configuration Space](https://users.wpi.edu/~zli11/teaching/rbe550_2018/LectureSlide_PDF/L06-Cspace.pdf), [L07 Discrete Planning](https://users.wpi.edu/~zli11/teaching/rbe550_2018/LectureSlide_PDF/L07-DiscretePlanning.pdf)
+- Amit Patel. [Heuristics](https://theory.stanford.edu/~amitp/GameProgramming/Heuristics.html), Amit's Thoughts on Pathfinding. 2026년 5월 25일 수정판
+- 자료를 고른 이유와 읽은 판: [참고 자료 명단](/lessons/sources)
+- 용어 표기: [용어집](/lessons/glossary)

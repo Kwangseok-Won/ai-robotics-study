@@ -1,4 +1,7 @@
 import MDXComponents from "@theme-original/MDXComponents"
+import { CSpaceDistanceMaps } from "@workspace/widgets/cspace-distance"
+import { CSpaceAStar } from "@workspace/widgets/cspace-search"
+import { CSpaceTorus } from "@workspace/widgets/cspace-torus"
 import {
   DetectAndReach,
   YoloArmScenes,
@@ -22,4 +25,7 @@ export default {
   EpipolarGeometry,
   DetectAndReach,
   YoloArmScenes,
+  CSpaceTorus,
+  CSpaceDistanceMaps,
+  CSpaceAStar,
 }
