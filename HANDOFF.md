@@ -1,6 +1,6 @@
 # HANDOFF
 
-마지막 갱신: 2026-12-07 20:40 KST. 작업자: Hermes 데스크톱 앱.
+마지막 갱신: 2026-12-08 12:31 KST. 작업자: Claude Code(클라우드 세션).
 
 ## YOLO 로봇 팔 수업 수정 (2026-12-06)
 
@@ -63,7 +63,7 @@
 27. 26번의 수업 4와 예제를 PR로 main에 합치고 사이트에 올립니다. 학습자 원문: "PR 및 merge하여 사이트에 올릴 것". PR #5로 합쳤고 Pages 배포와 온라인 확인을 마쳤습니다.
 28. 학습 자료를 만들 때 참고하는 wikidocs.net 주소들을 Hermes에서 Retrieval fallback으로 조회합니다. 학습자 원문: "학습자료 생성에 참고하는 wikidocs.net 주소들을 hermes를 통해서 Retrieval fallback으로 조회". 클라우드 세션(Codex)에서는 프록시가 wikidocs.net을 막아서, 학습자가 그 대화를 학습자 PC의 Hermes로 옮겼습니다. 완료했습니다.
 29. styled-jsx가 구문 강조(syntax highlighting)를 해 주는 확장이나 `/* css */` 같은 방법을 제공하면 이 프로젝트에 도입합니다. 학습자 원문: "[styled-jsx](https://nextjs.org/blog/styling-next-with-styled-jsx)가 syntax highlighting을 해 주는 Extension이나 /* css */ 같은 방법을 제공한다면, `ai-robotics-study` 프로젝트에 도입". 함께 준 문서는 https://nextjs.org/docs/app/guides/css-in-js#styled-jsx 입니다. Next.js 판에 도입하고 VS Code 권장 확장을 더해 브랜치에 push했습니다. 30번에서 PR #7로 main에 합쳤습니다.
-30. 29번의 작업을 PR로 main에 합치고 배포합니다. Docusaurus 판에도 styled-jsx를 넣습니다. 18번 상태에 적은 `opt` 폴더 문제를 해결합니다. 학습자 원문: "PR - merge - 배포", "docusaurus 판에도 styled-jsx", "`HANDOFF.md` 상태 18번 접속: 에서 원격 제어 목록의 PC 폴더 `opt`는 여전히 클라우드 세션에 제공되지 않아서(not_available) PC로 넘기지 못했습니다. 해결하시오". PR #7(https://github.com/Kwangseok-Won/ai-robotics-study/pull/7)로 main에 합치고 배포를 확인했습니다. Copilot 리뷰가 찾은 규칙 문장은 PR #8(https://github.com/Kwangseok-Won/ai-robotics-study/pull/8)로 고칩니다.
+30. 29번의 작업을 PR로 main에 합치고 배포합니다. Docusaurus 판에도 styled-jsx를 넣습니다. 18번 상태에 적은 `opt` 폴더 문제를 해결합니다. 학습자 원문: "PR - merge - 배포", "docusaurus 판에도 styled-jsx", "`HANDOFF.md` 상태 18번 접속: 에서 원격 제어 목록의 PC 폴더 `opt`는 여전히 클라우드 세션에 제공되지 않아서(not_available) PC로 넘기지 못했습니다. 해결하시오". PR #7(https://github.com/Kwangseok-Won/ai-robotics-study/pull/7)로 main에 합치고 배포를 확인했습니다. Copilot 리뷰가 찾은 규칙 문장은 PR #8(https://github.com/Kwangseok-Won/ai-robotics-study/pull/8)로 고쳐 합쳤습니다.
 31. Docusaurus 판(`apps/docs`)에서 수식이 있는 페이지마다 콘솔에 나는 React 하이드레이션(hydration) 오류 #418의 원인을 고칩니다. 수식은 두 사이트에서 지금과 똑같이 보여야 합니다. 요청 원문: "Fix the cause so the pages hydrate without errors." 고쳐서 브랜치 `claude/dazzling-lamport-ocido7`에 push했습니다. 그 브랜치의 HANDOFF에서는 29번이었습니다. 32번에서 PR로 main에 합칩니다.
 32. 다른 세션이 만든 브랜치 `claude/dazzling-lamport-ocido7`(31번)를 합치고 PR로 main에 합친 뒤 배포합니다. 학습자 원문: "다른 세션이 만든 브랜치 `claude/dazzling-lamport-ocido7` 를 합치고 PR - merge - 배포". 학습자 PC의 Hermes(데스크톱 앱)에서 합쳤습니다.
 33. 학습자가 준 자료로 학습 자료를 만듭니다. 학습자 원문: "아래 학습자료 제작". 자료는 형상 공간(configuration space)의 위상(Modern Robotics 2.3.1절)과 탐색의 휴리스틱(heuristic), 거리 변환(distance transform), 거리 공간(metric space)을 다룹니다. 학습자 PC의 Hermes에서 만들고 있습니다.
@@ -76,9 +76,17 @@
     - https://en.wikipedia.org/wiki/Heuristic
     - https://en.wikipedia.org/wiki/Distance_transform
     - https://en.wikipedia.org/wiki/Metric_space
+34. VS Code 권장 확장을 설치한 일과 다른 세션의 브랜치를 합친 일을 기록하고, 작업 브랜치의 기록을 PR로 main에 합친 뒤 배포합니다. 학습자 원문: "VS Code 권장 확장 두 개를 설치했음", "31: 다른 세션이 만든 브랜치 `claude/dazzling-lamport-ocido7` 을 git pull 하여 합쳤음", "PR - merge - 배포할 것". PR #10(https://github.com/Kwangseok-Won/ai-robotics-study/pull/10)로 main에 합칩니다.
 
 ## 상태
 
+- 34번: 2026-12-08 12:22부터 12:31 KST까지 Claude Code 클라우드 세션에서 했습니다. PR #10을 만들었습니다. 33번은 학습자 PC의 Hermes가 진행 중이어서 이 요청은 34번입니다.
+  - 계획: main(2a55bf3, PR #9)을 작업 브랜치에 합칩니다. 학습자가 알린 설치를 다음 단계 30에 적습니다. 32번이 다음 PR에서 기록하겠다고 한 PR #9의 Pages 실행과 온라인 확인을 여기에 적습니다. 30번 설명 페이지에서 #418을 다룬 문장을 고치고, PR로 main에 합친 뒤 Pages 배포와 온라인 페이지를 확인합니다.
+  - 합치기(브랜치): 12:25 KST에 main(2a55bf3)을 작업 브랜치에 합쳤습니다(1a21712). HANDOFF.md의 두 곳에서 글자 충돌이 났습니다. 마지막 갱신 줄은 새로 적었습니다. 30번 요청 줄과 30번 상태의 첫 줄은 브랜치 쪽을, 31번부터 33번까지의 요청과 31번, 32번 상태는 main 쪽을 남겼습니다.
+  - PR #9의 Pages: 합친 커밋 2a55bf3의 Pages workflow(https://github.com/Kwangseok-Won/ai-robotics-study/actions/runs/47811679564)가 성공했습니다. 빌드는 56초, 배포는 21초 걸렸고 2026-12-07 20:37 KST에 끝났습니다. Copilot 리뷰는 PR #9에 남은 문제가 없다고 했습니다.
+  - PR #9의 온라인 확인(12:27 KST): 배포된 두 사이트에서 30번과 같은 Playwright 검사 72개 항목(페이지 56개, 그림 8개, 실습 단계 8개)이 통과했습니다. React #418은 밝은 테마와 다크 테마, 390 px와 1280 px의 네 가지 경우에서 모두 0건입니다. PR #9 전에는 경우마다 6건이었습니다. 수업 4의 교재 그림에서 16가지 설정으로 읽은 배치와 styled-jsx 값 2,624개가 30번의 로컬 빌드와 같았습니다. 달라진 것은 사라진 #418 오류 4건뿐입니다. styled-jsx CSS는 JavaScript를 켜면 `<head>`에, 끄면 `#__docusaurus` 안에 있습니다.
+  - 설명 페이지: 30번 설명 페이지(https://claude.ai/artifact/8boRVmdK7V92G9hc7YzCyf)를 고쳤습니다. 수업 4에 #418이 난다는 문장을 고치고, PR #9 전후에 MathJax CSS가 문서 어디에 있었는지 보여 주는 단면 두 개와 PR #9의 일정을 더했습니다. 390 px와 1280 px, 밝은 테마와 다크 테마에서 가로 넘침과 콘솔 오류가 없었습니다.
+  - PR: https://github.com/Kwangseok-Won/ai-robotics-study/pull/10 (12:30 KST). 30번의 합친 뒤 기록(810463d), main을 합친 커밋(1a21712), 34번 기록을 담았습니다. main과 다른 파일은 HANDOFF.md뿐입니다. 1번부터 9번 PR처럼 squash로 합칩니다.
 - 32번: 2026-12-07 20:16부터 학습자 PC의 Hermes(데스크톱 앱)에서 했습니다. 브랜치 `claude/dazzling-lamport-ocido7`(31번)에 main(b47b4d3)을 합치고, PR #9(https://github.com/Kwangseok-Won/ai-robotics-study/pull/9)로 main에 합칩니다. 1번부터 8번 PR처럼 squash로 합칩니다.
   - 합치기: 그 브랜치는 a747866에서 갈라졌고, main에는 그 뒤로 PR #7과 #8(styled-jsx)이 들어왔습니다. `apps/docs/docusaurus.config.ts`와 HANDOFF.md에서 글자 충돌이 났습니다. 설정은 두 플러그인 정의를 모두 남기고 `plugins: [displaySettings, mathjaxStyleSheet, styledJsx]`, `clientModules: ["./src/display-sync.ts", "./src/styled-jsx-client.ts"]`로 했습니다(30번 상태와 다음 단계 31의 안내). HANDOFF는 그 브랜치의 29번을 31번으로, 그 브랜치의 다음 단계 30을 32로 바꿨고, 그 브랜치가 맨 위에 둔 요약은 31번 상태에 내용이 모두 있어서 뺐습니다. AGENTS.md는 충돌 없이 합쳐졌습니다(`apps/docs` 항목의 MathJax CSS 문장).
   - 합치기 전: 배포된 Docusaurus 판의 수업 1, 2와 명단을 20:25 KST에 열었더니 세 페이지 모두 콘솔에 "Minified React error #418"이 났습니다.
@@ -96,7 +104,7 @@
   - 남은 개발 모드 경고: `docusaurus build --dev` 빌드의 수업 2(행렬 지수)에서 React가 "A tree hydrated but some attributes of the server rendered HTML didn't match"를 냅니다. `ScrewMotion` 위젯의 SVG 좌표 `y2`가 서버(Node)에서는 -0.38366349782896614, 브라우저에서는 -0.3836634978289662로 마지막 자리가 다릅니다. 이 컨테이너의 Node 22.23.5와 Chromium 158에 같은 입력 20만 개를 넣었더니 `Math.sin`, `Math.cos`는 3.4%, `Math.exp`는 9.9%, `Math.atan2`는 17.6%의 입력에서 결과가 달랐고 `Math.hypot`, `Math.sqrt`는 같았습니다. 수정 전에도 #418의 오류 문구에 같은 차이가 들어 있었습니다. 프로덕션 React는 속성 차이를 검사하지 않아 콘솔에 아무것도 내지 않고, 화면에서 보이는 차이도 없습니다(다음 단계 32).
   - 개발 모드 빌드의 404: `docusaurus build --dev`로 만든 빌드에서만 모든 페이지가 `config---5-e-9-4f3.js`를 요청해 404를 받습니다. 프로덕션 빌드에는 이 요청이 없습니다.
   - 클라우드 컨테이너: turbo로 돌리는 `pnpm test`, `pnpm typecheck`, `pnpm lint`가 21번에 적은 "Exec format error"로 다시 실패했습니다. 같은 `install.js`로 이 컨테이너에서만 고쳤습니다(다음 단계 16). `pnpm typecheck`의 `web:typecheck`는 `next build`가 `apps/web/next-env.d.ts`를 만들기 전에는 `.webp` 모듈 선언을 찾지 못해 실패하고, 빌드 뒤에는 통과합니다.
-- 30번: 2026-12-07 19:16부터 20:01 KST까지 Claude Code 클라우드 세션에서 했습니다. Docusaurus 판과 공유 위젯에서 styled-jsx를 쓰게 하고, `opt` 폴더 문제를 PC에서 점검했습니다. PR #7로 main에 합치고 배포를 확인했습니다.
+- 30번: 2026-12-07 19:16부터 20:10 KST까지 Claude Code 클라우드 세션에서 했습니다. Docusaurus 판과 공유 위젯에서 styled-jsx를 쓰게 하고, `opt` 폴더 문제를 PC에서 점검했습니다. PR #7과 PR #8로 main에 합치고 배포를 확인했습니다.
   - 계획: Docusaurus 판의 JavaScript 변환에 styled-jsx의 Babel 플러그인을 넣고, 서버 렌더링 때 모은 CSS를 정적 HTML에 넣습니다. 공유 위젯(`packages/widgets`)에서도 쓸 수 있게 의존성과 타입을 더하고, 두 사이트에서 CSS가 위젯 안에만 적용되는지 빌드로 확인합니다. `opt` 폴더는 원격 제어 목록과 PC 환경을 다시 확인하고, 클라우드 세션에서 PC로 작업을 넘기는 방법을 찾습니다. 끝나면 29번과 30번의 작업을 PR로 main에 합치고, Pages 배포와 온라인 페이지를 확인합니다.
   - 조사(Docusaurus 3.10.2 설치본): `future.faster.swcJsLoader`를 끄면 JavaScript 변환이 babel-loader로 바뀌고, 사이트 폴더의 `babel.config.js`를 씁니다(`@docusaurus/bundler`의 `lib/loaders/jsLoader.js`, `@docusaurus/babel`의 `lib/utils.js`). `future.faster`에 적지 않은 다른 설정은 `future.v4`를 따라 켜진 채로 남습니다(`@docusaurus/core`의 `lib/server/configValidation.js`). 클라이언트 모듈은 `App.js`가 맨 앞에서 불러오므로, `clientEntry.js`가 하이드레이션(hydration)을 시작하기 전에 실행됩니다. 서버 렌더링은 `renderToPipeableStream`의 `onAllReady`를 기다린 뒤 HTML을 씁니다.
   - 조사(styled-jsx 5.1.6 설치본): 서버에서는 `<style jsx>`가 React context로 받은 registry에 CSS를 더합니다. 브라우저에서는 모듈에 하나 있는 registry가 CSS를 `<head>`에 넣습니다. 이 registry는 처음 CSS를 넣을 때 문서에서 id가 `__jsx-`로 시작하는 요소를 모두 찾고, 같은 id의 CSS는 다시 넣지 않습니다. 프로덕션 빌드의 Babel 플러그인은 규칙을 하나씩 나눠 넣습니다.
@@ -121,6 +129,10 @@
   - 온라인 확인: 배포된 두 사이트에서 Playwright 검사 72개 항목(페이지 56개, 그림 8개, 실습 단계 8개)이 통과했습니다. 콘솔 오류는 이미 알려진 React #418뿐입니다. 수업 4의 교재 그림도 두 사이트, JavaScript 켬과 끔, 밝은 테마와 다크 테마, 390 px와 1280 px에서 읽었습니다. Next.js 판은 `<head>`에 `__jsx-396545e119c8c1b8`을 두었습니다. Docusaurus 판은 JavaScript를 끄면 `#__docusaurus` 안에, 켜면 `<head>`에 `__jsx-2367011271`을 두었습니다. 읽은 값 2,628개 가운데 2,624개가 로컬 빌드와 같았습니다. 나머지 4개는 #418 오류 메시지이고, 메시지에 든 주소(127.0.0.1과 github.io)만 다릅니다.
   - Copilot 리뷰: PR을 만들자 GitHub의 Copilot 코드 리뷰(https://github.com/Kwangseok-Won/ai-robotics-study/actions/runs/47804376761)가 자동으로 돌았고, 합친 뒤인 19:59 KST에 의견 하나를 남겼습니다(https://github.com/Kwangseok-Won/ai-robotics-study/pull/7#discussion_r4824297929). AGENTS.md가 styled-jsx를 쓰는 모든 파일에 `"use client"`를 쓰라고 하는데, `apps/docs`에서는 이 줄이 아무 뜻이 없다는 지적입니다. 맞는 지적입니다. `apps/docs/src/theme/Root.tsx`도 styled-jsx를 쓰지만 이 줄이 없습니다. AGENTS.md는 `apps/web`과 `packages/widgets`의 파일에만 쓰라고 고치고, README 1.4절에 Docusaurus 판에서는 이 줄이 아무 일도 하지 않는다고 더했습니다.
   - 후속 PR: https://github.com/Kwangseok-Won/ai-robotics-study/pull/8 (20:02 KST). 위의 규칙 고침과 합친 뒤의 기록(7309b23), 이 기록을 담았습니다. 빌드가 읽지 않는 AGENTS.md, README.md, HANDOFF.md만 바뀝니다. PR #7처럼 squash로 합칩니다.
+  - 후속 합치기: 20:02 KST에 squash로 합쳤습니다. main은 b47b4d3입니다. 합친 main의 파일 내용이 합치기 전 브랜치(7572232)와 같은 것을 확인하고, 작업 브랜치를 main에서 다시 시작했습니다. Copilot 리뷰는 PR #8에 남은 문제가 없다고 했습니다.
+  - 두 번째 Pages: Pages workflow(https://github.com/Kwangseok-Won/ai-robotics-study/actions/runs/47806149374)가 성공했습니다. 빌드는 58초, 배포는 9초 걸렸고 20:04 KST에 끝났습니다. Docusaurus 판 수업 4의 HTML은 첫 배포와 바이트까지 같습니다. 배포된 두 사이트에서 Playwright 검사 72개 항목이 다시 통과했고, 콘솔 오류는 이미 알려진 React #418뿐입니다.
+  - 설명 페이지(https://claude.ai/artifact/8boRVmdK7V92G9hc7YzCyf): HTML 문서 구조 그림에서 사이트와 단계(빌드, HTML 도착, 클라이언트 모듈, 하이드레이션, 페이지 이동)를 바꾸며 styled-jsx CSS 요소의 자리를 봅니다. 클라이언트 모듈을 뺀 대조 시험, `opt` 폴더의 원인 후보 표, 합치기와 배포 일정도 담았습니다. 390 px와 1280 px, 밝은 테마와 다크 테마에서 가로 넘침과 콘솔 오류가 없는 것을 확인했습니다.
+  - 이 기록은 합친 뒤에 쓴 것이라 작업 브랜치에만 있고, 다음 PR에서 main에 들어갑니다.
 - 29번: 2026-12-07 18:14부터 18:43 KST까지 Claude Code 클라우드 세션에서 했습니다. styled-jsx를 Next.js 판에 도입하고 VS Code 권장 확장을 더했습니다. 브랜치 `claude/keen-davinci-l8if32`에 push했습니다.
   - 계획: styled-jsx 5.1.6의 README, Next.js의 CSS-in-JS 안내서와 블로그 글을 끝까지 읽고, README가 든 편집기 확장을 확인합니다. 지원이 있으면 Next.js 판에 안내서의 style registry를 넣고, VS Code 권장 확장 목록(`.vscode/extensions.json`)을 더합니다. Docusaurus 판과 공유 위젯(`packages/widgets`)에서 `<style jsx>`가 어떻게 되는지 빌드로 확인합니다.
   - 조사: styled-jsx 5.1.6의 README(설치된 판, https://github.com/vercel/styled-jsx)를 끝까지 읽었습니다. Syntax Highlighting 절이 편집기별 방법을 듭니다. VS Code는 구문 강조 확장 `Divlo.vscode-styled-jsx-syntax`와 자동 완성 확장 `Divlo.vscode-styled-jsx-languageserver`, JetBrains IDE는 `{/*language=CSS*/}` 주석입니다. 그 밖에 Atom, Emmet, Vim 항목이 있습니다. `/* css */` 주석 방식은 없습니다.
@@ -364,7 +376,7 @@
 27. 수업 4에서 영어로 둔 용어의 한국어 표기를 PC에서 셉니다(9번, 11번, 14번과 함께 합니다). 후보는 bounding box, confidence, threshold, IoU, NMS, back-projection, analytic solution, basin of attraction, pseudoinverse, workspace, configuration, twist입니다.
 28. 완료했습니다. 27번에서 PR #5(https://github.com/Kwangseok-Won/ai-robotics-study/pull/5)로 main에 합쳤습니다. Pages workflow의 결과와 온라인 확인은 27번 상태에 적었습니다.
 29. 완료(30번): Docusaurus 판과 공유 위젯에서도 styled-jsx를 씁니다. 방법과 지킬 점은 README 1.4절에 있습니다.
-30. 학습자 PC의 VS Code에서 이 저장소를 열고 권장 확장 두 개를 설치합니다(29번). README 1.4절의 예제를 `.tsx` 파일에 붙여 CSS에 색이 입혀지고 자동 완성이 뜨는지 확인합니다. 클라우드 세션에는 VS Code가 없어서, 확장의 문법 파일을 Shiki에 넣어 칠해지는 것만 확인했습니다. PC 저장소(`C:\opt\hermes\study`)는 30번 점검 때 a747866이었으므로, 먼저 main을 당겨 옵니다.
+30. 완료(34번): PC 저장소는 32번에서 main(b47b4d3)으로 당겨 왔고, 학습자가 2026-12-08에 VS Code 권장 확장 두 개를 설치했다고 알렸습니다(29번). 색과 자동 완성은 README 1.4절의 예제를 `.tsx` 파일에 붙여 확인합니다.
 31. 완료(32번): 다른 세션의 브랜치 `claude/dazzling-lamport-ocido7`(31번, Docusaurus 수식 페이지의 React #418 수정)를 main에 합쳤습니다. 그 브랜치의 29번은 31번으로 바꿨고, 플러그인 목록은 `[displaySettings, mathjaxStyleSheet, styledJsx]`입니다.
 32. 선택: 위젯이 SVG 속성에 쓰는 좌표를 서버와 브라우저에서 같은 글자로 만들지 정합니다(31번). 지금은 개발 모드에서만 `ScrewMotion`의 경고가 나고, 프로덕션 화면에는 차이가 없습니다. 고친다면 `packages/widgets`가 SVG 좌표를 쓸 때 적당한 자리수로 반올림하고, 두 사이트의 개발 모드 빌드(`docusaurus build --dev`, `next dev`)에서 경고가 사라지는지 봅니다. 위젯이 보여 주는 숫자의 시험(`pnpm --filter @workspace/kinematics test`)은 그대로 통과해야 합니다.
 
