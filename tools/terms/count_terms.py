@@ -166,7 +166,9 @@ CANDIDATES = {
     "occupancy grid": ["점유 격자", "점유 그리드", "점유격자"],
     "cost-to-go": ["남은 비용", "잔여 비용", "cost-to-go"],
     "resolution complete": ["해상도 완전", "분해능 완전"],
-    "workspace (reachable set)": ["워크스페이스", "작업 영역", "도달 영역", "작업 공간", "작업공간"],
+    # 작업 공간 may render either task space or workspace (Modern Robotics 2.5). The "task space"
+    # row counts it; read that row next to the "workspace" row instead of adding a row that
+    # counts the same strings again.
 }
 
 

@@ -89,6 +89,7 @@
   - 넣지 않은 것: 수업 5, 6의 작업 중인 코드와 수업 5의 임시 MDX입니다. 학습자 PC에만 있습니다(33번).
   - 번호: 그사이 main에 PR #10(49990dc, 34번)이 들어와서 HANDOFF.md의 번호가 겹쳤습니다. 34번은 PR #10의 기록으로 두고, 이 PC에서 34번부터 36번으로 적었던 요청을 35번부터 37번으로 바꿨습니다.
   - 브랜치: 로컬 main에는 2026-12-08 12:20 KST에 이 폴더에서 실행된 `git pull origin claude/dazzling-lamport-ocido7`가 만든 병합 커밋(f528221)이 있었습니다. 파일 내용은 2a55bf3과 같아서, PR 브랜치는 origin/main(49990dc)에서 만들었습니다.
+  - 리뷰: PR #11(https://github.com/Kwangseok-Won/ai-robotics-study/pull/11)의 Copilot 리뷰가 의견 하나를 남겼습니다(https://github.com/Kwangseok-Won/ai-robotics-study/pull/11#discussion_r4836640441). `count_terms.py`에 새로 넣은 개념 `workspace (reachable set)`이 `task space`, `workspace`와 같은 표기를 다시 세어서 같은 수가 두 번 실린다는 지적입니다. 맞는 지적이라 그 개념을 빼고, 두 행을 함께 보라는 주석을 달았습니다. 다시 센 `terms_counts.json`은 그 개념이 빠진 것 말고는 같습니다.
 - 37번: 2026-12-08 14:20부터 14:40 KST까지 학습자 PC의 Hermes에서 했습니다.
   - 방법: 학습자가 준 두 방법 가운데 Windows 로그인 때 켜는 쪽을 골랐습니다. Hermes 앱을 열지 않아도 휴대폰에서 원격 제어를 쓸 수 있기 때문입니다. 작업 스케줄러(Task Scheduler)의 작업 `AI-Robotics-Study-Services`가 로그인 45초 뒤에 `C:\opt\hermes\autostart\run-hidden.vbs`로 `ai-study-services.ps1 start`를 창 없이 실행합니다. 로그인한 사용자 세션에서만 돌아서 비밀번호를 저장하지 않습니다. 사용법은 README 7절과 AGENTS.md의 학습자 PC 환경에 있습니다.
   - 대상: 일곱 작업 가운데 다섯 개입니다. Next.js 개발 서버(3000), Docusaurus 개발 서버(3001), 원격 제어 `ai-robotics-study`, OpenManus의 Browser Use CLI, ROS 2 컨테이너입니다. 나머지 두 개는 12월 7일 PR #9 검증 때 Hermes가 띄운 임시 서버라서 껐습니다. scratch 폴더의 정적 빌드를 보여 주던 `python -m http.server 3100`과 페이지 검사용 headless Edge(9333 포트)입니다. scratch 폴더는 하루 동안 쓰지 않으면 지워지므로 다음 부팅 때는 보여 줄 파일이 없을 수 있습니다.

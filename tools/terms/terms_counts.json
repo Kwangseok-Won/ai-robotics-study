@@ -2357,55 +2357,6 @@
      "https://wikidocs.net/475937"
     ]
    }
-  },
-  "workspace (reachable set)": {
-   "작업공간": {
-    "total": 47,
-    "by_source": {
-     "robot-sw-engineer-exam": 27,
-     "robotics-tag": 15,
-     "techrraforming": 5
-    },
-    "examples": [
-     "https://wikidocs.net/475916",
-     "https://wikidocs.net/475924"
-    ]
-   },
-   "작업 공간": {
-    "total": 10,
-    "by_source": {
-     "robot-sw-engineer-exam": 2,
-     "python-ecosystem": 1,
-     "robotics-tag": 6,
-     "techrraforming": 1
-    },
-    "examples": [
-     "https://wikidocs.net/475914",
-     "https://wikidocs.net/475936"
-    ]
-   },
-   "워크스페이스": {
-    "total": 5,
-    "by_source": {
-     "python-ecosystem": 3,
-     "robotics-tag": 2
-    },
-    "examples": [
-     "https://wikidocs.net/236896",
-     "https://wikidocs.net/227894"
-    ]
-   },
-   "작업 영역": {
-    "total": 2,
-    "by_source": {
-     "robot-sw-engineer-exam": 1,
-     "robotics-tag": 1
-    },
-    "examples": [
-     "https://wikidocs.net/475922",
-     "https://ttlab.hopto.org/blog/ai-papers/2026-06-27-humanoid-vla-groot-helix"
-    ]
-   }
   }
  }
 }
