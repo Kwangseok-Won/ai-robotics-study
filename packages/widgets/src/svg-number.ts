@@ -5,19 +5,21 @@
  * the browser, where React hydrates that HTML. ECMAScript lets each engine
  * approximate Math.sin, Math.cos, Math.exp, Math.atan2, Math.hypot, ** and the other
  * operations it marks as implementation-approximated, and Node's V8 and Chromium's
- * V8 do return different last bits for some inputs. A coordinate computed from them can then print as
- * -0.38366349782896614 on the server and as -0.3836634978289662 in the browser, and
- * React's development build reports that the server attributes do not match.
+ * V8 do return different last bits for some inputs. A coordinate computed from them
+ * can then print as -0.38366349782896614 on the server and as -0.3836634978289662
+ * in the browser, and React's development build reports that the server attributes
+ * do not match.
  *
- * So every number a widget writes into an SVG attribute (coordinates, radii, font
+ * So every number a widget computes for an SVG attribute (coordinates, radii, font
  * sizes, points, path data, viewBox) goes through svgNum, which keeps SVG_DECIMALS
  * decimals and writes -0 as 0. A last-bit difference is about 1e-16 of the value,
  * so both engines round to the same number unless the value lies within those last
- * bits of a rounding boundary. test/server-render.test.tsx renders every widget
- * with the Math results moved by one or two units in the last place and checks
- * that its SVG stays the same. The numbers a widget shows as text keep their full
- * precision and their own formats (fmt and friends in exp-shared.tsx and
- * vision-shared.tsx).
+ * bits of a rounding boundary. Constants and whole numbers, such as the degree grid
+ * of the C-space widgets, come out the same in every engine and are written as they
+ * are. test/server-render.test.tsx renders every widget with the Math results moved
+ * by one or two units in the last place and checks that its SVG stays the same. The
+ * numbers a widget shows as text keep their full precision and their own formats
+ * (fmt and friends in exp-shared.tsx, vision-shared.tsx and cspace-shared.tsx).
  */
 
 /**

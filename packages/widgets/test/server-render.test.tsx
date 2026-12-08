@@ -22,9 +22,13 @@ const WIDGETS: Record<string, () => Promise<ComponentType>> = {
     (await import("../src/epipolar-geometry")).EpipolarGeometry,
   DetectAndReach: async () =>
     (await import("../src/detect-and-reach")).DetectAndReach,
+  CSpaceTorus: async () => (await import("../src/cspace-torus")).CSpaceTorus,
+  CSpaceDistanceMaps: async () =>
+    (await import("../src/cspace-distance")).CSpaceDistanceMaps,
+  CSpaceAStar: async () => (await import("../src/cspace-search")).CSpaceAStar,
 }
 
-/** The Math functions whose results ECMAScript leaves to each engine to approximate. */
+/** The Math functions whose results ECMAScript lets each engine approximate. */
 const APPROXIMATED = [
   "acos",
   "acosh",
@@ -132,6 +136,9 @@ async function render(
 
 const svgParts = (html: string) => html.match(/<svg[\s\S]*?<\/svg>/g) ?? []
 
+/** A number in an attribute value, with its sign and exponent but without a unit. */
+const NUMBER = /[-+]?(?:\d+\.?\d*|\.\d+)(?:e[-+]?\d+)?/gi
+
 /** Attributes that hold coordinates, lengths or path data. */
 const GEOMETRY = new Set([
   "x",
@@ -148,6 +155,7 @@ const GEOMETRY = new Set([
   "width",
   "height",
   "font-size",
+  "stroke-width",
   "textLength",
   "points",
   "d",
@@ -174,12 +182,10 @@ describe.each(Object.keys(WIDGETS))("%s", (name) => {
     const plain = new RegExp(`^-?\\d+(\\.\\d{1,${SVG_DECIMALS}})?$`)
     const values = svgs.flatMap(geometryValues)
     expect(values.length).toBeGreaterThan(10)
-    for (const { attribute, value } of values) {
-      for (const number of value.match(/[-+.\de]+/gi) ?? []) {
-        if (!/\d/.test(number)) continue
-        expect(number, `${attribute}="${value}"`).toMatch(plain)
-      }
-    }
+    const long = values.filter(({ value }) =>
+      (value.match(NUMBER) ?? []).some((number) => !plain.test(number))
+    )
+    expect(long).toEqual([])
   })
 
   it.each(ENGINES)(
@@ -195,19 +201,40 @@ describe.each(Object.keys(WIDGETS))("%s", (name) => {
 })
 
 describe("WIDGETS", () => {
-  // A new widget that draws SVG joins WIDGETS, so that the tests above check it.
+  // A new widget that draws SVG joins WIDGETS, so that the tests above check it. A
+  // widget may draw through a shared module (cspace-shared.tsx draws the square of
+  // the C-space widgets); a module that other modules import is checked through
+  // the widgets that import it.
   const src = new URL("../src/", import.meta.url)
-  const source = (file: string) => readFileSync(new URL(file, src), "utf8")
-  const drawing = readdirSync(src).filter(
-    (file) => file.endsWith(".tsx") && source(file).includes("<svg")
+  const source = new Map(
+    readdirSync(src)
+      .filter((file) => file.endsWith(".tsx"))
+      .map((file) => [file, readFileSync(new URL(file, src), "utf8")])
+  )
+  const imports = (file: string) =>
+    [...source.get(file)!.matchAll(/from "\.\/([\w-]+)"/g)]
+      .map((m) => `${m[1]}.tsx`)
+      .filter((name) => source.has(name))
+  const draws = (file: string, seen = new Set<string>()): boolean => {
+    if (seen.has(file)) return false
+    seen.add(file)
+    return (
+      source.get(file)!.includes("<svg") ||
+      imports(file).some((name) => draws(name, seen))
+    )
+  }
+  const shared = new Set([...source.keys()].flatMap(imports))
+  const widgets = [...source.keys()].filter(
+    (file) => draws(file) && !shared.has(file)
   )
 
-  it("finds the widget files that draw SVG", () => {
-    expect(drawing.length).toBeGreaterThanOrEqual(Object.keys(WIDGETS).length)
+  it("finds the widget modules that draw SVG", () => {
+    expect(shared).toContain("cspace-shared.tsx")
+    expect(widgets.length).toBeGreaterThanOrEqual(Object.keys(WIDGETS).length)
   })
 
-  it.each(drawing)("names a component of %s", (file) => {
-    const exported = [...source(file).matchAll(/^export function (\w+)/gm)]
+  it.each(widgets)("names a component of %s", (file) => {
+    const exported = [...source.get(file)!.matchAll(/^export function (\w+)/gm)]
     expect(
       exported.map((m) => m[1]).filter((name) => name! in WIDGETS)
     ).not.toEqual([])

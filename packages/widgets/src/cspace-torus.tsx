@@ -23,11 +23,11 @@ import {
   nodeSpots,
   obstacleColor,
   obstacleNames,
-  r2,
   sy,
   DEG,
 } from "./cspace-shared"
 import { arrowHead, project, useOrbit, type P2, type View } from "./exp-shared"
+import { svgCircle, svgLine, svgPoints, svgViewBox } from "./svg-number"
 
 /* ------------------------------ Folding surface ---------------------------- */
 
@@ -201,11 +201,7 @@ function SurfaceView({
       Math.sin(view.el),
     ]
     const P = (p: Vec3): P2 => project(p, view, center)
-    const pts = (ps: Vec3[]) =>
-      ps
-        .map(P)
-        .map((q) => `${q[0].toFixed(3)},${q[1].toFixed(3)}`)
-        .join(" ")
+    const pts = (ps: Vec3[]) => svgPoints(ps.map(P))
     const list: { depth: number; node: ReactNode }[] = []
     const n = BREAKS.length - 1
     for (let j1 = 0; j1 < n; j1++) {
@@ -272,13 +268,7 @@ function SurfaceView({
         depth: dot(sub(mid, center), cam) + 0.06,
         node: (
           <g key={key}>
-            <line
-              className={cls}
-              x1={pp[0].toFixed(3)}
-              y1={pp[1].toFixed(3)}
-              x2={qq[0].toFixed(3)}
-              y2={qq[1].toFixed(3)}
-            />
+            <line className={cls} {...svgLine(pp, qq)} />
             {heads > 0 && (
               <polygon
                 className={`${cls}-head`}
@@ -312,13 +302,7 @@ function SurfaceView({
   const hereDepth = dot(sub(here, center), cam) + 0.12
   const hp = project(here, view, center)
   const marker = (
-    <circle
-      key="here"
-      className="here"
-      cx={hp[0].toFixed(3)}
-      cy={hp[1].toFixed(3)}
-      r={(radius * 0.045).toFixed(3)}
-    />
+    <circle key="here" className="here" {...svgCircle(hp, radius * 0.045)} />
   )
   const at = items.findIndex((it) => it.depth > hereDepth)
   const nodes = items.map((it) => it.node)
@@ -555,7 +539,7 @@ export function CSpaceTorus() {
           </div>
           <svg
             className="canvas"
-            viewBox={`${r2(-half)} ${r2(-half)} ${r2(2 * half)} ${r2(2 * half)}`}
+            viewBox={svgViewBox(-half, -half, 2 * half, 2 * half)}
             role="img"
             tabIndex={0}
             aria-label={`형상공간을 접은 곡면, ${foldName(t)}. 끌거나 화살표 키로 시점을 돌릴 수 있습니다.`}
