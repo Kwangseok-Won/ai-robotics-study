@@ -93,7 +93,7 @@
   - 용어: 33번의 용어 집계로 용어집에 수업 5, 6의 표기를 넣었습니다. 용어집이 task space를 작업공간으로 정했으므로, 수업 5, 6은 로봇과 장애물이 놓인 평면을 수업 1처럼 작업공간(task space)이라고 부르고, 교재 10장의 workspace obstacle은 영어로 적었습니다. 학습자가 정한 Scene 표기도 지켰습니다.
   - 새 도메인: users.wpi.edu(RBE 550, 2018년 봄), publish.illinois.edu(ECE 470, 2026년 가을), math.uchicago.edu(Mackevicius 2009), theory.stanford.edu(Amit Patel)를 명단에 넣었습니다. 학기를 고른 이유와 찾은 틀린 곳은 명단에 있습니다.
   - 검사: `pnpm test`(93개, cspace 11개), `pnpm typecheck`, `pnpm lint`, `pnpm format:check`, `check_tildes.py`, `check_sources.py`(31개 도메인)가 통과했습니다. Pages와 같은 환경 변수로 `pnpm build`를 실행해 두 사이트를 정적 HTML로 만들었습니다(39초). 그 결과를 로컬 서버로 열고 headless Chromium의 390 px 화면에서 두 판의 수업 5, 6을 확인했습니다. 네 페이지 모두 가로로 넘치지 않았고, 수식은 수업 5에서 135개, 수업 6에서 122개가 오류 없이 그려졌습니다. 수업 본문의 실습 순서에 적은 위젯의 숫자(충돌 판정, 성분 크기, A*의 경로 비용과 CLOSED 개수, 허용성과 일관성 문구, wavefront와 거리 변환의 값)를 위젯을 직접 움직여 모두 확인했습니다.
-  - 배포: throwaway index로 origin/main 위에 커밋을 만들어 PR로 main에 합칩니다.
+  - PR: #12(https://github.com/Kwangseok-Won/ai-robotics-study/pull/12)입니다. throwaway index로 origin/main(f32899e) 위에 커밋(87055e5)을 만들었습니다. Copilot 리뷰(21분)가 세 가지를 지적했고 모두 고쳤습니다. 8방향 wavefront의 가장 큰 값은 대각선 비용 √2 때문에 소수인데 척도와 읽은 값이 정수로 반올림해 보여 주던 것(`fmtCost`로 바꿈), 시험 파일의 쓰지 않는 import 여덟 개, 드롭다운 항목의 글자색을 다른 위젯처럼 `color: initial`로 두지 않은 것입니다.
 - 38번: 2026-12-08 14:45 KST부터 학습자 PC의 Hermes에서 했습니다.
   - 넣은 것: AGENTS.md(36번의 Retrieval fallback 2번, 37번의 자동 시작), README.md(35번의 4.6절, 36번의 6절, 37번의 4.3절과 7절), HANDOFF.md, 33번의 용어 집계(`tools/terms/count_terms.py`, `tools/terms/terms_counts.json`)입니다.
   - 넣지 않은 것: 수업 5, 6의 작업 중인 코드와 수업 5의 임시 MDX입니다. 학습자 PC에만 있습니다(33번).

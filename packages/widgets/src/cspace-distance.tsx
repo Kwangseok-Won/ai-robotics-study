@@ -191,7 +191,9 @@ export function CSpaceDistanceMaps() {
             <span>0</span>
             <span className="bar" />
             <span>
-              {fmt(max, mode === "transform" && metric === "euclidean" ? 2 : 0)}
+              {mode === "wave"
+                ? fmtCost(max)
+                : fmt(max, metric === "euclidean" ? 2 : 0)}
               칸
             </span>
           </div>
@@ -330,7 +332,9 @@ export function CSpaceDistanceMaps() {
             </dd>
             <dt>가장 큰 값</dt>
             <dd>
-              {fmt(max, mode === "transform" && metric === "euclidean" ? 2 : 0)}
+              {mode === "wave"
+                ? fmtCost(max)
+                : fmt(max, metric === "euclidean" ? 2 : 0)}
               칸
             </dd>
             <dt>값을 퍼뜨리는 길</dt>
