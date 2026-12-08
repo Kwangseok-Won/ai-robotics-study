@@ -128,6 +128,7 @@ export function Card({ title }: { title: string }) {
 - `<style jsx global>`의 규칙은 페이지 전체에 적용됩니다. 선택자 하나만 전역으로 쓰려면 `.card :global(.btn)`처럼 `:global()`로 감쌉니다.
 - 위젯은 CSS Modules(`*.module.css`)를 그대로 써도 됩니다. 이미 있는 CSS Modules를 옮길 필요는 없습니다.
 - 위젯 패키지의 `src/styled-jsx.d.ts`가 `<style>`에 `jsx`, `global` 속성의 타입을 더합니다. 그래서 `pnpm typecheck`가 위젯의 `<style jsx>`를 받아들입니다.
+- 위젯 패키지에서는 `css` 상수 대신 `<style jsx>` 안에 템플릿 문자열을 직접 쓰고, 그 안에 `${...}`로 값을 넣지 않습니다. 값이 들어가면 styled-jsx가 붙이는 클래스 이름이 서버와 브라우저에서 달라질 수 있습니다. `pnpm test`의 위젯 테스트는 styled-jsx 변환 없이 돌아가므로 `css` 태그가 실행되면 오류가 나고, 값이 들어간 블록이 있으면 그 파일과 줄 번호를 알리며 실패합니다(HANDOFF.md 다음 단계 39).
 
 정적 HTML에 CSS를 넣는 방법은 두 판이 다릅니다. 이 단계가 있어서 정적 HTML이 열리자마자, JavaScript가 꺼져 있어도 스타일이 적용됩니다.
 
@@ -157,7 +158,7 @@ code --install-extension Divlo.vscode-styled-jsx-languageserver
 ## 2. 검사하기
 
 ```bash
-pnpm test           # 93 kinematics tests against the Octave reference values, 91 widget tests (SVG and attributes of the server render), 51 display tests (theme, brightness, contrast)
+pnpm test           # 93 kinematics tests against the Octave reference values, 107 widget tests (SVG and attributes of the server render), 51 display tests (theme, brightness, contrast)
 pnpm typecheck      # type check every package
 pnpm format:check   # Prettier check (pnpm format fixes it)
 pnpm build          # build both sites
@@ -380,7 +381,7 @@ Hermes와 이 PC의 Claude Code는 서로의 대화 기록을 읽을 수 있습�
 | Next.js 빌드가 글꼴을 내려받지 못함                                        | `next/font/google` 대신 `geist` 패키지의 로컬 글꼴을 씁니다.                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                             |
 | 도구가 `/tmp`를 `C:\tmp`로 읽음                                            | `C:/Users/user/AppData/Local/...`처럼 Windows 경로를 넘깁니다.                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                           |
 | Scilab에서 `-nwni` 옵션 오류                                               | 지원이 끝난 옵션입니다. `-nb -quit -f`를 씁니다.                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                         |
-| 개발 모드 콘솔에 "some attributes ... didn't match" 경고가 남              | 위젯이 SVG 속성에 쓴 숫자가 서버(Node.js)와 브라우저에서 마지막 자리만 다를 때 납니다. React는 개발 빌드에서만 속성을 비교합니다. 위젯은 SVG 속성의 숫자를 `packages/widgets/src/svg-number.ts`의 `svgNum`으로 소수 넷째 자리까지 씁니다. 새 위젯도 이 함수를 씁니다. 새 위젯을 두 사이트의 MDX 컴포넌트 목록에 등록하면 `packages/widgets/test/server-render.test.tsx`에도 넣습니다. SVG를 그리는 위젯은 `WIDGETS`에, 그리지 않는 위젯은 `DRAWS_NO_SVG`에 넣고 `pnpm --filter @workspace/widgets test`로 확인합니다. 어느 목록에도 없으면 이 시험이 실패합니다.                         |
+| 개발 모드 콘솔에 "some attributes ... didn't match" 경고가 남              | 위젯이 SVG 속성에 쓴 숫자가 서버(Node.js)와 브라우저에서 마지막 자리만 다를 때 납니다. React는 개발 빌드에서만 속성을 비교합니다. 위젯은 SVG 속성의 숫자를 `packages/widgets/src/svg-number.ts`의 `svgNum`으로 소수 넷째 자리까지 씁니다. 새 위젯도 이 함수를 씁니다. 새 위젯을 두 사이트의 MDX 컴포넌트 목록에 등록하면 `packages/widgets/test/server-render.test.tsx`에도 넣습니다. SVG를 그리는 위젯은 `WIDGETS`에, 그리지 않는 위젯은 `DRAWS_NO_SVG`에 넣고 `pnpm --filter @workspace/widgets test`로 확인합니다. 어느 목록에도 없으면 이 테스트가 실패합니다.                       |
 | `pnpm install`이 빌드 스크립트를 건너뛰었다고 경고함                       | `pnpm-workspace.yaml`의 `allowBuilds`에 패키지별 허용 여부를 적습니다.                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                   |
 
 ## 6. 이 PC에 있는 다른 도구

@@ -3,10 +3,11 @@
  * hydration mismatch. The browser's JavaScript engine may return other last bits
  * than Node's from the Math functions that ECMAScript lets engines approximate, so
  * these tests render every widget as the server does, once with Node's Math and
- * again with those functions a few units in the last place (ULPs) off. The SVG must
- * stay the same, and so must every tag and attribute of the HTML. The text outside
- * the SVG is left out: a widget shows round-off values such as 2.2e-16 at full
- * precision, and those follow the last bits (HANDOFF.md, next step 37).
+ * again with the magnitudes of those functions' results a few units in the last
+ * place (ULPs) off. The SVG must stay the same, and so must every tag and attribute
+ * of the HTML. The text outside the SVG is left out: a widget shows round-off values
+ * such as 2.2e-16 at full precision, and those follow the last bits (HANDOFF.md,
+ * next step 37).
  *
  * Vite compiles these files without the styled-jsx transform that both apps run.
  * A <style jsx> block therefore renders as a plain <style> element here, and React
@@ -17,6 +18,7 @@
  */
 import { readdirSync, readFileSync } from "node:fs"
 import type { ComponentType, ReactElement } from "react"
+import ts from "typescript"
 import { describe, expect, it, vi } from "vitest"
 
 import { SVG_DECIMALS } from "../src/svg-number"
@@ -38,16 +40,29 @@ const WIDGETS: Record<string, () => Promise<ComponentType>> = {
   CSpaceAStar: async () => (await import("../src/cspace-search")).CSpaceAStar,
 }
 
-/** The other widgets the lessons use, rendered as a lesson renders them. */
+/** The other widgets the lessons use, rendered as the lessons render them. */
 const DRAWS_NO_SVG: Record<string, () => Promise<ReactElement>> = {
   TextbookFigure: async () => {
     const { TextbookFigure } = await import("../src/textbook-figure")
-    return <TextbookFigure number="2.13" />
+    return (
+      <>
+        {(["2.13", "4.12", "6.1"] as const).map((number) => (
+          <TextbookFigure key={number} number={number} />
+        ))}
+      </>
+    )
   },
   YoloArmScenes: async () => {
     const { YoloArmScenes } = await import("../src/detect-and-reach")
     return <YoloArmScenes />
   },
+}
+
+/** What a lesson renders for the widget with this name. */
+async function element(name: string): Promise<ReactElement> {
+  if (name in DRAWS_NO_SVG) return DRAWS_NO_SVG[name]!()
+  const Widget = await WIDGETS[name]!()
+  return <Widget />
 }
 
 /** The Math functions whose results ECMAScript lets each engine approximate. */
@@ -104,15 +119,17 @@ function generator(seed: number): () => number {
 
 interface Engine {
   name: string
-  /** A fresh source of the ULPs to add to each result. */
+  /** A fresh source of the ULPs to add to the magnitude of each result. */
   offsets: () => () => number
 }
 
+// vitest shortens a $name value longer than 40 characters in a test title
+// (taskTitleValueFormatTruncate), so every name stays within 40 to keep the seed.
 const ENGINES: Engine[] = [
-  { name: "every result 1 ULP larger", offsets: () => () => 1 },
-  { name: "every result 1 ULP smaller", offsets: () => () => -1 },
+  { name: "every result 1 ULP farther from zero", offsets: () => () => 1 },
+  { name: "every result 1 ULP closer to zero", offsets: () => () => -1 },
   ...[1, 2, 3, 4, 5, 6].map((seed) => ({
-    name: `random offsets of -2 to 2 ULPs, seed ${seed}`,
+    name: `magnitudes moved -2 to 2 ULPs, seed ${seed}`,
     offsets: () => {
       const random = generator(seed)
       return () => Math.floor(random() * 5) - 2
@@ -157,8 +174,7 @@ async function render(
     }
   }
   try {
-    const Widget = await WIDGETS[name]!()
-    return { html: renderToString(<Widget />), changed }
+    return { html: renderToString(await element(name)), changed }
   } finally {
     for (const [fn, original] of originals) mathTable[fn] = original
   }
@@ -235,25 +251,52 @@ describe.each(Object.keys(WIDGETS))("%s", (name) => {
   )
 })
 
+describe.each(Object.keys(DRAWS_NO_SVG))("%s", (name) => {
+  it.each(ENGINES)(
+    "writes the same attributes when the Math results differ ($name)",
+    async (engine) => {
+      const native = await render(name, null)
+      const other = await render(name, engine)
+      // TextbookFigure computes nothing, so other.changed may be 0 here.
+      expect(tags(other.html)).toEqual(tags(native.html))
+    }
+  )
+})
+
 describe("WIDGETS", () => {
   // Every widget a lesson can use is a global MDX component of both apps. One that
-  // draws SVG joins WIDGETS, so that the tests above check it; the others join
-  // DRAWS_NO_SVG.
+  // draws SVG joins WIDGETS and the others join DRAWS_NO_SVG, so that the tests
+  // above check it.
   const REGISTRIES: Record<string, string> = {
     "apps/web": "../../../apps/web/components/mdx-components.tsx",
     "apps/docs": "../../../apps/docs/src/theme/MDXComponents.tsx",
   }
-  const registered = (file: string) =>
-    [
-      ...readFileSync(new URL(file, import.meta.url), "utf8").matchAll(
-        /import\s*\{([^}]*)\}\s*from\s*"@workspace\/widgets\/[\w-]+"/g
-      ),
-    ].flatMap((m) =>
-      m[1]!
-        .split(",")
-        .map((name) => name.trim())
-        .filter(Boolean)
+
+  /** The exported names a registry imports from "@workspace/widgets/...". */
+  const registered = (file: string) => {
+    const path = new URL(file, import.meta.url)
+    const source = ts.createSourceFile(
+      path.pathname,
+      readFileSync(path, "utf8"),
+      ts.ScriptTarget.Latest
     )
+    const names: string[] = []
+    for (const statement of source.statements) {
+      if (!ts.isImportDeclaration(statement)) continue
+      const from = (statement.moduleSpecifier as ts.StringLiteral).text
+      const clause = statement.importClause
+      if (!from.startsWith("@workspace/widgets/") || !clause) continue
+      if (clause.isTypeOnly) continue
+      // Widgets are named exports, imported by name, with or without "as".
+      expect(clause.name, `default import from ${from}`).toBeUndefined()
+      const bindings = clause.namedBindings
+      expect(bindings && ts.isNamedImports(bindings), from).toBe(true)
+      for (const specifier of (bindings as ts.NamedImports).elements)
+        if (!specifier.isTypeOnly)
+          names.push((specifier.propertyName ?? specifier.name).text)
+    }
+    return names
+  }
 
   it.each(Object.keys(REGISTRIES))(
     "lists every widget that %s registers",
@@ -265,21 +308,69 @@ describe("WIDGETS", () => {
   )
 
   it.each(Object.keys(DRAWS_NO_SVG))("%s draws no SVG", async (name) => {
-    const { renderToString } = await import("react-dom/server")
-    expect(renderToString(await DRAWS_NO_SVG[name]!())).not.toContain("<svg")
+    const { html } = await render(name, null)
+    expect(html).not.toContain("<svg")
   })
 
   it("finds no value put into a styled-jsx block", () => {
+    // A value in a <style jsx> block becomes part of the class name styled-jsx
+    // writes on the component's elements, and these renders run without that
+    // transform. So every block holds fixed CSS: a template literal without ${...}
+    // or a css`...` constant of the same file (README section 1.4).
     const src = new URL("../src/", import.meta.url)
+    const files = readdirSync(src, { recursive: true, encoding: "utf8" })
     let blocks = 0
-    for (const file of readdirSync(src).filter((f) => f.endsWith(".tsx"))) {
-      const source = readFileSync(new URL(file, src), "utf8")
-      for (const block of source.matchAll(
-        /<style jsx[^>]*>\{`([\s\S]*?)`\}/g
-      )) {
-        blocks++
-        expect(block[1], file).not.toContain("${")
+    for (const file of files.filter((f) => f.endsWith(".tsx"))) {
+      const source = ts.createSourceFile(
+        file,
+        readFileSync(new URL(file, src), "utf8"),
+        ts.ScriptTarget.Latest
+      )
+      const constants = new Set<string>()
+      for (const statement of source.statements) {
+        if (!ts.isVariableStatement(statement)) continue
+        const list = statement.declarationList
+        if (!(list.flags & ts.NodeFlags.Const)) continue
+        for (const { name, initializer: value } of list.declarations)
+          if (
+            ts.isIdentifier(name) &&
+            value !== undefined &&
+            ts.isTaggedTemplateExpression(value) &&
+            ["css", "css.global"].includes(value.tag.getText(source)) &&
+            ts.isNoSubstitutionTemplateLiteral(value.template)
+          )
+            constants.add(name.text)
       }
+      const visit = (node: ts.Node): void => {
+        // A <style> element with a jsx attribute, in any order and layout.
+        // Comments and strings that mention <style jsx> are not elements.
+        if (
+          ts.isJsxElement(node) &&
+          node.openingElement.tagName.getText(source) === "style" &&
+          node.openingElement.attributes.properties.some(
+            (a) => ts.isJsxAttribute(a) && a.name.getText(source) === "jsx"
+          )
+        ) {
+          blocks++
+          const children = node.children.filter(
+            (c) => !(ts.isJsxText(c) && c.containsOnlyTriviaWhiteSpaces)
+          )
+          const child = children.length === 1 ? children[0] : undefined
+          const css =
+            child && ts.isJsxExpression(child) ? child.expression : undefined
+          const { line } = source.getLineAndCharacterOfPosition(
+            node.getStart(source)
+          )
+          expect(
+            css !== undefined &&
+              (ts.isNoSubstitutionTemplateLiteral(css) ||
+                (ts.isIdentifier(css) && constants.has(css.text))),
+            `${file}:${line + 1} holds something other than fixed CSS`
+          ).toBe(true)
+        }
+        ts.forEachChild(node, visit)
+      }
+      visit(source)
     }
     expect(blocks).toBeGreaterThan(0)
   })
