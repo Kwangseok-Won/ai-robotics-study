@@ -182,7 +182,7 @@ export function polylineAttr(points: readonly Vec2[]): string {
 /* ------------------------------- Root figure ------------------------------- */
 
 /**
- * Root of both C-space widgets. Colours are custom properties: the light values
+ * Root of every C-space widget. Colours are custom properties: the light values
  * first, the dark values for both sites' dark themes (Next.js class="dark",
  * Docusaurus data-theme="dark") after them. Text and guide lines mix currentColor.
  */

@@ -158,6 +158,14 @@ function squareCells(glued: boolean): ReactNode[] {
               points={`${x1},${y1} ${x1},${y0} ${x0},${y0}`}
               style={{ fill: colors[1] }}
             />
+            <rect
+              x={x0}
+              y={y0}
+              width={x1 - x0}
+              height={y1 - y0}
+              style={{ fill: "none", stroke: "var(--cs-gap)" }}
+              strokeWidth={0.6}
+            />
           </g>
         )
       }

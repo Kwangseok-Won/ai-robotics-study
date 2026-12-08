@@ -146,7 +146,7 @@ export function CSpaceDistanceMaps() {
   } else if (bits !== 0) {
     probeText = `형상공간 장애물 ${obstacleNames(bits)} 안이라서 0입니다.`
   } else {
-    probeText = `가장 가까운 장애물 격자점까지 ${fmt(v, metric === "euclidean" ? 2 : 0)}칸입니다.`
+    probeText = `가장 가까운 형상공간 장애물 격자점까지 ${fmt(v, metric === "euclidean" ? 2 : 0)}칸입니다.`
   }
 
   return (
@@ -245,7 +245,7 @@ export function CSpaceDistanceMaps() {
                 checked={mode === "transform"}
                 onChange={() => setMode("transform")}
               />
-              장애물까지 거리
+              형상공간 장애물까지 거리
             </label>
           </div>
           {mode === "wave" ? (
