@@ -23,7 +23,8 @@
 /**
  * Decimals kept in SVG attributes. The largest scale on screen is the top view of
  * DetectAndReach, about 420 CSS px per metre (1.1 m across 460 px), where rounding
- * to 0.0001 moves a point by at most 0.00005 m, about 0.02 px.
+ * to 0.0001 moves each coordinate by at most 0.00005 m, about 0.02 px, and a point
+ * by at most 0.03 px.
  */
 export const SVG_DECIMALS = 4
 
