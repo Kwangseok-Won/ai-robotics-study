@@ -1,6 +1,6 @@
 # HANDOFF
 
-마지막 갱신: 2026-12-07 20:10 KST. 작업자: Claude Code(클라우드 세션).
+마지막 갱신: 2026-12-07 20:40 KST. 작업자: Hermes 데스크톱 앱.
 
 ## YOLO 로봇 팔 수업 수정 (2026-12-06)
 
@@ -64,9 +64,38 @@
 28. 학습 자료를 만들 때 참고하는 wikidocs.net 주소들을 Hermes에서 Retrieval fallback으로 조회합니다. 학습자 원문: "학습자료 생성에 참고하는 wikidocs.net 주소들을 hermes를 통해서 Retrieval fallback으로 조회". 클라우드 세션(Codex)에서는 프록시가 wikidocs.net을 막아서, 학습자가 그 대화를 학습자 PC의 Hermes로 옮겼습니다. 완료했습니다.
 29. styled-jsx가 구문 강조(syntax highlighting)를 해 주는 확장이나 `/* css */` 같은 방법을 제공하면 이 프로젝트에 도입합니다. 학습자 원문: "[styled-jsx](https://nextjs.org/blog/styling-next-with-styled-jsx)가 syntax highlighting을 해 주는 Extension이나 /* css */ 같은 방법을 제공한다면, `ai-robotics-study` 프로젝트에 도입". 함께 준 문서는 https://nextjs.org/docs/app/guides/css-in-js#styled-jsx 입니다. Next.js 판에 도입하고 VS Code 권장 확장을 더해 브랜치에 push했습니다. 30번에서 PR #7로 main에 합쳤습니다.
 30. 29번의 작업을 PR로 main에 합치고 배포합니다. Docusaurus 판에도 styled-jsx를 넣습니다. 18번 상태에 적은 `opt` 폴더 문제를 해결합니다. 학습자 원문: "PR - merge - 배포", "docusaurus 판에도 styled-jsx", "`HANDOFF.md` 상태 18번 접속: 에서 원격 제어 목록의 PC 폴더 `opt`는 여전히 클라우드 세션에 제공되지 않아서(not_available) PC로 넘기지 못했습니다. 해결하시오". PR #7(https://github.com/Kwangseok-Won/ai-robotics-study/pull/7)로 main에 합치고 배포를 확인했습니다. Copilot 리뷰가 찾은 규칙 문장은 PR #8(https://github.com/Kwangseok-Won/ai-robotics-study/pull/8)로 고쳐 합쳤습니다.
+31. Docusaurus 판(`apps/docs`)에서 수식이 있는 페이지마다 콘솔에 나는 React 하이드레이션(hydration) 오류 #418의 원인을 고칩니다. 수식은 두 사이트에서 지금과 똑같이 보여야 합니다. 요청 원문: "Fix the cause so the pages hydrate without errors." 고쳐서 브랜치 `claude/dazzling-lamport-ocido7`에 push했습니다. 그 브랜치의 HANDOFF에서는 29번이었습니다. 32번에서 PR로 main에 합칩니다.
+32. 다른 세션이 만든 브랜치 `claude/dazzling-lamport-ocido7`(31번)를 합치고 PR로 main에 합친 뒤 배포합니다. 학습자 원문: "다른 세션이 만든 브랜치 `claude/dazzling-lamport-ocido7` 를 합치고 PR - merge - 배포". 학습자 PC의 Hermes(데스크톱 앱)에서 합쳤습니다.
+33. 학습자가 준 자료로 학습 자료를 만듭니다. 학습자 원문: "아래 학습자료 제작". 자료는 형상 공간(configuration space)의 위상(Modern Robotics 2.3.1절)과 탐색의 휴리스틱(heuristic), 거리 변환(distance transform), 거리 공간(metric space)을 다룹니다. 학습자 PC의 Hermes에서 만들고 있습니다.
+    - https://modernrobotics.northwestern.edu/nu-gm-book-resource/2-3-1-configuration-space-topology/
+    - https://en.wikipedia.org/wiki/Configuration_space_(physics)
+    - https://users.wpi.edu/~zli11/teaching/rbe550_2017/slides/3-Cspace.pdf
+    - https://math.uchicago.edu/~may/VIGRE/VIGRE2009/REUPapers/Mackevicius.pdf
+    - https://publish.illinois.edu/ece470-intro-robotics/files/2025/09/ECE470FA25Lec34Ann.pdf
+    - https://theory.stanford.edu/~amitp/GameProgramming/Heuristics.html
+    - https://en.wikipedia.org/wiki/Heuristic
+    - https://en.wikipedia.org/wiki/Distance_transform
+    - https://en.wikipedia.org/wiki/Metric_space
 
 ## 상태
 
+- 32번: 2026-12-07 20:16부터 학습자 PC의 Hermes(데스크톱 앱)에서 했습니다. 브랜치 `claude/dazzling-lamport-ocido7`(31번)에 main(b47b4d3)을 합치고, PR #9(https://github.com/Kwangseok-Won/ai-robotics-study/pull/9)로 main에 합칩니다. 1번부터 8번 PR처럼 squash로 합칩니다.
+  - 합치기: 그 브랜치는 a747866에서 갈라졌고, main에는 그 뒤로 PR #7과 #8(styled-jsx)이 들어왔습니다. `apps/docs/docusaurus.config.ts`와 HANDOFF.md에서 글자 충돌이 났습니다. 설정은 두 플러그인 정의를 모두 남기고 `plugins: [displaySettings, mathjaxStyleSheet, styledJsx]`, `clientModules: ["./src/display-sync.ts", "./src/styled-jsx-client.ts"]`로 했습니다(30번 상태와 다음 단계 31의 안내). HANDOFF는 그 브랜치의 29번을 31번으로, 그 브랜치의 다음 단계 30을 32로 바꿨고, 그 브랜치가 맨 위에 둔 요약은 31번 상태에 내용이 모두 있어서 뺐습니다. AGENTS.md는 충돌 없이 합쳐졌습니다(`apps/docs` 항목의 MathJax CSS 문장).
+  - 합치기 전: 배포된 Docusaurus 판의 수업 1, 2와 명단을 20:25 KST에 열었더니 세 페이지 모두 콘솔에 "Minified React error #418"이 났습니다.
+  - 확인(검사): `pnpm format:check`, 출처 검사(호스트 27개), 물결표 검사(파일 7개), `pnpm test`(kinematics 82개, display 51개), `pnpm typecheck`, `pnpm lint`가 통과했습니다. Pages workflow와 같은 변수로 `pnpm build --force`를 했습니다(171초).
+  - 확인(정적 빌드): 두 사이트의 일곱 페이지(학습 안내, 수업 네 편, 명단, 용어집)를 별도 headless Edge에서 390 px로 열었습니다. 열네 페이지 모두 콘솔 오류, 수식 오류, 가로 넘침이 0이었습니다. Docusaurus 판은 MathJax CSS가 `<head>`에만 있고 본문에는 없습니다. Next.js 판은 바뀌지 않았습니다(본문의 `<style>` 하나).
+  - PC 저장소 `C:\opt\hermes\study`는 20:16 KST에 main(b47b4d3)으로 당겨 오고 `pnpm install`을 했습니다(다음 단계 30의 앞부분).
+  - 합친 뒤의 Pages 실행과 온라인 확인은 다음 PR(33번)에서 기록합니다.
+- 31번: 2026-12-07 17:45부터 18:12 KST까지 Claude Code 클라우드 세션에서 했습니다. 그 브랜치의 HANDOFF에서는 29번이었습니다. 브랜치 `claude/dazzling-lamport-ocido7`에 push했고, 32번에서 main에 합쳤습니다.
+  - 원인: rehype-mathjax는 수식이 있는 문서의 끝에 MathJax CSS를 담은 `<style>` 요소를 넣습니다. Docusaurus에서는 이 요소가 React 트리의 일부입니다. 프로덕션 빌드의 HTML 최소화(swc, `minifyCss: true`)가 정적 HTML 안의 이 CSS만 줄이고, 클라이언트 번들에는 원래 글자가 남습니다. 그래서 하이드레이션 때 두 글자가 달라 #418이 났습니다. `docusaurus build --dev`로 만든 빌드의 오류 문구가 두 글자를 보여 줍니다. 클라이언트 쪽은 `mjx-container[jax="SVG"] {` 뒤에 줄바꿈과 들여쓰기가 있는 원래 CSS이고, 서버 쪽은 `mjx-container[jax=SVG]{direction:ltr}`처럼 줄인 CSS입니다. 개발 서버(`pnpm --filter docs start`)는 서버 렌더링을 하지 않아서 이 오류가 나지 않습니다.
+  - 수정: `apps/docs/docusaurus.config.ts`가 rehype-mathjax를 감싼 플러그인 `rehypeMathjaxWithoutStyle`로 수업을 컴파일합니다. 이 플러그인은 rehype-mathjax가 붙인 `<style>`을 트리에서 뺍니다. 같은 CSS는 설정을 읽을 때 rehype-mathjax로 한 번 만들고, 플러그인 `mathjax-style-sheet`가 모든 페이지의 `<head>`에 넣습니다. SVG 출력의 CSS는 MathJax의 모든 요소를 다루고 수식 내용과 관계없이 같습니다. 문서마다 뺀 CSS가 `<head>`의 CSS와 다르면 빌드가 멈춥니다. 일부러 다르게 만든 임시 설정으로 빌드가 멈추는 것을 확인했습니다. AGENTS.md의 `apps/docs` 항목에 이 플러그인을 유지하라고 적었습니다. `apps/web`과 수업 파일은 바꾸지 않았습니다.
+  - 확인(로컬 프로덕션 빌드): 수식이 있는 여섯 페이지(수업 네 편, 명단, 용어집)와 `/lessons/`, `/`를 390 px와 1280 px로 열었습니다. React 오류를 포함한 콘솔 메시지, 실패한 요청, 수식 오류, 가로 넘침이 모두 0이었습니다. 수정 전 빌드와 비교하면 HTML은 `<style>`의 자리와 본문 끝의 공백 텍스트 노드 하나만 다릅니다. MathJax SVG 마크업은 바이트 단위로 같습니다. 여섯 페이지의 MathJax 요소 40,565개는 계산된 스타일(속성 782개)과 상자 위치가 라이트 1280 px와 다크 390 px에서 모두 같았습니다. 수정 전후의 390 px 화면 캡처도 바이트 단위로 같았습니다.
+  - 확인(Pages와 같은 정적 빌드): Pages workflow의 변수(`STATIC_EXPORT=1`, 기준 경로 `/ai-robotics-study`)로 `pnpm build`를 하고, 두 사이트의 일곱 페이지를 390 px로 열었습니다. 모두 200이었고 콘솔 오류, 수식 오류, 가로 넘침이 없었습니다. 수업 1, 2, 명단, 용어집의 수식 956개는 두 사이트의 SVG 마크업이 같습니다. Docusaurus의 `<head>`에 들어간 CSS는 swc가 줄인 글자라서 Next.js 판의 CSS와 글자가 다릅니다(규칙 20개와 21개). 선언이 같은 두 규칙을 합치고 색 이름을 rgb 값으로 바꾼 정도입니다. 수정 전에는 #418 뒤에 React가 원래 CSS를 다시 넣었으므로, 위의 계산된 스타일 비교가 두 CSS의 결과가 같음을 보여 줍니다. 사이드바로 수식 페이지를 오가는 페이지 이동과 개발 서버에서도 오류가 없었습니다.
+  - 검사: `pnpm format:check`, `python3 tools/sources/check_sources.py`(호스트 27개), `python3 tools/lessons/check_tildes.py`, `pnpm --filter @workspace/kinematics test`(82개), `pnpm test`(kinematics 82개, display 51개), `pnpm typecheck`, `pnpm lint`, `pnpm --filter web build`, `pnpm --filter docs build`가 통과했습니다.
+  - `/lessons/intro/`의 404: `content/lessons/intro.md`의 `slug: /` 때문에 학습 안내 페이지의 주소는 `/lessons/`입니다. `/lessons/intro/`라는 페이지는 없어서 Docusaurus의 404 페이지가 상태 404로 열립니다. 콘솔의 404 한 건은 이 페이지 요청입니다. 사이트 안에 이 주소를 가리키는 링크는 없습니다.
+  - 남은 개발 모드 경고: `docusaurus build --dev` 빌드의 수업 2(행렬 지수)에서 React가 "A tree hydrated but some attributes of the server rendered HTML didn't match"를 냅니다. `ScrewMotion` 위젯의 SVG 좌표 `y2`가 서버(Node)에서는 -0.38366349782896614, 브라우저에서는 -0.3836634978289662로 마지막 자리가 다릅니다. 이 컨테이너의 Node 22.23.5와 Chromium 158에 같은 입력 20만 개를 넣었더니 `Math.sin`, `Math.cos`는 3.4%, `Math.exp`는 9.9%, `Math.atan2`는 17.6%의 입력에서 결과가 달랐고 `Math.hypot`, `Math.sqrt`는 같았습니다. 수정 전에도 #418의 오류 문구에 같은 차이가 들어 있었습니다. 프로덕션 React는 속성 차이를 검사하지 않아 콘솔에 아무것도 내지 않고, 화면에서 보이는 차이도 없습니다(다음 단계 32).
+  - 개발 모드 빌드의 404: `docusaurus build --dev`로 만든 빌드에서만 모든 페이지가 `config---5-e-9-4f3.js`를 요청해 404를 받습니다. 프로덕션 빌드에는 이 요청이 없습니다.
+  - 클라우드 컨테이너: turbo로 돌리는 `pnpm test`, `pnpm typecheck`, `pnpm lint`가 21번에 적은 "Exec format error"로 다시 실패했습니다. 같은 `install.js`로 이 컨테이너에서만 고쳤습니다(다음 단계 16). `pnpm typecheck`의 `web:typecheck`는 `next build`가 `apps/web/next-env.d.ts`를 만들기 전에는 `.webp` 모듈 선언을 찾지 못해 실패하고, 빌드 뒤에는 통과합니다.
 - 30번: 2026-12-07 19:16부터 20:10 KST까지 Claude Code 클라우드 세션에서 했습니다. Docusaurus 판과 공유 위젯에서 styled-jsx를 쓰게 하고, `opt` 폴더 문제를 PC에서 점검했습니다. PR #7과 PR #8로 main에 합치고 배포를 확인했습니다.
   - 계획: Docusaurus 판의 JavaScript 변환에 styled-jsx의 Babel 플러그인을 넣고, 서버 렌더링 때 모은 CSS를 정적 HTML에 넣습니다. 공유 위젯(`packages/widgets`)에서도 쓸 수 있게 의존성과 타입을 더하고, 두 사이트에서 CSS가 위젯 안에만 적용되는지 빌드로 확인합니다. `opt` 폴더는 원격 제어 목록과 PC 환경을 다시 확인하고, 클라우드 세션에서 PC로 작업을 넘기는 방법을 찾습니다. 끝나면 29번과 30번의 작업을 PR로 main에 합치고, Pages 배포와 온라인 페이지를 확인합니다.
   - 조사(Docusaurus 3.10.2 설치본): `future.faster.swcJsLoader`를 끄면 JavaScript 변환이 babel-loader로 바뀌고, 사이트 폴더의 `babel.config.js`를 씁니다(`@docusaurus/bundler`의 `lib/loaders/jsLoader.js`, `@docusaurus/babel`의 `lib/utils.js`). `future.faster`에 적지 않은 다른 설정은 `future.v4`를 따라 켜진 채로 남습니다(`@docusaurus/core`의 `lib/server/configValidation.js`). 클라이언트 모듈은 `App.js`가 맨 앞에서 불러오므로, `clientEntry.js`가 하이드레이션(hydration)을 시작하기 전에 실행됩니다. 서버 렌더링은 `renderToPipeableStream`의 `onAllReady`를 기다린 뒤 HTML을 씁니다.
@@ -325,7 +354,7 @@
 13. 완료했습니다. 24번에서 20번부터 24번까지를 PR #3(https://github.com/Kwangseok-Won/ai-robotics-study/pull/3)으로 main에 합쳤습니다. Pages workflow의 결과와 온라인 확인은 24번 상태에 적습니다.
 14. 21번에서 쓴 용어의 한국어 표기를 PC에서 셉니다(9번, 11번과 함께 합니다). "컴퓨터 비전"은 용어 규칙 자료 CV(WikiDocs 책 6651)의 제목에 쓰이지만 횟수는 아직 세지 않았습니다. "로봇 비전"도 셉니다. 영어로 둔 후보는 image, pixel, feature, corresponding points, epipolar line, epipole, fundamental matrix, essential matrix, camera matrix, extrinsic parameters, intrinsic parameters, focal length, pose estimation, rank, singular value, null space, homogeneous coordinates, pooling, fully connected layer, inference, fine-tuning, outlier, invertible, residual입니다. 25번의 수업 3에서 더 생긴 후보는 optical axis, principal point, image plane, virtual image plane, normalized image coordinates, pinhole camera model, camera calibration, camera resectioning, ray, skew, disparity, baseline, epipolar geometry, Perspective-n-Point, RANSAC, camera center, radial distortion, tangential distortion입니다. 수업 3은 깊이(depth), 잡음(noise), 렌즈의 왜곡(lens distortion), 배율(scale factor), 자세 추정(pose estimation)을 한국어로 쓰고 영어를 괄호에 붙였습니다. 이 다섯 표기도 함께 셉니다.
 15. 로봇 비전 주제를 준비합니다. 핵심 교재에는 카메라 기하가 없습니다. Modern Robotics에서 카메라는 예제 3.19(95쪽)처럼 좌표계 $\{d\}$로만 나오고, $T_{db}$와 $T_{de}$는 카메라 측정으로 구할 수 있다고 가정합니다. 2017년판 PDF에 pinhole, focal length, epipolar라는 말은 없습니다. Deep Learning 교재 12.2절은 전처리(contrast normalization, dataset augmentation)만 다룹니다. 그래서 명단의 도메인(MIT OCW 등)에서 카메라 기하를 끝까지 다룬 .edu 강의를 먼저 찾습니다. Jinyong Jeong 블로그의 "Camera Models and distortion (Perspective, Fisheye, Omni)"와 "Opencv Camera model 정리" 글도 후보입니다. 차례는 pinhole camera model과 camera matrix, feature와 대응하는 점, epipolar geometry($E$, $F$), pose estimation 순서를 제안합니다. 25번에서 수업 3(`content/lessons/robot-vision.mdx`)으로 만들었습니다. feature 검출과 대응점 찾기, triangulation, 렌즈 왜곡의 모델은 다음 수업 후보로 남았습니다.
-16. 선택: 새 클라우드 컨테이너마다 pnpm 도구 캐시의 자리표시 파일 문제(21번)가 생기는지 확인합니다. 생기면 `scripts/install-deps.sh`가 `pnpm install` 뒤에 그 `install.js`를 실행하게 할지 정합니다.
+16. 선택: 새 클라우드 컨테이너마다 pnpm 도구 캐시의 자리표시 파일 문제(21번)가 생기는지 확인합니다. 생기면 `scripts/install-deps.sh`가 `pnpm install` 뒤에 그 `install.js`를 실행하게 할지 정합니다. 29번의 새 컨테이너에서도 같은 문제가 다시 생겼습니다.
 17. Deep Learning 교재의 1장과 9장 밖은 2017년 PDF 인쇄본(22번)과 지금 웹판의 문장을 아직 대조하지 않았습니다. 그 장을 수업에 쓸 때 같은 방법(문장 단위 대조, 숫자와 고유명사의 차이 확인)으로 웹판이 고친 곳을 찾고, 인용한 쪽을 명단의 쪽 대응표에 더합니다.
 18. 학습자 PC에서 turbo 2.11.13을 확인합니다(23번). main을 받은 뒤 `pnpm install`을 실행하고, `pnpm exec turbo --version`(2.11.13), `pnpm test`, `pnpm build`를 돌립니다. Windows용 turbo는 Visual C++ 재배포 패키지가 필요합니다. 이전 판이 PC에서 돌았다면 이미 설치되어 있습니다. 같은 때 사용 통계를 끄는 명령 두 개(`pnpm exec turbo telemetry disable`, `pnpm --filter web exec next telemetry disable`)를 한 번 실행합니다(24번). `pnpm exec turbo telemetry status`와 `pnpm --filter web exec next telemetry status`가 모두 `Status: Disabled`를 보여야 합니다. 이미 실행했다면 status만 봅니다.
 19. Codex Cloud 환경의 변수(environment variables)에 `TURBO_TELEMETRY_DISABLED=1`과 `NEXT_TELEMETRY_DISABLED=1`을 넣습니다(24번). Codex는 `.claude/settings.json`을 읽지 않습니다. turbo는 `scripts/install-deps.sh`가 끄지만 Next.js는 변수로만 꺼집니다. 비밀 값이 아니므로 일반 변수로 넣습니다. turbo의 `agentGuidance`(turbo가 AGENTS.md에 판별 문서 안내 블록을 쓰는 기능)는 꺼 둔 채입니다. 켤지는 학습자가 정합니다.
@@ -340,7 +369,8 @@
 28. 완료했습니다. 27번에서 PR #5(https://github.com/Kwangseok-Won/ai-robotics-study/pull/5)로 main에 합쳤습니다. Pages workflow의 결과와 온라인 확인은 27번 상태에 적었습니다.
 29. 완료(30번): Docusaurus 판과 공유 위젯에서도 styled-jsx를 씁니다. 방법과 지킬 점은 README 1.4절에 있습니다.
 30. 학습자 PC의 VS Code에서 이 저장소를 열고 권장 확장 두 개를 설치합니다(29번). README 1.4절의 예제를 `.tsx` 파일에 붙여 CSS에 색이 입혀지고 자동 완성이 뜨는지 확인합니다. 클라우드 세션에는 VS Code가 없어서, 확장의 문법 파일을 Shiki에 넣어 칠해지는 것만 확인했습니다. PC 저장소(`C:\opt\hermes\study`)는 30번 점검 때 a747866이었으므로, 먼저 main을 당겨 옵니다.
-31. 다른 세션의 브랜치 `claude/dazzling-lamport-ocido7`(Docusaurus 수식 페이지의 React #418 수정)를 main에 합칠지 학습자가 정합니다. 합칠 때는 그 브랜치의 요청 번호 29를 다른 번호로 바꾸고, `docusaurus.config.ts`의 플러그인 목록을 `[displaySettings, mathjaxStyleSheet, styledJsx]`로 맞춥니다. 30번에서 이 조합을 빌드해 수업 4의 콘솔 오류가 0건인 것을 확인했습니다.
+31. 완료(32번): 다른 세션의 브랜치 `claude/dazzling-lamport-ocido7`(31번, Docusaurus 수식 페이지의 React #418 수정)를 main에 합쳤습니다. 그 브랜치의 29번은 31번으로 바꿨고, 플러그인 목록은 `[displaySettings, mathjaxStyleSheet, styledJsx]`입니다.
+32. 선택: 위젯이 SVG 속성에 쓰는 좌표를 서버와 브라우저에서 같은 글자로 만들지 정합니다(31번). 지금은 개발 모드에서만 `ScrewMotion`의 경고가 나고, 프로덕션 화면에는 차이가 없습니다. 고친다면 `packages/widgets`가 SVG 좌표를 쓸 때 적당한 자리수로 반올림하고, 두 사이트의 개발 모드 빌드(`docusaurus build --dev`, `next dev`)에서 경고가 사라지는지 봅니다. 위젯이 보여 주는 숫자의 시험(`pnpm --filter @workspace/kinematics test`)은 그대로 통과해야 합니다.
 
 ## 실행 방법
 
