@@ -1,6 +1,6 @@
 # HANDOFF
 
-마지막 갱신: 2026-12-08 12:31 KST. 작업자: Claude Code(클라우드 세션).
+마지막 갱신: 2026-12-08 12:37 KST. 작업자: Claude Code(클라우드 세션).
 
 ## YOLO 로봇 팔 수업 수정 (2026-12-06)
 
@@ -76,17 +76,21 @@
     - https://en.wikipedia.org/wiki/Heuristic
     - https://en.wikipedia.org/wiki/Distance_transform
     - https://en.wikipedia.org/wiki/Metric_space
-34. VS Code 권장 확장을 설치한 일과 다른 세션의 브랜치를 합친 일을 기록하고, 작업 브랜치의 기록을 PR로 main에 합친 뒤 배포합니다. 학습자 원문: "VS Code 권장 확장 두 개를 설치했음", "31: 다른 세션이 만든 브랜치 `claude/dazzling-lamport-ocido7` 을 git pull 하여 합쳤음", "PR - merge - 배포할 것". PR #10(https://github.com/Kwangseok-Won/ai-robotics-study/pull/10)로 main에 합칩니다.
+34. VS Code 권장 확장을 설치한 일과 다른 세션의 브랜치를 합친 일을 기록하고, 작업 브랜치의 기록을 PR로 main에 합친 뒤 배포합니다. 학습자 원문: "VS Code 권장 확장 두 개를 설치했음", "31: 다른 세션이 만든 브랜치 `claude/dazzling-lamport-ocido7` 을 git pull 하여 합쳤음", "PR - merge - 배포할 것". PR #10(https://github.com/Kwangseok-Won/ai-robotics-study/pull/10)로 main에 합치고 배포를 확인했습니다.
 
 ## 상태
 
-- 34번: 2026-12-08 12:22부터 12:31 KST까지 Claude Code 클라우드 세션에서 했습니다. PR #10을 만들었습니다. 33번은 학습자 PC의 Hermes가 진행 중이어서 이 요청은 34번입니다.
+- 34번: 2026-12-08 12:22부터 12:37 KST까지 Claude Code 클라우드 세션에서 했습니다. PR #10으로 main에 합치고 배포를 확인했습니다. 33번은 학습자 PC의 Hermes가 진행 중이어서 이 요청은 34번입니다.
   - 계획: main(2a55bf3, PR #9)을 작업 브랜치에 합칩니다. 학습자가 알린 설치를 다음 단계 30에 적습니다. 32번이 다음 PR에서 기록하겠다고 한 PR #9의 Pages 실행과 온라인 확인을 여기에 적습니다. 30번 설명 페이지에서 #418을 다룬 문장을 고치고, PR로 main에 합친 뒤 Pages 배포와 온라인 페이지를 확인합니다.
   - 합치기(브랜치): 12:25 KST에 main(2a55bf3)을 작업 브랜치에 합쳤습니다(1a21712). HANDOFF.md의 두 곳에서 글자 충돌이 났습니다. 마지막 갱신 줄은 새로 적었습니다. 30번 요청 줄과 30번 상태의 첫 줄은 브랜치 쪽을, 31번부터 33번까지의 요청과 31번, 32번 상태는 main 쪽을 남겼습니다.
   - PR #9의 Pages: 합친 커밋 2a55bf3의 Pages workflow(https://github.com/Kwangseok-Won/ai-robotics-study/actions/runs/47811679564)가 성공했습니다. 빌드는 56초, 배포는 21초 걸렸고 2026-12-07 20:37 KST에 끝났습니다. Copilot 리뷰는 PR #9에 남은 문제가 없다고 했습니다.
   - PR #9의 온라인 확인(12:27 KST): 배포된 두 사이트에서 30번과 같은 Playwright 검사 72개 항목(페이지 56개, 그림 8개, 실습 단계 8개)이 통과했습니다. React #418은 밝은 테마와 다크 테마, 390 px와 1280 px의 네 가지 경우에서 모두 0건입니다. PR #9 전에는 경우마다 6건이었습니다. 수업 4의 교재 그림에서 16가지 설정으로 읽은 배치와 styled-jsx 값 2,624개가 30번의 로컬 빌드와 같았습니다. 달라진 것은 사라진 #418 오류 4건뿐입니다. styled-jsx CSS는 JavaScript를 켜면 `<head>`에, 끄면 `#__docusaurus` 안에 있습니다.
   - 설명 페이지: 30번 설명 페이지(https://claude.ai/artifact/8boRVmdK7V92G9hc7YzCyf)를 고쳤습니다. 수업 4에 #418이 난다는 문장을 고치고, PR #9 전후에 MathJax CSS가 문서 어디에 있었는지 보여 주는 단면 두 개와 PR #9의 일정을 더했습니다. 390 px와 1280 px, 밝은 테마와 다크 테마에서 가로 넘침과 콘솔 오류가 없었습니다.
   - PR: https://github.com/Kwangseok-Won/ai-robotics-study/pull/10 (12:30 KST). 30번의 합친 뒤 기록(810463d), main을 합친 커밋(1a21712), 34번 기록을 담았습니다. main과 다른 파일은 HANDOFF.md뿐입니다. 1번부터 9번 PR처럼 squash로 합칩니다.
+  - 합치기: 12:31 KST에 squash로 합쳤습니다. main은 49990dc입니다. 합친 main의 파일 내용이 합치기 전 브랜치(968e9af)와 같은 것을 확인하고, 작업 브랜치를 main에서 다시 시작했습니다.
+  - Pages: Pages workflow(https://github.com/Kwangseok-Won/ai-robotics-study/actions/runs/47979501911)가 성공했습니다. 빌드는 54초, 배포는 10초 걸렸고 12:32 KST에 끝났습니다. 로그에서 시험 133개(kinematics 82개, display 51개), 출처 검사(호스트 27개), 물결표 검사(파일 7개)가 통과한 것을 확인했습니다. 배포된 두 사이트에서 Playwright 검사 72개 항목이 다시 통과했고, #418은 0건입니다.
+  - Copilot 리뷰: PR #10에 의견 하나를 남겼습니다(https://github.com/Kwangseok-Won/ai-robotics-study/pull/10#discussion_r4835584520). 다음 단계 30을 완료로 적으면서 끝에 확인할 일을 남긴 것은 맞는 지적이어서, 설치만 끝났고 색과 자동 완성을 확인한 기록은 없다고 고쳐 적었습니다. 같은 의견이 34번의 계획 문장도 과거형으로 바꾸라고 했습니다. 이 파일의 계획 항목은 처음 세운 계획을 현재형으로 적으므로 그대로 두었습니다.
+  - 이 기록은 합친 뒤에 쓴 것이라 작업 브랜치에만 있고, 다음 PR에서 main에 들어갑니다.
 - 32번: 2026-12-07 20:16부터 학습자 PC의 Hermes(데스크톱 앱)에서 했습니다. 브랜치 `claude/dazzling-lamport-ocido7`(31번)에 main(b47b4d3)을 합치고, PR #9(https://github.com/Kwangseok-Won/ai-robotics-study/pull/9)로 main에 합칩니다. 1번부터 8번 PR처럼 squash로 합칩니다.
   - 합치기: 그 브랜치는 a747866에서 갈라졌고, main에는 그 뒤로 PR #7과 #8(styled-jsx)이 들어왔습니다. `apps/docs/docusaurus.config.ts`와 HANDOFF.md에서 글자 충돌이 났습니다. 설정은 두 플러그인 정의를 모두 남기고 `plugins: [displaySettings, mathjaxStyleSheet, styledJsx]`, `clientModules: ["./src/display-sync.ts", "./src/styled-jsx-client.ts"]`로 했습니다(30번 상태와 다음 단계 31의 안내). HANDOFF는 그 브랜치의 29번을 31번으로, 그 브랜치의 다음 단계 30을 32로 바꿨고, 그 브랜치가 맨 위에 둔 요약은 31번 상태에 내용이 모두 있어서 뺐습니다. AGENTS.md는 충돌 없이 합쳐졌습니다(`apps/docs` 항목의 MathJax CSS 문장).
   - 합치기 전: 배포된 Docusaurus 판의 수업 1, 2와 명단을 20:25 KST에 열었더니 세 페이지 모두 콘솔에 "Minified React error #418"이 났습니다.
@@ -376,7 +380,7 @@
 27. 수업 4에서 영어로 둔 용어의 한국어 표기를 PC에서 셉니다(9번, 11번, 14번과 함께 합니다). 후보는 bounding box, confidence, threshold, IoU, NMS, back-projection, analytic solution, basin of attraction, pseudoinverse, workspace, configuration, twist입니다.
 28. 완료했습니다. 27번에서 PR #5(https://github.com/Kwangseok-Won/ai-robotics-study/pull/5)로 main에 합쳤습니다. Pages workflow의 결과와 온라인 확인은 27번 상태에 적었습니다.
 29. 완료(30번): Docusaurus 판과 공유 위젯에서도 styled-jsx를 씁니다. 방법과 지킬 점은 README 1.4절에 있습니다.
-30. 완료(34번): PC 저장소는 32번에서 main(b47b4d3)으로 당겨 왔고, 학습자가 2026-12-08에 VS Code 권장 확장 두 개를 설치했다고 알렸습니다(29번). 색과 자동 완성은 README 1.4절의 예제를 `.tsx` 파일에 붙여 확인합니다.
+30. 설치 완료(34번): PC 저장소는 32번에서 main(b47b4d3)으로 당겨 왔고, 학습자가 2026-12-08에 VS Code 권장 확장 두 개를 설치했다고 알렸습니다(29번). README 1.4절의 예제에서 색과 자동 완성이 뜨는지 확인한 기록은 아직 없습니다.
 31. 완료(32번): 다른 세션의 브랜치 `claude/dazzling-lamport-ocido7`(31번, Docusaurus 수식 페이지의 React #418 수정)를 main에 합쳤습니다. 그 브랜치의 29번은 31번으로 바꿨고, 플러그인 목록은 `[displaySettings, mathjaxStyleSheet, styledJsx]`입니다.
 32. 선택: 위젯이 SVG 속성에 쓰는 좌표를 서버와 브라우저에서 같은 글자로 만들지 정합니다(31번). 지금은 개발 모드에서만 `ScrewMotion`의 경고가 나고, 프로덕션 화면에는 차이가 없습니다. 고친다면 `packages/widgets`가 SVG 좌표를 쓸 때 적당한 자리수로 반올림하고, 두 사이트의 개발 모드 빌드(`docusaurus build --dev`, `next dev`)에서 경고가 사라지는지 봅니다. 위젯이 보여 주는 숫자의 시험(`pnpm --filter @workspace/kinematics test`)은 그대로 통과해야 합니다.
 
