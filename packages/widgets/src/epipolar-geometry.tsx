@@ -25,6 +25,7 @@ import {
 
 import { fmt, fmtVec, SliderRow } from "./exp-shared"
 import expStyles from "./exp-widgets.module.css"
+import { svgCircle, svgLine, svgNum, svgPoints } from "./svg-number"
 import {
   CAMERA_HEIGHT,
   fmtEntry,
@@ -38,7 +39,6 @@ import {
   lessonK,
   MatrixBox,
   pixelOf,
-  polygonAttr,
   svgId,
   svgPoint,
   top,
@@ -61,10 +61,13 @@ const TOP_VIEWBOX = "-3.5 -6.5 7 7"
 const TOP_FONT = 0.24
 const MAX_DEPTH = 12
 
-/** Depths for the trace of x2: from close to the camera to MAX_DEPTH. */
+/**
+ * Depths for the trace of x2: from close to the camera to MAX_DEPTH. Math.pow
+ * computes the same as **, and the widget test can vary its last bits.
+ */
 const TRACE_DEPTHS = Array.from(
   { length: 80 },
-  (_, i) => 0.2 * (MAX_DEPTH / 0.2) ** (i / 79)
+  (_, i) => 0.2 * Math.pow(MAX_DEPTH / 0.2, i / 79)
 )
 
 function lineLabel(l: Vec3): string {
@@ -167,91 +170,32 @@ export function EpipolarGeometry() {
               role="img"
               aria-label={`바닥을 위에서 본 모습. 카메라 1은 원점에, 카메라 2는 (${fmt(forward, 2)}, ${fmt(-baseline, 2)})에 있습니다.`}
             >
-              {Array.from({ length: 7 }, (_, i) => i).map((x) => {
-                const a = top(x, -3.5)
-                const b = top(x, 3.5)
-                return (
-                  <line
-                    key={`x${x}`}
-                    className={styles.grid}
-                    x1={a[0]}
-                    y1={a[1]}
-                    x2={b[0]}
-                    y2={b[1]}
-                  />
-                )
-              })}
-              {[-3, -2, -1, 0, 1, 2, 3].map((y) => {
-                const a = top(-0.5, y)
-                const b = top(6.5, y)
-                return (
-                  <line
-                    key={`y${y}`}
-                    className={styles.grid}
-                    x1={a[0]}
-                    y1={a[1]}
-                    x2={b[0]}
-                    y2={b[1]}
-                  />
-                )
-              })}
-              <line
-                className={styles.ray1}
-                x1={cam1[0]}
-                y1={cam1[1]}
-                x2={ray1Tip[0]}
-                y2={ray1Tip[1]}
-              />
-              <line
-                className={styles.ray2}
-                x1={cam2[0]}
-                y1={cam2[1]}
-                x2={pointTop[0]}
-                y2={pointTop[1]}
-              />
-              <line
-                className={styles.baseline}
-                x1={cam1[0]}
-                y1={cam1[1]}
-                x2={cam2[0]}
-                y2={cam2[1]}
-              />
-              <circle
-                className={styles.point}
-                cx={pointTop[0]}
-                cy={pointTop[1]}
-                r={0.1}
-              />
-              <line
-                className={styles.axisCam1}
-                x1={cam1[0]}
-                y1={cam1[1]}
-                x2={axis1[0]}
-                y2={axis1[1]}
-              />
-              <line
-                className={styles.axisCam2}
-                x1={cam2[0]}
-                y1={cam2[1]}
-                x2={axis2[0]}
-                y2={axis2[1]}
-              />
-              <circle
-                className={styles.cam1}
-                cx={cam1[0]}
-                cy={cam1[1]}
-                r={0.12}
-              />
-              <circle
-                className={styles.cam2}
-                cx={cam2[0]}
-                cy={cam2[1]}
-                r={0.12}
-              />
+              {Array.from({ length: 7 }, (_, i) => i).map((x) => (
+                <line
+                  key={`x${x}`}
+                  className={styles.grid}
+                  {...svgLine(top(x, -3.5), top(x, 3.5))}
+                />
+              ))}
+              {[-3, -2, -1, 0, 1, 2, 3].map((y) => (
+                <line
+                  key={`y${y}`}
+                  className={styles.grid}
+                  {...svgLine(top(-0.5, y), top(6.5, y))}
+                />
+              ))}
+              <line className={styles.ray1} {...svgLine(cam1, ray1Tip)} />
+              <line className={styles.ray2} {...svgLine(cam2, pointTop)} />
+              <line className={styles.baseline} {...svgLine(cam1, cam2)} />
+              <circle className={styles.point} {...svgCircle(pointTop, 0.1)} />
+              <line className={styles.axisCam1} {...svgLine(cam1, axis1)} />
+              <line className={styles.axisCam2} {...svgLine(cam2, axis2)} />
+              <circle className={styles.cam1} {...svgCircle(cam1, 0.12)} />
+              <circle className={styles.cam2} {...svgCircle(cam2, 0.12)} />
               <text
                 className={styles.label}
-                x={cam1[0] - 0.2}
-                y={cam1[1] + 0.4}
+                x={svgNum(cam1[0] - 0.2)}
+                y={svgNum(cam1[1] + 0.4)}
                 fontSize={TOP_FONT}
                 textAnchor="end"
               >
@@ -259,16 +203,16 @@ export function EpipolarGeometry() {
               </text>
               <text
                 className={styles.label}
-                x={cam2[0] + 0.2}
-                y={cam2[1] + 0.4}
+                x={svgNum(cam2[0] + 0.2)}
+                y={svgNum(cam2[1] + 0.4)}
                 fontSize={TOP_FONT}
               >
                 카메라 2
               </text>
               <text
                 className={styles.label}
-                x={pointTop[0] + 0.18}
-                y={pointTop[1] - 0.12}
+                x={svgNum(pointTop[0] + 0.18)}
+                y={svgNum(pointTop[1] - 0.12)}
                 fontSize={TOP_FONT}
               >
                 X
@@ -304,25 +248,17 @@ export function EpipolarGeometry() {
                 {lineVisible1 && (
                   <line
                     className={styles.epiLine}
-                    x1={lineVisible1[0][0]}
-                    y1={lineVisible1[0][1]}
-                    x2={lineVisible1[1][0]}
-                    y2={lineVisible1[1][1]}
+                    {...svgLine(lineVisible1[0], lineVisible1[1])}
                   />
                 )}
                 {inImage(e1) && e1 && (
-                  <circle
-                    className={styles.epipole}
-                    cx={e1[0]}
-                    cy={e1[1]}
-                    r={11}
-                  />
+                  <circle className={styles.epipole} {...svgCircle(e1, 11)} />
                 )}
-                <circle className={styles.point} cx={u1} cy={v1} r={8} />
+                <circle className={styles.point} {...svgCircle(x1, 8)} />
                 <text
                   className={styles.label}
-                  x={u1 + (u1 > IMAGE_W - 200 ? -14 : 14)}
-                  y={v1 + (v1 < 40 ? 30 : -14)}
+                  x={svgNum(u1 + (u1 > IMAGE_W - 200 ? -14 : 14))}
+                  y={svgNum(v1 + (v1 < 40 ? 30 : -14))}
                   fontSize={IMAGE_FONT}
                   textAnchor={u1 > IMAGE_W - 200 ? "end" : "start"}
                 >
@@ -344,38 +280,25 @@ export function EpipolarGeometry() {
                 {lineVisible2 && (
                   <line
                     className={styles.epiLine}
-                    x1={lineVisible2[0][0]}
-                    y1={lineVisible2[0][1]}
-                    x2={lineVisible2[1][0]}
-                    y2={lineVisible2[1][1]}
+                    {...svgLine(lineVisible2[0], lineVisible2[1])}
                   />
                 )}
                 {trace.length > 1 && (
                   <polyline
                     className={styles.epiTrace}
-                    points={polygonAttr(trace)}
+                    points={svgPoints(trace)}
                   />
                 )}
                 {inImage(e2) && e2 && (
-                  <circle
-                    className={styles.epipole}
-                    cx={e2[0]}
-                    cy={e2[1]}
-                    r={11}
-                  />
+                  <circle className={styles.epipole} {...svgCircle(e2, 11)} />
                 )}
                 {x2 && inImage(x2, 40) && (
                   <>
-                    <circle
-                      className={styles.point}
-                      cx={x2[0]}
-                      cy={x2[1]}
-                      r={8}
-                    />
+                    <circle className={styles.point} {...svgCircle(x2, 8)} />
                     <text
                       className={styles.label}
-                      x={x2[0] + (x2[0] > IMAGE_W - 200 ? -14 : 14)}
-                      y={x2[1] + (x2[1] < 40 ? 30 : -14)}
+                      x={svgNum(x2[0] + (x2[0] > IMAGE_W - 200 ? -14 : 14))}
+                      y={svgNum(x2[1] + (x2[1] < 40 ? 30 : -14))}
                       fontSize={IMAGE_FONT}
                       textAnchor={x2[0] > IMAGE_W - 200 ? "end" : "start"}
                     >

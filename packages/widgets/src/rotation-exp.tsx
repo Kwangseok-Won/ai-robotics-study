@@ -24,13 +24,13 @@ import {
   labelAt,
   MatrixView,
   OmegaHat,
-  pointsAttr,
   project,
   SliderRow,
   useOrbit,
   type P2,
 } from "./exp-shared"
 import styles from "./exp-widgets.module.css"
+import { svgLine, svgNum, svgPoints, svgViewBox } from "./svg-number"
 
 /** Axis direction from an azimuth about z and an elevation above the x-y plane (degrees). */
 function axisFromAngles(azDeg: number, elDeg: number): Vec3 {
@@ -78,8 +78,8 @@ function Label({
   return (
     <>
       <text
-        x={at[0]}
-        y={at[1]}
+        x={svgNum(at[0])}
+        y={svgNum(at[1])}
         fontSize={FONT}
         textAnchor="middle"
         dominantBaseline="middle"
@@ -87,15 +87,15 @@ function Label({
       >
         {base}
         {sub && (
-          <tspan fontSize={FONT * 0.7} dy={FONT * 0.3}>
+          <tspan fontSize={svgNum(FONT * 0.7)} dy={svgNum(FONT * 0.3)}>
             {sub}
           </tspan>
         )}
       </text>
       {hat && (
         <text
-          x={at[0]}
-          y={at[1] - FONT * 0.28}
+          x={svgNum(at[0])}
+          y={svgNum(at[1] - FONT * 0.28)}
           fontSize={FONT}
           textAnchor="middle"
           dominantBaseline="middle"
@@ -157,26 +157,15 @@ export function RotationExp() {
         <div className={styles.stage}>
           <svg
             className={styles.canvas}
-            viewBox={`${-H} ${-H} ${2 * H} ${2 * H}`}
+            viewBox={svgViewBox(-H, -H, 2 * H, 2 * H)}
             role="img"
             tabIndex={0}
             aria-label={`회전축 ${fmtVec(w)} 둘레로 ${thetaDeg}도 회전한 좌표계. 화살표 키로 시점을 돌릴 수 있습니다.`}
             {...orbit.handlers}
           >
-            {gridLines.map(([a, b], i) => {
-              const pa = P(a)
-              const pb = P(b)
-              return (
-                <line
-                  key={i}
-                  className={styles.grid}
-                  x1={pa[0]}
-                  y1={pa[1]}
-                  x2={pb[0]}
-                  y2={pb[1]}
-                />
-              )
-            })}
+            {gridLines.map(([a, b], i) => (
+              <line key={i} className={styles.grid} {...svgLine(P(a), P(b))} />
+            ))}
 
             {/* Fixed frame {s}. */}
             {AXES.map(({ j, name }) => {
@@ -187,10 +176,7 @@ export function RotationExp() {
                 <g key={name}>
                   <line
                     className={styles.fixedAxis}
-                    x1={origin[0]}
-                    y1={origin[1]}
-                    x2={tip[0]}
-                    y2={tip[1]}
+                    {...svgLine(origin, tip)}
                   />
                   <Label
                     at={labelAt(origin, tip, 0.1)}
@@ -207,18 +193,12 @@ export function RotationExp() {
               <polyline
                 key={j}
                 className={`${styles.arc} ${line}`}
-                points={pointsAttr(arcs[j]!)}
+                points={svgPoints(arcs[j]!)}
               />
             ))}
 
             {/* Rotation axis omega-hat. */}
-            <line
-              className={styles.screwAxis}
-              x1={axisNeg[0]}
-              y1={axisNeg[1]}
-              x2={axisPos[0]}
-              y2={axisPos[1]}
-            />
+            <line className={styles.screwAxis} {...svgLine(axisNeg, axisPos)} />
             <polygon
               className={styles.arrowDark}
               points={arrowHead(origin, axisPos, ARROW)}
@@ -230,13 +210,7 @@ export function RotationExp() {
               const tip = P(column(r, j))
               return (
                 <g key={name}>
-                  <line
-                    className={line}
-                    x1={origin[0]}
-                    y1={origin[1]}
-                    x2={tip[0]}
-                    y2={tip[1]}
-                  />
+                  <line className={line} {...svgLine(origin, tip)} />
                   <polygon
                     className={fill}
                     points={arrowHead(origin, tip, ARROW)}
@@ -257,15 +231,12 @@ export function RotationExp() {
                 <g key={j}>
                   <line
                     className={`${styles.approx} ${line}`}
-                    x1={origin[0]}
-                    y1={origin[1]}
-                    x2={tip[0]}
-                    y2={tip[1]}
+                    {...svgLine(origin, tip)}
                   />
                   <circle
                     className={`${styles.approxTip} ${line}`}
-                    cx={tip[0]}
-                    cy={tip[1]}
+                    cx={svgNum(tip[0])}
+                    cy={svgNum(tip[1])}
                     r={0.035}
                   />
                 </g>

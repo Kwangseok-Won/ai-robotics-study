@@ -529,7 +529,7 @@ WPI(Worcester Polytechnic Institute)의 강의 자료입니다.
   - L07 44쪽은 허용적인 휴리스틱을 "never overestimate the true cost-to-come"으로 정의합니다. 목표까지 남은 비용이므로 cost-to-go가 맞습니다. 2017년판 4-Discrete Planning 30쪽은 "cost to reach the goal from x"로 맞게 썼습니다. 두 해 모두 $h(x) < h^*(x)$는 $\le$, "$h(x) > 0$ (so $h(G) = 0$ …)"는 $\ge$가 맞습니다. 수업 6은 이 쪽을 인용하지 않습니다.
   - L07 35쪽(2017년판 21쪽)은 BFS가 가장 짧은 경로를 찾는다고 씁니다. 모든 엣지의 비용이 같을 때만 맞습니다(교재 10.2.4.2절).
   - L06 27쪽과 L07 6쪽(2017년판 23쪽)의 "Two paths with the same endpoints is homotopic if one path can be deformed into continuously deformed into the other"는 문장이 깨졌습니다. 두 해 모두 "Euclidian"은 Euclidean의 오타이고, 2017년판 15\~22쪽의 "University of Singapore"는 National University of Singapore입니다.
-  - 2017년판 3-Cspace 32쪽은 두 형상의 거리를 $\max_{a \in A} \lVert a(q) - a(q') \rVert = \max_{a \in A} \sqrt{(x - x')^2 + (y - y')^2} + \alpha r_a$로 적었습니다. 현의 길이 $2 r_a \sin(\alpha / 2)$는 호의 길이 $\alpha r_a$ 이하이므로 등호 자리에 $\le$를 써야 합니다. 오른쪽 식은 메트릭이지만 왼쪽의 상한입니다. 2018년판에서는 빠졌습니다.
+  - 2017년판 3-Cspace 32쪽은 두 형상의 거리를 $\max_{a \in A} \lVert a(q) - a(q') \rVert =$ $\max_{a \in A} \sqrt{(x - x')^2 + (y - y')^2} +$ $\alpha r_a$로 적었습니다. 현의 길이 $2 r_a \sin(\alpha / 2)$는 호의 길이 $\alpha r_a$ 이하이므로 등호 자리에 $\le$를 써야 합니다. 오른쪽 식은 메트릭이지만 왼쪽의 상한입니다. 2018년판에서는 빠졌습니다.
 - 가져오는 방법: 2026년 12월 7일에 학습자 PC에서 curl로 받아 pypdfium2로 글을 뽑았습니다. 그림으로 된 슬라이드는 쪽 그림을 렌더링해 읽었습니다.
 
 ### publish.illinois.edu

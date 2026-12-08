@@ -11,6 +11,7 @@ import {
 import type { Vec3 } from "@workspace/kinematics"
 
 import styles from "./exp-widgets.module.css"
+import { svgPoints } from "./svg-number"
 
 /* ----------------------------- Number display ----------------------------- */
 
@@ -70,11 +71,10 @@ export function project(p: Vec3, view: View, center: Vec3 = [0, 0, 0]): P2 {
   return [right, -up]
 }
 
-export function pointsAttr(points: P2[]): string {
-  return points.map((p) => `${p[0].toFixed(4)},${p[1].toFixed(4)}`).join(" ")
-}
-
-/** Triangle at `to` pointing away from `from`; empty when the segment is too short on screen. */
+/**
+ * Points attribute of a triangle at `to` pointing away from `from`; empty when the
+ * segment is too short on screen.
+ */
 export function arrowHead(from: P2, to: P2, size: number): string {
   const dx = to[0] - from[0]
   const dy = to[1] - from[1]
@@ -85,11 +85,7 @@ export function arrowHead(from: P2, to: P2, size: number): string {
   const bx = to[0] - ux * size
   const by = to[1] - uy * size
   const w = size * 0.42
-  return pointsAttr([
-    to,
-    [bx - uy * w, by + ux * w],
-    [bx + uy * w, by - ux * w],
-  ])
+  return svgPoints([to, [bx - uy * w, by + ux * w], [bx + uy * w, by - ux * w]])
 }
 
 /** Label position a little beyond the tip, along the projected direction. */

@@ -15,6 +15,8 @@ import {
   type Vec2,
 } from "@workspace/kinematics"
 
+import { svgCircle, svgLine, svgPoints, svgViewBox } from "./svg-number"
+
 /* ------------------------------- Scenario ---------------------------------- */
 
 export const K = CSPACE_K
@@ -93,9 +95,6 @@ export const SPANS: { lo: number; hi: number; i: number }[] = (() => {
 
 /** SVG y of an angle theta2 in degrees (theta2 points up). */
 export const sy = (theta2: number) => 360 - theta2
-
-/** Rounded coordinate for SVG attributes (same string on server and browser). */
-export const r2 = (x: number) => Number(x.toFixed(2))
 
 /** Points where a grid point is drawn: on both glued edges when it lies on them. */
 export function nodeSpots(idx: number): Vec2[] {
@@ -176,7 +175,7 @@ export function pathPieces(path: readonly number[]): Vec2[][] {
 }
 
 export function polylineAttr(points: readonly Vec2[]): string {
-  return points.map((p) => `${r2(p[0])},${r2(sy(p[1]))}`).join(" ")
+  return svgPoints(points.map((p): Vec2 => [p[0], sy(p[1])]))
 }
 
 /* ------------------------------- Root figure ------------------------------- */
@@ -378,18 +377,17 @@ export function ArmView({
   const reach = TWO_LINK_ARM.L1 + TWO_LINK_ARM.L2
   const w = 2 * TWO_LINK_ARM.linkRadius
   const half = reach + 0.32
-  const p = (v: number) => Number(v.toFixed(4))
   return (
     <svg
       className="arm"
-      viewBox={`${-half} ${-half} ${2 * half} ${2 * half}`}
+      viewBox={svgViewBox(-half, -half, 2 * half, 2 * half)}
       role="img"
       aria-label={label}
     >
       <g transform="scale(1,-1)">
-        <circle className="reach" cx={0} cy={0} r={reach} />
-        <line className="axis" x1={-half} y1={0} x2={half} y2={0} />
-        <line className="axis" x1={0} y1={-half} x2={0} y2={half} />
+        <circle className="reach" {...svgCircle([0, 0], reach)} />
+        <line className="axis" {...svgLine([-half, 0], [half, 0])} />
+        <line className="axis" {...svgLine([0, -half], [0, half])} />
         {CSPACE_OBSTACLES.map((d, n) => (
           <circle
             key={d.name}
@@ -402,23 +400,17 @@ export function ArmView({
         ))}
         <line
           className={hit1 ? "link hit" : "link"}
-          x1={0}
-          y1={0}
-          x2={p(elbow[0])}
-          y2={p(elbow[1])}
+          {...svgLine([0, 0], elbow)}
           strokeWidth={w}
         />
         <line
           className={hit2 ? "link hit" : "link"}
-          x1={p(elbow[0])}
-          y1={p(elbow[1])}
-          x2={p(tip[0])}
-          y2={p(tip[1])}
+          {...svgLine(elbow, tip)}
           strokeWidth={w}
         />
         <circle className="joint" cx={0} cy={0} r={0.07} />
-        <circle className="joint" cx={p(elbow[0])} cy={p(elbow[1])} r={0.06} />
-        <circle className="tip" cx={p(tip[0])} cy={p(tip[1])} r={0.035} />
+        <circle className="joint" {...svgCircle(elbow, 0.06)} />
+        <circle className="tip" {...svgCircle(tip, 0.035)} />
       </g>
       {CSPACE_OBSTACLES.map((d) => (
         <text
@@ -496,10 +488,19 @@ export function SquareAxes({ arrows = true }: { arrows?: boolean }) {
   const ticks = [0, 90, 180, 270, 360]
   const head = (x: number, y: number, dir: "up" | "right", key: string) => {
     const s = 7
-    const pts =
+    const pts = svgPoints(
       dir === "up"
-        ? `${x},${y - s} ${x - s * 0.7},${y + s * 0.6} ${x + s * 0.7},${y + s * 0.6}`
-        : `${x + s},${y} ${x - s * 0.6},${y - s * 0.7} ${x - s * 0.6},${y + s * 0.7}`
+        ? [
+            [x, y - s],
+            [x - s * 0.7, y + s * 0.6],
+            [x + s * 0.7, y + s * 0.6],
+          ]
+        : [
+            [x + s, y],
+            [x - s * 0.6, y - s * 0.7],
+            [x - s * 0.6, y + s * 0.7],
+          ]
+    )
     return (
       <polygon
         key={key}

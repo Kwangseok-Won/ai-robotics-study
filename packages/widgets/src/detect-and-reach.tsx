@@ -18,12 +18,12 @@ import {
 import styles from "./detect-and-reach.module.css"
 import { fmt, fmtVec, SliderRow } from "./exp-shared"
 import expStyles from "./exp-widgets.module.css"
+import { svgCircle, svgLine, svgNum, svgPoints, svgViewBox } from "./svg-number"
 import {
   floorFootprint,
   fmtResidual,
   IMAGE_H,
   IMAGE_W,
-  polygonAttr,
   top,
 } from "./vision-shared"
 import {
@@ -76,6 +76,14 @@ const boxRect = (b: Box): Rect => ({
   h: b[3] - b[1],
 })
 
+/** x, y, width, height of a <rect>. */
+const svgRect = (r: Rect) => ({
+  x: svgNum(r.x),
+  y: svgNum(r.y),
+  width: svgNum(r.w),
+  height: svgNum(r.h),
+})
+
 const overlaps = (a: Rect, b: Rect) =>
   a.x < b.x + b.w && b.x < a.x + a.w && a.y < b.y + b.h && b.y < a.y + a.h
 
@@ -120,7 +128,12 @@ function placeChips(items: readonly { box: Box; label: string }[]): Rect[] {
 
 /** Top view window in metres: x_s from -0.35 to 0.95 (up), y_s from -0.55 to 0.55 (left). */
 const VIEW = { xMin: -0.35, xMax: 0.95, yMin: -0.55, yMax: 0.55 }
-const TOP_VIEWBOX = `${-VIEW.yMax} ${-VIEW.xMax} ${VIEW.yMax - VIEW.yMin} ${VIEW.xMax - VIEW.xMin}`
+const TOP_VIEWBOX = svgViewBox(
+  -VIEW.yMax,
+  -VIEW.xMax,
+  VIEW.yMax - VIEW.yMin,
+  VIEW.xMax - VIEW.xMin
+)
 const TOP_FONT = 0.038
 /** The table top of apps/yolo-arm/src/yolo_arm/scene.py (a box 0.9 m x 0.8 m centred at x_s = 0.4 m). */
 const TABLE = { xMin: -0.05, xMax: 0.85, yMin: -0.4, yMax: 0.4 }
@@ -155,16 +168,10 @@ function Cross({
   return (
     <g className={className}>
       <line
-        x1={at[0] - size}
-        y1={at[1] - size}
-        x2={at[0] + size}
-        y2={at[1] + size}
+        {...svgLine([at[0] - size, at[1] - size], [at[0] + size, at[1] + size])}
       />
       <line
-        x1={at[0] - size}
-        y1={at[1] + size}
-        x2={at[0] + size}
-        y2={at[1] - size}
+        {...svgLine([at[0] - size, at[1] + size], [at[0] + size, at[1] - size])}
       />
     </g>
   )
@@ -271,26 +278,18 @@ export function DetectAndReach() {
                 <g className={styles.truthLayer}>
                   <rect
                     className={styles.truthBox}
-                    x={truth.box[0]}
-                    y={truth.box[1]}
-                    width={truth.box[2] - truth.box[0]}
-                    height={truth.box[3] - truth.box[1]}
+                    {...svgRect(boxRect(truth.box))}
                   />
                   <circle
                     className={styles.truthDot}
-                    cx={truth.graspPixel[0]}
-                    cy={truth.graspPixel[1]}
-                    r={6}
+                    {...svgCircle(truth.graspPixel, 6)}
                   />
                 </g>
               )}
               {!kept && (
                 <rect
                   className={styles.boxDropped}
-                  x={det.box[0]}
-                  y={det.box[1]}
-                  width={det.box[2] - det.box[0]}
-                  height={det.box[3] - det.box[1]}
+                  {...svgRect(boxRect(det.box))}
                 />
               )}
               {visible
@@ -311,34 +310,22 @@ export function DetectAndReach() {
                       onClick={() => pick(i)}
                       onKeyDown={onBoxKey(i)}
                     >
-                      <rect
-                        className={styles.boxHalo}
-                        x={r.x}
-                        y={r.y}
-                        width={r.w}
-                        height={r.h}
-                      />
+                      <rect className={styles.boxHalo} {...svgRect(r)} />
                       <rect
                         className={isPicked ? styles.boxPicked : styles.box}
-                        x={r.x}
-                        y={r.y}
-                        width={r.w}
-                        height={r.h}
+                        {...svgRect(r)}
                       />
                       <rect
                         className={isPicked ? styles.chipPicked : styles.chip}
-                        x={chip.x}
-                        y={chip.y}
-                        width={chip.w}
-                        height={chip.h}
+                        {...svgRect(chip)}
                         rx={3}
                       />
                       <text
                         className={styles.chipText}
-                        x={chip.x + CHIP_PAD}
-                        y={chip.y + CHIP_H - 7}
+                        x={svgNum(chip.x + CHIP_PAD)}
+                        y={svgNum(chip.y + CHIP_H - 7)}
                         fontSize={CHIP_FONT}
-                        textLength={chip.w - 2 * CHIP_PAD}
+                        textLength={svgNum(chip.w - 2 * CHIP_PAD)}
                         lengthAdjust="spacingAndGlyphs"
                       >
                         {labelOf(d)}
@@ -356,17 +343,17 @@ export function DetectAndReach() {
                   <g key={n}>
                     <line
                       className={styles.centerHalo}
-                      x1={center[0] + ax}
-                      y1={center[1] + ay}
-                      x2={center[0] + bx}
-                      y2={center[1] + by}
+                      {...svgLine(
+                        [center[0] + ax, center[1] + ay],
+                        [center[0] + bx, center[1] + by]
+                      )}
                     />
                     <line
                       className={styles.centerMark}
-                      x1={center[0] + ax}
-                      y1={center[1] + ay}
-                      x2={center[0] + bx}
-                      y2={center[1] + by}
+                      {...svgLine(
+                        [center[0] + ax, center[1] + ay],
+                        [center[0] + bx, center[1] + by]
+                      )}
                     />
                   </g>
                 ))}
@@ -391,64 +378,42 @@ export function DetectAndReach() {
                   : ""
               } ${reached ? "팔이 그 점에 닿습니다." : "팔은 접은 자세에 있습니다."}`}
             >
-              {Array.from({ length: 13 }, (_, n) => -0.3 + 0.1 * n).map((x) => {
-                const a = top(x, VIEW.yMin)
-                const b = top(x, VIEW.yMax)
-                return (
-                  <line
-                    key={`x${gridKey(x)}`}
-                    className={styles.grid}
-                    x1={a[0]}
-                    y1={a[1]}
-                    x2={b[0]}
-                    y2={b[1]}
-                  />
-                )
-              })}
-              {Array.from({ length: 11 }, (_, n) => -0.5 + 0.1 * n).map((y) => {
-                const a = top(VIEW.xMin, y)
-                const b = top(VIEW.xMax, y)
-                return (
-                  <line
-                    key={`y${gridKey(y)}`}
-                    className={styles.grid}
-                    x1={a[0]}
-                    y1={a[1]}
-                    x2={b[0]}
-                    y2={b[1]}
-                  />
-                )
-              })}
+              {Array.from({ length: 13 }, (_, n) => -0.3 + 0.1 * n).map((x) => (
+                <line
+                  key={`x${gridKey(x)}`}
+                  className={styles.grid}
+                  {...svgLine(top(x, VIEW.yMin), top(x, VIEW.yMax))}
+                />
+              ))}
+              {Array.from({ length: 11 }, (_, n) => -0.5 + 0.1 * n).map((y) => (
+                <line
+                  key={`y${gridKey(y)}`}
+                  className={styles.grid}
+                  {...svgLine(top(VIEW.xMin, y), top(VIEW.xMax, y))}
+                />
+              ))}
               <rect
                 className={styles.table}
-                x={-TABLE.yMax}
-                y={-TABLE.xMax}
-                width={TABLE.yMax - TABLE.yMin}
-                height={TABLE.xMax - TABLE.xMin}
+                {...svgRect({
+                  x: -TABLE.yMax,
+                  y: -TABLE.xMax,
+                  w: TABLE.yMax - TABLE.yMin,
+                  h: TABLE.xMax - TABLE.xMin,
+                })}
               />
-              <polygon
-                className={styles.seen}
-                points={polygonAttr(FOOTPRINT)}
+              <polygon className={styles.seen} points={svgPoints(FOOTPRINT)} />
+              <circle
+                className={styles.reach}
+                {...svgCircle(reachCenter, L1 + L2)}
               />
               <circle
                 className={styles.reach}
-                cx={reachCenter[0]}
-                cy={reachCenter[1]}
-                r={L1 + L2}
-              />
-              <circle
-                className={styles.reach}
-                cx={reachCenter[0]}
-                cy={reachCenter[1]}
-                r={Math.abs(L1 - L2)}
+                {...svgCircle(reachCenter, Math.abs(L1 - L2))}
               />
               {tableTop && (
                 <line
                   className={styles.rayTop}
-                  x1={origin[0]}
-                  y1={origin[1]}
-                  x2={tableTop[0]}
-                  y2={tableTop[1]}
+                  {...svgLine(origin, tableTop)}
                 />
               )}
               {showTruth &&
@@ -459,15 +424,13 @@ export function DetectAndReach() {
                     <g key={o.name}>
                       <circle
                         className={isMatch ? styles.truthPicked : styles.truth}
-                        cx={q[0]}
-                        cy={q[1]}
-                        r={0.012}
+                        {...svgCircle(q, 0.012)}
                       />
                       <text
                         className={styles.labelMuted}
-                        x={q[0] + 0.02}
-                        y={q[1] - 0.018}
-                        fontSize={TOP_FONT * 0.85}
+                        x={svgNum(q[0] + 0.02)}
+                        y={svgNum(q[1] - 0.018)}
+                        fontSize={svgNum(TOP_FONT * 0.85)}
                       >
                         {o.coco}
                       </text>
@@ -476,24 +439,20 @@ export function DetectAndReach() {
                 })}
               <polyline
                 className={styles.link}
-                points={polygonAttr(armTop)}
+                points={svgPoints(armTop)}
                 fill="none"
               />
               {armTop.slice(0, 3).map((q, k) => (
                 <circle
                   key={k}
                   className={styles.joint}
-                  cx={q[0]}
-                  cy={q[1]}
-                  r={0.016}
+                  {...svgCircle(q, 0.016)}
                 />
               ))}
               {reached && wristTop && (
                 <circle
                   className={styles.wrist}
-                  cx={wristTop[0]}
-                  cy={wristTop[1]}
-                  r={0.024}
+                  {...svgCircle(wristTop, 0.024)}
                 />
               )}
               {kept && pointTop && (
@@ -505,8 +464,8 @@ export function DetectAndReach() {
                   />
                   <text
                     className={styles.labelEstimate}
-                    x={pointTop[0] + (pointTop[0] > 0.3 ? -0.03 : 0.03)}
-                    y={pointTop[1] + 0.05}
+                    x={svgNum(pointTop[0] + (pointTop[0] > 0.3 ? -0.03 : 0.03))}
+                    y={svgNum(pointTop[1] + 0.05)}
                     fontSize={TOP_FONT}
                     textAnchor={pointTop[0] > 0.3 ? "end" : "start"}
                   >
@@ -516,8 +475,8 @@ export function DetectAndReach() {
               )}
               <text
                 className={styles.label}
-                x={origin[0] - 0.03}
-                y={origin[1] + 0.06}
+                x={svgNum(origin[0] - 0.03)}
+                y={svgNum(origin[1] + 0.06)}
                 fontSize={TOP_FONT}
                 textAnchor="end"
               >
@@ -525,8 +484,8 @@ export function DetectAndReach() {
               </text>
               <text
                 className={styles.labelMuted}
-                x={-VIEW.yMax + 0.02}
-                y={-VIEW.xMax + 0.05}
+                x={svgNum(-VIEW.yMax + 0.02)}
+                y={svgNum(-VIEW.xMax + 0.05)}
                 fontSize={TOP_FONT}
               >
                 x_s ↑, y_s ←
