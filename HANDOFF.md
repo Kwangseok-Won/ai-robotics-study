@@ -81,9 +81,19 @@
 36. 자료 조회가 막힐 때 시도하는 순서(AGENTS.md의 Retrieval fallback)에 FlareSolverr를 추가합니다. 학습자 원문: "Retrieval fallback에 @url:`https://github.com/FlareSolverr/FlareSolverr` 추가". 학습자 PC의 WSL에 설치해 시험했고 2번에 넣었습니다. 완료했습니다.
 37. PC를 다시 시작해도 돌던 백그라운드 작업이 다시 켜지게 합니다. 학습자 원문: "시스템 재부팅에 대비하여 지금 돌고 있는 일곱 Background 작업을", "Hermes를 켰을 때 자동으로 같이 실행", "시스템이 켜질 때 자동으로 Startup". Windows에 로그인할 때 켜는 작업 스케줄러 작업으로 만들었습니다. 다섯 개를 등록했고, 검증용 임시 서버 두 개는 껐습니다. 완료했습니다.
 38. 32번 이후의 기록, 33번의 용어 집계, 35번부터 37번까지의 문서를 커밋하고 PR로 main에 합친 뒤 배포합니다. 학습자 원문: "commit - PR - merge - 배포 할 것". 수업 5, 6의 작업 중인 코드는 넣지 않습니다.
+39. 수업 5, 6을 마치고 PR로 main에 합친 뒤 배포합니다. 학습자 원문: "수업 5, 6의 작업 중인 코드가 완성되어 PR에 넣어도 된다면 넣고 - merge - 배포". 33번에서 시작한 수업 5의 위젯과 수치 모듈에 수업 5의 본문, 수업 6의 본문과 위젯 둘, 두 수업의 Octave와 Scilab 예제를 더했습니다.
 
 ## 상태
 
+- 39번: 2026-12-08 14:55부터 학습자 PC의 Hermes에서 했습니다.
+  - 넣은 것: 수업 5 `content/lessons/configuration-space-topology.mdx`, 수업 6 `content/lessons/grid-search-heuristics.mdx`, 위젯 `CSpaceTorus`(수업 5)와 `CSpaceAStar`, `CSpaceDistanceMaps`(수업 6), 수치 모듈 `packages/kinematics/src/cspace.ts`, 시험 `packages/kinematics/test/cspace.test.ts`(11개), 기준값 `packages/kinematics/fixtures/cspace.json`과 그 생성기 `make_cspace_fixtures.m`, 예제 `content/lessons/code/cspace_topology.m`, `.sce`, `grid_search.m`, `.sce`입니다. 두 사이트의 MDX 컴포넌트 목록에 위젯 셋을 등록했고, 학습 안내의 수업 목록, 용어집, 참고 자료 명단을 고쳤습니다.
+  - 기준값: Octave 11.3.0으로 `make_cspace_fixtures.m`을 다시 실행했습니다(122초). A* 104가지(경로, 확장 순서, 마지막 OPEN), 허용성 검사 492가지, 일관성 검사 114가지, wavefront, 거리 변환, 내리막 경로 6가지, 반례 그래프(다시 열지 않으면 비용 8, 다시 열면 7, 다익스트라 7)가 들어 있습니다. 링크 끝의 위치는 교재 라이브러리의 `FKinSpace`로 구합니다.
+  - 예제: 네 스크립트를 Octave 11.3.0과 Scilab 2026.1.0에서 실행했고 두 프로그램의 출력이 같았습니다. 수업에 실린 출력은 이 실행 결과입니다. `grid_search.m`의 A* 확장 수는 기준값, 위젯과 같습니다.
+  - 정오표: 2026-12-08에 위키의 API와 curl은 두 정오표에 HTTP 403을 돌려주었습니다. Hermes의 headless Chromium으로는 열려서 2장과 10장의 항목을 모두 읽었습니다. 수업 5, 6이 적은 교재의 틀린 곳(25쪽과 28쪽 각주 4의 $S^2 \times S^1$, 366쪽의 최적성 문장)은 두 정오표에 없습니다. 자세한 내용은 명단의 교재 절에 있습니다.
+  - 용어: 33번의 용어 집계로 용어집에 수업 5, 6의 표기를 넣었습니다. 용어집이 task space를 작업공간으로 정했으므로, 수업 5, 6은 로봇과 장애물이 놓인 평면을 수업 1처럼 작업공간(task space)이라고 부르고, 교재 10장의 workspace obstacle은 영어로 적었습니다. 학습자가 정한 Scene 표기도 지켰습니다.
+  - 새 도메인: users.wpi.edu(RBE 550, 2018년 봄), publish.illinois.edu(ECE 470, 2026년 가을), math.uchicago.edu(Mackevicius 2009), theory.stanford.edu(Amit Patel)를 명단에 넣었습니다. 학기를 고른 이유와 찾은 틀린 곳은 명단에 있습니다.
+  - 검사: `pnpm test`(93개, cspace 11개), `pnpm typecheck`, `pnpm lint`, `pnpm format:check`, `check_tildes.py`, `check_sources.py`(31개 도메인)가 통과했습니다. Pages와 같은 환경 변수로 `pnpm build`를 실행해 두 사이트를 정적 HTML로 만들었습니다(39초). 그 결과를 로컬 서버로 열고 headless Chromium의 390 px 화면에서 두 판의 수업 5, 6을 확인했습니다. 네 페이지 모두 가로로 넘치지 않았고, 수식은 수업 5에서 135개, 수업 6에서 122개가 오류 없이 그려졌습니다. 수업 본문의 실습 순서에 적은 위젯의 숫자(충돌 판정, 성분 크기, A*의 경로 비용과 CLOSED 개수, 허용성과 일관성 문구, wavefront와 거리 변환의 값)를 위젯을 직접 움직여 모두 확인했습니다.
+  - PR: #12(https://github.com/Kwangseok-Won/ai-robotics-study/pull/12)입니다. throwaway index로 origin/main(f32899e) 위에 커밋(87055e5)을 만들었습니다. Copilot 리뷰(21분)가 세 가지를 지적했고 모두 고쳤습니다. 8방향 wavefront의 가장 큰 값은 대각선 비용 √2 때문에 소수인데 척도와 읽은 값이 정수로 반올림해 보여 주던 것(`fmtCost`로 바꿈), 시험 파일의 쓰지 않는 import 여덟 개, 드롭다운 항목의 글자색을 다른 위젯처럼 `color: initial`로 두지 않은 것입니다. 두 번째 리뷰(20분)는 두 가지를 더 지적했습니다. Scilab 예제 `cspace_topology.sce`의 `if h == [] then`은 Scilab에서 빈 행렬과의 비교가 참 또는 거짓 하나를 돌려주어 지도에 숫자가 바르게 찍혔지만, Octave 예제와 맞춰 `isempty(h)`로 바꿨고 Scilab 2026.1.0의 출력이 바뀌기 전과 바이트 단위로 같았습니다. 위젯의 `fmt`가 무한대를 "Infinity"로 쓰던 것(다른 연결 성분 문제에서 정확한 남은 비용을 고르면 보임)은 ∞로 쓰게 고쳤습니다. 세 번째 리뷰는 남은 지적이 없다고 하면서 사람이 볼 곳 세 가지를 적었고, 그것도 고쳤습니다. 거리 변환 지도의 라디오 버튼과 탐침 문장이 "장애물"이라고만 써서 작업공간의 장애물로 읽힐 수 있던 것을 "형상공간 장애물"로 바꿨고, 장애물 두 개에 걸친 칸(삼각형 두 개로 칠함)에 격자 테두리를 그렸고, 공유 컴포넌트의 주석을 위젯 셋에 맞췄습니다.
 - 38번: 2026-12-08 14:45 KST부터 학습자 PC의 Hermes에서 했습니다.
   - 넣은 것: AGENTS.md(36번의 Retrieval fallback 2번, 37번의 자동 시작), README.md(35번의 4.6절, 36번의 6절, 37번의 4.3절과 7절), HANDOFF.md, 33번의 용어 집계(`tools/terms/count_terms.py`, `tools/terms/terms_counts.json`)입니다.
   - 넣지 않은 것: 수업 5, 6의 작업 중인 코드와 수업 5의 임시 MDX입니다. 학습자 PC에만 있습니다(33번).
@@ -417,7 +427,9 @@
 31. 완료(32번): 다른 세션의 브랜치 `claude/dazzling-lamport-ocido7`(31번, Docusaurus 수식 페이지의 React #418 수정)를 main에 합쳤습니다. 그 브랜치의 29번은 31번으로 바꿨고, 플러그인 목록은 `[displaySettings, mathjaxStyleSheet, styledJsx]`입니다.
 32. 선택: 위젯이 SVG 속성에 쓰는 좌표를 서버와 브라우저에서 같은 글자로 만들지 정합니다(31번). 지금은 개발 모드에서만 `ScrewMotion`의 경고가 나고, 프로덕션 화면에는 차이가 없습니다. 고친다면 `packages/widgets`가 SVG 좌표를 쓸 때 적당한 자리수로 반올림하고, 두 사이트의 개발 모드 빌드(`docusaurus build --dev`, `next dev`)에서 경고가 사라지는지 봅니다. 위젯이 보여 주는 숫자의 시험(`pnpm --filter @workspace/kinematics test`)은 그대로 통과해야 합니다.
 33. 다음 재부팅 뒤에 `ai-study-services.ps1 status`로 다섯 작업이 로그인 때 켜졌는지 봅니다(37번). 켜지지 않았으면 `C:\opt\hermes\autostart\logs\launcher.log`와 작업 스케줄러의 마지막 실행 결과를 봅니다.
-34. 수업 5, 6을 마칩니다(33번). 학습자 PC에 있는 수치 모듈과 수업 5 위젯을 이어서 만들고, 수업 6 위젯, 본문, Octave와 Scilab 예제를 만든 뒤 두 사이트를 빌드해 확인합니다. 출처 노트는 `C:\opt\hermes\work\cspace\factsheet.md`에 있습니다.
+34. 완료(39번): 수업 5, 6을 마쳤습니다. 출처 노트는 학습자 PC의 `C:\opt\hermes\work\cspace\factsheet.md`에 있습니다.
+35. 수업 5, 6이 인용한 교재의 쪽을 2019년 개정판(`MR-v2.pdf`)에서 찾아 명단의 교재 절에 적습니다(39번). 10장부터는 두 판의 쪽 차이가 다르므로 개정판의 목차에서 다시 찾습니다.
+36. 수업 7 후보는 교재 10.5절(Sampling Methods)과 Illinois ECE 470 21강입니다. 격자를 쓰기 어려운 높은 차원의 형상공간에서 RRT와 PRM으로 경로를 찾습니다.
 
 ## 실행 방법
 
