@@ -59,8 +59,10 @@ export function nodeLabel(idx: number): string {
   return `(${gridDeg(i1)}°, ${gridDeg(i2)}°)`
 }
 
-/** Fixed digits without a trailing "-0". */
+/** Fixed digits without a trailing "-0"; ∞ for an unreachable cost. */
 export function fmt(value: number, digits = 2): string {
+  if (Number.isNaN(value)) return "NaN"
+  if (!Number.isFinite(value)) return value > 0 ? "∞" : "-∞"
   const v = Math.abs(value) < 0.5 * 10 ** -digits ? 0 : value
   return v.toFixed(digits)
 }

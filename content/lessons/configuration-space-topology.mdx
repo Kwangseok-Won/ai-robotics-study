@@ -538,7 +538,7 @@ for i2 = K:-1:1
     row = "";
     for i1 = 1:K
         h = find([hit(i1, i2, 1), hit(i1, i2, 2), hit(i1, i2, 3)] == 1);
-        if h == [] then
+        if isempty(h) then
             row = row + string(lab(i1, i2));
         elseif size(h, "*") > 1 then
             row = row + "*";
