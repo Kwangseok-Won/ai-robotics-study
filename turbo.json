@@ -22,8 +22,17 @@
       ]
     },
     "test": {
-      "description": "Runs vitest: packages/kinematics checks the TypeScript ports against the Octave reference fixtures, packages/widgets that the SVG of the server render stays the same when the Math results change in their last bits, packages/display the theme and brightness settings.",
+      "description": "Runs vitest: packages/kinematics checks the TypeScript ports against the Octave reference fixtures, packages/widgets that the SVG and the attributes of the server render stay the same when the Math results change in their last bits, packages/display the theme and brightness settings.",
       "dependsOn": ["^test"]
+    },
+    "@workspace/widgets#test": {
+      "description": "Runs vitest in packages/widgets. Its widget list test reads the MDX component lists of both sites, so those files are inputs too.",
+      "dependsOn": ["^test"],
+      "inputs": [
+        "$TURBO_DEFAULT$",
+        "$TURBO_ROOT$/apps/web/components/mdx-components.tsx",
+        "$TURBO_ROOT$/apps/docs/src/theme/MDXComponents.tsx"
+      ]
     },
     "@workspace/display#test": {
       "description": "Runs vitest in packages/display. Its contrast test reads the stylesheets of both sites, the widgets and the installed Infima and Tailwind Typography, so those files are inputs too.",

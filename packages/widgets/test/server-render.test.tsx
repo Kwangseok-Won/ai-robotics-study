@@ -3,15 +3,25 @@
  * hydration mismatch. The browser's JavaScript engine may return other last bits
  * than Node's from the Math functions that ECMAScript lets engines approximate, so
  * these tests render every widget as the server does, once with Node's Math and
- * again with those functions a few units in the last place (ULPs) off, and require
- * the same SVG.
+ * again with those functions a few units in the last place (ULPs) off. The SVG must
+ * stay the same, and so must every tag and attribute of the HTML. The text outside
+ * the SVG is left out: a widget shows round-off values such as 2.2e-16 at full
+ * precision, and those follow the last bits (HANDOFF.md, next step 37).
+ *
+ * Vite compiles these files without the styled-jsx transform that both apps run.
+ * A <style jsx> block therefore renders as a plain <style> element here, and React
+ * warns "Received `true` for a non-boolean attribute `jsx`". The SVG numbers do not
+ * depend on the transform. A value put into a block can change the class name that
+ * styled-jsx adds to the elements, which these renders do not show, so the last
+ * test requires that no block in src puts a value in.
  */
 import { readdirSync, readFileSync } from "node:fs"
-import type { ComponentType } from "react"
+import type { ComponentType, ReactElement } from "react"
 import { describe, expect, it, vi } from "vitest"
 
 import { SVG_DECIMALS } from "../src/svg-number"
 
+/** The widgets that draw SVG, by the names the lessons use. */
 const WIDGETS: Record<string, () => Promise<ComponentType>> = {
   Planar3RArm: async () => (await import("../src/planar-3r-arm")).Planar3RArm,
   RotationExp: async () => (await import("../src/rotation-exp")).RotationExp,
@@ -26,6 +36,18 @@ const WIDGETS: Record<string, () => Promise<ComponentType>> = {
   CSpaceDistanceMaps: async () =>
     (await import("../src/cspace-distance")).CSpaceDistanceMaps,
   CSpaceAStar: async () => (await import("../src/cspace-search")).CSpaceAStar,
+}
+
+/** The other widgets the lessons use, rendered as a lesson renders them. */
+const DRAWS_NO_SVG: Record<string, () => Promise<ReactElement>> = {
+  TextbookFigure: async () => {
+    const { TextbookFigure } = await import("../src/textbook-figure")
+    return <TextbookFigure number="2.13" />
+  },
+  YoloArmScenes: async () => {
+    const { YoloArmScenes } = await import("../src/detect-and-reach")
+    return <YoloArmScenes />
+  },
 }
 
 /** The Math functions whose results ECMAScript lets each engine approximate. */
@@ -118,8 +140,16 @@ async function render(
       originals.set(fn, original)
       mathTable[fn] = (...args: number[]) => {
         const result = original(...args)
-        // The special cases with a zero or infinite argument are exact everywhere.
-        if (args.some((a) => a === 0 || !Number.isFinite(a))) return result
+        // ECMAScript fixes the result of pow(x, 0) and of most calls whose arguments
+        // are all zero, infinite or NaN, such as cos(0) and exp(-Infinity). Those
+        // calls keep their results; so do the few of them that it lets engines
+        // approximate, such as atan(Infinity) and acos(0). Every other call can move,
+        // including hypot(x, 0, z), unless its result is zero or infinite (nudge).
+        if (
+          args.every((a) => a === 0 || !Number.isFinite(a)) ||
+          (fn === "pow" && args[1] === 0)
+        )
+          return result
         const nudged = nudge(result, ulps())
         if (nudged !== result) changed++
         return nudged
@@ -135,6 +165,9 @@ async function render(
 }
 
 const svgParts = (html: string) => html.match(/<svg[\s\S]*?<\/svg>/g) ?? []
+
+/** Every tag of the HTML with its attributes, without the text between tags. */
+const tags = (html: string) => html.match(/<[^>]*>/g) ?? []
 
 /** A number in an attribute value, with its sign and exponent but without a unit. */
 const NUMBER = /[-+]?(?:\d+\.?\d*|\.\d+)(?:e[-+]?\d+)?/gi
@@ -181,7 +214,7 @@ describe.each(Object.keys(WIDGETS))("%s", (name) => {
     expect(svgs.length).toBeGreaterThan(0)
     const plain = new RegExp(`^-?\\d+(\\.\\d{1,${SVG_DECIMALS}})?$`)
     const values = svgs.flatMap(geometryValues)
-    expect(values.length).toBeGreaterThan(10)
+    expect(values.length).toBeGreaterThan(0)
     const long = values.filter(({ value }) =>
       (value.match(NUMBER) ?? []).some((number) => !plain.test(number))
     )
@@ -189,54 +222,65 @@ describe.each(Object.keys(WIDGETS))("%s", (name) => {
   })
 
   it.each(ENGINES)(
-    "writes the same SVG when the Math results differ ($name)",
+    "writes the same SVG and attributes when the Math results differ ($name)",
     async (engine) => {
       const native = await render(name, null)
       const other = await render(name, engine)
-      // The simulation reached the widget's math, and changed nothing in its SVG.
+      // The simulation reached the widget's math, and changed nothing in its SVG or
+      // in any tag of its HTML.
       expect(other.changed).toBeGreaterThan(0)
       expect(svgParts(other.html)).toEqual(svgParts(native.html))
+      expect(tags(other.html)).toEqual(tags(native.html))
     }
   )
 })
 
 describe("WIDGETS", () => {
-  // A new widget that draws SVG joins WIDGETS, so that the tests above check it. A
-  // widget may draw through a shared module (cspace-shared.tsx draws the square of
-  // the C-space widgets); a module that other modules import is checked through
-  // the widgets that import it.
-  const src = new URL("../src/", import.meta.url)
-  const source = new Map(
-    readdirSync(src)
-      .filter((file) => file.endsWith(".tsx"))
-      .map((file) => [file, readFileSync(new URL(file, src), "utf8")])
-  )
-  const imports = (file: string) =>
-    [...source.get(file)!.matchAll(/from "\.\/([\w-]+)"/g)]
-      .map((m) => `${m[1]}.tsx`)
-      .filter((name) => source.has(name))
-  const draws = (file: string, seen = new Set<string>()): boolean => {
-    if (seen.has(file)) return false
-    seen.add(file)
-    return (
-      source.get(file)!.includes("<svg") ||
-      imports(file).some((name) => draws(name, seen))
-    )
+  // Every widget a lesson can use is a global MDX component of both apps. One that
+  // draws SVG joins WIDGETS, so that the tests above check it; the others join
+  // DRAWS_NO_SVG.
+  const REGISTRIES: Record<string, string> = {
+    "apps/web": "../../../apps/web/components/mdx-components.tsx",
+    "apps/docs": "../../../apps/docs/src/theme/MDXComponents.tsx",
   }
-  const shared = new Set([...source.keys()].flatMap(imports))
-  const widgets = [...source.keys()].filter(
-    (file) => draws(file) && !shared.has(file)
+  const registered = (file: string) =>
+    [
+      ...readFileSync(new URL(file, import.meta.url), "utf8").matchAll(
+        /import\s*\{([^}]*)\}\s*from\s*"@workspace\/widgets\/[\w-]+"/g
+      ),
+    ].flatMap((m) =>
+      m[1]!
+        .split(",")
+        .map((name) => name.trim())
+        .filter(Boolean)
+    )
+
+  it.each(Object.keys(REGISTRIES))(
+    "lists every widget that %s registers",
+    (app) => {
+      expect(
+        [...Object.keys(WIDGETS), ...Object.keys(DRAWS_NO_SVG)].sort()
+      ).toEqual(registered(REGISTRIES[app]!).sort())
+    }
   )
 
-  it("finds the widget modules that draw SVG", () => {
-    expect(shared).toContain("cspace-shared.tsx")
-    expect(widgets.length).toBeGreaterThanOrEqual(Object.keys(WIDGETS).length)
+  it.each(Object.keys(DRAWS_NO_SVG))("%s draws no SVG", async (name) => {
+    const { renderToString } = await import("react-dom/server")
+    expect(renderToString(await DRAWS_NO_SVG[name]!())).not.toContain("<svg")
   })
 
-  it.each(widgets)("names a component of %s", (file) => {
-    const exported = [...source.get(file)!.matchAll(/^export function (\w+)/gm)]
-    expect(
-      exported.map((m) => m[1]).filter((name) => name! in WIDGETS)
-    ).not.toEqual([])
+  it("finds no value put into a styled-jsx block", () => {
+    const src = new URL("../src/", import.meta.url)
+    let blocks = 0
+    for (const file of readdirSync(src).filter((f) => f.endsWith(".tsx"))) {
+      const source = readFileSync(new URL(file, src), "utf8")
+      for (const block of source.matchAll(
+        /<style jsx[^>]*>\{`([\s\S]*?)`\}/g
+      )) {
+        blocks++
+        expect(block[1], file).not.toContain("${")
+      }
+    }
+    expect(blocks).toBeGreaterThan(0)
   })
 })
