@@ -22,7 +22,7 @@
       ]
     },
     "test": {
-      "description": "Runs vitest: packages/kinematics checks the TypeScript ports against the Octave reference fixtures, packages/display the theme and brightness settings.",
+      "description": "Runs vitest: packages/kinematics checks the TypeScript ports against the Octave reference fixtures, packages/widgets that the SVG of the server render stays the same when the Math results change in their last bits, packages/display the theme and brightness settings.",
       "dependsOn": ["^test"]
     },
     "@workspace/display#test": {

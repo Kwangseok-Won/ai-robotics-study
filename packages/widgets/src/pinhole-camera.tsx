@@ -15,6 +15,7 @@ import {
 
 import { fmt, fmtVec, SliderRow } from "./exp-shared"
 import expStyles from "./exp-widgets.module.css"
+import { svgCircle, svgLine, svgNum, svgPoints } from "./svg-number"
 import {
   CAMERA_HEIGHT,
   clipNear,
@@ -31,7 +32,6 @@ import {
   lessonK,
   MatrixBox,
   pixelOf,
-  polygonAttr,
   rayDirection,
   svgId,
   top,
@@ -158,90 +158,54 @@ export function PinholeCamera() {
               role="img"
               aria-label={`바닥을 위에서 본 모습. 카메라는 원점에서 높이 ${CAMERA_HEIGHT} m에 있고, 정육면체의 가까운 면은 x = ${fmt(nearX, 2)} m에 있습니다.`}
             >
-              {Array.from({ length: 7 }, (_, i) => i).map((x) => {
-                const a = top(x, -3.5)
-                const b = top(x, 3.5)
-                return (
-                  <line
-                    key={`x${x}`}
-                    className={styles.grid}
-                    x1={a[0]}
-                    y1={a[1]}
-                    x2={b[0]}
-                    y2={b[1]}
-                  />
-                )
-              })}
-              {[-3, -2, -1, 0, 1, 2, 3].map((y) => {
-                const a = top(-0.5, y)
-                const b = top(6.5, y)
-                return (
-                  <line
-                    key={`y${y}`}
-                    className={styles.grid}
-                    x1={a[0]}
-                    y1={a[1]}
-                    x2={b[0]}
-                    y2={b[1]}
-                  />
-                )
-              })}
+              {Array.from({ length: 7 }, (_, i) => i).map((x) => (
+                <line
+                  key={`x${x}`}
+                  className={styles.grid}
+                  {...svgLine(top(x, -3.5), top(x, 3.5))}
+                />
+              ))}
+              {[-3, -2, -1, 0, 1, 2, 3].map((y) => (
+                <line
+                  key={`y${y}`}
+                  className={styles.grid}
+                  {...svgLine(top(-0.5, y), top(6.5, y))}
+                />
+              ))}
               <polygon
                 className={styles.floor}
-                points={polygonAttr(footprint.map((q) => top(q[0], q[1])))}
+                points={svgPoints(footprint.map((q) => top(q[0], q[1])))}
               />
               {edgeRays.map((q, i) => (
                 <line
                   key={i}
                   className={styles.edgeRay}
-                  x1={camera[0]}
-                  y1={camera[1]}
-                  x2={q[0]}
-                  y2={q[1]}
+                  {...svgLine(camera, q)}
                 />
               ))}
               <polygon
                 className={styles.cubeFloor}
-                points={polygonAttr(floorSquare)}
+                points={svgPoints(floorSquare)}
               />
-              <line
-                className={styles.ray1}
-                x1={camera[0]}
-                y1={camera[1]}
-                x2={cornerTop[0]}
-                y2={cornerTop[1]}
-              />
+              <line className={styles.ray1} {...svgLine(camera, cornerTop)} />
               <circle
                 className={styles.point}
-                cx={cornerTop[0]}
-                cy={cornerTop[1]}
-                r={0.09}
+                {...svgCircle(cornerTop, 0.09)}
               />
-              <line
-                className={styles.axisCam1}
-                x1={camera[0]}
-                y1={camera[1]}
-                x2={axisTip[0]}
-                y2={axisTip[1]}
-              />
-              <circle
-                className={styles.cam1}
-                cx={camera[0]}
-                cy={camera[1]}
-                r={0.12}
-              />
+              <line className={styles.axisCam1} {...svgLine(camera, axisTip)} />
+              <circle className={styles.cam1} {...svgCircle(camera, 0.12)} />
               <text
                 className={styles.label}
-                x={camera[0] + 0.2}
-                y={camera[1] + 0.35}
+                x={svgNum(camera[0] + 0.2)}
+                y={svgNum(camera[1] + 0.35)}
                 fontSize={TOP_FONT}
               >
                 카메라
               </text>
               <text
                 className={styles.labelMuted}
-                x={top(6.2, 3.3)[0]}
-                y={top(6.2, 3.3)[1]}
+                x={svgNum(top(6.2, 3.3)[0])}
+                y={svgNum(top(6.2, 3.3)[1])}
                 fontSize={TOP_FONT}
               >
                 x_s ↑, y_s ←
@@ -263,27 +227,24 @@ export function PinholeCamera() {
                   <line
                     key={e.key}
                     className={styles.edge}
-                    x1={e.from[0]}
-                    y1={e.from[1]}
-                    x2={e.to[0]}
-                    y2={e.to[1]}
+                    {...svgLine(e.from, e.to)}
                   />
                 ))}
                 {visible && selectedPixel && (
                   <>
                     <circle
                       className={styles.point}
-                      cx={selectedPixel[0]}
-                      cy={selectedPixel[1]}
-                      r={7}
+                      {...svgCircle(selectedPixel, 7)}
                     />
                     <text
                       className={styles.label}
-                      x={
+                      x={svgNum(
                         selectedPixel[0] +
-                        (selectedPixel[0] > IMAGE_W - 200 ? -12 : 12)
-                      }
-                      y={selectedPixel[1] + (selectedPixel[1] < 40 ? 30 : -12)}
+                          (selectedPixel[0] > IMAGE_W - 200 ? -12 : 12)
+                      )}
+                      y={svgNum(
+                        selectedPixel[1] + (selectedPixel[1] < 40 ? 30 : -12)
+                      )}
                       fontSize={IMAGE_FONT}
                       textAnchor={
                         selectedPixel[0] > IMAGE_W - 200 ? "end" : "start"

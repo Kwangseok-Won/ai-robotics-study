@@ -1,6 +1,6 @@
 # HANDOFF
 
-마지막 갱신: 2026-12-08 14:55 KST. 작업자: Hermes 데스크톱 앱.
+마지막 갱신: 2026-12-08 16:30 KST. 작업자: Claude Code 클라우드 세션.
 
 ## YOLO 로봇 팔 수업 수정 (2026-12-06)
 
@@ -81,9 +81,24 @@
 36. 자료 조회가 막힐 때 시도하는 순서(AGENTS.md의 Retrieval fallback)에 FlareSolverr를 추가합니다. 학습자 원문: "Retrieval fallback에 @url:`https://github.com/FlareSolverr/FlareSolverr` 추가". 학습자 PC의 WSL에 설치해 시험했고 2번에 넣었습니다. 완료했습니다.
 37. PC를 다시 시작해도 돌던 백그라운드 작업이 다시 켜지게 합니다. 학습자 원문: "시스템 재부팅에 대비하여 지금 돌고 있는 일곱 Background 작업을", "Hermes를 켰을 때 자동으로 같이 실행", "시스템이 켜질 때 자동으로 Startup". Windows에 로그인할 때 켜는 작업 스케줄러 작업으로 만들었습니다. 다섯 개를 등록했고, 검증용 임시 서버 두 개는 껐습니다. 완료했습니다.
 38. 32번 이후의 기록, 33번의 용어 집계, 35번부터 37번까지의 문서를 커밋하고 PR로 main에 합친 뒤 배포합니다. 학습자 원문: "commit - PR - merge - 배포 할 것". 수업 5, 6의 작업 중인 코드는 넣지 않습니다.
+39. 공유 위젯(`packages/widgets`)이 서버 렌더링 때 SVG에 쓰는 좌표를 브라우저가 계산한 값과 같게 만들어, 개발 빌드에서 React가 속성의 하이드레이션 불일치를 알리지 않게 합니다(31번 상태의 남은 경고, 다음 단계 32). 요청 원문: "make the SVG coordinates that the interactive widgets in `packages/widgets` write during server rendering identical to the ones the browser computes, so React no longer reports an attribute hydration mismatch in development builds". 고쳐서 브랜치 `claude/ecstatic-mccarthy-0qjbbh`에 push했습니다.
 
 ## 상태
 
+- 39번: 2026-12-08 15:45부터 16:30 KST까지 Claude Code 클라우드 세션에서 했습니다. main(f32899e)에서 시작한 브랜치 `claude/ecstatic-mccarthy-0qjbbh`에 push했습니다.
+  - 재현: 수정 전 코드로 `docusaurus build --dev` 빌드와 `next dev`를 띄우고, Chromium 158로 여덟 페이지(첫 페이지, 학습 안내, 수업 네 편, 명단, 용어집)를 열었습니다. 두 사이트 모두 수업 2에서만 "A tree hydrated but some attributes of the server rendered HTML didn't match" 경고가 한 번 났습니다. 경고가 가리킨 값은 `ScrewMotion`의 SVG 좌표 네 개입니다. 서버(Node 22.23.5)는 `y2="-0.38366349782896614"`, 브라우저는 -0.3836634978289662처럼 마지막 자리만 달랐습니다.
+  - 원인: ECMAScript는 `Math.sin`, `Math.cos`, `Math.exp`, `Math.atan2`, 거듭제곱(`**`) 같은 연산의 결과를 엔진이 근사하도록 허용합니다(명세의 implementation-approximated). Node와 Chromium의 V8은 이런 연산에서 마지막 비트가 다른 값을 돌려줍니다(31번 상태의 측정). 위젯은 이 값으로 계산한 좌표를 자르지 않고 SVG 속성에 썼습니다. React는 개발 빌드에서만 속성을 비교하므로 경고도 개발 빌드에서만 났습니다.
+  - 수정: `packages/widgets/src/svg-number.ts`를 새로 만들었습니다. `svgNum`은 SVG 속성에 쓰는 숫자를 소수 넷째 자리로 반올림하고 -0을 0으로 씁니다. `svgPoints`, `svgLine`, `svgCircle`, `svgViewBox`는 이 함수로 `points`, 선, 원, `viewBox`의 값을 만듭니다. SVG를 그리는 여섯 위젯(`Planar3RArm`, `RotationExp`, `ScrewMotion`, `PinholeCamera`, `EpipolarGeometry`, `DetectAndReach`)이 좌표, 반지름, 글자 크기, 경로(`d`), `viewBox`를 모두 이 함수로 씁니다. 위젯마다 있던 `pointsAttr`와 `polygonAttr`는 지웠습니다. `EpipolarGeometry`의 깊이 목록은 `**` 대신 같은 값을 내는 `Math.pow`로 만듭니다. 연산자는 시험에서 바꿀 수 없기 때문입니다. Node에서 80개 값이 모두 같았습니다.
+  - 바꾸지 않은 것: 위젯이 글자로 보여 주는 숫자, `packages/kinematics`의 계산과 기준값(fixture), 수업 파일입니다.
+  - 오차: 넷째 자리 반올림은 점을 최대 0.00005 단위 옮깁니다. 가장 크게 그려지는 그림은 `DetectAndReach`의 탁자를 위에서 본 그림입니다. 1.1 m를 460 px에 그리므로(1 m에 418 px) 0.021 px입니다. 다른 그림은 0.0072 px 이하입니다. 마지막 비트의 차이는 값의 1e-16 정도입니다. 그래서 값이 반올림 경계에 그만큼 가깝지 않으면 두 엔진이 같은 글자를 씁니다.
+  - 시험: `packages/widgets`에 vitest를 넣었고 `pnpm test`가 함께 돌립니다. `test/svg-number.test.ts`(5개)는 반올림과 -0을 보고, 보고된 두 값이 같은 글자 "-0.3837"이 되는지 봅니다. `test/server-render.test.tsx`(61개)는 여섯 위젯을 서버처럼 `renderToString`으로 그립니다. 엔진이 근사하는 `Math` 함수 22개의 결과를 마지막 자리 단위(ULP, unit in the last place)로 바꾼 여덟 경우에서 SVG가 원래와 같아야 통과합니다. 여덟 경우는 모두 1 크게, 모두 1 작게, 결과마다 -2에서 2까지의 정수를 무작위로(시드 6개) 더하는 것입니다. 시험마다 모듈을 새로 불러오므로, 불러올 때 계산하는 상수도 바뀐 값으로 다시 계산됩니다. SVG 속성의 숫자가 소수 넷째 자리 이하인지도 봅니다. `<svg>`를 그리는 파일의 컴포넌트가 시험 목록 `WIDGETS`에 없으면 실패하는 시험도 있습니다.
+  - 시험의 확인: 같은 시험을 수정 전 코드에 돌리면 54개 가운데 53개가 실패했습니다. 통과한 하나는 `EpipolarGeometry`의 자리수 시험입니다. "모두 1 크게"는 Chromium이 낸 값(1.1354281042825292, -0.8835609516731535)을 그대로 만들었습니다. `WIDGETS`에서 `ScrewMotion`을 빼면 목록 시험이 실패하는 것도 확인했습니다.
+  - 확인(개발 빌드): 수정 뒤 `docusaurus build --dev` 빌드와 `next dev`에서 같은 여덟 페이지를 390 px와 1280 px로 열었습니다. 하이드레이션 경고는 모두 0건입니다. Docusaurus 개발 빌드의 `config---5-e-9-4f3.js` 404는 전과 같습니다(31번 상태).
+  - 확인(프로덕션 빌드): `pnpm --filter web build`와 `pnpm --filter docs build`가 통과했습니다. 두 사이트의 정적 HTML을 수정 전 빌드와 비교했습니다. 스크립트와 스타일시트 태그를 빼면 달라진 것은 위젯 SVG 속성의 숫자뿐입니다. 수업 1에서 98개, 수업 2에서 208개, 수업 3에서 129개, 수업 4에서 125개이고, 가장 큰 차이는 0.00005입니다. 화면에 보이는 글자와 숫자는 그대로입니다. 여덟 페이지의 390 px와 1280 px 전체 화면 캡처는 크기가 같았습니다. 다른 픽셀은 위젯 안의 원 가장자리와 라벨 글자의 안티에일리어싱(anti-aliasing)뿐이었습니다. 콘솔 오류, 실패한 요청, 가로 넘침, 수식 오류는 수정 전후 모두 0이었습니다.
+  - 검사: `pnpm format:check`, `pnpm test`(kinematics 82개, display 51개, widgets 66개), `pnpm --filter @workspace/kinematics test`, `pnpm typecheck`, `pnpm lint`, `python3 tools/sources/check_sources.py`(호스트 27개), `python3 tools/lessons/check_tildes.py`가 통과했습니다.
+  - 문서: README 2절의 시험 수와 5절의 문제 해결 표, `turbo.json`의 test 설명, Pages workflow의 시험 단계 이름에 위젯 시험을 더했습니다.
+  - 클라우드 컨테이너: turbo로 돌리는 `pnpm test`가 다시 "Exec format error"로 멈췄습니다. 요청에 적힌 대로 pnpm 도구 캐시의 `install.js`를 실행해 이 컨테이너에서만 고쳤습니다(다음 단계 16).
+  - 남은 위험: 위젯이 글자로 보여 주는 반올림 오차도 마지막 비트를 따릅니다. 시험처럼 `Math` 결과를 바꾸면 `Planar3RArm`의 2.2e-16이 3.3e-16이나 8.9e-16으로, `RotationExp`의 2.22e-16이 1.11e-16 등으로, `ScrewMotion`의 0 두 개가 2.22e-16 등으로, `DetectAndReach`의 1.2e-16이 2.3e-16 등으로 바뀌었습니다. 지금 Node 22와 Chromium 158은 같은 글자를 냅니다. 서버와 다른 엔진에서는 이 글자가 달라져 프로덕션에서도 React #418이 날 수 있습니다. 이 요청은 보여 주는 숫자의 정밀도를 유지하라고 해서 그대로 두었습니다(다음 단계 35).
 - 38번: 2026-12-08 14:45 KST부터 학습자 PC의 Hermes에서 했습니다.
   - 넣은 것: AGENTS.md(36번의 Retrieval fallback 2번, 37번의 자동 시작), README.md(35번의 4.6절, 36번의 6절, 37번의 4.3절과 7절), HANDOFF.md, 33번의 용어 집계(`tools/terms/count_terms.py`, `tools/terms/terms_counts.json`)입니다.
   - 넣지 않은 것: 수업 5, 6의 작업 중인 코드와 수업 5의 임시 MDX입니다. 학습자 PC에만 있습니다(33번).
@@ -138,7 +153,7 @@
   - 확인(Pages와 같은 정적 빌드): Pages workflow의 변수(`STATIC_EXPORT=1`, 기준 경로 `/ai-robotics-study`)로 `pnpm build`를 하고, 두 사이트의 일곱 페이지를 390 px로 열었습니다. 모두 200이었고 콘솔 오류, 수식 오류, 가로 넘침이 없었습니다. 수업 1, 2, 명단, 용어집의 수식 956개는 두 사이트의 SVG 마크업이 같습니다. Docusaurus의 `<head>`에 들어간 CSS는 swc가 줄인 글자라서 Next.js 판의 CSS와 글자가 다릅니다(규칙 20개와 21개). 선언이 같은 두 규칙을 합치고 색 이름을 rgb 값으로 바꾼 정도입니다. 수정 전에는 #418 뒤에 React가 원래 CSS를 다시 넣었으므로, 위의 계산된 스타일 비교가 두 CSS의 결과가 같음을 보여 줍니다. 사이드바로 수식 페이지를 오가는 페이지 이동과 개발 서버에서도 오류가 없었습니다.
   - 검사: `pnpm format:check`, `python3 tools/sources/check_sources.py`(호스트 27개), `python3 tools/lessons/check_tildes.py`, `pnpm --filter @workspace/kinematics test`(82개), `pnpm test`(kinematics 82개, display 51개), `pnpm typecheck`, `pnpm lint`, `pnpm --filter web build`, `pnpm --filter docs build`가 통과했습니다.
   - `/lessons/intro/`의 404: `content/lessons/intro.md`의 `slug: /` 때문에 학습 안내 페이지의 주소는 `/lessons/`입니다. `/lessons/intro/`라는 페이지는 없어서 Docusaurus의 404 페이지가 상태 404로 열립니다. 콘솔의 404 한 건은 이 페이지 요청입니다. 사이트 안에 이 주소를 가리키는 링크는 없습니다.
-  - 남은 개발 모드 경고: `docusaurus build --dev` 빌드의 수업 2(행렬 지수)에서 React가 "A tree hydrated but some attributes of the server rendered HTML didn't match"를 냅니다. `ScrewMotion` 위젯의 SVG 좌표 `y2`가 서버(Node)에서는 -0.38366349782896614, 브라우저에서는 -0.3836634978289662로 마지막 자리가 다릅니다. 이 컨테이너의 Node 22.23.5와 Chromium 158에 같은 입력 20만 개를 넣었더니 `Math.sin`, `Math.cos`는 3.4%, `Math.exp`는 9.9%, `Math.atan2`는 17.6%의 입력에서 결과가 달랐고 `Math.hypot`, `Math.sqrt`는 같았습니다. 수정 전에도 #418의 오류 문구에 같은 차이가 들어 있었습니다. 프로덕션 React는 속성 차이를 검사하지 않아 콘솔에 아무것도 내지 않고, 화면에서 보이는 차이도 없습니다(다음 단계 32).
+  - 남은 개발 모드 경고: `docusaurus build --dev` 빌드의 수업 2(행렬 지수)에서 React가 "A tree hydrated but some attributes of the server rendered HTML didn't match"를 냅니다. `ScrewMotion` 위젯의 SVG 좌표 `y2`가 서버(Node)에서는 -0.38366349782896614, 브라우저에서는 -0.3836634978289662로 마지막 자리가 다릅니다. 이 컨테이너의 Node 22.23.5와 Chromium 158에 같은 입력 20만 개를 넣었더니 `Math.sin`, `Math.cos`는 3.4%, `Math.exp`는 9.9%, `Math.atan2`는 17.6%의 입력에서 결과가 달랐고 `Math.hypot`, `Math.sqrt`는 같았습니다. 수정 전에도 #418의 오류 문구에 같은 차이가 들어 있었습니다. 프로덕션 React는 속성 차이를 검사하지 않아 콘솔에 아무것도 내지 않고, 화면에서 보이는 차이도 없습니다(다음 단계 32). 39번에서 고쳤습니다.
   - 개발 모드 빌드의 404: `docusaurus build --dev`로 만든 빌드에서만 모든 페이지가 `config---5-e-9-4f3.js`를 요청해 404를 받습니다. 프로덕션 빌드에는 이 요청이 없습니다.
   - 클라우드 컨테이너: turbo로 돌리는 `pnpm test`, `pnpm typecheck`, `pnpm lint`가 21번에 적은 "Exec format error"로 다시 실패했습니다. 같은 `install.js`로 이 컨테이너에서만 고쳤습니다(다음 단계 16). `pnpm typecheck`의 `web:typecheck`는 `next build`가 `apps/web/next-env.d.ts`를 만들기 전에는 `.webp` 모듈 선언을 찾지 못해 실패하고, 빌드 뒤에는 통과합니다.
 - 30번: 2026-12-07 19:16부터 20:10 KST까지 Claude Code 클라우드 세션에서 했습니다. Docusaurus 판과 공유 위젯에서 styled-jsx를 쓰게 하고, `opt` 폴더 문제를 PC에서 점검했습니다. PR #7과 PR #8로 main에 합치고 배포를 확인했습니다.
@@ -399,7 +414,7 @@
 13. 완료했습니다. 24번에서 20번부터 24번까지를 PR #3(https://github.com/Kwangseok-Won/ai-robotics-study/pull/3)으로 main에 합쳤습니다. Pages workflow의 결과와 온라인 확인은 24번 상태에 적습니다.
 14. 21번에서 쓴 용어의 한국어 표기를 PC에서 셉니다(9번, 11번과 함께 합니다). "컴퓨터 비전"은 용어 규칙 자료 CV(WikiDocs 책 6651)의 제목에 쓰이지만 횟수는 아직 세지 않았습니다. "로봇 비전"도 셉니다. 영어로 둔 후보는 image, pixel, feature, corresponding points, epipolar line, epipole, fundamental matrix, essential matrix, camera matrix, extrinsic parameters, intrinsic parameters, focal length, pose estimation, rank, singular value, null space, homogeneous coordinates, pooling, fully connected layer, inference, fine-tuning, outlier, invertible, residual입니다. 25번의 수업 3에서 더 생긴 후보는 optical axis, principal point, image plane, virtual image plane, normalized image coordinates, pinhole camera model, camera calibration, camera resectioning, ray, skew, disparity, baseline, epipolar geometry, Perspective-n-Point, RANSAC, camera center, radial distortion, tangential distortion입니다. 수업 3은 깊이(depth), 잡음(noise), 렌즈의 왜곡(lens distortion), 배율(scale factor), 자세 추정(pose estimation)을 한국어로 쓰고 영어를 괄호에 붙였습니다. 이 다섯 표기도 함께 셉니다.
 15. 로봇 비전 주제를 준비합니다. 핵심 교재에는 카메라 기하가 없습니다. Modern Robotics에서 카메라는 예제 3.19(95쪽)처럼 좌표계 $\{d\}$로만 나오고, $T_{db}$와 $T_{de}$는 카메라 측정으로 구할 수 있다고 가정합니다. 2017년판 PDF에 pinhole, focal length, epipolar라는 말은 없습니다. Deep Learning 교재 12.2절은 전처리(contrast normalization, dataset augmentation)만 다룹니다. 그래서 명단의 도메인(MIT OCW 등)에서 카메라 기하를 끝까지 다룬 .edu 강의를 먼저 찾습니다. Jinyong Jeong 블로그의 "Camera Models and distortion (Perspective, Fisheye, Omni)"와 "Opencv Camera model 정리" 글도 후보입니다. 차례는 pinhole camera model과 camera matrix, feature와 대응하는 점, epipolar geometry($E$, $F$), pose estimation 순서를 제안합니다. 25번에서 수업 3(`content/lessons/robot-vision.mdx`)으로 만들었습니다. feature 검출과 대응점 찾기, triangulation, 렌즈 왜곡의 모델은 다음 수업 후보로 남았습니다.
-16. 선택: 새 클라우드 컨테이너마다 pnpm 도구 캐시의 자리표시 파일 문제(21번)가 생기는지 확인합니다. 생기면 `scripts/install-deps.sh`가 `pnpm install` 뒤에 그 `install.js`를 실행하게 할지 정합니다. 29번의 새 컨테이너에서도 같은 문제가 다시 생겼습니다.
+16. 선택: 새 클라우드 컨테이너마다 pnpm 도구 캐시의 자리표시 파일 문제(21번)가 생기는지 확인합니다. 생기면 `scripts/install-deps.sh`가 `pnpm install` 뒤에 그 `install.js`를 실행하게 할지 정합니다. 29번, 31번, 39번의 컨테이너에서도 같은 문제가 다시 생겼습니다.
 17. Deep Learning 교재의 1장과 9장 밖은 2017년 PDF 인쇄본(22번)과 지금 웹판의 문장을 아직 대조하지 않았습니다. 그 장을 수업에 쓸 때 같은 방법(문장 단위 대조, 숫자와 고유명사의 차이 확인)으로 웹판이 고친 곳을 찾고, 인용한 쪽을 명단의 쪽 대응표에 더합니다.
 18. 학습자 PC에서 turbo 2.11.13을 확인합니다(23번). main을 받은 뒤 `pnpm install`을 실행하고, `pnpm exec turbo --version`(2.11.13), `pnpm test`, `pnpm build`를 돌립니다. Windows용 turbo는 Visual C++ 재배포 패키지가 필요합니다. 이전 판이 PC에서 돌았다면 이미 설치되어 있습니다. 같은 때 사용 통계를 끄는 명령 두 개(`pnpm exec turbo telemetry disable`, `pnpm --filter web exec next telemetry disable`)를 한 번 실행합니다(24번). `pnpm exec turbo telemetry status`와 `pnpm --filter web exec next telemetry status`가 모두 `Status: Disabled`를 보여야 합니다. 이미 실행했다면 status만 봅니다.
 19. Codex Cloud 환경의 변수(environment variables)에 `TURBO_TELEMETRY_DISABLED=1`과 `NEXT_TELEMETRY_DISABLED=1`을 넣습니다(24번). Codex는 `.claude/settings.json`을 읽지 않습니다. turbo는 `scripts/install-deps.sh`가 끄지만 Next.js는 변수로만 꺼집니다. 비밀 값이 아니므로 일반 변수로 넣습니다. turbo의 `agentGuidance`(turbo가 AGENTS.md에 판별 문서 안내 블록을 쓰는 기능)는 꺼 둔 채입니다. 켤지는 학습자가 정합니다.
@@ -415,15 +430,16 @@
 29. 완료(30번): Docusaurus 판과 공유 위젯에서도 styled-jsx를 씁니다. 방법과 지킬 점은 README 1.4절에 있습니다.
 30. 완료(34번): PC 저장소는 32번에서 main(b47b4d3)으로 당겨 왔고, 학습자가 2026-12-08에 VS Code 권장 확장 두 개를 설치했다고 알렸습니다(29번). 색과 자동 완성은 README 1.4절의 예제를 `.tsx` 파일에 붙여 확인합니다.
 31. 완료(32번): 다른 세션의 브랜치 `claude/dazzling-lamport-ocido7`(31번, Docusaurus 수식 페이지의 React #418 수정)를 main에 합쳤습니다. 그 브랜치의 29번은 31번으로 바꿨고, 플러그인 목록은 `[displaySettings, mathjaxStyleSheet, styledJsx]`입니다.
-32. 선택: 위젯이 SVG 속성에 쓰는 좌표를 서버와 브라우저에서 같은 글자로 만들지 정합니다(31번). 지금은 개발 모드에서만 `ScrewMotion`의 경고가 나고, 프로덕션 화면에는 차이가 없습니다. 고친다면 `packages/widgets`가 SVG 좌표를 쓸 때 적당한 자리수로 반올림하고, 두 사이트의 개발 모드 빌드(`docusaurus build --dev`, `next dev`)에서 경고가 사라지는지 봅니다. 위젯이 보여 주는 숫자의 시험(`pnpm --filter @workspace/kinematics test`)은 그대로 통과해야 합니다.
+32. 완료(39번): 위젯은 SVG 속성의 숫자를 `packages/widgets/src/svg-number.ts`의 `svgNum`으로 소수 넷째 자리까지 씁니다. 두 사이트의 개발 모드 빌드(`docusaurus build --dev`, `next dev`)에서 경고가 사라졌습니다. 새 위젯도 이 함수를 쓰고 `packages/widgets/test/server-render.test.tsx`의 `WIDGETS`에 넣습니다.
 33. 다음 재부팅 뒤에 `ai-study-services.ps1 status`로 다섯 작업이 로그인 때 켜졌는지 봅니다(37번). 켜지지 않았으면 `C:\opt\hermes\autostart\logs\launcher.log`와 작업 스케줄러의 마지막 실행 결과를 봅니다.
 34. 수업 5, 6을 마칩니다(33번). 학습자 PC에 있는 수치 모듈과 수업 5 위젯을 이어서 만들고, 수업 6 위젯, 본문, Octave와 Scilab 예제를 만든 뒤 두 사이트를 빌드해 확인합니다. 출처 노트는 `C:\opt\hermes\work\cspace\factsheet.md`에 있습니다.
+35. 선택: 위젯이 글자로 보여 주는 반올림 오차 값을 정합니다(39번 상태의 남은 위험). 먼저 학습자가 휴대폰에서 쓰는 브라우저로 Pages의 수업 1, 2, 4를 열고, 학습자 PC에서 Playwright의 WebKit과 Firefox로 같은 페이지의 콘솔에 #418이 나는지 봅니다. 나면 그 값만 하이드레이션 뒤에 쓰는 방법(`useEffect`)을 검토합니다. 보여 주는 숫자의 시험은 그대로 통과해야 합니다.
 
 ## 실행 방법
 
 - 설치: `pnpm install`(turbo 판이 바뀐 커밋을 받은 뒤에도 실행합니다)
 - 전체 검사와 빌드: `pnpm test`, `pnpm typecheck`, `pnpm build`. turbo가 실행하고, 입력이 같으면 캐시에서 결과를 되살립니다.
-- 테스트: `pnpm --filter @workspace/kinematics test`
+- 테스트: `pnpm --filter @workspace/kinematics test`, 위젯의 SVG는 `pnpm --filter @workspace/widgets test`
 - Next.js: `pnpm --filter web dev` 후 http://localhost:3000/lessons
 - Docusaurus: `pnpm --filter docs exec docusaurus start --port 3001` 후 http://localhost:3001/lessons/
 - 출처 검사: `python tools/sources/check_sources.py`

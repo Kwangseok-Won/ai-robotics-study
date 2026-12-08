@@ -24,7 +24,6 @@ import {
   fmtVec,
   labelAt,
   MatrixView,
-  pointsAttr,
   project,
   SliderRow,
   useOrbit,
@@ -32,6 +31,7 @@ import {
   type View,
 } from "./exp-shared"
 import styles from "./exp-widgets.module.css"
+import { svgCircle, svgLine, svgNum, svgPoints, svgViewBox } from "./svg-number"
 
 const DEG = Math.PI / 180
 
@@ -198,13 +198,7 @@ function Frame({
         const tip = tips[i]!
         return (
           <g key={j}>
-            <line
-              className={line}
-              x1={po[0]}
-              y1={po[1]}
-              x2={tip[0]}
-              y2={tip[1]}
-            />
+            <line className={line} {...svgLine(po, tip)} />
             {arrows && (
               <polygon
                 className={fill}
@@ -215,9 +209,9 @@ function Frame({
         )
       })}
       <text
-        x={po[0] + ux * font * labelDistance}
-        y={po[1] + uy * font * labelDistance}
-        fontSize={font}
+        x={svgNum(po[0] + ux * font * labelDistance)}
+        y={svgNum(po[1] + uy * font * labelDistance)}
+        fontSize={svgNum(font)}
         textAnchor="middle"
         dominantBaseline="middle"
         className={styles.label}
@@ -346,26 +340,15 @@ export function ScrewMotion() {
         <div className={styles.stage}>
           <svg
             className={styles.canvas}
-            viewBox={`${-radius} ${-radius} ${2 * radius} ${2 * radius}`}
+            viewBox={svgViewBox(-radius, -radius, 2 * radius, 2 * radius)}
             role="img"
             tabIndex={0}
             aria-label={`움직이는 좌표계의 원점 ${fmtVec(origin)}. 화살표 키로 시점을 돌릴 수 있습니다.`}
             {...orbit.handlers}
           >
-            {gridLines.map(([a, b], i) => {
-              const pa = P(a)
-              const pb = P(b)
-              return (
-                <line
-                  key={i}
-                  className={styles.grid}
-                  x1={pa[0]}
-                  y1={pa[1]}
-                  x2={pb[0]}
-                  y2={pb[1]}
-                />
-              )
-            })}
+            {gridLines.map(([a, b], i) => (
+              <line key={i} className={styles.grid} {...svgLine(P(a), P(b))} />
+            ))}
 
             {/* Fixed frame {s} at the origin. */}
             {preset.startLabel !== "{s}" && (
@@ -381,13 +364,7 @@ export function ScrewMotion() {
             )}
 
             {/* Screw axis: the line through q along s (translation: its direction). */}
-            <line
-              className={styles.screwAxis}
-              x1={axisA[0]}
-              y1={axisA[1]}
-              x2={axisB[0]}
-              y2={axisB[1]}
-            />
+            <line className={styles.screwAxis} {...svgLine(axisA, axisB)} />
             <polygon
               className={styles.arrowDark}
               points={arrowHead(axisA, axisB, font * 0.8)}
@@ -396,14 +373,12 @@ export function ScrewMotion() {
               <>
                 <circle
                   className={styles.point}
-                  cx={pq[0]}
-                  cy={pq[1]}
-                  r={font * 0.25}
+                  {...svgCircle(pq, font * 0.25)}
                 />
                 <text
-                  x={pq[0] + font * 0.5}
-                  y={pq[1] - font * 0.5}
-                  fontSize={font}
+                  x={svgNum(pq[0] + font * 0.5)}
+                  y={svgNum(pq[1] - font * 0.5)}
+                  fontSize={svgNum(font)}
                   className={styles.label}
                 >
                   q
@@ -415,20 +390,15 @@ export function ScrewMotion() {
               <>
                 <polyline
                   className={styles.arm}
-                  points={pointsAttr(armPoints.map(P))}
+                  points={svgPoints(armPoints.map(P))}
                 />
-                {armPoints.slice(0, 3).map((p, i) => {
-                  const pp = P(p)
-                  return (
-                    <circle
-                      key={i}
-                      className={styles.joint}
-                      cx={pp[0]}
-                      cy={pp[1]}
-                      r={font * 0.3}
-                    />
-                  )
-                })}
+                {armPoints.slice(0, 3).map((p, i) => (
+                  <circle
+                    key={i}
+                    className={styles.joint}
+                    {...svgCircle(P(p), font * 0.3)}
+                  />
+                ))}
               </>
             )}
 
@@ -454,7 +424,7 @@ export function ScrewMotion() {
             />
 
             {showTrail && (
-              <polyline className={styles.trail} points={pointsAttr(trail)} />
+              <polyline className={styles.trail} points={svgPoints(trail)} />
             )}
 
             <Frame

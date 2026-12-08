@@ -37,7 +37,7 @@ jobs:
           node-version: 26
           cache: pnpm
       - run: pnpm install --frozen-lockfile
-      - name: Test the kinematics against the Octave reference values
+      - name: Test the kinematics against the Octave reference values, the widget SVG and the display settings
         run: pnpm test
       - name: Check that every site cited in a lesson is in the source list
         run: python3 tools/sources/check_sources.py

@@ -15,6 +15,7 @@ import {
 
 import { fmt } from "./exp-shared"
 import expStyles from "./exp-widgets.module.css"
+import { svgNum } from "./svg-number"
 import styles from "./vision-widgets.module.css"
 
 /* ------------------------------ Lesson camera ------------------------------ */
@@ -106,12 +107,6 @@ export function top(x: number, y: number): [number, number] {
   return [-y, -x]
 }
 
-export function polygonAttr(
-  points: readonly (readonly [number, number])[]
-): string {
-  return points.map((q) => `${q[0].toFixed(4)},${q[1].toFixed(4)}`).join(" ")
-}
-
 /** Safe element id for clip paths (React ids contain characters url() dislikes). */
 export function svgId(reactId: string, suffix: string): string {
   return `v${reactId.replace(/[^a-zA-Z0-9_-]/g, "")}-${suffix}`
@@ -197,7 +192,7 @@ export function ImageFrame({
         className={styles.labelMuted}
         x={6}
         y={IMAGE_FONT}
-        fontSize={IMAGE_FONT * 0.8}
+        fontSize={svgNum(IMAGE_FONT * 0.8)}
       >
         (0, 0)
       </text>
@@ -205,7 +200,7 @@ export function ImageFrame({
         className={styles.labelMuted}
         x={IMAGE_W - 6}
         y={IMAGE_H - 8}
-        fontSize={IMAGE_FONT * 0.8}
+        fontSize={svgNum(IMAGE_FONT * 0.8)}
         textAnchor="end"
       >
         (640, 480)

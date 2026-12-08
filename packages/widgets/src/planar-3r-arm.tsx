@@ -14,6 +14,7 @@ import {
 } from "@workspace/kinematics"
 
 import styles from "./planar-3r-arm.module.css"
+import { svgCircle, svgLine, svgNum, svgPoints, svgViewBox } from "./svg-number"
 
 export interface Planar3RArmProps {
   /** Link lengths L1, L2, L3 in meters. */
@@ -51,7 +52,10 @@ function arcPath(c: Point, r: number, a0: number, a1: number): string {
   const p1: Point = [c[0] + r * Math.cos(a1), c[1] + r * Math.sin(a1)]
   const large = Math.abs(sweep) > Math.PI ? 1 : 0
   const dir = sweep > 0 ? 1 : 0
-  return `M ${p0[0]} ${p0[1]} A ${r} ${r} 0 ${large} ${dir} ${p1[0]} ${p1[1]}`
+  const from = `${svgNum(p0[0])} ${svgNum(p0[1])}`
+  const to = `${svgNum(p1[0])} ${svgNum(p1[1])}`
+  const radius = svgNum(r)
+  return `M ${from} A ${radius} ${radius} 0 ${large} ${dir} ${to}`
 }
 
 export function Planar3RArm({
@@ -122,8 +126,8 @@ export function Planar3RArm({
 
   // Labels are drawn outside the y-flipped group, so negate y there.
   const label = (p: Point, dx = 0, dy = 0): { x: number; y: number } => ({
-    x: p[0] + dx,
-    y: -p[1] + dy,
+    x: svgNum(p[0] + dx),
+    y: svgNum(-p[1] + dy),
   })
 
   return (
@@ -131,101 +135,94 @@ export function Planar3RArm({
       <div className={styles.layout}>
         <svg
           className={styles.canvas}
-          viewBox={`${-half} ${-half} ${2 * half} ${2 * half}`}
+          viewBox={svgViewBox(-half, -half, 2 * half, 2 * half)}
           role="img"
           aria-label={`End-effector 위치 x ${fmt(pose.x, 3)}, y ${fmt(pose.y, 3)}, 방향 ${fmtDeg(pose.phi, 1)}도`}
         >
           <g transform="scale(1,-1)">
             {gridLines.map((g) => (
               <g key={g} className={styles.grid}>
-                <line x1={g} y1={-half} x2={g} y2={half} />
-                <line x1={-half} y1={g} x2={half} y2={g} />
+                <line {...svgLine([g, -half], [g, half])} />
+                <line {...svgLine([-half, g], [half, g])} />
               </g>
             ))}
-            <circle className={styles.reach} cx={0} cy={0} r={reach} />
+            <circle className={styles.reach} {...svgCircle([0, 0], reach)} />
             {/* Frame {0}: x axis red, y axis green. */}
-            <line className={styles.axisX} x1={0} y1={0} x2={unit * 3} y2={0} />
-            <line className={styles.axisY} x1={0} y1={0} x2={0} y2={unit * 3} />
+            <line
+              className={styles.axisX}
+              {...svgLine([0, 0], [unit * 3, 0])}
+            />
+            <line
+              className={styles.axisY}
+              {...svgLine([0, 0], [0, unit * 3])}
+            />
             {showTrail && trail.length > 1 && (
-              <polyline
-                className={styles.trail}
-                points={trail.map((p) => `${p[0]},${p[1]}`).join(" ")}
-              />
+              <polyline className={styles.trail} points={svgPoints(trail)} />
             )}
             {/* Extension lines that the joint angles are measured from (as in Figure 4.1). */}
-            <line className={styles.extension} x1={0} y1={0} x2={ext} y2={0} />
+            <line className={styles.extension} {...svgLine([0, 0], [ext, 0])} />
             <line
               className={styles.extension}
-              x1={p1[0]}
-              y1={p1[1]}
-              x2={p1[0] + ext * Math.cos(a1)}
-              y2={p1[1] + ext * Math.sin(a1)}
+              {...svgLine(p1, [
+                p1[0] + ext * Math.cos(a1),
+                p1[1] + ext * Math.sin(a1),
+              ])}
             />
             <line
               className={styles.extension}
-              x1={p2[0]}
-              y1={p2[1]}
-              x2={p2[0] + ext * Math.cos(a12)}
-              y2={p2[1] + ext * Math.sin(a12)}
+              {...svgLine(p2, [
+                p2[0] + ext * Math.cos(a12),
+                p2[1] + ext * Math.sin(a12),
+              ])}
             />
             <path className={styles.arc} d={arcPath([0, 0], arcR, 0, a1)} />
             <path className={styles.arc} d={arcPath(p1, arcR, a1, a12)} />
             <path className={styles.arc} d={arcPath(p2, arcR, a12, a123)} />
-            <polyline
-              className={styles.links}
-              points={points.map((p) => `${p[0]},${p[1]}`).join(" ")}
-            />
+            <polyline className={styles.links} points={svgPoints(points)} />
             {points.slice(0, 3).map((p, i) => (
               <circle
                 key={i}
                 className={styles.joint}
-                cx={p[0]}
-                cy={p[1]}
-                r={unit * 0.45}
+                {...svgCircle(p, unit * 0.45)}
               />
             ))}
             {/* End-effector frame {4}, rotated by phi. */}
             <line
               className={styles.axisX}
-              x1={tip[0]}
-              y1={tip[1]}
-              x2={tip[0] + unit * 2.2 * Math.cos(pose.phi)}
-              y2={tip[1] + unit * 2.2 * Math.sin(pose.phi)}
+              {...svgLine(tip, [
+                tip[0] + unit * 2.2 * Math.cos(pose.phi),
+                tip[1] + unit * 2.2 * Math.sin(pose.phi),
+              ])}
             />
             <line
               className={styles.axisY}
-              x1={tip[0]}
-              y1={tip[1]}
-              x2={tip[0] - unit * 2.2 * Math.sin(pose.phi)}
-              y2={tip[1] + unit * 2.2 * Math.cos(pose.phi)}
+              {...svgLine(tip, [
+                tip[0] - unit * 2.2 * Math.sin(pose.phi),
+                tip[1] + unit * 2.2 * Math.cos(pose.phi),
+              ])}
             />
-            <circle
-              className={styles.tip}
-              cx={tip[0]}
-              cy={tip[1]}
-              r={unit * 0.3}
-            />
+            <circle className={styles.tip} {...svgCircle(tip, unit * 0.3)} />
           </g>
           <text
             className={styles.label}
             {...label([0, 0], -unit * 1.2, unit * 1.6)}
-            fontSize={unit * 0.9}
+            fontSize={svgNum(unit * 0.9)}
           >
             {"{0}"}
           </text>
           <text
             className={styles.label}
             {...label(tip, unit * 0.6, -unit * 0.8)}
-            fontSize={unit * 0.9}
+            fontSize={svgNum(unit * 0.9)}
           >
             {"{4}"}
           </text>
           <text
             className={styles.label}
             x={0}
-            y={reach + unit * 1.2}
+            y={svgNum(reach + unit * 1.2)}
             textAnchor="middle"
-            fontSize={unit * 0.7}
+            fontSize={svgNum(unit * 0.7)}
           >
             최대 도달거리 L₁ + L₂ + L₃
           </text>
