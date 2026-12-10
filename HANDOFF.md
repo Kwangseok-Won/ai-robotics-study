@@ -1,6 +1,6 @@
 # HANDOFF
 
-마지막 갱신: 2026-12-10 13:25 KST. 작업자: Hermes 데스크톱 앱.
+마지막 갱신: 2026-12-10 14:20 KST. 작업자: Hermes 데스크톱 앱.
 
 ## YOLO 로봇 팔 수업 수정 (2026-12-06)
 
@@ -102,7 +102,11 @@
   - Hermes의 `browser_exec`는 `ModuleNotFoundError: No module named 'cdp_use'`로 열리지 않아서, 학습자의 브라우저와 따로 띄운 headless Edge(임시 프로필)를 CDP로 움직여 확인했습니다.
   - PR #15 리뷰 1차(Copilot, 지적 2개): `AGENTS.md`의 표기 규칙대로 수업, 위젯(접근성 이름 포함), README의 "장면"을 `Scene`으로 바꿨습니다. `rolloutClearance`는 안쪽 반복에서 거리의 제곱만 비교하고 제곱근은 끝에 한 번만 구합니다. 제곱근은 단조이고 정확히 반올림되므로 결과는 비트까지 같고, kinematics 시험 126개가 그대로 통과합니다.
   - PR #15 리뷰 2차(Copilot, 지적 1개): 속도 공간의 후보 점이 마우스로만 눌렸습니다. `detect-and-reach.tsx`의 관례대로 점마다 `role="button"`, `aria-pressed`, 접근성 이름(명령과 남김, 버림, 고른 후보)을 붙이고 Enter와 Space로 고르게 했습니다. 점이 105개라서 Tab 정지는 살펴보는 점 하나만 두고(roving tabindex), 화살표 키로 옆 후보로 옮깁니다. 속도 공간 SVG의 역할은 `img`에서 `group`으로 바꿨습니다. 두 사이트의 정적 빌드에서 Tab, 화살표, Enter, 초점 표시, 단계별 접근성 이름을 CDP 키 입력으로 확인했습니다.
-  - 1차 수정은 push(`04fee28`)했지만, 2차 수정의 push, 지적별 답글과 스레드 resolve, merge는 하지 못했습니다. 이 작업은 백그라운드 알림으로 시작된 차례에서 했고, Hermes가 사용자가 없는 차례의 원격 쓰기(`gh api` 쓰기, merge)를 막았기 때문입니다. 다음 단계는 push, 세 지적에 답글과 resolve, Copilot 3차 리뷰 확인, squash merge, Pages 확인입니다.
+  - 1차 수정은 push(`04fee28`)했지만, 2차 수정의 push, 지적별 답글과 스레드 resolve, merge는 하지 못했습니다. 이 작업은 백그라운드 알림으로 시작된 차례에서 했고, Hermes가 사용자가 없는 차례의 원격 쓰기(`gh api` 쓰기, merge)를 막았기 때문입니다.
+  - 2026-12-10 14:10쯤 2차 수정(`940e570`)을 push하고, 세 지적에 답글을 달고 스레드를 모두 resolve했습니다.
+  - 학습자의 말(2026-12-10 14:00쯤): "원래 방금 프롬프트는 [materials-integration](https://claude.ai/code/cshk_01DEkCU2pKfVHadg7G1sWeo9A7Q61nBdfocZJSgQ5dL8X4) 세션의 [로봇 수업 자습서](https://claude.ai/artifact/EJQbqmUDagJbcfaXXuV5xd) 로 통합시켰어야 했는데, 실수로 ai-robotics-study로 결과물이 들어가버렸다. 이미 제작된 걸 없애는 것은 아까우니깐 지우지 말고, 대신에 `materials-integration` 컨텍스트를 태워서 `로봇 수업 자습서` 로 통합시키시오."
+  - 그래서 수업 7은 지우지 않고 PR #15로 열어 둡니다. merge와 배포는 학습자가 따로 말할 때까지 하지 않습니다.
+  - 자습서 통합은 materials-integration 세션(학습자 PC에서 도는 세션, 비공개 저장소의 `self-study/`)에 맡겼습니다. 14:15에 그 세션에 학습자의 말과 인수인계 파일 위치를 보냈습니다. 인수인계 파일은 학습자 PC의 `C:\opt\hermes\work\dwa\HANDOFF-dwa.md`이고 공개 저장소에는 올리지 않습니다. 세션은 이 파일을 읽고 `self-study/dwa/`에 그림 풀이 페이지를 만들기 시작했습니다.
 - 42번: 2026-12-10 학습자 PC에서 시험했습니다.
   - ieee.org: curl은 www.ieee.org와 ieeexplore.ieee.org에서 내용이 없는 HTTP 202를 받았습니다. spectrum.ieee.org와 standards.ieee.org는 curl로 열렸습니다. 별도 프로필의 headless Edge는 IEEE Xplore에서 "Unusual Traffic Detected (Error 418)"를 받았습니다. FlareSolverr(Retrieval fallback 2번)는 4초 만에 논문 페이지(HTTP 200)를 받았고, 그 안의 서지 정보로 권, 호, 쪽, DOI를 확인했습니다. 학습자 브라우저(1번)는 Allow를 눌러야 해서 쓰지 않았습니다.
   - ros.org: curl의 기본 User-Agent로는 www.ros.org, docs.ros.org(Rolling, Lyrical), wiki.ros.org, index.ros.org, answers.ros.org, roscon.ros.org가 HTTP 200으로 열렸습니다. 브라우저처럼 보이는 User-Agent를 보내면 index.ros.org를 뺀 곳이 Anubis 확인 화면("Making sure you're not a bot!")을 돌려주었습니다. discourse.ros.org는 discourse.openrobotics.org로 넘어갑니다. navigation.ros.org는 DNS에서 찾지 못했습니다.
