@@ -1,6 +1,14 @@
 "use client"
 
-import { useEffect, useId, useMemo, useState, type ReactNode } from "react"
+import {
+  useEffect,
+  useId,
+  useMemo,
+  useRef,
+  useState,
+  type KeyboardEvent,
+  type ReactNode,
+} from "react"
 
 import {
   DECK_DWA,
@@ -98,6 +106,31 @@ function arcShape(v: number, w: number): string {
 function status(c: DwaCandidate): "ok" | "hit" | "near" {
   if (c.collides) return "hit"
   return c.feasible ? "ok" : "near"
+}
+
+const FATE = {
+  ok: "남김",
+  hit: "버림: 닿음",
+  near: "버림: 빠르기에 비해 가까움",
+} as const
+
+/** Accessible name of a candidate point: its command and, from stage 2, its fate. */
+function candidateLabel(
+  c: DwaCandidate,
+  stage: Stage,
+  isBest: boolean
+): string {
+  const command = `후보 v ${fmt(c.v)} m/s, ω ${fmt(c.w)} rad/s`
+  if (stage === 1) return command
+  return `${command}, ${isBest ? "고른 후보" : FATE[status(c)]}`
+}
+
+/** Arrow keys move the inspected candidate: up is a faster v, right a larger ω. */
+const ARROW_STEP: Readonly<Record<string, readonly [number, number]>> = {
+  ArrowUp: [1, 0],
+  ArrowDown: [-1, 0],
+  ArrowRight: [0, 1],
+  ArrowLeft: [0, -1],
 }
 
 /* ---------------------------------- Slider ---------------------------------- */
@@ -254,11 +287,39 @@ function VelocitySpace({
     stage === 3 && decision.best >= 0
       ? decision.candidates[decision.best]
       : undefined
+  // Only the inspected point is in the tab order; the arrow keys move it, and
+  // the point that becomes inspected takes the focus (roving tabindex).
+  const svgRef = useRef<SVGSVGElement>(null)
+  const focusNext = useRef<number | null>(null)
+  useEffect(() => {
+    if (focusNext.current === null) return
+    svgRef.current
+      ?.querySelector<SVGGElement>(`[data-cand="${focusNext.current}"]`)
+      ?.focus()
+    focusNext.current = null
+  }, [selected.iv, selected.iw])
+  const onCandKey = (c: DwaCandidate) => (e: KeyboardEvent<SVGGElement>) => {
+    if (e.key === "Enter" || e.key === " ") {
+      e.preventDefault()
+      onSelect(c)
+      return
+    }
+    const step = ARROW_STEP[e.key]
+    if (!step) return
+    e.preventDefault()
+    const iv = Math.max(0, Math.min(robot.nV - 1, c.iv + step[0]))
+    const iw = Math.max(0, Math.min(robot.nW - 1, c.iw + step[1]))
+    const next = decision.candidates.find((k) => k.iv === iv && k.iw === iw)
+    if (!next || next.index === c.index) return
+    focusNext.current = next.index
+    onSelect(next)
+  }
   return (
     <svg
+      ref={svgRef}
       viewBox={VEL_VIEWBOX}
-      role="img"
-      aria-label="속도 공간. 가로축은 각속도 ω, 세로축은 선속도 v입니다. 로봇이 낼 수 있는 전체, 동적 윈도, 윈도 안의 후보, 지금 속도를 그립니다."
+      role="group"
+      aria-label={`속도 공간. 가로축은 각속도 ω, 세로축은 선속도 v입니다. 로봇이 낼 수 있는 전체, 동적 윈도, 윈도 안의 후보 ${decision.candidates.length}개, 지금 속도를 그립니다. 후보 점은 눌러서 고르고, 화살표 키로 옆 후보로 옮겨 갈 수 있습니다.`}
     >
       <rect
         {...rect(-robot.wMax, robot.wMax, robot.vMin, robot.vMax)}
@@ -351,8 +412,19 @@ function VelocitySpace({
         const s = stage === 1 ? "plain" : status(c)
         const x = X(c.w)
         const y = Y(c.v)
+        const inspected = c.iv === selected.iv && c.iw === selected.iw
         return (
-          <g key={c.index} className={`cand ${s}`} onClick={() => onSelect(c)}>
+          <g
+            key={c.index}
+            className={`cand ${s}`}
+            role="button"
+            tabIndex={inspected ? 0 : -1}
+            aria-pressed={inspected}
+            aria-label={candidateLabel(c, stage, c.index === best?.index)}
+            data-cand={c.index}
+            onClick={() => onSelect(c)}
+            onKeyDown={onCandKey(c)}
+          >
             <circle
               {...svgCircle([x, y], dot + (zoom ? 3.5 : 1.5))}
               className="hit-area"
@@ -1315,6 +1387,13 @@ export function DynamicWindowApproach() {
         }
         .panel :global(.cand) {
           cursor: pointer;
+        }
+        .panel :global(.cand:focus) {
+          outline: none;
+        }
+        .panel :global(.cand:focus-visible .hit-area) {
+          stroke: var(--dwa-accent);
+          stroke-width: 2;
         }
         .panel :global(.hit-area) {
           fill: transparent;
