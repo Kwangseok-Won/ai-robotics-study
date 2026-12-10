@@ -1,0 +1,759 @@
+---
+title: 동적 윈도 방식(DWA)으로 속도 고르기
+sidebar_position: 8
+description: 교안 「추정과제어」 81쪽의 속도 공간 그림을 따라, 동적 윈도 방식(DWA)이 가속도 한계 안의 (v, ω) 후보를 굴려 보고, 버리고, 고르는 과정을 실습하고 원 논문의 정의와 비교합니다.
+---
+
+# 동적 윈도 방식(DWA)으로 속도 고르기
+
+:::info[교안과 교재]
+
+- 교안: SeSAC 「추정과제어」 5일차 보충(24\~25차시) 81쪽 「그림 읽기: 할 수 있는 움직임만 놓고 고르기: DWA」(23차시, 원본 덱 34장). 80쪽, 82\~85쪽, 89쪽을 함께 봅니다.
+- 교안의 교재: 『파이썬 완전 백과사전』 3권 14.5절과 예제 `동적창.py`, `b09_dwa_fan.py`([playideas/python-book](https://github.com/playideas/python-book/tree/ef89393f254f7315fe31dcdd8f7fc12eabe488b8/build-src/vol3/v3c14), 커밋 ef89393)
+- 논문: Dieter Fox, Wolfram Burgard, Sebastian Thrun, "The dynamic window approach to collision avoidance", IEEE Robotics & Automation Magazine 4(1), 23\~33쪽, 1997. 식과 그림 번호는 CMU 로봇 연구소가 공개한 [저자 원고](https://publications.ri.cmu.edu/storage/publications/pub_files/pub1/fox_dieter_1997_1/fox_dieter_1997_1.pdf)(23쪽)를 따릅니다.
+- Modern Robotics: 13.3.1절의 식 (13.18)(526쪽)과 그림 13.11(527쪽), 10.4.2절의 그림 10.14(374쪽)(2017년 5월 공개본)
+- 보충 자료: 영문 위키백과, 로봇소프트웨어개발기사 필기(WikiDocs)의 1.3절 로봇 충돌회피
+
+:::
+
+## 이번 수업에서 할 일
+
+교안 81쪽은 동적 윈도 방식(DWA, dynamic window approach)이 다음 명령을 어디에서 고르는지 보여 주는 그림입니다.
+이 수업은 그 그림을 한 요소씩 읽고, 같은 계산을 위젯과 코드로 다시 해 봅니다.
+
+1. 속도 공간의 점 하나가 명령 $(v, \omega)$ 하나이고, 그 명령을 계속 내면 로봇이 원호를 그린다는 것을 확인합니다.
+2. 81쪽의 큰 청록 칸, 노란 창, 후보 $7 \times 15 = 105$개, 빨간 점을 숫자로 다시 계산합니다.
+3. 81쪽 ⑤의 문장 하나를 바로잡습니다.
+4. 교안 코드가 105개 가운데 56개를 버리고 $(v, \omega) = (0.4, -0.3)$을 고르는 과정을 따라갑니다(82\~84쪽).
+5. 원 논문의 허용 속도와 목적함수를 교안 코드와 비교합니다.
+
+교안과 교재는 dynamic window를 "동적 창"으로 옮깁니다.
+이 저장소는 [용어집](/lessons/glossary)의 규칙에 따라 로봇소프트웨어개발기사 수험서의 표기인 "동적 윈도"를 씁니다.
+81쪽의 "노란 창"이 이 수업의 동적 윈도입니다.
+
+## DWA가 맡는 일
+
+교안 80쪽은 경로 계획을 둘로 나눕니다.
+전역 경로계획(global path planning)은 방 전체 지도에서 가끔 목적지까지의 경로를 만듭니다.
+지역 경로계획(local path planning)은 로봇 둘레 몇 m만 보고, 1초에 10\~20번 지금 낼 선속도 $v$와 각속도 $\omega$를 정합니다.
+DWA는 지역 경로계획의 한 방법입니다.
+방금 센서로 본 장애물과 로봇의 속도, 가속도 한계를 함께 봅니다.
+
+DWA는 Dieter Fox, Wolfram Burgard, Sebastian Thrun이 1997년 논문으로 발표했습니다.
+논문은 이 방법으로 로봇 RHINO를 사람이 다니는 곳에서 최고 95 cm/s로 안전하게 움직였다고 씁니다.
+논문의 요약을 따라가면 DWA는 두 단계입니다.
+
+1. 명령을 속도 공간에서 직접 찾습니다. 짧은 시간 안에 낼 수 있는 속도만 남기고, 그 가운데 장애물 앞에서 멈출 수 있는 속도만 봅니다.
+2. 남은 속도 가운데 목적함수(objective function)가 가장 큰 속도를 고릅니다.
+
+영문 위키백과의 [Dynamic window approach](https://en.wikipedia.org/w/index.php?title=Dynamic_window_approach&oldid=1364437479) 문서도 탐색 공간을 만드는 단계와 그 안에서 가장 좋은 해를 고르는 단계로 설명합니다.
+이 문서는 몇 문장뿐인 짧은 문서라서 자세한 내용은 논문과 교안 코드로 봅니다.
+
+## 속도 공간: 점 하나가 명령 하나
+
+교안의 로봇은 두 바퀴 차동구동 로봇이고, 내리는 명령은 선속도 $v$(m/s)와 각속도 $\omega$(rad/s) 두 개입니다.
+Modern Robotics 13.3.1절은 이런 로봇의 운동을 식 (13.18)로 씁니다(526쪽).
+
+$$
+\dot q =
+\begin{bmatrix} \dot\phi \\ \dot x \\ \dot y \end{bmatrix}
+=
+\begin{bmatrix} 0 & 1 \\ \cos\phi & 0 \\ \sin\phi & 0 \end{bmatrix}
+\begin{bmatrix} v \\ \omega \end{bmatrix}
+$$
+
+$\phi$는 로봇이 바라보는 방향입니다. 교안 코드는 같은 각을 θ로 씁니다.
+$\omega > 0$이면 왼쪽(반시계 방향)으로 돕니다.
+교재 13.3.1.4절은 유니사이클, 차동구동 로봇, 자동차가 모두 이 식으로 쓰이고, 셋의 차이는 $(v, \omega)$에 걸리는 한계뿐이라고 설명합니다.
+
+자세 $(x_0, y_0, \phi_0)$에서 같은 $(v, \omega)$를 $t$초 동안 내면 식 (13.18)의 해는 다음과 같습니다($\omega \ne 0$).
+
+$$
+\begin{aligned}
+x(t) &= x_0 + \frac{v}{\omega}\bigl(\sin(\phi_0 + \omega t) - \sin\phi_0\bigr) \\
+y(t) &= y_0 - \frac{v}{\omega}\bigl(\cos(\phi_0 + \omega t) - \cos\phi_0\bigr) \\
+\phi(t) &= \phi_0 + \omega t
+\end{aligned}
+$$
+
+미분하면 $\dot x = v\cos\phi$, $\dot y = v\sin\phi$, $\dot\phi = \omega$가 바로 나옵니다.
+이 점은 중심이 $\bigl(x_0 - \tfrac{v}{\omega}\sin\phi_0,\ y_0 + \tfrac{v}{\omega}\cos\phi_0\bigr)$이고 반지름이 $|v/\omega|$인 원 위를 움직입니다.
+$\omega = 0$이면 원 대신 곧은 선을 따라 갑니다.
+교안 83쪽의 "후보 하나 = 원호 하나"가 이 뜻입니다.
+예를 들어 $(0.4, -0.3)$은 반지름 $0.4 / 0.3 = 1.33$ m인 원을 따라 오른쪽으로 돌고, 1.5초 동안 0.6 m를 가며 방향이 $0.45$ rad($25.8°$) 바뀝니다.
+
+속도 공간은 가로축과 세로축에 $\omega$와 $v$를 놓은 평면입니다.
+평면의 점 하나가 명령 하나이고, 그 명령으로 그리는 원호 하나입니다.
+원점을 지나는 같은 직선 위의 점들은 $v/\omega$가 같으므로 같은 원을 다른 빠르기로 갑니다.
+위젯의 속도 공간에 그린 점선이 이 직선입니다.
+
+축을 읽을 때 두 가지를 조심합니다.
+
+- 교안 81쪽과 논문의 그림은 가로축이 $\omega$, 세로축이 $v$입니다. Modern Robotics의 그림 13.11과 10.14는 가로축이 $v$, 세로축이 $\omega$입니다.
+- 교안 코드와 Modern Robotics는 $\omega > 0$을 왼쪽 회전으로 봅니다. 논문은 예 3(그림 7)의 설명에서 양의 회전 속도가 오른쪽으로 도는 곡선을 만든다고 씁니다. 그래서 논문의 그림은 교안의 그림과 왼쪽, 오른쪽이 뒤바뀌어 있습니다.
+
+## 교안 81쪽 그림 읽기
+
+81쪽의 그림에는 네 가지가 있습니다.
+
+| 81쪽의 표시    | 뜻                                                         | 값                                                     |
+| -------------- | ---------------------------------------------------------- | ------------------------------------------------------ |
+| 큰 청록 칸     | 로봇이 낼 수 있는 속도 전체 $V_s$                          | $0 \le v \le 0.5$ m/s, $-1.5 \le \omega \le 1.5$ rad/s |
+| 노란 창        | 동적 윈도 $V_d$. 다음 제어 주기 0.1초 안에 낼 수 있는 속도 | $0.3 \le v \le 0.5$, $-0.3 \le \omega \le 0.3$         |
+| 검은 점 7 × 15 | 노란 창 안에 격자로 놓은 후보 105개                        | $v$ 7개, $\omega$ 15개                                 |
+| 빨간 점        | 지금 속도                                                  | $(v, \omega) = (0.4, 0.0)$                             |
+
+### 큰 청록 칸: 로봇이 낼 수 있는 전체
+
+교안 코드는 $v$를 0\~0.5 m/s, $\omega$를 $-1.5$\~$1.5$ rad/s로 제한합니다.
+$v$의 아래쪽 한계가 0인 까닭은 코드의 주석대로 "후진은 복구 행동에서만" 하기 때문입니다.
+두 한계를 따로 두었으므로 $V_s$는 직사각형입니다.
+
+Modern Robotics 그림 13.11(527쪽)은 같은 집합을 로봇마다 다르게 그립니다.
+유니사이클은 직사각형이고, 차동구동 로봇은 마름모입니다.
+차동구동 로봇에서는 바퀴 하나의 속도 한계가 $v$와 $\omega$를 함께 묶기 때문입니다.
+교안 코드는 이 결합을 무시하고 직사각형으로 단순화했습니다.
+
+### 노란 창: 동적 윈도
+
+모터가 낼 수 있는 가속도에는 한계가 있습니다.
+지금 속도가 $(v_a, \omega_a)$이고, 선가속도 한계가 $\dot v$, 각가속도 한계가 $\dot\omega$, 제어 주기가 $\Delta t$이면 다음 주기에 낼 수 있는 속도는 다음 범위입니다.
+논문의 식 (15)이고, 논문은 $\Delta t$를 $t$로 씁니다.
+
+$$
+V_d = \bigl\{ (v, \omega) \bigm| v \in [v_a - \dot v\,\Delta t,\ v_a + \dot v\,\Delta t] \ \wedge\ \omega \in [\omega_a - \dot\omega\,\Delta t,\ \omega_a + \dot\omega\,\Delta t] \bigr\}
+$$
+
+교안 코드는 이 범위를 $V_s$로 한 번 더 자릅니다.
+81쪽의 값 $v_a = 0.4$, $\omega_a = 0$, $\dot v = 1.0$ m/s², $\dot\omega = 3.0$ rad/s², $\Delta t = 0.1$ s를 넣으면 다음과 같습니다.
+
+$$
+\begin{aligned}
+v &\in [\max(0,\ 0.4 - 1.0 \times 0.1),\ \min(0.5,\ 0.4 + 1.0 \times 0.1)] = [0.3,\ 0.5] \\
+\omega &\in [\max(-1.5,\ 0 - 3.0 \times 0.1),\ \min(1.5,\ 0 + 3.0 \times 0.1)] = [-0.3,\ 0.3]
+\end{aligned}
+$$
+
+노란 창의 넓이는 $0.2 \times 0.6 = 0.12$로, 청록 칸 $0.5 \times 3.0 = 1.5$의 8%입니다.
+84쪽의 제목 "창이 생각보다 좁다"가 이 뜻입니다.
+
+윈도는 지금 속도를 가운데에 둡니다.
+$V_s$의 가장자리에 닿으면 잘려서 한쪽으로 치우칩니다.
+예를 들어 지금 $v_a = 0.45$이면 $v$의 범위는 $0.35$\~$0.5$입니다.
+지금 속도가 바뀌면 윈도도 함께 옮겨 가므로 "동적" 윈도라고 부릅니다.
+
+### 검은 점: 후보 105개
+
+교안 코드는 윈도의 $v$ 범위를 7개, $\omega$ 범위를 15개로 고르게 나눕니다(`np.linspace`).
+
+- $v$: 0.300, 0.333, 0.367, 0.400, 0.433, 0.467, 0.500 (간격 $0.2 / 6 = 0.0333$ m/s)
+- $\omega$: $-0.300$부터 $0.300$까지 (간격 $0.6 / 14 = 0.0429$ rad/s)
+
+두 목록의 모든 짝이 후보이므로 $7 \times 15 = 105$개입니다.
+$v = 0.4$는 넷째, $\omega = 0$은 여덟째 값이라서 지금 속도를 그대로 유지하는 명령도 후보에 들어 있습니다.
+
+### 빨간 점: 지금 속도
+
+빨간 점 $(0.4, 0.0)$은 로봇이 지금 0.4 m/s로 곧게 달리고 있다는 뜻입니다.
+노란 창은 이 점을 가운데에 두고 위아래로 $\dot v\,\Delta t = 0.1$, 좌우로 $\dot\omega\,\Delta t = 0.3$만큼 퍼집니다.
+위쪽 끝은 $V_s$의 한계 0.5와 겹칩니다.
+
+### 왜 윈도인가: ⑤ 바로잡기
+
+81쪽 ⑤는 0.4 m/s로 달리는 로봇이 가속도 한계 때문에 "0.1초 뒤에 0이나 0.5m/s를 낼 수 없다"고 씁니다.
+0에 대해서는 맞고, 0.5에 대해서는 틀립니다.
+$0.4 + 1.0 \times 0.1 = 0.5$이므로 0.5 m/s는 노란 창의 위쪽 끝이고, 같은 쪽 ②도 창을 0.3\~0.5로 적습니다.
+그림에서 맨 윗줄의 점 15개가 바로 $v = 0.5$인 후보입니다.
+바르게 쓰면 다음과 같습니다.
+
+> 0.4 m/s로 달리는 로봇은 가속도 한계 1.0 m/s² 때문에 0.1초 뒤에 0.3\~0.5 m/s만 낼 수 있습니다. 0 m/s처럼 0.3 m/s보다 느린 속도는 낼 수 없습니다.
+
+교재 14.5절에도 같은 내용의 문장이 있습니다.
+0.4 m/s에서 멈추려면 가장 세게 감속해도 $0.4 / 1.0 = 0.4$초와 $0.4^2 / (2 \times 1.0) = 0.08$ m가 필요합니다.
+
+81쪽 ⑥의 비유처럼, 운전자는 핸들과 페달의 조합 몇 개만 머릿속으로 굴려 봅니다.
+로봇은 105개를 모두 굴려 봅니다.
+
+## 인터랙티브 실습: 81쪽 그림 움직여 보기
+
+위젯의 첫 그림은 81쪽의 속도 공간이고, 둘째 그림은 84쪽처럼 위에서 본 장면입니다.
+화면이 넓으면 두 그림이 나란히 놓입니다.
+두 그림은 같은 후보를 씁니다.
+장면은 `b09_dwa_fan.py`와 같습니다. 로봇은 원점에서 $+x$를 보고 0.4 m/s로 달리고, 1.1 m 앞에 반지름 0.25 m인 기둥이 있고, 목표점은 2.5 m 앞입니다.
+기둥의 중심은 길보다 조금 위인 $y = 0.05$에 있고, 라이다가 본 것처럼 둘레의 점 40개로 나타냅니다.
+위쪽 버튼으로 교안의 세 단계(윈도와 후보, 버리기, 고르기)를 차례로 볼 수 있습니다.
+속도 공간의 점을 누르거나 **v 번호**, **ω 번호**로 살펴볼 후보를 고릅니다.
+
+<DynamicWindowApproach />
+
+순서대로 해 보십시오.
+
+1. 처음 화면은 **① 윈도와 후보**입니다. 상태 줄은 "동적 윈도 v 0.300 \~ 0.500 m/s, ω -0.300 \~ 0.300 rad/s 안의 후보 105개를 1.5초씩 굴려 봅니다."입니다. 아래 표의 **v의 범위**와 **ω의 범위**에서 윈도의 계산을 확인하십시오.
+2. **윈도 확대**를 누르고 맨 위 가운데 점을 누르십시오(**v 번호** 7, **ω 번호** 8). 살펴보는 후보는 $(0.500, 0.000)$이고, 궤적 모양은 "곧은 선", 1.5초 동안 가는 길이는 0.750 m입니다. 장면의 점선 궤적이 기둥 쪽으로 곧게 갑니다.
+3. **② 버리기**를 누르십시오. 상태 줄은 "후보 105개 가운데 56개를 버리고 49개를 남겼습니다."이고, **버린 후보**는 "56개 (닿음 28, 빠르기에 비해 가까움 28)"입니다. 살펴보는 $(0.500, 0.000)$은 "버림: 1.5초 안에 몸이 기둥에 닿습니다(여유 거리 -0.096 m ≤ 0)."입니다.
+4. **v 번호**를 5, **ω 번호**를 1로 바꾸십시오. $(0.433, -0.300)$은 기둥에 닿지 않지만 "버림: v 0.433 > √(2 × 1.00 × 0.067) = 0.365. 제동 거리 0.094 m가 여유 거리보다 깁니다."입니다.
+5. **③ 고르기**를 누르고 **고른 후보 살펴보기**를 누르십시오. **고른 명령**은 "v 0.400 m/s, ω -0.300 rad/s (반지름 1.33 m인 원, 오른쪽으로 돎)"이고, **점수**는 "-1.927 + 0.064 + 0.160 = -1.703"입니다. 장면의 파란 궤적이 84쪽 그림처럼 기둥 아래로 비켜 갑니다.
+6. **기둥 중심의 y**를 $-0.05$로 바꾸십시오. 버린 후보는 그대로 56개이고, 고른 명령은 $\omega = 0.300$으로 왼쪽(위)으로 비킵니다. 교안 87쪽 직접 실행 셋째 줄의 첫 번째 변경입니다.
+7. **교안 81쪽의 값으로**를 누르고 **처음 선속도 v**를 0.20으로 바꾸십시오. 윈도는 $v$ 0.100\~0.300으로 내려가고, 버린 후보는 0개, 고른 명령은 $(0.300, -0.171)$입니다. 87쪽 같은 줄의 두 번째 변경입니다. 느리게 달리면 제동 거리가 짧아서 기둥 가까이 지나가도 버리지 않습니다.
+8. 다시 **교안 81쪽의 값으로**를 누르고 **한 주기 진행**을 누르십시오. 지금 속도가 $(0.400, -0.300)$으로 바뀌고, 윈도도 $\omega$ $-0.600$\~$0.000$으로 옮겨 갑니다. 이번에는 44개를 버리고 $(0.500, -0.600)$을 고릅니다.
+9. **계속 진행**을 누르십시오. 로봇은 0.1초마다 다시 고르면서 기둥 아래로 돌아가고, 상태 줄에 "79번째 주기(7.9초)에 목표점 0.1 m 안에 들어왔습니다."가 나옵니다.
+10. **굴려 보는 시간**을 3.0 s로 바꾸십시오. 3초 뒤까지 보면 기둥에 닿는 후보가 늘어 105개 가운데 104개를 버리고, 남은 하나 $(0.300, -0.300)$을 고릅니다.
+
+## 굴려 보고 버리기: 교안 코드의 규칙
+
+교안 82쪽의 다섯 단계 가운데 1\~3단계입니다.
+
+### 1.5초 굴려 보기
+
+후보마다 같은 $(v, \omega)$를 1.5초 동안 낸다고 보고, 0.1초 간격으로 15걸음 움직여 봅니다.
+한 걸음은 먼저 돌고 그다음 나아갑니다($\delta t = 0.1$ s).
+
+$$
+\phi_{k+1} = \phi_k + \omega\,\delta t, \qquad
+x_{k+1} = x_k + v\cos\phi_{k+1}\,\delta t, \qquad
+y_{k+1} = y_k + v\sin\phi_{k+1}\,\delta t
+$$
+
+이 꺾은선의 꼭짓점은 모두 한 원 위에 있습니다. 81쪽의 후보에서 그 원의 반지름은 정확한 반지름 $|v/\omega|$와 0.01% 안에서 같습니다.
+그래서 굴려 본 궤적은 앞에서 본 원호를 거의 그대로 따라갑니다.
+
+### 여유 거리와 두 가지 버림
+
+장애물은 로봇에서 3 m 안에 있는 라이다 점만 씁니다.
+굴려 본 15개 자세 $p_k$와 장애물 점 $o_j$ 사이의 거리 가운데 가장 작은 값에서 몸의 반지름 0.2 m를 뺀 것이 여유 거리(clearance) $d_{\min}$입니다.
+
+$$
+d_{\min} = \min_{k, j} \lVert p_k - o_j \rVert - 0.2
+$$
+
+교안 코드는 다음 둘 가운데 하나라도 맞는 후보를 버립니다.
+
+$$
+d_{\min} \le 0 \qquad\text{or}\qquad v > \sqrt{2\,\dot v\,d_{\min}}
+$$
+
+첫째는 1.5초 안에 몸이 장애물에 닿는다는 뜻입니다.
+둘째는 제동 거리(braking distance) $v^2 / (2\dot v)$가 여유 거리보다 길다는 뜻입니다. 교안은 이 거리를 "멈춤 거리"라고 씁니다.
+83쪽의 계산처럼 $v = 0.5$이면 제동 거리는 $0.25 / 2 = 0.125$ m, $v = 0.3$이면 $0.045$ m입니다.
+거꾸로 여유 거리가 0.1 m이면 $\sqrt{2 \times 1 \times 0.1} = 0.447$ m/s까지만 남깁니다.
+
+이 둘째 조건은 "장애물 앞에서 멈출 수 있는가"를 재지 않습니다.
+$d_{\min}$은 궤적이 장애물 옆을 스칠 때의 간격입니다. 궤적을 따라 장애물까지 가는 거리는 재지 않습니다.
+83쪽도 제동 거리는 많아야 0.125 m인데 1.5초 궤적은 0.75 m까지 간다고 지적하고, 이 식이 "빠를수록 넓게 비켜라"는 여유 띠로 일한다고 정리합니다.
+교재 14.5절의 3단계는 "지금 브레이크를 잡아도 장애물 앞에서 못 서는 후보"를 버린다고 적지만, 코드가 실제로 하는 일은 83쪽의 설명과 같습니다.
+
+### 81쪽 장면의 결과
+
+105개 가운데 닿는 후보 28개와 빠르기에 비해 가까운 후보 28개, 모두 56개를 버리고 49개를 남깁니다.
+84쪽의 "105개 후보 중 56개를 버리고"와 같은 수입니다.
+남은 후보는 $v$에 따라 이렇게 나뉩니다.
+
+| $v$ (m/s)    | 0.300 | 0.333 | 0.367 | 0.400 | 0.433 | 0.467 | 0.500 |
+| ------------ | ----: | ----: | ----: | ----: | ----: | ----: | ----: |
+| 남은 후보 수 |    15 |    15 |    15 |     4 |     0 |     0 |     0 |
+
+$v = 0.4$에서 남는 넷은 $\omega = -0.300, -0.257, -0.214, +0.300$입니다.
+기둥이 길보다 위에 있어서 오른쪽(아래)으로 도는 후보가 더 많이 남습니다.
+
+## 점수로 고르기
+
+82쪽의 4, 5단계입니다.
+남은 후보마다 점수를 매기고, 점수가 가장 높은 후보를 다음 0.1초 동안의 명령으로 냅니다.
+버린 후보의 점수는 $-\infty$로 둡니다.
+
+$$
+\mathrm{score}(v, \omega) = -1.0\, d_{\mathrm{goal}} + 0.6 \min(d_{\min},\ 0.5) + 0.4\, v
+$$
+
+$d_{\mathrm{goal}}$은 굴려 본 궤적의 끝점에서 목표점까지의 거리입니다.
+첫째 항은 목표점에 가까워질수록, 둘째 항은 장애물에서 0.5 m까지는 멀수록, 셋째 항은 빠를수록 점수를 올립니다.
+81쪽 장면의 점수가 높은 다섯 후보는 다음과 같습니다.
+
+| 순위 |   $v$ | $\omega$ | $d_{\min}$ (m) | $d_{\mathrm{goal}}$ (m) |    점수 |
+| ---: | ----: | -------: | -------------: | ----------------------: | ------: |
+|    1 | 0.400 |   -0.300 |          0.106 |                   1.927 | -1.7034 |
+|    2 | 0.400 |   -0.257 |          0.094 |                   1.920 | -1.7037 |
+|    3 | 0.400 |   -0.214 |          0.084 |                   1.914 | -1.7039 |
+|    4 | 0.400 |   +0.300 |          0.080 |                   1.927 | -1.7192 |
+|    5 | 0.367 |   -0.214 |          0.129 |                   1.963 | -1.7383 |
+
+1위의 점수는 $-1.927 + 0.6 \times 0.106 + 0.4 \times 0.4 = -1.927 + 0.064 + 0.160 = -1.703$입니다.
+교안 84쪽의 "v 0.4m/s, ω -0.3rad/s → 오른쪽(아래)으로"가 이 후보입니다.
+기둥의 중심이 $y = 0.05$로 길보다 조금 위라서 아래쪽의 여유 거리가 더 큽니다(84쪽).
+
+1위와 2위의 점수 차이는 0.0002뿐입니다.
+무게나 장면이 조금만 달라져도 고르는 후보가 바뀔 수 있다는 뜻입니다.
+기둥을 $y = -0.05$로 옮기면 그림이 위아래로 뒤집혀 $(0.400, +0.300)$을 고릅니다.
+
+DWA는 이 결정을 제어 주기마다 다시 합니다.
+고른 $(0.4, -0.3)$을 0.1초 동안 내면 다음 주기의 윈도는 $\omega$ $-0.6$\~$0.0$으로 옮겨 가고, 그 안에서 다시 105개를 굴려 봅니다.
+같은 장면을 끝까지 돌리면 79번째 주기(7.9초)에 목표점 0.1 m 안에 들어갑니다. 주기마다 잰 몸과 기둥 사이의 간격은 가장 가까울 때 0.047 m입니다.
+
+## 원 논문과 비교하기
+
+### 논문의 정의
+
+저자 원고의 그림 3은 DWA를 다음과 같이 정리합니다.
+
+1. 탐색 공간을 세 번 줄입니다.
+   - 원호(circular trajectories): $(v, \omega)$로 정해지는 원호만 봅니다. 그래서 탐색 공간이 2차원 속도 공간이 됩니다. 다음 한 주기의 속도만 고르고, 그 뒤로는 속도가 그대로라고 봅니다.
+   - 허용 속도(admissible velocities): 원호 위의 가장 가까운 장애물 앞에서 멈출 수 있는 $(v, \omega)$만 남깁니다.
+   - 동적 윈도: 가속도 한계 안에서 짧은 시간 안에 낼 수 있는 속도만 남깁니다.
+2. 남은 속도 가운데 목적함수 $G(v, \omega)$가 가장 큰 속도를 고릅니다.
+
+허용 속도의 집합은 식 (14)입니다.
+
+$$
+V_a = \Bigl\{ (v, \omega) \Bigm| v \le \sqrt{2\,\mathrm{dist}(v, \omega)\,\dot v_b} \ \wedge\ \omega \le \sqrt{2\,\mathrm{dist}(v, \omega)\,\dot\omega_b} \Bigr\}
+$$
+
+$\mathrm{dist}(v, \omega)$는 그 원호를 따라가다 처음 만나는 장애물까지의 거리이고, $\dot v_b$와 $\dot\omega_b$는 제동할 때의 감속도입니다.
+$\omega$의 조건은 길이와 각가속도를 곱하므로 단위가 rad/s가 되지 않습니다. 교안 코드와 이 수업은 $v$의 조건만 씁니다.
+탐색 공간은 세 집합의 교집합입니다(식 (16)).
+
+$$
+V_r = V_s \cap V_a \cap V_d
+$$
+
+목적함수는 식 (13)입니다.
+
+$$
+G(v, \omega) = \sigma\bigl(\alpha \cdot \mathrm{heading}(v, \omega) + \beta \cdot \mathrm{dist}(v, \omega) + \gamma \cdot \mathrm{vel}(v, \omega)\bigr)
+$$
+
+- $\mathrm{heading}$은 $180° - \theta$입니다. $\theta$는 예측한 자세에서 로봇의 방향과 목표점 방향 사이의 각입니다. 예측한 자세는 고른 속도로 한 주기를 간 뒤 가장 세게 감속해서 멈춘 자세입니다.
+- $\mathrm{dist}$는 원호 위의 가장 가까운 장애물까지의 거리이고, 원호 위에 장애물이 없으면 큰 상수입니다.
+- $\mathrm{vel}$은 선속도 $v$ 그대로입니다.
+- 세 항을 0\~1로 정규화합니다. 논문의 예는 $\alpha = 2.0$, $\beta = \gamma = 0.2$를 씁니다. $\sigma$는 가중합을 속도 공간에서 평활해 장애물 옆으로 여유를 더 둡니다.
+
+논문의 로봇은 0.25초마다 이 계산을 했고, 예로 든 가속도는 50 cm/s²와 60 °/s²입니다.
+
+### 교안 코드와 다른 점
+
+| 부분         | 논문(저자 원고)                                                                 | 교안 코드                                                                   |
+| ------------ | ------------------------------------------------------------------------------- | --------------------------------------------------------------------------- |
+| 탐색 공간    | 원호 $(v, \omega)$                                                              | 같음. 1.5초 동안 15걸음으로 굴려 봄                                         |
+| 동적 윈도    | 식 (15), 주기 0.25초                                                            | 같은 식, 주기 0.1초                                                         |
+| 안전 조건    | 원호를 따라 처음 닿는 곳까지의 거리로 $v \le \sqrt{2\,\mathrm{dist}\,\dot v_b}$ | 1.5초 궤적의 여유 거리로 $d_{\min} > 0$, $v \le \sqrt{2\,\dot v\,d_{\min}}$ |
+| 목표 항      | 예측 자세에서 목표 방향과의 각 $\mathrm{heading}$                               | 궤적 끝점에서 목표점까지의 거리 $d_{\mathrm{goal}}$                         |
+| 장애물 항    | 원호 위 장애물까지의 거리 $\mathrm{dist}$                                       | $\min(d_{\min}, 0.5)$                                                       |
+| 속도 항      | $v$                                                                             | $v$                                                                         |
+| 정규화, 평활 | 0\~1 정규화, $\sigma$로 평활                                                    | 없음                                                                        |
+| 무게         | 2.0, 0.2, 0.2                                                                   | 1.0, 0.6, 0.4                                                               |
+| 회전 방향    | $\omega > 0$이 오른쪽                                                           | $\omega > 0$이 왼쪽                                                         |
+
+가장 큰 차이는 안전 조건입니다.
+81쪽 장면에서 논문의 식 (14)를 쓰면 105개 가운데 하나도 버리지 않습니다.
+원호를 따라 기둥에 처음 닿기까지는 가장 짧아도 0.652 m이고, 5개는 원을 한 바퀴 돌아도 닿지 않습니다.
+반면 가장 빠른 0.5 m/s의 제동 거리는 0.125 m라서 모든 후보가 기둥 앞에서 멈출 수 있습니다.
+
+기둥을 향해 곧게 가는 $(0.500, 0.000)$으로 비교하면 이렇습니다.
+
+- 논문: 0.653 m를 가면 닿지만, 그 거리가 제동 거리 0.125 m보다 길어서 허용합니다. 논문의 기준은 지금 감속을 시작하면 닿기 전에 멈출 수 있는가이고, 제어 주기마다 다시 고르기 때문입니다. 대신 목적함수의 $\mathrm{dist}$ 항이 이 후보의 점수를 낮춥니다.
+- 교안 코드: 1.5초 안에 닿으므로($d_{\min} = -0.096$ m) 버립니다.
+
+교안 코드는 "1.5초 안에 닿는가"와 "빠르기에 비해 가까이 스치는가"를 먼저 걸러서 논문보다 보수적으로 고릅니다.
+로봇소프트웨어개발기사 필기의 [1.3 로봇 충돌회피](https://wikidocs.net/475938)는 DWA의 후보가 동적 윈도 안에 있고, $v \le \sqrt{2 d \dot v_b}$로 가장 가까운 장애물 앞에서 멈출 수 있어야 한다고 씁니다. 논문의 식 (14)와 같은 꼴입니다.
+
+### 저자 원고를 읽을 때
+
+저자 원고의 3.2절은 속도를 짧은 구간마다 일정하다고 보고 궤적이 원호의 연결이 된다는 것을 보입니다.
+식 (7)과 (9)는 식 (5)의 적분을 푼 결과인데, 인쇄된 부호가 적분 결과와 반대입니다.
+식 (5)를 직접 적분하면 앞 절에서 쓴 $x(t)$, $y(t)$의 꼴이 나오고, 식 (12)의 원의 관계도 그 부호에서 성립합니다.
+IEEE Xplore의 잡지판은 열어 보지 못해서 같은 부호인지 확인하지 못했습니다.
+
+## 한계
+
+- 정적 가정: 굴려 보는 1.5초 동안 장애물이 그 자리에 있다고 봅니다. 교안 85쪽의 비교에서 DWA는 다가오는 사람과 11번 가운데 1번 부딪혔습니다.
+- 후진이 없습니다. 모든 후보를 버리면 교안 코드는 $(0, 0)$을 내고 멈춥니다.
+- 짧은 시간만 내다봅니다. 로봇소프트웨어개발기사 필기는 짧은 예측 구간 때문에 국소 해에 머물 수 있다고 정리합니다. 그래서 전역 경로계획이 만든 경로와 함께 씁니다.
+- 격자로 고른 105개 사이의 속도는 보지 않습니다. 점수가 0.0002 차이로 갈리는 것처럼 격자와 무게에 따라 결정이 바뀝니다.
+
+## Octave와 Scilab으로 확인하기
+
+아래 스크립트는 81쪽 장면에서 교안 코드와 같은 계산을 합니다.
+윈도와 후보, 버린 후보의 수, 고른 명령과 2위, 위젯 실습의 두 후보, 논문의 식 (14)로 버릴 후보 수, 87쪽 직접 실행의 두 경우를 출력합니다.
+논문의 $\mathrm{dist}(v, \omega)$는 원호를 2 mm씩 따라가며 처음 닿는 구간을 찾고 이분법으로 좁혀서 구합니다.
+저장소 루트에서 실행하십시오.
+
+```matlab title="content/lessons/code/dwa.m"
+% Dynamic window approach (lesson 7): the decision of page 81 of the deck and of
+% b09_dwa_fan.py, computed the way the course book's DWA module does it, and the
+% paper's admissibility test (Fox, Burgard and Thrun 1997, Eq. 14) for comparison.
+% Run from the repository root with GNU Octave:
+%   octave-cli --no-gui --quiet content/lessons/code/dwa.m
+1;
+
+function R = robot()
+  % Limits and settings of the book's DWA module.
+  R.vmin = 0.0;  R.vmax = 0.5;        % m/s, no reverse
+  R.wmax = 1.5;                       % rad/s
+  R.av = 1.0;    R.aw = 3.0;          % m/s^2, rad/s^2
+  R.dt = 0.1;                         % s, control period
+  R.horizon = 1.5;  R.step = 0.1;     % s, rollout length and Euler step
+  R.body = 0.2;                       % m, body radius
+  R.sensor = 3.0;                     % m, obstacle points farther away are ignored
+  R.wgoal = 1.0;  R.wclear = 0.6;  R.wspeed = 0.4;
+end
+
+function y = linspace_np(a, b, n)
+  % numpy.linspace: a + k * step, with the last value set to b.
+  y = a + (0:n - 1) * ((b - a) / (n - 1));
+  y(end) = b;
+end
+
+function P = rollout(R, v, w)
+  % Euler steps from the origin facing +x: turn first, then move.
+  x = 0; y = 0; th = 0;
+  P = zeros(round(R.horizon / R.step), 2);
+  for k = 1:rows(P)
+    th = th + w * R.step;
+    x = x + v * cos(th) * R.step;
+    y = y + v * sin(th) * R.step;
+    P(k, :) = [x y];
+  end
+end
+
+function D = decide(R, v0, w0, goal, obs)
+  D.vs = linspace_np(max(R.vmin, v0 - R.av * R.dt), min(R.vmax, v0 + R.av * R.dt), 7);
+  D.ws = linspace_np(max(-R.wmax, w0 - R.aw * R.dt), min(R.wmax, w0 + R.aw * R.dt), 15);
+  obs = obs(sqrt(sum(obs .^ 2, 2)) < R.sensor, :);
+  [V, W] = meshgrid(D.vs, D.ws);            % rows: w, columns: v
+  D.v = reshape(V', 1, []);                 % numpy's ravel order: v changes fastest
+  D.w = reshape(W', 1, []);
+  n = numel(D.v);
+  D.clear = zeros(1, n);  D.score = zeros(1, n);  D.enddist = zeros(1, n);
+  for k = 1:n
+    P = rollout(R, D.v(k), D.w(k));
+    gap = inf;
+    for j = 1:rows(obs)
+      gap = min(gap, min(sqrt((P(:, 1) - obs(j, 1)) .^ 2 + (P(:, 2) - obs(j, 2)) .^ 2)));
+    end
+    D.clear(k) = gap - R.body;
+    D.enddist(k) = norm(P(end, :) - goal);
+    D.score(k) = -R.wgoal * D.enddist(k) + R.wclear * min(D.clear(k), 0.5) + R.wspeed * D.v(k);
+  end
+  D.touch = ~(D.clear > 0);
+  D.ok = ~D.touch & D.v <= sqrt(2 * R.av * max(D.clear, 0));
+  s = D.score;  s(~D.ok) = -inf;
+  [~, D.best] = max(s);                     % the first maximum, as numpy.argmax
+  D.obs = obs;
+end
+
+function g = gap_on_arc(R, v, w, s, obs)
+  % Gap between the body and the nearest point after s metres on the exact arc.
+  if abs(w) < 1e-9
+    x = s;  y = 0 * s;
+  else
+    r = v / w;  a = s * w / v;
+    x = r * sin(a);  y = r * (1 - cos(a));
+  end
+  g = inf(size(s));
+  for j = 1:rows(obs)
+    g = min(g, sqrt((x - obs(j, 1)) .^ 2 + (y - obs(j, 2)) .^ 2));
+  end
+  g = g - R.body;
+end
+
+function d = arc_dist(R, v, w, obs)
+  % dist(v, w) of the paper: arc length to the first touch on the whole circle
+  % (or line), found with 2 mm steps and refined by bisection; inf if none.
+  if abs(w) < 1e-9
+    L = 2 * R.sensor;
+  else
+    L = 2 * pi * abs(v / w);
+  end
+  s = [0:0.002:L, L];
+  hit = find(gap_on_arc(R, v, w, s, obs) <= 0, 1);
+  if isempty(hit)
+    d = inf;
+    return;
+  end
+  lo = s(hit - 1);  hi = s(hit);
+  for it = 1:50
+    mid = (lo + hi) / 2;
+    if gap_on_arc(R, v, w, mid, obs) <= 0
+      hi = mid;
+    else
+      lo = mid;
+    end
+  end
+  d = hi;
+end
+
+function obs = pillar(cy)
+  a = (0:39)' * (2 * pi / 40);
+  obs = [1.1 + 0.25 * cos(a), cy + 0.25 * sin(a)];
+end
+
+R = robot();
+goal = [2.5 0];
+D = decide(R, 0.4, 0.0, goal, pillar(0.05));
+printf('window: v %.3f .. %.3f m/s, w %.3f .. %.3f rad/s\n', D.vs(1), D.vs(end), D.ws(1), D.ws(end));
+printf('grid: 7 x 15 = %d candidates, steps %.4f m/s and %.4f rad/s\n', ...
+       numel(D.v), D.vs(2) - D.vs(1), D.ws(2) - D.ws(1));
+printf('discarded %d: touch %d, too close %d\n', sum(~D.ok), sum(D.touch), sum(~D.touch & ~D.ok));
+kept = sum(reshape(D.ok, 7, 15), 2)';
+printf('kept per v column (v = 0.300 ... 0.500): %s\n', deblank(sprintf('%d ', kept)));
+b = D.best;
+printf('command: v %.3f m/s, w %.3f rad/s, clearance %.3f m, end to goal %.3f m, score %.4f\n', ...
+       D.v(b), D.w(b), D.clear(b), D.enddist(b), D.score(b));
+s = D.score;  s(~D.ok) = -inf;  s(b) = -inf;
+[~, b2] = max(s);
+printf('runner-up: v %.3f m/s, w %.3f rad/s, score %.4f\n', D.v(b2), D.w(b2), D.score(b2));
+k = find(abs(D.v - 0.5) < 1e-12 & abs(D.w) < 1e-12);
+printf('straight (%.3f, %.3f): clearance %.3f m -> touch; along the line it touches after %.3f m\n', ...
+       D.v(k), D.w(k), D.clear(k), arc_dist(R, D.v(k), D.w(k), D.obs));
+k = find(abs(D.v - D.vs(5)) < 1e-12 & abs(D.w - D.ws(1)) < 1e-12);
+printf('(%.3f, %.3f): clearance %.3f m, sqrt(2*1.0*%.3f) = %.3f < %.3f -> too close\n', ...
+       D.v(k), D.w(k), D.clear(k), D.clear(k), sqrt(2 * R.av * D.clear(k)), D.v(k));
+dist = arrayfun(@(k) arc_dist(R, D.v(k), D.w(k), D.obs), 1:numel(D.v));
+paper_ok = D.v <= sqrt(2 * R.av * dist);
+printf('paper''s test v <= sqrt(2 a dist(v, w)): discards %d of %d, smallest dist %.3f m, %d arcs never touch\n', ...
+       sum(~paper_ok), numel(D.v), min(dist), sum(isinf(dist)));
+E = decide(R, 0.4, 0.0, goal, pillar(-0.05));
+printf('pillar at y -0.05: discarded %d, command v %.3f, w %.3f\n', sum(~E.ok), E.v(E.best), E.w(E.best));
+F = decide(R, 0.2, 0.0, goal, pillar(0.05));
+printf('current v 0.2: window v %.3f .. %.3f, discarded %d, command v %.3f, w %.3f\n', ...
+       F.vs(1), F.vs(end), sum(~F.ok), F.v(F.best), F.w(F.best));
+```
+
+Octave 11.3.0의 실행 결과입니다.
+
+```text
+window: v 0.300 .. 0.500 m/s, w -0.300 .. 0.300 rad/s
+grid: 7 x 15 = 105 candidates, steps 0.0333 m/s and 0.0429 rad/s
+discarded 56: touch 28, too close 28
+kept per v column (v = 0.300 ... 0.500): 15 15 15 4 0 0 0
+command: v 0.400 m/s, w -0.300 rad/s, clearance 0.106 m, end to goal 1.927 m, score -1.7034
+runner-up: v 0.400 m/s, w -0.257 rad/s, score -1.7037
+straight (0.500, 0.000): clearance -0.096 m -> touch; along the line it touches after 0.653 m
+(0.433, -0.300): clearance 0.067 m, sqrt(2*1.0*0.067) = 0.365 < 0.433 -> too close
+paper's test v <= sqrt(2 a dist(v, w)): discards 0 of 105, smallest dist 0.652 m, 5 arcs never touch
+pillar at y -0.05: discarded 56, command v 0.400, w 0.300
+current v 0.2: window v 0.100 .. 0.300, discarded 0, command v 0.300, w -0.171
+```
+
+Scilab에서는 행렬의 마지막 원소를 `$`로 가리키고, `printf` 대신 `mprintf`를 씁니다.
+Scilab 2026.1.0의 출력은 Octave와 같습니다.
+
+```text title="content/lessons/code/dwa.sce"
+// Dynamic window approach (lesson 7): the decision of page 81 of the deck and of
+// b09_dwa_fan.py, computed the way the course book's DWA module does it, and the
+// paper's admissibility test (Fox, Burgard and Thrun 1997, Eq. 14) for comparison.
+// Run from the repository root with Scilab:
+//   WScilex-cli -nb -quit -f content/lessons/code/dwa.sce
+function R = robot()
+    // Limits and settings of the book's DWA module.
+    R.vmin = 0.0;  R.vmax = 0.5;        // m/s, no reverse
+    R.wmax = 1.5;                       // rad/s
+    R.av = 1.0;    R.aw = 3.0;          // m/s^2, rad/s^2
+    R.dt = 0.1;                         // s, control period
+    R.horizon = 1.5;  R.step = 0.1;     // s, rollout length and Euler step
+    R.body = 0.2;                       // m, body radius
+    R.sensor = 3.0;                     // m, obstacle points farther away are ignored
+    R.wgoal = 1.0;  R.wclear = 0.6;  R.wspeed = 0.4;
+endfunction
+
+function y = linspace_np(a, b, n)
+    // numpy.linspace: a + k * step, with the last value set to b.
+    y = a + (0:n - 1) * ((b - a) / (n - 1));
+    y($) = b;
+endfunction
+
+function P = rollout(R, v, w)
+    // Euler steps from the origin facing +x: turn first, then move.
+    x = 0; y = 0; th = 0;
+    P = zeros(round(R.horizon / R.step), 2);
+    for k = 1:size(P, 1)
+        th = th + w * R.step;
+        x = x + v * cos(th) * R.step;
+        y = y + v * sin(th) * R.step;
+        P(k, :) = [x y];
+    end
+endfunction
+
+function D = decide(R, v0, w0, goal, obs)
+    D.vs = linspace_np(max(R.vmin, v0 - R.av * R.dt), min(R.vmax, v0 + R.av * R.dt), 7);
+    D.ws = linspace_np(max(-R.wmax, w0 - R.aw * R.dt), min(R.wmax, w0 + R.aw * R.dt), 15);
+    obs = obs(sqrt(sum(obs .^ 2, 2)) < R.sensor, :);
+    [V, W] = meshgrid(D.vs, D.ws);          // rows: w, columns: v
+    D.v = matrix(V', 1, -1);                // numpy's ravel order: v changes fastest
+    D.w = matrix(W', 1, -1);
+    n = size(D.v, 2);
+    D.clear = zeros(1, n);  D.score = zeros(1, n);  D.enddist = zeros(1, n);
+    for k = 1:n
+        P = rollout(R, D.v(k), D.w(k));
+        gap = %inf;
+        for j = 1:size(obs, 1)
+            gap = min(gap, min(sqrt((P(:, 1) - obs(j, 1)) .^ 2 + (P(:, 2) - obs(j, 2)) .^ 2)));
+        end
+        D.clear(k) = gap - R.body;
+        D.enddist(k) = norm(P($, :) - goal);
+        D.score(k) = -R.wgoal * D.enddist(k) + R.wclear * min(D.clear(k), 0.5) + R.wspeed * D.v(k);
+    end
+    D.touch = ~(D.clear > 0);
+    D.ok = ~D.touch & D.v <= sqrt(2 * R.av * max(D.clear, 0));
+    s = D.score;  s(~D.ok) = -%inf;
+    [m, D.best] = max(s);                   // the first maximum, as numpy.argmax
+    D.obs = obs;
+endfunction
+
+function g = gap_on_arc(R, v, w, s, obs)
+    // Gap between the body and the nearest point after s metres on the exact arc.
+    if abs(w) < 1e-9 then
+        x = s;  y = 0 * s;
+    else
+        r = v / w;  a = s * w / v;
+        x = r * sin(a);  y = r * (1 - cos(a));
+    end
+    g = %inf * ones(s);
+    for j = 1:size(obs, 1)
+        g = min(g, sqrt((x - obs(j, 1)) .^ 2 + (y - obs(j, 2)) .^ 2));
+    end
+    g = g - R.body;
+endfunction
+
+function d = arc_dist(R, v, w, obs)
+    // dist(v, w) of the paper: arc length to the first touch on the whole circle
+    // (or line), found with 2 mm steps and refined by bisection; %inf if none.
+    if abs(w) < 1e-9 then
+        L = 2 * R.sensor;
+    else
+        L = 2 * %pi * abs(v / w);
+    end
+    s = [0:0.002:L, L];
+    hit = find(gap_on_arc(R, v, w, s, obs) <= 0, 1);
+    if isempty(hit) then
+        d = %inf;
+        return;
+    end
+    lo = s(hit - 1);  hi = s(hit);
+    for it = 1:50
+        mid = (lo + hi) / 2;
+        if gap_on_arc(R, v, w, mid, obs) <= 0 then
+            hi = mid;
+        else
+            lo = mid;
+        end
+    end
+    d = hi;
+endfunction
+
+function obs = pillar(cy)
+    a = (0:39)' * (2 * %pi / 40);
+    obs = [1.1 + 0.25 * cos(a), cy + 0.25 * sin(a)];
+endfunction
+
+R = robot();
+goal = [2.5 0];
+D = decide(R, 0.4, 0.0, goal, pillar(0.05));
+mprintf("window: v %.3f .. %.3f m/s, w %.3f .. %.3f rad/s\n", D.vs(1), D.vs($), D.ws(1), D.ws($));
+mprintf("grid: 7 x 15 = %d candidates, steps %.4f m/s and %.4f rad/s\n", ..
+        size(D.v, 2), D.vs(2) - D.vs(1), D.ws(2) - D.ws(1));
+mprintf("discarded %d: touch %d, too close %d\n", sum(bool2s(~D.ok)), sum(bool2s(D.touch)), ..
+        sum(bool2s(~D.touch & ~D.ok)));
+kept = sum(bool2s(matrix(D.ok, 7, 15)), 2)';
+mprintf("kept per v column (v = 0.300 ... 0.500): %s\n", strcat(string(kept), " "));
+b = D.best;
+mprintf("command: v %.3f m/s, w %.3f rad/s, clearance %.3f m, end to goal %.3f m, score %.4f\n", ..
+        D.v(b), D.w(b), D.clear(b), D.enddist(b), D.score(b));
+s = D.score;  s(~D.ok) = -%inf;  s(b) = -%inf;
+[m, b2] = max(s);
+mprintf("runner-up: v %.3f m/s, w %.3f rad/s, score %.4f\n", D.v(b2), D.w(b2), D.score(b2));
+k = find(abs(D.v - 0.5) < 1e-12 & abs(D.w) < 1e-12);
+mprintf("straight (%.3f, %.3f): clearance %.3f m -> touch; along the line it touches after %.3f m\n", ..
+        D.v(k), D.w(k), D.clear(k), arc_dist(R, D.v(k), D.w(k), D.obs));
+k = find(abs(D.v - D.vs(5)) < 1e-12 & abs(D.w - D.ws(1)) < 1e-12);
+mprintf("(%.3f, %.3f): clearance %.3f m, sqrt(2*1.0*%.3f) = %.3f < %.3f -> too close\n", ..
+        D.v(k), D.w(k), D.clear(k), D.clear(k), sqrt(2 * R.av * D.clear(k)), D.v(k));
+dist = zeros(D.v);
+for k = 1:size(D.v, 2)
+    dist(k) = arc_dist(R, D.v(k), D.w(k), D.obs);
+end
+paper_ok = D.v <= sqrt(2 * R.av * dist);
+mprintf("paper''s test v <= sqrt(2 a dist(v, w)): discards %d of %d, smallest dist %.3f m, %d arcs never touch\n", ..
+        sum(bool2s(~paper_ok)), size(D.v, 2), min(dist), sum(bool2s(isinf(dist))));
+E = decide(R, 0.4, 0.0, goal, pillar(-0.05));
+mprintf("pillar at y -0.05: discarded %d, command v %.3f, w %.3f\n", sum(bool2s(~E.ok)), E.v(E.best), E.w(E.best));
+F = decide(R, 0.2, 0.0, goal, pillar(0.05));
+mprintf("current v 0.2: window v %.3f .. %.3f, discarded %d, command v %.3f, w %.3f\n", ..
+        F.vs(1), F.vs($), sum(bool2s(~F.ok)), F.v(F.best), F.w(F.best));
+```
+
+## 확인 문제
+
+**문제 1.** 지금 속도가 $(v, \omega) = (0.2, 0.5)$일 때 교안 코드의 동적 윈도를 구하십시오.
+
+<details>
+<summary>정답 보기</summary>
+
+$v$는 $\max(0, 0.2 - 0.1) = 0.1$부터 $\min(0.5, 0.2 + 0.1) = 0.3$까지입니다.
+$\omega$는 $\max(-1.5, 0.5 - 0.3) = 0.2$부터 $\min(1.5, 0.5 + 0.3) = 0.8$까지입니다.
+위젯에서 **처음 선속도 v**를 0.20, **처음 각속도 ω**를 0.5로 두면 같은 범위가 나옵니다.
+
+</details>
+
+**문제 2.** 제어 주기를 0.2초로 늘리면 81쪽의 윈도는 어떻게 바뀝니까? 지금 속도가 윈도의 가운데에 있습니까?
+
+<details>
+<summary>정답 보기</summary>
+
+$v$는 $0.4 \pm 1.0 \times 0.2$에서 위쪽이 $V_s$의 0.5로 잘려 0.2\~0.5가 되고, $\omega$는 $\pm 3.0 \times 0.2$로 $-0.6$\~$0.6$이 됩니다.
+$v$ 방향으로는 지금 속도 0.4가 가운데(0.35)보다 위에 있습니다. $V_s$에 잘렸기 때문입니다.
+위젯에서 **제어 주기 Δt**를 0.20 s로 바꾸면 32개를 버리고 $(0.500, -0.600)$을 고릅니다.
+
+</details>
+
+**문제 3.** 실습 4번의 후보 $(0.433, -0.300)$은 여유 거리가 약 0.0667 m입니다(위젯은 0.067로 반올림해 보여 줍니다). 같은 궤적에서 남으려면 $v$가 얼마 이하여야 합니까? 그 속도의 제동 거리는 얼마입니까?
+
+<details>
+<summary>정답 보기</summary>
+
+$v \le \sqrt{2 \times 1.0 \times 0.0667} = 0.365$ m/s입니다.
+이 속도의 제동 거리는 $0.365^2 / 2 = 0.0667$ m로 여유 거리와 같습니다.
+0.433 m/s의 제동 거리는 $0.433^2 / 2 = 0.094$ m라서 버립니다.
+다만 $v$를 바꾸면 궤적의 반지름 $v/\omega$와 여유 거리도 바뀌므로, 실제 후보를 판정할 때는 그 궤적을 다시 굴려 봅니다.
+
+</details>
+
+**문제 4.** $(0.500, 0.000)$을 교안 코드는 버리고 논문의 식 (14)는 남깁니다. 두 규칙이 무엇을 재는지 비교해 그 까닭을 설명하십시오.
+
+<details>
+<summary>정답 보기</summary>
+
+교안 코드는 1.5초 궤적이 장애물에 가장 가까울 때의 간격 $d_{\min}$을 잽니다. 이 후보는 1.5초 안에 기둥에 닿아서 $d_{\min} = -0.096$ m이므로 버립니다.
+논문은 원호를 따라 처음 닿는 곳까지의 거리 $\mathrm{dist} = 0.653$ m를 잽니다. 제동 거리 0.125 m보다 길어서 지금 감속을 시작하면 닿기 전에 멈출 수 있으므로 남깁니다. 다음 주기에 다시 고르기 때문에 이것으로 충분하다고 봅니다.
+
+</details>
+
+**문제 5.** 교안 88쪽의 질문입니다. DWA가 다가오는 사람과 부딪힌 까닭은 무엇입니까?
+
+<details>
+<summary>정답 보기</summary>
+
+장애물이 굴려 보는 1.5초 동안 그 자리에 멈춰 있다고 보고 굴렸기 때문입니다(정적 가정, 85쪽).
+가속도 한계나 라이다, 비용 지도의 부풀림 때문이 아닙니다.
+사람이 다가오는 쪽으로 움직이면 지금 본 위치에서는 비켜 가는 후보도 실제로는 부딪힐 수 있습니다.
+
+</details>
+
+## 더 읽을거리
+
+논문의 저자 원고는 4.3절에서 지금 속도와 가속도 한계에 따라 동적 윈도가 달라지면 같은 장면에서도 고르는 명령이 달라지는 예를 보여 줍니다.
+75 cm/s로 달리면 오른쪽 문으로 꺾을 수 없어 곧게 가고, 40 cm/s이면 문 쪽으로 가장 세게 꺾습니다.
+위젯에서 **처음 선속도 v**를 바꾸며 비교해 보십시오.
+
+Modern Robotics 10.4.2절의 그림 10.14(374쪽)는 유니사이클, 차동구동 로봇, 자동차의 $(v, \omega)$ 집합에서 몇 개의 명령을 점으로 골라 격자 탐색에 씁니다.
+DWA가 윈도 안에 후보를 격자로 놓는 것과 같은 생각입니다.
+
+## 출처
+
+- SeSAC 「추정과제어」 5일차 보충(24\~25차시) 교안 80\~89쪽. 학습자의 수업 자료라서 링크하지 않습니다.
+- 『파이썬 완전 백과사전』 3권 14.5절과 예제 `동적창.py`, `b09_dwa_fan.py`, `b10_dwa_vs_pp.py`. [playideas/python-book](https://github.com/playideas/python-book/tree/ef89393f254f7315fe31dcdd8f7fc12eabe488b8/build-src/vol3/v3c14), 커밋 ef89393(2026년 10월 25일). 코드는 MIT 라이선스, 원고는 CC BY-NC-SA 4.0입니다.
+- Dieter Fox, Wolfram Burgard, Sebastian Thrun. "The dynamic window approach to collision avoidance". _IEEE Robotics & Automation Magazine_ 4(1), 23\~33쪽, 1997. DOI [10.1109/100.580977](https://doi.org/10.1109/100.580977). 읽은 판은 CMU 로봇 연구소의 [저자 원고](https://publications.ri.cmu.edu/storage/publications/pub_files/pub1/fox_dieter_1997_1/fox_dieter_1997_1.pdf)(23쪽)입니다.
+- Kevin M. Lynch, Frank C. Park. _Modern Robotics: Mechanics, Planning, and Control_. Cambridge University Press, 2017. 10.4.2절 374쪽, 13.3.1절 526\~527쪽. [2017년 5월 공개본 PDF](https://hades.mech.northwestern.edu/images/7/7f/MR.pdf#page=544)
+- 영문 위키백과. [Dynamic window approach](https://en.wikipedia.org/w/index.php?title=Dynamic_window_approach&oldid=1364437479). 2026년 7월 16일 판입니다.
+- 피지컬 AI 시대의 로봇소프트웨어개발기사 필기(WikiDocs). [1.3 로봇 충돌회피](https://wikidocs.net/475938)
+- 자료를 고른 이유와 읽은 판: [참고 자료 명단](/lessons/sources)
+- 용어 표기: [용어집](/lessons/glossary)

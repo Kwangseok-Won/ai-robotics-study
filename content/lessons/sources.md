@@ -22,14 +22,15 @@ description: 수업을 만들 때 참고한 사이트를 도메인별로 모으�
 
 ## 교재
 
-| 도메인                          | 자료                                                                 | 쓴 수업               |
-| ------------------------------- | -------------------------------------------------------------------- | --------------------- |
-| hades.mech.northwestern.edu     | Modern Robotics 교재 PDF(2017년 5월 공개본), 영상 목록, 정오표       | 수업 1, 2, 3, 4, 5, 6 |
-| modernrobotics.northwestern.edu | Modern Robotics 강의 사이트(영상마다 대본이 있음)                    | 수업 4, 5, 6          |
-| www.youtube.com, youtu.be       | Modern Robotics 강의 영상(Northwestern 공식 재생목록)                | 수업 1, 2, 3, 4       |
-| github.com                      | Modern Robotics 라이브러리(NxRLab/ModernRobotics, MIT 라이선스)      | 수업 1, 2, 3, 4, 5, 6 |
-| www.deeplearningbook.org        | Deep Learning 교재                                                   | 수업 1, 3, 4          |
-| github.com                      | Deep Learning 교재의 PDF 인쇄본(janishar/mit-deep-learning-book-pdf) | 수업 1, 3, 4          |
+| 도메인                          | 자료                                                                         | 쓴 수업                  |
+| ------------------------------- | ---------------------------------------------------------------------------- | ------------------------ |
+| hades.mech.northwestern.edu     | Modern Robotics 교재 PDF(2017년 5월 공개본), 영상 목록, 정오표               | 수업 1, 2, 3, 4, 5, 6, 7 |
+| modernrobotics.northwestern.edu | Modern Robotics 강의 사이트(영상마다 대본이 있음)                            | 수업 4, 5, 6             |
+| www.youtube.com, youtu.be       | Modern Robotics 강의 영상(Northwestern 공식 재생목록)                        | 수업 1, 2, 3, 4          |
+| github.com                      | Modern Robotics 라이브러리(NxRLab/ModernRobotics, MIT 라이선스)              | 수업 1, 2, 3, 4, 5, 6    |
+| www.deeplearningbook.org        | Deep Learning 교재                                                           | 수업 1, 3, 4             |
+| github.com                      | Deep Learning 교재의 PDF 인쇄본(janishar/mit-deep-learning-book-pdf)         | 수업 1, 3, 4             |
+| github.com                      | 학습자의 SeSAC 수업 교재 『파이썬 완전 백과사전』 3권(playideas/python-book) | 수업 7                   |
 
 - 판: 수업의 쪽수와 PDF 링크는 2017년 5월 3일 공개본(`MR.pdf`) 기준입니다. 위키의 [Modern Robotics](https://hades.mech.northwestern.edu/index.php/Modern_Robotics) 페이지가 지금 내려받게 하는 판은 2019년 12월 30일 개정판(`MR-v2.pdf`)입니다. 2026년 12월 4일에 수업 1, 2가 인용한 곳을 두 판에서 비교했습니다. 절, 식, 예제 번호와 PDF의 쪽 번호는 같습니다. 인쇄된 쪽 번호는 개정판이 2쪽 작습니다. 예를 들어 식 (4.14)는 2017년판 142쪽, 개정판 140쪽에 있습니다. 두 판의 목차(항목 200개)를 비교하면 쪽 차이는 위치마다 다릅니다. 3장부터 8.7절까지는 개정판이 2쪽 작습니다(8.4절만 1쪽). 8.8절부터는 개정판이 1\~2쪽 크고, 9장부터 13장까지는 2쪽 큽니다. 예를 들어 10.7절은 2017년판 392쪽, 개정판 394쪽입니다. 9장부터는 PDF의 쪽 번호도 4쪽 차이가 납니다. 그래서 쪽수를 다른 판으로 옮길 때는 그 판의 목차에서 다시 찾습니다.
 - 정오표: 2017년판은 [Modern Robotics Errata, First Edition Version 1](https://hades.mech.northwestern.edu/index.php/Modern_Robotics_Errata,_First_Edition_Version_1), 개정판은 [Modern Robotics Errata](https://hades.mech.northwestern.edu/index.php/Modern_Robotics_Errata)입니다. 수업 1, 2가 인용한 식과 예제에 해당하는 항목은 없습니다. 수업 3이 인용한 예제 3.19에는 항목이 있습니다. 2017년판 97쪽의 $T_{ce}$는 셋째 행 넷째 열을 $130/\sqrt{2}$로 적었고, 정오표는 $160/\sqrt{2}$가 맞다고 적습니다. 정오표는 이 예제에 $T_{ad}$가 필요 없다는 점도 덧붙입니다. 2026년 12월 5일에 Octave로 다시 계산해 $160/\sqrt{2}$를 얻었고, 개정판 95쪽은 고쳐져 있습니다.
@@ -53,6 +54,11 @@ description: 수업을 만들 때 참고한 사이트를 도메인별로 모으�
 - 빠진 곳(수업 6): 10.4절의 글은 joint 각도가 0과 $2\pi$에서 이어지는 것을 휴리스틱에 넣으라고 쓰지 않습니다. 10.4절 영상과 Illinois ECE 470 20강의 13번 슬라이드는 넣습니다. 수업 6은 각 축의 차이를 짧은 쪽으로 잽니다.
 - 수업 5, 6의 Scene: 그림 10.2의 장애물 A, B, C는 삼각형입니다. 수업 5, 6은 원판 장애물을 그리는 Illinois ECE 470 20강을 따랐습니다. 그래서 형상공간 장애물의 모양과 격자점의 개수는 수업의 Scene에서 잰 값이고, 교재 그림과 비교하지 않습니다.
 - 수업 5, 6의 영상: 2.3.1절(4분 36초), 2.3.2절(3분 51초), 10.2.1절(4분 43초), 10.2.3절(2분 24초), 10.2.4절(9분 25초), 10.4절(4분 25초)입니다. 강의 사이트의 영상 페이지에는 길이가 없어서 2026년 12월 7일에 YouTube의 lengthSeconds 값을 적었습니다. 10.2.1절 영상은 그림 10.2의 연결 성분 세 개가 가장자리를 붙여 어떻게 이어지는지 설명합니다. 10.2.1절 페이지의 주소는 `10-2-c-space-obstacles/`이고 제목은 "10.2.1."로 시작합니다. 2.3.1절 영상은 위상이 같다는 것을 "smoothly deformed"로 말하고, 교재는 "continuously deformed"로 씁니다. 수업은 교재의 정의를 씁니다.
+- 수업 7의 쪽: 10.4.2절의 그림 10.14(374쪽), 13.3.1절의 식 (13.18)(526쪽)과 그림 13.11(527쪽)을 인용합니다. 2026년 12월 10일에 두 정오표를 다시 끝까지 읽었습니다. 판 번호는 그대로 25785, 26871이고, 이날은 연락처를 적은 User-Agent의 curl이 HTTP 200을 받았습니다. 10장의 항목은 식 (10.4), 10.6.3절, 10.6.4절이고 13장의 항목은 식 (13.29), (13.37)이라서, 수업 7이 인용한 곳에 해당하는 항목은 없습니다.
+- 축의 방향(수업 7): 그림 10.14와 13.11은 가로축이 $v$, 세로축이 $\omega$입니다. 수업 7의 교안 그림과 DWA 논문의 그림은 가로축이 $\omega$, 세로축이 $v$입니다. 수업 7은 이 차이를 본문에 적었습니다.
+- 학습자의 SeSAC 수업 자료(수업 7): 학습자가 SeSAC 「추정과제어」 과정에서 배우는 교안 「5일차 보충(24\~25차시)」(148쪽)의 81쪽을 설명하는 수업입니다. 교안은 학습자의 수업 자료라서 링크하지 않고 쪽 번호로만 인용하며, 문장은 짧게만 인용합니다. 교안이 쓰는 교재는 『파이썬 완전 백과사전』 3권(로봇)이고, 원고와 예제가 공개 저장소 [playideas/python-book](https://github.com/playideas/python-book)에 있습니다(`pi-cm/python-book`에서 옮겨 감). 읽은 판은 커밋 [ef89393](https://github.com/playideas/python-book/tree/ef89393f254f7315fe31dcdd8f7fc12eabe488b8)(2026년 10월 25일)입니다. 코드는 MIT 라이선스, 원고는 `LICENSE-text`의 CC BY-NC-SA 4.0입니다. 14.5절(`build-src/vol3/v3c14/template.md`)과 예제 `동적창.py`, `b09_dwa_fan.py`, `b10_dwa_vs_pp.py`를 읽었습니다. 학습자가 수업에서 받은 예제의 `동적창.py`는 이 커밋과 주석 두 줄만 다르고 계산은 같습니다. 수업 7의 위젯과 Octave 기준값은 이 계산을 그대로 따르고, 교안 84쪽의 수(105개 가운데 56개를 버리고 $v$ 0.4 m/s, $\omega$ $-0.3$ rad/s를 고름)가 나오는 것을 시험합니다.
+- 틀린 곳(수업 7): 교안 81쪽 ⑤와 교재 14.5절은 0.4 m/s로 달리는 로봇이 가속 한계 때문에 0.1초 뒤에 0.5 m/s를 낼 수 없다고 씁니다. 가속도 한계 1.0 m/s²로 0.1초 동안 0.1 m/s를 바꿀 수 있으므로 0.5 m/s는 동적 윈도의 위쪽 끝이고, 같은 쪽 ②와 `동적창.py`가 만드는 윈도도 0.3\~0.5 m/s입니다. 0 m/s를 낼 수 없다는 앞부분은 맞습니다. 수업 7은 바로잡은 문장을 본문에 실었습니다.
+- 부정확한 곳(수업 7): 교재 14.5절의 다섯 단계 가운데 3단계는 "지금 브레이크를 잡아도 장애물 앞에서 못 서는 후보"를 버린다고 씁니다. `동적창.py`는 1.5초 궤적의 최소 여유 거리 $d_{\min}$으로 $v \le \sqrt{2\dot v d_{\min}}$을 판정하므로, 궤적을 따라 장애물까지 가는 거리는 재지 않습니다. 교안 82, 83쪽은 이것을 "장애물을 v²/2a보다 가까이 스치는 후보"로 고쳐 쓰고, 83쪽은 이 조건이 "빠를수록 넓게 비켜라"는 여유 띠로 일한다고 설명합니다.
 - 선행지식: 위키의 Prerequisites 절에 교재를 읽는 데 필요한 배경 지식이 있습니다. 위키는 선형대수 복습 부록(Modern Robotics Linear Algebra Review)도 함께 제공합니다.
 - Deep Learning 교재: 쪽수는 deeplearningbook.org 웹판(HTML)에 찍힌 쪽 번호입니다. 2026년 12월 5일에 1장, 9장, 12장을 받아 쪽 번호를 확인했습니다. 9장은 326\~366쪽, 12장은 438\~481쪽이고, 12.2절(Computer Vision)은 447쪽에서 시작합니다. 수업 1의 더 읽을거리에 그림 1.2(6쪽)를 넣었습니다. 9.1절(328쪽)은 아래 위키백과 Feature (computer vision) 문서의 메모에서 인용합니다. 아래 참고만 하는 자료의 설명을 대조할 때도 이 교재를 썼습니다. 같은 곳의 PDF 인쇄본 쪽은 아래 표에 있습니다.
 - 틀린 곳: Deep Learning 웹판에서 식 (9.10) 바로 아래 문장(347쪽)은 "where percent is the modulo operation"입니다. 식 (9.10)의 %는 modulo operation을 나타내는 기호이므로 "where % is the modulo operation"이 맞습니다. 2017년 PDF 인쇄본(356쪽)은 그렇게 적었습니다. 웹판은 2017년 4월 뒤에 본문의 %를 percent로 바꾸었습니다. 9.11절의 "10 percent"(365쪽)가 그 예입니다. 같은 교정이 기호를 설명하는 이 문장에도 들어간 것으로 보입니다. 저자의 정오표 문서는 웹판의 오류를 기록하지 않고 발견하는 대로 고친다고 씁니다. 그래서 이 항목은 정오표에 없습니다(2026년 12월 5일 확인).
@@ -128,6 +134,7 @@ description: 수업을 만들 때 참고한 사이트를 도메인별로 모으�
 | [A* search algorithm](https://en.wikipedia.org/w/index.php?title=A*_search_algorithm&oldid=1389390175)                                       | 1389390175 (2026-12-03) | 수업 6    |
 | [Admissible heuristic](https://en.wikipedia.org/w/index.php?title=Admissible_heuristic&oldid=1376833995)                                     | 1376833995 (2026-09-26) | 수업 6    |
 | [Consistent heuristic](https://en.wikipedia.org/w/index.php?title=Consistent_heuristic&oldid=1307549552)                                     | 1307549552 (2025-08-24) | 수업 6    |
+| [Dynamic window approach](https://en.wikipedia.org/w/index.php?title=Dynamic_window_approach&oldid=1364437479)                               | 1364437479 (2026-07-16) | 수업 7    |
 
 - Robotics 문서는 학습자가 2026년 12월 5일에 보충 자료로 추가했습니다. 로봇공학 전체를 개관하는 문서입니다. 로봇 설계의 네 요소(power source, mechanical construction, control system, software), 응용 분야, 고용 문제, 연구 분야를 다룹니다. 수업 1의 더 읽을거리에 넣었습니다. 수업 2(행렬 지수)와 직접 이어지는 내용은 없습니다.
 - 틀린 곳: Robotics 문서의 Research 절은 기구학과 동역학의 용어를 교재와 다르게 설명합니다. 이 문단은 수업에 옮기지 않습니다.
@@ -204,6 +211,7 @@ description: 수업을 만들 때 참고한 사이트를 도메인별로 모으�
   - 틀린 곳: 첫 문단은 휴리스틱이 최적이라는 보장 없이 쓸 만한 방법이라고 쓰지만, 다른 문단은 "Heuristics are strategies based on rules to generate optimal decisions, like the anchoring effect"라고 써서 서로 맞지 않습니다.
 - A* search algorithm: 의사 코드 아래의 문장(허용적이지만 일관적이지 않은 휴리스틱에서는 다시 여는 것이 가장 짧은 경로를 보장하는 데 꼭 필요하다는 것)을 수업 6의 반례 절에 인용했습니다. 교재 366쪽의 문장과 다른 곳은 위 교재 절에 적었습니다.
 - Admissible heuristic, Consistent heuristic: 두 정의와 "While all consistent heuristics are admissible, not all admissible heuristics are consistent."를 수업 6에 썼습니다. Consistent heuristic 문서는 $h(G) = 0$도 조건에 넣습니다.
+- Dynamic window approach(수업 7): 2026년 12월 10일에 MediaWiki API로 받아 끝까지 읽었습니다. 세 문단뿐인 짧은 문서이고, 2012년 6월부터 primary sources 표시가 붙어 있습니다. Fox, Burgard, Thrun(1997)의 논문을 인용해 DWA를 탐색 공간을 만드는 단계와 그 안에서 가장 좋은 해를 고르는 단계로 설명합니다. 틀린 곳은 찾지 못했습니다. External links의 의사 코드 글은 blogspot.com에 있어서 쓰지 않았습니다.
 - 기호가 교재와 다릅니다. 예를 들어 위키백과는 $[\hat{\omega}]$를 $\mathbf{K}$나 $\hat{\omega}$로, 홈 자세의 $M$을 $g_{st}(0)$으로 씁니다. 컴퓨터 비전 문서는 $[p]$를 $[\mathbf{t}]_\times$로 씁니다. 수업에는 교재 기호로 옮깁니다.
 - 가져오는 방법: MediaWiki API(`https://en.wikipedia.org/w/api.php?action=query&prop=extracts|revisions&rvprop=ids|timestamp&explaintext=1&titles=<문서>&format=json&formatversion=2`)를 연락처를 적은 User-Agent로 부르면 본문과 판 번호를 함께 받습니다. curl로 바로 받을 수 있습니다. 2026년 12월 5일에 연락처를 적지 않은 일반 User-Agent로 부를 때 HTTP 429(요청 한도 초과)를 몇 번 받았습니다. 응답의 Retry-After 시간만큼 기다린 뒤 다시 부르면 받습니다. Wikimedia API의 요청 한도는 2026년에 새로 생겼고 바뀔 수 있다고 안내되어 있습니다.
 
@@ -292,6 +300,16 @@ MIT에서 쓴 컴퓨터 비전 교재의 웹판입니다.
   - softmax의 부호: 24장(24.4절, 24.8절)과 9.7.3절은 softmax를 $e^{-\tau z}$, $e^{-z_j}$처럼 음의 지수로 씁니다. 9.7.3절은 $z$를 "the unnormalized log probabilities of each class"라고 부르므로 $e^{+z}$여야 합니다. PyTorch도 $e^{+z}$를 씁니다. 9.7.3절의 합은 첨자 $i$와 $k$를 섞었습니다.
   - 오타: 50.4절의 "we apply an classifier the image patch", "does the predicted label matches", "might not appropriate", 그림 50.18 설명의 "the the", 24장의 "pointwies"(24.9절), "priniciple"(24.6절)입니다. 24.7절의 "(MLPs, Chapter 12,"는 괄호가 닫히지 않았습니다. 24장 참고 문헌 [5]는 Lamott의 Bird by Bird를 1980년 책으로 적었습니다. 이 책은 1994년에 나왔습니다.
 - 가져오는 방법: 2026년 12월 5일 클라우드 세션에서 curl로 받았습니다. 그림은 HTML이 가리키는 PNG를 따로 받아 확인했습니다. 2026년 12월 6일에도 같은 방법으로 받았습니다.
+
+### publications.ri.cmu.edu
+
+- 자료: Carnegie Mellon University 로봇 연구소(Robotics Institute)의 논문 목록입니다. 수업 7은 Dieter Fox, Wolfram Burgard, Sebastian Thrun의 "The dynamic window approach to collision avoidance"의 [논문 페이지](https://publications.ri.cmu.edu/the-dynamic-window-approach-to-collision-avoidance)와 [저자 원고 PDF](https://publications.ri.cmu.edu/storage/publications/pub_files/pub1/fox_dieter_1997_1/fox_dieter_1997_1.pdf)를 씁니다.
+- 출판 정보: IEEE Robotics & Automation Magazine 4(1), 23\~33쪽, 1997년 3월, DOI [10.1109/100.580977](https://doi.org/10.1109/100.580977)입니다. 2026년 12월 10일에 IEEE Xplore의 논문 페이지에서 확인했습니다. 이 페이지는 curl에 내용 없는 HTTP 202를, headless Edge에 "Unusual Traffic Detected (Error 418)"를 돌려주었습니다. `AGENTS.md`의 Retrieval fallback 2단계인 FlareSolverr로 받은 HTML에 서지 정보가 있었습니다. 잡지판의 본문은 열어 보지 않았습니다.
+- 고른 이유: 학습자가 준 IEEE Xplore와 ResearchGate의 주소는 둘 다 막혔습니다. ResearchGate는 headless Edge에 "Access restricted"를, FlareSolverr에 2.9 KB짜리 확인 화면을 돌려주었습니다. Retrieval fallback 절은 먼저 저자나 연구실의 `.edu` 사본을 찾으라고 하므로 이 원고를 읽었습니다.
+- 판: PDF는 23쪽이고 HTTP 200으로 받았습니다(519,863바이트). 제목 정보는 `colli.dvi`, 만든 날은 1999년 8월 5일입니다. 잡지판과 쪽 구성이 다르므로 수업 7은 식과 그림의 번호가 이 원고의 것이라고 밝힙니다. 끝까지 읽었습니다.
+- 수업 7에 쓴 곳: 초록, 3.2절의 원호 근사, 4.1절의 탐색 공간(그림 3, 식 (14)\~(16)), 4.2절의 목적함수(식 (13), 예 3, $\alpha = 2.0$, $\beta = \gamma = 0.2$), 4.3절의 지금 속도에 따른 예, 5.1절의 RHINO입니다. 한 주기는 0.25초이고, 예의 가속도는 50 cm/s²와 60 °/s²입니다.
+- 틀린 곳: 식 (7)과 (9)는 식 (5)의 적분을 푼 결과인데 인쇄된 부호가 반대입니다. 식 (7)은 $\frac{v_i}{\omega_i}(\sin\theta(t_i) - \sin(\theta(t_i) + \omega_i(t - t_i)))$로 적었지만 적분하면 두 항의 순서가 바뀝니다. 식 (9)도 같습니다. 식 (10)\~(12)의 원의 중심과 반지름은 적분한 부호에서 성립합니다. 2026년 12월 10일에 쪽 그림으로 부호를 확인했고, `packages/kinematics/test/dwa.test.ts`가 수치로 시험합니다. 잡지판도 같은지는 확인하지 못했습니다.
+- 주의: 식 (14)의 $\omega$ 조건 $\omega \le \sqrt{2\,\mathrm{dist}(v, \omega)\,\dot\omega_b}$는 길이와 각가속도를 곱하므로 단위가 rad/s가 되지 않습니다. 수업 7은 $v$의 조건만 씁니다. 예 3(그림 7)의 설명은 양의 회전 속도가 오른쪽으로 도는 곡선을 만든다고 써서, 교재와 교안의 방향($\omega > 0$이 왼쪽)과 반대입니다.
 
 ### www.cs.cmu.edu
 
@@ -638,6 +656,11 @@ Stanford의 이론 전산 그룹 서버에 있는 개인 페이지입니다.
 2026년 12월 7일에 학습자 PC에서 WikiDocs 네 책(22010, 6651, 14021, 9091)의 목차를 다시 열었습니다.
 쪽 수와 쪽 제목이 12월 4일 수집과 같았습니다.
 용어 집계 파일(`tools/terms/terms_counts.json`)이 표기의 예로 적은 WikiDocs 81쪽은 본문도 같았습니다.
+
+수업 7은 책 22010의 [1.3 로봇 충돌회피](https://wikidocs.net/475938)를 동적 윈도 방식(DWA)의 정의와 한계를 보충하는 데 씁니다.
+2026년 12월 4일에 모은 본문(`tools/terms/corpus.jsonl`)에서 읽었습니다.
+이 절은 DWA의 후보가 동적 윈도 안에 있고 $v \le \sqrt{2 d \dot v_b}$로 가장 가까운 장애물 앞에서 멈출 수 있어야 한다고 쓰고, Fox, Burgard, Thrun(1997)을 인용합니다.
+같은 절의 표 2(이동로봇 지역 회피 기법 비교)는 DWA의 한계를 짧은 예측 구간 때문에 국소 해에 머물 수 있다고 적습니다.
 
 아래 네 곳은 2026년 12월 4일에 추가했습니다.
 같은 날 클라우드 환경의 네트워크 제한을 푼 뒤에 제목과 내용을 확인했습니다.
