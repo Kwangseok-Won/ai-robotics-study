@@ -2357,6 +2357,185 @@
      "https://wikidocs.net/475937"
     ]
    }
+  },
+  "dynamic window": {
+   "동적 윈도": {
+    "total": 5,
+    "by_source": {
+     "robot-sw-engineer-exam": 5
+    },
+    "examples": [
+     "https://wikidocs.net/475935",
+     "https://wikidocs.net/475937"
+    ]
+   }
+  },
+  "global path planning": {
+   "전역 경로계획": {
+    "total": 11,
+    "by_source": {
+     "robot-sw-engineer-exam": 11
+    },
+    "examples": [
+     "https://wikidocs.net/475934",
+     "https://wikidocs.net/475935"
+    ]
+   }
+  },
+  "local path planning": {
+   "지역 경로계획": {
+    "total": 11,
+    "by_source": {
+     "robot-sw-engineer-exam": 11
+    },
+    "examples": [
+     "https://wikidocs.net/475928",
+     "https://wikidocs.net/475934"
+    ]
+   }
+  },
+  "velocity space": {},
+  "admissible velocity": {
+   "허용 속도": {
+    "total": 2,
+    "by_source": {
+     "robotics-tag": 1,
+     "techrraforming": 1
+    },
+    "examples": [
+     "https://ttlab.hopto.org/blog/ai-papers/2026-06-29-robot-safety-and-alignment",
+     "https://www.techrraforming.com/lectures/motion-planning/cubic-time-scaling-limits"
+    ]
+   },
+   "허용속도": {
+    "total": 1,
+    "by_source": {
+     "robotics-tag": 1
+    },
+    "examples": [
+     "https://ttlab.hopto.org/blog/ai-papers/2026-06-29-robot-safety-and-alignment"
+    ]
+   }
+  },
+  "objective function": {
+   "목적함수": {
+    "total": 14,
+    "by_source": {
+     "dl-computer-vision": 1,
+     "deep-campus": 10,
+     "techrraforming": 3
+    },
+    "examples": [
+     "https://wikidocs.net/152769",
+     "https://pasus.tistory.com/m/35"
+    ]
+   },
+   "목적 함수": {
+    "total": 8,
+    "by_source": {
+     "python-ecosystem": 3,
+     "dl-bible-representation-learning": 5
+    },
+    "examples": [
+     "https://wikidocs.net/233727",
+     "https://wikidocs.net/226631"
+    ]
+   }
+  },
+  "braking distance": {
+   "제동 거리": {
+    "total": 4,
+    "by_source": {
+     "robot-sw-engineer-exam": 4
+    },
+    "examples": [
+     "https://wikidocs.net/475935",
+     "https://wikidocs.net/475953"
+    ]
+   }
+  },
+  "stopping distance": {
+   "정지거리": {
+    "total": 14,
+    "by_source": {
+     "robot-sw-engineer-exam": 14
+    },
+    "examples": [
+     "https://wikidocs.net/475934",
+     "https://wikidocs.net/475935"
+    ]
+   },
+   "정지 거리": {
+    "total": 1,
+    "by_source": {
+     "techrraforming": 1
+    },
+    "examples": [
+     "https://www.techrraforming.com/lectures/human-robot-interaction/collaborative-safety"
+    ]
+   }
+  },
+  "clearance": {
+   "여유 거리": {
+    "total": 3,
+    "by_source": {
+     "robot-sw-engineer-exam": 3
+    },
+    "examples": [
+     "https://wikidocs.net/475926",
+     "https://wikidocs.net/475938"
+    ]
+   }
+  },
+  "unicycle": {},
+  "differential drive": {
+   "차동구동": {
+    "total": 9,
+    "by_source": {
+     "robot-sw-engineer-exam": 7,
+     "techrraforming": 2
+    },
+    "examples": [
+     "https://wikidocs.net/475934",
+     "https://wikidocs.net/475939"
+    ]
+   },
+   "차동 구동": {
+    "total": 2,
+    "by_source": {
+     "robot-sw-engineer-exam": 2
+    },
+    "examples": [
+     "https://wikidocs.net/475925"
+    ]
+   }
+  },
+  "circular arc": {
+   "원호": {
+    "total": 9,
+    "by_source": {
+     "robot-sw-engineer-exam": 5,
+     "techrraforming": 4
+    },
+    "examples": [
+     "https://wikidocs.net/475935",
+     "https://wikidocs.net/475937"
+    ]
+   }
+  },
+  "control period": {
+   "제어 주기": {
+    "total": 44,
+    "by_source": {
+     "robot-sw-engineer-exam": 22,
+     "robotics-tag": 15,
+     "techrraforming": 7
+    },
+    "examples": [
+     "https://wikidocs.net/475910",
+     "https://wikidocs.net/475911"
+    ]
+   }
   }
  }
 }

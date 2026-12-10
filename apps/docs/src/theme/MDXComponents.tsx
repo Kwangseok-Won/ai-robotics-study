@@ -6,6 +6,7 @@ import {
   DetectAndReach,
   YoloArmScenes,
 } from "@workspace/widgets/detect-and-reach"
+import { DynamicWindowApproach } from "@workspace/widgets/dynamic-window"
 import { EpipolarGeometry } from "@workspace/widgets/epipolar-geometry"
 import { PinholeCamera } from "@workspace/widgets/pinhole-camera"
 import { Planar3RArm } from "@workspace/widgets/planar-3r-arm"
@@ -28,4 +29,5 @@ export default {
   CSpaceTorus,
   CSpaceDistanceMaps,
   CSpaceAStar,
+  DynamicWindowApproach,
 }

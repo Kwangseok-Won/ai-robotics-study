@@ -1,6 +1,6 @@
 # HANDOFF
 
-마지막 갱신: 2026-12-08 22:24 KST. 작업자: Claude Code 클라우드 세션.
+마지막 갱신: 2026-12-10 14:20 KST. 작업자: Hermes 데스크톱 앱.
 
 ## YOLO 로봇 팔 수업 수정 (2026-12-06)
 
@@ -84,9 +84,33 @@
 39. 수업 5, 6을 마치고 PR로 main에 합친 뒤 배포합니다. 학습자 원문: "수업 5, 6의 작업 중인 코드가 완성되어 PR에 넣어도 된다면 넣고 - merge - 배포". 33번에서 시작한 수업 5의 위젯과 수치 모듈에 수업 5의 본문, 수업 6의 본문과 위젯 둘, 두 수업의 Octave와 Scilab 예제를 더했습니다.
 40. 공유 위젯(`packages/widgets`)이 서버 렌더링 때 SVG에 쓰는 좌표를 브라우저가 계산한 값과 같게 만들어, 개발 빌드에서 React가 속성의 하이드레이션 불일치를 알리지 않게 합니다(31번 상태의 남은 경고, 다음 단계 32). 요청 원문: "make the SVG coordinates that the interactive widgets in `packages/widgets` write during server rendering identical to the ones the browser computes, so React no longer reports an attribute hydration mismatch in development builds". 고쳐서 브랜치 `claude/ecstatic-mccarthy-0qjbbh`에 push했습니다. 41번에서 PR #13(<https://github.com/Kwangseok-Won/ai-robotics-study/pull/13>)으로 main에 합쳤습니다.
 41. 40번의 작업을 PR로 main에 합치고 배포합니다. 학습자 원문: "문제 없으면 PR - merge - 배포". 그사이 main에 들어온 수업 5, 6(39번, PR #12)을 먼저 브랜치에 합쳤고, 두 수업의 위젯 셋도 SVG 숫자를 `svgNum`으로 쓰게 했습니다. 브랜치 전체를 리뷰해 확인된 지적을 고친 뒤 PR #13(<https://github.com/Kwangseok-Won/ai-robotics-study/pull/13>)으로 main에 합치고(2c27004) 배포했습니다.
+42. 두 도메인은 조회할 때 Retrieval fallback이 필요할 수 있습니다. 학습자 원문: "아래 도메인에 Retrieval fallback이 필요할 수도 있다 * ieee.org * [*.]ros.org". 43번의 IEEE Xplore 주소를 받으면서 시험했습니다.
+43. 교안 81쪽의 동적 창 방식(DWA, Dynamic Window Approach) 그림을 이해할 수 있게 정확하고 자세한 인터랙티브 자료를 만듭니다. 학습자 원문: "어제 오전 `C:\opt\sesac\robotics\docs\추정과제어 5일차 보충(24-25차시).pdf` 페이지 98까지 배웠는데, 페이지 81에 있는 내용을 제대로 이해하지 못 해서 정확하고 자세하면서 이해를 돕는 인터랙티브 자료를 제공 받고 싶다". 함께 준 자료는 영문 위키백과 Dynamic window approach, IEEE Xplore의 논문 580977(Fox, Burgard, Thrun 1997), 같은 논문의 ResearchGate 페이지입니다.
 
 ## 상태
 
+- 43번: 2026-12-10 11:05 KST부터 학습자 PC의 Hermes에서 했습니다. 수업 7 `dynamic-window-approach`로 만들었습니다.
+  - 교안 81쪽: 속도 공간(가로 각속도 ω, 세로 선속도 v)에 로봇이 낼 수 있는 전체(v 0\~0.5 m/s, ω ±1.5 rad/s), 0.1초 안에 낼 수 있는 동적 창(v 0.3\~0.5, ω −0.3\~0.3), 창 안의 후보 7 × 15 = 105개, 지금 속도(0.4, 0)를 그린 그림입니다. 그림은 교재 『파이썬 완전 백과사전』 3권 14.5절의 `동적창.py`, `b09_dwa_fan.py`(공개 저장소 playideas/python-book, ef89393)로 만든 것입니다.
+  - 교안과 교재에서 찾은 틀린 곳: 81쪽 ⑤와 교재 14.5절은 0.4 m/s로 달리는 로봇이 0.1초 뒤에 0.5 m/s를 낼 수 없다고 씁니다. 가속 한계 1.0 m/s²로 0.1초면 0.1 m/s를 바꿀 수 있어서 0.5 m/s는 창의 위쪽 끝으로 낼 수 있고, 같은 쪽 ②와 코드의 창도 0.3\~0.5입니다.
+  - 자료: 논문은 CMU 로봇 연구소가 공개한 23쪽 원고(publications.ri.cmu.edu)를 끝까지 읽었습니다. 잡지판(IEEE Robotics & Automation Magazine 4(1), 23\~33쪽, 1997년 3월)의 서지 정보는 IEEE Xplore에서 확인했습니다(42번). 위키백과 문서는 판 1364437479(2026-07-16)를 읽었습니다.
+  - 용어: 아홉 자료에 "동적 창"은 없고 로봇소프트웨어개발기사 필기가 "동적 윈도"(5회)를 씁니다. 용어집 규칙대로 수업은 동적 윈도, 동적 윈도 방식(DWA)으로 쓰고, 교안의 "동적 창", "노란 창"과 같은 것이라고 밝혔습니다. 새 개념 13개를 `tools/terms/count_terms.py`에 넣어 셌고, 수업이 쓰는 12개(동적 윈도, 전역 경로계획, 지역 경로계획, 허용 속도, 목적함수, 제동 거리, 여유 거리, 차동구동, 원호, 제어 주기, 속도 공간, 유니사이클)를 용어집에 넣었습니다.
+  - 만든 것: 수치 모듈 `packages/kinematics/src/dwa.ts`(교안 코드와 같은 창, 격자, Euler 굴리기, 버림 규칙, 점수, 폐루프 실행과 논문 식 (14)의 dist), Octave 기준값 `fixtures/make_dwa_fixtures.m`(11개 장면과 79주기 실행, 72초)과 `test/dwa.test.ts`(33개 시험), 위젯 `packages/widgets/src/dynamic-window.tsx`(`DynamicWindowApproach`, 세 단계 보기, 속도 공간과 장면 연결, 한 주기 진행과 계속 진행, 처음 상태와 한계 슬라이더), 수업 MDX, Octave와 Scilab 예제 `content/lessons/code/dwa.m`, `dwa.sce`(출력 같음).
+  - 확인한 수: 81쪽 장면에서 105개 가운데 56개(닿음 28, 가까움 28)를 버리고 (0.400, −0.300)을 고릅니다. 2위와의 점수 차이는 0.0002입니다. 논문의 식 (14)는 하나도 버리지 않습니다(원호를 따라 닿기까지 가장 짧아도 0.652 m). 폐루프는 79주기에 목표점 0.1 m 안에 들어갑니다.
+  - 저자 원고에서 찾은 틀린 곳: 식 (7), (9)의 부호가 식 (5)의 적분과 반대입니다. sources.md의 publications.ri.cmu.edu 절과 수업에 적었습니다.
+  - 확인: `pnpm format:check`, 물결표 검사, 출처 검사(호스트 33개), `pnpm test`(display 51개, kinematics 126개, widgets 116개), `pnpm typecheck`, 두 앱의 빌드가 통과했습니다. Pages 경로로 정적 빌드한 두 사이트의 10개 페이지씩(모두 20개)을 390 x 844 휴대폰 화면으로 열어 가로 넘침, MathJax 오류, 콘솔 오류, 실패한 리소스가 없음을 확인했습니다. 두 판 모두 수업의 "순서대로 해 보십시오" 1\~10단계를 위젯에서 실행해 본문에 적은 문장과 수가 글자 그대로 나오는 것을 확인했고, 2단계는 속도 공간의 점을 터치로 눌렀습니다. 라이트와 다크 모드의 화면도 보았습니다.
+  - 확인 중에 고친 것: 1위 점수의 인라인 수식(폭 540 px)이 휴대폰 화면을 넘었습니다. 휴대폰 흉내(mobile)에서는 브라우저가 화면을 축소해 `scrollWidth`와 `innerWidth`가 함께 556이 되므로, 두 값이 같다는 검사만으로는 잡히지 않았습니다. 세 줄로 나눈 별행 수식으로 바꿨고, 검사는 `innerWidth`가 390인지도 봅니다. 별행 수식 여섯 개($V_d$, 81쪽 윈도의 계산, Euler 한 걸음, 점수, $V_a$, $G$)도 글 폭(358 px)보다 넓어서 수식 안에서 가로로 밀어야 했습니다. 모두 여러 줄의 `aligned`로 나눠 가장 넓은 것이 312 px가 되게 했습니다.
+  - Hermes의 `browser_exec`는 `ModuleNotFoundError: No module named 'cdp_use'`로 열리지 않아서, 학습자의 브라우저와 따로 띄운 headless Edge(임시 프로필)를 CDP로 움직여 확인했습니다.
+  - PR #15 리뷰 1차(Copilot, 지적 2개): `AGENTS.md`의 표기 규칙대로 수업, 위젯(접근성 이름 포함), README의 "장면"을 `Scene`으로 바꿨습니다. `rolloutClearance`는 안쪽 반복에서 거리의 제곱만 비교하고 제곱근은 끝에 한 번만 구합니다. 제곱근은 단조이고 정확히 반올림되므로 결과는 비트까지 같고, kinematics 시험 126개가 그대로 통과합니다.
+  - PR #15 리뷰 2차(Copilot, 지적 1개): 속도 공간의 후보 점이 마우스로만 눌렸습니다. `detect-and-reach.tsx`의 관례대로 점마다 `role="button"`, `aria-pressed`, 접근성 이름(명령과 남김, 버림, 고른 후보)을 붙이고 Enter와 Space로 고르게 했습니다. 점이 105개라서 Tab 정지는 살펴보는 점 하나만 두고(roving tabindex), 화살표 키로 옆 후보로 옮깁니다. 속도 공간 SVG의 역할은 `img`에서 `group`으로 바꿨습니다. 두 사이트의 정적 빌드에서 Tab, 화살표, Enter, 초점 표시, 단계별 접근성 이름을 CDP 키 입력으로 확인했습니다.
+  - 1차 수정은 push(`04fee28`)했지만, 2차 수정의 push, 지적별 답글과 스레드 resolve, merge는 하지 못했습니다. 이 작업은 백그라운드 알림으로 시작된 차례에서 했고, Hermes가 사용자가 없는 차례의 원격 쓰기(`gh api` 쓰기, merge)를 막았기 때문입니다.
+  - 2026-12-10 14:10쯤 2차 수정(`940e570`)을 push하고, 세 지적에 답글을 달고 스레드를 모두 resolve했습니다.
+  - 학습자의 말(2026-12-10 14:00쯤): "원래 방금 프롬프트는 [materials-integration](https://claude.ai/code/cshk_01DEkCU2pKfVHadg7G1sWeo9A7Q61nBdfocZJSgQ5dL8X4) 세션의 [로봇 수업 자습서](https://claude.ai/artifact/EJQbqmUDagJbcfaXXuV5xd) 로 통합시켰어야 했는데, 실수로 ai-robotics-study로 결과물이 들어가버렸다. 이미 제작된 걸 없애는 것은 아까우니깐 지우지 말고, 대신에 `materials-integration` 컨텍스트를 태워서 `로봇 수업 자습서` 로 통합시키시오."
+  - 그래서 수업 7은 지우지 않고 PR #15로 열어 둡니다. merge와 배포는 학습자가 따로 말할 때까지 하지 않습니다.
+  - 자습서 통합은 materials-integration 세션(학습자 PC에서 도는 세션, 비공개 저장소의 `self-study/`)에 맡겼습니다. 14:15에 그 세션에 학습자의 말과 인수인계 파일 위치를 보냈습니다. 인수인계 파일은 학습자 PC의 `C:\opt\hermes\work\dwa\HANDOFF-dwa.md`이고 공개 저장소에는 올리지 않습니다. 세션은 이 파일을 읽고 `self-study/dwa/`에 그림 풀이 페이지를 만들기 시작했습니다.
+- 42번: 2026-12-10 학습자 PC에서 시험했습니다.
+  - ieee.org: curl은 www.ieee.org와 ieeexplore.ieee.org에서 내용이 없는 HTTP 202를 받았습니다. spectrum.ieee.org와 standards.ieee.org는 curl로 열렸습니다. 별도 프로필의 headless Edge는 IEEE Xplore에서 "Unusual Traffic Detected (Error 418)"를 받았습니다. FlareSolverr(Retrieval fallback 2번)는 4초 만에 논문 페이지(HTTP 200)를 받았고, 그 안의 서지 정보로 권, 호, 쪽, DOI를 확인했습니다. 학습자 브라우저(1번)는 Allow를 눌러야 해서 쓰지 않았습니다.
+  - ros.org: curl의 기본 User-Agent로는 www.ros.org, docs.ros.org(Rolling, Lyrical), wiki.ros.org, index.ros.org, answers.ros.org, roscon.ros.org가 HTTP 200으로 열렸습니다. 브라우저처럼 보이는 User-Agent를 보내면 index.ros.org를 뺀 곳이 Anubis 확인 화면("Making sure you're not a bot!")을 돌려주었습니다. discourse.ros.org는 discourse.openrobotics.org로 넘어갑니다. navigation.ros.org는 DNS에서 찾지 못했습니다.
+  - ResearchGate: headless Edge는 "Access restricted" 화면을, FlareSolverr는 36번처럼 2.9 KB짜리 확인 화면을 받았습니다. 같은 논문을 .edu 사본으로 읽었으므로 더 시도하지 않았습니다.
 - 41번: 2026-12-08 19:21부터 22:24 KST까지 Claude Code 클라우드 세션에서 했습니다. 40번과 같은 브랜치 `claude/ecstatic-mccarthy-0qjbbh`에서 이어 했습니다.
   - main 합치기: 40번 뒤에 main에 들어온 PR #12(39번, 수업 5와 6)를 브랜치에 합쳤습니다(9f66af1). 겹친 곳은 HANDOFF.md의 번호였습니다. PR #12가 요청 39번, 상태 39번, 다음 단계 35, 36을 먼저 썼으므로, 이 브랜치의 기록을 요청 40번, 상태 40번, 다음 단계 37로 옮기고 그 번호를 가리키는 곳도 고쳤습니다.
   - 수업 5, 6의 위젯: `CSpaceTorus`, `CSpaceDistanceMaps`, `CSpaceAStar`는 SVG 숫자를 `toFixed`로 반올림해 소수 둘째, 셋째, 넷째 자리까지 썼습니다. 그래서 시험의 여덟 경우에서도 SVG가 바뀌지 않았습니다. 다만 화살촉 꼭짓점처럼 반올림하지 않은 값이 있어 -4.8999999999999995 같은 글자가 SVG에 남았습니다. 세 위젯도 `svgNum`, `svgPoints`, `svgLine`, `svgCircle`, `svgViewBox`로 쓰게 했고, `cspace-shared.tsx`의 `r2`는 지웠습니다(1eee85e). 격자의 각도처럼 정수인 값은 엔진마다 같으므로 그대로 씁니다. SVG를 그리는 위젯은 이제 아홉 개입니다.
@@ -488,7 +512,7 @@
 33. 다음 재부팅 뒤에 `ai-study-services.ps1 status`로 다섯 작업이 로그인 때 켜졌는지 봅니다(37번). 켜지지 않았으면 `C:\opt\hermes\autostart\logs\launcher.log`와 작업 스케줄러의 마지막 실행 결과를 봅니다.
 34. 완료(39번): 수업 5, 6을 마쳤습니다. 출처 노트는 학습자 PC의 `C:\opt\hermes\work\cspace\factsheet.md`에 있습니다.
 35. 수업 5, 6이 인용한 교재의 쪽을 2019년 개정판(`MR-v2.pdf`)에서 찾아 명단의 교재 절에 적습니다(39번). 10장부터는 두 판의 쪽 차이가 다르므로 개정판의 목차에서 다시 찾습니다.
-36. 수업 7 후보는 교재 10.5절(Sampling Methods)과 Illinois ECE 470 21강입니다. 격자를 쓰기 어려운 높은 차원의 형상공간에서 RRT와 PRM으로 경로를 찾습니다.
+36. 수업 8 후보는 교재 10.5절(Sampling Methods)과 Illinois ECE 470 21강입니다(수업 7은 43번의 DWA가 되었습니다). 격자를 쓰기 어려운 높은 차원의 형상공간에서 RRT와 PRM으로 경로를 찾습니다.
 37. 선택: 위젯이 글자로 보여 주는 반올림 오차 값을 정합니다(40번 상태의 남은 위험). 먼저 학습자가 휴대폰에서 쓰는 브라우저로 Pages의 수업 1, 2, 4를 열고, 학습자 PC에서 Playwright의 WebKit과 Firefox로 같은 페이지의 콘솔에 #418이 나는지 봅니다. 나면 그 값만 하이드레이션 뒤에 쓰는 방법(`useEffect`)을 검토합니다. 보여 주는 숫자의 시험은 그대로 통과해야 합니다.
 38. 주소 바로 뒤에 괄호나 조사가 붙은 자동 링크(autolink)를 고칩니다(41번). GFM은 이런 주소를 다음 빈칸까지 읽어, `(https://...)로`의 `)로`까지 주소로 삼고 404를 냅니다. 41번에서 PR #13 링크 3개를 고친 뒤에도 HANDOFF.md에 32개, README.md에 4개, `content/lessons/sources.md`에 3개, AGENTS.md에 1개가 남았습니다. 이 가운데 5개는 `www.intel.com은`처럼 `www.`로 시작하는 주소 뒤에 조사가 붙은 것입니다(HANDOFF.md 4개, `content/lessons/sources.md` 1개). README.md, HANDOFF.md, AGENTS.md에서는 `https://` 주소를 `<...>`로 감싸거나 주소 뒤에 빈칸을 둡니다. `content/lessons/sources.md`는 Docusaurus가 MDX로 읽으므로 `<...>`를 쓰면 빌드가 실패합니다. 이 파일과 `www.`로 시작하는 주소에는 주소 뒤에 빈칸을 두거나 `[이름](주소)` 링크를 씁니다. AGENTS.md는 학습자가 허락한 뒤에 고칩니다. `tools/lessons/check_tildes.py`처럼 이런 링크를 찾는 검사를 Pages workflow에 넣을지도 정합니다.
 39. 선택: 위젯에서 README 1.4절의 `css` 상수를 쓰려면 먼저 `packages/widgets`의 vitest가 styled-jsx 변환을 하게 합니다(41번). 지금은 이 변환이 없어 `css` 태그가 실행될 때 오류를 내고, 그 위젯의 렌더 시험이 실패합니다. 지금 위젯은 모두 템플릿 문자열을 `<style jsx>` 안에 직접 씁니다.
@@ -509,3 +533,4 @@
 ## 수동 조회가 필요한 자료
 
 - WikiDocs 책 5942, "인공지능(AI) & 머신러닝(ML) 사전", https://wikidocs.net/book/5942. 클라우드 세션에서는 Cloudflare 확인 화면 때문에 열리지 않습니다(19번). 28번에서 학습자 PC의 Edge로 제목, 목차, 머리말을 확인했습니다. 용어 항목 435개의 본문은 아직 받지 않았습니다. 학습자 PC에서 `python tools/terms/crawl.py`로 받고 `python tools/terms/count_terms.py`로 셉니다(다음 단계 9). 새 세 곳의 원문도 함께 받아야 집계가 멈추지 않습니다. 28번 조회 뒤로 PC에도 확인 화면이 나왔으므로, 받기 전에 브라우저로 열리는지 먼저 봅니다.
+- Dieter Fox, Wolfram Burgard, Sebastian Thrun, "The dynamic window approach to collision avoidance", IEEE Robotics & Automation Magazine 4(1), 23\~33쪽, 1997, DOI 10.1109/100.580977, https://ieeexplore.ieee.org/abstract/document/580977. 잡지판 본문은 구독이 필요해서 읽지 않았습니다(43번). 수업 7은 CMU가 공개한 저자 원고를 씁니다. 학습자가 IEEE Xplore 권한이 있으면 잡지판에서 식 (7), (9)의 부호와 식 번호가 원고와 같은지 확인합니다.

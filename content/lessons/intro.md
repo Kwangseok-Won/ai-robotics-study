@@ -25,6 +25,7 @@ description: AI 로보틱스 학습 노트의 구성과 읽는 방법을 안내�
 4. [YOLO 객체 검출과 로봇 팔의 역기구학](/lessons/yolo-robot-arm)
 5. [형상공간의 위상](/lessons/configuration-space-topology)
 6. [격자 탐색의 휴리스틱과 거리](/lessons/grid-search-heuristics)
+7. [동적 윈도 방식(DWA)으로 속도 고르기](/lessons/dynamic-window-approach)
 
 ## 용어
 

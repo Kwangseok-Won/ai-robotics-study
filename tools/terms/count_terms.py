@@ -166,6 +166,20 @@ CANDIDATES = {
     "occupancy grid": ["점유 격자", "점유 그리드", "점유격자"],
     "cost-to-go": ["남은 비용", "잔여 비용", "cost-to-go"],
     "resolution complete": ["해상도 완전", "분해능 완전"],
+    # Lesson 7 (dynamic window approach).
+    "dynamic window": ["동적 윈도", "동적 윈도우", "동적 창", "다이나믹 윈도우", "다이내믹 윈도우"],
+    "global path planning": ["전역 경로계획", "전역 경로 계획", "글로벌 경로 계획"],
+    "local path planning": ["지역 경로계획", "지역 경로 계획", "로컬 경로 계획"],
+    "velocity space": ["속도 공간", "속도공간"],
+    "admissible velocity": ["허용 속도", "허용속도", "허용 가능한 속도"],
+    "objective function": ["목적함수", "목적 함수"],
+    "braking distance": ["제동 거리", "제동거리", "멈춤 거리"],
+    "stopping distance": ["정지거리", "정지 거리"],
+    "clearance": ["여유 거리", "이격 거리", "클리어런스"],
+    "unicycle": ["유니사이클", "외바퀴"],
+    "differential drive": ["차동구동", "차동 구동", "디퍼렌셜 드라이브"],
+    "circular arc": ["원호"],
+    "control period": ["제어 주기", "제어주기"],
     # 작업 공간 may render either task space or workspace (Modern Robotics 2.5). The "task space"
     # row counts it; read that row next to the "workspace" row instead of adding a row that
     # counts the same strings again.
