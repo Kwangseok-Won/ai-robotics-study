@@ -62,7 +62,7 @@ const STAGES: { stage: Stage; label: string; note: string }[] = [
   {
     stage: 1,
     label: "① 윈도와 후보",
-    note: "교안 81쪽의 그림입니다. 노란 동적 윈도 안에 후보를 격자로 놓고, 후보마다 같은 (v, ω)로 1.5초 굴려 본 궤적을 장면에 그립니다.",
+    note: "교안 81쪽의 그림입니다. 노란 동적 윈도 안에 후보를 격자로 놓고, 후보마다 같은 (v, ω)로 1.5초 굴려 본 궤적을 Scene에 그립니다.",
   },
   {
     stage: 2,
@@ -486,7 +486,7 @@ function World({
     <svg
       viewBox={WORLD_VIEWBOX}
       role="img"
-      aria-label="위에서 본 장면. 로봇, 기둥, 목표점과 후보마다 굴려 본 궤적을 그립니다. x축은 로봇이 처음 보는 방향, y축은 그 왼쪽이고 격자 한 칸은 0.5 m입니다."
+      aria-label="위에서 본 Scene. 로봇, 기둥, 목표점과 후보마다 굴려 본 궤적을 그립니다. x축은 로봇이 처음 보는 방향, y축은 그 왼쪽이고 격자 한 칸은 0.5 m입니다."
     >
       {[0, 0.5, 1, 1.5, 2, 2.5].map((x) => (
         <line
@@ -875,7 +875,7 @@ export function DynamicWindowApproach() {
         <section className="panel">
           <div className="panel-head">
             <span className="panel-title">
-              위에서 본 장면 (교안 84쪽의 그림)
+              위에서 본 Scene (교안 84쪽의 그림)
             </span>
           </div>
           <World

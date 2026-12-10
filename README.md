@@ -201,7 +201,7 @@ SCILAB="C:/Program Files/scilab-2026.1.0/bin/WScilex-cli.exe"
 "$SCILAB" -nb -quit -f content/lessons/code/dwa.sce
 ```
 
-`fk_planar_3r`은 두 프로그램 모두 x = 1.4595, y = 1.3763, φ = 15°를 출력합니다. `matrix_exp`는 예제 3.12의 회전행렬과 예제 3.26의 $T_{sc}$를 출력하고, 범용 함수 `expm`과의 차이가 $10^{-15}$보다 작습니다. 두 결과 모두 수업 본문에 실린 값과 같습니다. `yolo_arm`은 YOLO가 찾은 apple의 box에서 탁자 위의 점 (0.312067, 0.172932, 0.040000)과 역기구학의 두 해를 구하고, 실제 점과의 거리 8.4579 mm를 출력합니다. `robot_vision`과 `yolo_arm`의 출력은 클라우드의 Octave 8.4.0과 Scilab 2024.0.0으로 실행한 값이라서, 이 PC에서 다시 실행해 수업과 같은지 확인합니다(HANDOFF.md 다음 단계). `dwa`는 교안 81쪽 장면에서 버린 후보 56개와 고른 명령 v 0.400 m/s, w -0.300 rad/s를 출력하고, 두 프로그램의 출력이 같습니다. Octave는 5초쯤, Scilab은 25초쯤 걸립니다.
+`fk_planar_3r`은 두 프로그램 모두 x = 1.4595, y = 1.3763, φ = 15°를 출력합니다. `matrix_exp`는 예제 3.12의 회전행렬과 예제 3.26의 $T_{sc}$를 출력하고, 범용 함수 `expm`과의 차이가 $10^{-15}$보다 작습니다. 두 결과 모두 수업 본문에 실린 값과 같습니다. `yolo_arm`은 YOLO가 찾은 apple의 box에서 탁자 위의 점 (0.312067, 0.172932, 0.040000)과 역기구학의 두 해를 구하고, 실제 점과의 거리 8.4579 mm를 출력합니다. `robot_vision`과 `yolo_arm`의 출력은 클라우드의 Octave 8.4.0과 Scilab 2024.0.0으로 실행한 값이라서, 이 PC에서 다시 실행해 수업과 같은지 확인합니다(HANDOFF.md 다음 단계). `dwa`는 교안 81쪽 Scene에서 버린 후보 56개와 고른 명령 v 0.400 m/s, w -0.300 rad/s를 출력하고, 두 프로그램의 출력이 같습니다. Octave는 5초쯤, Scilab은 25초쯤 걸립니다.
 
 그림을 PNG로 저장하는 스크립트는 `octave-cli.exe` 대신 같은 폴더의 `octave.exe`로 실행하고 `--no-gui`를 붙입니다. 2026-12-04 점검에서 `octave-cli.exe`로는 보이지 않는 figure를 저장하지 못했습니다(4.4).
 

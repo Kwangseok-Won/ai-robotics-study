@@ -190,16 +190,18 @@ export function rolloutClearance(
   points: readonly Vec2[]
 ): number {
   if (points.length === 0) return robot.sensorRange
-  let best = Infinity
+  let best2 = Infinity
   for (const p of path) {
     for (const o of points) {
       const dx = p[0] - o[0]
       const dy = p[1] - o[1]
-      const d = Math.sqrt(dx * dx + dy * dy)
-      if (d < best) best = d
+      const d2 = dx * dx + dy * dy
+      if (d2 < best2) best2 = d2
     }
   }
-  return best - robot.bodyRadius
+  // Math.sqrt is monotonic and correctly rounded, so one root of the
+  // smallest square equals the smallest of the roots bit for bit.
+  return Math.sqrt(best2) - robot.bodyRadius
 }
 
 /** Distance needed to stop from speed v with deceleration a: v² / (2a). */

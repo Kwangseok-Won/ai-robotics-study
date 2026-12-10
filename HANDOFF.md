@@ -1,6 +1,6 @@
 # HANDOFF
 
-마지막 갱신: 2026-12-10 12:50 KST. 작업자: Hermes 데스크톱 앱.
+마지막 갱신: 2026-12-10 13:25 KST. 작업자: Hermes 데스크톱 앱.
 
 ## YOLO 로봇 팔 수업 수정 (2026-12-06)
 
@@ -98,8 +98,9 @@
   - 확인한 수: 81쪽 장면에서 105개 가운데 56개(닿음 28, 가까움 28)를 버리고 (0.400, −0.300)을 고릅니다. 2위와의 점수 차이는 0.0002입니다. 논문의 식 (14)는 하나도 버리지 않습니다(원호를 따라 닿기까지 가장 짧아도 0.652 m). 폐루프는 79주기에 목표점 0.1 m 안에 들어갑니다.
   - 저자 원고에서 찾은 틀린 곳: 식 (7), (9)의 부호가 식 (5)의 적분과 반대입니다. sources.md의 publications.ri.cmu.edu 절과 수업에 적었습니다.
   - 확인: `pnpm format:check`, 물결표 검사, 출처 검사(호스트 33개), `pnpm test`(display 51개, kinematics 126개, widgets 116개), `pnpm typecheck`, 두 앱의 빌드가 통과했습니다. Pages 경로로 정적 빌드한 두 사이트의 10개 페이지씩(모두 20개)을 390 x 844 휴대폰 화면으로 열어 가로 넘침, MathJax 오류, 콘솔 오류, 실패한 리소스가 없음을 확인했습니다. 두 판 모두 수업의 "순서대로 해 보십시오" 1\~10단계를 위젯에서 실행해 본문에 적은 문장과 수가 글자 그대로 나오는 것을 확인했고, 2단계는 속도 공간의 점을 터치로 눌렀습니다. 라이트와 다크 모드의 화면도 보았습니다.
-  - 확인 중에 고친 것: 1위 점수의 인라인 수식(폭 540 px)이 휴대폰 화면을 넘었습니다. 휴대폰 흉내(mobile)에서는 브라우저가 화면을 축소해 `scrollWidth`와 `innerWidth`가 함께 556이 되므로, 두 값이 같다는 검사만으로는 잡히지 않았습니다. 세 줄로 나눈 별행 수식으로 바꿨고, 검사는 `innerWidth`가 390인지도 봅니다.
+  - 확인 중에 고친 것: 1위 점수의 인라인 수식(폭 540 px)이 휴대폰 화면을 넘었습니다. 휴대폰 흉내(mobile)에서는 브라우저가 화면을 축소해 `scrollWidth`와 `innerWidth`가 함께 556이 되므로, 두 값이 같다는 검사만으로는 잡히지 않았습니다. 세 줄로 나눈 별행 수식으로 바꿨고, 검사는 `innerWidth`가 390인지도 봅니다. 별행 수식 여섯 개($V_d$, 81쪽 윈도의 계산, Euler 한 걸음, 점수, $V_a$, $G$)도 글 폭(358 px)보다 넓어서 수식 안에서 가로로 밀어야 했습니다. 모두 여러 줄의 `aligned`로 나눠 가장 넓은 것이 312 px가 되게 했습니다.
   - Hermes의 `browser_exec`는 `ModuleNotFoundError: No module named 'cdp_use'`로 열리지 않아서, 학습자의 브라우저와 따로 띄운 headless Edge(임시 프로필)를 CDP로 움직여 확인했습니다.
+  - PR #15 리뷰 1차(Copilot, 지적 2개): `AGENTS.md`의 표기 규칙대로 수업, 위젯(접근성 이름 포함), README의 "장면"을 `Scene`으로 바꿨습니다. `rolloutClearance`는 안쪽 반복에서 거리의 제곱만 비교하고 제곱근은 끝에 한 번만 구합니다. 제곱근은 단조이고 정확히 반올림되므로 결과는 비트까지 같고, kinematics 시험 126개가 그대로 통과합니다.
 - 42번: 2026-12-10 학습자 PC에서 시험했습니다.
   - ieee.org: curl은 www.ieee.org와 ieeexplore.ieee.org에서 내용이 없는 HTTP 202를 받았습니다. spectrum.ieee.org와 standards.ieee.org는 curl로 열렸습니다. 별도 프로필의 headless Edge는 IEEE Xplore에서 "Unusual Traffic Detected (Error 418)"를 받았습니다. FlareSolverr(Retrieval fallback 2번)는 4초 만에 논문 페이지(HTTP 200)를 받았고, 그 안의 서지 정보로 권, 호, 쪽, DOI를 확인했습니다. 학습자 브라우저(1번)는 Allow를 눌러야 해서 쓰지 않았습니다.
   - ros.org: curl의 기본 User-Agent로는 www.ros.org, docs.ros.org(Rolling, Lyrical), wiki.ros.org, index.ros.org, answers.ros.org, roscon.ros.org가 HTTP 200으로 열렸습니다. 브라우저처럼 보이는 User-Agent를 보내면 index.ros.org를 뺀 곳이 Anubis 확인 화면("Making sure you're not a bot!")을 돌려주었습니다. discourse.ros.org는 discourse.openrobotics.org로 넘어갑니다. navigation.ros.org는 DNS에서 찾지 못했습니다.
