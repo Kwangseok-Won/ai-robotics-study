@@ -1,6 +1,6 @@
 # HANDOFF
 
-마지막 갱신: 2026-12-10 11:40 KST. 작업자: Hermes 데스크톱 앱.
+마지막 갱신: 2026-12-10 12:50 KST. 작업자: Hermes 데스크톱 앱.
 
 ## YOLO 로봇 팔 수업 수정 (2026-12-06)
 
@@ -97,6 +97,9 @@
   - 만든 것: 수치 모듈 `packages/kinematics/src/dwa.ts`(교안 코드와 같은 창, 격자, Euler 굴리기, 버림 규칙, 점수, 폐루프 실행과 논문 식 (14)의 dist), Octave 기준값 `fixtures/make_dwa_fixtures.m`(11개 장면과 79주기 실행, 72초)과 `test/dwa.test.ts`(33개 시험), 위젯 `packages/widgets/src/dynamic-window.tsx`(`DynamicWindowApproach`, 세 단계 보기, 속도 공간과 장면 연결, 한 주기 진행과 계속 진행, 처음 상태와 한계 슬라이더), 수업 MDX, Octave와 Scilab 예제 `content/lessons/code/dwa.m`, `dwa.sce`(출력 같음).
   - 확인한 수: 81쪽 장면에서 105개 가운데 56개(닿음 28, 가까움 28)를 버리고 (0.400, −0.300)을 고릅니다. 2위와의 점수 차이는 0.0002입니다. 논문의 식 (14)는 하나도 버리지 않습니다(원호를 따라 닿기까지 가장 짧아도 0.652 m). 폐루프는 79주기에 목표점 0.1 m 안에 들어갑니다.
   - 저자 원고에서 찾은 틀린 곳: 식 (7), (9)의 부호가 식 (5)의 적분과 반대입니다. sources.md의 publications.ri.cmu.edu 절과 수업에 적었습니다.
+  - 확인: `pnpm format:check`, 물결표 검사, 출처 검사(호스트 33개), `pnpm test`(display 51개, kinematics 126개, widgets 116개), `pnpm typecheck`, 두 앱의 빌드가 통과했습니다. Pages 경로로 정적 빌드한 두 사이트의 10개 페이지씩(모두 20개)을 390 x 844 휴대폰 화면으로 열어 가로 넘침, MathJax 오류, 콘솔 오류, 실패한 리소스가 없음을 확인했습니다. 두 판 모두 수업의 "순서대로 해 보십시오" 1\~10단계를 위젯에서 실행해 본문에 적은 문장과 수가 글자 그대로 나오는 것을 확인했고, 2단계는 속도 공간의 점을 터치로 눌렀습니다. 라이트와 다크 모드의 화면도 보았습니다.
+  - 확인 중에 고친 것: 1위 점수의 인라인 수식(폭 540 px)이 휴대폰 화면을 넘었습니다. 휴대폰 흉내(mobile)에서는 브라우저가 화면을 축소해 `scrollWidth`와 `innerWidth`가 함께 556이 되므로, 두 값이 같다는 검사만으로는 잡히지 않았습니다. 세 줄로 나눈 별행 수식으로 바꿨고, 검사는 `innerWidth`가 390인지도 봅니다.
+  - Hermes의 `browser_exec`는 `ModuleNotFoundError: No module named 'cdp_use'`로 열리지 않아서, 학습자의 브라우저와 따로 띄운 headless Edge(임시 프로필)를 CDP로 움직여 확인했습니다.
 - 42번: 2026-12-10 학습자 PC에서 시험했습니다.
   - ieee.org: curl은 www.ieee.org와 ieeexplore.ieee.org에서 내용이 없는 HTTP 202를 받았습니다. spectrum.ieee.org와 standards.ieee.org는 curl로 열렸습니다. 별도 프로필의 headless Edge는 IEEE Xplore에서 "Unusual Traffic Detected (Error 418)"를 받았습니다. FlareSolverr(Retrieval fallback 2번)는 4초 만에 논문 페이지(HTTP 200)를 받았고, 그 안의 서지 정보로 권, 호, 쪽, DOI를 확인했습니다. 학습자 브라우저(1번)는 Allow를 눌러야 해서 쓰지 않았습니다.
   - ros.org: curl의 기본 User-Agent로는 www.ros.org, docs.ros.org(Rolling, Lyrical), wiki.ros.org, index.ros.org, answers.ros.org, roscon.ros.org가 HTTP 200으로 열렸습니다. 브라우저처럼 보이는 User-Agent를 보내면 index.ros.org를 뺀 곳이 Anubis 확인 화면("Making sure you're not a bot!")을 돌려주었습니다. discourse.ros.org는 discourse.openrobotics.org로 넘어갑니다. navigation.ros.org는 DNS에서 찾지 못했습니다.
@@ -502,7 +505,7 @@
 33. 다음 재부팅 뒤에 `ai-study-services.ps1 status`로 다섯 작업이 로그인 때 켜졌는지 봅니다(37번). 켜지지 않았으면 `C:\opt\hermes\autostart\logs\launcher.log`와 작업 스케줄러의 마지막 실행 결과를 봅니다.
 34. 완료(39번): 수업 5, 6을 마쳤습니다. 출처 노트는 학습자 PC의 `C:\opt\hermes\work\cspace\factsheet.md`에 있습니다.
 35. 수업 5, 6이 인용한 교재의 쪽을 2019년 개정판(`MR-v2.pdf`)에서 찾아 명단의 교재 절에 적습니다(39번). 10장부터는 두 판의 쪽 차이가 다르므로 개정판의 목차에서 다시 찾습니다.
-36. 수업 7 후보는 교재 10.5절(Sampling Methods)과 Illinois ECE 470 21강입니다. 격자를 쓰기 어려운 높은 차원의 형상공간에서 RRT와 PRM으로 경로를 찾습니다.
+36. 수업 8 후보는 교재 10.5절(Sampling Methods)과 Illinois ECE 470 21강입니다(수업 7은 43번의 DWA가 되었습니다). 격자를 쓰기 어려운 높은 차원의 형상공간에서 RRT와 PRM으로 경로를 찾습니다.
 37. 선택: 위젯이 글자로 보여 주는 반올림 오차 값을 정합니다(40번 상태의 남은 위험). 먼저 학습자가 휴대폰에서 쓰는 브라우저로 Pages의 수업 1, 2, 4를 열고, 학습자 PC에서 Playwright의 WebKit과 Firefox로 같은 페이지의 콘솔에 #418이 나는지 봅니다. 나면 그 값만 하이드레이션 뒤에 쓰는 방법(`useEffect`)을 검토합니다. 보여 주는 숫자의 시험은 그대로 통과해야 합니다.
 38. 주소 바로 뒤에 괄호나 조사가 붙은 자동 링크(autolink)를 고칩니다(41번). GFM은 이런 주소를 다음 빈칸까지 읽어, `(https://...)로`의 `)로`까지 주소로 삼고 404를 냅니다. 41번에서 PR #13 링크 3개를 고친 뒤에도 HANDOFF.md에 32개, README.md에 4개, `content/lessons/sources.md`에 3개, AGENTS.md에 1개가 남았습니다. 이 가운데 5개는 `www.intel.com은`처럼 `www.`로 시작하는 주소 뒤에 조사가 붙은 것입니다(HANDOFF.md 4개, `content/lessons/sources.md` 1개). README.md, HANDOFF.md, AGENTS.md에서는 `https://` 주소를 `<...>`로 감싸거나 주소 뒤에 빈칸을 둡니다. `content/lessons/sources.md`는 Docusaurus가 MDX로 읽으므로 `<...>`를 쓰면 빌드가 실패합니다. 이 파일과 `www.`로 시작하는 주소에는 주소 뒤에 빈칸을 두거나 `[이름](주소)` 링크를 씁니다. AGENTS.md는 학습자가 허락한 뒤에 고칩니다. `tools/lessons/check_tildes.py`처럼 이런 링크를 찾는 검사를 Pages workflow에 넣을지도 정합니다.
 39. 선택: 위젯에서 README 1.4절의 `css` 상수를 쓰려면 먼저 `packages/widgets`의 vitest가 styled-jsx 변환을 하게 합니다(41번). 지금은 이 변환이 없어 `css` 태그가 실행될 때 오류를 내고, 그 위젯의 렌더 시험이 실패합니다. 지금 위젯은 모두 템플릿 문자열을 `<style jsx>` 안에 직접 씁니다.
