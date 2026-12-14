@@ -33,6 +33,9 @@ Modern Robotics(Northwestern University)와 Deep Learning(deeplearningbook.org)�
 - 회전과 강체 운동의 행렬 지수(matrix exponential): `content/lessons/matrix-exponential.mdx`
 - 로봇 비전(robot vision)과 카메라 기하: `content/lessons/robot-vision.mdx`
 - YOLO 객체 검출(object detection)과 로봇 팔의 역기구학(inverse kinematics): `content/lessons/yolo-robot-arm.mdx`
+- 형상공간(configuration space)의 위상: `content/lessons/configuration-space-topology.mdx`
+- 격자 탐색의 휴리스틱(heuristic)과 거리: `content/lessons/grid-search-heuristics.mdx`
+- 동적 윈도 방식(DWA, dynamic window approach)으로 속도 고르기: `content/lessons/dynamic-window-approach.mdx`
 - 참고 자료 명단: `content/lessons/sources.md`
 - 용어집: `content/lessons/glossary.md`
 
@@ -194,19 +197,23 @@ SCILAB="C:/Program Files/scilab-2026.1.0/bin/WScilex-cli.exe"
 "$SCILAB" -nb -quit -f content/lessons/code/robot_vision.sce
 "$OCTAVE" --no-gui --quiet content/lessons/code/yolo_arm.m
 "$SCILAB" -nb -quit -f content/lessons/code/yolo_arm.sce
+"$OCTAVE" --no-gui --quiet content/lessons/code/dwa.m
+"$SCILAB" -nb -quit -f content/lessons/code/dwa.sce
 ```
 
-`fk_planar_3r`은 두 프로그램 모두 x = 1.4595, y = 1.3763, φ = 15°를 출력합니다. `matrix_exp`는 예제 3.12의 회전행렬과 예제 3.26의 $T_{sc}$를 출력하고, 범용 함수 `expm`과의 차이가 $10^{-15}$보다 작습니다. 두 결과 모두 수업 본문에 실린 값과 같습니다. `yolo_arm`은 YOLO가 찾은 apple의 box에서 탁자 위의 점 (0.312067, 0.172932, 0.040000)과 역기구학의 두 해를 구하고, 실제 점과의 거리 8.4579 mm를 출력합니다. `robot_vision`과 `yolo_arm`의 출력은 클라우드의 Octave 8.4.0과 Scilab 2024.0.0으로 실행한 값이라서, 이 PC에서 다시 실행해 수업과 같은지 확인합니다(HANDOFF.md 다음 단계).
+`fk_planar_3r`은 두 프로그램 모두 x = 1.4595, y = 1.3763, φ = 15°를 출력합니다. `matrix_exp`는 예제 3.12의 회전행렬과 예제 3.26의 $T_{sc}$를 출력하고, 범용 함수 `expm`과의 차이가 $10^{-15}$보다 작습니다. 두 결과 모두 수업 본문에 실린 값과 같습니다. `yolo_arm`은 YOLO가 찾은 apple의 box에서 탁자 위의 점 (0.312067, 0.172932, 0.040000)과 역기구학의 두 해를 구하고, 실제 점과의 거리 8.4579 mm를 출력합니다. `robot_vision`과 `yolo_arm`의 출력은 클라우드의 Octave 8.4.0과 Scilab 2024.0.0으로 실행한 값이라서, 이 PC에서 다시 실행해 수업과 같은지 확인합니다(HANDOFF.md 다음 단계). `dwa`는 교안 81쪽 Scene에서 버린 후보 56개와 고른 명령 v 0.400 m/s, w -0.300 rad/s를 출력하고, 두 프로그램의 출력이 같습니다. Octave는 5초쯤, Scilab은 25초쯤 걸립니다.
 
 그림을 PNG로 저장하는 스크립트는 `octave-cli.exe` 대신 같은 폴더의 `octave.exe`로 실행하고 `--no-gui`를 붙입니다. 2026-12-04 점검에서 `octave-cli.exe`로는 보이지 않는 figure를 저장하지 못했습니다(4.4).
 
-테스트의 기준값을 다시 만들 때는 저장소 루트에서 다음을 실행합니다. `packages/kinematics/fixtures`의 `fk_planar_3r.json`, `matrix_exp.json`, `camera.json`, `yolo_arm.json`이 새로 써집니다. 기준값은 이 PC의 Octave 11.3.0으로만 만듭니다. 클라우드에 설치되는 Octave 8.4.0은 일부 값을 잘못 기록합니다(4.4).
+테스트의 기준값을 다시 만들 때는 저장소 루트에서 다음을 실행합니다. `packages/kinematics/fixtures`의 `fk_planar_3r.json`, `matrix_exp.json`, `camera.json`, `yolo_arm.json`, `cspace.json`, `dwa.json`이 새로 써집니다. `make_cspace_fixtures.m`은 이 PC에서 9분쯤, `make_dwa_fixtures.m`은 1분 남짓 걸립니다. 기준값은 이 PC의 Octave 11.3.0으로만 만듭니다. 클라우드에 설치되는 Octave 8.4.0은 일부 값을 잘못 기록합니다(4.4).
 
 ```bash
 "$OCTAVE" --no-gui --quiet packages/kinematics/fixtures/make_fixtures.m
 "$OCTAVE" --no-gui --quiet packages/kinematics/fixtures/make_exp_fixtures.m
 "$OCTAVE" --no-gui --quiet packages/kinematics/fixtures/make_camera_fixtures.m
 "$OCTAVE" --no-gui --quiet packages/kinematics/fixtures/make_yolo_arm_fixtures.m
+"$OCTAVE" --no-gui --quiet packages/kinematics/fixtures/make_cspace_fixtures.m
+"$OCTAVE" --no-gui --quiet packages/kinematics/fixtures/make_dwa_fixtures.m
 pnpm test
 ```
 

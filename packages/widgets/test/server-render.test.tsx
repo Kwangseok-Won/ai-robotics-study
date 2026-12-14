@@ -38,6 +38,8 @@ const WIDGETS: Record<string, () => Promise<ComponentType>> = {
   CSpaceDistanceMaps: async () =>
     (await import("../src/cspace-distance")).CSpaceDistanceMaps,
   CSpaceAStar: async () => (await import("../src/cspace-search")).CSpaceAStar,
+  DynamicWindowApproach: async () =>
+    (await import("../src/dynamic-window")).DynamicWindowApproach,
 }
 
 /** The other widgets the lessons use, rendered as the lessons render them. */
