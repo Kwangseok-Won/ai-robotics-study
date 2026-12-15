@@ -1,6 +1,6 @@
 # HANDOFF
 
-마지막 갱신: 2026-12-15 11:40 KST. 작업자: Claude Code 클라우드 세션.
+마지막 갱신: 2026-12-15 16:40 KST. 작업자: Claude Code 클라우드 세션.
 
 ## YOLO 로봇 팔 수업 수정 (2026-12-06)
 
@@ -100,6 +100,16 @@
   - 학습자 PC(12:50 KST): PC의 Fable 세션은 실행 전에 Fable 사용 한도에 걸렸습니다(12월 22일 03:00 KST에 풀림). 학습자 선호에 따라 같은 PC 연결에 Opus 세션을 새로 열어 실행했습니다. 커밋 54bf471을 임시 폴더에 받아 Octave 11.3.0과 Scilab 2026.1.0으로 예제를 실행했고, 두 출력은 바이트까지 같았습니다(43줄, 2,106바이트). 이 출력은 클라우드 Octave 8.4.0의 출력과도 같습니다. 클라우드 Scilab 2024.0.0만 끝에 빈 줄 하나를 더 씁니다. 기준값 스크립트를 Octave 11.3.0으로 다시 돌린 `friction.json`은 수치 3,647개 가운데 57개가 달랐고, 가장 큰 차이는 선형 계획법 이분법 경계의 2.4e-7이었습니다. 시험의 허용 오차 안이고, 참거짓 판정은 하나도 바뀌지 않았습니다. PC가 돌려준 차이(diff)를 적용하면 PC의 파일과 SHA-256까지 같아지는 것을 확인했습니다. README의 규칙대로 기준값은 PC의 Octave 11.3.0 결과로 바꿉니다. 영상 길이는 YouTube가 PC에도 봇 확인 로그인 요구를 돌려주어 받지 못했습니다. PC의 임시 폴더는 지웠고 본 checkout은 그대로입니다.
   - 컨테이너 쿼리(13:05 KST): 위젯을 만들던 에이전트가 Docusaurus 판에서 `@container` 규칙이 깨지는 것을 찾았습니다. styled-jsx 5.1.6의 Babel 플러그인이 쓰는 stylis 3은 `@container` 블록을 선택자로 읽습니다. 그래서 블록의 첫 규칙은 브라우저가 버리고, 나머지 규칙은 늘 적용됩니다. 직접 변환해 재현했습니다. 수업 5, 6의 위젯(`CSpaceTorus`, `CSpaceDistanceMaps`, `CSpaceAStar`)도 Docusaurus 판에서는 두 열 배치가 적용되지 않았고, 슬라이더 칸의 `label` 규칙이 늘 적용되었습니다. `apps/docs/styled-jsx-container-queries.js`가 변환 전에 `@container`의 조건을 `@media` 규칙 안에 숨기고 변환 뒤에 되돌리게 했습니다. `apps/docs/test/styled-jsx-container-queries.test.mjs`가 이 사이트의 Babel 설정으로 위젯을 변환해 확인합니다. 수정을 빼면 세 시험 가운데 둘이 실패합니다. `turbo.json`에 `docs#test`를 넣었고 README 1.4에 적었습니다. AGENTS.md의 Docusaurus styled-jsx 설명(네 가지를 함께 유지)에 이 파일을 더하는 일은 학습자의 승인을 받아 합니다.
   - 위젯(13:30 KST): 다섯 위젯을 워크플로로 만들고 있습니다. 위젯마다 만드는 에이전트 하나와 검토하는 에이전트 하나가 차례로 맡습니다. `TwoFingerGrasp`와 `FrictionPyramid`는 만들기를 마쳤고, `WrenchCone`과 `FrictionConeSide`를 만드는 중입니다. 두 위젯의 실습 단계에 나오는 숫자는 `friction.test.ts`의 "values in the widget steps"에서 시험합니다(kinematics 시험 336개). 위젯과 검토가 끝나면 수업 MDX를 채우고, 변경 전체를 네 관점으로 다시 리뷰한 뒤 두 사이트를 빌드해 확인합니다.
+  - 위젯 완료(16:20 KST): 워크플로의 에이전트 10개가 모두 끝났습니다. 위젯마다 만드는 에이전트와 검토하는 에이전트가 차례로 맡았고, 검토가 찾은 것을 고쳤습니다(fdc960b, dfe4896, ab03c56).
+    - `coulombState`: 당기는 힘이 최대 정지 마찰력과 같으면 버티는 쪽으로 판정합니다. 반올림 오차만큼 큰 값(한계의 1e-12배 이내)도 같은 값으로 봅니다. 미끄러질 때의 운동 마찰력 `kinetic`도 돌려줍니다.
+    - `graspQuality`: force closure의 경계에서 정확히 0을 돌려줍니다. 이전에는 3e-17 같은 값이 남았습니다.
+    - 컨테이너 쿼리 플러그인: CSS 주석 안의 `@container`는 건드리지 않습니다. 시험을 하나 더해 Docusaurus 시험은 4개입니다.
+    - 단추 이름: 예시를 고르는 단추 묶음의 이름 "예"는 대답의 "예"로 읽힐 수 있어서 "예시"로 바꿨습니다.
+    - 그대로 둔 것: 1280 px에서 라디오 단추의 둘째 항목이 줄을 바꾸는 것, μ가 0.2 이하일 때 피라미드 그림이 좁아지는 것, 어두운 테마에서 힘과 미끄럼의 색이 가까운 것, `FrictionConeSide`에서 μ 1.5와 |f| 1.5일 때 화살표 끝이 잘리는 것, `WrenchCone`에서 7,200가지 조합 가운데 2가지의 글자가 겹치는 것입니다. 모두 읽을 수 있어서 고치지 않았습니다.
+  - 수업 본문(16:33 KST): `content/lessons/friction-cone.mdx`를 썼습니다(10d583a). 쿨롱 마찰, 마찰 원뿔과 마찰각, 피라미드 근사, 렌치 원뿔, force closure의 다섯 절에 실습이 하나씩 있고, Octave와 Scilab 출력, 확인 문제 5개, 더 읽을거리, 출처가 이어집니다. 실습 단계와 확인 문제에 나오는 숫자는 모두 `friction.test.ts`에서 시험합니다(kinematics 시험 360개, 위젯 시험 152개).
+    - Prettier: 본문에 `lecture_5.pdf`를 링크 없이 쓴 두 곳에서, Prettier가 그 밑줄을 같은 문단의 수식 안 밑줄과 짝지어 `*`로 바꿨습니다(`lecture*5.pdf`, `\alpha*{i,j}`). 두 곳을 링크로 바꿔 해결했습니다. 링크 글자 안의 밑줄은 Prettier가 건드리지 않습니다.
+    - 화면: 두 사이트를 Pages 경로로 빌드했습니다. Chromium에서 수업 5, 6, 7을 390 px와 1280 px, 밝은 테마와 어두운 테마로 열어 가로 넘침, 콘솔 오류, MathJax 오류, 글자로 남은 `**`와 `$`가 없는 것을 확인했습니다. 다섯 위젯은 390 px에서 한 열, 1280 px에서 두 열로 놓였습니다. 처음에는 렌치 실습 2단계의 인라인 수식(388 px)이 390 px 화면을 넘쳐서 둘로 나눴습니다.
+  - 남은 일: 변경 전체를 네 관점(출처와 쪽 번호, 숫자와 위젯 동작, 한국어와 용어, 코드)으로 리뷰하고 확인된 것을 고칩니다. 위젯 미리보기 페이지를 Artifact로 게시합니다. PR, main 합치기, 배포는 학습자가 요청하면 합니다.
 - 41번: 2026-12-08 19:21부터 22:24 KST까지 Claude Code 클라우드 세션에서 했습니다. 40번과 같은 브랜치 `claude/ecstatic-mccarthy-0qjbbh`에서 이어 했습니다.
   - main 합치기: 40번 뒤에 main에 들어온 PR #12(39번, 수업 5와 6)를 브랜치에 합쳤습니다(9f66af1). 겹친 곳은 HANDOFF.md의 번호였습니다. PR #12가 요청 39번, 상태 39번, 다음 단계 35, 36을 먼저 썼으므로, 이 브랜치의 기록을 요청 40번, 상태 40번, 다음 단계 37로 옮기고 그 번호를 가리키는 곳도 고쳤습니다.
   - 수업 5, 6의 위젯: `CSpaceTorus`, `CSpaceDistanceMaps`, `CSpaceAStar`는 SVG 숫자를 `toFixed`로 반올림해 소수 둘째, 셋째, 넷째 자리까지 썼습니다. 그래서 시험의 여덟 경우에서도 SVG가 바뀌지 않았습니다. 다만 화살촉 꼭짓점처럼 반올림하지 않은 값이 있어 -4.8999999999999995 같은 글자가 SVG에 남았습니다. 세 위젯도 `svgNum`, `svgPoints`, `svgLine`, `svgCircle`, `svgViewBox`로 쓰게 했고, `cspace-shared.tsx`의 `r2`는 지웠습니다(1eee85e). 격자의 각도처럼 정수인 값은 엔진마다 같으므로 그대로 씁니다. SVG를 그리는 위젯은 이제 아홉 개입니다.
@@ -505,11 +515,12 @@
 33. 다음 재부팅 뒤에 `ai-study-services.ps1 status`로 다섯 작업이 로그인 때 켜졌는지 봅니다(37번). 켜지지 않았으면 `C:\opt\hermes\autostart\logs\launcher.log`와 작업 스케줄러의 마지막 실행 결과를 봅니다.
 34. 완료(39번): 수업 5, 6을 마쳤습니다. 출처 노트는 학습자 PC의 `C:\opt\hermes\work\cspace\factsheet.md`에 있습니다.
 35. 수업 5, 6이 인용한 교재의 쪽을 2019년 개정판(`MR-v2.pdf`)에서 찾아 명단의 교재 절에 적습니다(39번). 10장부터는 두 판의 쪽 차이가 다르므로 개정판의 목차에서 다시 찾습니다.
-36. 수업 7 후보는 교재 10.5절(Sampling Methods)과 Illinois ECE 470 21강입니다. 격자를 쓰기 어려운 높은 차원의 형상공간에서 RRT와 PRM으로 경로를 찾습니다.
+36. 수업 8 후보는 교재 10.5절(Sampling Methods)과 Illinois ECE 470 21강입니다(42번에서 수업 7은 마찰 원뿔이 되었습니다). 격자를 쓰기 어려운 높은 차원의 형상공간에서 RRT와 PRM으로 경로를 찾습니다.
 37. 선택: 위젯이 글자로 보여 주는 반올림 오차 값을 정합니다(40번 상태의 남은 위험). 먼저 학습자가 휴대폰에서 쓰는 브라우저로 Pages의 수업 1, 2, 4를 열고, 학습자 PC에서 Playwright의 WebKit과 Firefox로 같은 페이지의 콘솔에 #418이 나는지 봅니다. 나면 그 값만 하이드레이션 뒤에 쓰는 방법(`useEffect`)을 검토합니다. 보여 주는 숫자의 시험은 그대로 통과해야 합니다.
 38. 주소 바로 뒤에 괄호나 조사가 붙은 자동 링크(autolink)를 고칩니다(41번). GFM은 이런 주소를 다음 빈칸까지 읽어, `(https://...)로`의 `)로`까지 주소로 삼고 404를 냅니다. 41번에서 PR #13 링크 3개를 고친 뒤에도 HANDOFF.md에 32개, README.md에 4개, `content/lessons/sources.md`에 3개, AGENTS.md에 1개가 남았습니다. 이 가운데 5개는 `www.intel.com은`처럼 `www.`로 시작하는 주소 뒤에 조사가 붙은 것입니다(HANDOFF.md 4개, `content/lessons/sources.md` 1개). README.md, HANDOFF.md, AGENTS.md에서는 `https://` 주소를 `<...>`로 감싸거나 주소 뒤에 빈칸을 둡니다. `content/lessons/sources.md`는 Docusaurus가 MDX로 읽으므로 `<...>`를 쓰면 빌드가 실패합니다. 이 파일과 `www.`로 시작하는 주소에는 주소 뒤에 빈칸을 두거나 `[이름](주소)` 링크를 씁니다. AGENTS.md는 학습자가 허락한 뒤에 고칩니다. `tools/lessons/check_tildes.py`처럼 이런 링크를 찾는 검사를 Pages workflow에 넣을지도 정합니다.
 39. 선택: 위젯에서 README 1.4절의 `css` 상수를 쓰려면 먼저 `packages/widgets`의 vitest가 styled-jsx 변환을 하게 합니다(41번). 지금은 이 변환이 없어 `css` 태그가 실행될 때 오류를 내고, 그 위젯의 렌더 시험이 실패합니다. 지금 위젯은 모두 템플릿 문자열을 `<style jsx>` 안에 직접 씁니다.
 40. 선택: Docusaurus 판의 첫 페이지(`apps/docs/src/pages/index.tsx`)가 학습 안내로 한 번만 이동하게 합니다(41번). 지금은 meta refresh와 클라이언트 쪽 `<Redirect>`를 함께 씁니다. JavaScript를 켠 브라우저에서는 `<Redirect>`가 주소를 `/lessons/`로 바꾸고, meta refresh가 학습 안내 문서를 한 번 더 받습니다. 41번에서 JavaScript를 켜고 22번 열었을 때 3번은 문서 요청 하나가 `net::ERR_ABORTED`로 끊겼습니다. 학습 안내는 매번 열렸습니다. 고칠 때는 meta refresh를 `<noscript>` 안에 두는 방법과 `<Redirect>`를 빼는 방법을 비교하고, JavaScript를 켠 경우와 끈 경우를 모두 확인합니다. Next.js 판 첫 페이지는 meta refresh와 링크만 씁니다.
+41. AGENTS.md의 Docusaurus styled-jsx 설명(네 가지를 함께 유지)에 `apps/docs/styled-jsx-container-queries.js`를 더합니다(42번). `babel.config.js`는 이 파일을 styled-jsx의 CSS 플러그인과 Babel 플러그인으로 함께 등록합니다. styled-jsx가 CSS를 변환하기 전에 `@container`의 조건을 숨기고, 변환한 뒤에 되돌립니다. 이 파일이 빠지면 Docusaurus 판에서 위젯의 `@container` 규칙이 깨집니다. README 1.4절에는 적었고, AGENTS.md는 학습자가 승인하면 고칩니다.
 
 ## 실행 방법
 
