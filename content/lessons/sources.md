@@ -22,14 +22,14 @@ description: 수업을 만들 때 참고한 사이트를 도메인별로 모으�
 
 ## 교재
 
-| 도메인                          | 자료                                                                 | 쓴 수업               |
-| ------------------------------- | -------------------------------------------------------------------- | --------------------- |
-| hades.mech.northwestern.edu     | Modern Robotics 교재 PDF(2017년 5월 공개본), 영상 목록, 정오표       | 수업 1, 2, 3, 4, 5, 6 |
-| modernrobotics.northwestern.edu | Modern Robotics 강의 사이트(영상마다 대본이 있음)                    | 수업 4, 5, 6          |
-| www.youtube.com, youtu.be       | Modern Robotics 강의 영상(Northwestern 공식 재생목록)                | 수업 1, 2, 3, 4       |
-| github.com                      | Modern Robotics 라이브러리(NxRLab/ModernRobotics, MIT 라이선스)      | 수업 1, 2, 3, 4, 5, 6 |
-| www.deeplearningbook.org        | Deep Learning 교재                                                   | 수업 1, 3, 4          |
-| github.com                      | Deep Learning 교재의 PDF 인쇄본(janishar/mit-deep-learning-book-pdf) | 수업 1, 3, 4          |
+| 도메인                          | 자료                                                                 | 쓴 수업                  |
+| ------------------------------- | -------------------------------------------------------------------- | ------------------------ |
+| hades.mech.northwestern.edu     | Modern Robotics 교재 PDF(2017년 5월 공개본), 영상 목록, 정오표       | 수업 1, 2, 3, 4, 5, 6, 7 |
+| modernrobotics.northwestern.edu | Modern Robotics 강의 사이트(영상마다 대본이 있음)                    | 수업 4, 5, 6, 7          |
+| www.youtube.com, youtu.be       | Modern Robotics 강의 영상(Northwestern 공식 재생목록)                | 수업 1, 2, 3, 4          |
+| github.com                      | Modern Robotics 라이브러리(NxRLab/ModernRobotics, MIT 라이선스)      | 수업 1, 2, 3, 4, 5, 6, 7 |
+| www.deeplearningbook.org        | Deep Learning 교재                                                   | 수업 1, 3, 4             |
+| github.com                      | Deep Learning 교재의 PDF 인쇄본(janishar/mit-deep-learning-book-pdf) | 수업 1, 3, 4             |
 
 - 판: 수업의 쪽수와 PDF 링크는 2017년 5월 3일 공개본(`MR.pdf`) 기준입니다. 위키의 [Modern Robotics](https://hades.mech.northwestern.edu/index.php/Modern_Robotics) 페이지가 지금 내려받게 하는 판은 2019년 12월 30일 개정판(`MR-v2.pdf`)입니다. 2026년 12월 4일에 수업 1, 2가 인용한 곳을 두 판에서 비교했습니다. 절, 식, 예제 번호와 PDF의 쪽 번호는 같습니다. 인쇄된 쪽 번호는 개정판이 2쪽 작습니다. 예를 들어 식 (4.14)는 2017년판 142쪽, 개정판 140쪽에 있습니다. 두 판의 목차(항목 200개)를 비교하면 쪽 차이는 위치마다 다릅니다. 3장부터 8.7절까지는 개정판이 2쪽 작습니다(8.4절만 1쪽). 8.8절부터는 개정판이 1\~2쪽 크고, 9장부터 13장까지는 2쪽 큽니다. 예를 들어 10.7절은 2017년판 392쪽, 개정판 394쪽입니다. 9장부터는 PDF의 쪽 번호도 4쪽 차이가 납니다. 그래서 쪽수를 다른 판으로 옮길 때는 그 판의 목차에서 다시 찾습니다.
 - 정오표: 2017년판은 [Modern Robotics Errata, First Edition Version 1](https://hades.mech.northwestern.edu/index.php/Modern_Robotics_Errata,_First_Edition_Version_1), 개정판은 [Modern Robotics Errata](https://hades.mech.northwestern.edu/index.php/Modern_Robotics_Errata)입니다. 수업 1, 2가 인용한 식과 예제에 해당하는 항목은 없습니다. 수업 3이 인용한 예제 3.19에는 항목이 있습니다. 2017년판 97쪽의 $T_{ce}$는 셋째 행 넷째 열을 $130/\sqrt{2}$로 적었고, 정오표는 $160/\sqrt{2}$가 맞다고 적습니다. 정오표는 이 예제에 $T_{ad}$가 필요 없다는 점도 덧붙입니다. 2026년 12월 5일에 Octave로 다시 계산해 $160/\sqrt{2}$를 얻었고, 개정판 95쪽은 고쳐져 있습니다.
@@ -53,6 +53,10 @@ description: 수업을 만들 때 참고한 사이트를 도메인별로 모으�
 - 빠진 곳(수업 6): 10.4절의 글은 joint 각도가 0과 $2\pi$에서 이어지는 것을 휴리스틱에 넣으라고 쓰지 않습니다. 10.4절 영상과 Illinois ECE 470 20강의 13번 슬라이드는 넣습니다. 수업 6은 각 축의 차이를 짧은 쪽으로 잽니다.
 - 수업 5, 6의 Scene: 그림 10.2의 장애물 A, B, C는 삼각형입니다. 수업 5, 6은 원판 장애물을 그리는 Illinois ECE 470 20강을 따랐습니다. 그래서 형상공간 장애물의 모양과 격자점의 개수는 수업의 Scene에서 잰 값이고, 교재 그림과 비교하지 않습니다.
 - 수업 5, 6의 영상: 2.3.1절(4분 36초), 2.3.2절(3분 51초), 10.2.1절(4분 43초), 10.2.3절(2분 24초), 10.2.4절(9분 25초), 10.4절(4분 25초)입니다. 강의 사이트의 영상 페이지에는 길이가 없어서 2026년 12월 7일에 YouTube의 lengthSeconds 값을 적었습니다. 10.2.1절 영상은 그림 10.2의 연결 성분 세 개가 가장자리를 붙여 어떻게 이어지는지 설명합니다. 10.2.1절 페이지의 주소는 `10-2-c-space-obstacles/`이고 제목은 "10.2.1."로 시작합니다. 2.3.1절 영상은 위상이 같다는 것을 "smoothly deformed"로 말하고, 교재는 "continuously deformed"로 씁니다. 수업은 교재의 정의를 씁니다.
+- 수업 7의 쪽: 수업 7은 3.4절(108\~109쪽), 12.1.7.2절과 예 12.7(480\~481쪽), 12.1.7.3절(482\~483쪽), 12.2.1절(484\~487쪽), 12.2.2절(487\~489쪽), 12.2.3절(489\~491쪽), 정리 12.8(491쪽), 12.2.3.2절(494쪽)을 인용합니다. 2017년판의 PDF 쪽은 인쇄된 쪽에 18을 더한 값입니다. 개정판에서는 그림 12.22가 492쪽, 12.2.3.2절이 496쪽에 있습니다. 2026년 12월 15일에 pdftotext로 뽑은 두 판의 글에서 쪽 머리말과 쪽 끝의 판 표시로 확인했습니다.
+- 수업 7과 정오표: 2026년 12월 15일에 두 정오표를 다시 끝까지 읽었습니다. 2017년판 정오표의 12장 항목은 세 개입니다. 예 12.4의 렌치 성분을 $(f_x, f_y, m_z)$ 순서로 잘못 적었다는 것(맞는 순서는 $(m_z, f_x, f_y)$), 그림 12.14 설명의 "rotation if possible"("rotation is possible"이 맞음), 온라인판 예 12.11의 문장입니다. 개정판 정오표에는 12장 항목이 없습니다. 수업 7이 인용한 식 (3.93), (12.14), (12.16), 예 12.7, 그림 12.18, 12.19, 12.22, 정리 12.8에 해당하는 항목은 없습니다.
+- 틀린 곳(수업 7): 그림 12.22의 설명(2017년판 490쪽, 개정판 492쪽)은 두 손가락으로 정삼각형을 force closure로 쥘 수 있는 조건을 "µ ≥ tan 30° ≈ 0.577"로 씁니다. $\mu = \tan 30°$이면 두 마찰 원뿔의 위쪽 모서리가 정확히 수평이라서 위를 향하는 렌치가 없고, (12.14)에 해가 없습니다. 맞는 조건은 $\mu > \tan 30°$입니다. 같은 쪽 12.2.3.1절의 line of sight도 두 접촉점을 잇는 직선이 두 마찰 원뿔의 안쪽(inside)에 있을 것을 요구합니다. 아래 Stanford CS237B 16쪽판 노트 7쪽의 방주 14도 원점이 grasp wrench space의 경계에 있으면 force closure가 아니라고 씁니다. 2026년 12월 15일에 Octave 8.4.0의 `glpk`로 (12.14)를 풀어 $\mu = \tan 30°$에서는 해가 없고 그보다 조금 크면 해가 있는 것을 확인했습니다(`packages/kinematics/fixtures/friction.json`의 `triangle.boundary`). 저장소의 TypeScript와 수업의 행렬식 공식도 같은 결과를 줍니다. 두 판의 정오표에 없습니다. 수업 7은 이 내용을 경고 상자에 실었습니다.
+- 수업 7의 영상: 강의 사이트의 12.1.7절, 12.2.1절, 12.2.2절, 12.2.3절 영상 페이지를 링크합니다. 2026년 12월 15일 클라우드 세션에서 curl로 받아 12.1.7절, 12.2.1절, 12.2.3절의 대본을 끝까지 읽었습니다. 12.2.1절 대본은 사각뿔 근사를 원뿔보다 작은 근사("an underapproximation")라고 부르고, 테플론이나 얼음은 마찰 계수가 0에 가깝고 고무는 1 근처라고 말합니다. 12.2.3절 대본은 force closure가 접촉 위치, 접촉 법선, 마찰 계수에만 달려 있다고 말하고, 손가락 끝이 말랑하면 두 손가락으로도 공간의 force closure를 만들 수 있다고 덧붙입니다. 12.2.2절 페이지는 제목만 확인했습니다. 영상 길이는 적지 않았습니다. 같은 날 YouTube 영상 페이지가 클라우드 세션에는 Google의 자동 요청 차단 페이지(HTTP 429)를, 학습자 PC에는 봇이 아님을 확인하라는 로그인 요구(`LOGIN_REQUIRED`)를 돌려주어 그 자리에서 멈췄습니다.
 - 선행지식: 위키의 Prerequisites 절에 교재를 읽는 데 필요한 배경 지식이 있습니다. 위키는 선형대수 복습 부록(Modern Robotics Linear Algebra Review)도 함께 제공합니다.
 - Deep Learning 교재: 쪽수는 deeplearningbook.org 웹판(HTML)에 찍힌 쪽 번호입니다. 2026년 12월 5일에 1장, 9장, 12장을 받아 쪽 번호를 확인했습니다. 9장은 326\~366쪽, 12장은 438\~481쪽이고, 12.2절(Computer Vision)은 447쪽에서 시작합니다. 수업 1의 더 읽을거리에 그림 1.2(6쪽)를 넣었습니다. 9.1절(328쪽)은 아래 위키백과 Feature (computer vision) 문서의 메모에서 인용합니다. 아래 참고만 하는 자료의 설명을 대조할 때도 이 교재를 썼습니다. 같은 곳의 PDF 인쇄본 쪽은 아래 표에 있습니다.
 - 틀린 곳: Deep Learning 웹판에서 식 (9.10) 바로 아래 문장(347쪽)은 "where percent is the modulo operation"입니다. 식 (9.10)의 %는 modulo operation을 나타내는 기호이므로 "where % is the modulo operation"이 맞습니다. 2017년 PDF 인쇄본(356쪽)은 그렇게 적었습니다. 웹판은 2017년 4월 뒤에 본문의 %를 percent로 바꾸었습니다. 9.11절의 "10 percent"(365쪽)가 그 예입니다. 같은 교정이 기호를 설명하는 이 문장에도 들어간 것으로 보입니다. 저자의 정오표 문서는 웹판의 오류를 기록하지 않고 발견하는 대로 고친다고 씁니다. 그래서 이 항목은 정오표에 없습니다(2026년 12월 5일 확인).
@@ -128,6 +132,7 @@ description: 수업을 만들 때 참고한 사이트를 도메인별로 모으�
 | [A* search algorithm](https://en.wikipedia.org/w/index.php?title=A*_search_algorithm&oldid=1389390175)                                       | 1389390175 (2026-12-03) | 수업 6    |
 | [Admissible heuristic](https://en.wikipedia.org/w/index.php?title=Admissible_heuristic&oldid=1376833995)                                     | 1376833995 (2026-09-26) | 수업 6    |
 | [Consistent heuristic](https://en.wikipedia.org/w/index.php?title=Consistent_heuristic&oldid=1307549552)                                     | 1307549552 (2025-08-24) | 수업 6    |
+| [Friction](https://en.wikipedia.org/w/index.php?title=Friction&oldid=1390799154)                                                             | 1390799154 (2026-12-11) | 수업 7    |
 
 - Robotics 문서는 학습자가 2026년 12월 5일에 보충 자료로 추가했습니다. 로봇공학 전체를 개관하는 문서입니다. 로봇 설계의 네 요소(power source, mechanical construction, control system, software), 응용 분야, 고용 문제, 연구 분야를 다룹니다. 수업 1의 더 읽을거리에 넣었습니다. 수업 2(행렬 지수)와 직접 이어지는 내용은 없습니다.
 - 틀린 곳: Robotics 문서의 Research 절은 기구학과 동역학의 용어를 교재와 다르게 설명합니다. 이 문단은 수업에 옮기지 않습니다.
@@ -204,6 +209,7 @@ description: 수업을 만들 때 참고한 사이트를 도메인별로 모으�
   - 틀린 곳: 첫 문단은 휴리스틱이 최적이라는 보장 없이 쓸 만한 방법이라고 쓰지만, 다른 문단은 "Heuristics are strategies based on rules to generate optimal decisions, like the anchoring effect"라고 써서 서로 맞지 않습니다.
 - A* search algorithm: 의사 코드 아래의 문장(허용적이지만 일관적이지 않은 휴리스틱에서는 다시 여는 것이 가장 짧은 경로를 보장하는 데 꼭 필요하다는 것)을 수업 6의 반례 절에 인용했습니다. 교재 366쪽의 문장과 다른 곳은 위 교재 절에 적었습니다.
 - Admissible heuristic, Consistent heuristic: 두 정의와 "While all consistent heuristics are admissible, not all admissible heuristics are consistent."를 수업 6에 썼습니다. Consistent heuristic 문서는 $h(G) = 0$도 조건에 넣습니다.
+- Friction: 2026년 12월 15일에 끝까지 읽었습니다. 고착 상태의 마찰력이 움직임을 막는 데 꼭 필요한 만큼만 생긴다는 설명, Amontons의 두 법칙과 Coulomb's law of friction, Role of the normal force 절의 풀이 순서, Role of angle 절의 angle of friction, 마찰 계수의 범위(마른 재료 대부분 0.3\~0.6, 테플론 0.04까지, 고무 1\~2, $\mu > 1$의 뜻)를 수업 7에 썼습니다. 교재 484쪽은 마찰 계수가 보통 0.1\~1이라고 써서 범위가 다르므로, 수업은 두 범위를 함께 적었습니다. 재료별 마찰 계수 표(Approximate coefficients of friction)의 값은 옮기지 않았습니다. 마찰 계수가 재료보다 계(system)의 성질이라는 문단의 구리 핀 예에는 출처가 필요하다는 표시(2008년 12월)가 붙어 있습니다.
 - 기호가 교재와 다릅니다. 예를 들어 위키백과는 $[\hat{\omega}]$를 $\mathbf{K}$나 $\hat{\omega}$로, 홈 자세의 $M$을 $g_{st}(0)$으로 씁니다. 컴퓨터 비전 문서는 $[p]$를 $[\mathbf{t}]_\times$로 씁니다. 수업에는 교재 기호로 옮깁니다.
 - 가져오는 방법: MediaWiki API(`https://en.wikipedia.org/w/api.php?action=query&prop=extracts|revisions&rvprop=ids|timestamp&explaintext=1&titles=<문서>&format=json&formatversion=2`)를 연락처를 적은 User-Agent로 부르면 본문과 판 번호를 함께 받습니다. curl로 바로 받을 수 있습니다. 2026년 12월 5일에 연락처를 적지 않은 일반 User-Agent로 부를 때 HTTP 429(요청 한도 초과)를 몇 번 받았습니다. 응답의 Retry-After 시간만큼 기다린 뒤 다시 부르면 받습니다. Wikimedia API의 요청 한도는 2026년에 새로 생겼고 바뀔 수 있다고 안내되어 있습니다.
 
@@ -338,7 +344,8 @@ University of Illinois Urbana-Champaign의 Svetlana Lazebnik이 강의 자료를
 ### web.stanford.edu
 
 Stanford University입니다.
-수업 3을 준비하며 2026년 12월 5일에 대조했습니다. 수업에는 링크하지 않았습니다.
+수업 3을 준비하며 2026년 12월 5일에 CS231A를 대조했고, 수업에는 링크하지 않았습니다.
+수업 7은 2026년 12월 15일에 읽은 CS237B를 링크합니다(아래 CS237B 항목).
 
 - 강의: [CS231A Computer Vision, From 3D Perception to 3D Reconstruction and beyond](https://web.stanford.edu/class/cs231a/), 2025년 봄. 강사는 Silvio Savarese와 Jeannette Bohg입니다. 강의 슬라이드가 모두 올라와 있습니다. Kenji Hata와 Silvio Savarese가 쓴 [강의 노트](https://web.stanford.edu/class/cs231a/course_notes.html) 1(Camera Models)과 3(Epipolar Geometry), 2025년 2, 3, 5강 슬라이드를 읽었습니다. 노트 PDF는 2021년 2월에 만들어졌습니다. 라이선스는 적혀 있지 않습니다.
 - 내용: skew가 있는 $K$, DLT와 closed-form 분해, 렌즈 왜곡의 모델, essential matrix와 fundamental matrix, eight-point algorithm과 점의 정규화, rectification을 자세히 다룹니다.
@@ -351,6 +358,16 @@ Stanford University입니다.
   - 노트 3은 정규화한 점에서 원점까지의 평균 제곱 거리를 "2 pixels"라고 쓰지만, 정규화한 좌표에는 단위가 없습니다.
   - 노트 1은 rigid transformation에 scaling을 넣었습니다. scaling은 거리를 바꾸므로 rigid transformation이 아닙니다. 식 (17)의 $\lambda$는 정의되지 않았습니다. closed-form 분해의 $\rho = \pm$는 부호를 정하지 않았는데, $T_z > 0$이 되도록 고르면 맞습니다.
 - 가져오는 방법: 2026년 12월 5일 클라우드 세션에서 curl로 받았습니다.
+
+CS237B 항목입니다.
+
+- 강의: [AA 174B / AA 274B / CS 237B / EE 260B Principles of Robot Autonomy II](https://web.stanford.edu/class/cs237b/), 2025년 겨울. 강사는 Jeannette Bohg, Marco Pavone, Dorsa Sadigh입니다. 학습자가 2026년 12월 15일에 강의 노트 [lecture_5.pdf](https://web.stanford.edu/class/cs237b/pdfs/lecture/lecture_5.pdf)를 수업 7의 자료로 골랐습니다.
+- 읽은 자료: lecture_5.pdf(7쪽, PDF의 작성일 2021년 1월 23일)는 2025년 일정표에 링크되어 있지 않은 이전 판입니다. 2025년 일정표는 1월 29일 강의(Fundamentals of grasping and manipulation I)에 같은 장(Fundamentals of Grasping)의 16쪽판 노트 [cs237b_lecture_7.pdf](https://web.stanford.edu/class/cs237b/pdfs/lecture/cs237b_lecture_7.pdf)(2021년 2월 13일)와 슬라이드 [lecture_7.pdf](https://web.stanford.edu/class/cs237b/pdfs/slide/lecture_7.pdf)(71쪽, 2025년 1월 29일)를 링크합니다. 2월 3일 강의의 슬라이드 [lecture_8.pdf](https://web.stanford.edu/class/cs237b/pdfs/slide/lecture_8.pdf)(60쪽)도 읽었습니다. 네 파일을 끝까지 읽었습니다. 16쪽판 노트가 7쪽판을 고치고 늘린 판이라서 수업 7은 16쪽판을 기준으로 삼습니다.
+- 수업 7에 쓴 곳: 7쪽판 3쪽(피라미드 근사, soft-finger contact model), 4쪽(Definition 5.1.1, Example 5.1.1), 6쪽(방주 10). 16쪽판 4쪽(방주 7의 $\lambda$), 5쪽(Example 5.1.1의 $\sum_j \alpha_{i,j} \le 1$, 방주 9), 7쪽(Theorem 5.2.3, 방주 14), 10쪽(5.2.3절 Grasp Quality), 10\~11쪽(5.3절), 12\~13쪽(5.4절). 7강 슬라이드 PDF 65쪽($1/\epsilon$).
+- 표기가 다른 곳: 렌치를 힘이 먼저 오는 $w = (f, \tau)$로 씁니다. 교재의 $\mathcal{F} = (m, f)$와 순서가 반대입니다.
+- 부정확한 곳: 7쪽판 Example 5.1.1(4쪽)은 접촉 하나가 만드는 렌치의 집합을 모서리 렌치들의 convex hull이라고 씁니다. 힘의 크기에 상한이 없으면 이 집합은 positive span으로 만든 원뿔이고, convex hull은 그 일부입니다. 16쪽판(5쪽)은 $\sum_j \alpha_{i,j} \le 1$을 더해 마찰 원뿔을 모서리 힘들과 원점의 convex hull로 바꾸어 이 문제를 고쳤습니다.
+- 틀린 곳: 16쪽판 5.5절 첫 문단(13쪽)의 "hitting a hammer with a nail"은 "hitting a nail with a hammer"가 맞습니다. 15쪽의 5.5.2절은 바르게 씁니다. 7강 슬라이드 PDF 33쪽의 "admissable"은 "admissible"의 오타입니다. 같은 슬라이드 PDF 64쪽은 바닥글에 "Lecture 8"이라고 적었습니다.
+- 가져오는 방법: 2026년 12월 15일 클라우드 세션에서 curl로 받았습니다. 2025년 일정표가 2월 3일 강의에 링크한 노트 cs237b_lecture_8.pdf는 HTTP 404를 돌려주었습니다.
 
 ### textbooks.math.gatech.edu
 
@@ -629,7 +646,7 @@ Stanford의 이론 전산 그룹 서버에 있는 개인 페이지입니다.
 | ---------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ | -------------------------- | ------------------------------ |
 | wikidocs.net           | WikiDocs 책 [22010](https://wikidocs.net/book/22010), [6651](https://wikidocs.net/book/6651), [14021](https://wikidocs.net/book/14021), [9091](https://wikidocs.net/book/9091) | 한국어                     | 반영했습니다                   |
 | ttlab.hopto.org        | [ttlab 블로그 robotics 태그](https://ttlab.hopto.org/blog/tag/robotics)                                                                                                        | 한국어                     | 반영했습니다                   |
-| www.techrraforming.com | [Techrraforming 학습 트랙](https://www.techrraforming.com/tracks)                                                                                                              | 한국어                     | 반영했습니다                   |
+| www.techrraforming.com | [Techrraforming 학습 트랙](https://www.techrraforming.com/tracks)(아래 www.techrraforming.com 절)                                                                              | 한국어                     | 반영했습니다                   |
 | wikidocs.net           | WikiDocs 책 [5942](https://wikidocs.net/book/5942) "인공지능(AI) & 머신러닝(ML) 사전"                                                                                          | 영어 용어와 한국어 번역    | 학습자 PC에서 셉니다           |
 | pasus.tistory.com      | Deep Campus 블로그의 글 ["\[Discrete-Time\] 최적제어 문제"](https://pasus.tistory.com/m/35)                                                                                    | 한국어                     | 반영했습니다                   |
 | pythonprogramming.net  | [Robotics with Python Raspberry Pi and GoPiGo](https://pythonprogramming.net/robotics-raspberry-pi-tutorial-gopigo-introduction/) 7편                                          | 영어                       | 반영했습니다(한국어 표기 없음) |
@@ -671,3 +688,10 @@ Stanford의 이론 전산 그룹 서버에 있는 개인 페이지입니다.
 - 주의: 코드는 Python 2 문법입니다(4편의 `import Tkinter`, 5편의 `except Exception, e`, 7편의 괄호 없는 `print`). 지금의 Python 3에서는 고쳐야 실행됩니다.
 - 용어: 영어 자료라서 한국어 표기 횟수에 더해진 것이 없습니다. 영어 용어의 쓰임을 확인할 때 씁니다.
 - 쓸 곳 후보: Modern Robotics 13.4절(546쪽)이 오도메트리를 보정할 센서로 든 초음파 거리 측정(ultrasonic range sensing)을 2편과 6편이 실제 부품으로 보여 줍니다. 센서 주제와 로봇 비전 주제의 실습 예로 씁니다.
+
+### www.techrraforming.com
+
+- 수업 7: 강의 노트 두 편을 2026년 12월 15일 클라우드 세션에서 headless Chromium으로 열어 끝까지 읽었습니다. [마찰·접촉 동역학 (Friction & Contact Dynamics)](https://www.techrraforming.com/lectures/dynamics/friction-contact)은 수업 7의 더 읽을거리에 넣었습니다. [파지 계획과 물체 접촉 분석 (Grasp Planning)](https://www.techrraforming.com/lectures/manipulation/grasp-planning)은 수업 7의 출처에만 적었습니다. 용어 집계는 같은 날 학습자 PC에서 했습니다([용어집](/lessons/glossary)).
+- 내용: 마찰·접촉 동역학은 joint 마찰 모델(쿨롱, 점성, Stribeck), 마찰뿔, 고착(stick)과 미끄러짐(slip)의 판정, 접촉의 상보성 조건 $0 \le f_n \perp d \ge 0$, 파지의 force closure 조건 $\mathbf{0} \in \mathrm{int}\,\mathrm{ConvexHull}\{\mathbf{w}_1, \dots, \mathbf{w}_k\}$를 다룹니다. 이 조건은 맞습니다. 파지 계획과 물체 접촉 분석은 마찰 원뿔, force closure, 파지 품질 지표 $\epsilon$, 학습으로 파지를 고르는 방법을 다룹니다.
+- 틀린 곳(마찰·접촉 동역학): force closure를 설명하는 단락의 제목이 "파지에서의 응용: 폼 클로저"입니다. 본문은 form closure가 아닌 force closure를 설명합니다. 같은 단락은 force closure를 "임의 외란을 버틸 수 있는 안정 파지"라고 쓰지만, 교재 490쪽은 force closure가 물체가 움직이지 않는다는 뜻이 아니라고 강조합니다. 손가락이 낼 수 있는 힘에 따라 달라집니다. joint 마찰 식의 Stribeck 항 $\tau_s e^{-(\dot q/\dot q_s)^2}$에는 $\mathrm{sgn}(\dot q)$가 없어서, 쿨롱 항 $F_c\,\mathrm{sgn}(\dot q)$와 달리 움직이는 방향이 바뀌어도 부호가 바뀌지 않습니다.
+- 틀린 곳(파지 계획과 물체 접촉 분석): 마찰 원뿔 안의 힘으로 만들 수 있는 합력의 볼록 집합을 "그리퍼 래핑 원뿔(Grasp Wrench Space, GWS)"이라고 부릅니다. Grasp Wrench Space는 힘과 모멘트를 묶은 렌치의 집합이고, "래핑 원뿔"이라는 이름은 다른 자료에서 찾지 못했습니다. $\epsilon$ 품질을 "GWS에서 원점까지의 최소 거리"라고 쓰지만, 원점이 GWS 안에 있으면 이 거리는 0입니다. CS237B 16쪽판 노트(10쪽)처럼 원점에서 GWS의 경계까지의 최소 거리, 곧 원점을 중심으로 GWS 안에 들어가는 가장 큰 공의 반지름이 맞습니다. 분석적 방법의 제약 $\sum_i \mathbf{f}_i = \mathbf{0}$, $\sum_i \mathbf{m}_i = \mathbf{0}$, $\mathbf{f}_i \in \mathcal{FC}_i$를 "힘·모멘트 균형 조건(Force-closure)"이라고 부르지만, 이 조건은 모든 $\mathbf{f}_i = \mathbf{0}$으로도 성립하므로 force closure가 아닙니다. Force-Closure 조건 절은 법선 $\mathbf{n}_i$만으로 만든 파지 행렬 $G$의 rank가 6이어야 한다고 씁니다. 마찰이 있으면 점 접촉 세 개로도 force closure가 되는데(교재 491쪽), 이때 법선만으로 만든 $G$의 rank는 3 이하입니다. rank 조건은 마찰 원뿔의 모서리 렌치를 모은 행렬에 걸어야 합니다(교재 490쪽).
