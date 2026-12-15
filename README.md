@@ -136,7 +136,7 @@ export function Card({ title }: { title: string }) {
 - Docusaurus 판: JavaScript를 Babel로 변환합니다. `apps/docs/babel.config.js`에 styled-jsx의 Babel 플러그인을 넣었습니다. Docusaurus의 `future.v4`가 켜는 SWC 변환에는 styled-jsx 변환이 없어서, `docusaurus.config.ts`에서 `future.faster.swcJsLoader`만 껐습니다. Rspack 같은 다른 Docusaurus Faster 설정은 그대로입니다.
 - Docusaurus 판: `src/theme/Root.tsx`가 서버 렌더링 중에 모은 CSS를 페이지 내용 뒤에 `<style id="__jsx-...">`로 씁니다. JavaScript가 켜지면 `src/styled-jsx-client.ts`가 하이드레이션(hydration) 전에 이 요소를 `<head>`로 옮깁니다. styled-jsx는 id로 이 요소를 찾고, 같은 CSS를 다시 넣지 않습니다.
 - Docusaurus 판: pnpm은 `apps/docs`와 `packages/widgets`에 styled-jsx를 한 벌씩 따로 설치합니다. 서버 렌더링에서 CSS를 모으려면 모든 컴포넌트가 같은 벌을 써야 합니다. 그래서 `docusaurus.config.ts`의 `styled-jsx` 플러그인이 번들(bundle) 안의 모든 `styled-jsx` import를 `apps/docs`의 것으로 보냅니다.
-- Docusaurus 판: styled-jsx 5.1.6의 Babel 플러그인은 CSS를 stylis 3으로 변환합니다. stylis 3은 컨테이너 쿼리(container query)보다 먼저 나와서 `@container` 블록을 선택자로 읽습니다. 그러면 블록의 첫 규칙은 브라우저가 버리는 잘못된 규칙이 되고, 나머지 규칙은 너비와 관계없이 늘 적용됩니다. 2026-12-15에 수업 7의 위젯을 만들다가 이 문제를 찾았습니다. 그때까지 Docusaurus 판에서는 수업 5, 6 위젯의 두 열 배치가 적용되지 않았고, 슬라이더 칸의 좁은 화면용 규칙 일부가 늘 적용되었습니다. 지금은 `apps/docs/styled-jsx-container-queries.js`가 변환 전에 `@container`의 조건을 `@media` 규칙 안에 숨기고, 변환 뒤에 되돌립니다. `pnpm test`가 돌리는 `apps/docs/test/styled-jsx-container-queries.test.mjs`는 이 사이트의 Babel 설정으로 위젯을 변환해 `@container` 규칙이 온전한지 확인합니다. Next.js 판은 styled-jsx를 SWC로 변환하고, SWC는 컨테이너 쿼리를 그대로 둡니다.
+- Docusaurus 판: styled-jsx 5.1.6의 Babel 플러그인은 CSS를 stylis 3으로 변환합니다. stylis 3은 컨테이너 쿼리(container query)보다 먼저 나와서 `@container` 블록을 선택자로 읽습니다. 그러면 블록의 첫 규칙은 브라우저가 버리는 잘못된 규칙이 되고, 나머지 규칙은 너비와 관계없이 늘 적용됩니다. 2026-12-15에 수업 7의 위젯을 만들다가 이 문제를 찾았습니다. 그때까지 Docusaurus 판에서는 수업 5, 6 위젯의 두 열 배치가 적용되지 않았고, 슬라이더 칸의 좁은 화면용 규칙 일부가 늘 적용되었습니다. 지금은 `apps/docs/styled-jsx-container-queries.js`가 변환 전에 `@container`의 조건을 `@media` 규칙 안에 숨기고, 변환 뒤에 되돌립니다. CSS 주석 안의 `@container`는 건드리지 않습니다. `pnpm test`가 돌리는 `apps/docs/test/styled-jsx-container-queries.test.mjs`는 이 사이트의 Babel 설정으로 위젯을 변환해 `@container` 규칙이 온전한지 확인합니다. Next.js 판은 styled-jsx를 SWC로 변환하고, SWC는 컨테이너 쿼리를 그대로 둡니다.
 
 편집기마다 템플릿 문자열 안의 CSS에 색을 입히는 방법이 있습니다. styled-jsx README의 Syntax Highlighting 절이 그 목록입니다. 이 저장소는 그중 VS Code 확장(extension) 두 개를 권장 확장(recommended extensions)으로 `.vscode/extensions.json`에 적어 두었습니다. 이 저장소를 VS Code로 처음 열면 설치를 권하는 알림이 뜹니다. 알림을 닫았다면 명령 팔레트(Ctrl+Shift+P)에서 **Extensions: Show Recommended Extensions**를 실행합니다(https://code.visualstudio.com/docs/configure/extensions/extension-marketplace#_workspace-recommended-extensions). 터미널에서 설치해도 됩니다.
 
@@ -159,7 +159,7 @@ code --install-extension Divlo.vscode-styled-jsx-languageserver
 ## 2. 검사하기
 
 ```bash
-pnpm test           # 93 kinematics tests against the Octave reference values, 107 widget tests (SVG and attributes of the server render), 51 display tests (theme, brightness, contrast)
+pnpm test           # 360 kinematics tests against the Octave reference values, 152 widget tests (SVG and attributes of the server render), 51 display tests (theme, brightness, contrast), 4 Docusaurus tests (styled-jsx container queries)
 pnpm typecheck      # type check every package
 pnpm format:check   # Prettier check (pnpm format fixes it)
 pnpm build          # build both sites
