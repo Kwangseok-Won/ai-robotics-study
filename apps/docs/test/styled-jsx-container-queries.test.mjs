@@ -86,6 +86,38 @@ test("a container query keeps all of its rules inside its block", () => {
   assert.doesNotMatch(outside, /label\.jsx-\d+\{grid-column/)
 })
 
+test("a comment that mentions @container stays a comment", () => {
+  const code = compile(
+    `export function Demo() {
+      return (
+        <div className="layout">
+          <label>x</label>
+          <style jsx>{\`
+            /* Two columns from 640px, see the @container rule below. */
+            .layout { container-type: inline-size; display: grid; }
+            @container (min-width: 640px) {
+              .layout { grid-template-columns: 1fr 1fr; }
+            }
+            label { color: red; }
+          \`}</style>
+        </div>
+      )
+    }`,
+    join(appDir, "src/demo-comment.jsx")
+  )
+  assert.doesNotMatch(code, /styled-jsx-container-/)
+  assert.deepEqual(atRules(code, "container"), [" (min-width: 640px)"])
+  assert.match(
+    code,
+    /\.layout\.jsx-\d+\{container-type:inline-size;display:grid;\}/
+  )
+  assert.match(
+    code,
+    /@container \(min-width: 640px\)\{\.layout\.jsx-\d+\{grid-template-columns:1fr 1fr;\}\}/
+  )
+  assert.match(code, /label\.jsx-\d+\{color:red;\}/)
+})
+
 test("restore leaves text without a hidden prelude unchanged", () => {
   const css = ".a{b:c}@media (min-width:1px){.a{b:d}}"
   assert.equal(restore(css), css)

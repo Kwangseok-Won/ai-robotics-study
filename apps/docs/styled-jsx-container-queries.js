@@ -22,12 +22,18 @@ function decode(hex) {
   return Buffer.from(hex, "hex").toString("utf8")
 }
 
+// A comment or an @container prelude. Comments are matched first and kept, so
+// "@container" inside a comment is never taken for a rule: the prelude pattern
+// would otherwise run on past the end of the comment to the next "{".
+const COMMENT_OR_PRELUDE = /\/\*[\s\S]*?\*\/|@container\b([^{};]*)\{/g
+
 // A prelude with a ${...} placeholder stays as it is: styled-jsx fills the
 // placeholders after stylis, and it would not find one inside the hex text.
 function cssPlugin(css) {
-  return css.replace(/@container\b([^{};]*)\{/g, (rule, prelude) => {
+  return css.replace(COMMENT_OR_PRELUDE, (match, prelude) => {
+    if (prelude === undefined) return match
     const text = prelude.trim().replace(/\s+/g, " ")
-    if (!text || text.includes(PLACEHOLDER)) return rule
+    if (!text || text.includes(PLACEHOLDER)) return match
     return `@media ${MARK}${encode(text)}{`
   })
 }

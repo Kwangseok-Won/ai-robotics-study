@@ -952,7 +952,7 @@ export function FrictionPyramid() {
           <fieldset>
             <legend>원뿔과 피라미드</legend>
             <Choices
-              label="예"
+              label="예시"
               value={preset}
               options={PRESETS}
               onChange={applyPreset}

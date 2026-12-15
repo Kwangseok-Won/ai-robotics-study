@@ -643,11 +643,13 @@ export function CoulombFriction() {
   const [p, setP] = useState(START.p)
   const [mu, setMu] = useState({ s: START.muS, k: START.muK })
 
-  const { limit, sticks, friction, net } = coulombState(WEIGHT, p, mu.s, mu.k)
-  // P_MAX lies above every mu_s N (mu_s <= 1), so the right end of the graph always
-  // slides: its friction force is mu_k N.
-  const kinetic = coulombState(WEIGHT, P_MAX, mu.s, mu.k).friction
-  const pull = PULLS.find((o) => Number(o.value) === p)?.value ?? null
+  const { limit, sticks, friction, net, kinetic } = coulombState(
+    WEIGHT,
+    p,
+    mu.s,
+    mu.k
+  )
+  const pull =PULLS.find((o) => Number(o.value) === p)?.value ?? null
 
   return (
     <FrictionFigure label="쿨롱 마찰 실습: 당기는 힘과 마찰력">

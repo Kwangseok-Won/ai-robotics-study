@@ -945,7 +945,7 @@ export function TwoFingerGrasp() {
               위치는 변을 따라 아래 꼭짓점 0에서 위 꼭짓점 1까지입니다.
             </p>
             <Choices
-              label="예"
+              label="예시"
               value={preset}
               options={PRESETS}
               onChange={(name) => setGrasp(TRIANGLE_GRASPS[name])}
@@ -1013,9 +1013,9 @@ export function TwoFingerGrasp() {
                     <span className="note">
                       F의 네 렌치가 이루는 convex hull(네 렌치를 모두 감싸는
                       가장 작은 볼록한 영역) 안에 들어가는, 원점이 중심인 공의
-                      가장 큰 반지름입니다. 모멘트(moment)는 외접원 반지름으로
-                      나누어 힘과 단위를 맞췄습니다. 0이면 force closure가
-                      아닙니다.
+                      가장 큰 반지름입니다. 모멘트(moment)는 삼각형의 중심에서
+                      꼭짓점까지의 거리로 나누어 힘과 단위를 맞췄습니다. 0이면
+                      force closure가 아닙니다.
                     </span>
                   </>
                 ),

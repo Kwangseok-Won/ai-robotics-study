@@ -76,6 +76,8 @@ export interface CoulombState {
   friction: number
   /** Tangential load minus friction: 0 while the contact sticks. */
   net: number
+  /** Kinetic friction force, mu_k times the normal force, which acts while sliding. */
+  kinetic: number
 }
 
 /**
@@ -83,18 +85,25 @@ export interface CoulombState {
  * tangential force `demand` (both magnitudes). It sticks while
  * demand <= mu_s normal; otherwise it slides against the friction mu_k normal.
  * The textbook uses one coefficient, mu_s = mu_k = mu.
+ *
+ * The inequality includes the boundary, as f_t <= mu f_n does in the textbook. The
+ * relative tolerance tol keeps a load that equals the limit in exact arithmetic,
+ * such as sin(45 deg) against 1 * cos(45 deg), on the sticking side in every
+ * JavaScript engine.
  */
 export function coulombState(
   normal: number,
   demand: number,
   muS: number,
-  muK: number = muS
+  muK: number = muS,
+  tol = 1e-12
 ): CoulombState {
   const n = Math.max(0, normal)
   const limit = muS * n
-  const sticks = demand <= limit
-  const friction = sticks ? demand : muK * n
-  return { limit, sticks, friction, net: demand - friction }
+  const kinetic = muK * n
+  const sticks = demand <= limit + tol * Math.max(1, limit)
+  const friction = sticks ? demand : kinetic
+  return { limit, sticks, friction, net: demand - friction, kinetic }
 }
 
 export interface InclineState extends CoulombState {
@@ -478,7 +487,9 @@ export function positivelySpans3(
 
 /**
  * Radius of the largest ball centred at the origin that fits in the convex hull of
- * the points; 0 when the origin is not strictly inside. For edge wrenches this is the
+ * the points; 0 when the origin is not strictly inside, or lies within tol of the
+ * boundary, where rounding would otherwise leave a radius such as 3e-17. For edge
+ * wrenches this is the
  * grasp quality of Figure 12.17 measured on the wrench hull (the convex hull of the
  * edge wrenches), and it is positive exactly when the wrenches positively span R^3.
  */
@@ -508,7 +519,7 @@ export function hullBallRadius3(points: readonly Vec3[], tol = 1e-9): number {
       }
     }
   }
-  return Number.isFinite(radius) ? Math.max(0, radius) : 0
+  return Number.isFinite(radius) && radius > tol ? radius : 0
 }
 
 /* ------------------------------ Force closure ------------------------------- */

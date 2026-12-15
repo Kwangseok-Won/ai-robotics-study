@@ -307,8 +307,19 @@ describe("Coulomb contact", () => {
       expect(state.sticks).toBe(c.sticks)
       expect(state.friction).toBeCloseTo(c.friction, 13)
       expect(state.net).toBeCloseTo(c.net, 13)
+      expect(state.kinetic).toBeCloseTo(c.muK * Math.max(0, c.normal), 13)
     }
   )
+
+  it("keeps a load equal to the limit on the sticking side", () => {
+    // f_t <= mu f_n includes the boundary. sin and cos of 45 degrees may differ in
+    // their last bit, so the comparison has a small relative tolerance.
+    expect(inclineState(45 * DEG, 1).sticks).toBe(true)
+    expect(coulombState(1, 1 + 1e-13, 1).sticks).toBe(true)
+    expect(coulombState(10, 5 + 4e-12, 0.5).sticks).toBe(true)
+    expect(coulombState(1, 1 + 1e-9, 1).sticks).toBe(false)
+    expect(coulombState(10, 5 + 1e-9, 0.5).sticks).toBe(false)
+  })
 
   it.each(fixture.incline)(
     "plane tilted $thetaDeg degrees, mu_s $muS, mu_k $muK",
@@ -920,10 +931,9 @@ describe("values quoted in the lesson", () => {
         3
       )
     ).toEqual(["0.008", "0.119", "0.216"])
-    // On the boundary the hull touches the origin, so the radius is zero up to
-    // rounding; the widget shows 0.000.
-    expect(quality("level", Math.tan(30 * DEG))).toBeLessThan(1e-12)
-    expect(quality("level", Math.tan(30 * DEG)).toFixed(3)).toBe("0.000")
+    // On the boundary the hull touches the origin. Rounding alone would leave a
+    // radius of about 3e-17, and hullBallRadius3 returns 0 within its tolerance.
+    expect(quality("level", Math.tan(30 * DEG))).toBe(0)
     expect(quality("a", 0.25)).toBe(0)
   })
 })
@@ -971,16 +981,29 @@ describe("values in the widget steps", () => {
       return count
     }
 
-    it("steps 1 to 3: the presets", () => {
+    it("steps 1 and 2: Figure 12.22(a)", () => {
       expect(state(0.7, 0.3, 0.25)).toMatchObject({
         alpha: "14.0",
         beta: ["4.7", "64.7"],
         required: "2.117",
         requiredAngle: "64.7",
+        rank: 3,
         closure: false,
         k: null,
         quality: "0.000",
       })
+    })
+
+    it("step 3: no friction", () => {
+      expect(state(0.7, 0.3, 0)).toMatchObject({
+        alpha: "0.0",
+        rank: 2,
+        closure: false,
+      })
+      expect(dots(0)).toBe(0)
+    })
+
+    it("step 4: Figure 12.22(b)", () => {
       const b = state(0.45, 0.55, 1)
       expect(b).toMatchObject({
         alpha: "45.0",
@@ -991,9 +1014,24 @@ describe("values in the widget steps", () => {
         quality: "0.042",
       })
       expect(shows(b.k!, 2)).toEqual(["11.04", "1.00", "4.66", "10.06"])
+    })
+
+    it("step 5: lowering mu at Figure 12.22(b)", () => {
+      expect(state(0.45, 0.55, 0.84)).toMatchObject({
+        alpha: "40.0",
+        closure: true,
+      })
+      expect(state(0.45, 0.55, 0.83)).toMatchObject({
+        alpha: "39.7",
+        closure: false,
+      })
+    })
+
+    it("step 6: the same height at mu = tan 30 degrees", () => {
       expect(state(0.5, 0.5, Math.tan(30 * DEG))).toMatchObject({
         alpha: "30.0",
         beta: ["30.0", "30.0"],
+        required: "0.577",
         rank: 3,
         closure: false,
         k: null,
@@ -1001,7 +1039,11 @@ describe("values in the widget steps", () => {
       })
     })
 
-    it("step 4: mu 0.58 at the same height", () => {
+    it("steps 7 and 8: mu 0.57, 0.58 and 1 at the same height", () => {
+      expect(state(0.5, 0.5, 0.57)).toMatchObject({
+        alpha: "29.7",
+        closure: false,
+      })
       const s = state(0.5, 0.5, 0.58)
       expect(s).toMatchObject({
         alpha: "30.1",
@@ -1009,41 +1051,24 @@ describe("values in the widget steps", () => {
         quality: "0.001",
       })
       expect(shows(s.k!, 2)).toEqual(["436.78", "1.00", "1.00", "436.78"])
-      expect(dots(0.58)).toBe(19)
+      const one = state(0.5, 0.5, 1)
+      expect(one).toMatchObject({ closure: true, quality: "0.119" })
+      expect(shows(one.k!, 2)).toEqual(["3.73", "1.00", "1.00", "3.73"])
     })
 
-    it("step 5: no friction", () => {
-      expect(state(0.7, 0.3, 0)).toMatchObject({ rank: 2, closure: false })
-      expect(dots(0)).toBe(0)
-    })
-
-    it("step 6: both fingers at 0.95", () => {
-      expect(state(0.95, 0.95, 0.25)).toMatchObject({
-        alpha: "14.0",
-        beta: ["30.0", "30.0"],
-        required: "0.577",
-        closure: false,
-      })
-      const s = state(0.95, 0.95, 1.5)
-      expect(s).toMatchObject({ closure: true, quality: "0.018" })
-      expect(shows(s.k!, 2)).toEqual(["2.25", "1.00", "1.00", "2.25"])
-    })
-
-    it("step 7: one finger near the bottom corner", () => {
-      expect(state(0.05, 0.95, 0.25)).toMatchObject({
-        beta: ["87.3", "27.3"],
-        required: "21.362",
-        requiredAngle: "87.3",
-        closure: false,
-      })
-    })
-
-    it("step 8: dots on the map", () => {
+    it("step 9: the map", () => {
+      // The diagonal cells need tan 30 degrees, the lowest bin "0.7 미만".
+      for (let i = 1; i <= 19; i++) {
+        const [c1, c2] = triangleGraspContacts({ left: i / 20, right: i / 20 })
+        const required = lineOfSight(c1, c2).requiredMu
+        expect(show(required, 3)).toBe("0.577")
+        expect(required).toBeLessThan(0.7)
+      }
       expect([0.58, 0.7, 1, 1.5].map(dots)).toEqual([19, 37, 103, 167])
       expect(dots(Math.tan(30 * DEG))).toBe(0)
     })
 
-    it("step 9: the cell (0.35, 0.40) at mu 1", () => {
+    it("step 10: the cell (0.35, 0.40) at mu 1", () => {
       const s = state(0.35, 0.4, 1)
       expect(s).toMatchObject({
         beta: ["34.0", "26.0"],
@@ -1052,6 +1077,43 @@ describe("values in the widget steps", () => {
         quality: "0.111",
       })
       expect(shows(s.k!, 2)).toEqual(["5.13", "1.00", "1.70", "4.94"])
+    })
+
+    it("step 11: both fingers at 0.95, then at 0.05, with mu 1.5", () => {
+      const top = state(0.95, 0.95, 1.5)
+      expect(top).toMatchObject({
+        required: "0.577",
+        closure: true,
+        quality: "0.018",
+      })
+      expect(shows(top.k!, 2)).toEqual(["2.25", "1.00", "1.00", "2.25"])
+      const bottom = state(0.05, 0.05, 1.5)
+      expect(bottom).toMatchObject({
+        required: "0.577",
+        closure: true,
+        quality: "0.405",
+      })
+      expect(shows(bottom.k!, 2)).toEqual(["2.25", "1.00", "1.00", "2.25"])
+    })
+
+    it("step 12: one finger near the bottom corner", () => {
+      expect(state(0.05, 0.95, 1.5)).toMatchObject({
+        beta: ["87.3", "27.3"],
+        required: "21.362",
+        requiredAngle: "87.3",
+        closure: false,
+      })
+    })
+
+    it("question 5: the same height at mu 0.5 and 0.6", () => {
+      expect(state(0.5, 0.5, 0.5)).toMatchObject({
+        closure: false,
+        k: null,
+        quality: "0.000",
+      })
+      const s = state(0.5, 0.5, 0.6)
+      expect(s).toMatchObject({ closure: true, quality: "0.008" })
+      expect(shows(s.k!, 2)).toEqual(["51.98", "1.00", "1.00", "51.98"])
     })
   })
 
@@ -1142,6 +1204,381 @@ describe("values in the widget steps", () => {
     it("step 10: mu 1.2", () => {
       expect(capacities(45, 1.2, 4)).toEqual(["1.200", "0.849", "1.697"])
       expect(where(45, 1.5, 1.2, 4)).toEqual([false, false, true])
+    })
+
+    it("question 3: the 45 degree direction", () => {
+      expect(capacities(45, 0.5, 4)).toEqual(["0.500", "0.354", "0.707"])
+    })
+  })
+
+  describe("CoulombFriction", () => {
+    // The block of the widget: weight 10 N on a level table, pulled with P.
+    const block = (p: number, muS: number, muK: number) => {
+      const s = coulombState(10, p, muS, muK)
+      return {
+        sticks: s.sticks,
+        limit: show(s.limit, 2),
+        kinetic: show(s.kinetic, 2),
+        friction: show(s.friction, 2),
+        net: show(s.net, 2),
+      }
+    }
+
+    it("steps 1 to 4: mu_s 0.5 and mu_k 0.4", () => {
+      expect(block(3, 0.5, 0.4)).toEqual({
+        sticks: true,
+        limit: "5.00",
+        kinetic: "4.00",
+        friction: "3.00",
+        net: "0.00",
+      })
+      expect(block(5, 0.5, 0.4)).toMatchObject({
+        sticks: true,
+        friction: "5.00",
+      })
+      expect(block(6, 0.5, 0.4)).toMatchObject({
+        sticks: false,
+        friction: "4.00",
+        net: "2.00",
+      })
+      expect(block(4.5, 0.5, 0.4)).toMatchObject({
+        sticks: true,
+        friction: "4.50",
+        net: "0.00",
+      })
+    })
+
+    it("step 5: mu_k = mu_s", () => {
+      expect(block(6, 0.5, 0.5)).toMatchObject({
+        sticks: false,
+        friction: "5.00",
+        net: "1.00",
+      })
+    })
+
+    it("step 6: mu_s 0.3 takes mu_k down with it", () => {
+      expect(block(6, 0.3, 0.3)).toMatchObject({
+        sticks: false,
+        limit: "3.00",
+        friction: "3.00",
+        net: "3.00",
+      })
+      expect(block(3, 0.3, 0.3)).toMatchObject({
+        sticks: true,
+        friction: "3.00",
+      })
+    })
+
+    it("steps 7 to 9: mu_s 1 and mu_k 0.4", () => {
+      expect(block(10, 1, 0.4)).toMatchObject({
+        sticks: true,
+        limit: "10.00",
+        kinetic: "4.00",
+        friction: "10.00",
+      })
+      expect(block(10.1, 1, 0.4)).toMatchObject({
+        sticks: false,
+        friction: "4.00",
+        net: "6.10",
+      })
+      expect(block(12, 1, 0.4).net).toBe("8.00")
+      expect(block(0, 1, 0.4)).toMatchObject({
+        sticks: true,
+        friction: "0.00",
+      })
+    })
+
+    it("question 2: 4.5 N and 7 N", () => {
+      expect(block(4.5, 0.5, 0.4)).toMatchObject({
+        friction: "4.50",
+        net: "0.00",
+      })
+      expect(block(7, 0.5, 0.4)).toMatchObject({
+        sticks: false,
+        friction: "4.00",
+        net: "3.00",
+      })
+    })
+  })
+
+  describe("FrictionConeSide", () => {
+    // Scene A: the finger presses with f = |f| (sin phi, cos phi).
+    const finger = (phiDeg: number, mu: number, size = 1) => {
+      const phi = phiDeg * DEG
+      const fn = size * Math.cos(phi)
+      const ft = size * Math.abs(Math.sin(phi))
+      const f: Vec3 = [ft, 0, fn]
+      return {
+        alpha: deg(frictionAngle(mu)),
+        fn: show(fn, 3),
+        ft: show(ft, 3),
+        limit: show(mu * fn, 3),
+        required: show(requiredFriction(f), 3),
+        slack: show(Math.abs(coneSlack(f, mu)), 3),
+        sticks: inFrictionCone(f, mu),
+      }
+    }
+    // Scene B: the coin of weight W = 1 on a plate tilted by theta.
+    const coin = (thetaDeg: number, mu: number) => {
+      const s = inclineState(thetaDeg * DEG, mu, mu, 1)
+      return {
+        sticks: s.sticks,
+        normal: show(s.normal, 3),
+        demand: show(s.demand, 3),
+        limit: show(s.limit, 3),
+        friction: show(s.friction, 3),
+        accel: show(s.accelOverG, 3),
+      }
+    }
+
+    it("steps 1 to 3: the finger at mu 0.5", () => {
+      expect(finger(20, 0.5)).toEqual({
+        alpha: "26.6",
+        fn: "0.940",
+        ft: "0.342",
+        limit: "0.470",
+        required: "0.364",
+        slack: "0.128",
+        sticks: true,
+      })
+      expect(finger(27, 0.5)).toMatchObject({
+        required: "0.510",
+        fn: "0.891",
+        limit: "0.446",
+        slack: "0.008",
+        sticks: false,
+      })
+      expect(finger(-40, 0.5)).toMatchObject({
+        required: "0.839",
+        slack: "0.260",
+        sticks: false,
+      })
+    })
+
+    it("step 4: the size of f", () => {
+      expect(finger(20, 0.5, 0.2)).toMatchObject({
+        fn: "0.188",
+        ft: "0.068",
+        required: "0.364",
+        slack: "0.026",
+        sticks: true,
+      })
+      expect(finger(20, 0.5, 1.5)).toMatchObject({
+        fn: "1.410",
+        ft: "0.513",
+        required: "0.364",
+        slack: "0.192",
+        sticks: true,
+      })
+    })
+
+    it("steps 5 and 6: mu 0 and 1.5", () => {
+      expect(finger(0, 0)).toMatchObject({ alpha: "0.0", sticks: true })
+      expect(finger(1, 0)).toMatchObject({ required: "0.017", sticks: false })
+      expect(finger(20, 1.5)).toMatchObject({ alpha: "56.3", limit: "1.410" })
+      expect(finger(56, 1.5)).toMatchObject({
+        required: "1.483",
+        sticks: true,
+      })
+      expect(finger(57, 1.5)).toMatchObject({
+        required: "1.540",
+        sticks: false,
+      })
+    })
+
+    it("steps 7 to 10: the coin at mu 0.5", () => {
+      expect(coin(20, 0.5)).toEqual({
+        sticks: true,
+        normal: "0.940",
+        demand: "0.342",
+        limit: "0.470",
+        friction: "0.342",
+        accel: "0.000",
+      })
+      expect(coin(30, 0.5)).toMatchObject({
+        sticks: false,
+        normal: "0.866",
+        demand: "0.500",
+        limit: "0.433",
+        accel: "0.067",
+      })
+      expect(coin(26.5, 0.5)).toMatchObject({
+        sticks: true,
+        demand: "0.446",
+        limit: "0.447",
+      })
+      expect(coin(27, 0.5)).toMatchObject({
+        sticks: false,
+        demand: "0.454",
+        limit: "0.446",
+        accel: "0.008",
+      })
+      expect(coin(0, 0.5)).toMatchObject({
+        sticks: true,
+        normal: "1.000",
+        demand: "0.000",
+        friction: "0.000",
+      })
+    })
+
+    it("step 11: the coin at mu 1.5", () => {
+      expect(coin(70, 1.5)).toMatchObject({
+        sticks: false,
+        normal: "0.342",
+        demand: "0.940",
+        limit: "0.513",
+        accel: "0.427",
+      })
+      expect(coin(56, 1.5)).toMatchObject({
+        sticks: true,
+        demand: "0.829",
+        limit: "0.839",
+      })
+      expect(coin(56.5, 1.5)).toMatchObject({ sticks: false, accel: "0.006" })
+    })
+
+    it("question 1: mu 0.25 at 14 and 15 degrees", () => {
+      expect(deg(frictionAngle(0.25))).toBe("14.0")
+      expect(coin(14, 0.25)).toMatchObject({
+        sticks: true,
+        demand: "0.242",
+        limit: "0.243",
+      })
+      expect(coin(15, 0.25)).toMatchObject({
+        sticks: false,
+        demand: "0.259",
+        limit: "0.241",
+        accel: "0.017",
+      })
+    })
+  })
+
+  describe("WrenchCone", () => {
+    const disk: PlanarContact = { p: [0, -1], normalAngle: Math.PI / 2 }
+    const bar: PlanarContact[] = [
+      { p: [-1, 0], normalAngle: Math.PI / 2 },
+      { p: [1, 0], normalAngle: Math.PI / 2 },
+    ]
+    const wrenches = (
+      contacts: readonly PlanarContact[],
+      mu: number,
+      about: Vec2 = [0, 0]
+    ) => graspWrenches(contacts, mu, about).map((w) => shows(w, 3))
+    // The chosen force of contact 1: f = c (k1 f1 + k2 f2), k1 = (1 + s) / 2.
+    const chosen = (s: number, c: number, mu: number, about: Vec2 = [0, 0]) => {
+      const [f1, f2] = planarConeEdges(disk.normalAngle, mu)
+      const k1 = (1 + s) / 2
+      const k2 = (1 - s) / 2
+      const f: Vec2 = [
+        c * (k1 * f1[0] + k2 * f2[0]),
+        c * (k1 * f1[1] + k2 * f2[1]),
+      ]
+      const arm: Vec2 = [disk.p[0] - about[0], disk.p[1] - about[1]]
+      return {
+        weights: shows(planarConeWeights(f, disk.normalAngle, mu), 3),
+        f: shows(f, 3),
+        wrench: shows(planarWrench(arm, f), 3),
+      }
+    }
+
+    it("steps 1 to 3: one contact at mu 0.5", () => {
+      expect(deg(frictionAngle(0.5))).toBe("26.6")
+      expect(wrenches([disk], 0.5)).toEqual([
+        ["-0.500", "-0.500", "1.000"],
+        ["0.500", "0.500", "1.000"],
+      ])
+      expect(chosen(0.3, 1, 0.5)).toEqual({
+        weights: ["0.650", "0.350"],
+        f: ["-0.150", "1.000"],
+        wrench: ["-0.150", "-0.150", "1.000"],
+      })
+    })
+
+    it("step 4: the buttons s = 1, 0 and -1", () => {
+      expect(chosen(1, 1, 0.5)).toEqual({
+        weights: ["1.000", "0.000"],
+        f: ["-0.500", "1.000"],
+        wrench: ["-0.500", "-0.500", "1.000"],
+      })
+      expect(chosen(0, 1, 0.5)).toEqual({
+        weights: ["0.500", "0.500"],
+        f: ["0.000", "1.000"],
+        wrench: ["0.000", "0.000", "1.000"],
+      })
+      expect(chosen(-1, 1, 0.5)).toEqual({
+        weights: ["0.000", "1.000"],
+        f: ["0.500", "1.000"],
+        wrench: ["0.500", "0.500", "1.000"],
+      })
+    })
+
+    it("step 5: the normal force c", () => {
+      expect(chosen(0.3, 0.2, 0.5)).toMatchObject({
+        f: ["-0.030", "0.200"],
+        wrench: ["-0.030", "-0.030", "0.200"],
+      })
+      expect(chosen(0.3, 2, 0.5)).toMatchObject({
+        f: ["-0.300", "2.000"],
+        wrench: ["-0.300", "-0.300", "2.000"],
+      })
+    })
+
+    it("steps 6 and 7: the contact point and mu 0 and 1.5", () => {
+      expect(wrenches([disk], 0.5, disk.p)).toEqual([
+        ["0.000", "-0.500", "1.000"],
+        ["0.000", "0.500", "1.000"],
+      ])
+      expect(deg(frictionAngle(0))).toBe("0.0")
+      expect(wrenches([disk], 0)).toEqual([
+        ["0.000", "0.000", "1.000"],
+        ["0.000", "0.000", "1.000"],
+      ])
+      expect(deg(frictionAngle(1.5))).toBe("56.3")
+      expect(wrenches([disk], 1.5)).toEqual([
+        ["-1.500", "-1.500", "1.000"],
+        ["1.500", "1.500", "1.000"],
+      ])
+    })
+
+    it("steps 8 to 10: two contacts at mu 0.5", () => {
+      expect(wrenches(bar, 0.5)).toEqual([
+        ["-1.000", "-0.500", "1.000"],
+        ["-1.000", "0.500", "1.000"],
+        ["1.000", "-0.500", "1.000"],
+        ["1.000", "0.500", "1.000"],
+      ])
+      const all = graspWrenches(bar, 0.5)
+      expect(rank3(all)).toBe(3)
+      expect(all.every((w) => w[2] > 0)).toBe(true)
+      // Every f_y is positive, so no combination with nonnegative weights pulls
+      // the body down, such as (0, 0, -1).
+      expect(positivelySpans3(all)).toBe(false)
+      const left = graspWrenches(bar, 0.5, bar[0]!.p)
+      expect(
+        shows(
+          left.map((w) => w[0]),
+          3
+        )
+      ).toEqual(["0.000", "0.000", "2.000", "2.000"])
+      expect(rank3(left)).toBe(3)
+      expect(positivelySpans3(left)).toBe(false)
+    })
+
+    it("step 11: two contacts without friction", () => {
+      expect(wrenches(bar, 0)).toEqual([
+        ["-1.000", "0.000", "1.000"],
+        ["-1.000", "0.000", "1.000"],
+        ["1.000", "0.000", "1.000"],
+        ["1.000", "0.000", "1.000"],
+      ])
+      expect(rank3(graspWrenches(bar, 0))).toBe(2)
+    })
+
+    it("question 4: one contact at mu 1", () => {
+      expect(wrenches([disk], 1)).toEqual([
+        ["-1.000", "-1.000", "1.000"],
+        ["1.000", "1.000", "1.000"],
+      ])
     })
   })
 })

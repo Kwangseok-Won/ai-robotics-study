@@ -1447,7 +1447,7 @@ export function FrictionConeSide() {
             ) : (
               <>
                 <Choices
-                  label="예"
+                  label="예시"
                   value={tilt}
                   options={TILTS}
                   onChange={(v) => setThetaDeg(Number(v))}
