@@ -649,7 +649,7 @@ export function CoulombFriction() {
     mu.s,
     mu.k
   )
-  const pull =PULLS.find((o) => Number(o.value) === p)?.value ?? null
+  const pull = PULLS.find((o) => Number(o.value) === p)?.value ?? null
 
   return (
     <FrictionFigure label="쿨롱 마찰 실습: 당기는 힘과 마찰력">
