@@ -14,6 +14,7 @@
 import { useId, useState, type ComponentProps, type ReactNode } from "react"
 
 import {
+  contactAxes,
   frictionAngle,
   graspWrenches,
   planarConeEdges,
@@ -392,8 +393,17 @@ function PlaneView({
   const tail = toSvg(first.p)
   const tip = at(first.p, force, FORCE_SCALE)
   const forceArrow = arrow(tail, tip, PLANE_HEAD)
+  // The label of f goes beside its head, on the side of the cone's axis: beyond the
+  // tip it would sit on the frame origin, and outside the cone on the edge labels.
+  const shaft = unit2(minus(tip, tail)) ?? [0, -1]
+  const normal = toSvg(contactAxes(first.normalAngle).n)
+  const left = leftOf(shaft)
+  const inward: P2 =
+    left[0] * normal[0] + left[1] * normal[1] > TOL
+      ? left
+      : [-left[0], -left[1]]
   const forceText = keepInside(
-    along(tip, unit2(minus(tip, tail)) ?? [0, -1], PLANE_GAP + 0.06),
+    along(along(tip, shaft, -0.06), inward, 0.17),
     box,
     0.12,
     0.14
