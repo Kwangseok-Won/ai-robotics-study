@@ -11,6 +11,7 @@ import {
   angleFromNormal,
   circumscribedAreaRatio,
   circumscribedWorstRatio,
+  closureWeights,
   coneSlack,
   contactAxes,
   coulombState,
@@ -103,6 +104,8 @@ interface SpanCase {
   lpFeasible: boolean
   spans: boolean
   radius: number
+  /** Solution of (12.14) for a spanning set of four vectors, else empty. */
+  lpK: number[]
 }
 
 interface PresetCase {
@@ -115,6 +118,8 @@ interface PresetCase {
   wrenches: Vec3[]
   rank: number
   closure: boolean
+  /** Solution of (12.14); zeros without force closure. */
+  lpK: number[]
   beta1: number
   beta2: number
   requiredMu: number
@@ -128,6 +133,8 @@ interface GridCase {
   right: number
   mus: number[]
   closure: number[]
+  /** One solution of (12.14) for each mu; zeros without force closure. */
+  lpK: number[][]
   quality: number[]
   requiredMu: number
   requiredMuLp: number
@@ -242,6 +249,21 @@ function expectNearLp(actual: number, lp: number) {
   expect(Math.abs(actual - lp)).toBeLessThanOrEqual(
     1e-5 * Math.max(1, Math.abs(lp))
   )
+}
+
+/**
+ * Weights against the solution k of the linear program (12.14) that glpk found, to
+ * 1e-6 of each entry, and the smallest weight is 1.
+ */
+function expectLpWeights(actual: number[] | null, lp: readonly number[]) {
+  expect(actual).not.toBeNull()
+  expect(actual!.length).toBe(lp.length)
+  actual!.forEach((v, i) =>
+    expect(Math.abs(v - lp[i]!)).toBeLessThanOrEqual(
+      1e-6 * Math.max(1, Math.abs(lp[i]!))
+    )
+  )
+  expect(Math.min(...actual!)).toBeCloseTo(1, 12)
 }
 
 /* ----------------------------- Coulomb friction ---------------------------- */
@@ -495,8 +517,10 @@ describe("positive span", () => {
     expect(feasible).toBe(true)
     expectVector(k, [2, 1, 2, 1], 9)
     expect(positivelySpans3(F)).toBe(true)
+    expectVector(closureWeights(F)!, [2, 1, 2, 1], 12)
     expect(feasible2).toBe(false)
     expect(positivelySpans3(F2)).toBe(false)
+    expect(closureWeights(F2)).toBeNull()
   })
 
   it.each(fixture.span)("$name", (c) => {
@@ -505,12 +529,24 @@ describe("positive span", () => {
     expect(c.spans).toBe(c.rank === 3 && c.lpFeasible)
     expect(hullBallRadius3(c.vectors)).toBeCloseTo(c.radius, 10)
     expect(hullBallRadius3(c.vectors) > 0).toBe(c.spans)
+    if (c.vectors.length !== 4) {
+      expect(c.lpK).toEqual([])
+      expect(() => closureWeights(c.vectors)).toThrow(RangeError)
+    } else if (c.spans) {
+      expectLpWeights(closureWeights(c.vectors), c.lpK)
+    } else {
+      expect(closureWeights(c.vectors)).toBeNull()
+    }
   })
 
   it("has cases on both sides", () => {
     const spanning = fixture.span.filter((c) => c.spans).length
     expect(spanning).toBeGreaterThan(10)
     expect(fixture.span.length - spanning).toBeGreaterThan(10)
+    // Sets of exactly four vectors, with and without a solution of (12.14).
+    const four = fixture.span.filter((c) => c.vectors.length === 4)
+    expect(four.filter((c) => c.spans).length).toBeGreaterThanOrEqual(4)
+    expect(four.filter((c) => !c.spans).length).toBeGreaterThanOrEqual(4)
   })
 })
 
@@ -544,6 +580,18 @@ describe("two fingers on the triangle of Figure 12.22", () => {
     wrenches.forEach((w, i) => expectVector(w, c.wrenches[i]!, 13))
     expect(rank3(wrenches)).toBe(c.rank)
     expect(planarForceClosure(contacts, preset.mu)).toBe(c.closure)
+    if (c.closure) {
+      const k = closureWeights(wrenches)
+      expectLpWeights(k, c.lpK)
+      // F k = 0: the contact forces with these weights balance each other.
+      for (const row of [0, 1, 2] as const) {
+        const sum = wrenches.reduce((s, w, i) => s + k![i]! * w[row], 0)
+        expect(Math.abs(sum)).toBeLessThan(1e-9)
+      }
+    } else {
+      expect(closureWeights(wrenches)).toBeNull()
+      expectVector(c.lpK, [0, 0, 0, 0], 15)
+    }
 
     const sight = lineOfSight(contacts[0], contacts[1])
     expect(sight.beta1).toBeCloseTo(c.beta1, 12)
@@ -564,6 +612,9 @@ describe("two fingers on the triangle of Figure 12.22", () => {
     c.mus.forEach((mu, i) => {
       expect(planarForceClosure(contacts, mu)).toBe(c.closure[i] === 1)
       expect(mu > sight.requiredMu).toBe(c.closure[i] === 1)
+      const k = closureWeights(graspWrenches(contacts, mu))
+      if (c.closure[i] === 1) expectLpWeights(k, c.lpK[i]!)
+      else expect(k).toBeNull()
       expect(graspQuality(contacts, mu, [0, 0], TRIANGLE[2][1])).toBeCloseTo(
         c.quality[i]!,
         10

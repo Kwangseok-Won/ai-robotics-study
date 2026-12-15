@@ -487,15 +487,21 @@ spanTrue = 0;
 for i = 1:numel(spanSets)
   M = spanSets{i};
   rk = rank(M, 1e-9);
-  feasible = lp_positive(M);
+  [feasible, kM] = lp_positive(M);
   spans = rk == 3 && feasible;
   spanTrue = spanTrue + spans;
   radius = hull_radius(M');
   if spans ~= (radius > 0)
     error('span case %s: linear program and hull radius disagree', spanNames{i});
   end
+  % Four vectors of rank 3 have a one-dimensional null space, so the solution of
+  % (12.14) is unique. lpK holds it for those sets and is empty for the others.
+  lpK = [];
+  if spans && columns(M) == 4
+    lpK = kM';
+  end
   span{i} = struct('name', spanNames{i}, 'vectors', {rows_cell(M')}, 'rank', rk, ...
-                   'lpFeasible', feasible, 'spans', spans, 'radius', radius);
+                   'lpFeasible', feasible, 'spans', spans, 'radius', radius, 'lpK', lpK);
 end
 
 % --------------------------- Two-finger triangle grasps ---------------------------
@@ -512,10 +518,17 @@ for i = 1:3
   [req, b1, b2] = required_mu(P, ang);
   W = grasp_wrenches(P, ang, m, [0; 0], 1);
   Wq = grasp_wrenches(P, ang, m, [0; 0], graspLength);
+  closed = closure_lp(P, ang, m);
+  % The solution k of (12.14) for the four edge wrenches; zeros without force closure.
+  lpK = zeros(1, 4);
+  if closed
+    [~, kW] = lp_positive(W);
+    lpK = kW';
+  end
   presets{i} = struct('name', presetNames{i}, 'left', presetValues(i, 1), ...
                       'right', presetValues(i, 2), 'mu', m, 'p1', p1', 'p2', p2', ...
                       'wrenches', {rows_cell(W')}, 'rank', rank(W, 1e-9), ...
-                      'closure', closure_lp(P, ang, m), 'beta1', b1, 'beta2', b2, ...
+                      'closure', closed, 'lpK', lpK, 'beta1', b1, 'beta2', b2, ...
                       'requiredMu', req, 'requiredMuLp', required_mu_lp(P, ang), ...
                       'length', graspLength, 'quality', hull_radius(Wq'));
 end
@@ -531,11 +544,17 @@ for l = placements
     ang = [a1, a2];
     closure = zeros(1, numel(gridMus));
     quality = zeros(1, numel(gridMus));
+    lpK = zeros(numel(gridMus), 4);
     for q = 1:numel(gridMus)
       closure(q) = closure_lp(P, ang, gridMus(q));
       quality(q) = hull_radius(grasp_wrenches(P, ang, gridMus(q), [0; 0], graspLength)');
+      if closure(q)
+        [~, kW] = lp_positive(grasp_wrenches(P, ang, gridMus(q), [0; 0], 1));
+        lpK(q, :) = kW';
+      end
     end
     graspGrid{end + 1} = struct('left', l, 'right', rr, 'mus', gridMus, 'closure', closure, ...
+                                'lpK', {rows_cell(lpK)}, ...
                                 'quality', quality, 'requiredMu', required_mu(P, ang), ...
                                 'requiredMuLp', required_mu_lp(P, ang));
   end

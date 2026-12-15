@@ -526,6 +526,33 @@ export function planarForceClosure(
 }
 
 /**
+ * The solution k of the linear program (12.14), minimise sum(k) subject to F k = 0
+ * and k_i >= 1, for exactly four wrenches in R^3 (the columns of F), such as the edge
+ * wrenches of two planar frictional contacts. null when the wrenches do not
+ * positively span R^3, so that the force closure test of Section 12.2.3 fails.
+ *
+ * Four vectors of rank 3 have a one-dimensional null space, spanned by
+ * v = (det(w2, w3, w4), -det(w1, w3, w4), det(w1, w2, w4), -det(w1, w2, w3))
+ * (Cramer's rule). They positively span R^3 exactly when the entries of v are nonzero
+ * and share one sign, and the program then scales v until its smallest entry is 1.
+ * Example 12.7 gives k = (2, 1, 2, 1).
+ */
+export function closureWeights(
+  wrenches: readonly Vec3[],
+  tol = 1e-9
+): [number, number, number, number] | null {
+  if (wrenches.length !== 4)
+    throw new RangeError("closureWeights needs exactly four wrenches")
+  if (!positivelySpans3(wrenches, tol)) return null
+  const [w1, w2, w3, w4] = wrenches as [Vec3, Vec3, Vec3, Vec3]
+  const det = (a: Vec3, b: Vec3, c: Vec3) => dot3(a, cross3(b, c))
+  const v = [det(w2, w3, w4), det(w1, w3, w4), det(w1, w2, w4), det(w1, w2, w3)]
+  const least = Math.min(...v.map(Math.abs))
+  if (!(least > 0)) return null
+  return v.map((x) => Math.abs(x) / least) as [number, number, number, number]
+}
+
+/**
  * Grasp quality on the wrench hull: hullBallRadius3 of the edge wrenches
  * (m_z / length, f_x, f_y) with unit normal forces, moments about `about`.
  */

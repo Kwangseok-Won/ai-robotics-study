@@ -2,6 +2,11 @@ import MDXComponents from "@theme-original/MDXComponents"
 import { CSpaceDistanceMaps } from "@workspace/widgets/cspace-distance"
 import { CSpaceAStar } from "@workspace/widgets/cspace-search"
 import { CSpaceTorus } from "@workspace/widgets/cspace-torus"
+import { CoulombFriction } from "@workspace/widgets/coulomb-friction"
+import { FrictionConeSide } from "@workspace/widgets/friction-cone-side"
+import { FrictionPyramid } from "@workspace/widgets/friction-pyramid"
+import { WrenchCone } from "@workspace/widgets/wrench-cone"
+import { TwoFingerGrasp } from "@workspace/widgets/two-finger-grasp"
 import {
   DetectAndReach,
   YoloArmScenes,
@@ -28,4 +33,9 @@ export default {
   CSpaceTorus,
   CSpaceDistanceMaps,
   CSpaceAStar,
+  CoulombFriction,
+  FrictionConeSide,
+  FrictionPyramid,
+  WrenchCone,
+  TwoFingerGrasp,
 }
