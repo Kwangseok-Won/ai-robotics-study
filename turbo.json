@@ -22,7 +22,7 @@
       ]
     },
     "test": {
-      "description": "Runs vitest: packages/kinematics checks the TypeScript ports against the Octave reference fixtures, packages/widgets that the SVG and the attributes of the server render stay the same when the Math results change in their last bits, packages/display the theme and brightness settings.",
+      "description": "Runs the tests of each package (vitest, and node:test in apps/docs): packages/kinematics checks the TypeScript ports against the Octave reference fixtures, packages/widgets that the SVG and the attributes of the server render stay the same when the Math results change in their last bits, packages/display the theme and brightness settings.",
       "dependsOn": ["^test"]
     },
     "@workspace/widgets#test": {
@@ -43,6 +43,15 @@
         "$TURBO_ROOT$/apps/web/app/lessons/lesson.css",
         "$TURBO_ROOT$/apps/docs/src/css/custom.css",
         "$TURBO_ROOT$/packages/widgets/src/*.module.css",
+        "$TURBO_ROOT$/pnpm-lock.yaml"
+      ]
+    },
+    "docs#test": {
+      "description": "Runs node:test in apps/docs: it compiles the widgets of packages/widgets with the Babel configuration of the Docusaurus site and checks that styled-jsx keeps their container queries. The widget sources and the lockfile, which fixes the Babel and styled-jsx versions, are inputs too.",
+      "dependsOn": ["^test"],
+      "inputs": [
+        "$TURBO_DEFAULT$",
+        "$TURBO_ROOT$/packages/widgets/src/*.tsx",
         "$TURBO_ROOT$/pnpm-lock.yaml"
       ]
     },
