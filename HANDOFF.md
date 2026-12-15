@@ -1,6 +1,6 @@
 # HANDOFF
 
-마지막 갱신: 2026-12-08 22:24 KST. 작업자: Claude Code 클라우드 세션.
+마지막 갱신: 2026-12-15 11:40 KST. 작업자: Claude Code 클라우드 세션.
 
 ## YOLO 로봇 팔 수업 수정 (2026-12-06)
 
@@ -76,7 +76,7 @@
     - https://en.wikipedia.org/wiki/Heuristic
     - https://en.wikipedia.org/wiki/Distance_transform
     - https://en.wikipedia.org/wiki/Metric_space
-34. VS Code 권장 확장을 설치한 일과 다른 세션의 브랜치를 합친 일을 기록하고, 작업 브랜치의 기록을 PR로 main에 합친 뒤 배포합니다. 학습자 원문: "VS Code 권장 확장 두 개를 설치했음", "31: 다른 세션이 만든 브랜치 `claude/dazzling-lamport-ocido7` 을 git pull 하여 합쳤음", "PR - merge - 배포할 것". PR #10(https://github.com/Kwangseok-Won/ai-robotics-study/pull/10)로 main에 합칩니다.
+34. VS Code 권장 확장을 설치한 일과 다른 세션의 브랜치를 합친 일을 기록하고, 작업 브랜치의 기록을 PR로 main에 합친 뒤 배포합니다. 학습자 원문: "VS Code 권장 확장 두 개를 설치했음", "31: 다른 세션이 만든 브랜치 `claude/dazzling-lamport-ocido7` 을 git pull 하여 합쳤음", "PR - merge - 배포할 것". PR #10(https://github.com/Kwangseok-Won/ai-robotics-study/pull/10)로 main에 합치고 배포를 확인했습니다.
 35. Hermes와 Claude Code가 서로의 세션 대화 기록을 볼 수 있게 합니다. 학습자 원문: "Hermes와 Claude (Code)끼리 세션 대화 내역을 공유했으면 좋겠다". 이 PC 안에서만 공유합니다. 방법은 README 4.6절에 있습니다.
 36. 자료 조회가 막힐 때 시도하는 순서(AGENTS.md의 Retrieval fallback)에 FlareSolverr를 추가합니다. 학습자 원문: "Retrieval fallback에 @url:`https://github.com/FlareSolverr/FlareSolverr` 추가". 학습자 PC의 WSL에 설치해 시험했고 2번에 넣었습니다. 완료했습니다.
 37. PC를 다시 시작해도 돌던 백그라운드 작업이 다시 켜지게 합니다. 학습자 원문: "시스템 재부팅에 대비하여 지금 돌고 있는 일곱 Background 작업을", "Hermes를 켰을 때 자동으로 같이 실행", "시스템이 켜질 때 자동으로 Startup". Windows에 로그인할 때 켜는 작업 스케줄러 작업으로 만들었습니다. 다섯 개를 등록했고, 검증용 임시 서버 두 개는 껐습니다. 완료했습니다.
@@ -84,9 +84,18 @@
 39. 수업 5, 6을 마치고 PR로 main에 합친 뒤 배포합니다. 학습자 원문: "수업 5, 6의 작업 중인 코드가 완성되어 PR에 넣어도 된다면 넣고 - merge - 배포". 33번에서 시작한 수업 5의 위젯과 수치 모듈에 수업 5의 본문, 수업 6의 본문과 위젯 둘, 두 수업의 Octave와 Scilab 예제를 더했습니다.
 40. 공유 위젯(`packages/widgets`)이 서버 렌더링 때 SVG에 쓰는 좌표를 브라우저가 계산한 값과 같게 만들어, 개발 빌드에서 React가 속성의 하이드레이션 불일치를 알리지 않게 합니다(31번 상태의 남은 경고, 다음 단계 32). 요청 원문: "make the SVG coordinates that the interactive widgets in `packages/widgets` write during server rendering identical to the ones the browser computes, so React no longer reports an attribute hydration mismatch in development builds". 고쳐서 브랜치 `claude/ecstatic-mccarthy-0qjbbh`에 push했습니다. 41번에서 PR #13(<https://github.com/Kwangseok-Won/ai-robotics-study/pull/13>)으로 main에 합쳤습니다.
 41. 40번의 작업을 PR로 main에 합치고 배포합니다. 학습자 원문: "문제 없으면 PR - merge - 배포". 그사이 main에 들어온 수업 5, 6(39번, PR #12)을 먼저 브랜치에 합쳤고, 두 수업의 위젯 셋도 SVG 숫자를 `svgNum`으로 쓰게 했습니다. 브랜치 전체를 리뷰해 확인된 지적을 고친 뒤 PR #13(<https://github.com/Kwangseok-Won/ai-robotics-study/pull/13>)으로 main에 합치고(2c27004) 배포했습니다.
+42. 마찰원뿔(friction cone) 자습서를 만듭니다. 학습자 원문: "Friction Cone 자습서 생성". 수업 7로 만들고 작업 브랜치 `claude/keen-davinci-l8if32`에 push합니다. 학습자가 준 자료는 다음 세 곳입니다.
+    - https://modernrobotics.northwestern.edu/nu-gm-book-resource/12-2-1-friction/
+    - https://en.wikipedia.org/wiki/Friction
+    - https://web.stanford.edu/class/cs237b/pdfs/lecture/lecture_5.pdf
 
 ## 상태
 
+- 42번: 2026-12-15 11:10 KST부터 Claude Code 클라우드 세션에서 하고 있습니다. 브랜치는 `claude/keen-davinci-l8if32`입니다.
+  - 브랜치: main(354695d)에 PR #11부터 #16까지가 들어와 있어서 작업 브랜치를 main에서 다시 시작했습니다. 브랜치에만 있던 34번의 합친 뒤 기록(6dfb72a)은 34번 상태와 다음 단계 30에 옮겨 적었습니다.
+  - 계획: 세 자료와 교재 12.2절(2017년판 484\~494쪽)을 끝까지 읽습니다. 수치 모듈 `packages/kinematics/src/friction.ts`와 Octave 기준값, 위젯, 수업 `content/lessons/friction-cone.mdx`, Octave와 Scilab 예제를 만듭니다. 두 사이트를 빌드해 390 px와 1280 px에서 확인하고 브랜치에 push합니다. PR은 학습자가 요청하면 만듭니다.
+  - 읽은 것(11:40 KST): 12.2.1 영상 페이지의 설명과 대본, 교재 12.2절, Stanford CS237B 5강 노트(7쪽)의 글을 끝까지 읽었습니다. 위키백과 Friction은 판 1390799154(2026-12-11)를 읽습니다. 위키백과 API가 두 번째 요청부터 HTTP 429를 돌려주어 간격을 두고 다시 받습니다.
+  - 도구: 이 컨테이너에는 Octave 8.4.0과 Scilab 2024.0.0이 있습니다. 기준값과 예제는 여기서 실행하고, 학습자 PC의 Octave 11.3.0과 Scilab 2026.1.0으로 다시 실행하는 일은 다음 단계에 적습니다.
 - 41번: 2026-12-08 19:21부터 22:24 KST까지 Claude Code 클라우드 세션에서 했습니다. 40번과 같은 브랜치 `claude/ecstatic-mccarthy-0qjbbh`에서 이어 했습니다.
   - main 합치기: 40번 뒤에 main에 들어온 PR #12(39번, 수업 5와 6)를 브랜치에 합쳤습니다(9f66af1). 겹친 곳은 HANDOFF.md의 번호였습니다. PR #12가 요청 39번, 상태 39번, 다음 단계 35, 36을 먼저 썼으므로, 이 브랜치의 기록을 요청 40번, 상태 40번, 다음 단계 37로 옮기고 그 번호를 가리키는 곳도 고쳤습니다.
   - 수업 5, 6의 위젯: `CSpaceTorus`, `CSpaceDistanceMaps`, `CSpaceAStar`는 SVG 숫자를 `toFixed`로 반올림해 소수 둘째, 셋째, 넷째 자리까지 썼습니다. 그래서 시험의 여덟 경우에서도 SVG가 바뀌지 않았습니다. 다만 화살촉 꼭짓점처럼 반올림하지 않은 값이 있어 -4.8999999999999995 같은 글자가 SVG에 남았습니다. 세 위젯도 `svgNum`, `svgPoints`, `svgLine`, `svgCircle`, `svgViewBox`로 쓰게 했고, `cspace-shared.tsx`의 `r2`는 지웠습니다(1eee85e). 격자의 각도처럼 정수인 값은 엔진마다 같으므로 그대로 씁니다. SVG를 그리는 위젯은 이제 아홉 개입니다.
@@ -180,13 +189,17 @@
   - Hermes에서 Claude Code로: Claude Code 사용자 스킬 `hermes-history`(`~/.claude/skills/hermes-history`)가 `hermes sessions list`와 `hermes sessions export --format md --redact`로 Hermes 대화를 `~/.claude/hermes-sessions`에 Markdown으로 내보내고 검색합니다. `claude -p`로 연 새 Claude Code 세션이 이 스킬을 찾아 Hermes 세션 세 개의 제목과 id를 답했습니다.
   - 확인한 제약: 같은 기록을 두 번 가져오면 Hermes 사본이 둘 생깁니다(Hermes 문서에는 기존 사본을 연다고 적혀 있습니다). 그래서 예약 작업은 가져온 경로를 기억합니다. 처음 시험에서 생긴 중복 사본 하나는 지웠습니다. 가져온 사본은 그 뒤에 이어진 대화를 담지 않으므로, 최신 내용은 `cc_history.py`가 원본에서 읽습니다.
   - 남은 범위: 클라우드 세션(claude.ai/code)의 대화는 이 PC에 없습니다. 클라우드 세션이 Hermes 기록을 봐야 하면 이 PC의 원격 제어 세션에 물어보게 합니다. 원격 제어 세션에도 `hermes-history` 스킬이 있습니다.
-- 34번: 2026-12-08 12:22부터 12:31 KST까지 Claude Code 클라우드 세션에서 했습니다. PR #10을 만들었습니다. 33번은 학습자 PC의 Hermes가 진행 중이어서 이 요청은 34번입니다.
+- 34번: 2026-12-08 12:22부터 12:37 KST까지 Claude Code 클라우드 세션에서 했습니다. PR #10으로 main에 합치고 배포를 확인했습니다. 33번은 학습자 PC의 Hermes가 진행 중이어서 이 요청은 34번입니다.
   - 계획: main(2a55bf3, PR #9)을 작업 브랜치에 합칩니다. 학습자가 알린 설치를 다음 단계 30에 적습니다. 32번이 다음 PR에서 기록하겠다고 한 PR #9의 Pages 실행과 온라인 확인을 여기에 적습니다. 30번 설명 페이지에서 #418을 다룬 문장을 고치고, PR로 main에 합친 뒤 Pages 배포와 온라인 페이지를 확인합니다.
   - 합치기(브랜치): 12:25 KST에 main(2a55bf3)을 작업 브랜치에 합쳤습니다(1a21712). HANDOFF.md의 두 곳에서 글자 충돌이 났습니다. 마지막 갱신 줄은 새로 적었습니다. 30번 요청 줄과 30번 상태의 첫 줄은 브랜치 쪽을, 31번부터 33번까지의 요청과 31번, 32번 상태는 main 쪽을 남겼습니다.
   - PR #9의 Pages: 합친 커밋 2a55bf3의 Pages workflow(https://github.com/Kwangseok-Won/ai-robotics-study/actions/runs/47811679564)가 성공했습니다. 빌드는 56초, 배포는 21초 걸렸고 2026-12-07 20:37 KST에 끝났습니다. Copilot 리뷰는 PR #9에 남은 문제가 없다고 했습니다.
   - PR #9의 온라인 확인(12:27 KST): 배포된 두 사이트에서 30번과 같은 Playwright 검사 72개 항목(페이지 56개, 그림 8개, 실습 단계 8개)이 통과했습니다. React #418은 밝은 테마와 다크 테마, 390 px와 1280 px의 네 가지 경우에서 모두 0건입니다. PR #9 전에는 경우마다 6건이었습니다. 수업 4의 교재 그림에서 16가지 설정으로 읽은 배치와 styled-jsx 값 2,624개가 30번의 로컬 빌드와 같았습니다. 달라진 것은 사라진 #418 오류 4건뿐입니다. styled-jsx CSS는 JavaScript를 켜면 `<head>`에, 끄면 `#__docusaurus` 안에 있습니다.
   - 설명 페이지: 30번 설명 페이지(https://claude.ai/artifact/8boRVmdK7V92G9hc7YzCyf)를 고쳤습니다. 수업 4에 #418이 난다는 문장을 고치고, PR #9 전후에 MathJax CSS가 문서 어디에 있었는지 보여 주는 단면 두 개와 PR #9의 일정을 더했습니다. 390 px와 1280 px, 밝은 테마와 다크 테마에서 가로 넘침과 콘솔 오류가 없었습니다.
   - PR: https://github.com/Kwangseok-Won/ai-robotics-study/pull/10 (12:30 KST). 30번의 합친 뒤 기록(810463d), main을 합친 커밋(1a21712), 34번 기록을 담았습니다. main과 다른 파일은 HANDOFF.md뿐입니다. 1번부터 9번 PR처럼 squash로 합칩니다.
+  - 합치기: 12:31 KST에 squash로 합쳤습니다. main은 49990dc입니다. 합친 main의 파일 내용이 합치기 전 브랜치(968e9af)와 같은 것을 확인하고, 작업 브랜치를 main에서 다시 시작했습니다.
+  - Pages: Pages workflow(https://github.com/Kwangseok-Won/ai-robotics-study/actions/runs/47979501911)가 성공했습니다. 빌드는 54초, 배포는 10초 걸렸고 12:32 KST에 끝났습니다. 로그에서 시험 133개(kinematics 82개, display 51개), 출처 검사(호스트 27개), 물결표 검사(파일 7개)가 통과한 것을 확인했습니다. 배포된 두 사이트에서 Playwright 검사 72개 항목이 다시 통과했고, #418은 0건입니다.
+  - Copilot 리뷰: PR #10에 의견 하나를 남겼습니다(https://github.com/Kwangseok-Won/ai-robotics-study/pull/10#discussion_r4835584520). 다음 단계 30을 완료로 적으면서 끝에 확인할 일을 남긴 것은 맞는 지적이어서, 설치만 끝났고 색과 자동 완성을 확인한 기록은 없다고 고쳐 적었습니다. 같은 의견이 34번의 계획 문장도 과거형으로 바꾸라고 했습니다. 이 파일의 계획 항목은 처음 세운 계획을 현재형으로 적으므로 그대로 두었습니다.
+  - 위의 세 항목은 합친 뒤에 쓴 기록입니다. 작업 브랜치에만 있다가 42번에서 이 파일에 옮겨 적었습니다.
 - 33번: 2026-12-07 20:45부터 학습자 PC의 Hermes에서 하고 있습니다. 자료를 두 수업으로 나눕니다. 수업 5는 "형상공간의 위상"(`configuration-space-topology`, Modern Robotics 2.3절과 10.2.1절)이고, 수업 6은 "격자 탐색의 휴리스틱과 거리"(`grid-search-heuristics`, 10.2.4절과 10.4절)입니다.
   - 실습: 두 수업이 같은 장면을 씁니다. 원판 장애물 세 개(A, B, C) 사이의 2R 로봇 팔이고, 형상공간은 joint 각도마다 10° 간격의 36×36 격자입니다. 수업 5의 위젯은 작업공간, 형상공간 정사각형, 정사각형을 접어 토러스로 만드는 3D 그림을 함께 보여 줍니다. 수업 6의 위젯은 같은 격자에서 A* 알고리즘의 휴리스틱, wavefront, 거리 변환을 비교합니다. 수치는 `packages/kinematics/src/cspace.ts`에 있고, Octave 기준값(`fixtures/make_cspace_fixtures.m`)과 vitest로 비교합니다.
   - 용어: 학습자 PC에서 pasus, PPN, JJ의 글 32편을 받아 아홉 자료를 모두 갖추고 `count_terms.py`로 셌습니다(`--carry-over` 없이). 형상공간 17(기사), 형상공간 장애물 8(기사), 옥타일 거리 5(기사), 허용적 9(기사 3, TF 6), 간선 26 등입니다. 거리 공간, 거리 변환, 토러스, 연결 성분은 용례가 없습니다.
@@ -482,7 +495,7 @@
 27. 수업 4에서 영어로 둔 용어의 한국어 표기를 PC에서 셉니다(9번, 11번, 14번과 함께 합니다). 후보는 bounding box, confidence, threshold, IoU, NMS, back-projection, analytic solution, basin of attraction, pseudoinverse, workspace, configuration, twist입니다.
 28. 완료했습니다. 27번에서 PR #5(https://github.com/Kwangseok-Won/ai-robotics-study/pull/5)로 main에 합쳤습니다. Pages workflow의 결과와 온라인 확인은 27번 상태에 적었습니다.
 29. 완료(30번): Docusaurus 판과 공유 위젯에서도 styled-jsx를 씁니다. 방법과 지킬 점은 README 1.4절에 있습니다.
-30. 완료(34번): PC 저장소는 32번에서 main(b47b4d3)으로 당겨 왔고, 학습자가 2026-12-08에 VS Code 권장 확장 두 개를 설치했다고 알렸습니다(29번). 색과 자동 완성은 README 1.4절의 예제를 `.tsx` 파일에 붙여 확인합니다.
+30. 설치 완료(34번): PC 저장소는 32번에서 main(b47b4d3)으로 당겨 왔고, 학습자가 2026-12-08에 VS Code 권장 확장 두 개를 설치했다고 알렸습니다(29번). README 1.4절의 예제에서 색과 자동 완성이 뜨는지 확인한 기록은 아직 없습니다.
 31. 완료(32번): 다른 세션의 브랜치 `claude/dazzling-lamport-ocido7`(31번, Docusaurus 수식 페이지의 React #418 수정)를 main에 합쳤습니다. 그 브랜치의 29번은 31번으로 바꿨고, 플러그인 목록은 `[displaySettings, mathjaxStyleSheet, styledJsx]`입니다.
 32. 완료(40번, 41번): 위젯은 SVG 속성의 숫자를 `packages/widgets/src/svg-number.ts`의 `svgNum`으로 소수 넷째 자리까지 씁니다. 두 사이트의 개발 모드 빌드(`docusaurus build --dev`, `next dev`)에서 경고가 사라졌습니다. 새 위젯도 이 함수를 씁니다. 두 사이트에 등록한 위젯은 `packages/widgets/test/server-render.test.tsx`의 `WIDGETS`나 `DRAWS_NO_SVG`에 넣습니다.
 33. 다음 재부팅 뒤에 `ai-study-services.ps1 status`로 다섯 작업이 로그인 때 켜졌는지 봅니다(37번). 켜지지 않았으면 `C:\opt\hermes\autostart\logs\launcher.log`와 작업 스케줄러의 마지막 실행 결과를 봅니다.
