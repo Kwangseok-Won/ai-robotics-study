@@ -42,6 +42,7 @@ import {
   Verdict,
   arrow,
   fmt,
+  svgId,
   svgPointer,
   toSvg,
   type Tone,
@@ -89,19 +90,35 @@ const TICK_FONT = 0.13
 const LABEL_GAP = 0.18
 /** Shortest distance between neighbouring e_i labels along their circle. */
 const LABEL_SPACING = 0.3
+/** Vertex dots closer than this would merge into one blot, so they are left out. */
+const DOT_SPACING = 0.1
 /** Radius of the transparent grab circle: about 49 px across on a 390 px page. */
 const HIT = 0.27
+/**
+ * Radius of the visible ring at the force point. A small ring keeps the boundary
+ * just in front of and behind the point in sight: at the default state the point
+ * lies 0.05 outside the inscribed pyramid and 0.1 inside the cone.
+ */
+const KNOB = 0.05
 
 /* Oblique view: the camera of Figure 12.18(a) a little higher, turning about f_z = 0.5. */
 const OBLIQUE_VIEW: View = { az: 30 * DEG, el: 25 * DEG }
 const CENTER: Vec3 = [0, 0, 0.5]
+/** Length of the f_x and f_y axes while every shape fits inside them. */
+const AXIS_3D = 1
+/** How far the f_x and f_y axes reach beyond the widest shape once they grow. */
+const AXIS_3D_BEYOND = 0.25
+/** How far the f_z axis reaches above the rim at f_z = 1, at zoom 1. */
+const Z_AXIS_3D_BEYOND = 0.35
 /**
- * Half size of the square view box around CENTER. The axis labels lie within 1.55 of
- * CENTER, so they stay inside at every camera angle.
+ * Half size of the square view box at zoom 1. The axis ends lie hypot(1, 0.5) = 1.12
+ * from CENTER and their labels reach about 0.25 farther, so nothing leaves the box at
+ * any camera angle.
  */
-const OBLIQUE_HALF = 1.7
-// 3.4 units across about 324 px on a 390 px page: OBLIQUE_FONT is 15 px.
-const OBLIQUE_FONT = 0.16
+const OBLIQUE_HALF = 1.42
+// 2.84 units across about 324 px on a 390 px page: OBLIQUE_FONT is 15.4 px with
+// 11.6 px subscripts.
+const OBLIQUE_FONT = 0.135
 const RIM_STEPS = 72
 
 /** Path of the circle of radius r about the origin, as two half circles. */
@@ -123,8 +140,8 @@ const slice = (edges: readonly Vec3[]) => edges.map((e) => toSvg([e[0], e[1]]))
 /**
  * Text in a drawing, with an optional subscript, on a halo in the background colour
  * so that it stays readable where it crosses a line. Text takes no vector-effect, so
- * the halo width is in viewBox units: the drawings show 90 and 95 px per unit on a
- * 390 px page, where 0.035 is about 3 px.
+ * the halo is set in viewBox units, a fifth of the font size: about 3 px around
+ * 15 px text.
  */
 function SvgText({
   at,
@@ -148,7 +165,8 @@ function SvgText({
       className="svg-text"
       x={svgNum(at[0])}
       y={svgNum(at[1])}
-      fontSize={size}
+      fontSize={svgNum(size)}
+      strokeWidth={svgNum(size * 0.2)}
       fontWeight={bold ? 600 : undefined}
       textAnchor={anchor}
       dominantBaseline="central"
@@ -165,7 +183,6 @@ function SvgText({
           fill: currentColor;
           paint-order: stroke;
           stroke: var(--fr-gap);
-          stroke-width: 0.035px;
           stroke-linejoin: round;
           pointer-events: none;
         }
@@ -181,8 +198,8 @@ function TopView({
   n,
   showIns,
   showCir,
-  f,
-  gamma,
+  ft,
+  dir,
   capIns,
   capCir,
   label,
@@ -192,8 +209,10 @@ function TopView({
   n: number
   showIns: boolean
   showCir: boolean
-  f: Vec3
-  gamma: number
+  /** |f_t|, the length of the tangential force. */
+  ft: number
+  /** Unit vector in the direction gamma. */
+  dir: Vec2
   capIns: number
   capCir: number
   label: string
@@ -204,16 +223,16 @@ function TopView({
   // The pointer that holds the handle, and where it grabbed it relative to the point,
   // so that the point does not jump to the pointer.
   const grab = useRef<{ id: number; offset: Vec2 } | null>(null)
+  const clipId = svgId(useId(), "plot")
 
-  const g = gamma * DEG
-  const u: Vec2 = [Math.cos(g), Math.sin(g)]
   /** The point at the distance r along gamma, moved `side` to the left of the ray. */
   const along = (r: number, side = 0): Vec2 =>
-    toSvg([r * u[0] - side * u[1], r * u[1] + side * u[0]])
+    toSvg([r * dir[0] - side * dir[1], r * dir[1] + side * dir[0]])
 
   const inscribed = pyramidEdges(mu, n, "inscribed")
-  const circumscribed = pyramidEdges(mu, n, "circumscribed")
-  const tip = toSvg([f[0], f[1]])
+  const insCorners = slice(inscribed)
+  const cirCorners = slice(pyramidEdges(mu, n, "circumscribed"))
+  const tip = along(ft)
   const force = arrow([0, 0], tip, 0.12)
   const xHead = arrow([0, 0], [AXIS, 0], 0.09)
   const yHead = arrow([0, 0], [0, -AXIS], 0.09)
@@ -232,16 +251,38 @@ function TopView({
         ]
       : []
   )
+  const [first, second] = insCorners as [Vec2, Vec2]
+  const showDots =
+    Math.hypot(second[0] - first[0], second[1] - first[1]) >= DOT_SPACING
+
+  // The f_t label goes at the first place that keeps clear of the e_i labels: left
+  // of the tip, right of it, back along the arrow, or beyond the tip on the ray
+  // while that stays inside the plot area. The force often ends near the circle,
+  // where the e_i labels are.
+  const clearOfEdgeLabels = (p: Vec2) =>
+    !showIns ||
+    edgeLabels.every(
+      ({ at }) =>
+        Math.abs(at[0] - p[0]) >= 0.24 || Math.abs(at[1] - p[1]) >= 0.2
+    )
+  const ftLabelAt =
+    [
+      along(ft, 0.21),
+      along(ft, -0.21),
+      along(ft - Math.min(0.3, 0.6 * ft), 0.14),
+      ...(ft <= 1.25 ? [along(ft + 0.25)] : []),
+    ].find(clearOfEdgeLabels) ?? along(ft, 0.21)
 
   // Where each shape ends along the ray: longer ticks under shorter ones, so that
-  // ticks at the same place all stay visible.
+  // ticks at the same place all stay visible. A circumscribed polygon of few sides
+  // can end beyond the ray (2.4 at n 3, mu 1.2); the readout still gives the value.
   const ticks = (
     [
       { tone: "cone", r: mu, half: 0.12, show: true },
       { tone: "circumscribed", r: capCir, half: 0.095, show: showCir },
       { tone: "inscribed", r: capIns, half: 0.07, show: showIns },
     ] satisfies { tone: Tone; r: number; half: number; show: boolean }[]
-  ).filter((t) => t.show)
+  ).filter((t) => t.show && t.r <= RAY)
 
   const pointer = (e: PointerEvent<Element>): Vec2 | null => {
     const svg = svgRef.current
@@ -251,6 +292,9 @@ function TopView({
   const release = () => {
     grab.current = null
   }
+  // The circumscribed polygon of a few sides can reach 2.4 at mu 1.2: the plot area
+  // cuts it off before it covers the values in the margins.
+  const clip = `url(#${clipId})`
 
   return (
     <div className="top-view">
@@ -268,7 +312,18 @@ function TopView({
         }}
         onPointerUp={release}
         onPointerCancel={release}
+        onLostPointerCapture={release}
       >
+        <defs>
+          <clipPath id={clipId}>
+            <rect
+              x={-AXIS}
+              y={-AXIS}
+              width={svgNum(2 * AXIS)}
+              height={svgNum(2 * AXIS)}
+            />
+          </clipPath>
+        </defs>
         {GRID.map((c) => (
           <g key={c}>
             {c !== 0 && (
@@ -295,36 +350,41 @@ function TopView({
 
         {/* What each pyramid gets wrong: the even-odd rule fills only the ring
             between the circle and the polygon. */}
-        {showIns && (
-          <path
-            className="under"
-            d={`${circlePath(mu)} ${polygonPath(slice(inscribed))}`}
-          />
-        )}
-        {showCir && (
-          <path
-            className="over"
-            d={`${polygonPath(slice(circumscribed))} ${circlePath(mu)}`}
-          />
-        )}
+        <g clipPath={clip}>
+          {showIns && (
+            <path
+              className="under"
+              d={`${circlePath(mu)} ${polygonPath(insCorners)}`}
+            />
+          )}
+          {showCir && (
+            <path
+              className="over"
+              d={`${polygonPath(cirCorners)} ${circlePath(mu)}`}
+            />
+          )}
+        </g>
 
         <line className="axis" {...svgLine([-AXIS, 0], [AXIS, 0])} />
         <line className="axis" {...svgLine([0, AXIS], [0, -AXIS])} />
         {xHead && <polygon className="axis-head" points={xHead.head} />}
         {yHead && <polygon className="axis-head" points={yHead.head} />}
 
-        <circle className="cone" {...svgCircle([0, 0], mu)} />
-        {showCir && (
-          <polygon className="cir" points={svgPoints(slice(circumscribed))} />
-        )}
-        {showIns && (
-          <>
-            <polygon className="ins" points={svgPoints(slice(inscribed))} />
-            {slice(inscribed).map((p, i) => (
-              <circle key={i} className="vertex" {...svgCircle(p, 0.035)} />
-            ))}
-          </>
-        )}
+        <g clipPath={clip}>
+          <circle className="cone" {...svgCircle([0, 0], mu)} />
+          {showCir && (
+            <polygon className="cir" points={svgPoints(cirCorners)} />
+          )}
+          {showIns && (
+            <>
+              <polygon className="ins" points={svgPoints(insCorners)} />
+              {showDots &&
+                insCorners.map((p, i) => (
+                  <circle key={i} className="vertex" {...svgCircle(p, 0.035)} />
+                ))}
+            </>
+          )}
+        </g>
 
         <line className="ray" {...svgLine([0, 0], along(RAY))} />
         {force && (
@@ -342,15 +402,17 @@ function TopView({
           />
         ))}
 
+        {/* Below the x axis and right of the y axis, clear of the e_i labels on
+            the axes even at mu 1.2. */}
         <SvgText
-          at={[AXIS - 0.02, 0.2]}
+          at={[AXIS - 0.02, 0.27]}
           size={FONT}
           base="f"
           sub="x"
           anchor="end"
         />
         <SvgText
-          at={[0.12, -AXIS + 0.06]}
+          at={[0.17, -AXIS + 0.06]}
           size={FONT}
           base="f"
           sub="y"
@@ -369,7 +431,7 @@ function TopView({
           ))}
         {force && (
           <SvgText
-            at={toSvg([f[0] - 0.21 * u[1], f[1] + 0.21 * u[0]])}
+            at={ftLabelAt}
             size={FONT}
             base="f"
             sub="t"
@@ -387,13 +449,13 @@ function TopView({
             svg.setPointerCapture(e.pointerId)
             grab.current = {
               id: e.pointerId,
-              offset: [p[0] - f[0], p[1] - f[1]],
+              offset: [p[0] - ft * dir[0], p[1] - ft * dir[1]],
             }
             e.preventDefault()
           }}
         >
           <circle className="hit" {...svgCircle(tip, HIT)} />
-          <circle className="knob" {...svgCircle(tip, 0.07)} />
+          <circle className="knob" {...svgCircle(tip, KNOB)} />
         </g>
       </svg>
       <style jsx>{`
@@ -476,7 +538,7 @@ function TopView({
         .knob {
           fill: none;
           stroke: var(--fr-force);
-          stroke-width: 2.5px;
+          stroke-width: 2px;
         }
         .hit {
           fill: transparent;
@@ -507,6 +569,27 @@ function ObliqueView({
   const orbit = useOrbit(OBLIQUE_VIEW)
   const P = (p: Vec3): P2 => project(p, orbit.view, CENTER)
 
+  const inscribed = showIns ? pyramidEdges(mu, n, "inscribed") : []
+  const circumscribed = showCir ? pyramidEdges(mu, n, "circumscribed") : []
+  // The widest shape at f_z = 1 sets the length of the f_x and f_y axes, and the
+  // view box grows with their ends, which lie farthest from CENTER. The box does not
+  // depend on the camera, so turning the view never cuts anything off. Text, gaps,
+  // arrowheads and the part of the f_z axis above the rim grow with the box, so
+  // they keep their size on screen.
+  const reach = Math.max(
+    mu,
+    Math.hypot(f[0], f[1]),
+    ...circumscribed.map((e) => Math.hypot(e[0], e[1]))
+  )
+  const axis = Math.max(AXIS_3D, reach + AXIS_3D_BEYOND)
+  const zoom =
+    axis > AXIS_3D
+      ? Math.hypot(axis, CENTER[2]) / Math.hypot(AXIS_3D, CENTER[2])
+      : 1
+  const half = OBLIQUE_HALF * zoom
+  const font = OBLIQUE_FONT * zoom
+  const gap = 0.13 * zoom
+
   const apex = P([0, 0, 0])
   const rim = Array.from({ length: RIM_STEPS }, (_, k) => {
     const a = (2 * Math.PI * k) / RIM_STEPS
@@ -515,38 +598,47 @@ function ObliqueView({
   // Every sixth rim point: twelve generators, 30 degrees apart.
   const generators = rim.filter((_, k) => k % 6 === 0)
   const pyramids = [
-    ...(showCir
-      ? [{ kind: "cir", corners: pyramidEdges(mu, n, "circumscribed").map(P) }]
-      : []),
-    ...(showIns
-      ? [{ kind: "ins", corners: pyramidEdges(mu, n, "inscribed").map(P) }]
-      : []),
-  ]
+    { kind: "cir", corners: circumscribed.map(P) },
+    { kind: "ins", corners: inscribed.map(P) },
+  ].filter((p) => p.corners.length > 0)
   const axes = [
-    { sub: "x", end: P([1.3, 0, 0]) },
-    { sub: "y", end: P([0, 1.3, 0]) },
-    { sub: "z", end: P([0, 0, 1.45]) },
-  ]
+    { sub: "x", end: P([axis, 0, 0]) },
+    { sub: "y", end: P([0, axis, 0]) },
+    { sub: "z", end: P([0, 0, 1 + Z_AXIS_3D_BEYOND * zoom]) },
+  ].map((a) => ({ ...a, at: labelAt(apex, a.end, gap) }))
   const tip = P(f)
-  const force = arrow(apex, tip, 0.12)
+  const force = arrow(apex, tip, 0.1 * zoom)
+
+  // The f label goes beyond the tip, or beside it where it would cover an axis
+  // label: in the picture f runs up the f_z axis when it points away from the
+  // camera, and lies close to f_x or f_y when the camera looks from far above.
+  const beyond = labelAt(apex, tip, gap)
+  // beyond - tip points along f; a quarter turn of it, 1.6 times as long, points
+  // across f to beside the tip.
+  const across: P2 = [1.6 * (tip[1] - beyond[1]), 1.6 * (beyond[0] - tip[0])]
+  const clearOfAxisLabels = (p: P2) =>
+    axes.every(({ at }) => Math.hypot(p[0] - at[0], p[1] - at[1]) >= 1.5 * font)
+  const fLabelAt =
+    (
+      [
+        beyond,
+        [tip[0] + across[0], tip[1] + across[1]],
+        [tip[0] - across[0], tip[1] - across[1]],
+      ] satisfies P2[]
+    ).find(clearOfAxisLabels) ?? beyond
 
   return (
     <div className="oblique-view">
       <svg
         className="drawing"
-        viewBox={svgViewBox(
-          -OBLIQUE_HALF,
-          -OBLIQUE_HALF,
-          2 * OBLIQUE_HALF,
-          2 * OBLIQUE_HALF
-        )}
+        viewBox={svgViewBox(-half, -half, 2 * half, 2 * half)}
         role="img"
         tabIndex={0}
         aria-label={label}
         {...orbit.handlers}
       >
         {axes.map(({ sub, end }) => {
-          const head = arrow(apex, end, 0.09)
+          const head = arrow(apex, end, 0.08 * zoom)
           return (
             <g key={sub}>
               <line className="axis" {...svgLine(apex, end)} />
@@ -577,22 +669,10 @@ function ObliqueView({
           </>
         )}
 
-        {axes.map(({ sub, end }) => (
-          <SvgText
-            key={sub}
-            at={labelAt(apex, end, 0.15)}
-            size={OBLIQUE_FONT}
-            base="f"
-            sub={sub}
-          />
+        {axes.map(({ sub, at }) => (
+          <SvgText key={sub} at={at} size={font} base="f" sub={sub} />
         ))}
-        <SvgText
-          at={labelAt(apex, tip, 0.15)}
-          size={OBLIQUE_FONT}
-          base="f"
-          tone="force"
-          bold
-        />
+        <SvgText at={fLabelAt} size={font} base="f" tone="force" bold />
       </svg>
       <p className="hint">
         그림을 드래그하거나 화살표 키를 눌러 보는 방향을 바꿉니다. 색은 위에서
@@ -703,7 +783,8 @@ export function FrictionPyramid() {
   const [ft, setFt] = useState(BOOK.ft)
 
   const g = gamma * DEG
-  const f: Vec3 = [ft * Math.cos(g), ft * Math.sin(g), 1]
+  const dir: Vec2 = [Math.cos(g), Math.sin(g)]
+  const f: Vec3 = [ft * dir[0], ft * dir[1], 1]
   const showIns = shown !== "circumscribed"
   const showCir = shown !== "inscribed"
   const inCone = inFrictionCone(f, mu)
@@ -793,7 +874,7 @@ export function FrictionPyramid() {
     {
       tone: "circumscribed",
       shape: "fill",
-      label: "원 밖, 외접 피라미드 안: 실제로는 없는 마찰력 (과대평가)",
+      label: "원 밖, 외접 피라미드 안: 실제로는 낼 수 없는 마찰력 (과대평가)",
       show: showCir,
     },
     {
@@ -811,7 +892,7 @@ export function FrictionPyramid() {
     {
       tone: "muted",
       shape: "dash",
-      label: "γ 방향 반직선, 눈금은 각 경계",
+      label: "γ 방향 반직선 (눈금: 원과 피라미드의 경계)",
       show: true,
     },
   ]
@@ -836,15 +917,15 @@ export function FrictionPyramid() {
         접촉 힘(contact force) f = (f<sub>x</sub>, f<sub>y</sub>, f<sub>z</sub>
         )의 법선력(normal force) f<sub>z</sub>를 1로 고정하고, 마찰력(friction
         force)인 접선력(tangential force) f<sub>t</sub> = (f<sub>x</sub>, f
-        <sub>y</sub>)를 바꿉니다. 마찰 원뿔(friction cone) (12.16)의 이 단면은
-        반지름이 마찰 계수(friction coefficient) μ인 원입니다. 내접
-        피라미드(inscribed pyramid)는 꼭짓점이 이 원 위에 있고, 외접
-        피라미드(circumscribed pyramid)는 변이 이 원에 닿습니다. 원 대신 n각형을
-        쓰면 조건이 일차 부등식이 되어 선형 계획법(linear programming)으로 풀 수
-        있습니다.
+        <sub>y</sub>)를 바꿉니다. 마찰 원뿔(friction cone) (12.16)을 f
+        <sub>z</sub> = 1에서 자른 단면은 반지름이 마찰 계수(friction
+        coefficient) μ인 원입니다. 이 단면에서 내접 피라미드(inscribed
+        pyramid)는 꼭짓점이 원 위에 놓인 n각형이고, 외접 피라미드(circumscribed
+        pyramid)는 변이 원에 닿는 n각형입니다. 원 대신 n각형을 쓰면 조건이 일차
+        부등식이 되어 선형 계획법(linear programming)으로 풀 수 있습니다.
       </figcaption>
       <div className="layout">
-        <div>
+        <div className="top">
           <div className="title">
             위에서 본 단면 (f<sub>z</sub> = 1)
           </div>
@@ -853,8 +934,8 @@ export function FrictionPyramid() {
             n={n}
             showIns={showIns}
             showCir={showCir}
-            f={f}
-            gamma={gamma}
+            ft={ft}
+            dir={dir}
             capIns={capIns}
             capCir={capCir}
             label={`법선력이 1인 단면을 위에서 본 그림. 마찰 계수 μ ${fmt(mu, 2)}, 옆면 ${n}개, 접선력 크기 ${fmt(ft, 2)}, 방향 ${gamma}도. 힘의 끝점은 ${where}에 있습니다.`}
@@ -930,7 +1011,7 @@ export function FrictionPyramid() {
           </fieldset>
         </div>
 
-        <div>
+        <div className="readout">
           <div aria-live="polite">
             <Verdict tone={tone}>{verdict}</Verdict>
             <p className="sub">
@@ -1008,11 +1089,13 @@ export function FrictionPyramid() {
           </table>
           <p className="note">
             내접 피라미드는 가장 나쁜 방향에서 원뿔의 cos(180°/n)배만 허용하고,
-            외접 피라미드는 1/cos(180°/n)배까지 허용합니다.
+            외접 피라미드는 1/cos(180°/n)배까지 허용합니다. 넓이 비율은 f
+            <sub>z</sub> = 1인 단면에서 다각형의 넓이를 원의 넓이로 나눈
+            값입니다.
           </p>
         </div>
 
-        <div>
+        <div className="oblique">
           <div className="title">비스듬히 본 원뿔과 피라미드</div>
           <ObliqueView
             mu={mu}
@@ -1020,7 +1103,7 @@ export function FrictionPyramid() {
             showIns={showIns}
             showCir={showCir}
             f={f}
-            label={`마찰 원뿔과 피라미드를 비스듬히 본 그림. 힘 f는 (${fmt(f[0], 2)}, ${fmt(f[1], 2)}, 1)입니다. 드래그하거나 화살표 키로 보는 방향을 바꿀 수 있습니다.`}
+            label={`마찰 원뿔과 피라미드를 비스듬히 본 그림. 힘 f는 (${fmt(f[0], 2)}, ${fmt(f[1], 2)}, 1)이고 ${where}에 있습니다. 드래그하거나 화살표 키로 보는 방향을 바꿀 수 있습니다.`}
           />
         </div>
       </div>
@@ -1029,30 +1112,45 @@ export function FrictionPyramid() {
           margin: 0 0 0.9rem;
           color: var(--fr-muted);
         }
-        /*
-         * One column below 640 px and two from 640 px, measured on the figure like
-         * @container (min-width: 640px). A column is at least 19.5rem wide, or half
-         * the row once that is wider, so a second column fits from 2 x 19.5rem +
-         * 1rem = 640 px and never a third. The styled-jsx Babel transform of
-         * apps/docs turns @container blocks into invalid CSS, so the switch uses no
-         * query. Two columns hold the top view and the controls, then the readout
-         * and the oblique view.
-         */
         .layout {
           display: grid;
           gap: 1rem;
-          grid-template-columns: repeat(
-            auto-fit,
-            minmax(min(100%, max(19.5rem, calc((100% - 1rem) / 2))), 1fr)
-          );
-          align-items: start;
+          grid-template-columns: minmax(0, 1fr);
+          grid-template-areas:
+            "top"
+            "controls"
+            "readout"
+            "oblique";
+        }
+        /* Two columns: the drawings on the left, and the readout right below the
+           controls, so that the verdict stays in view while a slider moves. */
+        @container (min-width: 640px) {
+          .layout {
+            grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+            grid-template-areas:
+              "top controls"
+              "top readout"
+              "oblique readout";
+            align-items: start;
+          }
         }
         .layout > div {
           min-width: 0;
         }
-        /* RangeField stacks its label above the slider in a narrow column. */
+        .top {
+          grid-area: top;
+        }
+        /* A query container, so that RangeField stacks its label above the slider
+           in the narrow column of the two-column layout. */
         .controls {
+          grid-area: controls;
           container-type: inline-size;
+        }
+        .readout {
+          grid-area: readout;
+        }
+        .oblique {
+          grid-area: oblique;
         }
         .title {
           margin-bottom: 0.35rem;

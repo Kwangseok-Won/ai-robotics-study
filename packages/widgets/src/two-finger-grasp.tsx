@@ -53,15 +53,18 @@ const PRESETS: readonly { value: PresetName; label: string }[] = [
 const VIEW = { left: -0.8, right: 0.8, bottom: -0.62, top: 0.79 }
 /** About 12 px on screen when the drawing is 320 px wide. */
 const FONT = 0.06
-const SUB_FONT = svgNum(0.7 * FONT)
+/** The subscripts of beta, about 10 px on screen. */
+const SUB_FONT = svgNum(0.8 * FONT)
 const SUB_SHIFT = svgNum(0.3 * FONT)
 /**
  * Half-sizes of the labels, for placing them: measured in Chromium (a Korean glyph
- * is about 1 em, "line of sight" 5.7 em), with room for wider fonts.
+ * is about 1 em, "line of sight" 5.7 em), with room for wider fonts. An angle name
+ * reaches lower than the others because of its lowered subscript.
  */
 const LABEL_HALF_HEIGHT = 0.6 * FONT
 const FINGER_NAME_HALF = 2 * FONT
 const ARC_NAME_HALF = 0.6 * FONT
+const ARC_NAME_HALF_HEIGHT = 0.8 * FONT
 const SIGHT_NAME_HALF = 3.15 * FONT
 const FORCE_NAME_HALF = 3.5 * FONT
 const CONE_LENGTH = 0.35
@@ -76,7 +79,16 @@ const MIN_ARC_RADIUS = 0.04
 const ARC_NAME = 0.19
 /** Room between an angle name and its arc, and between the two angle names. */
 const MARK_GAP = 0.018
+/** Room between a label and the line of sight, more than half an arrow head. */
+const LINE_CLEAR = 0.03
+/** Room between two labels, or a label and a finger. */
+const LABEL_GAP = 0.01
 const SIGHT_EXTENSION = 0.1
+/**
+ * The line of sight is drawn at least this long, so that it still shows beside the
+ * fingers and the contact dots when the contacts are close together.
+ */
+const MIN_SIGHT_LENGTH = 0.5
 const FORCE_LENGTH = 0.3
 /** Shorter force arrows would be lost among the contact dots and the angle arcs. */
 const MIN_FORCE_LENGTH = 0.1
@@ -101,8 +113,10 @@ interface Box {
   h: number
 }
 
+/** true when two boxes come closer than LABEL_GAP, so that their halos would touch. */
 const overlaps = (a: Box, b: Box) =>
-  Math.abs(a.c[0] - b.c[0]) < a.w + b.w && Math.abs(a.c[1] - b.c[1]) < a.h + b.h
+  Math.abs(a.c[0] - b.c[0]) < a.w + b.w + LABEL_GAP &&
+  Math.abs(a.c[1] - b.c[1]) < a.h + b.h + LABEL_GAP
 
 const inView = (b: Box) =>
   b.c[0] - b.w >= VIEW.left &&
@@ -111,27 +125,79 @@ const inView = (b: Box) =>
   b.c[1] + b.h <= VIEW.top
 
 /**
- * A spot for a horizontal label of the half-width w beside the line of sight, across
+ * Spots for a horizontal label of the half-width w beside the line of sight, across
  * from its midpoint: on the side `up` first, then on the other side, one label height
- * farther out at each try, until the label keeps clear of the boxes `taken`. The
- * first spot on each side just clears the line itself.
+ * and some room farther out at each try, so that two labels on one side keep clear
+ * of each other. The first spot on each side just clears the line.
  */
-function besideLine(
-  mid: Vec2,
-  up: Vec2,
-  w: number,
-  taken: readonly Box[]
-): Box {
+function spotsBeside(mid: Vec2, up: Vec2, w: number): Box[] {
   const h = LABEL_HALF_HEIGHT
-  const clear = 0.02 + w * Math.abs(up[0]) + h * Math.abs(up[1])
-  const spots = [1, -1, 2, -2, 3, -3].map((k): Box => {
-    const s = Math.sign(k) * (clear + (Math.abs(k) - 1) * 2.2 * h)
+  const clear = LINE_CLEAR + w * Math.abs(up[0]) + h * Math.abs(up[1])
+  const next = 2 * h + 2 * LABEL_GAP
+  return [1, -1, 2, -2, 3, -3].map((k): Box => {
+    const s = Math.sign(k) * (clear + (Math.abs(k) - 1) * next)
     return { c: [mid[0] + s * up[0], mid[1] + s * up[1]], w, h }
   })
-  return (
-    spots.find((b) => inView(b) && !taken.some((t) => overlaps(b, t))) ??
-    spots[0]!
+}
+
+/** The first spot inside the view that keeps clear of the boxes `taken`. */
+const freeSpot = (spots: readonly Box[], taken: readonly Box[]) =>
+  spots.find((b) => inView(b) && !taken.some((t) => overlaps(b, t)))
+
+/**
+ * The arc of the angle beta at a contact and the spot for its name. `toward` is the
+ * unit vector from this contact to the other one, `half` half their distance.
+ *
+ * The name keeps clear of the line of sight, where the force arrows lie: it sits on
+ * the bisector of the angle, or turned farther toward the normal when the angle is
+ * too small for that. It also stays on its own half of the line of sight, with the
+ * arc inside it, so that two contacts close together keep their marks apart. null
+ * when there is no room for both.
+ */
+function angleMark(
+  c: PlanarContact,
+  toward: Vec2,
+  half: number
+): { arc: Vec2[]; name: Vec2 } | null {
+  // Signed turn from the normal to the line of sight, in (-pi, pi]: the arc of beta.
+  let turn = Math.atan2(toward[1], toward[0]) - c.normalAngle
+  turn -= 2 * Math.PI * Math.round(turn / (2 * Math.PI))
+  const halfTurn = Math.abs(turn) / 2
+  // Across the line of sight, on the side of the normal.
+  const side = turn < 0 ? -1 : 1
+  const across: Vec2 = [side * toward[1], -side * toward[0]]
+  // How far the box of the name reaches along the line and across it.
+  const reach =
+    ARC_NAME_HALF * Math.abs(toward[0]) +
+    ARC_NAME_HALF_HEIGHT * Math.abs(toward[1])
+  const clear =
+    ARC_NAME_HALF * Math.abs(across[0]) +
+    ARC_NAME_HALF_HEIGHT * Math.abs(across[1]) +
+    LINE_CLEAR
+  const room = half - reach - MARK_GAP / 2
+  if (room <= 0) return null
+  const angle = Math.max(halfTurn, Math.asin(clear / ARC_NAME))
+  let along = ARC_NAME * Math.cos(angle)
+  let off = ARC_NAME * Math.sin(angle)
+  if (along > room) {
+    // Nearer the contact, still clear of the line and not inside the bisector.
+    along = room
+    off = Math.max(clear, room * Math.tan(halfTurn))
+  }
+  const arcRadius = Math.min(
+    ARC_RADIUS,
+    Math.hypot(along, off) - ARC_NAME_HALF_HEIGHT - MARK_GAP
   )
+  if (arcRadius < MIN_ARC_RADIUS) return null
+  return {
+    arc: wedge(c.p, c.normalAngle + turn / 2, halfTurn, arcRadius, 12)
+      .slice(1)
+      .map(toSvg),
+    name: [
+      c.p[0] + along * toward[0] + off * across[0],
+      c.p[1] + along * toward[1] + off * across[1],
+    ],
+  }
 }
 
 /**
@@ -170,37 +236,11 @@ function GraspView({
   // Across the line of sight, toward the top vertex.
   const up: Vec2 = u[0] >= 0 ? [-u[1], u[0]] : [u[1], -u[0]]
   const mid: Vec2 = [(c1.p[0] + c2.p[0]) / 2, (c1.p[1] + c2.p[1]) / 2]
-  // How far the box of a beta name reaches along the line of sight from its centre.
-  const nameReach =
-    ARC_NAME_HALF * Math.abs(u[0]) + LABEL_HALF_HEIGHT * Math.abs(u[1])
+  // How far the line of sight runs past each contact.
+  const extension = Math.max(SIGHT_EXTENSION, (MIN_SIGHT_LENGTH - dist) / 2)
 
   const marks = contacts.map((c, i) => {
     const { n } = contactAxes(c.normalAngle)
-    const toward: Vec2 = i === 0 ? u : [-u[0], -u[1]]
-    // Signed turn from the normal to the line of sight, in (-pi, pi]: the arc of beta.
-    let turn = Math.atan2(toward[1], toward[0]) - c.normalAngle
-    turn -= 2 * Math.PI * Math.round(turn / (2 * Math.PI))
-    const bisector = c.normalAngle + turn / 2
-    // The name of beta sits on the bisector and stays on its own half of the line of
-    // sight, with the arc inside the name, so that two contacts close together keep
-    // their marks apart. Without room for both, the marks are left out.
-    const nameRadius = Math.min(
-      ARC_NAME,
-      (dist / 2 - nameReach - MARK_GAP / 2) / Math.cos(turn / 2)
-    )
-    const arcRadius = Math.min(
-      ARC_RADIUS,
-      nameRadius - ARC_NAME_HALF - MARK_GAP
-    )
-    const angleMark =
-      arcRadius >= MIN_ARC_RADIUS
-        ? {
-            arc: wedge(c.p, bisector, Math.abs(turn) / 2, arcRadius, 12)
-              .slice(1)
-              .map(toSvg),
-            name: polar(c.p, bisector, nameRadius),
-          }
-        : null
     // The finger lies outside the body, along the outward normal -n.
     const end: Vec2 = [
       c.p[0] - FINGER_LENGTH * n[0],
@@ -216,7 +256,7 @@ function GraspView({
         toSvg(polar(c.p, c.normalAngle + a, CONE_LENGTH))
       ),
       normal: toSvg(polar(c.p, c.normalAngle, NORMAL_LENGTH)),
-      angleMark,
+      angleMark: angleMark(c, i === 0 ? u : [-u[0], -u[1]], dist / 2),
       // A capsule drawn along +x, turned to the outward normal. SVG angles grow
       // clockwise because the SVG y axis points down.
       finger: `translate(${svgNum(at[0])} ${svgNum(at[1])}) rotate(${svgNum(
@@ -247,23 +287,41 @@ function GraspView({
     })
   }
 
-  // The two line labels avoid the angle names, the finger names and the fingers.
-  const taken: Box[] = marks.flatMap((m) => [
-    ...(m.angleMark
-      ? [{ c: m.angleMark.name, w: ARC_NAME_HALF, h: LABEL_HALF_HEIGHT }]
-      : []),
+  // The names of the line of sight and of the arrows keep clear of the finger names,
+  // the fingers (squares along each one, tighter than a box around the slanted
+  // finger) and the angle names. Where they find no room, the angle marks give way,
+  // since the readout lists beta; where they still find none, they take the first
+  // spot.
+  const fingerBoxes: Box[] = marks.flatMap((m) => [
     { c: m.fingerName, w: FINGER_NAME_HALF, h: LABEL_HALF_HEIGHT },
-    {
-      c: [(m.p[0] + m.end[0]) / 2, (m.p[1] + m.end[1]) / 2],
-      w: Math.abs(m.end[0] - m.p[0]) / 2 + FINGER_RADIUS,
-      h: Math.abs(m.end[1] - m.p[1]) / 2 + FINGER_RADIUS,
-    },
+    ...[0, 0.25, 0.5, 0.75, 1].map((s): Box => ({
+      c: [m.p[0] + s * (m.end[0] - m.p[0]), m.p[1] + s * (m.end[1] - m.p[1])],
+      w: FINGER_RADIUS,
+      h: FINGER_RADIUS,
+    })),
   ])
-  const sightName = besideLine(mid, up, SIGHT_NAME_HALF, taken)
-  const forceName =
-    arrows.length > 0
-      ? besideLine(mid, up, FORCE_NAME_HALF, [...taken, sightName])
-      : null
+  const angleBoxes: Box[] = marks.flatMap((m) =>
+    m.angleMark
+      ? [{ c: m.angleMark.name, w: ARC_NAME_HALF, h: ARC_NAME_HALF_HEIGHT }]
+      : []
+  )
+  const sightSpots = spotsBeside(mid, up, SIGHT_NAME_HALF)
+  const forceSpots = spotsBeside(mid, up, FORCE_NAME_HALF)
+  const place = (taken: readonly Box[]) => {
+    const sight = freeSpot(sightSpots, taken)
+    if (!sight) return null
+    if (arrows.length === 0) return { sight, force: null }
+    const force = freeSpot(forceSpots, [...taken, sight])
+    return force ? { sight, force } : null
+  }
+  const withAngles = place([...fingerBoxes, ...angleBoxes])
+  const showAngles = withAngles !== null
+  // The last resort puts the two names on opposite sides of the line.
+  const { sight: sightName, force: forceName } = withAngles ??
+    place(fingerBoxes) ?? {
+      sight: sightSpots[0]!,
+      force: arrows.length > 0 ? forceSpots[1]! : null,
+    }
 
   return (
     <svg
@@ -290,18 +348,13 @@ function GraspView({
       <line
         className={closure ? "sight stick" : "sight slip"}
         {...svgLine(
-          toSvg([
-            c1.p[0] - SIGHT_EXTENSION * u[0],
-            c1.p[1] - SIGHT_EXTENSION * u[1],
-          ]),
-          toSvg([
-            c2.p[0] + SIGHT_EXTENSION * u[0],
-            c2.p[1] + SIGHT_EXTENSION * u[1],
-          ])
+          toSvg([c1.p[0] - extension * u[0], c1.p[1] - extension * u[1]]),
+          toSvg([c2.p[0] + extension * u[0], c2.p[1] + extension * u[1]])
         )}
       />
       {marks.map(
         (m) =>
+          showAngles &&
           m.angleMark && (
             <polyline
               key={m.tone}
@@ -342,7 +395,7 @@ function GraspView({
           >
             손가락 {i + 1}
           </text>
-          {m.angleMark && (
+          {showAngles && m.angleMark && (
             <text
               className="name"
               {...svgXY(m.angleMark.name)}
@@ -543,7 +596,7 @@ function PlacementMap({
         className="map"
         viewBox="-20 -3 122 120"
         role="img"
-        aria-label={`가로축이 왼쪽 손가락 위치, 세로축이 오른쪽 손가락 위치인 19 × 19 격자입니다. 칸의 색은 force closure에 필요한 마찰 계수를 다섯 구간으로 나눠 보여 줍니다. 같은 높이인 대각선의 칸이 0.577로 가장 작습니다. 지금 μ에서 force closure인 칸은 ${count}개입니다. 고리는 지금 손가락 위치 (${fmt(left, 2)}, ${fmt(right, 2)})입니다.`}
+        aria-label={`가로축이 왼쪽 손가락 위치, 세로축이 오른쪽 손가락 위치인 19 × 19 격자입니다. 칸의 색은 force closure에 필요한 마찰 계수를 다섯 구간으로 나눠 보여 줍니다. 같은 높이인 대각선의 칸이 0.577로 가장 작습니다. 지금 μ에서 force closure인 칸은 ${count}개입니다. 고리는 지금 손가락 위치인 (${fmt(left, 2)}, ${fmt(right, 2)})에 있습니다.`}
         onClick={pick}
       >
         {required.map((value, n) => (
@@ -748,6 +801,17 @@ function PlacementMap({
 
 /* --------------------------------- Widget ---------------------------------- */
 
+/**
+ * The decimals, at least `digits` and at most `most`, that write a and b as two
+ * different numbers, so that a value just past a threshold never reads the same as
+ * the threshold.
+ */
+function decimalsApart(a: number, b: number, digits: number, most: number) {
+  let d = digits
+  while (d < most && fmt(a, d) === fmt(b, d)) d++
+  return d
+}
+
 export function TwoFingerGrasp() {
   const id = useId()
   const [grasp, setGrasp] = useState<TriangleGrasp>(TRIANGLE_GRASPS.a)
@@ -770,12 +834,21 @@ export function TwoFingerGrasp() {
     : null
   const quality = graspQuality(contacts, mu, [0, 0], TRIANGLE[2][1])
   const onEdge = Math.abs(mu - sight.requiredMu) < 1e-9
+  // Near the boundary of force closure, mu and the required mu, or alpha and the
+  // larger beta, can round to the same number, and epsilon to 0. More decimals keep
+  // the readout in line with the verdict there.
+  const muDigits = onEdge ? 3 : decimalsApart(mu, sight.requiredMu, 3, 6)
+  const angleDigits = onEdge
+    ? 1
+    : decimalsApart(alpha / DEG, Math.max(sight.beta1, sight.beta2) / DEG, 1, 4)
+  const qualityDigits = closure ? decimalsApart(quality, 0, 3, 8) : 3
+  const labelDigits = Math.min(angleDigits, 2)
 
   let verdict: string
   let summary: string
   if (closure) {
     verdict =
-      "force closure입니다. 두 접촉점을 잇는 직선(line of sight)이 두 마찰 원뿔 안에 있습니다. 두 손가락이 서로 마주 누르는 힘으로 어떤 외부 렌치에도 버틸 수 있습니다."
+      "force closure입니다. 두 접촉점을 잇는 직선(line of sight)이 두 마찰 원뿔 안에 있습니다. 두 손가락이 서로 마주 누르는 힘이 충분히 크면 어떤 외부 렌치에도 버틸 수 있습니다."
     summary = "두 각이 모두 α보다 작아서 force closure입니다."
   } else if (sight.requiredMu === Infinity) {
     verdict =
@@ -807,19 +880,20 @@ export function TwoFingerGrasp() {
             mu={mu}
             closure={closure}
             forces={forces}
-            label={`두 손가락이 정삼각형의 왼쪽 변 ${fmt(left, 2)} 위치와 오른쪽 변 ${fmt(right, 2)} 위치를 누릅니다. 마찰각 α는 ${fmtDeg(alpha)}, β₁은 ${fmtDeg(sight.beta1)}, β₂는 ${fmtDeg(sight.beta2)}입니다. ${summary}`}
+            label={`두 손가락이 정삼각형의 왼쪽 변 ${fmt(left, 2)} 위치와 오른쪽 변 ${fmt(right, 2)} 위치를 누릅니다. 마찰각 α는 ${fmtDeg(alpha, labelDigits)}, β₁은 ${fmtDeg(sight.beta1, labelDigits)}, β₂는 ${fmtDeg(sight.beta2, labelDigits)}입니다. ${summary}`}
           />
           <p className="caption">
             색칠한 부채꼴은 접촉점(contact point)의 마찰 원뿔(friction
             cone)입니다. 원뿔의 반각은 마찰각(friction angle) α = tan⁻¹ μ라서
             마찰 계수(friction coefficient) μ가 클수록 넓어집니다. 짧은 점선은
-            법선력(normal force) 방향이고, β<sub>1</sub>, β<sub>2</sub>는 이
-            방향과 두 접촉점을 잇는 직선(line of sight) 사이의 각입니다. 두 각이
-            모두 α보다 작으면 force closure입니다. 이때 두 마찰 원뿔로 어떤
-            렌치(wrench)도 만들 수 있습니다. force closure이면 화살표로 식
-            (12.14)의 해 k가 만드는 두 접촉 힘(contact force)을 그립니다. 두
-            힘은 크기가 같고 방향이 반대입니다. 두 접촉점이 아주 가까우면 겹치지
-            않도록 화살표와 β 표시를 생략합니다.
+            법선력(normal force) 방향입니다. 긴 점선은 두 접촉점을 잇는
+            직선(line of sight)이고, β<sub>1</sub>, β<sub>2</sub>는 이 직선과
+            법선력 방향 사이의 각입니다. 두 각이 모두 α보다 작으면 force
+            closure이고 긴 점선이 빨간색에서 초록색으로 바뀝니다. 이때 두 마찰
+            원뿔로 어떤 렌치(wrench)도 만들 수 있습니다. force closure이면 식
+            (12.14)의 해 k로 만든 두 접촉 힘(contact force)을 화살표로 그립니다.
+            두 힘은 크기가 같고 방향이 반대입니다. 두 접촉점이 가까워 자리가
+            모자라면 화살표와 β 표시를 생략합니다.
           </p>
         </div>
 
@@ -884,22 +958,24 @@ export function TwoFingerGrasp() {
           <Facts
             items={[
               { term: "force closure", value: closure ? "예" : "아니요" },
-              { term: "마찰각 α", value: fmtDeg(alpha) },
+              { term: "마찰각 α", value: fmtDeg(alpha, angleDigits) },
               {
                 term: (
                   <>
                     β<sub>1</sub>, β<sub>2</sub>
                   </>
                 ),
-                value: `${fmtDeg(sight.beta1)}, ${fmtDeg(sight.beta2)}`,
+                value: `${fmtDeg(sight.beta1, angleDigits)}, ${fmtDeg(sight.beta2, angleDigits)}`,
               },
               {
                 term: "필요한 마찰 계수",
                 value: (
                   <>
-                    {fmt(sight.requiredMu, 3)} (마찰각{" "}
-                    {fmtDeg(frictionAngle(sight.requiredMu))})
-                    <span className="note">μ가 이 값보다 커야 합니다.</span>
+                    {fmt(sight.requiredMu, muDigits)} (마찰각{" "}
+                    {fmtDeg(frictionAngle(sight.requiredMu), angleDigits)})
+                    <span className="note">
+                      force closure가 되려면 μ가 이 값보다 커야 합니다.
+                    </span>
                   </>
                 ),
               },
@@ -916,30 +992,30 @@ export function TwoFingerGrasp() {
                 ),
               },
               {
-                term: "선형 계획법 (12.14)",
+                term: "식 (12.14)의 선형 계획법(linear programming)",
                 value: (
                   <>
                     {k
                       ? `k = (${k.map((v) => fmt(v, 2)).join(", ")})`
                       : "해가 없습니다"}
                     <span className="note">
-                      선형 계획법(linear programming)으로 F k = 0이고 모든 k
-                      <sub>i</sub> ≥ 1인 k를 찾습니다.
+                      F k = 0이고 모든 k<sub>i</sub> ≥ 1인 k 가운데 성분의 합이
+                      가장 작은 것을 찾습니다.
                     </span>
                   </>
                 ),
               },
               {
-                term: "파지 품질 ε",
+                term: "파지 품질(grasp quality) ε",
                 value: (
                   <>
-                    {fmt(quality, 3)}
+                    {fmt(quality, qualityDigits)}
                     <span className="note">
-                      파지 품질(grasp quality)은 렌치의 convex hull(네 렌치를
-                      모두 감싸는 가장 작은 볼록한 영역) 안에 들어가는 원점 중심
-                      공의 가장 큰 반지름입니다. 모멘트(moment)는 외접원
-                      반지름으로 나누어 힘과 단위를 맞췄습니다. 0이면 force
-                      closure가 아닙니다.
+                      F의 네 렌치가 이루는 convex hull(네 렌치를 모두 감싸는
+                      가장 작은 볼록한 영역) 안에 들어가는, 원점이 중심인 공의
+                      가장 큰 반지름입니다. 모멘트(moment)는 외접원 반지름으로
+                      나누어 힘과 단위를 맞췄습니다. 0이면 force closure가
+                      아닙니다.
                     </span>
                   </>
                 ),

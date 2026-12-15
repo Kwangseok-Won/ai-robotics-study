@@ -27,7 +27,7 @@ import {
   type Vec3,
 } from "@workspace/kinematics"
 
-import { labelAt, project, useOrbit, type P2 } from "./exp-shared"
+import { project, useOrbit, type P2 } from "./exp-shared"
 import {
   Choices,
   Facts,
@@ -185,6 +185,270 @@ function coneSides(edges: readonly Vec3[]): [number, number][] {
   })
 }
 
+/** p moved into the box, at least mx from its left and right and my from the rest. */
+function keepInside(p: P2, box: Box, mx: number, my: number): P2 {
+  return [
+    Math.min(box.x1 - mx, Math.max(box.x0 + mx, p[0])),
+    Math.min(box.y1 - my, Math.max(box.y0 + my, p[1])),
+  ]
+}
+
+/**
+ * The tip of an arrow from `from`, which lies in the box, toward `to`, cut where it
+ * comes within `margin` of the box edge. An arrow drawn to it keeps its head in the
+ * drawing, while the arrow it stands for may reach beyond.
+ */
+function fitInBox(from: P2, to: P2, box: Box, margin: number): P2 {
+  const d = minus(to, from)
+  let k = 1
+  for (const [i, low, high] of [
+    [0, box.x0 + margin, box.x1 - margin],
+    [1, box.y0 + margin, box.y1 - margin],
+  ] as const) {
+    const end = from[i] + k * d[i]
+    if (end > high) k = (high - from[i]) / d[i]
+    else if (end < low) k = (low - from[i]) / d[i]
+  }
+  return along(from, d, Math.max(0, k))
+}
+
+/* ---------------------------- Label placement ----------------------------- */
+
+/** An upright rectangle around a label or a mark: its centre and half its size. */
+interface Area {
+  at: P2
+  half: P2
+}
+
+/** What a drawing already holds, so that a new label can keep clear of it. */
+interface Room {
+  box: Box
+  /** Labels and frame axes. A new label stays LABEL_GAP away from them. */
+  texts: Area[]
+  /** Arrows and dots. A new label may come up to them but not cover them. */
+  marks: Area[]
+  /** Gap between a label and its mark. */
+  clear: number
+  /** How many things the labels placed so far cover. */
+  covered: number
+}
+
+/**
+ * Rough width of text in em, at least as wide as common fonts draw it: Korean fonts
+ * give a Hangul syllable the full em, and m and w are wider than most letters.
+ */
+function textWidth(text: string): number {
+  let em = 0
+  for (const ch of text) {
+    // A combining hat, as in x̂, takes no room of its own.
+    if (/\p{M}/u.test(ch)) continue
+    em += /\p{Script=Hangul}/u.test(ch)
+      ? 1
+      : ch === " "
+        ? 0.28
+        : /[mwMW]/.test(ch)
+          ? 0.85
+          : 0.58
+  }
+  return em
+}
+
+/** The area of a label as SvgLabel draws it at `at` with the given text anchor. */
+function labelArea(
+  at: P2,
+  names: readonly Name[],
+  size: number,
+  anchor: "start" | "middle" | "end" = "middle"
+): Area {
+  const em = names.reduce(
+    (sum, [base, sub], i) =>
+      sum +
+      (i > 0 ? 0.5 : 0) +
+      textWidth(base) +
+      (sub === undefined ? 0 : 0.8 * textWidth(sub)),
+    0
+  )
+  // The text reaches 0.62 of the font size above and below its middle, and a
+  // subscript 0.78 below. The area takes the larger reach both ways.
+  const below = names.some(([, sub]) => sub !== undefined) ? 0.78 : 0.62
+  const half: P2 = [(em * size) / 2, below * size]
+  const shift = anchor === "start" ? half[0] : anchor === "end" ? -half[0] : 0
+  return { at: [at[0] + shift, at[1]], half }
+}
+
+const markAt = (at: P2, half: number): Area => ({ at, half: [half, half] })
+
+/** The smallest upright rectangle around the points. */
+function bounds(points: readonly P2[]): Area {
+  const xs = points.map((p) => p[0])
+  const ys = points.map((p) => p[1])
+  const [x0, x1] = [Math.min(...xs), Math.max(...xs)]
+  const [y0, y1] = [Math.min(...ys), Math.max(...ys)]
+  return {
+    at: [(x0 + x1) / 2, (y0 + y1) / 2],
+    half: [(x1 - x0) / 2, (y1 - y0) / 2],
+  }
+}
+
+/**
+ * Areas along the arrow that arrow() draws from `tail` to `tip`: small squares every
+ * 0.15 or less along the shaft, then the rectangle around the head, whose base is
+ * 0.9 h wide.
+ */
+function arrowAreas(tail: P2, tip: P2, head: number): Area[] {
+  const length = length2(minus(tip, tail))
+  const u = unit2(minus(tip, tail))
+  if (!u) return []
+  const h = Math.min(head, 0.6 * length)
+  const shaft = length - h
+  const n = Math.ceil(shaft / 0.15)
+  const base = along(tip, u, -h)
+  return [
+    ...Array.from({ length: n }, (_, i) =>
+      markAt(along(tail, u, (shaft * (i + 0.5)) / n), 0.03)
+    ),
+    bounds([
+      tip,
+      along(base, leftOf(u), 0.45 * h),
+      along(base, leftOf(u), -0.45 * h),
+    ]),
+  ]
+}
+
+/** Areas closer than `gap` count as overlapping. */
+const overlap = (a: Area, b: Area, gap = 0) =>
+  Math.abs(a.at[0] - b.at[0]) < a.half[0] + b.half[0] + gap &&
+  Math.abs(a.at[1] - b.at[1]) < a.half[1] + b.half[1] + gap
+
+/** Space between two labels, so that "F" and "F₁" never read as one word. */
+const LABEL_GAP = 0.06
+
+const neg = (v: P2): P2 => [-v[0], -v[1]]
+const dot2 = (a: P2, b: P2) => a[0] * b[0] + a[1] * b[1]
+/** The unit vector halfway between the perpendicular unit vectors a and b. */
+const halfway = (a: P2, b: P2): P2 => [
+  (a[0] + b[0]) * Math.SQRT1_2,
+  (a[1] + b[1]) * Math.SQRT1_2,
+]
+
+/** Eight ways around the unit vector u, nearest first. */
+function waysAround(u: P2): P2[] {
+  const l = leftOf(u)
+  return [
+    u,
+    halfway(u, l),
+    halfway(u, neg(l)),
+    l,
+    neg(l),
+    halfway(neg(u), l),
+    halfway(neg(u), neg(l)),
+    neg(u),
+  ]
+}
+
+/** How many labels and marks in the room the area covers. */
+function covers(room: Room, area: Area): number {
+  return (
+    room.texts.filter((t) => overlap(area, t, LABEL_GAP)).length +
+    room.marks.filter((m) => overlap(area, m)).length
+  )
+}
+
+/**
+ * The index of the first area that covers nothing in the room, or of the first one
+ * that covers the fewest things.
+ */
+function choose(room: Room, areas: readonly Area[]): number {
+  const counts = areas.map((a) => covers(room, a))
+  return counts.indexOf(Math.min(...counts))
+}
+
+/**
+ * Where a label beside `mark` may go, first choice first: room.clear away from the
+ * mark in each of `ways`, then the same ways further out, twice.
+ */
+function labelOptions(
+  room: Room,
+  mark: P2,
+  ways: readonly P2[],
+  names: readonly Name[],
+  size: number
+): Area[] {
+  const { half } = labelArea([0, 0], names, size)
+  return [0, 0.12, 0.24].flatMap((further) =>
+    ways.map((w): Area => {
+      const gap = room.clear + further
+      // How far the centre sits from the mark so that the edge is `gap` away.
+      const ax = Math.abs(w[0])
+      const ay = Math.abs(w[1])
+      const reach = Math.min(
+        ax > TOL ? half[0] / ax : Infinity,
+        ay > TOL ? half[1] / ay : Infinity
+      )
+      return {
+        at: keepInside(
+          along(mark, w, gap + reach),
+          room.box,
+          half[0] + 0.02,
+          half[1] + 0.02
+        ),
+        half,
+      }
+    })
+  )
+}
+
+/**
+ * Puts a label beside `mark` where it covers the fewest things, the first such
+ * option of labelOptions. The label then joins the room. Returns its centre.
+ */
+function place(
+  room: Room,
+  mark: P2,
+  ways: readonly P2[],
+  names: readonly Name[],
+  size: number
+): P2 {
+  const options = labelOptions(room, mark, ways, names, size)
+  const area = options[choose(room, options)]!
+  room.covered += covers(room, area)
+  room.texts.push(area)
+  return area.at
+}
+
+/**
+ * Places the label of `mark` ahead of the labels that `rest` places. Each option of
+ * labelOptions is tried in turn with `rest` after it, and the first arrangement in
+ * which all of these labels cover the fewest things wins. A greedy order would give
+ * the first label its best place even when that place is the only free one of a
+ * later label. The given room does not change; the result holds the room with the
+ * winning arrangement, for labels placed after it.
+ */
+function placeAhead<T>(
+  room: Room,
+  mark: P2,
+  ways: readonly P2[],
+  names: readonly Name[],
+  size: number,
+  rest: (room: Room) => T
+): { at: P2; rest: T; room: Room } {
+  let best: { at: P2; rest: T; room: Room } | null = null
+  for (const area of labelOptions(room, mark, ways, names, size)) {
+    const trial: Room = {
+      ...room,
+      texts: [...room.texts, area],
+      covered: room.covered + covers(room, area),
+    }
+    const placed = rest(trial)
+    if (!best || trial.covered < best.room.covered)
+      best = { at: area.at, rest: placed, room: trial }
+    // These labels cover nothing: no later option can do better. This also keeps a
+    // drag of the wrench drawing quick, since the first options usually do.
+    if (best.room.covered === room.covered) break
+  }
+  return best!
+}
+
 interface PlacedLabel {
   at: P2
   names: Name[]
@@ -194,15 +458,17 @@ interface PlacedLabel {
 
 /**
  * Labels for the tips of arrows that start at `origin`. Tips closer than `near` share
- * one label. A label sits `gap` beyond its tip, away from the centre of all tips, or
- * to the left of its arrow when the tip lies near that centre.
+ * one label. A label goes away from the centre of all tips, or to the left of its
+ * arrow when the tip lies near that centre, and turns aside from what the room
+ * already holds.
  */
-function placeLabels(
+function labelTips(
+  room: Room,
   origin: P2,
   tips: readonly P2[],
   names: readonly Name[],
   owners: readonly number[],
-  gap: number,
+  size: number,
   near: number
 ): PlacedLabel[] {
   const centre: P2 = [0, 0]
@@ -222,21 +488,50 @@ function placeLabels(
       length2(away) > near / 2
         ? unit2(away)!
         : leftOf(unit2(minus(tip, origin)) ?? [0, -1])
+    const groupNames = members.map((i) => names[i]!)
     const first = owners[members[0]!]!
     return {
-      at: along(tip, out, gap),
-      names: members.map((i) => names[i]!),
+      at: place(room, tip, waysAround(out), groupNames, size),
+      names: groupNames,
       owner: members.every((i) => owners[i] === first) ? first : null,
     }
   })
 }
 
-/** p moved into the box, at least mx from its left and right and my from the rest. */
-function keepInside(p: P2, box: Box, mx: number, my: number): P2 {
-  return [
-    Math.min(box.x1 - mx, Math.max(box.x0 + mx, p[0])),
-    Math.min(box.y1 - my, Math.max(box.y0 + my, p[1])),
-  ]
+/**
+ * Ways for the label of an arrow from `tail` to `tip`, first choice first: beside the
+ * head on the side that faces `inside`, or beyond the tip. None points straight back
+ * along the shaft, where the label would cover the arrow.
+ */
+function arrowWays(
+  tail: P2,
+  tip: P2,
+  inside: P2,
+  first: "beside" | "beyond"
+): P2[] {
+  const shaft = unit2(minus(tip, tail)) ?? [0, -1]
+  const left = leftOf(shaft)
+  // At dot2 = 0 the arrow runs along `inside`, and either side does.
+  const inward = dot2(left, inside) > TOL ? left : neg(left)
+  const outward = neg(inward)
+  const back = [halfway(inward, neg(shaft)), halfway(outward, neg(shaft))]
+  return first === "beside"
+    ? [
+        inward,
+        halfway(inward, shaft),
+        shaft,
+        halfway(outward, shaft),
+        outward,
+        ...back,
+      ]
+    : [
+        shaft,
+        halfway(shaft, inward),
+        halfway(shaft, outward),
+        inward,
+        outward,
+        ...back,
+      ]
 }
 
 const ownerTone = (owner: number | null): Tone | undefined =>
@@ -312,7 +607,7 @@ function SvgLabel({
 
 /* ------------------------------- Plane view ------------------------------- */
 
-/** Drawn length per unit force: an edge force with the normal force 1 is 0.7 long. */
+/** Drawn length per unit force: an edge force reaches 0.7 along its normal. */
 const FORCE_SCALE = 0.7
 /**
  * Cones and wrench cones are shaded up to the normal force 2, the largest c, so that
@@ -328,27 +623,60 @@ const PLANE_TOP: Record<Scene, number> = { one: 1.15, two: 1.65 }
 const PLANE_FONT = 0.2
 const PLANE_HALO = 0.04
 const PLANE_HEAD = 0.14
-const PLANE_GAP = 0.2
+const PLANE_CLEAR = 0.07
+/** Room between an arrow tip and the drawing edge, more than half a head's width. */
+const PLANE_FIT = 0.08
 
-/** Where the words for the moment reference point go, in model units. */
+/**
+ * Where the words for the moment reference point may go, in model units, first
+ * choice first. Only the frame origin of the disk lies where f can reach, at large
+ * c: then the words move to the right of the frame, or below it.
+ */
 const ABOUT_TEXT: Record<
   Scene,
-  Record<About, { at: Vec2; anchor: "middle" | "end" }>
+  Record<About, readonly { at: Vec2; anchor: "start" | "middle" | "end" }[]>
 > = {
   one: {
-    origin: { at: [-0.12, 0.22], anchor: "end" },
-    contact: { at: [0, -1.24], anchor: "middle" },
+    origin: [
+      { at: [-0.12, 0.22], anchor: "end" },
+      { at: [0.14, 0.32], anchor: "start" },
+      { at: [-0.12, -0.22], anchor: "end" },
+    ],
+    contact: [{ at: [0, -1.24], anchor: "middle" }],
   },
   two: {
-    origin: { at: [0, -0.26], anchor: "middle" },
-    contact: { at: [-1.22, -0.26], anchor: "end" },
+    origin: [{ at: [0, -0.26], anchor: "middle" }],
+    contact: [{ at: [-1.22, -0.26], anchor: "end" }],
   },
 }
 
-/** Labels of the frame axes, in model units. */
-const FRAME_TEXT: Record<Scene, { x: Vec2; y: Vec2 }> = {
-  one: { x: [0.72, 0], y: [0, 0.72] },
-  two: { x: [0.68, -0.15], y: [0, 0.74] },
+/** Names of the frame axes: x with a combining hat, and the precomposed y hat. */
+const AXIS_NAMES = { x: "x̂", y: "ŷ" } as const
+
+/**
+ * Places for the labels of the frame axes, in model units, first choice first. A
+ * label moves on only where an arrow would cover it: f at large c crosses the x
+ * label of the disk, and at large μ the inner edges f₂ and f₃ of the bar meet over
+ * the y label.
+ */
+const FRAME_TEXT: Record<Scene, Record<"x" | "y", readonly Vec2[]>> = {
+  one: {
+    x: [
+      [0.72, 0],
+      [0.64, 0.2],
+      [0.64, -0.2],
+      [0.92, 0],
+    ],
+    y: [[0, 0.72]],
+  },
+  two: {
+    x: [[0.68, -0.15]],
+    y: [
+      [0, 0.74],
+      [-0.17, 0.3],
+      [0.17, 0.3],
+    ],
+  },
 }
 
 /** The ground under the disk: the floor line at y = -1 with short hatches below. */
@@ -391,52 +719,105 @@ function PlaneView({
 
   const first = contacts[0]!
   const tail = toSvg(first.p)
-  const tip = at(first.p, force, FORCE_SCALE)
+  // In the bar scene f reaches past the left edge at large μ, c and s.
+  const tip = fitInBox(tail, at(first.p, force, FORCE_SCALE), box, PLANE_FIT)
   const forceArrow = arrow(tail, tip, PLANE_HEAD)
-  // The label of f goes beside its head, on the side of the cone's axis: beyond the
-  // tip it would sit on the frame origin, and outside the cone on the edge labels.
-  const shaft = unit2(minus(tip, tail)) ?? [0, -1]
-  const normal = toSvg(contactAxes(first.normalAngle).n)
-  const left = leftOf(shaft)
-  const inward: P2 =
-    left[0] * normal[0] + left[1] * normal[1] > TOL
-      ? left
-      : [-left[0], -left[1]]
-  const forceText = keepInside(
-    along(along(tip, shaft, -0.06), inward, 0.17),
-    box,
-    0.12,
-    0.14
-  )
   // The line of the force, long enough to cross the whole drawing.
   const direction = unit2(force)
   const forceLine =
     direction && svgLine(at(first.p, direction, -6), at(first.p, direction, 6))
 
+  const tips = contacts.map((contact, j) =>
+    coneEdges[j]!.map((e) => at(contact.p, e, FORCE_SCALE))
+  )
   const edges = contacts.flatMap((contact, j) =>
-    coneEdges[j]!.map((e, i) => ({
+    tips[j]!.map((t, i) => ({
       key: 2 * j + i,
       owner: j,
-      arrow: arrow(toSvg(contact.p), at(contact.p, e, FORCE_SCALE), PLANE_HEAD),
+      arrow: arrow(toSvg(contact.p), t, PLANE_HEAD),
     }))
-  )
-  const edgeLabels = contacts.flatMap((contact, j) =>
-    placeLabels(
-      toSvg(contact.p),
-      coneEdges[j]!.map((e) => at(contact.p, e, FORCE_SCALE)),
-      [
-        ["f", String(2 * j + 1)],
-        ["f", String(2 * j + 2)],
-      ],
-      [j, j],
-      PLANE_GAP,
-      0.25
-    )
   )
 
   const xAxis = arrow([0, 0], toSvg([0.55, 0]), PLANE_HEAD)
   const yAxis = arrow([0, 0], toSvg([0, 0.55]), PLANE_HEAD)
-  const aboutText = ABOUT_TEXT[scene][aboutChoice]
+  const contactTexts =
+    scene === "two"
+      ? contacts.map((contact, j) => ({
+          at: toSvg([contact.p[0] + (j === 0 ? -0.22 : 0.22), -0.62]),
+          anchor: j === 0 ? ("end" as const) : ("start" as const),
+          names: [[`접촉 ${j + 1}`]] as Name[],
+        }))
+      : []
+
+  // Labels that move go where they cover no other label, arrow or frame axis.
+  const room: Room = {
+    box,
+    clear: PLANE_CLEAR,
+    covered: 0,
+    texts: [],
+    marks: [
+      ...contacts.map((contact) => markAt(toSvg(contact.p), 0.06)),
+      ...contacts.flatMap((contact, j) =>
+        tips[j]!.flatMap((t) => arrowAreas(toSvg(contact.p), t, PLANE_HEAD))
+      ),
+      ...arrowAreas(tail, tip, PLANE_HEAD),
+      markAt(toSvg(about), 0.1),
+    ],
+  }
+  // The frame labels go first, each to its first place that no arrow covers.
+  const frameTexts = (["x", "y"] as const).map((axis) => {
+    const names: Name[] = [[AXIS_NAMES[axis]]]
+    const options = FRAME_TEXT[scene][axis].map((p) =>
+      labelArea(toSvg(p), names, PLANE_FONT)
+    )
+    const area = options[choose(room, options)]!
+    room.texts.push(area)
+    return { axis, names, at: area.at }
+  })
+  room.texts.push(
+    ...contactTexts.map((t) => labelArea(t.at, t.names, PLANE_FONT, t.anchor)),
+    { at: [0.28, 0], half: [0.28, 0.05] },
+    { at: [0, -0.28], half: [0.05, 0.28] }
+  )
+  const labelEdges = (r: Room) =>
+    contacts.flatMap((contact, j) =>
+      labelTips(
+        r,
+        toSvg(contact.p),
+        tips[j]!,
+        [
+          ["f", String(2 * j + 1)],
+          ["f", String(2 * j + 2)],
+        ],
+        [j, j],
+        PLANE_FONT,
+        0.25
+      )
+    )
+  // The label of f goes beside its head on the side of the cone's axis, where the
+  // edge labels outside the cone leave room. In a narrow cone the three heads crowd
+  // together, so the label of f and the edge labels are placed together.
+  const placed = forceArrow
+    ? placeAhead(
+        room,
+        tip,
+        arrowWays(tail, tip, toSvg(contactAxes(first.normalAngle).n), "beside"),
+        [["f"]],
+        PLANE_FONT,
+        labelEdges
+      )
+    : { at: null, rest: labelEdges(room), room }
+  const { at: forceText, rest: edgeLabels } = placed
+  const aboutOptions = ABOUT_TEXT[scene][aboutChoice]
+  const aboutText =
+    aboutOptions[
+      choose(
+        placed.room,
+        aboutOptions.map((o) =>
+          labelArea(toSvg(o.at), [["기준점"]], PLANE_FONT, o.anchor)
+        )
+      )
+    ]!
 
   return (
     <div className="plane-view">
@@ -531,32 +912,27 @@ function PlaneView({
         <circle className="about-ring" {...svgCircle(toSvg(about), 0.08)} />
         <circle className="about-dot" {...svgCircle(toSvg(about), 0.025)} />
 
-        <SvgLabel
-          at={toSvg(FRAME_TEXT[scene].x)}
-          names={[["x̂"]]}
-          size={PLANE_FONT}
-          halo={PLANE_HALO}
-          tone="muted"
-        />
-        <SvgLabel
-          at={toSvg(FRAME_TEXT[scene].y)}
-          names={[["ŷ"]]}
-          size={PLANE_FONT}
-          halo={PLANE_HALO}
-          tone="muted"
-        />
-        {scene === "two" &&
-          contacts.map((contact, j) => (
-            <SvgLabel
-              key={j}
-              at={toSvg([contact.p[0] + (j === 0 ? -0.22 : 0.22), -0.62])}
-              names={[[`접촉 ${j + 1}`]]}
-              size={PLANE_FONT}
-              halo={PLANE_HALO}
-              tone={j === 0 ? "contact1" : "contact2"}
-              anchor={j === 0 ? "end" : "start"}
-            />
-          ))}
+        {frameTexts.map((t) => (
+          <SvgLabel
+            key={t.axis}
+            at={t.at}
+            names={t.names}
+            size={PLANE_FONT}
+            halo={PLANE_HALO}
+            tone="muted"
+          />
+        ))}
+        {contactTexts.map((t, j) => (
+          <SvgLabel
+            key={j}
+            at={t.at}
+            names={t.names}
+            size={PLANE_FONT}
+            halo={PLANE_HALO}
+            tone={j === 0 ? "contact1" : "contact2"}
+            anchor={t.anchor}
+          />
+        ))}
         <SvgLabel
           at={toSvg(aboutText.at)}
           names={[["기준점"]]}
@@ -567,14 +943,14 @@ function PlaneView({
         {edgeLabels.map((l, i) => (
           <SvgLabel
             key={i}
-            at={keepInside(l.at, box, 0.15 + 0.25 * (l.names.length - 1), 0.14)}
+            at={l.at}
             names={l.names}
             size={PLANE_FONT}
             halo={PLANE_HALO}
             tone={ownerTone(l.owner)}
           />
         ))}
-        {forceArrow && (
+        {forceText && (
           <SvgLabel
             at={forceText}
             names={[["f"]]}
@@ -672,23 +1048,30 @@ function PlaneView({
 
 /* ------------------------------ Wrench view ------------------------------- */
 
-/** Half the size of the square view box around the origin of the wrench space. */
-const WRENCH_HALF = 2.4
 /**
- * The longest edge wrench is drawn this long. The shaded cone reaches REACH times
- * as far, 2.2, which stays inside WRENCH_HALF at every camera angle.
+ * View box of the wrench space around its origin. Every edge wrench has f_y > 0,
+ * which the starting view draws to the right, so the box reaches further right than
+ * left. A turned view may push the far end of the shaded cone out of the box.
+ */
+const WRENCH_BOX: Box = { x0: -1.7, x1: 2.3, y0: -2, y1: 2 }
+/**
+ * The longest edge wrench is drawn this long, so every edge arrow fits in
+ * WRENCH_BOX in any view. The shaded cone is REACH times as long, 2.2: in the
+ * starting view both scenes fit in WRENCH_BOX.
  */
 const EDGE_LENGTH = 1.1
 const AXIS_LENGTH = 1.7
+/** Room between an arrow tip and the drawing edge, more than half a head's width. */
+const WRENCH_FIT = 0.08
 /** Grid of the plane m_z = 0, which shows where the moment changes sign. */
-const GRID_EXTENT = 1.5
-const GRID = [-1.5, -0.75, 0.75, 1.5]
-// 4.8 units across about 324 px on a 390 px page, 67.5 px per unit: WRENCH_FONT is
-// 14.9 px with 11.9 px subscripts, and the halo is 3 px.
-const WRENCH_FONT = 0.22
-const WRENCH_HALO = 0.045
-const WRENCH_HEAD = 0.16
-const WRENCH_GAP = 0.22
+const GRID_EXTENT = 1.2
+const GRID = [-1.2, -0.6, 0.6, 1.2]
+// 4 units across about 324 px on a 390 px page, 81 px per unit: WRENCH_FONT is
+// 14.6 px with 11.7 px subscripts, and the halo is 3 px.
+const WRENCH_FONT = 0.18
+const WRENCH_HALO = 0.037
+const WRENCH_HEAD = 0.13
+const WRENCH_CLEAR = 0.07
 
 /** Axes of the wrench space in the textbook's order (m_z, f_x, f_y). */
 const WRENCH_AXES: { key: string; name: Name; e: Vec3 }[] = [
@@ -713,7 +1096,7 @@ function WrenchView({
   sides: readonly (readonly [number, number])[]
   /** Wrench of the chosen force. */
   wrench: Vec3
-  /** Size of the chosen force. */
+  /** Normal force of the chosen force. Its ray ends where F lies at c = REACH. */
   c: number
   label: string
 }) {
@@ -724,40 +1107,74 @@ function WrenchView({
   const scale = EDGE_LENGTH / Math.max(...edges.map(norm3))
   const at = (w: Vec3, k = 1): P2 => screen(times3(w, scale * k))
   const origin = screen([0, 0, 0])
-  const box: Box = {
-    x0: -WRENCH_HALF,
-    x1: WRENCH_HALF,
-    y0: -WRENCH_HALF,
-    y1: WRENCH_HALF,
-  }
+  const box = WRENCH_BOX
 
-  const edgeLabels = placeLabels(
-    origin,
-    edges.map((w) => at(w)),
-    edges.map((_, i): Name => ["F", String(i + 1)]),
-    owners,
-    WRENCH_GAP,
-    0.32
+  // A turned view can point an axis, or F at large c, past the edge of the box.
+  // Their arrows end at the edge so that the heads stay in sight.
+  const axisTips = WRENCH_AXES.map(({ e }) =>
+    fitInBox(origin, screen(times3(e, AXIS_LENGTH)), box, WRENCH_FIT)
   )
-  const tip = at(wrench)
+  const tips = edges.map((w) => at(w))
+  const tip = fitInBox(origin, at(wrench), box, WRENCH_FIT)
   const chosen = arrow(origin, tip, WRENCH_HEAD)
-  const chosenText = keepInside(
-    along(tip, unit2(minus(tip, origin)) ?? [0, -1], WRENCH_GAP + 0.06),
+  // Axis labels first, then F's label together with the edge labels.
+  const room: Room = {
     box,
-    0.15,
-    0.15
-  )
+    clear: WRENCH_CLEAR,
+    covered: 0,
+    texts: [],
+    marks: [
+      markAt(origin, 0.06),
+      ...[...axisTips, ...tips, tip].flatMap((t) =>
+        arrowAreas(origin, t, WRENCH_HEAD)
+      ),
+    ],
+  }
+  const axisLabels = WRENCH_AXES.map(({ key, name }, i) => ({
+    key,
+    name,
+    at: place(
+      room,
+      axisTips[i]!,
+      waysAround(unit2(minus(axisTips[i]!, origin)) ?? [0, -1]),
+      [name],
+      WRENCH_FONT
+    ),
+  }))
+  const labelEdges = (r: Room) =>
+    labelTips(
+      r,
+      origin,
+      tips,
+      edges.map((_, i): Name => ["F", String(i + 1)]),
+      owners,
+      WRENCH_FONT,
+      0.27
+    )
+  // F lies in the fan of the first contact, whose middle is (F1 + F2)/2, the wrench
+  // of the normal force. Its label goes beyond the tip, or to the side of that middle.
+  // F moves with every control and often ends between two edge tips, so its label
+  // and the edge labels are placed together.
+  const middle: P2 = [
+    (tips[0]![0] + tips[1]![0]) / 2 - origin[0],
+    (tips[0]![1] + tips[1]![1]) / 2 - origin[1],
+  ]
+  const { at: chosenText, rest: edgeLabels } = chosen
+    ? placeAhead(
+        room,
+        tip,
+        arrowWays(origin, tip, middle, "beyond"),
+        [["F"]],
+        WRENCH_FONT,
+        labelEdges
+      )
+    : { at: null, rest: labelEdges(room) }
 
   return (
     <div className="wrench-view">
       <svg
         className="drawing"
-        viewBox={svgViewBox(
-          -WRENCH_HALF,
-          -WRENCH_HALF,
-          2 * WRENCH_HALF,
-          2 * WRENCH_HALF
-        )}
+        viewBox={svgViewBox(box.x0, box.y0, box.x1 - box.x0, box.y1 - box.y0)}
         role="img"
         tabIndex={0}
         aria-label={label}
@@ -782,12 +1199,8 @@ function WrenchView({
           </g>
         ))}
 
-        {WRENCH_AXES.map(({ key, e }) => {
-          const head = arrow(
-            origin,
-            screen(times3(e, AXIS_LENGTH)),
-            WRENCH_HEAD
-          )
+        {WRENCH_AXES.map(({ key, e }, i) => {
+          const head = arrow(origin, axisTips[i]!, WRENCH_HEAD)
           return (
             <g key={key}>
               <line
@@ -816,8 +1229,8 @@ function WrenchView({
           />
         ))}
 
-        {edges.map((w, i) => {
-          const a = arrow(origin, at(w), WRENCH_HEAD)
+        {edges.map((_, i) => {
+          const a = arrow(origin, tips[i]!, WRENCH_HEAD)
           return (
             a && (
               <g
@@ -839,11 +1252,11 @@ function WrenchView({
           </g>
         )}
 
-        {WRENCH_AXES.map(({ key, name, e }) => (
+        {axisLabels.map((a) => (
           <SvgLabel
-            key={key}
-            at={labelAt(origin, screen(times3(e, AXIS_LENGTH)), 0.24)}
-            names={[name]}
+            key={a.key}
+            at={a.at}
+            names={[a.name]}
             size={WRENCH_FONT}
             halo={WRENCH_HALO}
             tone="muted"
@@ -852,14 +1265,14 @@ function WrenchView({
         {edgeLabels.map((l, i) => (
           <SvgLabel
             key={i}
-            at={keepInside(l.at, box, 0.18 + 0.3 * (l.names.length - 1), 0.15)}
+            at={l.at}
             names={l.names}
             size={WRENCH_FONT}
             halo={WRENCH_HALO}
             tone={ownerTone(l.owner)}
           />
         ))}
-        {chosen && (
+        {chosenText && (
           <SvgLabel
             at={chosenText}
             names={[["F"]]}
@@ -894,6 +1307,10 @@ function WrenchView({
           user-select: none;
           -webkit-user-select: none;
           cursor: grab;
+        }
+        /* Chrome rings an SVG that a drag focused. Only keyboard focus shows. */
+        .drawing:focus {
+          outline: none;
         }
         .drawing:focus-visible {
           outline: 2px solid var(--fr-accent);
@@ -1007,7 +1424,10 @@ export function WrenchCone() {
   let summary: string
   if (scene === "one") {
     tone = "neutral"
-    summary = "렌치 원뿔은 F₁과 F₂ 사이의 부채꼴입니다."
+    summary =
+      sides.length > 0
+        ? "렌치 원뿔은 F₁과 F₂ 사이의 부채꼴입니다."
+        : "μ = 0이라서 F₁과 F₂가 겹치고, 렌치 원뿔이 반직선 하나로 줄어듭니다."
     verdict = (
       <>
         렌치 원뿔은 F<sub>1</sub>과 F<sub>2</sub> 사이의 부채꼴입니다. 이 접촉
@@ -1027,7 +1447,11 @@ export function WrenchCone() {
     verdict = "합성 렌치 원뿔이 렌치 공간 전체입니다. force closure입니다."
   } else {
     tone = "slip"
-    summary = "합성 렌치 원뿔은 렌치 공간 전체가 아닙니다."
+    summary = `합성 렌치 원뿔은 렌치 공간 전체가 아닙니다.${
+      rank < 3
+        ? ` 네 모서리 렌치가 한 평면에 놓여(rank ${rank}) 합성 렌치 원뿔이 부채꼴로 납작해집니다.`
+        : ""
+    }`
     verdict = (
       <>
         합성 렌치 원뿔은 렌치 공간 전체가 아닙니다.
@@ -1182,19 +1606,18 @@ export function WrenchCone() {
   return (
     <FrictionFigure label="렌치 원뿔 실습">
       <figcaption className="intro">
-        좌표계를 정하면 접촉점(contact point) p에 작용하는 접촉 힘(contact
-        force) f를 렌치(wrench) F = (m<sub>z</sub>, f<sub>x</sub>, f<sub>y</sub>
-        )로 쓸 수 있습니다. 모멘트(moment) m<sub>z</sub> = p<sub>x</sub> f
-        <sub>y</sub> − p<sub>y</sub> f<sub>x</sub>는 어느 점을 기준으로 재느냐에
-        따라 달라집니다. 마찰 원뿔(friction cone)의 두 모서리 힘 f<sub>1</sub>,
-        f<sub>2</sub>를 법선력(normal force) 1로 잡아 렌치로 바꾸면 렌치
-        공간(wrench space)의 반직선 두 개가 됩니다. 두 렌치의 positive span, 곧
-        음이 아닌 수를 곱해 더한 모든 렌치가 렌치 원뿔(wrench cone)입니다.
-        접촉이 둘이면 네 렌치가 합성 렌치 원뿔(composite wrench cone)을
-        만듭니다. 마찰 계수(friction coefficient) μ가 클수록 원뿔이 넓어집니다.
+        좌표계를 정하면 접촉점(contact point) p의 접촉 힘(contact force) f를
+        렌치(wrench) F = (m<sub>z</sub>, f<sub>x</sub>, f<sub>y</sub>)로 쓸 수
+        있습니다. 모멘트(moment) m<sub>z</sub>는 기준점에 따라 달라집니다. 마찰
+        원뿔(friction cone)의 두 모서리 힘은 렌치 공간(wrench space)의 반직선 두
+        개가 됩니다. 두 렌치의 positive span, 곧 음이 아닌 수를 곱해 더한 렌치
+        전체가 렌치 원뿔(wrench cone)입니다. 접촉이 둘이면 네 렌치가 합성 렌치
+        원뿔(composite wrench cone)을 만듭니다. 마찰 계수(friction coefficient)
+        μ가 클수록 원뿔이 넓어집니다. 모서리 힘 f<sub>i</sub>는 법선력(normal
+        force)을 1로 잡았습니다.
       </figcaption>
       <div className="layout">
-        <div>
+        <div className="plane">
           <div className="title">평면: 접촉 힘과 마찰 원뿔</div>
           <PlaneView
             scene={scene}
@@ -1211,10 +1634,11 @@ export function WrenchCone() {
 
         <div className="controls">
           <fieldset>
-            <legend>장면과 힘</legend>
+            {/* "Scene" is the learner's own spelling (AGENTS.md, glossary.md). */}
+            <legend>Scene과 힘</legend>
             <RadioChoices
               name={`${id}-scene`}
-              label="장면"
+              label="Scene"
               value={scene}
               options={SCENES}
               onChange={setScene}
@@ -1249,7 +1673,7 @@ export function WrenchCone() {
               min={-1}
               max={1}
               step={0.01}
-              display={fmt(s, 2)}
+              display={num(s, 2)}
               onChange={setS}
             />
             <Choices
@@ -1258,9 +1682,10 @@ export function WrenchCone() {
               options={DIRECTIONS}
               onChange={(d) => setS(DIRECTIONS.find((o) => o.value === d)!.s)}
             />
+            {/* c scales f, but |f| = c √(1 + (μ s)²): c is the normal force of f. */}
             <RangeField
               id={`${id}-c`}
-              label="힘의 크기 c"
+              label="법선력 c"
               value={c}
               min={0.2}
               max={2}
@@ -1269,14 +1694,15 @@ export function WrenchCone() {
               onChange={setC}
             />
             <p className="note">
-              접촉 1의 힘 f = c (k<sub>1</sub> f<sub>1</sub> + k<sub>2</sub> f
-              <sub>2</sub>), k<sub>1</sub> = (1 + s)/2, k<sub>2</sub> = (1 −
-              s)/2입니다. 두 가중치가 0 이상이므로 f는 마찰 원뿔 안에 있습니다.
+              접촉 1의 힘은 f = c (k<sub>1</sub> f<sub>1</sub> + k<sub>2</sub> f
+              <sub>2</sub>)이고, k<sub>1</sub> = (1 + s)/2, k<sub>2</sub> = (1 −
+              s)/2입니다. k<sub>1</sub> + k<sub>2</sub> = 1이므로 f의 법선력은
+              c입니다. 두 가중치가 0 이상이므로 f는 마찰 원뿔 안에 있습니다.
             </p>
           </fieldset>
         </div>
 
-        <div>
+        <div className="wrench">
           <div className="title">
             렌치 공간 (m<sub>z</sub>, f<sub>x</sub>, f<sub>y</sub>)
           </div>
@@ -1356,28 +1782,45 @@ export function WrenchCone() {
           margin: 0 0 0.9rem;
           color: var(--fr-muted);
         }
-        /*
-         * One column below 640 px and two from 640 px. A column is at least 19.5rem
-         * wide, or half the row once that is wider, so a second column fits from
-         * 2 x 19.5rem + 1rem = 640 px and never a third. The switch uses no container
-         * query: the styled-jsx Babel transform of apps/docs breaks @container blocks.
-         * Two columns hold the plane drawing and the controls, then the wrench space
-         * and the readout.
-         */
+        /* Each drawing sits next to the panel that it answers to: the plane
+           drawing beside the controls, the wrench space beside the readout. */
         .layout {
           display: grid;
           gap: 1rem;
-          grid-template-columns: repeat(
-            auto-fit,
-            minmax(min(100%, max(19.5rem, calc((100% - 1rem) / 2))), 1fr)
-          );
-          align-items: start;
+          grid-template-columns: minmax(0, 1fr);
+          grid-template-areas:
+            "plane"
+            "controls"
+            "wrench"
+            "readout";
         }
-        .layout > div {
+        @container (min-width: 640px) {
+          .layout {
+            grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+            grid-template-areas:
+              "plane controls"
+              "wrench readout";
+            align-items: start;
+          }
+        }
+        .plane {
+          grid-area: plane;
           min-width: 0;
         }
-        /* RangeField stacks its label above the slider in a narrow column. */
+        .wrench {
+          grid-area: wrench;
+          min-width: 0;
+        }
+        /* Containers, so that the fields and the facts follow the width of their
+           own column rather than the whole figure. */
         .controls {
+          grid-area: controls;
+          min-width: 0;
+          container-type: inline-size;
+        }
+        .readout {
+          grid-area: readout;
+          min-width: 0;
           container-type: inline-size;
         }
         .title {
