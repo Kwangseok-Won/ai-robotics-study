@@ -113,7 +113,11 @@
 
 54. 학습자가 칼만 필터에 관한 영문 위키백과, Wan과 van der Merwe의 논문, UC Berkeley의 2012년과 2013년 EKF, UKF 강의 자료를 보냈습니다.
 
+55. 학습자가 SLAM에 관한 영문 위키백과, MIT의 두 자료와 UC Berkeley의 읽기 자료를 보냈습니다.
+
 ## 상태
+
+- 55번은 [SLAM 수업](content/lessons/slam.mdx)에서 표지 A를 다시 관측할 때 보이지 않는 B의 추정 위치도 바뀌는 이유를 설명했습니다. 두 표지가 있는 복도에서 공분산을 유지한 계산과 지운 계산을 비교합니다. [출처 목록](content/lessons/sources.md)에 논문 두 판의 차이와 강의 자료의 수식 정정 사항을 적었습니다. GNU Octave와 Scilab의 수치가 일치했습니다.
 
 - 54번은 [칼만 필터 실습](content/lessons/kalman-filter.mdx)에서 왼쪽 벽과 높은 표지를 구분하고, 표지 바로 아래에서는 EKF와 UKF 모두 위치를 보정하지 못하는 이유를 설명했습니다. [참고 자료 명단](content/lessons/sources.md)에 네 자료의 수식과 기호 차이를 기록했습니다. GNU Octave와 Scilab의 수치가 일치했습니다.
 
