@@ -346,6 +346,12 @@ University of Illinois Urbana-Champaign의 Svetlana Lazebnik이 강의 자료를
   - 13강 슬라이드 15의 RPN loss는 regression 항에서 positive anchor일 때만 켜지는 계수 $p_i^*$를 빠뜨렸습니다(Faster R-CNN, [arXiv:1506.01497v3](https://arxiv.org/abs/1506.01497v3) 3.1.2절).
 - 가져오는 방법: 2026년 12월 6일 클라우드 세션에서 curl로 받고 pdftotext로 글을 뽑았습니다. 이 호스트는 가끔 JavaScript로 접속자를 확인하는 화면("One moment, please...", HTTP 200)을 돌려줍니다. 2025년 봄 페이지, 13강의 첫 요청, 몇몇 강의의 HEAD 요청이 그랬습니다. 확인 화면을 우회하지 않았고, 13강은 나중에 한 번 더 요청해서 받았습니다. 학습자의 브라우저에서도 같은 화면이 잠깐 나올 수 있습니다.
 
+### www.jpl.nasa.gov
+
+- NASA Jet Propulsion Laboratory, [How to Make a Pinhole Camera](https://www.jpl.nasa.gov/edu/resources/project/how-to-make-a-pinhole-camera/). 2024년 10월 11일에 수정한 학생용 실습입니다. HTML에서 준비물과 1\~9단계를 끝까지 읽었습니다.
+- [로봇 비전 수업](/lessons/robot-vision)에서 2\~4단계의 제작법, 5단계의 눈 보호 수칙, 6\~8단계의 거리와 구멍 수에 따른 관찰을 다룹니다. 태양을 등지고 아래쪽 종이에 맺힌 상만 봅니다.
+- 9단계는 작은 구멍을 렌즈에 빗대어 초점을 맞춘다고 설명합니다. 이상적인 pinhole 모형에서는 빛이 구멍에서 굴절하지 않고 그대로 직진합니다. 각지름 0.5°와 구멍 간격 10 mm는 수업에서 계산을 위해 정한 값입니다.
+
 ### vnav.mit.edu
 
 - MIT 16.485 Visual Navigation for Autonomous Vehicles, 2021년 가을. Luca Carlone의 [11강 노트](https://vnav.mit.edu/material/11-ImageFormation-notes.pdf) 4쪽을 읽었습니다.

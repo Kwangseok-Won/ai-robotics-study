@@ -93,7 +93,13 @@
 
 44. 학습자가 LQR 자료 일곱 개를 보냈습니다. 43번 보충 수업에 연결해 같은 joint에서 입력 비용과 예측 길이가 첫 명령에 미치는 영향을 살펴봅니다.
 
+45. 학습자가 NASA JPL의 [How to Make a Pinhole Camera](https://www.jpl.nasa.gov/edu/resources/project/how-to-make-a-pinhole-camera/)를 보냈습니다. 로봇 비전 수업의 pinhole camera model과 연결합니다.
+
 ## 상태
+
+- 45번은 [로봇 비전 수업](content/lessons/robot-vision.mdx)에 JPL의 제작법과 안전 수칙을 추가했습니다. 태양을 등지고 종이에 맺힌 상만 관찰합니다. 실습 1과 2의 번호는 유지했습니다.
+  - 종이 사이의 거리와 구멍 수를 바꾸는 실습에서 각지름은 0.5°, 구멍 간격은 10 mm로 가정했습니다. Octave 9.4.0과 Scilab 2024.1.0의 출력이 일치했습니다. Modern Robotics의 회전행렬로 빛이 종이에 닿는 위치를 따로 구해 지름과 겹침 여부를 확인했습니다.
+  - 두 사이트를 빌드하고 Chromium에서 390 px와 1280 px로 거리 여섯 가지와 구멍 수 두 가지, 초기화, 기존 실습 1의 focal length 조절, 코드와 출처 링크를 확인했습니다.
 
 - 44번은 [LQR과 MPC 보충 수업](content/lessons/lqr-mpc.mdx)에 [강의 자료 일곱 개](content/lessons/sources.md#underactuatedmitedu)를 반영했습니다. MIT 강의의 슬라이드와 배포본은 쪽 번호가 다릅니다. Illinois ECE 515 발췌본은 Florida의 Sean Meyn 자료실에 있습니다. Stanford와 워싱턴대학교 강의의 이득 부호, Caltech 예제의 단위 환산도 확인했습니다.
   - 첫 실습에서는 4°의 오차에서 출발해 입력 가중치, 구간 수와 끝 비용을 바꿉니다. 한 번 구한 계획의 이득과 입력을 표로 읽고, 두 번째 실습에서 MPC가 다시 계획할 때와 비교합니다.

@@ -23,7 +23,7 @@ Modern Robotics 예제 3.19에서는 천장에 단 카메라가 로봇과 물체
 이번 수업은 그 가정 안쪽을 봅니다.
 
 1. 예제 3.19를 다시 계산해서, 카메라가 잰 동차변환행렬이 어디에 쓰이는지 봅니다.
-2. pinhole camera model로 3차원 점이 image의 pixel에 찍히는 식을 세웁니다.
+2. pinhole camera model로 3차원 점이 image의 pixel에 찍히는 식을 세웁니다. 종이 두 장으로 상을 만들어 보고 종이 사이의 거리와 상의 크기를 비교합니다.
 3. 카메라의 자세 $T_{sc}$와 intrinsic matrix $K$를 묶어 camera matrix $P$를 만듭니다.
 4. 카메라 두 대가 같은 점을 볼 때 성립하는 식을 essential matrix와 fundamental matrix로 씁니다.
 
@@ -83,7 +83,7 @@ $$
 
 카메라 좌표계 $\{c\}$를 다음처럼 둡니다.
 
-- 원점은 빛이 모이는 한 점(pinhole)입니다.
+- 원점은 빛이 통과하는 작은 구멍(pinhole)의 중심입니다.
 - $\hat{z}_c$는 카메라가 바라보는 방향입니다. 이 축을 optical axis라고 합니다.
 - $\hat{x}_c$는 image의 오른쪽, $\hat{y}_c$는 image의 아래쪽입니다.
 
@@ -145,6 +145,71 @@ $(u, v, 1)$처럼 끝에 1을 붙이고 배율이 달라도 같은 점으로 보
 $\lambda > 0$일 때 $\lambda x_c$는 $x_c$와 같은 pixel에 찍힙니다.
 원점에서 나가는 한 직선(ray) 위의 점은 모두 같은 pixel에 찍히고, image 한 장에서는 깊이(depth) $z_c$를 알 수 없습니다.
 크기와 모양을 아는 물체를 찍거나(자세 추정 절), 카메라를 한 대 더 두면(epipolar geometry 절) 깊이를 구할 수 있습니다.
+
+## 종이 두 장으로 만드는 pinhole camera
+
+[미국 항공우주국 제트추진연구소(NASA JPL)의 제작 실습](https://www.jpl.nasa.gov/edu/resources/project/how-to-make-a-pinhole-camera/)에서는 태양의 상을 종이에 비춥니다.
+앞에서 배운 식의 $f$를 손으로 바꿔 볼 수 있습니다.
+두 종이 사이의 거리를 두 배로 늘리면 종이에 나타나는 원의 지름은 어떻게 될까요?
+
+:::warning[태양을 등지고 종이에 맺힌 상만 보십시오]
+
+[안전 수칙 5단계](https://www.jpl.nasa.gov/edu/resources/project/how-to-make-a-pinhole-camera/#anchor_readThisImportantSafetyNote)를 먼저 확인하십시오.
+**태양을 직접 보거나 구멍으로 태양을 들여다보지 마십시오.**
+선글라스로 눈을 보호할 수 없습니다. 쌍안경이나 망원경으로 태양을 보지 마십시오.
+구름이 끼거나 일식이 진행 중일 때도 이 실습에서는 아래쪽 종이만 봅니다.
+
+:::
+
+### 만들고 관찰하기
+
+[준비물](https://www.jpl.nasa.gov/edu/resources/project/how-to-make-a-pinhole-camera/#anchor_materials)은 흰색 두꺼운 종이 두 장, 알루미늄 포일, 테이프, 핀입니다.
+핀 대신 종이 클립의 끝이나 뾰족한 연필을 써도 됩니다.
+
+1. [제작 2\~4단계](https://www.jpl.nasa.gov/edu/resources/project/how-to-make-a-pinhole-camera/#anchor_startMakingYourPinholeCamera)에 따라 첫 번째 종이 한가운데에 한 변이 1\~2인치(약 2.5\~5 cm)인 네모난 창을 냅니다. 포일로 창을 덮고 가장자리를 테이프로 고정합니다. 종이를 뒤집어 포일 가운데에 작은 구멍 하나를 냅니다. **포일에 뚫은 작은 구멍이 빛을 통과시키는 pinhole입니다.**
+2. [관찰 6단계](https://www.jpl.nasa.gov/edu/resources/project/how-to-make-a-pinhole-camera/#anchor_tryItOut)처럼 두 번째 종이를 바닥에 놓습니다. 태양을 등지고 포일 면이 위를 향하도록 첫 번째 종이를 듭니다. 구멍에는 햇빛이 닿게 하고 아래쪽 종이는 그늘에 두면 상이 더 뚜렷합니다.
+3. 두 종이의 기울기는 그대로 두고 위쪽 종이를 천천히 들어 올립니다. 아래쪽 종이에서 밝은 원의 지름이 커지는지 봅니다. 일식 때 달이 태양의 일부를 가리면 종이에도 그 부분이 가려진 모양이 나타납니다.
+4. [응용 7\~8단계](https://www.jpl.nasa.gov/edu/resources/project/how-to-make-a-pinhole-camera/#anchor_getCreative)처럼 포일에 구멍을 더 내거나 작은 구멍이 많은 채반을 써 봅니다. 구멍마다 태양의 상이 하나씩 생깁니다. 서로 겹치는 상이 있으면 두 종이를 가까이 옮겨 봅니다.
+
+### 종이를 멀리 놓으면 왜 상이 커질까요?
+
+[작동 원리 9단계](https://www.jpl.nasa.gov/edu/resources/project/how-to-make-a-pinhole-camera/#anchor_howItWorks)를 빛이 직진하는 성질로 설명해 봅니다.
+태양의 왼쪽 가장자리에서 온 빛은 구멍을 통과해 종이의 오른쪽에 닿습니다.
+오른쪽 가장자리에서 온 빛은 왼쪽에 닿습니다.
+구멍은 각 방향에서 들어오는 빛이 통과할 자리를 좁혀 줍니다.
+종이 위의 상은 앞에서 본 **원점 뒤의 실제 image plane**에 생깁니다.
+원형인 태양은 180° 돌아가도 모양이 같아서 방향이 바뀐 것을 알아보기 어렵습니다.
+
+아래는 JPL의 관찰을 수치로 비교하기 위해 만든 모형입니다.
+두 종이는 평행하고 태양 중심에서 오는 빛은 종이에 수직으로 닿는다고 가정합니다.
+태양의 양쪽 가장자리가 구멍에서 이루는 각을 각지름(angular diameter)이라고 합니다.
+계산하기 쉽게 이 각을 $0.5°$로 둡니다.
+중심에서 한쪽 가장자리까지의 각은 그 절반인 $0.25°$입니다.
+
+구멍에서 종이까지의 거리를 $L$, 상의 지름을 $D$라고 합시다.
+옆에서 보면 밑변이 $D/2$이고 높이가 $L$인 직각삼각형이 생깁니다.
+$L$이 앞의 식에서 길이로 잰 $f$에 해당합니다.
+
+$$
+\frac{D/2}{L}=\tan(0.25°)
+\qquad
+D=2L\tan(0.25°)
+$$
+
+예를 들어 $L=50\,\mathrm{cm}=500\,\mathrm{mm}$이면 $D$는 약 4.36 mm입니다.
+$L$을 두 배로 늘리면 지름도 정확히 두 배가 됩니다. 화면에서는 계산을 마친 뒤 소수 둘째 자리까지 반올림합니다.
+실제로는 구멍의 크기와 빛의 회절(diffraction) 때문에 가장자리가 흐려질 수 있습니다.
+빛이 비스듬히 닿으면 상이 타원처럼 보일 수도 있습니다.
+
+<PinholeScreen />
+
+1. **두 종이 사이 거리**를 50 cm에서 100 cm로 늘립니다. 아래 그림의 눈금을 기준으로 지름이 약 4.36 mm에서 8.73 mm로 커지는지 봅니다.
+2. **구멍 세 개로 보기**를 켭니다. 태양이 매우 멀리 있으므로 태양 중심에서 오는 빛은 세 구멍에 거의 평행하게 들어옵니다. 이웃한 두 상의 중심은 구멍 간격과 같은 10 mm만큼 떨어져 있습니다.
+3. 125 cm로 늘립니다. 지름이 10.91 mm가 되어 이웃한 상이 겹칩니다. 다시 50 cm로 줄여 중심 사이의 거리와 지름 중 어느 쪽이 바뀌는지 확인합니다.
+
+아래 **인터랙티브 실습 1**에서는 정육면체를 그대로 두고 focal length를 500 pixel에서 1000 pixel로 늘려 보십시오.
+종이에서는 길이를 mm로 쟀고 카메라에서는 pixel로 셉니다.
+두 경우 모두 $f$가 두 배가 되면 중심에서 상의 각 점까지의 거리도 두 배가 됩니다.
 
 ## camera matrix
 
@@ -423,6 +488,57 @@ image 위의 점으로 나타낼 수 없고 $u$ 방향으로 무한히 먼 점�
 
 ## Octave와 Scilab으로 확인하기
 
+<details>
+<summary>종이에 맺히는 상의 지름을 Octave와 Scilab으로 계산하기</summary>
+
+각지름의 절반을 라디안(radian)으로 바꿉니다.
+거리는 cm로 입력하고 상의 지름은 mm로 출력하므로 거리에 10을 곱합니다.
+구멍 세 개의 간격을 10 mm로 두고, 반올림하기 전의 지름이 10 mm보다 크면 겹침(overlap) 열에 1을 표시합니다.
+
+**GNU Octave**
+
+```matlab title="content/lessons/code/pinhole_screen.m"
+% Run with octave-cli --quiet content/lessons/code/pinhole_screen.m
+% Ideal pinholes. Use 0.5 degrees as the rounded angular diameter of the Sun.
+half_angle = (0.5 / 2) * pi / 180;
+spacing_mm = 10;
+printf('L_cm  D_mm  overlap\n');
+for L_cm = 25:25:150
+  D_mm = 2 * (10 * L_cm) * tan(half_angle);
+  % Compare adjacent images from three pinholes before rounding for display.
+  printf('%4d %5.2f %8d\n', L_cm, D_mm, D_mm > spacing_mm);
+end
+```
+
+**Scilab**
+
+```text title="content/lessons/code/pinhole_screen.sce"
+// Run with scilab-cli -nb -quit -f content/lessons/code/pinhole_screen.sce
+// Ideal pinholes. Use 0.5 degrees as the rounded angular diameter of the Sun.
+half_angle = (0.5 / 2) * %pi / 180;
+spacing_mm = 10;
+mprintf('L_cm  D_mm  overlap\n');
+for L_cm = 25:25:150
+    D_mm = 2 * (10 * L_cm) * tan(half_angle);
+    // Compare adjacent images from three pinholes before rounding for display.
+    mprintf('%4d %5.2f %8d\n', L_cm, D_mm, bool2s(D_mm > spacing_mm));
+end
+```
+
+GNU Octave 9.4.0과 Scilab 2024.1.0에서 얻은 결과입니다.
+
+```text
+L_cm  D_mm  overlap
+  25  2.18        0
+  50  4.36        0
+  75  6.55        0
+ 100  8.73        0
+ 125 10.91        1
+ 150 13.09        1
+```
+
+</details>
+
 교재의 Modern Robotics MATLAB 라이브러리에는 `TransInv`(식 (3.64)), `RpToTrans`, `TransToRp`, `VecToso3`(식 (3.30))이 있습니다.
 이 함수로 예제 3.19와 이 수업의 두 계산을 다시 합니다.
 저장소 루트에서 아래 파일을 실행하십시오.
@@ -694,6 +810,17 @@ Foundations of Computer Vision 40.3.3절은 두 원점을 잇는 직선이 image
 
 </details>
 
+**문제 7.** 포일의 구멍 세 개는 서로 10 mm씩 떨어져 있습니다. 위쪽 종이를 들어 올리자 아래쪽 종이에서 밝은 원들이 겹치기 시작했습니다. 구멍 사이의 간격이 좁아진 것일까요?
+
+<details>
+<summary>정답 보기</summary>
+
+모형에서 이웃한 두 상의 중심은 계속 10 mm 떨어져 있습니다.
+두 종이 사이의 거리가 커지면서 각 상의 지름이 10 mm를 넘었습니다.
+실습에서 100 cm와 125 cm를 번갈아 선택하면 상의 중심은 눈금의 같은 자리에 남고 가장자리만 움직입니다.
+
+</details>
+
 ## 다음 수업
 
 [YOLO 객체 검출과 로봇 팔의 역기구학](/lessons/yolo-robot-arm)은 이 수업의 카메라를 탁자 위에 놓고, 객체 검출(object detection) 모델 YOLO가 찾은 box의 pixel에서 탁자 위의 점을 거꾸로 구합니다.
@@ -739,6 +866,7 @@ image에서 점을 찾는 단계는 9장의 convolutional network(웹판 326\~36
 
 ## 출처
 
+- NASA Jet Propulsion Laboratory. [How to Make a Pinhole Camera](https://www.jpl.nasa.gov/edu/resources/project/how-to-make-a-pinhole-camera/), 2024년 10월 11일 수정. 준비물과 제작, 안전 수칙, 관찰 방법 및 원리 2\~9단계.
 - Luca Carlone. MIT 16.485 VNAV, [Lecture 11. Pinhole Camera Model](https://vnav.mit.edu/material/11-ImageFormation-notes.pdf), 2021년 가을. 11-1\~11-3쪽.
 - Columbia University COMS W4733, [Pinhole Camera and Stereo Vision](https://www.cs.columbia.edu/~allen/F17/NOTES/Lecture_5_rev_3.pdf), 2017년 가을. PDF 25쪽, 48쪽.
 - Robert Collins. Penn State, [Lecture 14](https://www.cse.psu.edu/~rtc12/CSE486/lecture14.pdf), 2024년 가을. PDF 20\~22쪽, 28\~30쪽, 35\~38쪽.

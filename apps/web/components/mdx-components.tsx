@@ -16,6 +16,7 @@ import {
   YoloArmScenes,
 } from "@workspace/widgets/detect-and-reach"
 import { EpipolarGeometry } from "@workspace/widgets/epipolar-geometry"
+import { PinholeScreen } from "@workspace/widgets/pinhole-screen"
 import { PinholeCamera } from "@workspace/widgets/pinhole-camera"
 import { Planar3RArm } from "@workspace/widgets/planar-3r-arm"
 import { RotationExp } from "@workspace/widgets/rotation-exp"
@@ -38,6 +39,11 @@ export const mdxComponents: MDXComponents = {
   ScrewMotion: () => (
     <div className="not-prose">
       <ScrewMotion />
+    </div>
+  ),
+  PinholeScreen: () => (
+    <div className="not-prose">
+      <PinholeScreen />
     </div>
   ),
   PinholeCamera: () => (

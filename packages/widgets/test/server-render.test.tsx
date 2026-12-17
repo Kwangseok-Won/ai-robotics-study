@@ -28,6 +28,8 @@ const WIDGETS: Record<string, () => Promise<ComponentType>> = {
   Planar3RArm: async () => (await import("../src/planar-3r-arm")).Planar3RArm,
   RotationExp: async () => (await import("../src/rotation-exp")).RotationExp,
   ScrewMotion: async () => (await import("../src/screw-motion")).ScrewMotion,
+  PinholeScreen: async () =>
+    (await import("../src/pinhole-screen")).PinholeScreen,
   PinholeCamera: async () =>
     (await import("../src/pinhole-camera")).PinholeCamera,
   EpipolarGeometry: async () =>
