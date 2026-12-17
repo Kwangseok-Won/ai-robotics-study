@@ -5,9 +5,22 @@ import exercise from "./modern-robotics/figure-4-12.webp"
 
 import workspace from "./modern-robotics/figure-6-1a.webp"
 import triangle from "./modern-robotics/figure-6-1b.webp"
+import wheels from "./modern-robotics/figure-13-22.webp"
 import potential from "./modern-robotics/figure-10-21.webp"
 
 const figures = {
+  "13.22": {
+    page: 547,
+    pdfPage: 565,
+    panels: [
+      {
+        image: wheels,
+        width: 1280,
+        height: 960,
+        alt: "차체 중심에서 왼쪽과 오른쪽 바퀴까지의 거리는 각각 d입니다. 두 바퀴는 차체의 x축을 따라 앞으로 구릅니다.",
+      },
+    ],
+  },
   "2.13": {
     page: 35,
     pdfPage: 53,

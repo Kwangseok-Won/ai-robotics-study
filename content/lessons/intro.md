@@ -62,6 +62,7 @@ $$
 
 ## 보충 수업
 
+- [파티클 필터로 로봇 위치 추정하기](/lessons/particle-filter)
 - [가상 퍼텐셜 필드로 길 찾기](/lessons/virtual-potential-fields)
 - [LQR과 MPC는 언제 같은 입력을 고를까?](/lessons/lqr-mpc)
 

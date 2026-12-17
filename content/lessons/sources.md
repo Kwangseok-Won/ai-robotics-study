@@ -43,6 +43,7 @@ description: 수업을 만들 때 참고한 사이트를 도메인별로 모으�
   - 예제 6.1의 표(2017년판 232쪽)는 둘째 반복($i = 2$)의 $\mathcal{V}_b$를 $(-0.004, 0.000, -0.004)$로 적었습니다. Octave 8.4.0에서 저장소의 `IKinBody`와 같은 반복을 하면 $(-0.003486, 0.000349, -0.003486)$이고, 셋째 자리에서 반올림하면 $-0.003$입니다. 교재처럼 반올림한 $T_{sd}$로 계산해도 $(-0.003495, 0.000348, -0.003474)$입니다. 셋째 자리의 반올림 차이이고, 세 번 반복한 뒤 허용 오차 안에 든다는 결론은 같습니다.
 - 틀린 곳: 2017년판 예제 4.1(4.1.2절)의 표는 관절 3의 $v_3$을 $(0, L_2, 0)$으로 적었습니다. 바로 위 본문의 계산 $v_3 = -\omega_3 \times q_3 = (0, -L_2, 0)$이 맞습니다. 개정판의 표는 고쳐져 있습니다.
 - 틀린 곳: 부록 D(Optimization and Lagrange Multipliers)의 마지막 예는 2017년판 598쪽, 개정판 600쪽에 있습니다. 등식 제약 $Ax = b$ 아래에서 $\frac{1}{2}x^{\mathsf T}Qx + c^{\mathsf T}x$를 최소로 만드는 문제입니다. 교재는 필요조건 $Qx + A^{\mathsf T}\lambda = -c$, $Ax = b$의 해를 $x = Gb + (I - GA)Q^{-1}c$, $\lambda = Bb + BAQ^{-1}c$로 적었습니다. 여기서 $B = (AQ^{-1}A^{\mathsf T})^{-1}$, $G = Q^{-1}A^{\mathsf T}B$입니다. 필요조건을 직접 풀면 $x = Gb - (I - GA)Q^{-1}c$, $\lambda = -Bb - BAQ^{-1}c$입니다. 교재의 해를 넣으면 $Ax = b$는 성립합니다. 그러나 $Qx + A^{\mathsf T}\lambda$는 $2A^{\mathsf T}Bb + c$가 되어 $-c$와 다릅니다. 2026년 12월 5일에 임의의 $Q$, $A$, $b$, $c$로 필요조건의 연립방정식을 풀어 비교했고, 고친 식과 일치했습니다. 같은 문단의 $Q \in \mathbb{R}^n$은 $Q \in \mathbb{R}^{n \times n}$이 맞습니다. positive-definite의 조건 $x^{\mathsf T}Qx > 0$도 $x \ne 0$인 $x$에만 요구합니다. 두 판의 정오표에는 이 항목이 없습니다(2026년 12월 5일 확인).
+- [파티클 필터 실습](/lessons/particle-filter)은 [13.4절 영상과 대본](https://modernrobotics.northwestern.edu/nu-gm-book-resource/13-4-odometry/)과 [2017년판 546\~548쪽](https://hades.mech.northwestern.edu/images/7/7f/MR.pdf#page=564)의 오도메트리(odometry)를 사용합니다. 바퀴가 미끄러지면 바퀴 회전량으로 계산한 위치에 오차가 쌓입니다. 546쪽은 외부 센서로 이 오차를 줄이는 방법으로 칼만 필터와 파티클 필터를 소개합니다. [그림 13.22와 식 (13.34)](https://hades.mech.northwestern.edu/images/7/7f/MR.pdf#page=565), 식 (13.35)에서 양쪽 바퀴가 나란히 구를 때의 이동 거리를 구했습니다. [첫 쪽의 그림 사용 안내](https://hades.mech.northwestern.edu/images/7/7f/MR.pdf#page=1)에 따라 원본 그림 아래에 출처를 적었습니다.
 - [가상 퍼텐셜 필드 실습](/lessons/virtual-potential-fields)은 [10.6절 영상과 대본](https://modernrobotics.northwestern.edu/nu-gm-book-resource/10-6-virtual-potential-fields/)(5분 9초)과 [2017년판 386\~392쪽](https://hades.mech.northwestern.edu/images/7/7f/MR.pdf#page=404)(PDF 404\~410쪽)을 따릅니다. 영상 페이지의 HTML을 읽고 두 판의 PDF에서 10.6절 전체를 대조했습니다. 388쪽 그림 10.21은 세 장애물의 예입니다. 수업에서는 장애물을 둘로 줄이고 389쪽 식 (10.5) 아래의 영향 범위가 있는 퍼텐셜을 씁니다.
   - 대본 셋째 문단에서 힘과 기울기가 같다고 하는 부분에는 음수가 빠져 있습니다. 둘째 문단과 교재의 $F=-\nabla P$를 따릅니다. [2017년판 정오표 10장](https://hades.mech.northwestern.edu/index.php/Modern_Robotics_Errata,_First_Edition_Version_1#Chapter_10)은 387쪽 식 (10.4)와 10.6.4절의 감쇠 항을 $-B\dot q$로 고칩니다.
   - [개정판 정오표 10장](https://hades.mech.northwestern.edu/index.php/Modern_Robotics_Errata#Chapter_10)은 10.6.3절 두 번째 표시식의 미분 변수를 고칩니다. 제어점의 위치로 미분해야 그 점에 작용하는 힘을 얻습니다. 처음부터 $q$로 미분하면 자코비안의 전치가 이미 들어 있습니다.
@@ -141,6 +142,7 @@ description: 수업을 만들 때 참고한 사이트를 도메인별로 모으�
 | [Motion planning](https://en.wikipedia.org/w/index.php?title=Motion_planning&oldid=1389936419#Artificial_potential_fields)                            | 1389936419 (2026-12-06) | 경로 보충 |
 | [CodeMirror](https://en.wikipedia.org/w/index.php?title=CodeMirror&oldid=1388572542)                                                                  | 1388572542 (2026-11-28) | 학습 안내 |
 | [MathJax](https://en.wikipedia.org/w/index.php?title=MathJax&oldid=1388563732)                                                                        | 1388563732 (2026-11-28) | 학습 안내 |
+| [Particle filter](https://en.wikipedia.org/w/index.php?title=Particle_filter&oldid=1388833893)                                                        | 1388833893 (2026-11-30) | 위치 추정 |
 
 - Robotics 문서는 학습자가 2026년 12월 5일에 보충 자료로 추가했습니다. 로봇공학 전체를 개관하는 문서입니다. 로봇 설계의 네 요소(power source, mechanical construction, control system, software), 응용 분야, 고용 문제, 연구 분야를 다룹니다. 수업 1의 더 읽을거리에 넣었습니다. 수업 2(행렬 지수)와 직접 이어지는 내용은 없습니다.
 - 틀린 곳: Robotics 문서의 Research 절은 기구학과 동역학의 용어를 교재와 다르게 설명합니다. 이 문단은 수업에 옮기지 않습니다.
@@ -223,6 +225,11 @@ description: 수업을 만들 때 참고한 사이트를 도메인별로 모으�
   - Model predictive control의 MPC vs. LQR 절은 LQR이 입력 주파수와 오차 사이의 균형을 잡는다고 적습니다. 표준 LQR의 $u^{\mathsf T}Ru$는 입력의 크기에 주는 비용입니다. 입력 변화량에 주는 비용은 별도로 정합니다. 안정성과 최적성은 모델, 비용, 제약과 예측 길이를 확인한 뒤 비교해야 합니다.
 - Friction: 2026년 12월 15일에 끝까지 읽었습니다. 고착 상태의 마찰력이 움직임을 막는 데 꼭 필요한 만큼만 생긴다는 설명, Amontons의 두 법칙과 Coulomb's law of friction, Role of the normal force 절의 풀이 순서, Role of angle 절의 angle of friction, 마찰 계수의 범위(마른 재료 대부분 0.3\~0.6, 테플론 0.04까지, 고무 1\~2, $\mu > 1$의 뜻)를 수업 7에 썼습니다. 교재 484쪽은 마찰 계수가 보통 0.1\~1이라고 써서 범위가 다르므로, 수업은 두 범위를 함께 적었습니다. 재료별 마찰 계수 표(Approximate coefficients of friction)의 값은 옮기지 않았습니다. 마찰 계수가 재료보다 계(system)의 성질이라는 문단의 구리 핀 예에는 출처가 필요하다는 표시(2008년 12월)가 붙어 있습니다.
 - 기호가 교재와 다릅니다. 예를 들어 위키백과는 $[\hat{\omega}]$를 $\mathbf{K}$나 $\hat{\omega}$로, 홈 자세의 $M$을 $g_{st}(0)$으로 씁니다. 컴퓨터 비전 문서는 $[p]$를 $[\mathbf{t}]_\times$로 씁니다. 수업에는 교재 기호로 옮깁니다.
+- Particle filter 문서와 고정 링크의 HTML을 2026년 12월 17일에 curl로 받아 끝까지 읽었습니다. [식 (1)](https://en.wikipedia.org/w/index.php?title=Particle_filter&oldid=1388833893#The_nonlinear_filtering_equation)은 지금까지의 관측으로 현재 상태의 분포를 갱신한 뒤 다음 상태의 분포를 예측합니다. [Applications 절](https://en.wikipedia.org/w/index.php?title=Particle_filter&oldid=1388833893#Applications)은 이동 로봇의 위치 추정(Monte Carlo localization)과 영상에서 물체를 추적하는 일을 예로 듭니다.
+  - [Sequential Importance Resampling(SIR)의 1단계부터 5단계](https://en.wikipedia.org/w/index.php?title=Particle_filter&oldid=1388833893#Monte_Carlo_filter_and_bootstrap_filter)를 확인했습니다. 전이 분포에서 다음 상태를 뽑는 bootstrap filter는 이전 가중치에 관측 우도(likelihood)를 곱합니다. 합이 1이 되도록 정규화한 가중치 $w_i$로 $\widehat N_{\mathrm{eff}}=1/\sum_{i=1}^{N} w_i^2$를 구합니다. 이 값이 미리 정한 기준보다 작으면 가중치에 따라 $N$개를 다시 뽑고(resampling) 가중치를 모두 $1/N$로 바꿉니다. 문서는 기준값을 따로 정하지 않습니다.
+  - 도입부에서는 가중치가 큰 파티클 근처에 새 파티클을 만든다고 설명합니다. SIR의 5단계에서는 기존 파티클을 그대로 뽑습니다. 같은 위치가 여러 번 뽑혀도 가중치를 고르게 바꾸면 $\widehat N_{\mathrm{eff}}$는 $N$입니다.
+  - [A Genetic type particle algorithm 절](https://en.wikipedia.org/w/index.php?title=Particle_filter&oldid=1388833893#A_Genetic_type_particle_algorithm)의 사후 분포 근사식에서 분모의 합 기호 아래에 $i$를 썼습니다. 같은 절의 첫 번째 가중치 식처럼 $\sum_{j=1}^{N}p(y_k\mid\xi_k^j)$로 써야 합니다.
+  - SIR 절은 층화 추출(stratified sampling)의 분산이 가장 작다고 단정합니다. 어떤 값을 추정하느냐에 따라 달라집니다. 예를 들어 가중치가 $(1/2,1/3,1/6)$인 세 파티클에서 세 번 뽑을 때, 두 번째 파티클의 누적 확률 구간은 $[1/2,5/6)$입니다. $[0,1)$을 삼등분해 각 구간에서 독립적으로 하나씩 뽑으면 두 번째 파티클이 0번이나 2번 뽑힐 수도 있습니다. 첫 점만 $[0,1/3)$에서 무작위로 뽑고 $1/3$ 간격으로 두 점을 더 찍으면 항상 1번 뽑힙니다.
 - 가져오는 방법: MediaWiki API(`https://en.wikipedia.org/w/api.php?action=query&prop=extracts|revisions&rvprop=ids|timestamp&explaintext=1&titles=<문서>&format=json&formatversion=2`)를 연락처를 적은 User-Agent로 부르면 본문과 판 번호를 함께 받습니다. curl로 바로 받을 수 있습니다. 2026년 12월 5일에 연락처를 적지 않은 일반 User-Agent로 부를 때 HTTP 429(요청 한도 초과)를 몇 번 받았습니다. 응답의 Retry-After 시간만큼 기다린 뒤 다시 부르면 받습니다. Wikimedia API의 요청 한도는 2026년에 새로 생겼고 바뀔 수 있다고 안내되어 있습니다.
 
 ### www.mathjax.org, github.com
@@ -279,9 +286,24 @@ MIT OpenCourseWare입니다.
 - PDF 3쪽(16-1)은 모델 오차나 외란(disturbance)에 대응하려고 첫 입력을 적용한 뒤 새 상태에서 다시 계획합니다. 11쪽(16-9)은 예측과 실제가 일치하고 끝 상태와 끝 입력이 모두 0인 경우를 다룹니다. 남은 계획 뒤에 입력 0을 하나 붙이면 다음 시점에도 제약을 만족하는 계획이 생깁니다.
 - PDF 5\~6쪽은 비용에 $j=N$의 입력까지 넣지만 7\~8쪽의 입력 벡터는 $j=N-1$에서 끝납니다. 수업은 입력을 $N$개 쓰고 끝 비용을 따로 더합니다.
 
+### people.eecs.berkeley.edu
+
+- UC Berkeley [CS 287 Advanced Robotics](https://people.eecs.berkeley.edu/~pabbeel/cs287-fa19/)에서 Wolfram Burgard가 2019년 10월 17일에 강의한 [Introduction to Mobile Robotics, Bayes Filter, Particle Filter and Monte Carlo Localization](https://people.eecs.berkeley.edu/~pabbeel/cs287-fa19/slides/Lec14-particle-filters.pdf)입니다. curl로 PDF를 받아 pdftotext로 62쪽을 끝까지 읽고 pdftoppm으로 그림과 수식을 확인했습니다. 쪽수는 PDF 기준입니다.
+- 3쪽과 7\~8쪽은 베이즈 필터의 사후분포를 가중치가 있는 표본들로 근사하는 과정을 설명합니다. 4쪽과 18\~22쪽의 복도에서 문을 한 번 감지하면 세 곳이 후보로 남습니다. 로봇이 오른쪽으로 첫째 문과 둘째 문 사이 거리만큼 이동해 다시 문을 감지하면 둘째 문 앞에 있을 가능성이 커집니다.
+- 24쪽(슬라이드 25번)에서는 이전 가중치에 비례해 표본을 먼저 뽑고 운동 모델에 따라 옮깁니다. 이때 새 가중치는 관측 우도만으로 계산합니다. 33쪽처럼 관측을 반영한 뒤 다시 뽑는 순서라면 이 표본을 다음 단계 첫머리에서 또 뽑지 않습니다.
+- 28쪽의 systematic resampling은 첫 점 하나를 $(0,1/N]$에서 균일하게 뽑고 $1/N$ 간격으로 총 $N$개 점을 놓습니다. 각 점에서 누적 가중치가 그 점의 값 이상이 되는 첫 표본을 고릅니다. 9행은 합집합 기호를 쓰지만 같은 표본이 여러 번 뽑히면 그 수만큼 보관합니다. 새 가중치는 각각 $1/N$입니다.
+- 35\~51쪽은 지도의 여러 곳에 흩어진 표본이 한곳에 모이는 과정을, 53\~58쪽은 천장 조명으로 위치를 추정하는 예를 보여 줍니다. 34쪽은 다시 뽑으면 표본이 유력한 영역에 남는다고 설명합니다. 표본 수가 유한하면 다시 뽑는 과정에서 실제 위치 주변의 표본이 모두 사라질 수도 있습니다. 59\~60쪽은 로봇을 갑자기 다른 곳으로 옮겼을 때 임의의 위치와 방향을 가진 표본을 섞어 다시 위치를 찾는 방법을 소개합니다.
+
 ### web.mit.edu
 
 MIT 강의가 직접 운영하는 웹 페이지입니다.
+
+- MIT 16.412J Cognitive Robotics의 [Particle Filters and Their Applications](https://web.mit.edu/16.412j/www/html/Advanced%20lectures/Slides/Hsaio_plinval_miller_ParticleFiltersPrint.pdf)는 Kaijen Hsiao, Henry de Plinval-Salgues, Jason Miller가 2005년 4월 11일에 발표한 자료입니다. PDF 99쪽의 슬라이드와 발표자 노트를 모두 읽었습니다.
+- 파티클 필터 보충 수업에서 로봇의 위치를 추정할 때 씁니다. 5\~6쪽 발표자 노트와 12쪽 그림에서는 복도가 대칭이라 두 위치 후보가 남습니다. 로봇이 방에 들어가 주위를 관측하면 두 후보를 구별할 수 있습니다. 11쪽은 각 후보의 위치와 방향 $(x,y,\theta)$에서 지도로 예측한 거리와 레이저 센서가 잰 거리를 비교합니다.
+- 17쪽 그림에서 파티클 10개 중 비가 온다고 보는 파티클은 처음에 8개이고 한 시간 뒤를 예측하면 6개입니다. 우산 없이 온 사람을 보고 가중치를 갱신한 뒤 다시 뽑으면 그림에는 2개가 남습니다. $2/10$은 한 번 뽑은 결과로 얻은 추정값입니다.
+- 20\~24쪽은 이동 모델에서 다음 상태를 뽑고 관측 우도(likelihood)로 가중치를 갱신한 뒤 복원 추출하는 부트스트랩 파티클 필터(bootstrap particle filter)의 예입니다. 23쪽에서 사후분포와 예측분포의 비를 우도와 같다고 썼지만 21쪽의 정규화 상수 $\eta$를 넣으면 $p(x)/q(x)=\eta\,p(z_t\mid x_t)$입니다. 직전 가중치가 모두 같으면 각 우도를 우도의 합으로 나눕니다. 직전 단계에서 다시 뽑지 않았다면 기존 가중치에 우도를 곱한 뒤 정규화합니다.
+- 18쪽은 소수의 파티클에 가중치가 쏠리는 현상을 설명합니다. 52쪽과 72쪽 발표자 노트에는 다시 뽑을 때 파티클 수가 줄어 0이 될 수 있다고 적혀 있습니다. 16쪽처럼 매번 $N$개를 복원 추출하면 총수는 $N$개로 유지됩니다. 같은 파티클을 여러 번 뽑을 수 있어서 서로 다른 위치 후보 수는 줄어들 수 있습니다.
+
 학습자가 2026년 12월 5일에 8.286의 홈페이지와 2018년 강의 노트 디렉터리를 보충 자료로 추가했습니다.
 
 - 강의: 8.286 The Early Universe입니다. 강사는 Alan H. Guth입니다. 초기 우주를 다루는 물리학 학부 강의입니다.
@@ -650,6 +672,12 @@ Ultralytics의 웹사이트와 문서 사이트입니다.
 `AGENTS.md`의 Sources 절이 허용하는 도메인입니다.
 수업 4에서 처음으로 논문 세 편을 읽고 인용했습니다. 쪽은 PDF의 쪽이고, 세 PDF 모두 인쇄된 쪽 번호와 같습니다.
 
+- Hans R. Künsch의 [Particle filters](https://arxiv.org/abs/1309.7807)는 파티클 필터(particle filter)를 소개하는 논문입니다. _Bernoulli_ 19권 4호(2013년), 1391\~1403쪽, DOI [10.3150/12-BEJSP07](https://doi.org/10.3150/12-BEJSP07)입니다. 2026년 12월 17일에 curl로 초록과 [arXiv:1309.7807v1](https://arxiv.org/pdf/1309.7807v1)(2013년 9월 30일)을 받았습니다. pdftotext로 13쪽을 참고 문헌까지 읽고 주요 식을 원본과 대조했습니다. 아래 쪽수는 arXiv PDF 기준입니다.
+  - [3.1절 식 (4)\~(6)](https://arxiv.org/pdf/1309.7807v1#page=3)(3쪽)은 이전 상태에서 다음 상태의 분포를 예측하고 새 관측값으로 보정하는 과정을 설명합니다. [3.3절](https://arxiv.org/pdf/1309.7807v1#page=4)(4쪽)은 이 분포를 파티클과 가중치로 근사합니다. 상태 전이 모델을 따라 움직일 때 파티클을 다시 뽑지 않으면 이전 가중치에 새 관측의 likelihood를 곱합니다. 알고리즘 1은 이전 가중치에 따라 파티클을 먼저 다시 뽑고 각각 독립적으로 움직입니다. 이때는 새 관측의 likelihood만으로 가중치를 정합니다.
+  - [3.4절](https://arxiv.org/pdf/1309.7807v1#page=5)(5쪽)은 난수 하나로 간격이 같은 점을 찍어 파티클을 다시 뽑는 방법(resampling)을 소개합니다. 가중치가 고른지 판단할 때 effective sample size(ESS) $1/\sum_i (W_n^i)^2$를 씁니다. 기준값은 정하지 않습니다. [4.1절](https://arxiv.org/pdf/1309.7807v1#page=6)(6\~7쪽)은 같은 파티클을 여러 번 뽑아 서로 다른 후보가 줄어드는 문제를 다룹니다.
+  - 5쪽 첫 문단은 다시 뽑은 뒤의 추정값 분산이 항상 더 크다고 씁니다. 상수 함수를 예로 들면 두 추정값이 일치하므로 분산도 같습니다.
+  - 수식에서 확인한 오기입니다. 6쪽의 곱에서 $\hat p_t(y_t\mid y_{1:t})$의 조건은 식 (4)처럼 $y_{1:t-1}$입니다. 9쪽 4.4절의 $g(x_n\mid y_n)$은 식 (11)처럼 $g(y_n\mid x_n)$입니다. 같은 쪽 4.5절에서 새 값을 $q(\theta'\mid\theta)$로 제안하면 수락 비율의 분자는 역방향 $q(\theta\mid\theta')$, 분모는 순방향 $q(\theta'\mid\theta)$를 써야 합니다. 논문은 두 항을 바꿔 적었습니다.
+
 - YOLO v1: Joseph Redmon, Santosh Divvala, Ross Girshick, Ali Farhadi, "You Only Look Once: Unified, Real-Time Object Detection", CVPR 2016. [arXiv:1506.02640v5](https://arxiv.org/abs/1506.02640v5)(2016년 5월 9일, 마지막 판), DOI [10.48550/arXiv.1506.02640](https://doi.org/10.48550/arXiv.1506.02640). 10쪽을 참고 문헌까지 읽었습니다.
   - 수업 4에 쓴 곳: 1절의 robotics 문장(1쪽), $S \times S$ grid와 confidence의 정의, 식 (1)의 class별 점수, 7×7×30 출력(2쪽), box 좌표의 표현(2\~3쪽), 큰 물체와 cell 경계의 물체에서 생기는 중복 검출을 NMS로 지운다는 2.3절(4쪽)입니다.
   - 논문 안에서 서로 다른 곳: 그림 1의 셋째 단계는 "Non-max suppression"인데, 그림 설명은 confidence로 걸러 낸다(thresholds)고 씁니다. 3절(4쪽)은 network가 NMS까지 한꺼번에 한다고 쓰지만, 2.3절과 그림 1은 NMS를 따로 둡니다. 4쪽의 "For the first epochs"는 epoch 수를 적지 않았습니다.
@@ -685,6 +713,11 @@ WPI(Worcester Polytechnic Institute)의 강의 자료입니다.
 
 University of Illinois Urbana-Champaign의 강의 사이트입니다.
 수업 5, 6을 만들며 2026년 12월 7일에 추가했습니다.
+
+- 학습자가 추가한 2020년 봄 ECE 470 Introduction to Robotics의 [Lecture 04, particle filters + Kalman filters](https://publish.illinois.edu/ece470-intro-robotics/files/2020/01/sp2020_04-lecture.pdf)는 Katherine Driggs-Campbell이 1월 30일에 강의한 자료입니다. 표지에는 Katie DC라고 적혀 있습니다. curl로 PDF를 받아 pdftotext로 본문을 읽고 pdftoppm으로 44쪽의 그림과 필기를 확인했습니다. 쪽수는 PDF 뷰어 기준입니다.
+- 5\~8쪽은 파티클 필터(particle filter)로 복도에서 로봇의 위치를 추정합니다. 8쪽의 문 세 개가 있는 복도는 Daniel Lu의 예입니다. 28\~30쪽은 초음파 측정 전과 10회, 65회 측정 뒤를 비교합니다. 31쪽은 로봇을 갑자기 다른 곳으로 옮겼을 때의 어려움을 다룹니다. 34\~35쪽은 베이즈 필터(Bayes filter)의 예측과 보정을, 37\~44쪽은 선형 가우스 모형의 칼만 필터(Kalman filter)를 설명합니다.
+- 6, 7, 32쪽 의사 코드에서 비울 임시 집합은 이번 단계의 $\bar X_t$입니다. 첫 줄의 $\bar X_{t-1}$은 첨자가 잘못됐습니다. 7쪽 3단계에서 $\sigma$를 측정 오차의 표준편차로 쓰면 가중치는 $\exp(-d^2/(2\sigma^2))$에 비례합니다. 슬라이드의 분모 $2\sigma$는 $\sigma$를 분산으로 볼 때 맞습니다.
+- 36쪽 손글씨에서 정규분포의 정규화 상수는 1차원에서 $1/(\sqrt{2\pi}\,\sigma)$, $d$차원에서 $1/((2\pi)^{d/2}|\Sigma|^{1/2})$입니다. 40쪽 맨 아래 식에서 예측에 쓰는 직전 공분산은 42쪽처럼 $\Sigma_{t-1}$입니다.
 
 - 강의: ECE 470 Introduction to Robotics, 2026년 가을입니다. [일정표](https://publish.illinois.edu/ece470-intro-robotics/schedule-fall-2026/)가 강의마다 슬라이드를 링크합니다.
 - 고른 학기: 2026년 가을입니다. 기말고사(12월 10\~17일) 전이지만 12월 1일 복습 강의까지 모든 강의의 슬라이드가 올라와 있습니다. 2025년 가을은 일정표가 11월 18일에서 끝나고, 11월 11일 운동 계획 강의에는 슬라이드가 없고, "Motion planning I"은 2025년 봄 파일을 다시 쓰고, 10월 7일\~11월 6일은 Box 링크입니다. 2025년 가을의 [3\~4강 필기본](https://publish.illinois.edu/ece470-intro-robotics/files/2025/09/ECE470FA25Lec34Ann.pdf)(41쪽)은 대부분 손글씨라서 글을 뽑을 수 없습니다.
