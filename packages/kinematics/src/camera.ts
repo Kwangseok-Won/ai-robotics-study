@@ -318,3 +318,22 @@ export function singularValues3(m: Mat3): Vec3 {
   const s = eig.map((x) => Math.sqrt(Math.max(0, x))).sort((x, y) => y - x)
   return [s[0]!, s[1]!, s[2]!]
 }
+
+export const pinholeSpacingMm = 10
+
+/**
+ * Ideal projection of a distant disk onto a screen normal to the central ray.
+ * Use a rounded full angular diameter of 0.5 degrees for the classroom model.
+ */
+export function pinholeScreen(distanceCm: number, threeHoles: boolean) {
+  if (!Number.isFinite(distanceCm) || distanceCm <= 0) {
+    throw new RangeError("Screen distance must be finite and positive.")
+  }
+  const diameterMm = 2 * (10 * distanceCm) * Math.tan((0.25 * Math.PI) / 180)
+  const centersMm = threeHoles ? [-pinholeSpacingMm, 0, pinholeSpacingMm] : [0]
+  return {
+    diameterMm,
+    centersMm,
+    overlap: threeHoles && diameterMm > pinholeSpacingMm,
+  }
+}

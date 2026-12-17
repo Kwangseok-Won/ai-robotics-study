@@ -1,0 +1,8 @@
+[
+{"distanceCm":25,"diameterMm":2.1816754103507836,"overlap":false},
+{"distanceCm":50,"diameterMm":4.363350820701567,"overlap":false},
+{"distanceCm":75,"diameterMm":6.54502623105235,"overlap":false},
+{"distanceCm":100,"diameterMm":8.726701641403134,"overlap":false},
+{"distanceCm":125,"diameterMm":10.908377051753919,"overlap":true},
+{"distanceCm":150,"diameterMm":13.0900524621047,"overlap":true}
+]
