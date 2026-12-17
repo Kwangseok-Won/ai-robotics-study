@@ -97,7 +97,14 @@
 
 46. 학습자가 Stanford 강의 두 편, MIT OCW 16.323의 16강, Rawlings, Mayne, Diehl의 MPC 교재, Purdue 강의 자료를 보냈습니다. 기존 LQR과 MPC 보충 수업에 연결합니다.
 
+47. 학습자가 GNU Octave와 Scilab 코드를 아코디언으로 접어 두는 것을 기본값으로 요청하고 CodeMirror 자료 세 개를 보냈습니다.
+
 ## 상태
+
+- 47번은 두 사이트에 같은 규칙을 적용했습니다. 수업 8개의 GNU Octave 예제 11개와 Scilab 예제 11개를 각각 접어 둡니다. 설명과 실행 결과는 본문에 남습니다.
+  - 예제를 펼치면 [CodeMirror 6](https://codemirror.net/)에서 원본을 읽고 복사할 수 있습니다. 편집한 코드는 접었다 펼쳐도 유지됩니다. 새로고침하거나 원본 복원을 누르면 원래 코드로 돌아갑니다. 실행 방법은 [학습 안내](content/lessons/intro.md)에, 참고 자료 세 개는 [출처 목록](content/lessons/sources.md)에 적었습니다.
+  - 예제를 추가할 때는 [README 3절](README.md#3-octave와-scilab-예제-실행)처럼 파일 이름을 지정합니다. 공통 변환기가 코드만 접습니다. 테스트에서 수업의 코드와 저장소에 있는 파일을 대조합니다.
+  - 두 사이트의 정적 HTML 16개에서 코드 44개가 모두 접혀 있고 원본과 일치했습니다. JavaScript가 꺼졌거나 늦게 도착하는 경우와 편집기를 불러오지 못하는 경우도 Chromium에서 확인했습니다.
 
 - 46번은 [LQR과 MPC 보충 수업](content/lessons/lqr-mpc.mdx)에 실습 3을 추가했습니다. Stanford EE392m과 EE364b, MIT OCW 16.323, Purdue ECE 680의 강의 자료와 Rawlings, Mayne, Diehl 교재 2판의 1.3절, 2.2절을 읽었습니다.
   - 두 구간의 입력을 좌표로 그렸습니다. 정사각형은 두 입력의 한도, 점선은 끝 오차가 0인 입력 쌍을 나타냅니다. 한 구간을 실행한 뒤 예상치 못한 외란으로 계획이 불가능해지는 경우와 끝 오차에 비용을 매기는 경우를 비교합니다.

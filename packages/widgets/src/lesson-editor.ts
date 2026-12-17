@@ -1,0 +1,122 @@
+// Imported only when a learner expands a code sample.
+import { defaultKeymap, history, historyKeymap } from "@codemirror/commands"
+import { StreamLanguage, syntaxHighlighting } from "@codemirror/language"
+import { octave } from "@codemirror/legacy-modes/mode/octave"
+import { Compartment, EditorState } from "@codemirror/state"
+import { EditorView, keymap, lineNumbers } from "@codemirror/view"
+import { classHighlighter } from "@lezer/highlight"
+
+// Highlight the syntax used in the examples. Unlike Octave, Scilab uses
+// double slashes for comments and percent signs for constants such as %pi.
+const scilab = StreamLanguage.define({
+  name: "scilab",
+  token(stream) {
+    if (stream.eatSpace()) return null
+    if (stream.match("//")) {
+      stream.skipToEnd()
+      return "comment"
+    }
+    if (stream.match(/^%[a-z]\w*/i)) return "atom"
+    if (
+      stream.match(
+        /^(?:function|endfunction|for|while|if|then|else|elseif|end|break|return|continue|select|case|do)\b/
+      )
+    )
+      return "keyword"
+    if (stream.match(/^(?:\d+\.?\d*|\.\d+)(?:[ed][+-]?\d+)?/i)) return "number"
+    if (stream.match(/^[a-zA-Z_]\w*/)) return "variableName"
+    // An apostrophe following an expression transposes it.
+    if (
+      stream.peek() === "'" &&
+      /[\w)\]]/.test(stream.string.charAt(stream.pos - 1))
+    ) {
+      stream.next()
+      return "operator"
+    }
+    if (stream.match(/^(?:"(?:[^"]|"")*"|'(?:[^']|'')*')/)) return "string"
+    stream.next()
+    return null
+  },
+})
+
+const octaveLanguage = StreamLanguage.define(octave)
+const style = EditorView.theme({
+  "&": {
+    fontSize: "0.9rem",
+    backgroundColor: "var(--sample-bg)",
+    color: "inherit",
+  },
+  "&.cm-focused": {
+    outline: "2px solid var(--sample-accent)",
+    outlineOffset: "-2px",
+  },
+  ".cm-scroller": {
+    fontFamily: "ui-monospace, monospace",
+    lineHeight: "1.6",
+    maxHeight: "min(55vh, 32rem)",
+  },
+  ".cm-content": { caretColor: "currentColor", padding: "10px 0" },
+  ".cm-line": { padding: "0 10px" },
+  ".cm-gutters": {
+    backgroundColor: "var(--sample-bg)",
+    color: "var(--sample-muted)",
+    borderColor: "var(--sample-border)",
+  },
+  ".cm-lineNumbers .cm-gutterElement": { padding: "0 8px" },
+  ".tok-comment": { color: "var(--sample-muted)" },
+  ".tok-keyword, .tok-variableName2": { color: "var(--sample-keyword)" },
+  ".tok-number, .tok-atom": { color: "var(--sample-accent)" },
+  ".tok-string": { color: "var(--sample-string)" },
+})
+
+export function createLessonEditor(
+  parent: HTMLElement,
+  source: string,
+  label: string,
+  isOctave: boolean,
+  onChange: (changed: boolean) => void
+) {
+  const mode = new Compartment()
+  const access = (editing: boolean) => [
+    EditorState.readOnly.of(!editing),
+    EditorView.editable.of(editing),
+    EditorView.contentAttributes.of({
+      "aria-label": label,
+      "aria-readonly": String(!editing),
+      tabindex: "0",
+      spellcheck: "false",
+    }),
+  ]
+  const view = new EditorView({
+    parent,
+    doc: source,
+    extensions: [
+      mode.of(access(false)),
+      history(),
+      keymap.of([...defaultKeymap, ...historyKeymap]),
+      lineNumbers(),
+      EditorView.lineWrapping,
+      isOctave ? octaveLanguage : scilab,
+      syntaxHighlighting(classHighlighter),
+      style,
+      EditorView.updateListener.of((update) => {
+        if (update.docChanged) onChange(update.state.doc.toString() !== source)
+      }),
+    ],
+  })
+  return {
+    text: () => view.state.doc.toString(),
+    edit(enabled: boolean) {
+      view.dispatch({ effects: mode.reconfigure(access(enabled)) })
+      if (enabled) view.focus()
+    },
+    restore() {
+      view.dispatch({
+        changes: { from: 0, to: view.state.doc.length, insert: source },
+        selection: { anchor: 0 },
+        scrollIntoView: true,
+      })
+    },
+    destroy: () => view.destroy(),
+  }
+}

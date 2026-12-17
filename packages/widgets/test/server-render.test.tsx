@@ -56,6 +56,10 @@ const WIDGETS: Record<string, () => Promise<ComponentType>> = {
 
 /** The other widgets the lessons use, rendered as the lessons render them. */
 const DRAWS_NO_SVG: Record<string, () => Promise<ReactElement>> = {
+  LessonCode: async () => {
+    const { LessonCode } = await import("../src/lesson-code")
+    return <LessonCode language="octave" path="demo.m" source="disp(1)" />
+  },
   TextbookFigure: async () => {
     const { TextbookFigure } = await import("../src/textbook-figure")
     return (

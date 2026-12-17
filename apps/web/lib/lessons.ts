@@ -12,6 +12,7 @@ import rehypeSlug from "rehype-slug"
 import remarkDirective from "remark-directive"
 import remarkGfm from "remark-gfm"
 import remarkMath from "remark-math"
+import { remarkLessonCode } from "@workspace/widgets/remark-lesson-code"
 
 import { remarkCallouts } from "./remark-callouts"
 
@@ -89,7 +90,13 @@ export async function loadLesson(slug: string): Promise<{
   const { default: Content } = await evaluate(content, {
     ...runtime,
     format: meta.file.endsWith(".mdx") ? "mdx" : "md",
-    remarkPlugins: [remarkGfm, remarkMath, remarkDirective, remarkCallouts],
+    remarkPlugins: [
+      remarkGfm,
+      remarkMath,
+      remarkDirective,
+      remarkCallouts,
+      remarkLessonCode,
+    ],
     rehypePlugins: [
       rehypeSlug,
       rehypeMathjax,

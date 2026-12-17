@@ -6,6 +6,7 @@ import { CoulombFriction } from "@workspace/widgets/coulomb-friction"
 import { FrictionConeSide } from "@workspace/widgets/friction-cone-side"
 import { FrictionPyramid } from "@workspace/widgets/friction-pyramid"
 import { WrenchCone } from "@workspace/widgets/wrench-cone"
+import { LessonCode } from "@workspace/widgets/lesson-code"
 import { LqrHorizon } from "@workspace/widgets/lqr-horizon"
 import { MpcLimits } from "@workspace/widgets/mpc-limits"
 import { LqrMpc } from "@workspace/widgets/lqr-mpc"
@@ -26,6 +27,7 @@ import { ScrewMotion } from "@workspace/widgets/screw-motion"
 // and the same MDX file also renders in apps/web.
 export default {
   ...MDXComponents,
+  LessonCode,
   TextbookFigure,
   Planar3RArm,
   RotationExp,

@@ -488,14 +488,11 @@ image 위의 점으로 나타낼 수 없고 $u$ 방향으로 무한히 먼 점�
 
 ## Octave와 Scilab으로 확인하기
 
-<details>
-<summary>종이에 맺히는 상의 지름을 Octave와 Scilab으로 계산하기</summary>
+### 종이에 맺히는 상의 지름 계산하기
 
 각지름의 절반을 라디안(radian)으로 바꿉니다.
 거리는 cm로 입력하고 상의 지름은 mm로 출력하므로 거리에 10을 곱합니다.
 구멍 세 개의 간격을 10 mm로 두고, 반올림하기 전의 지름이 10 mm보다 크면 겹침(overlap) 열에 1을 표시합니다.
-
-**GNU Octave**
 
 ```matlab title="content/lessons/code/pinhole_screen.m"
 % Run with octave-cli --quiet content/lessons/code/pinhole_screen.m
@@ -509,8 +506,6 @@ for L_cm = 25:25:150
   printf('%4d %5.2f %8d\n', L_cm, D_mm, D_mm > spacing_mm);
 end
 ```
-
-**Scilab**
 
 ```text title="content/lessons/code/pinhole_screen.sce"
 // Run with scilab-cli -nb -quit -f content/lessons/code/pinhole_screen.sce
@@ -537,7 +532,7 @@ L_cm  D_mm  overlap
  150 13.09        1
 ```
 
-</details>
+### 예제 3.19와 카메라 투영 계산하기
 
 교재의 Modern Robotics MATLAB 라이브러리에는 `TransInv`(식 (3.64)), `RpToTrans`, `TransToRp`, `VecToso3`(식 (3.30))이 있습니다.
 이 함수로 예제 3.19와 이 수업의 두 계산을 다시 합니다.
