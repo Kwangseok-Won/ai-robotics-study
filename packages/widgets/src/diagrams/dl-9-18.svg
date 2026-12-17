@@ -1,0 +1,90 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="480" height="438" viewBox="0 0 480 438" lang="ko">
+  <title>가보르 필터의 줄무늬를 결정하는 여섯 가지 값</title>
+  <desc>위의 기준 필터에서 한 번에 한 값만 바꿉니다. 중심을 옮기거나 줄을 기울이고, 감싸는 영역을 가로 또는 세로로 좁힙니다. 주파수를 높이면 줄 간격이 줄고 위상을 반 주기 옮기면 밝고 어두운 부분이 뒤바뀝니다.</desc>
+  <defs>
+    <!-- One period of a cosine, sampled at intervals of pi/8. -->
+    <linearGradient id="wave" gradientUnits="userSpaceOnUse" spreadMethod="repeat" x1="60" x2="86">
+      <stop stop-color="#fff"/>
+      <stop offset=".0625" stop-color="#f5f5f5"/>
+      <stop offset=".125" stop-color="#dadada"/>
+      <stop offset=".1875" stop-color="#b0b0b0"/>
+      <stop offset=".25" stop-color="#808080"/>
+      <stop offset=".3125" stop-color="#4f4f4f"/>
+      <stop offset=".375" stop-color="#252525"/>
+      <stop offset=".4375" stop-color="#0a0a0a"/>
+      <stop offset=".5" stop-color="#000"/>
+      <stop offset=".5625" stop-color="#0a0a0a"/>
+      <stop offset=".625" stop-color="#252525"/>
+      <stop offset=".6875" stop-color="#4f4f4f"/>
+      <stop offset=".75" stop-color="#808080"/>
+      <stop offset=".8125" stop-color="#b0b0b0"/>
+      <stop offset=".875" stop-color="#dadada"/>
+      <stop offset=".9375" stop-color="#f5f5f5"/>
+      <stop offset="1" stop-color="#fff"/>
+    </linearGradient>
+    <linearGradient id="move" href="#wave" gradientTransform="translate(18 0)"/>
+    <linearGradient id="turn" href="#wave" gradientTransform="rotate(45 60 50)"/>
+    <linearGradient id="frequency" href="#wave" x2="73"/>
+    <linearGradient id="phase" href="#wave" gradientTransform="translate(13 0)"/>
+    <!-- Blend the wave into mid-gray with an approximately Gaussian envelope. -->
+    <radialGradient id="window" gradientUnits="userSpaceOnUse" cx="60" cy="50" r="50">
+      <stop stop-color="#808080" stop-opacity="0"/>
+      <stop offset=".1" stop-color="#808080" stop-opacity=".044"/>
+      <stop offset=".2" stop-color="#808080" stop-opacity=".165"/>
+      <stop offset=".3" stop-color="#808080" stop-opacity=".333"/>
+      <stop offset=".4" stop-color="#808080" stop-opacity=".513"/>
+      <stop offset=".5" stop-color="#808080" stop-opacity=".675"/>
+      <stop offset=".6" stop-color="#808080" stop-opacity=".802"/>
+      <stop offset=".7" stop-color="#808080" stop-opacity=".89"/>
+      <stop offset=".8" stop-color="#808080" stop-opacity=".944"/>
+      <stop offset=".9" stop-color="#808080" stop-opacity=".974"/>
+      <stop offset="1" stop-color="#808080"/>
+    </radialGradient>
+    <radialGradient id="shift" href="#window" cx="78" fx="78"/>
+    <radialGradient id="narrow" href="#window" gradientTransform="translate(30 0) scale(.5 1)"/>
+    <radialGradient id="short" href="#window" gradientTransform="translate(0 25) scale(1 .5)"/>
+  </defs>
+  <rect width="480" height="438" fill="white"/>
+  <rect x="8" y="6" width="464" height="122" rx="12" fill="#eef5fa"/>
+  <g font-family="sans-serif" font-size="18" fill="#172e42">
+    <g transform="translate(26 17)">
+      <rect width="120" height="100" rx="5" fill="url(#wave)"/>
+      <rect width="120" height="100" rx="5" fill="url(#window)" stroke="#808080" stroke-width="2"/>
+    </g>
+    <text x="166" y="43" font-size="19" font-weight="bold" fill="#195db2">기준 가보르 필터</text>
+    <text x="166" y="74">밝은 줄은 양수, 어두운 줄은 음수</text>
+    <text x="166" y="103">아래에서 한 값씩 바꿉니다.</text>
+    <g text-anchor="middle" font-weight="bold">
+      <g transform="translate(26 147)">
+        <rect width="120" height="100" rx="5" fill="url(#move)"/>
+        <rect width="120" height="100" rx="5" fill="url(#shift)" stroke="#808080" stroke-width="2"/>
+        <text x="60" y="126">오른쪽 이동</text>
+      </g>
+      <g transform="translate(180 147)">
+        <rect width="120" height="100" rx="5" fill="url(#turn)"/>
+        <rect width="120" height="100" rx="5" fill="url(#window)" stroke="#808080" stroke-width="2"/>
+        <text x="60" y="126">45° 회전</text>
+      </g>
+      <g transform="translate(334 147)">
+        <rect width="120" height="100" rx="5" fill="url(#wave)"/>
+        <rect width="120" height="100" rx="5" fill="url(#narrow)" stroke="#808080" stroke-width="2"/>
+        <text x="60" y="126">폭 절반</text>
+      </g>
+      <g transform="translate(26 294)">
+        <rect width="120" height="100" rx="5" fill="url(#wave)"/>
+        <rect width="120" height="100" rx="5" fill="url(#short)" stroke="#808080" stroke-width="2"/>
+        <text x="60" y="126">높이 절반</text>
+      </g>
+      <g transform="translate(180 294)">
+        <rect width="120" height="100" rx="5" fill="url(#frequency)"/>
+        <rect width="120" height="100" rx="5" fill="url(#window)" stroke="#808080" stroke-width="2"/>
+        <text x="60" y="126">주파수 2배</text>
+      </g>
+      <g transform="translate(334 294)">
+        <rect width="120" height="100" rx="5" fill="url(#phase)"/>
+        <rect width="120" height="100" rx="5" fill="url(#window)" stroke="#808080" stroke-width="2"/>
+        <text x="60" y="126">위상 180° 이동</text>
+      </g>
+    </g>
+  </g>
+</svg>

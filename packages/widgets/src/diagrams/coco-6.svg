@@ -1,0 +1,63 @@
+<svg xmlns="http://www.w3.org/2000/svg" lang="ko" xmlns:xlink="http://www.w3.org/1999/xlink" role="img" aria-labelledby="title desc" width="480" height="334" viewBox="0 0 480 334">
+  <title id="title">물체 하나마다 영역을 표시하는 방법</title>
+  <desc id="desc">왼쪽 탁자에 컵 두 개와 사과 한 개가 있습니다. 오른쪽에서는 위쪽 컵, 아래쪽 컵, 사과에 서로 다른 색을 칠했습니다. 컵 손잡이 안으로 보이는 배경은 칠하지 않았습니다.</desc>
+  <defs>
+    <g id="table">
+      <rect width="207" height="200" rx="11" fill="#eef5fa"/>
+      <path d="M0 51L207 27V189Q207 200 196 200H11Q0 200 0 189Z" fill="#faecd6"/>
+      <path d="M0 105L207 81M0 159L207 135M118 200L207 189" stroke="#ead2b3" stroke-width="2" fill="none"/>
+      <g fill="#d9c5ac">
+        <ellipse cx="132" cy="100" rx="38" ry="7"/>
+        <ellipse cx="67" cy="164" rx="41" ry="8"/>
+        <ellipse cx="151" cy="174" rx="32" ry="6"/>
+      </g>
+    </g>
+    <path id="mug" fill-rule="evenodd" d="M0 11C0 -3 64 -3 64 11L63 21C100 10 100 65 60 61L59 68C57 82 7 82 5 68ZM62 31L61 51C81 53 84 23 62 31Z"/>
+    <g id="cup">
+      <use xlink:href="#mug" fill="#fffdf8" stroke="#718ca4" stroke-width="2"/>
+      <path d="M5 36Q31 47 59 36L58 47Q32 57 6 47Z" fill="#8ab8cc"/>
+      <ellipse cx="32" cy="11" rx="28" ry="8" fill="#dbe7ed"/>
+      <ellipse cx="32" cy="13" rx="25" ry="6" fill="#714738"/>
+      <path d="M10 14Q19 9 28 10" fill="none" stroke="#ba8871" stroke-width="2" stroke-linecap="round"/>
+    </g>
+    <path id="fruit" d="M31 6C9 -6 -2 8 1 26C5 51 18 59 30 54C44 60 57 46 60 26C63 9 49 -7 31 6Z"/>
+    <path id="leaf" d="M29 5Q28 -12 50 -13Q46 4 29 5Z"/>
+    <path id="stem" d="M29 9Q28 0 22 -9" stroke-linecap="round" fill="none" stroke-width="4"/>
+  </defs>
+  <rect width="480" height="334" fill="white"/>
+  <g font-family="Noto Sans CJK KR, Malgun Gothic, Apple SD Gothic Neo, sans-serif" fill="#172e42" font-size="17">
+    <g text-anchor="middle" font-weight="700" font-size="19">
+      <text x="115" y="30">탁자 위 물체</text>
+      <text x="364" y="30">물체별 영역 주석</text>
+    </g>
+    <g transform="translate(11 47)">
+      <use xlink:href="#table"/>
+      <use xlink:href="#cup" transform="translate(97 19)"/>
+      <use xlink:href="#cup" transform="translate(98 83) scale(-1 1)"/>
+      <g transform="translate(116 118)">
+        <use xlink:href="#fruit" fill="#d86042"/>
+        <use xlink:href="#stem" stroke="#714738"/>
+        <use xlink:href="#leaf" fill="#42845b"/>
+        <path d="M10 21Q10 10 18 11" stroke="#ffa68b" fill="none" stroke-linecap="round" stroke-width="4"/>
+      </g>
+    </g>
+    <path d="M226 146H252M243 137L252 146L243 155" fill="none" stroke="#476580" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+    <g transform="translate(261 47)">
+      <use xlink:href="#table"/>
+      <use xlink:href="#mug" x="97" y="19" fill="#195db2"/>
+      <use xlink:href="#mug" transform="translate(98 83) scale(-1 1)" fill="#00735d"/>
+      <g transform="translate(116 118)" fill="#ae4b04">
+        <use xlink:href="#fruit"/>
+        <use xlink:href="#stem" stroke="#ae4b04"/>
+        <use xlink:href="#leaf"/>
+      </g>
+      <g text-anchor="middle" font-size="16" fill="white" font-weight="700">
+        <text x="129" y="65">컵 1</text>
+        <text x="66" y="129">컵 2</text>
+        <text x="146" y="152">사과</text>
+      </g>
+    </g>
+    <text x="240" y="282" text-anchor="middle" font-weight="700">같은 종류의 컵도 하나씩 구분합니다.</text>
+    <text x="240" y="313" text-anchor="middle">이 예에서는 물체가 보이는 부분만 칠했습니다.</text>
+  </g>
+</svg>

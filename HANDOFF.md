@@ -115,7 +115,12 @@
 
 55. 학습자가 SLAM에 관한 영문 위키백과, MIT의 두 자료와 UC Berkeley의 읽기 자료를 보냈습니다.
 
+56. 재배포 조건 때문에 발췌하지 못한 그림은 같은 개념을 설명하는 SVG와 React Three Fiber(r3f) 실습으로 만들어 달라고 요청했습니다.
+
 ## 상태
+
+- 51번과 56번을 함께 반영했습니다. [수업과 참고 자료 명단](content/lessons) 15개 페이지의 설명 99곳에서 그림과 출처를 바로 읽을 수 있습니다. PR #30에서 재배포 허락이 불분명했던 그림과 표 22개 및 칼만 필터와 SLAM의 참조 6개를 [수업용 SVG](packages/widgets/src/diagrams)로 새로 그렸습니다. 그림 설명에서 원문과 수업용 예시를 구분합니다. 발췌한 파일은 저자가 인용을 조건으로 사용을 허락한 Modern Robotics 그림과 Wikimedia Commons의 CC0, CC BY-SA 그림 두 개입니다. [그림의 출처와 이용 조건](content/lessons/sources.md)에 근거를 기록했습니다.
+- 형상공간 표 2.2, 카메라 투영 그림 39.5, 포텐셜 함수 그림 4.2에는 **3D로 살펴보기**가 있습니다. 버튼을 눌러야 React Three Fiber를 불러옵니다. WebGL 2를 사용할 수 없어도 SVG는 볼 수 있습니다. 두 사이트의 390 px와 1,280 px 화면에서 그림과 출처, 모형 조작을 확인했습니다.
 
 - 55번은 [SLAM 수업](content/lessons/slam.mdx)에서 표지 A를 다시 관측할 때 보이지 않는 B의 추정 위치도 바뀌는 이유를 설명했습니다. 두 표지가 있는 복도에서 공분산을 유지한 계산과 지운 계산을 비교합니다. [출처 목록](content/lessons/sources.md)에 논문 두 판의 차이와 강의 자료의 수식 정정 사항을 적었습니다. GNU Octave와 Scilab의 수치가 일치했습니다.
 

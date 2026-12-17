@@ -52,6 +52,8 @@ description: 로봇이 표지 A만 다시 봤는데 왜 보이지 않는 B의 �
 로봇이 여러 곳을 지나며 표지를 자기 위치에 대한 상대값으로 관측합니다.
 다른 곳에서 같은 표지를 다시 보면 두 위치 사이에 어떤 관계가 있어야 하는지 알 수 있습니다.
 
+<TextbookFigure number="slam-1" />
+
 ## 바퀴가 알려 준 이동 거리에는 오차가 있습니다
 
 [Modern Robotics 13.4절](https://hades.mech.northwestern.edu/images/7/7f/MR.pdf#page=564)에서는
@@ -106,6 +108,10 @@ $$
 
 [튜토리얼 102쪽 그림 2](https://web.mit.edu/2.166/www/handouts/SLAM_tutorial1.pdf#page=4)는
 표지의 위치 오차가 서로 연결되는 과정을 설명합니다.
+아래 그림에서 복귀한 로봇의 센서에는 B가 보이지 않습니다. 그래도 B와 로봇의 위치에 같은 이동 오차가 남아 있어서 A를 다시 보면 B의 위치도 바뀝니다.
+
+<TextbookFigure number="slam-2" />
+
 [MIT 강의 19쪽](https://web.mit.edu/16.412j/www/html/lectures/L3_Introduction%20to%20SLAM.pdf#page=19)처럼 로봇, A, B 순서로 위치를 세로로 쌓고
 **공분산(covariance)** 행렬에 오차의 관계를 기록합니다. 위첨자 $-$는 이번 관측을 반영하기 전을 뜻합니다.
 
@@ -236,9 +242,17 @@ $$
   회전이나 거리와 방향의 관측처럼 비선형 관계가 있으면 [확장 칼만 필터(EKF)](/lessons/kalman-filter)처럼 현재 추정값 근처에서 선형으로 근사합니다.
   이번 실습은 직선 위의 이동과 부호가 있는 상대 위치를 사용하므로 선형 칼만 필터로 계산할 수 있습니다.
 - **FastSLAM**은 [파티클 필터](/lessons/particle-filter)의 각 파티클에 이동 경로 하나와 그 경로에서 추정한 지도를 담습니다.
-  [UC Berkeley 튜토리얼 6쪽 식 (12)](https://people.eecs.berkeley.edu/~pabbeel/cs287-fa09/readings/Durrant-Whyte_Bailey_SLAM-tutorial-I.pdf#page=6)처럼
+  [UC Berkeley 튜토리얼 6쪽 식 (12)와 그림 4, 5](https://people.eecs.berkeley.edu/~pabbeel/cs287-fa09/readings/Durrant-Whyte_Bailey_SLAM-tutorial-I.pdf#page=6)처럼
   관측한 표지가 무엇인지 알고 표지별 사전분포와 측정 오차가 독립이라면, 경로 전체를 정해 둔 상태에서는 표지별로 따로 계산할 수 있습니다.
   A를 다시 보면 한 파티클 안에서는 A만 보정해도 됩니다. 대신 경로별 가중치가 달라져 여러 지도를 종합한 B의 추정값이 바뀔 수 있습니다.
+
+먼저 경로 하나를 고정한 뒤 A와 B의 관측이 각각 어디에 쓰이는지 따라가세요.
+
+<TextbookFigure number="slam-4" />
+
+이번에는 같은 관측을 두 경로에 적용합니다. 전진 후의 로봇 위치가 다르면 같은 거리에서 본 B도 지도에 서로 다르게 찍힙니다.
+
+<TextbookFigure number="slam-5" />
 
 ## GNU Octave와 Scilab으로 확인하기
 

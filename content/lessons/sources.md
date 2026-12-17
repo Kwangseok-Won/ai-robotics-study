@@ -20,6 +20,18 @@ description: 수업을 만들 때 참고한 사이트를 도메인별로 모으�
 5. 자료에서 틀린 곳을 찾으면 이 명단의 메모에 적습니다. 수업에는 맞는 내용만 옮깁니다.
 6. 수업을 고친 뒤 저장소 루트에서 `python tools/sources/check_sources.py`를 실행합니다. 수업에 실린 링크의 도메인이 이 명단에 없으면 실패합니다.
 
+## 그림의 출처와 이용 조건
+
+수업에서 인용한 그림은 해당 설명 옆에 있습니다. **수업용으로 다시 그린 그림**에는 원문의 개념을 설명하는 새 예시를 썼습니다. 그림에 쓰인 물체, 색, 좌표와 수치는 원문과 다를 수 있습니다. 형상공간, 카메라 투영, 포텐셜 함수는 **3D로 살펴보기**를 눌러 시점을 바꿀 수 있습니다.
+그림 아래의 링크로 원문을 확인할 수 있습니다. 그림을 다른 자료에 다시 실을 때는 다음 조건을 살펴보십시오.
+
+- [Modern Robotics 공개본 첫 쪽](https://hades.mech.northwestern.edu/images/7/7f/MR.pdf#page=1)은 서지 정보를 갖춰 인용하면 저자의 원본 그림을 다시 쓸 수 있다고 밝힙니다. 공개본 전체의 재배포는 제한합니다. 표 2.2의 네 가지 형상공간은 직접 그렸습니다.
+- [Foundations of Computer Vision 저작권 안내](https://visionbook.mit.edu/copyright.html)는 교재 전체에 CC BY-NC-ND 4.0을 적용합니다. 저자가 별도 허락을 받아 실은 자료는 적용 대상에서 제외합니다.
+- 영문 위키백과의 핀홀과 epipolar geometry 그림은 각각 [CC0 1.0](https://creativecommons.org/publicdomain/zero/1.0/)과 [CC BY-SA 3.0](https://creativecommons.org/licenses/by-sa/3.0/) 조건으로 사용했습니다. 원본과 같은 조건으로 WebP 파일을 제공합니다.
+- [Model Predictive Control의 판권면](https://sites.engineering.ucsb.edu/~jbraw/mpc/MPC-book-2nd-edition-4th-printing.pdf#page=4)은 복제에 출판사의 서면 허락을 요구합니다. 그림 2.2에서 다룬 입력 제한과 비용의 관계는 수업의 계산 예로 그렸습니다.
+- [Deep Learning의 FAQ](https://www.deeplearningbook.org/)는 책의 전자 파일 배포를 제한합니다. 이 책과 대학 강의 노트에서 그림만 따로 배포할 수 있다는 허락은 확인하지 못했습니다.
+- [YOLO v1](https://arxiv.org/abs/1506.02640v5)과 [COCO](https://arxiv.org/abs/1405.0312v3) 논문에 표시된 이용 조건은 arXiv에 논문을 배포할 권리를 부여합니다. 그림을 다른 곳에 실을 권한은 별도로 확인해야 합니다.
+
 ## 교재
 
 | 도메인                          | 자료                                                                 | 쓴 수업                               |
@@ -36,6 +48,13 @@ description: 수업을 만들 때 참고한 사이트를 도메인별로 모으�
 - 영상 길이: 수업 3의 Chapter 3.3.1 영상(6분 22초)은 위키의 [영상 목록](https://hades.mech.northwestern.edu/index.php/Modern_Robotics_Videos)에 적힌 길이입니다. 2026년 12월 5일 클라우드 세션에서는 YouTube의 영상 페이지가 CAPTCHA로 막혀서 YouTube에 보이는 길이를 확인하지 못했습니다. 영상 목록의 길이는 수업 2에 적은 길이보다 1초 긴 곳이 있습니다. 3.2.3절 Part 1은 2:04와 2분 3초, 3.3.3절은 5:00과 4분 59초입니다. 그래서 학습자의 PC에서 YouTube의 길이를 다시 확인합니다. 수업 4의 6장 영상 세 편(4분 3초, 5분 4초, 4분 47초)과 2.5절 영상(1분 35초)도 영상 목록에 적힌 길이입니다. 6장 재생목록의 13분 54초는 세 편의 합과 같습니다. 2026년 12월 6일에도 YouTube는 열어 보지 않았습니다.
 - 수업 4의 쪽: 2026년 12월 6일에 수업 4가 인용한 2장, 4장, 6장의 쪽을 두 판에서 비교했습니다. 2017년판의 PDF 쪽은 인쇄된 쪽에 18을 더한 값이고, 개정판은 20을 더한 값입니다. 그래서 4장과 6장은 PDF 쪽이 두 판에서 같고, 인쇄된 쪽은 개정판이 2쪽 작습니다. 예를 들어 6장 도입부는 2017년판 219쪽, 개정판 217쪽이고, PDF는 둘 다 237쪽입니다. 2장은 다릅니다. 예제 2.9와 그림 2.13은 두 판 모두 34쪽과 35쪽에 인쇄되어 있고, PDF 쪽은 2017년판 52, 53쪽, 개정판 54, 55쪽입니다. pdftotext로 뽑은 6장의 글을 쪽마다 비교했습니다. 두 판이 다른 곳은 그림 6.7의 첨자와 6.3절에서 식 (6.7) 다음 첫 문단뿐이고, 둘 다 아래 정오표의 항목을 고친 것입니다.
 - 수업 4와 정오표: 2026년 12월 6일에 두 정오표를 끝까지 읽었습니다. 2017년판 정오표는 판 번호(oldid) 25785(2020년 4월 14일 마지막 수정), 개정판 정오표는 26871(2024년 6월 25일)입니다. 이 위키는 판 번호를 붙인 주소(`index.php?title=...&oldid=...`)에 curl로 접속하면 HTTP 403을 돌려주어서 번호만 적습니다. 6장의 항목은 6.3절 식 (6.7) 다음 첫 문장(twist라고 부른 행렬은 twist의 se(3) 행렬 표현이라는 것), 그림 6.7의 첨자($\theta_0$은 $\theta^0$), 인쇄판의 쉼표 하나와 겹쳐 쓴 단어("corresponds to to")입니다. 수업 4가 인용한 그림 6.1, 식 (6.1)\~(6.6), 예제 2.9, 그림 2.13, 예제 4.2, 연습문제 4.2, 그림 4.12, 연습문제 6.1에 해당하는 항목은 없습니다.
+
+  ![SCARA의 joint 1, 2, 3 주위에는 회전 화살표가 있고 joint 4의 화살표는 아래를 향합니다. End-effector에는 위치 (x, y, z)와 방향 φ가 표시되어 있습니다.](../../packages/widgets/src/modern-robotics/figure-2-13.webp "figure:2.13")
+  ![연습문제 4.2의 홈 자세. 수평 링크 ℓ₁과 ℓ₂는 y₀ 방향으로 펴져 있고, 끝의 좌표계 {b}는 기준 좌표계 {0}보다 ℓ₀만큼 높습니다. 직동 joint 4의 양의 방향은 위쪽입니다.](../../packages/widgets/src/modern-robotics/figure-4-12.webp "figure:4.12")
+  ![그림 6.1(a). 고리 모양 작업공간에서 실선과 점선의 2R 팔이 같은 목표점에 닿습니다.](../../packages/widgets/src/modern-robotics/figure-6-1a.webp "figure:6.1")
+  ![그림 6.1(b). 두 링크와 목표점까지의 선분이 이루는 삼각형에 밑동의 각 α, 팔꿈치 안쪽 각 β, 목표 방향각 γ가 표시되어 있습니다.](../../packages/widgets/src/modern-robotics/figure-6-1b.webp "figure:6.1")
+  ![뉴턴 방법의 첫 단계에서 θ₀에 그은 접선이 가로축과 만나는 점을 다음 추정값 θ₁로 정합니다. 공개본은 반복 횟수를 아래 첨자로 표시합니다.](../../packages/widgets/src/modern-robotics/figure-6-7.webp "figure:6.7")
+
 - 강의 사이트: modernrobotics.northwestern.edu의 영상 페이지마다 영상의 대본(transcript)이 있습니다. 수업 4는 [6.2절 Part 2 페이지](https://modernrobotics.northwestern.edu/nu-gm-book-resource/6-2-numerical-inverse-kinematics-part-2-of-2/)를 링크합니다. 대본은 수치 역기구학을 "a 4-joint RRRP arm"에 적용하고, 4번 반복한 뒤 남은 오차가 눈에 보이지 않는다고 말합니다. 이 팔을 SCARA라고 부르지는 않습니다. 2026년 12월 6일 클라우드 세션에서 curl로 받았습니다.
 - 틀린 곳: 6장에서 찾은 세 곳이고, 두 정오표 모두에 없습니다(2026년 12월 6일 확인). 앞의 두 곳은 쪽 그림에서 문장을 확인했습니다.
   - 2017년판 221쪽(개정판 219쪽)의 "If $x^2 + y^2$ lies outside the range $[L_1 - L_2, L_1 + L_2]$ then no solution exists."는 길이의 제곱을 길이와 비교합니다. 219쪽이 적은 workspace의 반지름과 맞추면, $\sqrt{x^2 + y^2}$가 이 범위 밖에 있을 때 해가 없습니다. $L_1 < L_2$이면 안쪽 반지름이 $L_2 - L_1$이므로 $|L_1 - L_2| \le \sqrt{x^2 + y^2} \le L_1 + L_2$로 씁니다. 수업 4는 근호를 넣어 적고 이 문장을 경고 상자에 실었습니다.
@@ -46,22 +65,50 @@ description: 수업을 만들 때 참고한 사이트를 도메인별로 모으�
 - [파티클 필터 실습](/lessons/particle-filter)은 [13.4절 영상과 대본](https://modernrobotics.northwestern.edu/nu-gm-book-resource/13-4-odometry/)과 [2017년판 546\~548쪽](https://hades.mech.northwestern.edu/images/7/7f/MR.pdf#page=564)의 오도메트리(odometry)를 사용합니다. 바퀴가 미끄러지면 바퀴 회전량으로 계산한 위치에 오차가 쌓입니다. 546쪽은 외부 센서로 이 오차를 줄이는 방법으로 칼만 필터와 파티클 필터를 소개합니다. [그림 13.22와 식 (13.34)](https://hades.mech.northwestern.edu/images/7/7f/MR.pdf#page=565), 식 (13.35)에서 양쪽 바퀴가 나란히 구를 때의 이동 거리를 구했습니다. [첫 쪽의 그림 사용 안내](https://hades.mech.northwestern.edu/images/7/7f/MR.pdf#page=1)에 따라 원본 그림 아래에 출처를 적었습니다.
 - [칼만 필터 실습](/lessons/kalman-filter)은 [2017년판 13.4절 첫 문단](https://hades.mech.northwestern.edu/images/7/7f/MR.pdf#page=564)에서 제안한 오도메트리와 거리 센서의 결합을 직접 계산합니다. [13.4절 영상](https://youtu.be/eQ9E0Zvp9jw)과 [대본](https://modernrobotics.northwestern.edu/nu-gm-book-resource/13-4-odometry/)에서 바퀴 회전량으로 이동 거리를 구합니다. 교재 547쪽 그림 13.22와 식 (13.34), 548쪽 식 (13.35)를 사용합니다. 센서의 높이와 오차, 복도의 길이는 센서 두 가지를 비교하기 위해 정한 실습값입니다.
 - [SLAM 실습](/lessons/slam)은 [2017년판 13.4절](https://hades.mech.northwestern.edu/images/7/7f/MR.pdf#page=564)의 바퀴 이동과 표지 관측을 사용합니다. [공식 영상과 대본](https://modernrobotics.northwestern.edu/nu-gm-book-resource/13-4-odometry/) 및 547쪽 그림 13.22, 식 (13.34), 548쪽 식 (13.35)로 직진과 후진 거리를 구합니다. 표지의 위치까지 함께 추정하는 과정은 Durrant-Whyte와 Bailey의 튜토리얼과 MIT 16.412J 강의로 보충했습니다.
+
+  ![차체 중심에서 왼쪽과 오른쪽 바퀴까지의 거리는 각각 d입니다. 두 바퀴는 차체의 x축을 따라 앞으로 구릅니다.](../../packages/widgets/src/modern-robotics/figure-13-22.webp "figure:13.22")
+
 - [가상 퍼텐셜 필드 실습](/lessons/virtual-potential-fields)은 [10.6절 영상과 대본](https://modernrobotics.northwestern.edu/nu-gm-book-resource/10-6-virtual-potential-fields/)(5분 9초)과 [2017년판 386\~392쪽](https://hades.mech.northwestern.edu/images/7/7f/MR.pdf#page=404)(PDF 404\~410쪽)을 따릅니다. 영상 페이지의 HTML을 읽고 두 판의 PDF에서 10.6절 전체를 대조했습니다. 388쪽 그림 10.21은 세 장애물의 예입니다. 수업에서는 장애물을 둘로 줄이고 389쪽 식 (10.5) 아래의 영향 범위가 있는 퍼텐셜을 씁니다.
+
+  ![왼쪽에 작은 원 두 개, 오른쪽 아래에 큰 원 하나가 있습니다. 가운데 더하기 기호가 목표입니다. 퍼텐셜의 높이, 등고선과 힘의 방향을 비교하면 작은 원 두 개 왼쪽에도 주변보다 낮은 곳이 보입니다.](../../packages/widgets/src/modern-robotics/figure-10-21.webp "figure:10.21")
+
   - 대본 셋째 문단에서 힘과 기울기가 같다고 하는 부분에는 음수가 빠져 있습니다. 둘째 문단과 교재의 $F=-\nabla P$를 따릅니다. [2017년판 정오표 10장](https://hades.mech.northwestern.edu/index.php/Modern_Robotics_Errata,_First_Edition_Version_1#Chapter_10)은 387쪽 식 (10.4)와 10.6.4절의 감쇠 항을 $-B\dot q$로 고칩니다.
   - [개정판 정오표 10장](https://hades.mech.northwestern.edu/index.php/Modern_Robotics_Errata#Chapter_10)은 10.6.3절 두 번째 표시식의 미분 변수를 고칩니다. 제어점의 위치로 미분해야 그 점에 작용하는 힘을 얻습니다. 처음부터 $q$로 미분하면 자코비안의 전치가 이미 들어 있습니다.
+
 - 수업 5, 6의 쪽: 2017년판의 PDF 쪽은 인쇄된 쪽에 18을 더한 값입니다. 수업 5는 1장 3쪽, 정의 2.1(12쪽), 2.3절(23\~28쪽), 표 2.2(26쪽), 2.5절의 workspace 정의(33쪽), 10.1절(353쪽), 10.2.1절과 그림 10.2(358\~359쪽), 연습문제 10.2(398쪽)를 인용합니다. 수업 6은 10.2.3절(364쪽), 10.2.4절과 Algorithm 10.1(365\~368쪽), 10.4절(369\~370쪽), 그림 10.10과 10.11(371쪽), 10.6.2절(389쪽)을 인용합니다. 개정판의 쪽은 아직 비교하지 않았습니다.
 - 수업 5, 6과 정오표: 2026년 12월 8일에 두 정오표를 다시 끝까지 읽었습니다. 이날은 위키의 API와 curl이 HTTP 403을 돌려주었고, headless Chromium으로는 열렸습니다. 2017년판 정오표의 2장 항목은 명제 2.2(Grübler 공식)와 예제 2.3의 철자이고, 10장 항목은 식 (10.4)와 10.6.4절의 부호입니다. 개정판 정오표의 2장 항목은 그림 2.9의 왼쪽 그림에서 굵은 선분이 b의 괄호 밖으로 나가면 안 된다는 것이고, 10장 항목은 10.6.3절의 식입니다. 수업 5는 그림 2.9를 열린 구간과 직선의 위상이 같다는 설명에만 씁니다. 아래 수업 5, 6의 틀린 곳은 두 정오표에 없습니다.
+
+  ![양 끝이 열린 구간을 반원으로 구부리고 중심에서 뻗은 반직선으로 반원 위의 각 점을 직선 위의 한 점에 대응시킵니다.](../../packages/widgets/src/modern-robotics/figure-2-9.webp "figure:2.9")
+  ![평면 위의 점은 (2, 1), 구면 진자는 경도 30°와 위도 30°, 2R 로봇 팔은 토러스 위의 두 각 (0, π/2), 손잡이는 원기둥 옆면에서 직선 위치 1과 회전각 π/6으로 나타냈습니다. 각 공간의 주황색 점에서 파란 선을 따라가면 첫째 좌표만, 초록 선을 따라가면 둘째 좌표만 바뀝니다.](../../packages/widgets/src/diagrams/table-2-2.svg "figure:table-2.2")
+
 - 틀린 곳(수업 5): 2017년판 25쪽(2.3.1절)은 3차원 공간 속 강체의 형상공간을 $\mathbb{R}^3 \times S^2 \times S^1$로, 28쪽 각주 4는 회전 전체의 공간을 $S^2 \times S^1$로 씁니다. 차원 6은 맞지만 위상이 다릅니다. $SO(3)$는 3차원 실사영공간 $\mathbb{RP}^3$과 위상이 같고 기본군(fundamental group)의 원소가 2개입니다. $S^2 \times S^1$의 기본군은 정수 전체 $\mathbb{Z}$입니다(아래 영문 위키백과 3D rotation group). 영문 위키백과 Configuration space (physics), WPI RBE 550 L06 10쪽, Illinois ECE 470 1강의 5번 슬라이드는 $\mathbb{R}^3 \times SO(3)$로 씁니다. 수업 5는 이 내용을 경고 상자에 실었습니다.
 - 틀린 곳(수업 5): 27쪽의 "theses choices"는 "these choices"의 오타입니다. 4쪽과 2장 요약(37쪽)은 "implicit parametrization", 2.3.2절은 "implicit representation"이라고 써서 이름이 섞여 있습니다. 수업 5는 implicit representation(암시적 표현)으로 씁니다.
 - 틀린 곳(수업 6): 366쪽은 낙관적인 남은 비용을 쓰면 가장 짧은 경로를 얻는다고 씁니다("Using an optimistic cost-to-go ensures an optimal solution"). Algorithm 10.1의 9행은 CLOSED의 노드를 다시 열지 않으므로, 허용성(admissibility)만으로는 이것이 보장되지 않고 일관성(consistency)이 필요합니다. 노드 네 개의 반례(S와 A 사이 6, S와 B 사이 3, A와 B 사이 2, A와 G 사이 2, $h(B) = 4$, 나머지 $h = 0$)에서 Algorithm 10.1은 비용 8의 경로를 돌려주고, 가장 짧은 경로의 비용은 7입니다. 2026년 12월 8일에 Octave와 저장소의 TypeScript 구현으로 돌려 확인했습니다. 교재가 예로 드는 직선거리와 4방향 격자의 맨해튼 거리는 일관적이라서 교재의 예에는 영향이 없습니다. 수업 6의 반례 절에 실었습니다.
 - 부정확한 곳(수업 6): 366쪽은 남은 비용을 정확히 알면 A*가 꼭 필요한 만큼의 노드만 탐색한다고 씁니다. OPEN에서 값이 같은 노드를 꺼내는 순서에 따라 달라지는 말입니다. 수업 6은 $h$가 작은 노드를 먼저 꺼내므로 경로 위의 노드만 확장합니다.
 - 부정확한 곳(수업 6): 370쪽은 정수 계산을 위해 비용 5와 7을 쓸 수 있다고 씁니다. $7/5 = 1.4$는 $\sqrt{2}$보다 1.0% 작아서, 이때 유클리드 거리의 5배를 휴리스틱으로 쓰면 대각선 한 걸음을 $5\sqrt{2} \approx 7.07 > 7$로 크게 어림합니다. 옥타일 거리를 같은 비용으로 바꾼 식을 써야 합니다. 수업 6의 확인 문제 2입니다.
 - 빠진 곳(수업 6): 10.4절의 글은 joint 각도가 0과 $2\pi$에서 이어지는 것을 휴리스틱에 넣으라고 쓰지 않습니다. 10.4절 영상과 Illinois ECE 470 20강의 13번 슬라이드는 넣습니다. 수업 6은 각 축의 차이를 짧은 쪽으로 잽니다.
+
+  ![위쪽은 가운데 점의 상하좌우 이웃 4개를, 아래쪽은 대각선까지 포함한 이웃 8개를 선으로 연결합니다.](../../packages/widgets/src/modern-robotics/figure-10-10a.webp "figure:10.10(a)")
+  ![가로로 두 칸, 세로로 한 칸 떨어진 두 점 사이에서 유클리드 거리는 빗변의 길이이고 맨해튼 거리는 두 직각변의 길이의 합입니다.](../../packages/widgets/src/modern-robotics/figure-10-10b.webp "figure:10.10(b)")
+  ![2R 로봇 팔의 격자 경로가 왼쪽 아래 출발점에서 아래쪽 가장자리를 넘어 위쪽에서 이어지고 회색 장애물을 돌아 목표에 닿습니다.](../../packages/widgets/src/modern-robotics/figure-10-10c.webp "figure:10.10(c)")
+  ![가운데 목표 칸의 점수는 0입니다. 회색 장애물을 피해 상하좌우로 움직일 때 목표까지 필요한 최소 걸음 수가 각 칸에 적혀 있습니다.](../../packages/widgets/src/modern-robotics/figure-10-11.webp "figure:10.11")
+
 - 수업 5, 6의 Scene: 그림 10.2의 장애물 A, B, C는 삼각형입니다. 수업 5, 6은 원판 장애물을 그리는 Illinois ECE 470 20강을 따랐습니다. 그래서 형상공간 장애물의 모양과 격자점의 개수는 수업의 Scene에서 잰 값이고, 교재 그림과 비교하지 않습니다.
 - 수업 5, 6의 영상: 2.3.1절(4분 36초), 2.3.2절(3분 51초), 10.2.1절(4분 43초), 10.2.3절(2분 24초), 10.2.4절(9분 25초), 10.4절(4분 25초)입니다. 강의 사이트의 영상 페이지에는 길이가 없어서 2026년 12월 7일에 YouTube의 lengthSeconds 값을 적었습니다. 10.2.1절 영상은 그림 10.2의 연결 성분 세 개가 가장자리를 붙여 어떻게 이어지는지 설명합니다. 10.2.1절 페이지의 주소는 `10-2-c-space-obstacles/`이고 제목은 "10.2.1."로 시작합니다. 2.3.1절 영상은 위상이 같다는 것을 "smoothly deformed"로 말하고, 교재는 "continuously deformed"로 씁니다. 수업은 교재의 정의를 씁니다.
+
+  ![2R 로봇 팔이 삼각형 장애물 A, B, C를 피하는 동안의 자세와 두 joint 각도로 그린 형상공간의 경로가 같은 번호로 이어집니다.](../../packages/widgets/src/modern-robotics/figure-10-2.webp "figure:10.2")
+
 - 수업 7의 쪽: 수업 7은 3.4절(108\~109쪽), 12.1.7.2절과 예 12.7(480\~481쪽), 12.1.7.3절(482\~483쪽), 12.2.1절(484\~487쪽), 12.2.2절(487\~489쪽), 12.2.3절(489\~491쪽), 정리 12.8(491쪽), 12.2.3.2절(494쪽)을 인용합니다. 2017년판의 PDF 쪽은 인쇄된 쪽에 18을 더한 값입니다. 개정판에서는 그림 12.22가 492쪽, 12.2.3.2절이 496쪽에 있습니다. 2026년 12월 15일에 pdftotext로 뽑은 두 판의 글에서 쪽 머리말과 쪽 끝의 판 표시로 확인했습니다.
 - 수업 7과 정오표: 2026년 12월 15일에 두 정오표를 다시 끝까지 읽었습니다. 2017년판 정오표의 12장 항목은 세 개입니다. 예 12.4의 렌치 성분을 $(f_x, f_y, m_z)$ 순서로 잘못 적었다는 것(맞는 순서는 $(m_z, f_x, f_y)$), 그림 12.14 설명의 "rotation if possible"("rotation is possible"이 맞음), 온라인판 예 12.11의 문장입니다. 개정판 정오표에는 12장 항목이 없습니다. 수업 7이 인용한 식 (3.93), (12.14), (12.16), 예 12.7, 그림 12.18, 12.19, 12.22, 정리 12.8에 해당하는 항목은 없습니다.
+
+  ![(a)부터 (c)까지는 삼각형을, (d)와 (e)는 세로와 가로로 긴 타원을, (f)는 양쪽이 오목한 물체를 손가락으로 잡습니다.](../../packages/widgets/src/modern-robotics/figure-12-14.webp "figure:12.14")
+  ![(a)는 접촉 법선을 축으로 하는 마찰 원뿔입니다. (b)는 옆에서 본 마찰각 α를, (c)는 원뿔 안에 꼭 맞는 사각뿔을 보여 줍니다.](../../packages/widgets/src/modern-robotics/figure-12-18.webp "figure:12.18")
+  ![윗줄은 원판과 바닥이 한 점에서 접촉할 때의 마찰 원뿔과 렌치 원뿔입니다. 아랫줄은 두 접촉점의 마찰 원뿔과 네 모서리 렌치가 만드는 합성 렌치 원뿔입니다.](../../packages/widgets/src/modern-robotics/figure-12-19.webp "figure:12.19")
+
 - 틀린 곳(수업 7): 그림 12.22의 설명(2017년판 490쪽, 개정판 492쪽)은 두 손가락으로 정삼각형을 force closure로 쥘 수 있는 조건을 "µ ≥ tan 30° ≈ 0.577"로 씁니다. $\mu = \tan 30°$이면 두 마찰 원뿔의 위쪽 모서리가 정확히 수평이라서 위를 향하는 렌치가 없고, (12.14)에 해가 없습니다. 맞는 조건은 $\mu > \tan 30°$입니다. 같은 쪽 12.2.3.1절의 line of sight도 두 접촉점을 잇는 직선이 두 마찰 원뿔의 안쪽(inside)에 있을 것을 요구합니다. 아래 Stanford CS237B 16쪽판 노트 7쪽의 방주 14도 원점이 grasp wrench space의 경계에 있으면 force closure가 아니라고 씁니다. 2026년 12월 15일에 Octave 8.4.0의 `glpk`로 (12.14)를 풀어 $\mu = \tan 30°$에서는 해가 없고 그보다 조금 크면 해가 있는 것을 확인했습니다(`packages/kinematics/fixtures/friction.json`의 `triangle.boundary`). 저장소의 TypeScript와 수업의 행렬식 공식도 같은 결과를 줍니다. 두 판의 정오표에 없습니다. 수업 7은 이 내용을 경고 상자에 실었습니다.
+
+  ![두 손가락으로 정삼각형을 쥡니다. (a)에서는 두 마찰 원뿔이 좁고, (b)에서는 두 접촉점을 잇는 점선이 양쪽 원뿔 안을 지납니다.](../../packages/widgets/src/modern-robotics/figure-12-22.webp "figure:12.22")
+
 - 수업 7의 영상: 강의 사이트의 12.1.7절, 12.2.1절, 12.2.2절, 12.2.3절 영상 페이지를 링크합니다. 2026년 12월 15일 클라우드 세션에서 curl로 받아 12.1.7절, 12.2.1절, 12.2.3절의 대본을 끝까지 읽었습니다. 12.2.1절 대본은 사각뿔 근사를 원뿔보다 작은 근사("an underapproximation")라고 부르고, 테플론이나 얼음은 마찰 계수가 0에 가깝고 고무는 1 근처라고 말합니다. 12.2.3절 대본은 force closure가 접촉 위치, 접촉 법선, 마찰 계수에만 달려 있다고 말하고, 손가락 끝이 말랑하면 두 손가락으로도 공간의 force closure를 만들 수 있다고 덧붙입니다. 12.2.2절 페이지는 제목만 확인했습니다. 영상 길이는 적지 않았습니다. 같은 날 YouTube 영상 페이지가 클라우드 세션에는 Google의 자동 요청 차단 페이지(HTTP 429)를, 학습자 PC에는 봇이 아님을 확인하라는 로그인 요구(`LOGIN_REQUIRED`)를 돌려주어 그 자리에서 멈췄습니다.
 - 선행지식: 위키의 Prerequisites 절에 교재를 읽는 데 필요한 배경 지식이 있습니다. 위키는 선형대수 복습 부록(Modern Robotics Linear Algebra Review)도 함께 제공합니다.
 - Deep Learning 교재: 쪽수는 deeplearningbook.org 웹판(HTML)에 찍힌 쪽 번호입니다. 2026년 12월 5일에 1장, 9장, 12장을 받아 쪽 번호를 확인했습니다. 9장은 326\~366쪽, 12장은 438\~481쪽이고, 12.2절(Computer Vision)은 447쪽에서 시작합니다. 수업 1의 더 읽을거리에 그림 1.2(6쪽)를 넣었습니다. 9.1절(328쪽)은 아래 위키백과 Feature (computer vision) 문서의 메모에서 인용합니다. 아래 참고만 하는 자료의 설명을 대조할 때도 이 교재를 썼습니다. 같은 곳의 PDF 인쇄본 쪽은 아래 표에 있습니다.
@@ -99,6 +146,13 @@ description: 수업을 만들 때 참고한 사이트를 도메인별로 모으�
 | 12장                           | 438\~481 |   443\~485 |
 | 12.2절 첫 쪽                   |      447 |        452 |
 | 그림 12.2                      |      452 |        457 |
+
+![세 개의 은닉층이 짧은 선, 모서리와 윤곽, 바퀴와 창문 같은 부분을 차례로 찾습니다. 출력층은 그림 속 물체를 트럭으로 분류합니다.](../../packages/widgets/src/diagrams/dl-1-2.svg "figure:dl-1.2")
+![인공지능 안에 machine learning이, 그 안에 표현 학습이, 표현 학습 안에 deep learning이 있습니다. 깊은 신경망은 여러 단계의 표현을 학습합니다.](../../packages/widgets/src/diagrams/dl-1-4.svg "figure:dl-1.4")
+![입력 1, 3, 2, 0, 4에서 이웃한 값의 차를 구하면 2, −1, −2, 4입니다. ReLU로 음수를 0으로 바꾼 뒤 두 칸씩 최댓값을 고르면 2와 4가 남습니다.](../../packages/widgets/src/diagrams/dl-9-7.svg "figure:dl-9.7")
+![위의 기준 필터에서 한 번에 한 값만 바꿉니다. 중심을 옮기거나 줄을 기울이고, 감싸는 영역을 가로 또는 세로로 좁힙니다. 주파수를 높이면 줄 간격이 줄고 위상을 반 주기 옮기면 밝고 어두운 부분이 뒤바뀝니다.](../../packages/widgets/src/diagrams/dl-9-18.svg "figure:dl-9.18")
+![직접 만든 예에서 왼쪽이 0, 오른쪽이 1인 두 줄의 입력에 세로 경계를 찾는 커널을 적용하면 2, 가로 경계를 찾는 커널을 적용하면 0입니다. 빨강과 파랑의 차이로 만든 입력에서는 세로 경계의 반응이 4입니다.](../../packages/widgets/src/diagrams/dl-9-19.svg "figure:dl-9.19")
+![밝기가 100, 120, 140인 구간이 세 칸씩 있습니다. 전체 평균을 기준으로 정규화하면 세 구간의 밝기가 달라집니다. 이웃 세 칸을 기준으로 정규화하면 밝기가 일정한 곳은 회색이고 경계 양옆은 어둡거나 밝아집니다.](../../packages/widgets/src/diagrams/dl-12-2.svg "figure:dl-12.2")
 
 ## 보충 자료
 
@@ -166,6 +220,9 @@ description: 수업을 만들 때 참고한 사이트를 도메인별로 모으�
   - 틀린 곳: Projective reconstruction theorem 절의 Proof는 한쪽 방향만 보입니다. 공간을 homography $H$로 바꾸고 camera matrix를 $PH^{-1}$, $P'H^{-1}$로 바꿔도 같은 image 점이 나온다는 것입니다. 정리의 내용인 반대 방향, 곧 같은 $F$에서 얻은 reconstruction은 모두 실제 장면과 projective transformation만큼만 다르다는 것은 증명하지 않습니다.
 - Feature (computer vision): image의 내용에 관한 정보 조각을 feature라고 하고, 정확한 정의는 문제마다 다르다고 씁니다. 종류로 edge, corner(interest point), blob, ridge를 들고, feature detector(Canny, Sobel, Harris, Shi-Tomasi, FAST, LoG, DoG, MSER 등)가 어떤 종류를 찾는지 표로 정리합니다. feature 주변을 기술한 값을 feature descriptor(feature vector)라고 하고, 여러 image의 descriptor를 맞춰 서로 대응하는 점을 찾습니다(Matching 절). Fundamental matrix 문서가 쓰는 점의 짝이 이 단계에서 나옵니다.
   - Deep Learning 교재와 이어지는 곳: 그림 1.2(웹판 6쪽)는 deep learning 모델의 첫 hidden layer가 edge를, 둘째가 corner와 contour를, 셋째가 물체의 부분을 찾는 모습으로 그립니다. 9.1절(328쪽)은 컨볼루션(convolution)의 출력을 피처 맵(feature map)이라고 부릅니다. 이 문서의 feature image와 비슷한 개념입니다.
+
+    ![세 개의 은닉층이 짧은 선, 모서리와 윤곽, 바퀴와 창문 같은 부분을 차례로 찾습니다. 출력층은 그림 속 물체를 트럭으로 분류합니다.](../../packages/widgets/src/diagrams/dl-1-2.svg "figure:dl-1.2")
+
   - Modern Robotics와 이어지는 곳: Representation 절의 averageability는 edge의 방향을 각도 하나로 나타내면 최댓값에서 최솟값으로 넘어가는 곳에서 값이 끊긴다고 씁니다. 그래서 비슷한 두 방향의 평균이 두 방향 어디에도 가깝지 않을 수 있습니다. 교재 2.3.2절(27\~28쪽)은 위도와 경도 같은 explicit parametrization에서 작은 이동이 좌표의 큰 변화가 되는 특이점(singularity)이 생긴다고 설명합니다. 경도의 범위를 [−180°, 180°)로 두는 예도 같은 쪽에 있습니다. 교재는 회전행렬처럼 제약을 둔 implicit representation으로 이 문제를 피합니다. 수업 1의 말단장치 방향 $\phi$도 각도 하나입니다.
   - 틀린 곳은 찾지 못했습니다. Corners 절과 Averageability 절에 citation needed 표시가 하나씩 있습니다.
 - Essential matrix: intrinsic parameters를 아는(calibrated) 카메라 두 대의 normalized image coordinates $\mathbf{y}$, $\mathbf{y}'$이 $\mathbf{y}'^{\mathsf T}E\mathbf{y} = 0$을 만족하는 3×3 행렬입니다. 회전행렬과 반대칭 행렬의 곱이므로 singular value 두 개가 같고 하나는 0입니다. 서로 대응하는 점에서 $E$를 추정한 뒤 SVD로 두 카메라의 상대적인 회전과 평행이동(translation)을 구하는 방법도 있습니다.
@@ -176,16 +233,23 @@ description: 수업을 만들 때 참고한 사이트를 도메인별로 모으�
 - Fundamental matrix (computer vision)의 덧붙인 메모(2026년 12월 5일, 수업 3): "Its kernel defines the epipole"은 어느 image의 epipole인지 밝히지 않습니다. $F\mathbf{e} = 0$의 $\mathbf{e}$는 첫째 image의 epipole이고, 둘째 image의 epipole은 $F^{\mathsf T}\mathbf{e}' = 0$의 해입니다. 수업 3은 두 식을 모두 적었습니다. 같은 논문(Tatar, 2019)을 이 문서는 20호 1\~19쪽으로, Epipolar geometry 문서는 23호 8879\~8898쪽으로 인용합니다.
 - 로봇 비전 문서 여섯 편은 2026년 12월 5일에 수업 3을 만들며 처음부터 끝까지 읽었습니다. Pinhole camera model, Camera matrix, Camera resectioning, Epipolar geometry, Perspective-n-Point, Eight-point algorithm입니다. 인용한 문장은 받은 wikitext에 그대로 있는지 스크립트로 확인했습니다. 여섯 편 모두 다른 문서의 일부를 옮겨 오지 않습니다(excerpt 없음).
 - Pinhole camera model: optical axis를 X3 축으로 두고, 실제 image plane은 원점 뒤 거리 $f$에 있다고 씁니다. 그때의 사상은 $y = -(f/x_3)(x_1, x_2)$이고, perspective projection 뒤에 image plane 안에서 180° 회전한 것과 같습니다. 원점 앞 거리 $f$에 둔 virtual image plane에서는 부호가 없는 $y = (f/x_3)(x_1, x_2)$를 얻습니다. 수업 3의 pinhole camera model 절이 이 설명을 따릅니다. intrinsic matrix, extrinsic parameters, 렌즈 왜곡의 모델은 다루지 않습니다.
-  - 틀린 곳: 그림 설명이 그림의 좌표축이 left-handed라고 스스로 적습니다. 그래서 수업 3은 이 그림을 쓰지 않습니다.
+  - 그림의 축은 왼손 좌표계를 이룹니다. 수업 3은 [KYN과 N3bulous의 그림](https://commons.wikimedia.org/wiki/File:Pinhole.svg)에서 핀홀과 실제 image plane의 위치를 비교합니다. 투영식은 수업의 오른손 좌표계로 계산합니다.
+
+    ![오른쪽 위의 점 P에서 나온 빛이 핀홀 O를 지나 왼쪽 아래의 실제 영상면 위 점 Q에 닿습니다.](../../packages/widgets/src/reference-figures/wiki-pinhole.webp "figure:wiki-pinhole")
+
   - 틀린 곳: principal point를 image center라고도 부릅니다. Camera resectioning 문서가 쓰듯이 principal point는 image의 가운데에 있는 것이 이상적일 뿐이고, 실제 카메라에서는 가운데와 다를 수 있습니다. homogeneous coordinates가 유도를 간단하게 한다는 문장에는 2007년부터 citation needed 표시가 있습니다.
 - Camera matrix: 3×4 camera matrix는 0이 아닌 수를 곱해도 같은 camera matrix이므로 자유도가 11이라고 씁니다. 카메라 좌표 $x = Rx' + t$의 $R$, $t$는 월드 좌표를 카메라 좌표로 바꿉니다. 카메라의 원점은 camera matrix의 null space에 있고, 그 위치는 $-R^{-1}t$입니다. 2026년 12월 5일에 수치로 확인했습니다. 수업 3의 camera matrix 절과 확인 문제 4가 이 문서를 인용합니다.
   - 틀린 곳: intrinsic matrix $K$가 나오지 않습니다. 일반 camera matrix를 임의의 2차원 homography $H$로 $C = H[R \mid t]$라고 써서, 자유도가 11인 대상에 변수 14개를 씁니다. 카메라의 원점이 image의 모든 점으로 간다는 문장은 부정확합니다. $Cn = 0$은 image의 점을 나타내지 못하므로 카메라의 원점은 image에 찍히지 않습니다. 같은 절에서 축 이름이 X3과 z axis로 섞입니다.
 - Camera resectioning: $[wu\ wv\ w]^{\mathsf T} = K[R\ T][x_w\ y_w\ z_w\ 1]^{\mathsf T}$를 $w$로 나눠 pixel 좌표를 얻습니다. $K$의 intrinsic parameters 다섯 개($\alpha_x$, $\alpha_y$, $\gamma$, $u_0$, $v_0$)를 설명하고, $\alpha_x = f m_x$에서 $m_x$는 pixel 폭의 역수라고 씁니다. $T$는 월드 좌표계의 원점을 카메라 좌표계에서 본 좌표이고 카메라의 위치는 $-R^{\mathsf T}T$인데, $T$를 카메라의 위치로 잘못 아는 경우가 많다고 경고합니다. 렌즈 왜곡은 선형 모델에 넣을 수 없다고 쓰고, Zhang의 방법은 무늬를 찍은 image가 적어도 세 장(intrinsic parameters 일부를 알면 두 장) 필요하다고 씁니다. 수업 3의 calibration 문단이 이 문서를 따릅니다. $w$가 카메라 좌표계의 깊이와 같다는 것은 문서에 없어서 수치로 확인했습니다. 수업 1의 Pose (computer vision) 메모는 이 문서의 첫 부분만 다뤘고, 이번에 전체를 읽었습니다.
   - 틀린 곳: Zhang's method의 Derivation 절은 $(h_1 + jh_2)^{\mathsf T}\omega(h_1 + jh_2)$를 $h_1^{\mathsf T}\omega h_1 + j\,h_2^{\mathsf T}\omega h_2$로 전개합니다. $\omega$가 대칭이고 $j^2 = -1$이므로 바른 전개는 $(h_1^{\mathsf T}\omega h_1 - h_2^{\mathsf T}\omega h_2) + 2j\,h_1^{\mathsf T}\omega h_2$입니다. 그래서 image 한 장이 주는 두 조건은 $h_1^{\mathsf T}\omega h_2 = 0$과 $h_1^{\mathsf T}\omega h_1 = h_2^{\mathsf T}\omega h_2$입니다. 실제 $H = K[r_1\ r_2\ t]$와 $\omega = K^{-\mathsf T}K^{-1}$을 넣으면 문서의 식은 $1 + j$, 바른 식은 0이 됩니다.
   - 부정확한 곳: 첫 문단은 이 과정이 기본적으로(basically) 카메라의 자세를 정한다고 쓰지만, 바로 뒤 문장과 본문은 intrinsic parameters도 정한다고 씁니다.
-- Epipolar geometry: 두 카메라의 원점을 잇는 직선이 각 image plane과 만나는 점이 epipole이고, 한 image의 epipolar line은 모두 그 image의 epipole을 지난다고 씁니다. 대응하는 점은 알려진 epipolar line 위에 있어야 하므로 찾는 범위가 직선 하나로 줄어듭니다. 두 image plane이 한 평면에 있으면 epipolar line이 두 원점을 잇는 직선과 평행하고, image의 가로줄과 맞출 수 있다고 씁니다(image rectification). 수업 3의 실습 2가 이 배치에서 시작합니다. 식은 없고 Fundamental matrix와 Essential matrix 문서로 넘깁니다.
+- Epipolar geometry: 두 카메라의 원점을 잇는 직선이 각 image plane과 만나는 점이 epipole이고, 한 image의 epipolar line은 모두 그 image의 epipole을 지난다고 씁니다. 대응하는 점은 알려진 epipolar line 위에 있어야 하므로 찾는 범위가 직선 하나로 줄어듭니다. 두 image plane이 한 평면에 있으면 epipolar line이 두 원점을 잇는 직선과 평행하고, image의 가로줄과 맞출 수 있다고 씁니다(image rectification). 수업 3의 실습 2가 이 배치에서 시작합니다. 식은 없고 Fundamental matrix와 Essential matrix 문서로 넘깁니다. [Arne Nordmann의 그림](https://commons.wikimedia.org/wiki/File:Epipolar_geometry.svg)에서 오른쪽의 빨간 직선이 그 예입니다.
+
+  ![왼쪽 카메라에서 한 점으로 보이는 X, X₁, X₂, X₃가 오른쪽 가상 영상면에서는 epipole을 지나는 빨간 직선 위의 서로 다른 네 점으로 보입니다.](../../packages/widgets/src/reference-figures/wiki-epipolar.webp "figure:wiki-epipolar")
+
   - 틀린 곳: epipolar constraint로 두 점이 같은 3차원 점에 대응하는지 시험할 수 있다고 씁니다. 같은 epipolar line 위의 점은 모두 이 조건을 통과하므로 이 조건은 필요조건입니다. Essential matrix 문서는 이 관계가 if and only if가 되지 못한다고 적습니다.
   - 틀린 곳: "O_L–X_L line"은 3차원 점 X를 지나는 O_L–X여야 합니다. "e_L–X_L = e_R–X_R"은 바로 앞에서 소문자 x_L, x_R로 쓴 image의 점을 대문자로 적었습니다. 두 projection line이 X에서 정확히 만난다는 문장은 잡음이 없을 때만 성립합니다.
+
 - Perspective-n-Point: $K$를 알 때 3차원 점 $n$개와 그 image 점의 짝에서 카메라의 자세(6 자유도)를 구하는 문제입니다. 식은 $s\,p_c = K[R \mid T]\,p_w$이고, $s$가 그 점의 깊이라는 것은 수치로 확인했습니다. 점 3개(P3P)가 가장 적은 경우이고 답이 최대 4개이며, 잡음이 작으면 넷째 점으로 고른다고 씁니다. 점들은 한 직선 위에 있으면 안 되고, outlier에는 RANSAC을 함께 쓴다고 씁니다. 2026년 12월 5일에 P3P의 연립방정식을 코사인 법칙과 맞춰 보고, 양의 해가 정확히 4개인 배치를 찾았습니다. 수업 3의 자세 추정 절이 이 문서를 따릅니다.
   - 틀린 곳: $R$과 $T$를 카메라의 회전과 평행이동이라고 부르지만, 식에서는 월드 좌표를 카메라 좌표로 바꿉니다. 카메라의 위치는 $-R^{\mathsf T}T$입니다. Camera resectioning 문서가 경고하는 혼동과 같아서 수업 3의 본문에 바른 뜻을 적었습니다.
   - 틀린 곳: EPnP 절은 카메라 좌표계의 3차원 점 $p^c_i$, $c^c_j$를 image의 점이라고 부릅니다. 두 선형 방정식은 같은 문서의 $K$에 있는 skew $\gamma$를 빠뜨려서 $\gamma \ne 0$이면 성립하지 않습니다($\gamma = 15$ pixel일 때 residual 18.4). "N can range from 0 to 4"에서 $N = 0$은 나올 수 없습니다. 실제 control point가 언제나 그 null space에 있기 때문입니다. EPnP 논문을 2008년 논문이라고 쓰지만 인용한 판은 2009년(IJCV 81권)입니다. "planar and non-planar control points"의 control points는 reference points여야 합니다. control point는 가상의 점입니다.
@@ -252,7 +316,7 @@ description: 수업을 만들 때 참고한 사이트를 도메인별로 모으�
 ### floating-ui.com
 
 - [Floating UI의 React 문서](https://floating-ui.com/docs/react)를 curl로 받아 끝까지 읽었습니다. 링크와 그림의 미리보기에 `useFloating`을 씁니다. 미리보기가 열린 동안에는 `autoUpdate`로 화면 크기와 스크롤 위치의 변화를 반영합니다.
-- 미리보기의 제목과 설명은 수업과 이 명단의 내용을 사용합니다. 교재 링크가 본문 그림과 같은 PDF 쪽을 가리키면 그 그림도 표시합니다.
+- 미리보기의 제목과 설명은 수업과 이 명단의 내용을 사용합니다. 그림 아래의 출처에는 해당 그림을 표시합니다. 본문에서 PDF 쪽을 가리키는 링크에는 그 쪽의 그림이 페이지에 하나만 있을 때 그림을 표시합니다.
 
 ### codemirror.net, code.haverbeke.berlin
 
@@ -300,6 +364,9 @@ MIT OpenCourseWare입니다.
 
 - Harvard CS 281에 올라온 Eric A. Wan과 Rudolph van der Merwe의 [The Unscented Kalman Filter for Nonlinear Estimation](https://groups.seas.harvard.edu/courses/cs281/papers/unscented.pdf)입니다. 2000년 IEEE Adaptive Systems for Signal Processing, Communications, and Control Symposium 논문집 153\~158쪽에 실렸습니다. DOI는 [10.1109/ASSPCC.2000.882463](https://doi.org/10.1109/ASSPCC.2000.882463)입니다. PDF에는 수업 학기가 적혀 있지 않습니다. 2026년 12월 17일에 curl로 받아 pdftotext로 6쪽을 끝까지 읽었습니다. 추출할 때 빠진 수식과 그림은 pdftoppm으로 각 쪽을 열어 확인했습니다. 아래 쪽수는 PDF 기준입니다.
 - [2쪽 식 (8)\~(14)](https://groups.seas.harvard.edu/courses/cs281/papers/unscented.pdf#page=2)는 예측한 상태를 관측값과 예상 관측값의 차이로 보정하는 과정과 EKF의 1차 근사를 설명합니다. [3쪽 그림 1과 식 (15)\~(18)](https://groups.seas.harvard.edu/courses/cs281/papers/unscented.pdf#page=3)은 $L$차원에서 정한 $2L+1$개의 점(sigma points)을 비선형 함수에 넣고, 그 결과에 가중치를 적용해 평균과 공분산을 근사합니다. 그림 1은 2차원이므로 점이 5개입니다.
+
+  ![서로 독립인 x와 y는 각각 평균 0, 분산 0.5인 정규분포를 따릅니다. 다섯 점을 (x, y + x²)로 옮깁니다. 가로축 양 끝 두 점이 1만큼 올라갑니다. 출력의 세로 좌표 평균과 분산은 실제로 0.5와 1입니다. EKF는 0과 0.5, UKF는 0.5와 1.25로 예측합니다.](../../packages/widgets/src/diagrams/ukf-1.svg "figure:ukf-1")
+
 - 식 (15)에서 $\lambda=\alpha^2(L+\kappa)-L$입니다. 논문은 $\alpha$에 작은 양수의 예로 $10^{-3}$을 들고, 보통 $\kappa=0$을 쓰며 정규분포에는 $\beta=2$가 적합하다고 설명합니다. 가운데 점의 가중치는 평균을 구할 때와 공분산을 구할 때 다를 수 있습니다.
 - [4쪽 알고리즘 3.1](https://groups.seas.harvard.edu/courses/cs281/papers/unscented.pdf#page=4)은 상태와 두 잡음을 한 벡터에 담습니다. 아래 설명에서 두 잡음의 공분산을 모두 $P_v$로 적었습니다. 1쪽 식 (1), (2)와 4쪽의 초기 공분산 행렬을 보면 측정 잡음의 공분산은 $P_n$입니다. 잡음을 이미 점에 포함했다면 그 분산을 다시 더하지 않습니다.
 
@@ -315,10 +382,18 @@ MIT OpenCourseWare입니다.
   - 2\~3쪽은 칼만 필터(Kalman filter)의 예측과 보정을 설명합니다. 7\~11쪽은 비선형 함수에서 입력의 분산이 커질 때 평균 근처의 접선으로 출력을 예측하면 생기는 오차를 보여 줍니다. 23쪽은 EKF의 식입니다. 3쪽과 23쪽은 초기 시점이 0이고 $t$에서 $t+1$로 예측하므로 첫 반복은 $t=0$에서 시작합니다. 슬라이드에는 1부터라고 적혀 있습니다.
   - 25\~28쪽은 같은 함수에 여러 점(sigma points)을 넣는 UKF와 EKF를 비교합니다. [30쪽](https://people.eecs.berkeley.edu/~pabbeel/cs287-fa13/slides/EKF_UKF.pdf#page=30)과 [2012년판 16쪽 위](https://people.eecs.berkeley.edu/~pabbeel/cs287-fa12/slides/EKF_UKF.pdf#page=16)는 원래의 unscented transform에서 정규분포에 $n+\kappa=3$을 제안합니다. 1차원에서 평균이 $\mu$, 분산이 $P$이면 가운데 점 $\mu$의 가중치는 $2/3$, 양쪽 점 $\mu\pm\sqrt{3P}$의 가중치는 각각 $1/6$입니다. 32쪽의 퀴즈는 접선이 수평일 때 입력의 불확실성이 출력에 미치는 영향을 EKF가 놓치는 예입니다.
   - [34쪽](https://people.eecs.berkeley.edu/~pabbeel/cs287-fa13/slides/EKF_UKF.pdf#page=34)과 [2012년판 17쪽 위](https://people.eecs.berkeley.edu/~pabbeel/cs287-fa12/slides/EKF_UKF.pdf#page=17)는 _Probabilistic Robotics_ 표 3.4를 인용합니다. 2행의 운동 모델에 넣을 값은 아직 구하지 않은 평균 $\mu_t$ 대신 입력 $u_t$입니다. 4행에서 이동 오차의 공분산을 더하고 5행에서 그 결과로 점을 새로 정한 뒤 6행에서 관측 모델에 넣습니다. 이 표는 이동 오차와 관측 오차의 공분산을 각각 $R_t,Q_t$로 씁니다. 2\~3쪽과 23쪽은 각각 $Q_t,R_t$로 씁니다.
+
+    ![3 m에서 1 m 전진합니다. 이동 오차 분산 Q를 더한 예측 분산 1 m²로 3, 4, 5 m에 세 점을 새로 잡습니다. 세 점에서 구한 거리의 분산에 측정 오차 분산 R을 더하고, 센서값 3 m로 위치를 약 2.806 m로 보정합니다.](../../packages/widgets/src/diagrams/ukf-3-4.svg "figure:ukf-3-4")
+
   - 17쪽에서 $n$차원 입력을 $p$차원 출력으로 보내는 행렬 $A$의 크기는 $p\times n$입니다. 19쪽 마지막의 잡음을 생략한 관측식은 4쪽처럼 $z_t=h_t(x_t)$입니다. 29쪽의 출력 평균 식에서 4차 미분 항의 계수는 바로 위 전개처럼 $1/4!$입니다. 같은 쪽의 분산 식에서 1차원 입력의 2차 미분 항을 제곱할 때는 계수가 $(1/2)^2$이고 입력 분산 $P_{xx}$를 씁니다. 예를 들어 평균 0인 1차원 정규분포에서 $Y=X^2$이면 $\operatorname{Var}(Y)=E[X^4]-E[X^2]^2=2P_{xx}^2$입니다.
 
 - UC Berkeley CS 287의 2009년 가을 [SLAM 튜토리얼 1부, The Essential Algorithms](https://people.eecs.berkeley.edu/~pabbeel/cs287-fa09/readings/Durrant-Whyte_Bailey_SLAM-tutorial-I.pdf)는 MIT 2.166에 실린 Durrant-Whyte와 Bailey의 [같은 논문](https://doi.org/10.1109/MRA.2006.1638022)을 다른 판형으로 편집한 자료입니다. 2026년 12월 17일에 curl로 받고 pdftotext로 9쪽을 끝까지 읽었습니다. pdftoppm으로 두 판의 그림과 수식을 대조했습니다. [5쪽 식 (10), (11)](https://people.eecs.berkeley.edu/~pabbeel/cs287-fa09/readings/Durrant-Whyte_Bailey_SLAM-tutorial-I.pdf#page=5)은 로봇과 지도의 추정값, 공분산을 함께 보정합니다.
   - [6쪽 식 (12)와 그림 4, 5](https://people.eecs.berkeley.edu/~pabbeel/cs287-fa09/readings/Durrant-Whyte_Bailey_SLAM-tutorial-I.pdf#page=6)는 FastSLAM의 파티클 하나가 로봇의 이동 경로 하나와 그 경로에서 추정한 지도를 갖는다고 설명합니다. 각 표지의 사전분포와 관측 오차가 표지별로 독립이고 어느 표지를 관측했는지 안다고 가정합니다. 경로 전체를 고정하면 표지별로 따로 추정할 수 있습니다. 파티클 안에서는 이번에 본 표지만 EKF로 갱신합니다.
+
+    ![파티클 하나의 출발, 전진, 복귀 위치를 정해 둡니다. A를 추정할 때는 출발과 복귀 때의 관측을, B를 추정할 때는 전진 후의 관측만 씁니다. A를 다시 봐도 이 파티클의 B는 그대로입니다.](../../packages/widgets/src/diagrams/slam-4.svg "figure:slam-4")
+
+    ![B가 오른쪽 3 m에 보입니다. 그때 로봇 위치가 5 m이면 B는 8 m, 5.5 m이면 B는 8.5 m입니다. 복귀 후 A까지 잰 3 m는 두 번째 경로의 예측에 더 가깝습니다.](../../packages/widgets/src/diagrams/slam-5.svg "figure:slam-5")
+
   - [7쪽 식 (16)\~(19)](https://people.eecs.berkeley.edu/~pabbeel/cs287-fa09/readings/Durrant-Whyte_Bailey_SLAM-tutorial-I.pdf#page=7)에서 FastSLAM 1.0은 운동 모델을 따라 다음 위치와 방향을 뽑고, 2.0은 뽑을 때 새 관측도 반영합니다. 식 (19)는 MIT 사본 105쪽 식 (18) 아래의 번호 없는 식과 같습니다. 두 판 모두 PDF 6쪽에서 SIS를 sequential important sampling으로 풀었지만 정확한 이름은 sequential importance sampling입니다.
 
 ### web.mit.edu
@@ -327,7 +402,13 @@ MIT 강의가 직접 운영하는 웹 페이지입니다.
 
 - MIT 2.166의 읽기 자료 [Simultaneous Localization and Mapping, Part I](https://web.mit.edu/2.166/www/handouts/SLAM_tutorial1.pdf)는 Hugh Durrant-Whyte와 Tim Bailey가 _IEEE Robotics & Automation Magazine_ 13권 2호(2006년 6월)에 발표한 논문입니다. [DOI 10.1109/MRA.2006.1638022](https://doi.org/10.1109/MRA.2006.1638022)의 서지 정보는 99\~110쪽입니다. MIT의 PDF는 인쇄 99\~108쪽 10장입니다. 2026년 12월 17일에 curl로 받고 pdftotext로 끝까지 읽었습니다. pdftoppm으로 그림과 수식을 UC Berkeley 사본과 대조했습니다.
   - [100쪽 그림 1](https://web.mit.edu/2.166/www/handouts/SLAM_tutorial1.pdf#page=2)은 로봇이 표지(landmark)의 상대 위치를 관측하는 과정을 보여 줍니다. [101쪽 식 (1)\~(5)](https://web.mit.edu/2.166/www/handouts/SLAM_tutorial1.pdf#page=3)는 로봇 상태와 지도의 결합분포를 예측하고 보정합니다. 지도가 고정돼 있으면 식 (4)에서 이전 로봇 상태에 대해서만 적분합니다. 식 (5)의 분모에서는 초기 상태 $x_0$를 조건에서 생략했습니다.
+
+    ![출발할 때 2 m에서 오른쪽 4 m에 있는 A를, 전진한 뒤 5 m에서 오른쪽 3 m에 있는 B를 봅니다. 돌아와서 A까지 예상한 거리는 4 m인데 센서가 읽은 값은 3 m입니다.](../../packages/widgets/src/diagrams/slam-1.svg "figure:slam-1")
+
   - [102쪽 그림 2](https://web.mit.edu/2.166/www/handouts/SLAM_tutorial1.pdf#page=4)는 여러 표지의 위치 오차가 서로 연관되는 이유를 설명합니다. 같은 위치에서 관측한 표지에는 로봇의 위치 오차가 함께 들어갑니다. 한 표지를 다시 보면 지금 보이지 않는 다른 표지의 추정값도 바뀔 수 있습니다. 102쪽의 수렴 설명은 선형 가우스 모델에서 증명한 결과로 범위를 한정합니다.
+
+    ![첫 이동 오차가 복귀한 로봇과 표지 B의 위치에 함께 남습니다. A를 다시 보니 예상보다 1 m 가깝습니다. 로봇은 오른쪽으로 0.5 m, A는 왼쪽으로 0.25 m, B는 오른쪽으로 0.25 m 보정됩니다.](../../packages/widgets/src/diagrams/slam-2.svg "figure:slam-2")
+
   - [103쪽 식 (6)\~(11)](https://web.mit.edu/2.166/www/handouts/SLAM_tutorial1.pdf#page=5)은 EKF-SLAM의 이동 오차 공분산을 $Q_k$, 관측 오차 공분산을 $R_k$, 칼만 이득을 $W_k$로 씁니다. 식 (9)는 로봇 부분만 나타냅니다. 표지가 고정돼 있어도 로봇과 표지 사이의 공분산은 $P_{xm}^-=(\nabla f)P_{xm}$으로 예측합니다. 식 (10) 우변 첫 항의 로봇과 지도 추정값은 UC Berkeley 사본 5쪽처럼 위아래로 쌓아 열벡터로 써야 합니다.
 
 - MIT 16.412J Cognitive Robotics의 [Introduction to SLAM](https://web.mit.edu/16.412j/www/html/lectures/L3_Introduction%20to%20SLAM.pdf)은 Paul Robertson의 2005년 2월 9일 강의입니다. 2026년 12월 17일에 curl로 PDF를 받아 pdftotext로 38쪽까지 읽고 pdftoppm으로 그림과 수식을 확인했습니다.
@@ -370,6 +451,9 @@ MIT에서 쓴 컴퓨터 비전 교재의 웹판입니다.
 - 다루지 않는 것: Perspective-n-Point와 eight-point algorithm은 이름으로 나오지 않고, 점의 정규화도 없습니다. 렌즈 왜곡은 39.3.4절에서 말로만 설명합니다. 이런 내용은 아래 CMU 16-385 슬라이드와 영문 위키백과로 보충합니다.
 - 좌표계: 카메라 좌표계는 $X$가 왼쪽, $Y$가 위쪽, $Z$가 앞쪽입니다(그림 39.5). 39.3.1절은 image 배열처럼 원점을 왼쪽 위에 두면 $a$, $b$가 음수가 되고, Python과 OpenCV가 이렇게 둔다고 씁니다. 이 좌표계를 $Z$축으로 180° 돌리면 수업 3의 카메라 좌표계가 되고 $a$, $b$가 양수가 됩니다. 39.4절은 $P_C = R(P_W - T)$로 쓰고 $T$를 카메라의 위치라고 씁니다. Modern Robotics 기호로는 $R = R_{cs}$, $T = p_{sc}$, $p_{cs} = -RT$입니다. 40.3.4절의 $P_2 = RP_1 + T$, $E = T_\times R$, $p_2^{\mathsf T}Ep_1 = 0$(식 (40.3)\~(40.6))은 수업 3과 같은 방향입니다.
 - 수업 3에 쓴 곳: 39.3.1절과 그림 39.5(축의 방향과 pixel 좌표의 원점), 40.3.1절의 식 (40.1)(disparity와 깊이), 40.3.3절(epipole의 정의), 40.3.4절의 식 (40.3)\~(40.6)(essential matrix)입니다. 더 읽을거리에 5.3절, 38장, 39장, 40.3절을 넣었습니다.
+
+  ![초점 거리가 2인 카메라에서 점 P(6, 3, 6)을 영상면에 투영합니다. 초록색 x축은 왼쪽, y축은 위를 향합니다. 7열 5행의 격자에서 0부터 세면 p의 열과 행은 왼쪽 아래가 원점일 때 (1, 3), 왼쪽 위가 원점일 때 (1, 1)입니다.](../../packages/widgets/src/diagrams/mit-39-5.svg "figure:mit-39.5")
+
 - 틀린 곳: 2026년 12월 5일에 식과 숫자를 numpy로 다시 계산해 확인했습니다.
   - 40.3.4.1절의 $F = K^{-\mathsf T}EK^{\mathsf T}$는 틀렸습니다. pixel 좌표가 $c = Kp$이므로 $F = K^{-\mathsf T}EK^{-1}$이 맞고, 두 카메라의 $K$가 다르면 $K_2^{-\mathsf T}EK_1^{-1}$입니다. 임의의 카메라로 계산하면 바른 식의 상대 residual은 $4 \times 10^{-20}$, 교재의 식은 $4.4 \times 10^{-3}$이었습니다. 수업 3은 $F$를 아래 CMU 16-385 12강 슬라이드로 확인했습니다.
   - 40.3.4.3절은 잡음이 있는 $E$에서 epipole을 $E$와 $E^{\mathsf T}$의 가장 작은 eigenvalue의 eigenvector로 구한다고 씁니다. 잡음이 있으면 $\lVert Ee \rVert$를 가장 작게 하는 답은 SVD의 singular vector입니다.
@@ -379,14 +463,27 @@ MIT에서 쓴 컴퓨터 비전 교재의 웹판입니다.
   - 39.7.2절은 분해의 부호를 고칠 때 $K$의 열 $i$와 $R$의 열 $i$의 부호를 함께 바꾼다고 씁니다. $KR$이 그대로이려면 $K$의 열 $i$와 $R$의 행 $i$를 바꿔야 합니다.
   - 39.7.5절은 projection matrix를 구하는 데 대응점이 적어도 8개 필요하다고 쓰지만, 39.7.1절은 6개라고 씁니다. 같은 절이 구한 회전행렬은 행렬식이 $-1$입니다. $\arccos(-0.9368)$을 20.5°로 적었지만 이 값은 159.5°이고, 20.5°는 그 보각입니다.
   - 38.3.3절의 회전행렬 $\begin{bmatrix} \cos\theta & \sin\theta \\ -\sin\theta & \cos\theta \end{bmatrix}$는 $(1, 0)$을 $(\cos\theta, -\sin\theta)$로 보냅니다. $y$축이 위쪽이면 시계 방향의 회전이므로 그림 38.5의 설명(counterclockwise)과 맞지 않습니다.
+
+    ![파란 점선 정사각형의 꼭짓점 A(1, 0)을 원점 둘레로 30° 돌립니다. y축이 위를 향할 때 반시계 방향이면 새 y좌표는 1/2이고 시계 방향이면 −1/2입니다. 두 경우 모두 새 x좌표는 √3/2입니다.](../../packages/widgets/src/diagrams/mit-38-5.svg "figure:mit-38.5")
+
   - 5.3.1절은 $m$이 pixel의 열(column), $n$이 행(row)을 가리킨다고 씁니다. 바로 아래 식 $n = -ax + n_0$, $m = ay + m_0$과 그림 39.5에서는 $n$이 가로, $m$이 세로입니다.
   - 그 밖에 오타와 깨진 참조가 많습니다. 예를 들어 38.2절 제목의 "Heteregenous", 39장의 "intrisic"입니다.
 - 수업 4에 쓴 곳: 2026년 12월 6일에 [50장 Object Recognition](https://visionbook.mit.edu/object_recognition_v3.html)과 [24장 Convolutional Neural Nets](https://visionbook.mit.edu/convolutional_neural_nets.html)을 참고 문헌까지 끝까지 읽었습니다. 50.4.1절(box를 두 모서리나 중심, 폭, 높이로 나타내는 두 표기), 50.4.1.2절(NMS의 순서), 50.4.2절(IoU), 50.4.4절(로봇 팔이 물체를 잡으려면 bounding box보다 자세한 자세와 모양이 필요하다는 문장), 24.8절(위치마다 답을 내는 convolutional network)입니다. 더 읽을거리에 50.4절과 24장을 넣었습니다.
 - 다루지 않는 것(수업 4): 책 전체의 검색 색인(`search.json`)으로 확인하면 YOLO는 50.4.1.4절의 한 문장에만 나옵니다. mAP, COCO의 AP@[.50:.05:.95], anchor box, DETR은 나오지 않습니다. 이런 내용은 아래 CS 444 슬라이드로 보충합니다.
 - 맞는 것으로 확인한 곳(수업 4): 50.4.1.2절의 NMS 순서, 50.4.3절에서 검출과 정답 box를 짝짓는 순서, 그림 50.18(IoU loss와 L2 loss의 비교, 수치로 다시 계산)입니다.
+
+  ![두 상자의 너비는 1이고 높이는 같습니다. 예측 상자를 오른쪽으로 0.5, 1, 1.5만큼 옮기면 1 − IoU는 2/3, 1, 1입니다. 두 모서리 좌표의 오차 제곱합은 0.5, 2, 4.5로 커집니다.](../../packages/widgets/src/diagrams/mit-50-18.svg "figure:mit-50.18")
+
 - 틀린 곳(50장, 24장): 2026년 12월 6일에 찾았습니다.
   - 50.4.3절의 recall 식은 $\sum_i \mathbb{1}(\hat{\mathbf{y}}_i > \beta)\,\mathbf{y}_i / \sum_i \mathbf{y}_i$입니다. 여기서 $i$는 검출을 세므로 분모는 맞은 검출의 수이고, 가장 낮은 threshold에서 recall이 언제나 1이 됩니다. 본문의 정의("the proportion of ground truth instances that are detected")와 그림 50.19(recall이 0.5 근처에서 멈춤)에 맞추려면 분모는 놓친 것까지 센 정답 box의 수여야 합니다.
+
+    ![높은 점수부터 네 검출의 결과는 맞음, 틀림, 틀림, 맞음입니다. 정답 네 개 중 두 개를 찾아 최대 recall은 0.5입니다. 각 recall 이상에서 가장 높은 precision을 택해 계단 모양으로 보간한 넓이 AP는 0.375입니다.](../../packages/widgets/src/diagrams/mit-50-19.svg "figure:mit-50.19")
+
   - 그림 50.12의 설명은 selective search 알고리즘인데, 그림은 알고리즘 50.1(scanning window)을 다시 보여 줍니다. 그림 50.15의 설명은 cascade of classifiers인데, 그림은 알고리즘 50.2(selective search)입니다. cascade의 의사 코드는 페이지 어디에도 없습니다. 알고리즘 50.2는 후보를 $B'$개 만들고 "for i = 1, …, B"로 돕니다. 알고리즘 50.1은 $B'$까지 돕니다.
+
+    ![12 × 8 격자를 두 칸씩 이동하는 4 × 6 창 10개와 6 × 6 창 8개로 검사합니다. 예시에서 병 점수가 0.50을 넘긴 두 창의 IoU는 24/36이므로 NMS 기준 0.5를 적용하면 점수가 더 높은 A만 남습니다.](../../packages/widgets/src/diagrams/mit-50-12.svg "figure:mit-50.12")
+    ![먼저 병 둘레에 A와 B를, 공 둘레에 C를 제안합니다. 세 후보를 분류하고 병의 위치에 맞춰 A와 B를 보정합니다. 병 점수가 낮은 C를 빼고, 겹친 A와 B 중 점수가 높은 A를 남깁니다.](../../packages/widgets/src/diagrams/mit-50-15.svg "figure:mit-50.15")
+
   - 50.3.1.1절에서 식 (50.2) 다음의 "where $0>\hat{y}_c>1$"은 성립할 수 없는 조건입니다. $0 \le \hat{y}_c \le 1$이 맞습니다.
   - 50.4.2절의 L2 box loss는 box의 모서리를 $\hat{y}_1, y_1, \hat{y}_2, y_2$로 써서, 같은 절에서 class 벡터로 쓰는 $\hat{\mathbf{y}}_i$와 기호가 겹칩니다.
   - 50장 참고 문헌 [18]은 INRIA의 프로젝트 이름인 "P. Robotique, P. Syntim"을 저자로 적었고, "Intelligence Articielle"(Artificielle)의 철자가 틀렸습니다. [20]은 2015년의 SegNet 예비 논문(Badrinarayanan, Handa, Cipolla)과 TPAMI 39권 2481\~2495쪽의 논문(Badrinarayanan, Kendall, Cipolla, 2017)을 섞었습니다. [16]은 CVPR 2001을 "IEEE/CVF"라고 적었는데, 그때는 쓰지 않던 이름입니다.
@@ -433,6 +530,9 @@ University of Illinois Urbana-Champaign의 Svetlana Lazebnik이 강의 자료를
   - 12강 슬라이드 47의 "7x speedup over Faster R-CNN (45-155 FPS vs. 7-18 FPS)"은 대략의 값입니다. YOLO v1 논문의 숫자로는 45/7 ≈ 6.4, 155/18 ≈ 8.6입니다.
   - 12강 슬라이드 37은 COCO의 "AP"가 이미 80개 class에 대해 평균한 값, 곧 VOC의 mAP에 해당하는 값이라는 것을 적지 않았습니다. Ultralytics가 쓰는 mAP50-95도 이 값입니다.
   - 12강 슬라이드 44는 "Add two FC layers to predict, at each location"이라고 씁니다. YOLO v1의 두 fully connected layer는 7×7×1024 피처 맵 전체를 받으므로 cell마다의 예측이 image 전체를 봅니다(arXiv:1506.02640v5 2.1절, 그림 3). 간단히 줄인 설명으로 볼 수 있습니다.
+
+    ![YOLO v1은 448 × 448 RGB 입력에서 7 × 7 × 1024 피처 맵을 만듭니다. 두 fully connected layer를 거친 PASCAL VOC 출력은 7 × 7 × 30입니다. 한 칸에 상자 두 개의 값 10개와 종류별 확률 20개가 있습니다.](../../packages/widgets/src/diagrams/yolo-3.svg "figure:yolo-3")
+
   - 13강 슬라이드 45와 46은 FCOS가 정답 box의 네 변까지의 거리를 L2 loss로 학습한다고 씁니다. FCOS 논문은 IoU loss를 씁니다([arXiv:1904.01355v5](https://arxiv.org/abs/1904.01355v5) 3.1절, "Lreg is the IOU loss as in UnitBox").
   - 13강 슬라이드 15의 RPN loss는 regression 항에서 positive anchor일 때만 켜지는 계수 $p_i^*$를 빠뜨렸습니다(Faster R-CNN, [arXiv:1506.01497v3](https://arxiv.org/abs/1506.01497v3) 3.1.2절).
 - 가져오는 방법: 2026년 12월 6일 클라우드 세션에서 curl로 받고 pdftotext로 글을 뽑았습니다. 이 호스트는 가끔 JavaScript로 접속자를 확인하는 화면("One moment, please...", HTTP 200)을 돌려줍니다. 2025년 봄 페이지, 13강의 첫 요청, 몇몇 강의의 HEAD 요청이 그랬습니다. 확인 화면을 우회하지 않았고, 13강은 나중에 한 번 더 요청해서 받았습니다. 학습자의 브라우저에서도 같은 화면이 잠깐 나올 수 있습니다.
@@ -454,6 +554,8 @@ University of Illinois Urbana-Champaign의 Svetlana Lazebnik이 강의 자료를
 - 수업 3에서 25쪽과 48쪽의 ray를 다룹니다. 33쪽의 $(u_0,v_0)$는 principal point입니다. 카메라 중심은 3차원 공간의 점입니다. 39쪽의 배율은 카메라 좌표의 $Z_c$입니다. 월드 좌표의 $Z_w$는 카메라의 자세에 따라 이 값과 다를 수 있습니다.
 - 같은 학기 [11월 28일 강의 23](https://www.cs.columbia.edu/~allen/F17/notes.html)의 [Potential Field Path Planning](https://www.cs.columbia.edu/~allen/F17/NOTES/potentialfield.pdf)을 curl로 받았습니다. pdftotext로 19쪽을 읽고, 그림과 이미지로 들어간 수식은 pdftoppm으로 확인했습니다.
 - [가상 퍼텐셜 필드 실습](/lessons/virtual-potential-fields)에서 7쪽의 안장점, 13쪽의 합력, 15쪽의 경사하강법, 16\~17쪽의 U자 모양 장애물을 다룹니다. 4쪽과 9쪽에서 기울기로 힘과 속도를 설명할 때 음수가 빠져 있습니다. 5쪽, 13쪽, 15쪽의 부호를 씁니다. 목표까지의 거리를 그대로 퍼텐셜로 쓰면 목표 밖에서 기울기의 크기가 일정하고 방향은 위치에 따라 바뀝니다.
+
+  ![예시 함수의 등고선과 힘의 방향입니다. 최댓점에서는 화살표가 사방으로 퍼집니다. 안장점에서는 좌우에서 모이고 위아래로 퍼집니다. 최솟점에서는 사방에서 모입니다.](../../packages/widgets/src/diagrams/columbia-4-2.svg "figure:columbia-4.2")
 
 ### www.cs.mcgill.ca
 
@@ -519,10 +621,16 @@ Dimitry Gorinevsky의 [Stanford EE392m Control Engineering in Industry, 2005년 
 - [LQR과 MPC 보충 수업](/lessons/lqr-mpc)에서는 2.2절 96\~97쪽(PDF 146\~147쪽) 식 (2.3)\~(2.8)을 따라 끝 비용과 끝 상태의 제약을 구분합니다. 제약을 모두 만족하는 입력 계획이 하나라도 있는 초기 상태들의 집합이 $X_N$입니다.
 - 예제 2.5와 2.6은 99\~104쪽(PDF 149\~154쪽)에 있습니다. 끝 상태에 제약이 없어 두 입력을 각각 $[-1,1]$에서 고를 수 있습니다. 102쪽 그림 2.2의 정사각형은 가능한 입력 쌍을, 타원은 비용이 같은 입력 쌍을 나타냅니다. 그림에 $x=4.5$로 표시한 예를 본문은 $x=5$로 적었습니다. 104쪽 제어 법칙의 첫 구간은 양 끝의 순서를 바꿔 $(-\infty,-5/3]$로 읽습니다.
 
+  ![허용 영역은 두 입력이 각각 −1부터 1까지인 정사각형입니다. 비용이 같은 점을 이은 타원이 x = 2.25일 때 왼쪽 변의 (−1, −0.625)에, x = 3일 때 왼쪽 아래 꼭짓점 (−1, −1)에 닿습니다.](../../packages/widgets/src/diagrams/mpc-2-2.svg "figure:mpc-2.2")
+
 ### engineering.purdue.edu
 
 - Purdue ECE 680, 2011년 가을. Stanislaw H. Żak의 [Model-based Predictive Control (MPC)](https://engineering.purdue.edu/~zak/Second_ed/MPC_handout.pdf) 26쪽을 curl로 받아 pdftotext로 읽고 식과 그래프를 원본과 대조했습니다. 저작권 표시는 2009년입니다.
-- [LQR과 MPC 보충 수업](/lessons/lqr-mpc)에서는 9\~12쪽의 입력 $u(k)$와 변화량 $\Delta u(k)=u(k)-u(k-1)$의 제한을 구분합니다. 22\~24쪽 예제 1의 그림 7과 8은 $-0.3\le u(k)\le 0.5$를 첫 입력에만 적용한 경우와 세 입력 모두에 적용한 경우를 비교합니다.
+- [LQR과 MPC 보충 수업](/lessons/lqr-mpc)에서는 9\~12쪽의 입력 $u(k)$와 변화량 $\Delta u(k)=u(k)-u(k-1)$의 제한을 구분합니다. 22\~24쪽 예제 1의 그림 7과 8은 $-0.3\le u(k)\le 0.5$를 첫 입력에만 적용한 경우와 세 입력 모두에 적용한 경우를 비교합니다. 아래 두 그래프는 예제의 상태 방정식에 따라 다시 계산했습니다. 시점은 0부터 셉니다.
+
+  ![세 구간을 예측하고 첫 명령만 제한한 계산 예입니다. k = 5에서 입력은 약 0.215이고, k = 9에서 출력이 최대 1.160에 도달해 목표 1을 약 16.0% 넘습니다.](../../packages/widgets/src/diagrams/purdue-7.svg "figure:purdue-7")
+  ![세 구간을 예측하고 세 명령을 모두 제한한 계산 예입니다. k = 5에서 입력은 약 0.093이고, k = 9에서 출력이 최대 1.121에 도달해 목표 1을 약 12.1% 넘습니다.](../../packages/widgets/src/diagrams/purdue-8.svg "figure:purdue-8")
+
 - 12쪽 식 (32)는 첫 입력만 제한하면서 우변에 식 (31)의 전체 벡터를 그대로 씁니다. 입력 성분이 $m$개라면 하한과 상한 블록에서 각각 처음 $m$개씩만 써야 양변의 크기가 맞습니다. 22쪽 예제는 이렇게 계산합니다.
 
 ### underactuated.mit.edu
@@ -542,6 +650,9 @@ Dimitry Gorinevsky의 [Stanford EE392m Control Engineering in Industry, 2005년 
 
 - Sean Meyn이 보관한 [Illinois ECE 555 Control of Stochastic Systems, 2011년 봄 강의 자료](https://faculty.eng.ufl.edu/meyn/wp-content/uploads/sites/671/archive/spm_files/Courses/ECE555-2011/555resources.html)에서 [Course Notes on Optimal Control](https://faculty.eng.ufl.edu/meyn/wp-content/uploads/sites/671/archive/spm_files/Courses/ECE555-2011/555media/PagesFrom515text.pdf) 11쪽을 curl로 받아 pdftotext로 읽었습니다. ECE 515 강의 노트 10장과 11장에서 발췌한 PDF로 저자와 작성일은 표시되어 있지 않습니다.
 - 10.2절 식 (10.3)과 그림 10.1(인쇄본 146쪽, PDF 2쪽)은 최적성 원리(principle of optimality)를 설명합니다. 최적 경로의 중간 상태에서 출발해도 남은 경로가 최적입니다. 식 (10.3) 바로 위의 안쪽 최소화 범위는 남은 구간 $[t_m,t_1]$인데 $[t,t_1]$로 적혀 있습니다.
+
+  ![끝 비용이 없는 수업 예입니다. 실선은 첫 입력으로 오차를 4°에서 8/3°로 줄입니다. 종료 시각을 k = 2로 고정하면 남은 한 구간의 최적 입력은 0°이므로 점선은 수평입니다.](../../packages/widgets/src/diagrams/ece515-10-1.svg "figure:ece515-10.1")
+
 - 예제 10.2.1(PDF 4쪽)은 $\dot x=u$에 비용 $u^2+x^4$을 씁니다. 상태의 네제곱이 들어가므로 LQR의 이차 비용과 구분합니다.
 
 ### lall.stanford.edu
@@ -719,10 +830,17 @@ Ultralytics의 웹사이트와 문서 사이트입니다.
 - YOLO v1: Joseph Redmon, Santosh Divvala, Ross Girshick, Ali Farhadi, "You Only Look Once: Unified, Real-Time Object Detection", CVPR 2016. [arXiv:1506.02640v5](https://arxiv.org/abs/1506.02640v5)(2016년 5월 9일, 마지막 판), DOI [10.48550/arXiv.1506.02640](https://doi.org/10.48550/arXiv.1506.02640). 10쪽을 참고 문헌까지 읽었습니다.
   - 수업 4에 쓴 곳: 1절의 robotics 문장(1쪽), $S \times S$ grid와 confidence의 정의, 식 (1)의 class별 점수, 7×7×30 출력(2쪽), box 좌표의 표현(2\~3쪽), 큰 물체와 cell 경계의 물체에서 생기는 중복 검출을 NMS로 지운다는 2.3절(4쪽)입니다.
   - 논문 안에서 서로 다른 곳: 그림 1의 셋째 단계는 "Non-max suppression"인데, 그림 설명은 confidence로 걸러 낸다(thresholds)고 씁니다. 3절(4쪽)은 network가 NMS까지 한꺼번에 한다고 쓰지만, 2.3절과 그림 1은 NMS를 따로 둡니다. 4쪽의 "For the first epochs"는 epoch 수를 적지 않았습니다.
+
+    ![병과 화분이 있는 사진을 448 × 448로 맞춥니다. 신경망을 한 번 통과시키면 각 물체에 두 개씩 후보 상자가 겹칩니다. NMS를 거치면 점수가 더 높은 실선 상자가 하나씩 남습니다.](../../packages/widgets/src/diagrams/yolo-1.svg "figure:yolo-1")
+
   - 주의: arXiv 초록 페이지의 초록은 v5 PDF의 초록보다 예전 문장입니다. 수업은 PDF를 인용합니다. pdftotext의 기본 출력은 4쪽의 "2-3%"를 줄바꿈 때문에 "23%"로 붙입니다.
 - COCO: Tsung-Yi Lin, Michael Maire, Serge Belongie, Lubomir Bourdev, Ross Girshick, James Hays, Pietro Perona, Deva Ramanan, C. Lawrence Zitnick, Piotr Dollár, "Microsoft COCO: Common Objects in Context". [arXiv:1405.0312v3](https://arxiv.org/abs/1405.0312v3)(2015년 2월 21일, 마지막 판), DOI [10.48550/arXiv.1405.0312](https://doi.org/10.48550/arXiv.1405.0312). 15쪽을 끝까지 읽었습니다.
   - 수업 4에 쓴 곳: 일상 장면에서 물체를 모은 이유(1쪽), 검출은 class와 위치를 함께 말하는 일이라는 정의(2쪽), 91개 category와 2014년 공개본의 80개 category(6절, 7쪽)입니다. 이 논문은 COCO의 AP@[.50:.05:.95]를 정의하지 않습니다. 7쪽은 평가 방법을 평가 서버가 완성되면 덧붙인다고 씁니다.
   - 틀린 곳: 2쪽은 category별 개수를 "Fig. 6"에서 보라고 하지만, 그 그래프는 그림 5(a)(7쪽)입니다. 그림 6(8쪽)은 주석을 단 image의 예입니다. 8쪽 각주의 "intro"는 "into"의 오타입니다. 참고 문헌 [13]의 저자 칸이 ". Hoiem, D,"로 깨졌습니다. 초록의 "objects types"는 논문의 표현 그대로입니다.
+
+    ![PASCAL VOC는 20종, COCO 2014에서 영역을 표시한 물체는 80종입니다. 사람은 VOC에 1만에서 10만 사이, COCO에 10만에서 100만 사이입니다. 자동차는 각각 1천에서 1만 사이, 1만에서 10만 사이입니다.](../../packages/widgets/src/diagrams/coco-5a.svg "figure:coco-5a")
+    ![탁자 위에 컵 두 개와 사과 한 개가 있습니다. 오른쪽에서는 위쪽 컵에 파란색, 아래쪽 컵에 초록색, 사과에 주황색을 칠해 물체 세 개를 구분합니다.](../../packages/widgets/src/diagrams/coco-6.svg "figure:coco-6")
+
 - YOLO26: Glenn Jocher, Jing Qiu, Mengyu Liu, Shuai Lyu, Fatih Cagatay Akyon, Muhammet Esat Kalfaoglu, "Ultralytics YOLO26: Unified Real-Time End-to-End Vision Models". [arXiv:2606.03748v1](https://arxiv.org/abs/2606.03748v1)(2026년 6월 2일, 유일한 판), DOI [10.48550/arXiv.2606.03748](https://doi.org/10.48550/arXiv.2606.03748). 저자는 모두 Ultralytics 소속입니다. 31쪽(본문 1\~17쪽, 참고 문헌 18\~21쪽, 보충 자료 S1\~S7 22\~31쪽)을 끝까지 읽었습니다.
   - 수업 4에 쓴 곳: one-to-one head와 one-to-many head(3.2.1절, 6쪽), one-to-many head의 출력 모양 $(N, n_c + 4, 8400)$, 표 7(14쪽)의 COCO val mAP 50-95입니다. YOLO26s는 one-to-many head와 NMS로 48.6, one-to-one head로 47.8입니다. 8400은 640×640 입력과 stride 8, 16, 32에서 $80^2 + 40^2 + 20^2$입니다. 논문에 적힌 식은 아니고, 4.1절의 stride로 계산한 값입니다.
   - 패키지와 다른 곳: 논문은 one-to-one head에 "(default)"를 붙였지만, 설치한 8.4.228과 문서는 predict의 기본값으로 one-to-many head와 NMS를 씁니다.
@@ -825,15 +943,24 @@ Stanford의 이론 전산 그룹 서버에 있는 개인 페이지입니다.
 - hai.stanford.edu: 컴퓨터 비전을 컴퓨터가 image와 video의 시각 정보를 보고, 알아보고, 이해하게 하는 AI 분야로 정의합니다. machine learning으로 물체를 알아보고, 얼굴을 찾고, 글자를 읽고, 움직임을 따라간다고 씁니다. 나머지는 관련 소식과 연구의 링크입니다. 틀린 곳은 찾지 못했습니다.
 - www.ibm.com: 흉부 X선 image로 폐렴 여부를 분류하는 예를 들어 학습의 흐름(data gathering, preprocessing, model selection, model training)을 설명합니다. 이어서 과제, 응용, 도구, 짧은 역사를 다룹니다. 역사 부분의 고양이 실험(1950\~60년대), neocognitron(Fukushima, 1980), AlexNet(2012)은 Deep Learning 교재 9.10절(358쪽, 361쪽)과 9.11절(365\~366쪽)의 서술과 맞습니다.
   - 빠진 곳: CNN의 layer를 convolutional layer, pooling layer, fully connected layer의 세 가지로 듭니다. 교재 9.3절(335쪽)과 그림 9.7(336쪽)은 컨볼루션 단계와 pooling 단계 사이에 활성화 함수(activation function)를 적용하는 detector stage를 둡니다.
+
+    ![입력 1, 3, 2, 0, 4에서 이웃한 값의 차를 구하면 2, −1, −2, 4입니다. ReLU로 음수를 0으로 바꾼 뒤 두 칸씩 최댓값을 고르면 2와 4가 남습니다.](../../packages/widgets/src/diagrams/dl-9-7.svg "figure:dl-9.7")
+
   - 틀린 곳: pooling을 "또 다른 filter(another filter)"가 입력 전체를 훑는 일로 적었습니다. 같은 글은 filter를 weights의 행렬로 정의하므로, pooling에도 학습하는 weights가 있는 것처럼 읽힙니다. 교재 9.3절(335쪽)의 pooling 함수는 한 위치의 출력을 주변 출력의 summary statistic(최댓값, 평균 등)으로 바꿉니다.
   - 정의 차이: pose estimation을 몸의 각 부분의 위치를 재는 일로 설명합니다. 같은 문단의 예인 국제우주정거장 로봇 팔의 목표물 잡기는 물체의 자세를 구하는 일입니다. 위키백과 Pose (computer vision) 문서는 자세를 물체의 위치와 방향으로 정의합니다.
   - 참고: filter를 옮겨 가며 곱해 더하는 연산을 convolution이라고 부릅니다. 교재 식 (9.6)(329쪽)은 이 연산을 cross-correlation이라고 하고, 많은 machine learning 라이브러리가 cross-correlation을 컨볼루션이라고 부르며 교재도 이 관례를 따른다고 씁니다.
 - azure.microsoft.com: 개요, 기능, 쓰임, 앞으로의 흐름, FAQ로 이루어진 소개 글입니다.
   - 부정확한 곳: deep learning 시스템은 data를 계속 처리하면서 나아지고, image를 많이 분석할수록 정확해진다고 적었습니다. 모델의 weights는 학습할 때 바뀌고, image를 분석하는 동안(inference)에는 바뀌지 않습니다. 그래서 분석한 image가 늘어나는 것만으로 정확해지지 않고, 새 data로 다시 학습하거나 fine-tuning해야 합니다. 같은 날 읽은 Intel 페이지도 학습 단계와 배포 후의 inference를 나누고, 모델은 필요하면 fine-tuning하거나 다시 학습한다고 씁니다.
   - 보충: deep learning을 "a subset of AI"라고만 씁니다. 교재 그림 1.4(9쪽)는 deep learning을 표현 학습(representation learning)의 한 종류로, 표현 학습을 machine learning의 한 종류로 그립니다.
+
+    ![인공지능 안에 machine learning이, 그 안에 표현 학습이, 표현 학습 안에 deep learning이 있습니다. 깊은 신경망은 여러 단계의 표현을 학습합니다.](../../packages/widgets/src/diagrams/dl-1-4.svg "figure:dl-1.4")
+
 - aws.amazon.com: 학습의 흐름(data gathering, preprocessing, model selection, model training), 쓰임, image processing과의 차이, 과제를 다룹니다.
   - 틀린 곳: 한 페이지에서 "visual transformers (ViTs)"와 "vision transformers (ViTs)"를 섞어 씁니다. ViT라는 이름을 붙인 논문은 Vision Transformer라고 씁니다(Dosovitskiy 외, [arXiv:2010.11929](https://arxiv.org/abs/2010.11929), v2 2021년 6월 3일). 같은 논문은 image를 patch의 sequence로 나눠 transformer에 넣습니다. 이 페이지는 ViT가 image 전체를 한 번에 처리한다고만 씁니다.
   - 틀린 곳: CNN이 윤곽과 질감을 먼저 찾은 뒤 색 같은 세부를 예측한다고 적었습니다. 교재 그림 9.19(365쪽)는 첫 layer에서 배운 kernel이 edge나 특정한 색의 edge를 검출한다고 설명합니다. 색은 첫 layer에서 이미 쓰입니다.
+
+    ![직접 만든 예에서 왼쪽이 0, 오른쪽이 1인 두 줄의 입력에 세로 경계를 찾는 커널을 적용하면 2, 가로 경계를 찾는 커널을 적용하면 0입니다. 빨강과 파랑의 차이로 만든 입력에서는 세로 경계의 반응이 4입니다.](../../packages/widgets/src/diagrams/dl-9-19.svg "figure:dl-9.19")
+
 - www.intel.com: 산업별 쓰임, CNN의 역할, 학습과 배포(edge AI)를 다룹니다. 학습은 data center나 cloud에서 하고, 배포한 모델이 inference를 하며, 모델은 필요하면 fine-tuning하거나 다시 학습한다고 구분합니다.
   - 틀린 곳: "medical imagining technology"는 medical imaging의 오타입니다.
   - 부정확한 곳: 컴퓨터 비전 시스템이 CNN 계열의 deep learning 모델을 쓴다고만 씁니다. 위키백과 Feature (computer vision) 문서의 feature detector 표에는 CNN이 아닌 방법(Canny, Harris 등)이 있고, IBM과 AWS 페이지는 vision transformer도 소개합니다.

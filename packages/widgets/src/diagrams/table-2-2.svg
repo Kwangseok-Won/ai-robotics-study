@@ -1,0 +1,102 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="480" height="516" viewBox="0 0 480 516" role="img" aria-labelledby="title desc">
+  <title id="title">두 좌표로 나타내는 네 가지 형상공간</title>
+  <desc id="desc">평면 위의 점은 가로와 세로 위치, 구면 진자는 경도와 위도, 2R 로봇 팔은 두 joint의 회전각, 손잡이는 직선 위치와 회전각으로 나타냅니다. 파란 선과 초록 선은 각각 한 좌표만 바꿀 때 지나는 길이고, 두 선이 만나는 주황색 점은 형상 하나입니다.</desc>
+  <defs>
+    <radialGradient id="globe" cx="32%" cy="20%" r="82%">
+      <stop stop-color="#fff"/>
+      <stop offset="1" stop-color="#bddbea"/>
+    </radialGradient>
+    <linearGradient id="tube" x2="0" y2="1">
+      <stop stop-color="#daeaf5"/>
+      <stop offset=".32" stop-color="white"/>
+      <stop offset=".55" stop-color="#bcd8e9"/>
+      <stop offset=".68" stop-color="#f5fcff"/>
+      <stop offset="1" stop-color="#a9cfe4"/>
+    </linearGradient>
+    <linearGradient id="shaft">
+      <stop stop-color="#c7dfea"/>
+      <stop offset=".33" stop-color="white"/>
+      <stop offset="1" stop-color="#b2d3e5"/>
+    </linearGradient>
+    <circle id="point" r="6" fill="#ae4b04" stroke="white" stroke-width="2"/>
+    <rect id="panel" x="-113" y="-121" width="226" height="226" rx="12" fill="#eef5fa"/>
+  </defs>
+  <rect width="480" height="516" fill="white"/>
+  <g font-family="Arial, 'Noto Sans CJK KR', sans-serif" font-size="17" fill="#172e42" text-anchor="middle" stroke-linecap="round" stroke-linejoin="round">
+    <use href="#point" x="38" y="23"/>
+    <text x="91" y="29">형상 하나</text>
+    <path d="M161 23h24" stroke="#195db2" stroke-width="3"/>
+    <text x="238" y="29">첫째 좌표</text>
+    <path d="M320 23h24" stroke="#00735d" stroke-width="3"/>
+    <text x="397" y="29">둘째 좌표</text>
+
+    <g transform="translate(121 165)">
+      <use href="#panel"/>
+      <text y="-94" font-size="19" font-weight="700">평면 위의 점</text>
+      <text y="-71">평면 E²</text>
+      <rect x="-88" y="-56" width="176" height="112" fill="white"/>
+      <path d="M-68 -56V56M-44 -56V56M4 -56V56M28 -56V56M52 -56V56M76 -56V56M-88 -56H88M-88 -32H88M-88 -8H88M-88 40H88"
+        stroke="#c7dce9" fill="none"/>
+      <path d="M-88 16H89m-6 -4 6 4-6 4M-20 56V-57m-4 6 4-6 4 6" fill="none" stroke="#172e42" stroke-width="1.6"/>
+      <text x="-33" y="35" font-size="16">0</text>
+      <text x="81" y="35" font-size="16">x</text>
+      <text x="-32" y="-42" font-size="16">y</text>
+      <path d="M-88 -8H88" stroke="#195db2" stroke-width="3"/>
+      <path d="M28 -56V56" stroke="#00735d" stroke-width="3"/>
+      <use href="#point" x="28" y="-8"/>
+      <text y="87" font-weight="700"><tspan x="-52" fill="#195db2">x = 2</tspan><tspan x="52" fill="#00735d">y = 1</tspan></text>
+    </g>
+
+    <g transform="translate(359 165)">
+      <use href="#panel"/>
+      <text y="-94" font-size="19" font-weight="700">구면 진자</text>
+      <text y="-71">구면 S²</text>
+      <circle r="58" fill="url(#globe)" stroke="#53748b" stroke-width="1.5"/>
+      <g fill="none" stroke="#84a7bb">
+        <path d="M-58 0a58 18 0 0 0 116 0M0 -55V58M0 -55C-63 -44 -63 59 -13 56M0 -55C63 -44 63 59 13 56"/>
+        <path d="M-58 0a58 18 0 0 1 116 0" stroke-dasharray="3 4"/>
+      </g>
+      <!-- The visible meridian runs from the north pole to the lower silhouette. -->
+      <g fill="none" stroke-width="3">
+        <path d="M-50.2 -27.6a50.2 15.5 0 0 0 100.4 0" stroke="#195db2"/>
+        <path d="M-50.2 -27.6a50.2 15.5 0 0 1 100.4 0" stroke="#195db2" stroke-width="2" stroke-dasharray="3 5"/>
+        <path d="M0 -55.2C16 -46.6 29 -15 29 15.5C29 39.3 21 55.8 10 57.1" stroke="#00735d"/>
+      </g>
+      <use href="#point" x="25.1" y="-14.2"/>
+      <text y="87" font-weight="700"><tspan x="-52" fill="#195db2">경도 30°</tspan><tspan x="52" fill="#00735d">위도 30°</tspan></text>
+    </g>
+
+    <g transform="translate(121 403)">
+      <use href="#panel"/>
+      <text y="-94" font-size="19" font-weight="700">2R 로봇 팔</text>
+      <text y="-71">토러스 T² = S¹ × S¹</text>
+      <path d="M-87 0a87 58 0 1 0 174 0a87 58 0 1 0 -174 0M-42 -1.5a42 12.5 0 1 0 84 0a42 12.5 0 1 0 -84 0"
+        fill="url(#tube)" fill-rule="evenodd" stroke="#53748b" stroke-width="1.5"/>
+      <g fill="none" stroke="#84a7bb">
+        <path d="M-87 0C-87 -24 -43 -24 -43 0M0 11V58M0 -14V-58M-68 36Q-79 3 -33 6M68 36Q79 3 33 6M-68 -36Q-35 -42 -33 -9M68 -36Q35 -42 33 -9"/>
+        <path d="M-87 0C-72 64 72 64 87 0"/>
+        <ellipse cy="-18.4" rx="65" ry="35.8" stroke="#195db2" stroke-width="3"/>
+        <path d="M43 0a22 18.4 0 0 0 44 0" stroke="#00735d" stroke-width="2" stroke-dasharray="3 5"/>
+        <path d="M43 0a22 18.4 0 0 1 44 0" stroke="#00735d" stroke-width="3"/>
+      </g>
+      <use href="#point" x="65" y="-18.4"/>
+      <text y="87" font-weight="700"><tspan x="-52" fill="#195db2">θ₁ = 0</tspan><tspan x="52" fill="#00735d">θ₂ = π/2</tspan></text>
+    </g>
+
+    <g transform="translate(359 403)">
+      <use href="#panel"/>
+      <text y="-94" font-size="19" font-weight="700">미끄러지며 도는 손잡이</text>
+      <text y="-71">원기둥 옆면 E¹ × S¹</text>
+      <path d="M-60 -42a60 16 0 0 0 120 0V42a60 16 0 0 1 -120 0Z" fill="url(#shaft)"/>
+      <g fill="none" stroke="#84a7bb">
+        <path d="M-60 42a60 16 0 0 1 120 0M-60 -42a60 16 0 0 1 120 0" stroke-dasharray="3 5"/>
+        <path d="M-60 -42a60 16 0 0 0 120 0V42a60 16 0 0 1 -120 0ZM-60 18a60 16 0 0 0 120 0M-52 -34V50M-30 -28V56M0 -26V58M52 -34V50" />
+        <path d="M-60 -12a60 16 0 0 1 120 0" stroke="#00735d" stroke-width="2" stroke-dasharray="3 5"/>
+        <path d="M-60 -12a60 16 0 0 0 120 0" stroke="#00735d" stroke-width="3"/>
+        <path d="M30 -56V64m-5 -6 5 6 5-6M25 -50l5 -6 5 6" stroke="#195db2" stroke-width="3"/>
+      </g>
+      <use href="#point" x="30" y="1.9"/>
+      <text y="87" font-weight="700"><tspan x="-52" fill="#195db2">x = 1</tspan><tspan x="52" fill="#00735d">θ = π/6</tspan></text>
+    </g>
+  </g>
+</svg>

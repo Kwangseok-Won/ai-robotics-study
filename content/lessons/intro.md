@@ -18,6 +18,10 @@ description: AI 로보틱스 학습 노트의 구성과 읽는 방법을 안내�
 ## 수식 읽기와 복사
 
 [수업 1](/lessons/forward-kinematics-3r)의 평면 로봇 팔에는 회전하는 joint가 세 개 있습니다.
+그림 4.1에서 링크를 따라가며 각도의 기준을 확인해 보십시오.
+
+![평면 로봇 팔의 세 링크 길이 L₁, L₂, L₃와 세 joint 각도 θ₁, θ₂, θ₃에 따라 End-effector의 위치 (x, y)와 방향 φ가 정해집니다.](../../packages/widgets/src/modern-robotics/figure-4-1.webp "figure:4.1")
+
 첫 번째 각도 $\theta_1$은 베이스 좌표계에서 재고 나머지 두 각도는 바로 앞 링크를 기준으로 잽니다.
 [교재 137쪽 식 (4.3)](https://hades.mech.northwestern.edu/images/7/7f/MR.pdf#page=155)처럼 세 각도를 더하면 팔 끝의 방향 $\phi$를 구할 수 있습니다.
 

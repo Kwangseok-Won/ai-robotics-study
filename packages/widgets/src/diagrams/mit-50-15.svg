@@ -1,0 +1,66 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="480" height="432" viewBox="0 0 480 432" lang="ko" font-family="Noto Sans CJK KR, Malgun Gothic, Apple SD Gothic Neo, sans-serif" stroke-linejoin="round" stroke-linecap="round">
+  <title>후보를 제안하고 보정하는 예</title>
+  <desc>먼저 병 둘레에 A와 B를, 공 둘레에 C를 제안합니다. 세 후보를 분류하고 병의 위치에 맞춰 A와 B를 보정합니다. 병 점수가 낮은 C를 빼고, 겹친 A와 B 중 점수가 높은 A를 남깁니다.</desc>
+  <rect width="480" height="432" fill="white"/>
+  <text x="240" y="26" fill="#172e42" text-anchor="middle" font-size="19" font-weight="700">후보 영역을 먼저 골라 병 찾기</text>
+  <text x="118" y="66" fill="#195db2" text-anchor="middle" font-size="17" font-weight="700">① 후보 제안</text>
+  <text x="362" y="66" fill="#00735d" text-anchor="middle" font-size="17" font-weight="700">② 분류와 위치 보정</text>
+  <g transform="translate(22 102)">
+  <rect x="0" y="0" width="192" height="128" fill="#eef5fa" rx="4"/>
+  <rect x="0" y="100" width="192" height="28" fill="#dee8ee"/>
+  <circle cx="34" cy="85" r="18" fill="#95b9ce" stroke="#527d99" stroke-width="2"/>
+  <path d="M19 82Q38 72 48 94" fill="none" stroke="#e1eef6" stroke-width="3"/>
+  <path d="M87 40H105V56C105 64 118 63 118 76V114Q118 122 110 122H82Q74 122 74 114V76C74 63 87 64 87 56Z" fill="#73c6ac" stroke="#355a6b" stroke-width="1.5"/>
+  <rect x="84" y="36" width="24" height="10" fill="#172e42" rx="2"/>
+  <rect x="75" y="79" width="42" height="29" fill="white" rx="2"/>
+  <circle cx="96" cy="93" r="8" fill="#00735d"/>
+  <path d="M81 76L81 71" stroke="white" stroke-width="2"/>
+  </g>
+  <g transform="translate(266 102)">
+  <rect x="0" y="0" width="192" height="128" fill="#eef5fa" rx="4"/>
+  <rect x="0" y="100" width="192" height="28" fill="#dee8ee"/>
+  <circle cx="34" cy="85" r="18" fill="#95b9ce" stroke="#527d99" stroke-width="2"/>
+  <path d="M19 82Q38 72 48 94" fill="none" stroke="#e1eef6" stroke-width="3"/>
+  <path d="M87 40H105V56C105 64 118 63 118 76V114Q118 122 110 122H82Q74 122 74 114V76C74 63 87 64 87 56Z" fill="#73c6ac" stroke="#355a6b" stroke-width="1.5"/>
+  <rect x="84" y="36" width="24" height="10" fill="#172e42" rx="2"/>
+  <rect x="75" y="79" width="42" height="29" fill="white" rx="2"/>
+  <circle cx="96" cy="93" r="8" fill="#00735d"/>
+  <path d="M81 76L81 71" stroke="white" stroke-width="2"/>
+  </g>
+  <path d="M223 168L255 168" stroke="#4b6479" stroke-width="2.3"/>
+  <polygon points="255,168 245,172.2 245,163.8" fill="#4b6479"/>
+  <rect x="30" y="158" width="56" height="58" fill="none" stroke="#4b6479" stroke-width="2.2" stroke-dasharray="5 4"/>
+  <rect x="29" y="147" width="22" height="22" fill="#4b6479" rx="5"/>
+  <text x="40" y="164" fill="white" text-anchor="middle" font-size="16" font-weight="700">C</text>
+  <rect x="82" y="126" width="82" height="102" fill="none" stroke="#195db2" stroke-width="2.8"/>
+  <rect x="90" y="112" width="92" height="108" fill="none" stroke="#ae4b04" stroke-width="2.6" stroke-dasharray="6 4"/>
+  <rect x="71" y="115" width="22" height="22" fill="#195db2" rx="5"/>
+  <text x="82" y="132" fill="white" text-anchor="middle" font-size="16" font-weight="700">A</text>
+  <rect x="171" y="101" width="22" height="22" fill="#ae4b04" rx="5"/>
+  <text x="182" y="118" fill="white" text-anchor="middle" font-size="16" font-weight="700">B</text>
+  <rect x="274" y="158" width="56" height="58" fill="none" stroke="#4b6479" stroke-width="2.2" stroke-dasharray="5 4"/>
+  <rect x="273" y="147" width="22" height="22" fill="#4b6479" rx="5"/>
+  <text x="284" y="164" fill="white" text-anchor="middle" font-size="16" font-weight="700">C</text>
+  <rect x="338" y="138" width="48" height="88" fill="none" stroke="#195db2" stroke-width="2.8"/>
+  <rect x="344" y="138" width="48" height="88" fill="none" stroke="#ae4b04" stroke-width="2.5" stroke-dasharray="6 4"/>
+  <rect x="327" y="127" width="22" height="22" fill="#195db2" rx="5"/>
+  <text x="338" y="144" fill="white" text-anchor="middle" font-size="16" font-weight="700">A</text>
+  <rect x="381" y="127" width="22" height="22" fill="#ae4b04" rx="5"/>
+  <text x="392" y="144" fill="white" text-anchor="middle" font-size="16" font-weight="700">B</text>
+  <text x="118" y="260" fill="#4b6479" text-anchor="middle" font-size="16">제안한 세 영역만 검사</text>
+  <text x="362" y="260" fill="#4b6479" text-anchor="middle" font-size="16">병 둘레에 맞춘 A와 B</text>
+  <rect x="16" y="281" width="448" height="99" fill="#eef5fa" rx="10"/>
+  <text x="34" y="311" fill="#172e42" text-anchor="start" font-size="17" font-weight="700">병 점수</text>
+  <rect x="114" y="294" width="22" height="22" fill="#195db2" rx="5"/>
+  <text x="125" y="311" fill="white" text-anchor="middle" font-size="16" font-weight="700">A</text>
+  <text x="146" y="311" fill="#195db2" text-anchor="start" font-size="17" font-weight="700">0.93</text>
+  <rect x="229" y="294" width="22" height="22" fill="#ae4b04" rx="5"/>
+  <text x="240" y="311" fill="white" text-anchor="middle" font-size="16" font-weight="700">B</text>
+  <text x="261" y="311" fill="#ae4b04" text-anchor="start" font-size="17" font-weight="700">0.81</text>
+  <rect x="344" y="294" width="22" height="22" fill="#4b6479" rx="5"/>
+  <text x="355" y="311" fill="white" text-anchor="middle" font-size="16" font-weight="700">C</text>
+  <text x="376" y="311" fill="#4b6479" text-anchor="start" font-size="17" font-weight="700">0.07</text>
+  <text x="34" y="345" fill="#172e42" text-anchor="start" font-size="16">점수 0.50 이하인 C를 제외합니다.</text>
+  <text x="34" y="369" fill="#172e42" text-anchor="start" font-size="16">보정 후 A와 B의 IoU는 약 0.78입니다.</text>
+  <text x="240" y="414" fill="#195db2" text-anchor="middle" font-size="17" font-weight="700">③ NMS 기준 0.5를 적용하면 A만 남습니다.</text>
+</svg>

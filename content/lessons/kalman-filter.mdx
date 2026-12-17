@@ -162,8 +162,15 @@ $$
 ## UKF. 세 점에서 거리 계산하기
 
 **Unscented Kalman filter(UKF)**는 기울기를 구하는 대신 예측 분포의 평균과 퍼진 정도를 나타내는 점들(sigma points)을 고릅니다.
-[Wan과 van der Merwe의 논문 3쪽](https://groups.seas.harvard.edu/courses/cs281/papers/unscented.pdf#page=3)은 입력의 차원이 $L$이면 $2L+1$개를 고르는 방법을 설명합니다.
-실습은 1차원이므로 세 점을 사용합니다. 그 위치는 주어진 평균과 분산으로 정합니다.
+[Wan과 van der Merwe의 논문 3쪽 그림 1](https://groups.seas.harvard.edu/courses/cs281/papers/unscented.pdf#page=3)은 입력의 차원이 $L$이면 $2L+1$개를 고르는 방법을 설명합니다.
+아래는 2차원에서 다섯 점으로 평균의 변화를 추적하는 예입니다.
+세로 좌표에 $x^2$을 더하면 $x$가 양수든 음수든 점이 위로 움직입니다.
+여기서 $x$와 $y$는 서로 독립이고 평균이 0, 분산이 0.5인 정규분포를 따릅니다. 따라서 새 세로 좌표의 평균은 $E[y+x^2]=0+0.5=0.5$입니다.
+원점에서 구한 기울기만으로는 이 변화를 놓칩니다.
+
+<TextbookFigure number="ukf-1" />
+
+거리 센서 실습은 1차원이므로 세 점을 사용합니다. 그 위치는 주어진 평균과 분산으로 정합니다.
 
 실습에서 **세 점에서 예상한 거리**를 펼쳐 봅시다. 처음 설정에서는 $\mu^-=4$이고 $\sqrt{P^-}=1$입니다.
 가운데 점을 기준으로 양쪽에 1 m씩 떨어진 점을 찍습니다.
@@ -221,7 +228,10 @@ $\lambda=\alpha^2(L+\kappa)-L$입니다. 세 점을 손으로 계산하기 쉽�
 
 [2012년판 17쪽 위](https://people.eecs.berkeley.edu/~pabbeel/cs287-fa12/slides/EKF_UKF.pdf#page=17)와
 [2013년판 34쪽](https://people.eecs.berkeley.edu/~pabbeel/cs287-fa13/slides/EKF_UKF.pdf#page=34)의 표 3.4에서 4행과 5행의 순서를 확인하세요.
-그 표에서는 이동 오차에 $R_t$, 측정 오차에 $Q_t$를 써서 이 수업과 기호가 반대입니다.
+그 표에서는 이동 오차에 $R_t$, 측정 오차에 $Q_t$를 써서 이 수업과 기호가 반대입니다. 아래 그림은 이 수업의 기호를 따릅니다.
+
+<TextbookFigure number="ukf-3-4" />
+
 [논문 4쪽 알고리즘 3.1](https://groups.seas.harvard.edu/courses/cs281/papers/unscented.pdf#page=4)처럼 잡음까지 한 벡터에 담아 점을 정하는 방법도 있습니다.
 그 경우 이미 반영한 잡음의 분산을 또 더하면 같은 오차를 두 번 세게 됩니다.
 

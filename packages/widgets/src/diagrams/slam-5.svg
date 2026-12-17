@@ -1,0 +1,46 @@
+<svg xmlns="http://www.w3.org/2000/svg" role="img" aria-labelledby="title desc" width="480" height="431" viewBox="0 0 480 431">
+  <title id="title">경로에 따라 달라지는 지도와 파티클 가중치</title>
+  <desc id="desc">B가 오른쪽 3 m에 보입니다. 그때 로봇 위치가 5 m이면 B는 8 m, 5.5 m이면 B는 8.5 m입니다. 복귀 후 A까지 잰 3 m는 두 번째 경로의 예측에 더 가깝습니다.</desc>
+  <rect width="480" height="431" fill="#fff"/>
+  <g font-family="Noto Sans CJK KR, sans-serif" font-size="17" text-anchor="middle" fill="#172e42">
+    <rect x="8" y="8" width="226" height="325" rx="10" fill="#eef5fa"/>
+    <text x="121" y="38" fill="#195db2" font-size="18" font-weight="700">파티클 1</text>
+    <text x="121" y="68">로봇 위치 (m)</text>
+    <path d="M31 210h180" fill="none" stroke="#afc6d9" stroke-width="1.2" stroke-dasharray="4 4"/>
+    <path d="M31 129h180" fill="none" stroke="#afc6d9" stroke-width="1.2" stroke-dasharray="4 4"/>
+    <path d="M44 210L121 129L198 210" fill="none" stroke="#195db2" stroke-width="3"/>
+    <circle cx="44" cy="210" r="6" fill="#195db2"/>
+    <text x="38" y="196" fill="#195db2" font-size="18" font-weight="700">2</text>
+    <text x="44" y="240">출발</text>
+    <circle cx="121" cy="129" r="6" fill="#195db2"/>
+    <text x="121" y="115" fill="#195db2" font-size="18" font-weight="700">5</text>
+    <text x="121" y="240">전진 후</text>
+    <circle cx="198" cy="210" r="6" fill="#195db2"/>
+    <text x="204" y="196" fill="#195db2" font-size="18" font-weight="700">2</text>
+    <text x="198" y="240">복귀</text>
+    <rect x="19" y="255" width="204" height="65" rx="8" fill="#fff"/>
+    <text x="121" y="279">A 예상 거리   4 m</text>
+    <text x="121" y="310" fill="#00735d" font-size="18" font-weight="700">B 위치   8 m</text>
+    <rect x="246" y="8" width="226" height="325" rx="10" fill="#e3f5ef"/>
+    <text x="359" y="38" fill="#00735d" font-size="18" font-weight="700">파티클 2</text>
+    <text x="359" y="68">로봇 위치 (m)</text>
+    <path d="M269 210h180" fill="none" stroke="#afc6d9" stroke-width="1.2" stroke-dasharray="4 4"/>
+    <path d="M269 129h180" fill="none" stroke="#afc6d9" stroke-width="1.2" stroke-dasharray="4 4"/>
+    <path d="M282 210L359 115.5L436 196.5" fill="none" stroke="#00735d" stroke-width="3"/>
+    <circle cx="282" cy="210" r="6" fill="#00735d"/>
+    <text x="276" y="196" fill="#00735d" font-size="18" font-weight="700">2</text>
+    <text x="282" y="240">출발</text>
+    <circle cx="359" cy="115.5" r="6" fill="#00735d"/>
+    <text x="359" y="101.5" fill="#00735d" font-size="18" font-weight="700">5.5</text>
+    <text x="359" y="240">전진 후</text>
+    <circle cx="436" cy="196.5" r="6" fill="#00735d"/>
+    <text x="442" y="182.5" fill="#00735d" font-size="18" font-weight="700">2.5</text>
+    <text x="436" y="240">복귀</text>
+    <rect x="257" y="255" width="204" height="65" rx="8" fill="#fff"/>
+    <text x="359" y="279">A 예상 거리   3.5 m</text>
+    <text x="359" y="310" fill="#00735d" font-size="18" font-weight="700">B 위치   8.5 m</text>
+    <text x="240" y="359">A는 6 m에 있고 B는 전진한 곳에서 오른쪽 3 m에 보입니다.</text>
+    <text x="240" y="388" fill="#ae4b04">로봇이 복귀한 뒤 A까지 잰 거리는 3 m입니다.</text>
+    <text x="240" y="418" fill="#00735d" font-size="18" font-weight="700">파티클 2가 예상한 3.5 m에 더 가깝습니다.</text>
+  </g>
+</svg>

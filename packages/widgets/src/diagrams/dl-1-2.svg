@@ -1,0 +1,55 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="480" height="386" viewBox="0 0 480 386" lang="ko">
+  <title>그림 속 트럭을 분류하는 신경망의 예</title>
+  <desc>세 개의 은닉층이 짧은 선, 모서리와 윤곽, 바퀴와 창문 같은 부분을 차례로 찾습니다. 출력층은 그림 속 물체를 트럭으로 분류합니다.</desc>
+  <rect width="480" height="386" fill="white"/>
+  <g font-family="sans-serif" font-size="18" fill="#172e42">
+    <rect x="14" y="10" width="452" height="84" rx="12" fill="#eef5fa"/>
+    <text x="35" y="59" font-weight="bold">입력</text>
+    <g transform="translate(275 18)">
+      <path d="M-24 57H168" stroke="#b7cddc" stroke-width="2"/>
+      <rect width="84" height="44" y="2" rx="4" fill="#195db2"/>
+      <path d="M12 10V38M24 10V38M36 10V38M48 10V38M60 10V38M72 10V38" stroke="#69a4de" stroke-width="3"/>
+      <path d="M88 48V12H119L138 32V48Z" fill="#00735d"/>
+      <path d="M96 19H116L128 32H96Z" fill="#eef5fa"/>
+      <rect x="129" y="37" width="9" height="5" rx="1" fill="#ffbf6d"/>
+      <path d="M2 47H142" stroke="#172e42" stroke-width="6"/>
+      <g fill="white" stroke="#172e42" stroke-width="7">
+        <circle cx="27" cy="48" r="7"/>
+        <circle cx="111" cy="48" r="7"/>
+      </g>
+    </g>
+    <path d="M45 96V329" fill="none" stroke="#b7cddc" stroke-width="2.5"/>
+    <path d="M39 322L45 330L51 322" fill="none" stroke="#195db2" stroke-width="2.5"/>
+    <path d="M80 170H455M80 246H455" stroke="#d5e2eb"/>
+    <g fill="#195db2">
+      <circle cx="45" cy="132" r="16"/>
+      <circle cx="45" cy="208" r="16"/>
+      <circle cx="45" cy="284" r="16"/>
+    </g>
+    <g fill="white" text-anchor="middle" font-weight="bold">
+      <text x="45" y="138">1</text>
+      <text x="45" y="214">2</text>
+      <text x="45" y="290">3</text>
+    </g>
+    <g font-size="16" fill="#195db2">
+      <text x="80" y="125">hidden layer</text>
+      <text x="80" y="201">hidden layer</text>
+      <text x="80" y="277">hidden layer</text>
+    </g>
+    <text x="80" y="149">짧은 선</text>
+    <text x="80" y="225">모서리와 윤곽</text>
+    <text x="80" y="301">바퀴와 창문</text>
+    <g fill="none" stroke-linecap="round" stroke-linejoin="round" stroke-width="5">
+      <path d="M275 120V144M311 132H338M371 121L390 143M418 143L437 121" stroke="#195db2"/>
+      <path d="M276 221V195H302M334 195H351L370 218M400 222A20 20 0 0 1 440 222" stroke="#00735d"/>
+      <circle cx="300" cy="284" r="19" stroke="#172e42" stroke-width="10"/>
+      <circle cx="300" cy="284" r="4" stroke="#195db2"/>
+      <path d="M370 269H398L426 299H370Z" fill="#eef5fa" stroke="#00735d" stroke-width="7"/>
+    </g>
+    <rect x="14" y="335" width="452" height="43" rx="10" fill="#172e42"/>
+    <g font-size="19" font-weight="bold" fill="white">
+      <text x="35" y="363">출력층</text>
+      <text x="344" y="363" text-anchor="middle">트럭</text>
+    </g>
+  </g>
+</svg>

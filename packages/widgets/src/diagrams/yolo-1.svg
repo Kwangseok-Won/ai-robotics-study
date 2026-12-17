@@ -1,0 +1,69 @@
+<svg xmlns="http://www.w3.org/2000/svg" lang="ko" xmlns:xlink="http://www.w3.org/1999/xlink" role="img" aria-labelledby="title desc" width="480" height="446" viewBox="0 0 480 446">
+  <title id="title">YOLO v1이 병과 화분을 찾는 과정</title>
+  <desc id="desc">입력 크기를 맞추고 신경망을 한 번 실행합니다. 병과 화분에 각각 겹친 후보 두 개가 있습니다. NMS를 거치면 점수가 더 높은 실선 상자만 남습니다.</desc>
+  <defs>
+    <g id="shelf">
+      <rect width="128" height="128" rx="9" fill="#eef5fa"/>
+      <path d="M0 78L128 65V98H0Z" fill="#ddebf5"/>
+      <path d="M0 97H128V119Q128 128 119 128H9Q0 128 0 119Z" fill="#f7e5cc"/>
+      <path d="M0 97H128" stroke="#c9ac89" stroke-width="2"/>
+      <ellipse cx="35" cy="105" rx="20" ry="4" fill="#e1c5a3"/>
+      <ellipse cx="92" cy="105" rx="25" ry="4" fill="#e1c5a3"/>
+      <path d="M28 32H40V48Q47 54 47 61V98Q47 104 41 104H27Q21 104 21 98V61Q21 54 28 48Z" fill="#7ebbe2" stroke="#245d89" stroke-width="1.8"/>
+      <rect x="26" y="28" width="16" height="9" rx="2" fill="#245d89"/>
+      <path d="M25 61V96" stroke="#dbf2fd" stroke-width="3" stroke-linecap="round"/>
+      <path d="M21 68H47V86H21Z" fill="#fff"/>
+      <path d="M30 77L34 72L38 77L34 82Z" fill="#245d89"/>
+      <path d="M92 79Q96 52 81 30M94 69L107 49M93 71L73 58" stroke="#236d55" stroke-width="3" fill="none"/>
+      <path d="M91 50Q70 47 75 23Q94 28 91 50M94 63Q93 40 115 37Q113 57 94 63" fill="#398c69"/>
+      <path d="M91 71Q67 73 67 51Q88 52 91 71M92 52Q88 31 106 24Q109 40 92 52" fill="#6eae68"/>
+      <path d="M72 77L77 104H105L110 77Z" fill="#cc7446"/>
+      <path d="M96 78L93 104H105L110 78Z" fill="#a85836"/>
+      <rect x="69" y="73" width="44" height="9" rx="2" fill="#e78e57"/>
+    </g>
+    <g id="kept" fill="none" stroke-width="2.5">
+      <rect x="17" y="24" width="34" height="84" stroke="#195db2"/>
+      <rect x="63" y="19" width="56" height="89" stroke="#00735d"/>
+    </g>
+  </defs>
+  <rect width="480" height="446" fill="white"/>
+  <g font-family="Noto Sans CJK KR, Malgun Gothic, Apple SD Gothic Neo, sans-serif" font-size="17" fill="#172e42">
+    <path d="M26 56V331" stroke="#bfd4e3" stroke-width="2"/>
+    <circle cx="26" cy="45" r="15" fill="#195db2"/>
+    <circle cx="26" cy="193" r="15" fill="#195db2"/>
+    <circle cx="26" cy="341" r="15" fill="#00735d"/>
+    <g fill="white" text-anchor="middle" font-weight="700">
+      <text x="26" y="51">1</text>
+      <text x="26" y="199">2</text>
+      <text x="26" y="347">3</text>
+    </g>
+    <g font-size="19" font-weight="700">
+      <text x="56" y="52">입력 크기 맞추기</text>
+      <text x="56" y="200">신경망으로 후보 찾기</text>
+      <text x="56" y="348">겹친 후보 줄이기 (NMS)</text>
+    </g>
+    <text x="56" y="85">사진을 가로세로 각각</text>
+    <text x="56" y="111">448픽셀로 맞춥니다.</text>
+    <text x="56" y="233">한 번에 두 물체의 종류와</text>
+    <text x="56" y="259">여러 후보 상자를 예측합니다.</text>
+    <text x="56" y="381">같은 종류끼리 크게 겹치면</text>
+    <text x="56" y="407">점수가 높은 상자를 남깁니다.</text>
+    <use xlink:href="#shelf" x="340" y="10"/>
+    <g transform="translate(340 158)">
+      <use xlink:href="#shelf"/>
+      <use xlink:href="#kept"/>
+      <rect x="11" y="20" width="34" height="84" fill="none" stroke="#195db2" stroke-width="2.3" stroke-dasharray="6 3"/>
+      <rect x="57" y="25" width="56" height="89" fill="none" stroke="#00735d" stroke-width="2.3" stroke-dasharray="6 3"/>
+    </g>
+    <g transform="translate(340 306)">
+      <use xlink:href="#shelf"/>
+      <use xlink:href="#kept"/>
+      <rect x="16" y="2" width="36" height="22" fill="#195db2" rx="3"/>
+      <rect x="62" y="-3" width="58" height="22" fill="#00735d" rx="3"/>
+      <g font-weight="700" text-anchor="middle" fill="white" font-size="16">
+        <text x="34" y="19">병</text>
+        <text x="91" y="14">화분</text>
+      </g>
+    </g>
+  </g>
+</svg>

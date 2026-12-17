@@ -1,0 +1,61 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="480" height="520" viewBox="0 0 480 520" lang="ko" font-family="Noto Sans CJK KR, Malgun Gothic, Apple SD Gothic Neo, sans-serif" stroke-linejoin="round" stroke-linecap="round">
+  <title>정답이 네 개인 경우의 precision과 recall</title>
+  <desc>높은 점수부터 네 검출의 결과는 맞음, 틀림, 틀림, 맞음입니다. 정답 네 개 중 두 개를 찾아 최대 recall은 0.5입니다. 각 recall 이상에서 가장 높은 precision을 택해 계단 모양으로 보간한 넓이 AP는 0.375입니다.</desc>
+  <rect width="480" height="520" fill="white"/>
+  <text x="240" y="26" fill="#172e42" text-anchor="middle" font-size="19" font-weight="700">정답 4개 중 2개를 찾은 예</text>
+  <text x="240" y="54" fill="#4b6479" text-anchor="middle" font-size="16">점수가 높은 검출부터 한 개씩 더합니다.</text>
+  <rect x="14" y="70" width="452" height="108" fill="#eef5fa" rx="10"/>
+  <text x="30" y="98" fill="#172e42" text-anchor="start" font-size="16" font-weight="700">검출 순서</text>
+  <text x="30" y="130" fill="#172e42" text-anchor="start" font-size="16" font-weight="700">precision</text>
+  <text x="30" y="162" fill="#172e42" text-anchor="start" font-size="16" font-weight="700">recall</text>
+  <text x="165" y="98" fill="#00735d" text-anchor="middle" font-size="16" font-weight="700">① 맞음</text>
+  <text x="165" y="130" fill="#172e42" text-anchor="middle" font-size="16">1</text>
+  <text x="165" y="162" fill="#172e42" text-anchor="middle" font-size="16">1/4</text>
+  <text x="249" y="98" fill="#ae4b04" text-anchor="middle" font-size="16" font-weight="700">② 틀림</text>
+  <text x="249" y="130" fill="#172e42" text-anchor="middle" font-size="16">1/2</text>
+  <text x="249" y="162" fill="#172e42" text-anchor="middle" font-size="16">1/4</text>
+  <text x="333" y="98" fill="#ae4b04" text-anchor="middle" font-size="16" font-weight="700">③ 틀림</text>
+  <text x="333" y="130" fill="#172e42" text-anchor="middle" font-size="16">1/3</text>
+  <text x="333" y="162" fill="#172e42" text-anchor="middle" font-size="16">1/4</text>
+  <text x="417" y="98" fill="#00735d" text-anchor="middle" font-size="16" font-weight="700">④ 맞음</text>
+  <text x="417" y="130" fill="#172e42" text-anchor="middle" font-size="16">1/2</text>
+  <text x="417" y="162" fill="#172e42" text-anchor="middle" font-size="16">2/4</text>
+  <text x="52" y="208" fill="#172e42" text-anchor="start" font-size="17" font-weight="700">precision</text>
+  <path d="M58 389L58 239" stroke="#bbd1df" stroke-width="1" stroke-dasharray="4 4"/>
+  <text x="58" y="412" fill="#4b6479" text-anchor="middle" font-size="16">0</text>
+  <path d="M153 389L153 239" stroke="#bbd1df" stroke-width="1" stroke-dasharray="4 4"/>
+  <text x="153" y="412" fill="#4b6479" text-anchor="middle" font-size="16">0.25</text>
+  <path d="M248 389L248 239" stroke="#bbd1df" stroke-width="1" stroke-dasharray="4 4"/>
+  <text x="248" y="412" fill="#4b6479" text-anchor="middle" font-size="16">0.5</text>
+  <path d="M343 389L343 239" stroke="#bbd1df" stroke-width="1" stroke-dasharray="4 4"/>
+  <text x="343" y="412" fill="#4b6479" text-anchor="middle" font-size="16">0.75</text>
+  <path d="M438 389L438 239" stroke="#bbd1df" stroke-width="1" stroke-dasharray="4 4"/>
+  <text x="438" y="412" fill="#4b6479" text-anchor="middle" font-size="16">1</text>
+  <path d="M58 314L438 314" stroke="#bbd1df" stroke-width="1.5"/>
+  <text x="48" y="320" fill="#4b6479" text-anchor="end" font-size="16">0.5</text>
+  <path d="M58 239L438 239" stroke="#bbd1df" stroke-width="1.5"/>
+  <text x="48" y="245" fill="#4b6479" text-anchor="end" font-size="16">1</text>
+  <polygon points="58,389 58,239 153,239 153,314 248,314 248,389" fill="#d8f3e7" stroke="#d8f3e7" stroke-width="1"/>
+  <polyline points="58,239 153,239 153,314 248,314 248,389" fill="none" stroke="#00735d" stroke-width="3"/>
+  <path d="M58 389L58 218" stroke="#4b6479" stroke-width="1.6"/>
+  <polygon points="58,218 61.78,227 54.22,227" fill="#4b6479"/>
+  <path d="M58 389L455 389" stroke="#4b6479" stroke-width="1.6"/>
+  <polygon points="455,389 446,392.78 446,385.22" fill="#4b6479"/>
+  <text x="437" y="438" fill="#172e42" text-anchor="end" font-size="17" font-weight="700">recall</text>
+  <circle cx="153" cy="239" r="5.5" fill="#00735d" stroke="white" stroke-width="1.5"/>
+  <circle cx="172" cy="239" r="11" fill="white"/>
+  <text x="172" y="245" fill="#00735d" text-anchor="middle" font-size="17" font-weight="700">①</text>
+  <circle cx="153" cy="314" r="5.5" fill="#ae4b04" stroke="white" stroke-width="1.5"/>
+  <circle cx="172" cy="314" r="11" fill="white"/>
+  <text x="172" y="320" fill="#ae4b04" text-anchor="middle" font-size="17" font-weight="700">②</text>
+  <circle cx="153" cy="339" r="5.5" fill="#ae4b04" stroke="white" stroke-width="1.5"/>
+  <circle cx="172" cy="339" r="11" fill="white"/>
+  <text x="172" y="345" fill="#ae4b04" text-anchor="middle" font-size="17" font-weight="700">③</text>
+  <circle cx="248" cy="314" r="5.5" fill="#00735d" stroke="white" stroke-width="1.5"/>
+  <circle cx="267" cy="314" r="11" fill="white"/>
+  <text x="267" y="320" fill="#00735d" text-anchor="middle" font-size="17" font-weight="700">④</text>
+  <text x="422" y="262" fill="#172e42" text-anchor="end" font-size="16">최대 recall</text>
+  <text x="422" y="288" fill="#00735d" text-anchor="end" font-size="18" font-weight="700">2/4 = 0.5</text>
+  <rect x="14" y="456" width="452" height="50" fill="#eef5fa" rx="9"/>
+  <text x="240" y="487" fill="#00735d" text-anchor="middle" font-size="17" font-weight="700">보간한 AP = 0.25 × 1 + 0.25 × 0.5 = 0.375</text>
+</svg>

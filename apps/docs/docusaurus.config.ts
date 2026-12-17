@@ -8,6 +8,7 @@ import remarkMath from "remark-math"
 import { buildPreviewIndex } from "@workspace/widgets/preview-index"
 import { withLessonMath } from "@workspace/widgets/rehype-lesson-math"
 import { remarkLessonCode } from "@workspace/widgets/remark-lesson-code"
+import { remarkLessonFigures } from "@workspace/widgets/remark-lesson-figures"
 import rehypeMathjax from "rehype-mathjax/svg"
 
 // Lessons live in content/lessons at the repository root and are shared with apps/web.
@@ -185,11 +186,13 @@ const config: Config = {
           path: "../../content/lessons",
           routeBasePath: "lessons",
           sidebarPath: "./sidebars.ts",
-          beforeDefaultRemarkPlugins: [remarkLessonCode],
+          beforeDefaultRemarkPlugins: [remarkLessonFigures, remarkLessonCode],
           remarkPlugins: [remarkMath],
           rehypePlugins: [rehypeMathjaxWithoutStyle],
         },
         blog: false,
+        // Lesson SVGs need image URLs for both static markup and hover previews.
+        svgr: false,
         theme: {
           customCss: "./src/css/custom.css",
         },

@@ -1,0 +1,84 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="480" height="286" viewBox="0 0 480 286" role="img" aria-labelledby="title desc" lang="ko">
+  <title id="title">최댓점, 안장점, 최솟점에서 힘의 방향</title>
+  <desc id="desc">예시 함수의 등고선과 힘의 방향입니다. 최댓점에서는 화살표가 사방으로 퍼집니다. 안장점에서는 좌우에서 모이고 위아래로 퍼집니다. 최솟점에서는 사방에서 모입니다.</desc>
+  <rect width="100%" height="100%" fill="white"/>
+  <g font-family="Noto Sans CJK KR, Malgun Gothic, sans-serif" font-size="17" fill="#172e42">
+    <text x="16" y="27" font-size="19" font-weight="700">높이가 낮아지는 방향  −∇P</text>
+    <text x="464" y="27" text-anchor="end" fill="#486378" font-size="16">각 중심에서 힘은 0</text>
+    <!-- Maximum -->
+    <text x="84" y="64" text-anchor="middle" font-size="18" font-weight="700">최댓점</text>
+    <rect x="12" y="82" width="144" height="144" fill="#eef5fa" rx="10"/>
+    <circle cx="84" cy="154" r="17" fill="none" stroke="#acc8e1" stroke-width="1.6"/>
+    <circle cx="84" cy="154" r="37" fill="none" stroke="#acc8e1" stroke-width="1.6"/>
+    <circle cx="84" cy="154" r="57" fill="none" stroke="#acc8e1" stroke-width="1.6"/>
+    <path d="M66,154 31,154" fill="none" stroke="#ae4b04" stroke-width="3" stroke-linecap="round"/>
+    <path d="M24,154 34,149 34,159Z" fill="#ae4b04"/>
+    <path d="M84,136 84,101" fill="none" stroke="#ae4b04" stroke-width="3" stroke-linecap="round"/>
+    <path d="M84,94 89,104 79,104Z" fill="#ae4b04"/>
+    <path d="M69,139 41.95,111.95" fill="none" stroke="#ae4b04" stroke-width="3" stroke-linecap="round"/>
+    <path d="M37,107 47.61,110.54 40.54,117.61Z" fill="#ae4b04"/>
+    <path d="M69,169 41.95,196.05" fill="none" stroke="#ae4b04" stroke-width="3" stroke-linecap="round"/>
+    <path d="M37,201 40.54,190.39 47.61,197.46Z" fill="#ae4b04"/>
+    <path d="M102,154 137,154" fill="none" stroke="#ae4b04" stroke-width="3" stroke-linecap="round"/>
+    <path d="M144,154 134,159 134,149Z" fill="#ae4b04"/>
+    <path d="M84,172 84,207" fill="none" stroke="#ae4b04" stroke-width="3" stroke-linecap="round"/>
+    <path d="M84,214 79,204 89,204Z" fill="#ae4b04"/>
+    <path d="M99,139 126.05,111.95" fill="none" stroke="#ae4b04" stroke-width="3" stroke-linecap="round"/>
+    <path d="M131,107 127.46,117.61 120.39,110.54Z" fill="#ae4b04"/>
+    <path d="M99,169 126.05,196.05" fill="none" stroke="#ae4b04" stroke-width="3" stroke-linecap="round"/>
+    <path d="M131,201 120.39,197.46 127.46,190.39Z" fill="#ae4b04"/>
+    <circle cx="84" cy="154" r="5" fill="#172e42" stroke="white" stroke-width="1.5"/>
+    <text x="84" y="251" text-anchor="middle">P = −x² − y²</text>
+    <text x="84" y="276" text-anchor="middle" fill="#486378" font-size="16">사방으로 퍼짐</text>
+    <!-- Saddle -->
+    <text x="240" y="64" text-anchor="middle" font-size="18" font-weight="700">안장점</text>
+    <rect x="168" y="82" width="144" height="144" fill="#eef5fa" rx="10"/>
+    <path d="M304,93.54 296.92,101.1 289.97,108.66 283.23,116.21 276.81,123.77 270.9,131.33 265.87,138.89 262.32,146.44 261,154 262.32,161.56 265.87,169.11 270.9,176.67 276.81,184.23 283.23,191.79 289.97,199.34 296.92,206.9 304,214.46 M176,93.54 183.08,101.1 190.03,108.66 196.77,116.21 203.19,123.77 209.1,131.33 214.13,138.89 217.68,146.44 219,154 217.68,161.56 214.13,169.11 209.1,176.67 203.19,184.23 196.77,191.79 190.03,199.34 183.08,206.9 176,214.46 M179.54,218 187.1,210.92 194.66,203.97 202.21,197.23 209.77,190.81 217.33,184.9 224.89,179.87 232.44,176.32 240,175 247.56,176.32 255.11,179.87 262.67,184.9 270.23,190.81 277.79,197.23 285.34,203.97 292.9,210.92 300.46,218 M179.54,90 187.1,97.08 194.66,104.03 202.21,110.77 209.77,117.19 217.33,123.1 224.89,128.13 232.44,131.68 240,133 247.56,131.68 255.11,128.13 262.67,123.1 270.23,117.19 277.79,110.77 285.34,104.03 292.9,97.08 300.46,90" fill="none" stroke="#acc8e1" stroke-width="1.6"/>
+    <path d="M304,110.56 300.45,115.99 297.19,121.42 294.28,126.85 291.78,132.28 289.74,137.71 288.24,143.14 287.31,148.57 287,154 287.31,159.43 288.24,164.86 289.74,170.29 291.78,175.72 294.28,181.15 297.19,186.58 300.45,192.01 304,197.44 M176,110.56 179.55,115.99 182.81,121.42 185.72,126.85 188.22,132.28 190.26,137.71 191.76,143.14 192.69,148.57 193,154 192.69,159.43 191.76,164.86 190.26,170.29 188.22,175.72 185.72,181.15 182.81,186.58 179.55,192.01 176,197.44 M196.56,218 201.99,214.45 207.42,211.19 212.85,208.28 218.28,205.78 223.71,203.74 229.14,202.24 234.57,201.31 240,201 245.43,201.31 250.86,202.24 256.29,203.74 261.72,205.78 267.15,208.28 272.58,211.19 278.01,214.45 283.44,218 M196.56,90 201.99,93.55 207.42,96.81 212.85,99.72 218.28,102.22 223.71,104.26 229.14,105.76 234.57,106.69 240,107 245.43,106.69 250.86,105.76 256.29,104.26 261.72,102.22 267.15,99.72 272.58,96.81 278.01,93.55 283.44,90" fill="none" stroke="#acc8e1" stroke-width="1.6"/>
+    <path d="M182 96l116 116M182 212l116 -116" fill="none" stroke="#acc8e1" stroke-width="1.4"/>
+    <path d="M180,154 215,154" fill="none" stroke="#00735d" stroke-width="3" stroke-linecap="round"/>
+    <path d="M222,154 212,159 212,149Z" fill="#00735d"/>
+    <path d="M240,136 240,101" fill="none" stroke="#ae4b04" stroke-width="3" stroke-linecap="round"/>
+    <path d="M240,94 245,104 235,104Z" fill="#ae4b04"/>
+    <path d="M196,131 212.05,114.95" fill="none" stroke="#195db2" stroke-width="3" stroke-linecap="round"/>
+    <path d="M217,110 213.46,120.61 206.39,113.54Z" fill="#195db2"/>
+    <path d="M196,177 212.05,193.05" fill="none" stroke="#195db2" stroke-width="3" stroke-linecap="round"/>
+    <path d="M217,198 206.39,194.46 213.46,187.39Z" fill="#195db2"/>
+    <path d="M300,154 265,154" fill="none" stroke="#00735d" stroke-width="3" stroke-linecap="round"/>
+    <path d="M258,154 268,149 268,159Z" fill="#00735d"/>
+    <path d="M240,172 240,207" fill="none" stroke="#ae4b04" stroke-width="3" stroke-linecap="round"/>
+    <path d="M240,214 235,204 245,204Z" fill="#ae4b04"/>
+    <path d="M284,131 267.95,114.95" fill="none" stroke="#195db2" stroke-width="3" stroke-linecap="round"/>
+    <path d="M263,110 273.61,113.54 266.54,120.61Z" fill="#195db2"/>
+    <path d="M284,177 267.95,193.05" fill="none" stroke="#195db2" stroke-width="3" stroke-linecap="round"/>
+    <path d="M263,198 266.54,187.39 273.61,194.46Z" fill="#195db2"/>
+    <circle cx="240" cy="154" r="5" fill="#172e42" stroke="white" stroke-width="1.5"/>
+    <text x="240" y="251" text-anchor="middle">P = x² − y²</text>
+    <text x="240" y="276" text-anchor="middle" fill="#486378" font-size="16">좌우에서만 모임</text>
+    <!-- Minimum -->
+    <text x="396" y="64" text-anchor="middle" font-size="18" font-weight="700">최솟점</text>
+    <rect x="324" y="82" width="144" height="144" fill="#eef5fa" rx="10"/>
+    <circle cx="396" cy="154" r="17" fill="none" stroke="#acc8e1" stroke-width="1.6"/>
+    <circle cx="396" cy="154" r="37" fill="none" stroke="#acc8e1" stroke-width="1.6"/>
+    <circle cx="396" cy="154" r="57" fill="none" stroke="#acc8e1" stroke-width="1.6"/>
+    <path d="M336,154 371,154" fill="none" stroke="#00735d" stroke-width="3" stroke-linecap="round"/>
+    <path d="M378,154 368,159 368,149Z" fill="#00735d"/>
+    <path d="M396,94 396,129" fill="none" stroke="#00735d" stroke-width="3" stroke-linecap="round"/>
+    <path d="M396,136 391,126 401,126Z" fill="#00735d"/>
+    <path d="M349,107 376.05,134.05" fill="none" stroke="#00735d" stroke-width="3" stroke-linecap="round"/>
+    <path d="M381,139 370.39,135.46 377.46,128.39Z" fill="#00735d"/>
+    <path d="M349,201 376.05,173.95" fill="none" stroke="#00735d" stroke-width="3" stroke-linecap="round"/>
+    <path d="M381,169 377.46,179.61 370.39,172.54Z" fill="#00735d"/>
+    <path d="M456,154 421,154" fill="none" stroke="#00735d" stroke-width="3" stroke-linecap="round"/>
+    <path d="M414,154 424,149 424,159Z" fill="#00735d"/>
+    <path d="M396,214 396,179" fill="none" stroke="#00735d" stroke-width="3" stroke-linecap="round"/>
+    <path d="M396,172 401,182 391,182Z" fill="#00735d"/>
+    <path d="M443,107 415.95,134.05" fill="none" stroke="#00735d" stroke-width="3" stroke-linecap="round"/>
+    <path d="M411,139 414.54,128.39 421.61,135.46Z" fill="#00735d"/>
+    <path d="M443,201 415.95,173.95" fill="none" stroke="#00735d" stroke-width="3" stroke-linecap="round"/>
+    <path d="M411,169 421.61,172.54 414.54,179.61Z" fill="#00735d"/>
+    <circle cx="396" cy="154" r="5" fill="#172e42" stroke="white" stroke-width="1.5"/>
+    <text x="396" y="251" text-anchor="middle">P = x² + y²</text>
+    <text x="396" y="276" text-anchor="middle" fill="#486378" font-size="16">사방에서 모임</text>
+  </g>
+</svg>

@@ -1,0 +1,55 @@
+<svg xmlns="http://www.w3.org/2000/svg" lang="ko" xmlns:xlink="http://www.w3.org/1999/xlink" role="img" aria-labelledby="title desc" width="480" height="412" viewBox="0 0 480 412">
+  <title id="title">데이터셋의 물체 종류 수와 종류별 물체 수</title>
+  <desc id="desc">PASCAL VOC는 20종, COCO 2014에서 영역을 표시한 물체는 80종입니다. 사람은 VOC에 1만에서 10만 사이, COCO에 10만에서 100만 사이입니다. 자동차는 각각 1천에서 1만 사이, 1만에서 10만 사이입니다.</desc>
+  <defs>
+    <g id="twenty">
+      <rect width="14" height="23" rx="3"/>
+      <rect x="17" width="14" height="23" rx="3"/>
+      <rect x="34" width="14" height="23" rx="3"/>
+      <rect x="51" width="14" height="23" rx="3"/>
+    </g>
+  </defs>
+  <rect width="480" height="412" fill="white"/>
+  <g font-family="Noto Sans CJK KR, Malgun Gothic, Apple SD Gothic Neo, sans-serif" font-size="17" fill="#172e42">
+    <text x="15" y="30" font-size="19" font-weight="700">물체 종류는 몇 가지일까요?</text>
+    <rect x="358" y="14" width="14" height="17" rx="3" fill="#56728a"/>
+    <text x="381" y="29" font-size="16">한 칸에 5종</text>
+    <text x="16" y="76" font-size="16">PASCAL VOC</text>
+    <text x="16" y="121" font-size="16">COCO 2014</text>
+    <use xlink:href="#twenty" fill="#195db2" x="135" y="58"/>
+    <g fill="#00735d">
+      <use xlink:href="#twenty" x="135" y="103"/>
+      <use xlink:href="#twenty" x="203" y="103"/>
+      <use xlink:href="#twenty" x="271" y="103"/>
+      <use xlink:href="#twenty" x="339" y="103"/>
+    </g>
+    <text x="212" y="77" fill="#195db2" font-weight="700">20종</text>
+    <text x="416" y="122" fill="#00735d" font-weight="700">80종</text>
+    <text x="16" y="159" font-size="16">COCO는 물체의 영역까지 표시한 종류만 셌습니다.</text>
+    <rect x="10" y="182" width="460" height="220" rx="12" fill="#eef5fa"/>
+    <text x="24" y="211" font-size="18" font-weight="700">종류별 물체 수가 속한 구간</text>
+    <text x="452" y="211" text-anchor="end" font-size="16" fill="#476580">그림 5(a)에서 읽은 값</text>
+    <g font-size="16" text-anchor="middle">
+      <text x="194" y="247">1천</text>
+      <text x="278" y="247">1만</text>
+      <text x="362" y="247">10만</text>
+      <text x="446" y="247">100만</text>
+    </g>
+    <path d="M194 254V390M278 254V390M362 254V390M446 254V390" stroke="#9db8c9" fill="none"/>
+    <path d="M26 322H446" stroke="#9db8c9"/>
+    <text x="26" y="295" font-weight="700">사람</text>
+    <text x="26" y="364" font-weight="700">자동차</text>
+    <g fill="#195db2">
+      <text x="111" y="277">VOC</text>
+      <text x="111" y="350">VOC</text>
+      <rect x="278" y="261" width="84" height="18" rx="3"/>
+      <rect x="194" y="334" width="84" height="18" rx="3"/>
+    </g>
+    <g fill="#00735d">
+      <text x="111" y="305">COCO</text>
+      <text x="111" y="378">COCO</text>
+      <rect x="362" y="289" width="84" height="18" rx="3"/>
+      <rect x="278" y="362" width="84" height="18" rx="3"/>
+    </g>
+  </g>
+</svg>

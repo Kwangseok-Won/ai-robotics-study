@@ -1,0 +1,756 @@
+import ukf34 from "./diagrams/ukf-3-4.svg"
+import ukf1 from "./diagrams/ukf-1.svg"
+import slam5 from "./diagrams/slam-5.svg"
+import slam4 from "./diagrams/slam-4.svg"
+import slam2 from "./diagrams/slam-2.svg"
+import slam1 from "./diagrams/slam-1.svg"
+import wheels from "./modern-robotics/figure-13-22.webp"
+import figure29 from "./modern-robotics/figure-2-9.webp"
+import table22 from "./diagrams/table-2-2.svg"
+import figure213 from "./modern-robotics/figure-2-13.webp"
+import figure311 from "./modern-robotics/figure-3-11.webp"
+import figure312 from "./modern-robotics/figure-3-12.webp"
+import figure316 from "./modern-robotics/figure-3-16.webp"
+import figure320 from "./modern-robotics/figure-3-20.webp"
+import figure41 from "./modern-robotics/figure-4-1.webp"
+import figure412 from "./modern-robotics/figure-4-12.webp"
+import figure61a from "./modern-robotics/figure-6-1a.webp"
+import figure61b from "./modern-robotics/figure-6-1b.webp"
+import figure67 from "./modern-robotics/figure-6-7.webp"
+import figure102 from "./modern-robotics/figure-10-2.webp"
+import figure1010a from "./modern-robotics/figure-10-10a.webp"
+import figure1010b from "./modern-robotics/figure-10-10b.webp"
+import figure1010c from "./modern-robotics/figure-10-10c.webp"
+import figure1011 from "./modern-robotics/figure-10-11.webp"
+import figure1021 from "./modern-robotics/figure-10-21.webp"
+import figure1214 from "./modern-robotics/figure-12-14.webp"
+import figure1215 from "./modern-robotics/figure-12-15.webp"
+import figure1216 from "./modern-robotics/figure-12-16.webp"
+import figure1218 from "./modern-robotics/figure-12-18.webp"
+import figure1219 from "./modern-robotics/figure-12-19.webp"
+import figure1222 from "./modern-robotics/figure-12-22.webp"
+import ece515101 from "./diagrams/ece515-10-1.svg"
+import mpc22 from "./diagrams/mpc-2-2.svg"
+import purdue7 from "./diagrams/purdue-7.svg"
+import purdue8 from "./diagrams/purdue-8.svg"
+import columbia42 from "./diagrams/columbia-4-2.svg"
+import dl12 from "./diagrams/dl-1-2.svg"
+import dl14 from "./diagrams/dl-1-4.svg"
+import dl97 from "./diagrams/dl-9-7.svg"
+import dl918 from "./diagrams/dl-9-18.svg"
+import dl919 from "./diagrams/dl-9-19.svg"
+import dl122 from "./diagrams/dl-12-2.svg"
+import mit385 from "./diagrams/mit-38-5.svg"
+import mit395 from "./diagrams/mit-39-5.svg"
+import mit5012 from "./diagrams/mit-50-12.svg"
+import mit5015 from "./diagrams/mit-50-15.svg"
+import mit5018 from "./diagrams/mit-50-18.svg"
+import mit5019 from "./diagrams/mit-50-19.svg"
+import yolo1 from "./diagrams/yolo-1.svg"
+import yolo3 from "./diagrams/yolo-3.svg"
+import coco5a from "./diagrams/coco-5a.svg"
+import coco6 from "./diagrams/coco-6.svg"
+import wikiPinhole from "./reference-figures/wiki-pinhole.webp"
+import wikiEpipolar from "./reference-figures/wiki-epipolar.webp"
+
+export interface FigureEntry {
+  authors: string
+  title: string
+  publication: string
+  href: string
+  label: string
+  illustration?: boolean
+  license?: { name: string; href: string }
+  note?: string
+  panels: {
+    image: string | { src: string }
+    width: number
+    height: number
+    alt: string
+  }[]
+}
+
+// Only the May 2017 edition has this page offset.
+function modernRobotics(
+  label: string,
+  page: number,
+  panels: FigureEntry["panels"]
+): FigureEntry {
+  return {
+    authors: "Kevin M. Lynch, Frank C. Park",
+    title: "Modern Robotics",
+    publication: "Cambridge University Press, 2017",
+    href: `https://hades.mech.northwestern.edu/images/7/7f/MR.pdf#page=${page + 18}`,
+    label: `2017년 5월 공개본 ${page}쪽, ${label}`,
+    panels,
+  }
+}
+
+const deepLearning = {
+  authors: "Ian Goodfellow, Yoshua Bengio, Aaron Courville",
+  title: "Deep Learning",
+  publication: "MIT Press, 2016",
+}
+
+const visionBook = {
+  authors: "Antonio Torralba, Phillip Isola, William T. Freeman",
+  title: "Foundations of Computer Vision",
+  publication: "MIT Press, 2024",
+}
+
+const yolo = {
+  authors: "Joseph Redmon, Santosh Divvala, Ross Girshick, Ali Farhadi",
+  title: "You Only Look Once: Unified, Real-Time Object Detection",
+  publication: "CVPR 2016, arXiv:1506.02640v5",
+}
+
+const coco = {
+  authors: "Tsung-Yi Lin 외 9인",
+  title: "Microsoft COCO: Common Objects in Context",
+  publication: "arXiv:1405.0312v3, 2015",
+}
+
+const purdue = {
+  authors: "Stanislaw H. Żak",
+  title: "Model-based Predictive Control (MPC)",
+  publication: "Purdue ECE 680, 2011년 가을",
+}
+
+const slam = {
+  authors: "Hugh Durrant-Whyte, Tim Bailey",
+  title: "Simultaneous Localization and Mapping, Part I",
+  publication: "IEEE Robotics & Automation Magazine, 2006",
+}
+export const figures = {
+  "2.9": modernRobotics("그림 2.9", 24, [
+    {
+      image: figure29,
+      width: 1362,
+      height: 192,
+      alt: "양 끝이 열린 구간을 반원으로 구부리고 중심에서 뻗은 반직선으로 반원 위의 각 점을 직선 위의 한 점에 대응시킵니다.",
+    },
+  ]),
+  "table-2.2": {
+    illustration: true,
+    ...modernRobotics("표 2.2", 26, [
+      {
+        image: table22,
+        width: 480,
+        height: 516,
+        alt: "평면 위의 점은 (2, 1), 구면 진자는 경도 30°와 위도 30°, 2R 로봇 팔은 토러스 위의 두 각 (0, π/2), 손잡이는 원기둥 옆면에서 직선 위치 1과 회전각 π/6으로 나타냈습니다. 각 공간의 주황색 점에서 파란 선을 따라가면 첫째 좌표만, 초록 선을 따라가면 둘째 좌표만 바뀝니다.",
+      },
+    ]),
+  },
+  "2.13": modernRobotics("그림 2.13", 35, [
+    {
+      image: figure213,
+      width: 985,
+      height: 696,
+      alt: "SCARA의 joint 1, 2, 3 주위에는 회전 화살표가 있고 joint 4의 화살표는 아래를 향합니다. End-effector에는 위치 (x, y, z)와 방향 φ가 표시되어 있습니다.",
+    },
+  ]),
+  "3.11": modernRobotics("그림 3.11", 83, [
+    {
+      image: figure311,
+      width: 1158,
+      height: 858,
+      alt: "벡터 p(0)이 회전축 ω̂와 이루는 각 φ를 유지한 채 축 둘레로 θ만큼 돌아 p(θ)가 됩니다.",
+    },
+  ]),
+  "3.12": modernRobotics("그림 3.12", 85, [
+    {
+      image: figure312,
+      width: 1245,
+      height: 550,
+      alt: "왼쪽 좌표계 {s}를 축 ω̂ 둘레로 30° 돌리면 오른쪽 좌표계 {b}가 됩니다.",
+    },
+  ]),
+  "3.16": modernRobotics("그림 3.16", 95, [
+    {
+      image: figure316,
+      width: 1652,
+      height: 860,
+      alt: "방 안의 고정 좌표계 {a}와 이동 플랫폼 {b}, End-effector {c}, 천장 카메라 {d}, 물체 {e}에 붙인 좌표계가 보입니다.",
+    },
+  ]),
+  "3.20": modernRobotics("그림 3.20", 107, [
+    {
+      image: figure320,
+      width: 1128,
+      height: 1028,
+      alt: "고정 좌표계 {s}에서 좌표계 {b}가 점 q를 중심으로 θ만큼 회전해 {c}로 옮겨갑니다.",
+    },
+  ]),
+  "4.1": modernRobotics("그림 4.1", 138, [
+    {
+      image: figure41,
+      width: 1296,
+      height: 1052,
+      alt: "평면 로봇 팔의 세 링크 길이 L₁, L₂, L₃와 세 joint 각도 θ₁, θ₂, θ₃에 따라 End-effector의 위치 (x, y)와 방향 φ가 정해집니다.",
+    },
+  ]),
+  "4.12": modernRobotics("그림 4.12", 161, [
+    {
+      image: figure412,
+      width: 780,
+      height: 686,
+      alt: "연습문제 4.2의 홈 자세. 수평 링크 ℓ₁과 ℓ₂는 y₀ 방향으로 펴져 있고, 끝의 좌표계 {b}는 기준 좌표계 {0}보다 ℓ₀만큼 높습니다. 직동 joint 4의 양의 방향은 위쪽입니다.",
+    },
+  ]),
+  "6.1": modernRobotics("그림 6.1", 220, [
+    {
+      image: figure61a,
+      width: 744,
+      height: 742,
+      alt: "그림 6.1(a). 고리 모양 작업공간에서 실선과 점선의 2R 팔이 같은 목표점에 닿습니다.",
+    },
+    {
+      image: figure61b,
+      width: 744,
+      height: 742,
+      alt: "그림 6.1(b). 두 링크와 목표점까지의 선분이 이루는 삼각형에 밑동의 각 α, 팔꿈치 안쪽 각 β, 목표 방향각 γ가 표시되어 있습니다.",
+    },
+  ]),
+  "6.7": modernRobotics("그림 6.7", 228, [
+    {
+      image: figure67,
+      width: 1156,
+      height: 604,
+      alt: "뉴턴 방법의 첫 단계에서 θ₀에 그은 접선이 가로축과 만나는 점을 다음 추정값 θ₁로 정합니다. 공개본은 반복 횟수를 아래 첨자로 표시합니다.",
+    },
+  ]),
+  "10.2": modernRobotics("그림 10.2", 359, [
+    {
+      image: figure102,
+      width: 1443,
+      height: 630,
+      alt: "2R 로봇 팔이 삼각형 장애물 A, B, C를 피하는 동안의 자세와 두 joint 각도로 그린 형상공간의 경로가 같은 번호로 이어집니다.",
+    },
+  ]),
+  "10.10(a)": modernRobotics("그림 10.10(a)", 371, [
+    {
+      image: figure1010a,
+      width: 534,
+      height: 1200,
+      alt: "위쪽은 가운데 점의 상하좌우 이웃 4개를, 아래쪽은 대각선까지 포함한 이웃 8개를 선으로 연결합니다.",
+    },
+  ]),
+  "10.10(b)": modernRobotics("그림 10.10(b)", 371, [
+    {
+      image: figure1010b,
+      width: 576,
+      height: 450,
+      alt: "가로로 두 칸, 세로로 한 칸 떨어진 두 점 사이에서 유클리드 거리는 빗변의 길이이고 맨해튼 거리는 두 직각변의 길이의 합입니다.",
+    },
+  ]),
+  "10.10(c)": modernRobotics("그림 10.10(c)", 371, [
+    {
+      image: figure1010c,
+      width: 1004,
+      height: 952,
+      alt: "2R 로봇 팔의 격자 경로가 왼쪽 아래 출발점에서 아래쪽 가장자리를 넘어 위쪽에서 이어지고 회색 장애물을 돌아 목표에 닿습니다.",
+    },
+  ]),
+  "10.11": modernRobotics("그림 10.11", 371, [
+    {
+      image: figure1011,
+      width: 1156,
+      height: 568,
+      alt: "가운데 목표 칸의 점수는 0입니다. 회색 장애물을 피해 상하좌우로 움직일 때 목표까지 필요한 최소 걸음 수가 각 칸에 적혀 있습니다.",
+    },
+  ]),
+  "10.21": modernRobotics("그림 10.21", 388, [
+    {
+      image: figure1021,
+      width: 1072,
+      height: 1018,
+      alt: "왼쪽에 작은 원 두 개, 오른쪽 아래에 큰 원 하나가 있습니다. 가운데 더하기 기호가 목표입니다. 퍼텐셜의 높이, 등고선과 힘의 방향을 비교하면 작은 원 두 개 왼쪽에도 주변보다 낮은 곳이 보입니다.",
+    },
+  ]),
+  "12.14": modernRobotics("그림 12.14", 479, [
+    {
+      image: figure1214,
+      width: 1408,
+      height: 344,
+      alt: "(a)부터 (c)까지는 삼각형을, (d)와 (e)는 세로와 가로로 긴 타원을, (f)는 양쪽이 오목한 물체를 손가락으로 잡습니다.",
+    },
+  ]),
+  "12.15": modernRobotics("그림 12.15", 481, [
+    {
+      image: figure1215,
+      width: 868,
+      height: 588,
+      alt: "직사각형 구멍의 왼쪽 아래 모서리에서 두 힘이 왼쪽과 아래로, 오른쪽 위 모서리에서 두 힘이 오른쪽과 위로 작용합니다.",
+    },
+  ]),
+  "12.16": modernRobotics("그림 12.16", 482, [
+    {
+      image: figure1216,
+      width: 1068,
+      height: 448,
+      alt: "정사각형의 네 변에 손가락을 하나씩 댑니다. 왼쪽 그림에서는 각 손가락이 꼭짓점 가까이에 있고 오른쪽 그림에서는 각 변의 중점 가까이에 있습니다.",
+    },
+  ]),
+  "12.18": modernRobotics("그림 12.18", 485, [
+    {
+      image: figure1218,
+      width: 1224,
+      height: 576,
+      alt: "(a)는 접촉 법선을 축으로 하는 마찰 원뿔입니다. (b)는 옆에서 본 마찰각 α를, (c)는 원뿔 안에 꼭 맞는 사각뿔을 보여 줍니다.",
+    },
+  ]),
+  "12.19": modernRobotics("그림 12.19", 486, [
+    {
+      image: figure1219,
+      width: 1092,
+      height: 1028,
+      alt: "윗줄은 원판과 바닥이 한 점에서 접촉할 때의 마찰 원뿔과 렌치 원뿔입니다. 아랫줄은 두 접촉점의 마찰 원뿔과 네 모서리 렌치가 만드는 합성 렌치 원뿔입니다.",
+    },
+  ]),
+  "12.22": modernRobotics("그림 12.22", 490, [
+    {
+      image: figure1222,
+      width: 1156,
+      height: 492,
+      alt: "두 손가락으로 정삼각형을 쥡니다. (a)에서는 두 마찰 원뿔이 좁고, (b)에서는 두 접촉점을 잇는 점선이 양쪽 원뿔 안을 지납니다.",
+    },
+  ]),
+  "13.22": modernRobotics("그림 13.22", 547, [
+    {
+      image: wheels,
+      width: 1280,
+      height: 960,
+      alt: "차체 중심에서 왼쪽과 오른쪽 바퀴까지의 거리는 각각 d입니다. 두 바퀴는 차체의 x축을 따라 앞으로 구릅니다.",
+    },
+  ]),
+  "ece515-10.1": {
+    authors: "Illinois ECE 515",
+    title: "Course Notes on Optimal Control",
+    publication: "ECE 555 강의 자료 수록, 2011년 봄",
+    href: "https://faculty.eng.ufl.edu/meyn/wp-content/uploads/sites/671/archive/spm_files/Courses/ECE555-2011/555media/PagesFrom515text.pdf#page=2",
+    label: "146쪽, 그림 10.1",
+    illustration: true,
+    panels: [
+      {
+        image: ece515101,
+        width: 480,
+        height: 258,
+        alt: "끝 비용이 없는 수업 예입니다. 실선은 첫 입력으로 오차를 4°에서 8/3°로 줄입니다. 종료 시각을 k = 2로 고정하면 남은 한 구간의 최적 입력은 0°이므로 점선은 수평입니다.",
+      },
+    ],
+  },
+  "mpc-2.2": {
+    authors: "James B. Rawlings, David Q. Mayne, Moritz M. Diehl",
+    title: "Model Predictive Control: Theory, Computation, and Design",
+    publication: "Nob Hill Publishing, 2판 전자판 4차 배포본, 2022",
+    href: "https://sites.engineering.ucsb.edu/~jbraw/mpc/MPC-book-2nd-edition-4th-printing.pdf#page=152",
+    label: "102쪽, 그림 2.2",
+    illustration: true,
+    panels: [
+      {
+        image: mpc22,
+        width: 480,
+        height: 337,
+        alt: "허용 영역은 두 입력이 각각 −1부터 1까지인 정사각형입니다. 비용이 같은 점을 이은 타원이 x = 2.25일 때 왼쪽 변의 (−1, −0.625)에, x = 3일 때 왼쪽 아래 꼭짓점 (−1, −1)에 닿습니다.",
+      },
+    ],
+  },
+  "purdue-7": {
+    ...purdue,
+    href: "https://engineering.purdue.edu/~zak/Second_ed/MPC_handout.pdf#page=23",
+    label: "23쪽, 그림 7",
+    illustration: true,
+    panels: [
+      {
+        image: purdue7,
+        width: 480,
+        height: 443,
+        alt: "세 구간을 예측하고 첫 명령만 제한한 계산 예입니다. k = 5에서 입력은 약 0.215이고, k = 9에서 출력이 최대 1.160에 도달해 목표 1을 약 16.0% 넘습니다.",
+      },
+    ],
+  },
+  "purdue-8": {
+    ...purdue,
+    href: "https://engineering.purdue.edu/~zak/Second_ed/MPC_handout.pdf#page=24",
+    label: "24쪽, 그림 8",
+    illustration: true,
+    panels: [
+      {
+        image: purdue8,
+        width: 480,
+        height: 443,
+        alt: "세 구간을 예측하고 세 명령을 모두 제한한 계산 예입니다. k = 5에서 입력은 약 0.093이고, k = 9에서 출력이 최대 1.121에 도달해 목표 1을 약 12.1% 넘습니다.",
+      },
+    ],
+  },
+  "columbia-4.2": {
+    authors: "Peter Allen",
+    title: "Potential Field Path Planning",
+    publication: "Columbia University COMS W4733, 2017년 가을",
+    href: "https://www.cs.columbia.edu/~allen/F17/NOTES/potentialfield.pdf#page=7",
+    label: "7쪽, 그림 4.2",
+    illustration: true,
+    panels: [
+      {
+        image: columbia42,
+        width: 480,
+        height: 286,
+        alt: "예시 함수의 등고선과 힘의 방향입니다. 최댓점에서는 화살표가 사방으로 퍼집니다. 안장점에서는 좌우에서 모이고 위아래로 퍼집니다. 최솟점에서는 사방에서 모입니다.",
+      },
+    ],
+  },
+  "dl-1.2": {
+    ...deepLearning,
+    href: "https://www.deeplearningbook.org/contents/intro.html#pf6",
+    label: "웹판 6쪽, 2017년 PDF 인쇄면 6쪽, 그림 1.2",
+    illustration: true,
+    panels: [
+      {
+        image: dl12,
+        width: 480,
+        height: 386,
+        alt: "세 개의 은닉층이 짧은 선, 모서리와 윤곽, 바퀴와 창문 같은 부분을 차례로 찾습니다. 출력층은 그림 속 물체를 트럭으로 분류합니다.",
+      },
+    ],
+  },
+  "dl-1.4": {
+    ...deepLearning,
+    href: "https://www.deeplearningbook.org/contents/intro.html#pf9",
+    label: "웹판 9쪽, 2017년 PDF 인쇄면 9쪽, 그림 1.4",
+    illustration: true,
+    panels: [
+      {
+        image: dl14,
+        width: 480,
+        height: 298,
+        alt: "인공지능 안에 machine learning이, 그 안에 표현 학습이, 표현 학습 안에 deep learning이 있습니다. 깊은 신경망은 여러 단계의 표현을 학습합니다.",
+      },
+    ],
+  },
+  "dl-9.7": {
+    ...deepLearning,
+    href: "https://www.deeplearningbook.org/contents/convnets.html#pfb",
+    label: "웹판 336쪽, 2017년 PDF 인쇄면 341쪽, 그림 9.7",
+    illustration: true,
+    panels: [
+      {
+        image: dl97,
+        width: 480,
+        height: 354,
+        alt: "입력 1, 3, 2, 0, 4에서 이웃한 값의 차를 구하면 2, −1, −2, 4입니다. ReLU로 음수를 0으로 바꾼 뒤 두 칸씩 최댓값을 고르면 2와 4가 남습니다.",
+      },
+    ],
+  },
+  "dl-9.18": {
+    ...deepLearning,
+    href: "https://www.deeplearningbook.org/contents/convnets.html#pf26",
+    label: "웹판 363쪽, 2017년 PDF 인쇄면 370쪽, 그림 9.18",
+    illustration: true,
+    panels: [
+      {
+        image: dl918,
+        width: 480,
+        height: 438,
+        alt: "위의 기준 필터에서 한 번에 한 값만 바꿉니다. 중심을 옮기거나 줄을 기울이고, 감싸는 영역을 가로 또는 세로로 좁힙니다. 주파수를 높이면 줄 간격이 줄고 위상을 반 주기 옮기면 밝고 어두운 부분이 뒤바뀝니다.",
+      },
+    ],
+  },
+  "dl-9.19": {
+    ...deepLearning,
+    href: "https://www.deeplearningbook.org/contents/convnets.html#pf28",
+    label: "웹판 365쪽, 2017년 PDF 인쇄면 371쪽, 그림 9.19",
+    illustration: true,
+    panels: [
+      {
+        image: dl919,
+        width: 480,
+        height: 418,
+        alt: "직접 만든 예에서 왼쪽이 0, 오른쪽이 1인 두 줄의 입력에 세로 경계를 찾는 커널을 적용하면 2, 가로 경계를 찾는 커널을 적용하면 0입니다. 빨강과 파랑의 차이로 만든 입력에서는 세로 경계의 반응이 4입니다.",
+      },
+    ],
+  },
+  "dl-12.2": {
+    ...deepLearning,
+    href: "https://www.deeplearningbook.org/contents/applications.html#pff",
+    label: "웹판 452쪽, 2017년 PDF 인쇄면 457쪽, 그림 12.2",
+    illustration: true,
+    panels: [
+      {
+        image: dl122,
+        width: 480,
+        height: 368,
+        alt: "밝기가 100, 120, 140인 구간이 세 칸씩 있습니다. 전체 평균을 기준으로 정규화하면 세 구간의 밝기가 달라집니다. 이웃 세 칸을 기준으로 정규화하면 밝기가 일정한 곳은 회색이고 경계 양옆은 어둡거나 밝아집니다.",
+      },
+    ],
+  },
+  "mit-38.5": {
+    ...visionBook,
+    href: "https://visionbook.mit.edu/homogeneous_coordinates.html#fig-rotation",
+    label: "38장, 그림 38.5",
+    illustration: true,
+    panels: [
+      {
+        image: mit385,
+        width: 480,
+        height: 338,
+        alt: "파란 점선 정사각형의 꼭짓점 A(1, 0)을 원점 둘레로 30° 돌립니다. y축이 위를 향할 때 반시계 방향이면 새 y좌표는 1/2이고 시계 방향이면 −1/2입니다. 두 경우 모두 새 x좌표는 √3/2입니다.",
+      },
+    ],
+  },
+  "mit-39.5": {
+    ...visionBook,
+    href: "https://visionbook.mit.edu/imaging_geometry.html#fig-conventions",
+    label: "39장, 그림 39.5",
+    illustration: true,
+    panels: [
+      {
+        image: mit395,
+        width: 480,
+        height: 445,
+        alt: "초점 거리가 2인 카메라에서 점 P(6, 3, 6)을 영상면에 투영합니다. 초록색 x축은 왼쪽, y축은 위를 향합니다. 7열 5행의 격자에서 0부터 세면 p의 열과 행은 왼쪽 아래가 원점일 때 (1, 3), 왼쪽 위가 원점일 때 (1, 1)입니다.",
+      },
+    ],
+  },
+  "mit-50.12": {
+    ...visionBook,
+    href: "https://visionbook.mit.edu/object_recognition_v3.html#fig-selective_search",
+    label: "50장, 그림 50.12",
+    illustration: true,
+    panels: [
+      {
+        image: mit5012,
+        width: 480,
+        height: 430,
+        alt: "12 × 8 격자를 두 칸씩 이동하는 4 × 6 창 10개와 6 × 6 창 8개로 검사합니다. 예시에서 병 점수가 0.50을 넘긴 두 창의 IoU는 24/36이므로 NMS 기준 0.5를 적용하면 점수가 더 높은 A만 남습니다.",
+      },
+    ],
+  },
+  "mit-50.15": {
+    ...visionBook,
+    href: "https://visionbook.mit.edu/object_recognition_v3.html#fig-cascade_algorithm",
+    label: "50장, 그림 50.15",
+    illustration: true,
+    panels: [
+      {
+        image: mit5015,
+        width: 480,
+        height: 432,
+        alt: "먼저 병 둘레에 A와 B를, 공 둘레에 C를 제안합니다. 세 후보를 분류하고 병의 위치에 맞춰 A와 B를 보정합니다. 병 점수가 낮은 C를 빼고, 겹친 A와 B 중 점수가 높은 A를 남깁니다.",
+      },
+    ],
+  },
+  "mit-50.18": {
+    ...visionBook,
+    href: "https://visionbook.mit.edu/object_recognition_v3.html#object-localization-loss",
+    label: "50장, 그림 50.18",
+    illustration: true,
+    panels: [
+      {
+        image: mit5018,
+        width: 480,
+        height: 425,
+        alt: "두 상자의 너비는 1이고 높이는 같습니다. 예측 상자를 오른쪽으로 0.5, 1, 1.5만큼 옮기면 1 − IoU는 2/3, 1, 1입니다. 두 모서리 좌표의 오차 제곱합은 0.5, 2, 4.5로 커집니다.",
+      },
+    ],
+  },
+  "mit-50.19": {
+    ...visionBook,
+    href: "https://visionbook.mit.edu/object_recognition_v3.html#fig-example_precision_recall",
+    label: "50장, 그림 50.19",
+    illustration: true,
+    panels: [
+      {
+        image: mit5019,
+        width: 480,
+        height: 520,
+        alt: "높은 점수부터 네 검출의 결과는 맞음, 틀림, 틀림, 맞음입니다. 정답 네 개 중 두 개를 찾아 최대 recall은 0.5입니다. 각 recall 이상에서 가장 높은 precision을 택해 계단 모양으로 보간한 넓이 AP는 0.375입니다.",
+      },
+    ],
+  },
+  "yolo-1": {
+    ...yolo,
+    href: "https://arxiv.org/pdf/1506.02640v5#page=1",
+    label: "1쪽, 그림 1",
+    illustration: true,
+    panels: [
+      {
+        image: yolo1,
+        width: 480,
+        height: 446,
+        alt: "병과 화분이 있는 사진을 448 × 448로 맞춥니다. 신경망을 한 번 통과시키면 각 물체에 두 개씩 후보 상자가 겹칩니다. NMS를 거치면 점수가 더 높은 실선 상자가 하나씩 남습니다.",
+      },
+    ],
+  },
+  "yolo-3": {
+    ...yolo,
+    href: "https://arxiv.org/pdf/1506.02640v5#page=3",
+    label: "3쪽, 그림 3",
+    illustration: true,
+    panels: [
+      {
+        image: yolo3,
+        width: 480,
+        height: 366,
+        alt: "YOLO v1은 448 × 448 RGB 입력에서 7 × 7 × 1024 피처 맵을 만듭니다. 두 fully connected layer를 거친 PASCAL VOC 출력은 7 × 7 × 30입니다. 한 칸에 상자 두 개의 값 10개와 종류별 확률 20개가 있습니다.",
+      },
+    ],
+  },
+  "coco-5a": {
+    ...coco,
+    href: "https://arxiv.org/pdf/1405.0312v3#page=7",
+    label: "7쪽, 그림 5(a)",
+    illustration: true,
+    panels: [
+      {
+        image: coco5a,
+        width: 480,
+        height: 412,
+        alt: "PASCAL VOC는 20종, COCO 2014에서 영역을 표시한 물체는 80종입니다. 사람은 VOC에 1만에서 10만 사이, COCO에 10만에서 100만 사이입니다. 자동차는 각각 1천에서 1만 사이, 1만에서 10만 사이입니다.",
+      },
+    ],
+  },
+  "coco-6": {
+    ...coco,
+    href: "https://arxiv.org/pdf/1405.0312v3#page=8",
+    label: "8쪽, 그림 6",
+    illustration: true,
+    panels: [
+      {
+        image: coco6,
+        width: 480,
+        height: 334,
+        alt: "탁자 위에 컵 두 개와 사과 한 개가 있습니다. 오른쪽에서는 위쪽 컵에 파란색, 아래쪽 컵에 초록색, 사과에 주황색을 칠해 물체 세 개를 구분합니다.",
+      },
+    ],
+  },
+  "slam-1": {
+    ...slam,
+    label: "100쪽, 그림 1",
+    href: "https://web.mit.edu/2.166/www/handouts/SLAM_tutorial1.pdf#page=2",
+    illustration: true,
+    panels: [
+      {
+        image: slam1,
+        width: 480,
+        height: 318,
+        alt: "출발할 때 2 m에서 오른쪽 4 m에 있는 A를, 전진한 뒤 5 m에서 오른쪽 3 m에 있는 B를 봅니다. 돌아와서 A까지 예상한 거리는 4 m인데 센서가 읽은 값은 3 m입니다.",
+      },
+    ],
+  },
+  "slam-2": {
+    ...slam,
+    label: "102쪽, 그림 2",
+    href: "https://web.mit.edu/2.166/www/handouts/SLAM_tutorial1.pdf#page=4",
+    illustration: true,
+    panels: [
+      {
+        image: slam2,
+        width: 480,
+        height: 340,
+        alt: "첫 이동 오차가 복귀한 로봇과 표지 B의 위치에 함께 남습니다. A를 다시 보니 예상보다 1 m 가깝습니다. 로봇은 오른쪽으로 0.5 m, A는 왼쪽으로 0.25 m, B는 오른쪽으로 0.25 m 보정됩니다.",
+      },
+    ],
+  },
+  "slam-4": {
+    ...slam,
+    label: "UC Berkeley 사본 6쪽, 그림 4",
+    href: "https://people.eecs.berkeley.edu/~pabbeel/cs287-fa09/readings/Durrant-Whyte_Bailey_SLAM-tutorial-I.pdf#page=6",
+    illustration: true,
+    panels: [
+      {
+        image: slam4,
+        width: 480,
+        height: 345,
+        alt: "파티클 하나의 출발, 전진, 복귀 위치를 정해 둡니다. A를 추정할 때는 출발과 복귀 때의 관측을, B를 추정할 때는 전진 후의 관측만 씁니다. A를 다시 봐도 이 파티클의 B는 그대로입니다.",
+      },
+    ],
+  },
+  "slam-5": {
+    ...slam,
+    label: "UC Berkeley 사본 6쪽, 그림 5",
+    href: "https://people.eecs.berkeley.edu/~pabbeel/cs287-fa09/readings/Durrant-Whyte_Bailey_SLAM-tutorial-I.pdf#page=6",
+    illustration: true,
+    panels: [
+      {
+        image: slam5,
+        width: 480,
+        height: 431,
+        alt: "B가 오른쪽 3 m에 보입니다. 그때 로봇 위치가 5 m이면 B는 8 m, 5.5 m이면 B는 8.5 m입니다. 복귀 후 A까지 잰 3 m는 두 번째 경로의 예측에 더 가깝습니다.",
+      },
+    ],
+  },
+  "ukf-1": {
+    authors: "Eric A. Wan, Rudolph van der Merwe",
+    title: "The Unscented Kalman Filter for Nonlinear Estimation",
+    publication: "IEEE, 2000",
+    label: "PDF 3쪽, 그림 1",
+    href: "https://groups.seas.harvard.edu/courses/cs281/papers/unscented.pdf#page=3",
+    illustration: true,
+    panels: [
+      {
+        image: ukf1,
+        width: 480,
+        height: 617,
+        alt: "서로 독립인 x와 y는 각각 평균 0, 분산 0.5인 정규분포를 따릅니다. 다섯 점을 (x, y + x²)로 옮깁니다. 가로축 양 끝 두 점이 1만큼 올라갑니다. 출력의 세로 좌표 평균과 분산은 실제로 0.5와 1입니다. EKF는 0과 0.5, UKF는 0.5와 1.25로 예측합니다.",
+      },
+    ],
+  },
+  "ukf-3-4": {
+    authors: "Sebastian Thrun, Wolfram Burgard, Dieter Fox",
+    title: "Probabilistic Robotics",
+    publication: "MIT Press, 2005",
+    label: "UC Berkeley CS 287 2013년 강의 34쪽, 표 3.4",
+    href: "https://people.eecs.berkeley.edu/~pabbeel/cs287-fa13/slides/EKF_UKF.pdf#page=34",
+    illustration: true,
+    panels: [
+      {
+        image: ukf34,
+        width: 480,
+        height: 429,
+        alt: "3 m에서 1 m 전진합니다. 이동 오차 분산 Q를 더한 예측 분산 1 m²로 3, 4, 5 m에 세 점을 새로 잡습니다. 세 점에서 구한 거리의 분산에 측정 오차 분산 R을 더하고, 센서값 3 m로 위치를 약 2.806 m로 보정합니다.",
+      },
+    ],
+  },
+  "wiki-pinhole": {
+    authors: "KYN, N3bulous",
+    title: "Pinhole.svg",
+    publication: "Wikimedia Commons, 2007",
+    href: "https://commons.wikimedia.org/wiki/File:Pinhole.svg",
+    label: "핀홀 뒤쪽의 실제 영상면",
+    license: {
+      name: "CC0 1.0",
+      href: "https://creativecommons.org/publicdomain/zero/1.0/",
+    },
+    note: "원본 SVG를 흰 배경의 WebP로 변환했습니다.",
+    panels: [
+      {
+        image: wikiPinhole,
+        width: 1400,
+        height: 986,
+        alt: "오른쪽 위의 점 P에서 나온 빛이 핀홀 O를 지나 왼쪽 아래의 실제 영상면 위 점 Q에 닿습니다.",
+      },
+    ],
+  },
+  "wiki-epipolar": {
+    authors: "Arne Nordmann (norro)",
+    title: "Epipolar geometry.svg",
+    publication: "Wikimedia Commons, 2007",
+    href: "https://commons.wikimedia.org/wiki/File:Epipolar_geometry.svg",
+    label: "두 카메라의 가상 영상면과 epipolar line",
+    license: {
+      name: "CC BY-SA 3.0",
+      href: "https://creativecommons.org/licenses/by-sa/3.0/",
+    },
+    note: "원본 SVG를 흰 배경의 WebP로 변환했습니다.",
+    panels: [
+      {
+        image: wikiEpipolar,
+        width: 1400,
+        height: 933,
+        alt: "왼쪽 카메라에서 한 점으로 보이는 X, X₁, X₂, X₃가 오른쪽 가상 영상면에서는 epipole을 지나는 빨간 직선 위의 서로 다른 네 점으로 보입니다.",
+      },
+    ],
+  },
+} satisfies Record<string, FigureEntry>
+
+export type FigureNumber = keyof typeof figures
