@@ -89,7 +89,13 @@
     - https://en.wikipedia.org/wiki/Friction
     - https://web.stanford.edu/class/cs237b/pdfs/lecture/lecture_5.pdf
 
+43. 학습자가 영문 위키백과의 [LQR 문서에서 MPC를 설명하는 절](https://en.wikipedia.org/wiki/Linear%E2%80%93quadratic_regulator#Model_predictive_control)과 [MPC 문서에서 LQR을 비교하는 절](https://en.wikipedia.org/wiki/Model_predictive_control#MPC_vs._LQR)을 보냈습니다.
+
 ## 상태
+
+- 43번은 교재 11.3.1절의 joint 하나로 두 방법을 비교하는 보충 수업입니다. [두 구간을 내다보는 실습](content/lessons/lqr-mpc.mdx)에서 끝 비용 유무와 한 구간 정지를 비교합니다. 기존 수업 번호와 다음 수업 후보는 그대로 두었습니다.
+  - 두 위키백과 문서의 고정 판과 Stanford EE364b의 설명을 대조했습니다. 표준 LQR의 입력 비용은 명령 크기에 대한 비용입니다. 두 방식 모두 측정한 상태를 사용합니다.
+  - Octave 9.4.0과 Scilab 2024.1.0에서 같은 예제 출력을 얻었습니다. Octave의 이차 계획법과 Modern Robotics의 `EulerStep`으로 기준값 54건을 만들었습니다. 두 사이트를 빌드해 Chromium에서 390 px와 1280 px로 조건 변경, 한 구간 실행, 이전 단계와 초기화를 확인했습니다.
 
 - 42번: 2026-12-15 11:10 KST에 Claude Code 클라우드 세션에서 시작했고 Codex가 검토를 이어받았습니다. 브랜치는 `claude/keen-davinci-l8if32`입니다.
   - 브랜치: main(354695d)에 PR #11부터 #16까지가 들어와 있어서 작업 브랜치를 main에서 다시 시작했습니다. 브랜치에만 있던 34번의 합친 뒤 기록(6dfb72a)은 34번 상태와 다음 단계 30에 옮겨 적었습니다.

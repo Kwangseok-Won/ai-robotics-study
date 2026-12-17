@@ -45,6 +45,7 @@ const WIDGETS: Record<string, () => Promise<ComponentType>> = {
   FrictionPyramid: async () =>
     (await import("../src/friction-pyramid")).FrictionPyramid,
   WrenchCone: async () => (await import("../src/wrench-cone")).WrenchCone,
+  LqrMpc: async () => (await import("../src/lqr-mpc")).LqrMpc,
   TwoFingerGrasp: async () =>
     (await import("../src/two-finger-grasp")).TwoFingerGrasp,
 }
@@ -176,7 +177,10 @@ async function render(
           (fn === "pow" && args[1] === 0)
         )
           return result
-        const nudged = nudge(result, ulps())
+        // A short calculation can draw only zero offsets (LqrMpc, seed 6).
+        // Ensure a perturbation before allowing random zero offsets.
+        const offset = ulps()
+        const nudged = nudge(result, offset === 0 && changed === 0 ? 1 : offset)
         if (nudged !== result) changed++
         return nudged
       }
