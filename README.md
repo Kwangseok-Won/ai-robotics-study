@@ -51,6 +51,8 @@ Modern Robotics(Northwestern University)와 Deep Learning(deeplearningbook.org)�
 
 두 사이트에서 링크나 그림에 마우스를 잠시 올리거나 **Tab** 키로 초점을 옮기면 미리보기가 열립니다. **Esc** 키로 닫을 수 있습니다. [Floating UI](https://floating-ui.com/docs/react)가 화면 안에서 미리보기 위치를 조절합니다. 수업 요약과 외부 자료 설명은 빌드할 때 수업 원문과 `content/lessons/sources.md`에서 가져옵니다. 미리보기를 위해 외부 웹 페이지를 요청하지 않습니다.
 
+수식은 [MathJax](https://www.mathjax.org/)로 빌드할 때 SVG로 변환합니다. 목차 미리보기에서도 본문의 수식을 읽을 수 있습니다. 별도 줄에 표시된 식을 누르거나 **Tab** 키로 이동한 뒤 **Enter** 키를 누르면 수식이 확대됩니다. **복사**를 누르면 TeX 원문을 가져올 수 있습니다. [학습 안내](content/lessons/intro.md)의 식 (4.3)으로 연습할 수 있습니다.
+
 push한 뒤 사이트에 반영되기까지 몇 분 걸립니다. 진행 상황은 저장소의 Actions 탭이나 다음 명령으로 봅니다.
 
 ```bash

@@ -13,6 +13,7 @@ import remarkDirective from "remark-directive"
 import remarkGfm from "remark-gfm"
 import remarkMath from "remark-math"
 import { buildPreviewIndex } from "@workspace/widgets/preview-index"
+import { withLessonMath } from "@workspace/widgets/rehype-lesson-math"
 import { remarkLessonCode } from "@workspace/widgets/remark-lesson-code"
 
 import { remarkCallouts } from "./remark-callouts"
@@ -104,7 +105,7 @@ export async function loadLesson(slug: string): Promise<{
     ],
     rehypePlugins: [
       rehypeSlug,
-      rehypeMathjax,
+      () => withLessonMath(rehypeMathjax()),
       [rehypeShiki, { themes: { light: "github-light", dark: "github-dark" } }],
     ],
   })

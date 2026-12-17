@@ -2,10 +2,39 @@ import type { PreviewIndex } from "./preview-index"
 
 export type Trigger = HTMLAnchorElement | HTMLImageElement
 
+export interface Formula {
+  id: string
+  source: string
+  width: string
+  height: string
+  viewBox?: string
+  verticalAlign: string
+}
+
+export function readFormula(container: Element): Formula | undefined {
+  const svg = container.querySelector<SVGSVGElement>(":scope > svg")
+  const id = svg?.querySelector(":scope > g")?.id
+  const source = svg?.getAttribute("aria-label")
+  // Tagged equations use a percentage width and their own nested viewports.
+  const width = svg?.style.minWidth || svg?.getAttribute("width")
+  const height = svg?.getAttribute("height")
+  if (!svg || !source || !id || !width || !height) return
+  return {
+    id,
+    source,
+    width,
+    height,
+    viewBox: svg.getAttribute("viewBox") ?? undefined,
+    verticalAlign: svg.style.verticalAlign,
+  }
+}
+
+type Description = string | (string | Formula)[]
+
 export interface Preview {
   label: string
   title: string
-  description?: string
+  description?: Description
   detail?: string
   images?: string[]
 }
@@ -42,42 +71,69 @@ function concise(value: string) {
   return text.length > 175 ? text.slice(0, 174).trimEnd() + "…" : text
 }
 
-// Read only visible prose. Mark math so we never present a sentence with its
-// numbers or symbols silently removed, or copy SVG/HTML into the popup.
-function prose(node: Node): string {
-  if (node.nodeType === Node.TEXT_NODE) return node.textContent ?? ""
+// Each object replacement character represents exactly one local MathJax SVG.
+// Keep formulas atomic while selecting a sentence and shortening the preview.
+const mathSlot = "\uFFFC"
+function prose(node: Node, formulas?: Formula[]): string {
+  if (node.nodeType === Node.TEXT_NODE)
+    return (node.textContent ?? "").replaceAll(mathSlot, "")
   if (!(node instanceof Element)) return ""
-  if (node.matches("mjx-container")) return "\uFFFC"
+  if (node.matches("mjx-container")) {
+    const formula = readFormula(node)
+    if (!formula) return "\uFFFD"
+    if (!formulas) return formula.source
+    formulas.push(formula)
+    return mathSlot
+  }
   if (
     node.matches("script,style,svg,.hash-link,[aria-hidden=true],pre,details")
   )
     return ""
-  return Array.from(node.childNodes, prose).join("")
+  return Array.from(node.childNodes, (child) => prose(child, formulas)).join("")
 }
 
-function textOf(node: Element | null | undefined, citation?: string) {
-  if (!node) return ""
-  const sentences = prose(node)
+export function previewExcerpt(
+  text: string,
+  formulas: Formula[],
+  citation?: string
+): Description {
+  const sentences = text
     .trim()
     .replace(/\s+/g, " ")
     .split(/(?<=[.!?]) /)
   const start = citation
     ? sentences.findIndex((sentence) => sentence.includes(citation))
     : 0
-  if (start < 0 || sentences[start]?.includes("\uFFFC")) return ""
+  if (start < 0) return ""
   let result = ""
   for (const sentence of sentences.slice(start)) {
     if (
-      sentence.includes("\uFFFC") ||
+      sentence.includes("\uFFFD") ||
       sentence === "입니다." ||
       sentence === "합니다."
     )
-      continue
+      break
     if (result && result.length + sentence.length > 150) break
     result += (result ? " " : "") + sentence
     if (result.length >= 70) break
   }
-  return concise(result)
+  const excerpt = concise(result)
+  if (!excerpt.includes(mathSlot)) return excerpt
+  let index = sentences.slice(0, start).join("").split(mathSlot).length - 1
+  const [first, ...rest] = excerpt.split(mathSlot)
+  const parts: (string | Formula)[] = [first!]
+  for (const part of rest) {
+    const formula = formulas[index++]
+    if (!formula) return ""
+    parts.push(formula, part)
+  }
+  return parts
+}
+
+function textOf(node: Element | null, citation?: string) {
+  if (!node) return ""
+  const formulas: Formula[] = []
+  return previewExcerpt(prose(node, formulas), formulas, citation)
 }
 
 function sectionPreview(id: string): Preview | undefined {
@@ -92,7 +148,11 @@ function sectionPreview(id: string): Preview | undefined {
     if (!next.matches("p,ol,ul,blockquote")) continue
     const description = textOf(next)
     if (description)
-      return { label: "이 페이지의 목차", title: textOf(heading), description }
+      return {
+        label: "이 페이지의 목차",
+        title: concise(prose(heading)),
+        description,
+      }
   }
 }
 
@@ -101,7 +161,7 @@ export function linkPreview(
   current: URL,
   index: PreviewIndex,
   linkText: string,
-  context: string
+  context: Description
 ): Preview {
   const hash = decode(url.hash.slice(1))
   const slug = /\/lessons(?:\/([^/]+))?\/?$/.exec(url.pathname)
@@ -170,7 +230,7 @@ export function readPreview(trigger: Trigger, index: PreviewIndex): Preview {
       ?.querySelector("figcaption a, caption")
     return {
       label: "그림 미리보기",
-      title: textOf(caption) || trigger.alt,
+      title: (caption && concise(prose(caption))) || trigger.alt,
       description: caption ? trigger.alt : undefined,
       images: [trigger.currentSrc || trigger.src],
     }

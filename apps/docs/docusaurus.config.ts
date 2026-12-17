@@ -6,6 +6,7 @@ import type * as Preset from "@docusaurus/preset-classic"
 import { displayInlineScript } from "@workspace/display"
 import remarkMath from "remark-math"
 import { buildPreviewIndex } from "@workspace/widgets/preview-index"
+import { withLessonMath } from "@workspace/widgets/rehype-lesson-math"
 import { remarkLessonCode } from "@workspace/widgets/remark-lesson-code"
 import rehypeMathjax from "rehype-mathjax/svg"
 
@@ -103,7 +104,7 @@ const mathjaxCss = renderMathjaxCss()
 
 // rehype-mathjax (SVG output) without the <style> element it appends.
 function rehypeMathjaxWithoutStyle() {
-  const transform = rehypeMathjax()
+  const transform = withLessonMath(rehypeMathjax())
   return function (tree: HastRoot, file: HastFile) {
     const count = tree.children.length
     transform(tree, file)

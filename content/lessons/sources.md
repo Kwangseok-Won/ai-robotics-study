@@ -140,6 +140,7 @@ description: 수업을 만들 때 참고한 사이트를 도메인별로 모으�
 | [Model predictive control](https://en.wikipedia.org/w/index.php?title=Model_predictive_control&oldid=1380354265#MPC_vs._LQR)                          | 1380354265 (2026-10-15) | 제어 보충 |
 | [Motion planning](https://en.wikipedia.org/w/index.php?title=Motion_planning&oldid=1389936419#Artificial_potential_fields)                            | 1389936419 (2026-12-06) | 경로 보충 |
 | [CodeMirror](https://en.wikipedia.org/w/index.php?title=CodeMirror&oldid=1388572542)                                                                  | 1388572542 (2026-11-28) | 학습 안내 |
+| [MathJax](https://en.wikipedia.org/w/index.php?title=MathJax&oldid=1388563732)                                                                        | 1388563732 (2026-11-28) | 학습 안내 |
 
 - Robotics 문서는 학습자가 2026년 12월 5일에 보충 자료로 추가했습니다. 로봇공학 전체를 개관하는 문서입니다. 로봇 설계의 네 요소(power source, mechanical construction, control system, software), 응용 분야, 고용 문제, 연구 분야를 다룹니다. 수업 1의 더 읽을거리에 넣었습니다. 수업 2(행렬 지수)와 직접 이어지는 내용은 없습니다.
 - 틀린 곳: Robotics 문서의 Research 절은 기구학과 동역학의 용어를 교재와 다르게 설명합니다. 이 문단은 수업에 옮기지 않습니다.
@@ -223,6 +224,13 @@ description: 수업을 만들 때 참고한 사이트를 도메인별로 모으�
 - Friction: 2026년 12월 15일에 끝까지 읽었습니다. 고착 상태의 마찰력이 움직임을 막는 데 꼭 필요한 만큼만 생긴다는 설명, Amontons의 두 법칙과 Coulomb's law of friction, Role of the normal force 절의 풀이 순서, Role of angle 절의 angle of friction, 마찰 계수의 범위(마른 재료 대부분 0.3\~0.6, 테플론 0.04까지, 고무 1\~2, $\mu > 1$의 뜻)를 수업 7에 썼습니다. 교재 484쪽은 마찰 계수가 보통 0.1\~1이라고 써서 범위가 다르므로, 수업은 두 범위를 함께 적었습니다. 재료별 마찰 계수 표(Approximate coefficients of friction)의 값은 옮기지 않았습니다. 마찰 계수가 재료보다 계(system)의 성질이라는 문단의 구리 핀 예에는 출처가 필요하다는 표시(2008년 12월)가 붙어 있습니다.
 - 기호가 교재와 다릅니다. 예를 들어 위키백과는 $[\hat{\omega}]$를 $\mathbf{K}$나 $\hat{\omega}$로, 홈 자세의 $M$을 $g_{st}(0)$으로 씁니다. 컴퓨터 비전 문서는 $[p]$를 $[\mathbf{t}]_\times$로 씁니다. 수업에는 교재 기호로 옮깁니다.
 - 가져오는 방법: MediaWiki API(`https://en.wikipedia.org/w/api.php?action=query&prop=extracts|revisions&rvprop=ids|timestamp&explaintext=1&titles=<문서>&format=json&formatversion=2`)를 연락처를 적은 User-Agent로 부르면 본문과 판 번호를 함께 받습니다. curl로 바로 받을 수 있습니다. 2026년 12월 5일에 연락처를 적지 않은 일반 User-Agent로 부를 때 HTTP 429(요청 한도 초과)를 몇 번 받았습니다. 응답의 Retry-After 시간만큼 기다린 뒤 다시 부르면 받습니다. Wikimedia API의 요청 한도는 2026년에 새로 생겼고 바뀔 수 있다고 안내되어 있습니다.
+
+### www.mathjax.org, github.com
+
+- [MathJax 공식 사이트](https://www.mathjax.org/)에서 수식 확대와 원문 복사 예제를 확인했습니다. MathJax는 TeX로 쓴 수식을 웹에 표시합니다. SVG로 그리면 확대해도 기호의 윤곽이 선명합니다.
+- [MathJax 배포 저장소](https://github.com/mathjax/MathJax)의 README는 브라우저와 Node.js에서 MathJax를 쓰는 방법을 설명합니다. 개발용 소스는 MathJax-src 저장소에서 관리합니다.
+- [영문 위키백과의 MathJax 문서](https://en.wikipedia.org/w/index.php?title=MathJax&oldid=1388563732)와 위 두 자료를 curl로 받아 끝까지 읽었습니다. 위키백과에서 설명하는 오른쪽 클릭 메뉴는 브라우저에서 MathJax를 실행할 때 쓸 수 있습니다.
+- 공식 사이트의 웹 예제는 MathJax 4를 불러옵니다. 이 수업에서는 두 사이트를 빌드할 때 `rehype-mathjax` 7.1.0이 `mathjax-full` 3.2.1로 수식을 SVG로 변환합니다. [학습 안내](/lessons/)의 식 (4.3)처럼 따로 한 줄을 차지하는 수식은 눌러서 확대하고 원문을 복사할 수 있습니다.
 
 ### floating-ui.com
 
