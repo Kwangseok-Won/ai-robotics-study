@@ -199,11 +199,14 @@ function TopView({
   showIns,
   showCir,
   ft,
+  gamma,
   dir,
   capIns,
   capCir,
   label,
   onDrag,
+  onMagnitude,
+  onDirection,
 }: {
   mu: number
   n: number
@@ -211,6 +214,7 @@ function TopView({
   showCir: boolean
   /** |f_t|, the length of the tangential force. */
   ft: number
+  gamma: number
   /** Unit vector in the direction gamma. */
   dir: Vec2
   capIns: number
@@ -218,6 +222,8 @@ function TopView({
   label: string
   /** The force point was dragged to (f_x, f_y). */
   onDrag: (fx: number, fy: number) => void
+  onMagnitude: (value: number) => void
+  onDirection: (value: number) => void
 }) {
   const svgRef = useRef<SVGSVGElement>(null)
   // The pointer that holds the handle, and where it grabbed it relative to the point,
@@ -302,7 +308,7 @@ function TopView({
         ref={svgRef}
         className="drawing"
         viewBox={svgViewBox(-1.95, -1.65, 3.6, 3.6)}
-        role="img"
+        role="group"
         aria-label={label}
         onPointerMove={(e) => {
           const held = grab.current
@@ -442,6 +448,41 @@ function TopView({
 
         <g
           className="handle"
+          role="slider"
+          tabIndex={0}
+          aria-label="접선력 손잡이. 위아래 방향키로 크기, 좌우 방향키로 방향을 조절합니다."
+          aria-orientation="vertical"
+          aria-valuemin={0}
+          aria-valuemax={FT_MAX}
+          aria-valuenow={ft}
+          aria-valuetext={`크기 ${fmt(ft, 2)}, 방향 ${gamma}도`}
+          onKeyDown={(e) => {
+            // Use the same increments and limits as the two range inputs.
+            switch (e.key) {
+              case "ArrowUp":
+              case "ArrowDown": {
+                const delta = e.key === "ArrowUp" ? 1 : -1
+                const next = (Math.round(ft * 100) + delta) / 100
+                onMagnitude(Math.max(0, Math.min(FT_MAX, next)))
+                break
+              }
+              case "ArrowLeft":
+                onDirection(Math.max(0, gamma - 1))
+                break
+              case "ArrowRight":
+                onDirection(Math.min(360, gamma + 1))
+                break
+              case "Home":
+                onMagnitude(0)
+                break
+              case "End":
+                onMagnitude(FT_MAX)
+                break
+              default:
+                return
+            }
+            e.preventDefault()
+          }}
           onPointerDown={(e) => {
             const svg = svgRef.current
             const p = pointer(e)
@@ -539,6 +580,11 @@ function TopView({
           fill: none;
           stroke: var(--fr-force);
           stroke-width: 2px;
+        }
+        .handle:focus-visible .hit {
+          stroke: currentColor;
+          stroke-width: 2px;
+          stroke-dasharray: 4 2;
         }
         .hit {
           fill: transparent;
@@ -948,16 +994,19 @@ export function FrictionPyramid() {
             showIns={showIns}
             showCir={showCir}
             ft={ft}
+            gamma={gamma}
             dir={dir}
             capIns={capIns}
             capCir={capCir}
             label={`법선력이 1인 단면을 위에서 본 그림. 마찰 계수 μ ${fmt(mu, 2)}, 옆면 ${n}개, 접선력 크기 ${fmt(ft, 2)}, 방향 ${gamma}도. 힘의 끝점은 ${where}에 있습니다.`}
             onDrag={dragTo}
+            onMagnitude={setFt}
+            onDirection={setGamma}
           />
           <Legend items={legend.filter((item) => item.show)} />
           <p className="hint">
-            화살표 끝의 둥근 손잡이를 끌면 접선력이 바뀝니다. 접선력
-            슬라이더로도 바꿀 수 있습니다.
+            화살표 끝의 손잡이를 끌거나 Tab으로 선택하십시오. 위아래 방향키로
+            크기를, 좌우 방향키로 방향을 조절합니다.
           </p>
         </div>
 
