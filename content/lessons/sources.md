@@ -221,7 +221,7 @@ description: 수업을 만들 때 참고한 사이트를 도메인별로 모으�
 ### ocw.mit.edu
 
 MIT OpenCourseWare입니다.
-가져오는 방법은 두 강의가 같습니다. 페이지와 자막 PDF는 브라우저 User-Agent를 붙인 curl로 받습니다. 강의 검색은 MIT Learn API(`https://api.learn.mit.edu/api/v1/learning_resources_search/?platform=ocw&resource_type=course&q=<검색어>`)를 씁니다. 결과에 강의 번호와 학기가 함께 나옵니다.
+기존 두 강의의 페이지와 자막 PDF는 브라우저 User-Agent를 붙인 curl로 받습니다. 강의 검색은 MIT Learn API(`https://api.learn.mit.edu/api/v1/learning_resources_search/?platform=ocw&resource_type=course&q=<검색어>`)를 씁니다. 결과에 강의 번호와 학기가 함께 나옵니다.
 
 8.01SC Classical Mechanics는 수업 1에 썼습니다.
 
@@ -247,6 +247,12 @@ MIT OpenCourseWare입니다.
 - 내용: photogrammetry의 관점에서 relative, interior, exterior orientation을 다룹니다. 21강은 Tsai 방식의 calibration입니다. 22강 1.1절은 interior orientation($x_0$, $y_0$, $f$)을 알 때 대응점 3개로 카메라의 위치와 방향을 구하는 exterior orientation이고, 수업 3의 P3P와 같은 문제입니다. intrinsic matrix, essential matrix, fundamental matrix를 행렬로 쓰지 않아서 수업 3의 기호와 맞추기 어렵습니다. 그래서 링크하지 않았습니다.
 - 틀린 곳: 22강 1.1절은 구 세 개의 교점이 답 2개를 준다는 이유로 대응점 3개의 답이 2개라고 씁니다. 그 전에 세 ray 위의 거리를 푸는 단계에서 답이 여럿 나올 수 있어서, P3P의 답은 최대 4개입니다(영문 위키백과 Perspective-n-Point). 같은 강의의 "2D points in the image plane that correspond to points in the image"는 문장이 어긋났습니다.
 - 가져오는 방법: 2026년 12월 5일 클라우드 세션에서 curl로 받았습니다.
+
+16.323 Principles of Optimal Control은 [LQR과 MPC 보충 수업](/lessons/lqr-mpc)에 썼습니다.
+
+- Jonathan P. How의 2008년 봄 [16강 Model Predictive Control](https://ocw.mit.edu/courses/16-323-principles-of-optimal-control-spring-2008/resources/lec16/)에서 [강의 노트 PDF](https://ocw.mit.edu/courses/16-323-principles-of-optimal-control-spring-2008/d8ed0f43c8fbb7a6ee462942cd1fc511_lec16.pdf) 13쪽을 curl로 받아 pdftotext로 읽고 식을 원본과 대조했습니다.
+- PDF 3쪽(16-1)은 모델 오차나 외란(disturbance)에 대응하려고 첫 입력을 적용한 뒤 새 상태에서 다시 계획합니다. 11쪽(16-9)은 예측과 실제가 일치하고 끝 상태와 끝 입력이 모두 0인 경우를 다룹니다. 남은 계획 뒤에 입력 0을 하나 붙이면 다음 시점에도 제약을 만족하는 계획이 생깁니다.
+- PDF 5\~6쪽은 비용에 $j=N$의 입력까지 넣지만 7\~8쪽의 입력 벡터는 $j=N-1$에서 끝납니다. 수업은 입력을 $N$개 쓰고 끝 비용을 따로 더합니다.
 
 ### web.mit.edu
 
@@ -401,10 +407,31 @@ CS237B 항목입니다.
 - 틀린 곳: 16쪽판 5.5절 첫 문단(13쪽)의 "hitting a hammer with a nail"은 "hitting a nail with a hammer"가 맞습니다. 15쪽의 5.5.2절은 바르게 씁니다. 7강 슬라이드 PDF 33쪽의 "admissable"은 "admissible"의 오타입니다. 같은 슬라이드 PDF 64쪽은 바닥글에 "Lecture 8"이라고 적었습니다.
 - 가져오는 방법: 2026년 12월 15일 클라우드 세션에서 curl로 받았습니다. 2025년 일정표가 2월 3일 강의에 링크한 노트 cs237b_lecture_8.pdf는 HTTP 404를 돌려주었습니다.
 
-제어 보충 수업에는 [Stanford EE364b 2026년 봄 강의 목록](https://web.stanford.edu/class/ee364b/lectures.html)의 Stephen Boyd 자료 [Model Predictive Control](https://web.stanford.edu/class/ee364b/lectures/mpc_slides.pdf)을 썼습니다. curl로 받아 pdftotext로 25쪽을 읽고 식은 PDF와 대조했습니다.
+[LQR과 MPC 보충 수업](/lessons/lqr-mpc)에는 두 강의의 자료를 썼습니다. PDF를 curl로 받아 pdftotext로 읽고 식과 그래프는 원본과 대조했습니다.
+
+Stephen Boyd의 [Model Predictive Control](https://web.stanford.edu/class/ee364b/lectures/mpc_slides.pdf)은 [Stanford EE364b 2026년 봄 강의 목록](https://web.stanford.edu/class/ee364b/lectures.html)에 있습니다. PDF는 2008년에 만든 25쪽짜리 자료입니다.
 
 - PDF 6쪽은 LQR의 남은 최소 비용 $V(x)=x^{\mathsf T}Px$와 상태 피드백을, 15쪽은 끝 비용과 $V$가 같을 때의 최적 입력을 설명합니다. 16쪽은 제어 법칙을 미리 계산하는 explicit MPC를 다룹니다.
-- PDF 11쪽은 입력을 $t+T-1$까지 정하는데 단계 비용의 합에는 $t+T$의 입력까지 들어갑니다. 수업에서는 두 구간에 입력을 두 번만 정하고 끝 상태의 비용은 따로 더합니다.
+- PDF 7\~9쪽은 끝 상태를 $x(T)=0$으로 정합니다. 상태 3개와 입력 2개를 각각 절댓값 1과 0.5 이하로 제한한 예입니다. 이 예에서는 $T\le 9$이면 조건을 만족하는 계획이 없습니다. 9쪽 점선 8.83은 무한 구간의 최소 비용입니다. 12쪽은 한 번 세운 계획과 매번 다시 세운 계획의 비용을 비교합니다.
+- PDF 11쪽은 입력을 $t+T-1$까지 정하는데 단계 비용의 합에는 $t+T$의 입력까지 들어갑니다. 수업에서는 입력을 $T$개만 정합니다. 15쪽은 제약을 어긴 만큼 비용을 부과하는 방법을, 25쪽은 입력 변화량 자체에 한계를 두는 방법을 소개합니다.
+
+Dimitry Gorinevsky의 [Stanford EE392m Control Engineering in Industry, 2005년 봄](https://web.stanford.edu/class/archive/ee/ee392m/ee392m.1056/) [14강 Model Predictive Control](https://web.stanford.edu/class/archive/ee/ee392m/ee392m.1056/Lecture14_MPC.pdf)은 26쪽입니다. PDF 3쪽이 슬라이드 14-3입니다.
+
+- 14-3은 첫 입력을 적용하고 다음 상태에서 다시 계획하는 원리를 설명합니다. 14-14\~14-16은 계산에 한 구간을 씁니다. 지금 적용하는 $u(t)$는 직전에 구한 값이고 새 계획의 첫 입력은 $u(t+1)$입니다.
+- 14-13은 입력 크기를 제한하고 입력 변화량의 제곱에 비용을 매깁니다. 14-16의 $DU$에는 첫 변화량 $u(t+1)-u(t)$이 빠져 있습니다. 14-17의 선형항이 $+f^{\mathsf T}U$이므로 제약이 비활성이고 $Q$가 양의 정부호일 때 14-18의 해에는 음의 부호가 필요합니다. $U^\star=-Q^{-1}f$입니다.
+- 14-21\~14-25는 직선 차로에서 차의 방향각이 작다고 가정합니다. 시속 50마일로 달리며 0.2초씩 20구간, 곧 4초 앞을 내다봅니다. 약 2초에 횡방향 오차가 남아 있는데도 방향각의 변화율이 음수에서 양수로 바뀝니다. 14-25의 그래프는 방향각을 도(°), 변화율을 초당 도(°/s)로 표시합니다.
+
+### sites.engineering.ucsb.edu
+
+- James B. Rawlings, David Q. Mayne, Moritz M. Diehl의 [Model Predictive Control: Theory, Computation, and Design](https://sites.engineering.ucsb.edu/~jbraw/mpc/MPC-book-2nd-edition-4th-printing.pdf) 2판입니다. 판권면에는 2022년 4월 전자판 4차 배포본으로 적혀 있습니다. PDF를 curl로 받아 pdftotext로 1.3절과 2.2절을 읽고 식과 그림을 원본과 대조했습니다.
+- [LQR과 MPC 보충 수업](/lessons/lqr-mpc)에서는 2.2절 96\~97쪽(PDF 146\~147쪽) 식 (2.3)\~(2.8)을 따라 끝 비용과 끝 상태의 제약을 구분합니다. 제약을 모두 만족하는 입력 계획이 하나라도 있는 초기 상태들의 집합이 $X_N$입니다.
+- 예제 2.5와 2.6은 99\~104쪽(PDF 149\~154쪽)에 있습니다. 끝 상태에 제약이 없어 두 입력을 각각 $[-1,1]$에서 고를 수 있습니다. 102쪽 그림 2.2의 정사각형은 가능한 입력 쌍을, 타원은 비용이 같은 입력 쌍을 나타냅니다. 그림에 $x=4.5$로 표시한 예를 본문은 $x=5$로 적었습니다. 104쪽 제어 법칙의 첫 구간은 양 끝의 순서를 바꿔 $(-\infty,-5/3]$로 읽습니다.
+
+### engineering.purdue.edu
+
+- Purdue ECE 680, 2011년 가을. Stanislaw H. Żak의 [Model-based Predictive Control (MPC)](https://engineering.purdue.edu/~zak/Second_ed/MPC_handout.pdf) 26쪽을 curl로 받아 pdftotext로 읽고 식과 그래프를 원본과 대조했습니다. 저작권 표시는 2009년입니다.
+- [LQR과 MPC 보충 수업](/lessons/lqr-mpc)에서는 9\~12쪽의 입력 $u(k)$와 변화량 $\Delta u(k)=u(k)-u(k-1)$의 제한을 구분합니다. 22\~24쪽 예제 1의 그림 7과 8은 $-0.3\le u(k)\le 0.5$를 첫 입력에만 적용한 경우와 세 입력 모두에 적용한 경우를 비교합니다.
+- 12쪽 식 (32)는 첫 입력만 제한하면서 우변에 식 (31)의 전체 벡터를 그대로 씁니다. 입력 성분이 $m$개라면 하한과 상한 블록에서 각각 처음 $m$개씩만 써야 양변의 크기가 맞습니다. 22쪽 예제는 이렇게 계산합니다.
 
 ### underactuated.mit.edu
 
