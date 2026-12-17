@@ -11,7 +11,7 @@ description: Modern Robotics 예제 3.19의 카메라 좌표계에서 시작해 
 - 교재: Modern Robotics 3.3.1절 89\~97쪽, 예제 3.19(95\~97쪽), 식 (3.30), (3.64), (3.65)(2017년 5월 공개본)
 - 영상: [Chapter 3.3.1: Homogeneous Transformation Matrices](https://youtu.be/vlb3P7arbkU) (6분 22초)
 - 3장 재생목록: [Chapter 3: Rigid-Body Motions](https://www.youtube.com/playlist?list=PLggLP4f-rq01NLHOh2vVPPJZ0rxkbVFNc)
-- 카메라 기하는 교재에 없습니다. 영문 위키백과, MIT의 교재 Foundations of Computer Vision, CMU 16-385 강의 슬라이드로 보충합니다.
+- 카메라 기하는 교재에 없습니다. 영문 위키백과, MIT의 교재 Foundations of Computer Vision과 대학 강의 자료로 보충합니다.
 
 :::
 
@@ -99,9 +99,11 @@ Jinyong Jeong의 [Opencv Camera model 정리](https://jinyongjeong.github.io/202
 이 image는 Scene을 180° 돌린 모양입니다.
 같은 거리만큼 원점 앞에 평면을 두면 돌아가지 않은 image를 얻습니다.
 이 평면을 virtual image plane이라고 합니다.
-실제로 만들 수는 없지만 식에서 부호가 하나 줄어서 다루기 쉽습니다.
-이 수업은 virtual image plane을 image plane으로 씁니다.
 원점에서 image plane까지의 거리가 focal length $f$입니다.
+[영문 위키백과의 Pinhole camera model](https://en.wikipedia.org/w/index.php?title=Pinhole_camera_model&oldid=1364592852#Rotated_image_and_the_virtual_image_plane)에서 두 평면의 차이를 볼 수 있습니다.
+같은 축을 쓰면 뒤쪽 평면의 가로 좌표는 $-f x_c/z_c$이고 앞쪽 평면에서는 $+f x_c/z_c$입니다.
+세로 좌표도 같은 방식으로 부호가 바뀝니다.
+이 수업은 앞쪽 평면을 씁니다.
 닮은 삼각형에서 다음 관계가 나옵니다.
 
 $$
@@ -120,7 +122,12 @@ $$
 u = f_x\frac{x_c}{z_c} + c_x, \qquad v = f_y\frac{y_c}{z_c} + c_y
 $$
 
-이 식을 행렬로 쓰면 다음과 같습니다.
+같은 길이의 선분이 센서에 맺힐 때 pixel 폭이 절반이면 가로로 두 배 많은 pixel을 셉니다.
+[MIT VNAV 11강](https://vnav.mit.edu/material/11-ImageFormation-notes.pdf#page=2) 11-2쪽 식 (11.5)부터 (11.9)까지는 길이 1당 pixel 수를 $s_x$로 두어 $f_x = s_x f$로 씁니다.
+[Penn State 14강](https://www.cse.psu.edu/~rtc12/CSE486/lecture14.pdf#page=35) 35\~38쪽은 한 pixel의 폭을 $s_x$로 두어 $f_x = f/s_x$로 씁니다.
+두 자료의 $s_x$는 서로 역수입니다.
+
+pixel 축이 기울어진 경우까지 포함해 행렬로 쓰면 다음과 같습니다.
 
 $$
 z_c\begin{bmatrix} u \\ v \\ 1 \end{bmatrix}
@@ -161,11 +168,24 @@ $3 \times 4$ 행렬 $P = K[R_{cs} \mid p_{cs}]$를 camera matrix라고 합니다
 $R_{cs}$와 $p_{cs}$는 카메라가 어디에서 어느 쪽을 보는지 나타내고, extrinsic parameters라고 합니다.
 $p_{cs}$는 $\{s\}$의 원점을 카메라 좌표계에서 본 좌표입니다.
 카메라의 위치는 식 (3.64)를 거꾸로 써서 $p_{sc} = -R_{cs}^{\mathsf T}p_{cs}$로 구합니다.
+[Penn State 14강](https://www.cse.psu.edu/~rtc12/CSE486/lecture14.pdf#page=20) 20\~22쪽과 28\~30쪽처럼 카메라의 위치를 $C$로 쓰면 이 차이가 더 잘 보입니다.
+월드 좌표계 $\{s\}$에서 점과 카메라의 위치를 먼저 빼고 카메라의 축으로 돌립니다.
+
+$$
+x_c = R_{cs}(x_s-C) = R_{cs}x_s - R_{cs}C
+$$
+
+따라서 $C=p_{sc}$이고 $p_{cs}=-R_{cs}C$입니다.
 영문 위키백과의 [Camera resectioning](https://en.wikipedia.org/w/index.php?title=Camera_resectioning&oldid=1370686483) 문서는 $p_{cs}$에 해당하는 $T$를 카메라의 위치로 잘못 아는 경우가 많다고 적습니다.
 
 $P$에 0이 아닌 수를 곱해도 같은 pixel이 나옵니다.
 그래서 영문 위키백과의 [Camera matrix](https://en.wikipedia.org/w/index.php?title=Camera_matrix&oldid=1308050758) 문서는 성분이 12개인 $P$의 자유도(degrees of freedom)를 11로 셉니다.
 $K$의 다섯 값($f_x$, $f_y$, $s$, $c_x$, $c_y$)과 자세의 여섯 값을 더한 수와 같습니다.
+
+자료에서 camera matrix를 만나면 먼저 행과 열의 수를 확인하십시오.
+[Stanford CS231A 노트 1](https://web.stanford.edu/class/cs231a/course_notes/01-camera-models.pdf#page=8) 8쪽 식 (7)의 camera matrix는 $3 \times 3$ 행렬 $K$입니다.
+9쪽 식 (10)의 $M=K[R\mid T]$가 이 수업의 $3 \times 4$ 행렬 $P$입니다.
+실습 1에서 카메라의 방향만 바꾸면 $K$는 그대로이고 $P$가 바뀌는 이유입니다.
 
 ### 계산해 보기
 
@@ -201,6 +221,31 @@ $$
 $P$의 넷째 열 $(0, 400, 0)$은 $Kp_{cs}$이고 $p_{cs} = (0, 0.8, 0)$입니다.
 $\{s\}$의 원점이 카메라의 아래쪽 0.8 m에 있다는 뜻입니다.
 
+### 한 pixel에서 거꾸로 구할 수 있는 것
+
+[MIT VNAV 11강](https://vnav.mit.edu/material/11-ImageFormation-notes.pdf#page=3) 11-3쪽 식 (11.12)는 위에서 구한 $(515,630,2)$의 마지막 값에 깊이 $z_c$를 둡니다.
+이것은 $K$의 마지막 행을 $(0,0,1)$로 두고 $P=K[R_{cs}\mid p_{cs}]$로 썼을 때입니다.
+$P$를 두 배로 바꾸면 $(1030,1260,4)$를 얻지만 $1030/4=257.5$, $1260/4=315$입니다.
+카메라와 점을 움직이지 않았으니 실제 깊이는 여전히 2 m입니다.
+
+이번에는 카메라가 알려 준 $(257.5,315)$에서 출발해 봅니다.
+[Camera matrix의 normalized image coordinates 절](https://en.wikipedia.org/w/index.php?title=Camera_matrix&oldid=1308050758#Normalized_camera_matrix_and_normalized_image_coordinates)처럼 $K$의 효과를 되돌립니다.
+이 예에서는 principal point를 빼고 각 축의 focal length로 나눕니다.
+
+$$
+K^{-1}\begin{bmatrix}257.5\\315\\1\end{bmatrix}
+=\begin{bmatrix}-0.125\\0.15\\1\end{bmatrix}
+$$
+
+점이 놓인 방향은 알지만 카메라에서 점까지의 거리는 아직 모릅니다.
+[Columbia 강의 5](https://www.cs.columbia.edu/~allen/F17/NOTES/Lecture_5_rev_3.pdf#page=48) 25쪽과 48쪽은 한 pixel에 대응하는 점들을 하나의 ray로 그립니다.
+깊이를 $d$ m라고 두면 이 ray 위의 카메라 좌표는 $d(-0.125,0.15,1)$입니다.
+예를 들어 꼭짓점이 바닥에서 0.5 m 높이에 있다는 조건을 더하면 카메라보다 $0.8-0.5=0.3$ m 아래입니다.
+따라서 $0.15d=0.3$에서 $d=2$를 구합니다.
+[YOLO 로봇 팔 수업](/lessons/yolo-robot-arm)에서도 물체의 높이가 이 마지막 조건을 제공합니다.
+
+### 카메라 보정
+
 $K$와 렌즈의 왜곡(lens distortion)은 카메라마다 다릅니다.
 보통은 모양을 아는 무늬를 여러 각도에서 찍어 추정합니다.
 이 과정을 camera calibration 또는 camera resectioning이라고 합니다.
@@ -233,6 +278,22 @@ $\alpha_x = f m_x$에서 $f$는 길이로 잰 focal length이고, $m_x$는 pixel
 4. f를 500으로 되돌리고 **좌우로 돌리기**를 10°로 바꾸십시오. 카메라가 왼쪽을 보므로 정육면체는 image의 오른쪽으로 갑니다. $K$는 그대로이고 $P$만 바뀝니다. 돌린 각도는 extrinsic parameters에 들어갑니다.
 5. **아래로 숙이기**를 20°로 바꾸십시오. 정육면체가 image의 위쪽으로 올라가고, 파란 영역이 카메라 쪽으로 넓어집니다.
 6. x를 -1로 바꾸십시오. 정육면체가 카메라 뒤로 가고, 표에 "카메라 뒤"가 나옵니다. $z_c \le 0$인 점은 찍히지 않습니다.
+
+### 평행한 모서리는 어디로 모입니까?
+
+실습 1을 처음 상태로 되돌리고 정육면체에서 카메라가 보는 방향과 평행한 모서리를 찾으십시오.
+이 모서리들을 멀리 연장할 때 image에서 모이는 점을 소실점(vanishing point)이라고 합니다.
+[Illinois CS 445 12강](https://courses.grainger.illinois.edu/cs445/sp2025/lectures/Lecture%2012%20-%20Pinhole%20Camera%20Model%20-%20Online.pdf#page=44) 44쪽처럼 방향 벡터 $d_s$의 끝에 0을 붙이면 $P$의 넷째 열이 사라집니다.
+
+$$
+P\begin{bmatrix}d_s\\0\end{bmatrix}=K R_{cs}d_s
+$$
+
+처음 상태에서 이 방향은 $d_s=(1,0,0)$입니다.
+따라서 $P$의 첫째 열 $(320,240,1)$을 얻고 소실점은 principal point $(320,240)$와 같습니다.
+실습 1에서 **좌우로 돌리기**를 10°로 바꾸면 소실점이 오른쪽으로 움직입니다.
+카메라의 방향과 $K$를 그대로 두고 위치만 옮기면 소실점은 그대로입니다.
+모서리가 image plane과 평행하면 셋째 성분이 0이므로 유한한 pixel 좌표의 소실점은 없습니다.
 
 ## 자세 추정
 
@@ -678,6 +739,11 @@ image에서 점을 찾는 단계는 9장의 convolutional network(웹판 326\~36
 
 ## 출처
 
+- Luca Carlone. MIT 16.485 VNAV, [Lecture 11. Pinhole Camera Model](https://vnav.mit.edu/material/11-ImageFormation-notes.pdf), 2021년 가을. 11-1\~11-3쪽.
+- Columbia University COMS W4733, [Pinhole Camera and Stereo Vision](https://www.cs.columbia.edu/~allen/F17/NOTES/Lecture_5_rev_3.pdf), 2017년 가을. PDF 25쪽, 48쪽.
+- Robert Collins. Penn State, [Lecture 14](https://www.cse.psu.edu/~rtc12/CSE486/lecture14.pdf), 2024년 가을. PDF 20\~22쪽, 28\~30쪽, 35\~38쪽.
+- Derek Hoiem. Illinois CS 445, [Lecture 12. Pinhole Camera Model](https://courses.grainger.illinois.edu/cs445/sp2025/lectures/Lecture%2012%20-%20Pinhole%20Camera%20Model%20-%20Online.pdf), 2025년 봄. PDF 44쪽.
+- Kenji Hata, Silvio Savarese. Stanford CS231A, [Course Notes 1. Camera Models](https://web.stanford.edu/class/cs231a/course_notes/01-camera-models.pdf), 2025년 봄 강의에 연결된 노트 8\~9쪽.
 - Kevin M. Lynch, Frank C. Park. _Modern Robotics: Mechanics, Planning, and Control_. Cambridge University Press, 2017. 3.3.1절 89\~97쪽, 예제 3.19. [2017년 5월 공개본 PDF](https://hades.mech.northwestern.edu/images/7/7f/MR.pdf#page=107)
 - [Modern Robotics 강의 영상 목록](https://hades.mech.northwestern.edu/index.php/Modern_Robotics_Videos), Chapter 3.3.1
 - [Modern Robotics 정오표(1판 첫 공개본)](https://hades.mech.northwestern.edu/index.php/Modern_Robotics_Errata,_First_Edition_Version_1)

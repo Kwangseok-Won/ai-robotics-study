@@ -341,21 +341,42 @@ University of Illinois Urbana-Champaign의 Svetlana Lazebnik이 강의 자료를
   - 13강 슬라이드 15의 RPN loss는 regression 항에서 positive anchor일 때만 켜지는 계수 $p_i^*$를 빠뜨렸습니다(Faster R-CNN, [arXiv:1506.01497v3](https://arxiv.org/abs/1506.01497v3) 3.1.2절).
 - 가져오는 방법: 2026년 12월 6일 클라우드 세션에서 curl로 받고 pdftotext로 글을 뽑았습니다. 이 호스트는 가끔 JavaScript로 접속자를 확인하는 화면("One moment, please...", HTTP 200)을 돌려줍니다. 2025년 봄 페이지, 13강의 첫 요청, 몇몇 강의의 HEAD 요청이 그랬습니다. 확인 화면을 우회하지 않았고, 13강은 나중에 한 번 더 요청해서 받았습니다. 학습자의 브라우저에서도 같은 화면이 잠깐 나올 수 있습니다.
 
+### vnav.mit.edu
+
+- MIT 16.485 Visual Navigation for Autonomous Vehicles, 2021년 가을. Luca Carlone의 [11강 노트](https://vnav.mit.edu/material/11-ImageFormation-notes.pdf) 4쪽을 읽었습니다.
+- 수업 3에서 11-2쪽의 길이와 pixel 사이의 단위 변환, 11-3쪽의 월드 좌표에서 pixel까지의 변환을 다룹니다. 노트의 $\Pi$는 수업의 $P$입니다.
+
+### www.cs.columbia.edu
+
+- Columbia University COMS W4733, 2017년 가을. [강의 5](https://www.cs.columbia.edu/~allen/F17/NOTES/Lecture_5_rev_3.pdf)는 ETH Zürich ASL의 카메라와 스테레오 비전 자료입니다. PDF 93쪽을 읽었습니다.
+- 수업 3에서 25쪽과 48쪽의 ray를 다룹니다. 33쪽의 $(u_0,v_0)$는 principal point입니다. 카메라 중심은 3차원 공간의 점입니다. 39쪽의 배율은 카메라 좌표의 $Z_c$입니다. 월드 좌표의 $Z_w$는 카메라의 자세에 따라 이 값과 다를 수 있습니다.
+
+### www.cse.psu.edu
+
+- Penn State, Robert Collins의 [Pinhole Camera Model 강의 자료](https://www.cse.psu.edu/~rtc12/CSE486/lecture14.pdf) 41쪽을 읽었습니다. [2024년 가을 강의](https://www.cse.psu.edu/~rtc12/CSE486/)의 과목명은 CMPEN/EE 454 Computer Vision I입니다.
+- 수업 3에서 20\~22쪽과 28\~30쪽의 $t=-RC$와 35\~38쪽의 pixel 폭을 다룹니다. 37쪽 왼쪽 아래에서 $v$를 구할 때 분자는 $v'$입니다.
+
+### courses.grainger.illinois.edu
+
+- University of Illinois Urbana-Champaign, Derek Hoiem의 CS 445 Computational Photography, 2025년 봄. [12강 슬라이드](https://courses.grainger.illinois.edu/cs445/sp2025/lectures/Lecture%2012%20-%20Pinhole%20Camera%20Model%20-%20Online.pdf) 51쪽을 읽었습니다.
+- 27쪽의 투영식은 동차좌표의 배율을 생략합니다. 42쪽은 배율을 명시합니다. 수업 3에서는 44쪽의 소실점을 실습 1의 camera matrix로 구합니다.
+
 ### web.stanford.edu
 
 Stanford University입니다.
-수업 3을 준비하며 2026년 12월 5일에 CS231A를 대조했고, 수업에는 링크하지 않았습니다.
+수업 3에서 [CS231A 노트 1](https://web.stanford.edu/class/cs231a/course_notes/01-camera-models.pdf) 8쪽 식 (7)과 9쪽 식 (10)을 대조해 $K$와 $P$를 구분합니다.
 수업 7은 2026년 12월 15일에 읽은 CS237B를 링크합니다(아래 CS237B 항목).
 
 - 강의: [CS231A Computer Vision, From 3D Perception to 3D Reconstruction and beyond](https://web.stanford.edu/class/cs231a/), 2025년 봄. 강사는 Silvio Savarese와 Jeannette Bohg입니다. 강의 슬라이드가 모두 올라와 있습니다. Kenji Hata와 Silvio Savarese가 쓴 [강의 노트](https://web.stanford.edu/class/cs231a/course_notes.html) 1(Camera Models)과 3(Epipolar Geometry), 2025년 2, 3, 5강 슬라이드를 읽었습니다. 노트 PDF는 2021년 2월에 만들어졌습니다. 라이선스는 적혀 있지 않습니다.
 - 내용: skew가 있는 $K$, DLT와 closed-form 분해, 렌즈 왜곡의 모델, essential matrix와 fundamental matrix, eight-point algorithm과 점의 정규화, rectification을 자세히 다룹니다.
-- 링크하지 않은 이유: 노트 3은 $p^{\mathsf T}Fp' = 0$처럼 수업 3과 반대 방향으로 쓰고, 아래처럼 식의 오류가 여럿 있습니다.
+- 노트 3을 링크하지 않은 이유: 노트 3은 $p^{\mathsf T}Fp' = 0$처럼 수업 3과 반대 방향으로 쓰고, 아래처럼 식의 오류가 여럿 있습니다.
 - 용어가 다른 곳: 노트 1은 $K$를 camera matrix라고 부릅니다. CMU 16-385와 영문 위키백과는 $3 \times 4$ 행렬 $P$를 camera matrix라고 부르고, 수업 3도 그렇게 씁니다. 노트 1은 디지털 image 좌표의 원점을 보통 왼쪽 아래에 둔다고 씁니다. Foundations of Computer Vision 39.3.1절은 image 배열의 원점이 왼쪽 위에 있다고 씁니다.
 - 틀린 곳: 2026년 12월 5일에 임의의 카메라와 점으로 다시 계산해 확인했습니다.
   - 노트 3에서 식 (9) 다음 문장의 $F = K'^{-\mathsf T}[T_\times]RK^{-1}$은 $K$와 $K'$이 바뀌었습니다. 노트의 방향으로는 $F = K^{-\mathsf T}[T_\times]RK'^{-1}$입니다. 두 카메라의 $K$가 다를 때 적힌 식의 평균 epipolar 거리는 46.1 pixel이었습니다.
   - 노트 3 식 (11)의 셋째 열은 $u'_i$로 적었지만 식 (10)처럼 $u_i$가 맞습니다.
   - 노트 3 식 (16)의 $F = T'^{\mathsf T}F_qT$는 $T^{\mathsf T}F_qT'$가 맞습니다. 2025년 5강 슬라이드 44쪽은 바르게 적었습니다. 적힌 식의 평균 epipolar 거리는 49.3 pixel, 바른 식은 0.64 pixel이었습니다.
   - 노트 3은 정규화한 점에서 원점까지의 평균 제곱 거리를 "2 pixels"라고 쓰지만, 정규화한 좌표에는 단위가 없습니다.
+  - 노트 1의 1쪽은 투영을 일대일 대응이라고 설명합니다. 같은 ray 위의 점은 한 pixel에 찍힙니다. 8쪽 식 (8)의 $3 \times 3$ 행렬과 $3 \times 1$ 열벡터 사이에는 등호를 쓸 수 없습니다.
   - 노트 1은 rigid transformation에 scaling을 넣었습니다. scaling은 거리를 바꾸므로 rigid transformation이 아닙니다. 식 (17)의 $\lambda$는 정의되지 않았습니다. closed-form 분해의 $\rho = \pm$는 부호를 정하지 않았는데, $T_z > 0$이 되도록 고르면 맞습니다.
 - 가져오는 방법: 2026년 12월 5일 클라우드 세션에서 curl로 받았습니다.
 
