@@ -62,6 +62,7 @@ $$
 
 ## 보충 수업
 
+- [SLAM으로 로봇 위치와 지도 함께 추정하기](/lessons/slam)
 - [칼만 필터로 로봇 위치 보정하기](/lessons/kalman-filter)
 - [파티클 필터로 로봇 위치 추정하기](/lessons/particle-filter)
 - [가상 퍼텐셜 필드로 길 찾기](/lessons/virtual-potential-fields)

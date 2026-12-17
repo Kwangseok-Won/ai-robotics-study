@@ -1,0 +1,367 @@
+---
+title: SLAM으로 로봇 위치와 지도 함께 추정하기
+sidebar_position: 13
+description: 로봇이 표지 A만 다시 봤는데 왜 보이지 않는 B의 추정 위치까지 바뀔까요? 복도를 왕복하며 두 표지를 지도에 추가하고, 이동 오차를 공유하면 어떤 일이 생기는지 실험합니다.
+---
+
+# SLAM으로 로봇 위치와 지도 함께 추정하기
+
+로봇이 처음 가는 복도에서 표지 A와 B를 발견했습니다. 돌아오는 길에는 A만 보입니다.
+그런데 A까지의 거리를 다시 재자 **지도에 적힌 B의 위치도 8 m에서 8.25 m로 바뀝니다.**
+벽에 붙은 B는 움직이지 않았습니다. 로봇은 보이지 않는 B에 관해 무엇을 새로 알게 됐을까요?
+
+[칼만 필터 수업](/lessons/kalman-filter)에서는 표지의 위치를 미리 알고 있었습니다.
+이번에는 로봇의 위치를 추정하면서 표지의 위치도 알아내야 합니다.
+이렇게 **자신의 위치를 추정하면서 지도를 만드는 문제**를 **SLAM(simultaneous localization and mapping)**이라고 합니다.
+
+## 실습. A만 다시 보고 B의 위치 고치기
+
+복도 오른쪽을 양의 방향으로 잡습니다. 로봇은 오른쪽을 향한 채 앞으로 갔다가 후진합니다.
+센서는 표지의 이름과 로봇을 기준으로 한 상대 위치를 알려 줍니다.
+예를 들어 A가 오른쪽으로 4 m 떨어져 있으면 측정값은 $+4$ m입니다.
+
+<SlamLab />
+
+1. **1. A 발견**을 누릅니다. 로봇의 출발 위치는 정확히 2 m입니다. A가 오른쪽 4 m에 보이므로 지도에 A를 6 m로 기록합니다. B는 아직 모릅니다.
+2. **2. B 발견**을 누릅니다. 로봇이 오른쪽으로 3 m 이동했다고 바퀴가 알려 줍니다. 로봇의 예상 위치는 5 m입니다. 여기서 오른쪽 3 m에 보이는 B를 8 m로 기록합니다.
+3. **3. A 재관측**을 누릅니다. 바퀴 회전량만 보면 3 m를 후진해 출발점에 돌아온 셈입니다. A는 4 m 앞에 있어야 하는데 센서는 3 m를 읽습니다. 빈 원은 보정 전의 위치, 색 점은 보정 후의 위치입니다. B의 초록색 점도 오른쪽으로 옮겨갑니다.
+4. **잘못된 가정으로 비교하기**를 켭니다. 로봇과 B의 위치 오차가 서로 관련이 없다고 가정한 계산입니다. B의 위치가 8 m에 머무릅니다. 아래 **이득과 보정 전후의 분산 보기**를 펼쳐 B의 분산도 비교하세요.
+5. **초기화**를 누르고 A를 다시 잰 값 $z$를 4 m로 맞춥니다. 세 위치의 평균은 그대로입니다. 그래도 B의 분산은 줄어듭니다. 왜 그런지 아래에서 계산해 봅시다.
+
+각 단계는 같은 왕복 경로를 보여 줍니다. 버튼을 여러 번 눌러도 같은 측정을 중복해서 반영하지 않습니다.
+가로 막대는 각 위치의 평균에서 양쪽으로 표준편차(standard deviation)만큼 뻗어 있습니다.
+
+## 지도와 위치 중 무엇을 알고 있나요?
+
+[MIT 16.412J 강의 3쪽](https://web.mit.edu/16.412j/www/html/lectures/L3_Introduction%20to%20SLAM.pdf#page=3)은 세 문제를 구별합니다.
+표지 A의 좌표를 $a$, 로봇의 좌표를 $x$라고 합시다. 센서가 읽은 상대 위치는 4 m입니다.
+
+| 문제                    | 알고 있는 값              | 알아낼 값             |
+| ----------------------- | ------------------------- | --------------------- |
+| 위치 추정(localization) | $a=6$                     | $x=6-4=2$             |
+| 지도 작성(mapping)      | $x=2$                     | $a=2+4=6$             |
+| SLAM                    | $a-x$를 잰 값과 이동 기록 | $x$와 $a$를 함께 추정 |
+
+마지막 줄에서 한 번의 측정만으로는 답을 정할 수 없습니다. 로봇과 A를 똑같이 1 m씩 옮겨도 상대 위치가 같습니다.
+그래서 실습에서는 **출발 위치 2 m를 기준으로 고정**했습니다.
+일반적인 SLAM에서도 처음 로봇이 있던 위치와 방향을 기준으로 좌표계를 정할 수 있습니다.
+출발 위치를 정했다고 해서 왕복한 뒤의 위치까지 정확히 아는 것은 아닙니다.
+
+지도에는 다시 알아볼 수 있는 고정된 표지(landmark)를 기록합니다.
+[튜토리얼 100쪽 그림 1](https://web.mit.edu/2.166/www/handouts/SLAM_tutorial1.pdf#page=2)에서는
+로봇이 여러 곳을 지나며 표지를 자기 위치에 대한 상대값으로 관측합니다.
+다른 곳에서 같은 표지를 다시 보면 두 위치 사이에 어떤 관계가 있어야 하는지 알 수 있습니다.
+
+## 바퀴가 알려 준 이동 거리에는 오차가 있습니다
+
+[Modern Robotics 13.4절](https://hades.mech.northwestern.edu/images/7/7f/MR.pdf#page=564)에서는
+바퀴 회전량으로 로봇이 이동한 거리를 계산하는 **오도메트리(odometry)**를 다룹니다.
+[공식 영상](https://youtu.be/eQ9E0Zvp9jw)과 [대본](https://modernrobotics.northwestern.edu/nu-gm-book-resource/13-4-odometry/)에서
+설명하는 두 바퀴의 회전 방향을 보세요.
+
+<TextbookFigure number="13.22" />
+
+[교재 547쪽 식 (13.34)](https://hades.mech.northwestern.edu/images/7/7f/MR.pdf#page=565)는
+왼쪽과 오른쪽 바퀴의 회전각 차이로 차체의 회전을, 두 각도의 평균으로 전진 운동을 구합니다.
+양쪽이 똑같이 구르면 차체는 회전하지 않습니다.
+[548쪽 식 (13.35)](https://hades.mech.northwestern.edu/images/7/7f/MR.pdf#page=566)의 직진 조건에서
+반지름이 0.1 m인 두 바퀴가 각각 30 rad만큼 구르면 이동 거리는 $0.1\times30=3$ m입니다.
+반대로 각각 $-30$ rad만큼 구르면 3 m를 후진합니다. 이때 위치의 변화량인 변위(displacement)는 $-3$ m입니다.
+
+바퀴가 미끄러지면 실제 이동량은 달라집니다. 앞으로 갈 때와 돌아올 때 생긴 오차가 정확히 상쇄될 이유도 없습니다.
+실습에서는 매번 이동할 때 생기는 오차와 각 센서의 측정 오차가 서로 독립이고 평균이 0인 정규분포를 따른다고 가정합니다.
+처음 설정에서 각 오차의 표준편차는 0.5 m입니다.
+
+## 첫 이동의 오차는 어디에 남을까요?
+
+로봇이 실제로는 예상보다 오른쪽으로 0.5 m 더 갔다고 상상해 보세요.
+B를 처음 본 위치가 5 m 대신 5.5 m였다면, 오른쪽으로 3 m 떨어진 B의 좌표도 8 m 대신 8.5 m입니다.
+거기서 정확히 3 m를 후진하면 로봇은 2.5 m에 도착합니다.
+**돌아온 로봇과 B의 위치에 같은 0.5 m가 들어 있습니다.**
+
+이 관계를 식으로 적어 봅시다. 앞으로 갈 때와 후진할 때의 이동 오차를 각각 $e_1,e_2$라고 씁니다.
+이동 오차는 실제 변위에서 바퀴로 계산한 변위를 뺀 값입니다.
+표지 A와 B를 처음 봤을 때 실제 상대 위치에서 센서가 읽은 값을 뺀 오차를 각각 $n_A,n_B$라고 합시다.
+A를 다시 보기 직전의 실제 좌표는 다음과 같습니다.
+
+$$
+\begin{aligned}
+x &= 2+e_1+e_2,\\
+a &= 6+n_A,\\
+b &= 8+e_1+n_B.
+\end{aligned}
+$$
+
+- 로봇은 두 번 움직였으므로 $e_1$과 $e_2$가 모두 남습니다.
+- A는 출발할 때 봤으므로 이동 오차가 들어 있지 않습니다.
+- B는 첫 이동 뒤에 봤으므로 $e_1$이 남습니다. 그 뒤에 생긴 후진 오차 $e_2$는 들어 있지 않습니다.
+
+[MIT 강의 12\~18쪽](https://web.mit.edu/16.412j/www/html/lectures/L3_Introduction%20to%20SLAM.pdf#page=12)에서
+로봇은 A를 먼저 관측하고 앞으로 나가 C와 B를 차례로 관측합니다.
+돌아와 [17쪽에서 A만 다시 보는데도](https://web.mit.edu/16.412j/www/html/lectures/L3_Introduction%20to%20SLAM.pdf#page=17)
+로봇과 B, C의 위치 불확실성을 나타내는 타원이 작아집니다.
+실습에서는 이 관계를 한 줄의 식으로 확인할 수 있게 표지를 두 개만 두고 거리도 새로 정했습니다.
+
+### 위치 세 개와 오차의 관계를 함께 기록합니다
+
+[튜토리얼 102쪽 그림 2](https://web.mit.edu/2.166/www/handouts/SLAM_tutorial1.pdf#page=4)는
+표지의 위치 오차가 서로 연결되는 과정을 설명합니다.
+[MIT 강의 19쪽](https://web.mit.edu/16.412j/www/html/lectures/L3_Introduction%20to%20SLAM.pdf#page=19)처럼 로봇, A, B 순서로 위치를 세로로 쌓고
+**공분산(covariance)** 행렬에 오차의 관계를 기록합니다. 위첨자 $-$는 이번 관측을 반영하기 전을 뜻합니다.
+
+$$
+\mu^-=\begin{bmatrix}2\\6\\8\end{bmatrix},
+\quad
+P^-=\begin{bmatrix}
+0.5&0&0.25\\
+0&0.25&0\\
+0.25&0&0.5
+\end{bmatrix}.
+$$
+
+$P^-$에 들어 있는 수의 단위는 모두 m²입니다.
+
+- 대각선은 각 오차의 분산(variance)입니다. 표준편차가 0.5 m인 오차 하나의 분산은 $0.5^2=0.25$ m²입니다. 로봇과 B에는 독립인 오차가 두 개씩 들어 있어 분산이 각각 0.5 m²입니다.
+- 오른쪽 위와 왼쪽 아래의 0.25는 로봇과 B의 공분산입니다. 두 위치에 공통으로 들어 있는 $e_1$의 분산입니다.
+- A의 오차는 아직 나머지 두 오차와 독립입니다. 그래서 가운데 행과 열에서 대각선 밖의 값은 0입니다.
+
+## A까지 3 m라는 관측으로 세 위치 보정하기
+
+A가 고정돼 있다면 로봇에서 A까지의 상대 위치는 $a-x$입니다.
+상태의 순서가 로봇, A, B이므로 로봇 위치에는 $-1$, A에는 $1$, B에는 $0$을 곱합니다.
+이 세 계수를 모은 행렬이 $H$입니다.
+
+$$
+\begin{aligned}
+H&=\begin{bmatrix}-1&1&0\end{bmatrix},\\
+\hat z&=H\mu^-=6-2=4,\\
+z-\hat z&=3-4=-1.
+\end{aligned}
+$$
+
+A가 예상보다 1 m 가깝습니다. 로봇이 더 오른쪽에 있거나, A가 지도에 적은 위치보다 왼쪽에 있거나, 이번 측정에 오차가 있을 수 있습니다.
+각각 얼마나 반영할지는 앞에서 구한 분산과 공분산으로 정합니다.
+
+### B의 계수가 0인데 왜 B도 바뀔까요?
+
+[UC Berkeley에 올라온 튜토리얼 5쪽 식 (10), (11)](https://people.eecs.berkeley.edu/~pabbeel/cs287-fa09/readings/Durrant-Whyte_Bailey_SLAM-tutorial-I.pdf#page=5)은
+로봇과 지도를 한꺼번에 보정합니다. 논문의 $W$를 앞 수업과 같은 칼만 이득(Kalman gain) $K$로 씁니다.
+이번 측정 오차의 분산은 $R=0.25$ m²입니다.
+
+$$
+\begin{aligned}
+S&=HP^-H^{\mathsf T}+R\\
+ &=0.5+0.25+0.25=1,\\
+K&=\frac{P^-H^{\mathsf T}}{S}
+=\begin{bmatrix}-0.5\\0.25\\-0.25\end{bmatrix}.
+\end{aligned}
+$$
+
+$S$는 측정값과 예상값 차이의 분산입니다.
+$K$의 마지막 수만 손으로 구해 봅시다. $P^-$의 마지막 행과 $H$의 세 수를 차례로 곱해 더합니다.
+
+$$
+0.25(-1)+0(1)+0.5(0)=-0.25.
+$$
+
+여기서 첫 항은 **로봇과 B가 공유하는 이동 오차**에서 나옵니다.
+이 값 덕분에 B를 직접 관측하지 않아도 B의 위치에 보정량이 생깁니다.
+
+### 위치와 분산을 동시에 바꿉니다
+
+이번 관측을 반영한 결과에 위첨자 $+$를 붙입니다. 보정량은 이득에 관측 차이 $-1$ m를 곱한 값입니다.
+
+$$
+\mu^+=\mu^-+K(z-\hat z).
+$$
+
+| 대상 | 보정 전 (m) | 변화량 (m) | 보정 후 (m) |
+| ---- | ----------- | ---------- | ----------- |
+| 로봇 | 2           | $+0.5$     | 2.5         |
+| A    | 6           | $-0.25$    | 5.75        |
+| B    | 8           | $+0.25$    | 8.25        |
+
+보정한 위치로 계산하면 A까지는 $5.75-2.5=3.25$ m입니다.
+센서에도 오차가 있을 수 있으므로 관측한 3 m와 차이가 조금 남습니다.
+
+보정 후 공분산은 $P^+=P^--KSK^{\mathsf T}$입니다.
+B의 분산만 꺼내면 다음과 같습니다.
+
+$$
+P^+_{BB}=0.5-(-0.25)^2\times1=0.4375.
+$$
+
+이번 모델에서 이 식에는 측정값 $z$가 직접 들어가지 않습니다.
+그래서 측정값을 예상과 같은 4 m로 맞추면 위치 보정량은 모두 0이지만 B의 분산은 여전히 0.5 m²에서 0.4375 m²로 줄어듭니다.
+
+<details>
+<summary>비교용 계산은 어떤 정보를 버렸을까요?</summary>
+
+**잘못된 가정으로 비교하기**는 보정 직전 행렬에서 로봇과 B의 공분산 두 칸을 0으로 바꿉니다.
+로봇과 B 각각의 분산은 건드리지 않습니다.
+그러면 B의 이득은 0이 되고 B의 추정 위치는 8 m, 분산은 0.5 m²에 머무릅니다.
+표지마다 위치와 분산을 적어 두어도 오차를 공유한다는 정보를 잃으면 이 방법으로는 A의 관측을 B에 전달하지 못합니다.
+
+</details>
+
+## 복도 밖에서는 무엇이 더 필요할까요?
+
+### 같은 표지를 알아보기
+
+지금 본 표지가 지도에 있는 어느 표지인지 연결하는 일을 **data association**이라고 합니다.
+실습에서는 센서가 A와 B를 정확히 구별한다고 가정했습니다.
+실제 복도에서 같은 모양의 출입문을 서로 다른 층에서 봤는데 같은 문으로 연결하면 두 층의 위치를 잘못 맞출 수 있습니다.
+
+[Loop closure](https://en.wikipedia.org/w/index.php?title=Simultaneous_localization_and_mapping&oldid=1391420222#Loop_closure)는
+전에 방문한 곳을 알아보고 그 정보를 이용해 추정값을 바로잡는 과정입니다.
+실습에서 로봇이 출발점 근처로 돌아와 A를 다시 보는 상황을 생각해 보세요.
+바퀴로 계산한 총 이동 거리는 6 m이고 변위의 합은 $(+3)+(-3)=0$ m입니다. 바퀴가 미끄러졌다면 실제 도착점은 출발점과 다를 수 있습니다.
+
+### 현재 위치만 남길까요, 지나온 경로도 남길까요?
+
+[튜토리얼 101쪽 식 (1)\~(5)](https://web.mit.edu/2.166/www/handouts/SLAM_tutorial1.pdf#page=3)는
+이동과 관측 기록을 조건으로 현재 로봇 상태와 지도의 결합분포를 구합니다.
+실습에서 최종적으로 남긴 세 좌표는 현재 위치 $x$와 지도 $(a,b)$입니다.
+지나온 위치를 모두 추정하는 문제에서는 중간에 B를 봤던 로봇의 위치도 미지수로 둡니다.
+
+[GraphSLAM](https://en.wikipedia.org/w/index.php?title=Simultaneous_localization_and_mapping&oldid=1391420222#GraphSLAM)에서는
+시점별 로봇 위치와 표지를 점으로 나타내고 이동이나 관측이 알려 주는 관계를 연결합니다.
+가령 출발할 때와 돌아왔을 때의 위치를 각각 $x_0,x_2$라고 쓰면
+두 번 본 A는 $a-x_0\approx4$와 $a-x_2\approx3$을 함께 만족해야 합니다.
+계산에서는 두 관측과 이동 기록의 오차 크기를 고려해 경로와 지도를 맞춥니다.
+
+### 칼만 필터와 파티클 필터는 각각 어떻게 쓸까요?
+
+- **EKF-SLAM**은 로봇과 표지를 한 상태로 모아 평균과 공분산을 유지합니다.
+  회전이나 거리와 방향의 관측처럼 비선형 관계가 있으면 [확장 칼만 필터(EKF)](/lessons/kalman-filter)처럼 현재 추정값 근처에서 선형으로 근사합니다.
+  이번 실습은 직선 위의 이동과 부호가 있는 상대 위치를 사용하므로 선형 칼만 필터로 계산할 수 있습니다.
+- **FastSLAM**은 [파티클 필터](/lessons/particle-filter)의 각 파티클에 이동 경로 하나와 그 경로에서 추정한 지도를 담습니다.
+  [UC Berkeley 튜토리얼 6쪽 식 (12)](https://people.eecs.berkeley.edu/~pabbeel/cs287-fa09/readings/Durrant-Whyte_Bailey_SLAM-tutorial-I.pdf#page=6)처럼
+  관측한 표지가 무엇인지 알고 표지별 사전분포와 측정 오차가 독립이라면, 경로 전체를 정해 둔 상태에서는 표지별로 따로 계산할 수 있습니다.
+  A를 다시 보면 한 파티클 안에서는 A만 보정해도 됩니다. 대신 경로별 가중치가 달라져 여러 지도를 종합한 B의 추정값이 바뀔 수 있습니다.
+
+## GNU Octave와 Scilab으로 확인하기
+
+저장소 최상위 폴더에서 다음 명령 중 하나를 실행합니다.
+
+- GNU Octave에서는 `octave-cli --quiet content/lessons/code/slam.m`을 실행합니다.
+- Scilab에서는 `scilab-cli -nb -quit -f content/lessons/code/slam.sce`를 실행합니다.
+
+코드의 `q`는 한 번 이동할 때의 오차 분산이고 `v`는 각 표지를 처음 관측할 때의 오차 분산입니다.
+`R`은 A를 다시 관측할 때의 오차 분산입니다. 슬라이더에서 읽은 표준편차는 제곱해서 넣습니다.
+
+```matlab title="content/lessons/code/slam.m"
+% Run with octave-cli --quiet content/lessons/code/slam.m
+x0 = 2;                % Known start
+x1 = x0 + 3;
+prior = [x1 - 3; x0 + 4; x1 + 3];  % Robot, A, B after returning
+q = 0.5^2;             % Variance of each independent drive error
+v = 0.5^2;             % Variance of each initial landmark reading
+H = [-1 1 0];          % Signed displacement from robot to A
+z = 3;                 % Second reading of A
+R = 0.5^2;             % Variance of the second reading
+
+for ignoreCorrelation = [0 1]
+  % Both the robot and B inherit the first drive error.
+  P = [2*q 0 q; 0 v 0; q 0 q+v];
+  label = 'Joint SLAM';
+  if ignoreCorrelation
+    P(1,3) = 0;
+    P(3,1) = 0;
+    label = 'Wrong (x-B covariance removed)';
+  end
+
+  S = H * P * H' + R;
+  K = P * H' / S;
+  posterior = prior + K * (z - H * prior);
+  variances = diag(P - K * S * K');
+
+  printf('%s   S = %.4f\n', label, S);
+  printf('                 x        A        B\n');
+  printf('gain      %8.4f %8.4f %8.4f\n', K(1), K(2), K(3));
+  printf('mean      %8.4f %8.4f %8.4f\n', posterior(1), posterior(2), posterior(3));
+  printf('variance  %8.4f %8.4f %8.4f\n', variances(1), variances(2), variances(3));
+end
+```
+
+```text title="content/lessons/code/slam.sce"
+// Run with scilab-cli -nb -quit -f content/lessons/code/slam.sce
+x0 = 2;                // Known start
+x1 = x0 + 3;
+prior = [x1 - 3; x0 + 4; x1 + 3];  // Robot, A, B after returning
+q = 0.5^2;             // Variance of each independent drive error
+v = 0.5^2;             // Variance of each initial landmark reading
+H = [-1 1 0];          // Signed displacement from robot to A
+z = 3;                 // Second reading of A
+R = 0.5^2;             // Variance of the second reading
+
+for ignoreCorrelation = [0 1]
+    // Both the robot and B inherit the first drive error.
+    P = [2*q 0 q; 0 v 0; q 0 q+v];
+    label = 'Joint SLAM';
+    if ignoreCorrelation == 1 then
+        P(1,3) = 0;
+        P(3,1) = 0;
+        label = 'Wrong (x-B covariance removed)';
+    end
+
+    S = H * P * H' + R;
+    K = P * H' / S;
+    posterior = prior + K * (z - H * prior);
+    variances = diag(P - K * S * K');
+
+    mprintf('%s   S = %.4f\n', label, S);
+    mprintf('                 x        A        B\n');
+    mprintf('gain      %8.4f %8.4f %8.4f\n', K(1), K(2), K(3));
+    mprintf('mean      %8.4f %8.4f %8.4f\n', posterior(1), posterior(2), posterior(3));
+    mprintf('variance  %8.4f %8.4f %8.4f\n', variances(1), variances(2), variances(3));
+end
+```
+
+두 프로그램의 수치 출력이 같습니다. `Joint SLAM`은 공분산을 유지하고, `Wrong`은 로봇과 B의 공분산을 지운 비교용 결과입니다.
+
+```text output="both"
+Joint SLAM   S = 1.0000
+                 x        A        B
+gain       -0.5000   0.2500  -0.2500
+mean        2.5000   5.7500   8.2500
+variance    0.2500   0.1875   0.4375
+Wrong (x-B covariance removed)   S = 1.0000
+                 x        A        B
+gain       -0.5000   0.2500   0.0000
+mean        2.5000   5.7500   8.0000
+variance    0.2500   0.1875   0.5000
+```
+
+## 확인 문제
+
+**1. A를 다시 잰 값이 5 m라면 B의 위치는 어느 쪽으로 바뀔까요?**
+
+<details>
+<summary>풀이 보기</summary>
+
+초기화한 뒤 $z$만 5 m로 바꿉니다. 관측 차이가 $+1$ m가 되므로 보정 방향이 뒤집힙니다.
+로봇은 1.5 m, A는 6.25 m, B는 7.75 m입니다. B의 추정 위치는 왼쪽으로 0.25 m 이동합니다.
+
+</details>
+
+**2. 이동 오차가 전혀 없다면 A를 다시 볼 때 B도 바뀔까요?**
+
+<details>
+<summary>풀이 보기</summary>
+
+초기화한 뒤 이동 오차 표준편차를 0 m로 둡니다. 로봇의 위치는 2 m로 확정됩니다.
+첫 이동의 오차가 없으므로 로봇과 B의 공분산도 0입니다. A만 5.5 m로 보정되고 B는 8 m에 남습니다.
+
+</details>
+
+**3. A를 다시 재는 센서의 표준편차만 1 m로 키우면 결과는 어떻게 달라질까요?**
+
+<details>
+<summary>풀이 보기</summary>
+
+초기화한 뒤 마지막 슬라이더를 1 m로 바꿉니다. $R=1$이므로 $S=0.5+0.25+1=1.75$입니다.
+세 이득의 절댓값이 모두 작아집니다. 로봇은 약 2.29 m, A는 약 5.86 m, B는 약 8.14 m로 보정됩니다.
+새 관측의 오차가 클수록 이전 추정값에 더 가까이 남습니다.
+
+</details>
