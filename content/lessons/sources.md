@@ -20,6 +20,18 @@ description: 수업을 만들 때 참고한 사이트를 도메인별로 모으�
 5. 자료에서 틀린 곳을 찾으면 이 명단의 메모에 적습니다. 수업에는 맞는 내용만 옮깁니다.
 6. 수업을 고친 뒤 저장소 루트에서 `python tools/sources/check_sources.py`를 실행합니다. 수업에 실린 링크의 도메인이 이 명단에 없으면 실패합니다.
 
+## 그림의 출처와 이용 조건
+
+수업에서 설명하거나 오류를 확인하는 데 쓴 그림을 본문에 실었습니다.
+그림 아래의 링크로 원문을 확인할 수 있습니다. 그림을 다른 자료에 다시 실을 때는 다음 조건을 살펴보십시오.
+
+- [Modern Robotics 공개본 첫 쪽](https://hades.mech.northwestern.edu/images/7/7f/MR.pdf#page=1)은 서지 정보를 갖춰 인용하면 저자의 원본 그림을 다시 쓸 수 있다고 밝힙니다. 공개본 전체의 재배포는 제한합니다. 표 2.2에 대한 별도의 허락은 명시하지 않습니다.
+- [Foundations of Computer Vision 저작권 안내](https://visionbook.mit.edu/copyright.html)는 교재 전체에 CC BY-NC-ND 4.0을 적용합니다. 저자가 별도 허락을 받아 실은 자료는 적용 대상에서 제외합니다.
+- 영문 위키백과의 핀홀과 epipolar geometry 그림은 각각 [CC0 1.0](https://creativecommons.org/publicdomain/zero/1.0/)과 [CC BY-SA 3.0](https://creativecommons.org/licenses/by-sa/3.0/) 조건으로 사용했습니다. 원본과 같은 조건으로 WebP 파일을 제공합니다.
+- [Model Predictive Control의 판권면](https://sites.engineering.ucsb.edu/~jbraw/mpc/MPC-book-2nd-edition-4th-printing.pdf#page=4)은 복제에 출판사의 서면 허락을 요구합니다. 그림 2.2는 두 입력에 제한을 두었을 때 비용이 가장 작은 점을 설명하는 데 인용했습니다.
+- [Deep Learning의 FAQ](https://www.deeplearningbook.org/)는 책의 전자 파일 배포를 제한합니다. 이 책과 대학 강의 노트에서 그림만 따로 배포할 수 있다는 허락은 확인하지 못했습니다.
+- [YOLO v1](https://arxiv.org/abs/1506.02640v5)과 [COCO](https://arxiv.org/abs/1405.0312v3) 논문에 표시된 이용 조건은 arXiv에 논문을 배포할 권리를 부여합니다. 그림을 다른 곳에 실을 권한은 별도로 확인해야 합니다.
+
 ## 교재
 
 | 도메인                          | 자료                                                                 | 쓴 수업                               |

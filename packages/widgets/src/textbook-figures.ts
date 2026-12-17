@@ -89,7 +89,7 @@ const visionBook = {
   title: "Foundations of Computer Vision",
   publication: "MIT Press, 2024",
   license: {
-    name: "CC BY-NC-ND 4.0",
+    name: "교재 전체의 이용 조건",
     href: "https://visionbook.mit.edu/copyright.html",
   },
 }
