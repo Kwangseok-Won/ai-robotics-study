@@ -1,6 +1,12 @@
 "use client"
 
-import { useId, useMemo, useState, type MouseEvent } from "react"
+import {
+  useId,
+  useMemo,
+  useState,
+  type KeyboardEvent,
+  type MouseEvent,
+} from "react"
 
 import {
   TRIANGLE,
@@ -580,13 +586,50 @@ function PlacementMap({
   )
   const count = closure.filter(Boolean).length
 
+  // The sliders move in 0.01 steps. Start keyboard navigation at the nearest
+  // map cell, but keep the ring at the actual grasp until activation.
+  const [cursor, setCursor] = useState<Vec2 | null>(null)
+  const [col, row]: Vec2 = cursor ?? [
+    Math.round(20 * left),
+    Math.round(20 * right),
+  ]
+  const select = (x: number, y: number) => {
+    setCursor(null)
+    onPick(x / 20, y / 20)
+  }
+  const navigate = (e: KeyboardEvent<SVGSVGElement>) => {
+    const clamp = (n: number) => Math.max(1, Math.min(MAP_SIZE, n))
+    switch (e.key) {
+      case "ArrowLeft":
+        setCursor([clamp(col - 1), row])
+        break
+      case "ArrowRight":
+        setCursor([clamp(col + 1), row])
+        break
+      case "ArrowDown":
+        setCursor([col, clamp(row - 1)])
+        break
+      case "ArrowUp":
+        setCursor([col, clamp(row + 1)])
+        break
+      case "Enter":
+      case " ":
+        select(col, row)
+        break
+      default:
+        return
+    }
+    e.preventDefault()
+  }
   const pick = (e: MouseEvent<SVGSVGElement>) => {
+    // Assistive technology can activate the button without pointer coordinates.
+    if (e.detail === 0) return select(col, row)
     const p = svgPointer(e.currentTarget, e.clientX, e.clientY)
     if (!p) return
     const i = Math.round(p[0] / 5) - 1
     const j = Math.round((100 - p[1]) / 5) - 1
     if (i < 0 || i >= MAP_SIZE || j < 0 || j >= MAP_SIZE) return
-    onPick((i + 1) / 20, (j + 1) / 20)
+    select(i + 1, j + 1)
   }
   const ring: Vec2 = [100 * left, 100 - 100 * right]
 
@@ -595,8 +638,11 @@ function PlacementMap({
       <svg
         className="map"
         viewBox="-20 -3 122 120"
-        role="img"
-        aria-label={`가로축이 왼쪽 손가락 위치, 세로축이 오른쪽 손가락 위치인 19 × 19 격자입니다. 칸의 색은 force closure에 필요한 마찰 계수를 다섯 구간으로 나눠 보여 줍니다. 같은 높이인 대각선의 칸이 0.577로 가장 작습니다. 지금 μ에서 force closure인 칸은 ${count}개입니다. 고리는 지금 손가락 위치인 (${fmt(left, 2)}, ${fmt(right, 2)})에 있습니다.`}
+        role="button"
+        tabIndex={0}
+        onKeyDown={navigate}
+        onBlur={() => setCursor(null)}
+        aria-label={`손가락 위치 지도. 방향키로 칸을 옮기고 Enter 또는 스페이스바로 선택합니다. 가로축이 왼쪽 손가락 위치, 세로축이 오른쪽 손가락 위치인 19 × 19 격자입니다. 칸의 색은 force closure에 필요한 마찰 계수를 다섯 구간으로 나눠 보여 줍니다. 같은 높이인 대각선의 칸이 0.577로 가장 작습니다. 지금 μ에서 force closure인 칸은 ${count}개입니다. 고리는 지금 손가락 위치인 (${fmt(left, 2)}, ${fmt(right, 2)})에 있습니다.`}
         onClick={pick}
       >
         {required.map((value, n) => (
@@ -625,6 +671,15 @@ function PlacementMap({
         )}
         <circle className="ring-halo" {...svgCircle(ring, 3.6)} />
         <circle className="ring" {...svgCircle(ring, 3.6)} />
+        {cursor && (
+          <rect
+            className="cursor"
+            x={5 * col - 2.5}
+            y={97.5 - 5 * row}
+            width={5}
+            height={5}
+          />
+        )}
         {MAP_TICKS.map((t) => (
           <g key={t.at}>
             <line className="tick" x1={t.at} y1={97.5} x2={t.at} y2={99.5} />
@@ -699,8 +754,10 @@ function PlacementMap({
           지금 손가락 위치
         </span>
       </div>
-      <p className="hint">
-        칸을 누르면 두 손가락이 그 칸의 위치로 옮겨 갑니다.
+      <p className="hint" aria-live="polite">
+        {cursor
+          ? `왼쪽 ${fmt(col / 20, 2)}, 오른쪽 ${fmt(row / 20, 2)}입니다. Enter 또는 스페이스바로 선택하십시오.`
+          : "칸을 누르거나 방향키로 이동한 뒤 Enter 또는 스페이스바로 선택하십시오."}
       </p>
       <style jsx>{`
         .map {
@@ -711,6 +768,16 @@ function PlacementMap({
           margin: 0 auto;
           cursor: pointer;
           touch-action: manipulation;
+        }
+        .map:focus-visible {
+          outline: 2px solid currentColor;
+          outline-offset: 2px;
+        }
+        .cursor {
+          fill: none;
+          stroke: currentColor;
+          stroke-width: 2px;
+          filter: drop-shadow(0 0 1px var(--fr-gap));
         }
         rect,
         line,

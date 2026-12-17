@@ -318,6 +318,18 @@ describe("Coulomb contact", () => {
     }
   )
 
+  it("does not create friction at zero or very small contact forces", () => {
+    expect(coulombState(0, 0, 1).sticks).toBe(true)
+    expect(coulombState(0, 1e-14, 1)).toMatchObject({
+      sticks: false,
+      friction: 0,
+      net: 1e-14,
+    })
+    expect(coulombState(1, 1e-14, 0).sticks).toBe(false)
+    expect(coulombState(1e-14, 2e-14, 1).sticks).toBe(false)
+    expect(coulombState(1e-14, 1e-14 * (1 + 1e-13), 1).sticks).toBe(true)
+  })
+
   it("keeps a load equal to the limit on the sticking side", () => {
     // f_t <= mu f_n includes the boundary. sin and cos of 45 degrees may differ in
     // their last bit, so the comparison has a small relative tolerance.

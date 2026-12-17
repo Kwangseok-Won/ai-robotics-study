@@ -101,7 +101,7 @@ export function coulombState(
   const n = Math.max(0, normal)
   const limit = muS * n
   const kinetic = muK * n
-  const sticks = demand <= limit + tol * Math.max(1, limit)
+  const sticks = demand <= limit + tol * Math.max(demand, limit)
   const friction = sticks ? demand : kinetic
   return { limit, sticks, friction, net: demand - friction, kinetic }
 }
