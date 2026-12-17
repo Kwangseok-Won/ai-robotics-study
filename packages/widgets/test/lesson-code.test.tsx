@@ -55,7 +55,7 @@ it("recognizes explicitly named languages and leaves unrelated fences alone", ()
   ])
 })
 
-it("includes each lesson script in a disclosure and preserves its contents", () => {
+it("preserves every script and its console output, including spaces and blank lines", () => {
   const lessons = new URL("../../../content/lessons/", import.meta.url)
   const scripts = new URL("code/", lessons)
   const examples = new Map<string, string>()
@@ -66,7 +66,15 @@ it("includes each lesson script in a disclosure and preserves its contents", () 
     // Reference lists and the glossary contain no lesson scripts.
     if (!content.includes("content/lessons/code/")) continue
     const tree = parser.parse(content)
+    const expected: string[] = []
+    visit(tree, "code", (node) => {
+      if (node.lang === "text" && node.meta?.startsWith("output="))
+        expected.push(node.value)
+    })
     remarkLessonCode()(tree)
+    const actual: string[] = []
+    const languages: string[] = []
+    const outputs: string[] = []
     visit(tree, "mdxJsxFlowElement", (node) => {
       if (node.name !== "LessonCode") return
       const attrs = Object.fromEntries(
@@ -76,10 +84,23 @@ it("includes each lesson script in a disclosure and preserves its contents", () 
             : []
         )
       )
-      if (attrs.path && attrs.source !== undefined) {
-        examples.set(attrs.path, attrs.source)
+      if (attrs.source === undefined)
+        throw new Error("Missing source in " + file)
+      if (attrs.output) {
+        outputs.push(attrs.output)
+        actual.push(attrs.source)
+      } else if (attrs.language) {
+        languages.push(attrs.language)
+        if (attrs.path) examples.set(attrs.path, attrs.source)
       }
     })
+    expect(actual, file).toEqual(expected)
+    for (const language of ["octave", "scilab"]) {
+      expect(
+        outputs.filter((type) => type === language || type === "both"),
+        file + " " + language
+      ).toHaveLength(languages.filter((type) => type === language).length)
+    }
   }
   const files = readdirSync(scripts).filter((file) =>
     /\.(m|sce|sci)$/.test(file)
@@ -90,4 +111,51 @@ it("includes each lesson script in a disclosure and preserves its contents", () 
       .trimEnd()
     expect(examples.get("content/lessons/code/" + file), file).toEqual(source)
   }
+})
+
+it("keeps marked results visible before hydration with literal, aligned output", async () => {
+  const lesson = [
+    '```text output="octave"',
+    "T =",
+    "",
+    "  1    0",
+    "  0    1",
+    "```",
+    "",
+    "```text output='scilab'",
+    "x < 2 && {a}",
+    "```",
+    "",
+    '```text output="both"',
+    "  1.5e-11    21.4",
+    "```",
+  ].join("\n")
+  const { default: Content } = await evaluate(lesson, {
+    ...runtime,
+    remarkPlugins: [remarkLessonCode],
+  })
+  const html = renderToStaticMarkup(<Content components={{ LessonCode }} />)
+  expect(html).not.toMatch(/<details\b|<button\b|cm-editor/)
+  expect(html.match(/<section\b/g)).toHaveLength(3)
+  expect(html).toContain("GNU Octave 실행 결과")
+  expect(html).toContain("Scilab 실행 결과")
+  expect(html).toContain("GNU Octave · Scilab 실행 결과")
+  expect(html).toContain("T =\n\n  1    0\n  0    1")
+  expect(html).toContain("x &lt; 2 &amp;&amp; {a}")
+  expect(html).toContain("  1.5e-11    21.4")
+})
+
+it("does not turn commands, pseudocode or unrelated text into results", () => {
+  const tree = parser.parse(
+    [
+      'text title="Modern Robotics, Algorithm 10.1 A* search"',
+      'bash output="octave"',
+      'text output="other"',
+      "text",
+    ]
+      .map((meta) => "```" + meta + "\nresult\n```")
+      .join("\n\n")
+  )
+  remarkLessonCode()(tree)
+  expect(tree.children.every((node) => node.type === "code")).toBe(true)
 })

@@ -105,7 +105,15 @@
 
 50. 학습자가 [영문 위키백과의 MathJax 문서](https://en.wikipedia.org/wiki/MathJax), [MathJax 공식 사이트](https://www.mathjax.org/), [배포 저장소](https://github.com/mathjax/MathJax)를 보냈습니다.
 
+51. 학습자가 [RRRP 로봇 팔의 그림 2.13](https://kwangseok-won.github.io/ai-robotics-study/docusaurus/lessons/yolo-robot-arm/#rrrp-로봇-팔)처럼 모든 페이지에서 인용한 그림을 발췌해 설명 옆에 넣어 달라고 요청했습니다.
+
+52. 학습자가 GNU Octave와 Scilab 실행 결과에도 CodeMirror를 적용하고 코드와 결과 영역의 크기를 바꿀 수 있게 해 달라고 요청했습니다.
+
 ## 상태
+
+- 52번은 두 사이트의 수업 9개에서 코드 24개와 실행 결과 17개에 CodeMirror를 적용했습니다. GNU Octave와 Scilab 각각에만 해당하는 결과가 5개씩이고 두 프로그램의 공통 결과가 7개입니다. 결과는 읽기 전용이며 코드가 접혀 있어도 보입니다. 긴 행렬은 결과 안에서 가로로 스크롤합니다.
+  - 오른쪽 아래 **크기 조절**을 끌거나 방향키를 누르면 너비와 높이가 바뀝니다. **기본 크기**를 누르면 수정한 코드를 유지한 채 크기만 돌아갑니다. [학습 안내](content/lessons/intro.md)와 [새 예제 작성 방법](README.md)에 사용법을 적었습니다.
+  - Chromium에서 너비 390 px와 1,280 px로 두 사이트의 12개 페이지를 JavaScript를 켜고 끈 상태에서 확인했습니다. 96가지 검사를 통과했습니다. 터치와 마우스, 키보드로 코드와 결과의 크기 조절, 복사, 원본 복원도 확인했습니다.
 
 - 50번은 [학습 안내](content/lessons/intro.md)에 교재 137쪽 식 (4.3)으로 수식을 확대하고 TeX 원문을 복사하는 예를 넣었습니다. 세 자료와 실제로 사용하는 MathJax 버전은 [출처 목록](content/lessons/sources.md)에 적었습니다.
   - 두 사이트 모두 빌드할 때 만든 수식 SVG에 TeX 원문을 남깁니다. 목차와 외부 자료 미리보기에서 문장 안의 수식을 본문 그대로 보여 줍니다. 별도 줄에 표시한 수식은 누르거나 Tab 키로 이동해서 Enter 키를 누르면 확대됩니다.
