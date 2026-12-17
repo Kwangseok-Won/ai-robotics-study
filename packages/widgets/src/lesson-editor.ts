@@ -1,4 +1,4 @@
-// Imported only when a learner expands a code sample.
+// Loaded when a source accordion opens or a result approaches the viewport.
 import { defaultKeymap, history, historyKeymap } from "@codemirror/commands"
 import { StreamLanguage, syntaxHighlighting } from "@codemirror/language"
 import { octave } from "@codemirror/legacy-modes/mode/octave"
@@ -42,6 +42,7 @@ const scilab = StreamLanguage.define({
 const octaveLanguage = StreamLanguage.define(octave)
 const style = EditorView.theme({
   "&": {
+    height: "var(--sample-height, auto)",
     fontSize: "0.9rem",
     backgroundColor: "var(--sample-bg)",
     color: "inherit",
@@ -53,7 +54,7 @@ const style = EditorView.theme({
   ".cm-scroller": {
     fontFamily: "ui-monospace, monospace",
     lineHeight: "1.6",
-    maxHeight: "min(55vh, 32rem)",
+    maxHeight: "var(--sample-height, min(55vh, 32rem))",
   },
   ".cm-content": { caretColor: "currentColor", padding: "10px 0" },
   ".cm-line": { padding: "0 10px" },
@@ -73,9 +74,10 @@ export function createLessonEditor(
   parent: HTMLElement,
   source: string,
   label: string,
-  isOctave: boolean,
+  syntax: "octave" | "scilab" | "output",
   onChange: (changed: boolean) => void
 ) {
+  const output = syntax === "output"
   const mode = new Compartment()
   const access = (editing: boolean) => [
     EditorState.readOnly.of(!editing),
@@ -91,26 +93,35 @@ export function createLessonEditor(
     parent,
     doc: source,
     extensions: [
-      mode.of(access(false)),
-      history(),
-      keymap.of([...defaultKeymap, ...historyKeymap]),
-      lineNumbers(),
-      EditorView.lineWrapping,
-      isOctave ? octaveLanguage : scilab,
-      syntaxHighlighting(classHighlighter),
       style,
-      EditorView.updateListener.of((update) => {
-        if (update.docChanged) onChange(update.state.doc.toString() !== source)
-      }),
+      lineNumbers(),
+      // Keep matrix columns aligned, even on narrow screens. Results have
+      // neither edit commands nor a language parser for source code.
+      output
+        ? access(false)
+        : [
+            mode.of(access(false)),
+            history(),
+            keymap.of([...defaultKeymap, ...historyKeymap]),
+            EditorView.lineWrapping,
+            syntax === "octave" ? octaveLanguage : scilab,
+            syntaxHighlighting(classHighlighter),
+            EditorView.updateListener.of((update) => {
+              if (update.docChanged)
+                onChange(update.state.doc.toString() !== source)
+            }),
+          ],
     ],
   })
   return {
     text: () => view.state.doc.toString(),
     edit(enabled: boolean) {
+      if (output) return
       view.dispatch({ effects: mode.reconfigure(access(enabled)) })
       if (enabled) view.focus()
     },
     restore() {
+      if (output) return
       view.dispatch({
         changes: { from: 0, to: view.state.doc.length, insert: source },
         selection: { anchor: 0 },

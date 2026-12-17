@@ -240,7 +240,7 @@ description: 수업을 만들 때 참고한 사이트를 도메인별로 모으�
 ### codemirror.net, code.haverbeke.berlin
 
 - [CodeMirror 공식 사이트](https://codemirror.net/)와 [개발 저장소](https://code.haverbeke.berlin/codemirror), [영문 위키백과의 CodeMirror 문서](https://en.wikipedia.org/w/index.php?title=CodeMirror&oldid=1388572542)를 읽었습니다. CodeMirror는 브라우저에서 코드를 읽고 편집하는 도구입니다.
-- 두 사이트는 CodeMirror 6의 편집 상태와 화면 모듈을 예제 코드를 펼칠 때 불러옵니다. GNU Octave에는 [Octave 모드](https://code.haverbeke.berlin/codemirror/legacy-modes#user-content-octave)를 씁니다. Scilab에서는 `//`로 시작하는 주석과 `%pi` 같은 상수를 수업 예제의 문법에 맞게 구분합니다.
+- 두 사이트는 CodeMirror 6의 편집 상태와 화면 모듈을 예제 코드를 펼치거나 실행 결과가 화면에 가까워질 때 불러옵니다. 실행 결과는 읽기 전용으로 표시합니다. GNU Octave에는 [Octave 모드](https://code.haverbeke.berlin/codemirror/legacy-modes#user-content-octave)를 씁니다. Scilab에서는 `//`로 시작하는 주석과 `%pi` 같은 상수를 수업 예제의 문법에 맞게 구분합니다.
 - 수업에 표시하는 실행 결과는 원본 예제를 GNU Octave와 Scilab에서 실행해 얻었습니다. 편집한 내용은 수업의 실행 결과에 영향을 주지 않습니다.
 
 ### ocw.mit.edu

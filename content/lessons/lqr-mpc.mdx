@@ -588,7 +588,7 @@ GNU Octave 9.4.0과 Scilab 2024.1.0에서 얻은 결과입니다.
 표의 첫 네 줄은 끝 비용 없이 구간 수를 늘린 경우입니다.
 뒤의 세 줄은 구간 수를 2로 고정하고 끝 비용을 남은 최소 비용에 맞춘 경우입니다.
 
-```text
+```text output="both"
 Initial velocity (deg/s): -2.828427
 Position weight (1/m^2): 10000
 N   R  p        K0        u0        x1
@@ -681,7 +681,7 @@ GNU Octave 9.4.0과 Scilab 2024.1.0에서 실행한 결과입니다.
 LQR 열은 같은 현재 오차에서 제약을 무시한 기준 입력입니다.
 next 열은 MPC의 첫 입력을 적용한 뒤의 오차입니다.
 
-```text
+```text output="both"
 mode     k       x     LQR   first  second    next
 matched  0   4.000  -2.000  -2.000  -1.000   2.000
 matched  1   2.000  -1.000  -1.000  -0.500   1.000
@@ -767,7 +767,7 @@ end
 GNU Octave 9.4.0과 Scilab 2024.1.0에서 얻은 결과입니다.
 실습 3의 4단계와 5단계를 비교하려면 `U=2`, `d=3`인 줄에서 `k=1`의 결과를 보십시오.
 
-```text
+```text output="both"
 U exact d  k     x      a      b    end
 2     0 0  0  4.00  -2.00  -1.00   1.00
 2     0 0  1  2.00  -1.00  -0.50   0.50

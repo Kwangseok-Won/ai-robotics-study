@@ -1,137 +1,111 @@
 "use client"
 
-import { useEffect, useRef, useState } from "react"
+import { useEffect, useRef, useState, type RefObject } from "react"
 import type { createLessonEditor } from "./lesson-editor"
+import { useCodeSize } from "./use-code-size"
 
-interface LessonCodeProps {
-  language: "octave" | "scilab"
-  path: string
-  source: string
+const languages = {
+  octave: "GNU Octave",
+  scilab: "Scilab",
+  both: "GNU Octave · Scilab",
 }
 
+type LessonCodeProps = { source: string } & (
+  | { language: "octave" | "scilab"; path: string; output?: never }
+  | { output: keyof typeof languages; language?: never; path?: never }
+)
+
 export function LessonCode(props: LessonCodeProps) {
-  // Do not carry an expanded editor or its draft over to the next lesson.
+  // Do not carry a draft or custom size over to the next lesson.
   return <CodeSample key={props.path || props.source} {...props} />
 }
 
-function CodeSample({ language: syntax, path, source }: LessonCodeProps) {
-  const file = path.split("/").pop()
-  const isOctave = syntax === "octave"
-  const language = isOctave ? "GNU Octave" : "Scilab"
-  const label = file ? language + " · " + file : language
+function CodeSample(props: LessonCodeProps) {
+  const panel = useRef<HTMLDivElement>(null)
   const disclosure = useRef<HTMLDetailsElement>(null)
-  const host = useRef<HTMLDivElement>(null)
-  const editor = useRef<ReturnType<typeof createLessonEditor> | null>(null)
   const [activated, setActivated] = useState(false)
-  const [ready, setReady] = useState(false)
-  const [editing, setEditing] = useState(false)
-  const [changed, setChanged] = useState(false)
-  const [notice, setNotice] = useState("")
 
-  // A reader may have opened the native disclosure before React hydrated it.
   useEffect(() => {
-    if (disclosure.current?.open) setActivated(true)
-  }, [])
-
-  // Keep an opened editor mounted on collapse so a draft survives reopening.
-  useEffect(() => {
-    if (!activated) return
-    let cancelled = false
-    import("./lesson-editor")
-      .then(({ createLessonEditor }) => {
-        if (cancelled || !host.current) return
-        editor.current = createLessonEditor(
-          host.current,
-          source,
-          label,
-          isOctave,
-          (dirty) => {
-            setChanged(dirty)
-            setNotice("")
-          }
-        )
-        setReady(true)
-      })
-      .catch(() => {
-        if (!cancelled) setNotice("편집기를 불러오지 못해 원본을 표시합니다.")
-      })
-    return () => {
-      cancelled = true
-      editor.current?.destroy()
-      editor.current = null
+    if (!props.output) {
+      // Native disclosures may be opened before hydration.
+      if (disclosure.current?.open) setActivated(true)
+      return
     }
-  }, [activated, source, label, isOctave])
-
-  async function copy() {
-    try {
-      await navigator.clipboard.writeText(editor.current?.text() ?? source)
-      setNotice("복사했습니다.")
-    } catch {
-      setNotice("복사할 코드를 직접 선택해 주십시오.")
+    if (!panel.current || typeof IntersectionObserver === "undefined") {
+      setActivated(true)
+      return
     }
-  }
+    const observer = new IntersectionObserver(
+      (entries) => {
+        if (entries.some((entry) => entry.isIntersecting)) {
+          setActivated(true)
+          observer.disconnect()
+        }
+      },
+      { rootMargin: "400px 0px" }
+    )
+    observer.observe(panel.current)
+    return () => observer.disconnect()
+  }, [props.output])
+
+  const file = props.path?.split("/").pop()
+  const language = languages[props.output ?? props.language]
+  const label = props.output
+    ? language + " 실행 결과"
+    : file
+      ? language + " · " + file
+      : language
+  const body = (
+    <EditorPanel
+      panel={panel}
+      activated={activated}
+      syntax={props.language ?? "output"}
+      label={label}
+      source={props.source}
+    />
+  )
 
   return (
-    <details
-      ref={disclosure}
-      className="sample not-prose"
-      onToggle={(event) => {
-        if (event.currentTarget.open) setActivated(true)
-      }}
-    >
-      <summary>
-        <span className="language">{language} 코드</span>
-        {file && (
-          <span className="filename" title={path}>
-            {file}
-          </span>
+    <div className="code-bounds not-prose">
+      <div className="code-panel" ref={panel}>
+        {props.output ? (
+          <section data-lesson-output={props.output} aria-label={label}>
+            {body}
+          </section>
+        ) : (
+          <details
+            ref={disclosure}
+            className="sample"
+            onToggle={(event) => {
+              if (event.currentTarget.open) setActivated(true)
+            }}
+          >
+            <summary>
+              <span className="language">{language} 코드</span>
+              {file && (
+                <span className="filename" title={props.path}>
+                  {file}
+                </span>
+              )}
+            </summary>
+            {body}
+          </details>
         )}
-      </summary>
-      {activated && (
-        <div className="tools">
-          <button type="button" onClick={copy}>
-            복사
-          </button>
-          {ready && (
-            <button
-              type="button"
-              onClick={() => {
-                editor.current?.edit(!editing)
-                setEditing(!editing)
-                setNotice("")
-              }}
-            >
-              {editing ? "읽기 전용" : "편집"}
-            </button>
-          )}
-          {changed && (
-            <button type="button" onClick={() => editor.current?.restore()}>
-              원본 복원
-            </button>
-          )}
-          <span role="status">{notice}</span>
-        </div>
-      )}
-      {(editing || changed) && (
-        <p>
-          수정한 코드는 이 페이지에서만 유지됩니다. 실행 결과는 원본 기준입니다.
-        </p>
-      )}
-      <div ref={host} className="host" />
-      {!ready && (
-        <pre>
-          <code>{source}</code>
-        </pre>
-      )}
+      </div>
       <style jsx>{`
-        details.sample {
+        .code-bounds {
+          margin: 1rem 0;
+          min-width: 0;
+        }
+        .code-panel {
+          box-sizing: border-box;
+          max-width: 100%;
           --sample-accent: #075e87;
           --sample-muted: #506274;
           --sample-bg: #f7f9fc;
           --sample-border: color-mix(in srgb, currentColor 19%, transparent);
           --sample-keyword: #7131a3;
           --sample-string: #096443;
-          margin: 1rem 0;
           padding: 0;
           border: 1px solid var(--sample-border);
           border-radius: 10px;
@@ -139,13 +113,25 @@ function CodeSample({ language: syntax, path, source }: LessonCodeProps) {
           font-size: 0.94rem;
           line-height: 1.5;
         }
-        :global(.dark) .sample,
-        :global([data-theme="dark"]) .sample {
+        :global(.dark) .code-panel,
+        :global([data-theme="dark"]) .code-panel {
           --sample-accent: #7dd3fc;
           --sample-bg: #151e2c;
           --sample-muted: #afbed1;
           --sample-keyword: #ddaaff;
           --sample-string: #7de6ba;
+        }
+        details.sample {
+          margin: 0;
+          padding: 0;
+          border: none;
+          background: transparent;
+        }
+        summary:focus-visible {
+          outline: 2px solid var(--sample-accent);
+        }
+        summary:hover .language {
+          color: var(--sample-accent);
         }
         summary {
           display: flex;
@@ -181,6 +167,131 @@ function CodeSample({ language: syntax, path, source }: LessonCodeProps) {
           overflow-wrap: anywhere;
           margin-left: auto;
         }
+      `}</style>
+    </div>
+  )
+}
+
+function EditorPanel({
+  panel,
+  activated,
+  syntax,
+  label,
+  source,
+}: {
+  panel: RefObject<HTMLDivElement | null>
+  activated: boolean
+  syntax: "octave" | "scilab" | "output"
+  label: string
+  source: string
+}) {
+  const output = syntax === "output"
+  const host = useRef<HTMLDivElement>(null)
+  const { handle, resized, reset } = useCodeSize(panel, host)
+  const editor = useRef<ReturnType<typeof createLessonEditor> | null>(null)
+  const [ready, setReady] = useState(false)
+  const [editing, setEditing] = useState(false)
+  const [changed, setChanged] = useState(false)
+  const [notice, setNotice] = useState("")
+
+  // Keep an opened editor mounted on collapse so a draft survives reopening.
+  useEffect(() => {
+    if (!activated) return
+    let cancelled = false
+    import("./lesson-editor")
+      .then(({ createLessonEditor }) => {
+        if (cancelled || !host.current) return
+        editor.current = createLessonEditor(
+          host.current,
+          source,
+          label,
+          syntax,
+          (dirty) => {
+            setChanged(dirty)
+            setNotice("")
+          }
+        )
+        setReady(true)
+      })
+      .catch(() => {
+        if (!cancelled) setNotice("편집기를 불러오지 못해 원본을 표시합니다.")
+      })
+    return () => {
+      cancelled = true
+      editor.current?.destroy()
+      editor.current = null
+    }
+  }, [activated, source, label, syntax])
+
+  async function copy() {
+    try {
+      await navigator.clipboard.writeText(editor.current?.text() ?? source)
+      setNotice("복사했습니다.")
+    } catch {
+      setNotice("복사할 내용을 직접 선택해 주십시오.")
+    }
+  }
+
+  return (
+    <>
+      {(output || activated) && (
+        <div className={output ? "tools result" : "tools"}>
+          {output && <strong>{label}</strong>}
+          {activated && (
+            <button type="button" onClick={copy}>
+              복사
+            </button>
+          )}
+          {ready && !output && (
+            <button
+              type="button"
+              onClick={() => {
+                editor.current?.edit(!editing)
+                setEditing(!editing)
+                setNotice("")
+              }}
+            >
+              {editing ? "읽기 전용" : "편집"}
+            </button>
+          )}
+          {changed && (
+            <button type="button" onClick={() => editor.current?.restore()}>
+              원본 복원
+            </button>
+          )}
+          <span role="status">{notice}</span>
+        </div>
+      )}
+      {(editing || changed) && (
+        <p>
+          수정한 코드는 이 페이지에서만 유지됩니다. 실행 결과는 원본 기준입니다.
+        </p>
+      )}
+      <div ref={host} className="host" />
+      {!ready && (
+        <pre className={output ? "output" : undefined}>
+          <code>{source}</code>
+        </pre>
+      )}
+      {ready && (
+        <div className="resize-bar">
+          {resized && (
+            <button type="button" onClick={reset}>
+              기본 크기
+            </button>
+          )}
+          <button
+            type="button"
+            className="grip"
+            aria-keyshortcuts="ArrowUp ArrowDown ArrowLeft ArrowRight Home"
+            {...handle}
+            title="모서리를 끌거나 방향키로 조절합니다. 누르면 높이가 늘어납니다. Home 키로 기본 크기로 돌아갑니다."
+          >
+            크기 조절
+          </button>
+        </div>
+      )}
+      <style jsx>{`
         .tools {
           display: flex;
           flex-wrap: wrap;
@@ -188,6 +299,48 @@ function CodeSample({ language: syntax, path, source }: LessonCodeProps) {
           gap: 6px;
           padding: 8px 12px;
           border-top: 1px solid var(--sample-border);
+        }
+        .tools.result {
+          border-top: 0;
+        }
+        .result strong {
+          margin-right: auto;
+        }
+        .resize-bar {
+          display: flex;
+          align-items: center;
+          justify-content: space-between;
+          border-top: 1px solid var(--sample-border);
+        }
+        .resize-bar button {
+          border: 0;
+          padding: 5px 12px;
+          font-size: 0.8rem;
+          color: var(--sample-muted);
+        }
+        .resize-bar button:hover {
+          color: var(--sample-accent);
+          background: var(--sample-bg);
+        }
+        .grip {
+          display: flex;
+          align-items: center;
+          gap: 9px;
+          margin-left: auto;
+          cursor: nwse-resize;
+          touch-action: none;
+          user-select: none;
+        }
+        .grip::after {
+          content: "";
+          width: 14px;
+          height: 14px;
+          background: repeating-linear-gradient(
+            135deg,
+            transparent 0 3px,
+            currentColor 3px 5px
+          );
+          clip-path: polygon(100% 0, 100% 100%, 0 100%);
         }
         button {
           font: inherit;
@@ -200,7 +353,6 @@ function CodeSample({ language: syntax, path, source }: LessonCodeProps) {
           border: 1px solid var(--sample-border);
           background: transparent;
         }
-        summary:focus-visible,
         button:focus-visible {
           outline: 2px solid var(--sample-accent);
           outline-offset: 2px;
@@ -208,7 +360,6 @@ function CodeSample({ language: syntax, path, source }: LessonCodeProps) {
         button:hover {
           border-color: var(--sample-accent);
         }
-        summary:hover .language,
         .tools span {
           color: var(--sample-accent);
         }
@@ -220,9 +371,7 @@ function CodeSample({ language: syntax, path, source }: LessonCodeProps) {
           padding: 0 12px 10px;
           margin: 0;
         }
-        .host,
-        pre {
-          border-radius: 0 0 10px 10px;
+        .host {
           overflow: hidden;
         }
         pre {
@@ -235,11 +384,15 @@ function CodeSample({ language: syntax, path, source }: LessonCodeProps) {
           color: inherit;
           background: var(--sample-bg);
         }
+        pre.output {
+          white-space: pre;
+          overflow-wrap: normal;
+        }
         pre code {
           font-family: ui-monospace, monospace;
           font-size: 0.9rem;
         }
       `}</style>
-    </details>
+    </>
   )
 }
