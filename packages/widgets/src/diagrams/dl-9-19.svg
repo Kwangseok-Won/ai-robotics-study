@@ -1,0 +1,63 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="480" height="418" viewBox="0 0 480 418" lang="ko">
+  <title>첫 층의 커널이 방향과 색에 따라 다르게 반응하는 원리</title>
+  <desc>직접 만든 예에서 왼쪽이 0, 오른쪽이 1인 두 줄의 입력에 세로 경계를 찾는 커널을 적용하면 2, 가로 경계를 찾는 커널을 적용하면 0입니다. 빨강과 파랑의 차이로 만든 입력에서는 세로 경계의 반응이 4입니다.</desc>
+  <defs>
+    <g id="step">
+      <rect width="76" height="64" fill="#f8f8f8" stroke="#9baebf"/>
+      <path d="M0 0H38V64H0Z" fill="#222"/>
+      <path d="M0 32H76" stroke="#9baebf"/>
+      <text x="19" y="22" fill="white">0</text><text x="57" y="22">1</text>
+      <text x="19" y="54" fill="white">0</text><text x="57" y="54">1</text>
+    </g>
+    <g id="vertical">
+      <path d="M0 0H38V64H0Z" fill="#fff0dc"/>
+      <path d="M38 0H76V64H38Z" fill="#ddf4ec"/>
+      <path d="M0 32H76M38 0V64" stroke="white" stroke-width="2"/>
+      <text x="19" y="22" fill="#ae4b04">−1</text><text x="57" y="22" fill="#00735d">+1</text>
+      <text x="19" y="54" fill="#ae4b04">−1</text><text x="57" y="54" fill="#00735d">+1</text>
+    </g>
+  </defs>
+  <rect width="480" height="418" fill="white"/>
+  <g font-family="sans-serif" font-size="18" text-anchor="middle" fill="#172e42">
+    <text x="240" y="29" font-weight="bold">지도 학습과 비지도 학습에서 보이는 경계 검출</text>
+    <text x="240" y="56" font-size="17">직접 정한 커널로 같은 위치끼리 곱해 더합니다.</text>
+  </g>
+  <g transform="translate(0 28)" font-family="sans-serif" font-size="18" text-anchor="middle" fill="#172e42">
+    <rect x="12" y="45" width="456" height="37" rx="7" fill="#eef5fa"/>
+    <g font-weight="bold" font-size="17" fill="#195db2">
+      <text x="70" y="70">입력</text>
+      <text x="193" y="70">커널</text>
+      <text x="303" y="70">찾는 경계</text>
+      <text x="416" y="70">곱의 합</text>
+    </g>
+    <path d="M16 170H464M16 256H464" stroke="#d5e2eb"/>
+    <use href="#step" x="32" y="95"/>
+    <use href="#vertical" x="155" y="95"/>
+    <text x="131" y="133">⊙</text>
+    <text x="303" y="133">세로</text>
+    <text x="416" y="133" font-weight="bold" fill="#00735d">2</text>
+    <use href="#step" x="32" y="181"/>
+    <g transform="translate(155 181)">
+      <path d="M0 0H76V32H0Z" fill="#fff0dc"/>
+      <path d="M0 32H76V64H0Z" fill="#ddf4ec"/>
+      <path d="M0 32H76M38 0V64" stroke="white" stroke-width="2"/>
+      <text x="19" y="22" fill="#ae4b04">−1</text><text x="57" y="22" fill="#ae4b04">−1</text>
+      <text x="19" y="54" fill="#00735d">+1</text><text x="57" y="54" fill="#00735d">+1</text>
+    </g>
+    <text x="131" y="219">⊙</text>
+    <text x="303" y="219">가로</text>
+    <text x="416" y="219" font-weight="bold">0</text>
+    <g transform="translate(32 267)" fill="white">
+      <path d="M0 0H38V64H0Z" fill="#ae3541"/>
+      <path d="M38 0H76V64H38Z" fill="#195db2"/>
+      <path d="M0 32H76" stroke="white"/>
+      <text x="19" y="22">−1</text><text x="57" y="22">+1</text>
+      <text x="19" y="54">−1</text><text x="57" y="54">+1</text>
+    </g>
+    <text x="131" y="305">⊙</text>
+    <use href="#vertical" x="155" y="267"/>
+    <text x="303" y="305">세로 (색)</text>
+    <text x="416" y="305" font-weight="bold" fill="#00735d">4</text>
+    <text x="240" y="368" font-size="17">마지막 입력은 픽셀마다 파랑 값에서 빨강 값을 뺍니다.</text>
+  </g>
+</svg>

@@ -1,0 +1,96 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="480" height="445" viewBox="0 0 480 445" lang="ko" font-family="Noto Sans CJK KR, Malgun Gothic, Apple SD Gothic Neo, sans-serif" stroke-linejoin="round" stroke-linecap="round">
+  <title>한 점을 두 영상 좌표계로 읽기</title>
+  <desc>초점 거리가 2인 카메라에서 점 P(6, 3, 6)을 영상면에 투영합니다. 초록색 x축은 왼쪽, y축은 위를 향합니다. 7열 5행의 격자에서 0부터 세면 p의 열과 행은 왼쪽 아래가 원점일 때 (1, 3), 왼쪽 위가 원점일 때 (1, 1)입니다.</desc>
+  <rect width="480" height="445" fill="white"/>
+  <text x="18" y="26" fill="#172e42" text-anchor="start" font-size="18" font-weight="700">(a) 옆에서 본 투영</text>
+  <text x="458" y="26" fill="#4b6479" text-anchor="end" font-size="17">초점 거리 f = 2</text>
+  <rect x="12" y="41" width="456" height="132" fill="#eef5fa" rx="10"/>
+  <path d="M50 145L450 145" stroke="#4b6479" stroke-width="1.6"/>
+  <polygon points="450,145 441,148.78 441,141.22" fill="#4b6479"/>
+  <path d="M50 145L50 57" stroke="#4b6479" stroke-width="1.6"/>
+  <polygon points="50,57 53.78,66 46.22,66" fill="#4b6479"/>
+  <text x="460" y="151" fill="#4b6479" text-anchor="middle" font-size="16">Z</text>
+  <text x="35" y="65" fill="#4b6479" text-anchor="middle" font-size="16">Y</text>
+  <text x="50" y="164" fill="#4b6479" text-anchor="middle" font-size="16">0</text>
+  <path d="M170 63L170 151" stroke="#00735d" stroke-width="3"/>
+  <text x="158" y="62" fill="#00735d" text-anchor="end" font-size="16">영상면</text>
+  <path d="M50 145L410 55" stroke="#172e42" stroke-width="2.2"/>
+  <path d="M410 55L410 145" stroke="#4b6479" stroke-width="1.3" stroke-dasharray="4 4"/>
+  <circle cx="50" cy="145" r="4" fill="#172e42"/>
+  <circle cx="410" cy="55" r="5.5" fill="#ae4b04" stroke="white" stroke-width="1.2"/>
+  <circle cx="170" cy="115" r="5.5" fill="#ae4b04" stroke="white" stroke-width="1.2"/>
+  <text x="338" y="64" fill="#ae4b04" text-anchor="end" font-size="17" font-weight="700">P(6, 3, 6)</text>
+  <text x="187" y="132" fill="#ae4b04" text-anchor="start" font-size="17" font-weight="700">p</text>
+  <text x="170" y="164" fill="#4b6479" text-anchor="middle" font-size="16">2</text>
+  <text x="410" y="164" fill="#4b6479" text-anchor="middle" font-size="16">6</text>
+  <text x="240" y="204" fill="#172e42" text-anchor="middle" font-size="18" font-weight="700">영상면에서 같은 점 p의 열 n과 행 m</text>
+  <text x="117" y="234" fill="#195db2" text-anchor="middle" font-size="17" font-weight="700">(b) 왼쪽 아래 원점</text>
+  <path d="M39 260L39 364" stroke="#bbd1df" stroke-width="1"/>
+  <path d="M65 260L65 364" stroke="#bbd1df" stroke-width="1"/>
+  <path d="M91 260L91 364" stroke="#bbd1df" stroke-width="1"/>
+  <path d="M117 260L117 364" stroke="#bbd1df" stroke-width="1"/>
+  <path d="M143 260L143 364" stroke="#bbd1df" stroke-width="1"/>
+  <path d="M169 260L169 364" stroke="#bbd1df" stroke-width="1"/>
+  <path d="M195 260L195 364" stroke="#bbd1df" stroke-width="1"/>
+  <path d="M39 260L195 260" stroke="#bbd1df" stroke-width="1"/>
+  <path d="M39 286L195 286" stroke="#bbd1df" stroke-width="1"/>
+  <path d="M39 312L195 312" stroke="#bbd1df" stroke-width="1"/>
+  <path d="M39 338L195 338" stroke="#bbd1df" stroke-width="1"/>
+  <path d="M39 364L195 364" stroke="#bbd1df" stroke-width="1"/>
+  <path d="M39 364L211 364" stroke="#195db2" stroke-width="2.2"/>
+  <polygon points="211,364 202,367.78 202,360.22" fill="#195db2"/>
+  <path d="M39 364L39 249" stroke="#195db2" stroke-width="2.2"/>
+  <polygon points="39,249 42.78,258 35.22,258" fill="#195db2"/>
+  <text x="222" y="369" fill="#195db2" text-anchor="middle" font-size="17">n</text>
+  <text x="24" y="258" fill="#195db2" text-anchor="middle" font-size="17">m</text>
+  <circle cx="39" cy="364" r="4" fill="#195db2"/>
+  <text x="25" y="370" fill="#195db2" text-anchor="middle" font-size="16">0</text>
+  <path d="M117 312L53 312" stroke="#00735d" stroke-width="2.4"/>
+  <polygon points="53,312 62,308.22 62,315.78" fill="#00735d"/>
+  <path d="M117 312L117 266" stroke="#00735d" stroke-width="2.4"/>
+  <polygon points="117,266 120.78,275 113.22,275" fill="#00735d"/>
+  <circle cx="117" cy="312" r="4" fill="#00735d"/>
+  <text x="52" y="331" fill="#00735d" text-anchor="middle" font-size="17" font-weight="700">x</text>
+  <text x="131" y="273" fill="#00735d" text-anchor="middle" font-size="17" font-weight="700">y</text>
+  <path d="M65 364L65 286" stroke="#ae4b04" stroke-width="1.4" stroke-dasharray="3 4"/>
+  <path d="M39 286L65 286" stroke="#ae4b04" stroke-width="1.4" stroke-dasharray="3 4"/>
+  <circle cx="65" cy="286" r="5.5" fill="#ae4b04"/>
+  <text x="77" y="290" fill="#ae4b04" text-anchor="start" font-size="17" font-weight="700">p</text>
+  <rect x="24" y="393" width="186" height="39" fill="#eef5fa" rx="7"/>
+  <text x="117" y="418" fill="#195db2" text-anchor="middle" font-size="17" font-weight="700">(n, m) = (1, 3)</text>
+  <text x="357" y="234" fill="#195db2" text-anchor="middle" font-size="17" font-weight="700">(c) 왼쪽 위 원점</text>
+  <path d="M279 260L279 364" stroke="#bbd1df" stroke-width="1"/>
+  <path d="M305 260L305 364" stroke="#bbd1df" stroke-width="1"/>
+  <path d="M331 260L331 364" stroke="#bbd1df" stroke-width="1"/>
+  <path d="M357 260L357 364" stroke="#bbd1df" stroke-width="1"/>
+  <path d="M383 260L383 364" stroke="#bbd1df" stroke-width="1"/>
+  <path d="M409 260L409 364" stroke="#bbd1df" stroke-width="1"/>
+  <path d="M435 260L435 364" stroke="#bbd1df" stroke-width="1"/>
+  <path d="M279 260L435 260" stroke="#bbd1df" stroke-width="1"/>
+  <path d="M279 286L435 286" stroke="#bbd1df" stroke-width="1"/>
+  <path d="M279 312L435 312" stroke="#bbd1df" stroke-width="1"/>
+  <path d="M279 338L435 338" stroke="#bbd1df" stroke-width="1"/>
+  <path d="M279 364L435 364" stroke="#bbd1df" stroke-width="1"/>
+  <path d="M279 260L451 260" stroke="#195db2" stroke-width="2.2"/>
+  <polygon points="451,260 442,263.78 442,256.22" fill="#195db2"/>
+  <path d="M279 260L279 375" stroke="#195db2" stroke-width="2.2"/>
+  <polygon points="279,375 275.22,366 282.78,366" fill="#195db2"/>
+  <text x="462" y="265" fill="#195db2" text-anchor="middle" font-size="17">n</text>
+  <text x="264" y="374" fill="#195db2" text-anchor="middle" font-size="17">m</text>
+  <circle cx="279" cy="260" r="4" fill="#195db2"/>
+  <text x="265" y="266" fill="#195db2" text-anchor="middle" font-size="16">0</text>
+  <path d="M357 312L293 312" stroke="#00735d" stroke-width="2.4"/>
+  <polygon points="293,312 302,308.22 302,315.78" fill="#00735d"/>
+  <path d="M357 312L357 266" stroke="#00735d" stroke-width="2.4"/>
+  <polygon points="357,266 360.78,275 353.22,275" fill="#00735d"/>
+  <circle cx="357" cy="312" r="4" fill="#00735d"/>
+  <text x="292" y="331" fill="#00735d" text-anchor="middle" font-size="17" font-weight="700">x</text>
+  <text x="371" y="273" fill="#00735d" text-anchor="middle" font-size="17" font-weight="700">y</text>
+  <path d="M305 260L305 286" stroke="#ae4b04" stroke-width="1.4" stroke-dasharray="3 4"/>
+  <path d="M279 286L305 286" stroke="#ae4b04" stroke-width="1.4" stroke-dasharray="3 4"/>
+  <circle cx="305" cy="286" r="5.5" fill="#ae4b04"/>
+  <text x="317" y="290" fill="#ae4b04" text-anchor="start" font-size="17" font-weight="700">p</text>
+  <rect x="264" y="393" width="186" height="39" fill="#eef5fa" rx="7"/>
+  <text x="357" y="418" fill="#195db2" text-anchor="middle" font-size="17" font-weight="700">(n, m) = (1, 1)</text>
+  <path d="M240 220L240 435" stroke="#bbd1df" stroke-width="1.5"/>
+</svg>

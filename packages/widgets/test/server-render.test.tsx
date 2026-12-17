@@ -68,13 +68,8 @@ const DRAWS_NO_SVG: Record<string, () => Promise<ReactElement>> = {
   },
   TextbookFigure: async () => {
     const { TextbookFigure } = await import("../src/textbook-figure")
-    return (
-      <>
-        {(["2.13", "4.12", "6.1", "10.21", "13.22"] as const).map((number) => (
-          <TextbookFigure key={number} number={number} />
-        ))}
-      </>
-    )
+    const { figures } = await import("../src/textbook-figures")
+    return <TextbookFigure collection={Object.keys(figures).join(" ")} />
   },
   YoloArmScenes: async () => {
     const { YoloArmScenes } = await import("../src/detect-and-reach")

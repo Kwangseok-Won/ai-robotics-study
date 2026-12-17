@@ -1,0 +1,36 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="480" height="368" viewBox="0 0 480 368" lang="ko">
+  <title>밝기 값 아홉 개로 본 전체 대비 정규화와 국소 대비 정규화</title>
+  <desc>밝기가 100, 120, 140인 구간이 세 칸씩 있습니다. 전체 평균을 기준으로 정규화하면 세 구간의 밝기가 달라집니다. 이웃 세 칸을 기준으로 정규화하면 밝기가 일정한 곳은 회색이고 경계 양옆은 어둡거나 밝아집니다.</desc>
+  <rect width="480" height="368" fill="white"/>
+  <g font-family="sans-serif" font-size="18" fill="#172e42">
+    <text x="24" y="32" font-weight="bold">입력 밝기</text>
+    <text x="456" y="32" text-anchor="end" font-size="16">한 줄에 아홉 칸</text>
+    <path fill="#646464" d="M24 47H168V96H24Z"/>
+    <path fill="#787878" d="M168 47H312V96H168Z"/>
+    <path fill="#8c8c8c" d="M312 47H456V96H312Z"/>
+    <g fill="white" text-anchor="middle" font-weight="bold">
+      <text x="96" y="78">100</text>
+      <text x="240" y="78">120</text>
+      <text x="384" y="78">140</text>
+    </g>
+    <text x="24" y="132" fill="#195db2" font-weight="bold">전체 대비 정규화</text>
+    <text x="456" y="132" text-anchor="end" font-size="16">아홉 칸을 한꺼번에</text>
+    <!-- Display normalized values as round(128 + 80 * z), with z = 0 for constant windows. -->
+    <path fill="#1e1e1e" d="M24 147H168V196H24Z"/>
+    <path fill="#808080" d="M168 147H312V196H168Z"/>
+    <path fill="#e2e2e2" d="M312 147H456V196H312Z"/>
+    <text x="24" y="232" fill="#00735d" font-weight="bold">국소 대비 정규화</text>
+    <text x="456" y="232" text-anchor="end" font-size="16">가운데 칸과 양옆 한 칸씩</text>
+    <rect x="24" y="247" width="432" height="49" fill="#808080"/>
+    <path fill="#474747" d="M120 247H168V296H120ZM264 247H312V296H264Z"/>
+    <path fill="#b9b9b9" d="M168 247H216V296H168ZM312 247H360V296H312Z"/>
+    <path d="M72 47V96M120 47V96M216 47V96M264 47V96M360 47V96M408 47V96
+             M72 147V196M120 147V196M216 147V196M264 147V196M360 147V196M408 147V196
+             M72 247V296M120 247V296M216 247V296M264 247V296M360 247V296M408 247V296"
+          stroke="white" stroke-opacity=".3"/>
+    <g fill="none" stroke="#ae4b04" stroke-width="2.5">
+      <path d="M168 298V324M162 304L168 298L174 304M312 298V324M306 304L312 298L318 304"/>
+    </g>
+    <text x="240" y="351" text-anchor="middle">밝기가 바뀌는 경계의 양옆이 두드러집니다.</text>
+  </g>
+</svg>

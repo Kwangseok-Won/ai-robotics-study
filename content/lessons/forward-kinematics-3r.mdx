@@ -28,12 +28,15 @@ End-effector는 로봇 팔 끝에 달린 그리퍼나 공구입니다.
 엔드이펙터라고도 부릅니다.
 회전 joint에서는 두 링크 사이의 회전 각도를 joint 변수로 씁니다.
 
-이 수업은 교재 그림 4.1의 평면 3R 로봇 팔을 다룹니다.
+이 수업은 [교재 138쪽의 그림 4.1](https://hades.mech.northwestern.edu/images/7/7f/MR.pdf#page=156)에 나온 평면 3R 로봇 팔을 다룹니다.
 3R은 회전 joint(revolute joint)가 세 개라는 뜻입니다.
 joint와 링크가 한 줄로 이어진 직렬 로봇(serial robot)입니다.
 교재는 이런 구조를 open chain이라고 부릅니다.
 위키백과의 Kinematics 문서는 링크를 joint로 이은 구조를 kinematic chain이라고 부르고, 로봇을 그 예로 듭니다.
-그림은 [교재 138쪽](https://hades.mech.northwestern.edu/images/7/7f/MR.pdf#page=156)에 있습니다.
+
+<TextbookFigure number="4.1" />
+
+그림 왼쪽 아래의 베이스에서 오른쪽 위의 End-effector까지 링크를 따라가 보십시오.
 
 - 링크(link) 길이는 $L_1$, $L_2$, $L_3$입니다.
 - 베이스 좌표계 $\{0\}$의 원점은 첫 번째 joint에 있습니다.
@@ -366,8 +369,13 @@ Octave 출력의 $x$, $y$와 같습니다.
 미리 읽으려면 아래 문서를 봅니다.
 
 - 영문 위키백과의 [Pose (computer vision)](https://en.wikipedia.org/wiki/Pose_%28computer_vision%29): 자세(pose)를 물체의 위치와 방향으로 정의하고, 보통 변환행렬로 저장한다고 씁니다. 이 수업의 $T_{04}$는 $\{0\}$에서 본 End-effector 좌표계 $\{4\}$의 자세입니다. 교재도 동차변환행렬의 첫째 쓰임으로 강체의 위치와 방향을 나타내는 일을 듭니다([3.3.1.2절](https://hades.mech.northwestern.edu/images/7/7f/MR.pdf#page=109), 91쪽). 문서의 Camera pose 절은 Camera resectioning 문서에서 옮겨 온 부분입니다. 카메라의 자세를 extrinsic parameters라고 부르고, focal length 같은 카메라 자체의 값(intrinsic parameters)과 나눕니다.
-- 영문 위키백과의 [Feature (computer vision)](https://en.wikipedia.org/wiki/Feature_%28computer_vision%29): image에서 edge, corner, blob 같은 feature를 찾고 기술하는 방법을 정리합니다. Deep Learning 교재의 [그림 1.2](https://www.deeplearningbook.org/contents/intro.html)(6쪽)는 deep learning 모델이 hidden layer를 거치며 edge, corner와 contour, 물체의 부분을 차례로 찾는 모습을 그립니다. 문서의 Representation 절은 edge의 방향을 각도 하나로 나타내면 최댓값에서 최솟값으로 넘어가는 곳에서 값이 끊긴다고 씁니다. 예를 들어 350°와 10°는 20°만 차이 나는 방향이지만, 두 수를 그냥 평균하면 두 방향의 가운데인 0°와 정반대인 180°가 나옵니다. 이 수업의 End-effector 방향 $\phi$도 각도 하나이므로 같은 점을 조심합니다. [교재 2.3.2절](https://hades.mech.northwestern.edu/images/7/7f/MR.pdf#page=45)(27\~28쪽)은 위도와 경도 같은 explicit parametrization에 특이점(singularity)이 생기는 이유를 설명합니다. 교재는 회전행렬처럼 제약을 둔 implicit representation으로 이 문제를 피합니다.
+- 영문 위키백과의 [Feature (computer vision)](https://en.wikipedia.org/wiki/Feature_%28computer_vision%29) 문서는 image에서 edge, corner, blob 같은 feature를 찾고 기술하는 방법을 정리합니다. 문서의 Representation 절은 edge의 방향을 각도 하나로 나타내면 최댓값에서 최솟값으로 넘어가는 곳에서 값이 끊긴다고 씁니다. 예를 들어 350°와 10°는 20°만 차이 나는 방향이지만, 두 수를 그냥 평균하면 두 방향의 가운데인 0°와 정반대인 180°가 나옵니다. 이 수업의 End-effector 방향 $\phi$도 각도 하나이므로 같은 점을 조심합니다. [교재 2.3.2절](https://hades.mech.northwestern.edu/images/7/7f/MR.pdf#page=45)(27\~28쪽)은 위도와 경도 같은 explicit parametrization에 특이점(singularity)이 생기는 이유를 설명합니다. 교재는 회전행렬처럼 제약을 둔 implicit representation으로 이 문제를 피합니다.
 - 영문 위키백과의 [Outline of computer vision](https://en.wikipedia.org/wiki/Outline_of_computer_vision): 컴퓨터 비전의 하위 주제를 모은 목록 문서입니다. Pose estimation 묶음에 pinhole camera model, epipolar geometry, fundamental matrix, bundle adjustment가 있습니다. 로봇 비전 주제에서 다룰 개념의 목록으로 씁니다.
+
+_Deep Learning_ 교재의 [그림 1.2](https://www.deeplearningbook.org/contents/intro.html)(6쪽)는 모델이 image에서 어떤 feature를 찾는지 보여 줍니다.
+아래 예에서 트럭을 분류하는 과정을 위에서 아래로 따라가세요. 첫 hidden layer는 짧은 선(edge)을, 둘째는 모서리(corner)와 윤곽(contour)을, 셋째는 바퀴와 창문 같은 물체의 부분을 찾습니다.
+
+<TextbookFigure number="dl-1.2" />
 
 ## 출처
 

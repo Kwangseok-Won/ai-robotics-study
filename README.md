@@ -52,6 +52,8 @@ Modern Robotics(Northwestern University)와 Deep Learning(deeplearningbook.org)�
 
 좁은 화면에서는 Next.js 판의 위쪽 **수업 목록**과 **이 페이지의 목차**를 눌러 펼칩니다. Docusaurus 판은 왼쪽 위 메뉴 버튼을 씁니다. 머리글의 **Docusaurus 판**, **Next.js 판** 링크로 두 사이트를 오갑니다.
 
+교재와 논문에서 인용한 그림은 해당 설명 옆에서 바로 볼 수 있습니다. 그림 아래에 출처와 쪽수 또는 그림 번호를 적었습니다. 재배포 허락을 확인하기 어려운 그림은 개념을 설명하는 SVG로 새로 그렸습니다. 형상공간, 카메라 투영, 포텐셜 함수는 **3D로 살펴보기**를 누르면 React Three Fiber로 그린 모형을 돌려 볼 수 있습니다. WebGL 2를 지원하지 않는 기기에서도 SVG와 설명을 읽을 수 있습니다. [RRRP 로봇 팔](https://kwangseok-won.github.io/ai-robotics-study/docusaurus/lessons/yolo-robot-arm/#rrrp-로봇-팔)의 두 그림을 비교해 보십시오.
+
 두 사이트에서 링크나 그림에 마우스를 잠시 올리거나 **Tab** 키로 초점을 옮기면 미리보기가 열립니다. **Esc** 키로 닫을 수 있습니다. [Floating UI](https://floating-ui.com/docs/react)가 화면 안에서 미리보기 위치를 조절합니다. 수업 요약과 외부 자료 설명은 빌드할 때 수업 원문과 `content/lessons/sources.md`에서 가져옵니다. 미리보기를 위해 외부 웹 페이지를 요청하지 않습니다.
 
 수식은 [MathJax](https://www.mathjax.org/)로 빌드할 때 SVG로 변환합니다. 목차 미리보기에서도 본문의 수식을 읽을 수 있습니다. 별도 줄에 표시된 식을 누르거나 **Tab** 키로 이동한 뒤 **Enter** 키를 누르면 수식이 확대됩니다. **복사**를 누르면 TeX 원문을 가져올 수 있습니다. [학습 안내](content/lessons/intro.md)의 식 (4.3)으로 연습할 수 있습니다.

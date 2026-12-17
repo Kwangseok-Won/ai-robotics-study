@@ -7,6 +7,7 @@
     "./preview-index": "./src/preview-index.ts",
     "./rehype-lesson-math": "./src/rehype-lesson-math.ts",
     "./remark-lesson-code": "./src/remark-lesson-code.ts",
+    "./remark-lesson-figures": "./src/remark-lesson-figures.ts",
     "./*": "./src/*.tsx"
   },
   "scripts": {
@@ -21,12 +22,14 @@
     "@codemirror/view": "^6.44.3",
     "@floating-ui/react": "^0.27.20",
     "@lezer/highlight": "^1.2.5",
+    "@react-three/fiber": "^9.8.2",
     "@workspace/kinematics": "workspace:*",
     "github-slugger": "^2.0.0",
     "gray-matter": "^4.0.3",
     "mdast-util-from-markdown": "^2.1.0",
     "mdast-util-to-string": "^4.0.0",
     "styled-jsx": "5.1.6",
+    "three": "^0.187.0",
     "unist-util-visit": "^5.2.0",
     "unist-util-visit-parents": "^6.1.0"
   },
@@ -40,6 +43,7 @@
     "@types/node": "^24.19.4",
     "@types/react": "^19",
     "@types/react-dom": "^19",
+    "@types/three": "^0.187.0",
     "@workspace/typescript-config": "workspace:*",
     "mdast-util-mdx-jsx": "3.2.2",
     "react": "19.3.1",

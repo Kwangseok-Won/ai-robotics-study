@@ -1,0 +1,47 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="480" height="338" viewBox="0 0 480 338" lang="ko" font-family="Noto Sans CJK KR, Malgun Gothic, Apple SD Gothic Neo, sans-serif" stroke-linejoin="round" stroke-linecap="round">
+  <title>회전 방향에 따른 좌표의 부호</title>
+  <desc>파란 점선 정사각형의 꼭짓점 A(1, 0)을 원점 둘레로 30° 돌립니다. y축이 위를 향할 때 반시계 방향이면 새 y좌표는 1/2이고 시계 방향이면 −1/2입니다. 두 경우 모두 새 x좌표는 √3/2입니다.</desc>
+  <rect width="480" height="338" fill="white"/>
+  <text x="240" y="25" fill="#172e42" text-anchor="middle" font-size="19" font-weight="700">꼭짓점 A(1, 0)을 30° 돌리면</text>
+  <path d="M240 50L240 320" stroke="#bbd1df" stroke-width="1.5"/>
+  <text x="119" y="60" fill="#00735d" text-anchor="middle" font-size="18" font-weight="700">반시계 방향</text>
+  <circle cx="119" cy="176" r="72" fill="none" stroke="#bbd1df" stroke-width="1.4"/>
+  <path d="M25 176L214 176" stroke="#4b6479" stroke-width="1.5"/>
+  <polygon points="214,176 205,179.78 205,172.22" fill="#4b6479"/>
+  <path d="M119 269L119 84" stroke="#4b6479" stroke-width="1.5"/>
+  <polygon points="119,84 122.78,93 115.22,93" fill="#4b6479"/>
+  <text x="222" y="182" fill="#4b6479" text-anchor="middle" font-size="16">x</text>
+  <text x="133" y="97" fill="#4b6479" text-anchor="middle" font-size="16">y</text>
+  <text x="106" y="196" fill="#4b6479" text-anchor="middle" font-size="16">0</text>
+  <polygon points="191,176 119,104 47,176 119,248" fill="none" stroke="#195db2" stroke-width="2.1" stroke-dasharray="5 4"/>
+  <polygon points="181.35,140 83,113.65 56.65,212 155,238.35" fill="none" stroke="#00735d" stroke-width="2.5"/>
+  <path d="M119 176L181.35 140" stroke="#00735d" stroke-width="1.8"/>
+  <circle cx="191" cy="176" r="5" fill="#195db2" stroke="white" stroke-width="1.5"/>
+  <circle cx="181.35" cy="140" r="5" fill="#00735d" stroke="white" stroke-width="1.5"/>
+  <text x="196" y="201" fill="#195db2" text-anchor="middle" font-size="17" font-weight="700">A</text>
+  <text x="190" y="129" fill="#00735d" text-anchor="middle" font-size="17" font-weight="700">A′</text>
+  <path d="M157.92,173.47 A39 39 0 0 0 152.77,156.5" fill="none" stroke="#00735d" stroke-width="2.3"/>
+  <polygon points="152.77,156.5 159.26,162.27 153.19,165.17" fill="#00735d"/>
+  <rect x="20" y="284" width="198" height="40" fill="#eef5fa" rx="8"/>
+  <text x="119" y="310" fill="#00735d" text-anchor="middle" font-size="17" font-weight="700">A′ = (√3/2, 1/2)</text>
+  <text x="360" y="60" fill="#ae4b04" text-anchor="middle" font-size="18" font-weight="700">시계 방향</text>
+  <circle cx="360" cy="176" r="72" fill="none" stroke="#bbd1df" stroke-width="1.4"/>
+  <path d="M266 176L455 176" stroke="#4b6479" stroke-width="1.5"/>
+  <polygon points="455,176 446,179.78 446,172.22" fill="#4b6479"/>
+  <path d="M360 269L360 84" stroke="#4b6479" stroke-width="1.5"/>
+  <polygon points="360,84 363.78,93 356.22,93" fill="#4b6479"/>
+  <text x="463" y="182" fill="#4b6479" text-anchor="middle" font-size="16">x</text>
+  <text x="374" y="97" fill="#4b6479" text-anchor="middle" font-size="16">y</text>
+  <text x="347" y="196" fill="#4b6479" text-anchor="middle" font-size="16">0</text>
+  <polygon points="432,176 360,104 288,176 360,248" fill="none" stroke="#195db2" stroke-width="2.1" stroke-dasharray="5 4"/>
+  <polygon points="422.35,212 396,113.65 297.65,140 324,238.35" fill="none" stroke="#ae4b04" stroke-width="2.5"/>
+  <path d="M360 176L422.35 212" stroke="#ae4b04" stroke-width="1.8"/>
+  <circle cx="432" cy="176" r="5" fill="#195db2" stroke="white" stroke-width="1.5"/>
+  <circle cx="422.35" cy="212" r="5" fill="#ae4b04" stroke="white" stroke-width="1.5"/>
+  <text x="437" y="161" fill="#195db2" text-anchor="middle" font-size="17" font-weight="700">A</text>
+  <text x="431" y="231" fill="#ae4b04" text-anchor="middle" font-size="17" font-weight="700">A′</text>
+  <path d="M398.92,178.53 A39 39 0 0 1 393.77,195.5" fill="none" stroke="#ae4b04" stroke-width="2.3"/>
+  <polygon points="393.77,195.5 394.19,186.83 400.26,189.73" fill="#ae4b04"/>
+  <rect x="261" y="284" width="198" height="40" fill="#eef5fa" rx="8"/>
+  <text x="360" y="310" fill="#ae4b04" text-anchor="middle" font-size="17" font-weight="700">A′ = (√3/2, −1/2)</text>
+</svg>

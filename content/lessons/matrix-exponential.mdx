@@ -69,7 +69,11 @@ $A$가 상수 행렬이면 이 급수는 항상 수렴합니다.
 ## 회전을 미분방정식으로 쓰기
 
 벡터 $p(0)$를 단위 벡터(unit vector) $\hat{\omega}$ 둘레로 $\theta$만큼 돌려서 $p(\theta)$를 얻는다고 합시다.
-교재 그림 3.11의 상황입니다.
+교재 그림 3.11에서 $\theta$는 회전축 둘레로 돈 각도입니다.
+벡터가 회전축과 이루는 각 $\phi$는 회전하는 동안 일정합니다.
+
+<TextbookFigure number="3.11" />
+
 모든 벡터는 움직이지 않는 좌표계 $\{s\}$에서 표현합니다.
 이 회전은 $p(0)$가 $\hat{\omega}$ 둘레를 1 rad/s로 $\theta$초 동안 돈 결과로 볼 수 있습니다.
 $\hat{\omega}$의 크기가 1이므로 각속도(angular velocity)의 크기가 1 rad/s입니다.
@@ -80,7 +84,7 @@ $$
 \dot{p} = \hat{\omega} \times p \tag{3.49}
 $$
 
-$p$와 $\hat{\omega}$ 사이의 각을 $\phi$라고 하면 $p$의 끝은 반지름이 $\lVert p\rVert\sin\phi$인 원을 그립니다.
+$p$의 끝은 반지름이 $\lVert p\rVert\sin\phi$인 원을 그립니다.
 속도 $\dot{p}$는 이 원의 접선 방향이고 크기는 $\lVert p\rVert\sin\phi$입니다.
 식 (3.49)의 외적(cross product)이 바로 이 방향과 크기를 줍니다.
 
@@ -148,6 +152,9 @@ $R\,\mathrm{Rot}(\hat{\omega}, \theta)$는 $R$이 나타내는 좌표계에서 �
 
 교재 그림 3.12의 좌표계 $\{b\}$는 $\{s\}$를 단위 벡터 $\hat{\omega}_1 = (0, 0.866, 0.5)$ 둘레로 $\theta_1 = 30^\circ = 0.524$ rad 돌린 것입니다.
 $\hat{\omega}_1$은 $(0, \cos 30^\circ, \sin 30^\circ)$를 소수 셋째 자리까지 적은 값입니다.
+
+<TextbookFigure number="3.12" />
+
 식 (3.51)로 계산하면 다음과 같습니다.
 
 $$
@@ -259,7 +266,12 @@ $$
 
 ### 예제 3.26
 
-교재 그림 3.20에서 평면 위의 좌표계 $\{b\}$와 $\{c\}$는 다음과 같습니다.
+교재 그림 3.20에서 두 점선이 만나는 점 $q$가 회전의 중심입니다.
+좌표계 $\{b\}$가 이 점을 중심으로 돌면 원점도 원호를 따라 움직입니다.
+
+<TextbookFigure number="3.20" />
+
+고정 좌표계 $\{s\}$에서 본 회전 전후의 자세를 각각 $T_{sb}$와 $T_{sc}$로 씁니다.
 
 $$
 T_{sb} = \begin{bmatrix} \cos 30^\circ & -\sin 30^\circ & 0 & 1 \\ \sin 30^\circ & \cos 30^\circ & 0 & 2 \\ 0 & 0 & 1 & 0 \\ 0 & 0 & 0 & 1 \end{bmatrix},\quad

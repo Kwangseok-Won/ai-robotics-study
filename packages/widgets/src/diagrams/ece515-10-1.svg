@@ -1,0 +1,30 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="480" height="258" viewBox="0 0 480 258" role="img" aria-labelledby="title desc" lang="ko">
+  <title id="title">두 구간 계획에서 남은 한 구간의 최적해</title>
+  <desc id="desc">끝 비용이 없는 수업 예입니다. 실선은 첫 입력으로 오차를 4°에서 8/3°로 줄입니다. 종료 시각을 k = 2로 고정하면 남은 한 구간의 최적 입력은 0°이므로 점선은 수평입니다.</desc>
+  <rect width="100%" height="100%" fill="white"/>
+  <g font-family="Noto Sans CJK KR, Malgun Gothic, sans-serif" font-size="17" fill="#172e42">
+    <text x="16" y="27" font-size="19" font-weight="700">종료 시각을 고정한 두 구간 계획</text>
+    <text x="464" y="27" text-anchor="end" fill="#486378">끝 비용 0</text>
+    <rect x="240" y="46" width="202" height="169" fill="#eaf6f2"/>
+    <path d="M48 58V215H442" fill="none" stroke="#486378" stroke-width="1.6"/>
+    <path d="M48 71H442M48 119H442M240 51V215M432 51V215" fill="none" stroke="#c8d9e6" stroke-width="1.4"/>
+    <text x="39" y="77" text-anchor="end" fill="#486378" font-size="16">4°</text>
+    <text x="39" y="125" text-anchor="end" fill="#486378" font-size="16">8/3°</text>
+    <text x="39" y="220" text-anchor="end" fill="#486378" font-size="16">0°</text>
+    <text x="67" y="56" text-anchor="middle" fill="#195db2" font-size="18" font-weight="700">시작</text>
+    <text x="240" y="91" text-anchor="middle" font-size="18" font-weight="700">중간 상태</text>
+    <text x="432" y="91" text-anchor="middle" fill="#00735d" font-size="18" font-weight="700">종료</text>
+    <path d="M48 71L240 119" fill="none" stroke="#195db2" stroke-width="4"/>
+    <path d="M240 119H432" fill="none" stroke="#00735d" stroke-width="4" stroke-dasharray="8 6"/>
+    <circle cx="48" cy="71" r="6" fill="#195db2"/>
+    <circle cx="240" cy="119" r="8" fill="#172e42" stroke="white" stroke-width="2"/>
+    <circle cx="432" cy="119" r="6" fill="#00735d"/>
+    <text x="140" y="149" text-anchor="middle" fill="#195db2" font-size="19" font-weight="700">a = −4/3°</text>
+    <text x="140" y="178" text-anchor="middle" fill="#195db2" font-size="16">오차를 줄입니다.</text>
+    <text x="335" y="149" text-anchor="middle" fill="#00735d" font-size="19" font-weight="700">b = 0°</text>
+    <text x="335" y="178" text-anchor="middle" fill="#00735d" font-size="16">오차가 그대로입니다.</text>
+    <text x="48" y="242" text-anchor="middle">k = 0</text>
+    <text x="240" y="242" text-anchor="middle">k = 1</text>
+    <text x="432" y="242" text-anchor="middle">k = 2</text>
+  </g>
+</svg>

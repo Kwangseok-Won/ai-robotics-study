@@ -1,0 +1,45 @@
+<svg xmlns="http://www.w3.org/2000/svg" role="img" aria-labelledby="title desc" width="480" height="345" viewBox="0 0 480 345">
+  <title id="title">FastSLAM이 경로 하나에서 표지별로 관측을 묶는 방법</title>
+  <desc id="desc">파티클 하나의 출발, 전진, 복귀 위치를 정해 둡니다. A를 추정할 때는 출발과 복귀 때의 관측을, B를 추정할 때는 전진 후의 관측만 씁니다. A를 다시 봐도 이 파티클의 B는 그대로입니다.</desc>
+  <rect width="480" height="345" fill="#fff"/>
+  <g font-family="Noto Sans CJK KR, sans-serif" font-size="17" text-anchor="middle" fill="#172e42">
+    <rect x="8" y="8" width="464" height="84" rx="10" fill="#eef5fa"/>
+    <text x="240" y="34" font-size="18" font-weight="700">파티클 하나에 기록된 경로 (m)</text>
+    <path d="M110 64L192 64" fill="none" stroke="#195db2" stroke-width="2"/>
+    <path d="M188 59L198 64L188 69Z" fill="#195db2"/>
+    <path d="M282 64L364 64" fill="none" stroke="#195db2" stroke-width="2"/>
+    <path d="M360 59L370 64L360 69Z" fill="#195db2"/>
+    <text x="67" y="70" fill="#195db2" font-size="18" font-weight="700">출발 2</text>
+    <text x="240" y="70" fill="#195db2" font-size="18" font-weight="700">전진 후 5</text>
+    <text x="413" y="70" fill="#195db2" font-size="18" font-weight="700">복귀 후 2</text>
+    <path d="M67 93L67 108" fill="none" stroke="#172e42" stroke-width="2"/>
+    <path d="M72 104L67 114L62 104Z" fill="#172e42"/>
+    <rect x="12" y="116" width="110" height="40" rx="8" fill="#e3f5ef"/>
+    <text x="67" y="142" fill="#00735d" font-size="18" font-weight="700">A   +4 m</text>
+    <path d="M240 93L240 108" fill="none" stroke="#172e42" stroke-width="2"/>
+    <path d="M245 104L240 114L235 104Z" fill="#172e42"/>
+    <rect x="185" y="116" width="110" height="40" rx="8" fill="#e3f5ef"/>
+    <text x="240" y="142" fill="#00735d" font-size="18" font-weight="700">B   +3 m</text>
+    <path d="M413 93L413 108" fill="none" stroke="#172e42" stroke-width="2"/>
+    <path d="M418 104L413 114L408 104Z" fill="#172e42"/>
+    <rect x="358" y="116" width="110" height="40" rx="8" fill="#fff1e4"/>
+    <text x="413" y="142" fill="#ae4b04" font-size="18" font-weight="700">A   +3 m</text>
+    <path d="M67 156v66h55" fill="none" stroke="#00735d" stroke-width="2.5"/>
+    <path d="M413 156v30H122v36" fill="none" stroke="#ae4b04" stroke-width="2.5"/>
+    <circle cx="122" cy="222" r="4" fill="#00735d"/>
+    <path d="M240 166v40" fill="none" stroke="#fff" stroke-width="10"/>
+    <path d="M240 156v65h119" fill="none" stroke="#00735d" stroke-width="2.5"/>
+    <path d="M122 222L122 240" fill="none" stroke="#00735d" stroke-width="2"/>
+    <path d="M127 236L122 246L117 236Z" fill="#00735d"/>
+    <path d="M359 220L359 240" fill="none" stroke="#00735d" stroke-width="2"/>
+    <path d="M364 236L359 246L354 236Z" fill="#00735d"/>
+    <rect x="8" y="247" width="227" height="89" rx="10" fill="#e3f5ef"/>
+    <rect x="245" y="247" width="227" height="89" rx="10" fill="#eef5fa"/>
+    <path d="M68 262l9 9 -9 9 -9 -9Z" fill="#00735d"/>
+    <rect x="298" y="264" width="14" height="14" rx="2" fill="#00735d"/>
+    <text x="136" y="277" fill="#00735d" font-size="18" font-weight="700">표지 A 보정</text>
+    <text x="373" y="277" fill="#00735d" font-size="18" font-weight="700">표지 B 유지</text>
+    <text x="122" y="309">두 관측을 함께 씁니다.</text>
+    <text x="359" y="309">새 관측이 없습니다.</text>
+  </g>
+</svg>

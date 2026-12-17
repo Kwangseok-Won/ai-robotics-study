@@ -1,0 +1,60 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="480" height="425" viewBox="0 0 480 425" lang="ko" font-family="Noto Sans CJK KR, Malgun Gothic, Apple SD Gothic Neo, sans-serif" stroke-linejoin="round" stroke-linecap="round">
+  <title>겹치는 면적과 좌표 오차 비교</title>
+  <desc>두 상자의 너비는 1이고 높이는 같습니다. 예측 상자를 오른쪽으로 0.5, 1, 1.5만큼 옮기면 1 − IoU는 2/3, 1, 1입니다. 두 모서리 좌표의 오차 제곱합은 0.5, 2, 4.5로 커집니다.</desc>
+  <rect width="480" height="425" fill="white"/>
+  <text x="240" y="26" fill="#172e42" text-anchor="middle" font-size="19" font-weight="700">두 상자가 떨어지면 손실은 어떻게 될까요?</text>
+  <text x="240" y="53" fill="#4b6479" text-anchor="middle" font-size="16">너비가 1인 예측 상자를 오른쪽으로 d만큼 옮깁니다.</text>
+  <rect x="44.5" y="73" width="50" height="43" fill="#d7e8fa"/>
+  <rect x="69.5" y="73" width="50" height="43" fill="#ffead9"/>
+  <rect x="69.5" y="73" width="25" height="43" fill="#d8f3e7"/>
+  <rect x="44.5" y="73" width="50" height="43" fill="none" stroke="#195db2" stroke-width="2.4"/>
+  <rect x="69.5" y="73" width="50" height="43" fill="none" stroke="#ae4b04" stroke-width="2.6" stroke-dasharray="5 4"/>
+  <text x="82" y="140" fill="#172e42" text-anchor="middle" font-size="16" font-weight="700">d = 0.5</text>
+  <rect x="190" y="73" width="50" height="43" fill="#d7e8fa"/>
+  <rect x="240" y="73" width="50" height="43" fill="#ffead9"/>
+  <rect x="190" y="73" width="50" height="43" fill="none" stroke="#195db2" stroke-width="2.4"/>
+  <rect x="240" y="73" width="50" height="43" fill="none" stroke="#ae4b04" stroke-width="2.6" stroke-dasharray="5 4"/>
+  <text x="240" y="140" fill="#172e42" text-anchor="middle" font-size="16" font-weight="700">d = 1</text>
+  <rect x="335.5" y="73" width="50" height="43" fill="#d7e8fa"/>
+  <rect x="410.5" y="73" width="50" height="43" fill="#ffead9"/>
+  <rect x="335.5" y="73" width="50" height="43" fill="none" stroke="#195db2" stroke-width="2.4"/>
+  <rect x="410.5" y="73" width="50" height="43" fill="none" stroke="#ae4b04" stroke-width="2.6" stroke-dasharray="5 4"/>
+  <text x="398" y="140" fill="#172e42" text-anchor="middle" font-size="16" font-weight="700">d = 1.5</text>
+  <rect x="15" y="156" width="450" height="44" fill="#eef5fa" rx="8"/>
+  <path d="M30 178L57 178" stroke="#00735d" stroke-width="3.4"/>
+  <text x="65" y="184" fill="#00735d" text-anchor="start" font-size="17" font-weight="700">1 − IoU</text>
+  <path d="M158 178L194 178" stroke="#ae4b04" stroke-width="3.2" stroke-dasharray="7 5"/>
+  <text x="204" y="184" fill="#ae4b04" text-anchor="start" font-size="16" font-weight="700">두 모서리의 L2 거리 제곱 = 2d²</text>
+  <path d="M51 352L441 352" stroke="#bbd1df" stroke-width="1"/>
+  <text x="36" y="358" fill="#4b6479" text-anchor="middle" font-size="16">1</text>
+  <path d="M51 316L441 316" stroke="#bbd1df" stroke-width="1"/>
+  <text x="36" y="322" fill="#4b6479" text-anchor="middle" font-size="16">2</text>
+  <path d="M51 280L441 280" stroke="#bbd1df" stroke-width="1"/>
+  <text x="36" y="286" fill="#4b6479" text-anchor="middle" font-size="16">3</text>
+  <path d="M51 244L441 244" stroke="#bbd1df" stroke-width="1"/>
+  <text x="36" y="250" fill="#4b6479" text-anchor="middle" font-size="16">4</text>
+  <path d="M51 388L51 226" stroke="#bbd1df" stroke-width="1" stroke-dasharray="4 5"/>
+  <text x="51" y="412" fill="#4b6479" text-anchor="middle" font-size="16">0</text>
+  <path d="M181 388L181 226" stroke="#bbd1df" stroke-width="1" stroke-dasharray="4 5"/>
+  <text x="181" y="412" fill="#4b6479" text-anchor="middle" font-size="16">0.5</text>
+  <path d="M311 388L311 226" stroke="#bbd1df" stroke-width="1" stroke-dasharray="4 5"/>
+  <text x="311" y="412" fill="#4b6479" text-anchor="middle" font-size="16">1</text>
+  <path d="M441 388L441 226" stroke="#bbd1df" stroke-width="1" stroke-dasharray="4 5"/>
+  <text x="441" y="412" fill="#4b6479" text-anchor="middle" font-size="16">1.5</text>
+  <path d="M51 388L51 211" stroke="#4b6479" stroke-width="1.6"/>
+  <polygon points="51,211 54.78,220 47.22,220" fill="#4b6479"/>
+  <path d="M51 388L457 388" stroke="#4b6479" stroke-width="1.6"/>
+  <polygon points="457,388 448,391.78 448,384.22" fill="#4b6479"/>
+  <text x="464" y="380" fill="#4b6479" text-anchor="middle" font-size="16">d</text>
+  <polyline points="51,388 57.5,387.95 64,387.82 70.5,387.6 77,387.28 83.5,386.88 90,386.38 96.5,385.8 103,385.12 109.5,384.36 116,383.5 122.5,382.56 129,381.52 135.5,380.39 142,379.18 148.5,377.88 155,376.48 161.5,375 168,373.42 174.5,371.75 181,370 187.5,368.15 194,366.22 200.5,364.19 207,362.08 213.5,359.88 220,357.58 226.5,355.19 233,352.72 239.5,350.15 246,347.5 252.5,344.75 259,341.92 265.5,339 272,335.98 278.5,332.88 285,329.68 291.5,326.39 298,323.02 304.5,319.56 311,316 317.5,312.36 324,308.62 330.5,304.8 337,300.88 343.5,296.88 350,292.78 356.5,288.59 363,284.32 369.5,279.95 376,275.5 382.5,270.96 389,266.32 395.5,261.6 402,256.78 408.5,251.88 415,246.88 421.5,241.79 428,236.62 434.5,231.35 441,226" fill="none" stroke="#ae4b04" stroke-width="3" stroke-dasharray="7 4"/>
+  <polyline points="51,388 57.5,386.24 64,384.57 70.5,382.98 77,381.45 83.5,380 90,378.61 96.5,377.28 103,376 109.5,374.78 116,373.6 122.5,372.47 129,371.38 135.5,370.34 142,369.33 148.5,368.36 155,367.43 161.5,366.53 168,365.66 174.5,364.81 181,364 187.5,363.21 194,362.45 200.5,361.71 207,361 213.5,360.31 220,359.64 226.5,358.99 233,358.35 239.5,357.74 246,357.14 252.5,356.56 259,356 265.5,355.45 272,354.92 278.5,354.4 285,353.89 291.5,353.4 298,352.92 304.5,352.46 311,352 317.5,352 324,352 330.5,352 337,352 343.5,352 350,352 356.5,352 363,352 369.5,352 376,352 382.5,352 389,352 395.5,352 402,352 408.5,352 415,352 421.5,352 428,352 434.5,352 441,352" fill="none" stroke="#00735d" stroke-width="3.2"/>
+  <circle cx="181" cy="364" r="4.6" fill="#00735d" stroke="white" stroke-width="1"/>
+  <circle cx="181" cy="370" r="4.6" fill="#ae4b04" stroke="white" stroke-width="1"/>
+  <circle cx="311" cy="352" r="4.6" fill="#00735d" stroke="white" stroke-width="1"/>
+  <circle cx="311" cy="316" r="4.6" fill="#ae4b04" stroke="white" stroke-width="1"/>
+  <circle cx="441" cy="352" r="4.6" fill="#00735d" stroke="white" stroke-width="1"/>
+  <circle cx="441" cy="226" r="4.6" fill="#ae4b04" stroke="white" stroke-width="1"/>
+  <text x="422" y="230" fill="#ae4b04" text-anchor="end" font-size="17" font-weight="700">4.5</text>
+  <text x="420" y="341" fill="#00735d" text-anchor="end" font-size="16" font-weight="700">1로 일정</text>
+  <text x="69" y="239" fill="#4b6479" text-anchor="start" font-size="16">손실</text>
+</svg>
