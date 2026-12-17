@@ -1,0 +1,208 @@
+"use client"
+
+import { useEffect, useRef, useState } from "react"
+
+import { readFormula, type Formula } from "./preview-content"
+
+// Reference the original paths and font definitions. Cloning a MathJax SVG
+// would duplicate glyph IDs, and an HTML string would require another parser.
+export function FormulaSvg({ formula }: { formula: Formula }) {
+  return (
+    <svg
+      role="img"
+      aria-label={formula.source}
+      viewBox={formula.viewBox}
+      width={formula.width}
+      height={formula.height}
+      style={{
+        display: "inline",
+        verticalAlign: formula.verticalAlign,
+        overflow: "visible",
+        maxWidth: "none",
+      }}
+    >
+      <use href={"#" + formula.id} />
+    </svg>
+  )
+}
+
+// Only display equations are interactive. A page can have hundreds of inline
+// symbols, which must stay in the reading order without becoming tab stops.
+export function LessonEquation() {
+  const [formula, setFormula] = useState<Formula>()
+  const [notice, setNotice] = useState("")
+  const [scrollable, setScrollable] = useState(false)
+  const dialog = useRef<HTMLDialogElement>(null)
+  const drawing = useRef<HTMLDivElement>(null)
+
+  useEffect(() => {
+    const region = drawing.current
+    if (!region || !formula) return
+    region.scrollLeft = 0
+    const observer = new ResizeObserver(() => {
+      setScrollable(region.scrollWidth > region.clientWidth)
+    })
+    observer.observe(region)
+    return () => observer.disconnect()
+  }, [formula])
+
+  useEffect(() => {
+    function activate(event: MouseEvent | KeyboardEvent) {
+      if (event.defaultPrevented || !(event.target instanceof Element)) return
+      if (
+        event instanceof KeyboardEvent &&
+        event.key !== "Enter" &&
+        event.key !== " "
+      )
+        return
+      const target = event.target.closest<HTMLElement>(
+        'mjx-container[role="button"]'
+      )
+      if (!target || event.target.closest("a,button,summary")) return
+      const equation = readFormula(target)
+      if (!equation) return
+      event.preventDefault()
+      target.focus({ preventScroll: true })
+      setScrollable(false)
+      setNotice("")
+      setFormula(equation)
+      dialog.current?.showModal()
+      dialog.current?.scrollTo(0, 0)
+    }
+
+    function close() {
+      dialog.current?.close()
+    }
+    const controller = new AbortController()
+    const options = { signal: controller.signal }
+    document.addEventListener("click", activate, options)
+    document.addEventListener("keydown", activate, options)
+    window.addEventListener("popstate", close, options)
+    window.addEventListener("hashchange", close, options)
+    return () => controller.abort()
+  }, [])
+
+  async function copy() {
+    if (!formula) return
+    try {
+      await navigator.clipboard.writeText(formula.source)
+      setNotice("복사했습니다.")
+    } catch {
+      setNotice("아래 원문을 직접 선택해 복사해 주십시오.")
+    }
+  }
+
+  return (
+    <dialog
+      ref={dialog}
+      aria-label="수식 확대"
+      onClose={() => setFormula(undefined)}
+    >
+      <div className="toolbar">
+        <strong>수식 확대</strong>
+        <button type="button" onClick={() => dialog.current?.close()}>
+          닫기
+        </button>
+      </div>
+      <div
+        className="equation"
+        ref={drawing}
+        tabIndex={scrollable ? 0 : undefined}
+        role="region"
+        aria-label="확대한 수식"
+      >
+        {formula && <FormulaSvg formula={formula} />}
+      </div>
+      {scrollable && (
+        <p>수식을 좌우로 스크롤하면 나머지 부분을 볼 수 있습니다.</p>
+      )}
+      <div className="toolbar">
+        <strong>TeX 원문</strong>
+        <button type="button" onClick={copy}>
+          복사
+        </button>
+      </div>
+      <div role="status">{notice}</div>
+      <pre dir="ltr">{formula?.source}</pre>
+      <style jsx>{`
+        :global(mjx-container[role="button"]) {
+          cursor: zoom-in;
+          border-radius: 6px;
+        }
+        :global(mjx-container[role="button"]:hover),
+        :global(mjx-container[role="button"]:focus-visible) {
+          background: color-mix(in srgb, currentColor 6%, transparent);
+        }
+        :global(mjx-container[role="button"]:focus-visible) {
+          outline: 2px solid currentColor;
+          outline-offset: 2px;
+        }
+        dialog {
+          box-sizing: border-box;
+          margin: auto;
+          width: max-content;
+          min-width: min(36rem, calc(100vw - 24px));
+          max-width: min(70rem, calc(100vw - 24px));
+          max-height: calc(100dvh - 32px);
+          overflow: auto;
+          color: var(--popover-foreground, var(--ifm-font-color-base));
+          background: var(--popover, var(--ifm-background-surface-color));
+          border: 1px solid color-mix(in srgb, currentColor 18%, transparent);
+          border-radius: 16px;
+          box-shadow: 0 16px 64px #07172d33;
+          padding: clamp(14px, 3vw, 24px);
+        }
+        dialog::backdrop {
+          background: rgb(9 19 34 / 55%);
+        }
+        .toolbar {
+          display: flex;
+          align-items: center;
+          justify-content: space-between;
+        }
+        button {
+          font: inherit;
+          color: inherit;
+          font-size: 0.9rem;
+          background: transparent;
+          border: 1px solid color-mix(in srgb, currentColor 25%, transparent);
+          border-radius: 8px;
+          padding: 7px 14px;
+          cursor: pointer;
+        }
+        button:hover,
+        button:focus-visible {
+          background: color-mix(in srgb, currentColor 10%, transparent);
+        }
+        .equation {
+          overflow: auto;
+          text-align: center;
+          font-size: clamp(1.25rem, 5.1vw, 1.65rem);
+          padding: 1.25rem 0;
+          margin-bottom: 0.5rem;
+        }
+        p {
+          margin: 0 0 0.75rem;
+          font-size: 0.85rem;
+          text-align: center;
+          word-break: keep-all;
+        }
+        pre {
+          margin: 0.6rem 0 0;
+          padding: 14px;
+          color: inherit;
+          background: color-mix(in srgb, currentColor 6%, transparent);
+          white-space: pre-wrap;
+          overflow-wrap: anywhere;
+          user-select: all;
+          font-size: 0.9rem;
+          line-height: 1.6;
+          border-radius: 8px;
+        }
+        [role="status"] {
+          font-size: 0.9rem;
+        }
+      `}</style>
+    </dialog>
+  )
+}

@@ -5,6 +5,7 @@
   "private": true,
   "exports": {
     "./preview-index": "./src/preview-index.ts",
+    "./rehype-lesson-math": "./src/rehype-lesson-math.ts",
     "./remark-lesson-code": "./src/remark-lesson-code.ts",
     "./*": "./src/*.tsx"
   },
@@ -26,13 +27,15 @@
     "mdast-util-from-markdown": "^2.1.0",
     "mdast-util-to-string": "^4.0.0",
     "styled-jsx": "5.1.6",
-    "unist-util-visit": "^5.2.0"
+    "unist-util-visit": "^5.2.0",
+    "unist-util-visit-parents": "^6.1.0"
   },
   "peerDependencies": {
     "react": ">=19"
   },
   "devDependencies": {
     "@mdx-js/mdx": "^3.1.1",
+    "@types/hast": "3.0.5",
     "@types/mdast": "4.0.4",
     "@types/node": "^24.19.4",
     "@types/react": "^19",
@@ -41,6 +44,8 @@
     "mdast-util-mdx-jsx": "3.2.2",
     "react": "19.3.1",
     "react-dom": "19.3.1",
+    "rehype-mathjax": "^7.1.0",
+    "remark-math": "^6.0.0",
     "typescript": "^5",
     "vitest": "^5.1.2"
   }

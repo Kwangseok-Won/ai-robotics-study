@@ -13,6 +13,7 @@ import {
   useFloating,
 } from "@floating-ui/react"
 
+import { FormulaSvg, LessonEquation } from "./lesson-equation"
 import {
   previewTarget,
   readPreview,
@@ -189,7 +190,19 @@ function PreviewCard({ target, preview }: Active) {
           </div>
         ) : null}
         <strong>{preview.title}</strong>
-        {preview.description && <p>{preview.description}</p>}
+        {preview.description && (
+          <p>
+            {typeof preview.description === "string"
+              ? preview.description
+              : preview.description.map((part) =>
+                  typeof part === "string" ? (
+                    part
+                  ) : (
+                    <FormulaSvg key={part.id} formula={part} />
+                  )
+                )}
+          </p>
+        )}
         <style jsx>{`
           .preview {
             box-sizing: border-box;
@@ -283,5 +296,10 @@ function PreviewCard({ target, preview }: Active) {
 
 export function LessonPreviews({ index }: { index: PreviewIndex }) {
   const active = usePreview(index)
-  return active ? <PreviewCard {...active} /> : null
+  return (
+    <>
+      <LessonEquation />
+      {active && <PreviewCard {...active} />}
+    </>
+  )
 }
