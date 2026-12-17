@@ -183,6 +183,22 @@ describe("pinhole projection", () => {
       [1, 0, 0, 0],
     ])
     expect(maxAbsDiff(row(r.pixel), row(c.pixel))).toBeLessThan(1e-12)
+    const image = applyCameraMatrix(c.P, c.xs)
+    expect(image).toEqual([515, 630, 2])
+    const scaled: Vec3 = [2 * image[0], 2 * image[1], 2 * image[2]]
+    expect(scaled).toEqual([1030, 1260, 4])
+    expect(dehomogenize(scaled)).toEqual([257.5, 315])
+    const ray = backProject(intrinsicInverse(k), c.pixel, 1)
+    expect(maxAbsDiff(row(ray), row([-0.125, 0.15, 1]))).toBeLessThan(1e-12)
+    expect((0.8 - 0.5) / ray[1]).toBeCloseTo(2, 12)
+    // The first column is the vanishing point of lines parallel to world x.
+    const vanishingPoint = (p: Mat34) =>
+      dehomogenize([p[0][0], p[1][0], p[2][0]])
+    expect(vanishingPoint(c.P)).toEqual([320, 240])
+    const translated = floorCameraPose([1, 2, 1.2], 0, 0)
+    expect(vanishingPoint(cameraMatrix(k, translated))).toEqual([320, 240])
+    const panned = floorCameraPose([0, 0, 0.8], degToRad(10), 0)
+    expect(vanishingPoint(cameraMatrix(k, panned))![0]).toBeGreaterThan(320)
     // Twice as far along the same ray: the same pixel.
     const far = projectPoint(k, tsc, [4, 0.5, 0.2])
     expect(maxAbsDiff(row(far.pixel), row(r.pixel))).toBeLessThan(1e-12)
