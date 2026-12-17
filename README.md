@@ -33,6 +33,7 @@ Modern Robotics(Northwestern University)와 Deep Learning(deeplearningbook.org)�
 - 회전과 강체 운동의 행렬 지수(matrix exponential): `content/lessons/matrix-exponential.mdx`
 - 로봇 비전(robot vision)과 카메라 기하: `content/lessons/robot-vision.mdx`
 - YOLO 객체 검출(object detection)과 로봇 팔의 역기구학(inverse kinematics): `content/lessons/yolo-robot-arm.mdx`
+- [가상 퍼텐셜 필드 실습](content/lessons/virtual-potential-fields.mdx)은 수업 6의 격자 탐색과 Modern Robotics 10.6절의 경사하강법을 비교합니다.
 - [LQR과 MPC 비교 실습](content/lessons/lqr-mpc.mdx)은 Modern Robotics 11장의 속도 제어에서 출발하는 보충 수업입니다.
 - 참고 자료 명단: `content/lessons/sources.md`
 - 용어집: `content/lessons/glossary.md`

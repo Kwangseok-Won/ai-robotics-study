@@ -99,7 +99,14 @@
 
 47. 학습자가 GNU Octave와 Scilab 코드를 아코디언으로 접어 두는 것을 기본값으로 요청하고 CodeMirror 자료 세 개를 보냈습니다.
 
+48. 학습자가 Modern Robotics 10.6절 영상과 Columbia의 Potential Field Path Planning, McGill의 Local Path Planning Using Virtual Potential Field를 보냈습니다.
+
 ## 상태
+
+- 48번은 수업 6에 이어서 읽는 [가상 퍼텐셜 필드 보충 수업](content/lessons/virtual-potential-fields.mdx)입니다. 교재 388쪽 그림 10.21을 본문에 넣었습니다. 실습에서는 원을 두 개로 줄이고 389쪽의 영향 범위가 있는 퍼텐셜을 씁니다.
+  - 통로 폭이 0.6이고 목표가 (8.1, 0)이면 점 로봇은 (3.1, 0) 근처에서 멈춥니다. 힘의 성분을 더해 보고 이 지점이 지역 최솟값인지 계산합니다. 폭을 1.2로 넓히면 사이로 지나갑니다. 폭을 0.6에 두고 목표를 (8.1, 3)으로 옮기면 위쪽 원을 돌아갑니다.
+  - Columbia 23강의 경사하강법과 McGill 보고서의 벽 앞에서 멈추는 예를 수업 6의 wavefront와 비교합니다. 교재 정오표와 자료의 부호 차이는 [참고 자료 명단](content/lessons/sources.md)에 적었습니다.
+  - GNU Octave 9.4.0과 Scilab 2024.1.0에서 예제 출력이 일치했습니다. 15가지 설정을 Modern Robotics의 `EulerStep`으로 검산했습니다. 각 선분과 원 사이의 거리, 매 단계의 퍼텐셜도 검사했습니다. 두 사이트에서 Chromium 너비 390 px와 1280 px로 경로, 재생, 단계 이동과 수식을 확인했습니다.
 
 - 47번은 두 사이트에 같은 규칙을 적용했습니다. 수업 8개의 GNU Octave 예제 11개와 Scilab 예제 11개를 각각 접어 둡니다. 설명과 실행 결과는 본문에 남습니다.
   - 예제를 펼치면 [CodeMirror 6](https://codemirror.net/)에서 원본을 읽고 복사할 수 있습니다. 편집한 코드는 접었다 펼쳐도 유지됩니다. 새로고침하거나 원본 복원을 누르면 원래 코드로 돌아갑니다. 실행 방법은 [학습 안내](content/lessons/intro.md)에, 참고 자료 세 개는 [출처 목록](content/lessons/sources.md)에 적었습니다.

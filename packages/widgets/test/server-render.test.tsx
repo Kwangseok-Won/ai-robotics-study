@@ -48,6 +48,8 @@ const WIDGETS: Record<string, () => Promise<ComponentType>> = {
     (await import("../src/friction-pyramid")).FrictionPyramid,
   WrenchCone: async () => (await import("../src/wrench-cone")).WrenchCone,
   LqrHorizon: async () => (await import("../src/lqr-horizon")).LqrHorizon,
+  PotentialField: async () =>
+    (await import("../src/potential-field")).PotentialField,
   MpcLimits: async () => (await import("../src/mpc-limits")).MpcLimits,
   LqrMpc: async () => (await import("../src/lqr-mpc")).LqrMpc,
   TwoFingerGrasp: async () =>
@@ -64,7 +66,7 @@ const DRAWS_NO_SVG: Record<string, () => Promise<ReactElement>> = {
     const { TextbookFigure } = await import("../src/textbook-figure")
     return (
       <>
-        {(["2.13", "4.12", "6.1"] as const).map((number) => (
+        {(["2.13", "4.12", "6.1", "10.21"] as const).map((number) => (
           <TextbookFigure key={number} number={number} />
         ))}
       </>
