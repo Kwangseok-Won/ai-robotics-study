@@ -111,7 +111,11 @@
 
 53. 학습자가 파티클 필터에 관한 영문 위키백과, MIT, UC Berkeley, Illinois의 강의 자료와 Künsch의 논문을 보냈습니다.
 
+54. 학습자가 칼만 필터에 관한 영문 위키백과, Wan과 van der Merwe의 논문, UC Berkeley의 2012년과 2013년 EKF, UKF 강의 자료를 보냈습니다.
+
 ## 상태
+
+- 54번은 [칼만 필터 실습](content/lessons/kalman-filter.mdx)에서 왼쪽 벽과 높은 표지를 구분하고, 표지 바로 아래에서는 EKF와 UKF 모두 위치를 보정하지 못하는 이유를 설명했습니다. [참고 자료 명단](content/lessons/sources.md)에 네 자료의 수식과 기호 차이를 기록했습니다. GNU Octave와 Scilab의 수치가 일치했습니다.
 
 - 53번은 [파티클 필터 보충 수업](content/lessons/particle-filter.mdx)에 교재 그림 13.22와 복도 실습을 넣었습니다. 로봇이 표지까지의 거리만 알 때와 왼쪽 벽까지의 거리도 알 때를 비교합니다. [출처 목록](content/lessons/sources.md)에 다섯 자료의 쪽수와 주의점을 적었습니다. GNU Octave와 Scilab으로 가중치와 다시 뽑은 개수를 확인했습니다.
 

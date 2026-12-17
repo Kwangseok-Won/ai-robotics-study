@@ -10,6 +10,7 @@ import { FrictionPyramid } from "@workspace/widgets/friction-pyramid"
 import { WrenchCone } from "@workspace/widgets/wrench-cone"
 import { LessonCode } from "@workspace/widgets/lesson-code"
 import { LqrHorizon } from "@workspace/widgets/lqr-horizon"
+import { KalmanFilter } from "@workspace/widgets/kalman-filter"
 import { ParticleFilter } from "@workspace/widgets/particle-filter"
 import { PotentialField } from "@workspace/widgets/potential-field"
 import { MpcLimits } from "@workspace/widgets/mpc-limits"
@@ -30,6 +31,7 @@ import { ScrewMotion } from "@workspace/widgets/screw-motion"
 /** Components available to every lesson without import lines (same set as apps/docs). */
 export const mdxComponents: MDXComponents = {
   LessonCode,
+  KalmanFilter,
   ParticleFilter,
   TextbookFigure,
   Planar3RArm: (props: React.ComponentProps<typeof Planar3RArm>) => (
