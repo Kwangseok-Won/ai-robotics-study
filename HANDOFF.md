@@ -91,7 +91,13 @@
 
 43. 학습자가 영문 위키백과의 [LQR 문서에서 MPC를 설명하는 절](https://en.wikipedia.org/wiki/Linear%E2%80%93quadratic_regulator#Model_predictive_control)과 [MPC 문서에서 LQR을 비교하는 절](https://en.wikipedia.org/wiki/Model_predictive_control#MPC_vs._LQR)을 보냈습니다.
 
+44. 학습자가 LQR 자료 일곱 개를 보냈습니다. 43번 보충 수업에 연결해 같은 joint에서 입력 비용과 예측 길이가 첫 명령에 미치는 영향을 살펴봅니다.
+
 ## 상태
+
+- 44번은 [LQR과 MPC 보충 수업](content/lessons/lqr-mpc.mdx)에 [강의 자료 일곱 개](content/lessons/sources.md#underactuatedmitedu)를 반영했습니다. MIT 강의의 슬라이드와 배포본은 쪽 번호가 다릅니다. Illinois ECE 515 발췌본은 Florida의 Sean Meyn 자료실에 있습니다. Stanford와 워싱턴대학교 강의의 이득 부호, Caltech 예제의 단위 환산도 확인했습니다.
+  - 첫 실습에서는 4°의 오차에서 출발해 입력 가중치, 구간 수와 끝 비용을 바꿉니다. 한 번 구한 계획의 이득과 입력을 표로 읽고, 두 번째 실습에서 MPC가 다시 계획할 때와 비교합니다.
+  - Octave 9.4.0과 Scilab 2024.1.0에서 같은 출력을 얻었습니다. Octave의 이차 계획법과 Modern Robotics의 `EulerStep`으로 36가지 설정을 확인했습니다. 두 사이트를 빌드하고 Chromium에서 390 px와 1280 px로 실습과 수식을 확인했습니다.
 
 - 43번은 교재 11.3.1절의 joint 하나로 두 방법을 비교하는 보충 수업입니다. [두 구간을 내다보는 실습](content/lessons/lqr-mpc.mdx)에서 끝 비용 유무와 한 구간 정지를 비교합니다. 기존 수업 번호와 다음 수업 후보는 그대로 두었습니다.
   - 두 위키백과 문서의 고정 판과 Stanford EE364b의 설명을 대조했습니다. 표준 LQR의 입력 비용은 명령 크기에 대한 비용입니다. 두 방식 모두 측정한 상태를 사용합니다.

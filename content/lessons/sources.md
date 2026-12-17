@@ -400,6 +400,42 @@ CS237B 항목입니다.
 - PDF 6쪽은 LQR의 남은 최소 비용 $V(x)=x^{\mathsf T}Px$와 상태 피드백을, 15쪽은 끝 비용과 $V$가 같을 때의 최적 입력을 설명합니다. 16쪽은 제어 법칙을 미리 계산하는 explicit MPC를 다룹니다.
 - PDF 11쪽은 입력을 $t+T-1$까지 정하는데 단계 비용의 합에는 $t+T$의 입력까지 들어갑니다. 수업에서는 두 구간에 입력을 두 번만 정하고 끝 상태의 비용은 따로 더합니다.
 
+### underactuated.mit.edu
+
+- MIT, Russ Tedrake의 Underactuated Robotics, 2024년 봄. [8장 Linear Quadratic Regulators](https://underactuated.mit.edu/lqr.html)의 HTML과 수식을 끝까지 읽었습니다.
+- [LQR과 MPC 보충 수업](/lessons/lqr-mpc)에서는 Discrete-time Riccati Equations 절의 이산시간(discrete-time) LQR과 LQR with input and state constraints 절의 입력 제약을 다룹니다.
+- 이산시간 Riccati 식에서 $S[n]$으로 $S[n-1]$을 구하면서 같은 $S[n]$으로 $u^\star[n]$을 구합니다. 뒤의 Finite-horizon LQR derivation (general form) 절과 시점을 맞추면 $u^\star[k]$의 이득 $K[k]$는 다음 시점의 $S[k+1]$로 구합니다.
+- LQR via Fitted Value Iteration 예제는 최적해가 양의 정부호(positive definite)라고 씁니다. $Q\succeq 0$만으로는 보장되지 않습니다. 예를 들어 $A=1/2$, $B=1$, $Q=0$, $R=1$이면 입력을 늘 0으로 두어 비용이 0이 됩니다. 이때 $S=0$입니다.
+
+### introcontrol.mit.edu
+
+- [MIT 6.3100 Dynamic System Modeling and Control Design, 2024년 가을](https://introcontrol.mit.edu/fall24). 11월 13일 Linear Quadratic Regulator [슬라이드](https://introcontrol.mit.edu/_static/fall24/lectures/Linear_Quadratic_Regulator.pdf) 46쪽과 [배포본](https://introcontrol.mit.edu/_static/fall24/lectures/Linear_Quadratic_Regulator-handout.pdf) 36쪽을 curl로 받아 pdftotext로 읽고 그래프를 PDF에서 확인했습니다.
+- 슬라이드 18\~19쪽(배포본 16\~17쪽)은 연속시간(continuous-time) 비용을 적분합니다. 슬라이드 21쪽과 38\~39쪽(배포본 19쪽과 32쪽)은 스프링으로 연결한 두 물체의 움직임을 보여 줍니다. 입력 $u(t)=x_0(t)$는 위쪽 스프링을 매단 지지대의 위치입니다. $R=1$로 두고 $Q$를 $I_4$, $10I_4$, $100I_4$로 키울수록 초기 입력이 커집니다.
+- 그래프마다 세로축 눈금이 다릅니다. 그래프 끝에서 읽은 지지대와 두 물체의 위치가 앞의 모델에서 구한 평형 조건과 맞지 않아, 수업에서는 초기 입력의 크기만 비교합니다.
+
+### faculty.eng.ufl.edu
+
+- Sean Meyn이 보관한 [Illinois ECE 555 Control of Stochastic Systems, 2011년 봄 강의 자료](https://faculty.eng.ufl.edu/meyn/wp-content/uploads/sites/671/archive/spm_files/Courses/ECE555-2011/555resources.html)에서 [Course Notes on Optimal Control](https://faculty.eng.ufl.edu/meyn/wp-content/uploads/sites/671/archive/spm_files/Courses/ECE555-2011/555media/PagesFrom515text.pdf) 11쪽을 curl로 받아 pdftotext로 읽었습니다. ECE 515 강의 노트 10장과 11장에서 발췌한 PDF로 저자와 작성일은 표시되어 있지 않습니다.
+- 10.2절 식 (10.3)과 그림 10.1(인쇄본 146쪽, PDF 2쪽)은 최적성 원리(principle of optimality)를 설명합니다. 최적 경로의 중간 상태에서 출발해도 남은 경로가 최적입니다. 식 (10.3) 바로 위의 안쪽 최소화 범위는 남은 구간 $[t_m,t_1]$인데 $[t,t_1]$로 적혀 있습니다.
+- 예제 10.2.1(PDF 4쪽)은 $\dot x=u$에 비용 $u^2+x^4$을 씁니다. 상태의 네제곱이 들어가므로 LQR의 이차 비용과 구분합니다.
+
+### lall.stanford.edu
+
+- Sanjay Lall의 [Stanford EE266 Stochastic Control, 2016년 봄 강의 목록](https://lall.stanford.edu/ee266/lectures.html)에서 [Linear Quadratic Regulator](https://lall.stanford.edu/ee266/lectures/lqr.pdf) 10쪽을 curl로 받아 pdftotext로 읽었습니다. PDF 표지에는 EE365라고 적혀 있습니다.
+- 2\~5쪽은 끝 비용의 행렬 $P_T=Q_T$에서 출발해 앞 구간의 이득을 차례로 구합니다. $u_t=K_t x_t$로 쓰므로 $K_t$에 음의 부호가 들어갑니다. 비용 전체에 $1/2$을 곱해도 최적 입력은 같습니다.
+
+### courses.cs.washington.edu
+
+- Chris Mavrogiannis의 [University of Washington CSE 478 Autonomous Robotics, 2020년 겨울](https://courses.cs.washington.edu/courses/cse478/20wi/). 2월 10일 강의 [Linear Quadratic Regulator](https://courses.cs.washington.edu/courses/cse478/20wi/site/resources/lec15_lqr.pdf) 40쪽을 curl로 받아 pdftotext로 읽고 식을 PDF와 대조했습니다.
+- 19\~25쪽은 끝 비용을 두지 않아 마지막 입력 $u_{T-1}$이 0입니다. 21쪽의 최소화 변수 $u_T$는 $u_{T-1}$이 맞습니다. 22쪽에서 Kalman Gain이라고 부른 $K_{T-2}$는 LQR의 상태 피드백 이득(state feedback gain)입니다. 24쪽도 $K_t$에 음의 부호를 포함합니다.
+- 39쪽은 가우스 잡음(Gaussian noise)이 답을 바꾸지 않는다고 씁니다. Stanford EE266 자료 4\~5쪽처럼 상태를 모두 관측하고 매 구간 독립적으로 평균 0인 잡음이 더해지면 최적 이득은 같습니다. 기대 비용은 달라질 수 있습니다.
+
+### www.cds.caltech.edu
+
+- Caltech CDS 110b, 2006년 겨울. Richard M. Murray의 1월 11일 [2강 LQR Control](https://www.cds.caltech.edu/~murray/courses/cds110/wi06/lqr.pdf) 14쪽을 curl로 받아 pdftotext로 읽고 식을 PDF와 대조했습니다.
+- 1\~2쪽은 끝 조건 $P(T)=P_1$에서 출발해 연속시간 Riccati 미분방정식을 풉니다. 1쪽의 비용과 미분 결과에 맞추려면 Hamiltonian의 이차항을 $\tfrac12(x^{\mathsf T}Qx+u^{\mathsf T}Ru)$로 써야 합니다.
+- 3쪽 Choosing LQR weights의 위치 오차 예에서 $qe^2=1$이 되도록 가중치를 고릅니다. $1\,\mathrm{cm}=0.01\,\mathrm{m}$이므로 미터 단위로 계산하면 $q=1/(0.01)^2=10^4\,\mathrm{m}^{-2}$입니다. 원문은 $(1/100)^2$로 적었습니다.
+
 ### textbooks.math.gatech.edu
 
 Georgia Institute of Technology의 공개 교재 사이트입니다.
