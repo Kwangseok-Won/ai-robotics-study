@@ -75,7 +75,8 @@ export function LessonEquation() {
     }
     const controller = new AbortController()
     const options = { signal: controller.signal }
-    document.addEventListener("click", activate, options)
+    // Docusaurus stops bubbling clicks inside expanded answers at <details>.
+    document.addEventListener("click", activate, { ...options, capture: true })
     document.addEventListener("keydown", activate, options)
     window.addEventListener("popstate", close, options)
     window.addEventListener("hashchange", close, options)
