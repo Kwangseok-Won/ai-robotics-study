@@ -2357,6 +2357,504 @@
      "https://wikidocs.net/475937"
     ]
    }
+  },
+  "friction cone": {
+   "마찰 원뿔": {
+    "total": 7,
+    "by_source": {
+     "robotics-tag": 1,
+     "techrraforming": 6
+    },
+    "examples": [
+     "https://ttlab.hopto.org/blog/ai-papers/2026-06-29-humanoid-robot-whole-body-control",
+     "https://www.techrraforming.com/lectures/manipulation/grasp-planning"
+    ]
+   },
+   "마찰뿔": {
+    "total": 5,
+    "by_source": {
+     "techrraforming": 5
+    },
+    "examples": [
+     "https://www.techrraforming.com/lectures/dynamics/friction-contact"
+    ]
+   },
+   "friction cone": {
+    "total": 1,
+    "by_source": {
+     "techrraforming": 1
+    },
+    "examples": [
+     "https://www.techrraforming.com/lectures/dynamics/friction-contact"
+    ]
+   }
+  },
+  "friction coefficient": {
+   "마찰 계수": {
+    "total": 5,
+    "by_source": {
+     "robot-sw-engineer-exam": 1,
+     "robotics-tag": 4
+    },
+    "examples": [
+     "https://wikidocs.net/475943",
+     "https://ttlab.hopto.org/blog/ai-papers/2026-06-29-sim-to-real-transfer-robotics"
+    ]
+   },
+   "마찰계수": {
+    "total": 3,
+    "by_source": {
+     "techrraforming": 3
+    },
+    "examples": [
+     "https://www.techrraforming.com/lectures/manipulation/grasp-planning",
+     "https://www.techrraforming.com/lectures/dynamics/friction-contact"
+    ]
+   }
+  },
+  "friction angle": {},
+  "static friction": {
+   "정지 마찰": {
+    "total": 4,
+    "by_source": {
+     "robot-sw-engineer-exam": 1,
+     "robotics-tag": 3
+    },
+    "examples": [
+     "https://wikidocs.net/475943",
+     "https://ttlab.hopto.org/blog/electronics/2026-08-02-robot-arm-anatomy-and-joints"
+    ]
+   },
+   "정지마찰": {
+    "total": 1,
+    "by_source": {
+     "techrraforming": 1
+    },
+    "examples": [
+     "https://www.techrraforming.com/lectures/dynamics/friction-contact"
+    ]
+   }
+  },
+  "kinetic friction": {
+   "운동 마찰": {
+    "total": 1,
+    "by_source": {
+     "robotics-tag": 1
+    },
+    "examples": [
+     "https://ttlab.hopto.org/blog/ai-papers/2026-06-29-sim-to-real-transfer-robotics"
+    ]
+   }
+  },
+  "Coulomb friction": {
+   "쿨롱 마찰": {
+    "total": 7,
+    "by_source": {
+     "robot-sw-engineer-exam": 5,
+     "robotics-tag": 1,
+     "techrraforming": 1
+    },
+    "examples": [
+     "https://wikidocs.net/475934",
+     "https://wikidocs.net/475941"
+    ]
+   },
+   "쿨롱": {
+    "total": 4,
+    "by_source": {
+     "techrraforming": 4
+    },
+    "examples": [
+     "https://www.techrraforming.com/lectures/dynamics/friction-contact"
+    ]
+   }
+  },
+  "friction force": {
+   "마찰력": {
+    "total": 3,
+    "by_source": {
+     "python-ecosystem": 3
+    },
+    "examples": [
+     "https://wikidocs.net/345050",
+     "https://wikidocs.net/227903"
+    ]
+   }
+  },
+  "friction (any use of 마찰)": {
+   "마찰": {
+    "total": 123,
+    "by_source": {
+     "robot-sw-engineer-exam": 30,
+     "python-ecosystem": 5,
+     "robotics-tag": 48,
+     "techrraforming": 40
+    },
+    "examples": [
+     "https://wikidocs.net/475934",
+     "https://wikidocs.net/475941"
+    ]
+   }
+  },
+  "normal force": {
+   "법선력": {
+    "total": 3,
+    "by_source": {
+     "techrraforming": 3
+    },
+    "examples": [
+     "https://www.techrraforming.com/lectures/dynamics/friction-contact"
+    ]
+   },
+   "법선 방향 힘": {
+    "total": 1,
+    "by_source": {
+     "techrraforming": 1
+    },
+    "examples": [
+     "https://www.techrraforming.com/lectures/manipulation/grasp-planning"
+    ]
+   }
+  },
+  "tangential force": {
+   "접선력": {
+    "total": 2,
+    "by_source": {
+     "techrraforming": 2
+    },
+    "examples": [
+     "https://www.techrraforming.com/lectures/dynamics/friction-contact"
+    ]
+   },
+   "접선 방향 힘": {
+    "total": 1,
+    "by_source": {
+     "techrraforming": 1
+    },
+    "examples": [
+     "https://www.techrraforming.com/lectures/manipulation/grasp-planning"
+    ]
+   }
+  },
+  "normal (any use of 법선)": {
+   "법선": {
+    "total": 7,
+    "by_source": {
+     "robotics-tag": 1,
+     "techrraforming": 6
+    },
+    "examples": [
+     "https://ttlab.hopto.org/blog/ai/2026-03-17-robotics-ai-complete-guide",
+     "https://www.techrraforming.com/lectures/manipulation/grasp-planning"
+    ]
+   }
+  },
+  "tangent (any use of 접선)": {
+   "접선": {
+    "total": 7,
+    "by_source": {
+     "robotics-tag": 1,
+     "techrraforming": 6
+    },
+    "examples": [
+     "https://ttlab.hopto.org/blog/electronics/2026-08-02-inverse-kinematics-explained",
+     "https://www.techrraforming.com/lectures/mobile-navigation/path-tracking-pure-pursuit"
+    ]
+   }
+  },
+  "contact force": {
+   "접촉 힘": {
+    "total": 11,
+    "by_source": {
+     "robot-sw-engineer-exam": 3,
+     "robotics-tag": 8
+    },
+    "examples": [
+     "https://wikidocs.net/475925",
+     "https://wikidocs.net/475953"
+    ]
+   },
+   "접촉력": {
+    "total": 8,
+    "by_source": {
+     "robotics-tag": 5,
+     "techrraforming": 3
+    },
+    "examples": [
+     "https://ttlab.hopto.org/blog/ai-papers/2026-06-29-humanoid-robot-whole-body-control",
+     "https://ttlab.hopto.org/blog/ai-papers/2026-06-29-robot-safety-and-alignment"
+    ]
+   }
+  },
+  "contact point": {
+   "접촉점": {
+    "total": 15,
+    "by_source": {
+     "robotics-tag": 1,
+     "techrraforming": 14
+    },
+    "examples": [
+     "https://ttlab.hopto.org/blog/ai-papers/2026-06-29-tactile-sensing-and-manipulation",
+     "https://www.techrraforming.com/lectures/legged-locomotion/triangle-support-margin"
+    ]
+   },
+   "접촉 지점": {
+    "total": 1,
+    "by_source": {
+     "robotics-tag": 1
+    },
+    "examples": [
+     "https://ttlab.hopto.org/blog/ai-papers/2026-06-29-tactile-sensing-and-manipulation"
+    ]
+   }
+  },
+  "contact (any use of 접촉)": {
+   "접촉": {
+    "total": 201,
+    "by_source": {
+     "robot-sw-engineer-exam": 9,
+     "python-ecosystem": 1,
+     "robotics-tag": 118,
+     "techrraforming": 73
+    },
+    "examples": [
+     "https://wikidocs.net/475919",
+     "https://wikidocs.net/475925"
+    ]
+   }
+  },
+  "slip": {
+   "미끄러짐": {
+    "total": 29,
+    "by_source": {
+     "robot-sw-engineer-exam": 1,
+     "robotics-tag": 24,
+     "techrraforming": 4
+    },
+    "examples": [
+     "https://wikidocs.net/475940",
+     "https://ttlab.hopto.org/blog/ai-papers/2026-06-29-humanoid-robot-whole-body-control"
+    ]
+   },
+   "슬립": {
+    "total": 2,
+    "by_source": {
+     "robotics-tag": 1,
+     "techrraforming": 1
+    },
+    "examples": [
+     "https://ttlab.hopto.org/blog/electronics/2026-08-02-robot-arm-control-loop",
+     "https://www.techrraforming.com/lectures/dynamics/friction-contact"
+    ]
+   },
+   "미끄럼": {
+    "total": 2,
+    "by_source": {
+     "techrraforming": 2
+    },
+    "examples": [
+     "https://www.techrraforming.com/lectures/legged-locomotion/triangle-support-margin",
+     "https://www.techrraforming.com/lectures/manipulation/grasp-planning"
+    ]
+   }
+  },
+  "stick": {
+   "스틱": {
+    "total": 52,
+    "by_source": {
+     "robot-sw-engineer-exam": 18,
+     "python-ecosystem": 6,
+     "dl-bible-representation-learning": 13,
+     "robotics-tag": 4,
+     "techrraforming": 11
+    },
+    "examples": [
+     "https://wikidocs.net/475910",
+     "https://wikidocs.net/475913"
+    ]
+   },
+   "고착": {
+    "total": 2,
+    "by_source": {
+     "dl-bible-representation-learning": 1,
+     "techrraforming": 1
+    },
+    "examples": [
+     "https://wikidocs.net/202069",
+     "https://www.techrraforming.com/lectures/dynamics/friction-contact"
+    ]
+   }
+  },
+  "grasp": {
+   "파지": {
+    "total": 108,
+    "by_source": {
+     "robot-sw-engineer-exam": 14,
+     "robotics-tag": 17,
+     "techrraforming": 77
+    },
+    "examples": [
+     "https://wikidocs.net/475915",
+     "https://wikidocs.net/475928"
+    ]
+   },
+   "그래스프": {
+    "total": 5,
+    "by_source": {
+     "techrraforming": 5
+    },
+    "examples": [
+     "https://www.techrraforming.com/lectures/manipulation/pick-and-place"
+    ]
+   }
+  },
+  "gripper": {
+   "그리퍼": {
+    "total": 61,
+    "by_source": {
+     "robot-sw-engineer-exam": 15,
+     "robotics-tag": 30,
+     "techrraforming": 16
+    },
+    "examples": [
+     "https://wikidocs.net/475911",
+     "https://wikidocs.net/475925"
+    ]
+   }
+  },
+  "force closure": {
+   "포스 클로저": {
+    "total": 2,
+    "by_source": {
+     "techrraforming": 2
+    },
+    "examples": [
+     "https://www.techrraforming.com/lectures/dynamics/friction-contact"
+    ]
+   },
+   "force closure": {
+    "total": 1,
+    "by_source": {
+     "techrraforming": 1
+    },
+    "examples": [
+     "https://www.techrraforming.com/lectures/dynamics/friction-contact"
+    ]
+   }
+  },
+  "form closure": {
+   "폼 클로저": {
+    "total": 1,
+    "by_source": {
+     "techrraforming": 1
+    },
+    "examples": [
+     "https://www.techrraforming.com/lectures/dynamics/friction-contact"
+    ]
+   }
+  },
+  "wrench space": {},
+  "convex hull": {},
+  "convex (any use of 볼록)": {
+   "볼록": {
+    "total": 16,
+    "by_source": {
+     "robotics-tag": 6,
+     "jinyongjeong-blog": 1,
+     "techrraforming": 9
+    },
+    "examples": [
+     "https://ttlab.hopto.org/blog/electronics/2026-08-02-math-you-need-for-robotics",
+     "https://jinyongjeong.github.io/2020/06/19/SLAM-Opencv-Camera-model-%EC%A0%95%EB%A6%AC/"
+    ]
+   }
+  },
+  "cone": {
+   "원뿔": {
+    "total": 9,
+    "by_source": {
+     "robotics-tag": 1,
+     "techrraforming": 8
+    },
+    "examples": [
+     "https://ttlab.hopto.org/blog/ai-papers/2026-06-29-humanoid-robot-whole-body-control",
+     "https://www.techrraforming.com/lectures/manipulation/grasp-planning"
+    ]
+   },
+   "원추": {
+    "total": 3,
+    "by_source": {
+     "techrraforming": 3
+    },
+    "examples": [
+     "https://www.techrraforming.com/lectures/sensor-fusion/particle-filter"
+    ]
+   }
+  },
+  "pyramid": {
+   "피라미드": {
+    "total": 7,
+    "by_source": {
+     "dl-bible-representation-learning": 3,
+     "robotics-tag": 4
+    },
+    "examples": [
+     "https://wikidocs.net/202069",
+     "https://ttlab.hopto.org/blog/ai-papers/2026-06-29-robot-safety-and-alignment"
+    ]
+   }
+  },
+  "polyhedron": {
+   "다면체": {
+    "total": 1,
+    "by_source": {
+     "techrraforming": 1
+    },
+    "examples": [
+     "https://www.techrraforming.com/lectures/manipulation/grasp-planning"
+    ]
+   }
+  },
+  "moment (of a force)": {
+   "모멘트": {
+    "total": 18,
+    "by_source": {
+     "python-ecosystem": 1,
+     "robotics-tag": 2,
+     "techrraforming": 15
+    },
+    "examples": [
+     "https://wikidocs.net/227903",
+     "https://ttlab.hopto.org/blog/ai-papers/2026-06-29-humanoid-robot-whole-body-control"
+    ]
+   }
+  },
+  "torque": {
+   "토크": {
+    "total": 323,
+    "by_source": {
+     "robot-sw-engineer-exam": 179,
+     "python-ecosystem": 7,
+     "robotics-tag": 112,
+     "techrraforming": 25
+    },
+    "examples": [
+     "https://wikidocs.net/475911",
+     "https://wikidocs.net/475916"
+    ]
+   }
+  },
+  "inclined plane": {},
+  "linear programming": {
+   "선형 계획법": {
+    "total": 1,
+    "by_source": {
+     "python-ecosystem": 1
+    },
+    "examples": [
+     "https://wikidocs.net/345049"
+    ]
+   }
   }
  }
 }

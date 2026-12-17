@@ -38,6 +38,15 @@ const WIDGETS: Record<string, () => Promise<ComponentType>> = {
   CSpaceDistanceMaps: async () =>
     (await import("../src/cspace-distance")).CSpaceDistanceMaps,
   CSpaceAStar: async () => (await import("../src/cspace-search")).CSpaceAStar,
+  CoulombFriction: async () =>
+    (await import("../src/coulomb-friction")).CoulombFriction,
+  FrictionConeSide: async () =>
+    (await import("../src/friction-cone-side")).FrictionConeSide,
+  FrictionPyramid: async () =>
+    (await import("../src/friction-pyramid")).FrictionPyramid,
+  WrenchCone: async () => (await import("../src/wrench-cone")).WrenchCone,
+  TwoFingerGrasp: async () =>
+    (await import("../src/two-finger-grasp")).TwoFingerGrasp,
 }
 
 /** The other widgets the lessons use, rendered as the lessons render them. */
