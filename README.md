@@ -49,6 +49,8 @@ Modern Robotics(Northwestern University)와 Deep Learning(deeplearningbook.org)�
 
 좁은 화면에서는 Next.js 판의 위쪽 **수업 목록**과 **이 페이지의 목차**를 눌러 펼칩니다. Docusaurus 판은 왼쪽 위 메뉴 버튼을 씁니다. 머리글의 **Docusaurus 판**, **Next.js 판** 링크로 두 사이트를 오갑니다.
 
+두 사이트에서 링크나 그림에 마우스를 잠시 올리거나 **Tab** 키로 초점을 옮기면 미리보기가 열립니다. **Esc** 키로 닫을 수 있습니다. [Floating UI](https://floating-ui.com/docs/react)가 화면 안에서 미리보기 위치를 조절합니다. 수업 요약과 외부 자료 설명은 빌드할 때 수업 원문과 `content/lessons/sources.md`에서 가져옵니다. 미리보기를 위해 외부 웹 페이지를 요청하지 않습니다.
+
 push한 뒤 사이트에 반영되기까지 몇 분 걸립니다. 진행 상황은 저장소의 Actions 탭이나 다음 명령으로 봅니다.
 
 ```bash

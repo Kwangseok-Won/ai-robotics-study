@@ -1,4 +1,7 @@
 import { useState, type ReactNode } from "react"
+import { usePluginData } from "@docusaurus/useGlobalData"
+import { LessonPreviews } from "@workspace/widgets/lesson-previews"
+import type { PreviewIndex } from "@workspace/widgets/preview-index"
 import {
   StyleRegistry,
   createStyleRegistry,
@@ -18,11 +21,13 @@ function ServerStyles() {
 
 /** Wraps the whole site (Docusaurus swizzle "wrap" of @theme/Root). */
 export default function Root({ children }: { children: ReactNode }) {
+  const previews = usePluginData("lesson-previews") as PreviewIndex
   // One registry per server render: the lazy initial state creates it only once.
   const [registry] = useState(() => createStyleRegistry())
   return (
     <StyleRegistry registry={registry}>
       {children}
+      <LessonPreviews index={previews} />
       <ServerStyles />
     </StyleRegistry>
   )

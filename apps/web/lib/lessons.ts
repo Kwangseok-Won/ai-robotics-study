@@ -12,12 +12,17 @@ import rehypeSlug from "rehype-slug"
 import remarkDirective from "remark-directive"
 import remarkGfm from "remark-gfm"
 import remarkMath from "remark-math"
+import { buildPreviewIndex } from "@workspace/widgets/preview-index"
 import { remarkLessonCode } from "@workspace/widgets/remark-lesson-code"
 
 import { remarkCallouts } from "./remark-callouts"
 
 /** Lessons are shared with apps/docs (Docusaurus); see content/lessons. */
 const CONTENT_DIR = path.join(process.cwd(), "..", "..", "content", "lessons")
+
+export function lessonPreviews() {
+  return buildPreviewIndex(CONTENT_DIR)
+}
 
 export interface LessonMeta {
   /** URL segment under /lessons; the intro page uses "". */

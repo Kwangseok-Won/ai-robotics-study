@@ -71,6 +71,7 @@ export function TextbookFigure({ number }: { number: keyof typeof figures }) {
       <div className={panels.length === 1 ? "panels single" : "panels"}>
         {panels.map(({ image, width, height, alt }, index) => (
           <img
+            tabIndex={0}
             key={`${number}-${index}`}
             src={typeof image === "string" ? image : image.src}
             width={width}

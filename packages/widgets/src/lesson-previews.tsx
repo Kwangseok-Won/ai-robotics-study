@@ -1,0 +1,287 @@
+"use client"
+
+import { useEffect, useId, useState } from "react"
+import {
+  autoUpdate,
+  flip,
+  FloatingPortal,
+  hide,
+  inline,
+  offset,
+  shift,
+  size,
+  useFloating,
+} from "@floating-ui/react"
+
+import {
+  previewTarget,
+  readPreview,
+  type Preview,
+  type Trigger,
+} from "./preview-content"
+import type { PreviewIndex } from "./preview-index"
+
+type Active = { target: Trigger; preview: Preview }
+
+function inPreview(node: EventTarget | null) {
+  return node instanceof Element && node.closest("[data-lesson-preview]")
+}
+
+// One set of listeners also covers client-side navigation, links created by
+// either theme, and <img> rendered by components inside the MDX.
+function usePreview(index: PreviewIndex) {
+  const [active, setActive] = useState<Active | null>(null)
+
+  useEffect(() => {
+    let pending: number | undefined
+    let touch = false
+    let hovered: Trigger | null = null
+    let dismissed: Trigger | null = null
+    function close() {
+      window.clearTimeout(pending)
+      setActive(null)
+    }
+    function show(target: Trigger) {
+      if (target.isConnected)
+        setActive({ target, preview: readPreview(target, index) })
+    }
+    function enter(event: MouseEvent) {
+      if (touch) return
+      if (inPreview(event.target)) {
+        window.clearTimeout(pending)
+        return
+      }
+      const target = previewTarget(event.target)
+      hovered = target
+      if (target !== dismissed) dismissed = null
+      if (
+        !target ||
+        target === dismissed ||
+        target === previewTarget(event.relatedTarget)
+      )
+        return
+      close()
+      pending = window.setTimeout(() => show(target), 300)
+    }
+    function leave(event: MouseEvent) {
+      const target = previewTarget(event.target)
+      if (!target && !inPreview(event.target)) return
+      if (
+        inPreview(event.relatedTarget) ||
+        (target && target === previewTarget(event.relatedTarget))
+      )
+        return
+      window.clearTimeout(pending)
+      // Leave enough time to cross the gap from the reference to the card.
+      pending = window.setTimeout(close, 180)
+    }
+    function focus(event: FocusEvent) {
+      close()
+      const target = previewTarget(event.target)
+      if (!touch && target?.matches(":focus-visible")) show(target)
+    }
+    function key(event: KeyboardEvent) {
+      touch = false
+      if (event.key === "Escape") {
+        // Removing a large image popup can send mouseover again to the
+        // image under it. Require a genuine re-entry after Escape.
+        dismissed = hovered
+        close()
+      }
+    }
+    function pointer(event: PointerEvent) {
+      touch = event.pointerType === "touch"
+      if (touch || event.type === "pointerdown") close()
+    }
+
+    const controller = new AbortController()
+    const options = { signal: controller.signal, capture: true }
+    document.addEventListener("pointerover", pointer, options)
+    document.addEventListener("pointerdown", pointer, options)
+    document.addEventListener("mouseover", enter, options)
+    document.addEventListener("mouseout", leave, options)
+    document.addEventListener("focusin", focus, options)
+    document.addEventListener("focusout", close, options)
+    document.addEventListener("keydown", key, options)
+    document.addEventListener("click", close, options)
+    window.addEventListener("blur", close, options)
+    window.addEventListener("popstate", close, options)
+    window.addEventListener("hashchange", close, options)
+    return () => {
+      controller.abort()
+      window.clearTimeout(pending)
+    }
+  }, [index])
+
+  return active
+}
+
+function PreviewCard({ target, preview }: Active) {
+  const id = useId()
+  const image = target instanceof HTMLImageElement
+  const side =
+    image || (window.innerWidth >= 900 && target.closest("aside,nav"))
+  const { refs, floatingStyles, isPositioned, middlewareData } = useFloating({
+    elements: { reference: target },
+    placement: side ? "right" : "bottom",
+    strategy: "fixed",
+    whileElementsMounted: autoUpdate,
+    middleware: [
+      inline(),
+      offset(10),
+      flip({
+        padding: 12,
+        crossAxis: false,
+        fallbackPlacements: side ? ["left", "bottom", "top"] : ["top"],
+      }),
+      // A citation must remain clickable even with a large PDF thumbnail on a short screen.
+      shift({ padding: 12, crossAxis: image }),
+      !image &&
+        size({
+          padding: 12,
+          apply({ availableHeight, elements }) {
+            elements.floating.style.setProperty(
+              "--preview-height",
+              Math.max(0, Math.floor(availableHeight)) + "px"
+            )
+          },
+        }),
+      hide(),
+    ],
+  })
+
+  useEffect(() => {
+    const previous = target.getAttribute("aria-describedby")
+    target.setAttribute("aria-describedby", previous ? previous + " " + id : id)
+    return () => {
+      if (previous === null) target.removeAttribute("aria-describedby")
+      else target.setAttribute("aria-describedby", previous)
+    }
+  }, [target, id])
+
+  return (
+    <FloatingPortal>
+      <div
+        ref={refs.setFloating}
+        id={id}
+        role="tooltip"
+        data-lesson-preview={image ? "image" : "link"}
+        className="preview"
+        style={{
+          ...floatingStyles,
+          pointerEvents:
+            image && target.closest("a,button") ? "none" : undefined,
+          visibility:
+            !isPositioned || middlewareData.hide?.referenceHidden
+              ? "hidden"
+              : "visible",
+        }}
+      >
+        <div className="meta">
+          <span>{preview.label}</span>
+          {preview.detail && <small>{preview.detail}</small>}
+        </div>
+        {preview.images?.length ? (
+          <div className="images">
+            {preview.images.map((src) => (
+              <img key={src} src={src} alt="" />
+            ))}
+          </div>
+        ) : null}
+        <strong>{preview.title}</strong>
+        {preview.description && <p>{preview.description}</p>}
+        <style jsx>{`
+          .preview {
+            box-sizing: border-box;
+            z-index: 1500;
+            padding: 14px 16px;
+            border: 1px solid color-mix(in srgb, currentColor 18%, transparent);
+            border-radius: 13px;
+            background: var(--popover, var(--ifm-background-surface-color));
+            color: var(--popover-foreground, var(--ifm-font-color-base));
+            box-shadow:
+              0 10px 38px #07172d26,
+              0 2px 6px #07172d12;
+            width: min(23rem, calc(100vw - 24px));
+            max-height: min(calc(100dvh - 24px), var(--preview-height, 100vh));
+            overflow: auto;
+            font-size: 0.93rem;
+            line-height: 1.52;
+            word-break: keep-all;
+            overflow-wrap: anywhere;
+            text-align: left;
+          }
+          .preview[data-lesson-preview="image"] {
+            width: min(39rem, calc(100vw - 24px));
+          }
+          .meta {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            margin-bottom: 8px;
+          }
+          .meta span {
+            flex: none;
+            font-size: 0.78rem;
+            font-weight: 650;
+            padding: 2px 7px;
+            color: var(--ifm-color-primary, #155e75);
+            background: color-mix(in srgb, currentColor 9%, transparent);
+            border-radius: 5px;
+          }
+          :global(.dark) .meta span {
+            color: #88dcfa;
+          }
+          small {
+            font-size: 0.8rem;
+            overflow: hidden;
+            text-overflow: ellipsis;
+            white-space: nowrap;
+          }
+          strong {
+            display: block;
+            font-size: 1.02rem;
+            font-weight: 650;
+          }
+          p {
+            margin: 6px 0 0;
+            font-size: 0.91rem;
+            line-height: 1.6;
+          }
+          .images {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            gap: 4px;
+            margin-bottom: 10px;
+          }
+          img {
+            display: block;
+            min-width: 0;
+            width: 100%;
+            max-height: clamp(
+              64px,
+              calc(var(--preview-height, 100vh) - 116px),
+              32vh
+            );
+            object-fit: contain;
+            border-radius: 6px;
+          }
+          .preview[data-lesson-preview="image"] img {
+            max-height: min(65vh, 38rem);
+          }
+          @media print {
+            .preview {
+              display: none;
+            }
+          }
+        `}</style>
+      </div>
+    </FloatingPortal>
+  )
+}
+
+export function LessonPreviews({ index }: { index: PreviewIndex }) {
+  const active = usePreview(index)
+  return active ? <PreviewCard {...active} /> : null
+}
