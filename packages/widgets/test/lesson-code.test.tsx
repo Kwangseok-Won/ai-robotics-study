@@ -62,7 +62,10 @@ it("includes each lesson script in a disclosure and preserves its contents", () 
   for (const file of readdirSync(lessons).filter((name) =>
     /\.mdx?$/.test(name)
   )) {
-    const tree = parser.parse(readFileSync(new URL(file, lessons), "utf8"))
+    const content = readFileSync(new URL(file, lessons), "utf8")
+    // Reference lists and the glossary contain no lesson scripts.
+    if (!content.includes("content/lessons/code/")) continue
+    const tree = parser.parse(content)
     remarkLessonCode()(tree)
     visit(tree, "mdxJsxFlowElement", (node) => {
       if (node.name !== "LessonCode") return

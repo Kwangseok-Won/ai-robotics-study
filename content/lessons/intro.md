@@ -35,6 +35,7 @@ description: AI 로보틱스 학습 노트의 구성과 읽는 방법을 안내�
 
 ## 보충 수업
 
+- [가상 퍼텐셜 필드로 길 찾기](/lessons/virtual-potential-fields)
 - [LQR과 MPC는 언제 같은 입력을 고를까?](/lessons/lqr-mpc)
 
 ## 용어

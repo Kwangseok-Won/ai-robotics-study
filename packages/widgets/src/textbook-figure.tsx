@@ -5,6 +5,7 @@ import exercise from "./modern-robotics/figure-4-12.webp"
 
 import workspace from "./modern-robotics/figure-6-1a.webp"
 import triangle from "./modern-robotics/figure-6-1b.webp"
+import potential from "./modern-robotics/figure-10-21.webp"
 
 const figures = {
   "2.13": {
@@ -46,6 +47,18 @@ const figures = {
         width: 744,
         height: 742,
         alt: "그림 6.1(b). 두 링크와 목표점까지의 선분이 이루는 삼각형에 밑동의 각 α, 팔꿈치 안쪽 각 β, 목표 방향각 γ가 표시되어 있습니다.",
+      },
+    ],
+  },
+  "10.21": {
+    page: 388,
+    pdfPage: 406,
+    panels: [
+      {
+        image: potential,
+        width: 1072,
+        height: 1018,
+        alt: "왼쪽에 작은 원 두 개, 오른쪽 아래에 큰 원 하나가 있습니다. 가운데 더하기 기호가 목표입니다. 퍼텐셜의 높이, 등고선과 힘의 방향을 비교하면 작은 원 두 개 왼쪽에도 주변보다 낮은 곳이 보입니다.",
       },
     ],
   },

@@ -24,10 +24,10 @@ description: 수업을 만들 때 참고한 사이트를 도메인별로 모으�
 
 | 도메인                          | 자료                                                                 | 쓴 수업                               |
 | ------------------------------- | -------------------------------------------------------------------- | ------------------------------------- |
-| hades.mech.northwestern.edu     | Modern Robotics 교재 PDF(2017년 5월 공개본), 영상 목록, 정오표       | 수업 1, 2, 3, 4, 5, 6, 7 및 제어 보충 |
-| modernrobotics.northwestern.edu | Modern Robotics 강의 사이트(영상마다 대본이 있음)                    | 수업 4, 5, 6, 7 및 제어 보충          |
+| hades.mech.northwestern.edu     | Modern Robotics 교재 PDF(2017년 5월 공개본), 영상 목록, 정오표       | 수업 1, 2, 3, 4, 5, 6, 7 및 보충 수업 |
+| modernrobotics.northwestern.edu | Modern Robotics 강의 사이트(영상마다 대본이 있음)                    | 수업 4, 5, 6, 7 및 보충 수업          |
 | www.youtube.com, youtu.be       | Modern Robotics 강의 영상(Northwestern 공식 재생목록)                | 수업 1, 2, 3, 4                       |
-| github.com                      | Modern Robotics 라이브러리(NxRLab/ModernRobotics, MIT 라이선스)      | 수업 1, 2, 3, 4, 5, 6, 7 및 제어 보충 |
+| github.com                      | Modern Robotics 라이브러리(NxRLab/ModernRobotics, MIT 라이선스)      | 수업 1, 2, 3, 4, 5, 6, 7 및 보충 수업 |
 | www.deeplearningbook.org        | Deep Learning 교재                                                   | 수업 1, 3, 4                          |
 | github.com                      | Deep Learning 교재의 PDF 인쇄본(janishar/mit-deep-learning-book-pdf) | 수업 1, 3, 4                          |
 
@@ -43,6 +43,9 @@ description: 수업을 만들 때 참고한 사이트를 도메인별로 모으�
   - 예제 6.1의 표(2017년판 232쪽)는 둘째 반복($i = 2$)의 $\mathcal{V}_b$를 $(-0.004, 0.000, -0.004)$로 적었습니다. Octave 8.4.0에서 저장소의 `IKinBody`와 같은 반복을 하면 $(-0.003486, 0.000349, -0.003486)$이고, 셋째 자리에서 반올림하면 $-0.003$입니다. 교재처럼 반올림한 $T_{sd}$로 계산해도 $(-0.003495, 0.000348, -0.003474)$입니다. 셋째 자리의 반올림 차이이고, 세 번 반복한 뒤 허용 오차 안에 든다는 결론은 같습니다.
 - 틀린 곳: 2017년판 예제 4.1(4.1.2절)의 표는 관절 3의 $v_3$을 $(0, L_2, 0)$으로 적었습니다. 바로 위 본문의 계산 $v_3 = -\omega_3 \times q_3 = (0, -L_2, 0)$이 맞습니다. 개정판의 표는 고쳐져 있습니다.
 - 틀린 곳: 부록 D(Optimization and Lagrange Multipliers)의 마지막 예는 2017년판 598쪽, 개정판 600쪽에 있습니다. 등식 제약 $Ax = b$ 아래에서 $\frac{1}{2}x^{\mathsf T}Qx + c^{\mathsf T}x$를 최소로 만드는 문제입니다. 교재는 필요조건 $Qx + A^{\mathsf T}\lambda = -c$, $Ax = b$의 해를 $x = Gb + (I - GA)Q^{-1}c$, $\lambda = Bb + BAQ^{-1}c$로 적었습니다. 여기서 $B = (AQ^{-1}A^{\mathsf T})^{-1}$, $G = Q^{-1}A^{\mathsf T}B$입니다. 필요조건을 직접 풀면 $x = Gb - (I - GA)Q^{-1}c$, $\lambda = -Bb - BAQ^{-1}c$입니다. 교재의 해를 넣으면 $Ax = b$는 성립합니다. 그러나 $Qx + A^{\mathsf T}\lambda$는 $2A^{\mathsf T}Bb + c$가 되어 $-c$와 다릅니다. 2026년 12월 5일에 임의의 $Q$, $A$, $b$, $c$로 필요조건의 연립방정식을 풀어 비교했고, 고친 식과 일치했습니다. 같은 문단의 $Q \in \mathbb{R}^n$은 $Q \in \mathbb{R}^{n \times n}$이 맞습니다. positive-definite의 조건 $x^{\mathsf T}Qx > 0$도 $x \ne 0$인 $x$에만 요구합니다. 두 판의 정오표에는 이 항목이 없습니다(2026년 12월 5일 확인).
+- [가상 퍼텐셜 필드 실습](/lessons/virtual-potential-fields)은 [10.6절 영상과 대본](https://modernrobotics.northwestern.edu/nu-gm-book-resource/10-6-virtual-potential-fields/)(5분 9초)과 [2017년판 386\~392쪽](https://hades.mech.northwestern.edu/images/7/7f/MR.pdf#page=404)(PDF 404\~410쪽)을 따릅니다. 영상 페이지의 HTML을 읽고 두 판의 PDF에서 10.6절 전체를 대조했습니다. 388쪽 그림 10.21은 세 장애물의 예입니다. 수업에서는 장애물을 둘로 줄이고 389쪽 식 (10.5) 아래의 영향 범위가 있는 퍼텐셜을 씁니다.
+  - 대본 셋째 문단에서 힘과 기울기가 같다고 하는 부분에는 음수가 빠져 있습니다. 둘째 문단과 교재의 $F=-\nabla P$를 따릅니다. [2017년판 정오표 10장](https://hades.mech.northwestern.edu/index.php/Modern_Robotics_Errata,_First_Edition_Version_1#Chapter_10)은 387쪽 식 (10.4)와 10.6.4절의 감쇠 항을 $-B\dot q$로 고칩니다.
+  - [개정판 정오표 10장](https://hades.mech.northwestern.edu/index.php/Modern_Robotics_Errata#Chapter_10)은 10.6.3절 두 번째 표시식의 미분 변수를 고칩니다. 제어점의 위치로 미분해야 그 점에 작용하는 힘을 얻습니다. 처음부터 $q$로 미분하면 자코비안의 전치가 이미 들어 있습니다.
 - 수업 5, 6의 쪽: 2017년판의 PDF 쪽은 인쇄된 쪽에 18을 더한 값입니다. 수업 5는 1장 3쪽, 정의 2.1(12쪽), 2.3절(23\~28쪽), 표 2.2(26쪽), 2.5절의 workspace 정의(33쪽), 10.1절(353쪽), 10.2.1절과 그림 10.2(358\~359쪽), 연습문제 10.2(398쪽)를 인용합니다. 수업 6은 10.2.3절(364쪽), 10.2.4절과 Algorithm 10.1(365\~368쪽), 10.4절(369\~370쪽), 그림 10.10과 10.11(371쪽), 10.6.2절(389쪽)을 인용합니다. 개정판의 쪽은 아직 비교하지 않았습니다.
 - 수업 5, 6과 정오표: 2026년 12월 8일에 두 정오표를 다시 끝까지 읽었습니다. 이날은 위키의 API와 curl이 HTTP 403을 돌려주었고, headless Chromium으로는 열렸습니다. 2017년판 정오표의 2장 항목은 명제 2.2(Grübler 공식)와 예제 2.3의 철자이고, 10장 항목은 식 (10.4)와 10.6.4절의 부호입니다. 개정판 정오표의 2장 항목은 그림 2.9의 왼쪽 그림에서 굵은 선분이 b의 괄호 밖으로 나가면 안 된다는 것이고, 10장 항목은 10.6.3절의 식입니다. 수업 5는 그림 2.9를 열린 구간과 직선의 위상이 같다는 설명에만 씁니다. 아래 수업 5, 6의 틀린 곳은 두 정오표에 없습니다.
 - 틀린 곳(수업 5): 2017년판 25쪽(2.3.1절)은 3차원 공간 속 강체의 형상공간을 $\mathbb{R}^3 \times S^2 \times S^1$로, 28쪽 각주 4는 회전 전체의 공간을 $S^2 \times S^1$로 씁니다. 차원 6은 맞지만 위상이 다릅니다. $SO(3)$는 3차원 실사영공간 $\mathbb{RP}^3$과 위상이 같고 기본군(fundamental group)의 원소가 2개입니다. $S^2 \times S^1$의 기본군은 정수 전체 $\mathbb{Z}$입니다(아래 영문 위키백과 3D rotation group). 영문 위키백과 Configuration space (physics), WPI RBE 550 L06 10쪽, Illinois ECE 470 1강의 5번 슬라이드는 $\mathbb{R}^3 \times SO(3)$로 씁니다. 수업 5는 이 내용을 경고 상자에 실었습니다.
@@ -135,6 +138,7 @@ description: 수업을 만들 때 참고한 사이트를 도메인별로 모으�
 | [Friction](https://en.wikipedia.org/w/index.php?title=Friction&oldid=1390799154)                                                                      | 1390799154 (2026-12-11) | 수업 7    |
 | [Linear-quadratic regulator](https://en.wikipedia.org/w/index.php?title=Linear%E2%80%93quadratic_regulator&oldid=1390720089#Model_predictive_control) | 1390720089 (2026-12-10) | 제어 보충 |
 | [Model predictive control](https://en.wikipedia.org/w/index.php?title=Model_predictive_control&oldid=1380354265#MPC_vs._LQR)                          | 1380354265 (2026-10-15) | 제어 보충 |
+| [Motion planning](https://en.wikipedia.org/w/index.php?title=Motion_planning&oldid=1389936419#Artificial_potential_fields)                            | 1389936419 (2026-12-06) | 경로 보충 |
 | [CodeMirror](https://en.wikipedia.org/w/index.php?title=CodeMirror&oldid=1388572542)                                                                  | 1388572542 (2026-11-28) | 학습 안내 |
 
 - Robotics 문서는 학습자가 2026년 12월 5일에 보충 자료로 추가했습니다. 로봇공학 전체를 개관하는 문서입니다. 로봇 설계의 네 요소(power source, mechanical construction, control system, software), 응용 분야, 고용 문제, 연구 분야를 다룹니다. 수업 1의 더 읽을거리에 넣었습니다. 수업 2(행렬 지수)와 직접 이어지는 내용은 없습니다.
@@ -212,6 +216,7 @@ description: 수업을 만들 때 참고한 사이트를 도메인별로 모으�
   - 틀린 곳: 첫 문단은 휴리스틱이 최적이라는 보장 없이 쓸 만한 방법이라고 쓰지만, 다른 문단은 "Heuristics are strategies based on rules to generate optimal decisions, like the anchoring effect"라고 써서 서로 맞지 않습니다.
 - A* search algorithm: 의사 코드 아래의 문장(허용적이지만 일관적이지 않은 휴리스틱에서는 다시 여는 것이 가장 짧은 경로를 보장하는 데 꼭 필요하다는 것)을 수업 6의 반례 절에 인용했습니다. 교재 366쪽의 문장과 다른 곳은 위 교재 절에 적었습니다.
 - Admissible heuristic, Consistent heuristic: 두 정의와 "While all consistent heuristics are admissible, not all admissible heuristics are consistent."를 수업 6에 썼습니다. Consistent heuristic 문서는 $h(G) = 0$도 조건에 넣습니다.
+- [가상 퍼텐셜 필드 실습](/lessons/virtual-potential-fields)에서는 Motion planning 문서를 고정 링크로 받아 끝까지 읽었습니다. Artificial potential fields 절에서 목표 바깥의 지역 최솟값과 최단 경로를 보장하지 못하는 한계를 확인했습니다. Free space 절과 Obstacle space 절의 장애물 영역 설명이 서로 맞지 않습니다. 형상공간에서 자유 공간의 여집합이 장애물 영역입니다.
 - [LQR과 MPC 보충 수업](/lessons/lqr-mpc)을 위해 두 문서의 HTML과 수식을 끝까지 읽고 판 번호와 절의 링크를 대조했습니다.
   - Linear-quadratic regulator의 Model predictive control 절은 유한 구간 LQR에서 첫 입력만 실행하고 구간을 옮겨 다시 푸는 방법을 MPC의 한 형태로 설명합니다. 유한 구간에서는 남은 구간 수에 따라 피드백 이득을 바꿀 수 있습니다.
   - Model predictive control의 MPC vs. LQR 절은 LQR이 입력 주파수와 오차 사이의 균형을 잡는다고 적습니다. 표준 LQR의 $u^{\mathsf T}Ru$는 입력의 크기에 주는 비용입니다. 입력 변화량에 주는 비용은 별도로 정합니다. 안정성과 최적성은 모델, 비용, 제약과 예측 길이를 확인한 뒤 비교해야 합니다.
@@ -374,6 +379,13 @@ University of Illinois Urbana-Champaign의 Svetlana Lazebnik이 강의 자료를
 
 - Columbia University COMS W4733, 2017년 가을. [강의 5](https://www.cs.columbia.edu/~allen/F17/NOTES/Lecture_5_rev_3.pdf)는 ETH Zürich ASL의 카메라와 스테레오 비전 자료입니다. PDF 93쪽을 읽었습니다.
 - 수업 3에서 25쪽과 48쪽의 ray를 다룹니다. 33쪽의 $(u_0,v_0)$는 principal point입니다. 카메라 중심은 3차원 공간의 점입니다. 39쪽의 배율은 카메라 좌표의 $Z_c$입니다. 월드 좌표의 $Z_w$는 카메라의 자세에 따라 이 값과 다를 수 있습니다.
+- 같은 학기 [11월 28일 강의 23](https://www.cs.columbia.edu/~allen/F17/notes.html)의 [Potential Field Path Planning](https://www.cs.columbia.edu/~allen/F17/NOTES/potentialfield.pdf)을 curl로 받았습니다. pdftotext로 19쪽을 읽고, 그림과 이미지로 들어간 수식은 pdftoppm으로 확인했습니다.
+- [가상 퍼텐셜 필드 실습](/lessons/virtual-potential-fields)에서 7쪽의 안장점, 13쪽의 합력, 15쪽의 경사하강법, 16\~17쪽의 U자 모양 장애물을 다룹니다. 4쪽과 9쪽에서 기울기로 힘과 속도를 설명할 때 음수가 빠져 있습니다. 5쪽, 13쪽, 15쪽의 부호를 씁니다. 목표까지의 거리를 그대로 퍼텐셜로 쓰면 목표 밖에서 기울기의 크기가 일정하고 방향은 위치에 따라 바뀝니다.
+
+### www.cs.mcgill.ca
+
+- McGill University COMP 765 Spatial Representation and Mobile Robotics의 프로젝트 보고서입니다. Hani Safadi의 [Local Path Planning Using Virtual Potential Field](https://www.cs.mcgill.ca/~hsafad/robotics/)는 2007년 4월 18일 작성됐습니다. 학기는 따로 적혀 있지 않습니다. 끝에 슬래시를 붙인 주소에서 curl로 HTML을 받아 Windows-1252로 읽었습니다. 그림과 Java 부록도 확인했습니다.
+- 2절의 장애물 퍼텐셜에는 목표까지 거리의 제곱이 곱해져 있습니다. [가상 퍼텐셜 필드 실습](/lessons/virtual-potential-fields)에는 3절의 보조 힘, 5절의 짧은 벽과 긴 벽 비교, 6절의 한계를 반영했습니다. 2절의 $F=-\nabla U$ 다음 성분 표기에는 음수가 빠져 있습니다. 부록의 `Robot.updatePosition`도 3절의 빈 공간 방향을 그대로 계산하지 않고 조건에 따라 속도 성분을 바꿉니다.
 
 ### www.cse.psu.edu
 
