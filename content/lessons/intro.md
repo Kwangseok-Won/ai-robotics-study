@@ -27,6 +27,10 @@ description: AI 로보틱스 학습 노트의 구성과 읽는 방법을 안내�
 6. [격자 탐색의 휴리스틱과 거리](/lessons/grid-search-heuristics)
 7. [마찰 원뿔과 force closure](/lessons/friction-cone)
 
+## 보충 수업
+
+- [LQR과 MPC는 언제 같은 입력을 고를까?](/lessons/lqr-mpc)
+
 ## 용어
 
 용어는 로봇소프트웨어개발기사 수험서, 로봇공학 블로그, 딥러닝 자료에서 실제로 쓰는 표기를 따릅니다.

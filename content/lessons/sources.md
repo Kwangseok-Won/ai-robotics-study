@@ -22,14 +22,14 @@ description: 수업을 만들 때 참고한 사이트를 도메인별로 모으�
 
 ## 교재
 
-| 도메인                          | 자료                                                                 | 쓴 수업                  |
-| ------------------------------- | -------------------------------------------------------------------- | ------------------------ |
-| hades.mech.northwestern.edu     | Modern Robotics 교재 PDF(2017년 5월 공개본), 영상 목록, 정오표       | 수업 1, 2, 3, 4, 5, 6, 7 |
-| modernrobotics.northwestern.edu | Modern Robotics 강의 사이트(영상마다 대본이 있음)                    | 수업 4, 5, 6, 7          |
-| www.youtube.com, youtu.be       | Modern Robotics 강의 영상(Northwestern 공식 재생목록)                | 수업 1, 2, 3, 4          |
-| github.com                      | Modern Robotics 라이브러리(NxRLab/ModernRobotics, MIT 라이선스)      | 수업 1, 2, 3, 4, 5, 6, 7 |
-| www.deeplearningbook.org        | Deep Learning 교재                                                   | 수업 1, 3, 4             |
-| github.com                      | Deep Learning 교재의 PDF 인쇄본(janishar/mit-deep-learning-book-pdf) | 수업 1, 3, 4             |
+| 도메인                          | 자료                                                                 | 쓴 수업                               |
+| ------------------------------- | -------------------------------------------------------------------- | ------------------------------------- |
+| hades.mech.northwestern.edu     | Modern Robotics 교재 PDF(2017년 5월 공개본), 영상 목록, 정오표       | 수업 1, 2, 3, 4, 5, 6, 7 및 제어 보충 |
+| modernrobotics.northwestern.edu | Modern Robotics 강의 사이트(영상마다 대본이 있음)                    | 수업 4, 5, 6, 7 및 제어 보충          |
+| www.youtube.com, youtu.be       | Modern Robotics 강의 영상(Northwestern 공식 재생목록)                | 수업 1, 2, 3, 4                       |
+| github.com                      | Modern Robotics 라이브러리(NxRLab/ModernRobotics, MIT 라이선스)      | 수업 1, 2, 3, 4, 5, 6, 7 및 제어 보충 |
+| www.deeplearningbook.org        | Deep Learning 교재                                                   | 수업 1, 3, 4                          |
+| github.com                      | Deep Learning 교재의 PDF 인쇄본(janishar/mit-deep-learning-book-pdf) | 수업 1, 3, 4                          |
 
 - 판: 수업의 쪽수와 PDF 링크는 2017년 5월 3일 공개본(`MR.pdf`) 기준입니다. 위키의 [Modern Robotics](https://hades.mech.northwestern.edu/index.php/Modern_Robotics) 페이지가 지금 내려받게 하는 판은 2019년 12월 30일 개정판(`MR-v2.pdf`)입니다. 2026년 12월 4일에 수업 1, 2가 인용한 곳을 두 판에서 비교했습니다. 절, 식, 예제 번호와 PDF의 쪽 번호는 같습니다. 인쇄된 쪽 번호는 개정판이 2쪽 작습니다. 예를 들어 식 (4.14)는 2017년판 142쪽, 개정판 140쪽에 있습니다. 두 판의 목차(항목 200개)를 비교하면 쪽 차이는 위치마다 다릅니다. 3장부터 8.7절까지는 개정판이 2쪽 작습니다(8.4절만 1쪽). 8.8절부터는 개정판이 1\~2쪽 크고, 9장부터 13장까지는 2쪽 큽니다. 예를 들어 10.7절은 2017년판 392쪽, 개정판 394쪽입니다. 9장부터는 PDF의 쪽 번호도 4쪽 차이가 납니다. 그래서 쪽수를 다른 판으로 옮길 때는 그 판의 목차에서 다시 찾습니다.
 - 정오표: 2017년판은 [Modern Robotics Errata, First Edition Version 1](https://hades.mech.northwestern.edu/index.php/Modern_Robotics_Errata,_First_Edition_Version_1), 개정판은 [Modern Robotics Errata](https://hades.mech.northwestern.edu/index.php/Modern_Robotics_Errata)입니다. 수업 1, 2가 인용한 식과 예제에 해당하는 항목은 없습니다. 수업 3이 인용한 예제 3.19에는 항목이 있습니다. 2017년판 97쪽의 $T_{ce}$는 셋째 행 넷째 열을 $130/\sqrt{2}$로 적었고, 정오표는 $160/\sqrt{2}$가 맞다고 적습니다. 정오표는 이 예제에 $T_{ad}$가 필요 없다는 점도 덧붙입니다. 2026년 12월 5일에 Octave로 다시 계산해 $160/\sqrt{2}$를 얻었고, 개정판 95쪽은 고쳐져 있습니다.
@@ -101,38 +101,40 @@ description: 수업을 만들 때 참고한 사이트를 도메인별로 모으�
 영문 위키백과입니다.
 학습자가 2026년 12월 4일에 모든 수업의 참고 자료로 추가했습니다.
 
-| 문서                                                                                                                                         | 읽은 판                 | 수업      |
-| -------------------------------------------------------------------------------------------------------------------------------------------- | ----------------------- | --------- |
-| [Kinematics](https://en.wikipedia.org/w/index.php?title=Kinematics&oldid=1383498860)                                                         | 1383498860 (2026-11-03) | 수업 1    |
-| [Forward kinematics](https://en.wikipedia.org/w/index.php?title=Forward_kinematics&oldid=1384651947)                                         | 1384651947 (2026-11-09) | 수업 1    |
-| [Product of exponentials formula](https://en.wikipedia.org/w/index.php?title=Product_of_exponentials_formula&oldid=1356253030)               | 1356253030 (2026-05-26) | 수업 1    |
-| [Rodrigues' rotation formula](https://en.wikipedia.org/w/index.php?title=Rodrigues%27_rotation_formula&oldid=1371698922)                     | 1371698922 (2026-08-27) | 수업 2    |
-| [Axis-angle representation](https://en.wikipedia.org/w/index.php?title=Axis%E2%80%93angle_representation&oldid=1386424888)                   | 1386424888 (2026-11-18) | 수업 2    |
-| [Screw axis](https://en.wikipedia.org/w/index.php?title=Screw_axis&oldid=1379477737)                                                         | 1379477737 (2026-10-10) | 수업 2    |
-| [Robotics](https://en.wikipedia.org/w/index.php?title=Robotics&oldid=1389412634)                                                             | 1389412634 (2026-12-03) | 수업 1    |
-| [Outline of computer vision](https://en.wikipedia.org/w/index.php?title=Outline_of_computer_vision&oldid=1349613121)                         | 1349613121 (2026-04-18) | 수업 1    |
-| [Pose (computer vision)](https://en.wikipedia.org/w/index.php?title=Pose_%28computer_vision%29&oldid=1359658706)                             | 1359658706 (2026-06-16) | 수업 1, 3 |
-| [Feature (computer vision)](https://en.wikipedia.org/w/index.php?title=Feature_%28computer_vision%29&oldid=1380968617)                       | 1380968617 (2026-10-19) | 수업 1, 3 |
-| [Fundamental matrix (computer vision)](https://en.wikipedia.org/w/index.php?title=Fundamental_matrix_%28computer_vision%29&oldid=1388299003) | 1388299003 (2026-11-27) | 수업 2, 3 |
-| [Essential matrix](https://en.wikipedia.org/w/index.php?title=Essential_matrix&oldid=1388274755)                                             | 1388274755 (2026-11-27) | 수업 2, 3 |
-| [Pinhole camera model](https://en.wikipedia.org/w/index.php?title=Pinhole_camera_model&oldid=1364592852)                                     | 1364592852 (2026-07-17) | 수업 3    |
-| [Camera matrix](https://en.wikipedia.org/w/index.php?title=Camera_matrix&oldid=1308050758)                                                   | 1308050758 (2025-08-27) | 수업 3    |
-| [Camera resectioning](https://en.wikipedia.org/w/index.php?title=Camera_resectioning&oldid=1370686483)                                       | 1370686483 (2026-08-22) | 수업 3    |
-| [Epipolar geometry](https://en.wikipedia.org/w/index.php?title=Epipolar_geometry&oldid=1339202506)                                           | 1339202506 (2026-02-19) | 수업 3    |
-| [Perspective-n-Point](https://en.wikipedia.org/w/index.php?title=Perspective-n-Point&oldid=1361824110)                                       | 1361824110 (2026-06-30) | 수업 3    |
-| [Eight-point algorithm](https://en.wikipedia.org/w/index.php?title=Eight-point_algorithm&oldid=1379516489)                                   | 1379516489 (2026-10-10) | 수업 3    |
-| [Object detection](https://en.wikipedia.org/w/index.php?title=Object_detection&oldid=1385954532)                                             | 1385954532 (2026-11-16) | 수업 4    |
-| [You Only Look Once](https://en.wikipedia.org/w/index.php?title=You_Only_Look_Once&oldid=1388602079)                                         | 1388602079 (2026-11-29) | 수업 4    |
-| [Inverse kinematics](https://en.wikipedia.org/w/index.php?title=Inverse_kinematics&oldid=1380700181)                                         | 1380700181 (2026-10-17) | 수업 4    |
-| [Configuration space (physics)](https://en.wikipedia.org/w/index.php?title=Configuration_space_%28physics%29&oldid=1383107182)               | 1383107182 (2026-11-01) | 수업 5    |
-| [3D rotation group](https://en.wikipedia.org/w/index.php?title=3D_rotation_group&oldid=1387252307)                                           | 1387252307 (2026-11-23) | 수업 5    |
-| [Metric space](https://en.wikipedia.org/w/index.php?title=Metric_space&oldid=1382363198)                                                     | 1382363198 (2026-10-28) | 수업 6    |
-| [Distance transform](https://en.wikipedia.org/w/index.php?title=Distance_transform&oldid=1330308298)                                         | 1330308298 (2025-12-30) | 수업 6    |
-| [Heuristic](https://en.wikipedia.org/w/index.php?title=Heuristic&oldid=1389435946)                                                           | 1389435946 (2026-12-03) | 수업 6    |
-| [A* search algorithm](https://en.wikipedia.org/w/index.php?title=A*_search_algorithm&oldid=1389390175)                                       | 1389390175 (2026-12-03) | 수업 6    |
-| [Admissible heuristic](https://en.wikipedia.org/w/index.php?title=Admissible_heuristic&oldid=1376833995)                                     | 1376833995 (2026-09-26) | 수업 6    |
-| [Consistent heuristic](https://en.wikipedia.org/w/index.php?title=Consistent_heuristic&oldid=1307549552)                                     | 1307549552 (2025-08-24) | 수업 6    |
-| [Friction](https://en.wikipedia.org/w/index.php?title=Friction&oldid=1390799154)                                                             | 1390799154 (2026-12-11) | 수업 7    |
+| 문서                                                                                                                                                  | 읽은 판                 | 수업      |
+| ----------------------------------------------------------------------------------------------------------------------------------------------------- | ----------------------- | --------- |
+| [Kinematics](https://en.wikipedia.org/w/index.php?title=Kinematics&oldid=1383498860)                                                                  | 1383498860 (2026-11-03) | 수업 1    |
+| [Forward kinematics](https://en.wikipedia.org/w/index.php?title=Forward_kinematics&oldid=1384651947)                                                  | 1384651947 (2026-11-09) | 수업 1    |
+| [Product of exponentials formula](https://en.wikipedia.org/w/index.php?title=Product_of_exponentials_formula&oldid=1356253030)                        | 1356253030 (2026-05-26) | 수업 1    |
+| [Rodrigues' rotation formula](https://en.wikipedia.org/w/index.php?title=Rodrigues%27_rotation_formula&oldid=1371698922)                              | 1371698922 (2026-08-27) | 수업 2    |
+| [Axis-angle representation](https://en.wikipedia.org/w/index.php?title=Axis%E2%80%93angle_representation&oldid=1386424888)                            | 1386424888 (2026-11-18) | 수업 2    |
+| [Screw axis](https://en.wikipedia.org/w/index.php?title=Screw_axis&oldid=1379477737)                                                                  | 1379477737 (2026-10-10) | 수업 2    |
+| [Robotics](https://en.wikipedia.org/w/index.php?title=Robotics&oldid=1389412634)                                                                      | 1389412634 (2026-12-03) | 수업 1    |
+| [Outline of computer vision](https://en.wikipedia.org/w/index.php?title=Outline_of_computer_vision&oldid=1349613121)                                  | 1349613121 (2026-04-18) | 수업 1    |
+| [Pose (computer vision)](https://en.wikipedia.org/w/index.php?title=Pose_%28computer_vision%29&oldid=1359658706)                                      | 1359658706 (2026-06-16) | 수업 1, 3 |
+| [Feature (computer vision)](https://en.wikipedia.org/w/index.php?title=Feature_%28computer_vision%29&oldid=1380968617)                                | 1380968617 (2026-10-19) | 수업 1, 3 |
+| [Fundamental matrix (computer vision)](https://en.wikipedia.org/w/index.php?title=Fundamental_matrix_%28computer_vision%29&oldid=1388299003)          | 1388299003 (2026-11-27) | 수업 2, 3 |
+| [Essential matrix](https://en.wikipedia.org/w/index.php?title=Essential_matrix&oldid=1388274755)                                                      | 1388274755 (2026-11-27) | 수업 2, 3 |
+| [Pinhole camera model](https://en.wikipedia.org/w/index.php?title=Pinhole_camera_model&oldid=1364592852)                                              | 1364592852 (2026-07-17) | 수업 3    |
+| [Camera matrix](https://en.wikipedia.org/w/index.php?title=Camera_matrix&oldid=1308050758)                                                            | 1308050758 (2025-08-27) | 수업 3    |
+| [Camera resectioning](https://en.wikipedia.org/w/index.php?title=Camera_resectioning&oldid=1370686483)                                                | 1370686483 (2026-08-22) | 수업 3    |
+| [Epipolar geometry](https://en.wikipedia.org/w/index.php?title=Epipolar_geometry&oldid=1339202506)                                                    | 1339202506 (2026-02-19) | 수업 3    |
+| [Perspective-n-Point](https://en.wikipedia.org/w/index.php?title=Perspective-n-Point&oldid=1361824110)                                                | 1361824110 (2026-06-30) | 수업 3    |
+| [Eight-point algorithm](https://en.wikipedia.org/w/index.php?title=Eight-point_algorithm&oldid=1379516489)                                            | 1379516489 (2026-10-10) | 수업 3    |
+| [Object detection](https://en.wikipedia.org/w/index.php?title=Object_detection&oldid=1385954532)                                                      | 1385954532 (2026-11-16) | 수업 4    |
+| [You Only Look Once](https://en.wikipedia.org/w/index.php?title=You_Only_Look_Once&oldid=1388602079)                                                  | 1388602079 (2026-11-29) | 수업 4    |
+| [Inverse kinematics](https://en.wikipedia.org/w/index.php?title=Inverse_kinematics&oldid=1380700181)                                                  | 1380700181 (2026-10-17) | 수업 4    |
+| [Configuration space (physics)](https://en.wikipedia.org/w/index.php?title=Configuration_space_%28physics%29&oldid=1383107182)                        | 1383107182 (2026-11-01) | 수업 5    |
+| [3D rotation group](https://en.wikipedia.org/w/index.php?title=3D_rotation_group&oldid=1387252307)                                                    | 1387252307 (2026-11-23) | 수업 5    |
+| [Metric space](https://en.wikipedia.org/w/index.php?title=Metric_space&oldid=1382363198)                                                              | 1382363198 (2026-10-28) | 수업 6    |
+| [Distance transform](https://en.wikipedia.org/w/index.php?title=Distance_transform&oldid=1330308298)                                                  | 1330308298 (2025-12-30) | 수업 6    |
+| [Heuristic](https://en.wikipedia.org/w/index.php?title=Heuristic&oldid=1389435946)                                                                    | 1389435946 (2026-12-03) | 수업 6    |
+| [A* search algorithm](https://en.wikipedia.org/w/index.php?title=A*_search_algorithm&oldid=1389390175)                                                | 1389390175 (2026-12-03) | 수업 6    |
+| [Admissible heuristic](https://en.wikipedia.org/w/index.php?title=Admissible_heuristic&oldid=1376833995)                                              | 1376833995 (2026-09-26) | 수업 6    |
+| [Consistent heuristic](https://en.wikipedia.org/w/index.php?title=Consistent_heuristic&oldid=1307549552)                                              | 1307549552 (2025-08-24) | 수업 6    |
+| [Friction](https://en.wikipedia.org/w/index.php?title=Friction&oldid=1390799154)                                                                      | 1390799154 (2026-12-11) | 수업 7    |
+| [Linear-quadratic regulator](https://en.wikipedia.org/w/index.php?title=Linear%E2%80%93quadratic_regulator&oldid=1390720089#Model_predictive_control) | 1390720089 (2026-12-10) | 제어 보충 |
+| [Model predictive control](https://en.wikipedia.org/w/index.php?title=Model_predictive_control&oldid=1380354265#MPC_vs._LQR)                          | 1380354265 (2026-10-15) | 제어 보충 |
 
 - Robotics 문서는 학습자가 2026년 12월 5일에 보충 자료로 추가했습니다. 로봇공학 전체를 개관하는 문서입니다. 로봇 설계의 네 요소(power source, mechanical construction, control system, software), 응용 분야, 고용 문제, 연구 분야를 다룹니다. 수업 1의 더 읽을거리에 넣었습니다. 수업 2(행렬 지수)와 직접 이어지는 내용은 없습니다.
 - 틀린 곳: Robotics 문서의 Research 절은 기구학과 동역학의 용어를 교재와 다르게 설명합니다. 이 문단은 수업에 옮기지 않습니다.
@@ -209,6 +211,9 @@ description: 수업을 만들 때 참고한 사이트를 도메인별로 모으�
   - 틀린 곳: 첫 문단은 휴리스틱이 최적이라는 보장 없이 쓸 만한 방법이라고 쓰지만, 다른 문단은 "Heuristics are strategies based on rules to generate optimal decisions, like the anchoring effect"라고 써서 서로 맞지 않습니다.
 - A* search algorithm: 의사 코드 아래의 문장(허용적이지만 일관적이지 않은 휴리스틱에서는 다시 여는 것이 가장 짧은 경로를 보장하는 데 꼭 필요하다는 것)을 수업 6의 반례 절에 인용했습니다. 교재 366쪽의 문장과 다른 곳은 위 교재 절에 적었습니다.
 - Admissible heuristic, Consistent heuristic: 두 정의와 "While all consistent heuristics are admissible, not all admissible heuristics are consistent."를 수업 6에 썼습니다. Consistent heuristic 문서는 $h(G) = 0$도 조건에 넣습니다.
+- [LQR과 MPC 보충 수업](/lessons/lqr-mpc)을 위해 두 문서의 HTML과 수식을 끝까지 읽고 판 번호와 절의 링크를 대조했습니다.
+  - Linear-quadratic regulator의 Model predictive control 절은 유한 구간 LQR에서 첫 입력만 실행하고 구간을 옮겨 다시 푸는 방법을 MPC의 한 형태로 설명합니다. 유한 구간에서는 남은 구간 수에 따라 피드백 이득을 바꿀 수 있습니다.
+  - Model predictive control의 MPC vs. LQR 절은 LQR이 입력 주파수와 오차 사이의 균형을 잡는다고 적습니다. 표준 LQR의 $u^{\mathsf T}Ru$는 입력의 크기에 주는 비용입니다. 입력 변화량에 주는 비용은 별도로 정합니다. 안정성과 최적성은 모델, 비용, 제약과 예측 길이를 확인한 뒤 비교해야 합니다.
 - Friction: 2026년 12월 15일에 끝까지 읽었습니다. 고착 상태의 마찰력이 움직임을 막는 데 꼭 필요한 만큼만 생긴다는 설명, Amontons의 두 법칙과 Coulomb's law of friction, Role of the normal force 절의 풀이 순서, Role of angle 절의 angle of friction, 마찰 계수의 범위(마른 재료 대부분 0.3\~0.6, 테플론 0.04까지, 고무 1\~2, $\mu > 1$의 뜻)를 수업 7에 썼습니다. 교재 484쪽은 마찰 계수가 보통 0.1\~1이라고 써서 범위가 다르므로, 수업은 두 범위를 함께 적었습니다. 재료별 마찰 계수 표(Approximate coefficients of friction)의 값은 옮기지 않았습니다. 마찰 계수가 재료보다 계(system)의 성질이라는 문단의 구리 핀 예에는 출처가 필요하다는 표시(2008년 12월)가 붙어 있습니다.
 - 기호가 교재와 다릅니다. 예를 들어 위키백과는 $[\hat{\omega}]$를 $\mathbf{K}$나 $\hat{\omega}$로, 홈 자세의 $M$을 $g_{st}(0)$으로 씁니다. 컴퓨터 비전 문서는 $[p]$를 $[\mathbf{t}]_\times$로 씁니다. 수업에는 교재 기호로 옮깁니다.
 - 가져오는 방법: MediaWiki API(`https://en.wikipedia.org/w/api.php?action=query&prop=extracts|revisions&rvprop=ids|timestamp&explaintext=1&titles=<문서>&format=json&formatversion=2`)를 연락처를 적은 User-Agent로 부르면 본문과 판 번호를 함께 받습니다. curl로 바로 받을 수 있습니다. 2026년 12월 5일에 연락처를 적지 않은 일반 User-Agent로 부를 때 HTTP 429(요청 한도 초과)를 몇 번 받았습니다. 응답의 Retry-After 시간만큼 기다린 뒤 다시 부르면 받습니다. Wikimedia API의 요청 한도는 2026년에 새로 생겼고 바뀔 수 있다고 안내되어 있습니다.
@@ -389,6 +394,11 @@ CS237B 항목입니다.
 - 부정확한 곳: 7쪽판 Example 5.1.1(4쪽)은 접촉 하나가 만드는 렌치의 집합을 모서리 렌치들의 convex hull이라고 씁니다. 힘의 크기에 상한이 없으면 이 집합은 positive span으로 만든 원뿔이고, convex hull은 그 일부입니다. 16쪽판(5쪽)은 $\sum_j \alpha_{i,j} \le 1$을 더해 마찰 원뿔을 모서리 힘들과 원점의 convex hull로 바꾸어 이 문제를 고쳤습니다.
 - 틀린 곳: 16쪽판 5.5절 첫 문단(13쪽)의 "hitting a hammer with a nail"은 "hitting a nail with a hammer"가 맞습니다. 15쪽의 5.5.2절은 바르게 씁니다. 7강 슬라이드 PDF 33쪽의 "admissable"은 "admissible"의 오타입니다. 같은 슬라이드 PDF 64쪽은 바닥글에 "Lecture 8"이라고 적었습니다.
 - 가져오는 방법: 2026년 12월 15일 클라우드 세션에서 curl로 받았습니다. 2025년 일정표가 2월 3일 강의에 링크한 노트 cs237b_lecture_8.pdf는 HTTP 404를 돌려주었습니다.
+
+제어 보충 수업에는 [Stanford EE364b 2026년 봄 강의 목록](https://web.stanford.edu/class/ee364b/lectures.html)의 Stephen Boyd 자료 [Model Predictive Control](https://web.stanford.edu/class/ee364b/lectures/mpc_slides.pdf)을 썼습니다. curl로 받아 pdftotext로 25쪽을 읽고 식은 PDF와 대조했습니다.
+
+- PDF 6쪽은 LQR의 남은 최소 비용 $V(x)=x^{\mathsf T}Px$와 상태 피드백을, 15쪽은 끝 비용과 $V$가 같을 때의 최적 입력을 설명합니다. 16쪽은 제어 법칙을 미리 계산하는 explicit MPC를 다룹니다.
+- PDF 11쪽은 입력을 $t+T-1$까지 정하는데 단계 비용의 합에는 $t+T$의 입력까지 들어갑니다. 수업에서는 두 구간에 입력을 두 번만 정하고 끝 상태의 비용은 따로 더합니다.
 
 ### textbooks.math.gatech.edu
 

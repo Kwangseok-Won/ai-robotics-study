@@ -6,6 +6,7 @@ import { CoulombFriction } from "@workspace/widgets/coulomb-friction"
 import { FrictionConeSide } from "@workspace/widgets/friction-cone-side"
 import { FrictionPyramid } from "@workspace/widgets/friction-pyramid"
 import { WrenchCone } from "@workspace/widgets/wrench-cone"
+import { LqrMpc } from "@workspace/widgets/lqr-mpc"
 import { TwoFingerGrasp } from "@workspace/widgets/two-finger-grasp"
 import {
   DetectAndReach,
@@ -37,5 +38,6 @@ export default {
   FrictionConeSide,
   FrictionPyramid,
   WrenchCone,
+  LqrMpc,
   TwoFingerGrasp,
 }
