@@ -55,3 +55,42 @@ export function jointControlFrame(
   }
   return { x, previousSecond, lqr: jointLqr(x), mpc: jointMpc(x, mode, step) }
 }
+
+export const jointInputWeights = [2, 6, 12] as const
+export const maxJointHorizon = 6
+
+/**
+ * One finite LQR plan starting at 4 degrees. The end time stays fixed.
+ * With A = B = Q = 1, the positive Riccati fixed point solves P² - P - R = 0.
+ */
+export function jointLqrHorizon(
+  r: (typeof jointInputWeights)[number],
+  horizon: number,
+  matched: boolean
+) {
+  if (!Number.isInteger(horizon) || horizon < 1 || horizon > maxJointHorizon) {
+    throw new RangeError("Choose one to six control intervals.")
+  }
+  const fixedPoint = (1 + Math.sqrt(1 + 4 * r)) / 2
+  const infiniteGain = fixedPoint / (r + fixedPoint)
+  const terminal = matched ? fixedPoint : 0
+
+  // P[k+1] determines the action at k, not the other way around.
+  const gains: number[] = []
+  const values = [terminal]
+  let p = terminal
+  for (let k = horizon - 1; k >= 0; k--) {
+    const gain = p / (r + p)
+    gains[k] = gain
+    p = 1 + r * gain
+    values.unshift(p)
+  }
+  const states = [4]
+  const inputs = gains.map((gain, k) => {
+    const x = states[k]!
+    const u = gain === 0 ? 0 : -gain * x
+    states.push(x + u)
+    return u
+  })
+  return { infiniteGain, terminal, gains, values, states, inputs }
+}
