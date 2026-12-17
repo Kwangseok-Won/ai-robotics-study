@@ -95,7 +95,13 @@
 
 45. 학습자가 NASA JPL의 [How to Make a Pinhole Camera](https://www.jpl.nasa.gov/edu/resources/project/how-to-make-a-pinhole-camera/)를 보냈습니다. 로봇 비전 수업의 pinhole camera model과 연결합니다.
 
+46. 학습자가 Stanford 강의 두 편, MIT OCW 16.323의 16강, Rawlings, Mayne, Diehl의 MPC 교재, Purdue 강의 자료를 보냈습니다. 기존 LQR과 MPC 보충 수업에 연결합니다.
+
 ## 상태
+
+- 46번은 [LQR과 MPC 보충 수업](content/lessons/lqr-mpc.mdx)에 실습 3을 추가했습니다. Stanford EE392m과 EE364b, MIT OCW 16.323, Purdue ECE 680의 강의 자료와 Rawlings, Mayne, Diehl 교재 2판의 1.3절, 2.2절을 읽었습니다.
+  - 두 구간의 입력을 좌표로 그렸습니다. 정사각형은 두 입력의 한도, 점선은 끝 오차가 0인 입력 쌍을 나타냅니다. 한 구간을 실행한 뒤 예상치 못한 외란으로 계획이 불가능해지는 경우와 끝 오차에 비용을 매기는 경우를 비교합니다.
+  - Octave 9.4.0과 Scilab 2024.1.0에서 예제 출력이 일치했습니다. 12가지 설정을 Octave의 이차 계획법과 Modern Robotics의 `EulerStep`으로 대조했습니다. 두 사이트를 빌드하고 Chromium에서 390 px와 1280 px로 세 실습, 수식과 출처 링크를 확인했습니다.
 
 - 45번은 [로봇 비전 수업](content/lessons/robot-vision.mdx)에 JPL의 제작법과 안전 수칙을 추가했습니다. 태양을 등지고 종이에 맺힌 상만 관찰합니다. 실습 1과 2의 번호는 유지했습니다.
   - 종이 사이의 거리와 구멍 수를 바꾸는 실습에서 각지름은 0.5°, 구멍 간격은 10 mm로 가정했습니다. Octave 9.4.0과 Scilab 2024.1.0의 출력이 일치했습니다. Modern Robotics의 회전행렬로 빛이 종이에 닿는 위치를 따로 구해 지름과 겹침 여부를 확인했습니다.

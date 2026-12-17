@@ -94,3 +94,33 @@ export function jointLqrHorizon(
   })
   return { infiniteGain, terminal, gains, values, states, inputs }
 }
+
+export const jointMoveLimits = [1, 2, 3] as const
+type MoveLimit = (typeof jointMoveLimits)[number]
+
+/**
+ * Two moves, each with magnitude at most limit. All errors in this trial
+ * are nonnegative. A null plan means no commands satisfy every constraint.
+ */
+function limitedPlan(x: number, limit: MoveLimit, exact: boolean) {
+  if (exact && x > 2 * limit) return null
+
+  // With the terminal equality, b = -(x+a). Otherwise minimize over b
+  // after choosing a: clipping *both* unconstrained commands would be wrong.
+  const first = -Math.min(limit, exact ? (3 * x) / 5 : x / 2)
+  const next = x + first
+  const second = exact ? -next : -Math.min(limit, next / 2)
+  return { x, ...plan(x, first, second, exact ? 0 : 2) }
+}
+
+/** Disturb only the first transition, after the controller commits to a. */
+export function jointLimitTrial(
+  limit: MoveLimit,
+  exact: boolean,
+  disturbance: 0 | 3
+) {
+  const initial = limitedPlan(4, limit, exact)
+  const measured = initial ? initial.next + disturbance : null
+  const revised = measured === null ? null : limitedPlan(measured, limit, exact)
+  return { initial, measured, revised }
+}

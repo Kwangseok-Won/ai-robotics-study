@@ -9,6 +9,7 @@ import { FrictionConeSide } from "@workspace/widgets/friction-cone-side"
 import { FrictionPyramid } from "@workspace/widgets/friction-pyramid"
 import { WrenchCone } from "@workspace/widgets/wrench-cone"
 import { LqrHorizon } from "@workspace/widgets/lqr-horizon"
+import { MpcLimits } from "@workspace/widgets/mpc-limits"
 import { LqrMpc } from "@workspace/widgets/lqr-mpc"
 import { TwoFingerGrasp } from "@workspace/widgets/two-finger-grasp"
 import {
@@ -104,6 +105,11 @@ export const mdxComponents: MDXComponents = {
   LqrHorizon: () => (
     <div className="not-prose">
       <LqrHorizon />
+    </div>
+  ),
+  MpcLimits: () => (
+    <div className="not-prose">
+      <MpcLimits />
     </div>
   ),
   LqrMpc: () => (
