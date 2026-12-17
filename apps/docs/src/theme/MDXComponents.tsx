@@ -8,6 +8,7 @@ import { FrictionPyramid } from "@workspace/widgets/friction-pyramid"
 import { WrenchCone } from "@workspace/widgets/wrench-cone"
 import { LessonCode } from "@workspace/widgets/lesson-code"
 import { LqrHorizon } from "@workspace/widgets/lqr-horizon"
+import { ParticleFilter } from "@workspace/widgets/particle-filter"
 import { PotentialField } from "@workspace/widgets/potential-field"
 import { MpcLimits } from "@workspace/widgets/mpc-limits"
 import { LqrMpc } from "@workspace/widgets/lqr-mpc"
@@ -29,6 +30,7 @@ import { ScrewMotion } from "@workspace/widgets/screw-motion"
 export default {
   ...MDXComponents,
   LessonCode,
+  ParticleFilter,
   TextbookFigure,
   Planar3RArm,
   RotationExp,
