@@ -105,7 +105,9 @@
 
 50. 학습자가 [영문 위키백과의 MathJax 문서](https://en.wikipedia.org/wiki/MathJax), [MathJax 공식 사이트](https://www.mathjax.org/), [배포 저장소](https://github.com/mathjax/MathJax)를 보냈습니다.
 
-51. 학습자가 GNU Octave와 Scilab 실행 결과에도 CodeMirror를 적용하고 코드와 결과 영역의 크기를 바꿀 수 있게 해 달라고 요청했습니다.
+51. 학습자가 [RRRP 로봇 팔의 그림 2.13](https://kwangseok-won.github.io/ai-robotics-study/docusaurus/lessons/yolo-robot-arm/#rrrp-로봇-팔)처럼 모든 페이지에서 인용한 그림을 발췌해 설명 옆에 넣어 달라고 요청했습니다.
+
+52. 학습자가 GNU Octave와 Scilab 실행 결과에도 CodeMirror를 적용하고 코드와 결과 영역의 크기를 바꿀 수 있게 해 달라고 요청했습니다.
 
 ## 상태
 
