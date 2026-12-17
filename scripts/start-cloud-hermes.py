@@ -46,12 +46,12 @@ def desktop_token(profile):
     # Preserve existing pairings on this host. Give a restored copy its own token.
     host_key = Path("/run/codex-ssh/host_key.pub").read_text().split()[1]
     marker = profile / "desktop-token-host.pub"
-    if not token_file.exists() or (marker.exists() and marker.read_text() != host_key):
+    if not token_file.is_file() or not marker.is_file() or marker.read_text() != host_key:
         pending = profile / "desktop.token.new"
         pending.write_text(secrets.token_urlsafe(48) + "\n")
         pending.replace(token_file)
+        marker.write_text(host_key)
     token_file.chmod(0o600)
-    marker.write_text(host_key)
     token = token_file.read_text().strip()
     if not token:
         raise SystemExit(f"Empty Hermes token file at {token_file}")
@@ -70,11 +70,12 @@ def sessions_status(port, headers):
 def backend_ready(port, token):
     try:
         anonymous = sessions_status(port, {})
-    except ConnectionRefusedError:
+        if anonymous != 401:
+            raise SystemExit(f"Expected a protected Hermes API at {HOST}:{port}, got HTTP {anonymous}.")
+        authenticated = sessions_status(port, {"X-Hermes-Session-Token": token})
+    except (ConnectionError, TimeoutError, http.client.HTTPException):
+        # Either probe can hit a reset, timeout or incomplete response during startup.
         return False
-    if anonymous != 401:
-        raise SystemExit(f"Expected a protected Hermes API at {HOST}:{port}, got HTTP {anonymous}.")
-    authenticated = sessions_status(port, {"X-Hermes-Session-Token": token})
     if authenticated != 200:
         raise SystemExit(f"Hermes Desktop authentication failed (HTTP {authenticated}).")
     return True
@@ -91,7 +92,7 @@ def start(root, port):
     with (root / "runtime/start.lock").open("a") as lock:
         fcntl.flock(lock, fcntl.LOCK_EX)
         if not (root / "src/.hermes/bin/hermes").is_file() or not cli.is_file():
-            subprocess.run(["bash", SCRIPTS / "install-cloud-hermes.sh", root], check=True)
+            subprocess.run(["bash", SCRIPTS / "install-cloud-hermes.sh", root], env=env, check=True)
         subprocess.run([cli, "gateway", "ensure", "--json"], **process_options,
                        stdout=subprocess.DEVNULL, check=True)
         token = desktop_token(root / "profile")
@@ -114,7 +115,7 @@ def start(root, port):
         # Keep SSH forwarding usable even when the optional desktop cannot start.
         try:
             if not shutil.which("Xvnc", path=env["PATH"]):
-                subprocess.run(["bash", SCRIPTS / "install-hermes-screen.sh", root], check=True)
+                subprocess.run(["bash", SCRIPTS / "install-hermes-screen.sh", root], env=env, check=True)
             configured = root / "profile/.cloud-computer-use-ready"
             if not configured.is_file():
                 subprocess.run([cli, "computer-use", "install"], **process_options, check=True)
