@@ -7,6 +7,7 @@
     "./preview-index": "./src/preview-index.ts",
     "./rehype-lesson-math": "./src/rehype-lesson-math.ts",
     "./remark-lesson-code": "./src/remark-lesson-code.ts",
+    "./remark-lesson-figures": "./src/remark-lesson-figures.ts",
     "./*": "./src/*.tsx"
   },
   "scripts": {

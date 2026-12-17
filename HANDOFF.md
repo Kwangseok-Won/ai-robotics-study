@@ -105,7 +105,14 @@
 
 50. 학습자가 [영문 위키백과의 MathJax 문서](https://en.wikipedia.org/wiki/MathJax), [MathJax 공식 사이트](https://www.mathjax.org/), [배포 저장소](https://github.com/mathjax/MathJax)를 보냈습니다.
 
+51. 학습자가 [RRRP 로봇 팔의 그림 2.13](https://kwangseok-won.github.io/ai-robotics-study/docusaurus/lessons/yolo-robot-arm/#rrrp-로봇-팔)처럼 모든 페이지에서 인용한 그림을 발췌해 설명 옆에 넣어 달라고 요청했습니다.
+
 ## 상태
+
+- 51번은 [수업과 참고 자료 명단](content/lessons) 12개 페이지의 설명 76곳에 원본 그림과 표를 넣었습니다. 저자, 자료명, 판본, 쪽수나 그림 번호를 그림 아래에 표시합니다. [참고 자료 명단](content/lessons/sources.md)에서 교재와 논문의 오류를 설명한 곳에도 비교할 그림을 함께 실었습니다.
+  - 기존 WebP 5개에 42개를 더했습니다. 같은 그림은 [출처와 대체 텍스트](packages/widgets/src/textbook-figures.ts)를 두 사이트에서 공유합니다. MDX는 `TextbookFigure`를 쓰고 Markdown은 이미지 제목에 `figure:4.1`처럼 번호를 넣습니다. 한 문단의 그림은 화면 너비에 맞춰 나란히 표시합니다.
+  - 같은 PDF 쪽에 있는 그림 10.10(a), (b), (c)와 10.11은 각 설명 옆에 나눠 넣었습니다. 각 출처에 마우스를 올리면 해당 그림이 뜹니다.
+  - Chromium에서 두 사이트의 12개 페이지를 너비 390 px와 1,280 px로 확인했습니다. JavaScript를 켜고 끈 경우를 합쳐 96가지 검사를 통과했습니다.
 
 - 50번은 [학습 안내](content/lessons/intro.md)에 교재 137쪽 식 (4.3)으로 수식을 확대하고 TeX 원문을 복사하는 예를 넣었습니다. 세 자료와 실제로 사용하는 MathJax 버전은 [출처 목록](content/lessons/sources.md)에 적었습니다.
   - 두 사이트 모두 빌드할 때 만든 수식 SVG에 TeX 원문을 남깁니다. 목차와 외부 자료 미리보기에서 문장 안의 수식을 본문 그대로 보여 줍니다. 별도 줄에 표시한 수식은 누르거나 Tab 키로 이동해서 Enter 키를 누르면 확대됩니다.

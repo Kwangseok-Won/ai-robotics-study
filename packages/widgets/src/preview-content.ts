@@ -223,6 +223,20 @@ export function linkPreview(
   return { label, title, detail, description }
 }
 
+// Only the first caption link cites the figure. Later links may name a license.
+const figureSource = "figure[data-figure] > figcaption > a[href]:first-of-type"
+
+function citedFigure(link: HTMLAnchorElement, pdf: boolean) {
+  if (link.matches(figureSource)) return link.closest("figure")
+  if (!pdf || link.closest("figcaption")) return
+
+  // A citation in the text identifies a figure only if the PDF page is unique.
+  const sources = Array.from(
+    document.querySelectorAll<HTMLAnchorElement>(figureSource)
+  ).filter((source) => source.href === link.href)
+  if (sources.length === 1) return sources[0]?.closest("figure")
+}
+
 export function readPreview(trigger: Trigger, index: PreviewIndex): Preview {
   if (trigger instanceof HTMLImageElement) {
     const caption = trigger
@@ -255,19 +269,13 @@ export function readPreview(trigger: Trigger, index: PreviewIndex): Preview {
     ? ""
     : textOf(trigger.closest("p, li, blockquote"), label)
   const preview = linkPreview(url, current, index, label, context)
-  if (preview.label.startsWith("PDF")) {
-    // The text citation and the textbook caption can point to the same PDF page.
-    const caption = Array.from(
-      document.querySelectorAll<HTMLAnchorElement>("figure figcaption a[href]")
-    ).find((a) => a.href === url.href)
-    const figure = caption?.closest("figure")
-    if (figure) {
-      preview.images = Array.from(
-        figure.querySelectorAll("img"),
-        (img) => img.currentSrc || img.src
-      )
-      preview.description = undefined
-    }
+  const figure = citedFigure(trigger, preview.label.startsWith("PDF"))
+  if (figure) {
+    preview.images = Array.from(
+      figure.querySelectorAll("img"),
+      (img) => img.currentSrc || img.src
+    )
+    preview.description = undefined
   }
   return preview
 }

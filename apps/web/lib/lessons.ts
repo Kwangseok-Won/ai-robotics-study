@@ -15,6 +15,7 @@ import remarkMath from "remark-math"
 import { buildPreviewIndex } from "@workspace/widgets/preview-index"
 import { withLessonMath } from "@workspace/widgets/rehype-lesson-math"
 import { remarkLessonCode } from "@workspace/widgets/remark-lesson-code"
+import { remarkLessonFigures } from "@workspace/widgets/remark-lesson-figures"
 
 import { remarkCallouts } from "./remark-callouts"
 
@@ -101,6 +102,7 @@ export async function loadLesson(slug: string): Promise<{
       remarkMath,
       remarkDirective,
       remarkCallouts,
+      remarkLessonFigures,
       remarkLessonCode,
     ],
     rehypePlugins: [
