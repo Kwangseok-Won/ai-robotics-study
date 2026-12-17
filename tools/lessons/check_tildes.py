@@ -1,4 +1,4 @@
-"""Fail when lesson text has a tilde that markdown can turn into strikethrough.
+"""Fail when Markdown text has a tilde that markdown can turn into strikethrough.
 
 Both apps parse lessons with GFM (remark-gfm), and GitHub renders README.md and
 HANDOFF.md the same way. GFM reads two single tildes in one paragraph as
@@ -9,7 +9,7 @@ The check skips front matter, fenced code, display and inline math, inline code,
 URLs and tildes that are already escaped.
 
 Usage:
-  python3 tools/lessons/check_tildes.py            # check content/lessons
+  python3 tools/lessons/check_tildes.py            # check lessons, README.md and HANDOFF.md
   python3 tools/lessons/check_tildes.py FILE...    # check the given files
   python3 tools/lessons/check_tildes.py --fix ...  # escape the tildes in place
 """
@@ -72,9 +72,10 @@ def scan(path, fix):
 def main(argv):
     fix = "--fix" in argv
     names = [a for a in argv if a != "--fix"]
-    files = [Path(n) for n in names] or sorted(
-        p for p in LESSONS.rglob("*") if p.suffix in (".md", ".mdx")
-    )
+    files = [Path(n) for n in names]
+    if not files:
+        files = sorted(p for p in LESSONS.rglob("*") if p.suffix in (".md", ".mdx"))
+        files.extend([ROOT / "README.md", ROOT / "HANDOFF.md"])
     total = 0
     for path in files:
         for line_no, col, line in scan(path, fix):
