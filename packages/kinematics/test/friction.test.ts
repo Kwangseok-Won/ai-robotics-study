@@ -276,6 +276,13 @@ describe("friction angle", () => {
 })
 
 describe("friction cone (12.16)", () => {
+  it("rejects a purely tensile force even without tangential load", () => {
+    const pull: Vec3 = [0, 0, -1]
+    expect(inFrictionCone(pull, 1)).toBe(false)
+    expect(requiredFriction(pull)).toBe(Infinity)
+    expect(requiredFriction([0, 0, 0])).toBe(0)
+  })
+
   it.each(fixture.cone)("mu $mu, f $f", (c) => {
     expect(coneSlack(c.f, c.mu)).toBeCloseTo(c.slack, 13)
     expect(inFrictionCone(c.f, c.mu)).toBe(c.inCone)
@@ -532,6 +539,18 @@ describe("positive span", () => {
     expect(feasible2).toBe(false)
     expect(positivelySpans3(F2)).toBe(false)
     expect(closureWeights(F2)).toBeNull()
+  })
+
+  it("gives an offset planar hull zero radius in either winding order", () => {
+    const square: Vec3[] = [
+      [0, 0, 1],
+      [1, 0, 1],
+      [1, 1, 1],
+      [0, 1, 1],
+    ]
+    expect(positivelySpans3(square)).toBe(false)
+    expect(hullBallRadius3(square)).toBe(0)
+    expect(hullBallRadius3([...square].reverse())).toBe(0)
   })
 
   it.each(fixture.span)("$name", (c) => {

@@ -275,10 +275,10 @@ for m = coneMus
     f = coneForces(i, :);
     ft = norm(f(1:2));
     slack = m * f(3) - ft;
-    if ft == 0
-      req = 0;
-    elseif f(3) > 0
+    if f(3) > 0
       req = ft / f(3);
+    elseif f(3) == 0 && ft == 0
+      req = 0;
     else
       req = Inf;
     end

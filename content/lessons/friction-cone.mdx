@@ -411,8 +411,10 @@ $$
 
 $F$의 한 행을 $F$ 위에 한 번 더 얹은 $4 \times 4$ 행렬은 같은 행이 두 번 있으므로 행렬식(determinant)이 0입니다.
 이 행렬식을 첫 행으로 전개하면 바로 그 행과 $k$의 곱이 되므로 $F k = 0$입니다.
-가장 큰 성분이 양수가 되게 부호를 맞춘 뒤 성분이 모두 양수이면 force closure이고, 가장 작은 성분으로 나누면 (12.14)의 해가 됩니다.
+절댓값이 가장 큰 성분이 양수가 되게 부호를 맞춘 뒤 성분이 모두 양수이면 force closure이고, 가장 작은 성분으로 나누면 (12.14)의 해가 됩니다.
 예 12.7에서는 이 식이 곧바로 $(2, 1, 2, 1)$을 줍니다.
+rank가 3보다 작으면 네 행렬식이 모두 0입니다.
+이때 예제 스크립트의 `closure4`는 force closure가 아니라고 판정하고 $k = (0, 0, 0, 0)$을 돌려줍니다.
 
 **line of sight.**
 교재 12.2.3.1절(490쪽)은 평면에서는 렌치 네 개로 렌치 공간 전체를 positive span할 수 있으므로, 마찰이 있는 접촉 두 개면 force closure를 만들 수 있다고 씁니다.
@@ -425,16 +427,20 @@ $F$의 한 행을 $F$ 위에 한 번 더 얹은 $4 \times 4$ 행렬은 같은 �
 직선이 원뿔의 안쪽에 있으면 각 힘을 그 원뿔의 두 모서리에 양수 계수를 곱한 합으로 쓸 수 있습니다.
 그래서 네 모서리의 계수가 모두 양수인 $F k = 0$의 해가 생깁니다.
 
-접촉 $i$의 법선과 두 접촉점을 잇는 직선이 이루는 각을 $\beta_i$라고 하겠습니다.
-두 손가락이 서로를 향해 누르려면 $\beta_1 < \alpha$이고 $\beta_2 < \alpha$여야 합니다.
-그래서 필요한 마찰 계수는 다음과 같습니다.
+접촉점 $i$의 법선과 그 점에서 다른 접촉점을 향하는 벡터가 이루는 각을 $\beta_i$라고 하겠습니다.
+두 손가락이 서로를 향해 눌러 force closure를 이루려면 $\beta_1 < \alpha$이고 $\beta_2 < \alpha$여야 합니다.
+두 각이 모두 90°보다 작을 때 필요한 마찰 계수는 다음 조건을 만족합니다.
 
 $$
 \mu > \tan\bigl(\max(\beta_1, \beta_2)\bigr)
 $$
 
 구멍 안쪽을 벌려 쥐는 것처럼 두 손가락이 서로 멀어지는 쪽으로 누를 때는 $\beta_i$ 대신 $\pi - \beta_i$를 씁니다.
-예제 스크립트의 `needed_mu`는 두 경우 가운데 작은 값을 고릅니다.
+예제 스크립트의 `needed_mu`는 안으로 누를 때와 밖으로 벌릴 때 각각 두 각 중 큰 각을 구합니다.
+그 두 값 중 작은 값이 필요한 마찰각의 경계입니다.
+이 경계가 90° 이상이면 마찰 계수가 아무리 커도 마찰각이 경계를 넘을 수 없습니다.
+이 경우 `needed_mu`는 필요한 마찰 계수로 무한대를 돌려줍니다.
+두 접촉점이 겹치면 두 점을 잇는 방향을 정할 수 없으므로 역시 무한대를 돌려줍니다.
 
 **그림 12.22: 정삼각형 쥐기.**
 교재 그림 12.22(490쪽)는 밑변이 수평이고 꼭짓점이 위에 있는 정삼각형의 왼쪽 변과 오른쪽 변에 손가락을 하나씩 댄 그림입니다.
@@ -592,10 +598,15 @@ function [closed, k] = closure4(F)
   % Four planar wrenches positively span R^3 when rank F = 3 and the solution
   % of F k = 0, unique up to scale, has every k_i > 0. Cramer's rule gives that
   % solution as the signed 3 x 3 minors of F.
+  if rank(F) < 3
+    closed = false;
+    k = zeros(4, 1);   % all four signed minors vanish
+    return;
+  end
   k = [det(F(:, [2 3 4])); -det(F(:, [1 3 4])); det(F(:, [1 2 4])); -det(F(:, [1 2 3]))];
   [~, j] = max(abs(k));
   k = k * sign(k(j));
-  closed = rank(F) == 3 && min(k) > 1e-9 * max(k);
+  closed = min(k) > 1e-9 * max(k);
   if closed
     k = k / min(k);   % the smallest k_i is 1: the solution of the linear program (12.14)
   else
@@ -604,13 +615,26 @@ function [closed, k] = closure4(F)
 end
 
 function [mu, beta1, beta2] = needed_mu(P, ang)
-  % Two contacts: the least friction coefficient for force closure. The line
+  % Two contacts: the friction threshold for force closure. The line
   % through both contacts must lie inside both cones. Squeezing needs
   % beta1, beta2 < alpha; pushing apart needs pi - beta1, pi - beta2 < alpha.
-  d = (P(:, 2) - P(:, 1)) / norm(P(:, 2) - P(:, 1));
+  d = P(:, 2) - P(:, 1);
+  distance = norm(d);
+  if distance == 0
+    mu = Inf;   % coincident contacts have no line of sight
+    beta1 = NaN;
+    beta2 = NaN;
+    return;
+  end
+  d = d / distance;
   beta1 = acos(max(-1, min(1, dot(d, [cos(ang(1)); sin(ang(1))]))));
   beta2 = acos(max(-1, min(1, dot(-d, [cos(ang(2)); sin(ang(2))]))));
-  mu = tan(min(max(beta1, beta2), max(pi - beta1, pi - beta2)));
+  angle = min(max(beta1, beta2), max(pi - beta1, pi - beta2));
+  if angle >= pi / 2 - 1e-12
+    mu = Inf;   % no finite friction coefficient suffices
+  else
+    mu = tan(angle);
+  end
 end
 
 % 1. The friction angle alpha = atan(mu) is the half-angle of the friction cone.
@@ -820,10 +844,15 @@ function [closed, k] = closure4(F)
     // Four planar wrenches positively span R^3 when rank F = 3 and the solution
     // of F k = 0, unique up to scale, has every k_i > 0. Cramer's rule gives that
     // solution as the signed 3 x 3 minors of F.
+    if rank(F) < 3 then
+        closed = %f;
+        k = zeros(4, 1);   // all four signed minors vanish
+        return;
+    end
     k = [det(F(:, [2 3 4])); -det(F(:, [1 3 4])); det(F(:, [1 2 4])); -det(F(:, [1 2 3]))];
     [m, j] = max(abs(k));
     k = k * sign(k(j));
-    closed = rank(F) == 3 & min(k) > 1e-9 * max(k);
+    closed = min(k) > 1e-9 * max(k);
     if closed then
         k = k / min(k);   // the smallest k_i is 1: the solution of the linear program (12.14)
     else
@@ -832,13 +861,26 @@ function [closed, k] = closure4(F)
 endfunction
 
 function [mu, beta1, beta2] = needed_mu(P, ang)
-    // Two contacts: the least friction coefficient for force closure. The line
+    // Two contacts: the friction threshold for force closure. The line
     // through both contacts must lie inside both cones. Squeezing needs
     // beta1, beta2 < alpha; pushing apart needs pi - beta1, pi - beta2 < alpha.
-    d = (P(:, 2) - P(:, 1)) / norm(P(:, 2) - P(:, 1));
+    d = P(:, 2) - P(:, 1);
+    distance = norm(d);
+    if distance == 0 then
+        mu = %inf;   // coincident contacts have no line of sight
+        beta1 = %nan;
+        beta2 = %nan;
+        return;
+    end
+    d = d / distance;
     beta1 = acos(max(-1, min(1, d' * [cos(ang(1)); sin(ang(1))])));
     beta2 = acos(max(-1, min(1, -d' * [cos(ang(2)); sin(ang(2))])));
-    mu = tan(min(max(beta1, beta2), max(%pi - beta1, %pi - beta2)));
+    angle = min(max(beta1, beta2), max(%pi - beta1, %pi - beta2));
+    if angle >= %pi / 2 - 1e-12 then
+        mu = %inf;   // no finite friction coefficient suffices
+    else
+        mu = tan(angle);
+    end
 endfunction
 
 // 1. The friction angle alpha = atan(mu) is the half-angle of the friction cone.

@@ -47,10 +47,15 @@ function [closed, k] = closure4(F)
   % Four planar wrenches positively span R^3 when rank F = 3 and the solution
   % of F k = 0, unique up to scale, has every k_i > 0. Cramer's rule gives that
   % solution as the signed 3 x 3 minors of F.
+  if rank(F) < 3
+    closed = false;
+    k = zeros(4, 1);   % all four signed minors vanish
+    return;
+  end
   k = [det(F(:, [2 3 4])); -det(F(:, [1 3 4])); det(F(:, [1 2 4])); -det(F(:, [1 2 3]))];
   [~, j] = max(abs(k));
   k = k * sign(k(j));
-  closed = rank(F) == 3 && min(k) > 1e-9 * max(k);
+  closed = min(k) > 1e-9 * max(k);
   if closed
     k = k / min(k);   % the smallest k_i is 1: the solution of the linear program (12.14)
   else
@@ -59,13 +64,26 @@ function [closed, k] = closure4(F)
 end
 
 function [mu, beta1, beta2] = needed_mu(P, ang)
-  % Two contacts: the least friction coefficient for force closure. The line
+  % Two contacts: the friction threshold for force closure. The line
   % through both contacts must lie inside both cones. Squeezing needs
   % beta1, beta2 < alpha; pushing apart needs pi - beta1, pi - beta2 < alpha.
-  d = (P(:, 2) - P(:, 1)) / norm(P(:, 2) - P(:, 1));
+  d = P(:, 2) - P(:, 1);
+  distance = norm(d);
+  if distance == 0
+    mu = Inf;   % coincident contacts have no line of sight
+    beta1 = NaN;
+    beta2 = NaN;
+    return;
+  end
+  d = d / distance;
   beta1 = acos(max(-1, min(1, dot(d, [cos(ang(1)); sin(ang(1))]))));
   beta2 = acos(max(-1, min(1, dot(-d, [cos(ang(2)); sin(ang(2))]))));
-  mu = tan(min(max(beta1, beta2), max(pi - beta1, pi - beta2)));
+  angle = min(max(beta1, beta2), max(pi - beta1, pi - beta2));
+  if angle >= pi / 2 - 1e-12
+    mu = Inf;   % no finite friction coefficient suffices
+  else
+    mu = tan(angle);
+  end
 end
 
 % 1. The friction angle alpha = atan(mu) is the half-angle of the friction cone.

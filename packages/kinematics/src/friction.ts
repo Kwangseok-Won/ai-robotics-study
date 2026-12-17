@@ -55,13 +55,13 @@ export function angleFromNormal(f: Vec3): number {
 }
 
 /**
- * The smallest friction coefficient whose cone holds f: f_t / f_n. Infinity when the
- * force has a tangential part but does not press on the surface.
+ * The smallest friction coefficient whose cone holds f: f_t / f_n for positive
+ * normal force, 0 for the zero vector, Infinity when no cone holds the force.
  */
 export function requiredFriction(f: Vec3): number {
   const ft = Math.hypot(f[0], f[1])
-  if (ft === 0) return 0
-  return f[2] > 0 ? ft / f[2] : Infinity
+  if (f[2] > 0) return ft / f[2]
+  return f[2] === 0 && ft === 0 ? 0 : Infinity
 }
 
 export interface CoulombState {
@@ -510,6 +510,9 @@ export function hullBallRadius3(points: readonly Vec3[], tol = 1e-9): number {
           if (d > tol) above = true
           else if (d < -tol) below = true
         }
+        // A coplanar hull cannot contain a three-dimensional ball, even when
+        // its plane is offset from the origin.
+        if (!above && !below) return 0
         if (above && below) continue
         // The plane of the three points carries a face of the hull. Its outward
         // side is the one without points.

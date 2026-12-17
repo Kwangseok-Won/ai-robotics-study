@@ -61,7 +61,7 @@ const TILTS = [
 ] as const
 
 /*
- * Both drawings are 3.4 units across, about 324 px on a 390 px page (95 px per unit).
+ * Both drawings default to 3.4 units across, about 324 px on a 390 px page.
  * SYMBOL is then 14.7 px with 11 px subscripts and WORD 12.4 px.
  */
 const SYMBOL = 0.155
@@ -555,16 +555,16 @@ function SvgLabel({ label }: { label: PlacedLabel }) {
 /* ------------------------- Scene A: pressing a finger ------------------------ */
 
 /** Model units are force units; the contact is at the origin and the normal points up. */
-const FINGER_FRAME: Box = [-1.7, -0.55, 1.7, 1.85]
+const FINGER_BOTTOM = -0.55
 /** Thickness of the body above the contact. */
 const SLAB = 0.24
 /** Radius of the fingertip, which is also half the finger's width. */
 const TIP_R = 0.17
 const FINGER_PATH = `M ${-TIP_R} 0.6 L ${-TIP_R} ${TIP_R} A ${TIP_R} ${TIP_R} 0 0 1 ${TIP_R} ${TIP_R} L ${TIP_R} 0.6 Z`
 const FINGER_OUTLINE: Vec2[] = [
-  ...along([-TIP_R, FINGER_FRAME[1]], [-TIP_R, -TIP_R]),
+  ...along([-TIP_R, FINGER_BOTTOM], [-TIP_R, -TIP_R]),
   ...arcPoints([0, -TIP_R], TIP_R, Math.PI, 0).map(rounded),
-  ...along([TIP_R, -TIP_R], [TIP_R, FINGER_FRAME[1]]),
+  ...along([TIP_R, -TIP_R], [TIP_R, FINGER_BOTTOM]),
 ]
 const R_ALPHA_FINGER = 0.32
 
@@ -612,6 +612,9 @@ function FingerScene({
   const foot: Vec2 = [ft, 0]
   const top: Vec2 = [0, fn]
   const cone = coneGeometry(origin, Math.PI / 2, mu, fn)
+  // Leave room for both cone corners and the tick at the end of μ f_n.
+  const halfWidth = Math.max(1.7, mu * fn + 0.08)
+  const frame: Box = [-halfWidth, FINGER_BOTTOM, halfWidth, 1.85]
   // The corner on the side of the force, (s mu f_n, f_n), and the one opposite.
   const near = s > 0 ? cone.tri[1] : cone.tri[2]
   const far = s > 0 ? cone.tri[2] : cone.tri[1]
@@ -726,7 +729,7 @@ function FingerScene({
       ],
     }),
   ]
-  const labels = placeLabels(requests, FINGER_FRAME, {
+  const labels = placeLabels(requests, frame, {
     solid: [
       ...FINGER_OUTLINE,
       ...along(origin, tip),
@@ -742,25 +745,25 @@ function FingerScene({
     // cross. A small cone lies inside the body, and its labels would otherwise move
     // far away from it.
     faint: [
-      ...along([FINGER_FRAME[0], 0], [FINGER_FRAME[2], 0]),
-      ...along([FINGER_FRAME[0], SLAB], [FINGER_FRAME[2], SLAB]),
+      ...along([frame[0], 0], [frame[2], 0]),
+      ...along([frame[0], SLAB], [frame[2], SLAB]),
       ...along(cone.tri[1], cone.far[0]),
       ...along(cone.tri[2], cone.far[1]),
-      ...along(top, [0, FINGER_FRAME[3]]),
+      ...along(top, [0, frame[3]]),
     ],
   })
 
   return (
-    <Drawing frame={FINGER_FRAME} label={label}>
+    <Drawing frame={frame} label={label}>
       <rect
         className="body"
-        x={svgNum(FINGER_FRAME[0] - 0.1)}
+        x={svgNum(frame[0] - 0.1)}
         y={-SLAB}
-        width={svgNum(FINGER_FRAME[2] - FINGER_FRAME[0] + 0.2)}
+        width={svgNum(frame[2] - frame[0] + 0.2)}
         height={SLAB}
       />
       <path className="finger" d={FINGER_PATH} />
-      <Guide from={origin} to={[0, FINGER_FRAME[3]]} kind="axis" />
+      <Guide from={origin} to={[0, frame[3]]} kind="axis" />
       <ConeShape cone={cone} />
       {/* The transmitted force lies on the cone edge, and just past the edge f lies
           on it too, so a wide band under both keeps it visible. */}
@@ -822,7 +825,8 @@ function FingerScene({
  * point of the plate straight below the coin's centre, so that the weight and the
  * support force act along one vertical line.
  */
-const INCLINE_FRAME: Box = [-1.7, -1.42, 1.7, 1.28]
+// The upper cone corner reaches (1 + sqrt(1 + μ²)) / 2 ≈ 1.402 at μ = 1.5.
+const INCLINE_FRAME: Box = [-1.7, -1.42, 1.7, 1.47]
 /** Half the coin's length along the plate and half its thickness. */
 const COIN_HALF = 0.26
 const COIN_HALF_T = 0.05

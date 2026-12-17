@@ -897,10 +897,23 @@ export function FrictionPyramid() {
     },
   ]
 
+  // An exceeded limit can round to the load itself (e.g. 0.369707… and
+  // 0.37 at μ = 0.5, n = 4, γ = 28°). Keep the readout consistent with the verdict.
+  const capacity = (limit: number, inside: boolean) => {
+    let digits = 3
+    while (!inside && digits < 8 && fmt(limit, digits) === fmt(ft, digits)) {
+      digits++
+    }
+    return fmt(limit, digits)
+  }
   const capacities = [
     { term: "원뿔 (μ)", value: fmt(mu, 3) },
-    ...(showIns ? [{ term: "내접 피라미드", value: fmt(capIns, 3) }] : []),
-    ...(showCir ? [{ term: "외접 피라미드", value: fmt(capCir, 3) }] : []),
+    ...(showIns
+      ? [{ term: "내접 피라미드", value: capacity(capIns, inIns) }]
+      : []),
+    ...(showCir
+      ? [{ term: "외접 피라미드", value: capacity(capCir, inCir) }]
+      : []),
     {
       term: (
         <>
@@ -1049,9 +1062,10 @@ export function FrictionPyramid() {
                     </p>
                     {n >= 4 && (
                       <p className="note">
-                        옆면이 4개 이상이면 가중치는 한 가지로 정해지지
-                        않습니다. 여기서는 γ 양쪽의 두 모서리에 먼저 나누고,
-                        남은 몫을 모든 모서리에 고르게 더했습니다.
+                        옆면이 4개 이상이고 힘이 피라미드 내부에 있으면 가중치를
+                        여러 가지로 정할 수 있습니다. 여기서는 γ 양쪽의 두
+                        모서리에 먼저 나누고, 남은 몫을 모든 모서리에 고르게
+                        더했습니다.
                       </p>
                     )}
                   </>
