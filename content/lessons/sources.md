@@ -135,6 +135,7 @@ description: 수업을 만들 때 참고한 사이트를 도메인별로 모으�
 | [Friction](https://en.wikipedia.org/w/index.php?title=Friction&oldid=1390799154)                                                                      | 1390799154 (2026-12-11) | 수업 7    |
 | [Linear-quadratic regulator](https://en.wikipedia.org/w/index.php?title=Linear%E2%80%93quadratic_regulator&oldid=1390720089#Model_predictive_control) | 1390720089 (2026-12-10) | 제어 보충 |
 | [Model predictive control](https://en.wikipedia.org/w/index.php?title=Model_predictive_control&oldid=1380354265#MPC_vs._LQR)                          | 1380354265 (2026-10-15) | 제어 보충 |
+| [CodeMirror](https://en.wikipedia.org/w/index.php?title=CodeMirror&oldid=1388572542)                                                                  | 1388572542 (2026-11-28) | 학습 안내 |
 
 - Robotics 문서는 학습자가 2026년 12월 5일에 보충 자료로 추가했습니다. 로봇공학 전체를 개관하는 문서입니다. 로봇 설계의 네 요소(power source, mechanical construction, control system, software), 응용 분야, 고용 문제, 연구 분야를 다룹니다. 수업 1의 더 읽을거리에 넣었습니다. 수업 2(행렬 지수)와 직접 이어지는 내용은 없습니다.
 - 틀린 곳: Robotics 문서의 Research 절은 기구학과 동역학의 용어를 교재와 다르게 설명합니다. 이 문단은 수업에 옮기지 않습니다.
@@ -217,6 +218,12 @@ description: 수업을 만들 때 참고한 사이트를 도메인별로 모으�
 - Friction: 2026년 12월 15일에 끝까지 읽었습니다. 고착 상태의 마찰력이 움직임을 막는 데 꼭 필요한 만큼만 생긴다는 설명, Amontons의 두 법칙과 Coulomb's law of friction, Role of the normal force 절의 풀이 순서, Role of angle 절의 angle of friction, 마찰 계수의 범위(마른 재료 대부분 0.3\~0.6, 테플론 0.04까지, 고무 1\~2, $\mu > 1$의 뜻)를 수업 7에 썼습니다. 교재 484쪽은 마찰 계수가 보통 0.1\~1이라고 써서 범위가 다르므로, 수업은 두 범위를 함께 적었습니다. 재료별 마찰 계수 표(Approximate coefficients of friction)의 값은 옮기지 않았습니다. 마찰 계수가 재료보다 계(system)의 성질이라는 문단의 구리 핀 예에는 출처가 필요하다는 표시(2008년 12월)가 붙어 있습니다.
 - 기호가 교재와 다릅니다. 예를 들어 위키백과는 $[\hat{\omega}]$를 $\mathbf{K}$나 $\hat{\omega}$로, 홈 자세의 $M$을 $g_{st}(0)$으로 씁니다. 컴퓨터 비전 문서는 $[p]$를 $[\mathbf{t}]_\times$로 씁니다. 수업에는 교재 기호로 옮깁니다.
 - 가져오는 방법: MediaWiki API(`https://en.wikipedia.org/w/api.php?action=query&prop=extracts|revisions&rvprop=ids|timestamp&explaintext=1&titles=<문서>&format=json&formatversion=2`)를 연락처를 적은 User-Agent로 부르면 본문과 판 번호를 함께 받습니다. curl로 바로 받을 수 있습니다. 2026년 12월 5일에 연락처를 적지 않은 일반 User-Agent로 부를 때 HTTP 429(요청 한도 초과)를 몇 번 받았습니다. 응답의 Retry-After 시간만큼 기다린 뒤 다시 부르면 받습니다. Wikimedia API의 요청 한도는 2026년에 새로 생겼고 바뀔 수 있다고 안내되어 있습니다.
+
+### codemirror.net, code.haverbeke.berlin
+
+- [CodeMirror 공식 사이트](https://codemirror.net/)와 [개발 저장소](https://code.haverbeke.berlin/codemirror), [영문 위키백과의 CodeMirror 문서](https://en.wikipedia.org/w/index.php?title=CodeMirror&oldid=1388572542)를 읽었습니다. CodeMirror는 브라우저에서 코드를 읽고 편집하는 도구입니다.
+- 두 사이트는 CodeMirror 6의 편집 상태와 화면 모듈을 예제 코드를 펼칠 때 불러옵니다. GNU Octave에는 [Octave 모드](https://code.haverbeke.berlin/codemirror/legacy-modes#user-content-octave)를 씁니다. Scilab에서는 `//`로 시작하는 주석과 `%pi` 같은 상수를 수업 예제의 문법에 맞게 구분합니다.
+- 수업에 표시하는 실행 결과는 원본 예제를 GNU Octave와 Scilab에서 실행해 얻었습니다. 편집한 내용은 수업의 실행 결과에 영향을 주지 않습니다.
 
 ### ocw.mit.edu
 

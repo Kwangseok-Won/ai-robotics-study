@@ -5,6 +5,7 @@ import type { Config, LoadContext, Plugin } from "@docusaurus/types"
 import type * as Preset from "@docusaurus/preset-classic"
 import { displayInlineScript } from "@workspace/display"
 import remarkMath from "remark-math"
+import { remarkLessonCode } from "@workspace/widgets/remark-lesson-code"
 import rehypeMathjax from "rehype-mathjax/svg"
 
 // Lessons live in content/lessons at the repository root and are shared with apps/web.
@@ -169,6 +170,7 @@ const config: Config = {
           path: "../../content/lessons",
           routeBasePath: "lessons",
           sidebarPath: "./sidebars.ts",
+          beforeDefaultRemarkPlugins: [remarkLessonCode],
           remarkPlugins: [remarkMath],
           rehypePlugins: [rehypeMathjaxWithoutStyle],
         },

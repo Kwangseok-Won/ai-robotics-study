@@ -181,6 +181,10 @@ pnpm --filter web exec next telemetry status   # Status: Disabled
 
 ## 3. Octave와 Scilab 예제 실행
 
+두 사이트 모두 예제 코드를 처음에 접어 둡니다. 파일 이름을 누르면 [CodeMirror 6](https://codemirror.net/)로 코드를 읽고 복사할 수 있습니다. **편집**을 눌러 수정한 코드는 이 페이지에서만 유지됩니다. 접었다 펼치면 수정한 상태가 유지되고, **원본 복원**을 누르면 원래 코드로 돌아갑니다. 수업에 표시된 결과는 원본을 실행한 값입니다.
+
+새 예제에는 코드 블록의 제목으로 `title="content/lessons/code/example.m"` 또는 `title="content/lessons/code/example.sce"`를 붙입니다. 제목 없이 언어를 `octave`나 `scilab`으로 지정한 블록도 자동으로 접힙니다. 실행 결과는 제목 없는 `text` 블록에 둡니다.
+
 수업 예제는 이 PC에서 실행합니다. 클라우드 세션에는 Octave와 Scilab이 기본으로 없습니다. 세션마다 설치해서 실행할 수는 있습니다(4.4).
 
 ```bash

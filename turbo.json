@@ -26,12 +26,13 @@
       "dependsOn": ["^test"]
     },
     "@workspace/widgets#test": {
-      "description": "Runs vitest in packages/widgets. Its widget list test reads the MDX component lists of both sites, so those files are inputs too.",
+      "description": "Runs vitest in packages/widgets. The tests read the MDX component lists of both sites, the lessons and their example scripts.",
       "dependsOn": ["^test"],
       "inputs": [
         "$TURBO_DEFAULT$",
         "$TURBO_ROOT$/apps/web/components/mdx-components.tsx",
-        "$TURBO_ROOT$/apps/docs/src/theme/MDXComponents.tsx"
+        "$TURBO_ROOT$/apps/docs/src/theme/MDXComponents.tsx",
+        "$TURBO_ROOT$/content/lessons/**"
       ]
     },
     "@workspace/display#test": {
