@@ -28,9 +28,17 @@ def sha256(path: Path) -> str:
     return h.hexdigest()
 
 
+def weights_info(path: Path) -> dict[str, str]:
+    """Accept a custom directory only for a model with a known checksum."""
+    info = WEIGHTS.get(path.name)
+    if info is None:
+        raise ValueError(f"unsupported weights file {path.name!r}. Expected one of {', '.join(WEIGHTS)}.")
+    return info
+
+
 def ensure_weights(path: Path) -> Path:
     """Download the weights once and check their SHA-256."""
-    info = WEIGHTS[path.name]
+    info = weights_info(path)
     if not path.exists():
         path.parent.mkdir(parents=True, exist_ok=True)
         tmp = path.with_suffix(".part")
@@ -53,6 +61,7 @@ def detect(image, weights: Path, conf: float, imgsz: int = 640, iou: float = 0.5
     non-maximum suppression (NMS) with the IoU threshold iou. Passing nms=False would
     select the NMS-free one-to-one head instead.
     """
+    info = weights_info(weights)
     # Offline mode: no usage analytics and no automatic package installs. The weights
     # are already on disk, so nothing else needs the network.
     os.environ["YOLO_OFFLINE"] = "1"
@@ -77,8 +86,8 @@ def detect(image, weights: Path, conf: float, imgsz: int = 640, iou: float = 0.5
     boxes.sort(key=lambda b: -b["conf"])
     return {
         "model": weights.name,
-        "weightsUrl": WEIGHTS[weights.name]["url"],
-        "weightsSha256": WEIGHTS[weights.name]["sha256"],
+        "weightsUrl": info["url"],
+        "weightsSha256": info["sha256"],
         "ultralytics": ultralytics.__version__,
         "torch": torch.__version__,
         "conf": conf,

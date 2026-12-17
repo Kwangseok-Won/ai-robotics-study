@@ -18,6 +18,7 @@ import numpy as np
 from PIL import Image
 
 from . import render, scene
+from .detect import detect, ensure_weights, weights_info
 from .geometry import intersect_plane_z, pixel_ray, project
 
 APP = Path(__file__).resolve().parents[2]
@@ -94,6 +95,11 @@ def main(argv: list[str] | None = None) -> None:
     parser.add_argument("--reuse-detections", action="store_true", help="read the detections from the last run")
     parser.add_argument("--publish", action="store_true", help=f"copy the web assets to {WIDGET_ASSETS}")
     args = parser.parse_args(argv)
+    if not args.reuse_detections:
+        try:
+            weights_info(args.weights)
+        except ValueError as exc:
+            parser.error(f"--weights: {exc}")
     out: Path = args.out
     out.mkdir(parents=True, exist_ok=True)
 
@@ -130,6 +136,10 @@ def main(argv: list[str] | None = None) -> None:
             }
         )
 
+    visible = [o for o in objects if o["box"] is not None]
+    if not visible:
+        raise RuntimeError("Segmentation found no object pixels. Check the camera view and object masks.")
+
     # 4. Detection.
     saved = out / "yolo-arm.json"
     if args.reuse_detections:
@@ -137,15 +147,13 @@ def main(argv: list[str] | None = None) -> None:
         source = saved if saved.exists() else WIDGET_ASSETS / "scene.json"
         detector = json.loads(source.read_text(encoding="utf-8"))["detector"]
     else:
-        from .detect import detect, ensure_weights
-
         detector = detect(shown, ensure_weights(args.weights), args.conf)
     print(f"{detector['model']}: {len(detector['boxes'])} boxes with confidence >= {detector['conf']}")
 
     # 5. Match each box to an object, find its point on the table and solve IK.
     detections = []
     for b in detector["boxes"]:
-        scores = [(iou(b["box"], o["box"]), o) for o in objects if o["box"]]
+        scores = [(iou(b["box"], o["box"]), o) for o in visible]
         best_iou, best = max(scores, key=lambda s: s[0])
         match = best["name"] if best_iou >= 0.5 and best["coco"] == b["name"] else None
         height = HEIGHT_BY_CLASS.get(b["name"])
