@@ -4,6 +4,7 @@
   "type": "module",
   "private": true,
   "exports": {
+    "./preview-index": "./src/preview-index.ts",
     "./remark-lesson-code": "./src/remark-lesson-code.ts",
     "./*": "./src/*.tsx"
   },
@@ -17,8 +18,13 @@
     "@codemirror/legacy-modes": "^6.5.5",
     "@codemirror/state": "^6.7.6",
     "@codemirror/view": "^6.44.3",
+    "@floating-ui/react": "^0.27.20",
     "@lezer/highlight": "^1.2.5",
     "@workspace/kinematics": "workspace:*",
+    "github-slugger": "^2.0.0",
+    "gray-matter": "^4.0.3",
+    "mdast-util-from-markdown": "^2.1.0",
+    "mdast-util-to-string": "^4.0.0",
     "styled-jsx": "5.1.6",
     "unist-util-visit": "^5.2.0"
   },

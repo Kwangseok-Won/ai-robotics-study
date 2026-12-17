@@ -224,6 +224,11 @@ description: 수업을 만들 때 참고한 사이트를 도메인별로 모으�
 - 기호가 교재와 다릅니다. 예를 들어 위키백과는 $[\hat{\omega}]$를 $\mathbf{K}$나 $\hat{\omega}$로, 홈 자세의 $M$을 $g_{st}(0)$으로 씁니다. 컴퓨터 비전 문서는 $[p]$를 $[\mathbf{t}]_\times$로 씁니다. 수업에는 교재 기호로 옮깁니다.
 - 가져오는 방법: MediaWiki API(`https://en.wikipedia.org/w/api.php?action=query&prop=extracts|revisions&rvprop=ids|timestamp&explaintext=1&titles=<문서>&format=json&formatversion=2`)를 연락처를 적은 User-Agent로 부르면 본문과 판 번호를 함께 받습니다. curl로 바로 받을 수 있습니다. 2026년 12월 5일에 연락처를 적지 않은 일반 User-Agent로 부를 때 HTTP 429(요청 한도 초과)를 몇 번 받았습니다. 응답의 Retry-After 시간만큼 기다린 뒤 다시 부르면 받습니다. Wikimedia API의 요청 한도는 2026년에 새로 생겼고 바뀔 수 있다고 안내되어 있습니다.
 
+### floating-ui.com
+
+- [Floating UI의 React 문서](https://floating-ui.com/docs/react)를 curl로 받아 끝까지 읽었습니다. 링크와 그림의 미리보기에 `useFloating`을 씁니다. 미리보기가 열린 동안에는 `autoUpdate`로 화면 크기와 스크롤 위치의 변화를 반영합니다.
+- 미리보기의 제목과 설명은 수업과 이 명단의 내용을 사용합니다. 교재 링크가 본문 그림과 같은 PDF 쪽을 가리키면 그 그림도 표시합니다.
+
 ### codemirror.net, code.haverbeke.berlin
 
 - [CodeMirror 공식 사이트](https://codemirror.net/)와 [개발 저장소](https://code.haverbeke.berlin/codemirror), [영문 위키백과의 CodeMirror 문서](https://en.wikipedia.org/w/index.php?title=CodeMirror&oldid=1388572542)를 읽었습니다. CodeMirror는 브라우저에서 코드를 읽고 편집하는 도구입니다.

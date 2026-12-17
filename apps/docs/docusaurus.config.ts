@@ -5,6 +5,7 @@ import type { Config, LoadContext, Plugin } from "@docusaurus/types"
 import type * as Preset from "@docusaurus/preset-classic"
 import { displayInlineScript } from "@workspace/display"
 import remarkMath from "remark-math"
+import { buildPreviewIndex } from "@workspace/widgets/preview-index"
 import { remarkLessonCode } from "@workspace/widgets/remark-lesson-code"
 import rehypeMathjax from "rehype-mathjax/svg"
 
@@ -34,6 +35,19 @@ function displaySettings({ siteStorage }: LoadContext): Plugin {
           },
         ],
       }
+    },
+  }
+}
+
+// Rebuild the local link summaries on content changes in development too.
+function lessonPreviews({ siteDir }: LoadContext): Plugin {
+  const directory = path.resolve(siteDir, "../../content/lessons")
+  return {
+    name: "lesson-previews",
+    getPathsToWatch: () => [path.join(directory, "*.{md,mdx}")],
+    loadContent: async () => buildPreviewIndex(directory),
+    async contentLoaded({ content, actions }) {
+      actions.setGlobalData(content)
     },
   }
 }
@@ -159,7 +173,7 @@ const config: Config = {
     locales: ["ko"],
   },
 
-  plugins: [displaySettings, mathjaxStyleSheet, styledJsx],
+  plugins: [displaySettings, mathjaxStyleSheet, styledJsx, lessonPreviews],
   clientModules: ["./src/display-sync.ts", "./src/styled-jsx-client.ts"],
 
   presets: [

@@ -1,11 +1,12 @@
 import Link from "next/link"
 
+import { LessonPreviews } from "@workspace/widgets/lesson-previews"
 import { Badge } from "@workspace/ui/components/badge"
 
 import { DisplayMenu } from "@/components/display-menu"
 import { LessonNav } from "@/components/lesson-nav"
 import { MobileLessonNav } from "@/components/mobile-lesson-nav"
-import { listLessons } from "@/lib/lessons"
+import { lessonPreviews, listLessons } from "@/lib/lessons"
 
 import "./lesson.css"
 
@@ -21,6 +22,7 @@ export default async function LessonsLayout({
   }))
   return (
     <div className="min-h-svh">
+      <LessonPreviews index={lessonPreviews()} />
       <header className="sticky top-0 z-20 border-b bg-background/90 backdrop-blur">
         {/* Narrow gaps on phones keep the title, the links and the display menu on
             one line at 390 px; narrower screens wrap the title between words. */}

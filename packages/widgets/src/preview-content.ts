@@ -1,0 +1,213 @@
+import type { PreviewIndex } from "./preview-index"
+
+export type Trigger = HTMLAnchorElement | HTMLImageElement
+
+export interface Preview {
+  label: string
+  title: string
+  description?: string
+  detail?: string
+  images?: string[]
+}
+
+export function previewTarget(node: EventTarget | null): Trigger | null {
+  if (
+    !(node instanceof Element) ||
+    node.closest(
+      '[data-lesson-preview], [aria-hidden="true"], [inert], .hash-link, .cm-editor'
+    )
+  )
+    return null
+  const image = node.closest("img")
+  if (image?.alt.trim() && image.closest("main, article")) return image
+
+  const link = node.closest("a[href]")
+  if (!(link instanceof HTMLAnchorElement) || !/^https?:$/.test(link.protocol))
+    return null
+  const raw = link.getAttribute("href")?.trim()
+  if (!raw || raw === "#" || raw.startsWith("#__docusaurus_skip")) return null
+  return link
+}
+
+function decode(text: string) {
+  try {
+    return decodeURIComponent(text)
+  } catch {
+    return text
+  }
+}
+
+function concise(value: string) {
+  const text = value.replace(/\s+/g, " ").trim()
+  return text.length > 175 ? text.slice(0, 174).trimEnd() + "…" : text
+}
+
+// Read only visible prose. Mark math so we never present a sentence with its
+// numbers or symbols silently removed, or copy SVG/HTML into the popup.
+function prose(node: Node): string {
+  if (node.nodeType === Node.TEXT_NODE) return node.textContent ?? ""
+  if (!(node instanceof Element)) return ""
+  if (node.matches("mjx-container")) return "\uFFFC"
+  if (
+    node.matches("script,style,svg,.hash-link,[aria-hidden=true],pre,details")
+  )
+    return ""
+  return Array.from(node.childNodes, prose).join("")
+}
+
+function textOf(node: Element | null | undefined, citation?: string) {
+  if (!node) return ""
+  const sentences = prose(node)
+    .trim()
+    .replace(/\s+/g, " ")
+    .split(/(?<=[.!?]) /)
+  const start = citation
+    ? sentences.findIndex((sentence) => sentence.includes(citation))
+    : 0
+  if (start < 0 || sentences[start]?.includes("\uFFFC")) return ""
+  let result = ""
+  for (const sentence of sentences.slice(start)) {
+    if (
+      sentence.includes("\uFFFC") ||
+      sentence === "입니다." ||
+      sentence === "합니다."
+    )
+      continue
+    if (result && result.length + sentence.length > 150) break
+    result += (result ? " " : "") + sentence
+    if (result.length >= 70) break
+  }
+  return concise(result)
+}
+
+function sectionPreview(id: string): Preview | undefined {
+  const heading = document.getElementById(id)
+  if (!heading?.matches("h1,h2,h3,h4,h5,h6")) return
+  for (
+    let next = heading.nextElementSibling;
+    next;
+    next = next.nextElementSibling
+  ) {
+    if (next.matches("h1,h2,h3,h4,h5,h6")) break
+    if (!next.matches("p,ol,ul,blockquote")) continue
+    const description = textOf(next)
+    if (description)
+      return { label: "이 페이지의 목차", title: textOf(heading), description }
+  }
+}
+
+export function linkPreview(
+  url: URL,
+  current: URL,
+  index: PreviewIndex,
+  linkText: string,
+  context: string
+): Preview {
+  const hash = decode(url.hash.slice(1))
+  const slug = /\/lessons(?:\/([^/]+))?\/?$/.exec(url.pathname)
+  if (url.origin === current.origin && slug) {
+    const key = slug[1] ?? ""
+    const lesson = Object.hasOwn(index.lessons, key) && index.lessons[key]
+    if (lesson) {
+      const section = hash && index.lessons[key + "#" + hash]
+      if (section)
+        return { label: "수업의 한 절", detail: lesson.title, ...section }
+      return {
+        label: "학습 노트",
+        ...lesson,
+        detail: hash ? hash.replaceAll("-", " ") : undefined,
+      }
+    }
+  }
+
+  const name = decode(url.pathname.split("/").filter(Boolean).pop() ?? "")
+  const page = /^page=(\d+)\b/i.exec(hash)?.[1]
+  const pdf = /\.pdf$/i.test(name)
+  const wiki = url.hostname === "en.wikipedia.org"
+  const video = ["youtu.be", "youtube.com", "www.youtube.com"].includes(
+    url.hostname
+  )
+  const documentUrl = new URL(url)
+  documentUrl.hash = ""
+  // A page may reuse the title of the document, never that of a different page.
+  const source = index.sources[url.href] ?? index.sources[documentUrl.href]
+  const article =
+    wiki && (url.searchParams.get("title") || name).replaceAll("_", " ")
+  const title =
+    article ||
+    (pdf && source?.title) ||
+    (source && source.title.length > linkText.length
+      ? source.title
+      : linkText) ||
+    name ||
+    url.hostname
+  const description =
+    source?.description ||
+    (context && context !== linkText
+      ? context
+      : (title !== linkText && linkText) || undefined)
+  const label = pdf
+    ? page
+      ? "PDF " + page + "쪽"
+      : "PDF"
+    : video
+      ? "동영상"
+      : wiki
+        ? "영문 위키백과"
+        : "외부 자료"
+  const part = pdf ? name : hash.replaceAll("_", " ")
+  const detail = [url.hostname, part && part !== title ? part : ""]
+    .filter(Boolean)
+    .join(" · ")
+
+  return { label, title, detail, description }
+}
+
+export function readPreview(trigger: Trigger, index: PreviewIndex): Preview {
+  if (trigger instanceof HTMLImageElement) {
+    const caption = trigger
+      .closest("figure")
+      ?.querySelector("figcaption a, caption")
+    return {
+      label: "그림 미리보기",
+      title: textOf(caption) || trigger.alt,
+      description: caption ? trigger.alt : undefined,
+      images: [trigger.currentSrc || trigger.src],
+    }
+  }
+  const url = new URL(trigger.href)
+  const current = new URL(location.href)
+  if (
+    url.hash &&
+    url.pathname === current.pathname &&
+    url.origin === current.origin
+  ) {
+    const local = sectionPreview(decode(url.hash.slice(1)))
+    if (local) return local
+  }
+  const label = concise(
+    trigger.innerText ||
+      trigger.getAttribute("aria-label") ||
+      trigger.title ||
+      ""
+  )
+  const context = trigger.closest("nav,aside,header,footer")
+    ? ""
+    : textOf(trigger.closest("p, li, blockquote"), label)
+  const preview = linkPreview(url, current, index, label, context)
+  if (preview.label.startsWith("PDF")) {
+    // The text citation and the textbook caption can point to the same PDF page.
+    const caption = Array.from(
+      document.querySelectorAll<HTMLAnchorElement>("figure figcaption a[href]")
+    ).find((a) => a.href === url.href)
+    const figure = caption?.closest("figure")
+    if (figure) {
+      preview.images = Array.from(
+        figure.querySelectorAll("img"),
+        (img) => img.currentSrc || img.src
+      )
+      preview.description = undefined
+    }
+  }
+  return preview
+}

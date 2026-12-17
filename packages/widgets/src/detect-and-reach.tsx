@@ -760,6 +760,7 @@ export function YoloArmScenes() {
       <div className={styles.shots}>
         {/* Plain img: the file is already a small WebP and both sites serve it as is. */}
         <img
+          tabIndex={0}
           className={styles.shot}
           src={OVERVIEWS[shot]}
           width={960}
