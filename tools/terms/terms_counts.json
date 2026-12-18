@@ -3078,6 +3078,49 @@
      "https://ttlab.hopto.org/blog/electronics/2026-08-02-math-you-need-for-robotics"
     ]
    }
+  },
+  "zero of a function": {
+   "영점": {
+    "total": 41,
+    "by_source": {
+     "robot-sw-engineer-exam": 4,
+     "robotics-tag": 4,
+     "techrraforming": 33
+    },
+    "examples": [
+     "https://wikidocs.net/475920",
+     "https://wikidocs.net/475957"
+    ]
+   },
+   "함수의 근": {
+    "total": 2,
+    "by_source": {
+     "dl-bible-representation-learning": 2
+    },
+    "examples": [
+     "https://wikidocs.net/192118"
+    ]
+   },
+   "함수의 영점": {
+    "total": 1,
+    "by_source": {
+     "robotics-tag": 1
+    },
+    "examples": [
+     "https://ttlab.hopto.org/blog/electronics/2026-08-02-inverse-kinematics-explained"
+    ]
+   }
+  },
+  "Bessel function": {
+   "베셀 함수": {
+    "total": 1,
+    "by_source": {
+     "python-ecosystem": 1
+    },
+    "examples": [
+     "https://wikidocs.net/230463"
+    ]
+   }
   }
  }
 }

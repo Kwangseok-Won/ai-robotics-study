@@ -143,7 +143,15 @@ GNU Octave 9.4.0과 Scilab 2024.1.0의 실행 결과가 일치했습니다. 두 
 
 66. 학습자가 보낸 Stanford EE363, Augustine의 LQR과 칼만 필터 논문, ScienceDirect 주제 모음, Springer 자료 네 편을 확인합니다. 센서로 추정한 joint 각도를 이용해 제어하는 예제로 두 수업을 잇습니다.
 
+67. 학습자가 보낸 Springer의 《The Riccati Equation》, ScienceDirect의 수학과 컴퓨터과학 자료, 코네티컷대학교 14강을 검토합니다. LQR 수업에서 Riccati 방정식의 해에 따라 오차가 어떻게 변하는지 비교합니다.
+
+68. 학습자가 다시 보낸 Brown 대학교의 Mathematica와 Maple 자료에서 첫 예제를 비교합니다. 분모의 영점을 차례로 찾고 초기값에서 출발한 해가 어디까지 이어지는지 확인합니다.
+
 ## 상태
+
+- 68번은 [분모가 처음 0이 되는 곳](content/lessons/riccati.mdx#분모가-처음-0이-되는-곳)에 반영했습니다. 원본 두 곳에서 HTTP 503이 돌아와 두 보관본을 다시 확인했습니다. 초기값이 −1일 때 4.1785는 세 번째 양의 영점입니다. 첫 영점은 약 2.223378입니다. 실습의 급수 계산을 베셀 함수와 수치 적분으로 대조했습니다. 학습자 PC와 클라우드의 Octave 기준 파일이 일치했습니다. 두 환경에서 GNU Octave와 Scilab으로 구한 영점도 소수점 아래 여섯 자리까지 일치했습니다.
+
+- 67번은 [실습 7](content/lessons/lqr-mpc.mdx#실습-7-riccati-방정식의-두-해-중-어느-쪽을-쓸까)에 반영했습니다. 두 해에서 첫 속도와 1초 뒤의 오차를 비교합니다. 서로 다른 두 이득에서 시작해 Kleinman 알고리즘으로 비용을 줄여 봅니다. 학습자 PC와 클라우드에서 생성한 Octave 기준 파일이 일치했습니다. GNU Octave와 Scilab으로 실행한 12가지 결과도 일치했습니다.
 
 - 66번은 [실습 6](content/lessons/lqr-mpc.mdx#실습-6-센서가-3도를-가리키면-몇-도를-되돌릴까)에 반영했습니다. 칼만 이득과 제어 이득을 구별합니다. 센서가 읽은 값을 그대로 쓸 때와 추정값을 쓸 때의 명령과 기대 비용을 비교합니다. Stanford 공식 강의와 Augustine의 arXiv 원문을 읽었습니다. ScienceDirect의 공개 발췌에서 비용의 차이를 그림으로 다시 만들었습니다. Springer 네 편은 공개 초록과 서지 정보만 확인했습니다.
   - 학습자 PC의 Octave 11.3.0과 클라우드의 9.4.0에서 측정값, 표준편차, 입력 가중치 30가지 조합의 기준 파일이 일치했습니다. Octave와 Scilab의 실행 결과도 일치했습니다. 두 사이트의 390px와 1280px 화면에서 모든 조합과 칼만 필터 수업을 오가는 링크를 확인했습니다.
@@ -669,6 +677,9 @@ GNU Octave 9.4.0과 Scilab 2024.1.0의 실행 결과가 일치했습니다. 두 
 - 원격 제어와 클라우드 사용법을 포함한 전체 안내는 README.md에 있습니다.
 
 ## 수동 조회가 필요한 자료
+
+- [The Riccati Equation](https://link.springer.com/book/10.1007/978-3-642-58223-3), DOI `10.1007/978-3-642-58223-3`. [2장](https://link.springer.com/chapter/10.1007/978-3-642-58223-3_2)과 [7장](https://link.springer.com/chapter/10.1007/978-3-642-58223-3_7)은 공개 초록까지 확인했습니다. 장 본문은 구독이 필요합니다.
+- `www.sciencedirect.com`에 직접 연결할 수 없어 검색에서 공개된 부분을 확인했습니다. [Ordinary Differential Equations](https://www.sciencedirect.com/science/article/pii/B9780080471112500236), DOI `10.1016/B978-0-08-047111-2.50023-6`의 16.514절과 16.515절, [Discrete-Time Fake Riccati Equations for Kalman Filtering and Receding-Horizon Control](https://www.sciencedirect.com/science/article/pii/S0090526796800168), DOI `10.1016/S0090-5267(96)80016-8`의 III.A절은 전체 수식과 인쇄본 대조가 남았습니다.
 
 - Van-Truong Nguyen, Harish Garg, [Linear Quadratic Regulators](https://link.springer.com/chapter/10.1007/978-3-032-23361-5_4), 《Underactuated Robot Control》 4장, DOI `10.1007/978-3-032-23361-5_4`. 공개 초록과 서지 정보를 확인했습니다. 본문은 접근 권한이 필요합니다.
 - Sudath Rohan Munasinghe, [Linear Quadratic Regulator](https://link.springer.com/chapter/10.1007/978-981-97-8167-6_7), 《Optimization and Optimal Control in a Nutshell》 7장, 53\~63쪽, 2024년. DOI `10.1007/978-981-97-8167-6_7`. 공개 초록만 확인했습니다.

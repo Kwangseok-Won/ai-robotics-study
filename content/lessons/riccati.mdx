@@ -104,6 +104,72 @@ $q_2=-1$이면 $y=u'/u$입니다. $q_2=1$이면 $y=-u'/u$입니다.
 
 ## Brown 강의와 논문에서 같은 식 찾기
 
+### 분모가 처음 0이 되는 곳
+
+**분모가 여러 번 0이 된다면, 처음에 구한 해를 어디까지 이어 갈 수 있을까요?**
+Brown 대학교 [Mathematica 예제 1, 식 (1.3)](https://web.archive.org/web/20250124200707id_/https://www.cfm.brown.edu/people/dobrush/am33/Mathematica/ch2/riccati.html#demo1)과 [Maple 첫 예제](https://web.archive.org/web/20200223132651id_/http://www.cfm.brown.edu/people/dobrush/am33/Maple/ch2/riccati.html#codeblock)는 다음 식에서 초기값을 바꿉니다. 여기서 $x$는 가로축의 변수입니다.
+
+$$
+Y'=x^2+Y^2,\qquad Y(0)=a.
+$$
+
+실습 1과 달리 제곱항의 부호가 양수입니다. 이번에는 $u\ne 0$인 곳에서 $Y=-u'/u$로 놓습니다.
+분모를 1로 정해 출발하면 $Y(0)=-u'(0)$입니다. 비율을 미분해 봅니다.
+
+$$
+\begin{aligned}
+Y'&=-\frac{u''}{u}+\frac{(u')^2}{u^2}\\
+  &=-\frac{u''}{u}+Y^2.
+\end{aligned}
+$$
+
+두 식에서 $Y^2$을 빼면 $-u''/u=x^2$입니다. 이제 분모만 따로 구할 수 있습니다.
+
+$$
+\begin{aligned}
+u''&=-x^2u,\\
+u(0)&=1,\quad u'(0)=-a.
+\end{aligned}
+$$
+
+그림의 세로축은 **분모 $u$**입니다. 곡선이 가로축과 만나는 위치를 영점(zero)이라고 합니다. $x=0$에서 오른쪽으로 가며 첫 영점 $x_1$을 찾습니다.
+
+<RiccatiPoles />
+
+1. **초기값**을 $-1$로 놓습니다. 두 판에 나온 4.1785가 몇 번째 영점인지 찾습니다. Mathematica의 `FindRoot`는 4에서 탐색을 시작하므로 앞선 영점 두 개를 보여 주지 않습니다.
+2. **첫 영점까지 남은 거리**를 0.1, 0.01, 0.001로 줄입니다. 분자는 약 3.37에 가까워지고 분모는 0에 가까워집니다. 해 $Y$는 약 9.846, 99.984, 999.998로 커집니다.
+3. **첫 영점**을 누릅니다. 분모가 0이므로 그 자리에서 비율을 구할 수 없습니다. 점선으로 이어지는 것은 분모입니다. $Y(0)=-1$에서 출발한 해는 $0\le x<x_1$에서만 따라갑니다.
+4. 초기값을 0, 1로 바꿉니다. 첫 영점이 왼쪽으로 이동합니다. $a=1$이면 분모가 처음부터 기울기 $-1$로 내려갑니다.
+
+실습 1에서는 $a\ge 0$, $s\ge 0$일 때 분모 $\cosh s+a\sinh s$가 양수였습니다. 뒤의 joint 제어 예제도 이 조건을 만족하므로 중간에 분모가 0이 될 걱정은 없습니다.
+
+<details>
+<summary>강의에 적힌 식을 기울기만 보고 검산할 수 있습니까?</summary>
+
+$Y'=x^2+Y^2\ge 0$입니다. 따라서 첫 영점에 닿기 전까지 오른쪽으로 갈수록 해가 작아질 수 없습니다.
+그런데 $a=-1$일 때 두 보관본에 인쇄된 분수식에 $x=0.1$을 대입하면 약 $-1.243$이 나옵니다. 출발값보다 작으므로 이 식을 그대로 쓸 수 없습니다.
+미분방정식을 직접 풀면 약 $-0.909$입니다. 실습에서는 위에서 구한 $u''=-x^2u$를 풉니다. [검산 기록](/lessons/sources)에는 초기값이 1일 때도 함께 적었습니다.
+
+</details>
+
+<details>
+<summary>거리를 10분의 1로 줄이면 왜 해가 약 10배가 됩니까?</summary>
+
+첫 영점에서 $u$와 $u'$이 모두 0이면 선형 미분방정식의 해가 모든 곳에서 0이어야 합니다. 이는 $u(0)=1$과 맞지 않습니다.
+따라서 이 점에서 접선의 기울기 $u'(x_1)$은 0이 아닙니다. 첫 영점 바로 왼쪽에서 곡선을 접선으로 바꿔 봅니다.
+
+$$
+\begin{aligned}
+u(x)&\approx u'(x_1)(x-x_1),\\
+Y(x)&\approx\frac{-u'(x_1)}{u'(x_1)(x-x_1)}\\
+&=\frac{1}{x_1-x}.
+\end{aligned}
+$$
+
+남은 거리 $x_1-x$가 작을수록 그 역수는 커집니다. 이 계산은 영점에 가까울 때의 근사입니다.
+
+</details>
+
 ### 두 곡선이 같은 기울기 규칙을 따릅니다
 
 Brown 대학교 [Mathematica 예제 4, 식 (4.1)](https://web.archive.org/web/20250124200707id_/https://www.cfm.brown.edu/people/dobrush/am33/Mathematica/ch2/riccati.html#plot)과 [Maple 두 번째 예제](https://web.archive.org/web/20200223132651id_/http://www.cfm.brown.edu/people/dobrush/am33/Maple/ch2/riccati.html#codeblock2)는 같은 방정식을 다룹니다.
@@ -303,6 +369,8 @@ $P$를 상수로 두고 푼 이 식이 **연속시간 대수 Riccati 방정식**
 실습 2에서 $p=\sqrt 2$를 주면 처음부터 끝까지 이 값이 유지됩니다.
 다른 두 끝 가중치도 남은 시간이 길수록 $S$가 $\sqrt 2$에 가까워집니다. 실습 1에서 $y$가 1에 가까워지는 것과 같습니다.
 
+[LQR과 MPC 수업의 실습 7](/lessons/lqr-mpc#실습-7-riccati-방정식의-두-해-중-어느-쪽을-쓸까)에서 두 해를 번갈아 고르세요. 같은 4°에서 출발해도 첫 속도의 방향이 바뀝니다. 안정한 이득을 하나 고르고 오차 비용과 입력 비용의 합을 줄여 볼 수도 있습니다.
+
 ### 이산시간에는 한 번 더 계산해도 같은 값을 찾습니다
 
 이번에는 매초 시작할 때만 명령을 정합니다. 1초간 움직인 각도를 $u_k$로 쓰면 $x_{k+1}=x_k+u_k$이고 한 구간의 비용은 $x_k^2+2u_k^2$입니다.
@@ -473,6 +541,52 @@ n        P
 CARE 1.414214  DARE 2.000000
 ```
 
+### Brown 예제의 양의 영점을 차례로 찾기
+
+위에서 본 [분모의 그래프](#분모가-처음-0이-되는-곳)를 수치로 확인합니다. $u$와 $u'$을 한 쌍으로 두면 두 값의 변화율은 각각 $u'$과 $-x^2u$입니다.
+0부터 4.25까지 0.001 간격으로 분모를 읽습니다. 이웃한 두 값의 부호가 다르면 두 점을 직선으로 이어 영점의 위치를 추정합니다. 예를 들어 왼쪽 높이가 1이고 오른쪽 높이가 $-1$이면 선분은 두 점의 가운데에서 가로축과 만납니다.
+
+```matlab title="content/lessons/code/riccati_poles.m"
+% Y = -u'/u. Integrate [u; u'] and bracket each sign change.
+gridX = (0:4250)/1000;
+opts = odeset('RelTol', 1e-11, 'AbsTol', 1e-13);
+printf(' a       x1       x2       x3\n');
+for a = -1:1
+  [~, z] = ode45(@(x,z) [z(2); -x^2*z(1)], gridX, [1; -a], opts);
+  u = z(:,1).';
+  k = find(u(1:end-1).*u(2:end) < 0);
+  assert(numel(k) == 3);
+  rootsX = gridX(k) - 0.001*u(k)./(u(k+1)-u(k));
+  printf('%2d %.6f %.6f %.6f\n', a, rootsX);
+end
+```
+
+```text title="content/lessons/code/riccati_poles.sce"
+// Y = -u'/u. Integrate [u; u'] and bracket each sign change.
+function dz = model(x, z)
+  dz = [z(2); -x^2*z(1)];
+endfunction
+gridX = (0:4250)/1000;
+mprintf(' a       x1       x2       x3\n');
+for a = -1:1
+  z = ode([1; -a], 0, gridX, 1e-11, 1e-13, model);
+  u = z(1,:);
+  k = find(u(1:$-1).*u(2:$) < 0);
+  if size(k, '*') <> 3 then error('Expected three zeros.'); end
+  rootsX = gridX(k) - 0.001*u(k)./(u(k+1)-u(k));
+  mprintf('%2d %.6f %.6f %.6f\n', a, rootsX);
+end
+```
+
+GNU Octave와 Scilab에서 같은 결과를 얻었습니다. **x1**부터 **x3**까지는 분모의 양의 영점을 작은 순서로 적은 값입니다.
+
+```text output="both"
+ a       x1       x2       x3
+-1 2.223378 3.344907 4.178507
+ 0 2.003147 3.200957 4.063976
+ 1 0.969811 2.651807 3.645776
+```
+
 ## 확인 문제
 
 **문제 1.** 실습 1에서 $a=2$일 때 곡선은 처음에 왜 내려옵니까?
@@ -513,6 +627,15 @@ $t=2$에서 이득이 0이라는 조건은 출발 시점의 이득을 0으로 �
 
 아직 움직입니다. **현재 속도**가 약 $-0.242°/\mathrm{s}$입니다.
 마지막 위치를 읽을 때 각속도도 함께 확인합니다.
+
+</details>
+
+**문제 5.** Brown 예제에서 $Y(0)=-1$입니다. $x=3$에서는 분모가 0이 아닙니다. $x=0$에서 출발한 해를 거기까지 이어 갈 수 있습니까?
+
+<details>
+<summary>정답 보기</summary>
+
+이어 갈 수 없습니다. $x=3$에 닿기 전에 약 2.223378에서 분모가 처음 0이 됩니다. 그 왼쪽에서 $Y$는 양의 무한대로 발산합니다. $x=3$에서 같은 식으로 구한 비율은 다른 구간의 해에 속합니다.
 
 </details>
 

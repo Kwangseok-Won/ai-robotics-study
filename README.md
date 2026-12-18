@@ -34,7 +34,7 @@ Modern Robotics(Northwestern University)와 Deep Learning(deeplearningbook.org)�
 - 로봇 비전(robot vision)과 카메라 기하: `content/lessons/robot-vision.mdx`
 - YOLO 객체 검출(object detection)과 로봇 팔의 역기구학(inverse kinematics): `content/lessons/yolo-robot-arm.mdx`
 - 17개 수업의 본문에서 **MuJoCo 불러오기**를 누르면 WebAssembly 엔진이 실행됩니다. [3R 실습](content/lessons/mujoco-wasm.mdx)에서는 세 joint의 목표 각도를 바꿉니다. [YOLO 수업](content/lessons/yolo-robot-arm.mdx#휴대폰에서-rrrp-로봇-팔-움직이기)에서는 저장한 검출 결과로 RRRP 팔을 움직입니다. 나머지 실습에서는 회전, 센서 관측, 충돌, 마찰과 제어를 수업의 계산과 비교합니다.
-- [Riccati 방정식 실습](content/lessons/riccati.mdx)은 접선의 기울기에서 출발합니다. 종료까지 남은 시간에 따라 제어 이득이 달라지는 이유를 살펴보고, MuJoCo로 회전 joint의 움직임을 확인합니다.
+- [Riccati 방정식 실습](content/lessons/riccati.mdx)은 접선의 기울기에서 출발합니다. Brown 대학교의 예제에서 분모가 처음 0이 될 때 해가 어떻게 변하는지 확인합니다. 종료까지 남은 시간에 따라 제어 이득이 달라지는 이유를 살펴보고, MuJoCo로 회전 joint의 움직임을 확인합니다.
 - [극좌표 실습](content/lessons/polar-coordinates.mdx)에서는 센서가 읽은 거리와 방향을 월드 좌표로 바꾸고, 로봇의 광선이 벽에 닿는 범위를 찾습니다.
 - [마할라노비스 거리 실습](content/lessons/mahalanobis.mdx)에서는 같은 거리에서 발견한 표지 두 개 중 어느 쪽을 지도와 연결할지 오차 타원과 3D 확률밀도로 비교합니다.
 - [비유클리드 기하 실습](content/lessons/non-euclidean.mdx)에서는 회전 joint가 지날 수 있는 경로를 고르고, 구면·평면·쌍곡평면에서 만든 삼각형의 내각 합을 비교합니다.
@@ -42,6 +42,7 @@ Modern Robotics(Northwestern University)와 Deep Learning(deeplearningbook.org)�
 - [칼만 필터 실습](content/lessons/kalman-filter.mdx)에서는 바퀴와 거리 센서의 오차를 바꿔 가며 KF, EKF, UKF가 로봇의 위치를 어떻게 보정하는지 비교합니다.
 - [파티클 필터 실습](content/lessons/particle-filter.mdx)에서는 복도에서 표지까지의 거리가 같은 두 위치를 왼쪽 벽까지의 거리로 구별합니다.
 - [가상 퍼텐셜 필드 실습](content/lessons/virtual-potential-fields.mdx)은 수업 6의 격자 탐색과 Modern Robotics 10.6절의 경사하강법을 비교합니다.
+- [Riccati 방정식의 두 해 비교](content/lessons/lqr-mpc.mdx#실습-7-riccati-방정식의-두-해-중-어느-쪽을-쓸까)에서는 목표를 4° 지나친 joint가 어느 방향으로 움직일지 예상합니다. 속도와 오차에 매긴 비용을 비교하고 이득을 한 번씩 개선합니다.
 - [LQR과 MPC 비교 실습](content/lessons/lqr-mpc.mdx)은 Modern Robotics 11장의 속도 제어에서 출발합니다. 두 입력의 합이 같아도 중간 오차가 달라지는 이유와 외란이 생겼을 때 피드백이 평균 비용을 얼마나 줄이는지 확인합니다. [실습 5](content/lessons/lqr-mpc.mdx#실습-5-수레가-왜-목표에서-먼저-멀어질까)에서는 도립진자(inverted pendulum)의 기울기와 각속도를 바꿔 수레가 막대를 받치고 원점으로 돌아오는 과정을 봅니다. [센서값과 추정값 비교 실습](content/lessons/lqr-mpc.mdx#실습-6-센서가-3도를-가리키면-몇-도를-되돌릴까)에서는 칼만 필터가 추정한 각도로 LQR의 명령을 정합니다.
 - 참고 자료 명단: `content/lessons/sources.md`
 - 용어집: `content/lessons/glossary.md`

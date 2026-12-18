@@ -23,9 +23,10 @@ import { describe, expect, it, vi } from "vitest"
 
 import { SVG_DECIMALS } from "../src/svg-number"
 
-// These joint models use none of the Math methods patched below. Importing the
+// These models use none of the Math methods patched below. Importing the
 // whole kinematics package used to count an unrelated Math.tan in friction.ts.
 const ARITHMETIC_SVG = {
+  RiccatiPoles: async () => (await import("../src/riccati-poles")).RiccatiPoles,
   LqrFeedback: async () => (await import("../src/lqr-feedback")).LqrFeedback,
   JointLqg: async () => (await import("../src/joint-lqg")).JointLqg,
   LqrSplit: async () => (await import("../src/lqr-split")).LqrSplit,
@@ -62,6 +63,8 @@ const WIDGETS: Record<string, () => Promise<ComponentType>> = {
     (await import("../src/friction-pyramid")).FrictionPyramid,
   WrenchCone: async () => (await import("../src/wrench-cone")).WrenchCone,
   CartLqr: async () => (await import("../src/cart-lqr")).CartLqr,
+  JointGainLab: async () =>
+    (await import("../src/joint-gain-lab")).JointGainLab,
   MujocoLab: async () => (await import("../src/mujoco-lab")).MujocoLab,
   PolarLab: async () => (await import("../src/polar")).PolarLab,
   PolarWall: async () => (await import("../src/polar")).PolarWall,

@@ -40,12 +40,16 @@
       "dependsOn": ["^test"]
     },
     "@workspace/kinematics#test": {
-      "description": "Tests kinematics, the cart LQR and joint LQG results, and the LQG example scripts embedded in the lesson.",
+      "description": "Tests kinematics and the embedded LQG, Kleinman and Riccati examples against the lesson files.",
       "dependsOn": ["^test"],
       "inputs": [
         "$TURBO_DEFAULT$",
         "$TURBO_ROOT$/content/lessons/lqr-mpc.mdx",
-        "$TURBO_ROOT$/content/lessons/code/joint_lqg.*"
+        "$TURBO_ROOT$/content/lessons/code/joint_lqg.*",
+        "$TURBO_ROOT$/content/lessons/code/kleinman.*",
+        "$TURBO_ROOT$/content/lessons/riccati.mdx",
+        "$TURBO_ROOT$/content/lessons/code/riccati*.m",
+        "$TURBO_ROOT$/content/lessons/code/riccati*.sce"
       ]
     },
     "@workspace/widgets#test": {

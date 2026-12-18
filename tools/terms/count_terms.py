@@ -212,6 +212,8 @@ CANDIDATES = {
     "separation principle": ["분리 원리", "분리원리", "분리 정리", "분리정리", "separation principle"],
     "linear quadratic Gaussian": ["선형 이차 가우스", "선형 이차 가우시안", "선형 2차 가우시안", "LQG", "linear quadratic Gaussian"],
     "robust control": ["강인 제어", "강인제어", "강건 제어", "강건제어", "로버스트 제어", "robust control"],
+    "zero of a function": ["영점", "함수의 영점", "함수의 근", "zero of a function", "zero crossing", "영교차", "영 교차"],
+    "Bessel function": ["베셀 함수", "베셀함수", "Bessel 함수", "Bessel function", "베쎌 함수", "베쎌함수", "bessel function"],
     # 작업 공간 may render either task space or workspace (Modern Robotics 2.5). The "task space"
     # row counts it; read that row next to the "workspace" row instead of adding a row that
     # counts the same strings again.

@@ -15,11 +15,13 @@ import { FrictionPyramid } from "@workspace/widgets/friction-pyramid"
 import { WrenchCone } from "@workspace/widgets/wrench-cone"
 import { LessonCode } from "@workspace/widgets/lesson-code"
 import { LqrFeedback } from "@workspace/widgets/lqr-feedback"
+import { JointGainLab } from "@workspace/widgets/joint-gain-lab"
 import { CartLqr } from "@workspace/widgets/cart-lqr"
 import { JointLqg } from "@workspace/widgets/joint-lqg"
 import { LqrSplit } from "@workspace/widgets/lqr-split"
 import { LqrHorizon } from "@workspace/widgets/lqr-horizon"
 import { RiccatiFlow } from "@workspace/widgets/riccati-flow"
+import { RiccatiPoles } from "@workspace/widgets/riccati-poles"
 import { RiccatiClock } from "@workspace/widgets/riccati-clock"
 import { PolarLab, PolarWall } from "@workspace/widgets/polar"
 import { MahalanobisLab } from "@workspace/widgets/mahalanobis"
@@ -57,6 +59,11 @@ export const mdxComponents: MDXComponents = {
   RiccatiFlow: () => (
     <div className="not-prose">
       <RiccatiFlow />
+    </div>
+  ),
+  RiccatiPoles: () => (
+    <div className="not-prose">
+      <RiccatiPoles />
     </div>
   ),
   RiccatiClock: () => (
@@ -146,6 +153,11 @@ export const mdxComponents: MDXComponents = {
   WrenchCone: () => (
     <div className="not-prose">
       <WrenchCone />
+    </div>
+  ),
+  JointGainLab: () => (
+    <div className="not-prose">
+      <JointGainLab />
     </div>
   ),
   CartLqr: () => (
