@@ -26,3 +26,50 @@ export function riccatiJoint(a: 0 | 1 | 2, elapsed: number) {
   const command = gain === 0 ? 0 : -gain * angle
   return { remaining, P, gain, angle, command }
 }
+
+// For Y' = x² + Y², Y = -u'/u, solve u'' = -x²u even where Y is undefined.
+// The xⁿ coefficient satisfies c[n+4] = -c[n]/((n+3)(n+4)). Only the
+// series starting at 1 and -ax survive. Keep the range fixed to [0, 4.25].
+function denominator(a: number, x: number) {
+  const x4 = x * x * x * x
+  let even = 1
+  let odd = -a * x
+  let u = even + odd
+  let xDu = odd
+  for (let n = 4; n <= 96; n += 4) {
+    even *= -x4 / ((n - 1) * n)
+    odd *= -x4 / (n * (n + 1))
+    u += even + odd
+    xDu += n * even + (n + 1) * odd
+  }
+  return { x, u, numerator: x === 0 ? a : -xDu / x }
+}
+
+/** Brown APMA 0330: locate the first pole from the origin, not a nearby root from x = 4. */
+export function riccatiPoles(a: -1 | 0 | 1) {
+  if (![-1, 0, 1].includes(a)) throw new RangeError("Choose a = -1, 0 or 1.")
+  const curve = Array.from({ length: 171 }, (_, i) => denominator(a, i / 40))
+  const zeros: number[] = []
+  for (const [i, right] of curve.entries()) {
+    const left = curve[i - 1]
+    if (!left || left.u === 0 || left.u * right.u > 0) continue
+    let lo = left.x
+    let hi = right.x
+    for (let step = 0; step < 45; step++) {
+      const mid = (lo + hi) / 2
+      if (left.u * denominator(a, mid).u > 0) lo = mid
+      else hi = mid
+    }
+    zeros.push((lo + hi) / 2)
+  }
+  const first = zeros[0]
+  if (first === undefined) throw new Error("No positive zero in the plot.")
+  const readings = [0.1, 0.01, 0.001, 0].map((gap) => {
+    const { x, u, numerator } = denominator(a, first - gap)
+    // At the root, never divide by a floating-point residual.
+    return gap === 0
+      ? { gap, x, u: 0, numerator, y: null }
+      : { gap, x, u, numerator, y: numerator / u }
+  })
+  return { curve, zeros, first, readings }
+}

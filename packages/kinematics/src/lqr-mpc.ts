@@ -95,6 +95,51 @@ export function jointLqrHorizon(
   return { infiniteGain, terminal, gains, values, states, inputs }
 }
 
+const startingGains = {
+  positive: Math.SQRT1_2,
+  negative: -Math.SQRT1_2,
+  fast: 2,
+  slow: 0.25,
+}
+export type GainStart = keyof typeof startingGains
+export const maxGainUpdates = 4
+
+/** Ideal velocity control, x(0) = 4 degrees, cost rate x² + 2v². */
+export function jointGainStudy(start: GainStart, updates = 0) {
+  if (
+    !Object.hasOwn(startingGains, start) ||
+    !Number.isInteger(updates) ||
+    updates < 0 ||
+    updates > maxGainUpdates ||
+    (updates !== 0 && start !== "fast" && start !== "slow")
+  ) {
+    throw new RangeError(
+      "Only the two positive trial gains can be updated, up to four times."
+    )
+  }
+  let gain = startingGains[start]
+  for (let j = 0; j < updates; j++) {
+    // Evaluate the fixed policy, then use V/R as the new gain. No time advances.
+    const value = (1 + 2 * gain * gain) / (2 * gain)
+    gain = value / 2
+  }
+  const angles = Array.from(
+    { length: 41 },
+    (_, i) => 4 * Math.exp((-gain * i) / 40)
+  )
+  // The integral diverges for the other root, even though it solves the CARE.
+  const errorCost = gain > 0 ? 8 / gain : Infinity
+  const inputCost = gain > 0 ? 16 * gain : Infinity
+  return {
+    gain,
+    speed: -4 * gain,
+    angles,
+    errorCost,
+    inputCost,
+    total: errorCost + inputCost,
+  }
+}
+
 export const jointSensorStds: readonly number[] = [0.5, 1, 2]
 export const jointLqgWeights: readonly number[] = [2, 6]
 

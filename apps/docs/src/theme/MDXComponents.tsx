@@ -14,11 +14,13 @@ import { FrictionPyramid } from "@workspace/widgets/friction-pyramid"
 import { WrenchCone } from "@workspace/widgets/wrench-cone"
 import { LessonCode } from "@workspace/widgets/lesson-code"
 import { LqrFeedback } from "@workspace/widgets/lqr-feedback"
+import { JointGainLab } from "@workspace/widgets/joint-gain-lab"
 import { CartLqr } from "@workspace/widgets/cart-lqr"
 import { JointLqg } from "@workspace/widgets/joint-lqg"
 import { LqrSplit } from "@workspace/widgets/lqr-split"
 import { LqrHorizon } from "@workspace/widgets/lqr-horizon"
 import { RiccatiFlow } from "@workspace/widgets/riccati-flow"
+import { RiccatiPoles } from "@workspace/widgets/riccati-poles"
 import { RiccatiClock } from "@workspace/widgets/riccati-clock"
 import { PolarLab, PolarWall } from "@workspace/widgets/polar"
 import { MahalanobisLab } from "@workspace/widgets/mahalanobis"
@@ -64,6 +66,7 @@ export default {
     )
   },
   RiccatiFlow,
+  RiccatiPoles,
   RiccatiClock,
   PolarLab,
   PolarWall,
@@ -90,6 +93,7 @@ export default {
   FrictionPyramid,
   WrenchCone,
   LqrFeedback,
+  JointGainLab,
   CartLqr,
   JointLqg,
   LqrSplit,

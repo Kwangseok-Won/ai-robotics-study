@@ -58,8 +58,8 @@ $$
 [Berkeley 강의 노트 11\~12쪽](https://people.eecs.berkeley.edu/~sastry/pubs/Pdfs%20of%202021/SastryOptimal2021.pdf#page=11)처럼 각 구간의 시작값으로 적분을 근사하면, 길이 $h$인 한 구간에서 $x^2+2v^2$의 적분은 약 $hx^2+2hv^2$입니다.
 각도 변화 $u=hv$를 입력으로 쓰면 이 값은 $hx^2+(2/h)u^2$입니다. 같은 1°를 절반의 시간에 움직이면 속도가 두 배가 되므로 입력 비용도 두 배가 됩니다.
 
-이 수업은 이산시간(discrete time) 모델을 씁니다.
-매 구간이 시작할 때의 오차와 그 1초 동안 움직인 각도로 비용을 정하고 각 구간의 비용을 더합니다.
+실습 1부터 4까지와 실습 6은 이산시간(discrete time) 모델을 씁니다. 실습 5와 7에서는 연속시간 모델을 씁니다.
+이산시간 예제에서는 매 구간이 시작할 때의 오차와 그 1초 동안 움직인 각도로 비용을 정하고 각 구간의 비용을 더합니다.
 속도가 같아도 구간 길이에 따라 움직인 각도가 달라지므로, 시간 간격을 바꿀 때는 입력의 단위와 비용도 함께 확인합니다.
 
 </details>
@@ -859,6 +859,7 @@ $$
 
 식 (12)를 만족하는 해 중에서 $A-BK$의 모든 고유값(eigenvalue)의 실수부가 음수인 해를 씁니다. 그래야 작은 오차가 시간이 갈수록 사라집니다.
 앞의 joint 예제로 돌아가면 $A=0$, $B=1$, $Q=1$, $R=2$입니다. 두 해 $P=\pm\sqrt 2$ 중 양의 해에서만 $A-BK=-P/2<0$입니다.
+실습 7에서는 두 해를 번갈아 선택하면서 오차가 줄어드는지 확인합니다.
 
 <details>
 <summary>UC San Diego에서는 왜 이득의 부호가 반대일까요?</summary>
@@ -980,6 +981,131 @@ $$
 
 표에 표시된 숫자로 계산하면 전체 비용 차이 0.004 중 0.003이 입력 비용에서 나옵니다. 그림 속 막대는 이 **차이**를 나눈 비율입니다.
 이 표는 **측정 조건**을 바꿉니다. 위 실습은 **같은 측정값**으로 명령을 두 가지로 정합니다. 표에서 구한 차이와 실습에서 계산한 추가 기대 비용은 서로 다른 양입니다.
+
+</details>
+
+## 실습 7. Riccati 방정식의 두 해 중 어느 쪽을 쓸까?
+
+목표를 4° 지나친 joint에 속도를 명령합니다. **식에 대입하면 두 답이 모두 맞습니다. 어느 답을 쓰면 joint가 목표로 돌아올까요?**
+
+[Modern Robotics 414쪽 식 (11.12)](https://hades.mech.northwestern.edu/images/7/7f/MR.pdf#page=432)와 [11.3절 영상](https://modernrobotics.northwestern.edu/nu-gm-book-resource/11-3-motion-control-with-velocity-inputs-part-1-of-3/)처럼 목표 각도를 고정합니다.
+오차 $x=\theta-\theta_d$를 계속 측정하고 속도 $v=-Kx$를 바로 조절합니다. 실습 1처럼 1초 동안 속도를 유지하면 아래 곡선과 다른 결과가 나옵니다.
+
+$$
+\dot x=-Kx,\qquad x(t)=4e^{-Kt}
+$$
+
+실습 5의 식 (12)와 (13)에 $A=0$, $B=1$, $Q=1$, $R=2$를 넣습니다. 앞에서 $S$라고 쓴 비용 계수를 여기서는 $P$로 씁니다.
+
+$$
+1-\frac{P^2}{2}=0,\qquad K=\frac P2
+$$
+
+두 해는 $P=\sqrt2$와 $P=-\sqrt2$입니다. **첫 속도의 부호**를 먼저 예상한 뒤 확인하세요.
+
+<JointGainLab />
+
+1. **양의 해**를 누르세요. 첫 속도는 약 $-2.828427°/\mathrm{s}$입니다. 1초 뒤 오차는 1.972275°로 줄어듭니다. 실선과 점선이 겹칩니다.
+2. **음의 해**를 누르세요. 첫 속도는 크기가 같고 방향이 반대입니다. 1초 뒤 오차가 8.112460°로 커집니다. 두 해 중 오차를 줄이는 쪽은 $-K<0$인 양의 해입니다.
+3. **K₀ = 2**와 **K₀ = 0.25**를 번갈아 누르세요. 어느 쪽이 1초 뒤에 목표에 더 가깝습니까? 두 경우 모두 전체 비용은 36입니다. 막대의 두 색이 차지하는 길이를 비교하세요.
+4. 두 시작 이득에서 각각 **한 번 개선**을 누르세요. 둘 다 $K_1=1.125$가 됩니다. 1초 뒤 오차는 1.298610°이고 전체 비용은 25.111111입니다. 네 번까지 개선한 뒤 **양의 해**와 비교하세요.
+
+### 더 빨리 돌아왔는데 비용은 왜 같을까?
+
+그래프는 첫 1초만 보여 줍니다. 막대는 **지금부터 무한히 긴 시간 동안** 오차와 입력에 매긴 비용을 보여 줍니다.
+[코네티컷대학교 14강 3쪽](https://cyberlab.engr.uconn.edu/wp-content/uploads/sites/2576/2018/09/lecture14.pdf#page=3)처럼 실습 5에서 붙였던 $1/2$을 비용 앞에서 뺍니다. 이득은 그대로입니다.
+
+$$
+\begin{aligned}
+J_x&=\int_0^\infty x(t)^2\,dt,\\
+J_v&=\int_0^\infty 2v(t)^2\,dt,\\
+J&=J_x+J_v.
+\end{aligned}
+$$
+
+$K>0$이면 $x(t)^2=16e^{-2Kt}$의 적분값은 $16/(2K)$입니다. $v=-Kx$이므로 입력 비용은 오차 비용의 $2K^2$배입니다.
+
+$$
+J_x=\frac{8}{K},\qquad J_v=16K
+$$
+
+| 시작 이득 | 1초 뒤 오차 | 오차 비용 | 입력 비용 |
+| --------: | ----------: | --------: | --------: |
+|         2 |   0.541341° |         4 |        32 |
+|      0.25 |   3.115203° |        32 |         4 |
+
+이득 2에서는 오차를 빨리 줄이는 데 큰 속도가 필요합니다. 이득 0.25에서는 속도를 아끼는 대신 오차가 오래 남습니다. **이 두 경우에는 한쪽에서 아낀 만큼 다른 쪽에서 더 씁니다.**
+음의 해에는 위 두 분수를 쓸 수 없습니다. $e^{-2Kt}$가 계속 커져서 두 적분이 모두 발산합니다.
+
+### 한 번 개선할 때 무엇을 계산할까?
+
+[코네티컷대학교 14강 3\~7쪽의 Kleinman 알고리즘](https://cyberlab.engr.uconn.edu/wp-content/uploads/sites/2576/2018/09/lecture14.pdf#page=3)은 오차를 줄이는 이득으로 시작합니다. 강의의 $L_j$를 여기서는 $K_j$로 씁니다.
+**$j$는 이득을 다시 계산한 횟수입니다.** 버튼을 눌러도 시간이 흐르지 않습니다. 새 이득으로 같은 4°에서 다시 출발합니다.
+
+1. 현재 이득을 계속 쓰면 드는 비용을 $J=V_j x(0)^2$로 씁니다. 강의 3쪽 식 (1)의 Lyapunov 방정식에 $A-BK_j=-K_j$를 대입합니다.
+2. 구한 계수 $V_j$에 $B/R=1/2$을 곱해서 다음 이득을 정합니다.
+
+$$
+\begin{aligned}
+0&=-2K_j V_j+1+2K_j^2,\\
+V_j&=\frac{1+2K_j^2}{2K_j},\\
+K_{j+1}&=\frac{V_j}{2}
+=\frac12\left(K_j+\frac{1}{2K_j}\right).
+\end{aligned}
+$$
+
+처음 두 경우 모두 $V_0=36/4^2=2.25$입니다. 그래서 첫 개선에서 $2.25/2=1.125$로 만납니다.
+네 번 개선하면 $K_4\approx0.707117$입니다. 더는 이득이 바뀌지 않는 조건 $K_{j+1}=K_j$를 넣으면 $2K_j^2=1$입니다.
+첫 개선 뒤에는 두 경우 모두 $1/\sqrt2$보다 큰 값에서 시작합니다. 위 식은 $K_j$와 $1/(2K_j)$의 평균입니다. 두 수의 곱은 $1/2$이므로 평균은 $1/\sqrt2$보다 작아지지 않습니다. $K_j>1/\sqrt2$이면 두 번째 수가 더 작아 평균은 $K_j$보다 작습니다. 그래서 이득이 줄면서 $1/\sqrt2$에 다가갑니다.
+
+<details>
+<summary>미분방정식에서는 두 해가 어떻게 보일까요?</summary>
+
+[ScienceDirect 수학 발췌 16.514절](https://www.sciencedirect.com/topics/mathematics/riccati-equation)과 [Riccati equation](https://en.wikipedia.org/w/index.php?title=Riccati_equation&oldid=1391088489)에서 미지수의 제곱이 들어가는 1차 미분방정식을 봅니다.
+끝까지 남은 시간을 $\tau=T-t$로 놓습니다. [Riccati 방정식 수업의 실습 2](/lessons/riccati#실습-2-왜-끝에서부터-이득을-구할까)처럼 남은 시간에 따른 비용 계수를 $S(\tau)$로 씁니다. 끝 비용이 0이면 $S(0)=0$에서 시작합니다.
+
+$$
+\frac{dS}{d\tau}+\frac12 S^2-1=0
+$$
+
+16.514절의 $z$에 $S$를 넣으면 일차항 계수는 0, 이차항 계수는 $1/2$, 상수항은 $-1$입니다. $S(\tau)=P$가 일정하면 위의 대수 Riccati 방정식(algebraic Riccati equation)이 나옵니다.
+두 상수해는 각각 기울기가 0인 곳입니다. $S(0)=0$에서 출발하는 해는 처음 기울기가 1이므로 양의 해 쪽으로 올라갑니다. 여기서 $\tau$를 늘리는 과정과 버튼으로 이득을 개선하는 과정은 구별합니다.
+
+</details>
+
+<details>
+<summary>식을 풀 때부터 오차가 줄어드는 쪽을 고를 수 있을까요?</summary>
+
+[Springer 《The Riccati Equation》 7장](https://link.springer.com/chapter/10.1007/978-3-642-58223-3_7)의 주제인 invariant subspace를 이 joint의 직선 하나로 살펴봅니다.
+[코네티컷대학교 14강 PDF 20\~27쪽](https://cyberlab.engr.uconn.edu/wp-content/uploads/sites/2576/2018/09/lecture14.pdf#page=20)의 Hamiltonian 행렬에 같은 수를 넣습니다.
+
+$$
+H=\begin{bmatrix}0&-1/2\\-1&0\end{bmatrix},\qquad
+w=\begin{bmatrix}1\\P\end{bmatrix}
+$$
+
+$Hw$의 첫 성분은 $-P/2$, 둘째 성분은 $-1$입니다. 곱한 뒤에도 같은 직선 위에 있으려면 $Hw=(-P/2)w$여야 합니다. 둘째 성분을 비교하면 $-1=-P^2/2$입니다.
+따라서 두 해에 대응하는 고유벡터(eigenvector) 중 고유값 $-P/2$가 음수인 쪽을 고르면 됩니다. 이 값이 바로 오차를 줄이는 지수 $-K$입니다.
+여러 상태가 있을 때는 [Algebraic Riccati equation](https://en.wikipedia.org/w/index.php?title=Algebraic_Riccati_equation&oldid=1388308743)의 연속시간 식을 풀고 폐루프의 모든 고유값을 확인합니다. $P$의 각 원소가 양수인지로 판단하면 안 됩니다.
+
+</details>
+
+<details>
+<summary>두 구간씩 다시 계획하면 무한 구간과 같은 이득을 만들 수 있을까요?</summary>
+
+[Springer 2장 공개 초록의 식 (2.1)과 (2.2)](https://link.springer.com/chapter/10.1007/978-3-642-58223-3_2)는 연속시간과 이산시간을 구별합니다. 여기서는 다시 실습 1의 $x_{k+1}=x_k+u_k$로 돌아갑니다.
+제약 없이 두 구간, 끝 비용 0, $Q=1$, $R=2$로 계획합니다. 마지막 이득은 0이고 $P_1=1$이므로 첫 이득은 $1/(2+1)=1/3$입니다. 매번 다시 계획하면 이 첫 이득만 계속 씁니다.
+
+[De Nicolao 등의 III.A절 공개 발췌](https://www.sciencedirect.com/topics/computer-science/riccati-equation)는 상태 가중치를 바꾸어 이 이득을 해석합니다. 이를 이 joint에 적용해 봅니다. 무한 구간의 식에서 $P=1$이 그대로 나오도록 가중치 $\widetilde Q$를 역으로 구합니다.
+
+$$
+\begin{aligned}
+P&=\widetilde Q+P-\frac{P^2}{2+P},\\
+\widetilde Q&=\frac{1^2}{2+1}=\frac13.
+\end{aligned}
+$$
+
+따라서 $Q=1$인 두 구간 재계획과 $\widetilde Q=1/3$인 무한 구간 제어가 같은 명령을 냅니다. 원래 $Q=1$인 무한 구간의 이득은 $1/2$입니다. 이득이 같아도 어떤 비용을 최소화했는지 확인해야 합니다.
 
 </details>
 
@@ -1538,6 +1664,79 @@ sigma R    L    K  mean  input   next    raw  extra
   2.0 6 0.20 0.25  3.80  -0.95   2.85  -0.75  0.320
 ```
 
+### 실습 7. 같은 비용에서 출발하는 두 이득
+
+`positive`와 `negative`는 두 해를 대입합니다. `fast`와 `slow`는 각각 $K_0=2$와 $K_0=0.25$에서 출발합니다. 이름 뒤 숫자는 개선 횟수입니다.
+`v0`는 처음에 명령한 속도(°/s), `x1`은 1초 뒤 오차(°)입니다. `error`, `input`, `total`은 무한 구간에서 계산한 두 비용과 합계입니다. `Inf`는 적분값이 무한대로 발산한다는 뜻입니다.
+
+```matlab title="content/lessons/code/kleinman.m"
+% Ideal joint velocity control: x(0) = 4 deg, v = -K*x.
+labels = {'positive', 'negative', 'fast', 'slow'};
+starts = [1/sqrt(2), -1/sqrt(2), 2, 0.25];
+steps = [0, 0, 4, 4];
+fprintf('case K v0 x1 error input total\n');
+for i = 1:4
+  K = starts(i);
+  for j = 0:steps(i)
+    if K > 0
+      Jx = 8/K;
+      Jv = 16*K;
+    else
+      Jx = Inf;
+      Jv = Inf;
+    end
+    fprintf('%s%d %.6f %.6f %.6f %.6f %.6f %.6f\n', ...
+            labels{i}, j, K, -4*K, 4*exp(-K), Jx, Jv, Jx+Jv);
+    if j < steps(i)
+      K = (K + 1/(2*K))/2;
+    end
+  end
+end
+```
+
+```text title="content/lessons/code/kleinman.sce"
+// Ideal joint velocity control: x(0) = 4 deg, v = -K*x.
+labels = ["positive", "negative", "fast", "slow"];
+starts = [1/sqrt(2), -1/sqrt(2), 2, 0.25];
+steps = [0, 0, 4, 4];
+mprintf("case K v0 x1 error input total\n");
+for i = 1:4
+  K = starts(i);
+  for j = 0:steps(i)
+    if K > 0 then
+      Jx = 8/K;
+      Jv = 16*K;
+      costs = msprintf("%.6f %.6f %.6f", Jx, Jv, Jx+Jv);
+    else
+      costs = "Inf Inf Inf";
+    end
+    mprintf("%s%d %.6f %.6f %.6f %s\n", ...
+            labels(i), j, K, -4*K, 4*exp(-K), costs);
+    if j < steps(i) then
+      K = (K + 1/(2*K))/2;
+    end
+  end
+end
+```
+
+```text output="both"
+case K v0 x1 error input total
+positive0 0.707107 -2.828427 1.972275 11.313708 11.313708 22.627417
+negative0 -0.707107 2.828427 8.112460 Inf Inf Inf
+fast0 2.000000 -8.000000 0.541341 4.000000 32.000000 36.000000
+fast1 1.125000 -4.500000 1.298610 7.111111 18.000000 25.111111
+fast2 0.784722 -3.138889 1.824986 10.194690 12.555556 22.750246
+fast3 0.710945 -2.843781 1.964719 11.252626 11.375123 22.627749
+fast4 0.707117 -2.828469 1.972254 11.313543 11.313874 22.627417
+slow0 0.250000 -1.000000 3.115203 32.000000 4.000000 36.000000
+slow1 1.125000 -4.500000 1.298610 7.111111 18.000000 25.111111
+slow2 0.784722 -3.138889 1.824986 10.194690 12.555556 22.750246
+slow3 0.710945 -2.843781 1.964719 11.252626 11.375123 22.627749
+slow4 0.707117 -2.828469 1.972254 11.313543 11.313874 22.627417
+```
+
+`fast4`와 `positive0`의 전체 비용은 소수 여섯째 자리까지 같습니다. 이득은 아직 다릅니다. 합계는 각 항을 반올림하기 전에 계산했습니다.
+
 ## 확인 문제
 
 **문제 1.** 두 구간만 계획하는 MPC가 어떻게 무한 구간 LQR과 같은 첫 입력을 고를 수 있습니까?
@@ -1627,6 +1826,15 @@ $R=6$, $p=3$이면 마지막 이득이 $3/(6+3)=1/3$이므로 $-8/9°$를 더 �
 
 </details>
 
+**문제 9.** 실습 7에서 $K_0=2$를 한 번 개선하자 1초 뒤 오차가 더 커졌습니다. 그래도 개선이라고 부르는 이유는 무엇입니까?
+
+<details>
+<summary>정답 보기</summary>
+
+**K₀ = 2**에서 **한 번 개선**을 눌러 보세요. 오차 비용은 4에서 약 7.11로 늘지만 입력 비용은 32에서 18로 줄어듭니다. 두 항의 합은 36에서 약 25.11로 줄어듭니다. 이 문제의 목표는 무한 구간의 합계를 줄이는 것입니다.
+
+</details>
+
 ## 출처
 
 - Kevin M. Lynch, Frank C. Park. [Modern Robotics](https://hades.mech.northwestern.edu/images/7/7f/MR.pdf#page=432), 2017년 5월 공개본. 11.2절 405쪽과 11.3.1절 414\~415쪽. [속도 입력을 쓰는 운동 제어 영상](https://modernrobotics.northwestern.edu/nu-gm-book-resource/11-3-motion-control-with-velocity-inputs-part-1-of-3/).
@@ -1652,4 +1860,7 @@ $R=6$, $p=3$이면 마지막 이득이 $3/(6+3)=1/3$이므로 $-8/9°$를 더 �
 - Sanjay Lall. [Stanford EE363 2026년 봄](https://ee363.stanford.edu/lectures.html), [Linear Quadratic Stochastic Control](https://ee363.stanford.edu/lectures/019_stoch_lqr.pdf) 2\~9쪽. Stephen Boyd. [EE363 2008학년도 겨울 강의](https://ee363.stanford.edu/archive/lectures.html), [Linear Quadratic Stochastic Control with Partial State Observation](https://ee363.stanford.edu/archive/lectures/lqg.pdf) 10-2\~10-8쪽.
 - Midhun T. Augustine. [A Note on Linear Quadratic Regulator and Kalman Filter](https://arxiv.org/abs/2308.15798), arXiv:2308.15798v1. 3쪽, 9\~12쪽. [Academia의 같은 문서](https://www.academia.edu/176446648/A_Note_on_Linear_Quadratic_Regulator_and_Kalman_Filter)와 대조했습니다.
 - Abhinav Kumar Singh, Bikash C. Pal. [Decentralized Linear Control Using DSE and ELQR](https://www.sciencedirect.com/science/article/pii/B9780128140055000194), 8.4.6절 표 8.4. DOI `10.1016/B978-0-12-814005-5.00019-4`. [ScienceDirect 주제별 발췌](https://www.sciencedirect.com/topics/earth-and-planetary-sciences/linear-quadratic-regulator)에서 표를 확인했습니다.
+- Krishna R. Pattipati. [코네티컷대학교 ECE 6435 14강](https://cyberlab.engr.uconn.edu/wp-content/uploads/sites/2576/2018/09/lecture14.pdf), 2008년 가을. PDF 3\~9쪽, 16\~17쪽, 20\~27쪽.
+- Sergio Bittanti, Alan J. Laub, Jan C. Willems 편. [The Riccati Equation](https://link.springer.com/book/10.1007/978-3-642-58223-3), 1991년. DOI `10.1007/978-3-642-58223-3`. 2장과 7장의 공개 초록을 확인했습니다.
+- [Ordinary Differential Equations](https://www.sciencedirect.com/science/article/pii/B9780080471112500236), 16.514절. DOI `10.1016/B978-0-08-047111-2.50023-6`. Giuseppe De Nicolao, Robert R. Bitmead, Michel Gevers. [Discrete-Time Fake Riccati Equations for Kalman Filtering and Receding-Horizon Control](https://www.sciencedirect.com/science/article/pii/S0090526796800168), III.A절. DOI `10.1016/S0090-5267(96)80016-8`. 두 자료는 ScienceDirect에 공개된 발췌를 확인했습니다.
 - 자료의 기호와 주의점은 [참고 자료 명단](/lessons/sources)에 정리했습니다.

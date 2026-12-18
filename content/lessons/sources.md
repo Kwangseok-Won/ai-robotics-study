@@ -323,6 +323,7 @@ description: 수업을 만들 때 참고한 사이트를 도메인별로 모으�
 - Algebraic Riccati equation의 도입부와 Origin of the name 절에서 연속시간과 이산시간의 식을 대조했습니다. 이산시간 문제에서 $Q$가 양의 준정부호일 때 $P_T=Q$가 항상 양의 정부호인 것은 아닙니다. $Q=0$이면 $P_T=0$입니다. 수업에서는 끝 비용의 가중치를 따로 정합니다.
 - [Inverted pendulum](https://en.wikipedia.org/w/index.php?title=Inverted_pendulum&oldid=1381754437#Inverted_pendulum_on_a_cart)은 2026년 12월 18일에 고정판을 curl로 받아 읽었습니다. 쓰러지는 쪽으로 받침점을 옮기는 설명을 도립진자 실습에 활용했습니다. 각도 기준과 부호는 자료마다 달라 수업에서는 수직에서 오른쪽으로 기운 각을 양수로 정했습니다.
 - [Linear-quadratic-Gaussian control](https://en.wikipedia.org/w/index.php?title=Linear%E2%80%93quadratic%E2%80%93Gaussian_control&oldid=1337444202)의 고정판을 curl로 받아 읽었습니다. 도입부의 선형 모델, 가우스 잡음과 기대 비용을 실습 6에 썼습니다. 이산시간 절은 현재 관측으로 다음 상태를 예측합니다. 실습에서는 이번 측정을 반영하고 바로 명령을 내리는 Stanford 10강의 순서를 따릅니다.
+- [Riccati equation](https://en.wikipedia.org/w/index.php?title=Riccati_equation&oldid=1391088489)과 [Algebraic Riccati equation](https://en.wikipedia.org/w/index.php?title=Algebraic_Riccati_equation&oldid=1388308743)의 고정판을 curl로 받아 수식까지 읽었습니다. [LQR 실습 7](/lessons/lqr-mpc#실습-7-riccati-방정식의-두-해-중-어느-쪽을-쓸까)에서는 미분방정식의 상수해와 제어에 쓰는 해를 구별합니다. 연속시간은 폐루프 고유값의 실수부가 음수인지, 이산시간은 절댓값이 1보다 작은지 확인합니다.
 - [LQR과 MPC 보충 수업](/lessons/lqr-mpc)을 위해 두 문서의 HTML과 수식을 끝까지 읽고 판 번호와 절의 링크를 대조했습니다.
   - Linear-quadratic regulator의 Model predictive control 절은 유한 구간 LQR에서 첫 입력만 실행하고 구간을 옮겨 다시 푸는 방법을 MPC의 한 형태로 설명합니다. 유한 구간에서는 남은 구간 수에 따라 피드백 이득을 바꿀 수 있습니다.
   - Model predictive control의 MPC vs. LQR 절은 LQR이 입력 주파수와 오차 사이의 균형을 잡는다고 적습니다. 표준 LQR의 $u^{\mathsf T}Ru$는 입력의 크기에 주는 비용입니다. 입력 변화량에 주는 비용은 별도로 정합니다. 안정성과 최적성은 모델, 비용, 제약과 예측 길이를 확인한 뒤 비교해야 합니다.
@@ -481,7 +482,8 @@ Brown 대학교 Vladimir Dobrushkin의 APMA 0330, Part 1.2 _Riccati Equations_ �
   ![가로축 x가 양수인 곳에서 두 곡선이 짧은 선분과 같은 기울기로 지나갑니다. 파란 실선은 (1, 1)을, 주황 점선은 (1, −1)을 지납니다.](../../packages/widgets/src/diagrams/riccati-field.svg "figure:riccati-field")
 
 - [Maple 원본](https://www.cfm.brown.edu/people/dobrush/am33/Maple/ch2/riccati.html)과 [2020년 2월 23일 보관본](https://web.archive.org/web/20200223132651id_/http://www.cfm.brown.edu/people/dobrush/am33/Maple/ch2/riccati.html#codeblock2)입니다. 두 번째 예제에서 같은 특수해를 사용합니다. 두 판 모두 역치환을 적은 곳에 적분 기호가 빠져 있습니다. $y=u'/u$이면 $u=C\exp(\int y\,dx)$입니다.
-- 두 판에서 $Y'=x^2+Y^2$와 $Y(0)=-1$인 예제의 분모를 확인했습니다. $u''=-x^2u$, $u(0)=1$, $u'(0)=1$을 풀면 첫 양의 영점은 약 2.22338입니다. 제시한 4.1785는 세 번째 양의 영점입니다. 초기값에서 시작한 해 $Y=-u'/u$는 첫 영점까지만 이어집니다.
+- [Mathematica 예제 1의 식 (1.2), (1.3)](https://web.archive.org/web/20250124200707id_/https://www.cfm.brown.edu/people/dobrush/am33/Mathematica/ch2/riccati.html#demo1)과 [Maple 첫 예제](https://web.archive.org/web/20200223132651id_/http://www.cfm.brown.edu/people/dobrush/am33/Maple/ch2/riccati.html#codeblock)는 $Y'=x^2+Y^2$을 다룹니다. 두 보관본에 인쇄된 베셀 함수(Bessel function) 분수식을 GNU Octave로 계산했습니다. 초기값이 1, −1일 때 $Y(0.1)$이 각각 약 −0.048543, −1.242725로 나옵니다. 둘 다 초기값보다 작으므로 $Y'\ge 0$과 맞지 않습니다. 원래 미분방정식을 직접 적분하면 각각 약 1.111463, −0.908772입니다.
+- [분모 실습](/lessons/riccati#분모가-처음-0이-되는-곳)에서는 $u''=-x^2u$, $u(0)=1$, $u'(0)=-Y(0)$을 풉니다. 세 초기값에서 급수 계산과 수치 적분, 독립적으로 구한 베셀 함수 해를 대조했습니다. $Y(0)=-1$이면 양의 영점이 2.223378, 3.344907, 4.178507 순으로 나옵니다. Mathematica의 `FindRoot` 코드는 인쇄된 분수식과 다른 식으로 4에서 탐색을 시작합니다. 두 판에 나온 4.1785는 올바른 분모의 세 번째 양의 영점입니다.
 
 ### www.math.brown.edu, vivo.brown.edu
 
@@ -785,6 +787,11 @@ Dimitry Gorinevsky의 [Stanford EE392m Control Engineering in Industry, 2005년 
 
 ### www.sciencedirect.com
 
+학습자가 보낸 Riccati 방정식 주제 모음 두 곳은 클라우드 프록시가 직접 연결을 거부했습니다. 웹 검색에 공개된 발췌에서 아래 절을 읽고 Crossref에서 각 장의 DOI를 확인했습니다. 책 전체는 확인하지 못했습니다.
+
+- [수학](https://www.sciencedirect.com/topics/mathematics/riccati-equation): 《Table of Integrals, Series, and Products》 7판, [Ordinary Differential Equations](https://www.sciencedirect.com/science/article/pii/B9780080471112500236), 2007년, 1093\~1106쪽, DOI `10.1016/B978-0-08-047111-2.50023-6`. 16.514절 첫 식의 독립변수를 남은 시간으로 놓았습니다. 웹 발췌에서 바로 다음 치환식의 $u$는 앞 식의 $z$와 기호가 다릅니다. 16.515절의 분모가 $Au+Bv$라면 필요한 조건은 $Au+Bv\ne0$입니다. 웹 표시와 인쇄본의 차이는 확인하지 못했습니다.
+- [컴퓨터과학](https://www.sciencedirect.com/topics/computer-science/riccati-equation): Giuseppe De Nicolao, Robert R. Bitmead, Michel Gevers, [Discrete-Time Fake Riccati Equations for Kalman Filtering and Receding-Horizon Control](https://www.sciencedirect.com/science/article/pii/S0090526796800168), 1996년, 79\~102쪽, DOI `10.1016/S0090-5267(96)80016-8`. III.A절 식 (8) 주변의 설명에서 상태 가중치를 바꾸어 재계획의 첫 이득을 해석합니다. 웹 발췌에는 일부 수식이 보이지 않습니다. 실습 7의 $\widetilde Q=1/3$은 수업의 이산시간 식으로 직접 구했습니다. 원문은 $A+BK$, 수업은 $A-BK$로 씁니다.
+
 [학습자가 지정한 LQR 주제 모음](https://www.sciencedirect.com/topics/earth-and-planetary-sciences/linear-quadratic-regulator)은 여러 책의 발췌를 모은 페이지입니다. 클라우드에서 직접 요청하면 프록시가 연결을 거부했습니다. 웹 검색에서 열리는 공개 발췌 중 Abhinav Kumar Singh, Bikash C. Pal의 [Decentralized Linear Control Using DSE and ELQR](https://www.sciencedirect.com/science/article/pii/B9780128140055000194), 《Dynamic Estimation and Control of Power Systems》 8장, 141\~164쪽, 2019년, DOI `10.1016/B978-0-12-814005-5.00019-4`를 확인했습니다. 8.4.6절 표 8.4에서 지역 간 전력이 700 MW이고 53번과 54번 사이의 선로에 고장이 난 첫 행은 확장한 제어기(ELQR)로 전력망을 제어한 특정 사례입니다. 책 전체를 확인하지는 못했습니다. 이 사례의 수치를 일반적인 LQR의 성능으로 해석하지 않습니다.
 
 ![지역 간 전력 700 MW, 53번과 54번 사이 선로 고장 조건입니다. 측정 잡음과 이상값을 포함하면 상태 비용이 0.001, 입력 비용이 0.003 증가합니다. 전체 비용은 1.675에서 1.679로 증가합니다.](../../packages/widgets/src/diagrams/elqr-8-4.svg "figure:elqr-8.4")
@@ -807,7 +814,20 @@ Dimitry Gorinevsky의 [Stanford EE392m Control Engineering in Industry, 2005년 
 - [6쪽](https://lewisgroup.uta.edu/Lectures/lqr.pdf#page=6)의 출력 행렬은 $C=[0\;0\;1\;0]$입니다. [8쪽](https://lewisgroup.uta.edu/Lectures/lqr.pdf#page=8)의 `plot(t,y)`는 막대 각도만 그립니다. 수레 위치까지 보려면 `lsim`이 반환한 상태의 첫째 열과 셋째 열을 함께 그려야 합니다. 여기서 `lsim`에 넣은 0은 외부 명령입니다. 상태 피드백은 이미 `Ac`에 들어 있습니다.
 - 7쪽의 초기 상태 $[0.1,0,0.1,0]^{\mathsf T}$와 달리 [8쪽](https://lewisgroup.uta.edu/Lectures/lqr.pdf#page=8)과 [10쪽](https://lewisgroup.uta.edu/Lectures/lqr.pdf#page=10) 그래프에서 각도는 0 근처에서 시작합니다. 초기 상태를 $[0.1,0,0,0.1]^{\mathsf T}$로 놓고 각 곡선의 표본 401개를 대조했습니다. 그림의 세로 눈금에서 읽은 값과 계산값의 차이는 위치에서 0.00052 m, 각도에서 0.00052 rad보다 작았습니다. 원본 그림을 만든 초기 조건은 추정으로 표시했습니다.
 
+### cyberlab.engr.uconn.edu
+
+Krishna R. Pattipati, 코네티컷대학교 ECE 6435, Adv Numerical Methods in Sci Comp, 2008년 가을. 10월 29일 [14강 Riccati Equation: Solution for Optimal Control Problem](https://cyberlab.engr.uconn.edu/wp-content/uploads/sites/2576/2018/09/lecture14.pdf)을 curl로 받았습니다. PDF 28쪽의 텍스트를 추출하고 수식과 원본 화면을 대조했습니다. 아래 쪽수는 PDF 순서입니다. PDF 20쪽의 하단 번호는 18입니다.
+
+- [3\~7쪽](https://cyberlab.engr.uconn.edu/wp-content/uploads/sites/2576/2018/09/lecture14.pdf#page=3)에서 안정한 폐루프를 만드는 이득을 고른 뒤 Lyapunov 방정식으로 비용을 구합니다. 5쪽 끝의 엄격한 부등호는 이미 최적일 때 등호가 성립하므로 $V_{k+1}\preceq V_k$로 읽습니다. 7쪽의 다음 폐루프 행렬은 매번 원래 $A$에서 출발하는 $A-BL_{k+1}$입니다. 이전 폐루프 행렬에서 다시 빼면 이득을 중복 적용합니다.
+- 9쪽 마지막 식에서 $PA+AP$는 일반 행렬일 때 6쪽의 $PA+A^{\mathsf T}P$로 고칩니다. [16쪽](https://cyberlab.engr.uconn.edu/wp-content/uploads/sites/2576/2018/09/lecture14.pdf#page=16) 끝의 고정 이득 비용은 17쪽처럼 $V_k=\bar\Phi_k^{\mathsf T}V_k\bar\Phi_k+Q+L_k^{\mathsf T}RL_k$입니다. $V_k$ 다음에 전치행렬을 하나 더 곱하지 않습니다.
+- [20\~27쪽](https://cyberlab.engr.uconn.edu/wp-content/uploads/sites/2576/2018/09/lecture14.pdf#page=20)의 Hamiltonian 행렬을 실습 7의 수로 구성했습니다. 20쪽에서 $p=Px$를 시간 $t$로 미분하면 $-\dot P=A^{\mathsf T}P+PA+Q-PSP$입니다. 여기서 $S=BR^{-1}B^{\mathsf T}$입니다. 남은 시간 $\tau=T-t$로 쓰면 좌변은 $dP/d\tau$입니다.
+- 21쪽에서 대각합이 0이라는 사실만으로 고유값이 원점에 대칭인 쌍을 이룬다고 할 수 없습니다. 그 위의 $J^{\mathsf T}ZJ=-Z^{\mathsf T}$와 $J^{-1}=J^{\mathsf T}$를 함께 씁니다. 22쪽의 열벡터 $(-b,a)^{\mathsf T}$는 $Z^{\mathsf T}$의 고유벡터이고 대응하는 고유값이 $-\lambda_i$입니다.
+
 ### link.springer.com
+
+- Sergio Bittanti, Alan J. Laub, Jan C. Willems 편, [The Riccati Equation](https://link.springer.com/book/10.1007/978-3-642-58223-3), 1991년. DOI `10.1007/978-3-642-58223-3`. 학습자가 지정한 출판사 페이지와 각 장의 HTML을 curl로 받았습니다. 목차와 다음 두 장의 공개 초록을 확인했습니다. 본문은 구독이 필요합니다.
+  - Peter Lancaster, Leiba Rodman, [2장](https://link.springer.com/chapter/10.1007/978-3-642-58223-3_2), 11\~51쪽, DOI `10.1007/978-3-642-58223-3_2`. 공개된 식 (2.1)에 $X=P$, $A=0$, $D=-1/2$, $C=-1$을 넣습니다. 식 (2.2)에는 $A=B=Q=1$, $R=2$, $C=0$을 넣습니다. 같은 문자 $C$가 서로 다른 항에 쓰입니다.
+  - Alan J. Laub, [7장](https://link.springer.com/chapter/10.1007/978-3-642-58223-3_7), 163\~196쪽, DOI `10.1007/978-3-642-58223-3_7`. 공개 초록에서 invariant subspace를 이용하는 방법의 범위를 확인했습니다. 고유벡터와 이득의 수치는 코네티컷대학교 강의의 행렬에 수업의 값을 넣어 계산했습니다.
 
 - 학습자가 지정한 Van-Truong Nguyen, Harish Garg, [Linear Quadratic Regulators](https://link.springer.com/chapter/10.1007/978-3-032-23361-5_4), 《Underactuated Robot Control》 4장, 51\~56쪽, 2026년 6월 3일. DOI `10.1007/978-3-032-23361-5_4`.
 - 출판사 HTML을 curl로 받아 공개 초록과 서지 정보를 확인했습니다. 초록에 나온 pendubot의 운전점 주변 선형화와 모델 정확도에 따른 한계를 설명했습니다. 구독이 필요한 본문의 식, 그림, 모의실험 수치는 확인하지 못했습니다.

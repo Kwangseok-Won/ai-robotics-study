@@ -47,3 +47,4 @@ fid = fopen(fullfile(here, 'riccati.json'), 'wb');
 assert(fid >= 0);
 fprintf(fid, '[\n%s\n]\n', strjoin(rows, ",\n"));
 assert(fclose(fid) == 0);
+run(fullfile(here, 'make_riccati_pole_fixtures.m'));
