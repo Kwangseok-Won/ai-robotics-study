@@ -5,12 +5,13 @@ import { fileURLToPath } from "node:url"
 import { expect, it } from "vitest"
 
 import { buildSearchIndex } from "../src/search-index.mjs"
+import { localSearch } from "../src/search"
+
+const index = buildSearchIndex(
+  fileURLToPath(new URL("../../../content/lessons/", import.meta.url))
+)
 
 it("indexes lesson prose, glossary tables, citations and example code", () => {
-  const directory = fileURLToPath(
-    new URL("../../../content/lessons/", import.meta.url)
-  )
-  const index = buildSearchIndex(directory)
   const pages = new Map(index.map((s) => [s.slug + "#" + s.anchor, s]))
   expect(pages.size).toBe(index.length)
   expect(pages.get("#")).toMatchObject({ title: "학습 안내", heading: "" })
@@ -89,5 +90,21 @@ Read the answer.
     ])
   } finally {
     rmSync(directory, { recursive: true, force: true })
+  }
+})
+
+it("ranks lesson titles and explanations of numbered figures ahead of incidental citations", () => {
+  const search = localSearch(index)
+  for (const query of ["칼만 필터", "칼만필터"]) {
+    expect(search(query)[0]).toMatchObject({
+      slug: "kalman-filter",
+      anchor: "",
+    })
+  }
+  for (const query of ["그림 2.13", "연습문제 4.2", "rrrp"]) {
+    expect(search(query)[0]).toMatchObject({
+      slug: "yolo-robot-arm",
+      anchor: "rrrp-로봇-팔",
+    })
   }
 })

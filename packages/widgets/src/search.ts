@@ -45,6 +45,15 @@ export function terms(query: string) {
   ]
 }
 
+// Prefer sections that introduce or revisit a phrase over incidental references
+// in a long bibliography. Cap repetition so it cannot outrank heading matches.
+function phraseScore(text: string, phrase: string) {
+  const at = text.indexOf(phrase)
+  if (at === -1) return 0
+  const repeated = text.includes(phrase, at + phrase.length)
+  return 10 + 4 / (1 + at / 100) + (repeated ? 3 : 0)
+}
+
 // Prepare once per loaded index. Korean compounds are often typed without
 // spaces. Short queries such as A* and 3R must also keep their punctuation.
 export function localSearch(sections: SearchSection[]) {
@@ -82,7 +91,8 @@ export function localSearch(sections: SearchSection[]) {
             : label.includes(phrase)
               ? 55
               : 0) +
-        (text.includes(phrase) ? 10 : 0) +
+        (!heading && title.includes(phrase) ? 8 : 0) +
+        phraseScore(text, phrase) +
         words.reduce(
           (sum, w) => sum + (label.includes(w) ? 8 : title.includes(w) ? 2 : 0),
           0
