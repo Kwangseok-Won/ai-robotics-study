@@ -5,6 +5,8 @@ import { useMemo, useState } from "react"
 import { hingeXml } from "./mj-hinge-model"
 import { finalStep, riccatiRun, samplePeriod } from "./mj-riccati-model"
 import { useMjModel, usePlayback } from "./mj-shared"
+import { ServoComparison } from "./servo-comparison"
+import { servoRows } from "./servo-data"
 import { svgCircle, svgLine, svgPoints } from "./svg-number"
 
 const blue = "#1159a9"
@@ -18,12 +20,16 @@ function point(time: number, angle: number) {
 export default function RiccatiServo({ mj }: { mj: MainModule }) {
   const [initial, setInitial] = useState<0 | 1 | 2>(0)
   const sim = useMjModel(mj, hingeXml("lqr-mpc"))
-  const { step, reset, controls } = usePlayback(finalStep, samplePeriod)
+  const { step, reset, controls, setStep } = usePlayback(
+    finalStep,
+    samplePeriod
+  )
   const plot = useMemo(() => {
     if (!sim) return null
     const frames = riccatiRun(mj, sim, initial)
     return {
       frames,
+      rows: servoRows(frames, (frame) => frame.ideal),
       actual: svgPoints(frames.map((f) => point(f.time, f.angle))),
       ideal: svgPoints(frames.map((f) => point(f.time, f.ideal))),
     }
@@ -122,6 +128,7 @@ export default function RiccatiServo({ mj }: { mj: MainModule }) {
           <span>현재 속도 {speed.toFixed(3)}°/s</span>
         </div>
       </div>
+      <ServoComparison rows={plot.rows} step={step} onSeek={setStep} />
     </>
   )
 }

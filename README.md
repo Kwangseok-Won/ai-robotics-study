@@ -269,6 +269,13 @@ uv --directory apps/yolo-arm run --group detect yolo-arm
 
 ## 4. AI 에이전트로 작업하기
 
+[LQR과 MPC](content/lessons/lqr-mpc.mdx)와 [Riccati 방정식](content/lessons/riccati.mdx)에서 **MuJoCo 불러오기 → 표와 그래프로 차이 비교**를 누르세요. TanStack Table은 주요 시점, TanStack Charts는 전체 시간에 걸친 차이를 보여 줍니다. **전체 101행 보기** 또는 **전체 201행 보기**를 누르면 AG Grid Community로 0.01초 간격의 값을 검색하고 정렬할 수 있습니다.
+
+이 실습을 수정할 때 Codex는 [프로젝트 스킬](.agents/skills), Claude Code는 [같은 지침](.claude/skills)을 사용할 수 있습니다. 필요한 스킬 이름을 요청에 넣어도 됩니다.
+
+- `tanstack-table-charts`는 `pnpm install`로 설치한 Table과 Charts 버전의 개발 문서를 찾습니다. pnpm이 두 패키지의 스킬을 연결할지 묻는 경우에도 프로젝트 스킬은 그대로 쓸 수 있습니다. 설치 폴더에 있는 문서를 직접 참조합니다.
+- `ag-dev`는 Community 기능 구현과 검증을 안내합니다. `ag-update`는 버전 변경에 앞서 영향 범위를 조사합니다. [원본과 프로젝트용 수정 범위](third_party/ag-grid-skills/NOTICE.md)를 참고하세요.
+
 어떤 에이전트를 쓰든 규칙은 AGENTS.md 하나를 따릅니다. Claude Code는 CLAUDE.md를 거쳐 AGENTS.md를 읽고, Codex는 AGENTS.md를 직접 읽습니다. 새 대화를 시작하면 먼저 "HANDOFF.md를 읽고 이어서 진행해 줘"라고 하면 됩니다.
 
 | 방법                                  | 실행되는 곳        | Octave, Scilab     | 시작하는 곳                      |
