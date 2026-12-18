@@ -392,7 +392,7 @@ export function CSpaceTorus() {
   }
 
   return (
-    <CSpaceFigure label="2R 로봇 팔의 형상공간과 토러스 실습">
+    <CSpaceFigure label="2R 로봇 팔의 C-Space와 토러스 실습">
       <div className="layout">
         <div className="panel arm">
           <div className="title">작업공간</div>
@@ -404,10 +404,10 @@ export function CSpaceTorus() {
         </div>
 
         <div className="panel square">
-          <div className="title">형상공간 (정사각형으로 펼친 토러스)</div>
+          <div className="title">C-Space (정사각형으로 펼친 토러스)</div>
           <SquareSvg
             role="img"
-            aria-label={`형상공간 격자. 현재 형상 (${deg[0]}도, ${deg[1]}도), ${bits === 0 ? `연결 성분 ${label + 1}번` : `형상공간 장애물 ${obstacleNames(bits)}`}.`}
+            aria-label={`C-Space 격자. 현재 형상 (${deg[0]}도, ${deg[1]}도), ${bits === 0 ? `연결 성분 ${label + 1}번` : `C-Space 장애물 ${obstacleNames(bits)}`}.`}
           >
             <g>{cells}</g>
             {nodeSpots(idx).map(([x, y]) => (
@@ -486,7 +486,7 @@ export function CSpaceTorus() {
                   연결 성분 {label + 1}번 (격자점 {comps.sizes[label]}개)
                 </>
               ) : (
-                `형상공간 장애물 ${obstacleNames(bits)}`
+                `C-Space 장애물 ${obstacleNames(bits)}`
               )}
             </dd>
           </dl>
@@ -542,7 +542,7 @@ export function CSpaceTorus() {
             viewBox={svgViewBox(-half, -half, 2 * half, 2 * half)}
             role="img"
             tabIndex={0}
-            aria-label={`형상공간을 접은 곡면, ${foldName(t)}. 끌거나 화살표 키로 시점을 돌릴 수 있습니다.`}
+            aria-label={`C-Space를 접은 곡면, ${foldName(t)}. 끌거나 화살표 키로 시점을 돌릴 수 있습니다.`}
             {...orbit.handlers}
           >
             <SurfaceView

@@ -1,4 +1,4 @@
-// Configuration space of a 2R arm among three disks A, B, C (lesson 5).
+// Configuration Space of a 2R arm among three disks A, B, C (lesson 5).
 // Run from the repository root with Scilab:
 //   WScilex-cli -nb -quit -f content/lessons/code/cspace_topology.sce
 function d = seg_dist(a, b, p)

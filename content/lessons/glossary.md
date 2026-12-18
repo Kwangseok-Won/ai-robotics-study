@@ -7,7 +7,7 @@ description: 수업에서 쓰는 한국어 용어와 그 표기를 고른 근거
 # 용어집
 
 수업에서 쓰는 용어를 정리합니다.
-Scene, joint, End-effector, Point Cloud는 학습자가 지정한 영어 표기를 씁니다. 월드 좌표계도 학습자가 정한 표기입니다. 그 밖의 용어는 아래 자료에서 실제 쓰임을 조사해 정했습니다.
+Scene, joint, End-effector, Point Cloud, C-Space(Configuration Space)는 학습자가 지정한 영어 표기를 씁니다. 월드 좌표계도 학습자가 정한 표기입니다. 그 밖의 용어는 아래 자료에서 실제 쓰임을 조사해 정했습니다.
 한국어로 쓰는 용어는 처음 나올 때 영어 용어를 괄호 안에 함께 적습니다.
 
 ## 조사한 자료
@@ -60,6 +60,11 @@ WikiDocs 책 5942는 아직 더하지 않았습니다.
 - **Point Cloud**는 3차원 공간에 있는 점들의 집합입니다. 한 물체의 표면이나 방 전체와 같은 Scene을 나타낼 수 있습니다. 대소문자를 지켜 Point Cloud로 쓰고, 포인트 클라우드, 점군, 점구름으로 옮기지 않습니다.
 - **월드 좌표계**(world frame)는 Scene 전체가 함께 쓰는 고정 좌표계입니다. 이 좌표계로 나타낸 좌표는 월드 좌표(world coordinates)라고 씁니다. 세계 좌표계, 세계 좌표라고 쓰지 않습니다. 현실 세계처럼 일상의 뜻으로 쓰는 세계는 그대로 둡니다.
 
+2026년 12월 18일에 학습자가 정한 다음 표기도 용례 집계보다 우선합니다.
+
+- **Configuration Space**는 로봇이 취할 수 있는 모든 형상(configuration)을 모은 공간입니다. 줄여서 **C-Space**라고 씁니다. 기존의 구성 공간, 형성 공간, 형상공간은 띄어쓰기와 관계없이 C-Space 또는 Configuration Space로 표기합니다.
+- [2R 로봇 팔 실습](/lessons/configuration-space-topology)에서 두 joint 각도로 정한 한 가지 형상은 C-Space의 한 점입니다. 로봇이 장애물과 충돌하는 형상에 해당하는 점들을 모은 영역은 **C-Space 장애물**(C-obstacle)입니다.
+
 ## 로봇공학
 
 | 영어                              | 이 저장소의 표기    | 다른 표기             | 근거(횟수)                                                                                                                                                |
@@ -110,8 +115,8 @@ WikiDocs 책 5942는 아직 더하지 않았습니다.
 | translation                       | 평행이동            | 병진                  | 평행이동 18(기사 6, ttlab 10, TF 2), 병진 8(TF 6, ttlab 1, DLB 1)                                                                                         |
 | body frame                        | 물체 좌표계         |                       | ttlab 1                                                                                                                                                   |
 | axis-angle representation         | 축-각 표현          |                       | 축-각 2(ttlab)                                                                                                                                            |
-| configuration space               | 형상공간            | 형상 공간             | 형상공간 15, 형상 공간 2, C-space 2(모두 기사), 구성 공간 1(ttlab)                                                                                        |
-| C-obstacle                        | 형상공간 장애물     |                       | 형상공간 장애물 8, C-obstacle 1(모두 기사)                                                                                                                |
+| Configuration Space               | C-Space             | 형상공간, 형상 공간   | 형상공간 15, 형상 공간 2, C-space 2(모두 기사), 구성 공간 1(ttlab). 학습자가 지정한 표기는 C-Space 또는 Configuration Space입니다.                        |
+| C-obstacle                        | C-Space 장애물      | 형상공간 장애물       | 형상공간 장애물 8, C-obstacle 1(모두 기사)                                                                                                                |
 | free space                        | 자유공간            |                       | ttlab 1                                                                                                                                                   |
 | heuristic                         | 휴리스틱            |                       | 20(기사 9, TF 10, DLB 1)                                                                                                                                  |
 | admissible heuristic              | 허용적 휴리스틱     | 허용 가능한 휴리스틱  | 허용적 9(기사 3, TF 6), 허용 가능 1(DLB)                                                                                                                  |

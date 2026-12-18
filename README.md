@@ -59,7 +59,7 @@ Modern Robotics(Northwestern University)와 Deep Learning(deeplearningbook.org)�
 
 GitHub Pages에서는 기기 안에서 검색하므로 검색어가 서버로 전송되지 않습니다. 직접 서버를 운영할 때는 [OpenSearch 연결과 보안 설정](tools/search/README.md)을 참고하세요.
 
-교재와 논문에서 인용한 그림은 해당 설명 옆에서 바로 볼 수 있습니다. 그림 아래에 출처와 쪽수 또는 그림 번호를 적었습니다. 재배포 허락을 확인하기 어려운 그림은 개념을 설명하는 SVG로 새로 그렸습니다. 형상공간, 카메라 투영, 포텐셜 함수는 **3D로 살펴보기**를 누르면 React Three Fiber로 그린 모형을 돌려 볼 수 있습니다. WebGL 2를 지원하지 않는 기기에서도 SVG와 설명을 읽을 수 있습니다. [RRRP 로봇 팔](https://kwangseok-won.github.io/ai-robotics-study/docusaurus/lessons/yolo-robot-arm/#rrrp-로봇-팔)의 두 그림을 비교해 보십시오.
+교재와 논문에서 인용한 그림은 해당 설명 옆에서 바로 볼 수 있습니다. 그림 아래에 출처와 쪽수 또는 그림 번호를 적었습니다. 재배포 허락을 확인하기 어려운 그림은 개념을 설명하는 SVG로 새로 그렸습니다. C-Space, 카메라 투영, 포텐셜 함수는 **3D로 살펴보기**를 누르면 React Three Fiber로 그린 모형을 돌려 볼 수 있습니다. WebGL 2를 지원하지 않는 기기에서도 SVG와 설명을 읽을 수 있습니다. [RRRP 로봇 팔](https://kwangseok-won.github.io/ai-robotics-study/docusaurus/lessons/yolo-robot-arm/#rrrp-로봇-팔)의 두 그림을 비교해 보십시오.
 
 두 사이트에서 링크나 그림에 마우스를 잠시 올리거나 **Tab** 키로 초점을 옮기면 미리보기가 열립니다. **Esc** 키로 닫을 수 있습니다. [Floating UI](https://floating-ui.com/docs/react)가 화면 안에서 미리보기 위치를 조절합니다. 수업 요약과 외부 자료 설명은 빌드할 때 수업 원문과 `content/lessons/sources.md`에서 가져옵니다. 미리보기를 위해 외부 웹 페이지를 요청하지 않습니다.
 

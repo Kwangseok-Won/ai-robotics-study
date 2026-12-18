@@ -138,29 +138,29 @@ export function CSpaceDistanceMaps() {
   let probeText: string
   if (mode === "wave") {
     if (bits !== 0)
-      probeText = `형상공간 장애물 ${obstacleNames(bits)} 안입니다.`
+      probeText = `C-Space 장애물 ${obstacleNames(bits)} 안입니다.`
     else if (v === Infinity)
       probeText = "목표와 다른 연결 성분이라서 값이 없습니다(도달 불가)."
     else
       probeText = `목표까지 남은 비용 ${fmtCost(v)}칸. 내리막을 따라가면 ${downhill.length - 1}걸음에 목표에 닿습니다.`
   } else if (bits !== 0) {
-    probeText = `형상공간 장애물 ${obstacleNames(bits)} 안이라서 0입니다.`
+    probeText = `C-Space 장애물 ${obstacleNames(bits)} 안이라서 0입니다.`
   } else {
-    probeText = `가장 가까운 형상공간 장애물 격자점까지 ${fmt(v, metric === "euclidean" ? 2 : 0)}칸입니다.`
+    probeText = `가장 가까운 C-Space 장애물 격자점까지 ${fmt(v, metric === "euclidean" ? 2 : 0)}칸입니다.`
   }
 
   return (
-    <CSpaceFigure label="형상공간 격자의 wavefront와 거리 변환 비교 실습">
+    <CSpaceFigure label="C-Space 격자의 wavefront와 거리 변환 비교 실습">
       <div className="layout">
         <div className="panel square">
           <div className="title">
             {mode === "wave"
               ? `목표 ${nodeLabel(goal)}까지 남은 비용 (wavefront)`
-              : "가장 가까운 형상공간 장애물까지 거리 (거리 변환)"}
+              : "가장 가까운 C-Space 장애물까지 거리 (거리 변환)"}
           </div>
           <SquareSvg
             role="img"
-            aria-label={`형상공간 격자의 ${mode === "wave" ? "wavefront" : "거리 변환"}. 탐침 ${nodeLabel(p)}: ${probeText}`}
+            aria-label={`C-Space 격자의 ${mode === "wave" ? "wavefront" : "거리 변환"}. 탐침 ${nodeLabel(p)}: ${probeText}`}
           >
             <MapCells values={values} max={max} mode={mode} />
             {pathPieces(downhill).map((line, i) => (
@@ -206,7 +206,7 @@ export function CSpaceDistanceMaps() {
                 </span>
                 <span className="item">
                   <span className="swatch wall-sw" />
-                  형상공간 장애물
+                  C-Space 장애물
                 </span>
                 <span className="item">
                   <span className="swatch unreach-sw" />
@@ -216,7 +216,7 @@ export function CSpaceDistanceMaps() {
             ) : (
               <span className="item">
                 <span className="swatch zero-sw" />
-                형상공간 장애물 (0)
+                C-Space 장애물 (0)
               </span>
             )}
             <span className="item">
@@ -245,7 +245,7 @@ export function CSpaceDistanceMaps() {
                 checked={mode === "transform"}
                 onChange={() => setMode("transform")}
               />
-              형상공간 장애물까지 거리
+              C-Space 장애물까지 거리
             </label>
           </div>
           {mode === "wave" ? (
@@ -324,7 +324,7 @@ export function CSpaceDistanceMaps() {
             <dd>
               {mode === "wave"
                 ? "목표 격자점 하나"
-                : `형상공간 장애물 격자점 ${K * K - SCENARIO.freeCount}개`}
+                : `C-Space 장애물 격자점 ${K * K - SCENARIO.freeCount}개`}
             </dd>
             <dt>값이 있는 자유 격자점</dt>
             <dd>
