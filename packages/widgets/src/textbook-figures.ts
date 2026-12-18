@@ -1,3 +1,5 @@
+import mahalanobisBounds from "./diagrams/mahalanobis-bounds.svg"
+import mahalanobisMean from "./diagrams/mahalanobis-mean.svg"
 import cohnCharts from "./diagrams/cohn-charts.svg"
 import ukf34 from "./diagrams/ukf-3-4.svg"
 import ukf1 from "./diagrams/ukf-1.svg"
@@ -51,6 +53,7 @@ import yolo1 from "./diagrams/yolo-1.svg"
 import yolo3 from "./diagrams/yolo-3.svg"
 import coco5a from "./diagrams/coco-5a.svg"
 import coco6 from "./diagrams/coco-6.svg"
+import wikiMahalanobis from "./reference-figures/wiki-mahalanobis.png"
 import wikiPinhole from "./reference-figures/wiki-pinhole.webp"
 import wikiEpipolar from "./reference-figures/wiki-epipolar.webp"
 
@@ -115,6 +118,12 @@ const purdue = {
   authors: "Stanislaw H. Żak",
   title: "Model-based Predictive Control (MPC)",
   publication: "Purdue ECE 680, 2011년 가을",
+}
+
+const korotkine = {
+  authors: "Vassili Korotkine",
+  title: "Getting things straight with Mahalanobis distance",
+  publication: "McGill University, 2023년 8월 17일",
 }
 
 const slam = {
@@ -624,6 +633,36 @@ export const figures = {
       },
     ],
   },
+  "mahalanobis-bounds": {
+    ...korotkine,
+    label: "PDF 4쪽, 그림 1과 그림 2",
+    href: "https://vkorotkine.github.io/assets/pdf/notes/mahalanobis_doc.pdf#page=4",
+    note: "각 곡선 아래 파란색 넓이는 95%입니다. 오른쪽 꼬리는 제곱 거리가 30을 넘어서도 이어집니다.",
+    illustration: true,
+    panels: [
+      {
+        image: mahalanobisBounds,
+        width: 460,
+        height: 552,
+        alt: "자유도가 10일 때 제곱 거리의 위쪽 5%는 18.3070을 넘습니다. 양쪽에서 2.5%씩 빼면 가운데 95%는 3.2470부터 20.4832까지입니다.",
+      },
+    ],
+  },
+  "mahalanobis-mean": {
+    ...korotkine,
+    label: "PDF 5쪽, 그림 3",
+    href: "https://vkorotkine.github.io/assets/pdf/notes/mahalanobis_doc.pdf#page=5",
+    note: "원문의 구간 계산법을 적용해 GNU Octave에서 독립적인 표준정규 오차로 새로 모의 실험했습니다.",
+    illustration: true,
+    panels: [
+      {
+        image: mahalanobisMean,
+        width: 460,
+        height: 431,
+        alt: "시점마다 2차원 오차 200개의 NEES를 평균합니다. 시점 1에서만 평균이 2.3097로 시점별 95% 구간인 1.7324부터 2.2865까지의 범위를 벗어납니다.",
+      },
+    ],
+  },
   "cohn-charts": {
     authors: "Thomas Cohn, Mark Petersen, Max Simchowitz, Russ Tedrake",
     title:
@@ -728,6 +767,26 @@ export const figures = {
         width: 480,
         height: 429,
         alt: "3 m에서 1 m 전진합니다. 이동 오차 분산 Q를 더한 예측 분산 1 m²로 3, 4, 5 m에 세 점을 새로 잡습니다. 세 점에서 구한 거리의 분산에 측정 오차 분산 R을 더하고, 센서값 3 m로 위치를 약 2.806 m로 보정합니다.",
+      },
+    ],
+  },
+  "wiki-mahalanobis": {
+    authors: "Tretherington",
+    title: "Mahalanobis-distance-location-and-scatter-methods.png",
+    publication: "Wikimedia Commons, 2021",
+    href: "https://commons.wikimedia.org/wiki/File:Mahalanobis-distance-location-and-scatter-methods.png",
+    label: "기온과 강수량의 중심과 산포를 추정하는 세 가지 방법",
+    license: {
+      name: "CC BY-SA 4.0",
+      href: "https://creativecommons.org/licenses/by-sa/4.0/",
+    },
+    note: "원본 PNG를 변경 없이 사용했습니다.",
+    panels: [
+      {
+        image: wikiMahalanobis,
+        width: 2603,
+        height: 1721,
+        alt: "가로축은 기온, 세로축은 강수량입니다. 표본 평균과 공분산으로 그린 보라색 타원은 오른쪽 위로 길게 기울고, 청록색 MCD 타원과 주황색 MVE 타원은 점이 모인 아래쪽에서 오른쪽 아래로 기웁니다. 실선, 파선, 점선은 각각 누적 확률 30%, 60%, 90%에 해당합니다.",
       },
     ],
   },

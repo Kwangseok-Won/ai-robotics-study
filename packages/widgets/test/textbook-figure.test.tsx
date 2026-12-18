@@ -38,7 +38,7 @@ it("renders local panels with the edition, printed page and source link before h
   expect(html).toContain("<cite>Modern Robotics</cite>")
 })
 
-it("keeps the catalog in sync with local drawings and permitted WebP excerpts", () => {
+it("keeps the catalog in sync with local drawings and licensed images", () => {
   const files = ["diagrams", "modern-robotics", "reference-figures"].flatMap(
     (folder) =>
       readdirSync(new URL(folder, assets)).map((name) => folder + "/" + name)
@@ -54,7 +54,10 @@ it("keeps the catalog in sync with local drawings and permitted WebP excerpts", 
       expect(Math.min(width, height), key).toBeGreaterThan(0)
       expect(alt, key).toMatch(/[가-힣]/)
       expect(!!entry.illustration, key).toBe(path.endsWith(".svg"))
-      if (key === "wiki-pinhole" || key === "wiki-epipolar") {
+      if (key === "wiki-mahalanobis") {
+        expect(path).toBe("reference-figures/wiki-mahalanobis.png")
+        expect(entry.license?.name).toBe("CC BY-SA 4.0")
+      } else if (key === "wiki-pinhole" || key === "wiki-epipolar") {
         expect(path).toBe(`reference-figures/${key}.webp`)
         expect(entry.license?.name).toBe(
           key === "wiki-pinhole" ? "CC0 1.0" : "CC BY-SA 3.0"
@@ -179,8 +182,8 @@ it("pairs numbered figure citations on each lesson page with local illustrations
       expect(Object.hasOwn(figures, key), `${file}: ${key}`).toBe(true)
       used.add(key)
       const label = figures[key as FigureNumber].label
-      const citation = /(?:그림|표) \d+(?:\.\d+)?/.exec(label)?.[0]
-      if (citation) cited.add(citation)
+      for (const [citation] of label.matchAll(/(?:그림|표) \d+(?:\.\d+)?/g))
+        cited.add(citation)
     }
     // Exclude counts such as "그림 11개". Panels can be presented separately.
     for (const [, list] of text.matchAll(
