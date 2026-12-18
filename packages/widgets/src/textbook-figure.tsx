@@ -1,6 +1,7 @@
 "use client"
 
-import { Component, lazy, Suspense, useState, type ReactNode } from "react"
+import { lazy } from "react"
+import { ModelToggle } from "./model-toggle"
 import {
   figures,
   type FigureEntry,
@@ -8,69 +9,6 @@ import {
 } from "./textbook-figures"
 
 const SpaceView = lazy(() => import("./figure-space"))
-
-class ModelFallback extends Component<{ children: ReactNode }> {
-  state = { failed: false }
-  static getDerivedStateFromError() {
-    return { failed: true }
-  }
-  render() {
-    return this.state.failed ? (
-      <p role="status">
-        3D 모형을 불러오지 못했습니다. 위 그림으로 확인하세요.
-      </p>
-    ) : (
-      this.props.children
-    )
-  }
-}
-
-function ModelToggle({
-  number,
-}: {
-  number: "table-2.2" | "columbia-4.2" | "mit-39.5"
-}) {
-  const [open, setOpen] = useState(false)
-  return (
-    <div className="model">
-      <button type="button" aria-expanded={open} onClick={() => setOpen(!open)}>
-        {open ? "3D 닫기" : "3D로 살펴보기"}
-      </button>
-      {open && (
-        <ModelFallback>
-          <Suspense
-            fallback={<p role="status">3D 모형을 불러오고 있습니다.</p>}
-          >
-            <SpaceView number={number} />
-          </Suspense>
-        </ModelFallback>
-      )}
-      <style jsx>{`
-        .model {
-          max-width: 38rem;
-          margin-top: 0.5rem;
-        }
-        button {
-          border: 1px solid currentColor;
-          border-radius: 0.5rem;
-          padding: 0.5rem 0.875rem;
-          font: inherit;
-          font-size: 0.95rem;
-          font-weight: 600;
-          background: transparent;
-          color: inherit;
-          cursor: pointer;
-        }
-        button:hover,
-        button[aria-expanded="true"] {
-          color: white;
-          background: #195db2;
-          border-color: #195db2;
-        }
-      `}</style>
-    </div>
-  )
-}
 
 function Illustration({ number }: { number: FigureNumber }) {
   const item: FigureEntry = figures[number]
@@ -97,7 +35,11 @@ function Illustration({ number }: { number: FigureNumber }) {
       </div>
       {(number === "table-2.2" ||
         number === "columbia-4.2" ||
-        number === "mit-39.5") && <ModelToggle number={number} />}
+        number === "mit-39.5") && (
+        <ModelToggle>
+          <SpaceView number={number} />
+        </ModelToggle>
+      )}
       <figcaption>
         {item.illustration && <strong>수업용으로 다시 그린 그림 · </strong>}
         {authors}, <cite>{title}</cite> ({publication}).{" "}

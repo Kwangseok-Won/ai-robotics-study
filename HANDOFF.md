@@ -117,7 +117,12 @@
 
 56. 재배포 조건 때문에 발췌하지 못한 그림은 같은 개념을 설명하는 SVG와 React Three Fiber(r3f) 실습으로 만들어 달라고 요청했습니다.
 
+57. 학습자가 비유클리드 기하에 관한 영문 위키백과, MIT CSAIL 논문과 arXiv 판, Brown 대학교, MIT OCW, 뉴멕시코 대학교 자료를 보냈습니다.
+
 ## 상태
+
+- 57번을 [비유클리드 기하와 로봇의 최단 경로](content/lessons/non-euclidean.mdx)에 반영했습니다. 회전 joint의 금지 구간을 켜고 끄며 경로를 비교하고, 구면·평면·쌍곡평면의 삼각형을 같은 조건에서 만듭니다. 구면 모형은 **3D로 살펴보기**에서 돌릴 수 있습니다. GNU Octave와 Scilab의 실행 결과가 일치했습니다. Cohn 등의 두 판은 [참고 자료 명단](content/lessons/sources.md)에 따로 기록했습니다.
+- Brown 대학교 페이지는 HTTP 503으로 본문을 확인하지 못해 아래 수동 조회 목록에 남겼습니다. 용어 집계에 쓰는 원본 자료가 이 작업 공간에 없어 새 용어의 빈도는 집계하지 않았습니다.
 
 - 51번과 56번을 함께 반영했습니다. [수업과 참고 자료 명단](content/lessons) 15개 페이지의 설명 99곳에서 그림과 출처를 바로 읽을 수 있습니다. PR #30에서 재배포 허락이 불분명했던 그림과 표 22개 및 칼만 필터와 SLAM의 참조 6개를 [수업용 SVG](packages/widgets/src/diagrams)로 새로 그렸습니다. 그림 설명에서 원문과 수업용 예시를 구분합니다. 발췌한 파일은 저자가 인용을 조건으로 사용을 허락한 Modern Robotics 그림과 Wikimedia Commons의 CC0, CC BY-SA 그림 두 개입니다. [그림의 출처와 이용 조건](content/lessons/sources.md)에 근거를 기록했습니다.
 - 형상공간 표 2.2, 카메라 투영 그림 39.5, 포텐셜 함수 그림 4.2에는 **3D로 살펴보기**가 있습니다. 버튼을 눌러야 React Three Fiber를 불러옵니다. WebGL 2를 사용할 수 없어도 SVG는 볼 수 있습니다. 두 사이트의 390 px와 1,280 px 화면에서 그림과 출처, 모형 조작을 확인했습니다.
@@ -612,5 +617,7 @@
 - 원격 제어와 클라우드 사용법을 포함한 전체 안내는 README.md에 있습니다.
 
 ## 수동 조회가 필요한 자료
+
+- Thomas F. Banchoff의 _Beyond the Third Dimension_, [Brown 대학교 9장의 세 번째 페이지](https://www.math.brown.edu/tbanchof/Beyond3d/chapter9/section03.html)입니다. 2026년 12월 17일(UTC)에 다시 요청해도 HTTP 503이 응답으로 왔습니다. 공개 연구자 소개에서 저서와 전자판 계획만 확인했습니다. 본문과 그림은 확인한 뒤 비유클리드 기하 수업과 대조합니다.
 
 - WikiDocs 책 5942, "인공지능(AI) & 머신러닝(ML) 사전", https://wikidocs.net/book/5942. 클라우드 세션에서는 Cloudflare 확인 화면 때문에 열리지 않습니다(19번). 28번에서 학습자 PC의 Edge로 제목, 목차, 머리말을 확인했습니다. 용어 항목 435개의 본문은 아직 받지 않았습니다. 학습자 PC에서 `python tools/terms/crawl.py`로 받고 `python tools/terms/count_terms.py`로 셉니다(다음 단계 9). 새 세 곳의 원문도 함께 받아야 집계가 멈추지 않습니다. 28번 조회 뒤로 PC에도 확인 화면이 나왔으므로, 받기 전에 브라우저로 열리는지 먼저 봅니다.

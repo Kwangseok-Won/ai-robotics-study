@@ -1,0 +1,295 @@
+---
+title: 비유클리드 기하와 로봇의 최단 경로
+sidebar_position: 14
+description: 회전 joint가 170°에서 −170°로 갈 때 20°만 돌아도 될까요? 통과할 수 없는 구간을 놓아 보고, 같은 두 변으로 만든 구면·평면·쌍곡평면의 삼각형을 비교합니다.
+---
+
+# 비유클리드 기하와 로봇의 최단 경로
+
+로봇 팔의 회전 joint가 $170^\circ$를 가리킵니다. 목표는 $-170^\circ$입니다.
+제어기에 두 수의 차이인 $-340^\circ$를 그대로 보내면 팔은 시계 방향으로 거의 한 바퀴를 돕니다.
+그런데 시계 반대 방향으로 **20°**만 돌아도 같은 곳에 닿습니다.
+
+두 경로 중 어느 쪽을 명령해야 할까요? 먼저 joint가 어디까지 돌 수 있고, 도중에 무엇과 부딪힐지 확인해야 합니다.
+
+## 실습 1. 같은 목표로 가는 두 방향
+
+회전 범위에 제한이 없고 한 바퀴 뒤의 자세를 처음과 같게 취급하는 joint 하나를 생각합니다.
+팔을 위에서 내려다볼 때 반시계 방향을 양의 방향으로 잡습니다. 비용은 회전한 각도의 크기입니다.
+
+<JointRoutes />
+
+1. **진행률**을 0%에서 100%까지 옮겨 보세요. 주황색 팔이 $170^\circ$에서 $180^\circ$를 지나 $190^\circ$에 도착합니다. 검은 목표점의 $-170^\circ$와 같은 방향입니다.
+2. 진행률을 50%로 돌리고 **175°부터 185°까지 통과 금지**를 켜세요. 짧은 길이 막힙니다. 긴 경로의 중간에서 팔은 어느 방향을 가리킵니까?
+3. 금지를 끄고 **목표 각도**를 오른쪽 끝의 $-10^\circ$로 바꾸세요. 어느 방향으로 돌아도 $180^\circ$입니다. 실습은 두 경로 중 시계 방향을 표시합니다.
+
+### 각도 표시가 바뀌는 곳에서
+
+[형상공간의 위상 수업](/lessons/configuration-space-topology)에서 회전 joint의 각도를 원 $S^1$ 위의 점으로 나타냈습니다.
+[Modern Robotics 2.3.1절과 2.3.2절](https://hades.mech.northwestern.edu/images/7/7f/MR.pdf#page=41)(23\~28쪽)과
+[2.3.1절 영상과 대본](https://modernrobotics.northwestern.edu/nu-gm-book-resource/2-3-1-configuration-space-topology/)에서는 좌표의 양 끝이 어떻게 이어지는지 설명합니다.
+원을 한 곳에서 잘라 각도를 적더라도 실제로 돌 때 그 자리에 턱이 생기지는 않습니다.
+
+목표 각도에 $360^\circ$의 정수배를 더하면 같은 자세를 여러 수로 적을 수 있습니다.
+회전 방향을 바꾸지 않고 가는 두 후보를 계산해 봅시다. 아래에서 CW는 시계 방향, CCW는 반시계 방향입니다.
+
+$$
+\begin{aligned}
+\Delta\theta_{\mathrm{CW}} &= -170^\circ-170^\circ=-340^\circ,\\
+\Delta\theta_{\mathrm{CCW}} &= (-170^\circ+360^\circ)-170^\circ=+20^\circ.
+\end{aligned}
+$$
+
+출발각에 회전량의 절반을 더하면 각각 $0^\circ$와 $180^\circ$입니다.
+금지 구간을 켜면 두 번째 경로가 바로 그 구간 한가운데를 지납니다.
+[교재 10.1절 353쪽](https://hades.mech.northwestern.edu/images/7/7f/MR.pdf#page=371)처럼 장애물과 joint 한도를 모두 지키는 **자유공간(free space)** 안에서 길이를 비교해야 합니다.
+
+:::warning[실제 로봇에서 먼저 확인할 것]
+
+회전 한도가 $[-180^\circ,180^\circ]$라면 $190^\circ$까지 돌 수 없습니다. 케이블이 감기거나 회전 횟수까지 기록하는 장치에서는 한 바퀴 뒤의 상태를 구분해야 할 수도 있습니다.
+실습의 원 모델을 쓰기 전에 장치의 한도와 충돌 조건을 확인하세요.
+
+:::
+
+## 원의 일부를 펼쳐서 경로 잇기
+
+길이를 재는 규칙을 **메트릭(metric)**이라고 합니다. 단위 원에서는 회전량의 절댓값을 라디안으로 나타내면 호의 길이입니다.
+따라서 $20^\circ$만큼 도는 경로의 길이는 $20\pi/180=\pi/9$입니다.
+
+**측지선(geodesic)**을 따라가면 충분히 짧은 구간마다 두 끝점 사이의 최단 경로가 됩니다.
+원에서 일정한 속력으로 $340^\circ$를 도는 경로도 조금씩 잘라 보면 그렇습니다.
+전체를 놓고 보면 반대편의 $20^\circ$가 더 짧습니다. [Cohn 등의 학술지판 3쪽 식 (3), (4)](https://groups.csail.mit.edu/robotics-center/public_papers/Cohn24a.pdf#page=3)는
+특정 경로를 따라 잰 **길이**와 두 점 사이에서 가능한 길이의 하한인 **거리**를 구분합니다.
+
+장애물이 없는 단위 원에서는 출발각 $\theta_0$와 목표각 $\theta_1$을 라디안으로 적고 다음 식으로 거리를 구합니다.
+
+$$
+d(\theta_0,\theta_1)=\min_{k\in\mathbb{Z}}\left|\theta_1-\theta_0+2\pi k\right|.
+$$
+
+정수 $k$는 목표각에 몇 바퀴를 더해 적을지 나타냅니다. 실습 1의 처음 설정에서는 $k=0$일 때 $340^\circ$, $k=1$일 때 $20^\circ$만큼 돌아야 하므로 거리는 $\pi/9$입니다.
+
+### 두 좌표가 같은 자세를 가리키는지 확인하기
+
+하나의 호 안에서 어떤 두 점을 골라도 최단 측지선이 하나뿐이고 그 길이 호 안에 머문다고 합시다.
+이것이 [학술지판 4쪽 3.2절](https://groups.csail.mit.edu/robotics-center/public_papers/Cohn24a.pdf#page=4)에서 쓰는 **강한 측지 볼록성(strong geodesic convexity)**입니다.
+양 끝을 포함하는 $150^\circ$짜리 호는 이 조건을 만족합니다. 양 끝을 포함하는 반원은 두 끝점을 이을 방법이 두 가지이므로 조건을 만족하지 않습니다.
+
+아래 그림에서는 세 호의 중심을 $120^\circ$씩 떨어뜨리고 각 중심에서 양쪽으로 $75^\circ$까지 허용했습니다.
+이웃한 두 호가 $150^\circ-120^\circ=30^\circ$만큼 겹칩니다.
+
+<TextbookFigure number="cohn-charts" />
+
+B에서 $170^\circ$로 출발해 $190^\circ$까지 움직인 뒤 C의 좌표로 바꿉니다.
+$190^\circ-360^\circ=-170^\circ$입니다. 이때 **좌표를 바꾸는 데 드는 이동 거리는 0**입니다.
+두 좌표의 차이를 그대로 이동량에 더하면 실제로 돌지 않은 한 바퀴를 더 세게 됩니다.
+
+<details>
+<summary>논문 8쪽의 세 구간을 그대로 쓰면 어떻게 될까요?</summary>
+
+[학술지판 6.2절](https://groups.csail.mit.edu/robotics-center/public_papers/Cohn24a.pdf#page=8)에 적힌 구간은
+$[x+\epsilon,x+\pi/3-\epsilon]$입니다. 작은 양수 $\epsilon$에 대해 한 구간의 길이는 $\pi/3-2\epsilon$입니다.
+셋을 더해도 $\pi$보다 작으므로 길이가 $2\pi$인 원 전체를 덮지 못합니다. 위에서는 반원보다 짧으면서 서로 겹치는 세 호를 직접 구성했습니다.
+
+</details>
+
+### 로봇 팔의 joint가 두 개 이상이면
+
+회전이 자유로운 두 joint의 형상공간은 원 두 개의 곱인 토러스 $S^1\times S^1$입니다.
+각도를 라디안으로 쓰고 두 joint의 각도 변화에 같은 가중치를 주면 작은 구간의 길이는
+$ds^2=d\theta_1^2+d\theta_2^2$로 정해집니다.
+작은 조각을 평면에 펼쳐서 길이를 그대로 잴 수 있으므로 **평탄한 토러스(flat torus)**라고 합니다.
+마주 보는 변을 연결하는 규칙은 남아 있습니다. 도넛 모양의 3D 모형은 그 연결을 보여 줍니다. 여기서는 모형 표면의 안쪽과 바깥쪽 둘레로 비용을 재지 않습니다.
+
+[Cohn 등의 선행판 5쪽 식 (10), (11)](https://arxiv.org/pdf/2305.06341v2#page=5)과
+[학술지판 7쪽 식 (17)부터 (19)](https://groups.csail.mit.edu/robotics-center/public_papers/Cohn24a.pdf#page=7)의 방법을 세 단계로 따라가 봅시다.
+
+1. 장애물을 피할 수 있는 범위를 위의 호처럼 최단 경로가 안에 머무는 작은 영역들로 나눕니다. 각 영역을 그래프의 꼭짓점으로 둡니다.
+2. 경계까지 포함했을 때 두 영역이 만나는 곳에 간선을 둡니다. 영역을 넘어갈 때 앞 구간의 끝점과 다음 구간의 시작점이 같은 자세인지 확인합니다.
+3. 거리를 보존하며 펼칠 수 있는 각 영역에서 두 끝점을 선분으로 잇습니다. 어느 영역들을 지날지와 어디에서 넘어갈지를 함께 정해 전체 길이를 줄입니다.
+
+[격자 탐색 수업](/lessons/grid-search-heuristics)에서는 미리 정한 칸을 이동했습니다.
+여기서는 두 영역이 겹치는 범위 안에서 넘어갈 위치까지 선택합니다.
+안전하다고 확인한 영역으로 자유공간의 일부만 덮으면 그 안에서만 최적 경로를 찾습니다.
+[선행판 6쪽 VI-B절](https://arxiv.org/pdf/2305.06341v2#page=6)과 [학술지판 9쪽](https://groups.csail.mit.edu/robotics-center/public_papers/Cohn24a.pdf#page=9)의 조건을 확인하세요.
+
+실제로 [선행판 14쪽 부록 B.1](https://arxiv.org/pdf/2305.06341v2#page=14)과 [학술지판 22쪽](https://groups.csail.mit.edu/robotics-center/public_papers/Cohn24a.pdf#page=22)의
+평면 로봇 팔 두 번째 동작에서는 가운데 joint가 한 바퀴 넘게 돕니다.
+여러 링크가 함께 장애물을 피해 가야 하므로 joint마다 짧은 회전만 골라서는 그 경로를 찾을 수 없습니다.
+
+## 실습 2. 삼각형의 세 각을 더하면
+
+이번에는 [교재 2.3.1절 23쪽](https://hades.mech.northwestern.edu/images/7/7f/MR.pdf#page=41)에서 비교한 평면과 구면을 생각합니다.
+평면에서는 자로 그은 선분을 따라가면 됩니다. 구면 위에서만 움직이는 로봇은 구의 안쪽을 가로질러 갈 수 없습니다.
+구의 중심을 지나는 평면으로 구를 자르면 생기는 원을 **대원(great circle)**이라고 합니다.
+구면 위에서 정반대에 있지 않은 서로 다른 두 점 사이의 최단 경로는 대원의 짧은 호입니다.
+
+[MIT 8.286 10강](https://ocw.mit.edu/courses/8-286-the-early-universe-fall-2013/resources/lecture-10-introduction-to-non-euclidean-spaces/)의 39분 33초부터 41분 25초까지,
+[대본 17쪽과 18쪽](https://ocw.mit.edu/courses/8-286-the-early-universe-fall-2013/a5797d0353558704dd159fea99440aae_YfbXB_MSkSY.pdf#page=17)의 예를 직접 만들어 봅시다.
+반지름이 1인 구에서 북극 O를 출발하여 경도가 $90^\circ$ 차이 나는 두 자오선을 따라 각각 적도 A와 B까지 갑니다.
+OA와 OB의 길이는 각각 둘레의 4분의 1인 $r=\pi/2$입니다. A와 B도 적도를 따라 잇습니다.
+
+<TriangleLab />
+
+1. **구면**에서 **3D로 살펴보기**를 누르세요. 평면 그림에서 아래쪽에 있던 O가 3D 모형에서는 위쪽에 있습니다. 모형을 돌리며 두 파란 호가 적도와 만나는 곳을 보세요. A와 B에서 각각 직각이고 북극에서도 직각입니다. 합은 $270^\circ$입니다.
+2. 두 파란 변의 길이를 그대로 두고 **평면**과 **쌍곡평면**을 차례로 고르세요. O에서 이루는 각은 여전히 직각입니다. 초록색 변 AB의 길이와 나머지 두 각은 어떻게 달라집니까?
+3. **두 변의 길이**를 왼쪽 끝까지 줄이세요. 구면과 쌍곡평면의 내각 합이 $180^\circ$에 가까워집니다. 평면의 내각 합은 그대로입니다. 구면을 다시 골라 북극 근처의 작은 삼각형을 돌려 보세요. A와 B가 같은 위도에 있어도 초록색 호는 위도선을 벗어나 북극 쪽으로 지나갑니다.
+
+### 곡률과 내각 합
+
+**비유클리드 기하(non-Euclidean geometry)**에서는 평면에서 익숙했던 직선과 평행선의 성질이 달라집니다.
+각 공간에서 직선 역할을 하는 측지선 세 개로 삼각형을 만듭니다.
+이 실습에서 **곡률(curvature)** $K$는 구면에서 $+1$, 평면에서 0, 쌍곡평면에서 $-1$입니다.
+
+| 공간                          | 직선 밖의 한 점에서 그 직선과 만나지 않는 직선 수 | 실습의 내각 합            |
+| ----------------------------- | ------------------------------------------------- | ------------------------- |
+| 구면(spherical geometry)      | 0개. 서로 다른 두 대원은 두 점에서 만납니다.      | $180^\circ$보다 큽니다.   |
+| 평면(Euclidean geometry)      | 1개                                               | $180^\circ$입니다.        |
+| 쌍곡평면(hyperbolic geometry) | 무한히 많습니다.                                  | $180^\circ$보다 작습니다. |
+
+[뉴멕시코 대학교 NonEuclid 1.2절과 1.3절](https://www.cs.unm.edu/~joel/NonEuclid/noneuclidean.html)은 평행선과 대원을,
+[영문 위키백과의 Models 절](https://en.wikipedia.org/w/index.php?title=Non-Euclidean_geometry&oldid=1360873892#Models)은 공간을 표시하는 여러 모형을 설명합니다.
+그중 타원기하(elliptic geometry)의 한 모형에서는 구의 정반대 두 점을 같은 점으로 취급합니다.
+이 실습의 구면에서는 북극과 남극을 서로 다른 점으로 둡니다.
+
+**원의 양 끝을 잇는 문제와 곡률은 따로 살펴야 합니다.** 앞의 토러스는 각도가 주기적으로 이어져도 작은 조각마다 평면처럼 길이를 잴 수 있습니다.
+구면에서는 작은 삼각형일수록 평면과 비슷해지지만, 유한한 넓이의 삼각형을 펼칠 때 모든 거리를 그대로 유지할 수 없습니다.
+[학술지판 6.4절](https://groups.csail.mit.edu/robotics-center/public_papers/Cohn24a.pdf#page=9)은 곡률이 있는 공간을 작은 조각으로 근사하는 방법도 다룹니다.
+
+<details>
+<summary>AB의 길이와 내각 합을 계산하는 식</summary>
+
+두 파란 변의 길이를 $r$, 초록색 변의 길이를 $c$, A와 B의 같은 크기 내각을 $\alpha$라고 합시다.
+O의 내각은 $\pi/2$이므로 내각 합은 $S=\pi/2+2\alpha$입니다. 아래 식에서 각은 라디안으로 잽니다.
+
+- 구면에서는 [직각 구면삼각형 공식 (R1), (R8)](https://en.wikipedia.org/w/index.php?title=Spherical_trigonometry&oldid=1388600249#Napier%27s_rules_for_right_spherical_triangles)에 따라 $\cos c=\cos^2 r$이고 $\cos\alpha=\sin\alpha\cos r$입니다. 따라서 $c=\arccos(\cos^2 r)$이고 $\alpha=\operatorname{atan2}(1,\cos r)$입니다. [단위 구면에서의 넓이](https://en.wikipedia.org/w/index.php?title=Spherical_trigonometry&oldid=1388600249#Area_and_spherical_excess)는 $S-\pi$입니다.
+- 평면에서는 피타고라스 정리에 따라 $c=\sqrt{2}r$입니다. 두 밑각은 각각 $\pi/4$이고 넓이는 $r^2/2$입니다.
+- 쌍곡평면에서는 [직각삼각형 공식](https://en.wikipedia.org/w/index.php?title=Hyperbolic_triangle&oldid=1390067861#Trigonometry_of_right_triangles)에 따라 $\cosh c=\cosh^2 r$이고 $\tan\alpha=1/\cosh r$입니다. 쌍곡코사인 함수 $\cosh x=(e^x+e^{-x})/2$의 역함수를 써서 $c=\operatorname{arcosh}(\cosh^2 r)$를 얻습니다. [곡률이 $-1$일 때의 넓이](https://en.wikipedia.org/w/index.php?title=Hyperbolic_triangle&oldid=1390067861#Area)는 $\pi-S$입니다.
+
+$r=\pi/2$일 때 구면에서는 $\cos r=0$이므로 $c=\pi/2$이고 $\alpha=\pi/2$입니다.
+내각 합은 $3\pi/2$이고 넓이는 $\pi/2$입니다. 구 전체 넓이 $4\pi$의 8분의 1입니다.
+
+</details>
+
+<details>
+<summary>화면에서 휘어 보이는 변도 측지선일까요?</summary>
+
+위의 평면 그림은 각도를 보존하는 방식으로 그린 뒤 두 파란 변의 화면 길이를 맞췄습니다.
+쌍곡평면을 [푸앵카레 원판(Poincaré disk)](https://en.wikipedia.org/w/index.php?title=Hyperbolic_triangle&oldid=1390067861)으로 그리면 원판의 지름 위에 놓이거나 경계에 직각으로 닿는 원호가 측지선이 됩니다.
+반면 [MIT 10강 슬라이드 20번](https://ocw.mit.edu/courses/8-286-the-early-universe-fall-2013/2e8c1c73e91550dada56fff1f3c30e79_MIT8_286F13_lec10.pdf#page=6)의 클라인 원판(Klein disk)에서는 측지선이 곧은 선분으로 보입니다.
+
+슬라이드에서 길이의 단위를 $a=1$로 잡고 원점에서 가로축을 따라 화면상 거리 $u$만큼 옮겨 봅시다. $0\le u<1$입니다.
+쌍곡평면에서의 거리는 $d=\operatorname{artanh}u=\tfrac12\log((1+u)/(1-u))$입니다.
+$u$가 1에 가까워질수록 화면에서는 경계까지 얼마 남지 않지만 $d$는 끝없이 커집니다. 좌표를 어떻게 그렸는지만 보고 이동 거리를 판단할 수 없는 이유입니다.
+
+</details>
+
+## GNU Octave와 Scilab으로 확인하기
+
+저장소 최상위 폴더에서 다음 명령 중 하나를 실행합니다.
+
+- GNU Octave에서는 `octave-cli --quiet content/lessons/code/non-euclidean.m`을 실행합니다.
+- Scilab에서는 `scilab-cli -nb -quit -f content/lessons/code/non-euclidean.sce`를 실행합니다.
+
+두 프로그램은 목표 각도가 $-170^\circ$인 경우와 두 변의 길이가 $\pi/2$인 경우를 계산합니다.
+회전량의 부호는 방향을 나타냅니다. 두 프로그램의 `atan2(y,x)`와 `atan(y,x)`는 각각 점 $(x,y)$를 향하는 각도를 라디안으로 구합니다.
+
+```matlab title="content/lessons/code/non-euclidean.m"
+% Run with octave-cli --quiet content/lessons/code/non-euclidean.m
+start = 170;
+goal = -170;
+% Clockwise and counterclockwise travel, in degrees.
+travel = [goal - start, goal + 360 - start];
+[~, shortest] = min(abs(travel));
+printf('Open joint: %+.0f deg\n', travel(shortest));
+% The second arc crosses the forbidden interval [175, 185].
+printf('Blocked joint: %+.0f deg\n', travel(1));
+
+% Right triangles with equal leg lengths. Curvatures are +1, 0, -1.
+r = pi / 2;
+names = {'Sphere', 'Plane', 'Hyperbolic'};
+side = [acos(cos(r)^2), sqrt(2)*r, acosh(cosh(r)^2)];
+base = [atan2(1, cos(r)), pi/4, atan2(1, cosh(r))];
+total = pi/2 + 2*base;
+area = [total(1) - pi, r^2/2, pi - total(3)];
+
+printf('Space          Side   Sum(deg)     Area\n');
+for i = 1:3
+  printf('%-10s %8.4f %10.4f %8.4f\n', names{i}, side(i), total(i)*180/pi, area(i));
+end
+```
+
+```text title="content/lessons/code/non-euclidean.sce"
+// Run with scilab-cli -nb -quit -f content/lessons/code/non-euclidean.sce
+start = 170;
+goal = -170;
+// Clockwise and counterclockwise travel, in degrees.
+travel = [goal - start, goal + 360 - start];
+[minimum, shortest] = min(abs(travel));
+mprintf('Open joint: %+.0f deg\n', travel(shortest));
+// The second arc crosses the forbidden interval [175, 185].
+mprintf('Blocked joint: %+.0f deg\n', travel(1));
+
+// Right triangles with equal leg lengths. Curvatures are +1, 0, -1.
+r = %pi / 2;
+names = ['Sphere', 'Plane', 'Hyperbolic'];
+side = [acos(cos(r)^2), sqrt(2)*r, acosh(cosh(r)^2)];
+base = [atan(1, cos(r)), %pi/4, atan(1, cosh(r))];
+total = %pi/2 + 2*base;
+area = [total(1) - %pi, r^2/2, %pi - total(3)];
+
+mprintf('Space          Side   Sum(deg)     Area\n');
+for i = 1:3
+    mprintf('%-10s %8.4f %10.4f %8.4f\n', names(i), side(i), total(i)*180/%pi, area(i));
+end
+```
+
+두 프로그램의 실행 결과입니다. `Side`는 AB의 길이, `Sum(deg)`은 도 단위 내각 합, `Area`는 넓이입니다.
+
+```text output="both"
+Open joint: +20 deg
+Blocked joint: -340 deg
+Space          Side   Sum(deg)     Area
+Sphere       1.5708   270.0000   1.5708
+Plane        2.2214   180.0000   1.2337
+Hyperbolic   2.5267   133.4582   0.8123
+```
+
+## 확인 문제
+
+**문제 1.** $170^\circ$에서 $-150^\circ$까지 돕니다. 제한이 없을 때와 $175^\circ$부터 $185^\circ$까지 막았을 때 각각 얼마나 돌아야 합니까?
+
+<details>
+<summary>답 보기</summary>
+
+$-150^\circ+360^\circ=210^\circ$이므로 제한이 없으면 $210^\circ-170^\circ=40^\circ$만큼 반시계 방향으로 돕니다.
+그 길이 막히면 $-150^\circ-170^\circ=-320^\circ$이므로 시계 방향으로 $320^\circ$를 돕니다. 실습 1의 목표 각도를 두 칸 오른쪽으로 옮겨 확인하세요.
+
+</details>
+
+**문제 2.** 원에서 반 바퀴 떨어진 두 점과 구면의 북극과 남극을 비교하세요. 각각 최단 경로가 몇 개입니까?
+
+<details>
+<summary>답 보기</summary>
+
+원에서는 두 반원이 있어 두 개입니다. 구면에서는 경도를 어떻게 골라도 북극에서 남극까지 반원으로 갈 수 있으므로 무한히 많습니다.
+두 경우 모두 두 점 사이의 거리 값은 하나지만 최단 경로는 여러 개입니다.
+
+</details>
+
+**문제 3.** 실습 2에서 O가 직각이고 A와 B도 모두 직각입니다. 어느 공간이며, 나머지 두 공간에서 같은 길이의 파란 변을 쓰면 AB는 더 길어집니까?
+
+<details>
+<summary>답 보기</summary>
+
+단위 구면입니다. $r=\pi/2$에서 AB는 구면에서 약 1.5708, 평면에서 약 2.2214, 쌍곡평면에서 약 2.5267입니다.
+두 공간 모두 구면보다 깁니다. 세 공간의 내각 합은 이 순서로 작아집니다.
+
+</details>
+
+## 출처
+
+- Kevin M. Lynch, Frank C. Park. _Modern Robotics: Mechanics, Planning, and Control_. Cambridge University Press, 2017. [2.3절](https://hades.mech.northwestern.edu/images/7/7f/MR.pdf#page=41), [10.1절](https://hades.mech.northwestern.edu/images/7/7f/MR.pdf#page=371), [형상공간 장애물 영상과 대본](https://modernrobotics.northwestern.edu/nu-gm-book-resource/10-2-c-space-obstacles/).
+- Thomas Cohn, Mark Petersen, Max Simchowitz, Russ Tedrake. _Non-Euclidean Motion Planning with Graphs of Geodesically-Convex Sets_. [arXiv:2305.06341v2](https://arxiv.org/abs/2305.06341v2), [RSS 2023 학회판](https://doi.org/10.15607/RSS.2023.XIX.057), [학술지판 PDF](https://groups.csail.mit.edu/robotics-center/public_papers/Cohn24a.pdf), [DOI 10.1177/02783649241302419](https://doi.org/10.1177/02783649241302419).
+- Alan H. Guth. [MIT 8.286 10강](https://ocw.mit.edu/courses/8-286-the-early-universe-fall-2013/resources/lecture-10-introduction-to-non-euclidean-spaces/), 2013년 가을. Joel Castellanos. [NonEuclid](https://www.cs.unm.edu/~joel/NonEuclid/noneuclidean.html).
+- [Non-Euclidean geometry](https://en.wikipedia.org/w/index.php?title=Non-Euclidean_geometry&oldid=1360873892), [Spherical trigonometry](https://en.wikipedia.org/w/index.php?title=Spherical_trigonometry&oldid=1388600249), [Hyperbolic triangle](https://en.wikipedia.org/w/index.php?title=Hyperbolic_triangle&oldid=1390067861). 각 판과 자료별 정정 사항은 [참고 자료 명단](/lessons/sources)에 있습니다.

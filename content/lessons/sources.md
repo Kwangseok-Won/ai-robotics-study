@@ -64,6 +64,7 @@ description: 수업을 만들 때 참고한 사이트를 도메인별로 모으�
 - 틀린 곳: 부록 D(Optimization and Lagrange Multipliers)의 마지막 예는 2017년판 598쪽, 개정판 600쪽에 있습니다. 등식 제약 $Ax = b$ 아래에서 $\frac{1}{2}x^{\mathsf T}Qx + c^{\mathsf T}x$를 최소로 만드는 문제입니다. 교재는 필요조건 $Qx + A^{\mathsf T}\lambda = -c$, $Ax = b$의 해를 $x = Gb + (I - GA)Q^{-1}c$, $\lambda = Bb + BAQ^{-1}c$로 적었습니다. 여기서 $B = (AQ^{-1}A^{\mathsf T})^{-1}$, $G = Q^{-1}A^{\mathsf T}B$입니다. 필요조건을 직접 풀면 $x = Gb - (I - GA)Q^{-1}c$, $\lambda = -Bb - BAQ^{-1}c$입니다. 교재의 해를 넣으면 $Ax = b$는 성립합니다. 그러나 $Qx + A^{\mathsf T}\lambda$는 $2A^{\mathsf T}Bb + c$가 되어 $-c$와 다릅니다. 2026년 12월 5일에 임의의 $Q$, $A$, $b$, $c$로 필요조건의 연립방정식을 풀어 비교했고, 고친 식과 일치했습니다. 같은 문단의 $Q \in \mathbb{R}^n$은 $Q \in \mathbb{R}^{n \times n}$이 맞습니다. positive-definite의 조건 $x^{\mathsf T}Qx > 0$도 $x \ne 0$인 $x$에만 요구합니다. 두 판의 정오표에는 이 항목이 없습니다(2026년 12월 5일 확인).
 - [파티클 필터 실습](/lessons/particle-filter)은 [13.4절 영상과 대본](https://modernrobotics.northwestern.edu/nu-gm-book-resource/13-4-odometry/)과 [2017년판 546\~548쪽](https://hades.mech.northwestern.edu/images/7/7f/MR.pdf#page=564)의 오도메트리(odometry)를 사용합니다. 바퀴가 미끄러지면 바퀴 회전량으로 계산한 위치에 오차가 쌓입니다. 546쪽은 외부 센서로 이 오차를 줄이는 방법으로 칼만 필터와 파티클 필터를 소개합니다. [그림 13.22와 식 (13.34)](https://hades.mech.northwestern.edu/images/7/7f/MR.pdf#page=565), 식 (13.35)에서 양쪽 바퀴가 나란히 구를 때의 이동 거리를 구했습니다. [첫 쪽의 그림 사용 안내](https://hades.mech.northwestern.edu/images/7/7f/MR.pdf#page=1)에 따라 원본 그림 아래에 출처를 적었습니다.
 - [칼만 필터 실습](/lessons/kalman-filter)은 [2017년판 13.4절 첫 문단](https://hades.mech.northwestern.edu/images/7/7f/MR.pdf#page=564)에서 제안한 오도메트리와 거리 센서의 결합을 직접 계산합니다. [13.4절 영상](https://youtu.be/eQ9E0Zvp9jw)과 [대본](https://modernrobotics.northwestern.edu/nu-gm-book-resource/13-4-odometry/)에서 바퀴 회전량으로 이동 거리를 구합니다. 교재 547쪽 그림 13.22와 식 (13.34), 548쪽 식 (13.35)를 사용합니다. 센서의 높이와 오차, 복도의 길이는 센서 두 가지를 비교하기 위해 정한 실습값입니다.
+- [비유클리드 기하 실습](/lessons/non-euclidean)은 [2.3절 23\~28쪽](https://hades.mech.northwestern.edu/images/7/7f/MR.pdf#page=41)과 [10.1절 353쪽](https://hades.mech.northwestern.edu/images/7/7f/MR.pdf#page=371)에서 출발합니다. 회전 joint의 각도 범위가 어떻게 이어지는지 확인한 다음 자유공간 안에서 경로의 길이를 비교합니다.
 - [SLAM 실습](/lessons/slam)은 [2017년판 13.4절](https://hades.mech.northwestern.edu/images/7/7f/MR.pdf#page=564)의 바퀴 이동과 표지 관측을 사용합니다. [공식 영상과 대본](https://modernrobotics.northwestern.edu/nu-gm-book-resource/13-4-odometry/) 및 547쪽 그림 13.22, 식 (13.34), 548쪽 식 (13.35)로 직진과 후진 거리를 구합니다. 표지의 위치까지 함께 추정하는 과정은 Durrant-Whyte와 Bailey의 튜토리얼과 MIT 16.412J 강의로 보충했습니다.
 
   ![차체 중심에서 왼쪽과 오른쪽 바퀴까지의 거리는 각각 d입니다. 두 바퀴는 차체의 x축을 따라 앞으로 구릅니다.](../../packages/widgets/src/modern-robotics/figure-13-22.webp "figure:13.22")
@@ -201,6 +202,15 @@ description: 수업을 만들 때 참고한 사이트를 도메인별로 모으�
 | [Particle filter](https://en.wikipedia.org/w/index.php?title=Particle_filter&oldid=1388833893)                                                        | 1388833893 (2026-11-30) | 위치 추정 |
 | [Kalman filter](https://en.wikipedia.org/w/index.php?title=Kalman_filter&oldid=1389837966)                                                            | 1389837966 (2026-12-06) | 위치 추정 |
 | [Simultaneous localization and mapping](https://en.wikipedia.org/w/index.php?title=Simultaneous_localization_and_mapping&oldid=1391420222)            | 1391420222 (2026-12-14) | SLAM      |
+| [Non-Euclidean geometry](https://en.wikipedia.org/w/index.php?title=Non-Euclidean_geometry&oldid=1360873892)                                          | 1360873892 (2026-06-24) | 기하 실습 |
+| [Spherical trigonometry](https://en.wikipedia.org/w/index.php?title=Spherical_trigonometry&oldid=1388600249)                                          | 1388600249 (2026-11-29) | 기하 실습 |
+| [Hyperbolic triangle](https://en.wikipedia.org/w/index.php?title=Hyperbolic_triangle&oldid=1390067861)                                                | 1390067861 (2026-12-07) | 기하 실습 |
+
+- [비유클리드 기하 실습](/lessons/non-euclidean)에 사용한 _Non-Euclidean geometry_ 문서는 2026년 12월 17일(UTC)에 curl로 받아 Chromium에서 본문을 추출한 뒤 끝까지 읽었습니다. Principles 절은 주어진 직선 밖의 한 점을 지나는 직선들을 비교합니다. 이 가운데 주어진 직선과 만나지 않는 것은 유클리드 평면에 하나, 쌍곡평면에 무한히 많고 타원평면에는 없습니다. Models 절에서 구의 대척점을 하나로 취급한 타원평면과 두 점을 그대로 구별하는 수업의 구면을 구분했습니다.
+  - Planar algebras 절에서는 복소수와 그 켤레복소수의 곱 $z\bar{z}$를 절댓값이라고 불렀습니다. 복소수 $z=x+iy$이면 $z\bar{z}=x^2+y^2$은 절댓값의 제곱입니다.
+- 2026년 12월 17일(UTC)에 두 문서의 HTML을 curl로 받았습니다. lxml로 본문과 수식의 TeX 원문을 추출해 끝까지 읽었습니다. 두 변의 길이를 $a=b=r$, 그 사이의 각을 $C=\pi/2$, 맞은편 변의 길이를 $c$로 놓습니다. 두 밑각은 $A=B$입니다.
+  - _Spherical trigonometry_의 [직각 구면삼각형에 대한 네이피어 법칙](https://en.wikipedia.org/w/index.php?title=Spherical_trigonometry&oldid=1388600249#Napier%27s_rules_for_right_spherical_triangles) (R1)과 (R8)은 단위 구면에서 $\cos c=\cos^2r$과 $\cos A=\sin A\cos r$을 줍니다. 따라서 $\cot A=\cos r$입니다. [Area and spherical excess](https://en.wikipedia.org/w/index.php?title=Spherical_trigonometry&oldid=1388600249#Area_and_spherical_excess)의 지라르 정리에 따라 넓이는 $A+B+C-\pi$입니다. Cosine rules 절에서 평면의 식에 가까워지는 조건을 “small interior angles”라고 썼습니다. 실제 조건은 같은 절의 바로 다음 식처럼 구의 반지름에 비해 세 변이 짧은 것입니다. 세 내각이 모두 0에 가까워질 수는 없습니다.
+  - _Hyperbolic triangle_의 [Trigonometry of right triangles](https://en.wikipedia.org/w/index.php?title=Hyperbolic_triangle&oldid=1390067861#Trigonometry_of_right_triangles)에서 곡률 $-1$일 때 $\cosh c=\cosh^2r$, $\tan A=\tanh r/\sinh r=1/\cosh r$입니다. [Area](https://en.wikipedia.org/w/index.php?title=Hyperbolic_triangle&oldid=1390067861#Area) 절에서 넓이는 $\pi-A-B-C$입니다. 두 공간 모두 넓이를 구할 때 각은 라디안으로 나타냅니다. 이 절의 식과 별도로 [Standardized Gaussian curvature](https://en.wikipedia.org/w/index.php?title=Hyperbolic_triangle&oldid=1390067861#Standardized_Gaussian_curvature) 절에서 $R=1/\sqrt{-K}$를 대입해 넓이를 확인했습니다.
 
 - Robotics 문서는 학습자가 2026년 12월 5일에 보충 자료로 추가했습니다. 로봇공학 전체를 개관하는 문서입니다. 로봇 설계의 네 요소(power source, mechanical construction, control system, software), 응용 분야, 고용 문제, 연구 분야를 다룹니다. 수업 1의 더 읽을거리에 넣었습니다. 수업 2(행렬 지수)와 직접 이어지는 내용은 없습니다.
 - 틀린 곳: Robotics 문서의 Research 절은 기구학과 동역학의 용어를 교재와 다르게 설명합니다. 이 문단은 수업에 옮기지 않습니다.
@@ -359,6 +369,40 @@ MIT OpenCourseWare입니다.
 - Jonathan P. How의 2008년 봄 [16강 Model Predictive Control](https://ocw.mit.edu/courses/16-323-principles-of-optimal-control-spring-2008/resources/lec16/)에서 [강의 노트 PDF](https://ocw.mit.edu/courses/16-323-principles-of-optimal-control-spring-2008/d8ed0f43c8fbb7a6ee462942cd1fc511_lec16.pdf) 13쪽을 curl로 받아 pdftotext로 읽고 식을 원본과 대조했습니다.
 - PDF 3쪽(16-1)은 모델 오차나 외란(disturbance)에 대응하려고 첫 입력을 적용한 뒤 새 상태에서 다시 계획합니다. 11쪽(16-9)은 예측과 실제가 일치하고 끝 상태와 끝 입력이 모두 0인 경우를 다룹니다. 남은 계획 뒤에 입력 0을 하나 붙이면 다음 시점에도 제약을 만족하는 계획이 생깁니다.
 - PDF 5\~6쪽은 비용에 $j=N$의 입력까지 넣지만 7\~8쪽의 입력 벡터는 $j=N-1$에서 끝납니다. 수업은 입력을 $N$개 쓰고 끝 비용을 따로 더합니다.
+
+- Alan H. Guth의 MIT 8.286 The Early Universe, 2013년 가을 [10강 Introduction to Non-Euclidean Spaces](https://ocw.mit.edu/courses/8-286-the-early-universe-fall-2013/resources/lecture-10-introduction-to-non-euclidean-spaces/)입니다. 2013년 10월 10일 강의입니다. 2026년 12월 17일(UTC)에 curl로 강의 페이지, [영어 대본](https://ocw.mit.edu/courses/8-286-the-early-universe-fall-2013/a5797d0353558704dd159fea99440aae_YfbXB_MSkSY.pdf) 30쪽, [슬라이드](https://ocw.mit.edu/courses/8-286-the-early-universe-fall-2013/2e8c1c73e91550dada56fff1f3c30e79_MIT8_286F13_lec10.pdf) 8쪽과 [자막](https://ocw.mit.edu/courses/8-286-the-early-universe-fall-2013/c79f1c6944e7520ebeed36be3a862582_YfbXB_MSkSY.vtt)을 받았습니다. pdftotext로 대본을 끝까지 읽고 pdftoppm으로 슬라이드의 그림과 식을 확인했습니다. 아래 번호는 슬라이드 오른쪽 아래의 빨간 번호입니다.
+  - 14번(PDF 4쪽)은 점 하나를 지나는 평행선이 하나뿐이라고 적습니다. 영상 30분 12초처럼 그 점은 주어진 직선 밖에 있어야 합니다. 16번(PDF 5쪽)은 평행선 공준과 삼각형의 내각 합을 연결합니다.
+  - [대본 17\~18쪽](https://ocw.mit.edu/courses/8-286-the-early-universe-fall-2013/a5797d0353558704dd159fea99440aae_YfbXB_MSkSY.pdf#page=17)과 영상 39분 33초부터 41분 25초까지는 대원과 구면삼각형을 설명합니다. 북극과 적도의 두 점을 대원의 짧은 호로 이으면 적도의 두 내각은 각각 직각입니다. 두 점의 경도가 90° 차이 나면 북극에서도 두 호가 직각으로 만나므로 내각 합은 270°입니다. 대본 18쪽의 “liver disease”는 문맥상 적도 위의 나머지 두 꼭짓점을 가리킵니다.
+  - [19\~22번(PDF 6쪽)](https://ocw.mit.edu/courses/8-286-the-early-universe-fall-2013/2e8c1c73e91550dada56fff1f3c30e79_MIT8_286F13_lec10.pdf#page=6)은 쌍곡평면의 삼각형과 클라인 원판의 거리 공식을 다룹니다. 20번에서 한 점을 원점에 고정하고 다른 점을 $(r,0)$에 놓으면 $d=a\operatorname{arcosh}(1/\sqrt{1-r^2})=a\operatorname{artanh}r$입니다. 여기서 $a>0$, $0\le r<1$입니다. 영상 47분 20초와 대본 20쪽에서는 분모가 발산한다고 했습니다. 실제로 $r$이 1에 가까워지면 분모는 0에 가까워지고 분수의 값과 거리가 발산합니다.
+  - 22\~24번(PDF 6\~7쪽)은 짧은 구간의 길이를 $ds^2=g_{xx}dx^2+2g_{xy}dx\,dy+g_{yy}dy^2$로 계산합니다. 24번의 $g_{xx}g_{yy}-g_{xy}^2>0$에 $g_{xx}>0$도 필요합니다. 두 조건은 0이 아닌 방향에서 길이의 제곱이 양수임을 보장합니다. 곡률의 부호는 이 조건으로 정해지지 않습니다. 영상 59분 29초에서도 두 개념을 구분합니다.
+  - 우주 팽창을 설명한 5번(PDF 2쪽)에서 $\sinh$와 $\cosh$를 “hypergeometric functions”라고 적었습니다. 표준 명칭은 쌍곡함수(hyperbolic functions)입니다.
+
+### groups.csail.mit.edu
+
+- MIT CSAIL에 올라온 Thomas Cohn, Mark Petersen, Max Simchowitz, Russ Tedrake의 [Non-Euclidean motion planning with graphs of geodesically convex sets](https://groups.csail.mit.edu/robotics-center/public_papers/Cohn24a.pdf)입니다. _The International Journal of Robotics Research_의 2024년 온라인 공개판입니다. [DOI 10.1177/02783649241302419](https://doi.org/10.1177/02783649241302419)입니다. [2쪽](https://groups.csail.mit.edu/robotics-center/public_papers/Cohn24a.pdf#page=2)에서 저자들은 [RSS 2023 학회판](https://doi.org/10.15607/RSS.2023.XIX.057)([arXiv:2305.06341v2](https://arxiv.org/abs/2305.06341v2))에 곡률이 있는 공간을 작은 평면 조각으로 근사하는 방법을 추가했다고 밝힙니다. 2026년 12월 17일에 curl로 PDF를 받고 pdftotext로 부록을 포함한 23쪽을 읽었습니다. pdftoppm으로 수식과 도식을 확인했습니다. 쪽수는 MIT의 PDF를 따릅니다.
+- [3쪽 식 (3), (4)](https://groups.csail.mit.edu/robotics-center/public_papers/Cohn24a.pdf#page=3)는 경로의 길이와 두 점 사이의 거리를 구분합니다. 측지선(geodesic)을 짧게 잘라 보면 그 구간이 두 끝점을 잇는 최단 경로입니다. 길게 이어 가면 더 짧은 길이 있을 수 있습니다. [4쪽 3.2절](https://groups.csail.mit.edu/robotics-center/public_papers/Cohn24a.pdf#page=4)에서 쓰는 볼록 영역은 안의 두 점을 고르면 두 점을 잇는 최단 측지선이 하나뿐이고 그 선이 영역 안에 있어야 합니다.
+- [6쪽 가정 1과 7쪽 가정 2, 식 (17)\~(19)](https://groups.csail.mit.edu/robotics-center/public_papers/Cohn24a.pdf#page=7)에서는 평평한 형상공간의 충돌 없는 부분을 이런 영역들로 덮고 각 영역에 길이를 보존하는 좌표를 씁니다. 그래프에서 한 꼭짓점은 한 영역입니다. 두 영역의 닫힘이 만나면 간선으로 잇습니다. 영역마다 직선 구간의 길이를 재고, 다음 영역으로 넘어갈 때 같은 형상을 두 좌표로 표시합니다. [9쪽 식 (23)](https://groups.csail.mit.edu/robotics-center/public_papers/Cohn24a.pdf#page=9)에서 회전 범위에 제한이 없는 joint의 각도에는 $2\pi$의 정수배를 더할 수 있습니다. 안전하다고 확인한 부분만 덮었다면 최적화 범위도 그 안으로 제한됩니다. 7쪽의 완화 문제를 풀고 후보를 뽑는 방법은 최적해를 보장하지 않습니다.
+- [12쪽 7.1절과 7.2절](https://groups.csail.mit.edu/robotics-center/public_papers/Cohn24a.pdf#page=12)은 마주 보는 변을 이어 붙인 정사각형에서 움직이는 점 로봇과 회전 joint 다섯 개짜리 평면 로봇 팔을 다룹니다. [22쪽 부록 B.1](https://groups.csail.mit.edu/robotics-center/public_papers/Cohn24a.pdf#page=22)의 두 번째 동작에서는 시간과 경로 길이의 합을 최소화해도 가운데 joint가 한 바퀴 넘게 돕니다. 회전 범위를 임의로 한 바퀴로 제한하면 이런 경로를 놓칩니다.
+- 원문을 확인할 때 주의할 곳입니다.
+  - [7쪽 식 (20)](https://groups.csail.mit.edu/robotics-center/public_papers/Cohn24a.pdf#page=7)의 시작점과 도착점에는 역함수가 적혀 있습니다. 식 (21) 바로 아래처럼 형상을 좌표로 바꾸는 $\psi_{v_0}(p)$와 $\psi_{v_K}(q)$를 씁니다.
+  - [8쪽 6.2절](https://groups.csail.mit.edu/robotics-center/public_papers/Cohn24a.pdf#page=8)이 적은 세 구간 $[x+\epsilon,x+\pi/3-\epsilon]$은 합친 길이가 $\pi$보다 작아 둘레가 $2\pi$인 원을 덮지 못합니다. 예를 들어 $0^\circ$, $120^\circ$, $240^\circ$에서 양쪽으로 각각 $75^\circ$씩 잡으면 이웃한 호끼리 $30^\circ$씩 겹치며 원을 덮습니다. 각 호는 반원보다 짧습니다.
+
+    ![0°, 120°, 240°를 중심으로 각각 150°인 호를 그리면 이웃한 호가 30°씩 겹칩니다. B와 C가 겹치는 곳의 주황색 점은 B에서 190°, C에서 −170°입니다.](../../packages/widgets/src/diagrams/cohn-charts.svg "figure:cohn-charts")
+
+  - [17쪽 7.6절](https://groups.csail.mit.edu/robotics-center/public_papers/Cohn24a.pdf#page=17)의 두 평균 계산 시간으로 구한 비율은 $46.71/354.98\approx 13.2\%$입니다. 본문에는 13.5%라고 적혀 있습니다.
+  - [20쪽 부록 A.1](https://groups.csail.mit.edu/robotics-center/public_papers/Cohn24a.pdf#page=20)은 거리의 유한성만으로 완비성을 결론짓습니다. 열린 구간 $(0,1)$에서 $1/n$($n\ge2$)은 코시 수열이지만 극한인 0이 구간 밖에 있습니다. 두 점 사이의 거리가 유한해도 완비성은 따로 확인해야 합니다.
+  - [21쪽 부록 A.3](https://groups.csail.mit.edu/robotics-center/public_papers/Cohn24a.pdf#page=21)에서 0일 때 $x_0$, 1일 때 $x_1$을 얻으려면 $\gamma(t)=(1-t)x_0+tx_1$로 씁니다. [22쪽 부록 A.4](https://groups.csail.mit.edu/robotics-center/public_papers/Cohn24a.pdf#page=22) 끝에서 가운데 거리가 양 끝 거리보다 크므로 가운데를 국소 최솟값이라고 적은 문구는 앞의 부등식과 맞지 않습니다.
+
+### www.cs.unm.edu
+
+- Joel Castellanos의 [NonEuclid, What is Non-Euclidean Geometry](https://www.cs.unm.edu/~joel/NonEuclid/noneuclidean.html) 1.1절부터 1.4절까지를 2026년 12월 17일에 curl로 받아 읽었습니다. 저작권 표시는 1994년부터 2007년까지이며, 서버의 마지막 수정일은 2007년 2월 16일입니다. 별도 강의 학기는 표시하지 않습니다.
+- 1.2절에서 평행선의 개수를 비교할 때는 주어진 직선 **밖의** 점을 고릅니다. 그 점을 지나면서 주어진 직선과 만나지 않는 직선은 평면에서 하나, 구면에서 0개입니다. 쌍곡평면에서는 원문의 표현대로 적어도 두 개입니다. 만나지 않는 직선을 모두 세면 무한히 많습니다.
+- 1.3절에서는 구면의 직선을 대원(great circle)으로 설명합니다. 적도는 대원입니다. 한쪽 자오선은 반원이고 반대쪽 자오선과 이으면 대원이 됩니다. 서로 다른 두 점이 정반대에 있지 않을 때 대원의 짧은 호가 최단 경로입니다. 두 점이 정반대에 있으면 두 점을 잇는 모든 대원 반원의 길이가 같습니다.
+- 문서 제목의 번호는 1이고 본문 맨 위에는 3이라고 적혀 있어 소제목의 절 번호를 따랐습니다. 원문의 플로리다, 알래스카, 필리핀은 각 위치를 나타내는 좌표가 없어서 세 지점이 한 대원 위에 있는지 확인할 수 없습니다.
+
+### www.math.brown.edu, vivo.brown.edu
+
+- [Thomas F. Banchoff의 Brown 대학교 연구자 소개](https://vivo.brown.edu/display/tbanchof)에서 저서 _Beyond the Third Dimension_과 전자판 제작 계획을 확인했습니다. 2026년 12월 17일에 [9장 세 번째 페이지](https://www.math.brown.edu/tbanchof/Beyond3d/chapter9/section03.html)를 curl로 여러 번 요청했으나 서버 연결 시간이 초과됐습니다(HTTP 503). 해당 절의 본문과 삽화를 확인할 수 없어 수업의 근거에서 제외했습니다.
 
 ### groups.seas.harvard.edu
 
@@ -820,6 +864,12 @@ Ultralytics의 웹사이트와 문서 사이트입니다.
 논문의 공개 판(preprint)을 모은 사이트입니다.
 `AGENTS.md`의 Sources 절이 허용하는 도메인입니다.
 수업 4에서 처음으로 논문 세 편을 읽고 인용했습니다. 쪽은 PDF의 쪽이고, 세 PDF 모두 인쇄된 쪽 번호와 같습니다.
+
+- Thomas Cohn, Mark Petersen, Max Simchowitz, Russ Tedrake의 [Non-Euclidean Motion Planning with Graphs of Geodesically-Convex Sets](https://arxiv.org/abs/2305.06341)입니다. [arXiv:2305.06341v2](https://arxiv.org/pdf/2305.06341v2)(2023년 5월 11일), DOI [10.48550/arXiv.2305.06341](https://doi.org/10.48550/arXiv.2305.06341)입니다. 2026년 12월 17일에 curl로 초록과 PDF를 받았습니다. pdftotext로 부록까지 14쪽을 읽고 pdftoppm으로 수식과 그림을 대조했습니다. 아래 쪽수는 이 PDF 기준입니다.
+  - [3쪽 III-A, III-B절](https://arxiv.org/pdf/2305.06341v2#page=3) 식 (2)는 속력의 적분으로 경로의 길이를 잽니다. 측지선(geodesic)은 짧은 구간마다 최단 경로를 일정한 속력으로 따라갑니다. 두 점 사이의 최단 측지선이 하나뿐이고 그 선분 전체가 집합 안에 있으면 이 논문에서 말하는 강한 측지 볼록성(strong geodesic convexity)을 만족합니다. 이 조건은 집합 안의 모든 두 점에 대해 성립해야 합니다.
+  - [5쪽 VI-A절 식 (10), (11)](https://arxiv.org/pdf/2305.06341v2#page=5)은 평탄한 형상공간을 길이가 보존되도록 여러 조각으로 펼쳐 각 선분의 길이를 구합니다. 이웃한 두 조각에서는 같은 형상을 서로 다른 좌표로 표시할 수 있습니다. 두 선분을 이을 때는 앞 선분 끝점을 다음 조각의 좌표로 바꿔 다음 선분의 시작점과 비교합니다.
+  - [6쪽 VI-B절](https://arxiv.org/pdf/2305.06341v2#page=6)은 자유공간의 일부만 덮으면 그 안에서만 최적 경로를 찾을 수 있다고 설명합니다. [7쪽 VII-A절](https://arxiv.org/pdf/2305.06341v2#page=7)의 점 로봇은 마주 보는 변을 붙인 정사각형에서 반대쪽으로 넘어갑니다. [14쪽 부록 B.1](https://arxiv.org/pdf/2305.06341v2#page=14)의 평면 로봇 팔 두 번째 예에서는 최적 경로를 따라갈 때도 가운데 joint가 한 바퀴 넘게 돕니다.
+  - 5쪽 식 (12) 바로 아래의 연결 조건은 식 (11), (13)처럼 양쪽에 역함수를 써야 합니다. $0\le i<K$에서 $\psi_i^{-1}(x_{i,1})=\psi_{i+1}^{-1}(x_{i+1,0})$입니다. [13쪽 부록 A.1](https://arxiv.org/pdf/2305.06341v2#page=13)에서는 두 점 사이의 거리가 모두 유한하면 완비라고 적었지만, 완비성은 모든 코시 수열(Cauchy sequence)이 그 공간 안에서 수렴한다는 뜻입니다. 예를 들어 열린 구간 $(0,1)$에서 $1/2,1/3,\ldots$의 극한 0은 구간에 없습니다. 같은 쪽 부록 A.3의 마지막 문장은 국소 최솟값이라고 썼지만 바로 앞 부등식에서는 가운데 값이 양 끝값보다 큽니다. 이것만으로도 볼록함수의 중점 조건이 깨집니다.
 
 - Hans R. Künsch의 [Particle filters](https://arxiv.org/abs/1309.7807)는 파티클 필터(particle filter)를 소개하는 논문입니다. _Bernoulli_ 19권 4호(2013년), 1391\~1403쪽, DOI [10.3150/12-BEJSP07](https://doi.org/10.3150/12-BEJSP07)입니다. 2026년 12월 17일에 curl로 초록과 [arXiv:1309.7807v1](https://arxiv.org/pdf/1309.7807v1)(2013년 9월 30일)을 받았습니다. pdftotext로 13쪽을 참고 문헌까지 읽고 주요 식을 원본과 대조했습니다. 아래 쪽수는 arXiv PDF 기준입니다.
   - [3.1절 식 (4)\~(6)](https://arxiv.org/pdf/1309.7807v1#page=3)(3쪽)은 이전 상태에서 다음 상태의 분포를 예측하고 새 관측값으로 보정하는 과정을 설명합니다. [3.3절](https://arxiv.org/pdf/1309.7807v1#page=4)(4쪽)은 이 분포를 파티클과 가중치로 근사합니다. 상태 전이 모델을 따라 움직일 때 파티클을 다시 뽑지 않으면 이전 가중치에 새 관측의 likelihood를 곱합니다. 알고리즘 1은 이전 가중치에 따라 파티클을 먼저 다시 뽑고 각각 독립적으로 움직입니다. 이때는 새 관측의 likelihood만으로 가중치를 정합니다.

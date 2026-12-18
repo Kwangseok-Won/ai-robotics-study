@@ -1,9 +1,14 @@
 "use client"
 
-import { memo, useRef, useState } from "react"
-import { Canvas, extend, useThree } from "@react-three/fiber"
-import { CatmullRomCurve3, DoubleSide, Vector3 } from "three"
-import { ParametricGeometry } from "three/addons/geometries/ParametricGeometry.js"
+import { memo, useState } from "react"
+import { DoubleSide, type Vector3 } from "three"
+import {
+  Curve,
+  Grid,
+  ModelViewport,
+  SurfaceGeometry,
+  samples,
+} from "./model-viewport"
 import {
   configurationPoint,
   imageCoordinates,
@@ -13,7 +18,6 @@ import {
 } from "@workspace/kinematics/figure-models"
 import type { Vec3 } from "@workspace/kinematics/se3"
 
-const SurfaceGeometry = extend(ParametricGeometry)
 const blue = "#195db2"
 const green = "#00735d"
 const orange = "#c04c06"
@@ -32,30 +36,6 @@ function Dot({
       <sphereGeometry args={[radius, 24, 16]} />
       <meshStandardMaterial color={color} roughness={0.4} />
     </mesh>
-  )
-}
-
-function Curve({ points, color }: { points: Vec3[]; color: string }) {
-  const path = new CatmullRomCurve3(points.map((p) => new Vector3(...p)))
-  return (
-    <mesh>
-      <tubeGeometry args={[path, 64, 0.035, 8]} />
-      <meshBasicMaterial color={color} />
-    </mesh>
-  )
-}
-
-function Grid({ segments }: { segments: number[] }) {
-  return (
-    <lineSegments>
-      <bufferGeometry>
-        <bufferAttribute
-          attach="attributes-position"
-          args={[new Float32Array(segments), 3]}
-        />
-      </bufferGeometry>
-      <lineBasicMaterial color="#59819a" />
-    </lineSegments>
   )
 }
 
@@ -119,8 +99,6 @@ const depthAxis: Axis = {
   unit: "",
 }
 type Surface = (u: number, v: number) => Vec3
-const samples = (f: (t: number) => Vec3) =>
-  Array.from({ length: 65 }, (_, i) => f(i / 64))
 const value = (axis: Axis, t: number) => axis.min + t * (axis.max - axis.min)
 
 // Keep the mesh and grid fixed while the learner moves the two coordinate lines.
@@ -296,21 +274,6 @@ function Slider({
   )
 }
 
-function ResponsiveModel({ children }: { children: React.ReactNode }) {
-  const viewport = useThree((state) => state.viewport)
-  return (
-    <group scale={Math.min(viewport.width, viewport.height) / 6.15}>
-      {children}
-    </group>
-  )
-}
-
-function webGLAvailable() {
-  const gl = document.createElement("canvas").getContext("webgl2")
-  gl?.getExtension("WEBGL_lose_context")?.loseContext()
-  return !!gl
-}
-
 function rounded(value: number) {
   return Number(value.toFixed(2))
 }
@@ -322,7 +285,6 @@ export default function SpaceView({
 }) {
   const topology = number === "table-2.2",
     projection = number === "mit-39.5"
-  const [available, setAvailable] = useState(webGLAvailable)
   const [space, setSpace] = useState<Space>("torus")
   const [kind, setKind] = useState<CriticalPoint>("saddle")
   const [u, setU] = useState(spaces.torus.a.initial)
@@ -332,26 +294,11 @@ export default function SpaceView({
     yaw: projection ? 0.88 : topology ? -0.38 : -0.73,
     pitch: projection ? 0.3 : topology ? 0.56 : 0.78,
   }
-  const [view, setView] = useState(start)
-  const pointer = useRef<{ x: number; y: number; id: number } | null>(null)
-  function rotate(dx: number, dy: number) {
-    setView(({ yaw, pitch }) => ({
-      yaw: yaw + dx,
-      pitch: Math.max(-1.55, Math.min(1.55, pitch + dy)),
-    }))
-  }
   function selectSpace(key: Space) {
     setSpace(key)
     setU(spaces[key].a.initial)
     setV(spaces[key].b.initial)
   }
-  if (!available)
-    return (
-      <p role="status">
-        이 브라우저에서 WebGL 2를 사용할 수 없습니다. 위의 그림과 설명을
-        참고하세요.
-      </p>
-    )
   const { column, row, bottomRow, x, y } = imageCoordinates(depth)
   const name = topology
     ? spaces[space].name
@@ -359,185 +306,85 @@ export default function SpaceView({
       ? "핀홀 카메라"
       : potentials[kind]
   return (
-    <section className="explorer" aria-label={name + " 3D 모형"}>
-      {topology && (
-        <label>
-          형상공간{" "}
-          <select
-            value={space}
-            onChange={(e) => selectSpace(e.target.value as Space)}
-          >
-            {Object.entries(spaces).map(([key, s]) => (
-              <option value={key} key={key}>
-                {s.name}
-              </option>
-            ))}
-          </select>
-        </label>
-      )}
-      {!topology && !projection && (
-        <label>
-          중심의 모양{" "}
-          <select
-            value={kind}
-            onChange={(e) => setKind(e.target.value as CriticalPoint)}
-          >
-            {Object.entries(potentials).map(([key, title]) => (
-              <option value={key} key={key}>
-                {title}
-              </option>
-            ))}
-          </select>
-        </label>
-      )}
-      <div
-        className="viewport"
-        role="group"
-        aria-label={name + " 회전"}
-        tabIndex={0}
-        onPointerDown={(e) => {
-          e.currentTarget.setPointerCapture(e.pointerId)
-          pointer.current = { x: e.clientX, y: e.clientY, id: e.pointerId }
-        }}
-        onLostPointerCapture={() => {
-          pointer.current = null
-        }}
-        onPointerMove={(e) => {
-          const p = pointer.current
-          if (p?.id !== e.pointerId) return
-          rotate((e.clientX - p.x) * 0.015, (p.y - e.clientY) * 0.015)
-          p.x = e.clientX
-          p.y = e.clientY
-        }}
-        onKeyDown={(e) => {
-          const dx =
-            Number(e.key === "ArrowRight") - Number(e.key === "ArrowLeft")
-          const dy = Number(e.key === "ArrowUp") - Number(e.key === "ArrowDown")
-          if (dx || dy) {
-            e.preventDefault()
-            rotate(dx * 0.18, dy * 0.18)
-          }
-        }}
-      >
-        <Canvas
-          orthographic
-          frameloop="demand"
-          dpr={[1, 1.5]}
-          camera={{ position: [0, 0, 12], zoom: 60 }}
-          onCreated={({ gl }) =>
-            gl.domElement.addEventListener(
-              "webglcontextlost",
-              () => setAvailable(false),
-              { once: true }
-            )
-          }
-        >
-          <ambientLight intensity={1.2} />
-          <directionalLight position={[4, 7, 5]} intensity={2.2} />
-          <directionalLight position={[-5, 1, -2]} intensity={1.1} />
-          <ResponsiveModel>
-            <group rotation={[view.pitch, view.yaw, 0]}>
-              {topology ? (
-                <Configuration space={space} u={u} v={v} />
-              ) : projection ? (
-                <Projection depth={depth} />
-              ) : (
-                <SurfaceMesh shape={kind} />
-              )}
-            </group>
-          </ResponsiveModel>
-        </Canvas>
-      </div>
-      <div className="tools">
-        드래그하거나 방향키로 돌려 보세요.
-        <button type="button" onClick={() => setView(start)}>
-          시점 초기화
-        </button>
-      </div>
+    <ModelViewport
+      name={name}
+      start={start}
+      header={
+        <>
+          {topology && (
+            <label>
+              형상공간{" "}
+              <select
+                value={space}
+                onChange={(e) => selectSpace(e.target.value as Space)}
+              >
+                {Object.entries(spaces).map(([key, s]) => (
+                  <option value={key} key={key}>
+                    {s.name}
+                  </option>
+                ))}
+              </select>
+            </label>
+          )}
+          {!topology && !projection && (
+            <label>
+              중심의 모양{" "}
+              <select
+                value={kind}
+                onChange={(e) => setKind(e.target.value as CriticalPoint)}
+              >
+                {Object.entries(potentials).map(([key, title]) => (
+                  <option value={key} key={key}>
+                    {title}
+                  </option>
+                ))}
+              </select>
+            </label>
+          )}
+        </>
+      }
+      caption={
+        topology ? (
+          <>
+            <Slider axis={spaces[space].a} current={u} change={setU} />
+            <Slider axis={spaces[space].b} current={v} change={setV} />
+            <p>
+              {space === "sphere" && Math.abs(v) === 90
+                ? "극에서는 경도를 바꿔도 점이 움직이지 않습니다."
+                : "주황색 점은 첫째 좌표를 바꾸면 파란 선을, 둘째 좌표를 바꾸면 초록 선을 따라갑니다."}
+            </p>
+          </>
+        ) : projection ? (
+          <>
+            <Slider axis={depthAxis} current={depth} change={setDepth} />
+            <p>
+              검은 핀홀에서 파란 점 P로 향하는 선이 영상면과 만나는 주황색 점은
+              p = ({rounded(x)}, {rounded(y)})입니다.
+            </p>
+            <p>
+              왼쪽 아래 기준 (열, 행)은 ({rounded(column)}, {rounded(bottomRow)}
+              ), 왼쪽 위 기준은 ({rounded(column)}, {rounded(row)})입니다.
+            </p>
+          </>
+        ) : (
+          <p>
+            주황색 점에서 멀어질 때{" "}
+            {kind === "saddle"
+              ? "파란 선(x축)은 올라가고 초록 선(y축)은 내려갑니다."
+              : kind === "minimum"
+                ? "파란 선과 초록 선이 모두 올라갑니다."
+                : "파란 선과 초록 선이 모두 내려갑니다."}
+          </p>
+        )
+      }
+    >
       {topology ? (
-        <>
-          <Slider axis={spaces[space].a} current={u} change={setU} />
-          <Slider axis={spaces[space].b} current={v} change={setV} />
-          <p>
-            {space === "sphere" && Math.abs(v) === 90
-              ? "극에서는 경도를 바꿔도 점이 움직이지 않습니다."
-              : "주황색 점은 첫째 좌표를 바꾸면 파란 선을, 둘째 좌표를 바꾸면 초록 선을 따라갑니다."}
-          </p>
-        </>
+        <Configuration space={space} u={u} v={v} />
       ) : projection ? (
-        <>
-          <Slider axis={depthAxis} current={depth} change={setDepth} />
-          <p>
-            검은 핀홀에서 파란 점 P로 향하는 선이 영상면과 만나는 주황색 점은 p
-            = ({rounded(x)}, {rounded(y)})입니다.
-          </p>
-          <p>
-            왼쪽 아래 기준 (열, 행)은 ({rounded(column)}, {rounded(bottomRow)}),
-            왼쪽 위 기준은 ({rounded(column)}, {rounded(row)})입니다.
-          </p>
-        </>
+        <Projection depth={depth} />
       ) : (
-        <p>
-          주황색 점에서 멀어질 때{" "}
-          {kind === "saddle"
-            ? "파란 선(x축)은 올라가고 초록 선(y축)은 내려갑니다."
-            : kind === "minimum"
-              ? "파란 선과 초록 선이 모두 올라갑니다."
-              : "파란 선과 초록 선이 모두 내려갑니다."}
-        </p>
+        <SurfaceMesh shape={kind} />
       )}
-      <style jsx>{`
-        .explorer {
-          background: #eef5fa;
-          color: #172e42;
-          padding: 0.875rem;
-          border-radius: 0.75rem;
-          font-size: 0.95rem;
-          margin: 0.625rem 0;
-        }
-        .viewport {
-          height: clamp(14rem, 56vw, 20rem);
-          touch-action: none;
-          cursor: grab;
-          background: linear-gradient(#fff, #f4f9fc);
-          border-radius: 0.5rem;
-          margin: 0.625rem 0;
-          overflow: hidden;
-        }
-        .viewport:active {
-          cursor: grabbing;
-        }
-        .viewport:focus-visible {
-          outline: 3px solid #195db2;
-        }
-        .tools,
-        label {
-          display: flex;
-          gap: 0.5rem;
-          align-items: center;
-          flex-wrap: wrap;
-          justify-content: space-between;
-        }
-        .tools {
-          font-size: 0.85rem;
-          margin-bottom: 0.7rem;
-        }
-        button,
-        select {
-          font: inherit;
-          padding: 0.4rem 0.6rem;
-          border-radius: 0.4rem;
-          border: 1px solid #879db1;
-          background: white;
-          color: inherit;
-          cursor: pointer;
-          max-width: 100%;
-        }
-        p {
-          margin: 0.5rem 0 0;
-          line-height: 1.55;
-        }
-      `}</style>
-    </section>
+    </ModelViewport>
   )
 }

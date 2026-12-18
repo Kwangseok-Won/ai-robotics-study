@@ -8,6 +8,7 @@ import { FrictionPyramid } from "@workspace/widgets/friction-pyramid"
 import { WrenchCone } from "@workspace/widgets/wrench-cone"
 import { LessonCode } from "@workspace/widgets/lesson-code"
 import { LqrHorizon } from "@workspace/widgets/lqr-horizon"
+import { JointRoutes, TriangleLab } from "@workspace/widgets/non-euclidean"
 import { SlamLab } from "@workspace/widgets/slam"
 import { KalmanFilter } from "@workspace/widgets/kalman-filter"
 import { ParticleFilter } from "@workspace/widgets/particle-filter"
@@ -32,6 +33,8 @@ import { ScrewMotion } from "@workspace/widgets/screw-motion"
 export default {
   ...MDXComponents,
   LessonCode,
+  JointRoutes,
+  TriangleLab,
   SlamLab,
   KalmanFilter,
   ParticleFilter,
