@@ -33,6 +33,7 @@ Modern Robotics(Northwestern University)와 Deep Learning(deeplearningbook.org)�
 - 회전과 강체 운동의 행렬 지수(matrix exponential): `content/lessons/matrix-exponential.mdx`
 - 로봇 비전(robot vision)과 카메라 기하: `content/lessons/robot-vision.mdx`
 - YOLO 객체 검출(object detection)과 로봇 팔의 역기구학(inverse kinematics): `content/lessons/yolo-robot-arm.mdx`
+- [MuJoCo 실습](content/lessons/mujoco-wasm.mdx)에서는 3R 로봇 팔의 목표 각도를 바꾸고 WebAssembly로 움직임을 계산합니다.
 - [극좌표 실습](content/lessons/polar-coordinates.mdx)에서는 센서가 읽은 거리와 방향을 월드 좌표로 바꾸고, 로봇의 광선이 벽에 닿는 범위를 찾습니다.
 - [마할라노비스 거리 실습](content/lessons/mahalanobis.mdx)에서는 같은 거리에서 발견한 표지 두 개 중 어느 쪽을 지도와 연결할지 오차 타원과 3D 확률밀도로 비교합니다.
 - [비유클리드 기하 실습](content/lessons/non-euclidean.mdx)에서는 회전 joint가 지날 수 있는 경로를 고르고, 구면·평면·쌍곡평면에서 만든 삼각형의 내각 합을 비교합니다.
@@ -349,6 +350,7 @@ MUJOCO_GL=egl uv run --no-project --python 3.12 --with mujoco==3.17.0 python <�
 
 - 클라우드에서 기준값을 다시 만들지 않습니다. Octave 8.4.0의 `jsonencode`는 -0.9999999999999999를 0으로 씁니다. 기준값 120건을 다시 만들었더니 2건이 틀어졌습니다.
 - 프로그램 창(GUI)은 가상 화면(Xvfb)에서 열리고 화면 캡처까지 됩니다. 클라우드 컨테이너에는 휴대폰이 접속할 주소가 없습니다. 그래서 창을 휴대폰에서 직접 조작할 수 없습니다.
+- [휴대폰 브라우저에서 3R 팔 실행하기](https://kwangseok-won.github.io/ai-robotics-study/docusaurus/lessons/mujoco-wasm/)를 열고 **MuJoCo 불러오기**를 누릅니다. 이 실습은 기기에서 직접 계산하므로 원격 연결이 필요 없습니다. 두 사이트의 개발 서버와 정적 빌드는 `packages/widgets/scripts/copy-mujoco.mjs`로 `@mujoco/mujoco` 4.2.0의 단일 스레드용 JS, WASM과 라이선스 고지를 사이트별 `mujoco/` 디렉터리에 복사합니다. 엔진 파일 두 개는 압축 전 약 6.3 MB입니다.
 - 창을 휴대폰에서 직접 조작하는 후보는 이 PC에서 실행하는 MuJoCo 4.1의 웹 뷰어입니다. 이 PC에서는 아직 확인하지 않았습니다. 자세한 내용은 HANDOFF.md에 있습니다.
 
 #### 클라우드 세션에서 이 PC에 작업 맡기기

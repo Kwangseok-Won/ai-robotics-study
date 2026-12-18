@@ -29,3 +29,7 @@ CLAUDE.md
 # Generated lesson search indexes
 apps/web/public/lesson-search.json
 apps/docs/static/lesson-search.json
+
+# Generated MuJoCo WebAssembly assets
+apps/web/public/mujoco/
+apps/docs/static/mujoco/

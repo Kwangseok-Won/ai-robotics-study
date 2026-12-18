@@ -1,3 +1,4 @@
+import { MujocoLab } from "@workspace/widgets/mujoco-lab"
 import type { MDXComponents } from "mdx/types"
 import Link from "next/link"
 
@@ -35,6 +36,7 @@ import { ScrewMotion } from "@workspace/widgets/screw-motion"
 /** Components available to every lesson without import lines (same set as apps/docs). */
 export const mdxComponents: MDXComponents = {
   LessonCode,
+  MujocoLab: () => <MujocoLab baseUrl={`${process.env.BASE_PATH ?? ""}/`} />,
   PolarLab,
   PolarWall,
   MahalanobisLab,

@@ -4,8 +4,8 @@
   "type": "module",
   "private": true,
   "scripts": {
-    "dev": "node ../../tools/search/build.mjs public && next dev",
-    "build": "node ../../tools/search/build.mjs public && next build",
+    "dev": "node ../../tools/search/build.mjs public && node ../../packages/widgets/scripts/copy-mujoco.mjs public && next dev",
+    "build": "node ../../tools/search/build.mjs public && node ../../packages/widgets/scripts/copy-mujoco.mjs public && next build",
     "start": "next start",
     "lint": "eslint",
     "format": "prettier --write \"**/*.{ts,tsx}\"",

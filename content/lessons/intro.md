@@ -66,6 +66,7 @@ $$
 
 ## 보충 수업
 
+- [브라우저에서 MuJoCo로 3R 로봇 팔 움직이기](/lessons/mujoco-wasm)
 - [극좌표로 로봇이 본 표지의 위치 구하기](/lessons/polar-coordinates)
 - [마할라노비스 거리로 로봇의 관측 확인하기](/lessons/mahalanobis)
 - [비유클리드 기하와 로봇의 최단 경로](/lessons/non-euclidean)

@@ -10,6 +10,9 @@
         ".env*",
         "$TURBO_ROOT$/content/**",
         "$TURBO_ROOT$/tools/search/build.mjs",
+        "$TURBO_ROOT$/packages/widgets/scripts/copy-mujoco.mjs",
+        "$TURBO_ROOT$/packages/widgets/package.json",
+        "$TURBO_ROOT$/third_party/mujoco/mujoco-notices.txt",
         "$TURBO_ROOT$/packages/widgets/src/**"
       ],
       "env": [
@@ -25,6 +28,8 @@
         "!.next/cache/**",
         "!.next/dev/**",
         "out/**",
+        "public/mujoco/**",
+        "static/mujoco/**",
         "public/lesson-search.json",
         "static/lesson-search.json",
         "build/**"

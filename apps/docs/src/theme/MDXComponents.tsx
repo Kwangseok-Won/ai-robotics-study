@@ -1,3 +1,5 @@
+import useBaseUrl from "@docusaurus/useBaseUrl"
+import { MujocoLab } from "@workspace/widgets/mujoco-lab"
 import MDXComponents from "@theme-original/MDXComponents"
 import { CSpaceDistanceMaps } from "@workspace/widgets/cspace-distance"
 import { CSpaceAStar } from "@workspace/widgets/cspace-search"
@@ -35,6 +37,9 @@ import { ScrewMotion } from "@workspace/widgets/screw-motion"
 export default {
   ...MDXComponents,
   LessonCode,
+  MujocoLab: function MujocoLesson() {
+    return <MujocoLab baseUrl={useBaseUrl("/")} />
+  },
   PolarLab,
   PolarWall,
   MahalanobisLab,

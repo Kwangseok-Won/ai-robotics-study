@@ -127,7 +127,12 @@
 
 61. 학습자가 용어 지침을 추가했습니다. 원문은 "{구성,형성} 공간 -> C-Space 또는 Configuration Space"입니다.
 
+62. 학습자가 Google DeepMind의 MuJoCo wasm 디렉터리와 DeepWiki의 WebAssembly Build 문서를 보냈습니다.
+
 ## 상태
+
+- 62번은 [브라우저에서 실행하는 MuJoCo](content/lessons/mujoco-wasm.mdx) 실습에 반영했습니다. 수업 1의 평면 3R 로봇 팔이 목표 각도로 움직입니다. 스마트폰에서 PC에 연결하지 않고 실행할 수 있습니다. MuJoCo Studio로 PC에 있는 모델을 원격으로 조작하는 14번과는 별개입니다.
+- 두 사이트에서 버튼을 누르면 같은 사이트에 둔 단일 스레드용 `@mujoco/mujoco` 4.2.0이 로드됩니다. 다섯 시점에서 Python용 MuJoCo의 각도와 Modern Robotics의 끝점 위치를 대조했습니다. GNU Octave와 Scilab의 계산 결과가 일치했습니다. [참고 자료 명단](content/lessons/sources.md)에 소스 빌드의 스레드 기본값과 버퍼 API의 표기 차이를 적었습니다. 9개 용어 자료의 원문이 클라우드에 없어 새 빈도 집계는 보류했습니다.
 
 - 61번을 공통 지침과 [용어집](content/lessons/glossary.md)에 반영했습니다. [C-Space의 위상](content/lessons/configuration-space-topology.mdx)에서 Configuration Space와 약칭 C-Space를 함께 소개합니다. 관련 수업과 실습 화면에서도 같은 표기를 씁니다. 개별 형상과 용례 집계는 그대로 두었습니다.
 
@@ -138,7 +143,7 @@
 - 영문 위키백과의 기온과 강수량 그림은 CC BY-SA 4.0 원본을 사용했습니다. Korotkine 노트의 두 검정은 카이제곱 분포로 다시 그렸습니다. 평균 NEES는 GNU Octave에서 200회 모의 실험으로 새로 구했습니다. 노트 식 (3), (23), (26)의 주의점은 [출처 명단](content/lessons/sources.md)에 정리했습니다.
 - 9개 사이트의 용어 집계 원문이 클라우드에 없어 마할라노비스 거리와 백색화 등은 영어를 병기하고 용어집의 새 빈도 집계는 보류했습니다.
 
-- 58번을 두 사이트의 머리글에 반영했습니다. 돋보기나 Ctrl+K로 수업 본문, 코드, 용어집, 참고 자료를 검색하고 해당 절로 이동합니다. 빌드할 때 만든 색인은 18개 페이지의 시작 부분 18개와 절 293개로 구성됩니다. GitHub Pages에서는 색인을 처음 검색할 때만 받아 기기 안에서 찾습니다.
+- 58번을 두 사이트의 머리글에 반영했습니다. 돋보기나 Ctrl+K로 수업 본문, 코드, 용어집, 참고 자료를 검색하고 해당 절로 이동합니다. 빌드할 때 만든 색인은 19개 페이지의 시작 부분 19개와 절 304개로 구성됩니다. GitHub Pages에서는 색인을 처음 검색할 때만 받아 기기 안에서 찾습니다.
 - [자체 서버용 OpenSearch 설정](tools/search/README.md)은 선택 사항입니다. OpenSearch 3.3.2에서 사설 CA로 TLS를 검증하고, 검색 계정의 쓰기와 색인 계정의 검색이 거부되는 것을 확인했습니다. 같은 출처의 검색 API가 중단되면 두 사이트 모두 정적 색인으로 전환합니다. 계정 정보와 인증서를 저장소나 사이트 빌드에 넣지 않습니다.
 
 - 57번을 [비유클리드 기하와 로봇의 최단 경로](content/lessons/non-euclidean.mdx)에 반영했습니다. 회전 joint의 금지 구간을 켜고 끄며 경로를 비교하고, 구면·평면·쌍곡평면의 삼각형을 같은 조건에서 만듭니다. 구면 모형은 **3D로 살펴보기**에서 돌릴 수 있습니다. GNU Octave와 Scilab의 실행 결과가 일치했습니다. Cohn 등의 두 판은 [참고 자료 명단](content/lessons/sources.md)에 따로 기록했습니다.

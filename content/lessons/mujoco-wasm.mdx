@@ -1,0 +1,239 @@
+---
+title: 브라우저에서 MuJoCo로 3R 로봇 팔 움직이기
+sidebar_position: 17
+description: WebAssembly로 MuJoCo를 실행하고 세 joint에 목표 각도를 보냅니다. 0.1초, 1초, 5초 뒤에 팔 끝이 어디에 있는지 직접 확인합니다.
+---
+
+# 브라우저에서 MuJoCo로 3R 로봇 팔 움직이기
+
+[정기구학 수업](/lessons/forward-kinematics-3r)의 로봇 팔을 곧게 펴고 시작합니다.
+세 joint에 $30^\circ$, $45^\circ$, $-60^\circ$를 목표로 주면 팔 끝인 End-effector는 **1초 뒤**에 어디에 있을까요?
+
+목표 자세의 끝점은 $(1.4595, 1.3763)$ m입니다. 실제로 팔이 움직이는 동안에는 관성 때문에 이 점을 지나칠 수도 있습니다.
+물리 엔진 MuJoCo로 시간을 조금씩 진행하면서 확인해 봅시다.
+
+## 실습 1. 목표를 지나치는 순간 찾기
+
+주황색 점선과 고리는 목표 자세와 목표점입니다. 파란 점은 현재 위치, 초록색 선은 지금까지 팔 끝이 지나온 길입니다. 작은 격자 한 칸은 0.5 m입니다.
+
+<MujocoLab />
+
+1. **MuJoCo 불러오기**를 누르세요. 처음에는 세 joint가 모두 $0^\circ$입니다. 세 링크의 길이를 더하면 $1+0.8+0.4=2.2$이므로 파란 점은 $(2.2,0)$ m에 있습니다.
+2. **0.1초 진행**을 누르세요. 첫 번째 joint의 목표는 $30^\circ$인데 현재 각도는 약 $-0.02^\circ$입니다. 다른 두 링크가 움직이면서 첫 번째 링크도 영향을 받습니다.
+3. **처음으로**를 누르고 **1초 진행**을 누르세요. 첫 번째 각도가 약 $35.55^\circ$입니다. 파란 점은 목표점보다 왼쪽 위에 있습니다.
+4. **1초 진행**을 네 번 더 누르세요. 5초가 되면 두 점의 좌표가 소수점 아래 네 자리까지 일치합니다. **남은 거리**를 mm 단위로 읽어 보세요.
+5. **다시 재생**을 누르고 **일시 정지**로 멈춰 보세요. **3D로 살펴보기**를 열고 시점을 돌려도 같은 시각의 자세가 보입니다.
+
+| 시간  | 현재 위치 (m)     | 남은 거리 (mm) |
+| ----- | ----------------- | -------------: |
+| 0.1초 | $(2.1808,0.0844)$ |      1479.6206 |
+| 1초   | $(1.2947,1.5308)$ |       225.9039 |
+| 5초   | $(1.4595,1.3763)$ |         0.0036 |
+
+남은 거리는 두 점 사이의 직선거리입니다. 소수점 아래 네 자리로 반올림하기 전의 좌표로 계산합니다.
+
+## 같은 각도를 두 가지로 읽기
+
+[교재 138쪽 그림 4.1](https://hades.mech.northwestern.edu/images/7/7f/MR.pdf#page=156)에서 첫 번째 링크는 베이스의 가로축을 기준으로 돕니다. 두 번째와 세 번째 링크는 바로 앞 링크를 기준으로 돕니다.
+
+<TextbookFigure number="4.1" />
+
+각 링크가 월드 $+x$축과 이루는 각도를 $\alpha_i$라고 하면 $\alpha_i=\theta_1+\cdots+\theta_i$입니다.
+[교재 137쪽 식 (4.1)과 (4.2)](https://hades.mech.northwestern.edu/images/7/7f/MR.pdf#page=155)를 이 기호로 짧게 쓰면 다음과 같습니다.
+
+$$
+x=\sum_{i=1}^3 L_i\cos\alpha_i,\qquad
+y=\sum_{i=1}^3 L_i\sin\alpha_i.
+$$
+
+- 목표 각도를 넣으면 세 방향은 $30^\circ$, $75^\circ$, $15^\circ$입니다. 예를 들어 $x=\cos30^\circ+0.8\cos75^\circ+0.4\cos15^\circ\approx1.4595$입니다.
+- 현재 각도를 넣으면 그 시각의 위치가 나옵니다. 1초에 세 joint는 약 $35.55^\circ$, $46.30^\circ$, $-58.67^\circ$이므로 첫 두 링크의 방향부터 이미 목표와 다릅니다.
+
+실습에서는 목표점에 이 식을 씁니다. 현재 위치는 MuJoCo가 마지막 링크 끝에 붙인 점(`site`)의 월드 좌표를 읽습니다.
+[4.1.1절 영상과 대본](https://modernrobotics.northwestern.edu/nu-gm-book-resource/4-1-1-product-of-exponentials-formula-in-the-space-frame/)에서 설명한 지수 곱 공식으로도 같은 위치를 구할 수 있습니다. 영상의 예는 RPR 팔이고 실습은 회전 joint 세 개인 3R 팔입니다.
+
+## 실습 2. 하나의 목표만 바꾸기
+
+1. **모두 0° 버튼**을 누른 뒤 **1초 진행**을 누르세요. 목표와 시작 자세가 같고 정지 상태라서 끝점은 $(2.2,0)$ m에 머뭅니다.
+2. **목표 θ2**만 $90^\circ$로 옮기세요. 목표 자세에서 첫 링크는 오른쪽을 향하고 나머지 둘은 위를 향합니다. 주황색 고리는 $(1,1.2)$ m에 있습니다.
+3. **0.1초 진행**을 누르세요. 첫 번째와 세 번째 joint의 목표는 여전히 $0^\circ$입니다. 현재 각도는 각각 약 $-7.13^\circ$와 $-0.62^\circ$입니다.
+4. **재생**을 눌러 파란 점이 고리로 다가가는 길을 보세요. **예제 자세**를 누르면 첫 실습의 목표로 돌아갑니다.
+
+### 움직임을 만드는 토크
+
+**실습에 쓰인 MJCF 모델 보기**를 열면 로봇의 구조와 구동기(actuator)를 기술한 XML이 나옵니다.
+세 링크의 질량은 차례로 1, 0.8, 0.4 kg입니다. 각 링크는 반지름 0.04 m인 캡슐입니다.
+이 실습에서는 중력과 링크 간 충돌을 끄고 joint마다 회전 관성(`armature`) $0.05\ \mathrm{kg\,m^2}$를 더했습니다.
+
+`position` 구동기는 목표 각도와 현재 각도의 차이, 현재 각속도로 토크(torque)를 정합니다.
+전달비는 1이고 목표 각도 $\theta_{d,i}$는 한 번 실행하는 동안 고정합니다. 각도 단위는 라디안입니다.
+
+$$
+\tau_i=64(\theta_{d,i}-\theta_i)-16\dot{\theta}_i.
+$$
+
+- 비례 항의 이득 `kp`는 64입니다. 예제 자세에서 출발 직후 첫 번째 joint에 걸리는 토크는 $64(\pi/6)\approx33.51$ N·m입니다.
+- 미분 항의 이득 `kv`는 16입니다. 움직임이 빨라지면 반대 방향으로 작용하는 토크가 커집니다.
+
+이 방식을 비례 미분 제어(PD control)라고 합니다. [11.4절 첫 영상과 대본](https://modernrobotics.northwestern.edu/nu-gm-book-resource/11-4-motion-control-with-torque-or-force-inputs-part-1-of-3/)은 한 joint에서 두 항이 하는 일을 설명합니다.
+[교재 432쪽 식 (11.39)](https://hades.mech.northwestern.edu/images/7/7f/MR.pdf#page=450)과 [세 번째 영상과 대본](https://modernrobotics.northwestern.edu/nu-gm-book-resource/11-4-motion-control-with-torque-or-force-inputs-part-3-of-3/)은 여러 joint를 다룹니다.
+토크는 joint마다 따로 정해도 링크가 서로 연결되어 있어 한 joint의 가속도가 다른 joint의 토크에도 영향을 받습니다.
+
+## 휴대폰 안에서 실행되는 과정
+
+[Google DeepMind의 공식 JavaScript 바인딩](https://github.com/google-deepmind/mujoco/tree/main/wasm)은 MuJoCo의 계산 함수를 JavaScript에서 부를 수 있게 해 줍니다.
+[DeepWiki의 구조도](https://deepwiki.com/google-deepmind/mujoco/8.2-webassembly-build#architecture-overview)에서 빌드할 때 준비하는 파일과 실행할 때 쓰는 파일을 구분해 봅시다.
+
+| 파일          | 쓰임                                                           |
+| ------------- | -------------------------------------------------------------- |
+| `mujoco.js`   | 엔진을 불러오고 JavaScript에서 함수를 호출합니다.              |
+| `mujoco.wasm` | 브라우저가 실행하는 WebAssembly 모듈입니다. 운동을 계산합니다. |
+| `mujoco.d.ts` | 개발 중 TypeScript로 함수 이름과 인수의 타입을 검사합니다.     |
+
+[DeepWiki의 바인딩 생성 과정](https://deepwiki.com/google-deepmind/mujoco/8.2-webassembly-build#binding-generation-process)을 따라가면 Python 도구가 MuJoCo의 C 함수 정보를 읽어 C++ 연결 코드를 만듭니다. Emscripten은 이 코드와 엔진을 브라우저에서 실행할 수 있도록 컴파일합니다.
+
+이 페이지는 **MuJoCo 불러오기**를 눌렀을 때 같은 사이트에서 첫 두 파일을 받습니다. 스마트폰 브라우저에서 각도와 위치를 계산합니다.
+PC에서 MuJoCo를 실행하거나 원격 접속을 열 필요가 없습니다. WebGL 2는 선택 사항인 3D 모형에 쓰입니다.
+
+### 모델을 한 번 만들고 상태를 여러 번 갱신하기
+
+[MuJoCo의 구조](https://en.wikipedia.org/w/index.php?title=MuJoCo&oldid=1391433616#Architecture)를 로봇 팔에 적용해 봅시다. 엔진은 현재 각도와 각속도, 작용하는 토크로 가속도를 구합니다. 그다음 [수치 적분](https://en.wikipedia.org/w/index.php?title=MuJoCo&oldid=1391433616#Numerical_integration)으로 다음 순간의 각도와 각속도를 계산합니다.
+
+1. `MjModel.from_xml_string(xml)`은 위 실습의 XML을 읽어 링크 길이와 질량, joint, 시간 간격이 담긴 모델을 만듭니다. 이 모델은 외부 파일이 없어 [가상 파일 시스템](https://deepwiki.com/google-deepmind/mujoco/8.2-webassembly-build#asset-management-and-vfs)에 파일을 따로 넣을 필요가 없습니다.
+2. `new mj.MjData(model)`로 시간에 따라 변하는 상태를 보관합니다. `ctrl`에는 목표 각도, `qpos`에는 현재 각도, `qvel`에는 현재 각속도가 들어갑니다.
+3. `mj_step`으로 0.002초씩 진행합니다. 50회면 0.1초, 500회면 1초입니다. 화면을 그리는 횟수와 물리 계산 횟수는 따로 셉니다.
+4. 마지막 스텝 직후 `mj_forward`로 현재 각도에 대응하는 위치를 다시 구합니다. 이 함수는 시간을 진행하지 않습니다. `site_xpos`에서 유일한 점인 `tip`의 $x,y$를 읽습니다.
+
+<details>
+<summary>JavaScript로 1초 뒤 위치 구하기</summary>
+
+`@mujoco/mujoco` 4.2.0을 설치한 프로젝트에서 쓸 수 있는 예입니다. 위 실습의 MJCF 전체를 문자열로 `oneSecond`에 전달하세요.
+
+```js
+import loadMujoco from "@mujoco/mujoco"
+
+async function oneSecond(xml) {
+  const mj = await loadMujoco()
+  const model = mj.MjModel.from_xml_string(xml)
+  let data
+  try {
+    data = new mj.MjData(model)
+    data.ctrl.set([30, 45, -60].map((deg) => (deg * Math.PI) / 180))
+    for (let i = 0; i < 500; i++) mj.mj_step(model, data)
+    mj.mj_forward(model, data)
+    const [x, y] = data.site_xpos
+    return [x, y]
+  } finally {
+    data?.delete()
+    model.delete()
+  }
+}
+```
+
+[공식 메모리 관리 안내](https://github.com/google-deepmind/mujoco/blob/4.2.0/wasm/README.md#memory-management)에 따라 사용을 마친 객체를 해제합니다.
+`data.qpos` 같은 배열은 엔진의 메모리를 직접 봅니다. 기록을 남기려면 스텝을 더 진행하거나 객체를 해제하기 전에 `Array.from(data.qpos)`로 숫자를 복사하세요.
+
+</details>
+
+### 직접 빌드할 때 확인할 옵션
+
+실습은 이미 컴파일된 npm 패키지의 기본 경로 `@mujoco/mujoco`를 사용합니다.
+[스레드 구성](https://deepwiki.com/google-deepmind/mujoco/8.2-webassembly-build#threading-models)에서 설명하는 단일 스레드 버전입니다.
+멀티 스레드 버전 `@mujoco/mujoco/mt`는 메모리를 공유하는 `SharedArrayBuffer`를 쓰므로 [교차 출처 격리 설정](https://github.com/google-deepmind/mujoco/blob/4.2.0/wasm/README.md#threading-models)이 필요합니다.
+
+직접 소스에서 빌드할 때는 [4.2.0의 CMake 설정](https://github.com/google-deepmind/mujoco/blob/4.2.0/CMakeLists.txt#L54-L64)에서 `MUJOCO_WASM_THREADS`의 기본값이 `ON`입니다.
+[공식 배포 과정](https://github.com/google-deepmind/mujoco/blob/4.2.0/.github/workflows/build_steps.sh#L567-L631)도 두 버전을 따로 빌드합니다.
+단일 스레드 버전을 만들려면 [준비 과정](https://github.com/google-deepmind/mujoco/blob/4.2.0/wasm/README.md#prerequisites)에 따라 Emscripten SDK 4.0.10과 Node.js 의존성을 준비한 뒤 MuJoCo 소스 최상위 디렉터리에서 다음과 같이 `OFF`를 명시합니다.
+
+```sh
+emcmake cmake -B build-st -DMUJOCO_WASM_THREADS=OFF
+cmake --build build-st --target mujoco_wasm
+```
+
+결과 파일은 `wasm/dist`에 생깁니다. 이 수업은 npm 배포본으로 실행을 확인했습니다.
+
+## GNU Octave와 Scilab으로 현재 위치 확인하기
+
+예제 자세를 목표로 두고 처음부터 실행했을 때의 joint 각도를 가져왔습니다. `samples`의 첫째 열은 초 단위 시간입니다. 나머지 세 열은 각 시점의 `qpos`를 도 단위로 바꾸고 소수점 아래 아홉 자리까지 반올림한 값입니다.
+두 프로그램에서 `cumsum`은 앞에서부터 각도를 더해 각 링크가 월드 $+x$축과 이루는 각도를 구합니다. 그 각도와 링크 길이로 End-effector의 위치를 구합니다. `gap`은 목표점까지 남은 직선거리입니다. m 단위로 계산한 뒤 1000을 곱해 mm로 표시합니다.
+
+```matlab title="content/lessons/code/mujoco-wasm.m"
+% MuJoCo 4.2.0: time (s) and measured joint angles (deg).
+samples = [0.0  0 0 0;
+           0.1 -0.019925566 10.756122959 -19.984844587;
+           1.0 35.552959888 46.296108231 -58.666664873;
+           5.0 29.999912675 44.999969105 -60.000003718];
+L = [1; 0.8; 0.4];
+angles = cumsum([30 45 -60]) * pi / 180;
+goal = [cos(angles); sin(angles)] * L;
+printf("target (%.4f, %.4f) m\n", goal(1), goal(2));
+for i = 1:4
+    angles = cumsum(samples(i, 2:4)) * pi / 180;
+    tip = [cos(angles); sin(angles)] * L;
+    gap = 1000 * norm(tip - goal);
+    printf("%.1f s (%.4f, %.4f) m\n", samples(i, 1), tip(1), tip(2));
+    printf("  gap %.4f mm\n", gap);
+end
+```
+
+```text title="content/lessons/code/mujoco-wasm.sce"
+// MuJoCo 4.2.0: time (s) and measured joint angles (deg).
+samples = [0.0  0 0 0;
+           0.1 -0.019925566 10.756122959 -19.984844587;
+           1.0 35.552959888 46.296108231 -58.666664873;
+           5.0 29.999912675 44.999969105 -60.000003718];
+L = [1; 0.8; 0.4];
+angles = cumsum([30 45 -60]) * %pi / 180;
+goal = [cos(angles); sin(angles)] * L;
+mprintf("target (%.4f, %.4f) m\n", goal(1), goal(2));
+for i = 1:4
+    angles = cumsum(samples(i, 2:4)) * %pi / 180;
+    tip = [cos(angles); sin(angles)] * L;
+    gap = 1000 * norm(tip - goal);
+    mprintf("%.1f s (%.4f, %.4f) m\n", samples(i, 1), tip(1), tip(2));
+    mprintf("  gap %.4f mm\n", gap);
+end
+```
+
+```text output="both"
+target (1.4595, 1.3763) m
+0.0 s (2.2000, 0.0000) m
+  gap 1562.8587 mm
+0.1 s (2.1808, 0.0844) m
+  gap 1479.6206 mm
+1.0 s (1.2947, 1.5308) m
+  gap 225.9039 mm
+5.0 s (1.4595, 1.3763) m
+  gap 0.0036 mm
+```
+
+5초에는 좌표를 m 단위로 소수점 아래 네 자리까지 쓰면 목표와 같습니다. 두 점 사이의 거리를 mm 단위로 읽으면 0.0036 mm가 남아 있습니다.
+
+## 확인 문제
+
+1. 목표 각도를 `ctrl`에 쓰자마자 `qpos`의 값도 목표와 같아질까요?
+
+<details>
+<summary>답 보기</summary>
+
+`ctrl`에는 구동기에 보내는 목표가 들어갑니다. 각도가 변하는 과정은 `mj_step`을 실행해야 볼 수 있습니다. **예제 자세**를 누른 직후의 목표 각도와 현재 각도를 비교하세요.
+
+</details>
+
+2. 1초가 지난 시점에서 `mj_forward`를 한 번 더 호출하면 시계는 몇 초를 가리킬까요?
+
+<details>
+<summary>답 보기</summary>
+
+그대로 1초입니다. 0.1초를 더 진행하려면 **0.1초 진행**으로 `mj_step`을 50번 호출합니다.
+
+</details>
+
+3. 목표 각도를 $(-30^\circ,-45^\circ,60^\circ)$로 바꾸면 1초 뒤의 위치가 어떻게 달라질까요?
+
+<details>
+<summary>답 보기</summary>
+
+세 각도의 부호가 모두 바뀌면 같은 궤적을 가로축에 대해 대칭으로 그립니다. 이 모델은 중력과 충돌이 없고 시작 상태가 같습니다. **1초 진행**을 누르면 $(1.2947,-1.5308)$ m가 나옵니다.
+
+</details>
