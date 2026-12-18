@@ -1,4 +1,4 @@
-// Grid search on the 36 x 36 C-space of lesson 5 (lesson 6): A* with several
+// Grid search on the 36 x 36 C-Space of lesson 5 (lesson 6): A* with several
 // heuristics, the wavefront, and the regression graph of the lesson.
 // Run from the repository root with Scilab:
 //   WScilex-cli -nb -quit -f content/lessons/code/grid_search.sce

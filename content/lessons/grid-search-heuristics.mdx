@@ -1,7 +1,7 @@
 ---
 title: 격자 탐색의 휴리스틱과 거리
 sidebar_position: 7
-description: 수업 5의 형상공간 격자에서 A* 알고리즘으로 경로를 찾고, 격자 위의 거리, 휴리스틱의 허용성과 일관성, wavefront와 거리 변환을 실습합니다.
+description: 수업 5의 C-Space 격자에서 A* 알고리즘으로 경로를 찾고, 격자 위의 거리, 휴리스틱의 허용성과 일관성, wavefront와 거리 변환을 실습합니다.
 ---
 
 # 격자 탐색의 휴리스틱과 거리
@@ -16,7 +16,7 @@ description: 수업 5의 형상공간 격자에서 A* 알고리즘으로 경로�
 
 ## 이번 수업에서 할 일
 
-[수업 5](/lessons/configuration-space-topology)는 2R 로봇 팔의 형상공간을 $36 \times 36$ 격자로 나누고, 자유 격자점이 연결 성분 세 개로 나뉘는 것을 보았습니다.
+[수업 5](/lessons/configuration-space-topology)는 2R 로봇 팔의 C-Space를 $36 \times 36$ 격자로 나누고, 자유 격자점이 연결 성분 세 개로 나뉘는 것을 보았습니다.
 이번 수업은 같은 격자에서 출발 형상과 목표 형상을 잇는 가장 짧은 경로를 찾습니다.
 
 1. 격자를 그래프로 바꾸고, 이웃과 엣지(edge)의 비용을 정합니다.
@@ -52,7 +52,7 @@ description: 수업 5의 형상공간 격자에서 A* 알고리즘으로 경로�
 수업 5의 끝에서 말한 것처럼, 실제 로봇에서는 두 격자점 사이도 확인해야 합니다.
 
 격자 방법은 차원이 낮을 때만 씁니다.
-한 축에 격자점이 $k$개이면 $n$차원 형상공간의 격자점은 $k^n$개입니다(370쪽).
+한 축에 격자점이 $k$개이면 $n$차원 C-Space의 격자점은 $k^n$개입니다(370쪽).
 교재의 예로 $k = 100$이면 $n = 3$에서 100만 개, $n = 5$에서 100억 개, $n = 7$에서 100조 개입니다.
 이 수업은 $k = 36$, $n = 2$라서 $36^2 = 1296$개입니다.
 
@@ -72,7 +72,7 @@ $$
 
 차례로 자기 자신까지의 거리는 0이고, 서로 다른 두 점의 거리는 양수이고, 거리는 재는 방향과 상관없고, 다른 점을 거쳐 가는 길은 바로 가는 길보다 짧을 수 없다는 뜻입니다.
 마지막 조건을 삼각 부등식(triangle inequality)이라고 합니다.
-WPI RBE 550(2018년 봄)의 [L06 슬라이드](https://users.wpi.edu/~zli11/teaching/rbe550_2018/LectureSlide_PDF/L06-Cspace.pdf) 31쪽도 형상공간의 거리 $d(q, q')$에 같은 조건을 둡니다.
+WPI RBE 550(2018년 봄)의 [L06 슬라이드](https://users.wpi.edu/~zli11/teaching/rbe550_2018/LectureSlide_PDF/L06-Cspace.pdf) 31쪽도 C-Space의 거리 $d(q, q')$에 같은 조건을 둡니다.
 
 격자점 두 개가 $\theta_1$ 방향으로 $\Delta_1$칸, $\theta_2$ 방향으로 $\Delta_2$칸 떨어져 있을 때, 이 수업은 다음 네 거리를 씁니다.
 
@@ -104,7 +104,7 @@ $$
 위키백과는 그래프에서 두 노드를 잇는 가장 짧은 경로의 길이도 메트릭이라고 쓰고, 이를 shortest-path distance 또는 geodesic distance라고 부릅니다.
 
 **토러스에서 재기.**
-형상공간이 토러스이므로 각 축의 차이는 짧은 쪽으로 잽니다.
+C-Space가 토러스이므로 각 축의 차이는 짧은 쪽으로 잽니다.
 격자 번호 $i$와 $j$의 차이는 다음과 같습니다.
 
 $$
@@ -309,10 +309,10 @@ wavefront의 점수는 자유 격자점만 지나 4방향으로 센 가장 짧�
 
 두 지도는 0인 곳과 거리를 재는 길이 다릅니다.
 
-| 지도      | 0인 곳               | 거리를 재는 길                      | 값이 없는 곳                   |
-| --------- | -------------------- | ----------------------------------- | ------------------------------ |
-| wavefront | 목표 격자점 하나     | 자유 격자점만 지나는 가장 짧은 경로 | 목표와 다른 연결 성분의 격자점 |
-| 거리 변환 | 형상공간 장애물 전체 | 격자 위의 메트릭으로 바로 잰 거리   | 없음                           |
+| 지도      | 0인 곳              | 거리를 재는 길                      | 값이 없는 곳                   |
+| --------- | ------------------- | ----------------------------------- | ------------------------------ |
+| wavefront | 목표 격자점 하나    | 자유 격자점만 지나는 가장 짧은 경로 | 목표와 다른 연결 성분의 격자점 |
+| 거리 변환 | C-Space 장애물 전체 | 격자 위의 메트릭으로 바로 잰 거리   | 없음                           |
 
 wavefront는 목표까지 어떻게 갈지 알려 주고, 거리 변환은 지금 형상이 충돌에서 얼마나 떨어져 있는지 알려 줍니다.
 
@@ -330,7 +330,7 @@ wavefront는 목표까지 어떻게 갈지 알려 주고, 거리 변환은 지�
 2. **이웃**을 8방향으로 바꾸십시오. 탐침의 값은 14.49칸이고, 내리막을 따라 12걸음에 목표에 닿습니다.
 3. 4방향으로 돌아가 목표 $(50°, 60°)$를 고르고 탐침을 $(50°, 300°)$에 두십시오. 남은 비용은 12칸이고, 내리막 경로는 $\theta_2 = 0°$ 가장자리를 건너갑니다. 교재 그림 10.10(c)의 경로도 $\theta_2$ 가장자리를 건너갑니다.
 4. 목표 $(220°, 280°)$를 고르십시오. 수업 5의 연결 성분 2번에 있는 목표라서 값이 있는 자유 격자점은 98개입니다. 탐침을 $(140°, 80°)$에 두면 "목표와 다른 연결 성분이라서 값이 없습니다(도달 불가)."가 나옵니다.
-5. **형상공간 장애물까지 거리**로 바꾸십시오. 0인 곳은 형상공간 장애물 격자점 350개입니다. 탐침을 $(30°, 60°)$에 두고 **거리**를 바꾸십시오. 맨해튼(4방향) 12칸, 체비쇼프(8방향) 7칸, 유클리드 9.22칸입니다. 메트릭이 달라지면 같은 형상의 값도 달라지고, $d_\infty \le d_2 \le d_1$의 순서도 그대로 보입니다. 가장 큰 값은 맨해튼 12칸, 체비쇼프 10칸, 유클리드 12.00칸입니다.
+5. **C-Space 장애물까지 거리**로 바꾸십시오. 0인 곳은 C-Space 장애물 격자점 350개입니다. 탐침을 $(30°, 60°)$에 두고 **거리**를 바꾸십시오. 맨해튼(4방향) 12칸, 체비쇼프(8방향) 7칸, 유클리드 9.22칸입니다. 메트릭이 달라지면 같은 형상의 값도 달라지고, $d_\infty \le d_2 \le d_1$의 순서도 그대로 보입니다. 가장 큰 값은 맨해튼 12칸, 체비쇼프 10칸, 유클리드 12.00칸입니다.
 
 <TextbookFigure number="10.10(c)" />
 
@@ -346,7 +346,7 @@ A*의 OPEN 정렬 순서도 위젯과 같아서 확장한 노드 수까지 같�
 저장소 루트에서 실행하십시오.
 
 ```matlab title="content/lessons/code/grid_search.m"
-% Grid search on the 36 x 36 C-space of lesson 5 (lesson 6): A* with several
+% Grid search on the 36 x 36 C-Space of lesson 5 (lesson 6): A* with several
 % heuristics, the wavefront, and the regression graph of the lesson.
 % Run from the repository root with GNU Octave:
 %   octave-cli --no-gui --quiet content/lessons/code/grid_search.m
@@ -572,7 +572,7 @@ wavefront에서 값이 없는 자유 격자점 144개는 연결 성분 2번(98�
 Scilab에서는 `mod` 대신 음수에도 0 이상의 나머지를 돌려주는 `pmodulo`를 씁니다.
 
 ```text title="content/lessons/code/grid_search.sce"
-// Grid search on the 36 x 36 C-space of lesson 5 (lesson 6): A* with several
+// Grid search on the 36 x 36 C-Space of lesson 5 (lesson 6): A* with several
 // heuristics, the wavefront, and the regression graph of the lesson.
 // Run from the repository root with Scilab:
 //   WScilex-cli -nb -quit -f content/lessons/code/grid_search.sce
@@ -840,7 +840,7 @@ B를 꺼내면 A의 비용이 5가 되고, A를 꺼내면 G의 비용이 7이 �
 
 ## 더 읽을거리
 
-Illinois ECE 470 [20강](https://publish.illinois.edu/ece470-intro-robotics/files/2026/11/ECE470FA26Lec20.pdf)은 2R 로봇 팔의 형상공간 장애물에서 격자 A*까지 이 수업과 같은 흐름입니다.
+Illinois ECE 470 [20강](https://publish.illinois.edu/ece470-intro-robotics/files/2026/11/ECE470FA26Lec20.pdf)은 2R 로봇 팔의 C-Space 장애물에서 격자 A*까지 이 수업과 같은 흐름입니다.
 11번 슬라이드는 토러스 격자의 엣지 비용, 13번은 토러스에서 잰 휴리스틱, 14번은 다시 여는 A*입니다.
 18번 슬라이드는 $72 \times 72$ 격자에서 $h = 0$이면 노드 3891개, 목표까지의 각도 차이의 크기를 휴리스틱으로 쓰면 1009개를 확장하고, 두 경우 모두 같은 4.30 rad의 경로를 찾는다고 보여 줍니다.
 [21강](https://publish.illinois.edu/ece470-intro-robotics/files/2026/11/ECE470FA26Lec21.pdf)은 차원이 높아 격자를 쓰기 어려울 때의 표본 기반 계획(sampling methods)과 퍼텐셜 함수를 다룹니다.

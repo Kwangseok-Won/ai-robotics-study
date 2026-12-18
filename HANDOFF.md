@@ -66,7 +66,7 @@
 30. 29번의 작업을 PR로 main에 합치고 배포합니다. Docusaurus 판에도 styled-jsx를 넣습니다. 18번 상태에 적은 `opt` 폴더 문제를 해결합니다. 학습자 원문: "PR - merge - 배포", "docusaurus 판에도 styled-jsx", "`HANDOFF.md` 상태 18번 접속: 에서 원격 제어 목록의 PC 폴더 `opt`는 여전히 클라우드 세션에 제공되지 않아서(not_available) PC로 넘기지 못했습니다. 해결하시오". PR #7(https://github.com/Kwangseok-Won/ai-robotics-study/pull/7)로 main에 합치고 배포를 확인했습니다. Copilot 리뷰가 찾은 규칙 문장은 PR #8(https://github.com/Kwangseok-Won/ai-robotics-study/pull/8)로 고쳐 합쳤습니다.
 31. Docusaurus 판(`apps/docs`)에서 수식이 있는 페이지마다 콘솔에 나는 React 하이드레이션(hydration) 오류 #418의 원인을 고칩니다. 수식은 두 사이트에서 지금과 똑같이 보여야 합니다. 요청 원문: "Fix the cause so the pages hydrate without errors." 고쳐서 브랜치 `claude/dazzling-lamport-ocido7`에 push했습니다. 그 브랜치의 HANDOFF에서는 29번이었습니다. 32번에서 PR로 main에 합칩니다.
 32. 다른 세션이 만든 브랜치 `claude/dazzling-lamport-ocido7`(31번)를 합치고 PR로 main에 합친 뒤 배포합니다. 학습자 원문: "다른 세션이 만든 브랜치 `claude/dazzling-lamport-ocido7` 를 합치고 PR - merge - 배포". 학습자 PC의 Hermes(데스크톱 앱)에서 합쳤습니다.
-33. 학습자가 준 자료로 학습 자료를 만듭니다. 학습자 원문: "아래 학습자료 제작". 자료는 형상 공간(configuration space)의 위상(Modern Robotics 2.3.1절)과 탐색의 휴리스틱(heuristic), 거리 변환(distance transform), 거리 공간(metric space)을 다룹니다. 학습자 PC의 Hermes에서 만들고 있습니다.
+33. 학습자가 준 자료로 학습 자료를 만듭니다. 학습자 원문: "아래 학습자료 제작". 자료는 Configuration Space의 위상(Modern Robotics 2.3.1절)과 탐색의 휴리스틱(heuristic), 거리 변환(distance transform), 거리 공간(metric space)을 다룹니다. 학습자 PC의 Hermes에서 만들고 있습니다.
     - https://modernrobotics.northwestern.edu/nu-gm-book-resource/2-3-1-configuration-space-topology/
     - https://en.wikipedia.org/wiki/Configuration_space_(physics)
     - https://users.wpi.edu/~zli11/teaching/rbe550_2017/slides/3-Cspace.pdf
@@ -125,7 +125,11 @@
 
 60. 학습자가 극좌표계에 관한 영문 위키백과와 네브래스카 대학교, Lamar 대학교, LibreTexts의 두 교재를 보냈습니다.
 
+61. 학습자가 용어 지침을 추가했습니다. 원문은 "{구성,형성} 공간 -> C-Space 또는 Configuration Space"입니다.
+
 ## 상태
+
+- 61번을 공통 지침과 [용어집](content/lessons/glossary.md)에 반영했습니다. [C-Space의 위상](content/lessons/configuration-space-topology.mdx)에서 Configuration Space와 약칭 C-Space를 함께 소개합니다. 관련 수업과 실습 화면에서도 같은 표기를 씁니다. 개별 형상과 용례 집계는 그대로 두었습니다.
 
 - 60번을 [극좌표로 로봇이 본 표지의 위치 구하기](content/lessons/polar-coordinates.mdx)에 반영했습니다. 같은 점을 나타내는 세 극좌표, 원점과 사분면, 센서 좌표와 월드 좌표를 2D와 3D로 확인합니다. 6 m까지 측정하는 센서로 3 m 앞의 벽을 비추며 측정값이 없는 이유를 구분합니다.
 - 위키백과와 LibreTexts에서 재사용 조건을 확인한 원본 그림 세 개를 [출처 명단](content/lessons/sources.md)에 기록했습니다. LibreTexts의 두 PNG는 비영리 이용 조건이 있습니다. GNU Octave와 Scilab의 예제 출력이 일치합니다. 용어 집계 원문이 클라우드에 없어 용어집의 새 빈도 수치는 보류했습니다.
@@ -141,7 +145,7 @@
 - Brown 대학교 페이지는 HTTP 503으로 본문을 확인하지 못해 아래 수동 조회 목록에 남겼습니다. 용어 집계에 쓰는 원본 자료가 이 작업 공간에 없어 새 용어의 빈도는 집계하지 않았습니다.
 
 - 51번과 56번을 함께 반영했습니다. [수업과 참고 자료 명단](content/lessons) 15개 페이지의 설명 99곳에서 그림과 출처를 바로 읽을 수 있습니다. PR #30에서 재배포 허락이 불분명했던 그림과 표 22개 및 칼만 필터와 SLAM의 참조 6개를 [수업용 SVG](packages/widgets/src/diagrams)로 새로 그렸습니다. 그림 설명에서 원문과 수업용 예시를 구분합니다. 발췌한 파일은 저자가 인용을 조건으로 사용을 허락한 Modern Robotics 그림과 Wikimedia Commons의 CC0, CC BY-SA 그림 두 개입니다. [그림의 출처와 이용 조건](content/lessons/sources.md)에 근거를 기록했습니다.
-- 형상공간 표 2.2, 카메라 투영 그림 39.5, 포텐셜 함수 그림 4.2에는 **3D로 살펴보기**가 있습니다. 버튼을 눌러야 React Three Fiber를 불러옵니다. WebGL 2를 사용할 수 없어도 SVG는 볼 수 있습니다. 두 사이트의 390 px와 1,280 px 화면에서 그림과 출처, 모형 조작을 확인했습니다.
+- C-Space 표 2.2, 카메라 투영 그림 39.5, 포텐셜 함수 그림 4.2에는 **3D로 살펴보기**가 있습니다. 버튼을 눌러야 React Three Fiber를 불러옵니다. WebGL 2를 사용할 수 없어도 SVG는 볼 수 있습니다. 두 사이트의 390 px와 1,280 px 화면에서 그림과 출처, 모형 조작을 확인했습니다.
 
 - 55번은 [SLAM 수업](content/lessons/slam.mdx)에서 표지 A를 다시 관측할 때 보이지 않는 B의 추정 위치도 바뀌는 이유를 설명했습니다. 두 표지가 있는 복도에서 공분산을 유지한 계산과 지운 계산을 비교합니다. [출처 목록](content/lessons/sources.md)에 논문 두 판의 차이와 강의 자료의 수식 정정 사항을 적었습니다. GNU Octave와 Scilab의 수치가 일치했습니다.
 
@@ -238,7 +242,7 @@
     - styled-jsx: 블록에 값을 넣으면 `<style jsx>`, `<style global jsx>`, `<style jsx global>`, 템플릿을 다음 줄에 쓴 블록, 하위 폴더의 파일에서 모두 값 검사가 실패했고, 실패 메시지에 파일과 줄 번호가 나왔습니다. 템플릿 대신 보통 문자열 상수를 넣어도, `css` 상수에 값을 넣어도 실패했습니다. `<style jsx>`를 적은 주석과 문자열은 통과했습니다.
     - 반올림: `svgNum`이 반올림하지 않게 하면 107개 가운데 86개가 실패했습니다.
     - `css` 상수: README 1.4절처럼 `css`로 만든 상수를 `<style jsx>{frame}</style>`로 넣으면 값 검사는 통과했습니다. 그러나 vitest는 styled-jsx 변환을 하지 않으므로 `css` 태그가 실행될 때 "styled-jsx/css: ... were not transpiled" 오류를 냈고, `TextbookFigure`의 렌더 시험 9개가 실패했습니다(다음 단계 39).
-  - 수정 전 코드: 지금 시험을 main의 위젯 코드(5ffb2c2)에 돌리면 107개 가운데 48개가 실패합니다. `Planar3RArm`, `RotationExp`, `ScrewMotion`, `PinholeCamera`, `DetectAndReach`는 9개씩 실패하고, C-space 위젯 셋은 화살촉의 `points` 때문에 자릿수 시험만 실패합니다. `DRAWS_NO_SVG`의 두 위젯과 목록 시험은 통과합니다. `EpipolarGeometry`는 처음 화면의 SVG가 마지막 비트를 따르지 않으므로 모두 통과합니다. 40번 상태에서 이 위젯의 엔진 시험 8개가 실패한 원인은 시험의 전제 조건이었습니다. 그때의 규칙은 0이 섞인 `hypot` 호출을 건너뛰었고 `**`로 계산하던 깊이 목록은 바꿀 수 없어서, 바뀐 결과가 하나도 없었습니다("expected 0 to be greater than 0").
+  - 수정 전 코드: 지금 시험을 main의 위젯 코드(5ffb2c2)에 돌리면 107개 가운데 48개가 실패합니다. `Planar3RArm`, `RotationExp`, `ScrewMotion`, `PinholeCamera`, `DetectAndReach`는 9개씩 실패하고, C-Space 위젯 셋은 화살촉의 `points` 때문에 자릿수 시험만 실패합니다. `DRAWS_NO_SVG`의 두 위젯과 목록 시험은 통과합니다. `EpipolarGeometry`는 처음 화면의 SVG가 마지막 비트를 따르지 않으므로 모두 통과합니다. 40번 상태에서 이 위젯의 엔진 시험 8개가 실패한 원인은 시험의 전제 조건이었습니다. 그때의 규칙은 0이 섞인 `hypot` 호출을 건너뛰었고 `**`로 계산하던 깊이 목록은 바꿀 수 없어서, 바뀐 결과가 하나도 없었습니다("expected 0 to be greater than 0").
   - 시험 수: `pnpm test`는 kinematics 93개, display 51개, widgets 107개를 돌립니다. widgets는 `svg-number.test.ts` 5개와 `server-render.test.tsx` 102개입니다. SVG를 그리는 위젯 아홉 개마다 9개, 그리지 않는 위젯 두 개마다 8개, `WIDGETS` 블록 5개(등록 목록 2개, SVG 없음 2개, styled-jsx 값 1개)입니다.
   - 확인(개발 빌드): `docusaurus build --dev` 빌드와 `next dev`에서 열 페이지(첫 페이지, 학습 안내, 수업 여섯 편, 명단, 용어집)를 390 px와 1280 px, 밝은 테마와 다크 테마로 열었습니다. 사이트마다 페이지를 40번 열었고, 하이드레이션 경고는 0건이었습니다. main의 `next dev`에서는 수업 여섯 편만 밝은 테마의 390 px와 1280 px로 열었습니다(12번). 수업 2에서 두 너비 모두 경고가 났고, 수업 5, 6에서는 나지 않았습니다. 이 확인 뒤의 커밋은 위젯 코드를 바꾸지 않았습니다. Docusaurus 개발 빌드의 `config---5-e-9-4f3.js` 404는 전과 같습니다.
   - 확인(프로덕션 빌드): Pages와 같은 환경 변수로 `pnpm build`를 실행했습니다. 두 사이트의 열 페이지를 390 px와 1280 px로 열었고, 콘솔 메시지, 실패한 요청, 가로 넘침, 수식 오류가 모두 0이었습니다. 한 너비에서 수식 1,822개가 그려졌습니다.
@@ -312,8 +316,8 @@
   - Pages: Pages workflow(https://github.com/Kwangseok-Won/ai-robotics-study/actions/runs/47979501911)가 성공했습니다. 빌드는 54초, 배포는 10초 걸렸고 12:32 KST에 끝났습니다. 로그에서 시험 133개(kinematics 82개, display 51개), 출처 검사(호스트 27개), 물결표 검사(파일 7개)가 통과한 것을 확인했습니다. 배포된 두 사이트에서 Playwright 검사 72개 항목이 다시 통과했고, #418은 0건입니다.
   - Copilot 리뷰: PR #10에 의견 하나를 남겼습니다(https://github.com/Kwangseok-Won/ai-robotics-study/pull/10#discussion_r4835584520). 다음 단계 30을 완료로 적으면서 끝에 확인할 일을 남긴 것은 맞는 지적이어서, 설치만 끝났고 색과 자동 완성을 확인한 기록은 없다고 고쳐 적었습니다. 같은 의견이 34번의 계획 문장도 과거형으로 바꾸라고 했습니다. 42번에서 34번의 진행 기록을 과거형으로 고쳤습니다.
   - 위의 세 항목은 합친 뒤에 쓴 기록입니다. 작업 브랜치에만 있다가 42번에서 이 파일에 옮겨 적었습니다.
-- 33번: 2026-12-07 20:45부터 학습자 PC의 Hermes에서 하고 있습니다. 자료를 두 수업으로 나눕니다. 수업 5는 "형상공간의 위상"(`configuration-space-topology`, Modern Robotics 2.3절과 10.2.1절)이고, 수업 6은 "격자 탐색의 휴리스틱과 거리"(`grid-search-heuristics`, 10.2.4절과 10.4절)입니다.
-  - 실습: 두 수업이 같은 장면을 씁니다. 원판 장애물 세 개(A, B, C) 사이의 2R 로봇 팔이고, 형상공간은 joint 각도마다 10° 간격의 36×36 격자입니다. 수업 5의 위젯은 작업공간, 형상공간 정사각형, 정사각형을 접어 토러스로 만드는 3D 그림을 함께 보여 줍니다. 수업 6의 위젯은 같은 격자에서 A* 알고리즘의 휴리스틱, wavefront, 거리 변환을 비교합니다. 수치는 `packages/kinematics/src/cspace.ts`에 있고, Octave 기준값(`fixtures/make_cspace_fixtures.m`)과 vitest로 비교합니다.
+- 33번: 2026-12-07 20:45부터 학습자 PC의 Hermes에서 하고 있습니다. 자료를 두 수업으로 나눕니다. 수업 5는 "C-Space의 위상"(`configuration-space-topology`, Modern Robotics 2.3절과 10.2.1절)이고, 수업 6은 "격자 탐색의 휴리스틱과 거리"(`grid-search-heuristics`, 10.2.4절과 10.4절)입니다.
+  - 실습: 두 수업이 같은 장면을 씁니다. 원판 장애물 세 개(A, B, C) 사이의 2R 로봇 팔이고, C-Space는 joint 각도마다 10° 간격의 36×36 격자입니다. 수업 5의 위젯은 작업공간, C-Space 정사각형, 정사각형을 접어 토러스로 만드는 3D 그림을 함께 보여 줍니다. 수업 6의 위젯은 같은 격자에서 A* 알고리즘의 휴리스틱, wavefront, 거리 변환을 비교합니다. 수치는 `packages/kinematics/src/cspace.ts`에 있고, Octave 기준값(`fixtures/make_cspace_fixtures.m`)과 vitest로 비교합니다.
   - 용어: 학습자 PC에서 pasus, PPN, JJ의 글 32편을 받아 아홉 자료를 모두 갖추고 `count_terms.py`로 셌습니다(`--carry-over` 없이). 형상공간 17(기사), 형상공간 장애물 8(기사), 옥타일 거리 5(기사), 허용적 9(기사 3, TF 6), 간선 26 등입니다. 거리 공간, 거리 변환, 토러스, 연결 성분은 용례가 없습니다.
   - 자료: 학습자가 준 아홉 곳을 받아 두었습니다(`C:\opt\hermes\work\cspace`). WPI RBE550은 학습자가 준 2017년판과 함께 2018년판(L06, L07)이 있고, Illinois ECE 470은 학습자가 준 2025년 가을 34강과 함께 진행 중인 2026년 가을 학기가 있어서 어느 학기를 쓸지 비교합니다.
   - 진행(2026-12-08 14:50 KST): 출처 정리 노트 `factsheet.md`는 끝났습니다. 수치 모듈(`packages/kinematics/src/cspace.ts`, vitest 8개 통과)과 수업 5 위젯(`CSpaceTorus`)의 일부는 학습자 PC에만 있고 아직 커밋하지 않았습니다. 위젯을 맡긴 서브에이전트는 사용량 한도(HTTP 429)로 멈췄습니다. 수업 6 위젯, 본문, Octave와 Scilab 예제, 두 사이트의 빌드 확인이 남았습니다. 받아 둔 자료와 노트는 하루 뒤 지워지는 scratch 폴더에서 `C:\opt\hermes\work\cspace`로 옮겼습니다.
@@ -613,7 +617,7 @@
 33. 다음 재부팅 뒤에 `ai-study-services.ps1 status`로 다섯 작업이 로그인 때 켜졌는지 봅니다(37번). 켜지지 않았으면 `C:\opt\hermes\autostart\logs\launcher.log`와 작업 스케줄러의 마지막 실행 결과를 봅니다.
 34. 완료(39번): 수업 5, 6을 마쳤습니다. 출처 노트는 학습자 PC의 `C:\opt\hermes\work\cspace\factsheet.md`에 있습니다.
 35. 수업 5, 6이 인용한 교재의 쪽을 2019년 개정판(`MR-v2.pdf`)에서 찾아 명단의 교재 절에 적습니다(39번). 10장부터는 두 판의 쪽 차이가 다르므로 개정판의 목차에서 다시 찾습니다.
-36. 수업 8 후보는 교재 10.5절(Sampling Methods)과 Illinois ECE 470 21강입니다(42번에서 수업 7은 마찰 원뿔이 되었습니다). 격자를 쓰기 어려운 높은 차원의 형상공간에서 RRT와 PRM으로 경로를 찾습니다.
+36. 수업 8 후보는 교재 10.5절(Sampling Methods)과 Illinois ECE 470 21강입니다(42번에서 수업 7은 마찰 원뿔이 되었습니다). 격자를 쓰기 어려운 높은 차원의 C-Space에서 RRT와 PRM으로 경로를 찾습니다.
 37. 선택: 위젯이 글자로 보여 주는 반올림 오차 값을 정합니다(40번 상태의 남은 위험). 먼저 학습자가 휴대폰에서 쓰는 브라우저로 Pages의 수업 1, 2, 4를 열고, 학습자 PC에서 Playwright의 WebKit과 Firefox로 같은 페이지의 콘솔에 #418이 나는지 봅니다. 나면 그 값만 하이드레이션 뒤에 쓰는 방법(`useEffect`)을 검토합니다. 보여 주는 숫자의 시험은 그대로 통과해야 합니다.
 38. 주소 바로 뒤에 괄호나 조사가 붙은 자동 링크(autolink)를 고칩니다(41번). GFM은 이런 주소를 다음 빈칸까지 읽어, `(https://...)로`의 `)로`까지 주소로 삼고 404를 냅니다. 41번에서 PR #13 링크 3개를 고친 뒤에도 HANDOFF.md에 32개, README.md에 4개, `content/lessons/sources.md`에 3개, AGENTS.md에 1개가 남았습니다. 이 가운데 5개는 `www.intel.com은`처럼 `www.`로 시작하는 주소 뒤에 조사가 붙은 것입니다(HANDOFF.md 4개, `content/lessons/sources.md` 1개). README.md, HANDOFF.md, AGENTS.md에서는 `https://` 주소를 `<...>`로 감싸거나 주소 뒤에 빈칸을 둡니다. `content/lessons/sources.md`는 Docusaurus가 MDX로 읽으므로 `<...>`를 쓰면 빌드가 실패합니다. 이 파일과 `www.`로 시작하는 주소에는 주소 뒤에 빈칸을 두거나 `[이름](주소)` 링크를 씁니다. AGENTS.md는 학습자가 허락한 뒤에 고칩니다. `tools/lessons/check_tildes.py`처럼 이런 링크를 찾는 검사를 Pages workflow에 넣을지도 정합니다.
 39. 선택: 위젯에서 README 1.4절의 `css` 상수를 쓰려면 먼저 `packages/widgets`의 vitest가 styled-jsx 변환을 하게 합니다(41번). 지금은 이 변환이 없어 `css` 태그가 실행될 때 오류를 내고, 그 위젯의 렌더 시험이 실패합니다. 지금 위젯은 모두 템플릿 문자열을 `<style jsx>` 안에 직접 씁니다.

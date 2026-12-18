@@ -313,7 +313,7 @@ export default function SpaceView({
         <>
           {topology && (
             <label>
-              형상공간{" "}
+              C-Space{" "}
               <select
                 value={space}
                 onChange={(e) => selectSpace(e.target.value as Space)}

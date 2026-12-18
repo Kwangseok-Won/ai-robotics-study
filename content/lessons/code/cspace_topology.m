@@ -1,4 +1,4 @@
-% Configuration space of a 2R arm among three disks A, B, C (lesson 5).
+% Configuration Space of a 2R arm among three disks A, B, C (lesson 5).
 % Run from the repository root with GNU Octave:
 %   octave-cli --no-gui --quiet content/lessons/code/cspace_topology.m
 1;

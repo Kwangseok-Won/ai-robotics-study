@@ -22,10 +22,10 @@ description: 수업을 만들 때 참고한 사이트를 도메인별로 모으�
 
 ## 그림의 출처와 이용 조건
 
-수업에서 인용한 그림은 해당 설명 옆에 있습니다. **수업용으로 다시 그린 그림**에는 원문의 개념을 설명하는 새 예시를 썼습니다. 그림에 쓰인 물체, 색, 좌표와 수치는 원문과 다를 수 있습니다. 형상공간, 카메라 투영, 포텐셜 함수는 **3D로 살펴보기**를 눌러 시점을 바꿀 수 있습니다.
+수업에서 인용한 그림은 해당 설명 옆에 있습니다. **수업용으로 다시 그린 그림**에는 원문의 개념을 설명하는 새 예시를 썼습니다. 그림에 쓰인 물체, 색, 좌표와 수치는 원문과 다를 수 있습니다. C-Space, 카메라 투영, 포텐셜 함수는 **3D로 살펴보기**를 눌러 시점을 바꿀 수 있습니다.
 그림 아래의 링크로 원문을 확인할 수 있습니다. 그림을 다른 자료에 다시 실을 때는 다음 조건을 살펴보십시오.
 
-- [Modern Robotics 공개본 첫 쪽](https://hades.mech.northwestern.edu/images/7/7f/MR.pdf#page=1)은 서지 정보를 갖춰 인용하면 저자의 원본 그림을 다시 쓸 수 있다고 밝힙니다. 공개본 전체의 재배포는 제한합니다. 표 2.2의 네 가지 형상공간은 직접 그렸습니다.
+- [Modern Robotics 공개본 첫 쪽](https://hades.mech.northwestern.edu/images/7/7f/MR.pdf#page=1)은 서지 정보를 갖춰 인용하면 저자의 원본 그림을 다시 쓸 수 있다고 밝힙니다. 공개본 전체의 재배포는 제한합니다. 표 2.2의 네 가지 C-Space는 직접 그렸습니다.
 - [Foundations of Computer Vision 저작권 안내](https://visionbook.mit.edu/copyright.html)는 교재 전체에 CC BY-NC-ND 4.0을 적용합니다. 저자가 별도 허락을 받아 실은 자료는 적용 대상에서 제외합니다.
 - 영문 위키백과의 핀홀과 epipolar geometry 그림은 각각 [CC0 1.0](https://creativecommons.org/publicdomain/zero/1.0/)과 [CC BY-SA 3.0](https://creativecommons.org/licenses/by-sa/3.0/) 조건으로 사용했습니다. 원본과 같은 조건으로 WebP 파일을 제공합니다.
 - [극좌표 실습](/lessons/polar-coordinates)에서 쓰는 Wikimedia Commons 원본 SVG와 LibreTexts 원본 PNG 두 개는 각각 저작자가 지정한 이용 조건을 따릅니다. 두 PNG는 비영리 이용으로 한정됩니다. 그림 아래에 저자와 출처, 라이선스를 표시했습니다.
@@ -85,7 +85,7 @@ description: 수업을 만들 때 참고한 사이트를 도메인별로 모으�
   ![양 끝이 열린 구간을 반원으로 구부리고 중심에서 뻗은 반직선으로 반원 위의 각 점을 직선 위의 한 점에 대응시킵니다.](../../packages/widgets/src/modern-robotics/figure-2-9.webp "figure:2.9")
   ![평면 위의 점은 (2, 1), 구면 진자는 경도 30°와 위도 30°, 2R 로봇 팔은 토러스 위의 두 각 (0, π/2), 손잡이는 원기둥 옆면에서 직선 위치 1과 회전각 π/6으로 나타냈습니다. 각 공간의 주황색 점에서 파란 선을 따라가면 첫째 좌표만, 초록 선을 따라가면 둘째 좌표만 바뀝니다.](../../packages/widgets/src/diagrams/table-2-2.svg "figure:table-2.2")
 
-- 틀린 곳(수업 5): 2017년판 25쪽(2.3.1절)은 3차원 공간 속 강체의 형상공간을 $\mathbb{R}^3 \times S^2 \times S^1$로, 28쪽 각주 4는 회전 전체의 공간을 $S^2 \times S^1$로 씁니다. 차원 6은 맞지만 위상이 다릅니다. $SO(3)$는 3차원 실사영공간 $\mathbb{RP}^3$과 위상이 같고 기본군(fundamental group)의 원소가 2개입니다. $S^2 \times S^1$의 기본군은 정수 전체 $\mathbb{Z}$입니다(아래 영문 위키백과 3D rotation group). 영문 위키백과 Configuration space (physics), WPI RBE 550 L06 10쪽, Illinois ECE 470 1강의 5번 슬라이드는 $\mathbb{R}^3 \times SO(3)$로 씁니다. 수업 5는 이 내용을 경고 상자에 실었습니다.
+- 틀린 곳(수업 5): 2017년판 25쪽(2.3.1절)은 3차원 공간 속 강체의 C-Space를 $\mathbb{R}^3 \times S^2 \times S^1$로, 28쪽 각주 4는 회전 전체의 공간을 $S^2 \times S^1$로 씁니다. 차원 6은 맞지만 위상이 다릅니다. $SO(3)$는 3차원 실사영공간 $\mathbb{RP}^3$과 위상이 같고 기본군(fundamental group)의 원소가 2개입니다. $S^2 \times S^1$의 기본군은 정수 전체 $\mathbb{Z}$입니다(아래 영문 위키백과 3D rotation group). 영문 위키백과 Configuration space (physics), WPI RBE 550 L06 10쪽, Illinois ECE 470 1강의 5번 슬라이드는 $\mathbb{R}^3 \times SO(3)$로 씁니다. 수업 5는 이 내용을 경고 상자에 실었습니다.
 - 틀린 곳(수업 5): 27쪽의 "theses choices"는 "these choices"의 오타입니다. 4쪽과 2장 요약(37쪽)은 "implicit parametrization", 2.3.2절은 "implicit representation"이라고 써서 이름이 섞여 있습니다. 수업 5는 implicit representation(암시적 표현)으로 씁니다.
 - 틀린 곳(수업 6): 366쪽은 낙관적인 남은 비용을 쓰면 가장 짧은 경로를 얻는다고 씁니다("Using an optimistic cost-to-go ensures an optimal solution"). Algorithm 10.1의 9행은 CLOSED의 노드를 다시 열지 않으므로, 허용성(admissibility)만으로는 이것이 보장되지 않고 일관성(consistency)이 필요합니다. 노드 네 개의 반례(S와 A 사이 6, S와 B 사이 3, A와 B 사이 2, A와 G 사이 2, $h(B) = 4$, 나머지 $h = 0$)에서 Algorithm 10.1은 비용 8의 경로를 돌려주고, 가장 짧은 경로의 비용은 7입니다. 2026년 12월 8일에 Octave와 저장소의 TypeScript 구현으로 돌려 확인했습니다. 교재가 예로 드는 직선거리와 4방향 격자의 맨해튼 거리는 일관적이라서 교재의 예에는 영향이 없습니다. 수업 6의 반례 절에 실었습니다.
 - 부정확한 곳(수업 6): 366쪽은 남은 비용을 정확히 알면 A*가 꼭 필요한 만큼의 노드만 탐색한다고 씁니다. OPEN에서 값이 같은 노드를 꺼내는 순서에 따라 달라지는 말입니다. 수업 6은 $h$가 작은 노드를 먼저 꺼내므로 경로 위의 노드만 확장합니다.
@@ -97,10 +97,10 @@ description: 수업을 만들 때 참고한 사이트를 도메인별로 모으�
   ![2R 로봇 팔의 격자 경로가 왼쪽 아래 출발점에서 아래쪽 가장자리를 넘어 위쪽에서 이어지고 회색 장애물을 돌아 목표에 닿습니다.](../../packages/widgets/src/modern-robotics/figure-10-10c.webp "figure:10.10(c)")
   ![가운데 목표 칸의 점수는 0입니다. 회색 장애물을 피해 상하좌우로 움직일 때 목표까지 필요한 최소 걸음 수가 각 칸에 적혀 있습니다.](../../packages/widgets/src/modern-robotics/figure-10-11.webp "figure:10.11")
 
-- 수업 5, 6의 Scene: 그림 10.2의 장애물 A, B, C는 삼각형입니다. 수업 5, 6은 원판 장애물을 그리는 Illinois ECE 470 20강을 따랐습니다. 그래서 형상공간 장애물의 모양과 격자점의 개수는 수업의 Scene에서 잰 값이고, 교재 그림과 비교하지 않습니다.
+- 수업 5, 6의 Scene: 그림 10.2의 장애물 A, B, C는 삼각형입니다. 수업 5, 6은 원판 장애물을 그리는 Illinois ECE 470 20강을 따랐습니다. 그래서 C-Space 장애물의 모양과 격자점의 개수는 수업의 Scene에서 잰 값이고, 교재 그림과 비교하지 않습니다.
 - 수업 5, 6의 영상: 2.3.1절(4분 36초), 2.3.2절(3분 51초), 10.2.1절(4분 43초), 10.2.3절(2분 24초), 10.2.4절(9분 25초), 10.4절(4분 25초)입니다. 강의 사이트의 영상 페이지에는 길이가 없어서 2026년 12월 7일에 YouTube의 lengthSeconds 값을 적었습니다. 10.2.1절 영상은 그림 10.2의 연결 성분 세 개가 가장자리를 붙여 어떻게 이어지는지 설명합니다. 10.2.1절 페이지의 주소는 `10-2-c-space-obstacles/`이고 제목은 "10.2.1."로 시작합니다. 2.3.1절 영상은 위상이 같다는 것을 "smoothly deformed"로 말하고, 교재는 "continuously deformed"로 씁니다. 수업은 교재의 정의를 씁니다.
 
-  ![2R 로봇 팔이 삼각형 장애물 A, B, C를 피하는 동안의 자세와 두 joint 각도로 그린 형상공간의 경로가 같은 번호로 이어집니다.](../../packages/widgets/src/modern-robotics/figure-10-2.webp "figure:10.2")
+  ![2R 로봇 팔이 삼각형 장애물 A, B, C를 피하는 동안의 자세와 두 joint 각도로 그린 C-Space의 경로가 같은 번호로 이어집니다.](../../packages/widgets/src/modern-robotics/figure-10-2.webp "figure:10.2")
 
 - 수업 7의 쪽: 수업 7은 3.4절(108\~109쪽), 12.1.7.2절과 예 12.7(480\~481쪽), 12.1.7.3절(482\~483쪽), 12.2.1절(484\~487쪽), 12.2.2절(487\~489쪽), 12.2.3절(489\~491쪽), 정리 12.8(491쪽), 12.2.3.2절(494쪽)을 인용합니다. 2017년판의 PDF 쪽은 인쇄된 쪽에 18을 더한 값입니다. 개정판에서는 그림 12.22가 492쪽, 12.2.3.2절이 496쪽에 있습니다. 2026년 12월 15일에 pdftotext로 뽑은 두 판의 글에서 쪽 머리말과 쪽 끝의 판 표시로 확인했습니다.
 - 수업 7과 정오표: 2026년 12월 15일에 두 정오표를 다시 끝까지 읽었습니다. 2017년판 정오표의 12장 항목은 세 개입니다. 예 12.4의 렌치 성분을 $(f_x, f_y, m_z)$ 순서로 잘못 적었다는 것(맞는 순서는 $(m_z, f_x, f_y)$), 그림 12.14 설명의 "rotation if possible"("rotation is possible"이 맞음), 온라인판 예 12.11의 문장입니다. 개정판 정오표에는 12장 항목이 없습니다. 수업 7이 인용한 식 (3.93), (12.14), (12.16), 예 12.7, 그림 12.18, 12.19, 12.22, 정리 12.8에 해당하는 항목은 없습니다.
@@ -300,8 +300,8 @@ description: 수업을 만들 때 참고한 사이트를 도메인별로 모으�
 - Inverse kinematics: Generic solutions 절(analytic solution), Ortho-parallel basis and a spherical wrist 절, Numerical solutions 절(Jacobian inverse technique, heuristic methods)로 이루어져 있습니다. Jacobian inverse technique 절은 자코비안의 Moore-Penrose pseudoinverse로 $\Delta x \approx J_p^+(x_0)\Delta p$를 반복합니다. 교재 6.2절의 식 (6.6)(230쪽)과 같은 생각입니다. Ortho-parallel basis 절은 이런 산업용 로봇이 한 자세에 대해 해를 최대 8개 가질 수 있다고 씁니다.
   - 틀린 곳: Generic solutions 절은 "If the DOF of the robot equals or exceeds that of the end effector, for example with a 7-DoF robot with 7 revolute joints, then there exist infinitely many solutions to the IK problem and an analytical solution does not exist."라고 씁니다. 같은 문단은 바로 앞에서 6자유도 로봇을 analytic solution이 있는 예로 들고, 다음 문단은 analytic solver가 주는 해가 유한하다고 씁니다. 해가 무수히 많아지는 대표적인 경우는 로봇의 자유도가 말단장치의 자유도보다 클 때이고, 교재는 이런 로봇 팔을 kinematically redundant하다고 부릅니다(221쪽). 이 문단 끝에는 2026년 2월에 붙은 출처 요청 표시(citation needed)가 있습니다.
 - 수업 5, 6의 문서 여덟 편은 2026년 12월 7일에 MediaWiki API로 받아 읽었습니다. 표의 날짜는 API가 돌려준 그 판의 저장 시각(UTC)입니다. Heuristic (computer science)(판 1356039027, 2026-05-25)도 읽었지만 수업에 링크하지 않았습니다.
-- Configuration space (physics): 강체의 형상공간을 $\mathbb{R}^3 \times SO(3)$로 씁니다. 수업 5가 교재 25쪽의 $\mathbb{R}^3 \times S^2 \times S^1$을 고치는 근거의 하나입니다.
-  - 틀린 곳: Robotic arm 문단은 End-effector가 닿을 수 있는 위치의 집합도 configuration space라고 부를 수 있다고 씁니다("the set of reachable positions by a robot's end-effector"). 교재 2.5절(33쪽)은 이 집합을 workspace라고 부르고 형상공간과 구별합니다. 같은 문단의 holonomy라는 말도 이 뜻과 맞지 않게 쓰였다고 판단합니다. 수업 5의 더 읽을거리에 이 차이를 적었습니다.
+- Configuration space (physics): 강체의 C-Space를 $\mathbb{R}^3 \times SO(3)$로 씁니다. 수업 5가 교재 25쪽의 $\mathbb{R}^3 \times S^2 \times S^1$을 고치는 근거의 하나입니다.
+  - 틀린 곳: Robotic arm 문단은 End-effector가 닿을 수 있는 위치의 집합도 C-Space라고 부를 수 있다고 씁니다("the set of reachable positions by a robot's end-effector"). 교재 2.5절(33쪽)은 이 집합을 workspace라고 부르고 C-Space와 구별합니다. 같은 문단의 holonomy라는 말도 이 뜻과 맞지 않게 쓰였다고 판단합니다. 수업 5의 더 읽을거리에 이 차이를 적었습니다.
 - 3D rotation group: $SO(3)$가 3차원 실사영공간과 위상이 같고 기본군의 원소가 2개라는 것을 확인하는 데 썼습니다.
 - Metric space: Definition 절의 네 조건, 맨해튼, 유클리드, 체비쇼프 거리, 평면에서의 부등식 $d_\infty \le d_2 \le d_1 \le 2d_\infty$, 그래프의 shortest-path distance를 수업 6에 썼습니다.
   - 문서 안에서 다른 곳: Pseudometrics 절은 둘째 조건을 identity of indiscernibles라고 부르고, Definition 절은 Positivity라고 부릅니다. 이 문서의 topologically equivalent는 두 메트릭에 관한 말이고, 교재 2.3.1절의 topologically equivalent는 두 공간에 관한 말입니다.
@@ -311,7 +311,7 @@ description: 수업을 만들 때 참고한 사이트를 도메인별로 모으�
   - 틀린 곳: 첫 문단은 휴리스틱이 최적이라는 보장 없이 쓸 만한 방법이라고 쓰지만, 다른 문단은 "Heuristics are strategies based on rules to generate optimal decisions, like the anchoring effect"라고 써서 서로 맞지 않습니다.
 - A* search algorithm: 의사 코드 아래의 문장(허용적이지만 일관적이지 않은 휴리스틱에서는 다시 여는 것이 가장 짧은 경로를 보장하는 데 꼭 필요하다는 것)을 수업 6의 반례 절에 인용했습니다. 교재 366쪽의 문장과 다른 곳은 위 교재 절에 적었습니다.
 - Admissible heuristic, Consistent heuristic: 두 정의와 "While all consistent heuristics are admissible, not all admissible heuristics are consistent."를 수업 6에 썼습니다. Consistent heuristic 문서는 $h(G) = 0$도 조건에 넣습니다.
-- [가상 퍼텐셜 필드 실습](/lessons/virtual-potential-fields)에서는 Motion planning 문서를 고정 링크로 받아 끝까지 읽었습니다. Artificial potential fields 절에서 목표 바깥의 지역 최솟값과 최단 경로를 보장하지 못하는 한계를 확인했습니다. Free space 절과 Obstacle space 절의 장애물 영역 설명이 서로 맞지 않습니다. 형상공간에서 자유 공간의 여집합이 장애물 영역입니다.
+- [가상 퍼텐셜 필드 실습](/lessons/virtual-potential-fields)에서는 Motion planning 문서를 고정 링크로 받아 끝까지 읽었습니다. Artificial potential fields 절에서 목표 바깥의 지역 최솟값과 최단 경로를 보장하지 못하는 한계를 확인했습니다. Free space 절과 Obstacle space 절의 장애물 영역 설명이 서로 맞지 않습니다. C-Space에서 자유 공간의 여집합이 장애물 영역입니다.
 - [LQR과 MPC 보충 수업](/lessons/lqr-mpc)을 위해 두 문서의 HTML과 수식을 끝까지 읽고 판 번호와 절의 링크를 대조했습니다.
   - Linear-quadratic regulator의 Model predictive control 절은 유한 구간 LQR에서 첫 입력만 실행하고 구간을 옮겨 다시 푸는 방법을 MPC의 한 형태로 설명합니다. 유한 구간에서는 남은 구간 수에 따라 피드백 이득을 바꿀 수 있습니다.
   - Model predictive control의 MPC vs. LQR 절은 LQR이 입력 주파수와 오차 사이의 균형을 잡는다고 적습니다. 표준 LQR의 $u^{\mathsf T}Ru$는 입력의 크기에 주는 비용입니다. 입력 변화량에 주는 비용은 별도로 정합니다. 안정성과 최적성은 모델, 비용, 제약과 예측 길이를 확인한 뒤 비교해야 합니다.
@@ -434,7 +434,7 @@ MIT OpenCourseWare입니다.
 
 - MIT CSAIL에 올라온 Thomas Cohn, Mark Petersen, Max Simchowitz, Russ Tedrake의 [Non-Euclidean motion planning with graphs of geodesically convex sets](https://groups.csail.mit.edu/robotics-center/public_papers/Cohn24a.pdf)입니다. _The International Journal of Robotics Research_의 2024년 온라인 공개판입니다. [DOI 10.1177/02783649241302419](https://doi.org/10.1177/02783649241302419)입니다. [2쪽](https://groups.csail.mit.edu/robotics-center/public_papers/Cohn24a.pdf#page=2)에서 저자들은 [RSS 2023 학회판](https://doi.org/10.15607/RSS.2023.XIX.057)([arXiv:2305.06341v2](https://arxiv.org/abs/2305.06341v2))에 곡률이 있는 공간을 작은 평면 조각으로 근사하는 방법을 추가했다고 밝힙니다. 2026년 12월 17일에 curl로 PDF를 받고 pdftotext로 부록을 포함한 23쪽을 읽었습니다. pdftoppm으로 수식과 도식을 확인했습니다. 쪽수는 MIT의 PDF를 따릅니다.
 - [3쪽 식 (3), (4)](https://groups.csail.mit.edu/robotics-center/public_papers/Cohn24a.pdf#page=3)는 경로의 길이와 두 점 사이의 거리를 구분합니다. 측지선(geodesic)을 짧게 잘라 보면 그 구간이 두 끝점을 잇는 최단 경로입니다. 길게 이어 가면 더 짧은 길이 있을 수 있습니다. [4쪽 3.2절](https://groups.csail.mit.edu/robotics-center/public_papers/Cohn24a.pdf#page=4)에서 쓰는 볼록 영역은 안의 두 점을 고르면 두 점을 잇는 최단 측지선이 하나뿐이고 그 선이 영역 안에 있어야 합니다.
-- [6쪽 가정 1과 7쪽 가정 2, 식 (17)\~(19)](https://groups.csail.mit.edu/robotics-center/public_papers/Cohn24a.pdf#page=7)에서는 평평한 형상공간의 충돌 없는 부분을 이런 영역들로 덮고 각 영역에 길이를 보존하는 좌표를 씁니다. 그래프에서 한 꼭짓점은 한 영역입니다. 두 영역의 닫힘이 만나면 간선으로 잇습니다. 영역마다 직선 구간의 길이를 재고, 다음 영역으로 넘어갈 때 같은 형상을 두 좌표로 표시합니다. [9쪽 식 (23)](https://groups.csail.mit.edu/robotics-center/public_papers/Cohn24a.pdf#page=9)에서 회전 범위에 제한이 없는 joint의 각도에는 $2\pi$의 정수배를 더할 수 있습니다. 안전하다고 확인한 부분만 덮었다면 최적화 범위도 그 안으로 제한됩니다. 7쪽의 완화 문제를 풀고 후보를 뽑는 방법은 최적해를 보장하지 않습니다.
+- [6쪽 가정 1과 7쪽 가정 2, 식 (17)\~(19)](https://groups.csail.mit.edu/robotics-center/public_papers/Cohn24a.pdf#page=7)에서는 평평한 C-Space의 충돌 없는 부분을 이런 영역들로 덮고 각 영역에 길이를 보존하는 좌표를 씁니다. 그래프에서 한 꼭짓점은 한 영역입니다. 두 영역의 닫힘이 만나면 간선으로 잇습니다. 영역마다 직선 구간의 길이를 재고, 다음 영역으로 넘어갈 때 같은 형상을 두 좌표로 표시합니다. [9쪽 식 (23)](https://groups.csail.mit.edu/robotics-center/public_papers/Cohn24a.pdf#page=9)에서 회전 범위에 제한이 없는 joint의 각도에는 $2\pi$의 정수배를 더할 수 있습니다. 안전하다고 확인한 부분만 덮었다면 최적화 범위도 그 안으로 제한됩니다. 7쪽의 완화 문제를 풀고 후보를 뽑는 방법은 최적해를 보장하지 않습니다.
 - [12쪽 7.1절과 7.2절](https://groups.csail.mit.edu/robotics-center/public_papers/Cohn24a.pdf#page=12)은 마주 보는 변을 이어 붙인 정사각형에서 움직이는 점 로봇과 회전 joint 다섯 개짜리 평면 로봇 팔을 다룹니다. [22쪽 부록 B.1](https://groups.csail.mit.edu/robotics-center/public_papers/Cohn24a.pdf#page=22)의 두 번째 동작에서는 시간과 경로 길이의 합을 최소화해도 가운데 joint가 한 바퀴 넘게 돕니다. 회전 범위를 임의로 한 바퀴로 제한하면 이런 경로를 놓칩니다.
 - 원문을 확인할 때 주의할 곳입니다.
   - [7쪽 식 (20)](https://groups.csail.mit.edu/robotics-center/public_papers/Cohn24a.pdf#page=7)의 시작점과 도착점에는 역함수가 적혀 있습니다. 식 (21) 바로 아래처럼 형상을 좌표로 바꾸는 $\psi_{v_0}(p)$와 $\psi_{v_K}(q)$를 씁니다.
@@ -527,7 +527,7 @@ MIT 강의가 직접 운영하는 웹 페이지입니다.
 - 자료: 2018년 가을 강의 노트 10편(2018년 9월 6일\~12월 6일, PDF)입니다. 제목은 1 The Doppler Effect and Special Relativity, 2 The Kinematics of a Homogeneously Expanding Universe, 3 The Dynamics of Newtonian Cosmology, 4 More Dynamics of Newtonian Cosmology, 5 Introduction to Non-Euclidean Spaces, 6 Black-Body Radiation and the Early History of the Universe, 7 The Cosmological Constant, 8 Problems of the Conventional (Non-Inflationary) Cosmological Model, 9 The Magnetic Monopole Problem, 10 The New Inflationary Universe입니다.
 - 쓸 곳: 쪽수는 Modern Robotics 2017년판입니다.
   - 노트 2와 3: 같은 팽창을 노트 2는 기구학으로, 노트 3은 중력(gravity)이 정하는 동역학으로 다룹니다. 노트 2는 움직임을 scale factor $a(t)$ 하나로 기술합니다(14쪽). 노트 3은 첫 문장에서 큰 규모의 우주의 동역학은 중력이 정하는 것으로 보인다고 씁니다. 교재가 기구학(4\~6장)을 먼저 다루고 동역학(8장)을 뒤에서 다루는 구분과 같습니다. 수업 1의 더 읽을거리에 넣었습니다.
-  - 노트 5의 18쪽: 좌표계 때문에 북극($\theta = 0$)이나 원점이 특별해 보일 뿐이고 공간 자체에는 특별한 점이 없다고 설명합니다. 교재 2.3.2절(27쪽)도 같은 설명을 합니다. 위도와 경도로 구를 나타내면 극점에 특이점(singularity)이 생깁니다. 이 특이점은 구 자체와 관계가 없고 표현 방법 때문에 생깁니다. 노트 5가 3차원 구를 4차원 Euclidean space에 넣어 정의하는 방법은 교재 28쪽의 implicit representation과 같은 생각입니다. 2장(configuration space)을 다룰 때 씁니다.
+  - 노트 5의 18쪽: 좌표계 때문에 북극($\theta = 0$)이나 원점이 특별해 보일 뿐이고 공간 자체에는 특별한 점이 없다고 설명합니다. 교재 2.3.2절(27쪽)도 같은 설명을 합니다. 위도와 경도로 구를 나타내면 극점에 특이점(singularity)이 생깁니다. 이 특이점은 구 자체와 관계가 없고 표현 방법 때문에 생깁니다. 노트 5가 3차원 구를 4차원 Euclidean space에 넣어 정의하는 방법은 교재 28쪽의 implicit representation과 같은 생각입니다. 2장(Configuration Space)을 다룰 때 씁니다.
   - 노트 10의 식 (10.7), (10.8)(8쪽): 밀도가 일정하면 $\dot{a} = \chi a$가 되고 해는 $a(t) = \text{const} \times e^{\chi t}$입니다. 교재 식 (3.39)(80쪽)의 스칼라 미분방정식과 같은 꼴입니다. 수업 2의 첫 절과 이어집니다. 다만 이 식을 이해하려면 앞의 노트 9편이 필요하므로 수업에는 넣지 않았습니다.
   - 노트 1의 Doppler 효과와 노트 2의 comoving 좌표(14쪽)는 교재와 이어지는 곳이 약합니다. comoving 좌표에서는 팽창을 따라 움직이는 물체가 정지해 있습니다. 교재 3.1절(62쪽)의 "all frames are stationary"는 매 순간 물체와 겹치는 정지 좌표계를 쓴다는 뜻으로, 서로 다른 개념입니다. 수업에는 옮기지 않습니다.
 - 틀린 곳:
@@ -923,7 +923,7 @@ Ultralytics의 웹사이트와 문서 사이트입니다.
 
 - Thomas Cohn, Mark Petersen, Max Simchowitz, Russ Tedrake의 [Non-Euclidean Motion Planning with Graphs of Geodesically-Convex Sets](https://arxiv.org/abs/2305.06341)입니다. [arXiv:2305.06341v2](https://arxiv.org/pdf/2305.06341v2)(2023년 5월 11일), DOI [10.48550/arXiv.2305.06341](https://doi.org/10.48550/arXiv.2305.06341)입니다. 2026년 12월 17일에 curl로 초록과 PDF를 받았습니다. pdftotext로 부록까지 14쪽을 읽고 pdftoppm으로 수식과 그림을 대조했습니다. 아래 쪽수는 이 PDF 기준입니다.
   - [3쪽 III-A, III-B절](https://arxiv.org/pdf/2305.06341v2#page=3) 식 (2)는 속력의 적분으로 경로의 길이를 잽니다. 측지선(geodesic)은 짧은 구간마다 최단 경로를 일정한 속력으로 따라갑니다. 두 점 사이의 최단 측지선이 하나뿐이고 그 선분 전체가 집합 안에 있으면 이 논문에서 말하는 강한 측지 볼록성(strong geodesic convexity)을 만족합니다. 이 조건은 집합 안의 모든 두 점에 대해 성립해야 합니다.
-  - [5쪽 VI-A절 식 (10), (11)](https://arxiv.org/pdf/2305.06341v2#page=5)은 평탄한 형상공간을 길이가 보존되도록 여러 조각으로 펼쳐 각 선분의 길이를 구합니다. 이웃한 두 조각에서는 같은 형상을 서로 다른 좌표로 표시할 수 있습니다. 두 선분을 이을 때는 앞 선분 끝점을 다음 조각의 좌표로 바꿔 다음 선분의 시작점과 비교합니다.
+  - [5쪽 VI-A절 식 (10), (11)](https://arxiv.org/pdf/2305.06341v2#page=5)은 평탄한 C-Space를 길이가 보존되도록 여러 조각으로 펼쳐 각 선분의 길이를 구합니다. 이웃한 두 조각에서는 같은 형상을 서로 다른 좌표로 표시할 수 있습니다. 두 선분을 이을 때는 앞 선분 끝점을 다음 조각의 좌표로 바꿔 다음 선분의 시작점과 비교합니다.
   - [6쪽 VI-B절](https://arxiv.org/pdf/2305.06341v2#page=6)은 자유공간의 일부만 덮으면 그 안에서만 최적 경로를 찾을 수 있다고 설명합니다. [7쪽 VII-A절](https://arxiv.org/pdf/2305.06341v2#page=7)의 점 로봇은 마주 보는 변을 붙인 정사각형에서 반대쪽으로 넘어갑니다. [14쪽 부록 B.1](https://arxiv.org/pdf/2305.06341v2#page=14)의 평면 로봇 팔 두 번째 예에서는 최적 경로를 따라갈 때도 가운데 joint가 한 바퀴 넘게 돕니다.
   - 5쪽 식 (12) 바로 아래의 연결 조건은 식 (11), (13)처럼 양쪽에 역함수를 써야 합니다. $0\le i<K$에서 $\psi_i^{-1}(x_{i,1})=\psi_{i+1}^{-1}(x_{i+1,0})$입니다. [13쪽 부록 A.1](https://arxiv.org/pdf/2305.06341v2#page=13)에서는 두 점 사이의 거리가 모두 유한하면 완비라고 적었지만, 완비성은 모든 코시 수열(Cauchy sequence)이 그 공간 안에서 수렴한다는 뜻입니다. 예를 들어 열린 구간 $(0,1)$에서 $1/2,1/3,\ldots$의 극한 0은 구간에 없습니다. 같은 쪽 부록 A.3의 마지막 문장은 국소 최솟값이라고 썼지만 바로 앞 부등식에서는 가운데 값이 양 끝값보다 큽니다. 이것만으로도 볼록함수의 중점 조건이 깨집니다.
 
@@ -963,7 +963,7 @@ WPI(Worcester Polytechnic Institute)의 강의 자료입니다.
 - 강의: RBE 550 Motion Planning입니다. 강사는 Jane (Zhi) Li입니다.
 - 고른 학기: 2018년 봄입니다. [L06 Configuration Space](https://users.wpi.edu/~zli11/teaching/rbe550_2018/LectureSlide_PDF/L06-Cspace.pdf)(2018년 1월 31일, 40쪽)와 [L07 Discrete Planning](https://users.wpi.edu/~zli11/teaching/rbe550_2018/LectureSlide_PDF/L07-DiscretePlanning.pdf)(2018년 2월 2일, 57쪽)을 씁니다. 같은 디렉터리의 L01\~L20이 빠짐없이 HTTP 200으로 열리고, L20의 쪽 아래 날짜는 2018년 4월 27일까지 이어집니다. 강의 페이지(`rbe550_2018.html`)는 비어 있고 과제는 올라와 있지 않습니다.
 - 다른 학기: 2017년 봄의 [3-Cspace](https://users.wpi.edu/~zli11/teaching/rbe550_2017/slides/3-Cspace.pdf)(2017년 1월 20일, 32쪽)와 4-Discrete Planning(41쪽)을 비교했습니다. 2018년판은 Minkowski sum $A \oplus B = \{a + b \mid a \in A, b \in B\}$, 위상동형(homeomorphism) 슬라이드, 거리 그림, 이산화를 더했고, 퍼텐셜 함수 복습, L1, L2, L∞ 식, 아래의 틀린 32쪽을 뺐습니다. 그래서 2018년판을 인용합니다.
-- 수업 5, 6에 쓴 곳: L06 10쪽($\mathbb{R}^3 \times SO(3)$), 29쪽(homeomorphism), 31쪽(형상공간의 메트릭 조건), L07 38쪽과 41\~43쪽(다익스트라 알고리즘, greedy best-first search, A*)입니다.
+- 수업 5, 6에 쓴 곳: L06 10쪽($\mathbb{R}^3 \times SO(3)$), 29쪽(homeomorphism), 31쪽(C-Space의 메트릭 조건), L07 38쪽과 41\~43쪽(다익스트라 알고리즘, greedy best-first search, A*)입니다.
 - 틀린 곳:
   - L07 44쪽은 허용적인 휴리스틱을 "never overestimate the true cost-to-come"으로 정의합니다. 목표까지 남은 비용이므로 cost-to-go가 맞습니다. 2017년판 4-Discrete Planning 30쪽은 "cost to reach the goal from x"로 맞게 썼습니다. 두 해 모두 $h(x) < h^*(x)$는 $\le$, "$h(x) > 0$ (so $h(G) = 0$ …)"는 $\ge$가 맞습니다. 수업 6은 이 쪽을 인용하지 않습니다.
   - L07 35쪽(2017년판 21쪽)은 BFS가 가장 짧은 경로를 찾는다고 씁니다. 모든 엣지의 비용이 같을 때만 맞습니다(교재 10.2.4.2절).
@@ -986,7 +986,7 @@ University of Illinois Urbana-Champaign의 강의 사이트입니다.
 - 수업 5, 6에 쓴 곳: [1강](https://publish.illinois.edu/ece470-intro-robotics/files/2026/08/ECE470FA26Lec1.pdf)(8월 27일, 34쪽)의 5번 슬라이드, [2강](https://publish.illinois.edu/ece470-intro-robotics/files/2026/08/ECE470FA26Lec2.pdf)(9월 1일, 21쪽)의 3번 슬라이드, [20강](https://publish.illinois.edu/ece470-intro-robotics/files/2026/11/ECE470FA26Lec20.pdf)(11월 10일, 22쪽)의 3, 5, 6, 11, 13, 14, 18번 슬라이드, [21강](https://publish.illinois.edu/ece470-intro-robotics/files/2026/11/ECE470FA26Lec21.pdf)(11월 12일, 26쪽)입니다. 수업 5, 6의 원판 장애물은 20강의 5\~7번 슬라이드를 따랐습니다.
 - 슬라이드 번호: 슬라이드 아래에 찍힌 번호입니다. 표지 때문에 PDF의 쪽 번호와 다를 수 있습니다.
 - 틀린 곳:
-  - 2강 4번 슬라이드는 $\mathbb{R}^n$과 위상이 같지 않은 형상공간에는 어디서나 연속이고 일대일인 명시적 매개변수화가 없다고 씁니다. 지나친 말입니다. $[0, 2\pi)$에서 $\theta \mapsto (\cos\theta, \sin\theta)$는 연속이고 일대일이며, 끊기는 것은 역함수입니다. $\mathbb{R}^1 \times S^1$은 원점을 뺀 평면과 같아서 좌표 한 장으로 덮을 수 있습니다. 맞는 말은 "경계가 없는 콤팩트 다양체(예: $S^1$, $T^2$, $S^2$, $SO(3)$)는 $\mathbb{R}^n$의 열린 집합으로 가는 좌표 한 장(양쪽으로 연속인 사상)으로 덮을 수 없다"입니다. 3번 슬라이드의 "S¹ × S¹ ≠ S². This is why angle coordinates wrap around"도 원인과 결과를 느슨하게 이었습니다.
+  - 2강 4번 슬라이드는 $\mathbb{R}^n$과 위상이 같지 않은 C-Space에는 어디서나 연속이고 일대일인 명시적 매개변수화가 없다고 씁니다. 지나친 말입니다. $[0, 2\pi)$에서 $\theta \mapsto (\cos\theta, \sin\theta)$는 연속이고 일대일이며, 끊기는 것은 역함수입니다. $\mathbb{R}^1 \times S^1$은 원점을 뺀 평면과 같아서 좌표 한 장으로 덮을 수 있습니다. 맞는 말은 "경계가 없는 콤팩트 다양체(예: $S^1$, $T^2$, $S^2$, $SO(3)$)는 $\mathbb{R}^n$의 열린 집합으로 가는 좌표 한 장(양쪽으로 연속인 사상)으로 덮을 수 없다"입니다. 3번 슬라이드의 "S¹ × S¹ ≠ S². This is why angle coordinates wrap around"도 원인과 결과를 느슨하게 이었습니다.
   - 20강 2, 6번 슬라이드와 21강 2, 19번 슬라이드는 시간 스케일링(time scaling)을 "Lecture 17"에서 찾으라고 씁니다. 그 내용의 덱은 제목이 "Lecture 15 | Trajectory Generation"이고, 16강과 17강 파일은 없으며, "Lecture 15"라는 제목의 덱이 두 개입니다. 일정표의 주 번호는 2에서 5로 건너뛰고, "9.28"을 화요일로 적었지만 2026년 9월 28일은 월요일입니다.
   - 2025년 가을 필기본 1쪽의 "then is the C-space is ℝⁿ?"는 문장이 깨졌습니다. 8쪽은 1816년의 Rodrigues formula를 Ivory–Jacobi formula와 함께 적었는데, 이것은 Legendre 다항식의 공식입니다. 손글씨로 이은 exponential coordinates의 회전 공식과는 다른 공식입니다.
 - 가져오는 방법: 2026년 12월 7일에 학습자 PC에서 curl로 받아 pypdfium2로 글을 뽑았습니다. 인용한 슬라이드는 쪽 그림을 렌더링해 확인했습니다.
@@ -997,7 +997,7 @@ University of Chicago 수학과의 여름 연구 프로그램(VIGRE REU) 논문 
 수업 5를 만들며 2026년 12월 7일에 추가했습니다.
 
 - 자료: Emily Mackevicius, [Configuration Spaces](https://math.uchicago.edu/~may/VIGRE/VIGRE2009/REUPapers/Mackevicius.pdf)(2009년, PDF 2009년 8월 21일, 11쪽)입니다. 학생 논문이고 동료 심사(peer review)를 거치지 않았습니다.
-- 수업 5에 쓴 곳: 4절(9\~10쪽)의 구성만 씁니다. 원 위의 점 두 개의 형상공간은 마주 보는 변을 붙인 정사각형(2차원 토러스)이고, 점 세 개이면 마주 보는 면을 붙인 정육면체(3차원 토러스)입니다.
+- 수업 5에 쓴 곳: 4절(9\~10쪽)의 구성만 씁니다. 원 위의 점 두 개의 C-Space는 마주 보는 변을 붙인 정사각형(2차원 토러스)이고, 점 세 개이면 마주 보는 면을 붙인 정육면체(3차원 토러스)입니다.
 - 틀린 곳:
   - 9쪽의 "n distinct points is a n-torus"는 초록처럼 이름이 붙고 겹쳐도 되는 점으로 읽어야 맞습니다. 점이 서로 달라야 하면 대각선을 빼야 해서 토러스가 되지 않습니다. 영문 위키백과 Configuration space (physics)가 restricted configuration space라고 부르는 경우입니다.
   - Remark 4.5는 지나치게 일반화합니다. 토러스로 덮이는 것은 경계가 없는 평평한(flat) 다양체뿐이고, 같은 논문의 Construction 4.3은 경계가 있는 Möbius 띠를 만듭니다. "Three-Dimentional"은 오타이고, "fiber product"는 "fiber sum"이 맞습니다.

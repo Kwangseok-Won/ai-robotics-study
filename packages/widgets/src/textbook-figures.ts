@@ -237,7 +237,7 @@ export const figures = {
       image: figure102,
       width: 1443,
       height: 630,
-      alt: "2R 로봇 팔이 삼각형 장애물 A, B, C를 피하는 동안의 자세와 두 joint 각도로 그린 형상공간의 경로가 같은 번호로 이어집니다.",
+      alt: "2R 로봇 팔이 삼각형 장애물 A, B, C를 피하는 동안의 자세와 두 joint 각도로 그린 C-Space의 경로가 같은 번호로 이어집니다.",
     },
   ]),
   "10.10(a)": modernRobotics("그림 10.10(a)", 371, [
