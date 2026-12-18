@@ -218,3 +218,13 @@ mjx-container[display="true"] {
 mjx-container svg {
   max-width: none;
 }
+
+/* Fit long inline formulas inside narrow list items without stretching the page. */
+mjx-container:not([display]),
+mjx-container:not([display]) > svg {
+  max-width: 100%;
+}
+
+mjx-container:not([display]) > svg {
+  height: auto;
+}

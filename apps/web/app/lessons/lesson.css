@@ -68,6 +68,16 @@
   max-width: none;
 }
 
+/* Fit long inline formulas inside narrow list items without stretching the page. */
+.lesson mjx-container:not([display]),
+.lesson mjx-container:not([display]) > svg {
+  max-width: 100%;
+}
+
+.lesson mjx-container:not([display]) > svg {
+  height: auto;
+}
+
 /* Markdown tables (glossary, answers) scroll sideways instead of widening the page on phones. */
 .lesson > table,
 .lesson details > table {
