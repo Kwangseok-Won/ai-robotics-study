@@ -45,11 +45,19 @@ it.each(reference)(
   }
 )
 
+const read = (path: string) =>
+  readFileSync(new URL(`../../../${path}`, import.meta.url), "utf8")
+    .replaceAll("\r\n", "\n")
+    .trimEnd()
+const lesson = read("content/lessons/riccati.mdx")
+
+it.each(["m", "sce"])("embeds the runnable riccati_poles.%s script", (ext) => {
+  const path = `content/lessons/code/riccati_poles.${ext}`
+  const embedded = lesson.split(`title="${path}"\n`)[1]?.split("\n```")[0]
+  expect(embedded).toBe(read(path))
+})
+
 it("reproduces the root table in the two-language example", () => {
-  const lesson = readFileSync(
-    new URL("../../../content/lessons/riccati.mdx", import.meta.url),
-    "utf8"
-  ).replaceAll("\r\n", "\n")
   expect(reference.map((row) => row.a)).toEqual([-1, 0, 1])
   const table = reference.map(({ a }) =>
     [
