@@ -2,6 +2,8 @@
 
 import { useEffect, useId, useRef, useState, type KeyboardEvent } from "react"
 import {
+  SEARCH_LIMIT,
+  MAX_QUERY_LENGTH,
   highlighted,
   lessonUrl,
   localSearch,
@@ -47,7 +49,8 @@ function useResults(baseUrl: string, remote: boolean, query: string) {
             body: JSON.stringify({ q: query }),
             signal: AbortSignal.any([signal, timeout]),
           })
-          if (!signal.aborted) setResult({ query, items })
+          if (!signal.aborted)
+            setResult({ query, items: items.slice(0, SEARCH_LIMIT) })
           return
         } catch {
           if (signal.aborted) return
@@ -217,7 +220,7 @@ export function LessonSearch({
               }
               placeholder="수업 제목과 본문 검색"
               autoComplete="off"
-              maxLength={80}
+              maxLength={MAX_QUERY_LENGTH}
               spellCheck={false}
               value={value}
               onChange={(e) => change(e.currentTarget.value)}
@@ -248,8 +251,8 @@ export function LessonSearch({
                       : "") +
                     (!items.length
                       ? "일치하는 내용이 없습니다. 다른 검색어를 입력하세요."
-                      : items.length === 20
-                        ? "관련도순 상위 20개"
+                      : items.length === SEARCH_LIMIT
+                        ? "관련도순 상위 " + items.length + "개"
                         : "검색 결과 " + items.length + "개")}
           </div>
           {!query && (

@@ -1,5 +1,6 @@
 import { expect, it } from "vitest"
 import {
+  SEARCH_LIMIT,
   highlighted,
   lessonUrl,
   localSearch,
@@ -64,4 +65,15 @@ it("builds site-local links including the intro page and rejects malformed recor
     [{ ...rrrp, title: 42 }],
   ])
     expect(() => parseSections(bad)).toThrow()
+})
+
+it("caps broad queries after ranking, including strong matches late in the index", () => {
+  const rows = Array.from({ length: SEARCH_LIMIT + 3 }, (_, i) => ({
+    ...page,
+    slug: "page-" + i,
+    text: "RRRP",
+  }))
+  const hits = localSearch([...rows, rrrp])("RRRP")
+  expect(hits).toHaveLength(SEARCH_LIMIT)
+  expect(hits[0]).toBe(rrrp)
 })

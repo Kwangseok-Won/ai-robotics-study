@@ -1,3 +1,9 @@
+import limits from "./search-limits.json"
+
+// Keep browser search, status text and the optional OpenSearch service in sync.
+export const SEARCH_LIMIT = limits.maxResults
+export const MAX_QUERY_LENGTH = limits.maxQueryLength
+
 // This is the public data contract for both the static file and the search API.
 // Build the link here so a search response cannot send a reader off site.
 export interface SearchSection {
@@ -101,7 +107,7 @@ export function localSearch(sections: SearchSection[]) {
     }
     return hits
       .sort((a, b) => b.score - a.score)
-      .slice(0, 20)
+      .slice(0, SEARCH_LIMIT)
       .map((h) => h.section)
   }
 }

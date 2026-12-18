@@ -91,7 +91,7 @@ class OpenSearchTests(unittest.TestCase):
         self.assertEqual(data.search("칼만 필터 *:*"), [ROW])
         method, path, body = data.client.request.call_args.args
         self.assertEqual((method, path), ("POST", data.path + "/_search"))
-        self.assertEqual(body["size"], 20)
+        self.assertEqual(body["size"], search.LIMIT)
         self.assertFalse(body["_source"])
         clauses = body["query"]["bool"]["filter"]
         self.assertIn("context", clauses[0]["multi_match"]["fields"])
@@ -134,7 +134,7 @@ class SearchApiTests(unittest.TestCase):
             [],
             {"q": {}},
             {"q": " "},
-            {"q": "a" * 81},
+            {"q": "a" * (search.MAX_QUERY_LENGTH + 1)},
             {"q": "x", "size": 10},
         ):
             self.assertEqual(self.post(body)[0], 400)

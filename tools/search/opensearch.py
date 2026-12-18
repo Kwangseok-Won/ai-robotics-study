@@ -13,7 +13,14 @@ from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
 from pathlib import Path
 from urllib.parse import urlsplit
 
-LIMIT = 20
+# Public limits are shared with the search dialog and static ranking code.
+LIMITS = json.loads(
+    (
+        Path(__file__).resolve().parents[2] / "packages/widgets/src/search-limits.json"
+    ).read_bytes()
+)
+LIMIT = LIMITS["maxResults"]
+MAX_QUERY_LENGTH = LIMITS["maxQueryLength"]
 # A sequence of single-character tokens searched as a phrase matches Korean
 # words across spaces and before particles, without a language-specific plugin.
 MAPPING = {
@@ -206,7 +213,11 @@ class SearchHandler(BaseHTTPRequestHandler):
             if not isinstance(body, dict) or set(body) != {"q"}:
                 return self.reply(400)
             query = body["q"]
-            if not isinstance(query, str) or not query.strip() or len(query) > 80:
+            if (
+                not isinstance(query, str)
+                or not query.strip()
+                or len(query) > MAX_QUERY_LENGTH
+            ):
                 return self.reply(400)
             query.encode()  # Reject unpaired surrogate escapes.
         except (ValueError, RecursionError):
