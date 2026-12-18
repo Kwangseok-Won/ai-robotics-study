@@ -66,6 +66,7 @@ $$
 
 ## 보충 수업
 
+- [비유클리드 기하와 로봇의 최단 경로](/lessons/non-euclidean)
 - [SLAM으로 로봇 위치와 지도 함께 추정하기](/lessons/slam)
 - [칼만 필터로 로봇 위치 보정하기](/lessons/kalman-filter)
 - [파티클 필터로 로봇 위치 추정하기](/lessons/particle-filter)

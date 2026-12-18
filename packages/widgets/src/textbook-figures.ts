@@ -1,3 +1,4 @@
+import cohnCharts from "./diagrams/cohn-charts.svg"
 import ukf34 from "./diagrams/ukf-3-4.svg"
 import ukf1 from "./diagrams/ukf-1.svg"
 import slam5 from "./diagrams/slam-5.svg"
@@ -620,6 +621,25 @@ export const figures = {
         width: 480,
         height: 334,
         alt: "탁자 위에 컵 두 개와 사과 한 개가 있습니다. 오른쪽에서는 위쪽 컵에 파란색, 아래쪽 컵에 초록색, 사과에 주황색을 칠해 물체 세 개를 구분합니다.",
+      },
+    ],
+  },
+  "cohn-charts": {
+    authors: "Thomas Cohn, Mark Petersen, Max Simchowitz, Russ Tedrake",
+    title:
+      "Non-Euclidean motion planning with graphs of geodesically convex sets",
+    publication:
+      "The International Journal of Robotics Research, 2024년 온라인 공개판",
+    href: "https://groups.csail.mit.edu/robotics-center/public_papers/Cohn24a.pdf#page=8",
+    label: "PDF 8쪽 6.2절, 원을 덮는 구간",
+    note: "세 구간이 원 전체를 덮도록 범위를 다시 정했습니다.",
+    illustration: true,
+    panels: [
+      {
+        image: cohnCharts,
+        width: 480,
+        height: 548,
+        alt: "0°, 120°, 240°를 중심으로 각각 150°인 호를 그리면 이웃한 호가 30°씩 겹칩니다. B와 C가 겹치는 곳의 주황색 점은 B에서 190°, C에서 −170°입니다.",
       },
     ],
   },

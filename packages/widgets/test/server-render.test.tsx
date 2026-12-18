@@ -48,6 +48,8 @@ const WIDGETS: Record<string, () => Promise<ComponentType>> = {
     (await import("../src/friction-pyramid")).FrictionPyramid,
   WrenchCone: async () => (await import("../src/wrench-cone")).WrenchCone,
   LqrHorizon: async () => (await import("../src/lqr-horizon")).LqrHorizon,
+  JointRoutes: async () => (await import("../src/non-euclidean")).JointRoutes,
+  TriangleLab: async () => (await import("../src/non-euclidean")).TriangleLab,
   SlamLab: async () => (await import("../src/slam")).SlamLab,
   KalmanFilter: async () => (await import("../src/kalman-filter")).KalmanFilter,
   ParticleFilter: async () =>

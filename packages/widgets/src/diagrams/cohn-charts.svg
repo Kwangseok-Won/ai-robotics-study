@@ -1,0 +1,57 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="480" height="548" viewBox="0 0 480 548" lang="ko" role="img" aria-labelledby="title desc" font-family="Noto Sans CJK KR, Malgun Gothic, Apple SD Gothic Neo, sans-serif" font-size="18" text-anchor="middle" fill="#172e42">
+  <title id="title">회전 joint의 각도 범위를 겹치는 세 구간으로 나누기</title>
+  <desc id="desc">0°, 120°, 240°를 중심으로 각각 150°인 호를 그리면 이웃한 호가 30°씩 겹칩니다. B와 C가 겹치는 곳의 주황색 점은 B에서 190°, C에서 −170°입니다.</desc>
+  <rect width="480" height="548" fill="white"/>
+  <text x="240" y="29" font-size="20" font-weight="700">호 세 개로 원 덮기 · 한 호에 150°</text>
+  <text x="240" y="58" font-size="17" fill="#4b6479">중심에서 양쪽으로 75°씩 펼치면 30°씩 겹칩니다.</text>
+  <g fill="none">
+    <!-- A: -75° to 75°. Split only the overlaps into two colors. -->
+    <g stroke="#195db2">
+      <path d="M324.85 307.85A120 120 0 0 0 324.85 138.15" stroke-width="24"/>
+      <path d="M272.61 344.71A126 126 0 0 0 329.1 312.1M320.61 142.39A114 114 0 0 0 269.51 112.88" stroke-width="12"/>
+    </g>
+    <!-- B: 45° to 195°. Split only the overlaps into two colors. -->
+    <g stroke="#00735d">
+      <path d="M271.06 107.09A120 120 0 0 0 124.09 191.94" stroke-width="24"/>
+      <path d="M329.1 133.9A126 126 0 0 0 272.61 101.29M129.88 193.49A114 114 0 0 0 129.88 252.51" stroke-width="12"/>
+    </g>
+    <!-- C: 165° to 315°. Split only the overlaps into two colors. -->
+    <g stroke="#7c489d">
+      <path d="M124.09 254.06A120 120 0 0 0 271.06 338.91" stroke-width="24"/>
+      <path d="M118.29 190.39A126 126 0 0 0 118.29 255.61M269.51 333.12A114 114 0 0 0 320.61 303.61" stroke-width="12"/>
+    </g>
+    <path d="M315.66 147.34L334.75 128.25M267.69 119.65L274.68 93.57M136.65 195.31L110.57 188.32M136.65 250.69L110.57 257.68M267.69 326.35L274.68 352.43M315.66 298.66L334.75 317.75" stroke="white" stroke-width="2"/>
+    <path d="M347 223L384 223M186.5 130.34L168 98.29M186.5 315.66L168 347.71" stroke="#172e42" stroke-width="1.6"/>
+    <path d="M97.04 184.69A148 148 0 0 0 97.04 261.31M105.74 187.02L89.32 182.62M105.74 258.98L89.32 263.38" stroke="#4b6479" stroke-width="2"/>
+  </g>
+  <circle cx="360" cy="223" r="5.5" fill="#195db2" stroke="white" stroke-width="2.5"/>
+  <circle cx="180" cy="119.08" r="5.5" fill="#00735d" stroke="white" stroke-width="2.5"/>
+  <circle cx="180" cy="326.92" r="5.5" fill="#7c489d" stroke="white" stroke-width="2.5"/>
+  <text x="420" y="230" font-weight="700" fill="#195db2">A · 0°</text>
+  <text x="124" y="93" font-weight="700" fill="#00735d">B · 120°</text>
+  <text x="90" y="366" font-weight="700" fill="#7c489d">C · 240° (−120°)</text>
+  <text x="57" y="230" font-weight="700">30°</text>
+  <text x="240" y="197" font-weight="700">한 점을 두 각도로</text>
+  <text x="240" y="232" font-size="22" font-weight="700" fill="#ae4b04">190° ≡ −170°</text>
+  <path d="M121.82 243.84L162 243.84" stroke="#ae4b04" stroke-width="2"/>
+  <circle cx="121.82" cy="243.84" r="7" fill="#ae4b04" stroke="white" stroke-width="2.5"/>
+  <rect x="12" y="389" width="456" height="147" rx="12" fill="#eef5fa"/>
+  <text x="240" y="417" font-size="19" font-weight="700">B와 C가 겹치는 30°를 펴서 읽기</text>
+  <path d="M340 454V509" stroke="#ae4b04" stroke-width="2" stroke-dasharray="5 4"/>
+  <g transform="translate(0 454)" fill="#00735d">
+    <text x="36" y="7" font-weight="700">B</text>
+    <text x="119" y="7" text-anchor="end">165°</text>
+    <path d="M135 0H381" stroke="#00735d" stroke-width="7"/>
+    <text x="398" y="7" text-anchor="start">195°</text>
+    <circle cx="340" cy="0" r="7" fill="#ae4b04" stroke="white" stroke-width="2"/>
+    <text x="306" y="-9" font-weight="700" fill="#ae4b04">190°</text>
+  </g>
+  <g transform="translate(0 509)" fill="#7c489d">
+    <text x="36" y="7" font-weight="700">C</text>
+    <text x="119" y="7" text-anchor="end">−195°</text>
+    <path d="M135 0H381" stroke="#7c489d" stroke-width="7"/>
+    <text x="398" y="7" text-anchor="start">−165°</text>
+    <circle cx="340" cy="0" r="7" fill="#ae4b04" stroke="white" stroke-width="2"/>
+    <text x="306" y="-9" font-weight="700" fill="#ae4b04">−170°</text>
+  </g>
+</svg>
