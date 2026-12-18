@@ -13,6 +13,8 @@ import { FrictionConeSide } from "@workspace/widgets/friction-cone-side"
 import { FrictionPyramid } from "@workspace/widgets/friction-pyramid"
 import { WrenchCone } from "@workspace/widgets/wrench-cone"
 import { LessonCode } from "@workspace/widgets/lesson-code"
+import { LqrFeedback } from "@workspace/widgets/lqr-feedback"
+import { LqrSplit } from "@workspace/widgets/lqr-split"
 import { LqrHorizon } from "@workspace/widgets/lqr-horizon"
 import { PolarLab, PolarWall } from "@workspace/widgets/polar"
 import { MahalanobisLab } from "@workspace/widgets/mahalanobis"
@@ -81,6 +83,8 @@ export default {
   FrictionConeSide,
   FrictionPyramid,
   WrenchCone,
+  LqrFeedback,
+  LqrSplit,
   LqrHorizon,
   PotentialField,
   MpcLimits,

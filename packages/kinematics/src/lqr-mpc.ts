@@ -124,3 +124,64 @@ export function jointLimitTrial(
   const revised = measured === null ? null : limitedPlan(measured, limit, exact)
   return { initial, measured, revised }
 }
+
+/** Minimize weightA (a - center)^2 + weightB b^2 subject to a + b = -2. */
+export function jointSplit(effortOnly: boolean) {
+  // For the full cost, 4 + 2a² + (2+a)² + 2b² = 20/3 + 3(a+2/3)² + 2b².
+  const center = effortOnly ? 0 : -2 / 3
+  const weightA = effortOnly ? 1 : 3
+  const weightB = effortOnly ? 1 : 2
+  const a = (weightA * center - 2 * weightB) / (weightA + weightB)
+  const b = -2 - a
+  const level = weightA * (a - center) ** 2 + weightB * b ** 2
+  return {
+    a,
+    b,
+    center,
+    effort: a ** 2 + b ** 2,
+    cost: plan(2, a, b, 0).cost,
+    radiusA: Math.sqrt(level / weightA),
+    radiusB: Math.sqrt(level / weightB),
+  }
+}
+
+/** Known drift only on move one. Each command precedes a fresh symmetric shock. */
+export function jointFeedback(d: number, sigma: number) {
+  if (![-2, 0, 2].includes(d) || ![0, 1, 2].includes(sigma)) {
+    throw new RangeError(
+      "Choose a drift of -2, 0 or 2 and a noise size of 0, 1 or 2."
+    )
+  }
+  // Use the deterministic plan from the shifted state for its inputs only.
+  // The actual first state cost is 4² even when d is nonzero.
+  const { first, second: planned } = jointLqr(4 + d)
+  const shocks = sigma === 0 ? [0] : [-sigma, sigma]
+  const cases = shocks.flatMap((w0) => {
+    const x1 = 4 + first + d + w0
+    const second = -x1 / 2
+    const subtotal = 4 ** 2 + 2 * first ** 2 + x1 ** 2
+    return shocks.map((w1) => {
+      const feedbackEnd = x1 + second + w1
+      const fixedEnd = x1 + planned + w1
+      return {
+        w0,
+        w1,
+        x1,
+        second,
+        feedbackEnd,
+        fixedEnd,
+        feedbackCost: subtotal + 2 * second ** 2 + 2 * feedbackEnd ** 2,
+        fixedCost: subtotal + 2 * planned ** 2 + 2 * fixedEnd ** 2,
+      }
+    })
+  })
+  const mean = (key: "feedbackCost" | "fixedCost") =>
+    cases.reduce((sum, outcome) => sum + outcome[key], 0) / cases.length
+  return {
+    first,
+    planned,
+    cases,
+    feedbackMean: mean("feedbackCost"),
+    fixedMean: mean("fixedCost"),
+  }
+}
