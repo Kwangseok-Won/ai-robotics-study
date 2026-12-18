@@ -381,6 +381,11 @@ description: 수업을 만들 때 참고한 사이트를 도메인별로 모으�
 - [영문 위키백과의 MathJax 문서](https://en.wikipedia.org/w/index.php?title=MathJax&oldid=1388563732)와 위 두 자료를 curl로 받아 끝까지 읽었습니다. 위키백과에서 설명하는 오른쪽 클릭 메뉴는 브라우저에서 MathJax를 실행할 때 쓸 수 있습니다.
 - 공식 사이트의 웹 예제는 MathJax 4를 불러옵니다. 이 수업에서는 두 사이트를 빌드할 때 `rehype-mathjax` 7.1.0이 `mathjax-full` 3.2.1로 수식을 SVG로 변환합니다. [학습 안내](/lessons/)의 식 (4.3)처럼 따로 한 줄을 차지하는 수식은 눌러서 확대하고 원문을 복사할 수 있습니다.
 
+### tanstack.com, www.ag-grid.com, www.npmjs.com, registry.npmjs.org
+
+- 2026년 12월 19일 [TanStack Table의 에이전트 스킬](https://tanstack.com/table/latest/docs/agent-skills)과 [TanStack Charts의 그래프 작성 지침](https://tanstack.com/charts/latest/docs/guides/ai-authoring)을 curl로 읽고 설치된 패키지와 대조했습니다. [LQR과 MPC](/lessons/lqr-mpc), [Riccati 방정식](/lessons/riccati)에서 Table 9.3.1은 주요 시점을 정렬하고 Charts 1.5.1은 모든 시점을 시간순으로 그립니다. 두 모델의 차이는 반올림하기 전에 구합니다.
+- 같은 날 [AG Grid의 React 스킬 안내](https://www.ag-grid.com/react-data-grid/skills/)와 [Community 패키지](https://www.npmjs.com/package/ag-grid-community)를 확인했습니다. npm 소개 페이지는 자동 요청을 차단해 [공식 배포 기록](https://registry.npmjs.org/ag-grid-community/37.0.0)과 배포 파일로 버전과 라이선스를 확인했습니다. 전체 표에는 MIT 라이선스로 제공되는 AG Grid Community 37.0.0을 사용합니다. 시간 검색은 전체 표에만 적용됩니다.
+
 ### floating-ui.com
 
 - [Floating UI의 React 문서](https://floating-ui.com/docs/react)를 curl로 받아 끝까지 읽었습니다. 링크와 그림의 미리보기에 `useFloating`을 씁니다. 미리보기가 열린 동안에는 `autoUpdate`로 화면 크기와 스크롤 위치의 변화를 반영합니다.

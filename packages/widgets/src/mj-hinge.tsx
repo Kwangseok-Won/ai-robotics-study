@@ -11,6 +11,8 @@ import {
   last,
 } from "./mj-hinge-model"
 import { useMjModel, usePlayback } from "./mj-shared"
+import { ServoComparison } from "./servo-comparison"
+import { servoRows } from "./servo-data"
 import { svgCircle, svgLine, svgPoints } from "./svg-number"
 
 type Frame = ReturnType<typeof hingeRun>[number]
@@ -168,10 +170,17 @@ export default function Hinge({
   const [spin, setSpin] = useState(30)
   const speed = tilted ? spin : (control ? controlSpeeds : arcSpeeds)[choice]!
   const sim = useMjModel(mj, hingeXml(lesson))
-  const { step, reset, controls } = usePlayback(last, 1 / last)
+  const { step, reset, controls, setStep } = usePlayback(last, 1 / last)
   const frames = useMemo(
     () => sim && hingeRun(mj, sim, lesson, speed),
     [mj, sim, lesson, speed]
+  )
+  const rows = useMemo(
+    () =>
+      frames && control
+        ? servoRows(frames, (frame) => 4 + speed * frame.time)
+        : null,
+    [control, frames, speed]
   )
   if (!frames) return null
   const frame = frames[step]!
@@ -230,12 +239,12 @@ export default function Hinge({
           )}
           °
         </strong>
-        {control ? (
+        {rows ? (
           <>
             <div>
               속도 명령 {speed.toFixed(3)}°/s · 현재 {frame.speed.toFixed(3)}°/s
             </div>
-            <div>이상적인 오차 {(4 + speed * frame.time).toFixed(3)}°</div>
+            <div>이상적인 오차 {rows[step]!.ideal.toFixed(3)}°</div>
           </>
         ) : (
           <>
@@ -248,6 +257,7 @@ export default function Hinge({
           </>
         )}
       </div>
+      {rows && <ServoComparison rows={rows} step={step} onSeek={setStep} />}
     </>
   )
 }

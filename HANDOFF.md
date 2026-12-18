@@ -2,6 +2,12 @@
 
 마지막 갱신: 2026-12-15 16:40 KST. 작업자: Claude Code 클라우드 세션.
 
+## MuJoCo 실습 데이터 비교 (2026-12-19)
+
+[LQR과 MPC](content/lessons/lqr-mpc.mdx)와 [Riccati 방정식](content/lessons/riccati.mdx)의 MuJoCo 실습에서 **표와 그래프로 차이 비교**를 누르면 이상적 모델과의 차이를 볼 수 있습니다. TanStack Table은 주요 시점을 정렬합니다. TanStack Charts는 전체 곡선을 그립니다. AG Grid Community는 전체 표를 펼칠 때만 불러옵니다. 시간 검색은 그 표에만 적용됩니다. 그래프와 표에서 고른 시각을 재생 위치에 연결했습니다.
+
+[프로젝트 스킬 사용법](README.md#4-ai-에이전트로-작업하기)을 추가했습니다. Codex와 Claude Code의 스킬은 설치한 TanStack 패키지의 문서와 AG Grid의 Community용 지침을 참조합니다. 전역 설정과 기존 에이전트 지침은 유지했습니다. 두 사이트의 정적 빌드와 6개 제어 설정의 계산을 검사했습니다. Riccati 실습에서 끝 가중치가 0이면 1.52초와 1.53초 사이에 두 곡선이 교차합니다.
+
 ## Riccati 방정식 보충 수업 (2026-12-18)
 
 학습자가 보낸 두 Wikipedia 문서, Brown 대학교의 두 강의 페이지와 arXiv:2502.20688v1을 [Riccati 방정식으로 joint의 속도 정하기](content/lessons/riccati.mdx)에 반영했습니다. 초기값에 따른 해와 접선, 남은 시간에 따라 달라지는 이득, 0.01초마다 명령을 갱신하는 MuJoCo의 회전 joint를 비교합니다. Brown 원본은 연결 시간이 초과되어 Mathematica는 2025년, Maple은 2020년의 보관본을 확인했습니다. 예제 4의 방향장을 식에서 다시 그렸습니다.
