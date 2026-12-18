@@ -47,6 +47,8 @@ const WIDGETS: Record<string, () => Promise<ComponentType>> = {
   FrictionPyramid: async () =>
     (await import("../src/friction-pyramid")).FrictionPyramid,
   WrenchCone: async () => (await import("../src/wrench-cone")).WrenchCone,
+  LqrFeedback: async () => (await import("../src/lqr-feedback")).LqrFeedback,
+  LqrSplit: async () => (await import("../src/lqr-split")).LqrSplit,
   LqrHorizon: async () => (await import("../src/lqr-horizon")).LqrHorizon,
   MujocoLab: async () => (await import("../src/mujoco-lab")).MujocoLab,
   PolarLab: async () => (await import("../src/polar")).PolarLab,

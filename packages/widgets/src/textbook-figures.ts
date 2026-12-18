@@ -53,6 +53,7 @@ import yolo1 from "./diagrams/yolo-1.svg"
 import yolo3 from "./diagrams/yolo-3.svg"
 import coco5a from "./diagrams/coco-5a.svg"
 import coco6 from "./diagrams/coco-6.svg"
+import mitLqr from "./reference-figures/mit-lqr-18-1.png"
 import wikiPolar from "./reference-figures/wiki-polar.svg"
 import librePolarNegative from "./reference-figures/libre-polar-negative.png"
 import librePolarConversion from "./reference-figures/libre-polar-conversion.png"
@@ -770,6 +771,26 @@ export const figures = {
         width: 480,
         height: 429,
         alt: "3 m에서 1 m 전진합니다. 이동 오차 분산 Q를 더한 예측 분산 1 m²로 3, 4, 5 m에 세 점을 새로 잡습니다. 세 점에서 구한 거리의 분산에 측정 오차 분산 R을 더하고, 센서값 3 m로 위치를 약 2.806 m로 보정합니다.",
+      },
+    ],
+  },
+  "mit-lqr-18-1": {
+    authors: "Jonathan P. How, Emilio Frazzoli",
+    title: "Feedback Control Systems, Deterministic LQR",
+    publication: "MIT OpenCourseWare 16.30/31, 2010년 가을",
+    href: "https://ocw.mit.edu/courses/16-30-feedback-control-systems-fall-2010/55d0aa6e1e4631a0c3366fb68028ae50_MIT16_30F10_lec18.pdf#page=3",
+    label: "18-3쪽, 그림 1",
+    license: {
+      name: "CC BY-NC-SA 4.0",
+      href: "https://creativecommons.org/licenses/by-nc-sa/4.0/",
+    },
+    note: "© Massachusetts Institute of Technology. 강의 노트에서 그림과 제목을 발췌해 PNG로 변환했습니다.",
+    panels: [
+      {
+        image: mitLqr,
+        width: 808,
+        height: 840,
+        alt: "원점에서 같은 거리의 점을 이은 동심원들 위로 대각선이 지나갑니다. 직선 x + y = −2에서 원점에 가장 가까운 점 (−1, −1)에 빨간 사각형이 있습니다.",
       },
     ],
   },

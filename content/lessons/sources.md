@@ -413,6 +413,14 @@ MIT OpenCourseWare입니다.
 - 틀린 곳: 22강 1.1절은 구 세 개의 교점이 답 2개를 준다는 이유로 대응점 3개의 답이 2개라고 씁니다. 그 전에 세 ray 위의 거리를 푸는 단계에서 답이 여럿 나올 수 있어서, P3P의 답은 최대 4개입니다(영문 위키백과 Perspective-n-Point). 같은 강의의 "2D points in the image plane that correspond to points in the image"는 문장이 어긋났습니다.
 - 가져오는 방법: 2026년 12월 5일 클라우드 세션에서 curl로 받았습니다.
 
+16.30/31 [Feedback Control Systems](https://ocw.mit.edu/courses/16-30-feedback-control-systems-fall-2010/)는 Jonathan P. How와 Emilio Frazzoli의 2010년 가을 강의입니다. [18강 Deterministic LQR](https://ocw.mit.edu/courses/16-30-feedback-control-systems-fall-2010/55d0aa6e1e4631a0c3366fb68028ae50_MIT16_30F10_lec18.pdf)의 PDF 12쪽을 curl로 받아 pdftotext로 읽고 그림과 식을 원본에서 확인했습니다.
+
+- [18-3\~18-4쪽](https://ocw.mit.edu/courses/16-30-feedback-control-systems-fall-2010/55d0aa6e1e4631a0c3366fb68028ae50_MIT16_30F10_lec18.pdf#page=3)은 $x+y=-2$ 위에서 $x^2+y^2$이 최소인 점을 찾습니다. [LQR과 MPC 수업](/lessons/lqr-mpc)에서 두 축을 두 입력으로 읽고, 중간 오차를 포함하면 최적점이 어떻게 옮겨가는지 비교합니다. 아래 그림은 [MIT OCW 이용 조건](https://ocw.mit.edu/terms/)에 따라 그림과 제목 부분을 PNG로 발췌했습니다. [CC BY-NC-SA 4.0](https://creativecommons.org/licenses/by-nc-sa/4.0/)을 적용합니다.
+
+  ![원점에서 같은 거리의 점을 이은 동심원들 위로 대각선이 지나갑니다. 직선 x + y = −2에서 원점에 가장 가까운 점 (−1, −1)에 빨간 사각형이 있습니다.](../../packages/widgets/src/reference-figures/mit-lqr-18-1.png "figure:mit-lqr-18-1")
+
+- [18-5\~18-6쪽](https://ocw.mit.edu/courses/16-30-feedback-control-systems-fall-2010/55d0aa6e1e4631a0c3366fb68028ae50_MIT16_30F10_lec18.pdf#page=5)에서 유한한 종료 시각의 조건 $P(t_f)=P_{t_f}$과 대수 Riccati 방정식을 구분합니다. 일반적인 유한 구간에서는 18-6쪽 방정식의 왼쪽에 $-\dot P$가 옵니다. $P$가 일정할 때 0으로 놓습니다. 18-7쪽 이후의 안정 여유는 연속시간 제어에 관한 결과입니다.
+
 16.323 Principles of Optimal Control은 [LQR과 MPC 보충 수업](/lessons/lqr-mpc)에 썼습니다.
 
 - Jonathan P. How의 2008년 봄 [16강 Model Predictive Control](https://ocw.mit.edu/courses/16-323-principles-of-optimal-control-spring-2008/resources/lec16/)에서 [강의 노트 PDF](https://ocw.mit.edu/courses/16-323-principles-of-optimal-control-spring-2008/d8ed0f43c8fbb7a6ee462942cd1fc511_lec16.pdf) 13쪽을 curl로 받아 pdftotext로 읽고 식을 원본과 대조했습니다.
@@ -459,6 +467,19 @@ MIT OpenCourseWare입니다.
 ### www.math.brown.edu, vivo.brown.edu
 
 - [Thomas F. Banchoff의 Brown 대학교 연구자 소개](https://vivo.brown.edu/display/tbanchof)에서 저서 _Beyond the Third Dimension_과 전자판 제작 계획을 확인했습니다. 2026년 12월 17일에 [9장 세 번째 페이지](https://www.math.brown.edu/tbanchof/Beyond3d/chapter9/section03.html)를 curl로 여러 번 요청했으나 서버 연결 시간이 초과됐습니다(HTTP 503). 해당 절의 본문과 삽화를 확인할 수 없어 수업의 근거에서 제외했습니다.
+
+### lucasjanson.fas.harvard.edu
+
+- Lucas Janson, Harvard CS/Stat 184(0) Introduction to Reinforcement Learning, 2024년 가을. [Optimal Control Theory and the Linear Quadratic Regulator](https://lucasjanson.fas.harvard.edu/courses/5.pdf) 31쪽을 curl로 받고 pdftotext와 원본 식을 대조했습니다.
+- [18쪽](https://lucasjanson.fas.harvard.edu/courses/5.pdf#page=18)은 상태 전이에 더해지는 잡음을 평균 0, 공분산 $\Sigma$인 가우스 분포로 둡니다. [26\~29쪽](https://lucasjanson.fas.harvard.edu/courses/5.pdf#page=26)의 $\Sigma=\sigma^2I$인 경우 다음 비용에 더해지는 기댓값은 $\operatorname{tr}(\sigma^2P_{h+1})$입니다. [LQR과 MPC 실습 4](/lessons/lqr-mpc#실습-4-외란이-생기면-피드백이-매번-이길까)에서는 평균과 분산이 같은 두 값으로 바꿔 모든 경로를 셉니다. 강의의 끝 가중치는 $Q$이고, 실습에서는 앞선 예제와 비교하도록 $p=2$를 씁니다.
+- 23쪽과 26쪽은 $p_h$ 또는 $p_{h+1}$을 벡터로 표시했습니다. $V_h(x)=x^{\mathsf T}P_hx+p_h$에서 가치 함수와 이차항은 모두 실수이며 28쪽의 점화식도 상수항을 실수로 계산합니다. 21쪽에서 남은 비용을 계산하려면 정책에 $H-1$번째 입력까지 포함해야 합니다. 23쪽의 범위를 따릅니다.
+
+### pages.github.berkeley.edu, people.eecs.berkeley.edu
+
+- Shankar Sastry, Forrest Laine, Claire Tomlin, _Optimal control and the linear quadratic regulator_, 2021년 2월 3일. UC Berkeley EE290-005, 2021년 봄 [강의 사이트 PDF](https://pages.github.berkeley.edu/ee290-005/sp21-site/assets/lec/LQR_Tomlin.pdf)와 [Sastry 교수의 자료실 PDF](https://people.eecs.berkeley.edu/~sastry/pubs/Pdfs%20of%202021/SastryOptimal2021.pdf)를 curl로 받았습니다. 파일의 바이트는 다르지만 15쪽 모두 pdftotext로 추출한 내용과 144 dpi로 렌더링한 그림이 일치합니다.
+- [11\~12쪽 식 (44)\~(52)](https://people.eecs.berkeley.edu/~sastry/pubs/Pdfs%20of%202021/SastryOptimal2021.pdf#page=11)는 시간 간격 $h$로 연속 모델을 이산화합니다. 식 (48)\~(49)의 $u=Kx$는 음의 부호를 이득 안에 넣습니다. 수업에서는 $u=-Kx$로 씁니다.
+- [13\~14쪽 식 (53)\~(62)](https://pages.github.berkeley.edu/ee290-005/sp21-site/assets/lec/LQR_Tomlin.pdf#page=13)는 동역학을 등식 제약으로 두고 이차 비용을 최소화합니다. 식 (61) 바로 아래의 설명에는 $Gz=g$라고 쓰였지만 식 (57), (59), (61), (62)에서 $Gz+g=0$이므로 $Gz=-g$입니다. [두 입력을 나누는 예제](/lessons/lqr-mpc#두-입력을-똑같이-나누면-언제-유리할까)에서는 $g=2$를 오른쪽으로 옮겨 $a+b=-2$를 얻습니다.
+- [5쪽 1.2절](https://people.eecs.berkeley.edu/~sastry/pubs/Pdfs%20of%202021/SastryOptimal2021.pdf#page=5)의 보조 변수 $p$에 대한 전개식에서 상태에 대한 비용의 미분 앞에 음의 부호가 필요합니다. $\dot p=-\partial H/\partial x$에서 $H$에 포함된 비용도 함께 미분합니다. 10쪽 식 (35)에서 상태 비용에 해당하는 항은 $-Qx$입니다.
 
 ### groups.seas.harvard.edu
 
