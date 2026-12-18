@@ -33,7 +33,7 @@ Modern Robotics(Northwestern University)와 Deep Learning(deeplearningbook.org)�
 - 회전과 강체 운동의 행렬 지수(matrix exponential): `content/lessons/matrix-exponential.mdx`
 - 로봇 비전(robot vision)과 카메라 기하: `content/lessons/robot-vision.mdx`
 - YOLO 객체 검출(object detection)과 로봇 팔의 역기구학(inverse kinematics): `content/lessons/yolo-robot-arm.mdx`
-- [MuJoCo 실습](content/lessons/mujoco-wasm.mdx)에서는 3R 로봇 팔의 목표 각도를 바꾸고 WebAssembly로 움직임을 계산합니다.
+- 16개 수업의 본문에서 **MuJoCo 불러오기**를 누르면 WebAssembly 엔진이 실행됩니다. [3R 실습](content/lessons/mujoco-wasm.mdx)에서는 세 joint의 목표 각도를 바꿉니다. [YOLO 수업](content/lessons/yolo-robot-arm.mdx#휴대폰에서-rrrp-로봇-팔-움직이기)에서는 저장한 검출 결과로 RRRP 팔을 움직입니다. 나머지 실습에서는 회전, 센서 관측, 충돌, 마찰과 제어를 수업의 계산과 비교합니다.
 - [극좌표 실습](content/lessons/polar-coordinates.mdx)에서는 센서가 읽은 거리와 방향을 월드 좌표로 바꾸고, 로봇의 광선이 벽에 닿는 범위를 찾습니다.
 - [마할라노비스 거리 실습](content/lessons/mahalanobis.mdx)에서는 같은 거리에서 발견한 표지 두 개 중 어느 쪽을 지도와 연결할지 오차 타원과 3D 확률밀도로 비교합니다.
 - [비유클리드 기하 실습](content/lessons/non-euclidean.mdx)에서는 회전 joint가 지날 수 있는 경로를 고르고, 구면·평면·쌍곡평면에서 만든 삼각형의 내각 합을 비교합니다.
@@ -275,6 +275,8 @@ uv --directory apps/yolo-arm run --group detect yolo-arm
 클라우드 작업은 GitHub에 있는 저장소를 받아서 실행합니다. 이 PC에서 고친 내용은 commit과 push를 해야 클라우드에 보입니다.
 
 ### 4.1 Hermes 데스크톱 앱
+
+- Windows의 Hermes Agent를 Codex Cloud에 연결할 때는 [연결 안내](CONNECT.md)를 따릅니다. 클라우드의 SSH 호스트 키가 달라지면 기존 연결의 세션 토큰도 갱신합니다.
 
 - Hermes의 기본 작업 폴더는 `C:\opt\hermes`입니다. 이 폴더에는 AGENTS.md가 없으므로 첫 메시지에서 저장소 경로를 알려 줍니다. 예: "C:\opt\hermes\study\HANDOFF.md를 읽고 이어서 진행해 줘"
 - 위험한 작업이 아니면 승인을 묻지 않고 실행합니다. 기준은 Claude Code의 auto mode입니다.

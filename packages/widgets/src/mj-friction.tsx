@@ -1,0 +1,150 @@
+"use client"
+
+import type { MainModule } from "@mujoco/mujoco"
+import { useMemo, useState } from "react"
+import {
+  blockXml,
+  frameSeconds,
+  lastFrame,
+  pullBlock,
+} from "./mj-friction-model"
+import { useMjModel, usePlayback } from "./mj-shared"
+import { svgNum } from "./svg-number"
+
+export default function Friction({ mj }: { mj: MainModule }) {
+  const [pull, setPull] = useState(6)
+  const [mu, setMu] = useState(0.5)
+  const sim = useMjModel(mj, blockXml)
+  const { step, reset, controls } = usePlayback(lastFrame, frameSeconds)
+  const result = useMemo(
+    () => sim && pullBlock(mj, sim, pull, mu),
+    [mj, sim, pull, mu]
+  )
+  if (!result) return null
+  const { law, samples } = result
+  const { time, distance, ideal } = samples[step]!
+  const x = svgNum(26 + distance * 120)
+  const predicted = svgNum(26 + ideal * 120)
+  return (
+    <>
+      <div className="mj-row">
+        당기는 힘
+        {[3, 5, 6].map((p) => (
+          <button
+            type="button"
+            key={p}
+            aria-pressed={pull === p}
+            className={pull === p ? "mj-key" : undefined}
+            onClick={() => {
+              setPull(p)
+              reset()
+            }}
+          >
+            {p} N
+          </button>
+        ))}
+      </div>
+      <div className="mj-sliders">
+        <label>
+          마찰 계수 μ {mu.toFixed(1)}
+          <input
+            type="range"
+            aria-label="마찰 계수 μ"
+            min="0.2"
+            max="0.8"
+            step="0.1"
+            value={mu}
+            onChange={(e) => {
+              setMu(e.currentTarget.valueAsNumber)
+              reset()
+            }}
+          />
+        </label>
+      </div>
+      <svg
+        className="mj-plot"
+        viewBox="0 0 340 160"
+        role="img"
+        aria-label={`당기는 힘 ${pull} N, 마찰 한계 ${law.limit.toFixed(1)} N. 블록 중심의 이동 거리 ${distance.toFixed(4)} m`}
+        fontSize="14"
+        fill="#183956"
+      >
+        <text x="8" y="21">
+          당기는 힘
+        </text>
+        <text x="8" y="46">
+          마찰 한계
+        </text>
+        <rect
+          x="80"
+          y="10"
+          width={pull * 25}
+          height="12"
+          rx="3"
+          fill="#155ecc"
+        />
+        <rect
+          x="80"
+          y="35"
+          width={svgNum(law.limit * 25)}
+          height="12"
+          rx="3"
+          fill="#b55309"
+        />
+        <text x="330" y="21" textAnchor="end">
+          {pull} N
+        </text>
+        <text x="330" y="46" textAnchor="end">
+          {law.limit.toFixed(1)} N
+        </text>
+        <path d="M 6 102 H 334" stroke="#45647a" strokeWidth="2" />
+        {[0, 0.5, 1, 1.5, 2].map((v) => (
+          <g key={v} transform={`translate(${26 + 120 * v} 102)`}>
+            <path d="M0 0v8" stroke="#45647a" />
+            <text y="27" textAnchor="middle">
+              {v}
+            </text>
+          </g>
+        ))}
+        <text x="330" y="129" textAnchor="end">
+          x (m)
+        </text>
+        <g transform={`translate(${x} 89)`}>
+          <rect
+            x="-18"
+            y="-12"
+            width="36"
+            height="24"
+            rx="3"
+            stroke="#164877"
+            strokeWidth="2"
+            fill="#8cbdeb"
+          />
+          <circle r="3" fill="#143459" />
+          <path
+            d={`M19 0h${pull * 6}l-6 -4m6 4l-6 4`}
+            fill="none"
+            stroke="#155ecc"
+            strokeWidth="3"
+          />
+        </g>
+        <path d={`M${predicted} 76l-6 -11h12Z`} fill="#b55309" />
+        <text x="170" y="152" textAnchor="middle">
+          ● MuJoCo 블록 중심　<tspan fill="#a84908">▼ 이론 위치</tspan>
+        </text>
+      </svg>
+      {controls}
+      <div className="mj-readout">
+        <strong>
+          {time.toFixed(2)} s · 이론상 {law.sticks ? "고착" : "미끄러짐"}
+        </strong>
+        <div>
+          MuJoCo {distance.toFixed(4)} m · 이론 {ideal.toFixed(4)} m
+        </div>
+        <div>
+          두 위치의 차이 {(Math.abs(distance - ideal) * 1000).toFixed(2)} mm
+        </div>
+      </div>
+    </>
+  )
+}

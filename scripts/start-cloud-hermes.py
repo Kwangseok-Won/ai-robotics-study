@@ -111,6 +111,8 @@ def start(root, port):
                     raise SystemExit(f"Hermes Desktop did not start. Check {log_path}.")
                 time.sleep(0.25)
         print(f"Hermes gateway and Desktop API ready on {HOST}:{port}.", flush=True)
+        print("If the SSH host key changed, refresh the saved session token in Hermes Agent "
+              "(see CONNECT.md).", flush=True)
 
         # Keep SSH forwarding usable even when the optional desktop cannot start.
         try:
