@@ -1,7 +1,7 @@
 "use client"
 
 import { useId, useState } from "react"
-import { jointSplit } from "@workspace/kinematics"
+import { jointSplit } from "@workspace/kinematics/lqr-mpc"
 import { svgNum } from "./svg-number"
 
 // Use the same scale on both axes so the effort contour stays circular.

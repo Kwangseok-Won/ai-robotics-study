@@ -2855,6 +2855,229 @@
      "https://wikidocs.net/345049"
     ]
    }
+  },
+  "inverted pendulum": {
+   "도립진자": {
+    "total": 2,
+    "by_source": {
+     "robotics-tag": 2
+    },
+    "examples": [
+     "https://ttlab.hopto.org/blog/ai-papers/2026-06-29-humanoid-robot-whole-body-control"
+    ]
+   },
+   "inverted pendulum": {
+    "total": 1,
+    "by_source": {
+     "robotics-tag": 1
+    },
+    "examples": [
+     "https://ttlab.hopto.org/blog/ai-papers/2026-06-29-humanoid-robot-whole-body-control"
+    ]
+   },
+   "Inverted Pendulum": {
+    "total": 1,
+    "by_source": {
+     "robotics-tag": 1
+    },
+    "examples": [
+     "https://ttlab.hopto.org/blog/ai-papers/2026-06-29-humanoid-robot-whole-body-control"
+    ]
+   }
+  },
+  "state feedback": {
+   "상태 피드백": {
+    "total": 3,
+    "by_source": {
+     "robotics-tag": 1,
+     "techrraforming": 2
+    },
+    "examples": [
+     "https://ttlab.hopto.org/blog/ai-papers/2026-06-29-humanoid-robot-whole-body-control",
+     "https://www.techrraforming.com/lectures/state-space-control/state-observer-design"
+    ]
+   }
+  },
+  "closed loop": {
+   "폐루프": {
+    "total": 36,
+    "by_source": {
+     "robot-sw-engineer-exam": 6,
+     "robotics-tag": 5,
+     "techrraforming": 25
+    },
+    "examples": [
+     "https://wikidocs.net/475941",
+     "https://wikidocs.net/475944"
+    ]
+   },
+   "닫힌 고리": {
+    "total": 2,
+    "by_source": {
+     "techrraforming": 2
+    },
+    "examples": [
+     "https://www.techrraforming.com/lectures/localization-slam/graph-slam",
+     "https://www.techrraforming.com/lectures/localization-slam/loop-closure"
+    ]
+   }
+  },
+  "linearization": {
+   "선형화": {
+    "total": 57,
+    "by_source": {
+     "robot-sw-engineer-exam": 1,
+     "robotics-tag": 5,
+     "jinyongjeong-blog": 33,
+     "techrraforming": 18
+    },
+    "examples": [
+     "https://wikidocs.net/475940",
+     "https://ttlab.hopto.org/blog/electronics/2026-08-02-math-you-need-for-robotics"
+    ]
+   },
+   "선형 근사": {
+    "total": 2,
+    "by_source": {
+     "jinyongjeong-blog": 1,
+     "techrraforming": 1
+    },
+    "examples": [
+     "https://jinyongjeong.github.io/2017/02/14/lec03_kalman_filter_and_EKF/",
+     "https://www.techrraforming.com/lectures/nonlinear-control/equilibria-linearization-limits"
+    ]
+   },
+   "linearization": {
+    "total": 1,
+    "by_source": {
+     "jinyongjeong-blog": 1
+    },
+    "examples": [
+     "https://jinyongjeong.github.io/2017/02/16/lec05_EKF_SLAM/"
+    ]
+   }
+  },
+  "eigenvalue": {
+   "고유값": {
+    "total": 34,
+    "by_source": {
+     "techrraforming": 34
+    },
+    "examples": [
+     "https://www.techrraforming.com/lectures/nonlinear-control/equilibria-linearization-limits",
+     "https://www.techrraforming.com/lectures/dynamics/rigid-body-inertia"
+    ]
+   },
+   "고윳값": {
+    "total": 1,
+    "by_source": {
+     "robotics-tag": 1
+    },
+    "examples": [
+     "https://ttlab.hopto.org/blog/electronics/2026-08-02-math-you-need-for-robotics"
+    ]
+   }
+  },
+  "eigenvector": {
+   "고유벡터": {
+    "total": 22,
+    "by_source": {
+     "robotics-tag": 1,
+     "techrraforming": 21
+    },
+    "examples": [
+     "https://ttlab.hopto.org/blog/electronics/2026-08-02-math-you-need-for-robotics",
+     "https://www.techrraforming.com/lectures/optimization/quadratic-step-size"
+    ]
+   }
+  },
+  "costate": {
+   "코스테이트": {
+    "total": 3,
+    "by_source": {
+     "deep-campus": 3
+    },
+    "examples": [
+     "https://pasus.tistory.com/m/35"
+    ]
+   },
+   "costate": {
+    "total": 1,
+    "by_source": {
+     "deep-campus": 1
+    },
+    "examples": [
+     "https://pasus.tistory.com/m/35"
+    ]
+   }
+  },
+  "Riccati equation": {},
+  "Lyapunov equation": {},
+  "Hamiltonian": {},
+  "Kalman gain": {
+   "칼만 이득": {
+    "total": 18,
+    "by_source": {
+     "robot-sw-engineer-exam": 7,
+     "robotics-tag": 2,
+     "techrraforming": 9
+    },
+    "examples": [
+     "https://wikidocs.net/475947",
+     "https://wikidocs.net/475954"
+    ]
+   },
+   "Kalman gain": {
+    "total": 15,
+    "by_source": {
+     "jinyongjeong-blog": 15
+    },
+    "examples": [
+     "https://jinyongjeong.github.io/2017/02/19/lec07_EIF/",
+     "https://jinyongjeong.github.io/2017/02/17/lec06_UKF/"
+    ]
+   },
+   "Kalman Gain": {
+    "total": 1,
+    "by_source": {
+     "robotics-tag": 1
+    },
+    "examples": [
+     "https://ttlab.hopto.org/blog/ai/2026-03-17-robotics-ai-complete-guide"
+    ]
+   }
+  },
+  "separation principle": {
+   "separation principle": {
+    "total": 1,
+    "by_source": {
+     "dl-bible-representation-learning": 1
+    },
+    "examples": [
+     "https://wikidocs.net/201379"
+    ]
+   }
+  },
+  "linear quadratic Gaussian": {},
+  "robust control": {
+   "강인 제어": {
+    "total": 3,
+    "by_source": {
+     "techrraforming": 3
+    },
+    "examples": [
+     "https://www.techrraforming.com/lectures/adaptive-robust-control/scalar-uncertainty-stability"
+    ]
+   },
+   "강건제어": {
+    "total": 2,
+    "by_source": {
+     "robotics-tag": 2
+    },
+    "examples": [
+     "https://ttlab.hopto.org/blog/electronics/2026-08-02-math-you-need-for-robotics"
+    ]
+   }
   }
  }
 }

@@ -53,6 +53,7 @@ import yolo1 from "./diagrams/yolo-1.svg"
 import yolo3 from "./diagrams/yolo-3.svg"
 import coco5a from "./diagrams/coco-5a.svg"
 import coco6 from "./diagrams/coco-6.svg"
+import elqr84 from "./diagrams/elqr-8-4.svg"
 import mitLqr from "./reference-figures/mit-lqr-18-1.png"
 import wikiPolar from "./reference-figures/wiki-polar.svg"
 import librePolarNegative from "./reference-figures/libre-polar-negative.png"
@@ -771,6 +772,23 @@ export const figures = {
         width: 480,
         height: 429,
         alt: "3 m에서 1 m 전진합니다. 이동 오차 분산 Q를 더한 예측 분산 1 m²로 3, 4, 5 m에 세 점을 새로 잡습니다. 세 점에서 구한 거리의 분산에 측정 오차 분산 R을 더하고, 센서값 3 m로 위치를 약 2.806 m로 보정합니다.",
+      },
+    ],
+  },
+  "elqr-8.4": {
+    authors: "Abhinav Kumar Singh, Bikash C. Pal",
+    title: "Dynamic Estimation and Control of Power Systems",
+    publication: "2019",
+    href: "https://www.sciencedirect.com/topics/earth-and-planetary-sciences/linear-quadratic-regulator",
+    label: "8.4.6절, 표 8.4의 첫 번째 조건",
+    illustration: true,
+    note: "표에 실린 반올림 값으로 두 비용의 차이와 비율을 구했습니다.",
+    panels: [
+      {
+        image: elqr84,
+        width: 480,
+        height: 294,
+        alt: "지역 간 전력 700 MW, 53번과 54번 사이 선로 고장 조건입니다. 측정 잡음과 이상값을 포함하면 상태 비용이 0.001, 입력 비용이 0.003 증가합니다. 전체 비용은 1.675에서 1.679로 증가합니다.",
       },
     ],
   },

@@ -39,6 +39,15 @@
       "description": "Runs the tests of each package (vitest, and node:test in apps/docs): packages/kinematics checks the TypeScript ports against the Octave reference fixtures, packages/widgets that the SVG and the attributes of the server render stay the same when the Math results change in their last bits, packages/display the theme and brightness settings.",
       "dependsOn": ["^test"]
     },
+    "@workspace/kinematics#test": {
+      "description": "Tests kinematics, the cart LQR and joint LQG results, and the LQG example scripts embedded in the lesson.",
+      "dependsOn": ["^test"],
+      "inputs": [
+        "$TURBO_DEFAULT$",
+        "$TURBO_ROOT$/content/lessons/lqr-mpc.mdx",
+        "$TURBO_ROOT$/content/lessons/code/joint_lqg.*"
+      ]
+    },
     "@workspace/widgets#test": {
       "description": "Runs vitest in packages/widgets. The tests read the MDX component lists of both sites, the lessons and their example scripts.",
       "dependsOn": ["^test"],

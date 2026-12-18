@@ -1,7 +1,7 @@
 "use client"
 
 import { useId, useState } from "react"
-import { jointFeedback } from "@workspace/kinematics"
+import { jointFeedback } from "@workspace/kinematics/lqr-mpc"
 import { svgNum } from "./svg-number"
 
 function signed(value: number) {

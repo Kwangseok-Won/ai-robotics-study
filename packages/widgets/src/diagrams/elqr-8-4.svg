@@ -1,0 +1,31 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="480" height="294" viewBox="0 0 480 294" role="img" aria-labelledby="title desc" lang="ko">
+  <title id="title">전력망 예제에서 비용 차이 0.004의 구성</title>
+  <desc id="desc">지역 간 전력 700 MW, 53번과 54번 사이 선로 고장 조건입니다. 측정 잡음과 이상값을 포함하면 상태 비용이 0.001, 입력 비용이 0.003 증가합니다. 전체 비용은 1.675에서 1.679로 증가합니다.</desc>
+  <rect width="480" height="294" fill="#f7fafc" rx="12"/>
+  <g fill="#16354a" font-family="Noto Sans CJK KR, Malgun Gothic, sans-serif" font-size="19">
+    <text x="20" y="33" font-size="22" font-weight="700">측정 잡음과 이상값의 영향</text>
+    <text x="460" y="33" text-anchor="end">비용 (p.u.)</text>
+    <g text-anchor="end">
+      <text x="218" y="74" fill="#1d569a">상태</text>
+      <text x="327" y="74" fill="#006751">입력</text>
+      <text x="454" y="74" font-weight="700">합계</text>
+      <path d="M20 86H460 M20 168H460" stroke="#adc0d4"/>
+      <g font-variant-numeric="tabular-nums">
+        <text x="95" y="116">미포함</text>
+        <text x="218" y="116">1.390</text><text x="251" y="116">+</text><text x="327" y="116">0.285</text><text x="367" y="116">=</text><text x="454" y="116">1.675</text>
+        <text x="95" y="152">포함</text>
+        <text x="218" y="152">1.391</text><text x="251" y="152">+</text><text x="327" y="152">0.288</text><text x="367" y="152">=</text><text x="454" y="152">1.679</text>
+        <g font-weight="700">
+          <text x="95" y="199">차이</text>
+          <text x="218" y="199" fill="#1d569a">+0.001</text>
+          <text x="327" y="199" fill="#006751">+0.003</text>
+          <text x="454" y="199">+0.004</text>
+        </g>
+      </g>
+    </g>
+    <rect x="20" y="216" width="110" height="16" rx="3" fill="#1d569a"/>
+    <rect x="130" y="216" width="330" height="16" rx="3" fill="#00745c"/>
+    <text x="75" y="265" text-anchor="middle" fill="#1d569a">상태 25%</text>
+    <text x="295" y="265" text-anchor="middle" fill="#006751">입력 75%</text>
+  </g>
+</svg>

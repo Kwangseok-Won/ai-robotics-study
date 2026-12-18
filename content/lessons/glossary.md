@@ -40,6 +40,7 @@ JJ는 용어를 대부분 영어 그대로 씁니다. 예를 들어 Kalman은 69
 
 2026년 12월 15일에 학습자 PC에서 수업 7(마찰 원뿔)의 용어 31개를 같은 아홉 자료로 셌습니다(`tools/terms/terms_counts.json`).
 아래 표에서 마찰, 접촉, 파지, 렌치에 관한 행이 그 결과입니다.
+2026년 12월 18일에는 같은 방법으로 연속시간 LQR 실습의 용어 10개와 LQG 실습의 용어 4개를 셌습니다.
 WikiDocs 책 5942는 아직 더하지 않았습니다.
 
 ## 표기를 고르는 규칙
@@ -152,6 +153,25 @@ WikiDocs 책 5942는 아직 더하지 않았습니다.
 | grasp quality                     | 파지 품질           |                       | TF 1                                                                                                                                                      |
 | force closure                     | force closure       | 포스 클로저           | 포스 클로저 2(TF), force closure 1(TF). 한 자료의 두 번뿐이라서 영어로 씁니다. 수업 7은 포스 클로저를 한 번 함께 적습니다.                                |
 | form closure                      | form closure        | 폼 클로저             | 폼 클로저 1(TF). force closure와 맞춰 영어로 씁니다.                                                                                                      |
+
+## 제어
+
+| 영어                      | 이 저장소의 표기     | 다른 표기 | 근거(횟수)                                                                             |
+| ------------------------- | -------------------- | --------- | -------------------------------------------------------------------------------------- |
+| inverted pendulum         | 도립진자             |           | ttlab에서 도립진자 2, inverted pendulum 1, Inverted Pendulum 1                         |
+| state feedback            | 상태 피드백          |           | 3(ttlab 1, TF 2)                                                                       |
+| closed loop               | 폐루프               |           | 36(기사 6, ttlab 5, TF 25). TF의 닫힌 고리 2건은 SLAM에 쓰였습니다.                    |
+| linearization             | 선형화               | 선형 근사 | 선형화 57(기사 1, ttlab 5, JJ 33, TF 18), 선형 근사 2(JJ 1, TF 1), linearization 1(JJ) |
+| eigenvalue                | 고유값               | 고윳값    | 고유값 34(TF), 고윳값 1(ttlab)                                                         |
+| eigenvector               | 고유벡터             |           | 22(ttlab 1, TF 21)                                                                     |
+| costate                   | 코스테이트           |           | pasus에서 코스테이트 3, costate 1                                                      |
+| Riccati equation          | Riccati 방정식       |           | 0. 기존 수업처럼 이름은 원어로 씁니다.                                                 |
+| Lyapunov equation         | Lyapunov 방정식      |           | 0. 이름은 원어로 씁니다.                                                               |
+| Hamiltonian               | Hamiltonian          |           | 0. 원어로 씁니다.                                                                      |
+| Kalman gain               | 칼만 이득            |           | 18(기사 7, ttlab 2, TF 9). Kalman gain 15(JJ), Kalman Gain 1(ttlab)                    |
+| separation principle      | separation principle |           | 제어 용례 0. 표현 학습의 1건은 low-density separation principle입니다.                 |
+| linear quadratic Gaussian | LQG                  |           | 0. 원어와 약어를 함께 씁니다.                                                          |
+| robust control            | 강인 제어            | 강건제어  | 강인 제어 3(TF), 강건제어 2(ttlab)                                                     |
 
 ## 딥러닝
 

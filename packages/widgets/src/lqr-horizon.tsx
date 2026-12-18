@@ -5,7 +5,7 @@ import {
   jointInputWeights,
   jointLqrHorizon,
   maxJointHorizon,
-} from "@workspace/kinematics"
+} from "@workspace/kinematics/lqr-mpc"
 import { svgNum } from "./svg-number"
 
 type Weight = (typeof jointInputWeights)[number]
