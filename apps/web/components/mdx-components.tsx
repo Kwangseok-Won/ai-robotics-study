@@ -10,6 +10,7 @@ import { FrictionPyramid } from "@workspace/widgets/friction-pyramid"
 import { WrenchCone } from "@workspace/widgets/wrench-cone"
 import { LessonCode } from "@workspace/widgets/lesson-code"
 import { LqrHorizon } from "@workspace/widgets/lqr-horizon"
+import { PolarLab, PolarWall } from "@workspace/widgets/polar"
 import { MahalanobisLab } from "@workspace/widgets/mahalanobis"
 import { JointRoutes, TriangleLab } from "@workspace/widgets/non-euclidean"
 import { SlamLab } from "@workspace/widgets/slam"
@@ -34,6 +35,8 @@ import { ScrewMotion } from "@workspace/widgets/screw-motion"
 /** Components available to every lesson without import lines (same set as apps/docs). */
 export const mdxComponents: MDXComponents = {
   LessonCode,
+  PolarLab,
+  PolarWall,
   MahalanobisLab,
   JointRoutes,
   TriangleLab,

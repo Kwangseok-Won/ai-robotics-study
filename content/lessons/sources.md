@@ -28,6 +28,7 @@ description: 수업을 만들 때 참고한 사이트를 도메인별로 모으�
 - [Modern Robotics 공개본 첫 쪽](https://hades.mech.northwestern.edu/images/7/7f/MR.pdf#page=1)은 서지 정보를 갖춰 인용하면 저자의 원본 그림을 다시 쓸 수 있다고 밝힙니다. 공개본 전체의 재배포는 제한합니다. 표 2.2의 네 가지 형상공간은 직접 그렸습니다.
 - [Foundations of Computer Vision 저작권 안내](https://visionbook.mit.edu/copyright.html)는 교재 전체에 CC BY-NC-ND 4.0을 적용합니다. 저자가 별도 허락을 받아 실은 자료는 적용 대상에서 제외합니다.
 - 영문 위키백과의 핀홀과 epipolar geometry 그림은 각각 [CC0 1.0](https://creativecommons.org/publicdomain/zero/1.0/)과 [CC BY-SA 3.0](https://creativecommons.org/licenses/by-sa/3.0/) 조건으로 사용했습니다. 원본과 같은 조건으로 WebP 파일을 제공합니다.
+- [극좌표 실습](/lessons/polar-coordinates)에서 쓰는 Wikimedia Commons 원본 SVG와 LibreTexts 원본 PNG 두 개는 각각 저작자가 지정한 이용 조건을 따릅니다. 두 PNG는 비영리 이용으로 한정됩니다. 그림 아래에 저자와 출처, 라이선스를 표시했습니다.
 - [Tretherington의 기온과 강수량 그림](https://commons.wikimedia.org/wiki/File:Mahalanobis-distance-location-and-scatter-methods.png)은 [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/) 조건으로 원본 PNG를 그대로 사용했습니다.
 - [Model Predictive Control의 판권면](https://sites.engineering.ucsb.edu/~jbraw/mpc/MPC-book-2nd-edition-4th-printing.pdf#page=4)은 복제에 출판사의 서면 허락을 요구합니다. 그림 2.2에서 다룬 입력 제한과 비용의 관계는 수업의 계산 예로 그렸습니다.
 - [Deep Learning의 FAQ](https://www.deeplearningbook.org/)는 책의 전자 파일 배포를 제한합니다. 이 책과 대학 강의 노트에서 그림만 따로 배포할 수 있다는 허락은 확인하지 못했습니다.
@@ -65,6 +66,7 @@ description: 수업을 만들 때 참고한 사이트를 도메인별로 모으�
 - 틀린 곳: 부록 D(Optimization and Lagrange Multipliers)의 마지막 예는 2017년판 598쪽, 개정판 600쪽에 있습니다. 등식 제약 $Ax = b$ 아래에서 $\frac{1}{2}x^{\mathsf T}Qx + c^{\mathsf T}x$를 최소로 만드는 문제입니다. 교재는 필요조건 $Qx + A^{\mathsf T}\lambda = -c$, $Ax = b$의 해를 $x = Gb + (I - GA)Q^{-1}c$, $\lambda = Bb + BAQ^{-1}c$로 적었습니다. 여기서 $B = (AQ^{-1}A^{\mathsf T})^{-1}$, $G = Q^{-1}A^{\mathsf T}B$입니다. 필요조건을 직접 풀면 $x = Gb - (I - GA)Q^{-1}c$, $\lambda = -Bb - BAQ^{-1}c$입니다. 교재의 해를 넣으면 $Ax = b$는 성립합니다. 그러나 $Qx + A^{\mathsf T}\lambda$는 $2A^{\mathsf T}Bb + c$가 되어 $-c$와 다릅니다. 2026년 12월 5일에 임의의 $Q$, $A$, $b$, $c$로 필요조건의 연립방정식을 풀어 비교했고, 고친 식과 일치했습니다. 같은 문단의 $Q \in \mathbb{R}^n$은 $Q \in \mathbb{R}^{n \times n}$이 맞습니다. positive-definite의 조건 $x^{\mathsf T}Qx > 0$도 $x \ne 0$인 $x$에만 요구합니다. 두 판의 정오표에는 이 항목이 없습니다(2026년 12월 5일 확인).
 - [파티클 필터 실습](/lessons/particle-filter)은 [13.4절 영상과 대본](https://modernrobotics.northwestern.edu/nu-gm-book-resource/13-4-odometry/)과 [2017년판 546\~548쪽](https://hades.mech.northwestern.edu/images/7/7f/MR.pdf#page=564)의 오도메트리(odometry)를 사용합니다. 바퀴가 미끄러지면 바퀴 회전량으로 계산한 위치에 오차가 쌓입니다. 546쪽은 외부 센서로 이 오차를 줄이는 방법으로 칼만 필터와 파티클 필터를 소개합니다. [그림 13.22와 식 (13.34)](https://hades.mech.northwestern.edu/images/7/7f/MR.pdf#page=565), 식 (13.35)에서 양쪽 바퀴가 나란히 구를 때의 이동 거리를 구했습니다. [첫 쪽의 그림 사용 안내](https://hades.mech.northwestern.edu/images/7/7f/MR.pdf#page=1)에 따라 원본 그림 아래에 출처를 적었습니다.
 - [칼만 필터 실습](/lessons/kalman-filter)은 [2017년판 13.4절 첫 문단](https://hades.mech.northwestern.edu/images/7/7f/MR.pdf#page=564)에서 제안한 오도메트리와 거리 센서의 결합을 직접 계산합니다. [13.4절 영상](https://youtu.be/eQ9E0Zvp9jw)과 [대본](https://modernrobotics.northwestern.edu/nu-gm-book-resource/13-4-odometry/)에서 바퀴 회전량으로 이동 거리를 구합니다. 교재 547쪽 그림 13.22와 식 (13.34), 548쪽 식 (13.35)를 사용합니다. 센서의 높이와 오차, 복도의 길이는 센서 두 가지를 비교하기 위해 정한 실습값입니다.
+- [극좌표 실습](/lessons/polar-coordinates)에서는 [6장 219쪽과 220쪽](https://hades.mech.northwestern.edu/images/7/7f/MR.pdf#page=237)의 atan2와 목표 방향을 [영상 및 대본](https://modernrobotics.northwestern.edu/nu-gm-book-resource/inverse-kinematics-of-open-chains/)으로 확인했습니다. [3.3.1절 대본](https://modernrobotics.northwestern.edu/nu-gm-book-resource/3-3-1-homogeneous-transformation-matrices/)의 회전과 평행이동을 [13.3.1.4절 526쪽 식 (13.19)](https://hades.mech.northwestern.edu/images/7/7f/MR.pdf#page=544)처럼 평면에서 계산합니다. [13.3.1절 영상과 대본](https://modernrobotics.northwestern.edu/nu-gm-book-resource/13-3-1-modeling-of-nonholonomic-wheeled-mobile-robots/)은 차체의 위치와 방향을 설명합니다. 교재에서는 차체의 고정점을 다루며 수업에서는 한 시점에 관측한 표지에 적용합니다.
 - [비유클리드 기하 실습](/lessons/non-euclidean)은 [2.3절 23\~28쪽](https://hades.mech.northwestern.edu/images/7/7f/MR.pdf#page=41)과 [10.1절 353쪽](https://hades.mech.northwestern.edu/images/7/7f/MR.pdf#page=371)에서 출발합니다. 회전 joint의 각도 범위가 어떻게 이어지는지 확인한 다음 자유공간 안에서 경로의 길이를 비교합니다.
 - [SLAM 실습](/lessons/slam)은 [2017년판 13.4절](https://hades.mech.northwestern.edu/images/7/7f/MR.pdf#page=564)의 바퀴 이동과 표지 관측을 사용합니다. [공식 영상과 대본](https://modernrobotics.northwestern.edu/nu-gm-book-resource/13-4-odometry/) 및 547쪽 그림 13.22, 식 (13.34), 548쪽 식 (13.35)로 직진과 후진 거리를 구합니다. 표지의 위치까지 함께 추정하는 과정은 Durrant-Whyte와 Bailey의 튜토리얼과 MIT 16.412J 강의로 보충했습니다.
 
@@ -209,8 +211,12 @@ description: 수업을 만들 때 참고한 사이트를 도메인별로 모으�
 | [Simultaneous localization and mapping](https://en.wikipedia.org/w/index.php?title=Simultaneous_localization_and_mapping&oldid=1391420222)            | 1391420222 (2026-12-14) | SLAM      |
 | [Non-Euclidean geometry](https://en.wikipedia.org/w/index.php?title=Non-Euclidean_geometry&oldid=1360873892)                                          | 1360873892 (2026-06-24) | 기하 실습 |
 | [Spherical trigonometry](https://en.wikipedia.org/w/index.php?title=Spherical_trigonometry&oldid=1388600249)                                          | 1388600249 (2026-11-29) | 기하 실습 |
+| [Polar coordinate system](https://en.wikipedia.org/w/index.php?title=Polar_coordinate_system&oldid=1382008000)                                        | 1382008000 (2026-10-26) | 극좌표    |
 | [Mahalanobis distance](https://en.wikipedia.org/w/index.php?title=Mahalanobis_distance&oldid=1366599290)                                              | 1366599290 (2026-07-29) | 거리 실습 |
 | [Hyperbolic triangle](https://en.wikipedia.org/w/index.php?title=Hyperbolic_triangle&oldid=1390067861)                                                | 1390067861 (2026-12-07) | 기하 실습 |
+
+- [극좌표 실습](/lessons/polar-coordinates)의 _Polar coordinate system_ 문서는 2026년 12월 18일에 curl로 받아 본문과 TeX 수식을 끝까지 검토했습니다. [변환 절](https://en.wikipedia.org/w/index.php?title=Polar_coordinate_system&oldid=1382008000#Converting_between_polar_and_Cartesian_coordinates)의 첫 문장에서 사인과 코사인의 순서가 바뀌었습니다. 바로 아래 식 $x=r\cos\varphi$, $y=r\sin\varphi$가 맞습니다. 면적 배율은 부호 있는 반지름까지 허용할 경우 $|r|$입니다. 미분기하 절의 $\cos\delta\approx1-\delta^2/2$는 2차 근사입니다. 속도와 반지름 방향의 단위벡터를 외적하면 두 방향이 직교할 때만 크기가 1입니다.
+  - [Examples of Polar Coordinates](https://commons.wikimedia.org/wiki/File:Examples_of_Polar_Coordinates.svg)는 Pbroks13의 그림을 Monsterman222와 Д.Ильин이 수정한 [CC BY-SA 3.0](https://creativecommons.org/licenses/by-sa/3.0/) 자료입니다. [원본 SVG](https://upload.wikimedia.org/wikipedia/commons/d/d3/Examples_of_Polar_Coordinates.svg)의 내용을 그대로 사용했습니다.
 
 - [마할라노비스 거리 실습](/lessons/mahalanobis)을 위해 2026년 12월 18일에 curl로 _Mahalanobis distance_ 본문을 끝까지 읽고 수식 원문과 대조했습니다. Definition 절에서 양의 준정부호만으로는 역행렬을 보장할 수 없습니다. 또 $\Sigma=S^{\mathsf T}S$로 분해했다면 백색화에는 $S^{-\mathsf T}r$을 씁니다. 원문의 $S^{-1}r$은 대칭인 제곱근을 쓰면 성립합니다. 수업에서는 아래삼각행렬로 분해했습니다. Applications 절에서 거리가 가장 작은 집단을 고르는 설명은 정규분포의 공분산과 사전 확률이 집단마다 같은 경우에 적용할 수 있습니다. 공분산이 다르면 밀도의 정규화 계수도 달라집니다.
 
@@ -323,6 +329,26 @@ description: 수업을 만들 때 참고한 사이트를 도메인별로 모으�
   - [수학적 설명](https://en.wikipedia.org/w/index.php?title=Simultaneous_localization_and_mapping&oldid=1391420222#Mathematical_description_of_the_problem)의 위치 갱신 식은 합을 구하는 항에 이전 지도 $m_{t-1}$이 없습니다. 지도 갱신 식은 구하려는 지도 $m_t$와 조건으로 고정한 위치 $x_t$까지 합산합니다. 지도가 변하지 않는다고 가정하면 이전 위치에 대해 합이나 적분을 구하고 현재 위치와 지도는 함께 남겨야 합니다.
   - [Sensing 절](https://en.wikipedia.org/w/index.php?title=Simultaneous_localization_and_mapping&oldid=1391420222#Sensing)은 여러 종류의 센서와 통계적 독립이 필수라고 단정합니다. 카메라 한 대로도 SLAM을 수행할 수 있습니다. 이때 실제 거리를 미터 단위로 정하려면 길이를 아는 물체 같은 추가 정보가 필요합니다. 측정 오차 사이에 상관관계가 있으면 공분산에 반영할 수 있습니다.
 - 가져오는 방법: MediaWiki API(`https://en.wikipedia.org/w/api.php?action=query&prop=extracts|revisions&rvprop=ids|timestamp&explaintext=1&titles=<문서>&format=json&formatversion=2`)를 연락처를 적은 User-Agent로 부르면 본문과 판 번호를 함께 받습니다. curl로 바로 받을 수 있습니다. 2026년 12월 5일에 연락처를 적지 않은 일반 User-Agent로 부를 때 HTTP 429(요청 한도 초과)를 몇 번 받았습니다. 응답의 Retry-After 시간만큼 기다린 뒤 다시 부르면 받습니다. Wikimedia API의 요청 한도는 2026년에 새로 생겼고 바뀔 수 있다고 안내되어 있습니다.
+
+### digitalcommons.unl.edu
+
+- Alisa Favinger, [The Polar Coordinate System](https://digitalcommons.unl.edu/mathmidexppap/12/), University of Nebraska-Lincoln, MAT Exam Expository Papers 12, 2008년 7월. 지도교수는 Jim Lewis입니다. 학위 과정의 해설 자료로 DOI나 arXiv 번호는 기재되어 있지 않습니다. 2026년 12월 18일에 curl로 받아 pdftotext와 pdftoppm으로 [원문 30쪽](https://digitalcommons.unl.edu/cgi/viewcontent.cgi?article=1011&context=mathmidexppap)을 확인했습니다. 인쇄 쪽 번호가 도중에 4로 돌아가므로 뷰어 쪽을 씁니다. 그림 전재 허락을 확인할 수 없어 좌표와 벽을 직접 계산해 SVG와 3D 모형으로 그렸습니다.
+- [극좌표 실습](/lessons/polar-coordinates)에 5쪽과 6쪽의 같은 점, 11쪽의 직선과 사분면, 27쪽과 28쪽의 항법 예를 반영했습니다. 웹 초록의 각도 환산식에는 분수선이 빠져 있습니다. 7쪽의 음의 반지름 표기에서 각도는 $\theta+(2n+1)\pi$이며 $n=0$도 허용합니다. 12쪽과 13쪽에서 $r\ge0$으로 제한하고 각도를 고정하면 반직선입니다.
+- 17쪽과 18쪽의 $\tan76^\circ$는 약 4.01078입니다. 20쪽 렘니스케이트 식은 $\cos(2\theta)$를 써야 합니다. 23쪽과 24쪽에서 코사인 항의 부호를 바꾸면 좌우가, 사인 항의 부호를 바꾸면 위아래가 바뀝니다. 26쪽에서 $r=a\cos\theta$와 $r=a\sin\theta$인 원의 중심은 각각 $(a/2,0)$과 $(0,a/2)$입니다.
+
+### tutorial.math.lamar.edu
+
+- Paul Dawkins, [Calculus II 9.6절 Polar Coordinates](https://tutorial.math.lamar.edu/Classes/CalcII/PolarCoordinates.aspx), Lamar University. 학기 표기가 없는 온라인 강의 노트로 2026년 7월 31일에 수정했습니다. 2026년 12월 18일에 curl로 받아 예제 1부터 5까지 풀이를 포함해 읽었습니다. 예제 1(b)의 $(-1,-1)$과 직선 $r\cos\theta=a$를 [극좌표 실습](/lessons/polar-coordinates)에서 사용했습니다.
+- 직선 $\theta=\beta$를 기울기로 바꿀 때 수직선은 따로 다뤄야 합니다. 원의 식 $r=2a\cos\theta+2b\sin\theta$는 중심 $(a,b)$, 반지름 $\sqrt{a^2+b^2}$로 원점을 지나는 경우에 해당합니다. 중심이 원점 밖에 있는 모든 원으로 일반화할 수 없습니다.
+
+### math.libretexts.org
+
+학습자가 보낸 두 교재는 학기 표시가 없습니다. 2026년 12월 18일에 curl로 두 절을 받고 본문, 풀이, 그림, 이용 조건을 끝까지 확인했습니다. 아래의 PNG는 원본 그대로 [극좌표 실습](/lessons/polar-coordinates)에 사용했습니다.
+
+- Ted Sundstrom, Steven Schlicker, [Trigonometry 5.4절 The Polar Coordinate System](<https://math.libretexts.org/Bookshelves/Precalculus/Book%3A_Trigonometry_(Sundstrom_and_Schlicker)/05%3A_Complex_Numbers_and_Polar_Coordinates/5.04%3A_The_Polar_Coordinate_System>), Grand Valley State University, 2024년 8월 6일판. [같은 점을 나타내는 두 극좌표](https://math.libretexts.org/@api/deki/files/13100/5.6.png?revision=1)는 [CC BY-NC-SA 3.0](https://creativecommons.org/licenses/by-nc-sa/3.0/)입니다.
+  - $110^\circ$와 같은 방향을 가리키는 각도 목록에서 $-510^\circ$는 $-610^\circ$로 고쳐야 합니다. 예제 5.4.1의 기울기는 $2/(-2)$입니다. 연습 5.4.4의 $(-4,5)$는 거리가 $\sqrt{41}$입니다. 5.4.5의 둘째 표 마지막 각도는 $2\pi$입니다. 5.4.6에서 이항한 항은 $-4y$입니다. 5.4.7은 $r^2=6r\cos\theta$에서 시작하며 원래 식은 $r=6\cos\theta$입니다.
+- Gregory Hartman, Troy Siemers, Dimplekumar Chalishajar, Brian Heinold, [APEX Calculus 3e 9.4절 Introduction to Polar Coordinates](https://math.libretexts.org/Bookshelves/Calculus/Calculus_3e_%28Apex%29/09%3A_Curves_in_the_Plane/9.04%3A_Introduction_to_Polar_Coordinates), 2021년 1월 2일판. [직교좌표 변환의 직각삼각형](https://math.libretexts.org/@api/deki/files/8138/9.38.PNG?revision=1)은 [CC BY-NC 3.0](https://creativecommons.org/licenses/by-nc/3.0/)입니다.
+  - 예제 9.4.2의 $(-1,1)$을 atan2로 다시 계산했습니다. 9.4.4에서 $\theta=0$일 때의 극좌표는 $(2,0)$입니다. 9.4.6의 $\sin\theta/\cos^2\theta$는 $\theta=\pi/2+k\pi$인 곳에서 정의되지 않습니다. 9.4.7에서 $(-1/2,4\pi/3)$의 직교좌표는 $(1/4,\sqrt3/4)$입니다.
 
 ### vkorotkine.github.io
 

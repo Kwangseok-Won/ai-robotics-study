@@ -243,6 +243,7 @@ $$
 
 - **EKF-SLAM**은 로봇과 표지를 한 상태로 모아 평균과 공분산을 유지합니다.
   회전이나 거리와 방향의 관측처럼 비선형 관계가 있으면 [확장 칼만 필터(EKF)](/lessons/kalman-filter)처럼 현재 추정값 근처에서 선형으로 근사합니다.
+  [극좌표 실습](/lessons/polar-coordinates)에서는 로봇의 방향까지 고려해 표지의 월드 좌표를 계산합니다.
   이번 실습은 직선 위의 이동과 부호가 있는 상대 위치를 사용하므로 선형 칼만 필터로 계산할 수 있습니다.
 - **FastSLAM**은 [파티클 필터](/lessons/particle-filter)의 각 파티클에 이동 경로 하나와 그 경로에서 추정한 지도를 담습니다.
   [UC Berkeley 튜토리얼 6쪽 식 (12)와 그림 4, 5](https://people.eecs.berkeley.edu/~pabbeel/cs287-fa09/readings/Durrant-Whyte_Bailey_SLAM-tutorial-I.pdf#page=6)처럼

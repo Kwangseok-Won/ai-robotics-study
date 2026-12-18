@@ -53,6 +53,9 @@ import yolo1 from "./diagrams/yolo-1.svg"
 import yolo3 from "./diagrams/yolo-3.svg"
 import coco5a from "./diagrams/coco-5a.svg"
 import coco6 from "./diagrams/coco-6.svg"
+import wikiPolar from "./reference-figures/wiki-polar.svg"
+import librePolarNegative from "./reference-figures/libre-polar-negative.png"
+import librePolarConversion from "./reference-figures/libre-polar-conversion.png"
 import wikiMahalanobis from "./reference-figures/wiki-mahalanobis.png"
 import wikiPinhole from "./reference-figures/wiki-pinhole.webp"
 import wikiEpipolar from "./reference-figures/wiki-epipolar.webp"
@@ -767,6 +770,68 @@ export const figures = {
         width: 480,
         height: 429,
         alt: "3 m에서 1 m 전진합니다. 이동 오차 분산 Q를 더한 예측 분산 1 m²로 3, 4, 5 m에 세 점을 새로 잡습니다. 세 점에서 구한 거리의 분산에 측정 오차 분산 R을 더하고, 센서값 3 m로 위치를 약 2.806 m로 보정합니다.",
+      },
+    ],
+  },
+  "wiki-polar": {
+    authors: "Pbroks13, Monsterman222, Д.Ильин",
+    title: "Examples of Polar Coordinates",
+    publication: "Wikimedia Commons, 2014년 제작, 2024년 최적화",
+    href: "https://commons.wikimedia.org/wiki/File:Examples_of_Polar_Coordinates.svg",
+    label: "기준 방향에서 반시계 방향으로 잰 두 점의 극좌표",
+    license: {
+      name: "CC BY-SA 3.0",
+      href: "https://creativecommons.org/licenses/by-sa/3.0/",
+    },
+    note: "원본 SVG의 내용을 그대로 사용했습니다. 각도 기호 φ는 본문의 θ와 같습니다.",
+    panels: [
+      {
+        image: wikiPolar,
+        width: 813,
+        height: 605,
+        alt: "원점에서 오른쪽을 향하는 기준선 L이 있습니다. 초록색 선은 60° 방향으로 3만큼 오른쪽 위로, 파란색 선은 210° 방향으로 4만큼 왼쪽 아래로 뻗습니다.",
+      },
+    ],
+  },
+  "libre-polar-negative": {
+    authors: "Ted Sundstrom, Steven Schlicker",
+    title: "Trigonometry",
+    publication:
+      "Grand Valley State University, Mathematics LibreTexts, 2024년 8월 6일판",
+    href: "https://math.libretexts.org/Bookshelves/Precalculus/Book%3A_Trigonometry_(Sundstrom_and_Schlicker)/05%3A_Complex_Numbers_and_Polar_Coordinates/5.04%3A_The_Polar_Coordinate_System#Conventions_for_Polar_Coordinates",
+    label: "5.4절, 그림 5.4.2",
+    license: {
+      name: "CC BY-NC-SA 3.0",
+      href: "https://creativecommons.org/licenses/by-nc-sa/3.0/",
+    },
+    note: "원본 PNG를 변경 없이 사용했습니다.",
+    panels: [
+      {
+        image: librePolarNegative,
+        width: 748,
+        height: 311,
+        alt: "왼쪽은 240° 방향으로 3만큼 이동합니다. 오른쪽은 60°로 방향을 잡고 반대쪽으로 3만큼 이동합니다. 두 점 P는 같은 위치에 있습니다.",
+      },
+    ],
+  },
+  "libre-polar-conversion": {
+    authors:
+      "Gregory Hartman, Troy Siemers, Dimplekumar Chalishajar, Brian Heinold",
+    title: "APEX Calculus 3e",
+    publication: "Mathematics LibreTexts, 2021년 1월 2일판",
+    href: "https://math.libretexts.org/Bookshelves/Calculus/Calculus_3e_%28Apex%29/09%3A_Curves_in_the_Plane/9.04%3A_Introduction_to_Polar_Coordinates#Polar_to_Rectangular_Conversion",
+    label: "9.4절, 그림 9.4.3",
+    license: {
+      name: "CC BY-NC 3.0",
+      href: "https://creativecommons.org/licenses/by-nc/3.0/",
+    },
+    note: "원본 PNG를 변경 없이 사용했습니다.",
+    panels: [
+      {
+        image: librePolarConversion,
+        width: 306,
+        height: 191,
+        alt: "원점 O에서 오른쪽으로 x만큼, 위로 y만큼 가면 점 P입니다. 직각삼각형의 빗변 OP의 길이는 r이고 양의 x축에서 OP까지의 각은 θ입니다.",
       },
     ],
   },
