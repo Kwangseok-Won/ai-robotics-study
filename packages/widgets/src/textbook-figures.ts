@@ -1,3 +1,4 @@
+import riccatiField from "./diagrams/riccati-field.svg"
 import mahalanobisBounds from "./diagrams/mahalanobis-bounds.svg"
 import mahalanobisMean from "./diagrams/mahalanobis-mean.svg"
 import cohnCharts from "./diagrams/cohn-charts.svg"
@@ -809,6 +810,23 @@ export const figures = {
         width: 808,
         height: 840,
         alt: "원점에서 같은 거리의 점을 이은 동심원들 위로 대각선이 지나갑니다. 직선 x + y = −2에서 원점에 가장 가까운 점 (−1, −1)에 빨간 사각형이 있습니다.",
+      },
+    ],
+  },
+  "riccati-field": {
+    authors: "Vladimir Dobrushkin",
+    title: "Mathematica Tutorial, Part 1.2: Riccati Equations",
+    publication: "Brown University, APMA 0330",
+    href: "https://web.archive.org/web/20250124200707id_/https://www.cfm.brown.edu/people/dobrush/am33/Mathematica/ch2/riccati.html#plot",
+    label: "예제 4 식 (4.1)의 방향장과 두 특수해",
+    illustration: true,
+    note: "x가 양수인 부분의 기울기를 식에서 계산하고, 원문이 강조한 해와 부호가 반대인 해도 함께 그렸습니다.",
+    panels: [
+      {
+        image: riccatiField,
+        width: 440,
+        height: 478,
+        alt: "가로축 x가 양수인 곳에서 두 곡선이 짧은 선분과 같은 기울기로 지나갑니다. 파란 실선은 (1, 1)을, 주황 점선은 (1, −1)을 지납니다.",
       },
     ],
   },

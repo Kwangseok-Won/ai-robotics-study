@@ -206,6 +206,8 @@ description: 수업을 만들 때 참고한 사이트를 도메인별로 모으�
 | [Model predictive control](https://en.wikipedia.org/w/index.php?title=Model_predictive_control&oldid=1380354265#MPC_vs._LQR)                          | 1380354265 (2026-10-15) | 제어 보충 |
 | [Inverted pendulum](https://en.wikipedia.org/w/index.php?title=Inverted_pendulum&oldid=1381754437#Inverted_pendulum_on_a_cart)                        | 1381754437 (2026-10-24) | 제어 보충 |
 | [Linear-quadratic-Gaussian control](https://en.wikipedia.org/w/index.php?title=Linear%E2%80%93quadratic%E2%80%93Gaussian_control&oldid=1337444202)    | 1337444202 (2026-02-09) | 제어 보충 |
+| [Riccati equation](https://en.wikipedia.org/w/index.php?title=Riccati_equation&oldid=1391088489)                                                      | 1391088489 (2026-12-12) | 제어 보충 |
+| [Algebraic Riccati equation](https://en.wikipedia.org/w/index.php?title=Algebraic_Riccati_equation&oldid=1388308743)                                  | 1388308743 (2026-11-27) | 제어 보충 |
 | [Motion planning](https://en.wikipedia.org/w/index.php?title=Motion_planning&oldid=1389936419#Artificial_potential_fields)                            | 1389936419 (2026-12-06) | 경로 보충 |
 | [CodeMirror](https://en.wikipedia.org/w/index.php?title=CodeMirror&oldid=1388572542)                                                                  | 1388572542 (2026-11-28) | 학습 안내 |
 | [MathJax](https://en.wikipedia.org/w/index.php?title=MathJax&oldid=1388563732)                                                                        | 1388563732 (2026-11-28) | 학습 안내 |
@@ -317,6 +319,8 @@ description: 수업을 만들 때 참고한 사이트를 도메인별로 모으�
 - A* search algorithm: 의사 코드 아래의 문장(허용적이지만 일관적이지 않은 휴리스틱에서는 다시 여는 것이 가장 짧은 경로를 보장하는 데 꼭 필요하다는 것)을 수업 6의 반례 절에 인용했습니다. 교재 366쪽의 문장과 다른 곳은 위 교재 절에 적었습니다.
 - Admissible heuristic, Consistent heuristic: 두 정의와 "While all consistent heuristics are admissible, not all admissible heuristics are consistent."를 수업 6에 썼습니다. Consistent heuristic 문서는 $h(G) = 0$도 조건에 넣습니다.
 - [가상 퍼텐셜 필드 실습](/lessons/virtual-potential-fields)에서는 Motion planning 문서를 고정 링크로 받아 끝까지 읽었습니다. Artificial potential fields 절에서 목표 바깥의 지역 최솟값과 최단 경로를 보장하지 못하는 한계를 확인했습니다. Free space 절과 Obstacle space 절의 장애물 영역 설명이 서로 맞지 않습니다. C-Space에서 자유 공간의 여집합이 장애물 영역입니다.
+- [Riccati 방정식 수업](/lessons/riccati)을 위해 두 문서를 curl로 받아 끝까지 읽고 수식을 원문 TeX와 대조했습니다. Riccati equation의 Conversion to a second order linear equation 절에서는 $q_2 u$가 0이 아닌 구간에서 치환합니다. Obtaining solutions by quadrature 절의 $y=y_1+1/z$는 $y_1$ 자체를 별도로 둡니다.
+- Algebraic Riccati equation의 도입부와 Origin of the name 절에서 연속시간과 이산시간의 식을 대조했습니다. 이산시간 문제에서 $Q$가 양의 준정부호일 때 $P_T=Q$가 항상 양의 정부호인 것은 아닙니다. $Q=0$이면 $P_T=0$입니다. 수업에서는 끝 비용의 가중치를 따로 정합니다.
 - [Inverted pendulum](https://en.wikipedia.org/w/index.php?title=Inverted_pendulum&oldid=1381754437#Inverted_pendulum_on_a_cart)은 2026년 12월 18일에 고정판을 curl로 받아 읽었습니다. 쓰러지는 쪽으로 받침점을 옮기는 설명을 도립진자 실습에 활용했습니다. 각도 기준과 부호는 자료마다 달라 수업에서는 수직에서 오른쪽으로 기운 각을 양수로 정했습니다.
 - [Linear-quadratic-Gaussian control](https://en.wikipedia.org/w/index.php?title=Linear%E2%80%93quadratic%E2%80%93Gaussian_control&oldid=1337444202)의 고정판을 curl로 받아 읽었습니다. 도입부의 선형 모델, 가우스 잡음과 기대 비용을 실습 6에 썼습니다. 이산시간 절은 현재 관측으로 다음 상태를 예측합니다. 실습에서는 이번 측정을 반영하고 바로 명령을 내리는 Stanford 10강의 순서를 따릅니다.
 - [LQR과 MPC 보충 수업](/lessons/lqr-mpc)을 위해 두 문서의 HTML과 수식을 끝까지 읽고 판 번호와 절의 링크를 대조했습니다.
@@ -467,6 +471,17 @@ MIT OpenCourseWare입니다.
 - 1.2절에서 평행선의 개수를 비교할 때는 주어진 직선 **밖의** 점을 고릅니다. 그 점을 지나면서 주어진 직선과 만나지 않는 직선은 평면에서 하나, 구면에서 0개입니다. 쌍곡평면에서는 원문의 표현대로 적어도 두 개입니다. 만나지 않는 직선을 모두 세면 무한히 많습니다.
 - 1.3절에서는 구면의 직선을 대원(great circle)으로 설명합니다. 적도는 대원입니다. 한쪽 자오선은 반원이고 반대쪽 자오선과 이으면 대원이 됩니다. 서로 다른 두 점이 정반대에 있지 않을 때 대원의 짧은 호가 최단 경로입니다. 두 점이 정반대에 있으면 두 점을 잇는 모든 대원 반원의 길이가 같습니다.
 - 문서 제목의 번호는 1이고 본문 맨 위에는 3이라고 적혀 있어 소제목의 절 번호를 따랐습니다. 원문의 플로리다, 알래스카, 필리핀은 각 위치를 나타내는 좌표가 없어서 세 지점이 한 대원 위에 있는지 확인할 수 없습니다.
+
+### www.cfm.brown.edu, web.archive.org
+
+Brown 대학교 Vladimir Dobrushkin의 APMA 0330, Part 1.2 _Riccati Equations_ 두 판입니다. 특정 학기 표시는 없습니다. 2026년 12월 18일에 원본 두 주소에 curl로 여러 번 요청했으나 연결 시간이 초과됐습니다(HTTP 503). Internet Archive에서 같은 주소의 보관본을 받아 수식, 본문과 예제 코드를 읽었습니다. 보관일은 학기나 집필일과 다릅니다.
+
+- [Mathematica 원본](https://www.cfm.brown.edu/people/dobrush/am33/Mathematica/ch2/riccati.html)과 [2025년 1월 24일 보관본](https://web.archive.org/web/20250124200707id_/https://www.cfm.brown.edu/people/dobrush/am33/Mathematica/ch2/riccati.html#plot)입니다. 예제 4 식 (4.1)의 방향장을 식에서 다시 그렸습니다. 설명에서는 $Y=x^2+1/v$를 쓰는데 코드에서는 `Function[t, t + t/v[t]]`를 넣었습니다. 설명에 맞춰 대입하면 $v'+(2/x+2x^2)v=-1$입니다.
+
+  ![가로축 x가 양수인 곳에서 두 곡선이 짧은 선분과 같은 기울기로 지나갑니다. 파란 실선은 (1, 1)을, 주황 점선은 (1, −1)을 지납니다.](../../packages/widgets/src/diagrams/riccati-field.svg "figure:riccati-field")
+
+- [Maple 원본](https://www.cfm.brown.edu/people/dobrush/am33/Maple/ch2/riccati.html)과 [2020년 2월 23일 보관본](https://web.archive.org/web/20200223132651id_/http://www.cfm.brown.edu/people/dobrush/am33/Maple/ch2/riccati.html#codeblock2)입니다. 두 번째 예제에서 같은 특수해를 사용합니다. 두 판 모두 역치환을 적은 곳에 적분 기호가 빠져 있습니다. $y=u'/u$이면 $u=C\exp(\int y\,dx)$입니다.
+- 두 판에서 $Y'=x^2+Y^2$와 $Y(0)=-1$인 예제의 분모를 확인했습니다. $u''=-x^2u$, $u(0)=1$, $u'(0)=1$을 풀면 첫 양의 영점은 약 2.22338입니다. 제시한 4.1785는 세 번째 양의 영점입니다. 초기값에서 시작한 해 $Y=-u'/u$는 첫 영점까지만 이어집니다.
 
 ### www.math.brown.edu, vivo.brown.edu
 
@@ -989,6 +1004,8 @@ Ultralytics의 웹사이트와 문서 사이트입니다.
 논문의 공개 판(preprint)을 모은 사이트입니다.
 `AGENTS.md`의 Sources 절이 허용하는 도메인입니다.
 
+- Everardo Rivera-Oliva, [Solving the Riccati Equation](https://arxiv.org/abs/2502.20688v1), arXiv:2502.20688v1, 2025년 2월 28일 제출. curl로 받은 [첫 판 PDF](https://arxiv.org/pdf/2502.20688v1) 10쪽을 pdftotext와 원본 수식으로 대조했습니다. [Riccati 방정식 수업](/lessons/riccati)에서는 6쪽 식 (39)부터 (41)까지의 치환과 8쪽 식 (57)을 직접 미분해 확인했습니다. 실수 범위에서 $q_2$가 음수일 때는 $(\ln|q_2|)'=q_2'/q_2$를 씁니다.
+  - 8쪽 식 (60)과 9쪽 식 (67)은 $\beta=0$이라고 쓰였지만 두 예제 모두 4쪽 식 (20)의 지수가 0이므로 $\beta=1$입니다. 9쪽 결론에서 무한급수의 수렴은 다루지 않았다고 밝힙니다. 수업에서는 급수를 쓰지 않고 두 번째 미분이 원래 함수와 같은 경우를 풉니다.
 - Midhun T. Augustine, [A Note on Linear Quadratic Regulator and Kalman Filter](https://arxiv.org/abs/2308.15798), arXiv:2308.15798v1, 2023년 8월 30일. [PDF](https://arxiv.org/pdf/2308.15798v1) 12쪽을 curl과 pdftotext로 읽었습니다. 제어 이득은 3쪽 식 (10), 칼만 필터의 보정은 9쪽 식 (40), (45)와 10쪽 식 (46)의 마지막 줄을 사용했습니다. 두 방법을 연결한 LQG는 12쪽 4절에 나옵니다.
   - 6쪽의 확률밀도 설명은 밀도의 값을 1 이하로 제한합니다. 구간 길이가 0.5인 균등분포의 밀도는 그 구간에서 2이고 적분값은 1입니다. 7쪽 식 (24)에서 공분산이 0이므로 독립이라고 결론 내리는 데에는 결합 가우스 분포라는 가정이 필요합니다.
   - 9쪽 식 (37)의 둘째 줄에서는 예측한 관측을 계산할 때 대괄호 안에서 입력 항을 뺍니다. 식 (17), (40)처럼 입력 항을 더한 뒤 예측 관측 전체를 측정값에서 빼야 바로 다음 줄처럼 입력 항이 사라집니다.

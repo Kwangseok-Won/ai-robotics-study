@@ -32,6 +32,7 @@ export const experiments = {
   "non-euclidean": hinge,
   mahalanobis: observations,
   "polar-coordinates": sensors,
+  riccati: () => import("./mj-riccati"),
 }
 
 export type ExperimentLesson = keyof typeof experiments

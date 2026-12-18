@@ -1,0 +1,525 @@
+---
+title: Riccati 방정식으로 joint의 속도 정하기
+sidebar_position: 18
+description: 2초 뒤에 남은 오차의 비용을 바꿔 가며 joint의 속도를 정합니다. Riccati 미분방정식의 해와 제어 이득을 그래프로 살펴보고, 연속시간과 이산시간의 대수 Riccati 방정식을 비교합니다.
+---
+
+# Riccati 방정식으로 joint의 속도 정하기
+
+로봇 팔의 회전 joint가 목표 각도를 4° 지나쳤습니다. 앞으로 **2초 동안** 오차를 줄입니다.
+모터를 빠르게 돌리면 비용이 많이 듭니다. 2초가 끝났을 때 남은 오차에도 비용을 매길 수 있습니다.
+
+**끝에 남은 오차에 비용을 매기지 않으면 처음부터 가만히 있을까요?**
+이 수업의 예제에서는 처음에 초당 약 2.513°를 되돌리라고 명령합니다. 끝에 가까워지면 명령이 약해집니다.
+왜 그런지 계산하고, [MuJoCo에서 직접 움직여 봅니다](#실습-3-mujoco에서-속도를-늦추면-바로-멈출까).
+
+[Modern Robotics 11.3.1.2절 414쪽](https://hades.mech.northwestern.edu/images/7/7f/MR.pdf#page=432)과 [공식 영상 11.3 첫 편](https://modernrobotics.northwestern.edu/nu-gm-book-resource/11-3-motion-control-with-velocity-inputs-part-1-of-3/)의 비례 제어(proportional control)에서 출발합니다.
+목표 각도 $\theta_d$가 일정할 때, 교재는 목표까지 남은 각도에 이득(gain) $K_p$를 곱해 각속도를 정합니다.
+
+$$
+\dot\theta=K_p(\theta_d-\theta) \tag{11.12}
+$$
+
+[LQR과 MPC 수업](/lessons/lqr-mpc)과 같이 목표를 **지나친** 각도를 $x=\theta-\theta_d$로 씁니다. 그러면 각속도 명령은 $v=-K_p x$입니다.
+이제 이득도 시간에 따라 바꿀 수 있게 합니다. **언제 얼마나 세게 되돌릴지** 결정하는 수가 $K(t)$입니다.
+
+## 실습 1. 기울기가 0이면 무엇이 멈출까?
+
+곡선의 높이와 그 지점의 기울기를 한 식으로 연결한 것이 미분방정식(differential equation)입니다. 기울기를 알면 오른쪽으로 조금 움직였을 때 곡선이 올라갈지 내려갈지 예상할 수 있습니다.
+[Riccati equation](https://en.wikipedia.org/w/index.php?title=Riccati_equation&oldid=1391088489)의 첫 식에서는 위치 $s$, 높이 $y$와 그 제곱으로 기울기를 정합니다. $y'$은 $y$를 $s$에 대해 미분한 값입니다.
+
+$$
+\frac{dy}{ds}=q_0(s)+q_1(s)y+q_2(s)y^2
+$$
+
+여기서 $s$는 가로축의 위치입니다. $q_0=1$, $q_1=0$, $q_2=-1$을 넣으면 다음 식이 됩니다.
+
+$$
+y'=1-y^2,\qquad y(0)=a
+$$
+
+출발 높이 $a$가 0이면 기울기는 $1-0^2=1$, 1이면 $1-1^2=0$, 2이면 $1-2^2=-3$입니다.
+짧은 주황색 선이 그 위치에서의 접선입니다.
+
+<RiccatiFlow />
+
+1. **기본값으로**를 누르고 위치 $s$를 0으로 옮깁니다. 처음에는 가파르게 올라갑니다. $s=1$일 때 높이는 약 0.762이고 기울기는 약 0.420입니다.
+2. **초기값**을 2로 바꿉니다. $s=1$에서 높이는 약 1.094입니다. 1보다 높으면 기울기가 음수여서 내려옵니다.
+3. 초기값을 1로 바꿉니다. 어느 위치에서도 $y=1$입니다. 나중에 이 값을 제어에 쓰면 이득이 **일정하게 유지됩니다**. joint는 오차가 남아 있는 동안 계속 움직입니다.
+
+$y=-1$도 기울기가 0인 해입니다. 실습에서는 끝 비용이 0 이상인 제어 문제에 쓸 세 가지 초기값만 고릅니다.
+
+### 분자와 분모가 따로 보이는 이유
+
+같은 식을 풀기 쉬운 모양으로 바꿔 봅니다. $y=u'/u$로 놓고 분수를 미분합니다. $u$가 0이 아닌 구간에서
+
+$$
+y'=\frac{u''}{u}-\left(\frac{u'}{u}\right)^2
+   =\frac{u''}{u}-y^2
+$$
+
+입니다. 원래 식 $y'=1-y^2$와 비교하면 양쪽에 있던 $-y^2$가 지워지고 $u''=u$만 남습니다.
+처음에 $u(0)=1$, $u'(0)=a$로 잡으면 비율도 $a$입니다. 두 번 미분해도 그대로인 $e^s$와 $e^{-s}$를 이용합니다.
+
+$$
+\begin{aligned}
+\cosh s&=\frac{e^s+e^{-s}}2,\quad
+\sinh s=\frac{e^s-e^{-s}}2,\\
+u(s)&=\cosh s+a\sinh s,\\
+u'(s)&=\sinh s+a\cosh s,\\
+y(s)&=\frac{\sinh s+a\cosh s}{\cosh s+a\sinh s}.
+\end{aligned}
+$$
+
+$a=0$, $s=1$에서 분자 약 1.175를 분모 약 1.543으로 나누면 약 0.762입니다.
+이 값을 $1-y^2$에 넣으면 실습의 접선 기울기도 나옵니다.
+$a\ge 0$이고 $s\ge 0$이면 분모는 항상 양수입니다.
+
+<details>
+<summary>초기값이 음수이면 분모가 0이 될 수도 있습니까?</summary>
+
+$a=-2$이면 $u=(3e^{-s}-e^s)/2$입니다. $s=(\ln 3)/2$에서 $u=0$이고 $u'$은 0이 아닙니다.
+따라서 $s=0$에서 출발한 해를 이 지점 너머까지 유한한 값으로 이어 그릴 수 없습니다.
+분자와 분모를 같은 상수로 곱해도 비율은 같지만, 분모가 0인 점은 반드시 확인해야 합니다.
+
+</details>
+
+<details>
+<summary>계수가 위치에 따라 달라져도 같은 방법을 쓸 수 있습니까?</summary>
+
+[Wikipedia의 2계 선형식으로 바꾸는 절](https://en.wikipedia.org/w/index.php?title=Riccati_equation&oldid=1391088489#Conversion_to_a_second_order_linear_equation)과 [Rivera-Oliva의 논문 6쪽 식 (39)부터 (41)](https://arxiv.org/pdf/2502.20688v1#page=6)을 대조해 봅니다.
+$q_2$를 미분할 수 있고 $q_2 u\ne 0$인 구간에서 다음과 같이 놓습니다.
+
+$$
+\begin{aligned}
+y&=-\frac{u'}{q_2u},\\
+u''&-\left(q_1+\frac{q_2'}{q_2}\right)u'+q_0q_2u=0.
+\end{aligned}
+$$
+
+첫 식을 $u'=-q_2yu$로 쓰고 양변을 미분합니다. $y'$에 원래 식을 대입하면 $y^2$이 들어 있는 항끼리 상쇄되어 둘째 식이 나옵니다.
+$q_2=-1$이면 $y=u'/u$입니다. $q_2=1$이면 $y=-u'/u$입니다.
+
+</details>
+
+## Brown 강의와 논문에서 같은 식 찾기
+
+### 두 곡선이 같은 기울기 규칙을 따릅니다
+
+Brown 대학교 [Mathematica 예제 4, 식 (4.1)](https://web.archive.org/web/20250124200707id_/https://www.cfm.brown.edu/people/dobrush/am33/Mathematica/ch2/riccati.html#plot)과 [Maple 두 번째 예제](https://web.archive.org/web/20200223132651id_/http://www.cfm.brown.edu/people/dobrush/am33/Maple/ch2/riccati.html#codeblock2)는 같은 방정식을 다룹니다.
+여기서 $x$는 예제의 가로축이고 $Y$는 세로축입니다. $x$로 나누므로 그림에서는 $x>0$만 봅니다.
+
+$$
+\frac{dY}{dx}=\frac{2Y}{x}+Y^2-x^4
+$$
+
+<TextbookFigure number="riccati-field" />
+
+짧은 선분은 그 점을 지나는 해가 어느 방향으로 가야 하는지 보여 줍니다. 이런 그림을 방향장(direction field)이라고 합니다.
+$(1,1)$에서는 기울기가 $2+1-1=2$입니다. $(1,-1)$에서는 $-2+1-1=-2$입니다.
+$Y=x^2$와 $Y=-x^2$를 대입하면 둘 다 $Y^2-x^4=0$입니다. 남은 $2Y/x$가 각 곡선의 미분값 $2x$, $-2x$와 일치합니다.
+
+가로축을 $s=x^3/3$으로 바꾸고 높이를 $Y=-x^2 y(s)$로 씁니다. $ds/dx=x^2$이므로
+
+$$
+\begin{aligned}
+\frac{dY}{dx}&=-2xy-x^4\frac{dy}{ds},\\
+\frac{2Y}{x}+Y^2-x^4&=-2xy+x^4(y^2-1).
+\end{aligned}
+$$
+
+두 식에서 $-2xy$를 지우고 $-x^4$로 나누면 실습 1의 $dy/ds=1-y^2$입니다.
+원래의 두 포물선은 각각 $y=-1$, $y=1$인 수평선에 대응합니다.
+
+<details>
+<summary>Maple 예제의 치환으로 다른 해를 구하는 방법</summary>
+
+이미 아는 해 $Y_1=x^2$에서 출발합니다.
+[특수해를 이용하는 방법](https://en.wikipedia.org/w/index.php?title=Riccati_equation&oldid=1391088489#Obtaining_solutions_by_quadrature)대로 $Y=x^2+1/w$를 넣습니다.
+$w\ne 0$인 구간에서 양변에 $w^2$을 곱하면 다음 선형식이 남습니다.
+
+$$
+w'+(2/x+2x^2)w=-1
+$$
+
+양변에 $x^2e^{2x^3/3}$을 곱하면 왼쪽은 $(x^2e^{2x^3/3}w)'$입니다. 적분하면
+
+$$
+w=\frac{C e^{-2x^3/3}-1}{2x^2}
+$$
+
+입니다. $C=0$이면 $1/w=-2x^2$이므로 $Y=-x^2$입니다.
+처음에 사용한 해 $Y=x^2$는 유한한 $w$에 대해 $1/w=0$을 만족시킬 수 없으므로 따로 포함합니다.
+
+</details>
+
+### 논문의 지수함수를 없애기
+
+[Solving the Riccati Equation 8쪽 식 (57)](https://arxiv.org/pdf/2502.20688v1#page=8)에서 $\lambda=1$로 놓고 종속변수를 $Y$로 씁니다.
+
+$$
+Y'=-e^{x^2/2}+xY+e^{-x^2/2}Y^2
+$$
+
+이번에는 $y=-e^{-x^2/2}Y$로 놓습니다. 곱을 미분하면 $xY$가 지워집니다.
+
+$$
+\frac{dy}{dx}=-e^{-x^2/2}(Y'-xY)
+=1-e^{-x^2}Y^2=1-y^2
+$$
+
+가로축 이름만 $x$에서 $s$로 바꾸면 실습 1입니다. 예를 들어 $Y(0)=0$이면 $a=0$이므로 $Y(x)=-e^{x^2/2}\tanh x$입니다. 여기서 $\tanh x=\sinh x/\cosh x$입니다.
+
+## 실습 2. 왜 끝에서부터 이득을 구할까?
+
+다시 로봇으로 돌아갑니다. 이제 $x(t)$는 목표를 지나친 각도입니다. 시간 단위는 초, 각도 단위는 도(°)입니다.
+이상적인 joint가 속도 명령을 즉시 따르면 $\dot x=v$입니다. $x(0)=4$이고 종료 시각 $T=2$입니다.
+LQR(linear quadratic regulator)은 아래 비용이 가장 작아지도록 명령을 고릅니다.
+
+$$
+J=\int_0^T (x^2+2v^2)\,dt+p\,x(T)^2
+$$
+
+- $x^2$은 움직이는 동안 남아 있는 오차에 매기는 비용입니다.
+- $2v^2$은 속도 명령을 크게 내릴수록 빠르게 커지는 비용입니다.
+- $p\,x(T)^2$은 마지막에 한 번 더 내는 비용입니다. $p=0$이어도 움직이는 동안의 오차는 계속 셉니다.
+
+시각 $t$에서 앞으로 낼 **최소 비용**을 $P(t)x^2$로 씁니다. 오차가 1°일 때 이 비용은 $P(t)$입니다.
+종료 시각에는 마지막 비용만 남으므로 $P(T)=p$를 압니다.
+아래 두 식 중 첫 번째로 끝에서부터 $P$를 구하고, 두 번째로 출발할 때부터 명령을 정합니다. 이득의 단위는 $\mathrm{s}^{-1}$입니다.
+
+$$
+\begin{aligned}
+-\frac{dP}{dt}&=1-\frac{P^2}{2},\qquad P(T)=p,\\
+v(t)&=-K(t)x(t),\qquad K(t)=\frac{P(t)}{2}.
+\end{aligned}
+$$
+
+<details>
+<summary>왜 P를 2로 나누면 이득이 됩니까?</summary>
+
+연속시간 LQR의 [행렬 방정식과 비용의 관계](/lessons/lqr-mpc#연속시간-lqr은-어떻게-이득을-정할까)를 상태가 하나인 문제로 확인합니다.
+$x^2+2v^2$에 $P(t)x(t)^2$의 시간에 대한 미분을 더합니다. $\dot x=v$를 넣고 제곱을 완성합니다.
+
+$$
+\begin{aligned}
+x^2+2v^2+\frac{d}{dt}(Px^2)
+&=(1+\dot P)x^2+2Pxv+2v^2\\
+&=2\left(v+\frac P2x\right)^2
+  +\left(1+\dot P-\frac{P^2}{2}\right)x^2.
+\end{aligned}
+$$
+
+마지막 괄호가 0이 되도록 $P$를 고르면 위의 Riccati 미분방정식입니다.
+$t=0$부터 $T$까지 적분합니다. 미분한 항의 적분은 $p\,x(T)^2-P(0)x(0)^2$입니다. 따라서
+
+$$
+J=P(0)x(0)^2+\int_0^T 2\left(v+\frac P2x\right)^2\,dt.
+$$
+
+첫 항은 처음 오차가 주어지면 정해집니다.
+속도에 제약이 없으므로 $v=-Px/2$를 쓰면 두 번째 항을 0으로 만들 수 있습니다.
+도중의 시각에서 계산을 시작해도 같은 이유로 남은 최소 비용은 $P(t)x(t)^2$입니다.
+
+</details>
+
+### 남은 시간을 가로축으로 쓰기
+
+지난 시간이 $t$초이면 남은 시간은 $\tau=T-t$초입니다. $t$가 1초 늘면 $\tau$는 1초 줄어듭니다.
+남은 시간으로 쓴 계수를 $S(\tau)=P(T-\tau)$로 두면 미분할 때 부호가 바뀝니다.
+
+$$
+\frac{dS}{d\tau}=1-\frac{S^2}{2},\qquad S(0)=p
+$$
+
+시간과 계수를 모두 $\sqrt 2$로 나눕니다. $s=\tau/\sqrt 2$, $y(s)=S(\tau)/\sqrt 2$이면
+$dy/ds=dS/d\tau$이므로 $y'=1-y^2$입니다. 실습 1의 초기값 $a$가 여기서는 끝 가중치 $p/\sqrt 2$입니다.
+
+<RiccatiClock />
+
+1. **p = 0**을 선택하고 지난 시간을 0초로 둡니다. 위 그래프의 오른쪽 끝에서 이득은 0입니다. 거기서 왼쪽으로 2초만큼 거슬러 가면 이득이 약 0.628입니다. 출발할 때 속도는 약 $-2.513°/\mathrm{s}$입니다.
+2. 슬라이더를 1초로 옮깁니다. 남은 시간도 1초입니다. 오차는 약 2.315°, 이득은 약 0.431이고 속도 명령은 약 $-0.997°/\mathrm{s}$입니다. 표시한 숫자는 계산을 마친 뒤 반올림했습니다.
+3. 2초로 옮기면 오차가 약 1.836° 남습니다. **p = √2**로 바꾸면 이득은 내내 약 $0.707\,\mathrm{s}^{-1}$이고 끝 오차는 약 0.972°입니다.
+4. **p = 2√2**에서는 끝 오차가 약 0.661°입니다. 이득은 끝으로 갈수록 커집니다. 그래도 오차가 작아져서 종료 직전 속도의 크기는 처음보다 작습니다.
+
+<details>
+<summary>오차 그래프를 직접 계산하는 법</summary>
+
+실습 1에서 구한 $u(s)=\cosh s+a\sinh s$를 사용합니다.
+
+$$
+s=\frac{T-t}{\sqrt{2}},\qquad
+x(t)=4\frac{u(s)}{u(T/\sqrt{2})}.
+$$
+
+$t=0$에서 분자와 분모가 같아 $x(0)=4$입니다.
+시간으로 미분하면 $ds/dt=-1/\sqrt{2}$이므로
+
+$$
+\dot x=-\frac{u'(s)}{\sqrt{2}\,u(s)}x
+      =-\frac{P(t)}2 x
+$$
+
+입니다. $u'$은 $s$에 대한 미분입니다. 예를 들어 $p=\sqrt 2$이면 $a=1$이므로 $u=e^s$입니다.
+따라서 $x(t)=4e^{-t/\sqrt 2}$로 줄어듭니다.
+
+</details>
+
+## 실습 3. MuJoCo에서 속도를 늦추면 바로 멈출까?
+
+실습 2에서는 명령한 각속도에 즉시 도달했습니다.
+이번에는 [MuJoCo WebAssembly](/lessons/mujoco-wasm)로 관성이 있는 회전 joint를 움직입니다.
+초기 오차는 4°, 초기 각속도는 0입니다. 0.01초마다 그 시점의 이득을 구하고 **MuJoCo에서 측정한 각도**에 곱해 속도 명령을 갱신합니다.
+
+<MujocoExperiment lesson="riccati" />
+
+1. **MuJoCo 불러오기**를 누릅니다. **p = 0**에서 재생 위치를 1초로 맞추세요. 파란 실선의 오차는 약 2.501°입니다. 출발할 때 속도를 높이는 데 시간이 걸려 주황 점선의 2.315°보다 많이 남았습니다.
+2. 2초에서 두 선의 순서가 바뀝니다. MuJoCo의 오차는 약 1.711°로 이상적인 1.836°보다 작습니다. 이때 실제 각속도는 여전히 약 $-0.242°/\mathrm{s}$입니다. 명령을 줄여도 관성 때문에 계속 움직였습니다.
+3. **p = 2√2**로 바꾸고 끝까지 재생합니다. MuJoCo에서는 약 0.600°가 남습니다. 멈춰야 할 시각에 각도와 각속도가 모두 0이 되도록 요구한 문제라면 이 결과로는 부족합니다.
+
+<details>
+<summary>MuJoCo에서는 무엇을 더 계산합니까?</summary>
+
+회전 관성은 $1\,\mathrm{kg\,m^2}$이고 속도 서보의 이득은 $4\,\mathrm{N\,m\,s/rad}$입니다. 중력과 추가 마찰은 없습니다.
+엔진은 라디안으로 계산하고 화면은 도로 표시합니다. 각속도를 $\omega$라고 하면 이 모델의 수치식은 다음과 같습니다.
+
+$$
+\dot x=\omega,\qquad \dot\omega=4(v-\omega).
+$$
+
+각 구간에서 $v$를 0.01초 동안 유지합니다. 실제 움직임과 이상적 예측 사이에는 관성과 명령을 갱신하는 시간 간격의 영향이 모두 있습니다.
+위의 제어 이득은 $\dot x=v$를 가정해 구했습니다. 관성까지 고려한 최적 제어를 구하려면 각속도도 상태에 포함해야 합니다.
+
+</details>
+
+## 미분방정식이 언제 대수 방정식이 될까?
+
+[Algebraic Riccati equation의 이름에 관한 절](https://en.wikipedia.org/w/index.php?title=Algebraic_Riccati_equation&oldid=1388308743#Origin_of_the_name)은 시간에 따라 값이 달라지지 않는 해를 설명합니다.
+
+### 연속시간에는 변화율을 0으로 둡니다
+
+$1-P^2/2=0$의 두 해는 $\sqrt 2$와 $-\sqrt 2$입니다. 이 예제에서는 오차를 줄이는 양의 해를 씁니다.
+$P$를 상수로 두고 푼 이 식이 **연속시간 대수 Riccati 방정식**(continuous-time algebraic Riccati equation, CARE)입니다.
+실습 2에서 $p=\sqrt 2$를 주면 처음부터 끝까지 이 값이 유지됩니다.
+다른 두 끝 가중치도 남은 시간이 길수록 $S$가 $\sqrt 2$에 가까워집니다. 실습 1에서 $y$가 1에 가까워지는 것과 같습니다.
+
+### 이산시간에는 한 번 더 계산해도 같은 값을 찾습니다
+
+이번에는 매초 시작할 때만 명령을 정합니다. 1초간 움직인 각도를 $u_k$로 쓰면 $x_{k+1}=x_k+u_k$이고 한 구간의 비용은 $x_k^2+2u_k^2$입니다.
+$P$가 다음 시점의 비용 계수라면 아래 식을 $u$에 대해 최소화합니다.
+
+$$
+x^2+2u^2+P(x+u)^2
+=(2+P)\left(u+\frac{P}{2+P}x\right)^2
++\left(1+\frac{2P}{2+P}\right)x^2.
+$$
+
+끝 가중치 0부터 시작해 구간을 하나씩 늘리면 계수는 $0,\ 1,\ 5/3,\ 21/11$ 순으로 바뀝니다.
+한 구간을 더 붙여도 값이 같아지는 조건이 **이산시간 대수 Riccati 방정식**(discrete-time algebraic Riccati equation, DARE)입니다.
+
+$$
+P=1+\frac{2P}{2+P}\quad\Longrightarrow\quad (P-2)(P+1)=0.
+$$
+
+이 예제에서 오차를 줄이는 해는 $P=2$입니다. [LQR과 MPC 수업의 실습 1](/lessons/lqr-mpc#실습-1-같은-4에서-첫-입력-비교하기)을 여기서도 해 봅니다.
+
+<LqrHorizon />
+
+1. **입력 가중치 R**을 2로 두고 **끝 비용에 남은 최소 비용 반영**을 끕니다. 구간 수가 2이면 첫 이득은 $1/3$입니다.
+2. 체크 상자를 켭니다. 끝 가중치는 2가 되고 구간 수를 바꿔도 첫 이득은 $1/2$입니다. 오차 4°에서 처음 1초 동안 2°를 되돌립니다.
+
+연속시간의 $1/\sqrt 2$는 오차에 곱해 **순간 각속도**를 정합니다. 이산시간의 $1/2$은 오차에 곱해 **한 구간의 이동 각도**를 정합니다.
+명령을 갱신하는 시점과 비용을 합산하는 방법이 다르므로 두 값도 달라집니다.
+
+<details>
+<summary>상태가 여러 개일 때의 두 식</summary>
+
+[두 행렬 방정식의 원문](https://en.wikipedia.org/w/index.php?title=Algebraic_Riccati_equation&oldid=1388308743)을 같은 기호로 비교합니다.
+$A$는 상태의 변화, $B$는 입력의 영향을 나타냅니다. 상태와 입력의 비용을 정하는 대칭행렬은 각각 $Q\succeq0$, $R\succ0$입니다.
+아래 두 모델에서 $A,B$는 각각의 시간 기준으로 정합니다.
+
+연속시간 $\dot x=Ax+Bv$에서 대칭행렬 $P$가 만족할 식입니다.
+
+$$
+0=A^{\mathsf T}P+PA-PBR^{-1}B^{\mathsf T}P+Q
+$$
+
+위의 joint에서는 $A=0$, $B=1$, $Q=1$, $R=2$입니다.
+이산시간 $x_{k+1}=Ax_k+Bu_k$에서는 다음 식입니다.
+
+$$
+\begin{aligned}
+P&=Q+A^{\mathsf T}PA\\
+ &\quad-A^{\mathsf T}PB(R+B^{\mathsf T}PB)^{-1}B^{\mathsf T}PA.
+\end{aligned}
+$$
+
+1초씩 움직이는 joint에서는 $A=1$, $B=1$, $Q=1$, $R=2$입니다.
+행렬을 쓸 때는 곱하는 순서를 지킵니다. 일반적인 문제에서 안정화 해가 존재하는지는 모델과 비용에 달려 있습니다.
+
+</details>
+
+## GNU Octave와 Scilab으로 확인하기
+
+$u''=u$이므로 $u$와 $u'$을 세로로 쌓으면 아래처럼 쓸 수 있습니다.
+
+$$
+\frac{d}{ds}\begin{bmatrix}u\\u'\end{bmatrix}
+=\begin{bmatrix}0&1\\1&0\end{bmatrix}
+\begin{bmatrix}u\\u'\end{bmatrix}.
+$$
+
+[수업 2의 행렬 지수](/lessons/matrix-exponential)를 이용해 두 값을 한꺼번에 구합니다.
+코드의 **expm**은 행렬 지수를 계산합니다. 출력에서 **du**는 $u'$이고 **n**은 이산시간에서 남은 구간 수입니다.
+마지막 시각의 **v**는 종료 직전의 명령입니다.
+
+```matlab title="content/lessons/code/riccati.m"
+% From u'' = u to y = u'/u. The two entries of z are u and u'.
+A = [0 1; 1 0];
+s = 1;
+printf('a      u(1)     du(1)      y(1)\n');
+for a = 0:2
+  z = expm(A*s)*[1; a];
+  printf('%d %9.6f %9.6f %9.6f\n', a, z(1), z(2), z(2)/z(1));
+end
+
+% Start at 4 degrees. Terminal weight p = a*sqrt(2).
+% The last v is the limit just before T, in degrees per second.
+T = 2;
+printf('\na t     P     K     x      v\n');
+for a = 0:2
+  start = expm(A*T/sqrt(2))*[1; a];
+  for t = 0:T
+    s = (T-t)/sqrt(2);
+    z = expm(A*s)*[1; a];
+    P = sqrt(2)*z(2)/z(1);
+    K = P/2;
+    x = 4*z(1)/start(1);
+    v = 0 - K*x;
+    printf('%d %d %.3f %.3f %.3f %6.3f\n', a, t, P, K, x, v);
+  end
+end
+
+% Discrete model, zero terminal weight, n intervals remaining.
+P = 0;
+printf('\nn        P\n');
+for n = 1:3
+  P = 1 + 2*P/(2+P);
+  printf('%d %.6f\n', n, P);
+end
+printf('CARE %.6f  DARE %.6f\n', sqrt(2), (1+sqrt(1+4*2))/2);
+```
+
+```text title="content/lessons/code/riccati.sce"
+// From u'' = u to y = u'/u. The two entries of z are u and u'.
+A = [0 1; 1 0];
+s = 1;
+mprintf('a      u(1)     du(1)      y(1)\n');
+for a = 0:2
+  z = expm(A*s)*[1; a];
+  mprintf('%d %9.6f %9.6f %9.6f\n', a, z(1), z(2), z(2)/z(1));
+end
+
+// Start at 4 degrees. Terminal weight p = a*sqrt(2).
+// The last v is the limit just before T, in degrees per second.
+T = 2;
+mprintf('\na t     P     K     x      v\n');
+for a = 0:2
+  start = expm(A*T/sqrt(2))*[1; a];
+  for t = 0:T
+    s = (T-t)/sqrt(2);
+    z = expm(A*s)*[1; a];
+    P = sqrt(2)*z(2)/z(1);
+    K = P/2;
+    x = 4*z(1)/start(1);
+    v = 0 - K*x;
+    mprintf('%d %d %.3f %.3f %.3f %6.3f\n', a, t, P, K, x, v);
+  end
+end
+
+// Discrete model, zero terminal weight, n intervals remaining.
+P = 0;
+mprintf('\nn        P\n');
+for n = 1:3
+  P = 1 + 2*P/(2+P);
+  mprintf('%d %.6f\n', n, P);
+end
+mprintf('CARE %.6f  DARE %.6f\n', sqrt(2), (1+sqrt(1+4*2))/2);
+```
+
+GNU Octave 9.4.0과 Scilab 2024.1.0에서 얻은 결과입니다.
+
+```text output="both"
+a      u(1)     du(1)      y(1)
+0  1.543081  1.175201  0.761594
+1  2.718282  2.718282  1.000000
+2  3.893483  4.261362  1.094486
+
+a t     P     K     x      v
+0 0 1.256 0.628 4.000 -2.513
+0 1 0.861 0.431 2.315 -0.997
+0 2 0.000 0.000 1.836  0.000
+1 0 1.414 0.707 4.000 -2.828
+1 1 1.414 0.707 1.972 -1.395
+1 2 1.414 0.707 0.972 -0.688
+2 0 1.471 0.736 4.000 -2.942
+2 1 1.664 0.832 1.849 -1.538
+2 2 2.828 1.414 0.661 -0.935
+
+n        P
+1 1.000000
+2 1.666667
+3 1.909091
+CARE 1.414214  DARE 2.000000
+```
+
+## 확인 문제
+
+**문제 1.** 실습 1에서 $a=2$일 때 곡선은 처음에 왜 내려옵니까?
+
+<details>
+<summary>정답 보기</summary>
+
+$s=0$에서 $y'=1-2^2=-3$입니다. 높이가 1에 가까워질수록 기울기의 크기도 작아집니다.
+$s=1$에서 $u'>u$이므로 $y$는 여전히 1보다 큽니다.
+
+</details>
+
+**문제 2.** 실습 2에서 $p=0$인데 왜 출발할 때 명령이 0이 아닙니까?
+
+<details>
+<summary>정답 보기</summary>
+
+끝에 한 번 내는 비용이 0이어도 2초 동안의 $x^2$은 계속 더해집니다.
+오차 4°를 그대로 두면 비용은 $2\cdot 4^2=32$입니다. 최적으로 움직이면 비용은 $P(0)\cdot 4^2$로 약 20.1입니다.
+$t=2$에서 이득이 0이라는 조건은 출발 시점의 이득을 0으로 만들지 않습니다.
+
+</details>
+
+**문제 3.** 연속시간에서 가중치 $p=2$를 쓰면 이득이 일정합니까?
+
+<details>
+<summary>정답 보기</summary>
+
+종료 시점에서 남은 시간을 늘려 보면 $dS/d\tau=1-2^2/2=-1$입니다.
+이득이 일정하려면 이 예제의 연속시간에서는 $p=\sqrt 2$, 이산시간에서는 $p=2$를 써야 합니다. 둘 다 0 이상인 가중치만 고려했습니다.
+
+</details>
+
+**문제 4.** 실습 3에서 $p=0$일 때 2초 후 오차가 이상적인 예측보다 작습니다. 그 순간 joint가 멈췄습니까?
+
+<details>
+<summary>정답 보기</summary>
+
+아직 움직입니다. **현재 속도**가 약 $-0.242°/\mathrm{s}$입니다.
+마지막 위치를 읽을 때 각속도도 함께 확인합니다.
+
+</details>
+
+## 출처
+
+- Kevin M. Lynch, Frank C. Park, [Modern Robotics](https://hades.mech.northwestern.edu/images/7/7f/MR.pdf#page=432), 2017년 5월 공개본 414쪽, 식 (11.12). 교재의 속도 제어 모델로 이 수업의 2초 예제를 만들었습니다.
+- 영어 위키백과 [Riccati equation](https://en.wikipedia.org/w/index.php?title=Riccati_equation&oldid=1391088489)과 [Algebraic Riccati equation](https://en.wikipedia.org/w/index.php?title=Algebraic_Riccati_equation&oldid=1388308743).
+- Vladimir Dobrushkin, Brown 대학교 APMA 0330, _Riccati Equations_. [Mathematica](https://www.cfm.brown.edu/people/dobrush/am33/Mathematica/ch2/riccati.html)와 [Maple](https://www.cfm.brown.edu/people/dobrush/am33/Maple/ch2/riccati.html) 원본에 연결할 수 없어 각각 2025년과 2020년의 보관본을 사용했습니다.
+- Everardo Rivera-Oliva, [Solving the Riccati Equation](https://arxiv.org/abs/2502.20688v1), arXiv:2502.20688v1, 2025년. 6쪽 식 (39)부터 (41), 8쪽 식 (57).
+- [자료별 검산 기록](/lessons/sources)에서 강의 예제의 치환과 논문의 표기를 확인할 수 있습니다.
