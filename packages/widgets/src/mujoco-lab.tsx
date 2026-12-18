@@ -157,8 +157,7 @@ export function MujocoLab({ baseUrl = "/" }: { baseUrl?: string }) {
     if (!attempt) return
     let cancelled = false
     let arm: Arm | undefined
-    const retry = attempt > 1 ? "?retry=" + attempt : ""
-    loadMujoco(assets + "mujoco.js" + retry)
+    loadMujoco(assets + "mujoco.js")
       .then((mj) => {
         if (cancelled) return
         const version = mj.mj_versionString()

@@ -1,4 +1,8 @@
 import { MujocoLab } from "@workspace/widgets/mujoco-lab"
+import {
+  MujocoExperiment,
+  type ExperimentLesson,
+} from "@workspace/widgets/mujoco-experiment"
 import type { MDXComponents } from "mdx/types"
 import Link from "next/link"
 
@@ -37,6 +41,13 @@ import { ScrewMotion } from "@workspace/widgets/screw-motion"
 export const mdxComponents: MDXComponents = {
   LessonCode,
   MujocoLab: () => <MujocoLab baseUrl={`${process.env.BASE_PATH ?? ""}/`} />,
+  MujocoExperiment: ({ lesson }: { lesson: ExperimentLesson }) => (
+    <MujocoExperiment
+      key={lesson}
+      lesson={lesson}
+      baseUrl={`${process.env.BASE_PATH ?? ""}/`}
+    />
+  ),
   PolarLab,
   PolarWall,
   MahalanobisLab,

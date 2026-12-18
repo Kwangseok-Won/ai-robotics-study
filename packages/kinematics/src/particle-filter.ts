@@ -7,6 +7,7 @@ export interface CorridorInput {
   z: number
   sigma: number
   wall: boolean
+  wallRange?: number
   r: number
 }
 
@@ -47,16 +48,25 @@ export function systematicResample(weights: readonly number[], r: number) {
   return { edges, counts, draws }
 }
 
-export function corridorUpdate({ u, z, sigma, wall, r }: CorridorInput) {
+export function corridorUpdate({
+  u,
+  z,
+  sigma,
+  wall,
+  wallRange = 3,
+  r,
+}: CorridorInput) {
   if (!(u >= 0 && u <= 2 && z >= 0 && z <= 5 && sigma >= 0.25 && sigma <= 1.5))
     throw new RangeError("Expected u in [0,2], z in [0,5], sigma in [0.25,1.5]")
+  if (wall && !(wallRange >= 0 && wallRange <= 10))
+    throw new RangeError("Expected wall range in [0,10]")
   const x = corridorStart.map((previous) => previous + u)
   const range = x.map((position) => Math.abs(position - 5))
   // Multiply the likelihoods at the same predicted position, in log space.
   // The common normalizing constants cancel for these fixed sensor errors.
   const logWeights = range.map((distance, i) => {
     const beaconError = (z - distance) / sigma
-    const wallError = wall ? (3 - x[i]!) / sigma : 0
+    const wallError = wall ? (wallRange - x[i]!) / sigma : 0
     return -0.5 * (beaconError * beaconError + wallError * wallError)
   })
   const peak = Math.max(...logWeights)

@@ -69,6 +69,10 @@ const WIDGETS: Record<string, () => Promise<ComponentType>> = {
 
 /** The other widgets the lessons use, rendered as the lessons render them. */
 const DRAWS_NO_SVG: Record<string, () => Promise<ReactElement>> = {
+  MujocoExperiment: async () => {
+    const { MujocoExperiment } = await import("../src/mujoco-experiment")
+    return <MujocoExperiment lesson="yolo-robot-arm" />
+  },
   LessonCode: async () => {
     const { LessonCode } = await import("../src/lesson-code")
     return <LessonCode language="octave" path="demo.m" source="disp(1)" />

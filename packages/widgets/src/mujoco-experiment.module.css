@@ -1,0 +1,105 @@
+/* Keep the diagrams on a light plotting surface in both site themes. */
+.root {
+  background-color: #f1f6fb;
+  color: #173350;
+  color-scheme: light;
+  border-radius: 1rem;
+  border: 1px solid #c2d4e8;
+  margin: 1.25rem 0;
+  padding: clamp(0.65rem, 2vw, 1rem);
+  font-size: 0.94rem;
+  line-height: 1.55;
+  font-variant-numeric: tabular-nums;
+  overflow-wrap: anywhere;
+}
+.root > * + * {
+  margin-top: 0.625rem;
+}
+.root :global(.mj-row) {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.4rem;
+}
+.root :is(button, select) {
+  max-width: 100%;
+  min-height: 2.65rem;
+  border: 1px solid #8baecc;
+  border-radius: 0.55rem;
+  font: inherit;
+  font-weight: 600;
+  color: #13497f;
+  background-color: white;
+  padding: 0.38rem 0.7rem;
+  cursor: pointer;
+}
+.root
+  :global(.mj-row)
+  button:is(:hover, [aria-pressed="true"], :global(.mj-key)) {
+  background-color: #175dac;
+  color: white;
+  border-color: #175dac;
+}
+.root :is(button, select):disabled {
+  opacity: 0.6;
+  cursor: default;
+}
+.root :is(input, button, select, a):focus-visible {
+  outline: 3px solid #9f4e00;
+  outline-offset: 2px;
+}
+.root :global(.mj-playback) {
+  max-width: 32rem;
+  margin-inline: auto;
+}
+.root :global(.mj-playback) button {
+  flex: 1 1 auto;
+  padding-inline: 0.38rem;
+}
+.root :global(.mj-sliders) {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 14rem), 1fr));
+  gap: 0.25rem 1.25rem;
+}
+.root label {
+  min-width: 0;
+  font-weight: 600;
+}
+.root label b {
+  color: #1555a1;
+  float: right;
+}
+.root input[type="range"] {
+  display: block;
+  width: 100%;
+  height: 2.25rem;
+  accent-color: #175dac;
+  cursor: pointer;
+  margin: 0;
+}
+.root :global(.mj-plot) {
+  width: 100%;
+  max-width: 29rem;
+  display: block;
+  margin-inline: auto;
+  height: auto;
+  background-color: white;
+  border-radius: 0.75rem;
+}
+.root :global(.mj-readout) {
+  background-color: white;
+  border-radius: 0.7rem;
+  padding: 0.65rem 0.8rem;
+}
+.root strong {
+  color: #114d90;
+}
+.footer {
+  font-size: 0.85rem;
+  margin-top: 0.75rem;
+}
+.footer a {
+  color: #144e88;
+  text-decoration: underline;
+  text-underline-offset: 0.15em;
+}

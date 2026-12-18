@@ -1,5 +1,9 @@
 import useBaseUrl from "@docusaurus/useBaseUrl"
 import { MujocoLab } from "@workspace/widgets/mujoco-lab"
+import {
+  MujocoExperiment,
+  type ExperimentLesson,
+} from "@workspace/widgets/mujoco-experiment"
 import MDXComponents from "@theme-original/MDXComponents"
 import { CSpaceDistanceMaps } from "@workspace/widgets/cspace-distance"
 import { CSpaceAStar } from "@workspace/widgets/cspace-search"
@@ -39,6 +43,19 @@ export default {
   LessonCode,
   MujocoLab: function MujocoLesson() {
     return <MujocoLab baseUrl={useBaseUrl("/")} />
+  },
+  MujocoExperiment: function Experiment({
+    lesson,
+  }: {
+    lesson: ExperimentLesson
+  }) {
+    return (
+      <MujocoExperiment
+        key={lesson}
+        lesson={lesson}
+        baseUrl={useBaseUrl("/")}
+      />
+    )
   },
   PolarLab,
   PolarWall,
