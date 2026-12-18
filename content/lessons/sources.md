@@ -204,6 +204,8 @@ description: 수업을 만들 때 참고한 사이트를 도메인별로 모으�
 | [Friction](https://en.wikipedia.org/w/index.php?title=Friction&oldid=1390799154)                                                                      | 1390799154 (2026-12-11) | 수업 7    |
 | [Linear-quadratic regulator](https://en.wikipedia.org/w/index.php?title=Linear%E2%80%93quadratic_regulator&oldid=1390720089#Model_predictive_control) | 1390720089 (2026-12-10) | 제어 보충 |
 | [Model predictive control](https://en.wikipedia.org/w/index.php?title=Model_predictive_control&oldid=1380354265#MPC_vs._LQR)                          | 1380354265 (2026-10-15) | 제어 보충 |
+| [Inverted pendulum](https://en.wikipedia.org/w/index.php?title=Inverted_pendulum&oldid=1381754437#Inverted_pendulum_on_a_cart)                        | 1381754437 (2026-10-24) | 제어 보충 |
+| [Linear-quadratic-Gaussian control](https://en.wikipedia.org/w/index.php?title=Linear%E2%80%93quadratic%E2%80%93Gaussian_control&oldid=1337444202)    | 1337444202 (2026-02-09) | 제어 보충 |
 | [Motion planning](https://en.wikipedia.org/w/index.php?title=Motion_planning&oldid=1389936419#Artificial_potential_fields)                            | 1389936419 (2026-12-06) | 경로 보충 |
 | [CodeMirror](https://en.wikipedia.org/w/index.php?title=CodeMirror&oldid=1388572542)                                                                  | 1388572542 (2026-11-28) | 학습 안내 |
 | [MathJax](https://en.wikipedia.org/w/index.php?title=MathJax&oldid=1388563732)                                                                        | 1388563732 (2026-11-28) | 학습 안내 |
@@ -315,6 +317,8 @@ description: 수업을 만들 때 참고한 사이트를 도메인별로 모으�
 - A* search algorithm: 의사 코드 아래의 문장(허용적이지만 일관적이지 않은 휴리스틱에서는 다시 여는 것이 가장 짧은 경로를 보장하는 데 꼭 필요하다는 것)을 수업 6의 반례 절에 인용했습니다. 교재 366쪽의 문장과 다른 곳은 위 교재 절에 적었습니다.
 - Admissible heuristic, Consistent heuristic: 두 정의와 "While all consistent heuristics are admissible, not all admissible heuristics are consistent."를 수업 6에 썼습니다. Consistent heuristic 문서는 $h(G) = 0$도 조건에 넣습니다.
 - [가상 퍼텐셜 필드 실습](/lessons/virtual-potential-fields)에서는 Motion planning 문서를 고정 링크로 받아 끝까지 읽었습니다. Artificial potential fields 절에서 목표 바깥의 지역 최솟값과 최단 경로를 보장하지 못하는 한계를 확인했습니다. Free space 절과 Obstacle space 절의 장애물 영역 설명이 서로 맞지 않습니다. C-Space에서 자유 공간의 여집합이 장애물 영역입니다.
+- [Inverted pendulum](https://en.wikipedia.org/w/index.php?title=Inverted_pendulum&oldid=1381754437#Inverted_pendulum_on_a_cart)은 2026년 12월 18일에 고정판을 curl로 받아 읽었습니다. 쓰러지는 쪽으로 받침점을 옮기는 설명을 도립진자 실습에 활용했습니다. 각도 기준과 부호는 자료마다 달라 수업에서는 수직에서 오른쪽으로 기운 각을 양수로 정했습니다.
+- [Linear-quadratic-Gaussian control](https://en.wikipedia.org/w/index.php?title=Linear%E2%80%93quadratic%E2%80%93Gaussian_control&oldid=1337444202)의 고정판을 curl로 받아 읽었습니다. 도입부의 선형 모델, 가우스 잡음과 기대 비용을 실습 6에 썼습니다. 이산시간 절은 현재 관측으로 다음 상태를 예측합니다. 실습에서는 이번 측정을 반영하고 바로 명령을 내리는 Stanford 10강의 순서를 따릅니다.
 - [LQR과 MPC 보충 수업](/lessons/lqr-mpc)을 위해 두 문서의 HTML과 수식을 끝까지 읽고 판 번호와 절의 링크를 대조했습니다.
   - Linear-quadratic regulator의 Model predictive control 절은 유한 구간 LQR에서 첫 입력만 실행하고 구간을 옮겨 다시 푸는 방법을 MPC의 한 형태로 설명합니다. 유한 구간에서는 남은 구간 수에 따라 피드백 이득을 바꿀 수 있습니다.
   - Model predictive control의 MPC vs. LQR 절은 LQR이 입력 주파수와 오차 사이의 균형을 잡는다고 적습니다. 표준 LQR의 $u^{\mathsf T}Ru$는 입력의 크기에 주는 비용입니다. 입력 변화량에 주는 비용은 별도로 정합니다. 안정성과 최적성은 모델, 비용, 제약과 예측 길이를 확인한 뒤 비교해야 합니다.
@@ -754,6 +758,50 @@ Dimitry Gorinevsky의 [Stanford EE392m Control Engineering in Industry, 2005년 
 
 - 12쪽 식 (32)는 첫 입력만 제한하면서 우변에 식 (31)의 전체 벡터를 그대로 씁니다. 입력 성분이 $m$개라면 하한과 상한 블록에서 각각 처음 $m$개씩만 써야 양변의 크기가 맞습니다. 22쪽 예제는 이렇게 계산합니다.
 
+### stanford.edu, ee363.stanford.edu
+
+- 학습자가 보낸 [EE363 강의 목록](https://stanford.edu/class/ee363/lectures.html)은 www.stanford.edu로 이동한 뒤 HTTP 403을 반환했습니다. [강의 공식 사이트](https://ee363.stanford.edu/lectures.html)에서 2026년 봄 목록을 확인했습니다. 아래 두 PDF는 curl과 pdftotext로 끝까지 읽고 수식의 부호를 대조했습니다.
+- Sanjay Lall, [Linear Quadratic Stochastic Control](https://ee363.stanford.edu/lectures/019_stoch_lqr.pdf), 2\~9쪽. 실습 4처럼 상태를 알고 입력을 정한 뒤 독립적인 외란이 들어옵니다. 7쪽 $Q_N$은 4쪽에서 $Q_f$로 쓴 끝 가중치입니다. 8쪽의 “optimal $w$”는 최소화하는 변수인 입력 $v$를 가리킵니다. 외란 $w_t$는 선택할 수 없습니다.
+- 이번 목록에 따로 없는 부분 관측 문제는 Stephen Boyd의 [2008학년도 겨울 강의](https://ee363.stanford.edu/archive/lectures.html)에서 [10강](https://ee363.stanford.edu/archive/lectures/lqg.pdf) 10-2\~10-8쪽을 확인했습니다. 현재 관측을 포함해 상태를 추정합니다. $K_t$에 음수를 포함하므로 실습 6의 $-K$에 해당합니다. 강의는 초기 평균 0과 끝 가중치 $Q$를 씁니다. 실습은 평균 4, 끝 가중치 2로 바꾸어 한 구간을 직접 풀었습니다.
+
+### www.academia.edu
+
+학습자가 보낸 [A Note on Linear Quadratic Regulator and Kalman Filter](https://www.academia.edu/176446648/A_Note_on_Linear_Quadratic_Regulator_and_Kalman_Filter)의 저자와 DOI `10.48550/arXiv.2308.15798`을 공개 페이지에서 확인했습니다. 아래 arXiv 원문과 같은 노트이므로 출처는 한 편으로 셉니다.
+
+### www.sciencedirect.com
+
+[학습자가 지정한 LQR 주제 모음](https://www.sciencedirect.com/topics/earth-and-planetary-sciences/linear-quadratic-regulator)은 여러 책의 발췌를 모은 페이지입니다. 클라우드에서 직접 요청하면 프록시가 연결을 거부했습니다. 웹 검색에서 열리는 공개 발췌 중 Abhinav Kumar Singh, Bikash C. Pal의 [Decentralized Linear Control Using DSE and ELQR](https://www.sciencedirect.com/science/article/pii/B9780128140055000194), 《Dynamic Estimation and Control of Power Systems》 8장, 141\~164쪽, 2019년, DOI `10.1016/B978-0-12-814005-5.00019-4`를 확인했습니다. 8.4.6절 표 8.4에서 지역 간 전력이 700 MW이고 53번과 54번 사이의 선로에 고장이 난 첫 행은 확장한 제어기(ELQR)로 전력망을 제어한 특정 사례입니다. 책 전체를 확인하지는 못했습니다. 이 사례의 수치를 일반적인 LQR의 성능으로 해석하지 않습니다.
+
+![지역 간 전력 700 MW, 53번과 54번 사이 선로 고장 조건입니다. 측정 잡음과 이상값을 포함하면 상태 비용이 0.001, 입력 비용이 0.003 증가합니다. 전체 비용은 1.675에서 1.679로 증가합니다.](../../packages/widgets/src/diagrams/elqr-8-4.svg "figure:elqr-8.4")
+
+### maeresearch.ucsd.edu
+
+- Maurício de Oliveira, UC San Diego [MAE 280B, Linear Control Design](https://maeresearch.ucsd.edu/~mdeolive/mae280b/), 2010년 겨울. [The Linear Quadratic Regulator (LQR)](https://maeresearch.ucsd.edu/~mdeolive/mae280b/lecture/lecture2.pdf)의 PDF 10쪽을 curl로 받아 pdftotext와 원본을 대조했습니다. 인쇄 23쪽은 PDF 1쪽입니다.
+- [23\~26쪽](https://maeresearch.ucsd.edu/~mdeolive/mae280b/lecture/lecture2.pdf#page=1)은 $u=Kx$로 써서 폐루프 행렬이 $A+BK$입니다. [실습 5](/lessons/lqr-mpc#실습-5-수레가-왜-목표에서-먼저-멀어질까)는 $u=-Kx$를 쓰므로 두 이득의 부호가 반대입니다. 이득을 고정한 뒤 비용을 구할 때는 Lyapunov 방정식을, 최적 이득을 구할 때는 Riccati 방정식을 씁니다.
+- [27\~32쪽](https://maeresearch.ucsd.edu/~mdeolive/mae280b/lecture/lecture2.pdf#page=5)의 $Z$는 이 문제에서 $-BR^{-1}B^{\mathsf T}$입니다. 보조정리 2는 Hamiltonian 행렬에 실수부가 0인 고유값이 없다고 가정합니다. 23쪽의 두 조건만으로 이 가정이 따라오지는 않습니다. 예를 들어 $A=0$, $B=1$, $Q=0$, $R=1$이면 입력으로 안정하게 만들 수 있지만, 비용을 최소화하는 $u=0$은 처음 상태를 그대로 둡니다. 수레 예제는 $Q$의 대각 성분이 모두 양수입니다. 코드에서 폐루프의 고유값도 검사합니다.
+
+### people.duke.edu
+
+- H. P. Gavin, Duke, [Optimal Control and the Linear Quadratic Regulator](https://people.duke.edu/~hpgavin/MultivariableControl/HJB.pdf). [Multivariable Control 강의 목록](https://people.duke.edu/~hpgavin/MultivariableControl/)에는 2003년 가을, PDF 첫 쪽에는 2017년 가을로 적혀 있습니다. 학습자가 보낸 PDF 10쪽을 curl로 받아 pdftotext로 읽고 수식을 원본과 대조했습니다.
+- 파일명은 `HJB.pdf`입니다. [3절 5\~6쪽](https://people.duke.edu/~hpgavin/MultivariableControl/HJB.pdf#page=5)의 유도는 Euler-Lagrange 방정식과 코스테이트를 사용합니다. 식 (9)의 $R_{12}=0$, $R_1=Q$, $R_2=R$일 때 식 (12)와 (13)을 수업에 옮겼습니다. 4절은 같은 문자를 다른 행렬에 씁니다. 수업의 HJB 풀이는 [MIT 8장 Basic Derivation](https://underactuated.mit.edu/lqr.html)을 따릅니다.
+
+### lewisgroup.uta.edu
+
+- F. L. Lewis, UT Arlington, [Linear Quadratic Regulator (LQR) State Feedback Design](https://lewisgroup.uta.edu/Lectures/lqr.pdf). 학기는 표시되지 않았습니다. 1998년 저작물의 2019년 9월 16일 개정본입니다. curl로 받은 PDF 10쪽을 pdftotext로 읽고, 그림은 PyMuPDF로 선과 눈금을 추출해 계산 결과와 대조했습니다. 실습의 수레 그림과 곡선은 직접 그렸습니다.
+- [2쪽 식 (5)](https://lewisgroup.uta.edu/Lectures/lqr.pdf#page=2)에서 고정한 이득 $K$가 비용 식에 직접 보이지 않아도 $P$는 그 이득에 따라 달라집니다. [3쪽 식 (6), (7)](https://lewisgroup.uta.edu/Lectures/lqr.pdf#page=3)로 최적 이득을 정한 뒤에는 초기 상태에 따라 비용이 달라집니다.
+- [6쪽](https://lewisgroup.uta.edu/Lectures/lqr.pdf#page=6)의 출력 행렬은 $C=[0\;0\;1\;0]$입니다. [8쪽](https://lewisgroup.uta.edu/Lectures/lqr.pdf#page=8)의 `plot(t,y)`는 막대 각도만 그립니다. 수레 위치까지 보려면 `lsim`이 반환한 상태의 첫째 열과 셋째 열을 함께 그려야 합니다. 여기서 `lsim`에 넣은 0은 외부 명령입니다. 상태 피드백은 이미 `Ac`에 들어 있습니다.
+- 7쪽의 초기 상태 $[0.1,0,0.1,0]^{\mathsf T}$와 달리 [8쪽](https://lewisgroup.uta.edu/Lectures/lqr.pdf#page=8)과 [10쪽](https://lewisgroup.uta.edu/Lectures/lqr.pdf#page=10) 그래프에서 각도는 0 근처에서 시작합니다. 초기 상태를 $[0.1,0,0,0.1]^{\mathsf T}$로 놓고 각 곡선의 표본 401개를 대조했습니다. 그림의 세로 눈금에서 읽은 값과 계산값의 차이는 위치에서 0.00052 m, 각도에서 0.00052 rad보다 작았습니다. 원본 그림을 만든 초기 조건은 추정으로 표시했습니다.
+
+### link.springer.com
+
+- 학습자가 지정한 Van-Truong Nguyen, Harish Garg, [Linear Quadratic Regulators](https://link.springer.com/chapter/10.1007/978-3-032-23361-5_4), 《Underactuated Robot Control》 4장, 51\~56쪽, 2026년 6월 3일. DOI `10.1007/978-3-032-23361-5_4`.
+- 출판사 HTML을 curl로 받아 공개 초록과 서지 정보를 확인했습니다. 초록에 나온 pendubot의 운전점 주변 선형화와 모델 정확도에 따른 한계를 설명했습니다. 구독이 필요한 본문의 식, 그림, 모의실험 수치는 확인하지 못했습니다.
+- 학습자가 추가한 아래 네 자료는 출판사 HTML의 공개 초록과 서지 정보만 확인했습니다. 본문이 필요한 식이나 성능 비교는 인용하지 않았습니다.
+  - Sudath Rohan Munasinghe, [Linear Quadratic Regulator](https://link.springer.com/chapter/10.1007/978-981-97-8167-6_7), 《Optimization and Optimal Control in a Nutshell》 7장, 53\~63쪽, 2024년. DOI `10.1007/978-981-97-8167-6_7`. 유한시간과 무한시간 제어, PID와의 비교가 주제입니다. 초록에 비교 결과는 없습니다.
+  - Tomas Björk, Mariana Khapko, Agatha Murgoci, [The Linear Quadratic Regulator](https://link.springer.com/chapter/10.1007/978-3-030-81843-2_3), 《Time-Inconsistent Control Theory with Finance Applications》 3장, 23\~25쪽, 2021년. DOI `10.1007/978-3-030-81843-2_3`. 동적 계획법과 Bellman 방정식의 예로 LQR을 다룹니다.
+  - Eugene Lavretsky, Kevin A. Wise, [Optimal Control and Linear Quadratic Regulators](https://link.springer.com/chapter/10.1007/978-3-031-38314-4_4), 《Robust and Adaptive Control》 4장, 177\~245쪽, 2024년. DOI `10.1007/978-3-031-38314-4_4`. 미지의 외란이 있을 때 명령을 따라가는 제어기를 다룹니다.
+  - M. V. Khlebnikov, P. S. Shcherbakov, [Linear Quadratic Regulator: II. Robust Formulations](https://link.springer.com/article/10.1134/S0005117919100060), 《Automation and Remote Control》 80권, 1847\~1860쪽, 2019년. DOI `10.1134/S0005117919100060`. 모델 행렬이나 초기 조건이 불확실할 때 가장 불리한 경우의 이차 비용을 줄이는 문제입니다.
+
 ### underactuated.mit.edu
 
 - MIT, Russ Tedrake의 Underactuated Robotics, 2024년 봄. [8장 Linear Quadratic Regulators](https://underactuated.mit.edu/lqr.html)의 HTML과 수식을 끝까지 읽었습니다.
@@ -940,6 +988,10 @@ Ultralytics의 웹사이트와 문서 사이트입니다.
 
 논문의 공개 판(preprint)을 모은 사이트입니다.
 `AGENTS.md`의 Sources 절이 허용하는 도메인입니다.
+
+- Midhun T. Augustine, [A Note on Linear Quadratic Regulator and Kalman Filter](https://arxiv.org/abs/2308.15798), arXiv:2308.15798v1, 2023년 8월 30일. [PDF](https://arxiv.org/pdf/2308.15798v1) 12쪽을 curl과 pdftotext로 읽었습니다. 제어 이득은 3쪽 식 (10), 칼만 필터의 보정은 9쪽 식 (40), (45)와 10쪽 식 (46)의 마지막 줄을 사용했습니다. 두 방법을 연결한 LQG는 12쪽 4절에 나옵니다.
+  - 6쪽의 확률밀도 설명은 밀도의 값을 1 이하로 제한합니다. 구간 길이가 0.5인 균등분포의 밀도는 그 구간에서 2이고 적분값은 1입니다. 7쪽 식 (24)에서 공분산이 0이므로 독립이라고 결론 내리는 데에는 결합 가우스 분포라는 가정이 필요합니다.
+  - 9쪽 식 (37)의 둘째 줄에서는 예측한 관측을 계산할 때 대괄호 안에서 입력 항을 뺍니다. 식 (17), (40)처럼 입력 항을 더한 뒤 예측 관측 전체를 측정값에서 빼야 바로 다음 줄처럼 입력 항이 사라집니다.
 
 - Nicolai Wojke, Alex Bewley, Dietrich Paulus, [Simple Online and Realtime Tracking with a Deep Association Metric](https://arxiv.org/abs/1703.07402), arXiv:1703.07402v1, 2017년 3월 21일. 2026년 12월 18일에 curl로 받아 pdftotext로 다섯 쪽을 읽고 [2쪽 식 (1), (2)](https://arxiv.org/pdf/1703.07402#page=2)를 PDF와 대조했습니다. [마할라노비스 거리 실습](/lessons/mahalanobis)에 Deep SORT의 4차원 관측 예를 썼습니다. 원문의 inverse χ² distribution은 상한 9.4877에 맞게 카이제곱 분포의 95% 분위수로 해석합니다.
 

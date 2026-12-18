@@ -15,6 +15,8 @@ import { FrictionPyramid } from "@workspace/widgets/friction-pyramid"
 import { WrenchCone } from "@workspace/widgets/wrench-cone"
 import { LessonCode } from "@workspace/widgets/lesson-code"
 import { LqrFeedback } from "@workspace/widgets/lqr-feedback"
+import { CartLqr } from "@workspace/widgets/cart-lqr"
+import { JointLqg } from "@workspace/widgets/joint-lqg"
 import { LqrSplit } from "@workspace/widgets/lqr-split"
 import { LqrHorizon } from "@workspace/widgets/lqr-horizon"
 import { PolarLab, PolarWall } from "@workspace/widgets/polar"
@@ -132,6 +134,16 @@ export const mdxComponents: MDXComponents = {
   WrenchCone: () => (
     <div className="not-prose">
       <WrenchCone />
+    </div>
+  ),
+  CartLqr: () => (
+    <div className="not-prose">
+      <CartLqr />
+    </div>
+  ),
+  JointLqg: () => (
+    <div className="not-prose">
+      <JointLqg />
     </div>
   ),
   LqrFeedback: () => (

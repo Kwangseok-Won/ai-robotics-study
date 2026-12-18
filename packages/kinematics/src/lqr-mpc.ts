@@ -95,6 +95,45 @@ export function jointLqrHorizon(
   return { infiniteGain, terminal, gains, values, states, inputs }
 }
 
+export const jointSensorStds: readonly number[] = [0.5, 1, 2]
+export const jointLqgWeights: readonly number[] = [2, 6]
+
+/** One unconstrained step with a direct angle reading and a fixed end cost. */
+export function jointEstimateControl(y: number, sensorStd: number, r: number) {
+  if (
+    !Number.isInteger(y) ||
+    y < 2 ||
+    y > 6 ||
+    !jointSensorStds.includes(sensorStd) ||
+    !jointLqgWeights.includes(r)
+  ) {
+    throw new RangeError(
+      "Use a reading of 2 to 6 degrees, sensor SD 0.5, 1 or 2, and input weight 2 or 6."
+    )
+  }
+  const prior = 4
+  const kalmanGain = 1 / (1 + sensorStd ** 2)
+  const mean = prior + kalmanGain * (y - prior)
+  const variance = 1 - kalmanGain
+
+  const terminal = 2
+  const controlGain = terminal / (r + terminal)
+  const input = -controlGain * mean
+  const rawInput = -controlGain * y
+  return {
+    prior,
+    kalmanGain,
+    mean,
+    variance,
+    controlGain,
+    input,
+    next: mean + input,
+    rawInput,
+    // Only the completed square differs between these two conditional costs.
+    excessCost: (r + terminal) * (rawInput - input) ** 2,
+  }
+}
+
 export const jointMoveLimits = [1, 2, 3] as const
 type MoveLimit = (typeof jointMoveLimits)[number]
 

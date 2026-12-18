@@ -198,6 +198,20 @@ CANDIDATES = {
     "torque": ["토크"],
     "inclined plane": ["경사면", "빗면"],
     "linear programming": ["선형 계획법", "선형계획법", "선형 계획", "선형계획", "선형 프로그래밍"],
+    "inverted pendulum": ["도립진자", "도립 진자", "역진자", "역 진자", "거꾸로 된 진자", "inverted pendulum", "Inverted Pendulum"],
+    "state feedback": ["상태 피드백", "상태피드백", "상태 되먹임", "상태 궤환", "state feedback"],
+    "closed loop": ["폐루프", "폐 루프", "닫힌 루프", "닫힌 고리", "closed loop", "closed-loop"],
+    "linearization": ["선형화", "선형 근사", "선형근사", "linearization"],
+    "eigenvalue": ["고유값", "고윳값", "고유치", "eigenvalue"],
+    "eigenvector": ["고유벡터", "고유 벡터", "eigenvector"],
+    "costate": ["코스테이트", "공변수", "costate", "co-state"],
+    "Riccati equation": ["Riccati 방정식", "리카티 방정식", "리카티방정식", "Riccati equation"],
+    "Lyapunov equation": ["Lyapunov 방정식", "리아푸노프 방정식", "랴푸노프 방정식", "Lyapunov equation"],
+    "Hamiltonian": ["해밀토니안", "해밀턴 함수", "해밀토니언", "Hamiltonian"],
+    "Kalman gain": ["칼만 이득", "칼만 게인", "칼만이득", "칼만게인", "Kalman gain", "Kalman Gain"],
+    "separation principle": ["분리 원리", "분리원리", "분리 정리", "분리정리", "separation principle"],
+    "linear quadratic Gaussian": ["선형 이차 가우스", "선형 이차 가우시안", "선형 2차 가우시안", "LQG", "linear quadratic Gaussian"],
+    "robust control": ["강인 제어", "강인제어", "강건 제어", "강건제어", "로버스트 제어", "robust control"],
     # 작업 공간 may render either task space or workspace (Modern Robotics 2.5). The "task space"
     # row counts it; read that row next to the "workspace" row instead of adding a row that
     # counts the same strings again.

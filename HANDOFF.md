@@ -133,7 +133,17 @@
 
 64. 학습자가 보낸 Harvard의 LQR 강의, MIT 16.30/31의 18강, UC Berkeley 강의 노트 두 파일을 기존 LQR과 MPC 수업에 반영합니다.
 
+65. 학습자가 보낸 UC San Diego, Duke, UT Arlington의 강의와 Springer 4장을 바탕으로 연속시간 LQR을 보충합니다. UT Arlington의 초기 조건과 그래프를 따로 확인합니다.
+
+66. 학습자가 보낸 Stanford EE363, Augustine의 LQR과 칼만 필터 논문, ScienceDirect 주제 모음, Springer 자료 네 편을 확인합니다. 센서로 추정한 joint 각도를 이용해 제어하는 예제로 두 수업을 잇습니다.
+
 ## 상태
+
+- 66번은 [실습 6](content/lessons/lqr-mpc.mdx#실습-6-센서가-3도를-가리키면-몇-도를-되돌릴까)에 반영했습니다. 칼만 이득과 제어 이득을 구별합니다. 센서가 읽은 값을 그대로 쓸 때와 추정값을 쓸 때의 명령과 기대 비용을 비교합니다. Stanford 공식 강의와 Augustine의 arXiv 원문을 읽었습니다. ScienceDirect의 공개 발췌에서 비용의 차이를 그림으로 다시 만들었습니다. Springer 네 편은 공개 초록과 서지 정보만 확인했습니다.
+  - 학습자 PC의 Octave 11.3.0과 클라우드의 9.4.0에서 측정값, 표준편차, 입력 가중치 30가지 조합의 기준 파일이 일치했습니다. Octave와 Scilab의 실행 결과도 일치했습니다. 두 사이트의 390px와 1280px 화면에서 모든 조합과 칼만 필터 수업을 오가는 링크를 확인했습니다.
+
+- 65번은 [실습 5](content/lessons/lqr-mpc.mdx#실습-5-수레가-왜-목표에서-먼저-멀어질까)에 반영했습니다. 도립진자의 기울기와 각속도를 구별하고 입력 가중치를 바꿔 봅니다. UT Arlington 8쪽과 10쪽의 곡선은 7쪽에 적힌 기울기 대신 각속도에 0.1을 넣었을 때 재현됩니다. 그림에서 추정한 조건으로 표시했습니다. Springer 4장은 공개 초록과 서지만 확인했습니다.
+  - GNU Octave 9.4.0과 Scilab 2024.1.0의 실행 결과가 일치했습니다. Octave 11.3.0의 `lqr`과 `expm`으로 계산한 기준값을 사용했습니다. 두 사이트의 390px와 1280px 화면에서 네 가지 조합을 각각 확인했습니다.
 
 - 64번은 [LQR과 MPC 수업](content/lessons/lqr-mpc.mdx)에 반영했습니다. 네 PDF 중 Berkeley 두 파일은 같은 강의 노트입니다. MIT 18강의 그림 1을 이용 조건과 함께 실었습니다. [두 입력을 나누는 예제](content/lessons/lqr-mpc.mdx#두-입력을-똑같이-나누면-언제-유리할까)에서 입력 제곱합을 최소화하면 전체 비용이 9이고 중간 오차까지 고려하면 8.8입니다. [실습 4](content/lessons/lqr-mpc.mdx#실습-4-외란이-생기면-피드백이-매번-이길까)의 기본값에서 피드백과 계획 유지의 비용은 30과 29이고, 네 경우의 평균은 36과 37입니다.
   - GNU Octave 9.4.0과 Scilab 2024.1.0에서 두 예제를 실행해 결과가 일치함을 확인했습니다. 두 사이트를 정적 빌드하고 Chromium의 390px와 1280px 화면에서 밀림과 외란 27가지 조합을 각각 검증했습니다.
@@ -653,6 +663,12 @@
 - 원격 제어와 클라우드 사용법을 포함한 전체 안내는 README.md에 있습니다.
 
 ## 수동 조회가 필요한 자료
+
+- Van-Truong Nguyen, Harish Garg, [Linear Quadratic Regulators](https://link.springer.com/chapter/10.1007/978-3-032-23361-5_4), 《Underactuated Robot Control》 4장, DOI `10.1007/978-3-032-23361-5_4`. 공개 초록과 서지 정보를 확인했습니다. 본문은 접근 권한이 필요합니다.
+- Sudath Rohan Munasinghe, [Linear Quadratic Regulator](https://link.springer.com/chapter/10.1007/978-981-97-8167-6_7), 《Optimization and Optimal Control in a Nutshell》 7장, 53\~63쪽, 2024년. DOI `10.1007/978-981-97-8167-6_7`. 공개 초록만 확인했습니다.
+- Tomas Björk, Mariana Khapko, Agatha Murgoci, [The Linear Quadratic Regulator](https://link.springer.com/chapter/10.1007/978-3-030-81843-2_3), 《Time-Inconsistent Control Theory with Finance Applications》 3장, 23\~25쪽, 2021년. DOI `10.1007/978-3-030-81843-2_3`. 공개 초록만 확인했습니다.
+- Eugene Lavretsky, Kevin A. Wise, [Optimal Control and Linear Quadratic Regulators](https://link.springer.com/chapter/10.1007/978-3-031-38314-4_4), 《Robust and Adaptive Control》 4장, 177\~245쪽, 2024년. DOI `10.1007/978-3-031-38314-4_4`. 공개 초록만 확인했습니다.
+- M. V. Khlebnikov, P. S. Shcherbakov, [Linear Quadratic Regulator: II. Robust Formulations](https://link.springer.com/article/10.1134/S0005117919100060), 《Automation and Remote Control》 80권, 1847\~1860쪽, 2019년. DOI `10.1134/S0005117919100060`. 공개 초록만 확인했습니다.
 
 - Thomas F. Banchoff의 _Beyond the Third Dimension_, [Brown 대학교 9장의 세 번째 페이지](https://www.math.brown.edu/tbanchof/Beyond3d/chapter9/section03.html)입니다. 2026년 12월 17일(UTC)에 다시 요청해도 HTTP 503이 응답으로 왔습니다. 공개 연구자 소개에서 저서와 전자판 계획만 확인했습니다. 본문과 그림은 확인한 뒤 비유클리드 기하 수업과 대조합니다.
 
