@@ -18,11 +18,22 @@ const lessons = new URL("../../../content/lessons/", import.meta.url)
 const assets = new URL("../src/", import.meta.url)
 const numbers = Object.keys(figures) as FigureNumber[]
 
+const licensed = {
+  "wiki-pinhole": ["webp", "CC0 1.0"],
+  "wiki-epipolar": ["webp", "CC BY-SA 3.0"],
+  "wiki-mahalanobis": ["png", "CC BY-SA 4.0"],
+  "wiki-polar": ["svg", "CC BY-SA 3.0"],
+  "libre-polar-negative": ["png", "CC BY-NC-SA 3.0"],
+  "libre-polar-conversion": ["png", "CC BY-NC 3.0"],
+} as const
+
 function panelPath(key: string, image: FigureEntry["panels"][number]["image"]) {
   const src = typeof image === "string" ? image : image.src
   // Vite inlines small SVGs during tests. Compare their bytes to the local file.
   if (src.startsWith("data:")) {
-    const path = `diagrams/${key.replaceAll(".", "-")}.svg`
+    const path = Object.hasOwn(licensed, key)
+      ? "reference-figures/" + key + ".svg"
+      : "diagrams/" + key.replaceAll(".", "-") + ".svg"
     const data = readFileSync(new URL(path, assets), "base64")
     expect(src, key).toBe(`data:image/svg+xml;base64,${data}`)
     return path
@@ -53,15 +64,18 @@ it("keeps the catalog in sync with local drawings and licensed images", () => {
       imported.push(path)
       expect(Math.min(width, height), key).toBeGreaterThan(0)
       expect(alt, key).toMatch(/[가-힣]/)
-      expect(!!entry.illustration, key).toBe(path.endsWith(".svg"))
-      if (key === "wiki-mahalanobis") {
-        expect(path).toBe("reference-figures/wiki-mahalanobis.png")
-        expect(entry.license?.name).toBe("CC BY-SA 4.0")
-      } else if (key === "wiki-pinhole" || key === "wiki-epipolar") {
-        expect(path).toBe(`reference-figures/${key}.webp`)
-        expect(entry.license?.name).toBe(
-          key === "wiki-pinhole" ? "CC0 1.0" : "CC BY-SA 3.0"
+      expect(!!entry.illustration, key).toBe(path.startsWith("diagrams/"))
+      if (path.endsWith(".svg")) {
+        // Allow fragment references for local symbols, markers and gradients.
+        const svg = readFileSync(new URL(path, assets), "utf8")
+        expect(svg, key).not.toMatch(
+          /<(?:image|feImage|script|foreignObject)\b|\son\w+\s*=|\bhref\s*=\s*["'](?!#)|@import|url\((?!#)/i
         )
+      }
+      if (Object.hasOwn(licensed, key)) {
+        const [ext, license] = licensed[key as keyof typeof licensed]
+        expect(path).toBe("reference-figures/" + key + "." + ext)
+        expect(entry.license?.name).toBe(license)
       } else if (/^\d+\.\d+(?:\([a-z]\))?$/.test(key)) {
         expect(path, key).toMatch(
           /^modern-robotics\/figure-\d+-\d+[a-z]?\.webp$/
@@ -77,10 +91,6 @@ it("keeps the catalog in sync with local drawings and licensed images", () => {
         expect(root, key).toContain(`viewBox="0 0 ${width} ${height}"`)
         expect(svg, key).toMatch(/<title\b[^>]*>[^<]*[가-힣][^<]*<\/title>/)
         expect(svg, key).toMatch(/<desc\b[^>]*>[^<]*[가-힣][^<]*<\/desc>/)
-        // Allow fragment references for local symbols, markers and gradients.
-        expect(svg, key).not.toMatch(
-          /<(?:image|feImage|script|foreignObject)\b|\son\w+\s*=|\bhref\s*=\s*["'](?!#)|@import|url\((?!#)/i
-        )
       }
     }
   }
@@ -182,12 +192,12 @@ it("pairs numbered figure citations on each lesson page with local illustrations
       expect(Object.hasOwn(figures, key), `${file}: ${key}`).toBe(true)
       used.add(key)
       const label = figures[key as FigureNumber].label
-      for (const [citation] of label.matchAll(/(?:그림|표) \d+(?:\.\d+)?/g))
+      for (const [citation] of label.matchAll(/(?:그림|표) \d+(?:\.\d+)*/g))
         cited.add(citation)
     }
     // Exclude counts such as "그림 11개". Panels can be presented separately.
     for (const [, list] of text.matchAll(
-      /(?:그림|\bFig(?:ure)?\.?)\s+(\d+(?:\.\d+)?(?:,\s*\d+(?:\.\d+)?)*)\b(?!개)/gi
+      /(?:그림|\bFig(?:ure)?\.?)\s+(\d+(?:\.\d+)*(?:,\s*\d+(?:\.\d+)*)*)\b(?!개)/gi
     )) {
       for (const number of list!.split(/,\s*/))
         expect(cited.has(`그림 ${number}`), `${file}: 그림 ${number}`).toBe(
