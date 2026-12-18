@@ -1,0 +1,23 @@
+# Local OpenSearch demo. Run from the repository root after a static build.
+{
+	admin off
+}
+
+http://127.0.0.1:8080 {
+	bind 127.0.0.1
+	encode gzip
+
+	handle /api/lesson-search {
+		reverse_proxy 127.0.0.1:8787
+	}
+
+	handle_path /docusaurus/* {
+		root * apps/docs/build
+		file_server
+	}
+
+	handle {
+		root * apps/web/out
+		file_server
+	}
+}

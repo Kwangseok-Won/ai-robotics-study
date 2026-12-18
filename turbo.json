@@ -5,9 +5,16 @@
     "build": {
       "description": "Builds the two lesson sites from content/lessons: apps/web (Next.js) and apps/docs (Docusaurus). With STATIC_EXPORT=1 both write static HTML for GitHub Pages.",
       "dependsOn": ["^build"],
-      "inputs": ["$TURBO_DEFAULT$", ".env*", "$TURBO_ROOT$/content/**"],
+      "inputs": [
+        "$TURBO_DEFAULT$",
+        ".env*",
+        "$TURBO_ROOT$/content/**",
+        "$TURBO_ROOT$/tools/search/build.mjs",
+        "$TURBO_ROOT$/packages/widgets/src/search-index.mjs"
+      ],
       "env": [
         "STATIC_EXPORT",
+        "LESSON_SEARCH_BACKEND",
         "BASE_PATH",
         "DOCS_BASE_URL",
         "DOCUSAURUS_URL",
@@ -18,6 +25,8 @@
         "!.next/cache/**",
         "!.next/dev/**",
         "out/**",
+        "public/lesson-search.json",
+        "static/lesson-search.json",
         "build/**"
       ]
     },

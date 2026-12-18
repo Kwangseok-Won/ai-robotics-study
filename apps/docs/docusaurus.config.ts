@@ -154,6 +154,10 @@ const config: Config = {
   tagline: "Modern Robotics와 Deep Learning을 따라가는 학습 노트",
   favicon: "img/favicon.ico",
 
+  customFields: {
+    lessonOpenSearch: process.env.LESSON_SEARCH_BACKEND === "opensearch",
+  },
+
   future: {
     v4: true,
     // Babel in place of SWC for JavaScript, for styled-jsx (babel.config.js).

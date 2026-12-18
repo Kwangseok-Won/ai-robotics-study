@@ -1,0 +1,93 @@
+import { mkdtempSync, rmSync, writeFileSync } from "node:fs"
+import { tmpdir } from "node:os"
+import { join } from "node:path"
+import { fileURLToPath } from "node:url"
+import { expect, it } from "vitest"
+
+import { buildSearchIndex } from "../src/search-index.mjs"
+
+it("indexes lesson prose, glossary tables, citations and example code", () => {
+  const directory = fileURLToPath(
+    new URL("../../../content/lessons/", import.meta.url)
+  )
+  const index = buildSearchIndex(directory)
+  const pages = new Map(index.map((s) => [s.slug + "#" + s.anchor, s]))
+  expect(pages.size).toBe(index.length)
+  expect(pages.get("#")).toMatchObject({ title: "학습 안내", heading: "" })
+  expect(pages.get("yolo-robot-arm#rrrp-로봇-팔")).toMatchObject({
+    heading: "RRRP 로봇 팔",
+    text: expect.stringContaining("SCARA"),
+  })
+  expect(pages.get("glossary#로봇공학").text).toContain(
+    "Kalman filter 칼만 필터"
+  )
+  expect(pages.get("sources#enwikipediaorg").text).toContain(
+    "Non-Euclidean geometry"
+  )
+  expect(
+    pages.get("matrix-exponential#octave와-scilab으로-확인하기").text
+  ).toContain("MatrixExp3")
+  for (const { text } of index) {
+    expect(text).not.toMatch(/https?:\/\/|<TextbookFigure|:::|\\begin\{|\]\(/)
+  }
+})
+
+it("uses real headings for navigation and keeps snippets free of markup", () => {
+  const directory = mkdtempSync(join(tmpdir(), "lesson-index-"))
+  try {
+    writeFileSync(join(directory, "notes.txt"), "Do not include")
+    writeFileSync(
+      join(directory, "example.mdx"),
+      `---
+title: Search test
+description: Intro
+---
+
+# Search test
+
+:::info[Example]
+[Robot](https://example.org/) and ![arm](arm.png)
+:::
+
+## A\\* search
+### Motion
+
+<Scene hidden="ignored" />
+
+**Joint** at $30^\\circ$ and $|f| = 1$ with \`MatrixExp3\`.
+
+$$
+\\begin{aligned}a &= b\\end{aligned}
+$$
+
+\`\`\`matlab
+## not a heading
+x = 2;
+\`\`\`
+
+### Motion
+
+<details>
+<summary>Explanation</summary>
+
+Read the answer.
+
+</details>`
+    )
+    const index = buildSearchIndex(directory)
+    expect(index.map(({ anchor }) => anchor)).toEqual([
+      "",
+      "a-search",
+      "motion",
+      "motion-1",
+    ])
+    expect(index.map(({ text }) => text)).toEqual([
+      "Intro Example Robot and arm",
+      "Motion · Motion",
+      "Joint at 30° and |f| = 1 with MatrixExp3. ## not a heading x = 2;",
+      "Explanation Read the answer.",
+    ])
+  } finally {
+    rmSync(directory, { recursive: true, force: true })
+  }
+})

@@ -43,7 +43,7 @@ export function previewTarget(node: EventTarget | null): Trigger | null {
   if (
     !(node instanceof Element) ||
     node.closest(
-      '[data-lesson-preview], [aria-hidden="true"], [inert], .hash-link, .cm-editor'
+      '[data-lesson-preview], [data-lesson-search], [aria-hidden="true"], [inert], .hash-link, .cm-editor'
     )
   )
     return null
