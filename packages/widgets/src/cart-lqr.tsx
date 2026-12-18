@@ -1,7 +1,11 @@
 "use client"
 
 import { useMemo, useState } from "react"
-import { cartLqr, type CartStart, type CartWeight } from "@workspace/kinematics"
+import {
+  cartLqr,
+  type CartStart,
+  type CartWeight,
+} from "@workspace/kinematics/cart-lqr"
 import { svgCircle, svgLine, svgNum, svgPoints } from "./svg-number"
 
 const timeX = (seconds: number) => 44 + 14 * seconds

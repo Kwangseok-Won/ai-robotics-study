@@ -5,7 +5,7 @@ import {
   jointEstimateControl,
   jointLqgWeights,
   jointSensorStds,
-} from "@workspace/kinematics"
+} from "@workspace/kinematics/lqr-mpc"
 import { svgNum } from "./svg-number"
 
 const x = (degrees: number) => svgNum(67 + 31 * degrees)

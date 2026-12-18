@@ -1,7 +1,7 @@
 "use client"
 
 import { useId, useState } from "react"
-import { jointLimitTrial, jointMoveLimits } from "@workspace/kinematics"
+import { jointLimitTrial, jointMoveLimits } from "@workspace/kinematics/lqr-mpc"
 import { svgNum } from "./svg-number"
 
 type Limit = (typeof jointMoveLimits)[number]

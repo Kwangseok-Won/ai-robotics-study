@@ -5,9 +5,9 @@
  * these tests render every widget as the server does, once with Node's Math and
  * again with the magnitudes of those functions' results a few units in the last
  * place (ULPs) off. The SVG must stay the same, and so must every tag and attribute
- * of the HTML. The text outside the SVG is left out: a widget shows round-off values
- * such as 2.2e-16 at full precision, and those follow the last bits (HANDOFF.md,
- * next step 37).
+ * of the HTML. For arithmetic-only widgets we also compare text outside the SVG:
+ * other widgets show round-off values such as 2.2e-16 at full precision, and those
+ * follow the last bits (HANDOFF.md, next step 37).
  *
  * Vite compiles these files without the styled-jsx transform that both apps run.
  * A <style jsx> block therefore renders as a plain <style> element here, and React
@@ -23,8 +23,20 @@ import { describe, expect, it, vi } from "vitest"
 
 import { SVG_DECIMALS } from "../src/svg-number"
 
+// These joint models use none of the Math methods patched below. Importing the
+// whole kinematics package used to count an unrelated Math.tan in friction.ts.
+const ARITHMETIC_SVG = {
+  LqrFeedback: async () => (await import("../src/lqr-feedback")).LqrFeedback,
+  JointLqg: async () => (await import("../src/joint-lqg")).JointLqg,
+  LqrSplit: async () => (await import("../src/lqr-split")).LqrSplit,
+  LqrHorizon: async () => (await import("../src/lqr-horizon")).LqrHorizon,
+  MpcLimits: async () => (await import("../src/mpc-limits")).MpcLimits,
+  LqrMpc: async () => (await import("../src/lqr-mpc")).LqrMpc,
+}
+
 /** The widgets that draw SVG, by the names the lessons use. */
 const WIDGETS: Record<string, () => Promise<ComponentType>> = {
+  ...ARITHMETIC_SVG,
   Planar3RArm: async () => (await import("../src/planar-3r-arm")).Planar3RArm,
   RotationExp: async () => (await import("../src/rotation-exp")).RotationExp,
   ScrewMotion: async () => (await import("../src/screw-motion")).ScrewMotion,
@@ -47,11 +59,7 @@ const WIDGETS: Record<string, () => Promise<ComponentType>> = {
   FrictionPyramid: async () =>
     (await import("../src/friction-pyramid")).FrictionPyramid,
   WrenchCone: async () => (await import("../src/wrench-cone")).WrenchCone,
-  LqrFeedback: async () => (await import("../src/lqr-feedback")).LqrFeedback,
   CartLqr: async () => (await import("../src/cart-lqr")).CartLqr,
-  JointLqg: async () => (await import("../src/joint-lqg")).JointLqg,
-  LqrSplit: async () => (await import("../src/lqr-split")).LqrSplit,
-  LqrHorizon: async () => (await import("../src/lqr-horizon")).LqrHorizon,
   MujocoLab: async () => (await import("../src/mujoco-lab")).MujocoLab,
   PolarLab: async () => (await import("../src/polar")).PolarLab,
   PolarWall: async () => (await import("../src/polar")).PolarWall,
@@ -65,8 +73,6 @@ const WIDGETS: Record<string, () => Promise<ComponentType>> = {
     (await import("../src/particle-filter")).ParticleFilter,
   PotentialField: async () =>
     (await import("../src/potential-field")).PotentialField,
-  MpcLimits: async () => (await import("../src/mpc-limits")).MpcLimits,
-  LqrMpc: async () => (await import("../src/lqr-mpc")).LqrMpc,
   TwoFingerGrasp: async () =>
     (await import("../src/two-finger-grasp")).TwoFingerGrasp,
 }
@@ -201,7 +207,7 @@ async function render(
           (fn === "pow" && args[1] === 0)
         )
           return result
-        // A short calculation can draw only zero offsets (LqrMpc, seed 6).
+        // A short calculation can draw only zero offsets.
         // Ensure a perturbation before allowing random zero offsets.
         const offset = ulps()
         const nudged = nudge(result, offset === 0 && changed === 0 ? 1 : offset)
@@ -279,8 +285,11 @@ describe.each(Object.keys(WIDGETS))("%s", (name) => {
     async (engine) => {
       const native = await render(name, null)
       const other = await render(name, engine)
-      // The simulation reached the widget's math, and changed nothing in its SVG or
-      // in any tag of its HTML.
+      if (name in ARITHMETIC_SVG) {
+        // There may be no results to perturb. Require even the text to match.
+        expect(other.html).toBe(native.html)
+        return
+      }
       expect(other.changed).toBeGreaterThan(0)
       expect(svgParts(other.html)).toEqual(svgParts(native.html))
       expect(tags(other.html)).toEqual(tags(native.html))

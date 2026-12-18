@@ -2,7 +2,10 @@
 
 import { useId, useState } from "react"
 
-import { jointControlFrame, type JointControlMode } from "@workspace/kinematics"
+import {
+  jointControlFrame,
+  type JointControlMode,
+} from "@workspace/kinematics/lqr-mpc"
 
 import { svgCircle, svgNum, svgPoints } from "./svg-number"
 
