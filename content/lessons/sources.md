@@ -28,6 +28,7 @@ description: 수업을 만들 때 참고한 사이트를 도메인별로 모으�
 - [Modern Robotics 공개본 첫 쪽](https://hades.mech.northwestern.edu/images/7/7f/MR.pdf#page=1)은 서지 정보를 갖춰 인용하면 저자의 원본 그림을 다시 쓸 수 있다고 밝힙니다. 공개본 전체의 재배포는 제한합니다. 표 2.2의 네 가지 형상공간은 직접 그렸습니다.
 - [Foundations of Computer Vision 저작권 안내](https://visionbook.mit.edu/copyright.html)는 교재 전체에 CC BY-NC-ND 4.0을 적용합니다. 저자가 별도 허락을 받아 실은 자료는 적용 대상에서 제외합니다.
 - 영문 위키백과의 핀홀과 epipolar geometry 그림은 각각 [CC0 1.0](https://creativecommons.org/publicdomain/zero/1.0/)과 [CC BY-SA 3.0](https://creativecommons.org/licenses/by-sa/3.0/) 조건으로 사용했습니다. 원본과 같은 조건으로 WebP 파일을 제공합니다.
+- [Tretherington의 기온과 강수량 그림](https://commons.wikimedia.org/wiki/File:Mahalanobis-distance-location-and-scatter-methods.png)은 [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/) 조건으로 원본 PNG를 그대로 사용했습니다.
 - [Model Predictive Control의 판권면](https://sites.engineering.ucsb.edu/~jbraw/mpc/MPC-book-2nd-edition-4th-printing.pdf#page=4)은 복제에 출판사의 서면 허락을 요구합니다. 그림 2.2에서 다룬 입력 제한과 비용의 관계는 수업의 계산 예로 그렸습니다.
 - [Deep Learning의 FAQ](https://www.deeplearningbook.org/)는 책의 전자 파일 배포를 제한합니다. 이 책과 대학 강의 노트에서 그림만 따로 배포할 수 있다는 허락은 확인하지 못했습니다.
 - [YOLO v1](https://arxiv.org/abs/1506.02640v5)과 [COCO](https://arxiv.org/abs/1405.0312v3) 논문에 표시된 이용 조건은 arXiv에 논문을 배포할 권리를 부여합니다. 그림을 다른 곳에 실을 권한은 별도로 확인해야 합니다.
@@ -123,6 +124,8 @@ description: 수업을 만들 때 참고한 사이트를 도메인별로 모으�
   - 본문에서 틀린 곳: 9장에서 찾은 세 곳이고, 지금 웹판은 모두 고쳤습니다. 괄호 안의 쪽은 앞이 이 PDF, 뒤가 웹판입니다. 9.4절 첫 문장(345쪽, 339쪽)은 prior probability distribution을 5.2절에서 찾으라고 합니다. 이 개념은 5.6절 Bayesian Statistics(135쪽, 133쪽)에서 나오고, 웹판은 5.6절로 고쳤습니다. 9.11절(371쪽, 365쪽)은 수표를 읽는 시스템을 배포한 회사를 NEC로 적었고, 웹판은 NCR로 고쳤습니다. 9.9절(363쪽, 357쪽)의 "convolution following by pooling"은 웹판에서 "convolution followed by pooling"입니다. 그래서 이 PDF로 읽을 때도 내용은 웹판으로 확인합니다. 이 PDF의 목차에도 틀린 곳이 하나 있습니다. 목차는 Index를 777쪽으로 적지만, 777쪽은 Bibliography의 마지막 쪽이고 Index는 778쪽(뷰어 793쪽)에서 시작합니다. 북마크는 778쪽을 가리킵니다.
   - 저장소에서 틀린 곳: README의 "download bookmarked book" 배지(badge)는 북마크가 없는 `complete-book-pdf/deeplearningbook.pdf`를 가리킵니다. 북마크 194개가 있는 파일은 `complete-book-bookmarked-pdf/deeplearningbook.pdf`입니다. README는 PDF를 "flawless"라고 쓰지만, 위와 같이 지금의 웹판과 쪽 번호와 문장이 다릅니다. `Pdf2EpubConverter.java`는 내용이 없는 빈 클래스입니다.
 
+[마할라노비스 거리 실습](/lessons/mahalanobis)에는 [3.8절의 공분산 행렬](https://www.deeplearningbook.org/contents/prob.html#pfa)과 [3.9.3절의 다변량 정규분포](https://www.deeplearningbook.org/contents/prob.html#pfc)를 사용했습니다. 2026년 12월 18일에 curl로 받은 웹판과 2017년 PDF의 수식과 쪽 번호를 대조했습니다. 두 판에서 아래 세 식이 일치합니다.
+
 이 명단과 수업이 인용한 Deep Learning 교재의 쪽을 두 판에서 찾은 결과입니다. 2017년 PDF의 쪽은 인쇄된 쪽 번호이고, 뷰어의 쪽은 여기에 15를 더합니다.
 
 | 인용한 곳                      |     웹판 | 2017년 PDF |
@@ -130,6 +133,8 @@ description: 수업을 만들 때 참고한 사이트를 도메인별로 모으�
 | 그림 1.2                       |        6 |          6 |
 | 그림 1.4                       |        9 |          9 |
 | 2장 도입(선형대수 자료 권장)   |       29 |         31 |
+| 식 (3.14), (3.15)              |       60 |         62 |
+| 식 (3.23)                      |       62 |         64 |
 | 5.6절 첫 쪽                    |      133 |        135 |
 | 9장                            | 326\~366 |   330\~372 |
 | 9.1절의 feature map            |      328 |        332 |
@@ -204,7 +209,10 @@ description: 수업을 만들 때 참고한 사이트를 도메인별로 모으�
 | [Simultaneous localization and mapping](https://en.wikipedia.org/w/index.php?title=Simultaneous_localization_and_mapping&oldid=1391420222)            | 1391420222 (2026-12-14) | SLAM      |
 | [Non-Euclidean geometry](https://en.wikipedia.org/w/index.php?title=Non-Euclidean_geometry&oldid=1360873892)                                          | 1360873892 (2026-06-24) | 기하 실습 |
 | [Spherical trigonometry](https://en.wikipedia.org/w/index.php?title=Spherical_trigonometry&oldid=1388600249)                                          | 1388600249 (2026-11-29) | 기하 실습 |
+| [Mahalanobis distance](https://en.wikipedia.org/w/index.php?title=Mahalanobis_distance&oldid=1366599290)                                              | 1366599290 (2026-07-29) | 거리 실습 |
 | [Hyperbolic triangle](https://en.wikipedia.org/w/index.php?title=Hyperbolic_triangle&oldid=1390067861)                                                | 1390067861 (2026-12-07) | 기하 실습 |
+
+- [마할라노비스 거리 실습](/lessons/mahalanobis)을 위해 2026년 12월 18일에 curl로 _Mahalanobis distance_ 본문을 끝까지 읽고 수식 원문과 대조했습니다. Definition 절에서 양의 준정부호만으로는 역행렬을 보장할 수 없습니다. 또 $\Sigma=S^{\mathsf T}S$로 분해했다면 백색화에는 $S^{-\mathsf T}r$을 씁니다. 원문의 $S^{-1}r$은 대칭인 제곱근을 쓰면 성립합니다. 수업에서는 아래삼각행렬로 분해했습니다. Applications 절에서 거리가 가장 작은 집단을 고르는 설명은 정규분포의 공분산과 사전 확률이 집단마다 같은 경우에 적용할 수 있습니다. 공분산이 다르면 밀도의 정규화 계수도 달라집니다.
 
 - [비유클리드 기하 실습](/lessons/non-euclidean)에 사용한 _Non-Euclidean geometry_ 문서는 2026년 12월 17일(UTC)에 curl로 받아 Chromium에서 본문을 추출한 뒤 끝까지 읽었습니다. Principles 절은 주어진 직선 밖의 한 점을 지나는 직선들을 비교합니다. 이 가운데 주어진 직선과 만나지 않는 것은 유클리드 평면에 하나, 쌍곡평면에 무한히 많고 타원평면에는 없습니다. Models 절에서 구의 대척점을 하나로 취급한 타원평면과 두 점을 그대로 구별하는 수업의 구면을 구분했습니다.
   - Planar algebras 절에서는 복소수와 그 켤레복소수의 곱 $z\bar{z}$를 절댓값이라고 불렀습니다. 복소수 $z=x+iy$이면 $z\bar{z}=x^2+y^2$은 절댓값의 제곱입니다.
@@ -315,6 +323,18 @@ description: 수업을 만들 때 참고한 사이트를 도메인별로 모으�
   - [수학적 설명](https://en.wikipedia.org/w/index.php?title=Simultaneous_localization_and_mapping&oldid=1391420222#Mathematical_description_of_the_problem)의 위치 갱신 식은 합을 구하는 항에 이전 지도 $m_{t-1}$이 없습니다. 지도 갱신 식은 구하려는 지도 $m_t$와 조건으로 고정한 위치 $x_t$까지 합산합니다. 지도가 변하지 않는다고 가정하면 이전 위치에 대해 합이나 적분을 구하고 현재 위치와 지도는 함께 남겨야 합니다.
   - [Sensing 절](https://en.wikipedia.org/w/index.php?title=Simultaneous_localization_and_mapping&oldid=1391420222#Sensing)은 여러 종류의 센서와 통계적 독립이 필수라고 단정합니다. 카메라 한 대로도 SLAM을 수행할 수 있습니다. 이때 실제 거리를 미터 단위로 정하려면 길이를 아는 물체 같은 추가 정보가 필요합니다. 측정 오차 사이에 상관관계가 있으면 공분산에 반영할 수 있습니다.
 - 가져오는 방법: MediaWiki API(`https://en.wikipedia.org/w/api.php?action=query&prop=extracts|revisions&rvprop=ids|timestamp&explaintext=1&titles=<문서>&format=json&formatversion=2`)를 연락처를 적은 User-Agent로 부르면 본문과 판 번호를 함께 받습니다. curl로 바로 받을 수 있습니다. 2026년 12월 5일에 연락처를 적지 않은 일반 User-Agent로 부를 때 HTTP 429(요청 한도 초과)를 몇 번 받았습니다. 응답의 Retry-After 시간만큼 기다린 뒤 다시 부르면 받습니다. Wikimedia API의 요청 한도는 2026년에 새로 생겼고 바뀔 수 있다고 안내되어 있습니다.
+
+### vkorotkine.github.io
+
+- 학습자가 보낸 Vassili Korotkine의 [Getting things straight with Mahalanobis distance](https://vkorotkine.github.io/assets/pdf/notes/mahalanobis_doc.pdf)는 2023년 8월 17일에 작성한 개인 노트입니다. 저자는 McGill 대학교 기계공학과 소속으로 MECH600 슬라이드와 Bar-Shalom 등의 책을 바탕으로 정리했습니다. 강의 학기, DOI, arXiv 번호는 적혀 있지 않습니다. 2026년 12월 18일에 curl로 받고 pdftotext로 다섯 쪽 전체를 읽었습니다.
+- 1쪽 식 (3)은 $P=LL^{\mathsf T}$일 때 $Lu=e$로 풀어야 2쪽 식 (4), (7)과 일치합니다. 3쪽 1.3절에서 카이제곱 분포를 따르는 양은 평균 0인 정규 오차와 정확한 공분산을 가정한 **제곱 거리**입니다. 식 (23)의 역누적분포함수에는 확률 $p$를 넣습니다. 5쪽 식 (26)은 합의 시작을 0으로 적었는데 식 (27)처럼 1부터 $N$까지 더해야 $N$회입니다.
+- 별도 전재 허락을 확인할 수 없어 [4쪽 그림 1과 그림 2](https://vkorotkine.github.io/assets/pdf/notes/mahalanobis_doc.pdf#page=4)의 두 검정을 자유도 10인 카이제곱 분포로 계산해 그렸습니다.
+
+![자유도가 10일 때 제곱 거리의 위쪽 5%는 18.3070을 넘습니다. 양쪽에서 2.5%씩 빼면 가운데 95%는 3.2470부터 20.4832까지입니다.](../../packages/widgets/src/diagrams/mahalanobis-bounds.svg "figure:mahalanobis-bounds")
+
+- [5쪽 그림 3](https://vkorotkine.github.io/assets/pdf/notes/mahalanobis_doc.pdf#page=5)은 거리 측정을 쓰는 추정 실험입니다. 수업에서는 2차원 표준정규 오차를 GNU Octave 9.4에서 새로 생성했습니다. 난수 시드는 20261218입니다. 시점마다 200회의 제곱 거리를 평균하고 자유도 400인 카이제곱 분포의 양쪽 경계를 200으로 나눴습니다.
+
+![시점마다 2차원 오차 200개의 NEES를 평균합니다. 시점 1에서만 평균이 2.3097로 시점별 95% 구간인 1.7324부터 2.2865까지의 범위를 벗어납니다.](../../packages/widgets/src/diagrams/mahalanobis-mean.svg "figure:mahalanobis-mean")
 
 ### www.mathjax.org, github.com
 
@@ -870,6 +890,9 @@ Ultralytics의 웹사이트와 문서 사이트입니다.
 
 논문의 공개 판(preprint)을 모은 사이트입니다.
 `AGENTS.md`의 Sources 절이 허용하는 도메인입니다.
+
+- Nicolai Wojke, Alex Bewley, Dietrich Paulus, [Simple Online and Realtime Tracking with a Deep Association Metric](https://arxiv.org/abs/1703.07402), arXiv:1703.07402v1, 2017년 3월 21일. 2026년 12월 18일에 curl로 받아 pdftotext로 다섯 쪽을 읽고 [2쪽 식 (1), (2)](https://arxiv.org/pdf/1703.07402#page=2)를 PDF와 대조했습니다. [마할라노비스 거리 실습](/lessons/mahalanobis)에 Deep SORT의 4차원 관측 예를 썼습니다. 원문의 inverse χ² distribution은 상한 9.4877에 맞게 카이제곱 분포의 95% 분위수로 해석합니다.
+
 수업 4에서 처음으로 논문 세 편을 읽고 인용했습니다. 쪽은 PDF의 쪽이고, 세 PDF 모두 인쇄된 쪽 번호와 같습니다.
 
 - Thomas Cohn, Mark Petersen, Max Simchowitz, Russ Tedrake의 [Non-Euclidean Motion Planning with Graphs of Geodesically-Convex Sets](https://arxiv.org/abs/2305.06341)입니다. [arXiv:2305.06341v2](https://arxiv.org/pdf/2305.06341v2)(2023년 5월 11일), DOI [10.48550/arXiv.2305.06341](https://doi.org/10.48550/arXiv.2305.06341)입니다. 2026년 12월 17일에 curl로 초록과 PDF를 받았습니다. pdftotext로 부록까지 14쪽을 읽고 pdftoppm으로 수식과 그림을 대조했습니다. 아래 쪽수는 이 PDF 기준입니다.

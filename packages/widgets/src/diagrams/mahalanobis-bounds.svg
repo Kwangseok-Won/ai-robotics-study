@@ -1,0 +1,65 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="460" height="552" viewBox="0 0 460 552" lang="ko" role="img" aria-labelledby="title desc" font-family="Noto Sans CJK KR, Malgun Gothic, Apple SD Gothic Neo, sans-serif" font-size="18" text-anchor="middle" fill="#172e42">
+  <title id="title">자유도 10인 카이제곱분포의 두 가지 95% 구간</title>
+  <desc id="desc">제곱 거리의 위쪽 5%는 18.3070을 넘습니다. 양쪽에서 2.5%씩 빼면 가운데 95%는 3.2470부터 20.4832까지입니다.</desc>
+  <defs>
+    <!-- x = 58 + 12u, y = 170 - 1300f(u), f(u) = u^4 exp(-u/2) / 768.
+         Cubic Hermite interpolation at integer values of u = d². -->
+    <path id="density" d="M58 170
+      C62 170 66 170.17 70 168.97 C74 167.78 78 165.02 82 160.04
+      C86 155.05 90 147.90 94 139.41 C98 130.91 102 121.13 106 111.35
+      C110 101.58 114 91.84 118 83.16 C122 74.47 126 66.85 130 60.78
+      C134 54.71 138 50.19 142 47.27 C146 44.35 150 43.01 154 43.01
+      C158 43.01 162 44.34 166 46.63 C170 48.91 174 52.14 178 55.95
+      C182 59.75 186 64.11 190 68.72 C194 73.32 198 78.16 202 83
+      C206 87.83 210 92.66 214 97.32 C218 101.97 222 106.47 226 110.70
+      C230 114.94 234 118.92 238 122.60 C242 126.29 246 129.68 250 132.79
+      C254 135.89 258 138.70 262 141.23 C266 143.77 270 146.04 274 148.07
+      C278 150.10 282 151.89 286 153.49 C290 155.08 294 156.47 298 157.70
+      C302 158.93 306 160 310 160.94 C314 161.87 318 162.67 322 163.38
+      C326 164.08 330 164.68 334 165.20 C338 165.72 342 166.17 346 166.55
+      C350 166.93 354 167.26 358 167.54 C362 167.82 366 168.05 370 168.25
+      C374 168.45 378 168.62 382 168.77 C386 168.91 390 169.03 394 169.13
+      C398 169.24 402 169.32 406 169.40 C410 169.47 414 169.53 418 169.58
+      V170"/>
+    <clipPath id="upper"><rect width="277.68" height="170"/></clipPath>
+    <clipPath id="central"><rect x="96.96" width="206.84" height="170"/></clipPath>
+    <g id="axes">
+      <path d="M58 40H418M58 105H418" stroke="#91a6bb" stroke-dasharray="4 5"/>
+      <use href="#density" fill="none" stroke="#164d85" stroke-width="2.5"/>
+      <path d="M58 34V170H422M58 170V176M178 170V176M298 170V176M418 170V176" fill="none" stroke="#4b6479" stroke-width="1.6"/>
+      <g text-anchor="end">
+        <text x="49" y="46">0.10</text>
+        <text x="49" y="111">0.05</text>
+      </g>
+      <text x="58" y="197">0</text>
+      <text x="178" y="197">10</text>
+      <text x="298" y="197">20</text>
+      <text x="418" y="197">30</text>
+      <text x="440" y="174" font-weight="700">d²</text>
+      <text x="162" y="140" fill="#154b7e" font-size="21" font-weight="700">95%</text>
+    </g>
+  </defs>
+  <rect width="460" height="552" fill="white"/>
+  <text x="230" y="29" font-size="22" font-weight="700">제곱 거리 d²의 95% 구간 비교</text>
+  <text x="230" y="59" fill="#4b6479">자유도 10인 카이제곱분포 · 세로축은 확률밀도</text>
+  <g transform="translate(0 91)">
+    <text x="58" y="8" text-anchor="start" font-weight="700">단측 검정</text>
+    <text x="418" y="8" text-anchor="end" fill="#9b4107">오른쪽 꼬리 5%</text>
+    <use href="#density" fill="#ef8c3b"/>
+    <use href="#density" clip-path="url(#upper)" fill="#baddfa"/>
+    <use href="#axes"/>
+    <path d="M277.68 70V170" stroke="#9b4107" stroke-width="2.5"/>
+    <text x="277.68" y="61" font-weight="700" fill="#9b4107">18.3070</text>
+  </g>
+  <path d="M18 310H442" stroke="#ccd8e0" stroke-width="2"/>
+  <g transform="translate(0 337)">
+    <text x="58" y="8" text-anchor="start" font-weight="700">양측 검정</text>
+    <text x="418" y="8" text-anchor="end" fill="#9b4107">양쪽 꼬리 각각 2.5%</text>
+    <use href="#density" fill="#ef8c3b"/>
+    <use href="#density" clip-path="url(#central)" fill="#baddfa"/>
+    <use href="#axes"/>
+    <path d="M96.96 70V170M303.80 70V170" stroke="#9b4107" stroke-width="2.5"/>
+    <text x="93" y="61" font-weight="700" fill="#9b4107">3.2470</text>
+    <text x="303.80" y="61" font-weight="700" fill="#9b4107">20.4832</text>
+  </g>
+</svg>

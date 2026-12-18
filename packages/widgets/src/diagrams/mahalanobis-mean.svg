@@ -1,0 +1,60 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="460" height="431" viewBox="0 0 460 431" lang="ko" role="img" aria-labelledby="title desc" font-family="Noto Sans CJK KR, Malgun Gothic, Apple SD Gothic Neo, sans-serif" font-size="18" text-anchor="middle" fill="#172e42">
+  <title id="title">시점별로 200회 모의 실험의 평균 NEES와 95% 구간 비교하기</title>
+  <desc id="desc">시점마다 독립적인 2차원 정규 오차 200개의 NEES를 평균합니다. 기댓값은 2입니다. 시점 1에서만 평균이 2.3097로 시점별 95% 구간인 1.7324부터 2.2865까지의 범위를 벗어납니다.</desc>
+  <rect width="460" height="431" fill="white"/>
+  <text x="230" y="29" font-size="22" font-weight="700">시점별 평균 NEES와 95% 구간</text>
+  <text x="230" y="58" fill="#4b6479">2차원 오차 · 시점마다 200회 모의 실험</text>
+  <!-- GNU Octave 9.4, packages/kinematics/fixtures/make_mahalanobis_fixtures.m
+       rng(20261218,'twister'); samples = randn(2,200,11);
+       squeeze(mean(sum(samples.^2,1),2))'
+       2*gammaincinv([.025 .975],200)/200
+       x = 88 + 34t, y = 220 - 320(meanNEES - 2) -->
+  <rect x="88" y="128.31" width="340" height="177.32" fill="#d7f1e8"/>
+  <path d="M88 128.31H428M88 305.63H428" stroke="#00735d" stroke-width="2"/>
+  <path d="M88 220H428" stroke="#425569" stroke-width="2" stroke-dasharray="7 5"/>
+  <path d="M88 87V348H437M88 348V354M122 348V354M156 348V354M190 348V354M224 348V354M258 348V354M292 348V354M326 348V354M360 348V354M394 348V354M428 348V354" fill="none" stroke="#4b6479" stroke-width="1.6"/>
+  <g text-anchor="end">
+    <text x="77" y="98">2.4</text>
+    <text x="77" y="134" fill="#00735d" font-weight="700">2.2865</text>
+    <text x="77" y="226">2</text>
+    <text x="77" y="312" fill="#00735d" font-weight="700">1.7324</text>
+    <text x="77" y="354">1.6</text>
+  </g>
+  <g transform="translate(0 376)">
+    <text x="88">0</text>
+    <text x="122">1</text>
+    <text x="156">2</text>
+    <text x="190">3</text>
+    <text x="224">4</text>
+    <text x="258">5</text>
+    <text x="292">6</text>
+    <text x="326">7</text>
+    <text x="360">8</text>
+    <text x="394">9</text>
+    <text x="428">10</text>
+    <text x="49" font-weight="700">시점</text>
+  </g>
+  <path d="M88 220.99L122 120.90 156 199.68 190 240.63 224 171.45 258 216.92 292 276.39 326 138.99 360 268.14 394 204.66 428 212.79" fill="none" stroke="#195db2" stroke-width="3" stroke-linejoin="round"/>
+  <g fill="#195db2" stroke="white" stroke-width="1.5">
+    <circle cx="88" cy="220.99" r="5.5"/>
+    <circle cx="156" cy="199.68" r="5.5"/>
+    <circle cx="190" cy="240.63" r="5.5"/>
+    <circle cx="224" cy="171.45" r="5.5"/>
+    <circle cx="258" cy="216.92" r="5.5"/>
+    <circle cx="292" cy="276.39" r="5.5"/>
+    <circle cx="326" cy="138.99" r="5.5"/>
+    <circle cx="360" cy="268.14" r="5.5"/>
+    <circle cx="394" cy="204.66" r="5.5"/>
+    <circle cx="428" cy="212.79" r="5.5"/>
+  </g>
+  <path d="M122 115.9L128 120.9 122 125.9 116 120.9Z" fill="#a43e03"/>
+  <path d="M126 116L149 93H162" stroke="#a43e03" stroke-width="2" fill="none"/>
+  <text x="171" y="99" text-anchor="start" fill="#a43e03" font-weight="700">시점 1의 평균은 2.3097입니다.</text>
+  <path d="M24 408H54" stroke="#195db2" stroke-width="3"/>
+  <circle cx="39" cy="408" r="5" fill="#195db2"/>
+  <text x="111" y="414">평균 NEES</text>
+  <rect x="173" y="398" width="26" height="19" fill="#d7f1e8" stroke="#00735d" stroke-width="1.5"/>
+  <text x="250" y="414">95% 구간</text>
+  <path d="M309 408H344" stroke="#425569" stroke-width="2" stroke-dasharray="7 5"/>
+  <text x="395" y="414">기댓값 2</text>
+</svg>
