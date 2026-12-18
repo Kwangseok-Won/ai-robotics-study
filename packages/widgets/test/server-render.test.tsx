@@ -37,6 +37,8 @@ const ARITHMETIC_SVG = {
 /** The widgets that draw SVG, by the names the lessons use. */
 const WIDGETS: Record<string, () => Promise<ComponentType>> = {
   ...ARITHMETIC_SVG,
+  RiccatiFlow: async () => (await import("../src/riccati-flow")).RiccatiFlow,
+  RiccatiClock: async () => (await import("../src/riccati-clock")).RiccatiClock,
   Planar3RArm: async () => (await import("../src/planar-3r-arm")).Planar3RArm,
   RotationExp: async () => (await import("../src/rotation-exp")).RotationExp,
   ScrewMotion: async () => (await import("../src/screw-motion")).ScrewMotion,

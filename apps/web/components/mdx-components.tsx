@@ -19,6 +19,8 @@ import { CartLqr } from "@workspace/widgets/cart-lqr"
 import { JointLqg } from "@workspace/widgets/joint-lqg"
 import { LqrSplit } from "@workspace/widgets/lqr-split"
 import { LqrHorizon } from "@workspace/widgets/lqr-horizon"
+import { RiccatiFlow } from "@workspace/widgets/riccati-flow"
+import { RiccatiClock } from "@workspace/widgets/riccati-clock"
 import { PolarLab, PolarWall } from "@workspace/widgets/polar"
 import { MahalanobisLab } from "@workspace/widgets/mahalanobis"
 import { JointRoutes, TriangleLab } from "@workspace/widgets/non-euclidean"
@@ -51,6 +53,16 @@ export const mdxComponents: MDXComponents = {
       lesson={lesson}
       baseUrl={`${process.env.BASE_PATH ?? ""}/`}
     />
+  ),
+  RiccatiFlow: () => (
+    <div className="not-prose">
+      <RiccatiFlow />
+    </div>
+  ),
+  RiccatiClock: () => (
+    <div className="not-prose">
+      <RiccatiClock />
+    </div>
   ),
   PolarLab,
   PolarWall,
