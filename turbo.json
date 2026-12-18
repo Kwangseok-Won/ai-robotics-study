@@ -10,7 +10,7 @@
         ".env*",
         "$TURBO_ROOT$/content/**",
         "$TURBO_ROOT$/tools/search/build.mjs",
-        "$TURBO_ROOT$/packages/widgets/src/search-index.mjs"
+        "$TURBO_ROOT$/packages/widgets/src/**"
       ],
       "env": [
         "STATIC_EXPORT",
