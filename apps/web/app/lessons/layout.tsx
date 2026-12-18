@@ -1,5 +1,6 @@
 import Link from "next/link"
 
+import { LessonSearch } from "@workspace/widgets/lesson-search"
 import { LessonPreviews } from "@workspace/widgets/lesson-previews"
 import { Badge } from "@workspace/ui/components/badge"
 
@@ -24,19 +25,23 @@ export default async function LessonsLayout({
     <div className="min-h-svh">
       <LessonPreviews index={lessonPreviews()} />
       <header className="sticky top-0 z-20 border-b bg-background/90 backdrop-blur">
-        {/* Narrow gaps on phones keep the title, the links and the display menu on
-            one line at 390 px; narrower screens wrap the title between words. */}
-        <div className="mx-auto flex h-14 max-w-7xl items-center gap-2 px-4 sm:gap-3">
+        <div className="mx-auto flex min-h-14 max-w-7xl items-center gap-1 px-3 sm:gap-3 sm:px-4">
           <Link
             href="/lessons"
-            className="font-semibold text-balance break-keep"
+            className="text-sm font-semibold text-balance break-keep sm:text-base"
           >
             AI 로보틱스 학습 노트
           </Link>
           <Badge variant="secondary" className="hidden sm:inline-flex">
             Next.js + shadcn/ui
           </Badge>
-          <nav className="ml-auto flex items-center gap-3 text-sm whitespace-nowrap text-muted-foreground sm:gap-4">
+          <div className="ml-auto">
+            <LessonSearch
+              baseUrl={`${process.env.BASE_PATH ?? ""}/`}
+              remote={process.env.LESSON_SEARCH_BACKEND === "opensearch"}
+            />
+          </div>
+          <nav className="flex items-center gap-2 text-xs whitespace-nowrap text-muted-foreground sm:gap-4 sm:text-sm">
             {docusaurusUrl && (
               <a className="hover:text-foreground" href={docusaurusUrl}>
                 Docusaurus 판
