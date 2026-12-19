@@ -240,7 +240,7 @@ const names = new Map(
     "평행한-모서리는-어디로-모입니까": "vanishing-points",
     "표기를-고르는-규칙": "naming-rules",
     "표지-바로-아래에서-두-필터가-멈추는-이유": "directly-under-landmark",
-    "표지까지의-거리로-바꾸면-왜-어려워질까요": "landmark-range",
+    "표지까지의-거리로-바꾸면-왜-어려워질까요": "nonlinear-landmark-range",
     "표지까지의-거리만-쓸-때": "landmark-range",
     "피라미드로-근사하기": "pyramid-approximation",
     "필터가-오차를-제대로-예상하는지-확인하기": "filter-consistency",
@@ -259,23 +259,28 @@ const names = new Map(
   })
 )
 
+// An earlier English heading must not claim a published name, either as
+// its own ID or as a legacy span. Reserve the generated namespace as well.
+const reserved = new Set(["lesson-title", ...names.values()])
+
+function fallback(key) {
+  return (
+    "section-" + createHash("sha256").update(key).digest("hex").slice(0, 10)
+  )
+}
+
 export function createLessonAnchors() {
   const original = new GithubSlugger()
   const canonical = new GithubSlugger()
   return (text, depth) => {
     const legacy = original.slug(text)
-    // Unmapped headings get a stable fallback independent of section order.
-    const name =
-      names.get(legacy) ??
-      (/^[a-z0-9]+(?:-[a-z0-9]+)*$/.test(legacy)
-        ? legacy
-        : depth === 1
-          ? "lesson-title"
-          : "section-" +
-            createHash("sha256")
-              .update(legacy || text)
-              .digest("hex")
-              .slice(0, 10))
-    return { id: canonical.slug(name), legacy }
+    const occupied =
+      reserved.has(legacy) || /^section-[a-f0-9]{10}(?:-\d+)?$/.test(legacy)
+    let name = names.get(legacy)
+    if (!name) {
+      if (!occupied && /^[a-z0-9]+(?:-[a-z0-9]+)*$/.test(legacy)) name = legacy
+      else name = depth === 1 ? "lesson-title" : fallback(legacy || text)
+    }
+    return { id: canonical.slug(name), legacy: occupied ? "" : legacy }
   }
 }

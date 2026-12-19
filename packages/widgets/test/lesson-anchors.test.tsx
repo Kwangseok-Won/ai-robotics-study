@@ -57,9 +57,32 @@ it("handles new headings, collisions and reordering without a shared counter", (
   const { id } = anchorFor("새로운 제목", 2)
   expect(id).toMatch(/^section-[a-z0-9]+$/)
   expect(anchorFor("새로운 제목", 2).id).not.toBe(id)
-  expect(anchorFor("RRRP arm", 2).id).toBe("rrrp-arm")
-  expect(anchorFor("RRRP 로봇 팔", 2).id).toBe("rrrp-arm-1")
   const nextPage = createLessonAnchors()
   nextPage("추가한 제목", 2)
   expect(nextPage("새로운 제목", 2).id).toBe(id)
+})
+
+it("reserves mapped names even when an English heading comes first", async () => {
+  const fallback = createLessonAnchors()("RRRP arm", 2).id
+  expect(fallback).toMatch(/^section-[a-f0-9]{10}$/)
+  const headings = ["RRRP arm", "RRRP 로봇 팔", fallback]
+  for (const titles of [headings, [...headings].reverse()]) {
+    const toc: TocItem[] = []
+    const { default: Content } = await evaluate(
+      titles.map((title) => "## " + title).join("\n\n"),
+      {
+        ...runtime,
+        remarkPlugins: [[remarkLessonHeadings, { toc }]],
+        rehypePlugins: [rehypeLessonAliases],
+      }
+    )
+    const html = renderToStaticMarkup(<Content />)
+    expect(toc.find((item) => item.text === "RRRP arm")?.id).toBe(fallback)
+    expect(toc.find((item) => item.text === "RRRP 로봇 팔")?.id).toBe(
+      "rrrp-arm"
+    )
+    expect(html).toContain('<h2 id="rrrp-arm"><span id="rrrp-로봇-팔"')
+    const ids = Array.from(html.matchAll(/ id="([^"]+)"/g), (m) => m[1])
+    expect(new Set(ids).size).toBe(ids.length)
+  }
 })
