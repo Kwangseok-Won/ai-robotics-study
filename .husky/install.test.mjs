@@ -53,6 +53,16 @@ test("CI, production and HUSKY=0 leave Git alone", (t) => {
   assert.ok(!existsSync(join(cwd, ".husky")))
 })
 
+test("worktree-specific configuration keeps the shared hooks path unchanged", (t) => {
+  const { cwd, git, prepare } = fixture(t)
+  git("config", "extensions.worktreeConfig", "true")
+  const config = git("config", "--local", "--list")
+  prepare({ CI: "false" })
+  assert.equal(git("config", "--local", "--list"), config)
+  assert.equal(git("config", "--worktree", "core.hooksPath"), ".husky/_")
+  assert.ok(existsSync(join(cwd, ".husky", "_", "pre-commit")))
+})
+
 test("the two pre-commit wrappers can be migrated without deleting them", (t) => {
   const { cwd, git, prepare } = fixture(t)
   const wrappers = ["pre-commit", "commit-msg"].map((name) => {

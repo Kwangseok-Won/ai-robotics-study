@@ -3,9 +3,16 @@ import { existsSync, readdirSync, readFileSync } from "node:fs"
 import { join } from "node:path"
 
 const { CI, HUSKY, NODE_ENV } = process.env
-if (CI || HUSKY === "0" || NODE_ENV === "production" || !existsSync(".git")) {
+if (
+  (CI && CI !== "false" && CI !== "0") ||
+  HUSKY === "0" ||
+  NODE_ENV === "production" ||
+  !existsSync(".git")
+) {
   process.exit(0)
 }
+
+const git = (...args) => execFileSync("git", args, { encoding: "utf8" }).trim()
 
 // Changing core.hooksPath hides every native hook, including pre-commit's
 // backups of earlier hooks. Only migrate the two standard project hooks.
@@ -16,9 +23,7 @@ function canInstall() {
   if (path.status === 0) return path.stdout.trim() === ".husky/_"
   if (path.status !== 1) return false
 
-  const hooks = execFileSync("git", ["rev-parse", "--git-path", "hooks"], {
-    encoding: "utf8",
-  }).trim()
+  const hooks = git("rev-parse", "--git-path", "hooks")
   if (!existsSync(hooks)) return true
   return readdirSync(hooks, { withFileTypes: true }).every((entry) => {
     const { name } = entry
@@ -36,6 +41,19 @@ function canInstall() {
 }
 
 if (canInstall()) {
+  // Husky runs "git config core.hooksPath ...". Direct that write to the
+  // current worktree when Git has separate configuration files enabled.
+  if (
+    git(
+      "config",
+      "--bool",
+      "--default=false",
+      "--get",
+      "extensions.worktreeConfig"
+    ) === "true"
+  ) {
+    process.env.GIT_CONFIG = git("rev-parse", "--git-path", "config.worktree")
+  }
   const { default: husky } = await import("husky")
   const error = husky()
   if (error) throw new Error(error)

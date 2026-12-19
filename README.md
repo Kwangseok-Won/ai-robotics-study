@@ -250,6 +250,7 @@ git config --get core.hooksPath
 
 - 이전 안내대로 `pre-commit install`로 등록한 두 기본 훅은 파일로 남습니다. Git은 Husky 쪽만 실행합니다. `pre-commit install`을 다시 실행할 필요가 없습니다.
 - 아무 경로도 출력되지 않으면 `pnpm run prepare`로 다시 연결할 수 있습니다. pnpm은 이미 설치가 끝난 경우 설치 스크립트를 생략할 수 있습니다.
+- `git worktree`로 작업 폴더를 나눴다면 각 폴더에서 의존성을 설치하고 `pnpm run prepare`를 실행합니다. Git은 기본적으로 훅 경로를 공유합니다. `extensions.worktreeConfig`가 켜져 있으면 현재 폴더에만 경로를 설정합니다.
 - 다른 훅 경로나 별도 훅이 있으면 자동 전환을 보류합니다. `git config --show-origin --get core.hooksPath`와 `git rev-parse --git-path hooks`로 기존 설정을 확인하세요. CI, 프로덕션 환경과 `HUSKY=0` 설정에서도 설치를 건너뜁니다.
 - Windows에서는 Git for Windows와 함께 사용하는 터미널에서 `pnpm --version`과 `uvx --version`을 확인합니다. GUI에서만 명령을 찾지 못하면 [Husky 시작 파일](https://typicode.github.io/husky/how-to.html#startup-files)에서 경로를 설정할 수 있습니다.
 
