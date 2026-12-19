@@ -288,6 +288,35 @@ $$
 
 여기서는 한 칸의 점유 여부를 추정했습니다. [SLAM](/lessons/slam)에서는 로봇의 위치도 함께 추정하므로 이전 관측과의 상관관계까지 살펴야 합니다.
 
+## Python으로 직접 실행하기
+
+**Python 코드**를 펼쳐 **실행**을 누르세요. **편집**을 누르면 값을 바꿔 다시 실행할 수 있습니다.
+온도 `temperature`를 `1.0`에서 `0.5`로 낮춰 보세요. A의 소프트맥스 확률은 0.6590에서 0.8638로 커지고 시그모이드 값은 0.8808로 유지됩니다.
+
+```python title="content/lessons/code/norm-softmax.py"
+# Change the temperature to compare one choice with three yes/no decisions.
+from math import exp
+
+temperature = 1.0
+scores = [2.0, 1.0, 0.1]  # Candidates A, B and C
+if temperature <= 0:
+    raise ValueError("Temperature must be positive.")
+
+# Subtract the highest score before exponentiating.
+peak = max(scores)
+weights = [exp((z - peak) / temperature) for z in scores]
+total = sum(weights)
+print("Choice  softmax  sigmoid")
+for name, z, weight in zip("ABC", scores, weights):
+    probability = weight / total
+    # Keep the exponent nonpositive, even for very negative scores.
+    if z >= 0:
+        sigmoid = 1 / (1 + exp(-z))
+    else:
+        sigmoid = exp(z) / (1 + exp(z))
+    print(f"{name}       {probability:.4f}   {sigmoid:.4f}")
+```
+
 ## GNU Octave와 Scilab으로 확인하기
 
 위 실습의 위치 오차, 온도 네 가지, 시그모이드의 합과 점유 확률을 두 프로그램에서 확인했습니다. 표의 확률은 각 성분을 따로 반올림하므로 표시한 숫자의 합이 1과 조금 다를 수 있습니다.

@@ -185,6 +185,30 @@ cmake --build build-st --target mujoco_wasm
 
 결과 파일은 `wasm/dist`에 생깁니다. 이 수업은 npm 배포본으로 실행을 확인했습니다.
 
+## Python으로 직접 실행하기
+
+**Python 코드**를 펼쳐 **실행**을 누르세요. **편집**을 누르면 값을 바꿔 다시 실행할 수 있습니다.
+첫 번째 joint의 각도 오차를 30°로 둔 채 각속도 `speed_rad_s`를 0에서 1로 바꿔 보세요. 미분 항이 회전을 억제해 구동기 토크가 약 33.51 N·m에서 17.51 N·m로 줄어듭니다.
+
+```python title="content/lessons/code/mujoco-wasm.py"
+# Change the joint speed to see how damping affects actuator torque.
+from math import radians
+
+target_deg = 30.0
+current_deg = 0.0
+speed_rad_s = 0.0
+kp = 64.0
+kv = 16.0
+
+error_rad = radians(target_deg - current_deg)
+position_torque = kp * error_rad
+torque = position_torque - kv * speed_rad_s
+
+print(f"Angle error = {error_rad:.4f} rad")
+print(f"Position term = {position_torque:.2f} N m")
+print(f"Actuator torque = {torque:.2f} N m")
+```
+
 ## GNU Octave와 Scilab으로 현재 위치 확인하기
 
 예제 자세를 목표로 두고 처음부터 실행했을 때의 joint 각도를 가져왔습니다. `samples`의 첫째 열은 초 단위 시간입니다. 나머지 세 열은 각 시점의 `qpos`를 도 단위로 바꾸고 소수점 아래 아홉 자리까지 반올림한 값입니다.

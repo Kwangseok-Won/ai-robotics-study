@@ -6,6 +6,7 @@ import GithubSlugger from "github-slugger"
 // Keep these public names stable even when the Korean wording changes.
 const names = new Map(
   Object.entries({
+    "python으로-직접-실행하기": "python",
     "실습-1-팔을-기울여-수평-반지름-바꾸기": "tilt",
     "세로-단면에서-시작하는-변환": "spherical-to-cartesian",
     "같은-점을-가리키는-각도-표기": "angle-conventions",

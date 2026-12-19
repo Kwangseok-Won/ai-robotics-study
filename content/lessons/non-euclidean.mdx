@@ -231,6 +231,30 @@ $u$가 1에 가까워질수록 화면에서는 경계까지 얼마 남지 않지
 
 </details>
 
+## Python으로 직접 실행하기
+
+**Python 코드**를 펼쳐 **실행**을 누르세요. **편집**을 누르면 값을 바꿔 다시 실행할 수 있습니다.
+`progress`를 0.5에서 1로 바꿔 봅니다. 중간에는 두 경로의 팔 끝이 원의 반대편에 있지만, 마지막에는 +20°를 돌아도 −340°를 돌아도 같은 점에 도착합니다.
+
+```python title="content/lessons/code/non-euclidean.py"
+# Compare two routes to the same point on a unit circle.
+from math import cos, radians, sin
+
+start_deg = 170
+target_deg = -170
+progress = 0.5  # 0 at the start, 1 at the finish
+
+# Wrap both turns to less than one revolution.
+ccw = (target_deg - start_deg) % 360
+cw = -((start_deg - target_deg) % 360)
+for direction, turn in [("CCW", ccw), ("CW", cw)]:
+    angle = radians(start_deg + progress * turn)
+    x = cos(angle)
+    y = sin(angle)
+    print(f"{direction} {turn:+g} deg")
+    print(f"  Tip = ({x:.4f}, {y:.4f}) m")
+```
+
 ## GNU Octave와 Scilab으로 확인하기
 
 저장소 최상위 폴더에서 다음 명령 중 하나를 실행합니다.

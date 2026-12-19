@@ -1176,6 +1176,28 @@ $$
 
 </details>
 
+## Python으로 직접 실행하기
+
+**Python 코드**를 펼쳐 **실행**을 누르세요. **편집**을 누르면 값을 바꿔 다시 실행할 수 있습니다.
+두 구간을 내다볼 때 끝 가중치 `terminal_weight`를 0에서 2로 바꿔 보세요. 첫 명령이 약 −1.3333°에서 무한 구간 LQR과 같은 −2°로 바뀝니다.
+
+```python title="content/lessons/code/lqr-mpc.py"
+# Change the terminal weight to compare two-step MPC with infinite-horizon LQR.
+error_deg = 4.0
+input_weight = 2.0
+terminal_weight = 0.0
+
+# Compute the gains backward from the end of the plan.
+last_gain = terminal_weight / (input_weight + terminal_weight)
+next_weight = 1 + input_weight * last_gain
+first_gain = next_weight / (input_weight + next_weight)
+
+command_deg = -first_gain * error_deg
+print(f"First gain = {first_gain:.4f}")
+print(f"First move = {command_deg:.4f} deg")
+print(f"Next error = {error_deg + command_deg:.4f} deg")
+```
+
 ## Octave와 Scilab으로 확인하기
 
 ### 실습 1. 첫 이득 구하기

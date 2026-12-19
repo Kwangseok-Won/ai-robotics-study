@@ -580,6 +580,34 @@ image 위의 점으로 나타낼 수 없고 $u$ 방향으로 무한히 먼 점�
 4. **좌우로 돌리기**를 20°로 바꾸십시오. 카메라 2가 왼쪽으로 돌고 epipolar line이 기울어집니다. 그래도 $\tilde{x}_2^{\mathsf T}F\tilde{x}_1$과 x₂에서 $l_2$까지의 거리는 0에 가깝습니다. 표의 값은 계산의 반올림 오차 크기입니다.
 5. 돌리기를 0°로 되돌리고 **앞으로**를 1, **오른쪽으로 b**를 0.1로 바꾸십시오. 두 image에 epipole이 원으로 나타납니다. x₁을 여러 곳으로 끌어 보십시오. 모든 epipolar line이 epipole을 지납니다.
 
+## Python으로 직접 실행하기
+
+**Python 코드**를 펼쳐 **실행**을 누르세요. **편집**을 누르면 값을 바꿔 다시 실행할 수 있습니다.
+깊이 `depth`를 `2.0`에서 `4.0`으로 바꿔 보세요. 깊이만 늘리면 영상 좌표가 (288.75, 277.50)으로 바뀌지만 같은 광선을 따라가면 (257.50, 315.00)에 그대로 찍힙니다.
+
+```python title="content/lessons/code/robot-vision.py"
+# Move the point forward and compare it with a point on the original ray.
+depth = 2.0  # Metres along the optical axis
+focal_length = 500.0  # Pixels
+cx, cy = 320, 240  # Principal point in pixels
+if depth <= 0:
+    raise ValueError("The point must be in front of the camera.")
+
+
+def project(x, y, z):
+    u = cx + focal_length * x / z
+    v = cy + focal_length * y / z
+    return u, v
+
+
+x0, y0, z0 = -0.25, 0.30, 2.0  # Initial camera coordinates in metres
+u, v = project(x0, y0, depth)
+print(f"Forward only: ({u:.2f}, {v:.2f}) px")
+scale = depth / z0
+u, v = project(x0 * scale, y0 * scale, depth)
+print(f"Same ray:     ({u:.2f}, {v:.2f}) px")
+```
+
 ## Octave와 Scilab으로 확인하기
 
 ### 종이에 맺히는 상의 지름 계산하기

@@ -218,6 +218,36 @@ $$
 
 </details>
 
+## Python으로 직접 실행하기
+
+**Python 코드**를 펼쳐 **실행**을 누르세요. **편집**을 누르면 값을 바꿔 다시 실행할 수 있습니다.
+팔 길이를 4 m로 두고 `phi_deg`를 30에서 90으로 바꿔 봅니다. 수평 반지름이 2 m에서 4 m로 늘면서 속력도 1.0472 m/s에서 2.0944 m/s로 증가합니다.
+
+```python title="content/lessons/code/spherical-coordinates.py"
+# Tilt the arm while keeping its length and turn rate fixed.
+from math import cos, radians, sin
+
+rho_m = 4
+theta_deg = 60
+phi_deg = 30  # Measured down from the positive z-axis
+turn_deg_per_s = 30
+
+if rho_m < 0 or not 0 <= phi_deg <= 180:
+    raise ValueError("Use rho >= 0 and a polar angle from 0 to 180 degrees.")
+
+theta = radians(theta_deg)
+phi = radians(phi_deg)
+radius = 0 if phi_deg == 180 else rho_m * sin(phi)
+x = radius * cos(theta)
+y = radius * sin(theta)
+z = rho_m * cos(phi)
+speed = radius * abs(radians(turn_deg_per_s))
+
+print(f"Horizontal radius = {radius:.4f} m")
+print(f"P = ({x:.4f}, {y:.4f}, {z:.4f}) m")
+print(f"Tip speed = {speed:.4f} m/s")
+```
+
 ## GNU Octave와 Scilab으로 확인하기
 
 첫 계산은 원통좌표 수업의 표지입니다. 다음 반복문에서는 같은 팔을 기울였을 때의 속력을 비교합니다.

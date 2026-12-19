@@ -35,6 +35,17 @@ it("links the symbol guide in each practical lesson to the same fragment", () =>
   }
 })
 
+it("links every practical lesson to its Python example", () => {
+  const slugs = readdirSync(lessons)
+    .filter((name) => name.endsWith(".mdx"))
+    .map((name) => name.slice(0, -4))
+  const examples = index.filter((section) => section.anchor === "python")
+  expect(examples.map(({ slug }) => slug).sort()).toEqual(slugs.sort())
+  for (const section of examples) {
+    expect(section.heading).toBe("Python으로 직접 실행하기")
+  }
+})
+
 it("uses ASCII fragments in every lesson, including links to another page", () => {
   const addresses = new Set()
   for (const { slug, anchor, heading } of index) {

@@ -304,6 +304,26 @@ $\mathbf F_{\rm ext}$는 가로와 세로 순서로 힘을 적은 벡터입니�
 
 예를 들어 $(\theta_1,\theta_2)=(0.7,-1.1)$ rad이고 위쪽을 양으로 잡으면 아래로 10 N을 당기는 힘은 $(0,-10)$ N입니다. 외력 토크는 약 $(-15.02,-7.37)$ N·m입니다. 버티기 위한 모터 토크는 약 $(15.02,7.37)$ N·m입니다.
 
+## Python으로 직접 실행하기
+
+**Python 코드**를 펼쳐 **실행**을 누르세요. **편집**을 누르면 값을 바꿔 다시 실행할 수 있습니다.
+학습률 `learning_rate`를 0.10에서 0.25로 바꿔 보세요. 한 걸음 뒤의 비용이 0.80에서 4.25로 커지고, 그 뒤로도 가로 좌표는 1과 −1을 오갑니다.
+
+```python title="content/lessons/code/determinant-gradient.py"
+# Change the learning rate and watch the cost over five steps.
+learning_rate = 0.10
+x, y = 1.0, 1.0
+
+print("step        x        y    cost")
+for step in range(6):
+    if step > 0:
+        grad_x, grad_y = 8 * x, 2 * y
+        x -= learning_rate * grad_x
+        y -= learning_rate * grad_y
+    cost = 4 * x**2 + y**2
+    print(f"{step:4d}  {x:7.4f}  {y:7.4f}  {cost:6.3f}")
+```
+
 ## GNU Octave와 Scilab으로 확인하기
 
 두 프로그램에서 같은 초기 위치와 다섯 가지 팔 자세를 계산했습니다. 출력의 major와 minor는 속도 타원의 긴 반축과 짧은 반축입니다.

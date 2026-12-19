@@ -11,8 +11,10 @@
         "$TURBO_ROOT$/content/**",
         "$TURBO_ROOT$/tools/search/build.mjs",
         "$TURBO_ROOT$/packages/widgets/scripts/copy-mujoco.mjs",
+        "$TURBO_ROOT$/packages/widgets/scripts/copy-pyodide.mjs",
         "$TURBO_ROOT$/packages/widgets/package.json",
         "$TURBO_ROOT$/third_party/mujoco/mujoco-notices.txt",
+        "$TURBO_ROOT$/third_party/pyodide/pyodide-notices.txt",
         "$TURBO_ROOT$/packages/widgets/src/**"
       ],
       "env": [
@@ -30,6 +32,8 @@
         "out/**",
         "public/mujoco/**",
         "static/mujoco/**",
+        "public/pyodide/**",
+        "static/pyodide/**",
         "public/lesson-search.json",
         "static/lesson-search.json",
         "build/**"

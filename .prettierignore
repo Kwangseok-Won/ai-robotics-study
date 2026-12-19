@@ -34,5 +34,9 @@ apps/docs/static/lesson-search.json
 apps/web/public/mujoco/
 apps/docs/static/mujoco/
 
+# Generated Pyodide runtime and worker
+apps/web/public/pyodide/
+apps/docs/static/pyodide/
+
 # Deterministic FastAPI export
 tools/search/openapi.json

@@ -3,24 +3,43 @@
 import { useEffect, useRef, useState, type RefObject } from "react"
 import type { createLessonEditor } from "./lesson-editor"
 import { useCodeSize } from "./use-code-size"
+import { usePython } from "./use-python"
 
 const languages = {
   octave: "GNU Octave",
   scilab: "Scilab",
   both: "GNU Octave · Scilab",
+  python: "Python",
 }
 
-type LessonCodeProps = { source: string } & (
-  | { language: "octave" | "scilab"; path: string; output?: never }
+type LessonCodeProps = { source: string; baseUrl?: string } & (
+  | { language: "octave" | "scilab" | "python"; path: string; output?: never }
   | { output: keyof typeof languages; language?: never; path?: never }
 )
 
 export function LessonCode(props: LessonCodeProps) {
   // Do not carry a draft or custom size over to the next lesson.
+  if (props.language === "python") {
+    return <PythonSample key={props.path || props.source} {...props} />
+  }
   return <CodeSample key={props.path || props.source} {...props} />
 }
 
-function CodeSample(props: LessonCodeProps) {
+function PythonSample(props: LessonCodeProps) {
+  const runner = usePython(props.baseUrl ?? "/")
+  return (
+    <>
+      <CodeSample {...props} runner={runner} />
+      {runner.result.output !== undefined && (
+        <CodeSample output="python" source={runner.result.output} />
+      )}
+    </>
+  )
+}
+
+type Runner = ReturnType<typeof usePython>
+
+function CodeSample(props: LessonCodeProps & { runner?: Runner }) {
   const panel = useRef<HTMLDivElement>(null)
   const disclosure = useRef<HTMLDetailsElement>(null)
   const [activated, setActivated] = useState(false)
@@ -62,6 +81,8 @@ function CodeSample(props: LessonCodeProps) {
       syntax={props.language ?? "output"}
       label={label}
       source={props.source}
+      runner={props.runner}
+      baseUrl={props.baseUrl ?? "/"}
     />
   )
 
@@ -76,8 +97,10 @@ function CodeSample(props: LessonCodeProps) {
           <details
             ref={disclosure}
             className="sample"
+            data-language={props.language}
             onToggle={(event) => {
               if (event.currentTarget.open) setActivated(true)
+              else if (props.runner?.running) props.runner.stop()
             }}
           >
             <summary>
@@ -178,12 +201,16 @@ function EditorPanel({
   syntax,
   label,
   source,
+  runner,
+  baseUrl,
 }: {
   panel: RefObject<HTMLDivElement | null>
   activated: boolean
-  syntax: "octave" | "scilab" | "output"
+  syntax: "octave" | "scilab" | "python" | "output"
   label: string
   source: string
+  runner: Runner | undefined
+  baseUrl: string
 }) {
   const output = syntax === "output"
   const host = useRef<HTMLDivElement>(null)
@@ -193,6 +220,7 @@ function EditorPanel({
   const [editing, setEditing] = useState(false)
   const [changed, setChanged] = useState(false)
   const [notice, setNotice] = useState("")
+  const resetRun = runner?.reset
 
   // Keep an opened editor mounted on collapse so a draft survives reopening.
   useEffect(() => {
@@ -209,6 +237,7 @@ function EditorPanel({
           (dirty) => {
             setChanged(dirty)
             setNotice("")
+            resetRun?.()
           }
         )
         setReady(true)
@@ -221,7 +250,7 @@ function EditorPanel({
       editor.current?.destroy()
       editor.current = null
     }
-  }, [activated, source, label, syntax])
+  }, [activated, source, label, syntax, resetRun])
 
   async function copy() {
     try {
@@ -262,7 +291,7 @@ function EditorPanel({
           <span role="status">{notice}</span>
         </div>
       )}
-      {(editing || changed) && (
+      {(editing || changed) && !runner && (
         <p>
           수정한 코드는 이 페이지에서만 유지됩니다. 실행 결과는 원본 기준입니다.
         </p>
@@ -290,6 +319,34 @@ function EditorPanel({
             크기 조절
           </button>
         </div>
+      )}
+      {runner && activated && (
+        <>
+          <div className="tools">
+            <button
+              type="button"
+              className="run"
+              onClick={() => {
+                if (runner.running) runner.stop()
+                else runner.run(editor.current?.text() ?? source)
+              }}
+            >
+              {runner.running ? "중지" : "실행"}
+            </button>
+            <span role="status">{runner.result.status}</span>
+          </div>
+          <p>
+            첫 실행 때 Pyodide를 받습니다(압축 전 약 13 MB). 매번 새로 시작하며
+            수정한 코드는 새로고침하면 사라집니다. 신뢰하는 코드만 실행하세요.{" "}
+            <a
+              href={baseUrl + "pyodide/pyodide-notices.txt"}
+              target="_blank"
+              rel="noopener noreferrer"
+            >
+              라이선스와 소스
+            </a>
+          </p>
+        </>
       )}
       <style jsx>{`
         .tools {
@@ -359,6 +416,13 @@ function EditorPanel({
         }
         button:hover {
           border-color: var(--sample-accent);
+        }
+        button.run {
+          min-width: 6rem;
+          min-height: 44px;
+          background: var(--sample-accent);
+          color: var(--sample-bg);
+          font-weight: 600;
         }
         .tools span {
           color: var(--sample-accent);

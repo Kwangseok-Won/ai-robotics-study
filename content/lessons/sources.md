@@ -429,11 +429,16 @@ Gilbert Strang과 Edwin Herman의 _Calculus Volume 3_에서 원통좌표와 구�
 - [Floating UI의 React 문서](https://floating-ui.com/docs/react)를 curl로 받아 끝까지 읽었습니다. 링크와 그림의 미리보기에 `useFloating`을 씁니다. 터치 화면에서는 링크를 길게 누르거나 링크가 없는 그림을 누르면 열립니다. 미리보기가 열린 동안에는 `autoUpdate`로 화면 크기와 스크롤 위치의 변화를 반영합니다.
 - 미리보기의 제목과 설명은 수업과 이 명단의 내용을 사용합니다. 그림 아래의 출처에는 해당 그림을 표시합니다. 본문에서 PDF 쪽을 가리키는 링크에는 그 쪽의 그림이 페이지에 하나만 있을 때 그림을 표시합니다.
 
+### pyodide.org
+
+- 2026년 12월 19일 [Pyodide 공식 문서](https://pyodide.org/en/stable/)와 [배포 방법](https://pyodide.org/en/stable/usage/downloading-and-deploying.html), [Web Worker 사용법](https://pyodide.org/en/stable/usage/webworker.html), [표준 입출력 설정](https://pyodide.org/en/stable/usage/streams.html)을 curl로 읽었습니다.
+- 두 사이트는 Pyodide 314.0.8을 함께 배포합니다. [구면좌표 수업](/lessons/spherical-coordinates#python) 등에서 **실행**을 누르면 Web Worker가 Python 코드를 계산합니다. 화면과 별도로 실행하므로 계산이 오래 걸려도 **중지**를 누를 수 있습니다.
+
 ### codemirror.net, code.haverbeke.berlin
 
 - [CodeMirror 공식 사이트](https://codemirror.net/)와 [개발 저장소](https://code.haverbeke.berlin/codemirror), [영문 위키백과의 CodeMirror 문서](https://en.wikipedia.org/w/index.php?title=CodeMirror&oldid=1388572542)를 읽었습니다. CodeMirror는 브라우저에서 코드를 읽고 편집하는 도구입니다.
 - 두 사이트는 CodeMirror 6의 편집 상태와 화면 모듈을 예제 코드를 펼치거나 실행 결과가 화면에 가까워질 때 불러옵니다. 실행 결과는 읽기 전용으로 표시합니다. GNU Octave에는 [Octave 모드](https://code.haverbeke.berlin/codemirror/legacy-modes#user-content-octave)를 씁니다. Scilab에서는 `//`로 시작하는 주석과 `%pi` 같은 상수를 수업 예제의 문법에 맞게 구분합니다.
-- 수업에 표시하는 실행 결과는 원본 예제를 GNU Octave와 Scilab에서 실행해 얻었습니다. 편집한 내용은 수업의 실행 결과에 영향을 주지 않습니다.
+- GNU Octave와 Scilab의 실행 결과는 원본 예제로 미리 계산했습니다. Python의 실행 결과는 편집한 코드를 다시 실행할 때마다 갱신합니다.
 
 ### ocw.mit.edu
 

@@ -263,6 +263,31 @@ $k=2$, $N=200$이면 자유도 400인 분포의 2.5%와 97.5% 분위수를 각�
 시점 1의 평균 2.3097이 위쪽 경계를 살짝 벗어납니다. 각 시점에 적용하는 95% 구간이므로 여러 시점을 보면 이런 일이 생길 수 있습니다.
 한 번 주행하면서 연달아 얻은 200개 상태 오차는 서로 관련될 수 있으므로 독립 실험 200회의 공식을 바로 쓰지 마세요.
 
+## Python으로 직접 실행하기
+
+**Python 코드**를 펼쳐 **실행**을 누르세요. **편집**을 누르면 값을 바꿔 다시 실행할 수 있습니다.
+상관계수 `rho`를 `0.8`에서 `-0.8`로 바꿔 보세요. A와 B의 제곱 거리가 서로 바뀌면서 95% 타원 안에 남는 후보도 A에서 B로 바뀝니다.
+
+```python title="content/lessons/code/mahalanobis.py"
+# Change the correlation to see which observation passes the 95% gate.
+from math import log, sqrt
+
+rho = 0.8
+sigma_x, sigma_y = 0.4, 0.2  # Standard deviations in metres
+errors = {"A": (0.4, 0.2), "B": (0.4, -0.2)}
+if not -1 < rho < 1:
+    raise ValueError("Correlation must be between -1 and 1, excluding both.")
+
+limit = -2 * log(0.05)  # Two dimensions
+print(f"95% limit for d^2 = {limit:.4f}")
+for name, (x, y) in errors.items():
+    u = x / sigma_x
+    v = (y / sigma_y - rho * u) / sqrt(1 - rho**2)
+    squared_distance = u**2 + v**2
+    result = "keep" if squared_distance <= limit else "reject"
+    print(f"{name}  d^2 = {squared_distance:.4f}  {result}")
+```
+
 ## GNU Octave와 Scilab으로 확인하기
 
 두 코드에서 `E`의 첫 열은 A, 둘째 열은 B입니다. `chol`이 돌려준 위삼각행렬을 전치해서 $L$을 만듭니다.

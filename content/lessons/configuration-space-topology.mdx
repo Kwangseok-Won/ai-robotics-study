@@ -342,6 +342,38 @@ A는 그림에서 세 조각으로 보이지만 하나의 영역입니다.
 그래서 위의 연결 성분은 격자 그래프의 연결 성분입니다.
 이웃한 두 격자점 사이를 실제로 움직이는 동안 충돌하지 않는다는 보장은 따로 확인해야 합니다.
 
+## Python으로 직접 실행하기
+
+**Python 코드**를 펼쳐 **실행**을 누르세요. **편집**을 누르면 값을 바꿔 다시 실행할 수 있습니다.
+`joint_2_deg`를 0에서 60으로 바꾸면 최소 간격이 원판 A의 −0.3112 m에서 원판 C의 0.1971 m로 바뀝니다. 360으로 바꾸면 0일 때와 세 간격이 모두 같습니다.
+
+```python title="content/lessons/code/configuration-space-topology.py"
+# Turn joint 2 and check the gap to each disk in metres.
+from math import cos, hypot, radians, sin
+
+joint_1_deg = 230
+joint_2_deg = 0
+link_radius = 0.05
+disks = {
+    "A": (-1.25, -1.55, 0.30),
+    "B": (-0.90, 0.10, 0.20),
+    "C": (-0.10, -0.95, 0.20),
+}
+
+for name, (cx, cy, radius) in disks.items():
+    x, y = 0, 0
+    gaps = []
+    for angle in [joint_1_deg, joint_1_deg + joint_2_deg]:
+        ux, uy = cos(radians(angle)), sin(radians(angle))
+        # Project the disk centre onto the 1 m link.
+        along = (cx - x) * ux + (cy - y) * uy
+        t = min(1, max(0, along))
+        distance = hypot(cx - x - t * ux, cy - y - t * uy)
+        gaps.append(distance - radius - link_radius)
+        x, y = x + ux, y + uy
+    print(f"Disk {name} gap = {min(gaps):.4f} m")
+```
+
 ## Octave와 Scilab으로 확인하기
 
 아래 스크립트는 위젯과 같은 계산을 합니다.

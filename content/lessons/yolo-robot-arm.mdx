@@ -567,6 +567,37 @@ uv --directory apps/yolo-arm run --group detect yolo-arm
 - Ultralytics 패키지와 YOLO26의 가중치는 AGPL-3.0으로 배포됩니다([License](https://www.ultralytics.com/license)). 이 저장소도 AGPL-3.0입니다.
 - Ultralytics는 기본 설정에서 익명 사용 통계를 보냅니다([Privacy 문서](https://docs.ultralytics.com/help/privacy)). 이 예제는 `YOLO_OFFLINE=1`을 켜서 Ultralytics가 오프라인으로 판단하게 하므로 통계를 보내지 않습니다. 다른 프로그램에서도 끄려면 `yolo settings sync=False`를 한 번 실행합니다.
 
+## Python으로 직접 실행하기
+
+**Python 코드**를 펼쳐 **실행**을 누르세요. **편집**을 누르면 값을 바꿔 다시 실행할 수 있습니다.
+저장된 사과 검출 결과로 위치를 구할 때 높이 `height`를 `0.04`에서 `0.0`으로 바꿔 보세요. 사과 중심이 탁자 표면에 있다고 가정하면 위치 오차가 8.5 mm에서 45.2 mm로 커집니다.
+
+```python title="content/lessons/code/yolo-robot-arm.py"
+# Change the assumed height of the apple centre above the table.
+from math import cos, dist, radians, sin
+
+height = 0.04  # Metres
+camera_height = 0.60  # Metres
+tilt = radians(50)  # Down from horizontal
+x1, y1, x2, y2 = 147.45, 298.77, 217.87, 373.27  # Apple box in pixels
+u, v = (x1 + x2) / 2, (y1 + y2) / 2
+
+# Undo the camera intrinsics and rotate the ray into the table frame.
+xc, yc = (u - 320) / 500, (v - 240) / 500
+dx = cos(tilt) - yc * sin(tilt)
+dy = -xc
+dz = -sin(tilt) - yc * cos(tilt)
+depth = (height - camera_height) / dz
+if depth <= 0:
+    raise ValueError("The intersection must be in front of the camera.")
+
+x, y = depth * dx, depth * dy
+error = dist((x, y, height), (0.32, 0.17, 0.04))
+print(f"Box centre = ({u:.2f}, {v:.2f}) px")
+print(f"Point = ({x:.4f}, {y:.4f}, {height:.4f}) m")
+print(f"Error = {1000 * error:.1f} mm")
+```
+
 ## Octave와 Scilab으로 확인하기
 
 Modern Robotics 라이브러리의 `MatrixExp3`, `RpToTrans`, `TransInv`, `FKinSpace`, `IKinSpace`로 apple의 계산을 다시 합니다.

@@ -472,6 +472,34 @@ $(R+B^{\mathsf T}PB)^{-1}$은 괄호 안의 행렬을 먼저 더한 뒤 그 합�
 
 </details>
 
+## Python으로 직접 실행하기
+
+**Python 코드**를 펼쳐 **실행**을 누르세요. **편집**을 누르면 값을 바꿔 다시 실행할 수 있습니다.
+끝 가중치 `terminal_weight`를 `sqrt(2)`로 바꿔 보세요. 이득이 약 0.707로 일정해지고 2초 뒤의 오차는 1.836°에서 0.972°로 줄어듭니다.
+
+```python title="content/lessons/code/riccati.py"
+# Compare the joint error with different terminal weights.
+from math import cosh, sinh, sqrt
+
+initial_deg = 4.0
+duration_s = 2.0
+terminal_weight = 0.0
+a = terminal_weight / sqrt(2)
+
+
+def u(s):
+    return cosh(s) + a * sinh(s)
+
+
+print("t (s)  gain (1/s)  error (deg)")
+for t in (0, duration_s / 2, duration_s):
+    s = (duration_s - t) / sqrt(2)
+    slope = sinh(s) + a * cosh(s)
+    gain = slope / (sqrt(2) * u(s))
+    error = initial_deg * u(s) / u(duration_s / sqrt(2))
+    print(f"{t:5.1f}  {gain:10.3f}  {error:11.3f}")
+```
+
 ## GNU Octave와 Scilab으로 확인하기
 
 $u''=u$이므로 $u$와 $u'$을 세로로 쌓으면 아래처럼 쓸 수 있습니다.

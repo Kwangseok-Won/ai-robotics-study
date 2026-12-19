@@ -1,0 +1,120 @@
+import { readFileSync } from "node:fs"
+import { createRequire } from "node:module"
+import { beforeAll, expect, it } from "vitest"
+
+// Keep Node's native resolution for the WebAssembly and standard library.
+const { loadPyodide } = createRequire(import.meta.url)("pyodide")
+let runtime
+beforeAll(async () => {
+  runtime = await loadPyodide({ jsglobals: Object.create(null) })
+  runtime.setStdin({ error: true })
+}, 60000)
+
+function run(source) {
+  const lines = []
+  runtime.setStdout({ batched: (line) => lines.push(line) })
+  // Each example must work independently of all imports and variables above.
+  const globals = runtime.runPython("dict()")
+  try {
+    runtime.runPython(source, { globals, filename: "lesson.py" })
+    return lines.join("\n")
+  } finally {
+    globals.destroy()
+  }
+}
+
+// Check both the starting observation and the experiment suggested in the text.
+it.each([
+  [
+    "configuration-space-topology",
+    "joint_2_deg = 60",
+    "A gap = -0.3112",
+    "C gap = 0.1971",
+  ],
+  ["cylindrical-coordinates", "radius_m = 4", "1.0472 m/s", "2.0944 m/s"],
+  [
+    "determinant-gradient",
+    "learning_rate = 0.25",
+    "0.8000   0.800",
+    "0.5000   4.250",
+  ],
+  [
+    "forward-kinematics-3r",
+    "joints_deg = [0, 90, 0]",
+    "(1.4595, 1.3763)",
+    "(1.0000, 1.2000)",
+  ],
+  ["friction-cone", "pull_n = 6", "Net force = 0.00 N", "Net force = 2.00 N"],
+  [
+    "grid-search-heuristics",
+    "start_deg = 350",
+    "Torus = 12 steps",
+    "Torus = 7 steps",
+  ],
+  [
+    "kalman-filter",
+    "sensor_sd = 1.0",
+    "Kalman gain = 0.8000",
+    "Kalman gain = 0.5000",
+  ],
+  [
+    "lqr-mpc",
+    "terminal_weight = 2",
+    "First move = -1.3333",
+    "First move = -2.0000",
+  ],
+  [
+    "mahalanobis",
+    "rho = -0.8",
+    "A  d^2 = 1.1111  keep",
+    "B  d^2 = 1.1111  keep",
+  ],
+  [
+    "matrix-exponential",
+    "angle_deg = -30",
+    "0.8660, 0.2500, -0.4330",
+    "0.8660, -0.2500, 0.4330",
+  ],
+  ["mujoco-wasm", "speed_rad_s = 1", "torque = 33.51", "torque = 17.51"],
+  ["non-euclidean", "progress = 1", "(-1.0000, 0.0000)", "(-0.9848, -0.1736)"],
+  ["norm-softmax", "temperature = 0.5", "0.6590   0.8808", "0.8638   0.8808"],
+  ["particle-filter", "use_wall = True", "(39.34%)", "(96.47%)"],
+  [
+    "polar-coordinates",
+    "heading_deg = 0",
+    "World = (1.0000, 1.0000)",
+    "World = (2.0000, 0.7321)",
+  ],
+  [
+    "riccati",
+    "terminal_weight = sqrt(2)",
+    "0.000        1.836",
+    "0.707        0.972",
+  ],
+  [
+    "robot-vision",
+    "depth = 4.0",
+    "Forward only: (257.50, 315.00)",
+    "Forward only: (288.75, 277.50)",
+  ],
+  ["slam", "reading_a = 5.0", "B = 8.25 m", "B = 7.75 m"],
+  ["spherical-coordinates", "phi_deg = 90", "1.0472 m/s", "2.0944 m/s"],
+  ["virtual-potential-fields", "gap = 1.2", "Next x = 3.100", "Next x = 3.178"],
+  ["yolo-robot-arm", "height = 0.0", "Error = 8.5 mm", "Error = 45.2 mm"],
+])(
+  "runs %s in Pyodide before and after the edit",
+  (slug, edit, initial, changed) => {
+    const source = readFileSync(
+      new URL("../../../content/lessons/code/" + slug + ".py", import.meta.url),
+      "utf8"
+    )
+    const variable = edit.split(" ")[0]
+    const revised = source.replace(
+      new RegExp("^" + variable + " = .*$", "m"),
+      edit
+    )
+    expect(revised).not.toBe(source)
+    expect(run(source)).toContain(initial)
+    expect(run(revised)).toContain(changed)
+  }
+)

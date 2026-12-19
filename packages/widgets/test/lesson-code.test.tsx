@@ -40,9 +40,31 @@ it("renders independent closed samples with literal source and visible output", 
 })
 
 const parser = createProcessor({ format: "md" })
+it("keeps Python source literal and closed without starting an interpreter on render", async () => {
+  const { default: Content } = await evaluate(
+    ['```python title="arm.py"', 'print(f"{x} < 4")', "```"].join("\n"),
+    { ...runtime, remarkPlugins: [remarkLessonCode] }
+  )
+  const html = renderToStaticMarkup(<Content components={{ LessonCode }} />)
+  expect(html).toContain('data-language="python"')
+  expect(html).toContain("Python 코드")
+  expect(html).toContain("arm.py")
+  expect(html).toContain("print(f&quot;{x} &lt; 4&quot;)")
+  expect(html).not.toMatch(
+    /<details\b[^>]*\bopen\b|<button\b|cm-editor|pyodide\/|data-lesson-output/
+  )
+})
+
 it("recognizes explicitly named languages and leaves unrelated fences alone", () => {
   const tree = parser.parse(
-    ["octave", "scilab", "text", 'bash title="run.sh"']
+    [
+      "octave",
+      "scilab",
+      "python",
+      "text",
+      'bash title="run.sh"',
+      'bash title="run.py"',
+    ]
       .map((lang) => "```" + lang + "\nsample\n```")
       .join("\n\n")
   )
@@ -50,6 +72,8 @@ it("recognizes explicitly named languages and leaves unrelated fences alone", ()
   expect(tree.children.map((node) => node.type)).toEqual([
     "mdxJsxFlowElement",
     "mdxJsxFlowElement",
+    "mdxJsxFlowElement",
+    "code",
     "code",
     "code",
   ])
@@ -91,10 +115,19 @@ it("preserves every script and its console output, including spaces and blank li
         actual.push(attrs.source)
       } else if (attrs.language) {
         languages.push(attrs.language)
+        if (attrs.language === "python") {
+          expect(attrs.path, file).toBe(
+            "content/lessons/code/" + file.replace(/\.mdx$/, ".py")
+          )
+        }
         if (attrs.path) examples.set(attrs.path, attrs.source)
       }
     })
     expect(actual, file).toEqual(expected)
+    expect(
+      languages.filter((name) => name === "python"),
+      file
+    ).toHaveLength(1)
     for (const language of ["octave", "scilab"]) {
       expect(
         outputs.filter((type) => type === language || type === "both"),
@@ -103,7 +136,7 @@ it("preserves every script and its console output, including spaces and blank li
     }
   }
   const files = readdirSync(scripts).filter((file) =>
-    /\.(m|sce|sci)$/.test(file)
+    /\.(m|sce|sci|py)$/.test(file)
   )
   for (const file of files) {
     const source = readFileSync(new URL(file, scripts), "utf8")

@@ -85,7 +85,9 @@ export const mdxComponents: MDXComponents = {
   h4: heading("h4"),
   h5: heading("h5"),
   h6: heading("h6"),
-  LessonCode,
+  LessonCode: (props: ComponentProps<typeof LessonCode>) => (
+    <LessonCode {...props} baseUrl={`${process.env.BASE_PATH ?? ""}/`} />
+  ),
   ReferenceData,
   AreaLab,
   GradientLab,

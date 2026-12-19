@@ -282,6 +282,14 @@ git config --get core.hooksPath
 
 미리보기와 같은 커밋에 같은 버전의 `vX.Y.Z` 태그를 새로 올리면 GitHub 릴리스가 공개됩니다. [버전 결정과 공개 순서](tools/release/README.md#gitops)를 먼저 확인하세요.
 
+### 2.7 브라우저에서 Python 예제 실행
+
+[구면좌표 실습](https://kwangseok-won.github.io/ai-robotics-study/lessons/spherical-coordinates/#python)에서 **Python 코드 → 실행**을 누릅니다. **편집**으로 `phi_deg`를 30에서 90으로 바꾼 뒤 다시 실행하면 팔 끝의 속력이 1.0472 m/s에서 2.0944 m/s로 바뀝니다. 수정 내용은 페이지를 새로고침하면 사라집니다.
+
+예제는 [Pyodide](https://pyodide.org/en/stable/)로 브라우저에서 실행합니다. 신뢰하는 코드만 실행하세요. 매번 별도의 Web Worker에서 시작하며 **중지**를 누르거나 코드를 접으면 실행이 끝납니다. 실행 시간은 10초, 출력 한도는 32 KiB입니다. 표준 라이브러리의 일부와 `print()`를 사용합니다. 대화형 입력과 추가 패키지 설치는 제공하지 않습니다. JavaScript가 꺼져 있으면 코드 원문만 읽을 수 있습니다.
+
+수업을 추가할 때는 `content/lessons/code/`에 수업과 이름이 같은 `.py` 파일을 두고, 본문의 `python` 코드 블록에 `title="content/lessons/code/example.py"`처럼 경로를 지정합니다. 두 사이트의 개발 서버와 빌드는 [복사 스크립트](packages/widgets/scripts/copy-pyodide.mjs)를 통해 npm 패키지의 핵심 파일 5개와 실행용 모듈, [라이선스 고지문](third_party/pyodide/pyodide-notices.txt)을 각 사이트의 `pyodide/`에 둡니다. 첫 실행 때 약 13 MB(압축 전)를 받습니다.
+
 ## 3. Octave와 Scilab 예제 실행
 
 두 사이트 모두 예제 코드를 처음에 접어 둡니다. 파일 이름을 누르면 [CodeMirror 6](https://codemirror.net/)로 코드를 읽고 복사할 수 있습니다. **편집**을 눌러 수정한 코드는 이 페이지에서만 유지됩니다. 접었다 펼치면 수정한 상태가 유지되고, **원본 복원**을 누르면 원래 코드로 돌아갑니다. 수업에 표시된 결과는 원본을 실행한 값입니다.
