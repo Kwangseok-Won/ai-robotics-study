@@ -1,7 +1,7 @@
 "use client"
 
 import type { MainModule } from "@mujoco/mujoco"
-import { useMemo, useState } from "react"
+import { useCallback, useMemo, useState } from "react"
 import {
   CSPACE_OBSTACLES,
   TWO_LINK_ARM,
@@ -11,11 +11,16 @@ import {
   type Connectivity,
   type Vec2,
 } from "@workspace/kinematics"
+import { LessonData } from "./lesson-data"
 import { useMjModel, usePlayback } from "./mj-shared"
 import {
+  angleStep,
+  edgeRow,
   edgeSamples,
   fieldMotion,
+  fieldRow,
   inspectPose,
+  jointSweep,
   sliderXml,
   twoLinkXml,
 } from "./mj-planning-model"
@@ -114,12 +119,40 @@ function Arm({ pose, zoom = false }: { pose: Pose; zoom?: boolean }) {
   )
 }
 
+const clearance = { label: "최소 간격", unit: "m", digits: 4 }
+const diskColumns = CSPACE_OBSTACLES.map(({ name }) => ({
+  label: "원판 " + name,
+  unit: "m",
+  digits: 4,
+}))
+const firstJoint = { label: "joint 1", unit: "°", digits: 0 }
+const secondJoint = { label: "joint 2", unit: "°", digits: 0 }
+const sweepColumns = [secondJoint, clearance, ...diskColumns]
+const edgeColumns = [
+  { label: "검사 번호", digits: 0 },
+  clearance,
+  firstJoint,
+  secondJoint,
+  ...diskColumns,
+]
+const fieldColumns = [
+  { label: "시간", unit: "초", digits: 1 },
+  { label: "속도", unit: "m/s" },
+  { label: "위치", unit: "m" },
+  { label: "필드의 힘", unit: "N" },
+]
+
 function Contacts({ mj }: Engine) {
   const sim = useMjModel(mj, twoLinkXml)
   const [angles, change] = useState<Vec2>([30, 60])
+  const [first, second] = angles
   const pose = useMemo(
     () => sim && inspectPose(mj, sim, angles),
     [mj, sim, angles]
+  )
+  const rows = useCallback(
+    () => (sim ? jointSweep(mj, sim, first) : []),
+    [mj, sim, first]
   )
   if (!pose) return null
   return (
@@ -147,7 +180,7 @@ function Contacts({ mj }: Engine) {
               type="range"
               min={0}
               max={360}
-              step={10}
+              step={angleStep}
               value={angle}
               aria-label={`joint ${i + 1} 각도`}
               aria-valuetext={angle + "°"}
@@ -162,6 +195,15 @@ function Contacts({ mj }: Engine) {
           </label>
         ))}
       </div>
+      <LessonData
+        title="joint 2를 한 바퀴 돌리면 원판과의 간격이 어떻게 변할까요?"
+        description={`joint 1을 ${first}°에 고정합니다. 세 원판과의 간격 중 가장 작은 값이 음수이면 팔이 원판과 겹칩니다.`}
+        columns={sweepColumns}
+        rows={rows}
+        step={second / angleStep}
+        onSeek={(i) => change([first, i * angleStep])}
+        highlight="min"
+      />
     </>
   )
 }
@@ -173,7 +215,8 @@ function Edges({ mj }: Engine) {
     () => (sim ? edgeSamples(mode).map((q) => inspectPose(mj, sim, q)) : []),
     [mj, sim, mode]
   )
-  const { step, controls, reset } = usePlayback(
+  const rows = useMemo(() => route.map(edgeRow), [route])
+  const { step, controls, reset, setStep } = usePlayback(
     Math.max(0, route.length - 1),
     0.35
   )
@@ -222,6 +265,15 @@ function Edges({ mj }: Engine) {
         })}
       </svg>
       <div>출발부터 도착까지 · 빨간 칸은 충돌, 테두리는 현재 자세입니다.</div>
+      <LessonData
+        title="출발과 도착 사이에 팔이 원판에 닿을까요?"
+        description="출발 자세가 0번입니다. 움직이는 joint의 각도를 1°씩 바꿔 가며 세 원판과의 간격을 잽니다. 가장 작은 간격이 0 이하면 충돌입니다."
+        columns={edgeColumns}
+        rows={rows}
+        step={step}
+        onSeek={setStep}
+        highlight="min"
+      />
     </>
   )
 }
@@ -233,7 +285,8 @@ function Corridor({ mj }: Engine) {
     () => (sim ? fieldMotion(mj, sim, damping) : []),
     [mj, sim, damping]
   )
-  const { step, controls, reset } = usePlayback(
+  const rows = useMemo(() => frames.map(fieldRow), [frames])
+  const { step, controls, reset, setStep } = usePlayback(
     Math.max(0, frames.length - 1),
     0.1
   )
@@ -335,6 +388,14 @@ function Corridor({ mj }: Engine) {
           />
         </label>
       </div>
+      <LessonData
+        title="물체가 오른쪽으로 가장 빠르게 움직이는 때는 언제일까요?"
+        description="속도가 양수이면 오른쪽, 음수이면 왼쪽으로 움직입니다. 전체 표의 힘은 감쇠력을 제외한 필드의 힘입니다."
+        columns={fieldColumns}
+        rows={rows}
+        step={step}
+        onSeek={setStep}
+      />
     </>
   )
 }

@@ -18,16 +18,25 @@ import {
   lastFrame,
   lowerAt,
   reach,
+  reachSamples,
   simulate,
   targets,
   xml,
   type Frame,
 } from "./mj-rrrp-model"
+import { LessonData } from "./lesson-data"
 import { ModelToggle } from "./model-toggle"
 import { svgCircle, svgNum, svgPoints } from "./svg-number"
 import { ARM, scene } from "./yolo-arm-data"
 
 const Scene = lazy(() => import("./mj-rrrp-scene"))
+const reachColumns = [
+  { label: "시간", unit: "초", digits: 2 },
+  { label: "중심 거리", unit: "mm", digits: 1 },
+  { label: "목표 거리", unit: "mm", digits: 1 },
+  { label: "높이", unit: "mm", digits: 1 },
+  { label: "θ4", unit: "mm", digits: 1 },
+]
 const coords = (p: Vec3) =>
   "(" +
   p.map((n) => (Math.abs(n) < 0.00005 ? 0 : n).toFixed(4)).join(", ") +
@@ -166,10 +175,17 @@ export default function Rrrp({ mj }: { mj: MainModule }) {
   const target = targets[index]!
   const command =
     manual ?? target.solutions.find((s) => s.elbow === elbow)?.joints
-  const goal = manual ? at(manual) : target.point
+  const goal = useMemo(
+    () => (manual ? at(manual) : target.point),
+    [manual, target]
+  )
   const frames = useMemo(
     () => (sim ? simulate(mj, sim, command) : null),
     [mj, sim, command]
+  )
+  const rows = useMemo(
+    () => (frames && command ? reachSamples(frames, goal, target.truth) : null),
+    [frames, command, goal, target]
   )
   const { step, controls, reset, setStep } = usePlayback(
     lastFrame,
@@ -278,6 +294,17 @@ export default function Rrrp({ mj }: { mj: MainModule }) {
             )
           })}
         </div>
+      )}
+      {rows && (
+        <LessonData
+          title="목표에 닿았을 때 물체 중심까지 얼마나 남나요?"
+          description="End-effector에서 물체 중심까지의 거리를 0.02초마다 구합니다. 전체 표에서 목표까지의 거리와 비교하세요."
+          columns={reachColumns}
+          rows={rows}
+          step={current}
+          onSeek={setStep}
+          highlight="min"
+        />
       )}
     </>
   )

@@ -64,7 +64,7 @@ GitHub Pages에서는 기기 안에서 검색하므로 검색어가 서버로 �
 
 교재와 논문에서 인용한 그림은 해당 설명 옆에서 바로 볼 수 있습니다. 그림 아래에 출처와 쪽수 또는 그림 번호를 적었습니다. 재배포 허락을 확인하기 어려운 그림은 개념을 설명하는 SVG로 새로 그렸습니다. C-Space, 카메라 투영, 포텐셜 함수는 **3D로 살펴보기**를 누르면 React Three Fiber로 그린 모형을 돌려 볼 수 있습니다. WebGL 2를 지원하지 않는 기기에서도 SVG와 설명을 읽을 수 있습니다. [RRRP 로봇 팔](https://kwangseok-won.github.io/ai-robotics-study/docusaurus/lessons/yolo-robot-arm/#rrrp-로봇-팔)의 두 그림을 비교해 보십시오.
 
-두 사이트에서 링크나 그림에 마우스를 잠시 올리거나 **Tab** 키로 초점을 옮기면 미리보기가 열립니다. **Esc** 키로 닫을 수 있습니다. [Floating UI](https://floating-ui.com/docs/react)가 화면 안에서 미리보기 위치를 조절합니다. 수업 요약과 외부 자료 설명은 빌드할 때 수업 원문과 `content/lessons/sources.md`에서 가져옵니다. 미리보기를 위해 외부 웹 페이지를 요청하지 않습니다.
+두 사이트에서 링크나 그림에 마우스를 잠시 올리거나 **Tab** 키로 초점을 옮기면 미리보기가 열립니다. 휴대폰에서는 링크를 길게 누르거나 링크가 없는 그림을 한 번 누릅니다. 링크를 짧게 누르면 바로 이동합니다. **닫기**나 **Esc** 키로 닫을 수 있습니다. [Floating UI](https://floating-ui.com/docs/react)가 화면 안에서 미리보기 위치를 조절합니다. 수업 요약과 외부 자료 설명은 빌드할 때 수업 원문과 `content/lessons/sources.md`에서 가져옵니다. 미리보기를 위해 외부 웹 페이지를 요청하지 않습니다.
 
 수식은 [MathJax](https://www.mathjax.org/)로 빌드할 때 SVG로 변환합니다. 목차 미리보기에서도 본문의 수식을 읽을 수 있습니다. 별도 줄에 표시된 식을 누르거나 **Tab** 키로 이동한 뒤 **Enter** 키를 누르면 수식이 확대됩니다. **복사**를 누르면 TeX 원문을 가져올 수 있습니다. [학습 안내](content/lessons/intro.md)의 식 (4.3)으로 연습할 수 있습니다.
 
@@ -268,6 +268,8 @@ uv --directory apps/yolo-arm run --group detect yolo-arm
 - WSL의 ROS 2 컨테이너는 네트워크가 끊겨 있으므로 가중치와 패키지를 미리 받아 두어야 합니다.
 
 ## 4. AI 에이전트로 작업하기
+
+모든 수업의 MuJoCo 실습에 **표와 그래프로 살펴보기** 또는 **표와 그래프로 차이 비교**가 있습니다. 그래프나 표에서 값을 고르면 실습의 입력값 또는 재생 위치가 바뀝니다. 학습 안내, 용어집, 참고 자료 명단은 원문 표에서 수치를 읽어 같은 기능을 제공합니다.
 
 [LQR과 MPC](content/lessons/lqr-mpc.mdx)와 [Riccati 방정식](content/lessons/riccati.mdx)에서 **MuJoCo 불러오기 → 표와 그래프로 차이 비교**를 누르세요. TanStack Table은 주요 시점, TanStack Charts는 전체 시간에 걸친 차이를 보여 줍니다. **전체 101행 보기** 또는 **전체 201행 보기**를 누르면 AG Grid Community로 0.01초 간격의 값을 검색하고 정렬할 수 있습니다.
 

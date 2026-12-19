@@ -10,6 +10,7 @@ import {
   gapMm,
   lowerAt,
   reach,
+  reachSamples,
   simulate,
   targets,
   xml,
@@ -82,6 +83,33 @@ describe("MuJoCo WASM RRRP reach", () => {
     )
     expect(frames[lastFrame]!.joints[3]).toBeCloseTo(0.13, 6)
     expect(gapMm(frames[lastFrame]!.tip, apple.point)).toBeCloseTo(0, 1)
+  })
+
+  it("distinguishes distance to the object from distance to the active goal", () => {
+    const apple = targets.find((d) => d.name === "apple")!
+    const joints = apple.solutions.find((s) => s.elbow === "righty")!.joints
+    const frames = simulate(mj, sim, joints)
+    const rows = reachSamples(frames, apple.point, apple.truth)
+    expect(rows).toHaveLength(151)
+    for (const [index, row] of rows.entries()) {
+      expect(row.every(Number.isFinite)).toBe(true)
+      expect(row[0]).toBeCloseTo(index * 0.02, 10)
+    }
+    expect(rows[lowerAt]!.slice(3)).toEqual([
+      expect.closeTo(170, 8),
+      expect.closeTo(0, 8),
+    ])
+    expect(rows[lastFrame]).toEqual([
+      3,
+      expect.closeTo(8.5, 1),
+      expect.closeTo(0, 1),
+      expect.closeTo(40, 1),
+      expect.closeTo(130, 1),
+    ])
+    const manual = at([joints[0], joints[1], joints[2], 0.1])
+    const changed = reachSamples(frames, manual, apple.truth)
+    expect(changed[lastFrame]![1]).toBe(rows[lastFrame]![1])
+    expect(changed[lastFrame]![2]).toBeCloseTo(30, 1)
   })
 
   it("moves the fourth joint down and leaves both planar coordinates unchanged", () => {

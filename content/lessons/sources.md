@@ -130,6 +130,8 @@ description: 수업을 만들 때 참고한 사이트를 도메인별로 모으�
 [마할라노비스 거리 실습](/lessons/mahalanobis)에는 [3.8절의 공분산 행렬](https://www.deeplearningbook.org/contents/prob.html#pfa)과 [3.9.3절의 다변량 정규분포](https://www.deeplearningbook.org/contents/prob.html#pfc)를 사용했습니다. 2026년 12월 18일에 curl로 받은 웹판과 2017년 PDF의 수식과 쪽 번호를 대조했습니다. 두 판에서 아래 세 식이 일치합니다.
 
 이 명단과 수업이 인용한 Deep Learning 교재의 쪽을 두 판에서 찾은 결과입니다. 2017년 PDF의 쪽은 인쇄된 쪽 번호이고, 뷰어의 쪽은 여기에 15를 더합니다.
+표 아래에서 **표와 그래프로 살펴보기**를 누르세요. 웹판 133쪽과 347쪽의 점을 차례로 고르고 두 판의 쪽 번호 차이를 비교해 보세요.
+점이 가까이 있어 고르기 어려우면 **전체 19행 보기**를 누르세요. **웹판 검색**에 60을 입력하고 해당 행을 누르면 식 (3.14)와 (3.15)를 인용한 쪽이 표시됩니다.
 
 | 인용한 곳                      |     웹판 | 2017년 PDF |
 | ------------------------------ | -------: | ---------: |
@@ -384,11 +386,13 @@ description: 수업을 만들 때 참고한 사이트를 도메인별로 모으�
 ### tanstack.com, www.ag-grid.com, www.npmjs.com, registry.npmjs.org
 
 - 2026년 12월 19일 [TanStack Table의 에이전트 스킬](https://tanstack.com/table/latest/docs/agent-skills)과 [TanStack Charts의 그래프 작성 지침](https://tanstack.com/charts/latest/docs/guides/ai-authoring)을 curl로 읽고 설치된 패키지와 대조했습니다. [LQR과 MPC](/lessons/lqr-mpc), [Riccati 방정식](/lessons/riccati)에서 Table 9.3.1은 주요 시점을 정렬하고 Charts 1.5.1은 모든 시점을 시간순으로 그립니다. 두 모델의 차이는 반올림하기 전에 구합니다.
-- 같은 날 [AG Grid의 React 스킬 안내](https://www.ag-grid.com/react-data-grid/skills/)와 [Community 패키지](https://www.npmjs.com/package/ag-grid-community)를 확인했습니다. npm 소개 페이지는 자동 요청을 차단해 [공식 배포 기록](https://registry.npmjs.org/ag-grid-community/37.0.0)과 배포 파일로 버전과 라이선스를 확인했습니다. 전체 표에는 MIT 라이선스로 제공되는 AG Grid Community 37.0.0을 사용합니다. 시간 검색은 전체 표에만 적용됩니다.
+- 같은 날 [AG Grid의 React 스킬 안내](https://www.ag-grid.com/react-data-grid/skills/)와 [Community 패키지](https://www.npmjs.com/package/ag-grid-community)를 확인했습니다. npm 소개 페이지는 자동 요청을 차단해 [공식 배포 기록](https://registry.npmjs.org/ag-grid-community/37.0.0)과 배포 파일로 버전과 라이선스를 확인했습니다. 전체 표에는 MIT 라이선스로 제공되는 AG Grid Community 37.0.0을 사용합니다. 첫 열의 검색은 전체 표에만 적용됩니다.
+
+- 실습 수업 17개에서는 현재 조건에서 계산한 값을 같은 표와 그래프로 비교합니다. 학습 안내와 용어집, 이 페이지에서는 본문의 표에서 값을 가져옵니다.
 
 ### floating-ui.com
 
-- [Floating UI의 React 문서](https://floating-ui.com/docs/react)를 curl로 받아 끝까지 읽었습니다. 링크와 그림의 미리보기에 `useFloating`을 씁니다. 미리보기가 열린 동안에는 `autoUpdate`로 화면 크기와 스크롤 위치의 변화를 반영합니다.
+- [Floating UI의 React 문서](https://floating-ui.com/docs/react)를 curl로 받아 끝까지 읽었습니다. 링크와 그림의 미리보기에 `useFloating`을 씁니다. 터치 화면에서는 링크를 길게 누르거나 링크가 없는 그림을 누르면 열립니다. 미리보기가 열린 동안에는 `autoUpdate`로 화면 크기와 스크롤 위치의 변화를 반영합니다.
 - 미리보기의 제목과 설명은 수업과 이 명단의 내용을 사용합니다. 그림 아래의 출처에는 해당 그림을 표시합니다. 본문에서 PDF 쪽을 가리키는 링크에는 그 쪽의 그림이 페이지에 하나만 있을 때 그림을 표시합니다.
 
 ### codemirror.net, code.haverbeke.berlin

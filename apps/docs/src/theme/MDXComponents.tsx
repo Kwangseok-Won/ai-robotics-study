@@ -13,6 +13,7 @@ import { FrictionConeSide } from "@workspace/widgets/friction-cone-side"
 import { FrictionPyramid } from "@workspace/widgets/friction-pyramid"
 import { WrenchCone } from "@workspace/widgets/wrench-cone"
 import { LessonCode } from "@workspace/widgets/lesson-code"
+import { ReferenceData } from "@workspace/widgets/reference-data"
 import { LqrFeedback } from "@workspace/widgets/lqr-feedback"
 import { JointGainLab } from "@workspace/widgets/joint-gain-lab"
 import { CartLqr } from "@workspace/widgets/cart-lqr"
@@ -49,6 +50,7 @@ import { ScrewMotion } from "@workspace/widgets/screw-motion"
 export default {
   ...MDXComponents,
   LessonCode,
+  ReferenceData,
   MujocoLab: function MujocoLesson() {
     return <MujocoLab baseUrl={useBaseUrl("/")} />
   },

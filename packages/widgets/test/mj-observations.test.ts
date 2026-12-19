@@ -4,7 +4,15 @@ import {
   corridorUpdate,
 } from "@workspace/kinematics/particle-filter"
 import { afterAll, beforeAll, describe, expect, it } from "vitest"
-import { corridorXml, initial, observe } from "../src/mj-observations-model"
+import {
+  corridorXml,
+  initial,
+  observe,
+  observationSweep,
+} from "../src/mj-observations-model"
+import kalman from "../../kinematics/fixtures/kalman-filter.json"
+import particles from "../../kinematics/fixtures/particle-filter.json"
+import slam from "../../kinematics/fixtures/slam.json"
 import type { Sim } from "../src/mj-shared"
 
 describe("MuJoCo corridor observations", () => {
@@ -107,5 +115,102 @@ describe("MuJoCo corridor observations", () => {
     expect(biased.nees).toBeCloseTo(5, 12)
     expect(accurate.nis).toBe(0)
     expect(accurate.nees).toBe(0)
+  })
+
+  it("projects all candidate starts and both wall models from the same readings", () => {
+    for (const wall of [false, true]) {
+      const { rows, readings } = observationSweep(mj, sim, "particle-filter", {
+        ...initial,
+        wall,
+      })
+      expect(rows).toHaveLength(7)
+      const reference = particles.find(
+        (r) => r.u === 1 && r.z === 2 && r.sigma === 0.5 && r.wall === wall
+      )!
+      expect(rows[1]![3]).toBeCloseTo(reference.mean, 10)
+      expect(rows[1]![5]).toBeCloseTo(100 * Math.max(...reference.weights), 10)
+      for (const [i, row] of rows.entries()) {
+        const r = readings[i]!
+        const x = i + 2
+        expect(row.slice(0, 5)).toEqual([
+          i + 1,
+          Math.abs(x - r.estimate),
+          x,
+          r.estimate,
+          Math.abs(5 - x),
+        ])
+        if (!wall) expect(row[1]).toBeCloseTo(Math.abs(x - 5), 10)
+      }
+    }
+  })
+
+  it("uses the assumed noise and the actual speed independently", () => {
+    for (let i = 0; i <= 8; i++) {
+      const speed = i / 4
+      const { rows } = observationSweep(mj, sim, "kalman-filter", {
+        ...initial,
+        speed,
+      })
+      expect(rows).toHaveLength(6)
+      for (const [j, row] of rows.entries()) {
+        const sd = (j + 1) / 4
+        const gain = 1 / (1 + sd * sd)
+        const x = 2 + speed
+        const estimate = 4 + gain * (x - 4)
+        expect(row).toEqual([sd, gain, estimate, x, Math.abs(estimate - x)])
+      }
+      if (speed === 1) expect(rows[1]![1]).toBeCloseTo(kalman[0]!.kf.gain, 10)
+    }
+  })
+
+  it("pairs each reverse speed with the new landmark coordinates", () => {
+    for (const ignoreCorrelation of [false, true]) {
+      const { rows } = observationSweep(mj, sim, "slam", {
+        ...initial,
+        ignoreCorrelation,
+      })
+      expect(rows).toHaveLength(13)
+      const reference = slam.find(
+        (r) => r.ignoreCorrelation === ignoreCorrelation && r.z === 3
+      )!
+      expect(rows[4]![1]).toBeCloseTo(reference.mean[2]!, 10)
+      for (const [i, row] of rows.entries()) {
+        const speed = 1 + i / 4
+        const innovation = speed - 3
+        expect(row).toEqual([
+          speed,
+          ignoreCorrelation ? 8 : 8 - innovation / 4,
+          6 + innovation / 4,
+          5 - speed,
+          2 - innovation / 2,
+          1 + speed,
+        ])
+      }
+    }
+  })
+
+  it("preserves the NIS and NEES distinction at every speed and bias", () => {
+    for (let i = 0; i <= 8; i++) {
+      const speed = i / 4
+      const { rows } = observationSweep(mj, sim, "mahalanobis", {
+        ...initial,
+        speed,
+      })
+      expect(rows).toHaveLength(9)
+      for (const [j, row] of rows.entries()) {
+        const bias = (j - 4) / 4
+        const x = 2 + speed
+        const z = x + bias
+        const estimate = 4 + 0.8 * (z - 4)
+        expect(row).toEqual([
+          bias,
+          expect.closeTo((z - 4) ** 2 / 1.25, 10),
+          expect.closeTo((estimate - x) ** 2 / 0.2, 10),
+          z,
+          estimate,
+          x,
+        ])
+      }
+    }
   })
 })

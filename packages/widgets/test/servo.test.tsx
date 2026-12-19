@@ -3,8 +3,18 @@ import { renderToStaticMarkup } from "react-dom/server"
 import { beforeAll, expect, it } from "vitest"
 import { controlSpeeds, hingeRun, hingeXml } from "../src/mj-hinge-model"
 import { riccatiRun } from "../src/mj-riccati-model"
-import { formatServo, servoRows, servoSummary } from "../src/servo-data"
-import ServoReport from "../src/servo-report"
+import {
+  servoOptions,
+  servoRows,
+  servoValues,
+  type ServoRow,
+} from "../src/servo-data"
+import { formatValue, prepareSamples, summarize } from "../src/sample-data"
+import SampleReport from "../src/sample-report"
+
+function servoSummary(rows: ServoRow[]) {
+  return summarize(prepareSamples(servoValues(rows)), servoOptions.highlight)
+}
 
 let mj: MainModule
 beforeAll(async () => {
@@ -35,14 +45,14 @@ it.each([0, 1, 2] as const)(
     const rows = sample("lqr", choice)
     const { peak, landmarks } = servoSummary(rows)
     expect(landmarks.map((r) => r.step)).toEqual([0, 25, 50, 75, 100])
-    expect(peak).toBe(rows[100])
+    expect(peak.step).toBe(100)
     expect(rows).toHaveLength(101)
     for (const [step, r] of rows.entries()) {
       expect(r.step).toBe(step)
       // Integrating the first-order velocity lag gives x - x_ideal = -v/4.
       expect(r.delta).toBeCloseTo(-r.speed / 4, 10)
     }
-    if (choice === 0) expect(formatServo(peak.delta)).toBe("0.491")
+    if (choice === 0) expect(formatValue(peak.y)).toBe("0.491")
   }
 )
 
@@ -52,7 +62,7 @@ it.each([0, 1, 2] as const)(
     const rows = sample("riccati", choice)
     const { peak, landmarks } = servoSummary(rows)
     const peakStep = [40, 41, 41][choice]!
-    expect(peak).toBe(rows[peakStep])
+    expect(peak.step).toBe(peakStep)
     expect(landmarks.map((r) => r.step)).toEqual([
       0,
       peakStep,
@@ -64,10 +74,10 @@ it.each([0, 1, 2] as const)(
     expect(rows).toHaveLength(201)
     expect(rows.find((r) => r.delta < 0)?.step).toBe([153, 162, 163][choice])
     if (choice === 0) {
-      expect(formatServo(rows[152]!.delta)).toBe("0.001")
-      expect(formatServo(rows[153]!.delta)).toBe("-0.002")
+      expect(formatValue(rows[152]!.delta)).toBe("0.001")
+      expect(formatValue(rows[153]!.delta)).toBe("-0.002")
       // Subtract before rounding the two error readings.
-      expect(formatServo(rows[40]!.delta)).toBe("0.381")
+      expect(formatValue(rows[40]!.delta)).toBe("0.381")
     }
   }
 )
@@ -82,8 +92,8 @@ it("keeps the first absolute peak, signed deltas and numeric precision", () => {
     () => 1.0004
   )
   expect(servoSummary(rows).peak.step).toBe(1)
-  expect(formatServo(-0.0004)).toBe("0.000")
-  expect(formatServo(-0.0006)).toBe("-0.001")
+  expect(formatValue(-0.0004)).toBe("0.000")
+  expect(formatValue(-0.0006)).toBe("-0.001")
 })
 
 it.each(["riccati", "lqr"] as const)(
@@ -92,7 +102,12 @@ it.each(["riccati", "lqr"] as const)(
     const rows = sample(mode, 0)
     const markup = () =>
       renderToStaticMarkup(
-        <ServoReport rows={rows} step={50} onSeek={() => {}} />
+        <SampleReport
+          {...servoOptions}
+          samples={prepareSamples(servoValues(rows))}
+          step={50}
+          onSeek={() => {}}
+        />
       )
     const html = markup()
     expect(html).toEqual(markup())
@@ -100,6 +115,6 @@ it.each(["riccati", "lqr"] as const)(
     expect(html).not.toMatch(/NaN|Infinity/)
     expect(html).toContain("<caption>주요 시점 비교</caption>")
     expect(html).toMatch(/aria-label="0.50초로 이동"[^>]*aria-current="time"/)
-    expect(html).toContain(formatServo(rows[50]!.delta))
+    expect(html).toContain(formatValue(rows[50]!.delta))
   }
 )

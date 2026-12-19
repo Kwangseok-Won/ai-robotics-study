@@ -3,8 +3,15 @@
 import type { MainModule } from "@mujoco/mujoco"
 import type { Vec2 } from "@workspace/kinematics"
 import { useMemo, useState } from "react"
+import { LessonData } from "./lesson-data"
 import { useMjModel } from "./mj-shared"
-import { cameraReading, cameraXml, scan, scannerXml } from "./mj-sensors-model"
+import {
+  cameraSweep,
+  cameraXml,
+  scan,
+  scanSweep,
+  scannerXml,
+} from "./mj-sensors-model"
 import { svgCircle, svgLine } from "./svg-number"
 
 const blue = "#135dbc"
@@ -12,16 +19,29 @@ const orange = "#b94805"
 const ink = "#214263"
 const pixel = ([u, v]: Vec2) => `(${u.toFixed(2)}, ${v.toFixed(2)})`
 
+const cameraColumns = [
+  { label: "깊이", unit: "m", digits: 1 },
+  { label: "u", unit: "px", digits: 2 },
+  { label: "v", unit: "px", digits: 2 },
+  { label: "월드 y", unit: "m", digits: 4 },
+  { label: "월드 z", unit: "m", digits: 4 },
+]
+const scannerColumns = [
+  { label: "방향", unit: "°", digits: 0 },
+  { label: "거리", unit: "m", digits: 4 },
+  { label: "벽만 있을 때", unit: "m", digits: 4 },
+  { label: "교점 x", unit: "m", digits: 4 },
+  { label: "교점 y", unit: "m", digits: 4 },
+]
+
 function Camera({ mj }: { mj: MainModule }) {
   const sim = useMjModel(mj, cameraXml)
-  const [depth, setDepth] = useState(2)
+  const [step, setStep] = useState(10)
   const [ray, setRay] = useState(false)
-  const reading = useMemo(
-    () => sim && cameraReading(mj, sim, depth, ray),
-    [mj, sim, depth, ray]
-  )
-  if (!reading) return null
-  const { point, measured, expected } = reading
+  const sweep = useMemo(() => sim && cameraSweep(mj, sim, ray), [mj, sim, ray])
+  if (!sweep) return null
+  const { point, measured, expected } = sweep.readings[step]!
+  const depth = point[0]
   const side = (d: number, z: number): [number, number] => [
     32 + d * 54,
     254 - z * 54,
@@ -102,7 +122,9 @@ function Camera({ mj }: { mj: MainModule }) {
             max={5}
             step={0.1}
             value={depth}
-            onChange={(e) => setDepth(e.currentTarget.valueAsNumber)}
+            onChange={(e) =>
+              setStep(Math.round(e.currentTarget.valueAsNumber * 10) - 10)
+            }
           />
         </label>
       </div>
@@ -113,6 +135,18 @@ function Camera({ mj }: { mj: MainModule }) {
           월드 좌표 ({point.map((x) => Number(x.toFixed(4))).join(", ")}) m
         </div>
       </div>
+      <LessonData
+        title="깊이에 따라 영상의 가로 좌표 u가 어떻게 달라질까요?"
+        description={
+          ray
+            ? "카메라에서 표지를 향하는 방향을 고정합니다. 깊이가 달라도 같은 pixel에 찍힙니다."
+            : "표지의 월드 좌표 y와 z를 고정합니다. 깊이가 커질수록 u는 영상 중심에 가까워집니다."
+        }
+        columns={cameraColumns}
+        rows={sweep.rows}
+        step={step}
+        onSeek={setStep}
+      />
     </>
   )
 }
@@ -121,11 +155,13 @@ function Scanner({ mj }: { mj: MainModule }) {
   const sim = useMjModel(mj, scannerXml)
   const [angle, setAngle] = useState(0)
   const [box, setBox] = useState(false)
+  const sweep = useMemo(() => sim && scanSweep(mj, sim, box), [mj, sim, box])
+  const step = Math.abs(angle) <= 60 ? angle + 60 : -1
   const reading = useMemo(
-    () => sim && scan(mj, sim, angle, box),
-    [mj, sim, angle, box]
+    () => sim && (sweep?.readings[step] ?? scan(mj, sim, angle, box)),
+    [mj, sim, sweep, step, angle, box]
   )
-  if (!reading) return null
+  if (!reading || !sweep) return null
   const { hit, x, y, distance, expected } = reading
   const end: [number, number] = [170 + 18 * x, 135 - 18 * y]
   const result = hit
@@ -221,6 +257,16 @@ function Scanner({ mj }: { mj: MainModule }) {
           벽만 있을 때 {expected ? expected.range.toFixed(4) + " m" : "미검출"}
         </div>
       </div>
+      <LessonData
+        title="어느 방향에서 가장 가까운 표면이 보일까요?"
+        description="현재 상자 배치에서 6 m 이내에 표면이 있는 방향만 1° 간격으로 표시합니다. 미검출 방향은 표와 그래프에서 제외합니다."
+        columns={scannerColumns}
+        chart="points"
+        rows={sweep.rows}
+        step={step}
+        onSeek={(i) => setAngle(sweep.rows[i]![0]!)}
+        highlight="min"
+      />
     </>
   )
 }

@@ -2,6 +2,14 @@
 
 마지막 갱신: 2026-12-15 16:40 KST. 작업자: Claude Code 클라우드 세션.
 
+## 수업별 데이터 탐색과 모바일 미리보기 (2026-12-19)
+
+두 사이트의 20개 페이지에서 TanStack Table로 주요 값을 정렬하고 TanStack Charts로 그래프를 그립니다. 전체 표를 열 때만 AG Grid Community를 불러옵니다. 첫 열의 값을 검색하거나 정렬한 뒤에도 선택한 행은 같은 측정값을 가리킵니다.
+
+MuJoCo 수업 17개에서는 그래프나 행을 고르면 재생 시각이나 입력값이 바뀝니다. [격자 탐색](content/lessons/grid-search-heuristics.mdx)에서 8방향 경로의 6번 자세를 고르면 팔과 원판이 겹칩니다. 학습 안내, 용어집, 참고 자료 명단에서는 두 사이트가 빌드할 때 원문 표에서 값을 읽습니다. 원문 표의 제목을 바꾸면 `remark-lesson-data.ts`와 `reference-data.test.tsx`도 확인합니다.
+
+모바일에서 링크나 링크가 걸린 그림을 0.4초간 누르면 Floating UI 미리보기가 열립니다. 링크를 짧게 누르면 바로 이동합니다. 링크가 없는 그림은 한 번 누릅니다. 두 사이트를 Chromium의 터치 화면과 데스크톱 화면에서 확인했습니다.
+
 ## MuJoCo 실습 데이터 비교 (2026-12-19)
 
 [LQR과 MPC](content/lessons/lqr-mpc.mdx)와 [Riccati 방정식](content/lessons/riccati.mdx)의 MuJoCo 실습에서 **표와 그래프로 차이 비교**를 누르면 이상적 모델과의 차이를 볼 수 있습니다. TanStack Table은 주요 시점을 정렬합니다. TanStack Charts는 전체 곡선을 그립니다. AG Grid Community는 전체 표를 펼칠 때만 불러옵니다. 시간 검색은 그 표에만 적용됩니다. 그래프와 표에서 고른 시각을 재생 위치에 연결했습니다.

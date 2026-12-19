@@ -44,3 +44,11 @@ export function pullBlock(
   })
   return { law, samples }
 }
+
+export function frictionRow({
+  time,
+  distance,
+  ideal,
+}: ReturnType<typeof pullBlock>["samples"][number]) {
+  return [time, Math.abs(distance - ideal) * 1000, distance, ideal]
+}

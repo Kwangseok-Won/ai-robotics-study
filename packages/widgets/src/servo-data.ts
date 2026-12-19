@@ -1,3 +1,5 @@
+import type { SampleOptions } from "./sample-data"
+
 // Both velocity servos sample at 100 Hz. The sample number identifies a
 // physical instant even if a view reorders or filters the observations.
 export type ServoRow = {
@@ -7,12 +9,6 @@ export type ServoRow = {
   ideal: number
   delta: number
   speed: number
-}
-
-export type ServoViewProps = {
-  rows: ServoRow[]
-  step: number
-  onSeek: (step: number) => void
 }
 
 export function servoRows<T extends Pick<ServoRow, "time" | "angle" | "speed">>(
@@ -26,18 +22,27 @@ export function servoRows<T extends Pick<ServoRow, "time" | "angle" | "speed">>(
   })
 }
 
-// Include the first peak in absolute value even if it falls between quarters.
-export function servoSummary(rows: ServoRow[]) {
-  const peak = rows.reduce((a, b) =>
-    Math.abs(b.delta) > Math.abs(a.delta) ? b : a
-  )
-  const quarter = (rows.length - 1) / 4
-  return {
-    peak,
-    landmarks: rows.filter((r) => r.step % quarter === 0 || r === peak),
-  }
+export const servoOptions: SampleOptions = {
+  servo: true,
+  title: "두 모델의 오차는 언제 가장 많이 벌어질까요?",
+  description:
+    "차이 = MuJoCo 오차 − 이상적 모델의 오차입니다. 양수이면 MuJoCo에 오차가 더 많이 남았습니다.",
+  highlight: "absolute",
+  columns: [
+    { label: "시간", unit: "초", digits: 2 },
+    { label: "차이", unit: "°" },
+    { label: "MuJoCo", unit: "°" },
+    { label: "이상적", unit: "°" },
+    { label: "각속도", unit: "°/s" },
+  ],
 }
 
-export function formatServo(value: number) {
-  return (Math.abs(value) < 0.0005 ? 0 : value).toFixed(3)
+export function servoValues(rows: ServoRow[]) {
+  return rows.map(({ time, delta, angle, ideal, speed }) => [
+    time,
+    delta,
+    angle,
+    ideal,
+    speed,
+  ])
 }

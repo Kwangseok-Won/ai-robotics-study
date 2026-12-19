@@ -5,8 +5,10 @@ import { wall } from "../../kinematics/fixtures/polar.json"
 import {
   cameraXml,
   cameraReading,
+  cameraSweep,
   scannerXml,
   scan,
+  scanSweep,
 } from "../src/mj-sensors-model"
 
 let mj: MainModule
@@ -74,6 +76,65 @@ it("matches the Octave wall, distinguishes a distant hit from a miss and reports
           Math.abs(a) <= 18 ? expected.range / 2 : expected.range,
           10
         )
+    }
+  } finally {
+    data.delete()
+    model.delete()
+  }
+})
+
+it("uses the camera's full depth scale and keeps the pixel stationary along one ray", () => {
+  const model = mj.MjModel.from_xml_string(cameraXml)
+  const data = new mj.MjData(model)
+  try {
+    for (const ray of [false, true]) {
+      const { readings, rows } = cameraSweep(mj, { model, data }, ray)
+      expect(rows).toHaveLength(41)
+      for (const [i, row] of rows.entries()) {
+        const depth = 1 + i / 10
+        const scale = ray ? depth / 2 : 1
+        expect(row).toEqual(
+          [
+            depth,
+            320 - (125 * scale) / depth,
+            240 + (150 * scale) / depth,
+            0.25 * scale,
+            0.8 - 0.3 * scale,
+          ].map((x) => expect.closeTo(x, 9))
+        )
+        expect(row.slice(1, 3)).toEqual(readings[i]!.measured)
+      }
+      if (ray) expect(new Set(rows.map((row) => row[1])).size).toBe(1)
+    }
+  } finally {
+    data.delete()
+    model.delete()
+  }
+})
+
+it("includes both 6 m limits and the switch between box and wall without counting misses", () => {
+  const model = mj.MjModel.from_xml_string(scannerXml)
+  const data = new mj.MjData(model)
+  try {
+    for (const box of [false, true]) {
+      const { readings, rows } = scanSweep(mj, { model, data }, box)
+      expect(rows).toHaveLength(121)
+      for (const [i, row] of rows.entries()) {
+        const angle = i - 60
+        const theta = (angle * Math.PI) / 180
+        const near = box && Math.abs(angle) <= 18
+        const x = near ? 1.5 : 3
+        expect(readings[i]!.object).toBe(near ? "box" : "wall")
+        expect(row).toEqual(
+          [
+            angle,
+            x / Math.cos(theta),
+            3 / Math.cos(theta),
+            x,
+            x * Math.tan(theta),
+          ].map((v) => expect.closeTo(v, 9))
+        )
+      }
     }
   } finally {
     data.delete()

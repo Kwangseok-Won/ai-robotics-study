@@ -63,3 +63,14 @@ export function hingeRun(
     }
   })
 }
+
+// Height reveals the tilted axis. The planar arcs meet at equal x and y
+// despite having different unwrapped joint angles.
+export function rotationSamples(
+  frames: ReturnType<typeof hingeRun>,
+  tilted: boolean
+) {
+  return frames.map(({ time, angle, point: [x, y, z] }) =>
+    tilted ? [time, z, angle, x, y] : [time, x, angle, y]
+  )
+}

@@ -79,6 +79,16 @@ export interface Frame {
   tip: Vec3
 }
 
+export function reachSamples(frames: Frame[], goal: Vec3, center: Vec3) {
+  return frames.map(({ tip, joints }, step) => [
+    step * frameSeconds,
+    gapMm(tip, center),
+    gapMm(tip, goal),
+    tip[2] * 1000,
+    joints[3] * 1000,
+  ])
+}
+
 export function simulate(
   mj: MainModule,
   { model, data }: Sim,
