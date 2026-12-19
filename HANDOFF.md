@@ -2,6 +2,12 @@
 
 마지막 갱신: 2026-12-15 16:40 KST. 작업자: Claude Code 클라우드 세션.
 
+## 수업별 수식과 기호 읽기 (2026-12-19)
+
+수학 보충 수업 두 편을 포함한 19개 수업에 대표 식의 풀이와 기호표를 넣었습니다. 본문에서 같은 문자를 다른 뜻으로 쓸 때는 해당 식 옆에서 설명합니다. 예를 들어 [카메라](https://kwangseok-won.github.io/ai-robotics-study/lessons/robot-vision/#math-guide)와 [칼만 필터](https://kwangseok-won.github.io/ai-robotics-study/lessons/kalman-filter/#math-guide)에서 K의 뜻이 다릅니다.
+
+두 사이트에서 수식 확대 창의 **이 수업의 기호**를 펼치면 본문 기호표를 볼 수 있습니다. 표의 두 열에 **기호**와 **이 수업에서의 뜻**이라는 머리글을 붙입니다. 검색과 목차에서는 각 수업의 **수식과 기호 읽기**로 연결합니다.
+
 ## 수학 보충 수업 두 편 (2026-12-19)
 
 [행렬식과 그레이디언트](content/lessons/determinant-gradient.mdx)에서는 정사각형의 넓이, 비용의 1차 근사와 2R 팔의 속도를 다룹니다. Modern Robotics 2017년 5월 공개본 172쪽과 174쪽의 원본 그림 두 개를 실었습니다. 교재의 GNU Octave 코드로 15개 자세를 확인하고, MuJoCo로 361개 자세에서 자코비안의 두 열을 측정합니다.

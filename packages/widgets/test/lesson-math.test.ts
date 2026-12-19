@@ -2,19 +2,41 @@ import { evaluate } from "@mdx-js/mdx"
 import * as runtime from "react/jsx-runtime"
 import { renderToStaticMarkup } from "react-dom/server"
 import rehypeMathjax from "rehype-mathjax/svg"
+import remarkGfm from "remark-gfm"
 import remarkMath from "remark-math"
 import { expect, it } from "vitest"
 
 import { withLessonMath } from "../src/rehype-lesson-math"
+import { remarkLessonData } from "../src/remark-lesson-data"
 
 async function lesson(text: string, render = rehypeMathjax()) {
   const { default: Content } = await evaluate(text, {
     ...runtime,
-    remarkPlugins: [remarkMath],
+    remarkPlugins: [remarkGfm, remarkMath, remarkLessonData],
     rehypePlugins: [() => withLessonMath(render)],
   })
   return renderToStaticMarkup(runtime.jsx(Content, {}))
 }
+
+it("marks only the lesson legend for reuse in the equation dialog", async () => {
+  const html = await lesson(
+    [
+      "| 기호 | 이 수업에서의 뜻 |",
+      "| --- | --- |",
+      "| $x_k$ | $k$번째 오차입니다. |",
+      "",
+      "| 기호 | TeX |",
+      "| --- | --- |",
+      "| $x$ | x |",
+    ].join("\n")
+  )
+  expect(html.match(/<table[^>]*>/g)).toEqual([
+    '<table data-math-guide="">',
+    "<table>",
+  ])
+  expect(html).toContain('aria-label="x_k"')
+  expect(html).toContain('aria-label="k"')
+})
 
 it("keeps TeX on the outer SVG and assigns a unique drawing to each formula", async () => {
   const html = await lesson(

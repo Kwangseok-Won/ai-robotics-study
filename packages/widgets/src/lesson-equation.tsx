@@ -2,7 +2,7 @@
 
 import { useEffect, useRef, useState } from "react"
 
-import { readFormula, type Formula } from "./preview-content"
+import { readFormula, readLessonSymbols, type Formula } from "./preview-content"
 
 // Reference the original paths and font definitions. Cloning a MathJax SVG
 // would duplicate glyph IDs, and an HTML string would require another parser.
@@ -26,10 +26,24 @@ export function FormulaSvg({ formula }: { formula: Formula }) {
   )
 }
 
+export function notation(parts: string | (string | Formula)[]) {
+  if (typeof parts === "string") return parts
+  return parts.map((part) =>
+    typeof part === "string" ? (
+      part
+    ) : (
+      <FormulaSvg key={part.id} formula={part} />
+    )
+  )
+}
+
 // Only display equations are interactive. A page can have hundreds of inline
 // symbols, which must stay in the reading order without becoming tab stops.
 export function LessonEquation() {
   const [formula, setFormula] = useState<Formula>()
+  const [symbols, setSymbols] = useState<ReturnType<typeof readLessonSymbols>>(
+    []
+  )
   const [notice, setNotice] = useState("")
   const [scrollable, setScrollable] = useState(false)
   const dialog = useRef<HTMLDialogElement>(null)
@@ -66,6 +80,7 @@ export function LessonEquation() {
       setScrollable(false)
       setNotice("")
       setFormula(equation)
+      setSymbols(readLessonSymbols(target))
       dialog.current?.showModal()
       dialog.current?.scrollTo(0, 0)
     }
@@ -117,6 +132,19 @@ export function LessonEquation() {
       {scrollable && (
         <p>수식을 좌우로 스크롤하면 나머지 부분을 볼 수 있습니다.</p>
       )}
+      {formula && symbols.length > 0 && (
+        <details>
+          <summary>이 수업의 기호</summary>
+          <dl>
+            {symbols.map(({ symbol, meaning }, index) => (
+              <div key={index}>
+                <dt>{notation(symbol)}</dt>
+                <dd>{notation(meaning)}</dd>
+              </div>
+            ))}
+          </dl>
+        </details>
+      )}
       <div className="toolbar">
         <strong>TeX 원문</strong>
         <button type="button" onClick={copy}>
@@ -126,6 +154,10 @@ export function LessonEquation() {
       <div role="status">{notice}</div>
       <pre dir="ltr">{formula?.source}</pre>
       <style jsx>{`
+        /* Keep each symbol readable when the definition wraps on phones. */
+        :global(table[data-math-guide] td:first-child) {
+          min-width: 7.75rem;
+        }
         :global(mjx-container[role="button"]) {
           cursor: zoom-in;
           border-radius: 6px;
@@ -160,6 +192,36 @@ export function LessonEquation() {
           display: flex;
           align-items: center;
           justify-content: space-between;
+        }
+        details {
+          margin: 0 0 1rem;
+          border-block: 1px solid
+            color-mix(in srgb, currentColor 18%, transparent);
+        }
+        summary {
+          padding: 0.75rem 0;
+          font-weight: 600;
+          cursor: pointer;
+        }
+        dl {
+          margin: 0;
+          max-width: 38rem;
+          font-size: 0.95rem;
+          line-height: 1.65;
+        }
+        dl > div {
+          padding: 0.6rem 0;
+          border-top: 1px solid
+            color-mix(in srgb, currentColor 12%, transparent);
+        }
+        dt,
+        dd {
+          margin: 0;
+          word-break: keep-all;
+          overflow-wrap: anywhere;
+        }
+        dd {
+          margin-top: 0.25rem;
         }
         button {
           font: inherit;

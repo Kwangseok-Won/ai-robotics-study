@@ -18,6 +18,18 @@ const lessons = fileURLToPath(
 )
 const index = buildSearchIndex(lessons)
 
+it("links the symbol guide in each practical lesson to the same fragment", () => {
+  const guides = index.filter((record) => record.heading === "수식과 기호 읽기")
+  const slugs = readdirSync(lessons)
+    .filter((file) => file.endsWith(".mdx"))
+    .map((file) => file.slice(0, -4))
+  expect(guides.map(({ slug }) => slug).sort()).toEqual(slugs.sort())
+  for (const guide of guides) {
+    expect(guide.anchor, guide.slug).toBe("math-guide")
+    expect(guide.text, guide.slug).toContain("이 수업에서의 뜻")
+  }
+})
+
 it("uses ASCII fragments in every lesson, including links to another page", () => {
   const addresses = new Set()
   for (const { slug, anchor, heading } of index) {

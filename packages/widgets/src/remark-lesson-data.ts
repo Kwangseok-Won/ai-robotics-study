@@ -15,14 +15,21 @@ function integer(text: string) {
   return Number(value)
 }
 
-// Match only these three tables. The Markdown remains the single source for
-// both the printed rows and the linked chart on each site.
-function readSeries(table: Table): ReferenceSeries | undefined {
+// Use the same Markdown tables for the page, the equation dialog and the
+// three reference charts. Other lesson tables are left untouched.
+function prepareTable(table: Table): ReferenceSeries | undefined {
   const cells = table.children.map((row) =>
     row.children.map((cell) => toString(cell).trim())
   )
   const header = cells.shift()?.join("|")
   switch (header) {
+    case "기호|이 수업에서의 뜻": {
+      // The equation dialog reuses the rendered legend, including its MathJax glyphs.
+      const data = (table.data ??= {})
+      const properties = (data.hProperties ??= {})
+      properties.dataMathGuide = ""
+      return
+    }
     case "joint 1 (°)|joint 2 (°)|joint 3 (°)|방향 (°)":
       return {
         kind: "arm",
@@ -59,7 +66,7 @@ export function remarkLessonData() {
   return (tree: Root) => {
     for (const [index, node] of tree.children.entries()) {
       if (node.type !== "table") continue
-      const data = readSeries(node)
+      const data = prepareTable(node)
       if (!data || !data.rows.length) continue
       const widget: MdxJsxFlowElement = {
         type: "mdxJsxFlowElement",

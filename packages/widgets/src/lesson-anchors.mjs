@@ -138,6 +138,7 @@ const names = new Map(
     "센서-좌표-구하기": "sensor-coordinates",
     "수식-읽기와-복사": "reading-and-copying-math",
     "수식-표기": "math-notation",
+    "수식과-기호-읽기": "math-guide",
     "수업-목록": "lessons",
     수학: "math",
     "수학-보충-수업의-자료": "math-sources",

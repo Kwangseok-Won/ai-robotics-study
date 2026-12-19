@@ -16,6 +16,20 @@ description: 센서가 왼쪽 60° 방향에서 2 m 떨어진 표지를 찾았�
 이렇게 기준점에서 얼마나 멀리, 어느 방향에 있는지 두 수로 위치를 나타내는 방법이 **극좌표**(polar coordinates)입니다.
 이제 복도에서 나와 평면 위의 표지를 찾아봅시다.
 
+## 수식과 기호 읽기
+
+표지가 비스듬한 방향에 있을 때 앞쪽으로 얼마나 떨어져 있는지 어떻게 구할까요? $x=r\cos\theta$는 “반지름에 각도 세타의 코사인을 곱하면 전방 성분이 된다”라고 읽습니다.
+정면에서 왼쪽으로 $60^\circ$ 돌아간 방향에 2 m 떨어진 표지가 있습니다. $\cos 60^\circ=1/2$이므로 $x=2\times(1/2)=1$입니다. 전방으로는 1 m입니다.
+
+| 기호                       | 이 수업에서의 뜻                                                                           |
+| -------------------------- | ------------------------------------------------------------------------------------------ |
+| $(r,\theta)$               | 반지름 $r$과 입력 각도 $\theta$를 차례로 적은 극좌표입니다. 실습에서 $r$의 단위는 m입니다. |
+| $\cos\theta$, $\sin\theta$ | 길이 1인 화살표를 전방에서 $\theta$만큼 돌리면 코사인은 전방 성분, 사인은 왼쪽 성분입니다. |
+| $(x,y)$                    | 센서에서 본 표지의 좌표입니다. 뒤쪽이면 $x$가 음수이고 오른쪽이면 $y$가 음수입니다.        |
+| $d$, $\alpha$              | 센서에서 표지까지의 거리와 실제 방향각입니다. $\alpha$는 알파라고 읽습니다.                |
+| $(x_0,y_0)$, $\phi$        | 로봇의 월드 좌표와 방향각입니다. $\phi$는 파이(phi)라고 읽습니다.                          |
+| $(X,Y)$                    | 지도에 표시한 표지의 월드 좌표입니다. 좌표의 단위는 m입니다.                               |
+
 ## 기준선과 각도 읽기
 
 아래 [영문 위키백과의 그림](https://en.wikipedia.org/w/index.php?title=Polar_coordinate_system&oldid=1382008000#Conventions)에서 검은 점이 원점인 극(pole)이고 오른쪽으로 향하는 선 $L$이 기준선입니다.
@@ -43,7 +57,7 @@ description: 센서가 왼쪽 60° 방향에서 2 m 떨어진 표지를 찾았�
 4. **원점**을 누르고 각도만 움직이세요. 입력각은 바꿀 수 있지만 원점에서 자기 자신을 바라보는 방향은 정할 수 없습니다.
 
 [Alisa Favinger의 글 5쪽과 6쪽](https://digitalcommons.unl.edu/cgi/viewcontent.cgi?article=1011&context=mathmidexppap#page=6)의 두 표현을 실습에서 확인했습니다.
-물리적인 거리는 항상 $|r|$입니다. 수학에서 허용하는 음의 $r$은 지정한 방향의 반대편에 점을 찍으라는 뜻입니다.
+물리적인 거리는 항상 $|r|$입니다. 양쪽의 세로줄은 절댓값(absolute value)을 뜻합니다. $r=-2$여도 $|r|=2$입니다. 수학에서 허용하는 음의 $r$은 지정한 방향의 반대편에 점을 찍으라는 뜻입니다.
 
 ### 왜 한 바퀴와 반 바퀴가 다를까요?
 
@@ -53,10 +67,13 @@ description: 센서가 왼쪽 60° 방향에서 2 m 떨어진 표지를 찾았�
 <TextbookFigure number="libre-polar-negative" />
 
 한 바퀴는 $360^\circ=2\pi$ 라디안(radian), 반 바퀴는 $180^\circ=\pi$ 라디안입니다.
+숫자 오른쪽 위의 $\circ$는 각도의 단위인 도(degree)를 표시합니다. $\pi$는 원주율 파이(pi)입니다.
 [같은 점의 여러 표현](https://en.wikipedia.org/w/index.php?title=Polar_coordinate_system&oldid=1382008000#Uniqueness_of_polar_coordinates)을 라디안으로 정리하면 다음과 같습니다. $n$은 0을 포함한 정수입니다.
 
 - 부호를 유지하면 한 바퀴씩 더하거나 뺍니다. $(r,\theta+2n\pi)$입니다.
 - 부호를 바꾸면 반 바퀴를 더 돌립니다. $(-r,\theta+(2n+1)\pi)$입니다.
+
+$2n\pi$는 한 바퀴에 $n$을 곱한 값입니다. 첫째 식에 $n=-1$을 넣으면 한 바퀴를 빼서 $60^\circ$가 $-300^\circ$가 됩니다. 둘째 식에 $n=0$을 넣으면 반 바퀴만 더하므로 $240^\circ$가 됩니다.
 
 ## 센서 좌표 구하기
 
@@ -82,6 +99,7 @@ y&=2\sin(\pi/3)=\sqrt{3}\approx1.7321.
 \end{aligned}
 $$
 
+$\sqrt{3}$은 제곱해서 3이 되는 양수이고 $\approx$는 두 값이 거의 같다는 뜻입니다.
 센서에서 **앞으로 1 m, 왼쪽으로 약 1.7321 m**인 곳입니다. 실습에서 초록색 점선이 이 두 성분을 보여 줍니다.
 
 ## 직교좌표에서 각도 되찾기
@@ -94,8 +112,10 @@ d=\sqrt{x^2+y^2},\qquad
 \alpha=\operatorname{atan2}(y,x).
 $$
 
-여기서 $d$는 음수가 될 수 없는 거리이고, $\alpha$는 실제 점이 있는 방향입니다.
+두 좌표를 각각 제곱해 더한 뒤 제곱근을 취합니다. 이 점에서는 $d=\sqrt{(-1)^2+1^2}=\sqrt 2$입니다.
+$\operatorname{atan2}$에는 $y$를 먼저 넣습니다. $\alpha=\operatorname{atan2}(1,-1)=135^\circ$입니다.
 원점에서는 $d=0$만 기록합니다. 각도의 범위는 [Modern Robotics 219쪽](https://hades.mech.northwestern.edu/images/7/7f/MR.pdf#page=237)처럼 $-\pi<\alpha\le\pi$로 정했습니다.
+왼쪽의 $<$는 $-\pi$를 제외하고 오른쪽의 $\le$는 $\pi$를 포함합니다. 로봇의 정후방은 $180^\circ$로 기록합니다.
 
 [APEX 예제 9.4.2](https://math.libretexts.org/Bookshelves/Calculus/Calculus_3e_%28Apex%29/09%3A_Curves_in_the_Plane/9.04%3A_Introduction_to_Polar_Coordinates#Polar_to_Rectangular_Conversion)와 [Lamar 대학교 미적분학 II 9.6절 예제 1(b)](https://tutorial.math.lamar.edu/Classes/CalcII/PolarCoordinates.aspx)를 비교해 보세요.
 
@@ -104,6 +124,7 @@ $$
 | $(-1,1)$  | $-45^\circ$    | $135^\circ$                 |
 | $(-1,-1)$ | $45^\circ$     | $-135^\circ$                |
 
+$\arctan(y/x)$는 탄젠트 값이 $y/x$인 각도를 $-90^\circ$와 $90^\circ$ 사이에서 찾습니다.
 두 점 모두 $x$가 음수입니다. 비율 $y/x$만 보면 $(-1,1)$과 $(1,-1)$을 구별할 수 없습니다. 두 점 모두 비율이 $-1$이기 때문입니다.
 둘째 점에서 Lamar 교재의 답 $5\pi/4$는 $225^\circ$입니다. 한 바퀴를 빼면 표의 $-135^\circ$와 같습니다.
 $x=0$이고 $y>0$인 점에서도 `atan2`는 나눗셈 없이 $90^\circ$를 알려 줍니다.
@@ -132,7 +153,8 @@ $x=0$이고 $y>0$인 점에서도 `atan2`는 나눗셈 없이 $90^\circ$를 알�
 [3.3.1절 영상과 대본](https://modernrobotics.northwestern.edu/nu-gm-book-resource/3-3-1-homogeneous-transformation-matrices/)에서처럼 점을 먼저 회전시키고 원점의 위치를 더합니다.
 한 시점에 센서가 본 표지에도 이 계산을 적용할 수 있습니다.
 
-로봇 위치를 $(x_0,y_0)$, 로봇 방향을 $\phi$라고 합시다. 전방에서 잰 각도 $\theta$를 더하면 월드 기준 각도입니다.
+$(x_0,y_0)$의 아래첨자 0은 센서 원점의 위치를 표시합니다. 월드 $+x$축에서 로봇 전방까지 $\phi$만큼 돌고 전방에서 $\theta$만큼 더 돕니다.
+이렇게 얻은 $\phi+\theta$로 월드 축을 따라 잰 두 성분을 구하고 각각에 원점의 좌표를 더합니다.
 
 $$
 \begin{aligned}
@@ -171,7 +193,8 @@ $$
 d\cos\theta=3,\qquad d=\frac{3}{\cos\theta}.
 $$
 
-이 식에서 양의 거리로 벽에 닿으려면 $\cos\theta>0$이어야 합니다.
+여기서 $d$는 광선이 놓인 직선을 따라 잰 값입니다. 음수가 나오면 교점은 광선을 쏜 방향의 반대편에 있습니다. $\cos\theta=0$이면 0으로 나눌 수 없어 두 번째 식을 쓸 수 없습니다.
+양의 거리로 벽에 닿으려면 $\cos\theta>0$이어야 합니다. 예를 들어 $60^\circ$에서는 $d=3/(1/2)=6$이므로 6 m에서 벽에 닿습니다.
 거리 제한까지 고려하면 $6\cos\theta\ge3$이어야 하므로 실습의 각도 범위에서는 $-60^\circ\le\theta\le60^\circ$일 때만 검출됩니다.
 
 | 광선 각도   | 측정값이 없는 이유                        |
@@ -200,6 +223,7 @@ MuJoCo의 거리 센서(`rangefinder`)로 광선이 처음 만나는 표면까�
 
 두 프로그램은 삼각함수에 라디안을 넣습니다. 도 단위 각도에 $\pi/180$을 곱해 변환합니다.
 역변환은 GNU Octave에서 `atan2(y,x)`, Scilab에서 `atan(y,x)`를 씁니다. 둘 다 $y$가 첫째 인수입니다.
+코드에서 `p`와 `q`는 각각 센서 좌표와 월드 좌표를 위아래로 쓴 열벡터입니다. $2\times2$ 회전행렬(rotation matrix) `R`은 `p`를 로봇 방향 `yaw`만큼 돌립니다. 여기에 로봇의 위치를 더한 결과가 `q`입니다.
 [네브래스카 대학교 자료 11쪽](https://digitalcommons.unl.edu/cgi/viewcontent.cgi?article=1011&context=mathmidexppap#page=11)의 점 $(-3,5)$도 넣었습니다.
 
 - GNU Octave에서는 `octave-cli --quiet content/lessons/code/polar-coordinates.m`을 실행합니다.
