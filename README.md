@@ -243,8 +243,10 @@ pnpm browsers:web --coverage=KR         # Estimated usage share in South Korea
 ```bash
 pnpm install --frozen-lockfile
 uv tool install pre-commit==4.7.0
-uvx pre-commit install --install-hooks
+pre-commit install --install-hooks
 ```
+
+`pre-commit` 명령을 찾지 못하면 `uv tool update-shell`을 실행합니다. 터미널을 다시 열고 저장소 루트에서 마지막 명령을 실행합니다.
 
 1. `git add`로 커밋할 파일을 고릅니다. 한 파일의 일부만 고르려면 `git add -p`를 씁니다. `pnpm lint:staged`로 선택한 내용을 미리 검사할 수 있습니다.
 2. `git commit` 또는 `pnpm commit`을 실행하면 pre-commit이 충돌 표시와 JSON, TOML, YAML 파일을 검사합니다. [lint-staged](https://github.com/lint-staged/lint-staged#installation-and-setup)는 Prettier가 지원하는 파일의 서식을 검사합니다. [제외 목록](.prettierignore)을 따르며 파일을 자동으로 고치지 않습니다. `apps/web`과 `packages/ui`의 JavaScript, TypeScript, TSX 파일은 ESLint 경고가 있어도 커밋을 멈춥니다.
