@@ -13,6 +13,7 @@ import { FrictionConeSide } from "@workspace/widgets/friction-cone-side"
 import { FrictionPyramid } from "@workspace/widgets/friction-pyramid"
 import { WrenchCone } from "@workspace/widgets/wrench-cone"
 import { LessonTitle } from "@workspace/widgets/lesson-title"
+import { GeoLiteLookup } from "@workspace/widgets/geolite-lookup"
 import { LessonCode } from "@workspace/widgets/lesson-code"
 import { ReferenceData } from "@workspace/widgets/reference-data"
 import { LqrFeedback } from "@workspace/widgets/lqr-feedback"
@@ -62,6 +63,9 @@ export default {
     props: React.ComponentProps<typeof LessonCode>
   ) {
     return <LessonCode {...props} baseUrl={useBaseUrl("/")} />
+  },
+  GeoLiteLookup: function GeoLookup() {
+    return <GeoLiteLookup baseUrl={useBaseUrl("/")} />
   },
   ReferenceData,
   AreaLab,

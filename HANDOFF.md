@@ -2,6 +2,10 @@
 
 마지막 갱신: 2026-12-15 16:40 KST. 작업자: Claude Code 클라우드 세션.
 
+## GeoLite 파일로 IP 주소 조회 (2026-12-19)
+
+두 사이트 [학습 안내](content/lessons/intro.md)의 `#geolite`에서 MaxMind의 연습용 파일이나 직접 선택한 MMDB로 조회합니다. WP Statistics의 gzip 파일과 P3TERX의 Country, City, ASN 형식을 지원합니다. 방문자를 자동으로 조회하지 않습니다. [테스트 자료](third_party/maxmind-test)는 실습 전용입니다.
+
 ## 브라우저에서 Python 예제 실행 (2026-12-19)
 
 실습 수업 21개에 [Pyodide](https://pyodide.org/en/stable/) 예제를 추가했습니다. 두 사이트의 CodeMirror에서 편집하고 실행합니다. GNU Octave와 Scilab에는 기존 원본 실행 결과를 유지합니다. Python 예제 원본은 `content/lessons/code/`에 있습니다. 추가 방법과 실행 한도는 [README 2.7절](README.md#27-브라우저에서-python-예제-실행)에 정리했습니다.

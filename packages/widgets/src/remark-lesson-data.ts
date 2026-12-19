@@ -65,6 +65,16 @@ function prepareTable(table: Table): ReferenceSeries | undefined {
 export function remarkLessonData() {
   return (tree: Root) => {
     for (const [index, node] of tree.children.entries()) {
+      // The guide is Markdown. Only opt this explicit element into JSX.
+      if (node.type === "html" && node.value.trim() === "<GeoLiteLookup />") {
+        tree.children[index] = {
+          type: "mdxJsxFlowElement",
+          name: "GeoLiteLookup",
+          attributes: [],
+          children: [],
+        }
+        continue
+      }
       if (node.type !== "table") continue
       const data = prepareTable(node)
       if (!data || !data.rows.length) continue

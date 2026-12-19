@@ -15,6 +15,7 @@ import { FrictionConeSide } from "@workspace/widgets/friction-cone-side"
 import { FrictionPyramid } from "@workspace/widgets/friction-pyramid"
 import { WrenchCone } from "@workspace/widgets/wrench-cone"
 import { LessonTitle } from "@workspace/widgets/lesson-title"
+import { GeoLiteLookup } from "@workspace/widgets/geolite-lookup"
 import { LessonCode } from "@workspace/widgets/lesson-code"
 import { ReferenceData } from "@workspace/widgets/reference-data"
 import { LqrFeedback } from "@workspace/widgets/lqr-feedback"
@@ -87,6 +88,9 @@ export const mdxComponents: MDXComponents = {
   h6: heading("h6"),
   LessonCode: (props: ComponentProps<typeof LessonCode>) => (
     <LessonCode {...props} baseUrl={`${process.env.BASE_PATH ?? ""}/`} />
+  ),
+  GeoLiteLookup: () => (
+    <GeoLiteLookup baseUrl={`${process.env.BASE_PATH ?? ""}/`} />
   ),
   ReferenceData,
   AreaLab,

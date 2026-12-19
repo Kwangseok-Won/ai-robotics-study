@@ -29,7 +29,15 @@ async function reference(file: string) {
     found.push(JSON.parse(series))
     return <div data-reference="" />
   }
-  const html = renderToStaticMarkup(<Content components={{ ReferenceData }} />)
+  const html = renderToStaticMarkup(
+    <Content
+      components={{
+        ReferenceData,
+        GeoLiteLookup: () => <div data-geolite="" />,
+      }}
+    />
+  )
+  expect(html.includes("data-geolite=")).toBe(file === "intro")
   expect(html).toMatch(/<\/table>\s*<div data-reference=""/)
   expect(found).toHaveLength(1)
   const data = found[0]!

@@ -429,6 +429,12 @@ Gilbert Strang과 Edwin Herman의 _Calculus Volume 3_에서 원통좌표와 구�
 - [Floating UI의 React 문서](https://floating-ui.com/docs/react)를 curl로 받아 끝까지 읽었습니다. 링크와 그림의 미리보기에 `useFloating`을 씁니다. 터치 화면에서는 링크를 길게 누르거나 링크가 없는 그림을 누르면 열립니다. 미리보기가 열린 동안에는 `autoUpdate`로 화면 크기와 스크롤 위치의 변화를 반영합니다.
 - 미리보기의 제목과 설명은 수업과 이 명단의 내용을 사용합니다. 그림 아래의 출처에는 해당 그림을 표시합니다. 본문에서 PDF 쪽을 가리키는 링크에는 그 쪽의 그림이 페이지에 하나만 있을 때 그림을 표시합니다.
 
+### GeoLite와 MaxMind DB
+
+- 2026년 12월 19일 GitHub API로 [wp-statistics/GeoLite2-Country](https://github.com/wp-statistics/GeoLite2-Country)의 README와 [NOTICE](https://github.com/wp-statistics/GeoLite2-Country/blob/master/NOTICE), [P3TERX/GeoLite.mmdb](https://github.com/P3TERX/GeoLite.mmdb)의 README와 파일 목록을 확인했습니다. 두 저장소는 제3자 배포처입니다. 전자는 국가 파일을 gzip으로 압축하고 후자는 국가, 도시, 자율 시스템 번호 파일을 따로 제공합니다.
+- [조회 실습](/lessons/#geolite)은 [MaxMind](https://www.maxmind.com/)의 [공식 테스트용 파일 세 개](https://github.com/maxmind/MaxMind-DB/tree/a8e055abd49b91043f32f2494c39ebfbf0b54d08/test-data)를 MIT 라이선스로 사용합니다. 연습용 값은 가상입니다. 사이트는 실제 GeoLite 데이터베이스를 배포하지 않습니다.
+- 같은 날 curl로 [GeoLite 안내](https://dev.maxmind.com/geoip/geolite2-free-geolocation-data/), [국가와 도시 필드](https://dev.maxmind.com/geoip/docs/databases/city-and-country/), [ASN 필드](https://dev.maxmind.com/geoip/docs/databases/asn/)와 [GeoLite 최종 사용자 라이선스 계약](https://www.maxmind.com/en/geolite/eula)을 확인했습니다. GeoLite 데이터의 출처는 MaxMind입니다. 계약은 [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/)을 포함합니다. 새 버전이 발표되면 신속히 갱신하고 발표 후 30일 이내에 구버전 사용을 중단하고 폐기해야 합니다. 화면의 제작일과 새 버전 발표일은 다릅니다.
+
 ### pyodide.org
 
 - 2026년 12월 19일 [Pyodide 공식 문서](https://pyodide.org/en/stable/)와 [배포 방법](https://pyodide.org/en/stable/usage/downloading-and-deploying.html), [Web Worker 사용법](https://pyodide.org/en/stable/usage/webworker.html), [표준 입출력 설정](https://pyodide.org/en/stable/usage/streams.html)을 curl로 읽었습니다.

@@ -121,6 +121,20 @@ $$
 - [가상 퍼텐셜 필드로 길 찾기](/lessons/virtual-potential-fields)
 - [LQR과 MPC는 언제 같은 입력을 고를까?](/lessons/lqr-mpc)
 
+## GeoLite로 IP 주소 조회하기
+
+원격 로봇이 접속한 네트워크를 IP 주소로 조회하면 어느 정도까지 위치를 알 수 있을까요? GeoLite는 IP 주소 대역과 연결된 국가나 도시를 추정합니다. VPN을 거치면 VPN 서버의 위치가 나올 수 있습니다. 로봇의 실제 위치와 자세는 [SLAM 수업](/lessons/slam)에서 센서 관측으로 추정합니다.
+
+1. 기본값 `81.2.69.160`으로 **조회**를 누르세요. 연습용 Country 파일에서는 추정 국가가 영국(GB), 인터넷 사업자 등록국은 미국(US)입니다. 같은 IP 주소에서도 두 나라가 다를 수 있습니다.
+2. **예시 · City**로 바꾸고 다시 조회하세요. London과 정확도 반경 100 km가 나옵니다. 반경은 추정 범위를 나타냅니다. IP 정보로 개인이나 집 주소를 찾을 수 없습니다.
+3. **예시 · ASN**을 고르고 `89.160.20.128`을 입력하세요. 자율 시스템 번호(ASN) AS29518과 네트워크 운영 조직이 나옵니다.
+
+<GeoLiteLookup />
+
+**내 파일**에서는 [WP Statistics의 Country](https://github.com/wp-statistics/GeoLite2-Country) 형식인 `.mmdb.gz`와 [P3TERX의 Country, City, ASN](https://github.com/P3TERX/GeoLite.mmdb) 형식인 `.mmdb`를 읽습니다. [MaxMind의 GeoLite 안내](https://dev.maxmind.com/geoip/geolite2-free-geolocation-data/)에서 이용 조건을 확인하고 사용 권한이 있는 최신 파일을 선택하세요. `.tar.gz`를 받았다면 먼저 압축을 풀고 그 안의 `.mmdb`를 고르세요.
+
+조회는 브라우저에서 끝납니다. 이 도구는 방문자의 IP를 자동으로 조회하지 않으며 입력한 주소와 선택한 파일을 서버에 보내지 않습니다. **초기화**를 누르면 입력값과 파일 선택이 지워지고 연습용 기본값으로 돌아갑니다.
+
 ## 용어
 
 용어는 로봇소프트웨어개발기사 수험서, 로봇공학 블로그, 딥러닝 자료에서 실제로 쓰는 표기를 따릅니다.
