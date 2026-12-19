@@ -1,0 +1,1 @@
+uvx pre-commit@4.7.0 run --hook-stage commit-msg --commit-msg-filename "$1"

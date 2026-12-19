@@ -2,6 +2,10 @@
 
 마지막 갱신: 2026-12-15 16:40 KST. 작업자: Claude Code 클라우드 세션.
 
+## Husky로 Git 훅 관리 (2026-12-19)
+
+[README 2.3절](README.md#23-커밋과-pr-검사)에 설치와 확인 방법을 정리했습니다. 개발 환경에서 `pnpm install`을 실행하면 Husky가 Git 훅을 연결합니다. 검사 항목은 [pre-commit 설정](.pre-commit-config.yaml)에서 관리합니다. CI와 별도 Git 훅을 쓰는 환경은 자동 설치에서 제외합니다.
+
 ## 두 학습 사이트의 릴리스 (2026-12-19)
 
 [GitOps 절차](tools/release/README.md#gitops)를 추가했습니다. Pages 배포 후 후보가 있으면 `release-preview`에 배포본, 체크섬과 변경 내역이 저장됩니다. 같은 커밋과 버전의 태그를 새로 푸시할 때만 GitHub 릴리스를 공개합니다.

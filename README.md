@@ -238,15 +238,20 @@ pnpm browsers:web --coverage=KR         # Estimated usage share in South Korea
 
 1.2절의 Node.js와 pnpm에 더해 uv를 준비합니다. 검색 API와 계약 테스트에는 Python 3.12 이상이 필요합니다.
 
-처음 복제한 저장소의 루트에서 다음 명령으로 [Git 훅](.pre-commit-config.yaml)을 설치합니다. 이미 두 훅을 설치했다면 `pnpm install --frozen-lockfile`만 실행해도 새 설정이 적용됩니다.
+저장소 루트에서 다음 명령을 실행합니다. 처음 설치하면 [Husky](https://typicode.github.io/husky/)가 커밋할 때 실행되는 두 Git 훅을 연결합니다. `uvx`는 uv에 포함되어 있습니다. 둘째 명령은 첫 커밋에 필요한 검사 도구를 미리 내려받습니다.
 
 ```bash
 pnpm install --frozen-lockfile
-uv tool install pre-commit==4.7.0
-pre-commit install --install-hooks
+uvx pre-commit@4.7.0 install-hooks
+git config --get core.hooksPath
 ```
 
-`pre-commit` 명령을 찾지 못하면 `uv tool update-shell`을 실행합니다. 터미널을 다시 열고 저장소 루트에서 마지막 명령을 실행합니다.
+마지막 명령의 결과가 `.husky/_`이면 설치가 끝났습니다. [파일 검사](.husky/pre-commit)와 [메시지 검사](.husky/commit-msg)는 [같은 설정](.pre-commit-config.yaml)을 사용합니다.
+
+- 이전 안내대로 `pre-commit install`로 등록한 두 기본 훅은 파일로 남습니다. Git은 Husky 쪽만 실행합니다. `pre-commit install`을 다시 실행할 필요가 없습니다.
+- 아무 경로도 출력되지 않으면 `pnpm run prepare`로 다시 연결할 수 있습니다. pnpm은 이미 설치가 끝난 경우 설치 스크립트를 생략할 수 있습니다.
+- 다른 훅 경로나 별도 훅이 있으면 자동 전환을 보류합니다. `git config --show-origin --get core.hooksPath`와 `git rev-parse --git-path hooks`로 기존 설정을 확인하세요. CI, 프로덕션 환경과 `HUSKY=0` 설정에서도 설치를 건너뜁니다.
+- Windows에서는 Git for Windows와 함께 사용하는 터미널에서 `pnpm --version`과 `uvx --version`을 확인합니다. GUI에서만 명령을 찾지 못하면 [Husky 시작 파일](https://typicode.github.io/husky/how-to.html#startup-files)에서 경로를 설정할 수 있습니다.
 
 1. `git add`로 커밋할 파일을 고릅니다. 한 파일의 일부만 고르려면 `git add -p`를 씁니다. `pnpm lint:staged`로 선택한 내용을 미리 검사할 수 있습니다.
 2. `git commit` 또는 `pnpm commit`을 실행하면 pre-commit이 충돌 표시와 JSON, TOML, YAML 파일을 검사합니다. [lint-staged](https://github.com/lint-staged/lint-staged#installation-and-setup)는 Prettier가 지원하는 파일의 서식을 검사합니다. [제외 목록](.prettierignore)을 따르며 파일을 자동으로 고치지 않습니다. `apps/web`과 `packages/ui`의 JavaScript, TypeScript, TSX 파일은 ESLint 경고가 있어도 커밋을 멈춥니다.

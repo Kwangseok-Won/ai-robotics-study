@@ -31,6 +31,7 @@ jobs:
           version: "0.13.9"
           python-version: "3.12"
       - run: pnpm install --frozen-lockfile
+      - run: pnpm test:hooks
       - name: Check commit messages and files introduced by the PR
         if: github.event_name == 'pull_request'
         env:
