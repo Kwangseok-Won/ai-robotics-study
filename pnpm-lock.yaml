@@ -213,6 +213,9 @@ importers:
       browserslist:
         specifier: ^4.29.6
         version: 4.29.6
+      bump-everywhere:
+        specifier: 1.4.0
+        version: 1.4.0
       commitizen:
         specifier: 6.1.0
         version: 6.1.0(@types/node@24.19.4)
@@ -4899,6 +4902,10 @@ packages:
 
   buffer@6.0.3:
     resolution: {integrity: sha512-FTiCpNxtwiZZHEZbcbTIcZjERVICn9yq/pDFkTl95/AxzD1naBctN7YO68riM/gLSDY7sdrMby8hofADYuuqOA==}
+
+  bump-everywhere@1.4.0:
+    resolution: {integrity: sha512-qsh404JH2BD8T9RssiDxWB+fCRnd164YyXtXcj0U1ZB4e6UwY0xsjC6oDtvSEGzeDJFXksjpb7E+6g2gx0iUXw==}
+    hasBin: true
 
   bundle-name@4.1.1:
     resolution: {integrity: sha512-DdH81/zPLVS11EUgWq3tEu/xn+EzljlMYooDNdzWEnFha3R3NBMpMV1UqYIpjYHV/SgpFKMIX1Oh7o06SjM/oA==}
@@ -15920,6 +15927,8 @@ snapshots:
     dependencies:
       base64-js: 1.5.1
       ieee754: 1.2.1
+
+  bump-everywhere@1.4.0: {}
 
   bundle-name@4.1.1:
     dependencies:

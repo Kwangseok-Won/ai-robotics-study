@@ -2,6 +2,10 @@
 
 마지막 갱신: 2026-12-15 16:40 KST. 작업자: Claude Code 클라우드 세션.
 
+## 두 학습 사이트의 릴리스 (2026-12-19)
+
+[GitOps 절차](tools/release/README.md#gitops)를 추가했습니다. Pages 배포 후 후보가 있으면 `release-preview`에 배포본, 체크섬과 변경 내역이 저장됩니다. 같은 커밋과 버전의 태그를 새로 푸시할 때만 GitHub 릴리스를 공개합니다.
+
 ## 커밋할 파일 검사 (2026-12-19)
 
 [README 2.3절](README.md#23-커밋과-pr-검사)에 설치 순서를 적었습니다. 기존 pre-commit 훅으로 lint-staged를 실행합니다. Prettier는 서식을 검사하고, ESLint는 `apps/web`과 `packages/ui`에서 TypeScript와 TSX도 검사합니다. GitHub Actions에서는 PR에 포함된 파일을 검사합니다.

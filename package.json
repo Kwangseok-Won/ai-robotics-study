@@ -19,6 +19,8 @@
     "commitlint": "commitlint",
     "changelog": "node tools/release/changelog.mjs",
     "release:plan": "semantic-release --dry-run --no-ci",
+    "release:preview": "node tools/release/preview.mjs",
+    "test:release": "node --test tools/release/preview.test.mjs",
     "generate:api": "uv run --locked --directory tools/search python api.py && pnpm --filter @workspace/widgets generate:search",
     "lint:api": "node tools/search/lint.mjs",
     "test:api": "uv run --locked --directory tools/search pytest -q"
@@ -31,6 +33,7 @@
     "@workspace/eslint-config": "workspace:*",
     "@workspace/typescript-config": "workspace:*",
     "browserslist": "^4.29.6",
+    "bump-everywhere": "1.4.0",
     "commitizen": "6.1.0",
     "conventional-changelog": "7.2.1",
     "conventional-changelog-conventionalcommits": "9.3.1",

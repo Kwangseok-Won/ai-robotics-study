@@ -268,6 +268,12 @@ pre-commit install --install-hooks
 
 현재 검색에는 OpenSearch를 사용합니다. Drizzle을 사용하는 데이터베이스 코드를 추가할 때는 [전용 ESLint 설정](packages/eslint-config/README.md)을 선택할 수 있습니다.
 
+### 2.6 배포본과 GitHub 릴리스
+
+`main`에서 GitHub Pages 배포가 성공하면 두 사이트의 다음 버전을 계산합니다. 릴리스 대상 변경이 있으면 **Actions → Deploy lessons to GitHub Pages → 해당 실행 → Artifacts**에 `release-preview`가 7일간 남습니다. 미리보기에는 실제 배포 파일과 변경 내역, 커밋 번호, SHA-256 체크섬이 들어 있습니다.
+
+미리보기와 같은 커밋에 같은 버전의 `vX.Y.Z` 태그를 새로 올리면 GitHub 릴리스가 공개됩니다. [버전 결정과 공개 순서](tools/release/README.md#gitops)를 먼저 확인하세요.
+
 ## 3. Octave와 Scilab 예제 실행
 
 두 사이트 모두 예제 코드를 처음에 접어 둡니다. 파일 이름을 누르면 [CodeMirror 6](https://codemirror.net/)로 코드를 읽고 복사할 수 있습니다. **편집**을 눌러 수정한 코드는 이 페이지에서만 유지됩니다. 접었다 펼치면 수정한 상태가 유지되고, **원본 복원**을 누르면 원래 코드로 돌아갑니다. 수업에 표시된 결과는 원본을 실행한 값입니다.
