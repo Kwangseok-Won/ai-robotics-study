@@ -4,12 +4,14 @@ import {
   type LinkLengths,
   degToRad,
   planar3rTrig,
+  radToDeg,
 } from "@workspace/kinematics/planar3r"
 
 export const lengths: LinkLengths = [1, 0.8, 0.4]
 export const example: JointAngles = [30, 45, -60]
 export const stepSeconds = 0.002
 export const lastStep = 2500
+export const sampleStride = 25
 export const modelXml = `<mujoco model="planar3r">
   <option timestep="${stepSeconds}" gravity="0 0 0" integrator="implicitfast"/>
   <default>
@@ -112,6 +114,38 @@ export function createArm(mj: MainModule) {
         }
       }
       return read()
+    },
+    // Compute the entire run in separate state. Opening the table must not
+    // change playback time, velocity, controls or the End-effector trail.
+    samples(target: JointAngles) {
+      const goal = goalPoint(target)
+      const scratch = new mj.MjData(model)
+      try {
+        mj.mj_resetData(model, scratch)
+        scratch.ctrl.set(target)
+        return Array.from({ length: lastStep / sampleStride + 1 }, (_, i) => {
+          if (i > 0) {
+            for (let j = 0; j < sampleStride; j++) mj.mj_step(model, scratch)
+          }
+          mj.mj_forward(model, scratch)
+          const position = tip(scratch)
+          return [
+            i * sampleStride * stepSeconds,
+            gapMillimetres(position, goal),
+            ...position,
+            radToDeg(scratch.qpos[0]),
+            radToDeg(scratch.qpos[1]),
+            radToDeg(scratch.qpos[2]),
+          ]
+        })
+      } finally {
+        scratch.delete()
+      }
+    },
+    // Replaying the same command restores all state, including the path to this sample.
+    seekSample(index: number, target: JointAngles): ArmFrame {
+      const start = this.reset()
+      return index === 0 ? start : this.advance(index * sampleStride, target)
     },
     dispose() {
       data.delete()

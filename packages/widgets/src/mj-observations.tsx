@@ -2,7 +2,14 @@
 
 import { useMemo, useState } from "react"
 import type { MainModule } from "@mujoco/mujoco"
-import { corridorXml, initial, observe } from "./mj-observations-model"
+import { LessonData } from "./lesson-data"
+import {
+  corridorXml,
+  initial,
+  observationControls,
+  observationSweep,
+  type observe,
+} from "./mj-observations-model"
 import { useMjModel } from "./mj-shared"
 import { svgNum } from "./svg-number"
 
@@ -10,6 +17,63 @@ const px = (x: number) => svgNum(16 + 28 * x)
 const fmt = (x: number) => x.toFixed(2)
 const teal = "#08766b"
 const orange = "#ac4909"
+
+const actual = { label: "실제 위치", unit: "m" }
+const estimated = { label: "추정 위치", unit: "m" }
+const absoluteError = { label: "절대 오차", unit: "m" }
+const reports = {
+  start: {
+    title: "어디서 출발하면 가중평균과 실제 위치가 가장 다를까요?",
+    description:
+      "이동 거리는 1 m입니다. 벽까지의 거리도 함께 쓰면 같은 출발 위치에서 오차가 어떻게 바뀌는지 비교하세요.",
+    columns: [
+      { label: "출발", unit: "m", digits: 0 },
+      absoluteError,
+      actual,
+      { label: "가중평균", unit: "m" },
+      { label: "표지까지", unit: "m" },
+      { label: "최대 가중치", unit: "%", digits: 2 },
+    ],
+  },
+  reverse: {
+    title: "후진 속력에 따라 지도에서 B의 위치가 얼마나 바뀔까요?",
+    description:
+      "바퀴로 계산한 후진 거리는 3 m입니다. 로봇과 B의 공분산을 지우기 전후의 그래프를 비교하세요.",
+    columns: [
+      { label: "후진 속력", unit: "m/s", digits: 2 },
+      { label: "지도 B", unit: "m" },
+      { label: "지도 A", unit: "m" },
+      actual,
+      estimated,
+      { label: "A까지", unit: "m" },
+    ],
+  },
+  rStd: {
+    title: "측정 오차의 표준편차를 크게 가정하면 칼만 이득은 어떻게 될까요?",
+    description:
+      "같은 전진 속력에서는 센서값이 일정합니다. 이득이 작을수록 측정값이 보정 위치에 미치는 영향이 줄어듭니다.",
+    columns: [
+      { label: "표준편차", unit: "m", digits: 2 },
+      { label: "칼만 이득" },
+      estimated,
+      actual,
+      absoluteError,
+    ],
+  },
+  offset: {
+    title: "NIS가 가장 작을 때 NEES도 가장 작을까요?",
+    description:
+      "전진 속력을 고정하고 벽 거리 측정값에 더할 오차를 바꿉니다. 전체 표에서 NIS와 NEES를 번갈아 정렬하세요.",
+    columns: [
+      { label: "더한 오차", unit: "m", digits: 2 },
+      { label: "NIS" },
+      { label: "NEES" },
+      { label: "측정값", unit: "m" },
+      estimated,
+      actual,
+    ],
+  },
+}
 
 function Mark({ x, y, name }: { x: number; y: number; name: string }) {
   return (
@@ -142,17 +206,20 @@ export default function Observations({
 }) {
   const sim = useMjModel(mj, corridorXml)
   const [input, setInput] = useState(initial)
-  const r = useMemo(
-    () => sim && observe(mj, sim, lesson, input),
-    [sim, mj, lesson, input]
+  const { speed, wall, ignoreCorrelation } = input
+  const sweep = useMemo(
+    () =>
+      sim &&
+      observationSweep(mj, sim, lesson, { speed, wall, ignoreCorrelation }),
+    [sim, mj, lesson, speed, wall, ignoreCorrelation]
   )
-  if (!r) return null
+  if (!sweep) return null
+  const { axis, rows, readings } = sweep
+  const step = rows.findIndex((row) => row[0] === input[axis])
+  const r = readings[step]!
   const slider = (
-    name: "start" | "speed" | "reverse" | "rStd" | "offset",
+    name: keyof typeof observationControls,
     label: string,
-    min: number,
-    max: number,
-    step: number,
     unit: string
   ) => (
     <label>
@@ -164,9 +231,7 @@ export default function Observations({
         type="range"
         aria-label={label}
         aria-valuetext={fmt(input[name]) + " " + unit}
-        min={min}
-        max={max}
-        step={step}
+        {...observationControls[name]}
         value={input[name]}
         onChange={(e) =>
           setInput({ ...input, [name]: e.currentTarget.valueAsNumber })
@@ -218,22 +283,15 @@ export default function Observations({
       </div>
       <div className="mj-sliders">
         {r.kind === "particles" ? (
-          slider("start", "출발 위치", 1, 7, 1, "m")
+          slider("start", "출발 위치", "m")
         ) : r.kind === "slam" ? (
-          slider("reverse", "후진 속력", 1, 4, 0.25, "m/s")
+          slider("reverse", "후진 속력", "m/s")
         ) : (
           <>
-            {slider("speed", "전진 속력", 0, 2, 0.25, "m/s")}
+            {slider("speed", "전진 속력", "m/s")}
             {lesson === "mahalanobis"
-              ? slider("offset", "벽 거리 측정값에 더할 오차", -1, 1, 0.25, "m")
-              : slider(
-                  "rStd",
-                  "필터가 가정한 측정 오차 표준편차",
-                  0.25,
-                  1.5,
-                  0.25,
-                  "m"
-                )}
+              ? slider("offset", "벽 거리 측정값에 더할 오차", "m")
+              : slider("rStd", "필터가 가정한 측정 오차 표준편차", "m")}
           </>
         )}
       </div>
@@ -265,6 +323,14 @@ export default function Observations({
           예제 값
         </button>
       </div>
+      <LessonData
+        {...reports[axis]}
+        rows={rows}
+        step={step}
+        onSeek={(i) => setInput((prev) => ({ ...prev, [axis]: rows[i]![0]! }))}
+        chart={axis === "start" ? "points" : "line"}
+        highlight={axis === "offset" ? "min" : "max"}
+      />
     </>
   )
 }

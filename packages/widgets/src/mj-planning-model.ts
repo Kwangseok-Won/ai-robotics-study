@@ -66,6 +66,24 @@ export function inspectPose(
   }
 }
 
+export const angleStep = 360 / CSPACE_K
+
+// Include the repeated endpoint so the chart shows the seam of the torus.
+export function jointSweep(mj: MainModule, sim: Sim, first: number) {
+  return Array.from({ length: CSPACE_K + 1 }, (_, i) => {
+    const second = i * angleStep
+    const { distances } = inspectPose(mj, sim, [first, second])
+    return [second, Math.min(...distances), ...distances]
+  })
+}
+
+export function edgeRow(
+  { angles, distances }: ReturnType<typeof inspectPose>,
+  index: number
+) {
+  return [index, Math.min(...distances), ...angles, ...distances]
+}
+
 // A* tests the grid nodes. Sample each edge at one-degree increments in
 // the moving joints for a second, independent check between these nodes.
 export function edgeSamples(connectivity: Connectivity): Vec2[] {
@@ -75,7 +93,7 @@ export function edgeSamples(connectivity: Connectivity): Vec2[] {
     wrap: true,
     heuristic: connectivity === 8 ? "octile" : "manhattan",
   })
-  const stride = 360 / CSPACE_K
+  const stride = angleStep
   if (!path.length) return []
   const [a, b] = gridCoords(path[0]!)
   const samples: Vec2[] = [[a * stride, b * stride]]
@@ -119,4 +137,13 @@ export function fieldMotion(
     mj.mj_step(model, data)
   }
   return frames
+}
+
+export function fieldRow({
+  time,
+  velocity,
+  x,
+  force,
+}: ReturnType<typeof fieldMotion>[number]) {
+  return [time, velocity, x, force]
 }

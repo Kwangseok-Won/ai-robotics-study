@@ -10,9 +10,12 @@ import {
 import ref from "../../kinematics/fixtures/cspace.json"
 import type { Sim } from "../src/mj-shared"
 import {
+  edgeRow,
   edgeSamples,
   fieldMotion,
+  fieldRow,
   inspectPose,
+  jointSweep,
   sliderXml,
   twoLinkXml,
 } from "../src/mj-planning-model"
@@ -64,6 +67,26 @@ it("reproduces all Octave 2R obstacle bits and each signed disk clearance", () =
   })
 })
 
+it("compares the closest disk over a full turn of joint 2 at fixed joint 1", () => {
+  check(twoLinkXml, (sim) => {
+    const rows = jointSweep(mj, sim, 230)
+    expect(rows).toHaveLength(37)
+    for (const [i, row] of rows.entries()) {
+      const distances = CSPACE_OBSTACLES.map((d) =>
+        armDiskClearance((230 * Math.PI) / 180, (i * Math.PI) / 18, ref.arm, d)
+      )
+      expect(row).toEqual([
+        i * 10,
+        expect.closeTo(Math.min(...distances), 10),
+        ...distances.map((d) => expect.closeTo(d, 10)),
+      ])
+    }
+    expect(rows[0]![1]).toBeCloseTo(-0.3112, 4)
+    expect(rows[6]![1]).toBeCloseTo(0.1971, 4)
+    expect(rows[36]![1]).toBeCloseTo(rows[0]![1]!, 10)
+  })
+})
+
 it("detects the collision between free nodes on the diagonal and none at the sampled axis steps", () => {
   check(twoLinkXml, (sim) => {
     const path = edgeSamples(8).map((angles) => inspectPose(mj, sim, angles))
@@ -77,7 +100,24 @@ it("detects the collision between free nodes on the diagonal and none at the sam
     const detour = edgeSamples(4)
     expect(detour).toHaveLength(21)
     expect(detour[10]).toEqual([190, 70])
-    expect(detour.every((a) => !inspectPose(mj, sim, a).collision)).toBe(true)
+    const around = detour.map((a) => inspectPose(mj, sim, a))
+    expect(around.every((p) => !p.collision)).toBe(true)
+    const closest = (poses: typeof path) =>
+      poses.map(edgeRow).reduce((a, b) => (a[1]! <= b[1]! ? a : b))
+    expect(closest(path)).toEqual([
+      6,
+      expect.closeTo(-0.0289, 4),
+      196,
+      66,
+      ...path[6]!.distances,
+    ])
+    expect(closest(around)).toEqual([
+      16,
+      expect.closeTo(0.0029, 4),
+      196,
+      70,
+      ...around[16]!.distances,
+    ])
   })
 })
 
@@ -99,7 +139,15 @@ it.each([0.2, 0.3, 0.4, 0.5, 0.6, 0.7, 0.8, 0.9, 1])(
         }
       }
       const peak = Math.max(...frames.map((p) => p.x))
-      if (damping === 1) expect(peak).toBeLessThan(4)
+      if (damping === 1) {
+        expect(peak).toBeLessThan(4)
+        expect(fieldRow(frames[30]!)).toEqual([
+          expect.closeTo(3, 10),
+          expect.closeTo(0.356, 3),
+          expect.closeTo(3.347, 3),
+          expect.closeTo(-1.002, 3),
+        ])
+      }
       if (damping === 0.2) expect(peak).toBeGreaterThan(8.1)
       expect(fieldMotion(mj, sim, damping)).toEqual(frames)
     })

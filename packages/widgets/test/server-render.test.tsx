@@ -88,6 +88,20 @@ const DRAWS_NO_SVG: Record<string, () => Promise<ReactElement>> = {
     const { MujocoExperiment } = await import("../src/mujoco-experiment")
     return <MujocoExperiment lesson="yolo-robot-arm" />
   },
+  ReferenceData: async () => {
+    const { ReferenceData } = await import("../src/reference-data")
+    return (
+      <ReferenceData
+        series={JSON.stringify({
+          kind: "arm",
+          rows: [
+            [0, -15, 75, -90],
+            [45, 30, 75, -90],
+          ],
+        })}
+      />
+    )
+  },
   LessonCode: async () => {
     const { LessonCode } = await import("../src/lesson-code")
     return <LessonCode language="octave" path="demo.m" source="disp(1)" />

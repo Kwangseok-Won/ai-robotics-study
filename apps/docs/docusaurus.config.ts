@@ -8,6 +8,7 @@ import remarkMath from "remark-math"
 import { buildPreviewIndex } from "@workspace/widgets/preview-index"
 import { withLessonMath } from "@workspace/widgets/rehype-lesson-math"
 import { remarkLessonCode } from "@workspace/widgets/remark-lesson-code"
+import { remarkLessonData } from "@workspace/widgets/remark-lesson-data"
 import { remarkLessonFigures } from "@workspace/widgets/remark-lesson-figures"
 import rehypeMathjax from "rehype-mathjax/svg"
 
@@ -190,7 +191,11 @@ const config: Config = {
           path: "../../content/lessons",
           routeBasePath: "lessons",
           sidebarPath: "./sidebars.ts",
-          beforeDefaultRemarkPlugins: [remarkLessonFigures, remarkLessonCode],
+          beforeDefaultRemarkPlugins: [
+            remarkLessonFigures,
+            remarkLessonCode,
+            remarkLessonData,
+          ],
           remarkPlugins: [remarkMath],
           rehypePlugins: [rehypeMathjaxWithoutStyle],
         },

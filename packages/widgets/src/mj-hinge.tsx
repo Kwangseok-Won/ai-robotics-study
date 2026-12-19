@@ -7,10 +7,12 @@ import {
   controlSpeeds,
   firstColumn,
   hingeRun,
+  rotationSamples,
   hingeXml,
   last,
 } from "./mj-hinge-model"
 import { useMjModel, usePlayback } from "./mj-shared"
+import { LessonData } from "./lesson-data"
 import { ServoComparison } from "./servo-comparison"
 import { servoRows } from "./servo-data"
 import { svgCircle, svgLine, svgPoints } from "./svg-number"
@@ -157,6 +159,30 @@ function coordinates(values: number[]) {
   )
 }
 
+const time = { label: "시간", unit: "초", digits: 2 }
+const jointAngle = { label: "joint 각도", unit: "°", digits: 1 }
+const xAxis = { label: "끝점 x", unit: "m", digits: 4 }
+const yAxis = { label: "끝점 y", unit: "m", digits: 4 }
+const rotationViews = {
+  tilted: {
+    title: "점이 회전할 때 높이는 어떻게 달라질까요?",
+    description:
+      "위에서 본 그림에 보이지 않는 높이 z를 그립니다. 전체 표에서는 같은 시각의 x와 y도 확인할 수 있습니다.",
+    columns: [
+      time,
+      { label: "높이 z", unit: "m", digits: 4 },
+      jointAngle,
+      xAxis,
+      yAxis,
+    ],
+  },
+  planar: {
+    title: "끝점이 같은 두 경로는 중간에도 겹칠까요?",
+    description:
+      "월드 좌표 x를 비교합니다. 0.50초를 고르고 회전 방향을 바꿔 같은 시각의 값을 다시 확인하세요.",
+    columns: [time, xAxis, jointAngle, yAxis],
+  },
+}
 export default function Hinge({
   mj,
   lesson,
@@ -181,6 +207,10 @@ export default function Hinge({
         ? servoRows(frames, (frame) => 4 + speed * frame.time)
         : null,
     [control, frames, speed]
+  )
+  const rotation = useMemo(
+    () => (frames && !control ? rotationSamples(frames, tilted) : null),
+    [frames, control, tilted]
   )
   if (!frames) return null
   const frame = frames[step]!
@@ -257,6 +287,15 @@ export default function Hinge({
           </>
         )}
       </div>
+      {rotation && (
+        <LessonData
+          {...(tilted ? rotationViews.tilted : rotationViews.planar)}
+          rows={rotation}
+          step={step}
+          onSeek={setStep}
+          highlight="absolute"
+        />
+      )}
       {rows && <ServoComparison rows={rows} step={step} onSeek={setStep} />}
     </>
   )

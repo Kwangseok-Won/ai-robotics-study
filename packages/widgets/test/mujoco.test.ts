@@ -10,6 +10,7 @@ import {
   lastStep,
   lengths,
   radians,
+  sampleStride,
   type Arm,
 } from "../src/mujoco-model"
 
@@ -58,6 +59,41 @@ describe("MuJoCo WASM planar arm", () => {
     expect(arm.advance(2450, target)).toEqual(end)
     expect(arm.reset()).toEqual(initial)
     expect(arm.advance(500, [0, 0, 0]).tip).toEqual(initial.tip)
+  })
+
+  it("samples the complete run without changing playback and seeks to the original physical step", () => {
+    arm = createArm(mj)
+    const start = arm.reset()
+    const early = arm.advance(50, target)
+    const rows = arm.samples(target)
+    expect(rows).toHaveLength(101)
+    expect(arm.advance(0, target)).toEqual(early)
+    const goal = goalPoint(target)
+    arm.reset()
+    for (const [index, row] of rows.entries()) {
+      const frame = arm.advance(index ? sampleStride : 0, target)
+      expect(row).toEqual([
+        expect.closeTo(frame.time, 10),
+        expect.closeTo(gapMillimetres(frame.tip, goal), 8),
+        ...frame.tip.map((n) => expect.closeTo(n, 10)),
+        ...frame.angles.map((angle) => expect.closeTo(radToDeg(angle), 10)),
+      ])
+    }
+    for (const sample of reference.samples.filter(
+      (s) => s.step % sampleStride === 0
+    )) {
+      expect(rows[sample.step / sampleStride]![1]).toBeCloseTo(
+        sample.error * 1000,
+        8
+      )
+    }
+    expect(rows[12]![1]).toBeCloseTo(36.75, 2)
+    expect(rows[17]![1]).toBeCloseTo(254.61, 2)
+    expect(arm.seekSample(2, target)).toEqual(early)
+    const resumed = arm.advance(450, target)
+    expect(arm.seekSample(20, target)).toEqual(resumed)
+    expect(arm.seekSample(0, target)).toEqual(start)
+    expect(arm.samples([0, 0, 0]).every((row) => row[1] === 0)).toBe(true)
   })
 
   it("moves both neighbouring joints when only the elbow is commanded", () => {

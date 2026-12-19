@@ -48,6 +48,22 @@ export function cameraReading(
   return { point, measured, expected: projectPoint(k, pose, point).pixel }
 }
 
+// The same snapshots drive the projection and both data views. Derive each
+// depth from an integer to keep the slider and the plotted values aligned.
+export function cameraSweep(mj: MainModule, sim: Sim, ray: boolean) {
+  const readings = Array.from({ length: 41 }, (_, i) =>
+    cameraReading(mj, sim, (10 + i) / 10, ray)
+  )
+  const rows = readings.map(({ point: [x, y, z], measured: [u, v] }) => [
+    x,
+    u,
+    v,
+    y,
+    z,
+  ])
+  return { readings, rows }
+}
+
 // Raise the box off the horizontal scan plane to obtain a wall-only reading.
 export const scannerXml = `<mujoco>
   <worldbody>
@@ -83,4 +99,20 @@ export function scan(
   const y = length * Math.sin(theta)
   const object = hit ? (box && x <= 2 ? "box" : "wall") : null
   return { x, y, distance, hit, object, expected: wallHit(angle) }
+}
+
+// Only these integer bearings return a measurement within the 6 m limit.
+// Never turn a miss or an out-of-range ray into a zero-distance sample.
+export function scanSweep(mj: MainModule, sim: Sim, box: boolean) {
+  const readings = Array.from({ length: 121 }, (_, i) =>
+    scan(mj, sim, i - 60, box)
+  )
+  const rows = readings.map(({ distance, expected, x, y }, i) => [
+    i - 60,
+    distance,
+    expected!.range,
+    x,
+    y,
+  ])
+  return { readings, rows }
 }

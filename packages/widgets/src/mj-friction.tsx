@@ -5,21 +5,34 @@ import { useMemo, useState } from "react"
 import {
   blockXml,
   frameSeconds,
+  frictionRow,
   lastFrame,
   pullBlock,
 } from "./mj-friction-model"
+import { LessonData } from "./lesson-data"
 import { useMjModel, usePlayback } from "./mj-shared"
 import { svgNum } from "./svg-number"
+
+const frictionColumns = [
+  { label: "시간", unit: "초", digits: 2 },
+  { label: "차이", unit: "mm", digits: 2 },
+  { label: "MuJoCo", unit: "m", digits: 4 },
+  { label: "이론", unit: "m", digits: 4 },
+]
 
 export default function Friction({ mj }: { mj: MainModule }) {
   const [pull, setPull] = useState(6)
   const [mu, setMu] = useState(0.5)
   const sim = useMjModel(mj, blockXml)
-  const { step, reset, controls } = usePlayback(lastFrame, frameSeconds)
+  const { step, reset, controls, setStep } = usePlayback(
+    lastFrame,
+    frameSeconds
+  )
   const result = useMemo(
     () => sim && pullBlock(mj, sim, pull, mu),
     [mj, sim, pull, mu]
   )
+  const rows = useMemo(() => result?.samples.map(frictionRow) ?? [], [result])
   if (!result) return null
   const { law, samples } = result
   const { time, distance, ideal } = samples[step]!
@@ -145,6 +158,14 @@ export default function Friction({ mj }: { mj: MainModule }) {
           두 위치의 차이 {(Math.abs(distance - ideal) * 1000).toFixed(2)} mm
         </div>
       </div>
+      <LessonData
+        title="블록 중심과 이론 위치는 언제 가장 멀리 떨어질까요?"
+        description="두 위치의 차이를 절댓값으로 표시합니다. 전체 표에서 각각의 이동 거리도 확인하세요."
+        columns={frictionColumns}
+        rows={rows}
+        step={step}
+        onSeek={setStep}
+      />
     </>
   )
 }

@@ -1,7 +1,7 @@
 import loadMujoco from "@mujoco/mujoco"
 import { it, expect } from "vitest"
 import reference from "../../kinematics/fixtures/friction.json"
-import { blockXml, pullBlock } from "../src/mj-friction-model"
+import { blockXml, frictionRow, pullBlock } from "../src/mj-friction-model"
 
 it("compares a sliding block with the Octave Coulomb reference and respects the threshold", async () => {
   const mj = await loadMujoco()
@@ -18,6 +18,17 @@ it("compares a sliding block with the Octave Coulomb reference and respects the 
     expect(result.samples.at(-1)).toMatchObject({ time: 1, ideal: 0.5 })
     // Native MuJoCo 4.2.0, after 150 settling steps and 500 steps under load.
     expect(result.samples.at(-1)!.distance).toBeCloseTo(0.50076772, 6)
+    const rows = result.samples.map(frictionRow)
+    expect(rows).toHaveLength(51)
+    const peak = rows.reduce((a, b) => (a[1]! >= b[1]! ? a : b))
+    expect(peak[0]).toBe(0.92)
+    expect(peak[1]).toBeCloseTo(0.88, 2)
+    expect(rows[50]).toEqual([
+      1,
+      expect.closeTo(0.76772, 4),
+      expect.closeTo(0.50076772, 6),
+      0.5,
+    ])
     expect(simulate(5, 0.5).samples.at(-1)!.distance).toBeCloseTo(0.00129171, 6)
     for (const p of [3, 5, 6]) {
       for (let i = 2; i <= 8; i++) {

@@ -1,6 +1,6 @@
 "use client"
 
-import { lazy, useEffect, useState } from "react"
+import { lazy, useCallback, useEffect, useMemo, useState } from "react"
 import {
   planar3rJointPoints,
   radToDeg,
@@ -15,16 +15,27 @@ import {
   lengths,
   modelXml,
   radians,
+  sampleStride,
   stepSeconds,
   type Arm,
   type ArmFrame,
   type Point,
 } from "./mujoco-model"
 import { loadMujoco } from "./mujoco-loader.mjs"
+import { LessonData } from "./lesson-data"
 import { ModelToggle } from "./model-toggle"
 import { svgCircle, svgPoints } from "./svg-number"
 
 const Scene = lazy(() => import("./mujoco-arm-scene"))
+const armColumns = [
+  { label: "시간", unit: "초", digits: 2 },
+  { label: "남은 거리", unit: "mm", digits: 4 },
+  { label: "x", unit: "m", digits: 4 },
+  { label: "y", unit: "m", digits: 4 },
+  { label: "θ1", unit: "°", digits: 2 },
+  { label: "θ2", unit: "°", digits: 2 },
+  { label: "θ3", unit: "°", digits: 2 },
+]
 const zero: JointAngles = [0, 0, 0]
 const preview: ArmFrame = {
   step: 0,
@@ -141,7 +152,7 @@ function ArmView({ frame, target }: { frame: ArmFrame; target: JointAngles }) {
 
 export function MujocoLab({ baseUrl = "/" }: { baseUrl?: string }) {
   const [degrees, setDegrees] = useState<JointAngles>(example)
-  const target = radians(degrees)
+  const target = useMemo(() => radians(degrees), [degrees])
   const goal = goalPoint(target)
   const [frame, setFrame] = useState<ArmFrame>(preview)
   const [playing, setPlaying] = useState(false)
@@ -149,6 +160,10 @@ export function MujocoLab({ baseUrl = "/" }: { baseUrl?: string }) {
   const [failed, setFailed] = useState(false)
   const [engine, setEngine] = useState<{ arm: Arm; version: string } | null>(
     null
+  )
+  const samples = useCallback(
+    () => (engine ? engine.arm.samples(target) : []),
+    [engine, target]
   )
   const assets = baseUrl + "mujoco/"
   const ended = frame.step === lastStep
@@ -177,7 +192,6 @@ export function MujocoLab({ baseUrl = "/" }: { baseUrl?: string }) {
   useEffect(() => {
     if (!playing || !engine) return
     const { arm } = engine
-    const command = radians(degrees)
     let previous = performance.now()
     let id: number
     function tick(now: number) {
@@ -186,7 +200,7 @@ export function MujocoLab({ baseUrl = "/" }: { baseUrl?: string }) {
       const steps = Math.floor(elapsed / (stepSeconds * 1000))
       if (steps > 0) {
         previous = now - (elapsed - steps * stepSeconds * 1000)
-        const next = arm.advance(steps, command)
+        const next = arm.advance(steps, target)
         setFrame(next)
         if (next.step === lastStep) {
           setPlaying(false)
@@ -197,7 +211,7 @@ export function MujocoLab({ baseUrl = "/" }: { baseUrl?: string }) {
     }
     id = requestAnimationFrame(tick)
     return () => cancelAnimationFrame(id)
-  }, [playing, engine, degrees])
+  }, [playing, engine, target])
 
   function reset(next: JointAngles) {
     setPlaying(false)
@@ -341,6 +355,20 @@ export function MujocoLab({ baseUrl = "/" }: { baseUrl?: string }) {
       <ModelToggle>
         <Scene angles={frame.angles} target={target} />
       </ModelToggle>
+      {engine && (
+        <LessonData
+          title="End-effector가 목표점에 가까워지다가 다시 멀어지나요?"
+          description="목표 각도를 고정한 채 0.05초마다 목표점까지의 거리를 구합니다. 재생 위치와 가장 가까운 시각의 표본을 표시합니다."
+          columns={armColumns}
+          rows={samples}
+          step={Math.round(frame.step / sampleStride)}
+          onSeek={(i) => {
+            setPlaying(false)
+            setFrame(engine.arm.seekSample(i, target))
+          }}
+          highlight="min"
+        />
+      )}
       <details>
         <summary>실습에 쓰인 MJCF 모델 보기</summary>
         <pre>

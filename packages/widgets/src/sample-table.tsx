@@ -1,5 +1,6 @@
 "use client"
 
+import { useMemo } from "react"
 import {
   createColumnHelper,
   createSortedRowModel,
@@ -7,27 +8,47 @@ import {
   tableFeatures,
   useTable,
 } from "@tanstack/react-table"
-import { formatServo, type ServoRow, type ServoViewProps } from "./servo-data"
+import {
+  displayX,
+  formatValue,
+  heading,
+  type Sample,
+  type SampleView,
+} from "./sample-data"
 
 const features = tableFeatures({
   rowSortingFeature,
   sortedRowModel: createSortedRowModel(),
 })
-const helper = createColumnHelper<typeof features, ServoRow>()
-const columns = helper.columns([
-  helper.accessor("time", { header: "시간 (s)" }),
-  helper.accessor("angle", { header: "MuJoCo (°)" }),
-  helper.accessor("ideal", { header: "이상적 (°)" }),
-  helper.accessor("delta", { header: "차이 (°)" }),
-])
-
-export default function ServoTable({ rows, step, onSeek }: ServoViewProps) {
+const helper = createColumnHelper<typeof features, Sample>()
+const getRowId = (row: Sample) => String(row.step)
+export default function SampleTable({
+  samples,
+  columns: fields,
+  step,
+  onSeek,
+  servo,
+  labels,
+}: SampleView) {
+  const columns = useMemo(() => {
+    // Keep the compact control comparison in its original order. A phone
+    // has space for at most three wider measurements in other experiments.
+    const indices = servo ? [0, 2, 3, 1] : fields.slice(0, 3).map((_, i) => i)
+    return helper.columns(
+      indices.map((i) =>
+        helper.accessor(
+          (row) => (i === 0 && labels ? row.label! : row.values[i]!),
+          { id: String(i), header: heading(fields[i]!) }
+        )
+      )
+    )
+  }, [fields, servo, labels])
   const table = useTable({
     features,
     columns,
-    data: rows,
-    getRowId: (row) => String(row.step),
-    initialState: { sorting: [{ id: "time", desc: false }] },
+    data: samples,
+    getRowId,
+    initialState: { sorting: labels ? [] : [{ id: "0", desc: false }] },
     enableMultiSort: false,
     enableSortingRemoval: false,
     sortDescFirst: false,
@@ -35,8 +56,8 @@ export default function ServoTable({ rows, step, onSeek }: ServoViewProps) {
 
   return (
     <>
-      <table className="summary">
-        <caption>주요 시점 비교</caption>
+      <table className="summary" data-servo={servo}>
+        <caption>{servo ? "주요 시점 비교" : "주요 값 비교"}</caption>
         <thead>
           {table.getHeaderGroups().map((group) => (
             <tr key={group.id}>
@@ -78,22 +99,40 @@ export default function ServoTable({ rows, step, onSeek }: ServoViewProps) {
         <tbody>
           {table.getRowModel().rows.map((row) => {
             const selected = row.original.step === step
-            const time = row.original.time.toFixed(2)
+            const first = fields[0]!
+            const value = displayX(row.original, first)
             return (
-              <tr key={row.id} className={selected ? "selected" : undefined}>
+              <tr
+                key={row.id}
+                data-step={row.original.step}
+                className={selected ? "selected" : undefined}
+              >
                 {row.getAllCells().map((cell) => (
                   <td key={cell.id}>
-                    {cell.column.id === "time" ? (
+                    {cell.column.id === "0" ? (
                       <button
                         type="button"
-                        aria-label={`${time}초로 이동`}
-                        aria-current={selected ? "time" : undefined}
+                        aria-label={
+                          servo
+                            ? `${value}초로 이동`
+                            : `${first.label} ${value}${first.unit ?? ""} 선택`
+                        }
+                        aria-current={
+                          selected
+                            ? first.unit === "초"
+                              ? "time"
+                              : true
+                            : undefined
+                        }
                         onClick={() => onSeek(row.original.step)}
                       >
-                        {time}
+                        {value}
                       </button>
                     ) : (
-                      formatServo(cell.getValue<number>())
+                      formatValue(
+                        cell.getValue<number>(),
+                        fields[Number(cell.column.id)]!.digits
+                      )
                     )}
                   </td>
                 ))}
@@ -117,6 +156,7 @@ export default function ServoTable({ rows, step, onSeek }: ServoViewProps) {
           line-height: 1.3;
         }
         caption {
+          color: #173350;
           text-align: left;
           font-weight: 700;
           padding-bottom: 0.4rem;
@@ -146,7 +186,7 @@ export default function ServoTable({ rows, step, onSeek }: ServoViewProps) {
           background: #edf5fd;
           font-size: inherit;
         }
-        .summary th:nth-child(2) {
+        .summary[data-servo] th:nth-child(2) {
           width: 31%;
         }
         .summary th button {

@@ -8,6 +8,7 @@ import {
   controlSpeeds,
   firstColumn,
   hingeRun,
+  rotationSamples,
   hingeXml,
   last,
 } from "../src/mj-hinge-model"
@@ -74,5 +75,29 @@ it("applies the first one-second commands to a finite-gain velocity servo", () =
       expect(f.speed).toBeCloseTo(v, 7)
       expect(f.angle).toBeCloseTo(4 + speed * f.time - v / 4, 7)
     }
+  }
+})
+
+it("shows the hidden z component of the first rotation matrix column", () => {
+  for (const speed of [0, 30, -30, 360]) {
+    const rows = rotationSamples(run("matrix-exponential", speed), true)
+    expect(rows).toHaveLength(101)
+    for (const [i, [t, z, angle, x, y]] of rows.entries()) {
+      const theta = (speed * i) / 100
+      expect(t).toBeCloseTo(i / 100, 11)
+      expect(angle).toBeCloseTo(theta, 10)
+      expect([x, y, z]).toEqual(
+        firstColumn(theta).map((v) => expect.closeTo(v, 10))
+      )
+    }
+  }
+})
+it("separates opposite midpoints while keeping the same endpoint for both arcs", () => {
+  for (const [i, speed] of arcSpeeds.entries()) {
+    const rows = rotationSamples(run("non-euclidean", speed), false)
+    expect(rows[50]![1]).toBeCloseTo(i === 0 ? -1 : 1, 10)
+    expect(rows[100]![1]).toBeCloseTo(Math.cos((170 * Math.PI) / 180), 10)
+    expect(rows[100]![2]).toBeCloseTo(i === 0 ? 190 : -170, 10)
+    expect(rows[100]![3]).toBeCloseTo(Math.sin((-170 * Math.PI) / 180), 10)
   }
 })
