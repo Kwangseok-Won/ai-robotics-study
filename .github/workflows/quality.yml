@@ -1,0 +1,92 @@
+name: Project checks
+
+on:
+  pull_request:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+env:
+  TURBO_TELEMETRY_DISABLED: "1"
+  NEXT_TELEMETRY_DISABLED: "1"
+
+jobs:
+  verify:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
+        with:
+          fetch-depth: 0
+          persist-credentials: false
+      - uses: pnpm/action-setup@73e46992e05b19abd31f2f3c20e0e7370d762115 # v6
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7
+        with:
+          node-version: 26
+          cache: pnpm
+      - uses: astral-sh/setup-uv@36300bab3f61b84e19f32b6bd26b7897f3c7e951 # v10.4.2
+        with:
+          version: "0.13.9"
+          python-version: "3.12"
+      - run: pnpm install --frozen-lockfile
+      - name: Check only the commits introduced by the PR
+        if: github.event_name == 'pull_request'
+        env:
+          BASE_SHA: ${{ github.event.pull_request.base.sha }}
+          HEAD_SHA: ${{ github.event.pull_request.head.sha }}
+        run: pnpm commitlint --from "$BASE_SHA" --to "$HEAD_SHA" --verbose
+      - run: uvx pre-commit@4.7.0 run --all-files
+      - name: Reproduce the search contract and client
+        run: |
+          pnpm generate:api
+          git diff --exit-code HEAD -- tools/search/openapi.json packages/widgets/src/generated/search
+          test -z "$(git ls-files --others --exclude-standard -- packages/widgets/src/generated/search)"
+      - run: pnpm lint:api
+      - run: pnpm test:api
+      - name: Reject breaking changes to the published search contract
+        if: github.event_name == 'pull_request'
+        env:
+          BASE_SHA: ${{ github.event.pull_request.base.sha }}
+        run: |
+          git cat-file -e "$BASE_SHA^{commit}"
+          if ! git cat-file -e "$BASE_SHA:tools/search/openapi.json" 2>/dev/null; then
+            echo "First OpenAPI export. There is no previous contract."
+            exit 0
+          fi
+          git show "$BASE_SHA:tools/search/openapi.json" > "$RUNNER_TEMP/base.json"
+          curl --fail --silent --show-error --location --retry 3 --proto '=https' \
+            https://github.com/oasdiff/oasdiff/releases/download/v1.46.0/oasdiff_1.46.0_linux_amd64.tar.gz \
+            -o "$RUNNER_TEMP/oasdiff.tar.gz"
+          echo "f426537c8798109d096d2b72e63b02bfcc1de03f3b732c215032b872f76b39c9  $RUNNER_TEMP/oasdiff.tar.gz" | sha256sum -c -
+          tar -xzf "$RUNNER_TEMP/oasdiff.tar.gz" -C "$RUNNER_TEMP" oasdiff
+          "$RUNNER_TEMP/oasdiff" breaking "$RUNNER_TEMP/base.json" tools/search/openapi.json --allow-external-refs=false --fail-on ERR
+      - run: pnpm test
+      - run: pnpm typecheck
+      - run: pnpm lint
+      - run: pnpm format:check
+      - name: Check lesson sources and Markdown
+        run: |
+          python3 tools/sources/check_sources.py
+          python3 tools/lessons/check_tildes.py
+      - name: Build both static sites at the project Pages path
+        env:
+          STATIC_EXPORT: "1"
+          BASE_PATH: /${{ github.event.repository.name }}
+          DOCS_BASE_URL: /${{ github.event.repository.name }}/docusaurus/
+          DOCUSAURUS_URL: /${{ github.event.repository.name }}/docusaurus/lessons/
+          NEXTJS_URL: /${{ github.event.repository.name }}/lessons/
+        run: |
+          pnpm build
+          test -s apps/web/out/lessons/index.html
+          test -s apps/docs/build/lessons/index.html
+
+  megalinter:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
+        with:
+          persist-credentials: false
+      - uses: oxsecurity/megalinter/flavors/ci_light@f2fe8c1cba37091848df3e524066c8c23ef353ed # v10.2.0

@@ -1,10 +1,8 @@
 """Run with python3 -B -m unittest discover -s tools/search."""
 
-import http.client
 import json
 import os
 import ssl
-import threading
 import unittest
 from unittest.mock import Mock, patch
 
@@ -104,48 +102,3 @@ class OpenSearchTests(unittest.TestCase):
         result["timed_out"] = True
         with self.assertRaises(RuntimeError):
             data.search("RRRP")
-
-
-class SearchApiTests(unittest.TestCase):
-    def setUp(self):
-        self.server = search.ThreadingHTTPServer(("127.0.0.1", 0), search.SearchHandler)
-        self.server.lessons = Mock()
-        self.addCleanup(self.server.server_close)
-        self.addCleanup(self.server.shutdown)
-        threading.Thread(
-            target=self.server.serve_forever, args=(0.02,), daemon=True
-        ).start()
-
-    def post(self, body, path="/api/lesson-search", mime="application/json"):
-        connection = http.client.HTTPConnection(*self.server.server_address, timeout=2)
-        try:
-            connection.request(
-                "POST", path, search.encode(body), {"Content-Type": mime}
-            )
-            response = connection.getresponse()
-            self.assertIsNone(response.getheader("Access-Control-Allow-Origin"))
-            return response.status, response.read()
-        finally:
-            connection.close()
-
-    @patch.object(search.SearchHandler, "log_message")
-    def test_rejects_invalid_request_before_calling_cluster(self, _log):
-        for body in (
-            [],
-            {"q": {}},
-            {"q": " "},
-            {"q": "a" * (search.MAX_QUERY_LENGTH + 1)},
-            {"q": "x", "size": 10},
-        ):
-            self.assertEqual(self.post(body)[0], 400)
-        self.assertEqual(self.post({"q": "x" * 1024})[0], 413)
-        self.assertEqual(self.post({"q": "x"}, "/_search")[0], 404)
-        self.assertEqual(self.post({"q": "x"}, mime="text/plain")[0], 415)
-        self.server.lessons.search.assert_not_called()
-
-    @patch.object(search.SearchHandler, "log_message")
-    def test_serves_only_results_and_hides_errors(self, _log):
-        self.server.lessons.search.return_value = [ROW]
-        self.assertEqual(self.post({"q": "로봇 팔"}), (200, search.encode([ROW])))
-        self.server.lessons.search.side_effect = OSError("sensitive connection data")
-        self.assertEqual(self.post({"q": "RRRP"}), (503, b"null"))

@@ -3,9 +3,22 @@ packages:
   - "packages/*"
 
 allowBuilds:
+  "@scarf/scarf": false
   esbuild: true
   sharp: true
   unrs-resolver: true
   msw: false
   "@swc/core": false
   core-js: false
+
+# The plugin imports these helpers at runtime without declaring them.
+packageExtensions:
+  "eslint-plugin-drizzle@0.2.3":
+    dependencies:
+      "@typescript-eslint/utils": "8.76.0"
+
+# Keep the generator on patched versions until its exact pins catch up.
+overrides:
+  "@hey-api/shared@0.5.0>cross-spawn": "7.1.2"
+  "@hey-api/shared@0.5.0>semver": "7.8.6"
+  "@hey-api/json-schema-ref-parser@1.4.4>js-yaml": "4.3.2"

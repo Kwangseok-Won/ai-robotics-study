@@ -39,7 +39,7 @@ jobs:
       - run: pnpm install --frozen-lockfile
       - name: Test the kinematics against the Octave reference values, the widget SVG and the display settings
         run: pnpm test
-      - name: Test the OpenSearch client and search API without a cluster
+      - name: Test the standalone OpenSearch client without a cluster
         run: python3 -B -m unittest discover -s tools/search
       - name: Check that every site cited in a lesson is in the source list
         run: python3 tools/sources/check_sources.py

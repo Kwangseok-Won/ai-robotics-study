@@ -14,7 +14,8 @@
   },
   "scripts": {
     "test": "vitest run",
-    "typecheck": "tsc --noEmit"
+    "typecheck": "tsc --noEmit",
+    "generate:search": "openapi-ts && prettier --write src/generated/search"
   },
   "dependencies": {
     "@codemirror/commands": "^6.11.2",
@@ -33,17 +34,20 @@
     "ag-grid-react": "37.0.0",
     "github-slugger": "^2.0.0",
     "gray-matter": "^4.0.3",
+    "ky": "^1.14.3",
     "mdast-util-from-markdown": "^2.1.0",
     "mdast-util-to-string": "^4.0.0",
     "styled-jsx": "5.1.6",
     "three": "^0.187.0",
     "unist-util-visit": "^5.2.0",
-    "unist-util-visit-parents": "^6.1.0"
+    "unist-util-visit-parents": "^6.1.0",
+    "zod": "^4.6.7"
   },
   "peerDependencies": {
     "react": ">=19"
   },
   "devDependencies": {
+    "@hey-api/openapi-ts": "0.99.0",
     "@mdx-js/mdx": "^3.1.1",
     "@types/hast": "3.0.5",
     "@types/mdast": "4.0.4",

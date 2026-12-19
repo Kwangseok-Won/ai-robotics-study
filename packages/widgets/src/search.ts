@@ -1,37 +1,39 @@
+import type { SearchSection } from "./generated/search"
 import limits from "./search-limits.json"
+
+export type { SearchSection }
 
 // Keep browser search, status text and the optional OpenSearch service in sync.
 export const SEARCH_LIMIT = limits.maxResults
 export const MAX_QUERY_LENGTH = limits.maxQueryLength
 
-// This is the public data contract for both the static file and the search API.
+// Load Ky and the generated validators only on the first search. A new query
+// can cancel its POST but should reuse any in-flight static index download.
+export function createLessonSearch(baseUrl: string, remote: boolean) {
+  let local: Promise<ReturnType<typeof localSearch>> | undefined
+  return async (query: string, signal: AbortSignal) => {
+    const { fetchIndex, searchLessons } = await import("./search-client")
+    signal.throwIfAborted()
+    if (remote) {
+      try {
+        return { items: await searchLessons(query, signal), fallback: false }
+      } catch {
+        signal.throwIfAborted()
+      }
+    }
+    local ??= fetchIndex(baseUrl)
+      .then(localSearch)
+      .catch((error) => {
+        local = undefined
+        throw error
+      })
+    const search = await local
+    signal.throwIfAborted()
+    return { items: search(query), fallback: remote }
+  }
+}
+
 // Build the link here so a search response cannot send a reader off site.
-export interface SearchSection {
-  slug: string
-  title: string
-  heading: string
-  anchor: string
-  text: string
-}
-
-export function parseSections(value: unknown): SearchSection[] {
-  if (
-    !Array.isArray(value) ||
-    !value.every(
-      (s) =>
-        s &&
-        typeof s.slug === "string" &&
-        /^[a-z0-9-]*$/.test(s.slug) &&
-        typeof s.anchor === "string" &&
-        typeof s.heading === "string" &&
-        typeof s.title === "string" &&
-        typeof s.text === "string"
-    )
-  )
-    throw new Error("Invalid lesson index")
-  return value
-}
-
 export function lessonUrl(base: string, { slug, anchor }: SearchSection) {
   return (
     base +

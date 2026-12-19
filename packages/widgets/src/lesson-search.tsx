@@ -1,13 +1,19 @@
 "use client"
 
-import { useEffect, useId, useRef, useState, type KeyboardEvent } from "react"
+import {
+  useEffect,
+  useId,
+  useMemo,
+  useRef,
+  useState,
+  type KeyboardEvent,
+} from "react"
 import {
   SEARCH_LIMIT,
   MAX_QUERY_LENGTH,
   highlighted,
   lessonUrl,
-  localSearch,
-  parseSections,
+  createLessonSearch,
   terms,
   type SearchSection,
 } from "./search"
@@ -19,20 +25,11 @@ type Result = {
   failed?: boolean
 }
 
-async function read(url: string, options: RequestInit) {
-  const response = await fetch(url, {
-    mode: "same-origin",
-    redirect: "error",
-    ...options,
-  })
-  if (!response.ok) throw new Error("Search unavailable")
-  return parseSections(await response.json())
-}
-
-// Static builds never send a search term to the host. Keep a single in-flight
-// index request even when the reader continues typing on a slow connection.
 function useResults(baseUrl: string, remote: boolean, query: string) {
-  const local = useRef<Promise<ReturnType<typeof localSearch>> | null>(null)
+  const search = useMemo(
+    () => createLessonSearch(baseUrl, remote),
+    [baseUrl, remote]
+  )
   const [result, setResult] = useState<Result>()
   const [retry, setRetry] = useState(0)
   useEffect(() => {
@@ -40,31 +37,10 @@ function useResults(baseUrl: string, remote: boolean, query: string) {
     const controller = new AbortController()
     const { signal } = controller
     async function lookup() {
-      if (remote) {
-        const timeout = AbortSignal.timeout(5000)
-        try {
-          const items = await read("/api/lesson-search", {
-            method: "POST",
-            headers: { "Content-Type": "application/json" },
-            body: JSON.stringify({ q: query }),
-            signal: AbortSignal.any([signal, timeout]),
-          })
-          if (!signal.aborted)
-            setResult({ query, items: items.slice(0, SEARCH_LIMIT) })
-          return
-        } catch {
-          if (signal.aborted) return
-        }
-      }
       try {
-        local.current ??= read(baseUrl + "lesson-search.json", {
-          signal: AbortSignal.timeout(15000),
-        }).then(localSearch)
-        const search = await local.current
-        if (!signal.aborted)
-          setResult({ query, items: search(query), fallback: remote })
+        const result = await search(query, signal)
+        if (!signal.aborted) setResult({ query, ...result })
       } catch {
-        local.current = null
         if (!signal.aborted) setResult({ query, items: [], failed: true })
       }
     }
@@ -73,7 +49,7 @@ function useResults(baseUrl: string, remote: boolean, query: string) {
       controller.abort()
       window.clearTimeout(timer)
     }
-  }, [baseUrl, remote, query, retry])
+  }, [search, remote, query, retry])
   return {
     result: result?.query === query ? result : undefined,
     retry: () => {

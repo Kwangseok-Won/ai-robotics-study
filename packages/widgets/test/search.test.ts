@@ -4,9 +4,9 @@ import {
   highlighted,
   lessonUrl,
   localSearch,
-  parseSections,
   terms,
 } from "../src/search"
+import { parseSections } from "../src/search-client"
 const page = {
   slug: "yolo-robot-arm",
   title: "YOLO 로봇 팔",

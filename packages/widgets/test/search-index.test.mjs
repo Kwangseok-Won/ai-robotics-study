@@ -12,11 +12,16 @@ import { expect, it } from "vitest"
 
 import { buildSearchIndex } from "../src/search-index.mjs"
 import { localSearch } from "../src/search"
+import { parseSections } from "../src/search-client"
 
 const lessons = fileURLToPath(
   new URL("../../../content/lessons/", import.meta.url)
 )
 const index = buildSearchIndex(lessons)
+
+it("uses the API section schema for every entry of the full static index", () => {
+  expect(parseSections(index)).toEqual(index)
+})
 
 it("links the symbol guide in each practical lesson to the same fragment", () => {
   const guides = index.filter((record) => record.heading === "수식과 기호 읽기")

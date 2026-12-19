@@ -1,0 +1,8 @@
+# ci_light runs independently of the project's pnpm and Python environments.
+ENABLE_LINTERS: [BASH_SHELLCHECK, JSON_JSONLINT]
+BASH_SHELLCHECK_ARGUMENTS: ["--severity=warning"]
+JSON_JSONLINT_FILTER_REGEX_INCLUDE: '(^|/)(package|openapi|search-limits|turbo|\.ncurc)\.json$'
+APPLY_FIXES: none
+GITHUB_COMMENT_REPORTER: false
+GITHUB_STATUS_REPORTER: false
+VALIDATE_ALL_CODEBASE: true
