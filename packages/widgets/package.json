@@ -32,6 +32,7 @@
     "@workspace/kinematics": "workspace:*",
     "ag-grid-community": "37.0.0",
     "ag-grid-react": "37.0.0",
+    "fflate": "0.8.4",
     "github-slugger": "^2.0.0",
     "gray-matter": "^4.0.3",
     "ky": "^1.14.3",

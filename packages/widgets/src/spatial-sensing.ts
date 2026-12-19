@@ -11,6 +11,7 @@ import {
   kalmanUpdate,
 } from "@workspace/kinematics/kalman-filter"
 import { gate95, innovationDistance } from "@workspace/kinematics/mahalanobis"
+import { warehousePath } from "@workspace/kinematics/opennav"
 import {
   corridorDefault,
   corridorUpdate,
@@ -32,6 +33,27 @@ import type { Experiment, Point, Stroke, Tone } from "./spatial-types"
 
 function line(tone: Tone, ...points: Point[]): Stroke {
   return { tone, points }
+}
+
+function wireBox(
+  tone: Tone,
+  [left, bottom]: [number, number],
+  [right, top]: [number, number],
+  height: number
+): Stroke[] {
+  const corners = [
+    [left, bottom],
+    [right, bottom],
+    [right, top],
+    [left, top],
+  ] as const
+  const rim = (z: number) =>
+    line(tone, ...[...corners, corners[0]].map(([x, y]): Point => [x, y, z]))
+  return [
+    rim(0),
+    rim(height),
+    ...corners.map(([x, y]) => line(tone, [x, y, 0], [x, y, height])),
+  ]
 }
 
 function loop(tone: Tone, point: (c: number, s: number) => Point): Stroke {
@@ -63,6 +85,48 @@ const appleRay = pixelRay(
 )
 
 export const sensing = {
+  opennav: {
+    title: "선반과 카트를 돌아가는 11 m 경로",
+    target: "로봇 중심을 바닥에 투영한 점",
+    control: "경로에서 이동한 거리",
+    unit: "m",
+    min: 0,
+    max: 11,
+    step: 1,
+    initial: 0,
+    presets: [0, 5, 11],
+    at(distance) {
+      // Each segment joins the centers of two adjacent 1 m cells.
+      const path = warehousePath(true).map(([x, y]): Point => [x, y, 0])
+      const focus = path[distance]!
+      return {
+        center: [5, 3.5, 0.75],
+        radius: 6.2,
+        focus,
+        dots: path
+          .filter((p) => p !== focus)
+          .map((at) => ({
+            at,
+            tone: "teal",
+            kind: "point",
+          })),
+        strokes: [
+          line(
+            "slate",
+            [0, 0, 0],
+            [10, 0, 0],
+            [10, 7, 0],
+            [0, 7, 0],
+            [0, 0, 0]
+          ),
+          ...wireBox("blue", [4, 2], [6, 5], 1.5),
+          ...wireBox("red", [4, 5], [5, 6], 0.75),
+          line("teal", ...path),
+        ],
+        result: `위치 (${focus[0]}, ${focus[1]}) m · 남은 경로 ${path.length - 1 - distance} m`,
+      }
+    },
+  },
   "rviz-gazebo": {
     title: "같은 벽을 향하는 다섯 광선",
     target: "선택한 광선과 벽의 교점",
@@ -80,17 +144,6 @@ export const sensing = {
       const coordinates = ray.world.map((v) => Number(v.toFixed(4))).join(", ")
       // Draw the actual 0.60 × 0.45 × 0.30 m body and laser mount. Crop
       // the wall face to the central four metres around the scan fan.
-      const corners = [
-        [0.7, 0.775],
-        [1.3, 0.775],
-        [1.3, 1.225],
-        [0.7, 1.225],
-      ] as const
-      const rim = (height: number) =>
-        line(
-          "blue",
-          ...[...corners, corners[0]].map(([e, n]): Point => [e, n, height])
-        )
       return {
         center: [2.6, 1, 0.65],
         radius: 2.6,
@@ -114,9 +167,7 @@ export const sensing = {
             [wallX, -1, 1.5],
             [wallX, -1, 0]
           ),
-          rim(0),
-          rim(0.3),
-          ...corners.map(([e, n]) => line("blue", [e, n, 0], [e, n, 0.3])),
+          ...wireBox("blue", [0.7, 0.775], [1.3, 1.225], 0.3),
           line("violet", [origin[0], origin[1], 0.3], origin),
           ...rays.map((r) => line(r === ray ? "red" : "teal", origin, r.world)),
         ],

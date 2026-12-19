@@ -1,0 +1,13 @@
+# Open rectangle west of the shelf. Ask for swaths only, without turns.
+frame_id: map
+use_gml_file: false
+generate_headland: false
+generate_route: false
+generate_path: false
+polygons:
+  - coordinates:
+      - { axis1: 0.5, axis2: 0.5 }
+      - { axis1: 3.5, axis2: 0.5 }
+      - { axis1: 3.5, axis2: 6.5 }
+      - { axis1: 0.5, axis2: 6.5 }
+      - { axis1: 0.5, axis2: 0.5 }

@@ -26,6 +26,8 @@ import { SVG_DECIMALS } from "../src/svg-number"
 // These models use none of the Math methods patched below. Importing the
 // whole kinematics package used to count an unrelated Math.tan in friction.ts.
 const ARITHMETIC_SVG = {
+  CoverageRows: async () => (await import("../src/opennav-lab")).CoverageRows,
+  OpenNavLab: async () => (await import("../src/opennav-lab")).OpenNavLab,
   AreaLab: async () => (await import("../src/area-lab")).AreaLab,
   NormLab: async () => (await import("../src/norm-probability")).NormLab,
   RiccatiPoles: async () => (await import("../src/riccati-poles")).RiccatiPoles,
@@ -103,6 +105,10 @@ const WIDGETS: Record<string, () => Promise<ComponentType>> = {
 
 /** The other widgets the lessons use, rendered as the lessons render them. */
 const DRAWS_NO_SVG: Record<string, () => Promise<ReactElement>> = {
+  OpenNavFiles: async () => {
+    const { OpenNavFiles } = await import("../src/opennav-files")
+    return <OpenNavFiles />
+  },
   GeoLiteLookup: async () => {
     const { GeoLiteLookup } = await import("../src/geolite-lookup")
     return <GeoLiteLookup />

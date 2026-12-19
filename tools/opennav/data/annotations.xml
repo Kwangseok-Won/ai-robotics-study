@@ -1,0 +1,27 @@
+<?xml version='1.0' encoding='utf-8'?>
+<annotations>
+  <version>1.1</version>
+  <meta>
+    <task>
+      <name>warehouse</name>
+      <size>1</size>
+      <mode>annotation</mode>
+      <labels>
+        <label>
+          <name>shelf</name>
+          <type>rectangle</type>
+          <attributes />
+        </label>
+        <label>
+          <name>cart</name>
+          <type>rectangle</type>
+          <attributes />
+        </label>
+      </labels>
+    </task>
+  </meta>
+  <image id="0" name="warehouse.png" width="1000" height="700">
+    <box label="shelf" source="manual" occluded="0" xtl="400" ytl="200" xbr="600" ybr="500" z_order="0" />
+    <box label="cart" source="manual" occluded="0" xtl="400" ytl="100" xbr="500" ybr="200" z_order="0" />
+  </image>
+</annotations>
