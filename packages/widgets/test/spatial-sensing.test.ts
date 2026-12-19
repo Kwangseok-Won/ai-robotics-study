@@ -1,6 +1,32 @@
 import { expect, it } from "vitest"
+import warehouse from "../../kinematics/fixtures/opennav.json"
 import scans from "../../kinematics/fixtures/rviz-gazebo.json"
 import { sensing } from "../src/spatial-sensing"
+
+it("follows the cart detour and draws both warehouse footprints at their real heights", () => {
+  const lab = sensing.opennav
+  expect(lab.max).toBe(warehouse.withCart)
+  expect(lab.at(0).focus).toEqual([...warehouse.start, 0])
+  expect(lab.at(lab.max).focus).toEqual([...warehouse.goal, 0])
+  const middle = lab.at(5)
+  expect(middle.focus).toEqual([4.5, 6.5, 0])
+  expect(middle.result).toContain("남은 경로 6 m")
+  const route = middle.strokes.find((s) => s.tone === "teal")!.points
+  for (const [i, position] of route.entries())
+    expect(lab.at(i).focus).toEqual(position)
+  for (const [color, box, height] of [
+    ["red", warehouse.cart, 0.75],
+    ["blue", warehouse.shelf, 1.5],
+  ] as const) {
+    const corners = middle.strokes
+      .filter((s) => s.tone === color)
+      .flatMap((s) => s.points)
+    for (const point of box.world) {
+      expect(corners).toContainEqual([...point, 0])
+      expect(corners).toContainEqual([...point, height])
+    }
+  }
+})
 
 it("selects each reference wall hit without moving the mounted laser or the other beams", () => {
   const lab = sensing["rviz-gazebo"]

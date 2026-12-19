@@ -1,6 +1,7 @@
 * text=auto eol=lf
 *.sh text eol=lf
 *.png binary
+*.pgm binary
 *.jpg binary
 *.pdf binary
 *.mmdb binary

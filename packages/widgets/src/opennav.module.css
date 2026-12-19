@@ -1,0 +1,73 @@
+.head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.5rem;
+  margin-bottom: 0.7rem;
+}
+.map {
+  display: block;
+  width: 100%;
+  max-width: 37rem;
+  margin: 0.8rem auto;
+}
+.options,
+.files {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 8rem), 1fr));
+  gap: 0.45rem;
+  margin: 0.8rem 0;
+}
+.report {
+  background: var(--panel-bg);
+  border-radius: 0.6rem;
+  padding: 0.75rem;
+  line-height: 1.6;
+}
+.report strong,
+.verify strong {
+  color: var(--accent-text);
+  font-size: 1.08rem;
+}
+.files a {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  min-height: 4rem;
+  border: 1px solid var(--panel-border);
+  border-radius: 0.65rem;
+  background: var(--button-bg);
+  color: inherit;
+  text-decoration: none;
+  padding: 0.4rem;
+}
+.files a:hover {
+  background: var(--active-bg);
+}
+.files a span {
+  font-size: 0.85rem;
+  text-decoration: underline;
+}
+.verify {
+  display: grid;
+  gap: 0.5rem;
+  grid-template-columns: minmax(0, 1fr);
+}
+.verify input {
+  display: block;
+  color: inherit;
+  margin: 0.4rem 0;
+  max-width: 100%;
+  font-size: inherit;
+}
+.verify input::file-selector-button {
+  padding: 0.6rem;
+  border-radius: 0.5rem;
+  color: var(--accent-text);
+  background: var(--active-bg);
+  border: 1px solid var(--panel-border);
+  min-height: 44px;
+  cursor: pointer;
+}

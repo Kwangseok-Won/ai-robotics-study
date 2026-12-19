@@ -2,6 +2,10 @@
 
 마지막 갱신: 2026-12-15 16:40 KST. 작업자: Claude Code 클라우드 세션.
 
+## Open Navigation과 창고 점검 실습 (2026-12-19)
+
+[새 수업](content/lessons/opennav.mdx)에서는 같은 창고를 CVAT 영상 주석, CloudCompare의 Point Cloud, Nav2 지도에서 찾아봅니다. 카트 관측을 얼마 동안 유지하는지에 따라 경로가 어떻게 바뀌는지 비교합니다. [PC 실습](tools/opennav/README.md)은 합성 자료를 사용합니다.
+
 ## Gazebo와 RViz에서 LiDAR 관측 비교 (2026-12-19)
 
 [새 수업](content/lessons/rviz-gazebo.mdx)에서 같은 다섯 광선을 Gazebo의 월드와 RViz의 고정 좌표계에서 비교합니다. 센서가 측정한 값과 ROS 2를 거쳐 표시된 점을 구분합니다. PC용 [예제 파일](tools/rviz-gazebo/README.md)은 ROS 2 Lyrical과 Gazebo Jetty 기준입니다.

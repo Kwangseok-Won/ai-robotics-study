@@ -15,6 +15,8 @@ import { WrenchCone } from "@workspace/widgets/wrench-cone"
 import { LessonTitle } from "@workspace/widgets/lesson-title"
 import { GeoLiteLookup } from "@workspace/widgets/geolite-lookup"
 import { SpatialLab, type SpatialLesson } from "@workspace/widgets/spatial-lab"
+import { OpenNavFiles } from "@workspace/widgets/opennav-files"
+import { CoverageRows, OpenNavLab } from "@workspace/widgets/opennav-lab"
 import { RvizGazebo } from "@workspace/widgets/rviz-gazebo"
 import { RobotDigitalTwin } from "@workspace/widgets/robot-digital-twin"
 import { LessonCode } from "@workspace/widgets/lesson-code"
@@ -73,6 +75,13 @@ export default {
     lesson: SpatialLesson
   }) {
     return <SpatialLab lesson={lesson} baseUrl={useBaseUrl("/")} />
+  },
+  CoverageRows,
+  OpenNavLab: function NavigationLab() {
+    return <OpenNavLab baseUrl={useBaseUrl("/")} />
+  },
+  OpenNavFiles: function NavigationFiles() {
+    return <OpenNavFiles baseUrl={useBaseUrl("/")} />
   },
   RvizGazebo,
   RobotDigitalTwin: function DigitalTwinLesson() {

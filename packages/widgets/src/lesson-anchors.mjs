@@ -6,6 +6,19 @@ import GithubSlugger from "github-slugger"
 // Keep these public names stable even when the Korean wording changes.
 const names = new Map(
   Object.entries({
+    "open-navigation과-nav2": "opennav",
+    "실습-1-짧아진-길을-따라가-보기": "warehouse",
+    "실습-2-영상과-point-cloud를-같은-지도에-놓기": "files",
+    "cvat에서-카트-상자-확인하기": "cvat",
+    "cloudcompare에서-바닥-걸러내기": "cloudcompare",
+    "영상의-세로-좌표를-뒤집는-이유": "pixels-to-map",
+    "거리가-9-m에서-11-m로-늘어나는-이유": "detour",
+    "mujoco로-경로의-충돌-검사하기": "mujoco-contact",
+    "opennav-coverage로-구역-전체-훑기": "coverage",
+    "open-navigation의-프로젝트-연결하기": "projects",
+    "ros-2에서-창고-경로만-계산하기": "nav2",
+    "창고의-점과-상자를-ros-2로-보내기": "perception",
+    "이동-기록이-없을-때-지도-만들기": "mapping",
     "rviz와-gazebo": "rviz-gazebo",
     "실습-1-같은-벽을-두-화면에서-보기": "wall-scan",
     "거리-다섯-개가-점-다섯-개가-되는-과정": "laser-scan",

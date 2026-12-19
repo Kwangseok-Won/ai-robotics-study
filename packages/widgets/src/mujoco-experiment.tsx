@@ -35,6 +35,7 @@ export const experiments = {
   "cylindrical-coordinates": () => import("./mj-cylindrical"),
   "robot-digital-twin": () => import("./mj-twin"),
   "rviz-gazebo": () => import("./mj-rviz"),
+  opennav: () => import("./mj-opennav"),
   "spherical-coordinates": () => import("./mj-spherical"),
   riccati: () => import("./mj-riccati"),
   "determinant-gradient": () => import("./mj-math"),
