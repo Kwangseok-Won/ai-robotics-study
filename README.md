@@ -204,6 +204,35 @@ pnpm exec turbo telemetry status               # Status: Disabled
 pnpm --filter web exec next telemetry status   # Status: Disabled
 ```
 
+### 2.1 의존성 업데이트 후보 확인
+
+저장소 루트에서 [npm-check-updates](https://www.npmjs.com/package/npm-check-updates#config-file)를 실행합니다. [공통 설정](.ncurc.json)에 따라 루트와 pnpm 워크스페이스(workspace)의 각 `package.json`을 읽습니다. 다음 명령은 npm 레지스트리에 접속해 후보만 보여 줍니다. 파일을 고치거나 패키지를 설치하지 않습니다.
+
+```bash
+pnpm deps:check                         # Within the declared version ranges
+pnpm deps:latest                        # Include pinned versions and major upgrades
+pnpm deps:latest --filter next          # Check just Next.js
+```
+
+예를 들어 `next`를 `16.4.6`으로 고정했다면 `deps:check`는 새 버전을 제안하지 않습니다. `deps:latest`에서는 더 높은 버전도 볼 수 있습니다. 왼쪽 값은 `package.json`에 적힌 범위입니다. 실제 설치 버전은 `pnpm --filter web list next`로 확인합니다. 내부 패키지(`@workspace/*`), 피어 의존성(peer dependency), pnpm 자체는 두 명령에서 제외합니다.
+
+프로젝트의 Node.js 20.9 기준을 유지하려고 npm-check-updates 20을 사용합니다. 업데이트를 적용할 때는 도구가 안내하는 일괄 변경 옵션(`-u`)의 범위를 먼저 확인합니다. 특히 `turbo`, `eslint-plugin-turbo`, `@turbo/gen`과 `turbo.json`의 스키마 버전은 함께 맞춥니다.
+
+### 2.2 브라우저 빌드 대상 확인
+
+[Browserslist](https://www.npmjs.com/package/browserslist)는 각 사이트의 쿼리(query)를 브라우저와 버전 목록으로 바꿉니다.
+
+```bash
+pnpm browsers:web                       # Next.js
+pnpm browsers:docs                      # Docusaurus
+pnpm browsers:docs --env=development    # Docusaurus development targets
+pnpm browsers:web --coverage=KR         # Estimated usage share in South Korea
+```
+
+[Next.js 설정](apps/web/package.json)은 Chrome·Edge·Firefox 111 이상과 Safari 16.4 이상을 기준으로 합니다. 모바일용 Chrome과 iOS Safari도 포함합니다. [Docusaurus 설정](apps/docs/package.json)은 배포용으로 세계 사용률이 0.5%를 넘는 버전 중 지원이 끝난 브라우저와 Opera Mini를 제외합니다. 개발용으로는 Chrome·Firefox의 최근 3개 버전과 Safari의 최근 5개 버전을 씁니다.
+
+목록과 사용률은 브라우저 데이터의 갱신 시점에 따라 달라집니다. Next.js에 내장된 데이터와 명령줄 도구의 데이터도 다를 수 있습니다. 실제 기기에서 MuJoCo나 3D 실습이 작동하는지는 WebAssembly와 WebGL 지원 여부까지 확인합니다.
+
 ## 3. Octave와 Scilab 예제 실행
 
 두 사이트 모두 예제 코드를 처음에 접어 둡니다. 파일 이름을 누르면 [CodeMirror 6](https://codemirror.net/)로 코드를 읽고 복사할 수 있습니다. **편집**을 눌러 수정한 코드는 이 페이지에서만 유지됩니다. 접었다 펼치면 수정한 상태가 유지되고, **원본 복원**을 누르면 원래 코드로 돌아갑니다. 수업에 표시된 결과는 원본을 실행한 값입니다.
