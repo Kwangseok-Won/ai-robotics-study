@@ -12,6 +12,9 @@
         "$TURBO_ROOT$/tools/search/build.mjs",
         "$TURBO_ROOT$/packages/widgets/scripts/copy-mujoco.mjs",
         "$TURBO_ROOT$/packages/widgets/scripts/copy-pyodide.mjs",
+        "$TURBO_ROOT$/packages/widgets/scripts/build-geolite.mjs",
+        "$TURBO_ROOT$/packages/widgets/scripts/geolite-buffer.mjs",
+        "$TURBO_ROOT$/third_party/maxmind-test/**",
         "$TURBO_ROOT$/packages/widgets/package.json",
         "$TURBO_ROOT$/third_party/mujoco/mujoco-notices.txt",
         "$TURBO_ROOT$/third_party/pyodide/pyodide-notices.txt",
@@ -34,6 +37,8 @@
         "static/mujoco/**",
         "public/pyodide/**",
         "static/pyodide/**",
+        "public/geolite/**",
+        "static/geolite/**",
         "public/lesson-search.json",
         "static/lesson-search.json",
         "build/**"
@@ -63,6 +68,7 @@
         "$TURBO_DEFAULT$",
         "$TURBO_ROOT$/apps/web/components/mdx-components.tsx",
         "$TURBO_ROOT$/apps/docs/src/theme/MDXComponents.tsx",
+        "$TURBO_ROOT$/third_party/maxmind-test/**",
         "$TURBO_ROOT$/content/lessons/**"
       ]
     },

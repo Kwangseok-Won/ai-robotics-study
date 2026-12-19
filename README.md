@@ -290,6 +290,12 @@ git config --get core.hooksPath
 
 수업을 추가할 때는 `content/lessons/code/`에 수업과 이름이 같은 `.py` 파일을 두고, 본문의 `python` 코드 블록에 `title="content/lessons/code/example.py"`처럼 경로를 지정합니다. 두 사이트의 개발 서버와 빌드는 [복사 스크립트](packages/widgets/scripts/copy-pyodide.mjs)를 통해 npm 패키지의 핵심 파일 5개와 실행용 모듈, [라이선스 고지문](third_party/pyodide/pyodide-notices.txt)을 각 사이트의 `pyodide/`에 둡니다. 첫 실행 때 약 13 MB(압축 전)를 받습니다.
 
+### 2.8 GeoLite 파일 조회
+
+[학습 안내의 GeoLite 실습](https://kwangseok-won.github.io/ai-robotics-study/lessons/#geolite)에서 **조회**를 누르면 MaxMind의 가상 예제로 시작합니다. **내 파일**을 선택하면 GeoLite2 Country, City, ASN의 `.mmdb`와 `.mmdb.gz`를 브라우저에서 읽습니다. 압축 전후 각각 96 MiB까지 지원합니다. MaxMind에서 받은 `.tar.gz`는 풀어서 `.mmdb`를 고르세요. [데이터 사용 조건](https://www.maxmind.com/en/geolite/eula)을 확인하고 최신 파일을 사용하세요.
+
+두 사이트는 빌드할 때 [공식 테스트 파일](third_party/maxmind-test)과 판독기를 하나의 [Web Worker](packages/widgets/scripts/build-geolite.mjs)로 묶습니다. 조회마다 실행하고 15초가 지나면 중지합니다. 방문자 IP 수집, 외부 조회 API, 위치 권한, 라이선스 키가 필요 없습니다. 실제 DB와 접속 기록은 저장소에 넣지 마세요.
+
 ## 3. Octave와 Scilab 예제 실행
 
 두 사이트 모두 예제 코드를 처음에 접어 둡니다. 파일 이름을 누르면 [CodeMirror 6](https://codemirror.net/)로 코드를 읽고 복사할 수 있습니다. **편집**을 눌러 수정한 코드는 이 페이지에서만 유지됩니다. 접었다 펼치면 수정한 상태가 유지되고, **원본 복원**을 누르면 원래 코드로 돌아갑니다. 수업에 표시된 결과는 원본을 실행한 값입니다.

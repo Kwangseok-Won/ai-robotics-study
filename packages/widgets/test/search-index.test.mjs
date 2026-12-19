@@ -69,6 +69,8 @@ it("indexes lesson prose, glossary tables, citations and example code", () => {
   const pages = new Map(index.map((s) => [s.slug + "#" + s.anchor, s]))
   expect(pages.size).toBe(index.length)
   expect(pages.get("#")).toMatchObject({ title: "학습 안내", heading: "" })
+  expect(pages.get("#geolite")?.text).toContain("AS29518")
+  expect(pages.get("#geolite")?.text).not.toContain("GeoLiteLookup")
   expect(pages.get("yolo-robot-arm#rrrp-arm")).toMatchObject({
     heading: "RRRP 로봇 팔",
     text: expect.stringContaining("SCARA"),

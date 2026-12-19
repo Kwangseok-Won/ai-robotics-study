@@ -35,6 +35,10 @@ apps/docs/static/lesson-search.json
 apps/web/public/mujoco/
 apps/docs/static/mujoco/
 
+# GeoLite lookup worker with synthetic examples
+apps/web/public/geolite/
+apps/docs/static/geolite/
+
 # Generated Pyodide runtime and worker
 apps/web/public/pyodide/
 apps/docs/static/pyodide/

@@ -4,8 +4,9 @@ import { nextJsConfig } from "@workspace/eslint-config/next-js"
 /** @type {import("eslint").Linter.Config[]} */
 export default [
   ...nextJsConfig,
-  // Unmodified npm loaders copied into the static assets before dev/build.
+  // Generated worker bundle and unmodified npm loaders in the static assets.
   globalIgnores([
+    "public/geolite/worker.js",
     "public/mujoco/mujoco.js",
     "public/pyodide/pyodide.mjs",
     "public/pyodide/pyodide.asm.mjs",
