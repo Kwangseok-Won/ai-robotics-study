@@ -269,6 +269,31 @@ $M$ 자리에 $g_{st}(0)$을, 스크류 축 $\mathcal{S}_i$ 자리에 twist $\xi
 
 정기구학에는 매 순간의 각도를 넣습니다. 목표가 같아도 움직이는 동안에는 각도가 달라집니다. [MuJoCo 수업](/lessons/mujoco-wasm)에서 각도가 바뀌는 과정과 토크를 살펴봅니다.
 
+## Python으로 직접 실행하기
+
+**Python 코드**를 펼쳐 **실행**을 누르세요. **편집**을 누르면 값을 바꿔 다시 실행할 수 있습니다.
+`joints_deg`를 `[0, 90, 0]`으로 바꿔 봅니다. 두 번째 링크와 세 번째 링크가 모두 위를 향해 End-effector의 위치가 (1, 1.2) m가 됩니다.
+
+```python title="content/lessons/code/forward-kinematics-3r.py"
+# Bend one joint and track the direction of each link.
+from math import cos, radians, sin
+
+joints_deg = [30, 45, -60]
+lengths_m = [1.0, 0.8, 0.4]
+
+x, y = 0, 0
+heading_deg = 0
+for joint, length in zip(joints_deg, lengths_m):
+    # Each joint turns relative to the previous link.
+    heading_deg += joint
+    x += length * cos(radians(heading_deg))
+    y += length * sin(radians(heading_deg))
+    print(f"Link direction = {heading_deg:g} deg")
+
+print(f"End-effector = ({x:.4f}, {y:.4f}) m")
+print(f"Final direction = {heading_deg:g} deg")
+```
+
 ## Octave와 Scilab으로 확인하기
 
 교재의 Modern Robotics MATLAB 라이브러리는 GNU Octave에서 그대로 실행됩니다.

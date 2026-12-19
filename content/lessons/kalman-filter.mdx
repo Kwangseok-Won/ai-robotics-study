@@ -311,6 +311,31 @@ $\pm$는 5에서 $\sqrt{8}$을 뺀 값과 더한 값을 모두 구하라는 뜻�
 
 [SLAM 실습](/lessons/slam)에서는 표지의 위치도 처음에는 모릅니다. 로봇과 두 표지의 위치를 함께 기록하고, 한 표지를 다시 봤을 때 세 위치를 어떻게 보정하는지 계산합니다.
 
+## Python으로 직접 실행하기
+
+**Python 코드**를 펼쳐 **실행**을 누르세요. **편집**을 누르면 값을 바꿔 다시 실행할 수 있습니다.
+센서 오차의 표준편차 `sensor_sd`를 `0.5`에서 `1.0`으로 높여 보세요. Kalman gain은 0.8에서 0.5로 줄고 보정한 위치는 3.2 m에서 예측값에 더 가까운 3.5 m로 바뀝니다.
+
+```python title="content/lessons/code/kalman-filter.py"
+# Change the sensor uncertainty while keeping the wall reading fixed.
+sensor_sd = 0.5  # Standard deviation in metres
+wall_reading = 3.0  # Metres
+if sensor_sd < 0:
+    raise ValueError("Standard deviation cannot be negative.")
+
+# Start at 3 m and travel 1 m. Independent variances add.
+prediction = 3.0 + 1.0
+variance = 0.8**2 + 0.6**2
+gain = variance / (variance + sensor_sd**2)
+correction = gain * (wall_reading - prediction)
+position = prediction + correction
+
+print(f"Kalman gain = {gain:.4f}")
+print(f"Correction = {correction:.4f} m")
+print(f"Position = {position:.4f} m")
+print(f"Variance = {(1 - gain) * variance:.4f} m^2")
+```
+
 ## GNU Octave와 Scilab으로 확인하기
 
 저장소 최상위 폴더에서 다음 명령으로 실행할 수 있습니다.

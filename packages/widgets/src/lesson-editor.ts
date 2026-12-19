@@ -2,6 +2,7 @@
 import { defaultKeymap, history, historyKeymap } from "@codemirror/commands"
 import { StreamLanguage, syntaxHighlighting } from "@codemirror/language"
 import { octave } from "@codemirror/legacy-modes/mode/octave"
+import { python } from "@codemirror/legacy-modes/mode/python"
 import { Compartment, EditorState } from "@codemirror/state"
 import { EditorView, keymap, lineNumbers } from "@codemirror/view"
 import { classHighlighter } from "@lezer/highlight"
@@ -39,7 +40,11 @@ const scilab = StreamLanguage.define({
   },
 })
 
-const octaveLanguage = StreamLanguage.define(octave)
+const modes = {
+  octave: StreamLanguage.define(octave),
+  python: StreamLanguage.define(python),
+  scilab,
+}
 const style = EditorView.theme({
   "&": {
     height: "var(--sample-height, auto)",
@@ -74,7 +79,7 @@ export function createLessonEditor(
   parent: HTMLElement,
   source: string,
   label: string,
-  syntax: "octave" | "scilab" | "output",
+  syntax: keyof typeof modes | "output",
   onChange: (changed: boolean) => void
 ) {
   const output = syntax === "output"
@@ -104,7 +109,7 @@ export function createLessonEditor(
             history(),
             keymap.of([...defaultKeymap, ...historyKeymap]),
             EditorView.lineWrapping,
-            syntax === "octave" ? octaveLanguage : scilab,
+            modes[syntax],
             syntaxHighlighting(classHighlighter),
             EditorView.updateListener.of((update) => {
               if (update.docChanged)

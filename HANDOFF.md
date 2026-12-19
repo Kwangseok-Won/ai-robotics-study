@@ -2,6 +2,10 @@
 
 마지막 갱신: 2026-12-15 16:40 KST. 작업자: Claude Code 클라우드 세션.
 
+## 브라우저에서 Python 예제 실행 (2026-12-19)
+
+실습 수업 21개에 [Pyodide](https://pyodide.org/en/stable/) 예제를 추가했습니다. 두 사이트의 CodeMirror에서 편집하고 실행합니다. GNU Octave와 Scilab에는 기존 원본 실행 결과를 유지합니다. Python 예제 원본은 `content/lessons/code/`에 있습니다. 추가 방법과 실행 한도는 [README 2.7절](README.md#27-브라우저에서-python-예제-실행)에 정리했습니다.
+
 ## 구면좌표로 로봇 팔의 방향과 속력 구하기 (2026-12-19)
 
 [구면좌표 실습](content/lessons/spherical-coordinates.mdx)은 원통좌표의 표지를 거리와 두 각으로 찾습니다. 수업은 OpenStax의 각도 표기를 따릅니다. 미적분학과 전자기학의 기호를 바꾸고 극각과 고도각을 구별합니다. MuJoCo는 RRP 팔의 극각을 1°씩 바꿔 181개 자세에서 순간 속도를 계산합니다. GNU Octave의 Modern Robotics로 위치와 속도를 따로 검증합니다.

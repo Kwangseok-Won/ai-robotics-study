@@ -37,6 +37,7 @@
     "ky": "^1.14.3",
     "mdast-util-from-markdown": "^2.1.0",
     "mdast-util-to-string": "^4.0.0",
+    "pyodide": "314.0.8",
     "styled-jsx": "5.1.6",
     "three": "^0.187.0",
     "unist-util-visit": "^5.2.0",

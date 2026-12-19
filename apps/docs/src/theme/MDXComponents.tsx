@@ -58,7 +58,11 @@ export default {
   ...MDXComponents,
   // The default Docusaurus heading removes IDs from page titles.
   h1: LessonTitle,
-  LessonCode,
+  LessonCode: function LessonCodeBlock(
+    props: React.ComponentProps<typeof LessonCode>
+  ) {
+    return <LessonCode {...props} baseUrl={useBaseUrl("/")} />
+  },
   ReferenceData,
   AreaLab,
   GradientLab,

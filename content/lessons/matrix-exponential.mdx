@@ -365,6 +365,31 @@ $\{b\}$를 $\{c\}$로 옮기는 운동은 $\hat{z}_s$ 방향 축 둘레로 $30^\
 5. **순수한 평행이동**을 고르십시오. 좌표계가 돌지 않고 $\hat{s}$ 방향으로 $\theta$ m만큼 움직입니다. 식 (3.89)의 경우입니다.
 6. 모든 경우에 기하학으로 만든 운동과 $e^{[\mathcal{S}]\theta}$의 최대 차이가 반올림 오차 수준인지 확인하십시오.
 
+## Python으로 직접 실행하기
+
+**Python 코드**를 펼쳐 **실행**을 누르세요. **편집**을 누르면 값을 바꿔 다시 실행할 수 있습니다.
+예제 3.12에서 `angle_deg`를 30에서 `-30`으로 바꿔 봅니다. 회전행렬의 첫째 열에서 첫 성분은 0.8660으로 같고 나머지 두 성분의 부호가 바뀝니다.
+
+```python title="content/lessons/code/matrix-exponential.py"
+# Reverse the rotation in Example 3.12 and compare the first column.
+from math import cos, radians, sin
+
+angle_deg = 30
+axis_tilt_deg = 30  # From +y towards +z
+
+theta = radians(angle_deg)
+tilt = radians(axis_tilt_deg)
+axis_y = cos(tilt)
+axis_z = sin(tilt)
+
+# Rodrigues' formula for the unit vector along +x.
+# The rotation axis lies in the yz-plane, perpendicular to +x.
+x = cos(theta)
+y = axis_z * sin(theta)
+z = -axis_y * sin(theta)
+print(f"First column = ({x:.4f}, {y:.4f}, {z:.4f})")
+```
+
 ## Octave와 Scilab으로 확인하기
 
 교재의 Modern Robotics MATLAB 라이브러리에는 `MatrixExp3`(식 3.51)와 `MatrixExp6`(식 3.88)이 있습니다.

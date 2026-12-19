@@ -275,6 +275,34 @@ $$
 
 </details>
 
+## Python으로 직접 실행하기
+
+**Python 코드**를 펼쳐 **실행**을 누르세요. **편집**을 누르면 값을 바꿔 다시 실행할 수 있습니다.
+`radius_m`을 2에서 4로 바꿔 봅니다. 초당 30°로 도는 동안 팔 끝의 속력은 1.0472 m/s에서 2.0944 m/s로 두 배가 됩니다.
+
+```python title="content/lessons/code/cylindrical-coordinates.py"
+# Double the horizontal radius and compare the tip speeds.
+from math import cos, hypot, radians, sin
+
+radius_m = 2
+theta_deg = 60
+height_m = 1.5
+turn_deg_per_s = 30
+
+if radius_m < 0:
+    raise ValueError("The radius must be nonnegative.")
+
+theta = radians(theta_deg)
+x = radius_m * cos(theta)
+y = radius_m * sin(theta)
+distance = hypot(radius_m, height_m)
+speed = radius_m * abs(radians(turn_deg_per_s))
+
+print(f"P = ({x:.4f}, {y:.4f}, {height_m:.4f}) m")
+print(f"Distance from origin = {distance:.4f} m")
+print(f"Tip speed = {speed:.4f} m/s")
+```
+
 ## GNU Octave와 Scilab으로 확인하기
 
 첫 반복문에서 높이만 뒤집고, 다음 반복문에서는 세 점의 방향을 구합니다. 축 위에서는 `undefined`라고 출력합니다.
