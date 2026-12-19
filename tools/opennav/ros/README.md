@@ -152,6 +152,33 @@ ls "$out"
 
 [OpenNav Coverage의 Lyrical 소스](https://github.com/open-navigation/opennav_coverage/tree/lyrical)는 Fields2Cover 2.1.1을 기준으로 합니다. 패키지가 준비된 환경에서만 진행합니다. [coverage_goal.yaml](coverage_goal.yaml)은 선반 서쪽 직사각형을 닫힌 다각형으로 지정합니다. 이 예제는 점유 지도를 자동으로 읽지 않습니다.
 
+### Nav2 1.5.4에서 서버 준비하기
+
+이미 서버가 설치되어 있으면 아래 실행 단계로 넘어가세요. 검증에 사용한 [Lyrical 소스 007a723](https://github.com/open-navigation/opennav_coverage/blob/007a723b2f2d462b87e75064d56055a813ad4b6e/opennav_coverage/src/coverage_server.cpp#L62-L68)에는 `nullptr`이 연달아 두 개 있습니다. [Nav2 1.5.4의 함수](https://github.com/ros-navigation/navigation2/blob/1.5.4/nav2_ros_common/include/nav2_ros_common/lifecycle_node.hpp#L272-L278)는 네 번째 인수로 대기 시간을 받습니다. 이 조합에서 `cannot convert std::nullptr_t to std::chrono::milliseconds` 오류가 나므로 새로 받은 사본에서만 두 번째 `nullptr`을 제거합니다.
+
+ROS 2 Lyrical과 Nav2 1.5.4, Git, colcon, 초기화한 rosdep이 필요합니다. 아래 블록은 별도 작업 폴더에 지정한 버전을 내려받고 의존성을 설치합니다. 작업 폴더의 경로를 기록해 두세요.
+
+```bash
+source /opt/ros/lyrical/setup.bash
+ws=$(mktemp -d "$HOME/coverage.XXXXXXXX")
+echo "$ws"
+(
+set -e
+cd "${ws:?}"
+mkdir src
+git clone --branch lyrical https://github.com/open-navigation/opennav_coverage.git src/coverage
+git -C src/coverage checkout --detach 007a723b2f2d462b87e75064d56055a813ad4b6e
+sed -i '66{/^    nullptr,$/d;}' src/coverage/opennav_coverage/src/coverage_server.cpp
+git -C src/coverage diff
+rosdep install --from-paths src/coverage/opennav_coverage_msgs src/coverage/opennav_coverage --ignore-src
+colcon build --base-paths src/coverage --packages-up-to opennav_coverage --cmake-args -DBUILD_TESTING=OFF
+)
+```
+
+### 작업 폭과 방향 비교하기
+
+두 터미널에서 공통 준비를 다시 하고 위에서 빌드했다면 각각 `source "$ws/install/setup.bash"`를 실행합니다. 새 터미널에서는 먼저 `ws`를 위에서 기록한 경로로 지정하세요. 현재 폴더에 `coverage_goal.yaml`이 있어야 합니다.
+
 **터미널 1**에서 [작업 폭](https://docs.nav2.org/lyrical/configuration_and_development/configuration_guide/others/configuring_coverage_server/)을 0.5 m로 두고 서버를 엽니다.
 
 ```bash
@@ -168,6 +195,16 @@ ros2 lifecycle set /coverage_server activate
 ros2 action send_goal /compute_coverage_path opennav_coverage_msgs/action/ComputeCoveragePath \
   --timeout 30 --stdin < coverage_goal.yaml
 ```
+
+작업 줄을 남북 방향으로 고정한 결과입니다. `operation_width`를 바꿀 때마다 서버를 종료한 뒤 터미널 1과 2의 실행 단계를 반복합니다.
+
+| 작업 폭 (m) | 작업 줄 수 | 직선 구간의 합 (m) |
+| ----------- | ---------- | ------------------ |
+| 0.5         | 6          | 36                 |
+| 1.0         | 3          | 18                 |
+| 1.5         | 2          | 12                 |
+
+서버가 방향을 고르게 하려면 `coverage_goal.yaml`을 복사한 뒤 사본에서 `swath_mode:`와 그 아래 들여쓴 세 줄을 지웁니다. 터미널 2의 마지막 명령에서 입력 파일명을 사본으로 바꿔 요청하세요. 작업 폭 0.5 m로 실험했을 때 비스듬한 13줄이 나왔습니다. 각 줄의 시작점에서 끝점까지 거리를 더하면 약 35.88 m입니다. 자동 선택 결과는 버전에 따라 달라질 수 있습니다.
 
 ## 검사 범위
 

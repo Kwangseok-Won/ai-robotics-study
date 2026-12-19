@@ -123,6 +123,8 @@ class Warehouse(unittest.TestCase):
             self.assertEqual(ekf[key], [i == index for i in range(15)])
         goal = read_yaml("coverage_goal.yaml")
         self.assertFalse(goal["generate_path"] or goal["generate_route"])
+        self.assertEqual(goal["swath_mode"]["mode"], "SET_ANGLE")
+        self.assertAlmostEqual(goal["swath_mode"]["best_angle"], math.pi / 2)
         ring = goal["polygons"][0]["coordinates"]
         self.assertEqual(ring[0], ring[-1])
         self.assertEqual(max(point["axis1"] for point in ring), 3.5)
