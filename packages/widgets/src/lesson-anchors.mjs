@@ -6,6 +6,15 @@ import GithubSlugger from "github-slugger"
 // Keep these public names stable even when the Korean wording changes.
 const names = new Map(
   Object.entries({
+    "실습-1-팔을-기울여-수평-반지름-바꾸기": "tilt",
+    "세로-단면에서-시작하는-변환": "spherical-to-cartesian",
+    "같은-점을-가리키는-각도-표기": "angle-conventions",
+    "한-좌표씩-고정해-보기": "spherical-surfaces",
+    "실습-2-좌표에서-두-각-되찾기": "spherical-inverse",
+    "나눗셈을-먼저-하면-놓치는-정보": "quadrants",
+    "실습-3-밑동을-돌릴-때-팔-끝의-속력": "rrp-speed",
+    "mujoco에서-rrp-팔-움직이기": "mujoco-rrp",
+    "극에-가까울수록-좁아지는-격자": "area-element",
     "실습-1-같은-점을-위와-옆에서-보기": "two-views",
     "직교좌표로-바꾸기": "cylindrical-to-cartesian",
     "하나를-고정하면-어떤-면이-생길까요": "coordinate-surfaces",
