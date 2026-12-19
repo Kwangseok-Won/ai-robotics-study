@@ -34,6 +34,7 @@ export const experiments = {
   "polar-coordinates": sensors,
   "cylindrical-coordinates": () => import("./mj-cylindrical"),
   "robot-digital-twin": () => import("./mj-twin"),
+  "rviz-gazebo": () => import("./mj-rviz"),
   "spherical-coordinates": () => import("./mj-spherical"),
   riccati: () => import("./mj-riccati"),
   "determinant-gradient": () => import("./mj-math"),

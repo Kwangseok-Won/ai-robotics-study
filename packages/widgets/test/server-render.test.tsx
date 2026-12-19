@@ -80,6 +80,7 @@ const WIDGETS: Record<string, () => Promise<ComponentType>> = {
       return <SpatialLab lesson="forward-kinematics-3r" />
     }
   },
+  RvizGazebo: async () => (await import("../src/rviz-gazebo")).RvizGazebo,
   RobotDigitalTwin: async () =>
     (await import("../src/robot-digital-twin")).RobotDigitalTwin,
   SphericalLab: async () => (await import("../src/spherical")).SphericalLab,

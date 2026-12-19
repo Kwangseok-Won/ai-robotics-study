@@ -138,6 +138,12 @@ it.each([
     "Forward only: (257.50, 315.00)",
     "Forward only: (288.75, 277.50)",
   ],
+  [
+    "rviz-gazebo",
+    "tf_x_m = 0.0",
+    "0  2.7500  4.0000  1.0000  0.4000",
+    "0  2.7500  3.7500  1.0000  0.4000",
+  ],
   ["slam", "reading_a = 5.0", "B = 8.25 m", "B = 7.75 m"],
   ["spherical-coordinates", "phi_deg = 90", "1.0472 m/s", "2.0944 m/s"],
   ["virtual-potential-fields", "gap = 1.2", "Next x = 3.100", "Next x = 3.178"],

@@ -1,0 +1,44 @@
+.row {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  flex-wrap: wrap;
+  margin-bottom: 0.4rem;
+}
+.row strong {
+  margin-right: auto;
+}
+.modes,
+.views {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 17rem), 1fr));
+  gap: 0.8rem;
+  margin: 0.75rem 0;
+}
+.modes {
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 7rem), 1fr));
+  gap: 0.3rem;
+}
+.views svg {
+  display: block;
+  width: 100%;
+}
+.reading {
+  background: var(--panel-bg);
+  padding: 0.8rem;
+  border-radius: 0.65rem;
+  line-height: 1.6;
+}
+.reading strong {
+  font-size: 1.08rem;
+  color: var(--accent-text);
+}
+.coordinates {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0 0.9rem;
+  margin: 0.2rem 0;
+}
+.coordinates span {
+  white-space: nowrap;
+}

@@ -93,6 +93,8 @@ it("indexes lesson prose, glossary tables, citations and example code", () => {
   expect(pages.get("#geolite")?.text).toContain("AS29518")
   expect(pages.get("#geolite")?.text).not.toContain("GeoLiteLookup")
   expect(pages.get("robot-digital-twin#views")?.text).toContain("Babylon.js")
+  expect(pages.get("rviz-gazebo#laser-scan")?.text).toContain("angle_increment")
+  expect(pages.get("rviz-gazebo#ros2-desktop")?.text).toContain("tf2_echo")
   expect(pages.get("robot-digital-twin#enu-to-ecef")?.text).toContain(
     "CesiumJS"
   )

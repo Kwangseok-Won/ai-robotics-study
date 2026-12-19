@@ -2,6 +2,10 @@
 
 마지막 갱신: 2026-12-15 16:40 KST. 작업자: Claude Code 클라우드 세션.
 
+## Gazebo와 RViz에서 LiDAR 관측 비교 (2026-12-19)
+
+[새 수업](content/lessons/rviz-gazebo.mdx)에서 같은 다섯 광선을 Gazebo의 월드와 RViz의 고정 좌표계에서 비교합니다. 센서가 측정한 값과 ROS 2를 거쳐 표시된 점을 구분합니다. PC용 [예제 파일](tools/rviz-gazebo/README.md)은 ROS 2 Lyrical과 Gazebo Jetty 기준입니다.
+
 ## 모든 실습 수업의 3D 보기와 NumPy (2026-12-19)
 
 두 사이트의 실습 22개에서 평면도, Babylon.js, CesiumJS를 번갈아 사용할 수 있습니다. 점검 로봇은 기존 `#views`, 나머지 수업은 `#spatial`에서 시작합니다. [3R 로봇 팔](content/lessons/forward-kinematics-3r.mdx) 등 수업별 모형은 같은 위치를 작업장과 지구 중심 좌표로 보여 줍니다. [NumFOCUS 지원 프로젝트](https://numfocus.org/sponsored-projects)인 NumPy의 배열과 연산을 모든 수업의 Python 예제에 사용합니다. [배포 파일과 라이선스](third_party/pyodide/README.md)는 Pyodide 버전과 함께 관리합니다.
