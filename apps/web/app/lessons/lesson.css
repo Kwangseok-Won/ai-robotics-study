@@ -47,8 +47,25 @@
 }
 
 /* Keep headings clear of the sticky header (h-14) after a table-of-contents jump. */
-.lesson :is(h2, h3) {
+.lesson :is(h1, h2, h3, h4, h5, h6) {
   scroll-margin-top: 4.5rem;
+}
+
+.lesson .hash-link {
+  color: var(--muted-foreground);
+  padding-inline-start: 0.35em;
+  text-decoration: none;
+}
+
+@media (hover: hover) {
+  .lesson .hash-link {
+    opacity: 0;
+  }
+
+  .lesson :hover > .hash-link,
+  .lesson .hash-link:focus {
+    opacity: 1;
+  }
 }
 
 /* MathJax SVG output: keep wide display equations scrollable on small screens.
@@ -149,4 +166,10 @@
 
 .lesson pre.shiki {
   border: 1px solid var(--border);
+}
+
+/* Old fragment targets share the heading's sticky-header offset. */
+.legacy-anchor {
+  position: absolute;
+  scroll-margin-top: inherit;
 }

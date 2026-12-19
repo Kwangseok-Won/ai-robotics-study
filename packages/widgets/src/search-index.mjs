@@ -1,7 +1,7 @@
 // Build time only. Index the public lessons, never the rest of the checkout.
 import { readdirSync, readFileSync } from "node:fs"
 import { join } from "node:path"
-import GithubSlugger from "github-slugger"
+import { createLessonAnchors } from "./lesson-anchors.mjs"
 import matter from "gray-matter"
 import { fromMarkdown } from "mdast-util-from-markdown"
 import { toString } from "mdast-util-to-string"
@@ -35,7 +35,7 @@ function pageSections(file, source) {
   const base = file.replace(/\.mdx?$/, "")
   const slug = data.slug === "/" ? "" : base
   const title = data.title ?? base
-  const slugger = new GithubSlugger()
+  const anchorFor = createLessonAnchors()
   let current = {
     depth: 1,
     heading: "",
@@ -50,7 +50,7 @@ function pageSections(file, source) {
       continue
     }
     const heading = toString(node)
-    const anchor = slugger.slug(heading)
+    const { id: anchor } = anchorFor(heading, node.depth)
     // Next.js assigns IDs to h1s but Docusaurus links to the top of the page.
     if (node.depth === 1) {
       if (heading !== title) current.text += " " + heading

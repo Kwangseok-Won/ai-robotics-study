@@ -1,4 +1,10 @@
-import { mkdtempSync, rmSync, writeFileSync } from "node:fs"
+import {
+  mkdtempSync,
+  readdirSync,
+  readFileSync,
+  rmSync,
+  writeFileSync,
+} from "node:fs"
 import { tmpdir } from "node:os"
 import { join } from "node:path"
 import { fileURLToPath } from "node:url"
@@ -7,27 +13,47 @@ import { expect, it } from "vitest"
 import { buildSearchIndex } from "../src/search-index.mjs"
 import { localSearch } from "../src/search"
 
-const index = buildSearchIndex(
-  fileURLToPath(new URL("../../../content/lessons/", import.meta.url))
+const lessons = fileURLToPath(
+  new URL("../../../content/lessons/", import.meta.url)
 )
+const index = buildSearchIndex(lessons)
+
+it("uses ASCII fragments in every lesson, including links to another page", () => {
+  const addresses = new Set()
+  for (const { slug, anchor, heading } of index) {
+    if (!heading) continue
+    expect(anchor, heading).toMatch(/^[a-z0-9]+(?:-[a-z0-9]+)*$/)
+    addresses.add(slug + "#" + anchor)
+  }
+  for (const name of readdirSync(lessons).filter((f) => /\.mdx?$/.test(f))) {
+    const text = readFileSync(join(lessons, name), "utf8")
+    const own = name === "intro.md" ? "" : name.replace(/\.mdx?$/, "")
+    for (const [, page, anchor] of text.matchAll(
+      /\]\((?:\/lessons\/([^\s#/?]*)\/?)?#([^\s)]+)\)/g
+    )) {
+      const target = (page ?? own) + "#" + anchor
+      expect(addresses.has(target), name + " → " + target).toBe(true)
+    }
+  }
+})
 
 it("indexes lesson prose, glossary tables, citations and example code", () => {
   const pages = new Map(index.map((s) => [s.slug + "#" + s.anchor, s]))
   expect(pages.size).toBe(index.length)
   expect(pages.get("#")).toMatchObject({ title: "학습 안내", heading: "" })
-  expect(pages.get("yolo-robot-arm#rrrp-로봇-팔")).toMatchObject({
+  expect(pages.get("yolo-robot-arm#rrrp-arm")).toMatchObject({
     heading: "RRRP 로봇 팔",
     text: expect.stringContaining("SCARA"),
   })
-  expect(pages.get("glossary#로봇공학").text).toContain(
+  expect(pages.get("glossary#robotics").text).toContain(
     "Kalman filter 칼만 필터"
   )
   expect(pages.get("sources#enwikipediaorg").text).toContain(
     "Non-Euclidean geometry"
   )
-  expect(
-    pages.get("matrix-exponential#octave와-scilab으로-확인하기").text
-  ).toContain("MatrixExp3")
+  expect(pages.get("matrix-exponential#octave-scilab").text).toContain(
+    "MatrixExp3"
+  )
   for (const { text } of index) {
     expect(text).not.toMatch(/https?:\/\/|<TextbookFigure|:::|\\begin\{|\]\(/)
   }
@@ -104,7 +130,7 @@ it("ranks lesson titles and explanations of numbered figures ahead of incidental
   for (const query of ["그림 2.13", "연습문제 4.2", "rrrp"]) {
     expect(search(query)[0]).toMatchObject({
       slug: "yolo-robot-arm",
-      anchor: "rrrp-로봇-팔",
+      anchor: "rrrp-arm",
     })
   }
 })

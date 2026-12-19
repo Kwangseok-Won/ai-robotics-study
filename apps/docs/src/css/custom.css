@@ -228,3 +228,9 @@ mjx-container:not([display]) > svg {
 mjx-container:not([display]) > svg {
   height: auto;
 }
+
+/* Old fragment targets share the heading's sticky-header offset. */
+.legacy-anchor {
+  position: absolute;
+  scroll-margin-top: inherit;
+}

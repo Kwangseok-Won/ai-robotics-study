@@ -35,7 +35,7 @@ $$
 확대한 식 아래에서 **복사**를 누르면 TeX 원문이 복사됩니다.
 원문의 `\theta_1`은 $\theta_1$을, `\tag{4.3}`은 오른쪽 식 번호를 표시합니다.
 두 사이트는 [MathJax](https://www.mathjax.org/)로 수식을 미리 그려 둡니다.
-다른 기호는 [용어집의 수식 표기](/lessons/glossary#수식-표기)에서 확인할 수 있습니다.
+다른 기호는 [용어집의 수식 표기](/lessons/glossary#math-notation)에서 확인할 수 있습니다.
 
 ### 첫 번째 joint만 돌려 보기
 
@@ -63,7 +63,7 @@ $$
 **MuJoCo 불러오기**를 누른 뒤 **표와 그래프로 살펴보기**를 여세요. LQR과 MPC, Riccati 방정식 수업에서는 **표와 그래프로 차이 비교**를 누릅니다.
 그래프나 표에서 값을 선택하면 실습이 해당 시각이나 입력값으로 이동합니다. 전체 표에서 첫 열을 검색해도 그래프에는 모든 값이 남습니다.
 
-- [YOLO 수업](/lessons/yolo-robot-arm#휴대폰에서-rrrp-로봇-팔-움직이기)에서 apple을 고르고 RRRP 팔의 세 회전 각도와 그리퍼 높이를 바꿔 보세요.
+- [YOLO 수업](/lessons/yolo-robot-arm#mobile-rrrp-arm)에서 apple을 고르고 RRRP 팔의 세 회전 각도와 그리퍼 높이를 바꿔 보세요.
 - [격자 탐색 수업](/lessons/grid-search-heuristics)에서는 양 끝이 안전해도 중간에 팔이 장애물에 닿는 경로를 확인할 수 있습니다.
 - [칼만 필터 수업](/lessons/kalman-filter)에서는 로봇의 실제 위치와 센서값으로 추정한 위치를 나란히 확인합니다.
 

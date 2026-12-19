@@ -2,6 +2,12 @@
 
 마지막 갱신: 2026-12-15 16:40 KST. 작업자: Claude Code 클라우드 세션.
 
+## 수업 문단의 영문 주소 (2026-12-19)
+
+두 사이트의 본문 제목, 목차, 검색 결과와 링크 미리보기가 같은 영문 주소를 사용합니다. 예를 들어 [RRRP 로봇 팔](https://kwangseok-won.github.io/ai-robotics-study/docusaurus/lessons/yolo-robot-arm/#rrrp-arm)의 주소는 `#rrrp-arm`입니다. 한글로 저장한 기존 북마크도 원래 문단으로 연결됩니다.
+
+새 문단의 짧은 영문 이름은 `packages/widgets/src/lesson-anchors.mjs`에서 정합니다. 제목을 고칠 때는 기존 영문 이름을 유지합니다. 별도 이름이 없는 새 제목에는 다른 문단의 순서에 영향을 받지 않는 주소가 자동으로 붙습니다.
+
 ## 수업별 데이터 탐색과 모바일 미리보기 (2026-12-19)
 
 두 사이트의 20개 페이지에서 TanStack Table로 주요 값을 정렬하고 TanStack Charts로 그래프를 그립니다. 전체 표를 열 때만 AG Grid Community를 불러옵니다. 첫 열의 값을 검색하거나 정렬한 뒤에도 선택한 행은 같은 측정값을 가리킵니다.
