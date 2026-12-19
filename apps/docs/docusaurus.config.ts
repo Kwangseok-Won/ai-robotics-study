@@ -185,7 +185,11 @@ const config: Config = {
   },
 
   plugins: [displaySettings, mathjaxStyleSheet, styledJsx, lessonPreviews],
-  clientModules: ["./src/display-sync.ts", "./src/styled-jsx-client.ts"],
+  clientModules: [
+    "./src/fragment.mjs",
+    "./src/display-sync.ts",
+    "./src/styled-jsx-client.ts",
+  ],
 
   presets: [
     [
