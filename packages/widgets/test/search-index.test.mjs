@@ -71,6 +71,10 @@ it("indexes lesson prose, glossary tables, citations and example code", () => {
   expect(pages.get("#")).toMatchObject({ title: "학습 안내", heading: "" })
   expect(pages.get("#geolite")?.text).toContain("AS29518")
   expect(pages.get("#geolite")?.text).not.toContain("GeoLiteLookup")
+  expect(pages.get("robot-digital-twin#views")?.text).toContain("Babylon.js")
+  expect(pages.get("robot-digital-twin#enu-to-ecef")?.text).toContain(
+    "CesiumJS"
+  )
   expect(pages.get("yolo-robot-arm#rrrp-arm")).toMatchObject({
     heading: "RRRP 로봇 팔",
     text: expect.stringContaining("SCARA"),

@@ -2,6 +2,10 @@
 
 마지막 갱신: 2026-12-15 16:40 KST. 작업자: Claude Code 클라우드 세션.
 
+## 점검 로봇의 디지털 트윈 (2026-12-19)
+
+[실습](content/lessons/robot-digital-twin.mdx)에서 원을 따라가는 점검 로봇의 모의 주행 기록을 평면도와 Babylon.js, CesiumJS로 확인합니다. 같은 시각의 작업장 좌표와 지구 중심 좌표를 비교합니다.
+
 ## GeoLite 파일로 IP 주소 조회 (2026-12-19)
 
 두 사이트 [학습 안내](content/lessons/intro.md)의 `#geolite`에서 MaxMind의 연습용 파일이나 직접 선택한 MMDB로 조회합니다. WP Statistics의 gzip 파일과 P3TERX의 Country, City, ASN 형식을 지원합니다. 방문자를 자동으로 조회하지 않습니다. [테스트 자료](third_party/maxmind-test)는 실습 전용입니다.

@@ -4,8 +4,8 @@
   "private": true,
   "scripts": {
     "docusaurus": "docusaurus",
-    "start": "node ../../tools/search/build.mjs static && node ../../packages/widgets/scripts/copy-mujoco.mjs static && node ../../packages/widgets/scripts/copy-pyodide.mjs static && node ../../packages/widgets/scripts/build-geolite.mjs static && docusaurus start",
-    "build": "node ../../tools/search/build.mjs static && node ../../packages/widgets/scripts/copy-mujoco.mjs static && node ../../packages/widgets/scripts/copy-pyodide.mjs static && node ../../packages/widgets/scripts/build-geolite.mjs static && docusaurus build",
+    "start": "node ../../tools/search/build.mjs static && node ../../packages/widgets/scripts/copy-mujoco.mjs static && node ../../packages/widgets/scripts/copy-pyodide.mjs static && node ../../packages/widgets/scripts/build-geolite.mjs static && node ../../packages/widgets/scripts/build-twin.mjs static && docusaurus start",
+    "build": "node ../../tools/search/build.mjs static && node ../../packages/widgets/scripts/copy-mujoco.mjs static && node ../../packages/widgets/scripts/copy-pyodide.mjs static && node ../../packages/widgets/scripts/build-geolite.mjs static && node ../../packages/widgets/scripts/build-twin.mjs static && docusaurus build",
     "swizzle": "docusaurus swizzle",
     "deploy": "docusaurus deploy",
     "clear": "docusaurus clear",

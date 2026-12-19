@@ -429,6 +429,16 @@ Gilbert Strang과 Edwin Herman의 _Calculus Volume 3_에서 원통좌표와 구�
 - [Floating UI의 React 문서](https://floating-ui.com/docs/react)를 curl로 받아 끝까지 읽었습니다. 링크와 그림의 미리보기에 `useFloating`을 씁니다. 터치 화면에서는 링크를 길게 누르거나 링크가 없는 그림을 누르면 열립니다. 미리보기가 열린 동안에는 `autoUpdate`로 화면 크기와 스크롤 위치의 변화를 반영합니다.
 - 미리보기의 제목과 설명은 수업과 이 명단의 내용을 사용합니다. 그림 아래의 출처에는 해당 그림을 표시합니다. 본문에서 PDF 쪽을 가리키는 링크에는 그 쪽의 그림이 페이지에 하나만 있을 때 그림을 표시합니다.
 
+### Babylon.js와 CesiumJS
+
+- [영문 위키백과의 Digital twin](https://en.wikipedia.org/w/index.php?title=Digital_twin&oldid=1391567383)의 첫머리와 History 절은 실제 대상의 관측값으로 모형을 갱신하는 과정을 설명합니다. [점검 로봇의 디지털 트윈 실습](/lessons/robot-digital-twin)에서는 모의 주행으로 얻은 같은 위치를 작업장과 지구 위에 표시합니다.
+- Modern Robotics 3.3.1절의 [공식 영상과 대본](https://modernrobotics.northwestern.edu/nu-gm-book-resource/3-3-1-homogeneous-transformation-matrices/)을 참고했습니다. 2017년 5월판과 2019년 12월판 PDF를 `pdftotext`로 대조했습니다. 2017년판 [89쪽 식 (3.62)](https://hades.mech.northwestern.edu/images/7/7f/MR.pdf#page=107)는 회전과 평행이동을 한 행렬에 담습니다. [90쪽 식 (3.65)](https://hades.mech.northwestern.edu/images/7/7f/MR.pdf#page=108)와 [93쪽](https://hades.mech.northwestern.edu/images/7/7f/MR.pdf#page=111)에서는 이 행렬로 같은 점을 다른 좌표계에 나타냅니다. 개정판에서는 각각 87쪽, 88쪽, 91쪽입니다.
+- 2026년 12월 19일에 위키백과, 영상 대본과 아래 웹 자료를 curl로 확인했습니다. 공식 제품 문서에는 학기 구분이 없습니다.
+- [Babylon.js](https://www.babylonjs.com/)의 [공식 저장소](https://github.com/BabylonJS/Babylon.js)에서 [기본 예제](https://github.com/BabylonJS/Babylon.js#usage)를 읽었습니다. 카메라, 광원, 물체를 하나의 Scene에 넣고 화면을 갱신합니다. [기본 좌표계](https://doc.babylonjs.com/features/featuresDeepDive/mesh/transforms/coordinateSystems/#babylonjs-and-gltf-conventions)는 왼손 좌표계이며 위쪽은 양의 y축입니다. 실습에는 [Babylon.js Core 9.40.0](https://registry.npmjs.org/@babylonjs%2fcore/9.40.0)을 씁니다.
+- [Cesium의 Digital Twins](https://cesium.com/use-cases/digital-twins/)는 가상 모델과 센서 데이터를 지구 위에 함께 표시하는 사례를 소개합니다. [CesiumJS의 오프라인 설정 예제](https://github.com/CesiumGS/cesium/blob/04544f78de646f72e4c1420523e7d79d7a8888fa/Documentation/OfflineGuide/README.md#example)처럼 외부 지도 서비스 없이도 위치를 표시할 수 있습니다.
+- [CesiumJS의 npm 소개 페이지](https://www.npmjs.com/package/cesium)는 확인 화면(HTTP 403)을 돌려주었습니다. [공식 배포 기록](https://registry.npmjs.org/cesium/1.148.1)에서 버전 1.148.1과 Apache 2.0 라이선스를 확인했습니다. [npm 레지스트리](https://registry.npmjs.org/cesium)의 README는 [해당 버전의 원문](https://github.com/CesiumGS/cesium/blob/04544f78de646f72e4c1420523e7d79d7a8888fa/README.md)과 일치했습니다.
+- [Cartesian3.fromDegrees](https://cesium.com/learn/cesiumjs/ref-doc/Cartesian3.html#.fromDegrees)는 경도와 위도를 도 단위로, [WGS84 타원체](https://cesium.com/learn/cesiumjs/ref-doc/Ellipsoid.html#.WGS84) 표면에서 잰 높이를 미터 단위로 받습니다. [eastNorthUpToFixedFrame](https://cesium.com/learn/cesiumjs/ref-doc/Transforms.html#.eastNorthUpToFixedFrame)은 동쪽, 북쪽, 위쪽을 세 축으로 삼은 현장 좌표를 지구 고정 좌표로 바꾸는 행렬을 만듭니다. 위쪽은 타원체 표면에 수직인 방향입니다.
+
 ### GeoLite와 MaxMind DB
 
 - 2026년 12월 19일 GitHub API로 [wp-statistics/GeoLite2-Country](https://github.com/wp-statistics/GeoLite2-Country)의 README와 [NOTICE](https://github.com/wp-statistics/GeoLite2-Country/blob/master/NOTICE), [P3TERX/GeoLite.mmdb](https://github.com/P3TERX/GeoLite.mmdb)의 README와 파일 목록을 확인했습니다. 두 저장소는 제3자 배포처입니다. 전자는 국가 파일을 gzip으로 압축하고 후자는 국가, 도시, 자율 시스템 번호 파일을 따로 제공합니다.

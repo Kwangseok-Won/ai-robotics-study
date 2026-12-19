@@ -10,5 +10,6 @@
   },
   // Use the URL types for SVG (svgr is disabled) and WebP before Docusaurus defaults.
   "include": ["../../packages/widgets/src/image-modules.d.ts", "**/*"],
-  "exclude": [".docusaurus", "build"]
+  // The 3D modules in static/twin are built from type-checked widget sources and vendor bundles.
+  "exclude": [".docusaurus", "build", "static/twin"]
 }

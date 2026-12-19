@@ -1,0 +1,159 @@
+.root {
+  --lab-surface: #f8fbfc;
+  --button-bg: #ffffff;
+  --active-bg: #c7f0e5;
+  --panel-bg: #e5eef3;
+  --panel-border: #7796a2;
+  --accent-text: #00594c;
+  margin: 1.25rem 0;
+  border: 1px solid var(--panel-border);
+  border-radius: 1rem;
+  background: var(--lab-surface);
+  font-size: 0.94rem;
+  line-height: 1.45;
+  font-variant-numeric: tabular-nums;
+  overflow-wrap: anywhere;
+  padding: clamp(0.6rem, 2vw, 1rem);
+}
+:global(.dark) .root,
+:global([data-theme="dark"]) .root {
+  --lab-surface: #152737;
+  --button-bg: #0d1a27;
+  --active-bg: #164740;
+  --panel-bg: #0d1d2b;
+  --panel-border: #80a2ae;
+  --accent-text: #87ebd9;
+}
+.root button {
+  min-height: 44px;
+  padding: 0.45rem 0.55rem;
+  font: inherit;
+  font-weight: 650;
+  border-radius: 0.55rem;
+  border: 1px solid var(--panel-border);
+  background: var(--button-bg);
+  color: inherit;
+  cursor: pointer;
+  touch-action: manipulation;
+}
+.root button:hover {
+  background: var(--panel-bg);
+}
+.root :focus-visible {
+  outline: 3px solid var(--accent-text);
+  outline-offset: 2px;
+}
+.root :is(button[aria-pressed="true"], .play) {
+  color: var(--accent-text);
+  background: var(--active-bg);
+  border-color: currentColor;
+  box-shadow: inset 0 0 0 1px currentColor;
+}
+.modes,
+.times {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 0.3rem;
+}
+.modes button,
+.times button {
+  padding-inline: 0.1rem;
+  font-size: clamp(0.82rem, 3.6vw, 0.94rem);
+}
+.times {
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+}
+.viewport {
+  position: relative;
+  margin: 0.7rem 0;
+  height: clamp(300px, min(86vw, 42svh), 420px);
+  overflow: hidden;
+  border-radius: 0.7rem;
+  background: var(--panel-bg);
+}
+.viewport > svg,
+.host,
+.message {
+  width: 100%;
+  height: 100%;
+  display: block;
+  position: absolute;
+  inset: 0;
+}
+.viewport > svg {
+  background-color: #edf4f5;
+}
+.message {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-direction: column;
+  padding: 1.25rem;
+  background: var(--panel-bg);
+  gap: 0.85rem;
+}
+.tools,
+.controls {
+  display: flex;
+  align-items: center;
+  gap: 0.7rem;
+  margin: 0.65rem 0;
+}
+.tools {
+  justify-content: center;
+  flex-wrap: wrap;
+}
+.play {
+  min-width: 5.7rem;
+}
+.controls input {
+  height: 44px;
+  flex: 1;
+  min-width: 0;
+  margin: 0;
+  accent-color: var(--accent-text);
+}
+.controls b {
+  min-width: 3.6rem;
+  text-align: right;
+}
+.values {
+  margin-top: 1rem;
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  text-align: center;
+  font-size: 0.85rem;
+  gap: 0.1rem;
+}
+.values b {
+  display: block;
+  font-size: clamp(0.92rem, 3.75vw, 1.16rem);
+}
+.values span + span {
+  border-left: 1px solid var(--panel-border);
+}
+.earth {
+  background: var(--panel-bg);
+  font-size: 0.85rem;
+  padding: 0.7rem 0.9rem;
+  border-radius: 0.6rem;
+  margin: 0.9rem 0 0.6rem;
+}
+.earth > div {
+  display: grid;
+  gap: 0.15rem 0.6rem;
+  grid-template-columns: repeat(auto-fit, minmax(9.4rem, 1fr));
+  margin-top: 0.2rem;
+}
+.earth b {
+  color: var(--accent-text);
+  font-size: 0.94rem;
+}
+.note {
+  font-size: 0.85rem;
+  word-break: keep-all;
+}
+.note a {
+  color: var(--accent-text);
+  text-decoration: underline;
+}
