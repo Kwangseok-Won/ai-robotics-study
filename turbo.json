@@ -36,7 +36,7 @@
       ]
     },
     "test": {
-      "description": "Runs vitest for the math, widgets and display packages, and node:test for Docusaurus and the Drizzle ESLint rules.",
+      "description": "Runs vitest for the math, widgets and display packages, and node:test for Docusaurus and the shared ESLint rules.",
       "dependsOn": ["^test"]
     },
     "@workspace/kinematics#test": {

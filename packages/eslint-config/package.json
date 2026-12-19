@@ -22,9 +22,10 @@
     "eslint-plugin-react-hooks": "^7.1.1",
     "eslint-plugin-turbo": "^2.11.13",
     "globals": "^17.14.0",
-    "typescript": "^5"
+    "typescript": "^5",
+    "typescript-eslint": "8.76.0"
   },
   "scripts": {
-    "test": "node --test test/drizzle.test.js"
+    "test": "node --test"
   }
 }
