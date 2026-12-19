@@ -49,6 +49,7 @@ jobs:
           test -z "$(git ls-files --others --exclude-standard -- packages/widgets/src/generated/search)"
       - run: pnpm lint:api
       - run: pnpm test:api
+      - run: pnpm test:release
       - name: Reject breaking changes to the published search contract
         if: github.event_name == 'pull_request'
         env:

@@ -41,3 +41,4 @@ apps/docs/static/mujoco/
 __pycache__/
 .hypothesis/
 megalinter-reports/
+/release-preview/

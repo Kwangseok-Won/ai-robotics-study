@@ -1,0 +1,73 @@
+name: Publish a tagged lesson site
+
+on:
+  push:
+    tags: ["v[0-9]+.[0-9]+.[0-9]+"]
+
+permissions: {}
+
+concurrency:
+  group: site-release-${{ github.ref }}
+
+jobs:
+  publish:
+    if: github.event.created && !github.event.deleted && !github.event.forced
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    permissions:
+      actions: read
+      contents: write
+    env:
+      GH_REPO: ${{ github.repository }}
+      GH_TOKEN: ${{ github.token }}
+    steps:
+      # Do not check out the tag, execute its code or rebuild the published site.
+      - name: Skip published tags even after the preview expires
+        id: check
+        run: |
+          set -euo pipefail
+          [[ "$GITHUB_REF_NAME" =~ ^v(0|[1-9][0-9]*)\.(0|[1-9][0-9]*)\.(0|[1-9][0-9]*)$ ]]
+          if draft=$(gh release view "$GITHUB_REF_NAME" --json isDraft --jq .isDraft 2>/dev/null); then
+            if [[ "$draft" == true ]]; then
+              echo "::error::A draft already exists. Review it before publishing."
+              exit 1
+            fi
+            echo "exists=true" >> "$GITHUB_OUTPUT"
+          fi
+      - name: Match the tag to the successful main deployment
+        if: steps.check.outputs.exists != 'true'
+        run: |
+          set -euo pipefail
+          # A new deployment of an already tagged SHA has no new candidate.
+          runs=$(gh api -X GET "repos/$GH_REPO/actions/workflows/pages.yml/runs" \
+            -f branch=main -f status=success -f head_sha="$GITHUB_SHA" \
+            --paginate --jq '.workflow_runs[].id')
+          run_id=""
+          for id in $runs; do
+            available=$(gh api "repos/$GH_REPO/actions/runs/$id/artifacts" \
+              --jq 'any(.artifacts[]; .name == "release-preview" and .expired == false)')
+            if [[ "$available" == true ]]; then
+              run_id="$id"
+              break
+            fi
+          done
+          if [[ -z "$run_id" ]]; then
+            echo "::error::No unexpired preview from a successful main deployment for this commit."
+            exit 1
+          fi
+          gh run download "$run_id" --name release-preview --dir preview
+          cd preview
+          jq -e --arg tag "$GITHUB_REF_NAME" --arg sha "$GITHUB_SHA" \
+            '("v" + .version == $tag) and .gitHead == $sha' package.json
+          test -s CHANGELOG.md
+          sha256sum ai-robotics-study.tar.gz | cmp - SHA256SUMS
+      - name: Publish only an existing, unchanged tag
+        if: steps.check.outputs.exists != 'true'
+        working-directory: preview
+        run: |
+          set -euo pipefail
+          tag_sha=$(gh api "repos/$GH_REPO/commits/refs/tags/$GITHUB_REF_NAME" --jq .sha)
+          [[ "$tag_sha" == "$GITHUB_SHA" ]]
+          gh release create "$GITHUB_REF_NAME" --verify-tag --title "$GITHUB_REF_NAME" \
+            --notes-file CHANGELOG.md ai-robotics-study.tar.gz SHA256SUMS \
+            README.md CHANGELOG.md package.json LICENSE
