@@ -4,6 +4,10 @@ use_gml_file: false
 generate_headland: false
 generate_route: false
 generate_path: false
+swath_mode:
+  objective: LENGTH
+  mode: SET_ANGLE
+  best_angle: 1.57079632679
 polygons:
   - coordinates:
       - { axis1: 0.5, axis2: 0.5 }
