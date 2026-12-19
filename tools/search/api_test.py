@@ -83,7 +83,7 @@ def test_invalid_json_shape(client, lessons, body):
 
 def test_http_errors_before_search(client, lessons):
     json_headers = {"Content-Type": "application/json"}
-    for content in (b"{", b'{"q":"\\ud800"}', b'{"q":"\\u001c"}'):
+    for content in (b"{", b'{"q":"\\ud800"}', b'{"q":"\\u001c\\u001d\\u001e\\u001f"}'):
         assert_problem(client.post(ROUTE, content=content, headers=json_headers), 400)
     assert_problem(client.post(ROUTE, content="q=x"), 415)
     assert_problem(client.post(ROUTE, json={"q": "x" * MAX_BODY_BYTES}), 413)

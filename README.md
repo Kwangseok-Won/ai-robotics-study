@@ -80,7 +80,7 @@ gh run list --workflow pages.yml --limit 3
 
 ### 1.2 이 PC에서 띄우기
 
-준비물은 Node.js 20.9 이상과 pnpm 12.26.0입니다. 이 PC에는 Node 26과 pnpm 12가 설치되어 있습니다. pnpm이 없으면 `npm install -g pnpm@12.26.0`으로 설치합니다.
+준비물은 Node.js와 pnpm 12.26.0입니다. [프로젝트의 Node.js 버전 범위](package.json)는 `^22.23.5 || ^24.22.3 || >=26.13.1`입니다. 코드 생성기와 Commitizen을 함께 쓸 수 있는 버전입니다. 이 PC에는 Node 26과 pnpm 12가 설치되어 있습니다. pnpm이 없으면 `npm install -g pnpm@12.26.0`으로 설치합니다.
 
 ```bash
 cd C:/opt/hermes/study
@@ -217,7 +217,7 @@ pnpm deps:latest --filter next          # Check just Next.js
 
 예를 들어 `next`를 `16.4.6`으로 고정했다면 `deps:check`는 새 버전을 제안하지 않습니다. `deps:latest`에서는 더 높은 버전도 볼 수 있습니다. 왼쪽 값은 `package.json`에 적힌 범위입니다. 실제 설치 버전은 `pnpm --filter web list next`로 확인합니다. 내부 패키지(`@workspace/*`), 피어 의존성(peer dependency), pnpm 자체는 두 명령에서 제외합니다.
 
-프로젝트의 Node.js 20.9 기준을 유지하려고 npm-check-updates 20을 사용합니다. 업데이트를 적용할 때는 도구가 안내하는 일괄 변경 옵션(`-u`)의 범위를 먼저 확인합니다. 특히 `turbo`, `eslint-plugin-turbo`, `@turbo/gen`과 `turbo.json`의 스키마 버전은 함께 맞춥니다.
+현재 npm-check-updates 20을 사용합니다. 업데이트를 적용할 때는 도구가 안내하는 일괄 변경 옵션(`-u`)의 범위를 먼저 확인합니다. 특히 `turbo`, `eslint-plugin-turbo`, `@turbo/gen`과 `turbo.json`의 스키마 버전은 함께 맞춥니다.
 
 ### 2.2 브라우저 빌드 대상 확인
 
@@ -236,7 +236,7 @@ pnpm browsers:web --coverage=KR         # Estimated usage share in South Korea
 
 ### 2.3 커밋과 PR 검사
 
-아래 개발 도구를 함께 쓰려면 Node.js 24.22.3 이상인 24.x 또는 26.13.1 이상, pnpm 12.26.0, uv를 준비합니다. 검색 API와 계약 테스트에는 Python 3.12 이상이 필요합니다.
+1.2절의 Node.js와 pnpm에 더해 uv를 준비합니다. 검색 API와 계약 테스트에는 Python 3.12 이상이 필요합니다.
 
 1. `uvx pre-commit@4.7.0 run --all-files`로 충돌 표시와 JSON, TOML, YAML 파일을 검사합니다. 자동으로 검사하려면 이 저장소에서 한 번 `uv tool install pre-commit==4.7.0`을 실행한 뒤 `pre-commit install`로 두 Git 훅을 설치합니다.
 2. 파일을 스테이징하고 `pnpm commit`을 실행하면 Commitizen이 커밋 작성을 안내합니다. 훅을 설치하면 commitlint가 제목과 본문을 검사합니다. [커밋 예시와 변경 내역, 릴리스 미리 보기](tools/release/README.md)를 참고하세요.

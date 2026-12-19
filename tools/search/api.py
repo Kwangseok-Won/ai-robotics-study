@@ -123,6 +123,8 @@ def build_app(lessons: Lessons | None = None) -> FastAPI:
         },
     )
     def search_lessons(body: SearchQuery):
+        # Pydantic's Rust regex accepts U+001C through U+001F as non-whitespace.
+        # Python's strip() also rejects queries made solely of these separators.
         if not body.q.strip():
             raise HTTPException(400)
         if lessons is None:
