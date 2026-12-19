@@ -107,6 +107,7 @@ $$
 - [Riccati 방정식으로 joint의 속도 정하기](/lessons/riccati)
 - [브라우저에서 MuJoCo로 3R 로봇 팔 움직이기](/lessons/mujoco-wasm)
 - [극좌표로 로봇이 본 표지의 위치 구하기](/lessons/polar-coordinates)
+- [원통좌표로 로봇 팔의 위치와 속력 구하기](/lessons/cylindrical-coordinates)
 - [마할라노비스 거리로 로봇의 관측 확인하기](/lessons/mahalanobis)
 - [비유클리드 기하와 로봇의 최단 경로](/lessons/non-euclidean)
 - [SLAM으로 로봇 위치와 지도 함께 추정하기](/lessons/slam)

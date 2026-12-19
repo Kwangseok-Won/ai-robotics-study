@@ -31,6 +31,7 @@ import { RiccatiFlow } from "@workspace/widgets/riccati-flow"
 import { RiccatiPoles } from "@workspace/widgets/riccati-poles"
 import { RiccatiClock } from "@workspace/widgets/riccati-clock"
 import { PolarLab, PolarWall } from "@workspace/widgets/polar"
+import { CylindricalLab } from "@workspace/widgets/cylindrical"
 import { MahalanobisLab } from "@workspace/widgets/mahalanobis"
 import { JointRoutes, TriangleLab } from "@workspace/widgets/non-euclidean"
 import { SlamLab } from "@workspace/widgets/slam"
@@ -115,6 +116,7 @@ export const mdxComponents: MDXComponents = {
   ),
   PolarLab,
   PolarWall,
+  CylindricalLab,
   MahalanobisLab,
   JointRoutes,
   TriangleLab,

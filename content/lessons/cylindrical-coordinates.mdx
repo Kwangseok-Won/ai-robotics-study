@@ -1,0 +1,411 @@
+---
+title: 원통좌표로 로봇 팔의 위치와 속력 구하기
+sidebar_position: 21
+description: 회전축에서 2 m 떨어진 팔 끝을 1.5 m 올리면 반지름은 얼마일까요? 두 방향에서 본 그림과 3D 모형으로 좌표를 바꾸고, MuJoCo에서 RPP 로봇 팔의 속력을 확인합니다.
+---
+
+# 원통좌표로 로봇 팔의 위치와 속력 구하기
+
+[극좌표 수업](/lessons/polar-coordinates)에서 로봇 정면을 기준으로 왼쪽 $60^\circ$, 거리 2 m인 곳에 표지가 있었습니다.
+이번에는 로봇 팔로 그 표지를 잡아 **수직으로 1.5 m** 들어 올립니다.
+팔을 수평으로 뻗은 길이도 늘어날까요?
+
+위에서 내려다보면 표지는 제자리에 있습니다. 옆에서 보면 높이만 변합니다.
+이 두 모습을 함께 기록하는 방법이 **원통좌표계(cylindrical coordinate system)**입니다.
+세 수 $(r,\theta,z)$를 차례로 읽으면 “회전축에서 수평으로 얼마나 멀리, 어느 방향으로, 기준면에서 얼마나 높이”인지 알 수 있습니다.
+
+## 수식과 기호 읽기
+
+로봇 중심을 원점 $O$로 두고 정면을 $+x$, 왼쪽을 $+y$, 위쪽을 $+z$로 잡습니다.
+처음에 표지가 있던 높이가 $z=0$입니다. 이 수업에서 거리는 m 단위입니다.
+
+| 기호                                      | 이 수업에서의 뜻                                                                                                               |
+| ----------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------ |
+| $P$, $Q$                                  | $P$는 표지의 위치입니다. $P$에서 수직선을 그어 수평면 $z=0$과 만나는 점이 $Q$입니다.                                           |
+| $r$, $\theta$, $z$                        | $r$은 $O$에서 $Q$까지의 반지름입니다. 방향각 $\theta$는 세타라고 읽습니다. $z$는 부호가 있는 높이입니다.                       |
+| $x$, $y$, $d$                             | $x$는 정면, $y$는 왼쪽으로 잰 성분입니다. $d$는 원점에서 $P$까지의 직선거리입니다.                                             |
+| $\cos\theta$, $\sin\theta$                | 길이 1인 선분이 각도 $\theta$를 향할 때 각각 $x$축과 $y$축을 따라 잰 성분입니다.                                               |
+| $\pi$, $\operatorname{atan2}(y,x)$        | $\pi$는 원주율입니다. 반 바퀴가 $\pi$ 라디안입니다. atan2는 두 성분의 부호까지 보고 방향을 구합니다.                           |
+| $\Delta\theta$, $\dot\theta$, $\mathbf v$ | 델타 세타는 회전한 각도입니다. 세타 위의 점은 초당 각도의 변화율을 뜻합니다. 굵은 $\mathbf v$는 방향을 포함한 속도 벡터입니다. |
+
+$d=\sqrt{r^2+z^2}$는 “반지름의 제곱에 높이의 제곱을 더한 뒤 제곱근을 구한다”라고 읽습니다.
+수평으로 간 길이 $r$과 수직으로 간 길이 $|z|$가 직각삼각형의 두 변이므로 빗변이 $d$입니다.
+
+$$
+d=\sqrt{2^2+1.5^2}=\sqrt{6.25}=2.5\ \mathrm{m}.
+$$
+
+**반지름은 여전히 2 m이고 직선거리는 2.5 m입니다.** 로봇의 수평 레일은 그대로 두고 수직 레일만 움직이면 됩니다.
+
+## 실습 1. 같은 점을 위와 옆에서 보기
+
+왼쪽 그림은 위에서 내려다본 모습입니다. 화면 오른쪽이 로봇 정면($+x$), 위쪽이 로봇 왼쪽($+y$)입니다. 주황색 점은 $Q$입니다.
+오른쪽 그림은 회전축과 표지 $P$를 함께 지나는 세로 단면입니다. 표지가 돌아가면 이 단면도 그 방향을 따라 돌아갑니다.
+
+<CylindricalLab />
+
+1. **높이 반전**을 누르세요. $z$가 $1.5$에서 $-1.5$로 바뀝니다. 왼쪽의 점은 그대로이고 오른쪽의 점은 기준면 아래로 내려갑니다. 두 위치에서 직선거리가 같은 이유를 빗변으로 확인하세요.
+2. **기본값**을 누르고 **각도 θ**를 $60^\circ$에서 $-300^\circ$로 바꿔 보세요. 한 바퀴를 빼도 점의 위치는 같습니다. 각도를 바꿔도 오른쪽 삼각형의 크기는 변하지 않습니다.
+3. **z축 위**를 누르고 각도를 움직이세요. 반지름이 0이어서 점은 움직이지 않습니다. 이때의 높이는 여전히 1.5 m입니다.
+
+[영문 위키백과의 정의](https://en.wikipedia.org/w/index.php?title=Cylindrical_coordinate_system&oldid=1370094845#Definition)처럼 여기서는 $r$을 점과 $z$축 사이의 최단거리로 정합니다.
+따라서 $r\ge 0$입니다. 극좌표 수업에서 다룬 음의 반지름은 이 실습에서 쓰지 않습니다.
+위에서 내려다볼 때 $+x$축에서 $+y$축 쪽으로 도는 반시계 방향이 양의 각도입니다.
+
+### 직교좌표로 바꾸기
+
+[OpenStax 미적분학 2.7절](https://openstax.org/books/calculus-volume-3/pages/2-7-cylindrical-and-spherical-coordinates)에서처럼 먼저 수평면 위의 점 $Q$를 구합니다.
+반지름을 정면과 왼쪽 성분으로 나눈 다음 높이를 그대로 붙이면 $P$의 직교좌표(Cartesian coordinates)가 됩니다.
+
+$$
+\begin{aligned}
+x &= r\cos\theta,\\
+y &= r\sin\theta,\\
+P &= (x,y,z).
+\end{aligned}
+$$
+
+기본값에서는 $60^\circ=\pi/3$ 라디안입니다. 코사인은 $1/2$이고 사인은 $\sqrt{3}/2$입니다.
+
+$$
+\begin{aligned}
+x &= 2\times \tfrac12=1,\\
+y &= 2\times \tfrac{\sqrt3}{2}=\sqrt3\approx1.7321.
+\end{aligned}
+$$
+
+따라서 팔 끝은 정면으로 1 m, 왼쪽으로 약 1.7321 m, 위로 1.5 m인 곳에 있습니다. 기호 $\approx$는 두 값이 거의 같다는 뜻입니다.
+
+이번에는 [OpenStax 예제 2.60](https://openstax.org/books/calculus-volume-3/pages/2-7-cylindrical-and-spherical-coordinates#fs-id1163723767231)을 풀어 봅니다.
+**예제 2.60**을 누르면 $(r,\theta,z)=(4,2\pi/3,-2)$로 바뀝니다.
+각도 $120^\circ$는 뒤쪽 왼편입니다. 계산에 앞서 $x$는 음수, $y$는 양수라고 예상할 수 있습니다.
+
+$$
+\begin{aligned}
+x&=4\cos120^\circ=-2,\\
+y&=4\sin120^\circ=2\sqrt3,\\
+z&=-2.
+\end{aligned}
+$$
+
+오른쪽 그림에서 점이 기준면보다 2 m 아래에 있는지 확인하세요.
+
+### 하나를 고정하면 어떤 면이 생길까요?
+
+[영문 위키백과의 세 좌표면](https://en.wikipedia.org/w/index.php?title=Cylindrical_coordinate_system&oldid=1370094845#Conventions)이 만나는 검은 점을 찾아보세요.
+그림의 $\rho$와 $\phi$는 각각 이 수업의 $r$과 $\theta$입니다. 초록색 선이 $+x$축입니다.
+
+<TextbookFigure number="wiki-cylindrical" />
+
+빨간 원기둥 옆면에서 $r=2$, 노란 반평면에서 $\theta=-60^\circ$, 파란 수평면에서 $z=1$입니다.
+세 조건을 모두 만족하는 점은 $(x,y,z)=(1,-\sqrt3,1)$입니다.
+
+[OpenStax 2.7절의 세 좌표면](https://openstax.org/books/calculus-volume-3/pages/2-7-cylindrical-and-spherical-coordinates#CNX_Calc_Figure_12_07_004)을 [첫 실습](#two-views)의 3D 모형에서 하나씩 만들어 봅니다.
+매 단계에서 **세 좌표면**을 누르면 위 그림의 교점으로 돌아옵니다. **3D로 살펴보기**를 열고 모형을 드래그해 보세요.
+
+1. **r 고정**을 선택합니다. 각도를 움직이면 원을 따라가고 높이를 움직이면 그 원이 위아래로 이동합니다. 가능한 점을 모으면 원기둥의 옆면입니다.
+2. **θ 고정**을 선택합니다. 반지름과 높이를 바꿉니다. $r$은 0보다 작아질 수 없으므로 $z$축에서 한쪽으로만 뻗은 **반평면**(half-plane)이 됩니다. 축을 가로질러 반대편으로 가려면 각도를 반 바퀴 바꿔야 합니다.
+3. **z 고정**을 선택합니다. 반지름과 각도를 바꿉니다. 모든 점이 같은 높이의 수평면에 있습니다. 모형에서는 그중 반지름 4 m 이내의 부분을 그립니다.
+4. **자유**를 누르면 세 값을 다시 모두 움직일 수 있습니다.
+
+:::info[원기둥, 구, 원뿔을 구별하는 법]
+
+[Lamar 대학교 미적분학 III 12.12절 예제 1](https://tutorial.math.lamar.edu/Classes/CalcIII/CylindricalCoords.aspx#ThreeD_Cyl_Ex1)의 세 식을 비교해 보세요.
+
+- $r=5$는 회전축에서 5만큼 떨어진 원기둥의 옆면입니다. 높이에 제약이 없습니다.
+- $r^2+z^2=100$은 원점에서 거리가 10인 구의 표면입니다. $r^2=x^2+y^2$를 대입하면 $x^2+y^2+z^2=100$입니다.
+- $z=r$은 위로 벌어지는 원뿔입니다. 양변을 제곱해 $z^2=x^2+y^2$로 쓸 때 **$z\ge0$** 조건도 남깁니다. 예를 들어 $r=2$, $z=-2$는 제곱한 식만 만족합니다.
+
+:::
+
+## 실습 2. 직교좌표에서 방향 되찾기
+
+목표가 $(-1,1,-2)$ m에 있습니다. 로봇은 어느 쪽을 향해야 할까요?
+수평거리부터 구합니다. $z$는 방향을 정하는 데 쓰지 않습니다.
+
+$$
+r=\sqrt{x^2+y^2},\qquad
+\theta=\operatorname{atan2}(y,x).
+$$
+
+$r=\sqrt{(-1)^2+1^2}=\sqrt2$입니다. $x$가 음수이고 $y$가 양수이므로 뒤쪽 왼편입니다.
+비율 $y/x=-1$에 역탄젠트를 취하면 $-45^\circ$가 나와 반대편을 가리킵니다.
+두 부호를 따로 읽는 $\operatorname{atan2}(1,-1)$은 $135^\circ$를 줍니다. **$y$가 먼저**입니다.
+
+<CylindricalLab inverse />
+
+1. **뒤쪽 오른편**을 누르세요. $(-1,-1,2)$의 반지름은 앞과 같고 각도는 $-135^\circ$입니다.
+2. **z축 위**를 누르세요. $x=y=0$이면 수평으로 바라볼 방향이 없습니다. 위치를 회전각 하나로 되돌릴 수 없으므로 각도 칸에 설명을 표시합니다.
+3. **예제 2.61**을 누르세요. 점 $(1,-3,5)$에 대해 반지름은 $\sqrt{10}$이고 방향각은 약 $-71.5651^\circ$입니다.
+
+### 같은 방향이 두 각도로 보이는 이유
+
+[Mathematics LibreTexts 12.7절 예제 12.7.2](https://math.libretexts.org/Bookshelves/Calculus/Calculus_%28OpenStax%29/12%3A_Vectors_in_Space/12.07%3A_Cylindrical_and_Spherical_Coordinates)에서는 마지막 점의 각도를 약 5.03 rad로 적었습니다.
+풀이에서 한 바퀴를 더하는 단계가 빠져 있습니다. [OpenStax 예제 2.61](https://openstax.org/books/calculus-volume-3/pages/2-7-cylindrical-and-spherical-coordinates#fs-id1163723335773)과 대조해 보세요.
+
+$$
+\begin{aligned}
+\theta &= \operatorname{atan2}(-3,1)\approx -1.2490,\\
+\theta+2\pi &\approx 5.0341.
+\end{aligned}
+$$
+
+라디안(radian)으로 한 바퀴는 $2\pi$입니다. 실습은 $-\pi<\theta\le\pi$ 범위에서 답을 고릅니다. 양의 각도로 읽으려면 음수인 답에 $2\pi$를 더합니다.
+
+구면좌표(spherical coordinates)와도 비교해 보세요. [OpenStax 2.7절의 구면좌표](https://openstax.org/books/calculus-volume-3/pages/2-7-cylindrical-and-spherical-coordinates)에서 $\rho$는 **원점까지의 거리** $d$이고 $\phi$는 $+z$축에서 잰 각도입니다.
+이 표기에서는 첫 표지의 $\rho$가 2.5 m입니다. 원통좌표 문헌에서 $\rho$가 반지름 $r$을 뜻할 때는 2 m입니다. 기호가 같아도 어디에서 잰 값인지 먼저 확인하세요.
+
+## 실습 3. 같은 각도로 돌 때 팔 끝의 속력 비교하기
+
+회전하는 수평 레일에 작은 운반대가 달려 있습니다. 운반대는 레일 위에서 안팎으로 움직이고, 운반대에 달린 집게는 위아래로 움직입니다.
+두 부품을 연결해 상대운동을 허용하는 부분이 **joint**이고, 팔 끝에서 물체를 다루는 집게가 **End-effector**입니다.
+
+이 로봇의 joint를 밑동에서부터 읽으면 **RPP**입니다.
+
+| 순서   | 움직임                                                           | 바뀌는 값 |
+| ------ | ---------------------------------------------------------------- | --------- |
+| R      | 회전 joint(revolute joint)가 수평 레일을 돌립니다.               | $\theta$  |
+| 첫째 P | 직동 joint(prismatic joint)가 운반대를 레일 방향으로 움직입니다. | $r$       |
+| 둘째 P | 직동 joint가 집게를 위아래로 움직입니다.                         | $z$       |
+
+로봇에 명령을 내리는 순서는 $(\theta,r,z)$입니다. 원통좌표를 적는 순서 $(r,\theta,z)$와 첫 두 항목의 자리가 바뀝니다.
+
+### 원을 따라간 거리와 두 점 사이 거리
+
+[Ellingson의 전자기학 4.3절 그림 4.3.3](<https://phys.libretexts.org/Bookshelves/Electricity_and_Magnetism/Electromagnetics_I_(Ellingson)/04%3A_Vector_Analysis/4.03%3A_Cylindrical_Coordinates#Integration_Over_Length>)에는 반지름 $\rho_0$인 원이 있습니다.
+원의 왼쪽 위에서 짧은 화살표가 원에 접하는 방향을 가리킵니다.
+
+<TextbookFigure number="ellingson-circle" />
+
+회전축에서 2 m 떨어진 점을 1초 동안 $30^\circ$ 돌리면 원 한 바퀴의 $1/12$만큼 갑니다.
+원둘레 $2\pi r$을 12로 나누면 약 1.0472 m입니다.
+같은 1초 동안 4 m 지점은 두 배인 약 2.0944 m를 갑니다.
+
+중심각 $\Delta\theta$를 라디안으로 쓰면 $30^\circ=30\pi/180=\pi/6$입니다.
+반지름과 높이가 일정할 때 원을 따라간 호(arc)의 길이 $s$와 양 끝점을 곧게 이은 현(chord)의 길이 $c$를 비교해 봅니다.
+이 예제에서 회전각은 양수이며 반 바퀴보다 작습니다.
+
+$$
+\begin{aligned}
+s &= r\Delta\theta,\\
+c &= 2r\sin(\Delta\theta/2).
+\end{aligned}
+$$
+
+중심에서 현의 중점까지 선을 그으면 중심각이 반으로 갈라집니다.
+한쪽 직각삼각형에서 빗변은 $r$이고 맞은편 변은 $c/2$이므로 두 번째 식을 얻습니다.
+$r=2$일 때 현은 약 1.0353 m입니다. 출발점과 도착점만 직선으로 이으면 실제로 간 거리보다 짧게 나옵니다.
+
+### 속도 화살표는 어느 방향일까요?
+
+[Ellingson 4.3절 그림 4.3.1](<https://phys.libretexts.org/Bookshelves/Electricity_and_Magnetism/Electromagnetics_I_(Ellingson)/04%3A_Vector_Analysis/4.03%3A_Cylindrical_Coordinates>)의 검은 점에서 뻗은 세 화살표를 보세요.
+글자 위의 모자는 길이가 1인 단위벡터(unit vector)를 뜻합니다.
+
+<TextbookFigure number="ellingson-cylindrical" />
+
+- $\hat{\boldsymbol{\rho}}$는 축에서 멀어지는 방향입니다. 이 수업에서는 $\mathbf e_r$로 씁니다.
+- $\hat{\boldsymbol{\phi}}$는 각도가 증가하는 접선 방향입니다. $\mathbf e_\theta$로 씁니다.
+- $\hat{\mathbf z}$는 높이가 증가하는 방향입니다. $\mathbf e_z$로 씁니다.
+
+[영문 위키백과의 운동학 식](https://en.wikipedia.org/w/index.php?title=Cylindrical_coordinate_system&oldid=1370094845#Kinematics)을 이 세 방향으로 읽어 봅니다.
+글자 위의 점은 시간에 따른 변화율을 나타냅니다. 예를 들어 $\dot r$은 반지름이 변하는 순간 속도입니다.
+
+$$
+\mathbf v=\dot r\,\mathbf e_r+
+r\dot\theta\,\mathbf e_\theta+
+\dot z\,\mathbf e_z.
+$$
+
+세 항은 각각 레일을 따라가는 속도, 회전으로 생기는 속도, 위아래 속도입니다.
+회전만 시키면 $\dot r=\dot z=0$입니다. 이때 속력은 $r|\dot\theta|$입니다. 절댓값을 쓰므로 시계 방향으로 돌아도 속력은 양수이거나 0입니다.
+
+각도 $\theta$에서 바깥쪽은 $(\cos\theta,\sin\theta,0)$입니다. 이를 반시계 방향으로 $90^\circ$ 돌리면 접선 방향 $(-\sin\theta,\cos\theta,0)$이 됩니다.
+기본값 $\theta=60^\circ$에서 회전 속도가 $\dot\theta=\pi/6$ rad/s라면
+
+$$
+\begin{aligned}
+v_x&=-2(\pi/6)\sin60^\circ\approx-0.9069,\\
+v_y&=2(\pi/6)\cos60^\circ\approx0.5236,\\
+v_z&=0.
+\end{aligned}
+$$
+
+단위는 모두 m/s입니다. 위에서 보았을 때 화면 왼쪽 위를 향하는 화살표가 나와야 합니다.
+
+### MuJoCo에서 RPP 팔 움직이기
+
+[MuJoCo WebAssembly](/lessons/mujoco-wasm)가 각 자세에서 팔 끝의 위치와 순간 속도를 계산합니다.
+두 직동 joint의 속도는 0이고 회전 속도는 초당 $30^\circ$입니다. **30° 더 돌리기**는 다음 자세를 지정합니다. 가속하거나 물체에 닿는 과정은 생략합니다.
+
+<MujocoExperiment lesson="cylindrical-coordinates" />
+
+1. **MuJoCo 불러오기**를 누릅니다. 반지름 2 m에서 속력은 1.0472 m/s입니다. 초록색 화살표와 위에서 구한 두 속도 성분을 비교하세요.
+2. **r = 4 m**를 누릅니다. 속력이 2.0944 m/s가 됩니다. **30° 더 돌리기**를 누르면 각도는 $90^\circ$이고 속도는 $-x$ 방향입니다. 속력은 그대로입니다.
+3. **표와 그래프로 살펴보기**를 열고 **전체 41행 보기**에서 반지름을 선택하세요. 반지름과 속력의 그래프가 원점을 지나는 직선인지 확인하세요.
+4. **r = 0 m**를 누른 다음 **30° 더 돌리기**를 누릅니다. 레일은 돌지만 팔 끝의 위치가 바뀌지 않습니다. 높이만 바꾸면 팔 끝은 회전축을 따라 움직입니다.
+
+### 축 위에서 잃는 움직임
+
+[Modern Robotics 5장 영상](https://modernrobotics.northwestern.edu/nu-gm-book-resource/velocity-kinematics-and-statics/)에서는 joint의 속도와 팔 끝의 속도를 연결하는 행렬을 자코비안(Jacobian)이라고 부릅니다.
+[교재 5.3절 191쪽](https://hades.mech.northwestern.edu/images/7/7f/MR.pdf#page=209)과 [특이점 영상](https://modernrobotics.northwestern.edu/nu-gm-book-resource/5-3-singularities/)에서는 팔이 순간적으로 움직일 수 있는 방향이 줄어드는 경우를 설명합니다.
+
+이 RPP 팔에서는 **팔 끝의 위치만** 살펴봅니다.
+회전 joint를 1 rad/s로 움직였을 때 생기는 속도는 $r\mathbf e_\theta$입니다. 축 위에서는 $r=0$이므로 이 속도가 0입니다.
+그 순간에는 레일을 따라 뻗거나 높이를 바꿀 수 있지만, 레일에 수직인 수평 방향으로 바로 움직일 수는 없습니다.
+원하는 방향으로 레일을 먼저 돌린 뒤 뻗으면 됩니다. 팔 끝의 위치가 같아도 레일의 방향은 여전히 달라질 수 있습니다.
+
+<details>
+<summary>행렬식으로도 확인하기</summary>
+
+[행렬식 수업](/lessons/determinant-gradient)처럼 joint 하나씩을 움직여 얻은 속도를 열로 놓습니다.
+입력 순서가 $(\theta,r,z)$이고 출력 순서가 $(x,y,z)$일 때 위치 자코비안 $J$는 다음과 같습니다.
+
+$$
+J=
+\begin{bmatrix}
+-r\sin\theta & \cos\theta & 0\\
+ r\cos\theta & \sin\theta & 0\\
+ 0&0&1
+\end{bmatrix}.
+$$
+
+첫째 열은 회전, 둘째 열은 수평 이동, 셋째 열은 수직 이동에 해당합니다.
+행렬식은 $\det J=-r(\sin^2\theta+\cos^2\theta)=-r$입니다. $r=0$이면 첫째 열의 세 성분이 모두 0이 됩니다.
+원통좌표 순서로 첫 두 열을 바꾸면 행렬식의 부호가 바뀌지만 0이 되는 위치는 같습니다.
+
+</details>
+
+## GNU Octave와 Scilab으로 확인하기
+
+첫 반복문에서 높이만 뒤집고, 다음 반복문에서는 세 점의 방향을 구합니다. 축 위에서는 `undefined`라고 출력합니다.
+GNU Octave의 `atan2(y,x)`와 Scilab의 `atan(y,x)`는 모두 $y$를 먼저 받습니다.
+마지막 반복문에서 `omega`는 각속도(rad/s), `delta`는 1초 동안 회전한 각도(rad)입니다. `v`는 처음 $60^\circ$일 때의 순간 속도입니다.
+
+저장소 루트에서 GNU Octave는 `octave-cli --quiet content/lessons/code/cylindrical-coordinates.m`으로, Scilab은 `scilab-cli -nb -quit -f content/lessons/code/cylindrical-coordinates.sce`로 실행합니다.
+
+```matlab title="content/lessons/code/cylindrical-coordinates.m"
+% Keep the same projection while changing the height.
+rad = pi / 180;
+r = 2;
+theta = 60 * rad;
+x = r * cos(theta);
+y = r * sin(theta);
+for z = [1.5 -1.5]
+    d = sqrt(x^2 + y^2 + z^2);
+    printf("P=(%.4f, %.4f, %.1f) d=%.4f m\n", x, y, z, d);
+end
+
+% Recover the azimuth from both signs, except on the z-axis.
+points = [-1 1 -2; -1 -1 2; 0 0 1.5];
+for i = 1:3
+    x = points(i,1);
+    y = points(i,2);
+    z = points(i,3);
+    r = sqrt(x^2 + y^2);
+    if r == 0
+        printf("r=0 theta=undefined z=%.1f\n", z);
+    else
+        angle = atan2(y,x) / rad;
+        printf("r=%.4f theta=%.1f deg z=%.1f\n", r, angle, z);
+    end
+end
+
+% Rotate for one second at fixed radius and height.
+omega = 30 * rad;
+delta = omega * 1;
+for r = [2 4]
+    speed = r * omega;
+    vx = -speed * sin(theta);
+    vy = speed * cos(theta);
+    arc = r * delta;
+    chord = 2 * r * sin(delta / 2);
+    printf("r=%d v=(%.4f, %.4f, 0) m/s\n", r, vx, vy);
+    printf("  speed=%.4f m/s\n", speed);
+    printf("  arc=%.4f m chord=%.4f m\n", arc, chord);
+end
+```
+
+```text title="content/lessons/code/cylindrical-coordinates.sce"
+// Keep the same projection while changing the height.
+rad = %pi / 180;
+r = 2;
+theta = 60 * rad;
+x = r * cos(theta);
+y = r * sin(theta);
+for z = [1.5 -1.5]
+    d = sqrt(x^2 + y^2 + z^2);
+    mprintf("P=(%.4f, %.4f, %.1f) d=%.4f m\n", x, y, z, d);
+end
+
+// Recover the azimuth from both signs, except on the z-axis.
+points = [-1 1 -2; -1 -1 2; 0 0 1.5];
+for i = 1:3
+    x = points(i,1);
+    y = points(i,2);
+    z = points(i,3);
+    r = sqrt(x^2 + y^2);
+    if r == 0 then
+        mprintf("r=0 theta=undefined z=%.1f\n", z);
+    else
+        angle = atan(y,x) / rad;
+        mprintf("r=%.4f theta=%.1f deg z=%.1f\n", r, angle, z);
+    end
+end
+
+// Rotate for one second at fixed radius and height.
+omega = 30 * rad;
+delta = omega * 1;
+for r = [2 4]
+    speed = r * omega;
+    vx = -speed * sin(theta);
+    vy = speed * cos(theta);
+    arc = r * delta;
+    chord = 2 * r * sin(delta / 2);
+    mprintf("r=%d v=(%.4f, %.4f, 0) m/s\n", r, vx, vy);
+    mprintf("  speed=%.4f m/s\n", speed);
+    mprintf("  arc=%.4f m chord=%.4f m\n", arc, chord);
+end
+```
+
+```text output="both"
+P=(1.0000, 1.7321, 1.5) d=2.5000 m
+P=(1.0000, 1.7321, -1.5) d=2.5000 m
+r=1.4142 theta=135.0 deg z=-2.0
+r=1.4142 theta=-135.0 deg z=2.0
+r=0 theta=undefined z=1.5
+r=2 v=(-0.9069, 0.5236, 0) m/s
+  speed=1.0472 m/s
+  arc=1.0472 m chord=1.0353 m
+r=4 v=(-1.8138, 1.0472, 0) m/s
+  speed=2.0944 m/s
+  arc=2.0944 m chord=2.0706 m
+```
+
+## 확인 문제
+
+1. 수평 레일을 2 m 뻗은 상태에서 높이를 1.5 m에서 $-1.5$ m로 내립니다. 팔 끝이 움직인 거리와 마지막에 원점에서 잰 직선거리는 각각 얼마일까요?
+
+<details>
+<summary>답 보기</summary>
+
+수직으로 $1.5-(-1.5)=3$ m 움직였습니다. 마지막 위치에서 원점까지는 $\sqrt{2^2+(-1.5)^2}=2.5$ m입니다. [첫 실습](#two-views)에서 **높이 반전**으로 확인하세요.
+
+</details>
+
+2. 점 $(0,0,1.5)$에 팔 끝을 놓았습니다. 이 위치만 보고 회전 joint의 각도를 알아낼 수 있을까요?
+
+<details>
+<summary>답 보기</summary>
+
+알아낼 수 없습니다. 반지름이 0이면 $r\cos\theta$와 $r\sin\theta$가 어떤 각도에서도 0입니다. 실제 레일이 어느 쪽을 향하는지 알려면 joint 각도를 따로 읽어야 합니다.
+
+</details>
+
+3. 같은 속력으로 원을 따라가려면 반지름을 2 m에서 4 m로 늘릴 때 각속도를 어떻게 바꿔야 할까요?
+
+<details>
+<summary>답 보기</summary>
+
+속력이 $r|\dot\theta|$이므로 각속도의 크기를 절반으로 줄입니다. 초당 $30^\circ$에서 $15^\circ$로 줄이면 두 경우 모두 약 1.0472 m/s입니다.
+
+</details>

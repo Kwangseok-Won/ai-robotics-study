@@ -59,6 +59,9 @@ import coco6 from "./diagrams/coco-6.svg"
 import elqr84 from "./diagrams/elqr-8-4.svg"
 import mitLqr from "./reference-figures/mit-lqr-18-1.png"
 import wikiPolar from "./reference-figures/wiki-polar.svg"
+import wikiCylindrical from "./reference-figures/wiki-cylindrical.png"
+import ellingsonCylindrical from "./reference-figures/ellingson-cylindrical.png"
+import ellingsonCircle from "./reference-figures/ellingson-circle.png"
 import librePolarNegative from "./reference-figures/libre-polar-negative.png"
 import librePolarConversion from "./reference-figures/libre-polar-conversion.png"
 import wikiMahalanobis from "./reference-figures/wiki-mahalanobis.png"
@@ -865,6 +868,68 @@ export const figures = {
         width: 813,
         height: 605,
         alt: "원점에서 오른쪽을 향하는 기준선 L이 있습니다. 초록색 선은 60° 방향으로 3만큼 오른쪽 위로, 파란색 선은 210° 방향으로 4만큼 왼쪽 아래로 뻗습니다.",
+      },
+    ],
+  },
+  "wiki-cylindrical": {
+    authors: "WillowW",
+    title: "Cylindrical coordinate surfaces",
+    publication: "Wikimedia Commons, 2008년 2월 5일",
+    href: "https://commons.wikimedia.org/wiki/File:Cylindrical_coordinate_surfaces.png",
+    label: "원통면, 수직 반평면과 수평면의 교점",
+    license: {
+      name: "CC BY 3.0",
+      href: "https://creativecommons.org/licenses/by/3.0/",
+    },
+    note: "원본 PNG를 변경 없이 사용했습니다.",
+    panels: [
+      {
+        image: wikiCylindrical,
+        width: 680,
+        height: 580,
+        alt: "빨간 원통면, 초록색 +x축에서 시계 방향으로 60° 돌아간 노란 반평면, 높이가 1인 파란 수평면이 검은 점에서 만납니다.",
+      },
+    ],
+  },
+  "ellingson-cylindrical": {
+    authors: "K. Kikkeri",
+    title: "Cylindrical coordinate system and associated basis vectors",
+    publication:
+      "Steven W. Ellingson, Electromagnetics I, Physics LibreTexts, 2020년 4월 2일판",
+    href: "https://phys.libretexts.org/Bookshelves/Electricity_and_Magnetism/Electromagnetics_I_(Ellingson)/04%3A_Vector_Analysis/4.03%3A_Cylindrical_Coordinates",
+    label: "4.3절, 그림 4.3.1",
+    license: {
+      name: "CC BY-SA 4.0",
+      href: "https://creativecommons.org/licenses/by-sa/4.0/",
+    },
+    note: "원본 PNG를 변경 없이 사용했습니다. ρ와 φ는 본문의 r과 θ입니다.",
+    panels: [
+      {
+        image: ellingsonCylindrical,
+        width: 1758,
+        height: 2125,
+        alt: "원점에서 +x축 기준 각도 φ로 반지름 ρ만큼 이동하고 높이 z만큼 올라가면 검은 점에 닿습니다. 세 화살표는 반지름, 각도, 높이가 증가하는 방향을 가리킵니다.",
+      },
+    ],
+  },
+  "ellingson-circle": {
+    authors: "K. Kikkeri",
+    title: "Example in cylindrical coordinates: The circumference of a circle",
+    publication:
+      "Steven W. Ellingson, Electromagnetics I, Physics LibreTexts, 2020년 4월 2일판",
+    href: "https://phys.libretexts.org/Bookshelves/Electricity_and_Magnetism/Electromagnetics_I_(Ellingson)/04%3A_Vector_Analysis/4.03%3A_Cylindrical_Coordinates#Integration_Over_Length",
+    label: "4.3절, 그림 4.3.3",
+    license: {
+      name: "CC BY-SA 4.0",
+      href: "https://creativecommons.org/licenses/by-sa/4.0/",
+    },
+    note: "원본 PNG를 변경 없이 사용했습니다. ρ₀는 고정한 반지름입니다.",
+    panels: [
+      {
+        image: ellingsonCircle,
+        width: 1983,
+        height: 2067,
+        alt: "반지름 ρ₀인 원에서 각도 φ를 반시계 방향으로 늘리면 원 위의 점이 움직입니다. 왼쪽 위의 짧은 화살표 dℓ은 원의 접선 방향을 가리킵니다.",
       },
     ],
   },

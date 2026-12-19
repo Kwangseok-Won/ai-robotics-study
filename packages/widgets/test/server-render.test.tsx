@@ -74,6 +74,8 @@ const WIDGETS: Record<string, () => Promise<ComponentType>> = {
     (await import("../src/joint-gain-lab")).JointGainLab,
   MujocoLab: async () => (await import("../src/mujoco-lab")).MujocoLab,
   PolarLab: async () => (await import("../src/polar")).PolarLab,
+  CylindricalLab: async () =>
+    (await import("../src/cylindrical")).CylindricalLab,
   PolarWall: async () => (await import("../src/polar")).PolarWall,
   MahalanobisLab: async () =>
     (await import("../src/mahalanobis")).MahalanobisLab,

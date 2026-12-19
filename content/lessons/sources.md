@@ -36,6 +36,7 @@ description: 수업을 만들 때 참고한 사이트를 도메인별로 모으�
 - [Foundations of Computer Vision 저작권 안내](https://visionbook.mit.edu/copyright.html)는 교재 전체에 CC BY-NC-ND 4.0을 적용합니다. 저자가 별도 허락을 받아 실은 자료는 적용 대상에서 제외합니다.
 - 영문 위키백과의 핀홀과 epipolar geometry 그림은 각각 [CC0 1.0](https://creativecommons.org/publicdomain/zero/1.0/)과 [CC BY-SA 3.0](https://creativecommons.org/licenses/by-sa/3.0/) 조건으로 사용했습니다. 원본과 같은 조건으로 WebP 파일을 제공합니다.
 - [극좌표 실습](/lessons/polar-coordinates)에서 쓰는 Wikimedia Commons 원본 SVG와 LibreTexts 원본 PNG 두 개는 각각 저작자가 지정한 이용 조건을 따릅니다. 두 PNG는 비영리 이용으로 한정됩니다. 그림 아래에 저자와 출처, 라이선스를 표시했습니다.
+- [원통좌표 실습](/lessons/cylindrical-coordinates)의 PNG 세 개는 원본을 그대로 사용했습니다. WillowW의 [세 좌표면](https://commons.wikimedia.org/wiki/File:Cylindrical_coordinate_surfaces.png)은 [CC BY 3.0](https://creativecommons.org/licenses/by/3.0/), K. Kikkeri의 [세 방향의 단위 벡터](https://eng.libretexts.org/@api/deki/files/16250/m0096_fCylindricalCoordinates.png?revision=1)와 [원의 둘레](https://eng.libretexts.org/@api/deki/files/16252/m0096_Circle.png?revision=1)는 [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/)을 따릅니다.
 - [Tretherington의 기온과 강수량 그림](https://commons.wikimedia.org/wiki/File:Mahalanobis-distance-location-and-scatter-methods.png)은 [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/) 조건으로 원본 PNG를 그대로 사용했습니다.
 - [Model Predictive Control의 판권면](https://sites.engineering.ucsb.edu/~jbraw/mpc/MPC-book-2nd-edition-4th-printing.pdf#page=4)은 복제에 출판사의 서면 허락을 요구합니다. 그림 2.2에서 다룬 입력 제한과 비용의 관계는 수업의 계산 예로 그렸습니다.
 - [Deep Learning의 FAQ](https://www.deeplearningbook.org/)는 책의 전자 파일 배포를 제한합니다. 이 책과 대학 강의 노트에서 그림만 따로 배포할 수 있다는 허락은 확인하지 못했습니다.
@@ -75,6 +76,7 @@ description: 수업을 만들 때 참고한 사이트를 도메인별로 모으�
 - [칼만 필터 실습](/lessons/kalman-filter)은 [2017년판 13.4절 첫 문단](https://hades.mech.northwestern.edu/images/7/7f/MR.pdf#page=564)에서 제안한 오도메트리와 거리 센서의 결합을 직접 계산합니다. [13.4절 영상](https://youtu.be/eQ9E0Zvp9jw)과 [대본](https://modernrobotics.northwestern.edu/nu-gm-book-resource/13-4-odometry/)에서 바퀴 회전량으로 이동 거리를 구합니다. 교재 547쪽 그림 13.22와 식 (13.34), 548쪽 식 (13.35)를 사용합니다. 센서의 높이와 오차, 복도의 길이는 센서 두 가지를 비교하기 위해 정한 실습값입니다.
 - [MuJoCo 실습](/lessons/mujoco-wasm)에서는 [137쪽과 138쪽](https://hades.mech.northwestern.edu/images/7/7f/MR.pdf#page=155)의 평면 3R 팔에 [432쪽 식 (11.39)](https://hades.mech.northwestern.edu/images/7/7f/MR.pdf#page=450)의 고정 목표 PD 제어를 적용했습니다. [11.4절 첫 영상](https://modernrobotics.northwestern.edu/nu-gm-book-resource/11-4-motion-control-with-torque-or-force-inputs-part-1-of-3/)과 [세 번째 영상](https://modernrobotics.northwestern.edu/nu-gm-book-resource/11-4-motion-control-with-torque-or-force-inputs-part-3-of-3/)의 대본을 2026년 12월 18일에 curl로 읽었습니다.
 - [극좌표 실습](/lessons/polar-coordinates)에서는 [6장 219쪽과 220쪽](https://hades.mech.northwestern.edu/images/7/7f/MR.pdf#page=237)의 atan2와 목표 방향을 [영상 및 대본](https://modernrobotics.northwestern.edu/nu-gm-book-resource/inverse-kinematics-of-open-chains/)으로 확인했습니다. [3.3.1절 대본](https://modernrobotics.northwestern.edu/nu-gm-book-resource/3-3-1-homogeneous-transformation-matrices/)의 회전과 평행이동을 [13.3.1.4절 526쪽 식 (13.19)](https://hades.mech.northwestern.edu/images/7/7f/MR.pdf#page=544)처럼 평면에서 계산합니다. [13.3.1절 영상과 대본](https://modernrobotics.northwestern.edu/nu-gm-book-resource/13-3-1-modeling-of-nonholonomic-wheeled-mobile-robots/)은 차체의 위치와 방향을 설명합니다. 교재에서는 차체의 고정점을 다루며 수업에서는 한 시점에 관측한 표지에 적용합니다.
+- [원통좌표 실습](/lessons/cylindrical-coordinates)에서 [5장 도입부](https://modernrobotics.northwestern.edu/nu-gm-book-resource/velocity-kinematics-and-statics/)와 [5.3절 Singularities](https://modernrobotics.northwestern.edu/nu-gm-book-resource/5-3-singularities/)의 대본을 참고했습니다. 2026년 12월 19일에 curl로 확인했습니다. 영상은 평면 로봇 팔에서 End-effector가 순간적으로 움직일 수 있는 방향이 줄어드는 경우를 다룹니다. 수업에서는 이 원리를 원통좌표로 움직이는 팔에 적용합니다. $r=0$에서 밑동만 돌리면 End-effector의 방향은 바뀌어도 위치는 그대로입니다. 여기서는 위치에 대한 자코비안(Jacobian)을 봅니다.
 - [비유클리드 기하 실습](/lessons/non-euclidean)은 [2.3절 23\~28쪽](https://hades.mech.northwestern.edu/images/7/7f/MR.pdf#page=41)과 [10.1절 353쪽](https://hades.mech.northwestern.edu/images/7/7f/MR.pdf#page=371)에서 출발합니다. 회전 joint의 각도 범위가 어떻게 이어지는지 확인한 다음 자유공간 안에서 경로의 길이를 비교합니다.
 - [SLAM 실습](/lessons/slam)은 [2017년판 13.4절](https://hades.mech.northwestern.edu/images/7/7f/MR.pdf#page=564)의 바퀴 이동과 표지 관측을 사용합니다. [공식 영상과 대본](https://modernrobotics.northwestern.edu/nu-gm-book-resource/13-4-odometry/) 및 547쪽 그림 13.22, 식 (13.34), 548쪽 식 (13.35)로 직진과 후진 거리를 구합니다. 표지의 위치까지 함께 추정하는 과정은 Durrant-Whyte와 Bailey의 튜토리얼과 MIT 16.412J 강의로 보충했습니다.
 
@@ -227,12 +229,14 @@ description: 수업을 만들 때 참고한 사이트를 도메인별로 모으�
 | [Spherical trigonometry](https://en.wikipedia.org/w/index.php?title=Spherical_trigonometry&oldid=1388600249)                                          | 1388600249 (2026-11-29) | 기하 실습 |
 | [MuJoCo](https://en.wikipedia.org/w/index.php?title=MuJoCo&oldid=1391433616)                                                                          | 1391433616 (2026-12-14) | MuJoCo    |
 | [Polar coordinate system](https://en.wikipedia.org/w/index.php?title=Polar_coordinate_system&oldid=1382008000)                                        | 1382008000 (2026-10-26) | 극좌표    |
+| [Cylindrical coordinate system](https://en.wikipedia.org/w/index.php?title=Cylindrical_coordinate_system&oldid=1370094845)                            | 1370094845 (2026-08-19) | 원통좌표  |
 | [Mahalanobis distance](https://en.wikipedia.org/w/index.php?title=Mahalanobis_distance&oldid=1366599290)                                              | 1366599290 (2026-07-29) | 거리 실습 |
 | [Hyperbolic triangle](https://en.wikipedia.org/w/index.php?title=Hyperbolic_triangle&oldid=1390067861)                                                | 1390067861 (2026-12-07) | 기하 실습 |
 
 - [MuJoCo 실습](/lessons/mujoco-wasm)의 _MuJoCo_ 문서는 2026년 12월 18일에 curl로 본문과 참고문헌을 끝까지 확인했습니다. [구조](https://en.wikipedia.org/w/index.php?title=MuJoCo&oldid=1391433616#Architecture)와 [수치 적분](https://en.wikipedia.org/w/index.php?title=MuJoCo&oldid=1391433616#Numerical_integration)을 참고했습니다. 요약 상자의 안정판 3.14.0은 이전 버전입니다. 실습은 공식 npm 배포본 4.2.0을 씁니다.
 - [극좌표 실습](/lessons/polar-coordinates)의 _Polar coordinate system_ 문서는 2026년 12월 18일에 curl로 받아 본문과 TeX 수식을 끝까지 검토했습니다. [변환 절](https://en.wikipedia.org/w/index.php?title=Polar_coordinate_system&oldid=1382008000#Converting_between_polar_and_Cartesian_coordinates)의 첫 문장에서 사인과 코사인의 순서가 바뀌었습니다. 바로 아래 식 $x=r\cos\varphi$, $y=r\sin\varphi$가 맞습니다. 면적 배율은 부호 있는 반지름까지 허용할 경우 $|r|$입니다. 미분기하 절의 $\cos\delta\approx1-\delta^2/2$는 2차 근사입니다. 속도와 반지름 방향의 단위벡터를 외적하면 두 방향이 직교할 때만 크기가 1입니다.
   - [Examples of Polar Coordinates](https://commons.wikimedia.org/wiki/File:Examples_of_Polar_Coordinates.svg)는 Pbroks13의 그림을 Monsterman222와 Д.Ильин이 수정한 [CC BY-SA 3.0](https://creativecommons.org/licenses/by-sa/3.0/) 자료입니다. [원본 SVG](https://upload.wikimedia.org/wikipedia/commons/d/d3/Examples_of_Polar_Coordinates.svg)의 내용을 그대로 사용했습니다.
+- [원통좌표 실습](/lessons/cylindrical-coordinates)에서는 [Cylindrical coordinate system](https://en.wikipedia.org/wiki/Cylindrical_coordinate_system)의 정의, 세 좌표면과 [속도 식](https://en.wikipedia.org/w/index.php?title=Cylindrical_coordinate_system&oldid=1370094845#Kinematics)을 대조했습니다. 2026년 12월 19일에 curl로 읽었습니다. 원문의 각도 범위 $[-180^\circ,180^\circ]$는 양 끝이 같은 방향입니다. 수업에서는 $r>0$일 때 역변환의 결과를 $-180^\circ<\theta\le180^\circ$로 통일합니다. $r=0$이면 위치만으로 각도를 정할 수 없습니다.
 
 - [마할라노비스 거리 실습](/lessons/mahalanobis)을 위해 2026년 12월 18일에 curl로 _Mahalanobis distance_ 본문을 끝까지 읽고 수식 원문과 대조했습니다. Definition 절에서 양의 준정부호만으로는 역행렬을 보장할 수 없습니다. 또 $\Sigma=S^{\mathsf T}S$로 분해했다면 백색화에는 $S^{-\mathsf T}r$을 씁니다. 원문의 $S^{-1}r$은 대칭인 제곱근을 쓰면 성립합니다. 수업에서는 아래삼각행렬로 분해했습니다. Applications 절에서 거리가 가장 작은 집단을 고르는 설명은 정규분포의 공분산과 사전 확률이 집단마다 같은 경우에 적용할 수 있습니다. 공분산이 다르면 밀도의 정규화 계수도 달라집니다.
 
@@ -361,6 +365,7 @@ description: 수업을 만들 때 참고한 사이트를 도메인별로 모으�
 
 - Paul Dawkins, [Calculus II 9.6절 Polar Coordinates](https://tutorial.math.lamar.edu/Classes/CalcII/PolarCoordinates.aspx), Lamar University. 학기 표기가 없는 온라인 강의 노트로 2026년 7월 31일에 수정했습니다. 2026년 12월 18일에 curl로 받아 예제 1부터 5까지 풀이를 포함해 읽었습니다. 예제 1(b)의 $(-1,-1)$과 직선 $r\cos\theta=a$를 [극좌표 실습](/lessons/polar-coordinates)에서 사용했습니다.
 - 직선 $\theta=\beta$를 기울기로 바꿀 때 수직선은 따로 다뤄야 합니다. 원의 식 $r=2a\cos\theta+2b\sin\theta$는 중심 $(a,b)$, 반지름 $\sqrt{a^2+b^2}$로 원점을 지나는 경우에 해당합니다. 중심이 원점 밖에 있는 모든 원으로 일반화할 수 없습니다.
+- Paul Dawkins, [Calculus III 12.12절 Cylindrical Coordinates](https://tutorial.math.lamar.edu/Classes/CalcIII/CylindricalCoords.aspx), Lamar University. 학기 표기가 없는 2026년 9월 17일판을 2026년 12월 19일에 curl로 읽었습니다. 역변환에서 $\arctan(y/x)$만으로는 사분면을 구별할 수 없어 수업에서는 두 인수를 받는 atan2를 씁니다. [예제 1(c)](https://tutorial.math.lamar.edu/Classes/CalcIII/CylindricalCoords.aspx#ThreeD_Cyl_Ex1)의 $z=r$을 제곱해 $z^2=x^2+y^2$로 바꿀 때는 $r\ge0$이므로 $z\ge0$도 함께 남깁니다. 그래야 원뿔의 윗부분만 얻습니다.
 
 ### math.libretexts.org
 
@@ -370,6 +375,19 @@ description: 수업을 만들 때 참고한 사이트를 도메인별로 모으�
   - $110^\circ$와 같은 방향을 가리키는 각도 목록에서 $-510^\circ$는 $-610^\circ$로 고쳐야 합니다. 예제 5.4.1의 기울기는 $2/(-2)$입니다. 연습 5.4.4의 $(-4,5)$는 거리가 $\sqrt{41}$입니다. 5.4.5의 둘째 표 마지막 각도는 $2\pi$입니다. 5.4.6에서 이항한 항은 $-4y$입니다. 5.4.7은 $r^2=6r\cos\theta$에서 시작하며 원래 식은 $r=6\cos\theta$입니다.
 - Gregory Hartman, Troy Siemers, Dimplekumar Chalishajar, Brian Heinold, [APEX Calculus 3e 9.4절 Introduction to Polar Coordinates](https://math.libretexts.org/Bookshelves/Calculus/Calculus_3e_%28Apex%29/09%3A_Curves_in_the_Plane/9.04%3A_Introduction_to_Polar_Coordinates), 2021년 1월 2일판. [직교좌표 변환의 직각삼각형](https://math.libretexts.org/@api/deki/files/8138/9.38.PNG?revision=1)은 [CC BY-NC 3.0](https://creativecommons.org/licenses/by-nc/3.0/)입니다.
   - 예제 9.4.2의 $(-1,1)$을 atan2로 다시 계산했습니다. 9.4.4에서 $\theta=0$일 때의 극좌표는 $(2,0)$입니다. 9.4.6의 $\sin\theta/\cos^2\theta$는 $\theta=\pi/2+k\pi$인 곳에서 정의되지 않습니다. 9.4.7에서 $(-1/2,4\pi/3)$의 직교좌표는 $(1/4,\sqrt3/4)$입니다.
+
+### openstax.org, math.libretexts.org
+
+Gilbert Strang과 Edwin Herman의 _Calculus Volume 3_에서 원통좌표와 구면좌표를 설명하는 절입니다. 학기 표기가 없는 두 온라인판을 2026년 12월 19일에 curl로 받아 비교했습니다.
+
+- [OpenStax 2.7절 Cylindrical and Spherical Coordinates](https://openstax.org/books/calculus-volume-3/pages/2-7-cylindrical-and-spherical-coordinates)의 정리 2.15와 예제 2.60부터 2.62까지를 확인했습니다. [한 좌표를 고정한 세 곡면](https://openstax.org/books/calculus-volume-3/pages/2-7-cylindrical-and-spherical-coordinates#CNX_Calc_Figure_12_07_004)을 [원통좌표 실습](/lessons/cylindrical-coordinates)의 3D 모형에서 비교합니다.
+- [Mathematics LibreTexts 12.7절](https://math.libretexts.org/Bookshelves/Calculus/Calculus_%28OpenStax%29/12%3A_Vectors_in_Space/12.07%3A_Cylindrical_and_Spherical_Coordinates)은 2025년 1월 17일판입니다. 예제 12.7.2의 $(1,-3,5)$에서 $\arctan(-3)$은 약 $-1.25$ 라디안입니다. [OpenStax 예제 2.61](https://openstax.org/books/calculus-volume-3/pages/2-7-cylindrical-and-spherical-coordinates#fs-id1163723335773)처럼 $2\pi$를 더해야 약 $5.03$ 라디안이 됩니다.
+- OpenStax 예제 2.64와 LibreTexts 예제 12.7.5에서 $(-1,1)$의 방향은 $3\pi/4$입니다. $\arctan(-1)$의 값은 $-\pi/4$이므로 둘째 사분면으로 옮기려면 $\pi$를 더합니다.
+
+### phys.libretexts.org, eng.libretexts.org
+
+- Steven W. Ellingson, [Electromagnetics I 4.3절 Cylindrical Coordinates](<https://phys.libretexts.org/Bookshelves/Electricity_and_Magnetism/Electromagnetics_I_(Ellingson)/04%3A_Vector_Analysis/4.03%3A_Cylindrical_Coordinates>), Virginia Tech, Physics LibreTexts. 학기 표기가 없는 2020년 4월 2일판을 2026년 12월 19일에 curl로 읽고 각 그림의 이용 조건을 확인했습니다.
+- 이 교재의 $\rho$와 $\phi$는 수업의 $r$과 $\theta$입니다. [길이 적분](<https://phys.libretexts.org/Bookshelves/Electricity_and_Magnetism/Electromagnetics_I_(Ellingson)/04%3A_Vector_Analysis/4.03%3A_Cylindrical_Coordinates#Integration_Over_Length>)에서 원을 따라 움직일 때의 길이 $\rho\,d\phi$를 이용해 회전 속도와 이동 속도를 연결합니다. 교재는 $x$축 위에서 반지름 방향이 $+x$ 방향과 같다고 설명합니다. 이는 $x>0$일 때 성립합니다. $x<0$이면 바깥쪽은 $-x$ 방향입니다.
 
 ### vkorotkine.github.io
 
