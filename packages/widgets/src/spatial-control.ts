@@ -254,10 +254,17 @@ export const control = {
       const command = -4 * gain
       const next = 4 + command
       const scene = closeUp(next)
-      scene.dots.push({ at: tip(jointLqr(4).next), tone: "red" })
+      // Keep the comparison visible when the two tips coincide, even on a phone.
+      const reference = jointLqr(4).next
+      const mark = tip(reference)
+      scene.dots.push({ at: mark, tone: "red" })
+      scene.strokes.push({
+        points: [mark, [1.02, mark[1], 0]],
+        tone: "red",
+      })
       return {
         ...scene,
-        result: `첫 이득 ${fmt(gain)} · 첫 명령 ${fmt(command)}° · 다음 오차 ${fmt(next)}°`,
+        result: `첫 이득 ${fmt(gain)} · 첫 명령 ${fmt(command)}° · 다음 오차 ${fmt(next)}° · LQR과의 각도 차이 ${fmt(Math.abs(next - reference))}°`,
       }
     },
   },

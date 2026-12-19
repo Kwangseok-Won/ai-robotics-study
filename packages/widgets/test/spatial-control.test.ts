@@ -92,6 +92,11 @@ it("matches both Octave end weights and the direct two-move solution", () => {
     expect(degrees(at(p).focus)).toBeCloseTo(4 * (1 - gain), 11)
   }
   const matched = at(2)
+  expect(matched.result).toContain("LQR과의 각도 차이 0.0000°")
+  expect(at(0).result).toContain("LQR과의 각도 차이 0.6667°")
+  expect(matched.strokes.find((s) => s.tone === "red")?.points[0]).toEqual(
+    matched.focus
+  )
   expect(matched.dots.find((dot) => dot.tone === "red")?.at).toEqual(
     matched.focus
   )
