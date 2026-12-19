@@ -9,7 +9,8 @@ import { degToRad, radToDeg } from "@workspace/kinematics/planar3r"
 import { ModelToggle } from "./model-toggle"
 import { formatValue } from "./sample-data"
 import { svgCircle, svgLine, svgPoints } from "./svg-number"
-import styles from "./cylindrical.module.css"
+import { CoordinateSlider } from "./coordinate-slider"
+import styles from "./coordinate-lab.module.css"
 
 const Scene = lazy(() => import("./cylindrical-scene"))
 const teal = "var(--radius-text)",
@@ -244,36 +245,20 @@ export function CylindricalLab({ inverse = false }: { inverse?: boolean }) {
     max: number,
     lock?: Exclude<Surface, "none">
   ) {
-    const angle = lock === "theta"
-    const unit = angle ? "°" : " m"
-    const disabled = surface === lock
-    const value = values[index]
     return (
-      <label className={styles.slider}>
-        <span>
-          {label}
-          {disabled && " (고정)"}
-        </span>
-        <b>
-          {value}
-          {unit}
-        </b>
-        <input
-          type="range"
-          min={min}
-          max={max}
-          step={angle ? 1 : 0.1}
-          disabled={disabled}
-          aria-label={label}
-          aria-valuetext={value + unit}
-          value={value}
-          onChange={(event) => {
-            const next: Inputs = [...values]
-            next[index] = event.currentTarget.valueAsNumber
-            setValues(next)
-          }}
-        />
-      </label>
+      <CoordinateSlider
+        label={label}
+        min={min}
+        max={max}
+        angle={lock === "theta"}
+        disabled={surface === lock}
+        value={values[index]}
+        onChange={(value) => {
+          const next: Inputs = [...values]
+          next[index] = value
+          setValues(next)
+        }}
+      />
     )
   }
   return (

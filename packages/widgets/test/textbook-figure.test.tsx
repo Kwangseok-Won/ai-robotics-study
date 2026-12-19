@@ -27,6 +27,9 @@ const licensed = {
   "wiki-cylindrical": ["png", "CC BY 3.0"],
   "ellingson-cylindrical": ["png", "CC BY-SA 4.0"],
   "ellingson-circle": ["png", "CC BY-SA 4.0"],
+  "wiki-spherical-math": ["png", "CC BY-SA 3.0"],
+  "wiki-spherical-physics": ["png", "Public domain"],
+  "ellingson-sphere": ["png", "CC BY-SA 4.0"],
   "libre-polar-negative": ["png", "CC BY-NC-SA 3.0"],
   "libre-polar-conversion": ["png", "CC BY-NC 3.0"],
 } as const

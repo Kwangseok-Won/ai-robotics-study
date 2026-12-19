@@ -2,6 +2,10 @@
 
 마지막 갱신: 2026-12-15 16:40 KST. 작업자: Claude Code 클라우드 세션.
 
+## 구면좌표로 로봇 팔의 방향과 속력 구하기 (2026-12-19)
+
+[구면좌표 실습](content/lessons/spherical-coordinates.mdx)은 원통좌표의 표지를 거리와 두 각으로 찾습니다. 수업은 OpenStax의 각도 표기를 따릅니다. 미적분학과 전자기학의 기호를 바꾸고 극각과 고도각을 구별합니다. MuJoCo는 RRP 팔의 극각을 1°씩 바꿔 181개 자세에서 순간 속도를 계산합니다. GNU Octave의 Modern Robotics로 위치와 속도를 따로 검증합니다.
+
 ## 원통좌표로 로봇 팔의 위치와 속력 구하기 (2026-12-19)
 
 [원통좌표 실습](content/lessons/cylindrical-coordinates.mdx)은 극좌표 수업에서 본 표지에 높이를 더합니다. 위에서 본 그림과 세로 단면을 비교하고, 3D에서 좌표 하나씩을 고정합니다. MuJoCo에서는 RPP 로봇 팔의 반지름을 바꿔 End-effector의 속력을 확인합니다.

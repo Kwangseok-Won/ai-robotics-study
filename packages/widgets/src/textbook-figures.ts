@@ -62,6 +62,9 @@ import wikiPolar from "./reference-figures/wiki-polar.svg"
 import wikiCylindrical from "./reference-figures/wiki-cylindrical.png"
 import ellingsonCylindrical from "./reference-figures/ellingson-cylindrical.png"
 import ellingsonCircle from "./reference-figures/ellingson-circle.png"
+import wikiSphericalMath from "./reference-figures/wiki-spherical-math.png"
+import wikiSphericalPhysics from "./reference-figures/wiki-spherical-physics.png"
+import ellingsonSphere from "./reference-figures/ellingson-sphere.png"
 import librePolarNegative from "./reference-figures/libre-polar-negative.png"
 import librePolarConversion from "./reference-figures/libre-polar-conversion.png"
 import wikiMahalanobis from "./reference-figures/wiki-mahalanobis.png"
@@ -930,6 +933,67 @@ export const figures = {
         width: 1983,
         height: 2067,
         alt: "반지름 ρ₀인 원에서 각도 φ를 반시계 방향으로 늘리면 원 위의 점이 움직입니다. 왼쪽 위의 짧은 화살표 dℓ은 원의 접선 방향을 가리킵니다.",
+      },
+    ],
+  },
+  "wiki-spherical-math": {
+    authors: "Dmcq, Geek3",
+    title: "3D Spherical 2",
+    publication: "Wikimedia Commons, 2012년 제작, 2019년 수정",
+    href: "https://commons.wikimedia.org/wiki/File:3D_Spherical_2.svg",
+    label: "수학 표기에서 θ는 방위각, φ는 극각입니다.",
+    license: {
+      name: "CC BY-SA 3.0",
+      href: "https://creativecommons.org/licenses/by-sa/3.0/",
+    },
+    note: "Wikimedia Commons의 PNG를 그대로 사용했습니다. 그림의 r은 수업의 ρ입니다.",
+    panels: [
+      {
+        image: wikiSphericalMath,
+        width: 960,
+        height: 889,
+        alt: "원점에서 점까지의 거리가 r입니다. 수평면에서 +x축부터 점의 투영 방향까지 잰 각이 θ이고, +z축부터 점을 향한 선분까지 잰 각이 φ입니다.",
+      },
+    ],
+  },
+  "wiki-spherical-physics": {
+    authors: "Andeggs, Geek3, Prokaryotic Caspase Homolog, 電工石火",
+    title: "3D Spherical",
+    publication: "Wikimedia Commons, 2009년 제작, 2022년 수정",
+    href: "https://commons.wikimedia.org/wiki/File:3D_Spherical.svg",
+    label: "물리학 표기에서 θ는 극각, φ는 방위각입니다.",
+    license: {
+      name: "Public domain",
+      href: "https://commons.wikimedia.org/wiki/File:3D_Spherical.svg#Licensing",
+    },
+    note: "Wikimedia Commons의 PNG를 그대로 사용했습니다. 그림의 r은 수업의 ρ입니다.",
+    panels: [
+      {
+        image: wikiSphericalPhysics,
+        width: 960,
+        height: 832,
+        alt: "원점에서 점까지의 거리가 r입니다. +z축부터 점을 향한 선분까지 잰 각이 θ이고, 수평면에서 +x축부터 점의 투영 방향까지 잰 각이 φ입니다.",
+      },
+    ],
+  },
+  "ellingson-sphere": {
+    authors: "K. Kikkeri",
+    title: "Example in spherical coordinates: The area of a sphere",
+    publication:
+      "Steven W. Ellingson, Electromagnetics I, Engineering LibreTexts, 2022년 9월 12일판",
+    href: "https://eng.libretexts.org/Bookshelves/Electrical_Engineering/Electro-Optics/Book:_Electromagnetics_I_(Ellingson)/04:_Vector_Analysis/4.04:_Spherical_Coordinates#Integration_Over_Area",
+    label: "4.4절, 그림 4.4.4",
+    license: {
+      name: "CC BY-SA 4.0",
+      href: "https://creativecommons.org/licenses/by-sa/4.0/",
+    },
+    note: "원본 PNG를 그대로 사용했습니다. 그림의 r은 구의 반지름 a입니다. θ는 극각, φ는 방위각입니다.",
+    panels: [
+      {
+        image: ellingsonSphere,
+        width: 1925,
+        height: 1988,
+        alt: "구의 위쪽에 작은 사각형이 있습니다. 극각에 따른 변의 길이는 r dθ이고 방위각에 따른 변의 길이는 r sinθ dφ입니다.",
       },
     ],
   },
