@@ -79,7 +79,7 @@ ros2 param set /warehouse_perception shelf_only true
 
 ## EKF와 SLAM Toolbox로 지도 만들기
 
-앞의 계획 서버와 관측 노드를 종료합니다. **가상 센서**와 **기록 파일** 중 하나를 선택하세요. 두 경우 모두 EKF가 `odom → base_link`를, SLAM Toolbox가 `map → odom`을 보냅니다.
+앞의 계획 서버와 관측 노드를 종료합니다. **가상 센서**와 **기록 파일** 중 하나를 선택하세요. 두 경우 모두 EKF가 `odom → base_link`를, SLAM Toolbox가 `map → odom`을 보냅니다. [slam.yaml](slam.yaml)에서는 가상 센서의 측정 범위 안에서 0.1 m부터 12 m까지 사용합니다. 다른 센서의 기록을 쓸 때는 `/scan`의 `range_min`과 `range_max` 사이로 맞추세요.
 
 ### 가상 센서로 시작하기
 
@@ -140,9 +140,11 @@ ros2 topic echo /map --field info --qos-durability transient_local
 
 ```bash
 out=$(mktemp -d "$HOME/warehouse-map.XXXXXXXX")
-ros2 run nav2_map_server map_saver_cli -t /map -f "$out/survey" --fmt pgm --mode trinary
+ros2 run nav2_map_server map_saver_cli -t /map -f "$out/survey" --fmt pgm --mode trinary --ros-args -p save_map_timeout:=10.0
 ls "$out"
 ```
+
+지도 구독을 시작하고 첫 메시지를 받을 때까지 최대 10초를 기다립니다. `Failed to spin map subscription`이 표시되면 SLAM 노드가 켜져 있고 위 명령으로 `/map`을 받을 수 있는지 확인한 뒤 다시 저장하세요.
 
 `survey.yaml`과 `survey.pgm`은 지도 서버에서 다시 읽을 수 있는 점유 지도입니다. 기존 탐사를 이어 가는 데 쓰는 자세 그래프는 [`/slam_toolbox/serialize_map`](https://docs.ros.org/en/lyrical/p/slam_toolbox/)으로 별도 저장합니다.
 

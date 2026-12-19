@@ -180,9 +180,28 @@ ros2 launch "$PWD/plan.launch.py"
 timeout 30s python3 get_path.py
 ```
 
-직선거리는 7 m입니다. 선반을 돌아간 경로의 길이와 y좌표 범위를 확인해 보세요. 웹에서는 한 칸이 1 m입니다. [NavFn](https://docs.nav2.org/lyrical/configuration_and_development/configuration_guide/planners_plugins/configuring_navfn/)에서는 0.1 m 격자에 장애물 주변 비용도 반영하므로 두 결과가 다를 수 있습니다.
+ROS 2 Lyrical과 [NavFn](https://docs.nav2.org/lyrical/configuration_and_development/configuration_guide/planners_plugins/configuring_navfn/) 1.5.4에서 위 예제를 실행한 결과입니다. `poses`는 경로 위에서 로봇의 위치와 방향을 기록한 지점 수입니다. `Y range`는 경로에서 가장 작은 $y$와 가장 큰 $y$를 나타냅니다.
+
+```text
+map: 154 poses, path length = 7.762 m
+First: (1.4500000216066837, 4.450000066310167), last: (8.5, 4.5)
+Y range: 4.440 to 5.736 m
+```
+
+선반의 북쪽 끝은 $y=5$ m입니다. 경로의 $y$가 5.736 m까지 올라갔으므로 선반 북쪽을 돌아갔습니다. 출발점과 도착점 사이의 직선거리 7 m보다 길지만 웹에서 선반만 피한 9 m보다는 짧습니다.
+
+웹에서는 1 m씩 상하좌우로만 움직입니다. NavFn은 0.1 m 격자에서 장애물 주변 비용을 반영해 비스듬히 지나가는 경로도 만듭니다. 위 길이는 반환된 지점 사이의 거리를 더한 값입니다. 첫 지점도 요청한 $(1.5,4.5)$ m에서 두 축으로 약 0.05 m씩 어긋나 있습니다. 설정과 버전에 따라 수치는 달라질 수 있습니다.
 
 [추가 실습](https://github.com/Kwangseok-Won/ai-robotics-study/tree/main/tools/opennav/ros)에서는 카트 관측이 사라진 뒤 STVL과 NPVL에 장애물 표시가 얼마나 남는지 비교합니다. 가상 센서 또는 기록한 센서값으로 EKF와 SLAM Toolbox를 실행해 지도를 저장하거나, 선반 왼쪽 구역의 작업 줄을 계산하는 방법도 확인할 수 있습니다.
+
+실제로 두 레이어를 각각 실행하고 `watch_cart.py`로 메시지의 시각을 비교했습니다. **카트가 보인 마지막 28점 메시지**를 0초로 맞췄습니다. 두 경우 모두 1초 뒤에 선반만 보이는 24점 메시지가 왔습니다.
+
+| 레이어 | 카트 위치에서 장애물로 표시된 네 칸이 모두 지워진 시각  |
+| ------ | ------------------------------------------------------- |
+| NPVL   | 1.16초 뒤입니다. 새 관측이 반영되면서 지워졌습니다.     |
+| STVL   | 3.13초 뒤입니다. 마지막 관측부터 약 3초간 유지됐습니다. |
+
+지도는 초당 다섯 번 갱신합니다. 센서 메시지가 도착하는 시각과 지도를 발행하는 시각이 달라서 표시가 지워지는 순간을 정확히 1초나 3초에 관측하지 못할 수 있습니다.
 
 ### 창고의 점과 상자를 ROS 2로 보내기
 
@@ -223,6 +242,8 @@ Perception Open3D의 `open3d_conversions`까지 별도로 빌드해 환경에 �
 경로 계획 서버와 관측 노드를 먼저 종료하세요. 두 예제가 동시에 로봇 위치를 보내면 기준 좌표가 서로 충돌합니다. [가상 센서 실행 순서](https://github.com/Kwangseok-Won/ai-robotics-study/tree/main/tools/opennav/ros)에 따라 컴퓨터 시계를 사용해 EKF와 SLAM Toolbox를 켠 다음 `ros` 폴더에서 `python3 synthetic.py`를 실행합니다.
 
 가상 로봇은 4초간 정지한 뒤 10초 동안 매초 0.15 m씩 직진해 총 1.5 m를 이동합니다. 카트를 뺀 창고에서 정면의 선반까지 잰 거리는 2.5 m에서 1 m로 줄어듭니다. [확장 칼만 필터(EKF)](/lessons/kalman-filter)는 바퀴의 전진 속도와 관성 센서의 회전 속도를 결합합니다. [SLAM Toolbox](/lessons/slam)는 이 이동 기록과 여러 시점의 레이저 스캔을 맞춰 지도를 만듭니다. 이때 시작점을 기준으로 추정한 좌표는 제공한 정적 지도의 절대 좌표와 다를 수 있습니다.
+
+이 조건에서 지도 저장 명령을 실행해 한 칸이 0.1 m인 가로 100칸, 세로 70칸의 지도를 얻었습니다. 지도의 크기가 같아도 선반에 가려서 센서가 보지 못한 곳은 미확인 영역으로 남습니다.
 
 기본 경로 계획은 ROS 2 Lyrical과 Nav2를 사용합니다. OpenNav Coverage와 Perception Open3D 연동은 각 패키지를 별도로 준비한 경우에 실행하세요. 웹 실습은 ROS 2 설치 없이 동작합니다.
 
