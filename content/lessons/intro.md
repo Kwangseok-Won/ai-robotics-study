@@ -20,7 +20,7 @@ description: AI 로보틱스 학습 노트의 구성과 읽는 방법을 안내�
 ## 수식 읽기와 복사
 
 각 수업의 목차에서 **수식과 기호 읽기**를 고르면 대표 식에 수를 넣어 계산하는 과정과 기호표를 볼 수 있습니다.
-같은 문자도 수업에 따라 뜻이 달라집니다. 예를 들어 $K$는 [카메라](/lessons/robot-vision#math-guide)에서는 초점 거리 등 카메라의 내부 설정을 담은 행렬(intrinsic matrix)을, [칼만 필터](/lessons/kalman-filter#math-guide)에서는 관측을 얼마나 반영할지 정하는 이득을 나타냅니다.
+같은 문자도 수업에 따라 뜻이 달라집니다. 예를 들어 $K$는 [카메라](/lessons/robot-vision#math-guide)에서는 초점 거리 등 카메라의 내부 설정을 담은 행렬(intrinsic matrix)을, [칼만 필터](/lessons/kalman-filter#math-guide)에서는 관측을 얼마나 반영할지 정하는 Kalman gain을 나타냅니다.
 
 [수업 1](/lessons/forward-kinematics-3r)의 평면 로봇 팔에는 회전하는 joint가 세 개 있습니다.
 그림 4.1에서 링크를 따라가며 각도의 기준을 확인해 보십시오.

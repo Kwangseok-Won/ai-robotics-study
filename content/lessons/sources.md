@@ -567,7 +567,7 @@ MIT 강의가 직접 운영하는 웹 페이지입니다.
 
     ![첫 이동 오차가 복귀한 로봇과 표지 B의 위치에 함께 남습니다. A를 다시 보니 예상보다 1 m 가깝습니다. 로봇은 오른쪽으로 0.5 m, A는 왼쪽으로 0.25 m, B는 오른쪽으로 0.25 m 보정됩니다.](../../packages/widgets/src/diagrams/slam-2.svg "figure:slam-2")
 
-  - [103쪽 식 (6)\~(11)](https://web.mit.edu/2.166/www/handouts/SLAM_tutorial1.pdf#page=5)은 EKF-SLAM의 이동 오차 공분산을 $Q_k$, 관측 오차 공분산을 $R_k$, 칼만 이득을 $W_k$로 씁니다. 식 (9)는 로봇 부분만 나타냅니다. 표지가 고정돼 있어도 로봇과 표지 사이의 공분산은 $P_{xm}^-=(\nabla f)P_{xm}$으로 예측합니다. 식 (10) 우변 첫 항의 로봇과 지도 추정값은 UC Berkeley 사본 5쪽처럼 위아래로 쌓아 열벡터로 써야 합니다.
+  - [103쪽 식 (6)\~(11)](https://web.mit.edu/2.166/www/handouts/SLAM_tutorial1.pdf#page=5)은 EKF-SLAM의 이동 오차 공분산을 $Q_k$, 관측 오차 공분산을 $R_k$, Kalman gain을 $W_k$로 씁니다. 식 (9)는 로봇 부분만 나타냅니다. 표지가 고정돼 있어도 로봇과 표지 사이의 공분산은 $P_{xm}^-=(\nabla f)P_{xm}$으로 예측합니다. 식 (10) 우변 첫 항의 로봇과 지도 추정값은 UC Berkeley 사본 5쪽처럼 위아래로 쌓아 열벡터로 써야 합니다.
 
 - MIT 16.412J Cognitive Robotics의 [Introduction to SLAM](https://web.mit.edu/16.412j/www/html/lectures/L3_Introduction%20to%20SLAM.pdf)은 Paul Robertson의 2005년 2월 9일 강의입니다. 2026년 12월 17일에 curl로 PDF를 받아 pdftotext로 38쪽까지 읽고 pdftoppm으로 그림과 수식을 확인했습니다.
   - 3쪽은 지도를 알 때의 위치 추정, 로봇 위치를 알 때의 지도 작성, 둘을 함께 하는 SLAM을 구분합니다. 11쪽과 [19쪽](https://web.mit.edu/16.412j/www/html/lectures/L3_Introduction%20to%20SLAM.pdf#page=19)은 로봇과 표지의 위치를 한 상태 벡터에 담고 위치 오차 사이의 관계를 공분산 행렬에 기록합니다.

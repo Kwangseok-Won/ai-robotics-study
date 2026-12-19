@@ -284,7 +284,7 @@ export function SlamLab() {
                     " m 바뀝니다."}
           </p>
           <details>
-            <summary>이득과 보정 전후의 분산 보기</summary>
+            <summary>Kalman gain과 보정 전후의 분산 보기</summary>
             <p>
               보정 전 로봇과 B의 공분산은 {fmt(s.priorCovariance[0]![2]!, 4)}{" "}
               m²이고, 측정값과 예상값 차이의 분산 S는 {fmt(s.S, 4)} m²입니다.
@@ -302,7 +302,7 @@ export function SlamLab() {
               </thead>
               <tbody>
                 {[
-                  { label: "이득", values: s.gain },
+                  { label: "Kalman gain", values: s.gain },
                   {
                     label: "위치 변화 (m)",
                     values: s.mean.map((x, i) => x - s.prior[i]!),

@@ -309,7 +309,7 @@ export function KalmanFilter() {
               ["예상 거리 (m)", "predicted"],
               ["차이의 분산 S (m²)", "S"],
               ["공분산 C (m²)", "C"],
-              ["이득 K", "gain"],
+              ["Kalman gain K", "gain"],
               ["보정 위치 (m)", "mean"],
               ["보정 분산 (m²)", "variance"],
             ] as const

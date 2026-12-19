@@ -49,12 +49,12 @@ const reports = {
     ],
   },
   rStd: {
-    title: "측정 오차의 표준편차를 크게 가정하면 칼만 이득은 어떻게 될까요?",
+    title: "측정 오차의 표준편차를 크게 가정하면 Kalman gain은 어떻게 될까요?",
     description:
-      "같은 전진 속력에서는 센서값이 일정합니다. 이득이 작을수록 측정값이 보정 위치에 미치는 영향이 줄어듭니다.",
+      "같은 전진 속력에서는 센서값이 일정합니다. Kalman gain이 작을수록 측정값이 보정 위치에 미치는 영향이 줄어듭니다.",
     columns: [
       { label: "표준편차", unit: "m", digits: 2 },
-      { label: "칼만 이득" },
+      { label: "Kalman gain" },
       estimated,
       actual,
       absoluteError,
@@ -274,7 +274,7 @@ export default function Observations({
               </div>
             ) : (
               <div>
-                칼만 이득 {fmt(r.kf.gain)} · 보정 후 절대 오차{" "}
+                Kalman gain {fmt(r.kf.gain)} · 보정 후 절대 오차{" "}
                 {fmt(Math.abs(r.estimate - r.x))} m
               </div>
             )}

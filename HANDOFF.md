@@ -2,6 +2,10 @@
 
 마지막 갱신: 2026-12-15 16:40 KST. 작업자: Claude Code 클라우드 세션.
 
+## Kalman gain 표기 (2026-12-19)
+
+본문과 실습 화면에서 Kalman gain으로 통일했습니다. 칼만 필터와 SLAM 수업에서는 K로 씁니다. LQG 실습에서는 Kalman gain을 L로, 제어 이득을 K로 씁니다.
+
 ## 수업별 수식과 기호 읽기 (2026-12-19)
 
 수학 보충 수업 두 편을 포함한 19개 수업에 대표 식의 풀이와 기호표를 넣었습니다. 본문에서 같은 문자를 다른 뜻으로 쓸 때는 해당 식 옆에서 설명합니다. 예를 들어 [카메라](https://kwangseok-won.github.io/ai-robotics-study/lessons/robot-vision/#math-guide)와 [칼만 필터](https://kwangseok-won.github.io/ai-robotics-study/lessons/kalman-filter/#math-guide)에서 K의 뜻이 다릅니다.
@@ -187,7 +191,7 @@ GNU Octave 9.4.0과 Scilab 2024.1.0의 실행 결과가 일치했습니다. 두 
 
 - 67번은 [실습 7](content/lessons/lqr-mpc.mdx#실습-7-riccati-방정식의-두-해-중-어느-쪽을-쓸까)에 반영했습니다. 두 해에서 첫 속도와 1초 뒤의 오차를 비교합니다. 서로 다른 두 이득에서 시작해 Kleinman 알고리즘으로 비용을 줄여 봅니다. 학습자 PC와 클라우드에서 생성한 Octave 기준 파일이 일치했습니다. GNU Octave와 Scilab으로 실행한 12가지 결과도 일치했습니다.
 
-- 66번은 [실습 6](content/lessons/lqr-mpc.mdx#실습-6-센서가-3도를-가리키면-몇-도를-되돌릴까)에 반영했습니다. 칼만 이득과 제어 이득을 구별합니다. 센서가 읽은 값을 그대로 쓸 때와 추정값을 쓸 때의 명령과 기대 비용을 비교합니다. Stanford 공식 강의와 Augustine의 arXiv 원문을 읽었습니다. ScienceDirect의 공개 발췌에서 비용의 차이를 그림으로 다시 만들었습니다. Springer 네 편은 공개 초록과 서지 정보만 확인했습니다.
+- 66번은 [실습 6](content/lessons/lqr-mpc.mdx#실습-6-센서가-3도를-가리키면-몇-도를-되돌릴까)에 반영했습니다. Kalman gain과 제어 이득을 구별합니다. 센서가 읽은 값을 그대로 쓸 때와 추정값을 쓸 때의 명령과 기대 비용을 비교합니다. Stanford 공식 강의와 Augustine의 arXiv 원문을 읽었습니다. ScienceDirect의 공개 발췌에서 비용의 차이를 그림으로 다시 만들었습니다. Springer 네 편은 공개 초록과 서지 정보만 확인했습니다.
   - 학습자 PC의 Octave 11.3.0과 클라우드의 9.4.0에서 측정값, 표준편차, 입력 가중치 30가지 조합의 기준 파일이 일치했습니다. Octave와 Scilab의 실행 결과도 일치했습니다. 두 사이트의 390px와 1280px 화면에서 모든 조합과 칼만 필터 수업을 오가는 링크를 확인했습니다.
 
 - 65번은 [실습 5](content/lessons/lqr-mpc.mdx#실습-5-수레가-왜-목표에서-먼저-멀어질까)에 반영했습니다. 도립진자의 기울기와 각속도를 구별하고 입력 가중치를 바꿔 봅니다. UT Arlington 8쪽과 10쪽의 곡선은 7쪽에 적힌 기울기 대신 각속도에 0.1을 넣었을 때 재현됩니다. 그림에서 추정한 조건으로 표시했습니다. Springer 4장은 공개 초록과 서지만 확인했습니다.
