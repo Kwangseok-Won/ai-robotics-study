@@ -332,7 +332,7 @@ description: 수업을 만들 때 참고한 사이트를 도메인별로 모으�
 - Algebraic Riccati equation의 도입부와 Origin of the name 절에서 연속시간과 이산시간의 식을 대조했습니다. 이산시간 문제에서 $Q$가 양의 준정부호일 때 $P_T=Q$가 항상 양의 정부호인 것은 아닙니다. $Q=0$이면 $P_T=0$입니다. 수업에서는 끝 비용의 가중치를 따로 정합니다.
 - [Inverted pendulum](https://en.wikipedia.org/w/index.php?title=Inverted_pendulum&oldid=1381754437#Inverted_pendulum_on_a_cart)은 2026년 12월 18일에 고정판을 curl로 받아 읽었습니다. 쓰러지는 쪽으로 받침점을 옮기는 설명을 도립진자 실습에 활용했습니다. 각도 기준과 부호는 자료마다 달라 수업에서는 수직에서 오른쪽으로 기운 각을 양수로 정했습니다.
 - [Linear-quadratic-Gaussian control](https://en.wikipedia.org/w/index.php?title=Linear%E2%80%93quadratic%E2%80%93Gaussian_control&oldid=1337444202)의 고정판을 curl로 받아 읽었습니다. 도입부의 선형 모델, 가우스 잡음과 기대 비용을 실습 6에 썼습니다. 이산시간 절은 현재 관측으로 다음 상태를 예측합니다. 실습에서는 이번 측정을 반영하고 바로 명령을 내리는 Stanford 10강의 순서를 따릅니다.
-- [Riccati equation](https://en.wikipedia.org/w/index.php?title=Riccati_equation&oldid=1391088489)과 [Algebraic Riccati equation](https://en.wikipedia.org/w/index.php?title=Algebraic_Riccati_equation&oldid=1388308743)의 고정판을 curl로 받아 수식까지 읽었습니다. [LQR 실습 7](/lessons/lqr-mpc#실습-7-riccati-방정식의-두-해-중-어느-쪽을-쓸까)에서는 미분방정식의 상수해와 제어에 쓰는 해를 구별합니다. 연속시간은 폐루프 고유값의 실수부가 음수인지, 이산시간은 절댓값이 1보다 작은지 확인합니다.
+- [Riccati equation](https://en.wikipedia.org/w/index.php?title=Riccati_equation&oldid=1391088489)과 [Algebraic Riccati equation](https://en.wikipedia.org/w/index.php?title=Algebraic_Riccati_equation&oldid=1388308743)의 고정판을 curl로 받아 수식까지 읽었습니다. [LQR 실습 7](/lessons/lqr-mpc#riccati-solutions)에서는 미분방정식의 상수해와 제어에 쓰는 해를 구별합니다. 연속시간은 폐루프 고유값의 실수부가 음수인지, 이산시간은 절댓값이 1보다 작은지 확인합니다.
 - [LQR과 MPC 보충 수업](/lessons/lqr-mpc)을 위해 두 문서의 HTML과 수식을 끝까지 읽고 판 번호와 절의 링크를 대조했습니다.
   - Linear-quadratic regulator의 Model predictive control 절은 유한 구간 LQR에서 첫 입력만 실행하고 구간을 옮겨 다시 푸는 방법을 MPC의 한 형태로 설명합니다. 유한 구간에서는 남은 구간 수에 따라 피드백 이득을 바꿀 수 있습니다.
   - Model predictive control의 MPC vs. LQR 절은 LQR이 입력 주파수와 오차 사이의 균형을 잡는다고 적습니다. 표준 LQR의 $u^{\mathsf T}Ru$는 입력의 크기에 주는 비용입니다. 입력 변화량에 주는 비용은 별도로 정합니다. 안정성과 최적성은 모델, 비용, 제약과 예측 길이를 확인한 뒤 비교해야 합니다.
@@ -499,7 +499,7 @@ Brown 대학교 Vladimir Dobrushkin의 APMA 0330, Part 1.2 _Riccati Equations_ �
 
 - [Maple 원본](https://www.cfm.brown.edu/people/dobrush/am33/Maple/ch2/riccati.html)과 [2020년 2월 23일 보관본](https://web.archive.org/web/20200223132651id_/http://www.cfm.brown.edu/people/dobrush/am33/Maple/ch2/riccati.html#codeblock2)입니다. 두 번째 예제에서 같은 특수해를 사용합니다. 두 판 모두 역치환을 적은 곳에 적분 기호가 빠져 있습니다. $y=u'/u$이면 $u=C\exp(\int y\,dx)$입니다.
 - [Mathematica 예제 1의 식 (1.2), (1.3)](https://web.archive.org/web/20250124200707id_/https://www.cfm.brown.edu/people/dobrush/am33/Mathematica/ch2/riccati.html#demo1)과 [Maple 첫 예제](https://web.archive.org/web/20200223132651id_/http://www.cfm.brown.edu/people/dobrush/am33/Maple/ch2/riccati.html#codeblock)는 $Y'=x^2+Y^2$을 다룹니다. 두 보관본에 인쇄된 베셀 함수(Bessel function) 분수식을 GNU Octave로 계산했습니다. 초기값이 1, −1일 때 $Y(0.1)$이 각각 약 −0.048543, −1.242725로 나옵니다. 둘 다 초기값보다 작으므로 $Y'\ge 0$과 맞지 않습니다. 원래 미분방정식을 직접 적분하면 각각 약 1.111463, −0.908772입니다.
-- [분모 실습](/lessons/riccati#분모가-처음-0이-되는-곳)에서는 $u''=-x^2u$, $u(0)=1$, $u'(0)=-Y(0)$을 풉니다. 세 초기값에서 급수 계산과 수치 적분, 독립적으로 구한 베셀 함수 해를 대조했습니다. $Y(0)=-1$이면 양의 영점이 2.223378, 3.344907, 4.178507 순으로 나옵니다. Mathematica의 `FindRoot` 코드는 인쇄된 분수식과 다른 식으로 4에서 탐색을 시작합니다. 두 판에 나온 4.1785는 올바른 분모의 세 번째 양의 영점입니다.
+- [분모 실습](/lessons/riccati#first-pole)에서는 $u''=-x^2u$, $u(0)=1$, $u'(0)=-Y(0)$을 풉니다. 세 초기값에서 급수 계산과 수치 적분, 독립적으로 구한 베셀 함수 해를 대조했습니다. $Y(0)=-1$이면 양의 영점이 2.223378, 3.344907, 4.178507 순으로 나옵니다. Mathematica의 `FindRoot` 코드는 인쇄된 분수식과 다른 식으로 4에서 탐색을 시작합니다. 두 판에 나온 4.1785는 올바른 분모의 세 번째 양의 영점입니다.
 
 ### www.math.brown.edu, vivo.brown.edu
 
@@ -508,14 +508,14 @@ Brown 대학교 Vladimir Dobrushkin의 APMA 0330, Part 1.2 _Riccati Equations_ �
 ### lucasjanson.fas.harvard.edu
 
 - Lucas Janson, Harvard CS/Stat 184(0) Introduction to Reinforcement Learning, 2024년 가을. [Optimal Control Theory and the Linear Quadratic Regulator](https://lucasjanson.fas.harvard.edu/courses/5.pdf) 31쪽을 curl로 받고 pdftotext와 원본 식을 대조했습니다.
-- [18쪽](https://lucasjanson.fas.harvard.edu/courses/5.pdf#page=18)은 상태 전이에 더해지는 잡음을 평균 0, 공분산 $\Sigma$인 가우스 분포로 둡니다. [26\~29쪽](https://lucasjanson.fas.harvard.edu/courses/5.pdf#page=26)의 $\Sigma=\sigma^2I$인 경우 다음 비용에 더해지는 기댓값은 $\operatorname{tr}(\sigma^2P_{h+1})$입니다. [LQR과 MPC 실습 4](/lessons/lqr-mpc#실습-4-외란이-생기면-피드백이-매번-이길까)에서는 평균과 분산이 같은 두 값으로 바꿔 모든 경로를 셉니다. 강의의 끝 가중치는 $Q$이고, 실습에서는 앞선 예제와 비교하도록 $p=2$를 씁니다.
+- [18쪽](https://lucasjanson.fas.harvard.edu/courses/5.pdf#page=18)은 상태 전이에 더해지는 잡음을 평균 0, 공분산 $\Sigma$인 가우스 분포로 둡니다. [26\~29쪽](https://lucasjanson.fas.harvard.edu/courses/5.pdf#page=26)의 $\Sigma=\sigma^2I$인 경우 다음 비용에 더해지는 기댓값은 $\operatorname{tr}(\sigma^2P_{h+1})$입니다. [LQR과 MPC 실습 4](/lessons/lqr-mpc#feedback-and-disturbances)에서는 평균과 분산이 같은 두 값으로 바꿔 모든 경로를 셉니다. 강의의 끝 가중치는 $Q$이고, 실습에서는 앞선 예제와 비교하도록 $p=2$를 씁니다.
 - 23쪽과 26쪽은 $p_h$ 또는 $p_{h+1}$을 벡터로 표시했습니다. $V_h(x)=x^{\mathsf T}P_hx+p_h$에서 가치 함수와 이차항은 모두 실수이며 28쪽의 점화식도 상수항을 실수로 계산합니다. 21쪽에서 남은 비용을 계산하려면 정책에 $H-1$번째 입력까지 포함해야 합니다. 23쪽의 범위를 따릅니다.
 
 ### pages.github.berkeley.edu, people.eecs.berkeley.edu
 
 - Shankar Sastry, Forrest Laine, Claire Tomlin, _Optimal control and the linear quadratic regulator_, 2021년 2월 3일. UC Berkeley EE290-005, 2021년 봄 [강의 사이트 PDF](https://pages.github.berkeley.edu/ee290-005/sp21-site/assets/lec/LQR_Tomlin.pdf)와 [Sastry 교수의 자료실 PDF](https://people.eecs.berkeley.edu/~sastry/pubs/Pdfs%20of%202021/SastryOptimal2021.pdf)를 curl로 받았습니다. 파일의 바이트는 다르지만 15쪽 모두 pdftotext로 추출한 내용과 144 dpi로 렌더링한 그림이 일치합니다.
 - [11\~12쪽 식 (44)\~(52)](https://people.eecs.berkeley.edu/~sastry/pubs/Pdfs%20of%202021/SastryOptimal2021.pdf#page=11)는 시간 간격 $h$로 연속 모델을 이산화합니다. 식 (48)\~(49)의 $u=Kx$는 음의 부호를 이득 안에 넣습니다. 수업에서는 $u=-Kx$로 씁니다.
-- [13\~14쪽 식 (53)\~(62)](https://pages.github.berkeley.edu/ee290-005/sp21-site/assets/lec/LQR_Tomlin.pdf#page=13)는 동역학을 등식 제약으로 두고 이차 비용을 최소화합니다. 식 (61) 바로 아래의 설명에는 $Gz=g$라고 쓰였지만 식 (57), (59), (61), (62)에서 $Gz+g=0$이므로 $Gz=-g$입니다. [두 입력을 나누는 예제](/lessons/lqr-mpc#두-입력을-똑같이-나누면-언제-유리할까)에서는 $g=2$를 오른쪽으로 옮겨 $a+b=-2$를 얻습니다.
+- [13\~14쪽 식 (53)\~(62)](https://pages.github.berkeley.edu/ee290-005/sp21-site/assets/lec/LQR_Tomlin.pdf#page=13)는 동역학을 등식 제약으로 두고 이차 비용을 최소화합니다. 식 (61) 바로 아래의 설명에는 $Gz=g$라고 쓰였지만 식 (57), (59), (61), (62)에서 $Gz+g=0$이므로 $Gz=-g$입니다. [두 입력을 나누는 예제](/lessons/lqr-mpc#equal-input-split)에서는 $g=2$를 오른쪽으로 옮겨 $a+b=-2$를 얻습니다.
 - [5쪽 1.2절](https://people.eecs.berkeley.edu/~sastry/pubs/Pdfs%20of%202021/SastryOptimal2021.pdf#page=5)의 보조 변수 $p$에 대한 전개식에서 상태에 대한 비용의 미분 앞에 음의 부호가 필요합니다. $\dot p=-\partial H/\partial x$에서 $H$에 포함된 비용도 함께 미분합니다. 10쪽 식 (35)에서 상태 비용에 해당하는 항은 $-Qx$입니다.
 
 ### groups.seas.harvard.edu
@@ -815,7 +815,7 @@ Dimitry Gorinevsky의 [Stanford EE392m Control Engineering in Industry, 2005년 
 ### maeresearch.ucsd.edu
 
 - Maurício de Oliveira, UC San Diego [MAE 280B, Linear Control Design](https://maeresearch.ucsd.edu/~mdeolive/mae280b/), 2010년 겨울. [The Linear Quadratic Regulator (LQR)](https://maeresearch.ucsd.edu/~mdeolive/mae280b/lecture/lecture2.pdf)의 PDF 10쪽을 curl로 받아 pdftotext와 원본을 대조했습니다. 인쇄 23쪽은 PDF 1쪽입니다.
-- [23\~26쪽](https://maeresearch.ucsd.edu/~mdeolive/mae280b/lecture/lecture2.pdf#page=1)은 $u=Kx$로 써서 폐루프 행렬이 $A+BK$입니다. [실습 5](/lessons/lqr-mpc#실습-5-수레가-왜-목표에서-먼저-멀어질까)는 $u=-Kx$를 쓰므로 두 이득의 부호가 반대입니다. 이득을 고정한 뒤 비용을 구할 때는 Lyapunov 방정식을, 최적 이득을 구할 때는 Riccati 방정식을 씁니다.
+- [23\~26쪽](https://maeresearch.ucsd.edu/~mdeolive/mae280b/lecture/lecture2.pdf#page=1)은 $u=Kx$로 써서 폐루프 행렬이 $A+BK$입니다. [실습 5](/lessons/lqr-mpc#cart-pole-motion)는 $u=-Kx$를 쓰므로 두 이득의 부호가 반대입니다. 이득을 고정한 뒤 비용을 구할 때는 Lyapunov 방정식을, 최적 이득을 구할 때는 Riccati 방정식을 씁니다.
 - [27\~32쪽](https://maeresearch.ucsd.edu/~mdeolive/mae280b/lecture/lecture2.pdf#page=5)의 $Z$는 이 문제에서 $-BR^{-1}B^{\mathsf T}$입니다. 보조정리 2는 Hamiltonian 행렬에 실수부가 0인 고유값이 없다고 가정합니다. 23쪽의 두 조건만으로 이 가정이 따라오지는 않습니다. 예를 들어 $A=0$, $B=1$, $Q=0$, $R=1$이면 입력으로 안정하게 만들 수 있지만, 비용을 최소화하는 $u=0$은 처음 상태를 그대로 둡니다. 수레 예제는 $Q$의 대각 성분이 모두 양수입니다. 코드에서 폐루프의 고유값도 검사합니다.
 
 ### people.duke.edu

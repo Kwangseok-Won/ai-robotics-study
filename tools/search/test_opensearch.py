@@ -14,7 +14,7 @@ ROW = {
     "slug": "yolo-robot-arm",
     "title": "로봇 팔",
     "heading": "RRRP 로봇 팔",
-    "anchor": "rrrp-로봇-팔",
+    "anchor": "rrrp-arm",
     "text": "회전 joint",
 }
 READER = {

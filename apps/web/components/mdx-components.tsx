@@ -3,6 +3,7 @@ import {
   MujocoExperiment,
   type ExperimentLesson,
 } from "@workspace/widgets/mujoco-experiment"
+import type { ComponentProps } from "react"
 import type { MDXComponents } from "mdx/types"
 import Link from "next/link"
 
@@ -13,6 +14,7 @@ import { CoulombFriction } from "@workspace/widgets/coulomb-friction"
 import { FrictionConeSide } from "@workspace/widgets/friction-cone-side"
 import { FrictionPyramid } from "@workspace/widgets/friction-pyramid"
 import { WrenchCone } from "@workspace/widgets/wrench-cone"
+import { LessonTitle } from "@workspace/widgets/lesson-title"
 import { LessonCode } from "@workspace/widgets/lesson-code"
 import { ReferenceData } from "@workspace/widgets/reference-data"
 import { LqrFeedback } from "@workspace/widgets/lqr-feedback"
@@ -50,8 +52,37 @@ import { RotationExp } from "@workspace/widgets/rotation-exp"
 import { TextbookFigure } from "@workspace/widgets/textbook-figure"
 import { ScrewMotion } from "@workspace/widgets/screw-motion"
 
+function heading(Tag: "h2" | "h3" | "h4" | "h5" | "h6") {
+  return function LessonHeading({
+    children,
+    id,
+    ...props
+  }: ComponentProps<"h2">) {
+    return (
+      <Tag id={id} {...props}>
+        {children}
+        {id && (
+          <a
+            className="hash-link"
+            href={`#${id}`}
+            aria-label={`이 문단의 링크 · ${id}`}
+          >
+            #
+          </a>
+        )}
+      </Tag>
+    )
+  }
+}
+
 /** Components available to every lesson without import lines (same set as apps/docs). */
 export const mdxComponents: MDXComponents = {
+  h1: LessonTitle,
+  h2: heading("h2"),
+  h3: heading("h3"),
+  h4: heading("h4"),
+  h5: heading("h5"),
+  h6: heading("h6"),
   LessonCode,
   ReferenceData,
   AreaLab,
@@ -221,6 +252,10 @@ export const mdxComponents: MDXComponents = {
       <Link href={href} {...props}>
         {children}
       </Link>
+    ) : href.startsWith("#") ? (
+      <a href={href} {...props}>
+        {children}
+      </a>
     ) : (
       <a href={href} target="_blank" rel="noreferrer" {...props}>
         {children}

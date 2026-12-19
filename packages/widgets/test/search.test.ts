@@ -17,13 +17,13 @@ const page = {
 const rrrp = {
   ...page,
   heading: "RRRP 로봇 팔",
-  anchor: "rrrp-로봇-팔",
+  anchor: "rrrp-arm",
   text: "여러 joint와 칼만 필터를 다룹니다.",
 }
 const more = {
   ...page,
   heading: "A* 탐색",
-  anchor: "a-탐색",
+  anchor: "a-star",
   text: "RRRP와 A* 비교",
 }
 const search = localSearch([page, more, rrrp])
@@ -53,8 +53,8 @@ it("preserves spacing, spelling and context in an excerpt far into the text", ()
 })
 it("builds site-local links including the intro page and rejects malformed records", () => {
   expect(lessonUrl("/path/", { ...page, slug: "" })).toBe("/path/lessons/")
-  expect(decodeURI(lessonUrl("/path/docusaurus/", rrrp))).toBe(
-    "/path/docusaurus/lessons/yolo-robot-arm/#rrrp-로봇-팔"
+  expect(lessonUrl("/path/docusaurus/", rrrp)).toBe(
+    "/path/docusaurus/lessons/yolo-robot-arm/#rrrp-arm"
   )
   expect(parseSections([page])).toEqual([page])
   for (const bad of [

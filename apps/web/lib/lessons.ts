@@ -3,12 +3,10 @@ import path from "node:path"
 
 import rehypeShiki from "@shikijs/rehype"
 import { evaluate } from "@mdx-js/mdx"
-import GithubSlugger from "github-slugger"
 import matter from "gray-matter"
 import type { MDXContent } from "mdx/types"
 import * as runtime from "react/jsx-runtime"
 import rehypeMathjax from "rehype-mathjax/svg"
-import rehypeSlug from "rehype-slug"
 import remarkDirective from "remark-directive"
 import remarkGfm from "remark-gfm"
 import remarkMath from "remark-math"
@@ -16,6 +14,11 @@ import { buildPreviewIndex } from "@workspace/widgets/preview-index"
 import { withLessonMath } from "@workspace/widgets/rehype-lesson-math"
 import { remarkLessonCode } from "@workspace/widgets/remark-lesson-code"
 import { remarkLessonData } from "@workspace/widgets/remark-lesson-data"
+import {
+  remarkLessonHeadings,
+  rehypeLessonAliases,
+  type TocItem,
+} from "@workspace/widgets/remark-lesson-headings"
 import { remarkLessonFigures } from "@workspace/widgets/remark-lesson-figures"
 
 import { remarkCallouts } from "./remark-callouts"
@@ -36,11 +39,7 @@ export interface LessonMeta {
   file: string
 }
 
-export interface TocItem {
-  depth: 2 | 3
-  text: string
-  id: string
-}
+export type { TocItem } from "@workspace/widgets/remark-lesson-headings"
 
 export async function listLessons(): Promise<LessonMeta[]> {
   const files = (await readdir(CONTENT_DIR)).filter((f) => /\.mdx?$/.test(f))
@@ -65,27 +64,6 @@ export async function listLessons(): Promise<LessonMeta[]> {
   return metas.sort((a, b) => a.position - b.position)
 }
 
-/** Headings in document order, slugged the same way rehype-slug does. */
-function extractToc(markdown: string): TocItem[] {
-  const slugger = new GithubSlugger()
-  const toc: TocItem[] = []
-  let inFence = false
-  for (const line of markdown.split(/\r?\n/)) {
-    if (/^\s*(```|~~~)/.test(line)) {
-      inFence = !inFence
-      continue
-    }
-    if (inFence) continue
-    const m = /^(#{1,6})\s+(.+?)\s*#*\s*$/.exec(line)
-    if (!m) continue
-    const depth = m[1]!.length
-    const text = m[2]!.replace(/\*\*|__|`/g, "")
-    const id = slugger.slug(text)
-    if (depth === 2 || depth === 3) toc.push({ depth, text, id })
-  }
-  return toc
-}
-
 export async function loadLesson(slug: string): Promise<{
   meta: LessonMeta
   Content: MDXContent
@@ -95,6 +73,7 @@ export async function loadLesson(slug: string): Promise<{
   if (!meta) return null
   const raw = await readFile(path.join(CONTENT_DIR, meta.file), "utf8")
   const { content } = matter(raw)
+  const toc: TocItem[] = []
   const { default: Content } = await evaluate(content, {
     ...runtime,
     format: meta.file.endsWith(".mdx") ? "mdx" : "md",
@@ -103,15 +82,16 @@ export async function loadLesson(slug: string): Promise<{
       remarkMath,
       remarkDirective,
       remarkCallouts,
+      [remarkLessonHeadings, { toc }],
       remarkLessonFigures,
       remarkLessonCode,
       remarkLessonData,
     ],
     rehypePlugins: [
-      rehypeSlug,
+      rehypeLessonAliases,
       () => withLessonMath(rehypeMathjax()),
       [rehypeShiki, { themes: { light: "github-light", dark: "github-dark" } }],
     ],
   })
-  return { meta, Content, toc: extractToc(content) }
+  return { meta, Content, toc }
 }

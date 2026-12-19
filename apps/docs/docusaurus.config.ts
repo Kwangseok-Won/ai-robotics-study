@@ -9,6 +9,10 @@ import { buildPreviewIndex } from "@workspace/widgets/preview-index"
 import { withLessonMath } from "@workspace/widgets/rehype-lesson-math"
 import { remarkLessonCode } from "@workspace/widgets/remark-lesson-code"
 import { remarkLessonData } from "@workspace/widgets/remark-lesson-data"
+import {
+  remarkLessonHeadings,
+  rehypeLessonAliases,
+} from "@workspace/widgets/remark-lesson-headings"
 import { remarkLessonFigures } from "@workspace/widgets/remark-lesson-figures"
 import rehypeMathjax from "rehype-mathjax/svg"
 
@@ -181,7 +185,11 @@ const config: Config = {
   },
 
   plugins: [displaySettings, mathjaxStyleSheet, styledJsx, lessonPreviews],
-  clientModules: ["./src/display-sync.ts", "./src/styled-jsx-client.ts"],
+  clientModules: [
+    "./src/fragment.mjs",
+    "./src/display-sync.ts",
+    "./src/styled-jsx-client.ts",
+  ],
 
   presets: [
     [
@@ -192,12 +200,13 @@ const config: Config = {
           routeBasePath: "lessons",
           sidebarPath: "./sidebars.ts",
           beforeDefaultRemarkPlugins: [
+            remarkLessonHeadings,
             remarkLessonFigures,
             remarkLessonCode,
             remarkLessonData,
           ],
           remarkPlugins: [remarkMath],
-          rehypePlugins: [rehypeMathjaxWithoutStyle],
+          rehypePlugins: [rehypeLessonAliases, rehypeMathjaxWithoutStyle],
         },
         blog: false,
         // Lesson SVGs need image URLs for both static markup and hover previews.
