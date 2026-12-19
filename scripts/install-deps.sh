@@ -16,7 +16,7 @@ if [ -f pnpm-lock.yaml ]; then
     || echo "install-deps: turbo telemetry disable failed" >&2
 fi
 
-for lock in uv.lock apps/*/uv.lock packages/*/uv.lock; do
+for lock in uv.lock apps/*/uv.lock packages/*/uv.lock tools/search/uv.lock; do
   [ -f "$lock" ] || continue
   (cd "$(dirname "$lock")" && uv sync --frozen) || echo "install-deps: uv sync failed in $(dirname "$lock")" >&2
 done

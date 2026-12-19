@@ -8,8 +8,6 @@ import json
 import os
 import re
 import ssl
-import unicodedata
-from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
 from pathlib import Path
 from urllib.parse import urlsplit
 
@@ -188,54 +186,6 @@ class Lessons:
         return rows
 
 
-class SearchHandler(BaseHTTPRequestHandler):
-    timeout = 5
-
-    def reply(self, status, rows=None):
-        data = encode(rows)
-        self.send_response(status)
-        self.send_header("Content-Type", "application/json; charset=utf-8")
-        self.send_header("Content-Length", str(len(data)))
-        self.send_header("Cache-Control", "no-store")
-        self.end_headers()
-        self.wfile.write(data)
-
-    def do_POST(self):
-        if self.path != "/api/lesson-search":
-            return self.reply(404)
-        if self.headers.get_content_type() != "application/json":
-            return self.reply(415)
-        try:
-            length = int(self.headers.get("Content-Length", "0"))
-            if not 0 < length <= 1024 or "Transfer-Encoding" in self.headers:
-                return self.reply(413)
-            body = json.loads(self.rfile.read(length).decode())
-            if not isinstance(body, dict) or set(body) != {"q"}:
-                return self.reply(400)
-            query = body["q"]
-            if (
-                not isinstance(query, str)
-                or not query.strip()
-                or len(query) > MAX_QUERY_LENGTH
-            ):
-                return self.reply(400)
-            query.encode()  # Reject unpaired surrogate escapes.
-        except (ValueError, RecursionError):
-            return self.reply(400)
-        try:
-            rows = self.server.lessons.search(unicodedata.normalize("NFC", query))
-        except (
-            OSError,
-            http.client.HTTPException,
-            RuntimeError,
-            ValueError,
-            LookupError,
-            TypeError,
-        ):
-            return self.reply(503)
-        self.reply(200, rows)
-
-
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("command", choices=("index", "serve"))
@@ -249,12 +199,13 @@ def main():
             lessons.index()
             print(f"Indexed {len(lessons.rows)} sections in {lessons.path}")
             return
-        with ThreadingHTTPServer(("127.0.0.1", args.port), SearchHandler) as server:
-            server.lessons = lessons
-            print(
-                f"Serving {lessons.path} on 127.0.0.1:{server.server_port}", flush=True
-            )
-            server.serve_forever()
+        # The index command remains usable with only the Python standard library.
+        import uvicorn
+        from api import build_app
+
+        uvicorn.run(
+            build_app(lessons), host="127.0.0.1", port=args.port, access_log=False
+        )
     except KeyError as error:
         parser.error(f"Missing environment variable or response field {error}")
     except RuntimeError as error:

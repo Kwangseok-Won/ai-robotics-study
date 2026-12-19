@@ -13,20 +13,42 @@
     "test": "turbo test",
     "typecheck": "turbo typecheck",
     "format": "prettier --write .",
-    "format:check": "prettier --check ."
+    "format:check": "prettier --check .",
+    "commit": "cz",
+    "commitlint": "commitlint",
+    "changelog": "node tools/release/changelog.mjs",
+    "release:plan": "semantic-release --dry-run --no-ci",
+    "generate:api": "uv run --locked --directory tools/search python api.py && pnpm --filter @workspace/widgets generate:search",
+    "lint:api": "node tools/search/lint.mjs",
+    "test:api": "uv run --locked --directory tools/search pytest -q"
   },
   "devDependencies": {
+    "@commitlint/cli": "20.5.3",
+    "@commitlint/config-conventional": "20.5.3",
+    "@stoplight/spectral-core": "1.24.1",
+    "@stoplight/spectral-rulesets": "1.23.1",
     "@workspace/eslint-config": "workspace:*",
     "@workspace/typescript-config": "workspace:*",
     "browserslist": "^4.29.6",
+    "commitizen": "6.1.0",
+    "conventional-changelog": "7.2.1",
+    "conventional-changelog-conventionalcommits": "9.3.1",
+    "cz-conventional-changelog": "6.1.3",
     "npm-check-updates": "^20.0.2",
     "prettier": "^3.10.1",
     "prettier-plugin-tailwindcss": "^0.8.1",
+    "semantic-release": "24.2.9",
     "turbo": "^2.11.13",
     "typescript": "^5"
   },
   "packageManager": "pnpm@12.26.0",
   "engines": {
     "node": ">=20.9.0"
+  },
+  "config": {
+    "commitizen": {
+      "path": "./node_modules/cz-conventional-changelog",
+      "disableSubjectLowerCase": true
+    }
   }
 }

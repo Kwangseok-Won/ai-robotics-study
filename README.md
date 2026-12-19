@@ -184,8 +184,9 @@ code --install-extension Divlo.vscode-styled-jsx-languageserver
 ## 2. 검사하기
 
 ```bash
-pnpm test           # kinematics, widgets, search, display and Docusaurus
-python -B -m unittest discover -s tools/search  # OpenSearch API, no cluster required
+pnpm test           # kinematics, widgets, display, Docusaurus and ESLint rules
+pnpm test:api       # FastAPI and the OpenSearch client, no cluster required
+pnpm lint:api       # Spectral checks on the generated OpenAPI document
 pnpm typecheck      # type check every package
 pnpm format:check   # Prettier check (pnpm format fixes it)
 pnpm build          # build both sites
@@ -232,6 +233,28 @@ pnpm browsers:web --coverage=KR         # Estimated usage share in South Korea
 [Next.js 설정](apps/web/package.json)은 Chrome·Edge·Firefox 111 이상과 Safari 16.4 이상을 기준으로 합니다. 모바일용 Chrome과 iOS Safari도 포함합니다. [Docusaurus 설정](apps/docs/package.json)은 배포용으로 세계 사용률이 0.5%를 넘는 버전 중 지원이 끝난 브라우저와 Opera Mini를 제외합니다. 개발용으로는 Chrome·Firefox의 최근 3개 버전과 Safari의 최근 5개 버전을 씁니다.
 
 목록과 사용률은 브라우저 데이터의 갱신 시점에 따라 달라집니다. Next.js에 내장된 데이터와 명령줄 도구의 데이터도 다를 수 있습니다. 실제 기기에서 MuJoCo나 3D 실습이 작동하는지는 WebAssembly와 WebGL 지원 여부까지 확인합니다.
+
+### 2.3 커밋과 PR 검사
+
+아래 개발 도구를 함께 쓰려면 Node.js 24.22.3 이상인 24.x 또는 26.13.1 이상, pnpm 12.26.0, uv를 준비합니다. 검색 API와 계약 테스트에는 Python 3.12 이상이 필요합니다.
+
+1. `uvx pre-commit@4.7.0 run --all-files`로 충돌 표시와 JSON, TOML, YAML 파일을 검사합니다. 자동으로 검사하려면 이 저장소에서 한 번 `uv tool install pre-commit==4.7.0`을 실행한 뒤 `pre-commit install`로 두 Git 훅을 설치합니다.
+2. 파일을 스테이징하고 `pnpm commit`을 실행하면 Commitizen이 커밋 작성을 안내합니다. 훅을 설치하면 commitlint가 제목과 본문을 검사합니다. [커밋 예시와 변경 내역, 릴리스 미리 보기](tools/release/README.md)를 참고하세요.
+3. [PR 검사](.github/workflows/quality.yml)는 새 커밋, 포맷, 타입, 테스트와 검색 계약을 확인합니다. [MegaLinter](https://megalinter.io/latest/)는 셸 스크립트와 주요 JSON 파일을 검사합니다. [pre-commit.ci](https://pre-commit.ci/#pricing)는 오픈 소스 저장소에 무료로 제공되는 별도 GitHub 앱입니다. 이 저장소의 Actions 검사는 앱을 설치하지 않아도 실행됩니다.
+
+### 2.4 검색 API를 변경할 때
+
+[FastAPI 코드](tools/search/api.py)에서 요청과 응답을 정의합니다. `pnpm generate:api`를 실행하면 [OpenAPI 문서](tools/search/openapi.json)와 [두 사이트의 공통 타입과 Zod 검증 코드](packages/widgets/src/generated/search)가 갱신됩니다. 생성 파일도 함께 커밋합니다. PR에서 다시 생성했을 때 차이가 있으면 검사가 실패합니다.
+
+- `pnpm lint:api`는 [Spectral](https://stoplight.io/open-source/spectral)로 문서를 검사합니다. [oasdiff](https://github.com/oasdiff/oasdiff)는 PR 기준 브랜치의 이전 계약과 비교해 호환성이 깨진 변경을 찾습니다. 첫 계약에는 비교할 이전 파일이 없습니다.
+- `pnpm test:api`는 Schemathesis로 실제 FastAPI 응답을 검사합니다. OpenSearch 연결은 모의 객체를 사용합니다. [검색 서버 실행과 오류 응답](tools/search/README.md)을 참고하세요.
+- [@hey-api/openapi-ts](https://www.npmjs.com/package/@hey-api/openapi-ts)가 생성한 타입과 [Zod](https://zod.dev/) 검증기를 사용합니다. [Ky](https://www.npmjs.com/package/ky)로 같은 출처에서만 결과를 받습니다. GitHub Pages에서는 정적 색인만 내려받습니다.
+
+### 2.5 의존성 목록과 출처 확인
+
+**Actions → Dependency inventory → Run workflow**에서 `main`을 선택하면 잠금 파일을 바탕으로 CycloneDX와 SPDX 목록을 만들고 OSV-Scanner, Trivy, Grype로 공개 보안 공지와 대조합니다. 서명과 증명 게시는 별도로 선택합니다. [결과 읽기, Socket CLI, Cosign 검증](tools/supply-chain/README.md)에 실행 범위를 정리했습니다.
+
+현재 검색에는 OpenSearch를 사용합니다. Drizzle을 사용하는 데이터베이스 코드를 추가할 때는 [전용 ESLint 설정](packages/eslint-config/README.md)을 선택할 수 있습니다.
 
 ## 3. Octave와 Scilab 예제 실행
 

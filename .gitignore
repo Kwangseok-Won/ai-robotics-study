@@ -34,3 +34,10 @@ apps/docs/static/lesson-search.json
 # Generated MuJoCo WebAssembly assets
 apps/web/public/mujoco/
 apps/docs/static/mujoco/
+
+# Local Python tooling and quality checks
+.venv/
+.pytest_cache/
+__pycache__/
+.hypothesis/
+megalinter-reports/

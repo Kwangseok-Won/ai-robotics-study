@@ -29,7 +29,9 @@ lesson_writer:
 
 ## 2. 사이트와 색인 만들기
 
-아래 예제는 Windows PowerShell에서 저장소 최상위 폴더를 기준으로 실행합니다. Node.js와 pnpm 외에 Python 3.10 이상과 [Caddy 2](https://caddyserver.com/)를 사용합니다. 이 예제의 웹 서버와 API는 이 PC의 루프백 주소에서만 요청을 받습니다. 예제의 Python HTTP 서버는 로컬 실습용입니다. 공개 서비스에 연결하려면 운영용 서버를 쓰고 HTTPS, 접근 제어, 요청 크기와 빈도 제한을 설정합니다.
+아래 예제는 Windows PowerShell에서 저장소 최상위 폴더를 기준으로 실행합니다. Node.js와 pnpm 외에 [uv](https://docs.astral.sh/uv/)와 [Caddy 2](https://caddyserver.com/)를 사용합니다. 이 예제의 웹 서버와 API는 이 PC의 루프백 주소에서만 요청을 받습니다. Windows 실습에서는 Uvicorn으로 FastAPI를 실행합니다. 공개 서비스에 연결하려면 운영용 서버를 쓰고 HTTPS, 접근 제어, 요청 크기와 빈도 제한을 설정합니다.
+
+검색 API와 계약 테스트는 Python 3.12 이상에서 실행합니다. 색인 등록 명령(`opensearch.py index`)만 사용할 때는 Python 3.10의 표준 라이브러리로도 실행할 수 있습니다.
 
 먼저 새 PowerShell 창에서 두 사이트를 빌드합니다. 이 단계에는 OpenSearch 접속 정보가 필요 없습니다.
 
@@ -70,7 +72,7 @@ $reader = Get-Credential -Message 'OpenSearch reader'
 try {
     $env:OPENSEARCH_READER_USERNAME = $reader.UserName
     $env:OPENSEARCH_READER_PASSWORD = $reader.GetNetworkCredential().Password
-    python tools/search/opensearch.py serve apps/web/out/lesson-search.json
+    uv run --locked --project tools/search python tools/search/opensearch.py serve apps/web/out/lesson-search.json
 } finally {
     Remove-Item Env:OPENSEARCH_READER_USERNAME, Env:OPENSEARCH_READER_PASSWORD -ErrorAction SilentlyContinue
     Remove-Variable reader
@@ -86,3 +88,40 @@ caddy run --config tools/search/Caddyfile
 - [Next.js](http://127.0.0.1:8080/lessons/)와 [Docusaurus](http://127.0.0.1:8080/docusaurus/lessons/)에서 `RRRP`를 검색합니다. 첫 결과를 누르면 YOLO 수업의 **RRRP 로봇 팔** 절로 이동합니다.
 - API는 `{"q":"RRRP"}`처럼 검색어 한 개만 받습니다. 검색어는 최대 80자이며 결과는 관련도순으로 최대 20개입니다. 공백으로 나눈 단어를 모두 포함하는 항목을 찾습니다. OpenSearch는 권한이 제한된 계정으로 고정된 쿼리를 실행합니다. API는 일치한 문서 번호를 공개 색인에서 찾아 해당 수업 내용만 보냅니다.
 - API 창에서 Ctrl+C로 서버를 중지한 뒤 다른 검색어를 입력하면 기기에서 검색했다는 안내가 나타납니다. 웹 서버도 Ctrl+C로 종료합니다. 기본 검색으로 돌아가려면 새 창에서 `LESSON_SEARCH_BACKEND`를 설정하지 않고 다시 빌드합니다.
+
+### 3.1 Linux 또는 WSL에서 Gunicorn으로 실행하기
+
+[Gunicorn](https://gunicorn.org/)에서는 ASGI 워커(worker)가 FastAPI 요청을 처리합니다. 검색 서버에 `OPENSEARCH_URL`, `OPENSEARCH_READER_USERNAME`, `OPENSEARCH_READER_PASSWORD`를 설정합니다. 사설 CA를 쓰면 `OPENSEARCH_CA`도 설정합니다. 저장소 루트에서 아래 명령을 실행합니다. WSL에서는 인증서와 색인 파일에 Linux 경로를 사용합니다.
+
+```bash
+export LESSON_INDEX="$PWD/apps/web/out/lesson-search.json"
+uv run --locked --no-dev --directory tools/search gunicorn \
+  --bind 127.0.0.1:8787 --workers 2 --worker-class asgi --no-control-socket \
+  'api:create_app()'
+```
+
+두 실행 방식은 같은 포트를 사용합니다. 한 번에 하나만 실행합니다.
+
+## 4. 검색 API 계약과 검사
+
+[FastAPI](https://fastapi.tiangolo.com/#without-fastapi-cloud-cli)의 라우트와 모델([api.py](api.py))에서 [OpenAPI 계약](openapi.json)을 생성합니다. `fastapi[standard-no-fastapi-cloud-cli]`를 사용합니다. 검색어 길이와 결과 개수는 웹과 서버가 [같은 설정](../../packages/widgets/src/search-limits.json)을 읽습니다.
+
+`POST /api/lesson-search`는 `application/json` 형식의 본문을 최대 1,024바이트까지 받습니다. 성공하면 수업 항목 배열을 반환합니다. 오류는 [RFC 9457](https://www.rfc-editor.org/rfc/rfc9457.html)에 따라 `application/problem+json`으로 반환합니다. 예를 들어 검색 서버에 연결할 수 없으면 HTTP 503과 함께 아래 내용을 보냅니다.
+
+```json
+{ "type": "about:blank", "title": "Service Unavailable", "status": 503 }
+```
+
+잘못된 검색어는 400, 길이 제한을 초과한 본문은 413, JSON 이외의 형식은 415를 반환합니다. 오류 응답에 검색어나 서버 내부 정보를 담지 않습니다.
+
+```bash
+uv run --locked --directory tools/search pytest
+```
+
+[Schemathesis](https://pypi.org/project/schemathesis/)는 테스트 프로세스 안에서 FastAPI와 예제 검색 결과를 사용해 응답을 검사합니다. 실제 클러스터와 계정이 필요 없습니다. API를 변경한 경우 저장소 루트에서 다음 명령을 실행합니다. 첫 번째 명령은 OpenAPI 파일과 웹 클라이언트용 코드를 함께 갱신합니다. 이어서 Spectral로 계약을 검사하고 Python 테스트를 실행합니다.
+
+```bash
+pnpm generate:api
+pnpm lint:api
+pnpm test:api
+```

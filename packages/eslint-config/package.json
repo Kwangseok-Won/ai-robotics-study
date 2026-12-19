@@ -6,7 +6,8 @@
   "exports": {
     "./base": "./base.js",
     "./next-js": "./next.js",
-    "./react-internal": "./react-internal.js"
+    "./react-internal": "./react-internal.js",
+    "./drizzle": "./drizzle.js"
   },
   "devDependencies": {
     "@babel/core": "^8.1.2",
@@ -16,9 +17,14 @@
     "@next/eslint-plugin-next": "^16.4.6",
     "eslint": "^10",
     "eslint-config-prettier": "^10.1.8",
+    "eslint-plugin-drizzle": "0.2.3",
     "eslint-plugin-only-warn": "^1.2.1",
     "eslint-plugin-react-hooks": "^7.1.1",
     "eslint-plugin-turbo": "^2.11.13",
-    "globals": "^17.14.0"
+    "globals": "^17.14.0",
+    "typescript": "^5"
+  },
+  "scripts": {
+    "test": "node --test test/drizzle.test.js"
   }
 }
