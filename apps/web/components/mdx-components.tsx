@@ -17,6 +17,7 @@ import { WrenchCone } from "@workspace/widgets/wrench-cone"
 import { LessonTitle } from "@workspace/widgets/lesson-title"
 import { GeoLiteLookup } from "@workspace/widgets/geolite-lookup"
 import { SpatialLab, type SpatialLesson } from "@workspace/widgets/spatial-lab"
+import { RvizGazebo } from "@workspace/widgets/rviz-gazebo"
 import { RobotDigitalTwin } from "@workspace/widgets/robot-digital-twin"
 import { LessonCode } from "@workspace/widgets/lesson-code"
 import { ReferenceData } from "@workspace/widgets/reference-data"
@@ -100,6 +101,7 @@ export const mdxComponents: MDXComponents = {
       <SpatialLab lesson={lesson} baseUrl={`${process.env.BASE_PATH ?? ""}/`} />
     )
   },
+  RvizGazebo,
   RobotDigitalTwin: () => (
     <RobotDigitalTwin baseUrl={`${process.env.BASE_PATH ?? ""}/`} />
   ),

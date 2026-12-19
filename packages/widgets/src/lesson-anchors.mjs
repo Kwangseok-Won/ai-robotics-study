@@ -6,6 +6,13 @@ import GithubSlugger from "github-slugger"
 // Keep these public names stable even when the Korean wording changes.
 const names = new Map(
   Object.entries({
+    "rviz와-gazebo": "rviz-gazebo",
+    "실습-1-같은-벽을-두-화면에서-보기": "wall-scan",
+    "거리-다섯-개가-점-다섯-개가-되는-과정": "laser-scan",
+    "비스듬히-쏘면-거리가-얼마나-늘어날까요": "beam-range",
+    "점들이-왜-25-cm씩-어긋날까요": "sensor-offset",
+    "mujoco에서-거리-센서로-검산하기": "mujoco-rangefinder",
+    "pc에서-gazebo와-rviz-실행하기": "ros2-desktop",
     "실습-1-같은-시각을-세-화면에서-보기": "views",
     "원을-도는-로봇의-위치와-방향": "circle",
     "작업장과-지구를-잇는-좌표-변환": "enu-to-ecef",

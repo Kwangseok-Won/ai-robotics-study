@@ -21,6 +21,12 @@ import {
   fieldRadius,
   traceField,
 } from "@workspace/kinematics/potential-field"
+import {
+  laserOrigin,
+  lidarScan,
+  scanAngles,
+  wallX,
+} from "@workspace/kinematics/rviz-gazebo"
 import { slamDefault, slamUpdate } from "@workspace/kinematics/slam"
 import type { Experiment, Point, Stroke, Tone } from "./spatial-types"
 
@@ -57,6 +63,67 @@ const appleRay = pixelRay(
 )
 
 export const sensing = {
+  "rviz-gazebo": {
+    title: "같은 벽을 향하는 다섯 광선",
+    target: "선택한 광선과 벽의 교점",
+    control: "광선 방향",
+    unit: "°",
+    min: scanAngles[0],
+    max: scanAngles[4],
+    step: 15,
+    initial: 0,
+    presets: [-30, 0, 30],
+    at(angle) {
+      const origin = laserOrigin(1)
+      const rays = lidarScan(1)
+      const ray = rays.find((r) => r.angleDeg === angle)!
+      const coordinates = ray.world.map((v) => Number(v.toFixed(4))).join(", ")
+      // Draw the actual 0.60 × 0.45 × 0.30 m body and laser mount. Crop
+      // the wall face to the central four metres around the scan fan.
+      const corners = [
+        [0.7, 0.775],
+        [1.3, 0.775],
+        [1.3, 1.225],
+        [0.7, 1.225],
+      ] as const
+      const rim = (height: number) =>
+        line(
+          "blue",
+          ...[...corners, corners[0]].map(([e, n]): Point => [e, n, height])
+        )
+      return {
+        center: [2.6, 1, 0.65],
+        radius: 2.6,
+        focus: ray.world,
+        dots: [
+          { at: origin, tone: "violet" },
+          ...rays
+            .filter((r) => r !== ray)
+            .map((r) => ({
+              at: r.world,
+              tone: "teal" as const,
+              kind: "point" as const,
+            })),
+        ],
+        strokes: [
+          line(
+            "slate",
+            [wallX, -1, 0],
+            [wallX, 3, 0],
+            [wallX, 3, 1.5],
+            [wallX, -1, 1.5],
+            [wallX, -1, 0]
+          ),
+          rim(0),
+          rim(0.3),
+          ...corners.map(([e, n]) => line("blue", [e, n, 0], [e, n, 0.3])),
+          line("violet", [origin[0], origin[1], 0.3], origin),
+          ...rays.map((r) => line(r === ray ? "red" : "teal", origin, r.world)),
+        ],
+        result: `거리 ${ray.range.toFixed(4)} m · 월드 교점 (${coordinates}) m`,
+      }
+    },
+  },
   "robot-vision": {
     title: "깊이에 따라 달라지는 영상 좌표",
     target: "정육면체의 왼쪽 위 꼭짓점",

@@ -1,5 +1,35 @@
 import { expect, it } from "vitest"
+import scans from "../../kinematics/fixtures/rviz-gazebo.json"
 import { sensing } from "../src/spatial-sensing"
+
+it("selects each reference wall hit without moving the mounted laser or the other beams", () => {
+  const lab = sensing["rviz-gazebo"]
+  const rays = scans.filter((ray) => ray.baseX === 1)
+  const origin = [1.25, 1, 0.4]
+  const close = (value: number) => expect.closeTo(value, 10)
+  expect(lab.initial).toBe(0)
+  expect(rays.map((r) => r.angleDeg)).toEqual(
+    Array.from(
+      { length: 1 + (lab.max - lab.min) / lab.step },
+      (_, i) => lab.min + lab.step * i
+    )
+  )
+  for (const { angleDeg, range, correct } of rays) {
+    const { focus, result, dots, strokes } = lab.at(angleDeg)
+    expect(dots.find((d) => d.tone === "violet")?.at).toEqual(origin)
+    expect(focus).toEqual(correct.map(close))
+    expect(result).toContain(`${range.toFixed(4)} m`)
+    expect(result).toContain(`(4, ${Number(correct[1]!.toFixed(4))}, 0.4) m`)
+    expect(
+      strokes.filter((s) => s.tone === "teal" || s.tone === "red")
+    ).toEqual(
+      rays.map((r) => ({
+        tone: r.angleDeg === angleDeg ? "red" : "teal",
+        points: [origin, r.correct.map(close)],
+      }))
+    )
+  }
+})
 
 it("projects the raised cube corner onto a plane 1 m east of the camera", () => {
   const vision = sensing["robot-vision"]
