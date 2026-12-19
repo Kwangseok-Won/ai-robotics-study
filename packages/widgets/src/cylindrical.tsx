@@ -242,11 +242,11 @@ export function CylindricalLab({ inverse = false }: { inverse?: boolean }) {
     label: string,
     min: number,
     max: number,
-    lock: Surface
+    lock?: Exclude<Surface, "none">
   ) {
     const angle = lock === "theta"
     const unit = angle ? "°" : " m"
-    const disabled = !inverse && surface === lock
+    const disabled = surface === lock
     const value = values[index]
     return (
       <label className={styles.slider}>
@@ -323,12 +323,14 @@ export function CylindricalLab({ inverse = false }: { inverse?: boolean }) {
         </div>
         <div>
           {inverse
-            ? slider(0, "좌표 x", -3, 3, "r")
+            ? slider(0, "좌표 x", -3, 3)
             : slider(0, "반지름 r", 0, 4, "r")}
           {inverse
-            ? slider(1, "좌표 y", -3, 3, "theta")
+            ? slider(1, "좌표 y", -3, 3)
             : slider(1, "각도 θ", -360, 360, "theta")}
-          {slider(2, "높이 z", inverse ? -5 : -3, inverse ? 5 : 3, "z")}
+          {inverse
+            ? slider(2, "높이 z", -5, 5)
+            : slider(2, "높이 z", -3, 3, "z")}
           <div className={styles.readout} aria-live="polite">
             {inverse ? (
               <strong>r = {fixed(r)} m</strong>
