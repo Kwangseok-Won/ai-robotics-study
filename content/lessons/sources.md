@@ -422,7 +422,7 @@ Gilbert Strang과 Edwin Herman의 _Calculus Volume 3_에서 원통좌표와 구�
 - 2026년 12월 19일 [TanStack Table의 에이전트 스킬](https://tanstack.com/table/latest/docs/agent-skills)과 [TanStack Charts의 그래프 작성 지침](https://tanstack.com/charts/latest/docs/guides/ai-authoring)을 curl로 읽고 설치된 패키지와 대조했습니다. [LQR과 MPC](/lessons/lqr-mpc), [Riccati 방정식](/lessons/riccati)에서 Table 9.3.1은 주요 시점을 정렬하고 Charts 1.5.1은 모든 시점을 시간순으로 그립니다. 두 모델의 차이는 반올림하기 전에 구합니다.
 - 같은 날 [AG Grid의 React 스킬 안내](https://www.ag-grid.com/react-data-grid/skills/)와 [Community 패키지](https://www.npmjs.com/package/ag-grid-community)를 확인했습니다. npm 소개 페이지는 자동 요청을 차단해 [공식 배포 기록](https://registry.npmjs.org/ag-grid-community/37.0.0)과 배포 파일로 버전과 라이선스를 확인했습니다. 전체 표에는 MIT 라이선스로 제공되는 AG Grid Community 37.0.0을 사용합니다. 첫 열의 검색은 전체 표에만 적용됩니다.
 
-- 실습 수업 19개에서는 현재 조건에서 계산한 값을 같은 표와 그래프로 비교합니다. 학습 안내와 용어집, 이 페이지에서는 본문의 표에서 값을 가져옵니다.
+- 각 수업의 실습에서는 현재 조건에서 계산한 값을 같은 표와 그래프로 비교합니다. 학습 안내와 용어집, 이 페이지에서는 본문의 표에서 값을 가져옵니다.
 
 ### floating-ui.com
 
@@ -439,6 +439,8 @@ Gilbert Strang과 Edwin Herman의 _Calculus Volume 3_에서 원통좌표와 구�
 - [CesiumJS의 npm 소개 페이지](https://www.npmjs.com/package/cesium)는 확인 화면(HTTP 403)을 돌려주었습니다. [공식 배포 기록](https://registry.npmjs.org/cesium/1.148.1)에서 버전 1.148.1과 Apache 2.0 라이선스를 확인했습니다. [npm 레지스트리](https://registry.npmjs.org/cesium)의 README는 [해당 버전의 원문](https://github.com/CesiumGS/cesium/blob/04544f78de646f72e4c1420523e7d79d7a8888fa/README.md)과 일치했습니다.
 - [Cartesian3.fromDegrees](https://cesium.com/learn/cesiumjs/ref-doc/Cartesian3.html#.fromDegrees)는 경도와 위도를 도 단위로, [WGS84 타원체](https://cesium.com/learn/cesiumjs/ref-doc/Ellipsoid.html#.WGS84) 표면에서 잰 높이를 미터 단위로 받습니다. [eastNorthUpToFixedFrame](https://cesium.com/learn/cesiumjs/ref-doc/Transforms.html#.eastNorthUpToFixedFrame)은 동쪽, 북쪽, 위쪽을 세 축으로 삼은 현장 좌표를 지구 고정 좌표로 바꾸는 행렬을 만듭니다. 위쪽은 타원체 표면에 수직인 방향입니다.
 
+- [3R 팔](/lessons/forward-kinematics-3r#spatial) 등 21개 수업과 [점검 로봇](/lessons/robot-digital-twin#views) 실습에서는 동경 127°, 북위 37°, WGS84 타원체 높이 0 m를 가상 작업장의 원점으로 정했습니다. 주황색으로 표시한 대상의 동쪽(E), 북쪽(N), 위쪽(U) 좌표는 미터 단위입니다. **지구 전체**에서 보이는 점은 작업장의 원점입니다.
+
 ### GeoLite와 MaxMind DB
 
 - 2026년 12월 19일 GitHub API로 [wp-statistics/GeoLite2-Country](https://github.com/wp-statistics/GeoLite2-Country)의 README와 [NOTICE](https://github.com/wp-statistics/GeoLite2-Country/blob/master/NOTICE), [P3TERX/GeoLite.mmdb](https://github.com/P3TERX/GeoLite.mmdb)의 README와 파일 목록을 확인했습니다. 두 저장소는 제3자 배포처입니다. 전자는 국가 파일을 gzip으로 압축하고 후자는 국가, 도시, 자율 시스템 번호 파일을 따로 제공합니다.
@@ -449,6 +451,11 @@ Gilbert Strang과 Edwin Herman의 _Calculus Volume 3_에서 원통좌표와 구�
 
 - 2026년 12월 19일 [Pyodide 공식 문서](https://pyodide.org/en/stable/)와 [배포 방법](https://pyodide.org/en/stable/usage/downloading-and-deploying.html), [Web Worker 사용법](https://pyodide.org/en/stable/usage/webworker.html), [표준 입출력 설정](https://pyodide.org/en/stable/usage/streams.html)을 curl로 읽었습니다.
 - 두 사이트는 Pyodide 314.0.8을 함께 배포합니다. [구면좌표 수업](/lessons/spherical-coordinates#python) 등에서 **실행**을 누르면 Web Worker가 Python 코드를 계산합니다. 화면과 별도로 실행하므로 계산이 오래 걸려도 **중지**를 누를 수 있습니다.
+
+### numfocus.org
+
+- 2026년 12월 19일 [NumFOCUS의 후원 프로젝트 목록](https://numfocus.org/sponsored-projects)에서 NumPy와 GNU Octave를 확인했습니다. [NumPy 소개](https://numfocus.org/project/numpy)에서 2015년부터 후원을 받았다는 기록과 다차원 배열의 계산 기능을 확인했습니다. 두 페이지는 curl로 읽었으며 학기 구분이 없습니다.
+- 22개 수업의 Python 예제는 `import numpy as np`로 NumPy를 불러옵니다. [3R 팔](/lessons/forward-kinematics-3r#python)에서는 `np.cumsum`으로 joint 각도를 차례로 더해 각 링크의 방향을 구합니다. 같은 날 [Pyodide 314.0.8 배포본](https://registry.npmjs.org/pyodide/314.0.8)의 `pyodide-lock.json`에서 NumPy 2.4.6의 버전과 파일 검증값을 확인했습니다. 두 사이트 모두 [브라우저용 NumPy 파일](https://cdn.jsdelivr.net/pyodide/v314.0.8/full/numpy-2.4.6-cp314-cp314-pyemscripten_2026_0_wasm32.whl)을 함께 배포합니다.
 
 ### codemirror.net, code.haverbeke.berlin
 

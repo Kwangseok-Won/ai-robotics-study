@@ -295,35 +295,46 @@ $F_x$는 필드의 힘 중 가로 성분으로 단위는 N입니다. $\dot x$는
 
 원은 가상의 힘을 만드는 데만 씁니다. 원과의 접촉은 계산하지 않습니다. 두 경우 모두 처음 12초 동안의 움직임을 보여 줍니다.
 
+## Babylon.js와 CesiumJS로 비교하기
+
+1. 길이 한 단위를 1 m로 두고 빨간 원 사이를 넓힙니다. 파란 출발점에서 시작한 청록색 경로가 보라색 목표까지 이어지는지 확인합니다.
+2. **Babylon.js**에서 시점을 돌린 뒤 **CesiumJS**로 바꿔 주황색 점의 위치를 비교하세요.
+
+<SpatialLab lesson="virtual-potential-fields" />
+
 ## Python으로 직접 실행하기
 
 **Python 코드**를 펼쳐 **실행**을 누르세요. **편집**을 누르면 값을 바꿔 다시 실행할 수 있습니다.
 통로 한가운데를 향하는 로봇의 가로 좌표가 3.1일 때 통로 폭 `gap`을 0.6에서 1.2로 넓혀 보세요. 두 장애물이 미는 힘이 약해지면서 다음 가로 좌표가 3.100에서 약 3.178로 커집니다.
 
+NumPy의 `np.linalg.norm`으로 두 장애물의 중심에서 로봇까지의 거리를 각각 구해 미는 힘을 계산합니다.
+
 ```python title="content/lessons/code/virtual-potential-fields.py"
 # Change the gap between two circles and test the force on the centerline.
-from math import hypot
+import numpy as np
 
 gap = 0.6
 x = 3.1
 radius = 0.9
 goal_x = 8.1
 
-# The two circles exert equal horizontal forces and opposite vertical forces.
-dx = x - 4.0
+# Each row points from one obstacle center to the robot.
 center_y = radius + gap / 2
-distance = hypot(dx, center_y)
-clearance = distance - radius
-if clearance <= 0:
+centers = np.array([[4.0, center_y], [4.0, -center_y]])
+offsets = np.array([x, 0]) - centers
+distances = np.linalg.norm(offsets, axis=1)
+clearance = distances - radius
+if np.any(clearance <= 0):
     raise ValueError("Choose a point outside both obstacles.")
 
-a = max(0, 1 / clearance - 1 / 1.5)
-push_x = 0.3 * a / clearance**2 * dx / distance
+# The vertical forces cancel. Add the two horizontal components.
+a = np.maximum(0, 1 / clearance - 1 / 1.5)
+push_x = 0.3 * a / clearance**2 * offsets[:, 0] / distances
 pull_x = 0.2 * (goal_x - x)
-net_x = pull_x + 2 * push_x
+net_x = pull_x + np.sum(push_x)
 
 print(f"Goal force = {pull_x:.3f}")
-print(f"Obstacle forces = {2 * push_x:.3f}")
+print(f"Obstacle forces = {np.sum(push_x):.3f}")
 print(f"Next x = {x + 0.1 * net_x:.3f}")
 ```
 

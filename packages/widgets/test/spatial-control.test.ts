@@ -1,0 +1,111 @@
+import { expect, it } from "vitest"
+import friction from "../../kinematics/fixtures/friction.json"
+import plans from "../../kinematics/fixtures/lqr-horizon.json"
+import mujoco from "../../kinematics/fixtures/mujoco.json"
+import routes from "../../kinematics/fixtures/non-euclidean.json"
+import riccati from "../../kinematics/fixtures/riccati.json"
+import { control } from "../src/spatial-control"
+import type { Point } from "../src/spatial-types"
+
+const close = (x: number) => expect.closeTo(x, 11)
+const degrees = ([x, y]: Point) => (Math.atan2(y, x) * 180) / Math.PI
+
+it("scales the cost into height at every Python gradient step", () => {
+  const { at } = control["determinant-gradient"]
+  for (let i = 0; i <= 5; i++) {
+    const x = 0.2 ** i,
+      y = 0.8 ** i,
+      cost = 4 * x * x + y * y
+    const pose = at(i)
+    expect(pose.focus).toEqual([x, y, cost / 5].map(close))
+    expect(pose.result).toContain(cost.toFixed(4))
+  }
+})
+
+it("moves the weighted point toward A when temperature drops", () => {
+  const { at } = control["norm-softmax"]
+  const pose = at(1)
+  expect(pose.result).toContain("0.6590, 0.2424, 0.0986")
+  expect(pose.focus).toEqual(
+    [1.1208704969532994, 0.3863000510001096, 0].map(close)
+  )
+  const distance = (t: number) => {
+    const [x, y] = at(t).focus
+    return Math.hypot(x - 2, y)
+  }
+  expect(distance(0.5)).toBeLessThan(distance(1))
+  expect(distance(1)).toBeLessThan(distance(10))
+})
+
+it("uses the Octave Coulomb force including the static limit", () => {
+  const { at } = control["friction-cone"]
+  for (const row of friction.coulomb.filter(
+    (r) => r.normal === 10 && r.muS === 0.5 && r.muK === 0.4
+  )) {
+    const pose = at(row.demand)
+    expect(pose.focus).toEqual([row.net / 2, 0, 0])
+    expect(pose.result).toContain(row.sticks ? "정지" : "미끄러짐")
+    expect(pose.result).toContain(`마찰력 크기 ${row.friction.toFixed(1)} N`)
+    expect(pose.result).toContain(`알짜힘 ${row.net.toFixed(1)} N`)
+  }
+  expect(at(5.1).focus[0]).toBeCloseTo(0.55, 12)
+  expect(at(10).focus[0]).toBe(3)
+})
+
+it("reaches opposite points halfway along the two arcs", () => {
+  const { at } = control["non-euclidean"]
+  const goal = routes.joints.find((j) => j.goal === -170)!
+  expect(degrees(at(0).focus)).toBeCloseTo(170, 11)
+  expect(degrees(at(100).focus)).toBeCloseTo(goal.goal, 11)
+  expect(at(50).focus).toEqual([-1, 0, 0].map(close))
+  expect(at(50).dots.find((dot) => dot.tone === "violet")?.at).toEqual([
+    1, 0, 0,
+  ])
+  expect(at(50).result).toContain("2.0000 m")
+  for (const percent of [0, 100])
+    expect(at(percent).result).toContain("간격 0.0000 m")
+})
+
+it("uses the MuJoCo target and the signed initial actuator torque", () => {
+  const { at, initial } = control["mujoco-wasm"]
+  expect(at(initial).focus).toEqual([...mujoco.target.tip, 0].map(close))
+  expect(at(initial).strokes[0]!.points[1]).toEqual(
+    [...mujoco.samples[0]!.tip, 0].map(close)
+  )
+  for (const angle of [-30, 0, 30])
+    expect(at(angle).result).toContain(
+      `${((64 * angle * Math.PI) / 180).toFixed(2)} N·m`
+    )
+})
+
+it("matches both Octave end weights and the direct two-move solution", () => {
+  const { at } = control["lqr-mpc"]
+  for (const row of plans.filter((r) => r.r === 2 && r.horizon === 2)) {
+    const pose = at(row.matched ? 2 : 0)
+    expect(degrees(pose.focus)).toBeCloseTo(row.states[1]!, 11)
+    expect(pose.result).toContain(row.gains[0]!.toFixed(4))
+    expect(pose.result).toContain(row.inputs[0]!.toFixed(4))
+  }
+  // Cramer's rule for the 2 x 2 system solved by the Python example.
+  for (const p of [0.1, 1, 2, 3.5, 6]) {
+    const gain = ((1 + p) * (2 + p) - p * p) / ((3 + p) * (2 + p) - p * p)
+    expect(degrees(at(p).focus)).toBeCloseTo(4 * (1 - gain), 11)
+  }
+  const matched = at(2)
+  expect(matched.dots.find((dot) => dot.tone === "red")?.at).toEqual(
+    matched.focus
+  )
+})
+
+it("matches the zero-terminal-weight Octave trajectory through t=2", () => {
+  const { at } = control.riccati
+  for (const { elapsed, gain, angle, command } of riccati.find(
+    (r) => r.a === 0
+  )!.joint) {
+    const pose = at(elapsed)
+    expect(degrees(pose.focus)).toBeCloseTo(angle, 9)
+    expect(pose.result).toContain(gain.toFixed(4))
+    expect(pose.result).toContain(command.toFixed(4))
+    expect(pose.result).toContain(angle.toFixed(4))
+  }
+})

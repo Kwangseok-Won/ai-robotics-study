@@ -74,6 +74,12 @@ const WIDGETS: Record<string, () => Promise<ComponentType>> = {
     (await import("../src/joint-gain-lab")).JointGainLab,
   MujocoLab: async () => (await import("../src/mujoco-lab")).MujocoLab,
   PolarLab: async () => (await import("../src/polar")).PolarLab,
+  SpatialLab: async () => {
+    const { SpatialLab } = await import("../src/spatial-lab")
+    return function ArmLesson() {
+      return <SpatialLab lesson="forward-kinematics-3r" />
+    }
+  },
   RobotDigitalTwin: async () =>
     (await import("../src/robot-digital-twin")).RobotDigitalTwin,
   SphericalLab: async () => (await import("../src/spherical")).SphericalLab,

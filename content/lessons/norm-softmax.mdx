@@ -288,14 +288,23 @@ $$
 
 여기서는 한 칸의 점유 여부를 추정했습니다. [SLAM](/lessons/slam)에서는 로봇의 위치도 함께 추정하므로 이전 관측과의 상관관계까지 살펴야 합니다.
 
+## Babylon.js와 CesiumJS로 비교하기
+
+1. 점수가 2, 1, 0.1인 후보 A, B, C를 각각 (2, 0), (0, 2), (−2, −1) m에 놓은 예입니다. 온도를 낮추면 세 위치의 가중평균이 파란 점 A에 가까워집니다. 평균 위치는 후보를 한 번 뽑은 결과와 구별하세요.
+2. **Babylon.js**에서 시점을 돌린 뒤 **CesiumJS**로 바꿔 주황색 점의 위치를 비교하세요.
+
+<SpatialLab lesson="norm-softmax" />
+
 ## Python으로 직접 실행하기
 
 **Python 코드**를 펼쳐 **실행**을 누르세요. **편집**을 누르면 값을 바꿔 다시 실행할 수 있습니다.
 온도 `temperature`를 `1.0`에서 `0.5`로 낮춰 보세요. A의 소프트맥스 확률은 0.6590에서 0.8638로 커지고 시그모이드 값은 0.8808로 유지됩니다.
 
+NumPy의 `np.exp`로 세 점수의 지수함숫값을 한 번에 구하고, 소프트맥스에서는 그 합으로 각 값을 나눕니다.
+
 ```python title="content/lessons/code/norm-softmax.py"
 # Change the temperature to compare one choice with three yes/no decisions.
-from math import exp
+import numpy as np
 
 temperature = 1.0
 scores = [2.0, 1.0, 0.1]  # Candidates A, B and C
@@ -303,17 +312,15 @@ if temperature <= 0:
     raise ValueError("Temperature must be positive.")
 
 # Subtract the highest score before exponentiating.
-peak = max(scores)
-weights = [exp((z - peak) / temperature) for z in scores]
-total = sum(weights)
+values = np.array(scores)
+weights = np.exp((values - values.max()) / temperature)
+softmax = weights / weights.sum()
+
+# Use exp(-abs(z)) so even a very negative score cannot overflow.
+t = np.exp(-np.abs(values))
+sigmoids = np.where(values >= 0, 1 / (1 + t), t / (1 + t))
 print("Choice  softmax  sigmoid")
-for name, z, weight in zip("ABC", scores, weights):
-    probability = weight / total
-    # Keep the exponent nonpositive, even for very negative scores.
-    if z >= 0:
-        sigmoid = 1 / (1 + exp(-z))
-    else:
-        sigmoid = exp(z) / (1 + exp(z))
+for name, probability, sigmoid in zip("ABC", softmax, sigmoids):
     print(f"{name}       {probability:.4f}   {sigmoid:.4f}")
 ```
 

@@ -12,6 +12,8 @@ import { CreateGround } from "@babylonjs/core/Meshes/Builders/groundBuilder.pure
 import { Mesh } from "@babylonjs/core/Meshes/mesh"
 import type { VertexData } from "@babylonjs/core/Meshes/mesh.vertexData"
 import { Scene } from "@babylonjs/core/scene"
+import { buildDiagram } from "./spatial-babylon"
+import type { Diagram, SpatialView } from "./spatial-types"
 import type { TwinFrame, TwinView } from "./twin-types"
 
 const pi = Math.PI
@@ -117,13 +119,9 @@ function paintYard(scene: Scene) {
   return { c, texture }
 }
 
-function buildScene(scene: Scene) {
-  scene.clearColor = new Color4(0.85, 0.9, 0.93, 1)
-  const sky = new HemisphericLight("Sky", Vector3.Up(), scene)
-  sky.intensity = 0.69
-  sky.groundColor = new Color3(0.53, 0.59, 0.69)
-  const sun = new DirectionalLight("Sun", new Vector3(0.55, -1, 0.4), scene)
-  sun.intensity = 0.37
+function buildYard(scene: Scene, camera: ArcRotateCamera) {
+  camera.minZ = 0.2
+  camera.maxZ = 230
   const { c, texture } = paintYard(scene)
   // Vertex colours let the yard, the chassis and each moving axle render
   // in one draw call apiece, even with the small details and tyre treads.
@@ -278,7 +276,32 @@ function buildScene(scene: Scene) {
   front.parent = rear.parent = rover
   front.position.set(1, axleHeight, 0)
   rear.position.set(-1, axleHeight, 0)
-  return { rover, front, rear }
+  return {
+    maxBeta: 1.04,
+    initialBeta: 0.7,
+    update(next: TwinFrame) {
+      // Babylon is left-handed here. +X points east, +Z north and +Y up.
+      rover.position.set(next.east, 0, next.north)
+      rover.rotation.y = -next.yaw
+      front.rotation.z = rear.rotation.z = (-pi * next.time) / axleHeight
+    },
+    aim(aspect: number, zoom: number) {
+      const overview = Math.max(51.5, 60 * Math.cos(camera.beta), 60 / aspect)
+      camera.radius = overview * zoom
+      // At full scale, compensate for perspective on the near edge of the
+      // circle. As the user zooms in, follow the rover instead of empty yard.
+      const wide = Math.max(0, (Math.min(1, zoom) - 0.14) / 0.86) ** 2
+      const offset =
+        wide * ((0.8 * radius ** 2) / overview) * Math.sin(camera.beta)
+      camera.target.set(
+        rover.position.x * (1 - wide) + offset * Math.cos(camera.alpha),
+        0.86 * (1 - wide),
+        radius * wide +
+          rover.position.z * (1 - wide) +
+          offset * Math.sin(camera.alpha)
+      )
+    },
+  }
 }
 
 export function createView(
@@ -286,6 +309,31 @@ export function createView(
   frame: TwinFrame,
   _assetBase: string
 ): TwinView {
+  return mountViewer(host, frame, buildYard)
+}
+
+export function createLessonView(
+  host: HTMLDivElement,
+  snapshot: Diagram,
+  _assetBase: string
+): SpatialView {
+  return mountViewer(host, snapshot, buildDiagram)
+}
+
+interface Subject<T> {
+  maxBeta: number
+  initialBeta: number
+  update(value: T): void
+  aim(aspect: number, zoom: number): void
+}
+
+// Both views share the engine lifecycle and input handling. Each subject owns
+// its geometry and camera framing in its own physical coordinate range.
+function mountViewer<T>(
+  host: HTMLDivElement,
+  initial: T,
+  build: (scene: Scene, camera: ArcRotateCamera) => Subject<T>
+) {
   const canvas = document.createElement("canvas")
   canvas.tabIndex = 0
   canvas.setAttribute(
@@ -302,6 +350,7 @@ export function createView(
   const engine = new Engine(canvas, true, {
     stencil: false,
     audioEngine: false,
+    loseContextOnDispose: true,
   })
   const events = new AbortController()
   let observer: ResizeObserver | undefined
@@ -319,10 +368,15 @@ export function createView(
     // The pointer handlers below also handle pinch. Disable duplicate mesh picking.
     scene.detachControl()
     const camera = new ArcRotateCamera("Orbit", 0, 1, 50, Vector3.Zero(), scene)
-    camera.minZ = 0.2
-    camera.maxZ = 230
-    const { rover, front, rear } = buildScene(scene)
+    scene.clearColor = new Color4(0.85, 0.9, 0.93, 1)
+    const sky = new HemisphericLight("Sky", Vector3.Up(), scene)
+    sky.intensity = 0.69
+    sky.groundColor = new Color3(0.53, 0.59, 0.69)
+    const sun = new DirectionalLight("Sun", new Vector3(0.55, -1, 0.4), scene)
+    sun.intensity = 0.37
+    const subject = build(scene, camera)
     const { signal } = events
+    let latest = initial
     let aspect = 1
     let zoom = 1
     let ready = false
@@ -330,20 +384,7 @@ export function createView(
       if (raf || !ready || signal.aborted) return
       raf = requestAnimationFrame(() => {
         raf = 0
-        const overview = Math.max(51.5, 60 * Math.cos(camera.beta), 60 / aspect)
-        camera.radius = overview * zoom
-        // At full scale, compensate for perspective on the near edge of the
-        // circle. As the user zooms in, follow the rover instead of empty yard.
-        const wide = Math.max(0, (Math.min(1, zoom) - 0.14) / 0.86) ** 2
-        const offset =
-          wide * ((0.8 * radius ** 2) / overview) * Math.sin(camera.beta)
-        camera.target.set(
-          rover.position.x * (1 - wide) + offset * Math.cos(camera.alpha),
-          0.86 * (1 - wide),
-          radius * wide +
-            rover.position.z * (1 - wide) +
-            offset * Math.sin(camera.alpha)
-        )
+        subject.aim(aspect, zoom)
         scene.render()
       })
     }
@@ -357,22 +398,21 @@ export function createView(
       aspect = host.clientWidth / host.clientHeight
       draw()
     }
-    function update(next: TwinFrame) {
-      // Babylon is left-handed here. +X points east, +Z north and +Y up.
-      rover.position.set(next.east, 0, next.north)
-      rover.rotation.y = -next.yaw
-      front.rotation.z = rear.rotation.z = (-pi * next.time) / axleHeight
+    function update(next: T) {
+      if (signal.aborted) return
+      latest = next
+      subject.update(latest)
       draw()
     }
     function reset() {
       camera.alpha = -pi / 2 + 0.37
-      camera.beta = 0.7
+      camera.beta = subject.initialBeta
       zoom = 1
       draw()
     }
     function orbit(dx: number, dy: number, scale = 1) {
       camera.alpha -= dx
-      camera.beta = Math.max(0.1, Math.min(1.04, camera.beta - dy))
+      camera.beta = Math.max(0.1, Math.min(subject.maxBeta, camera.beta - dy))
       zoom = Math.max(0.14, Math.min(1.25, zoom * scale))
       draw()
     }
@@ -467,7 +507,7 @@ export function createView(
     observer.observe(host)
     resize()
     reset()
-    update(frame)
+    update(initial)
     function prepare() {
       scene.executeWhenReady(() => {
         ready = true
@@ -479,7 +519,11 @@ export function createView(
       cancelAnimationFrame(raf)
       raf = 0
     })
-    engine.onContextRestoredObservable.add(prepare)
+    engine.onContextRestoredObservable.add(() => {
+      // Refill GPU instance buffers before drawing the restored frame.
+      subject.update(latest)
+      prepare()
+    })
     prepare()
     return { update, reset, dispose }
   } catch (error) {

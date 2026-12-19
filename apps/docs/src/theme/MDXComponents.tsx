@@ -14,6 +14,7 @@ import { FrictionPyramid } from "@workspace/widgets/friction-pyramid"
 import { WrenchCone } from "@workspace/widgets/wrench-cone"
 import { LessonTitle } from "@workspace/widgets/lesson-title"
 import { GeoLiteLookup } from "@workspace/widgets/geolite-lookup"
+import { SpatialLab, type SpatialLesson } from "@workspace/widgets/spatial-lab"
 import { RobotDigitalTwin } from "@workspace/widgets/robot-digital-twin"
 import { LessonCode } from "@workspace/widgets/lesson-code"
 import { ReferenceData } from "@workspace/widgets/reference-data"
@@ -64,6 +65,13 @@ export default {
     props: React.ComponentProps<typeof LessonCode>
   ) {
     return <LessonCode {...props} baseUrl={useBaseUrl("/")} />
+  },
+  SpatialLab: function SpatialLessonView({
+    lesson,
+  }: {
+    lesson: SpatialLesson
+  }) {
+    return <SpatialLab lesson={lesson} baseUrl={useBaseUrl("/")} />
   },
   RobotDigitalTwin: function DigitalTwinLesson() {
     return <RobotDigitalTwin baseUrl={useBaseUrl("/")} />

@@ -1,6 +1,6 @@
 # AI 로보틱스 학습 저장소
 
-Modern Robotics(Northwestern University)와 Deep Learning(deeplearningbook.org)을 따라가는 입문자용 학습 노트입니다. 수업마다 계산을 검증한 인터랙티브 실습 위젯과 GNU Octave, Scilab 예제를 함께 둡니다.
+Modern Robotics(Northwestern University)와 Deep Learning(deeplearningbook.org)을 따라가는 입문자용 학습 노트입니다. 22개 수업에서 로봇 모형을 움직이고 브라우저에서 Python과 NumPy로 직접 계산할 수 있습니다. 같은 주제의 GNU Octave와 Scilab 예제도 제공합니다.
 
 - GitHub: https://github.com/Kwangseok-Won/ai-robotics-study
 - 휴대폰에서 보기: https://kwangseok-won.github.io/ai-robotics-study/ (1.1절)
@@ -12,7 +12,7 @@ Modern Robotics(Northwestern University)와 Deep Learning(deeplearningbook.org)�
 | 경로                           | 내용                                                                                          |
 | ------------------------------ | --------------------------------------------------------------------------------------------- |
 | `content/lessons/`             | 수업 원본(MDX)입니다. 두 사이트가 같은 파일을 보여 줍니다.                                    |
-| `content/lessons/code/`        | 수업의 Octave(`.m`), Scilab(`.sce`) 예제입니다.                                               |
+| `content/lessons/code/`        | 수업의 Python(`.py`), GNU Octave(`.m`), Scilab(`.sce`) 예제입니다.                            |
 | `apps/web/`                    | Next.js + shadcn/ui 사이트입니다.                                                             |
 | `apps/docs/`                   | Docusaurus 3 사이트입니다.                                                                    |
 | `apps/yolo-arm/`               | 수업 4의 Python 예제(uv 프로젝트)입니다. MuJoCo Scene, Ultralytics YOLO, 역기구학을 잇습니다. |
@@ -23,6 +23,7 @@ Modern Robotics(Northwestern University)와 Deep Learning(deeplearningbook.org)�
 | `tools/terms/`                 | 한국어 용어 표기를 정할 때 쓴 수집, 집계 스크립트입니다.                                      |
 | `tools/sources/`               | 수업에 실린 링크가 참고 자료 명단에 있는지 검사하는 스크립트입니다.                           |
 | `third_party/modern-robotics/` | Modern Robotics 공식 MATLAB 코드입니다. 기준값을 만들 때 씁니다.                              |
+| `third_party/pyodide/`         | 브라우저용 NumPy 배포 파일과 Pyodide 및 NumPy의 라이선스 고지문입니다.                        |
 | `scripts/`                     | 클라우드 환경 설정 스크립트와 허용 도메인 목록입니다.                                         |
 | `.github/workflows/pages.yml`  | 두 사이트를 정적 HTML로 빌드해 GitHub Pages에 올리는 워크플로입니다.                          |
 
@@ -40,6 +41,7 @@ Modern Robotics(Northwestern University)와 Deep Learning(deeplearningbook.org)�
 - [극좌표 실습](content/lessons/polar-coordinates.mdx)에서는 센서가 읽은 거리와 방향을 월드 좌표로 바꾸고, 로봇의 광선이 벽에 닿는 범위를 찾습니다.
 - [원통좌표 실습](content/lessons/cylindrical-coordinates.mdx)에서는 반지름, 각도, 높이를 하나씩 고정해 좌표면을 살펴보고 MuJoCo로 RPP 로봇 팔의 속력을 측정합니다.
 - [구면좌표 실습](content/lessons/spherical-coordinates.mdx)에서는 미적분학과 전자기학의 각도 기호를 비교하고 RRP 로봇 팔의 기울기에 따라 속력이 어떻게 바뀌는지 살펴봅니다.
+- [점검 로봇의 디지털 트윈 실습](content/lessons/robot-digital-twin.mdx)에서는 원을 따라 움직이는 로봇의 위치와 진행 방향을 평면도와 두 가지 3D 보기에서 비교합니다.
 - [마할라노비스 거리 실습](content/lessons/mahalanobis.mdx)에서는 같은 거리에서 발견한 표지 두 개 중 어느 쪽을 지도와 연결할지 오차 타원과 3D 확률밀도로 비교합니다.
 - [비유클리드 기하 실습](content/lessons/non-euclidean.mdx)에서는 회전 joint가 지날 수 있는 경로를 고르고, 구면·평면·쌍곡평면에서 만든 삼각형의 내각 합을 비교합니다.
 - [SLAM 실습](content/lessons/slam.mdx)에서는 로봇이 표지 A를 다시 봤을 때 지금 보이지 않는 표지 B의 위치까지 함께 보정하는 과정을 살펴봅니다.
@@ -66,7 +68,7 @@ Modern Robotics(Northwestern University)와 Deep Learning(deeplearningbook.org)�
 
 GitHub Pages에서는 기기 안에서 검색하므로 검색어가 서버로 전송되지 않습니다. 직접 서버를 운영할 때는 [OpenSearch 연결과 보안 설정](tools/search/README.md)을 참고하세요.
 
-교재와 논문에서 인용한 그림은 해당 설명 옆에서 바로 볼 수 있습니다. 그림 아래에 출처와 쪽수 또는 그림 번호를 적었습니다. 재배포 허락을 확인하기 어려운 그림은 개념을 설명하는 SVG로 새로 그렸습니다. C-Space, 카메라 투영, 포텐셜 함수는 **3D로 살펴보기**를 누르면 React Three Fiber로 그린 모형을 돌려 볼 수 있습니다. WebGL 2를 지원하지 않는 기기에서도 SVG와 설명을 읽을 수 있습니다. [RRRP 로봇 팔](https://kwangseok-won.github.io/ai-robotics-study/docusaurus/lessons/yolo-robot-arm/#rrrp-로봇-팔)의 두 그림을 비교해 보십시오.
+교재와 논문에서 인용한 그림은 해당 설명 옆에서 바로 볼 수 있습니다. 그림 아래에 출처와 쪽수 또는 그림 번호를 적었습니다. 재배포 허락을 확인하기 어려운 그림은 개념을 설명하는 SVG로 새로 그렸습니다. C-Space, 카메라 투영, 포텐셜 함수는 **3D로 살펴보기**를 누르면 React Three Fiber로 그린 모형을 돌려 볼 수 있습니다. WebGL 2를 지원하지 않는 기기에서도 SVG와 설명을 읽을 수 있습니다. [RRRP 로봇 팔](https://kwangseok-won.github.io/ai-robotics-study/docusaurus/lessons/yolo-robot-arm/#rrrp-arm)의 두 그림을 비교해 보십시오.
 
 두 사이트에서 링크나 그림에 마우스를 잠시 올리거나 **Tab** 키로 초점을 옮기면 미리보기가 열립니다. 휴대폰에서는 링크를 길게 누르거나 링크가 없는 그림을 한 번 누릅니다. 링크를 짧게 누르면 바로 이동합니다. **닫기**나 **Esc** 키로 닫을 수 있습니다. [Floating UI](https://floating-ui.com/docs/react)가 화면 안에서 미리보기 위치를 조절합니다. 수업 요약과 외부 자료 설명은 빌드할 때 수업 원문과 `content/lessons/sources.md`에서 가져옵니다. 미리보기를 위해 외부 웹 페이지를 요청하지 않습니다.
 
@@ -286,9 +288,11 @@ git config --get core.hooksPath
 
 [구면좌표 실습](https://kwangseok-won.github.io/ai-robotics-study/lessons/spherical-coordinates/#python)에서 **Python 코드 → 실행**을 누릅니다. **편집**으로 `phi_deg`를 30에서 90으로 바꾼 뒤 다시 실행하면 팔 끝의 속력이 1.0472 m/s에서 2.0944 m/s로 바뀝니다. 수정 내용은 페이지를 새로고침하면 사라집니다.
 
-예제는 [Pyodide](https://pyodide.org/en/stable/)로 브라우저에서 실행합니다. 신뢰하는 코드만 실행하세요. 매번 별도의 Web Worker에서 시작하며 **중지**를 누르거나 코드를 접으면 실행이 끝납니다. 실행 시간은 10초, 출력 한도는 32 KiB입니다. 표준 라이브러리의 일부와 `print()`를 사용합니다. 대화형 입력과 추가 패키지 설치는 제공하지 않습니다. JavaScript가 꺼져 있으면 코드 원문만 읽을 수 있습니다.
+22개 수업의 Python 예제는 모두 `import numpy as np`로 [NumPy](https://numfocus.org/project/numpy)를 불러옵니다. 여기서 `np`는 NumPy의 짧은 이름입니다. 예를 들어 `print(np.linalg.norm([3, 4]))`를 추가하면 길이 `5.0`이 출력됩니다.
 
-수업을 추가할 때는 `content/lessons/code/`에 수업과 이름이 같은 `.py` 파일을 두고, 본문의 `python` 코드 블록에 `title="content/lessons/code/example.py"`처럼 경로를 지정합니다. 두 사이트의 개발 서버와 빌드는 [복사 스크립트](packages/widgets/scripts/copy-pyodide.mjs)를 통해 npm 패키지의 핵심 파일 5개와 실행용 모듈, [라이선스 고지문](third_party/pyodide/pyodide-notices.txt)을 각 사이트의 `pyodide/`에 둡니다. 첫 실행 때 약 13 MB(압축 전)를 받습니다.
+처음 실행할 때 같은 사이트에서 [Pyodide](https://pyodide.org/en/stable/) 314.0.8과 실행용 모듈 약 13.5 MB를 받습니다. NumPy를 가져오는 코드에는 NumPy 2.4.6 약 3 MB가 추가됩니다. 합계는 HTTP 압축 전 약 16.5 MB입니다. 각 실행은 브라우저의 새 Web Worker에서 시작합니다. **중지**를 누르거나 코드를 접으면 실행이 끝납니다. 실행 시간은 10초, 출력 한도는 32 KiB입니다. 대화형 입력과 추가 패키지 설치는 제공하지 않습니다. 신뢰하는 코드만 실행하세요. JavaScript가 꺼져 있으면 코드 원문만 읽을 수 있습니다.
+
+수업을 추가할 때는 `content/lessons/code/`에 수업과 이름이 같은 `.py` 파일을 두고, 본문의 `python` 코드 블록에 `title="content/lessons/code/example.py"`처럼 경로를 지정합니다. 두 사이트의 개발 서버와 빌드는 [복사 스크립트](packages/widgets/scripts/copy-pyodide.mjs)로 Pyodide의 핵심 파일 5개, 실행용 모듈, [NumPy 휠](third_party/pyodide/README.md)과 [라이선스 고지문](third_party/pyodide/pyodide-notices.txt)을 각 사이트의 `pyodide/`에 둡니다. 복사할 때와 테스트할 때 휠의 SHA-256을 `pyodide-lock.json`의 값과 대조합니다.
 
 ### 2.8 GeoLite 파일 조회
 
@@ -296,9 +300,14 @@ git config --get core.hooksPath
 
 두 사이트는 빌드할 때 [공식 테스트 파일](third_party/maxmind-test)과 판독기를 하나의 [Web Worker](packages/widgets/scripts/build-geolite.mjs)로 묶습니다. 조회마다 실행하고 15초가 지나면 중지합니다. 방문자 IP 수집, 외부 조회 API, 위치 권한, 라이선스 키가 필요 없습니다. 실제 DB와 접속 기록은 저장소에 넣지 마세요.
 
-### 2.9 Babylon.js와 CesiumJS로 점검 로봇의 위치 읽기
+### 2.9 Babylon.js와 CesiumJS로 작업장과 지구에서 같은 점 찾기
 
-[점검 로봇 실습](https://kwangseok-won.github.io/ai-robotics-study/lessons/robot-digital-twin/#views)에서 **10초**를 누르고 **평면도 → Babylon.js → CesiumJS** 순서로 바꿔 보세요. 모의 주행 중 같은 순간을 작업장 좌표와 지구 중심 좌표로 비교합니다. **지구 전체**를 누르면 가상 출발점이 표시됩니다. 실제 센서, 위치 권한이나 Cesium ion 토큰이 필요 없습니다.
+22개 수업에서 **평면도 → Babylon.js → CesiumJS** 순으로 보기를 바꿔 보세요. 주황색으로 표시한 대상의 위치를 세 화면에서 비교할 수 있습니다.
+
+1. [3R 팔 수업](https://kwangseok-won.github.io/ai-robotics-study/lessons/forward-kinematics-3r/#spatial)을 비롯한 21개 수업의 공간 실습은 `#spatial`에서 열립니다. 3R 팔의 둘째 joint를 45°로 맞추면 주황색 점으로 표시한 End-effector는 원점에서 동쪽으로 1.4595 m, 북쪽으로 1.3763 m 떨어져 있습니다. [Python 실행 결과](https://kwangseok-won.github.io/ai-robotics-study/lessons/forward-kinematics-3r/#python)와 대조해 보세요.
+2. [점검 로봇 실습](https://kwangseok-won.github.io/ai-robotics-study/lessons/robot-digital-twin/#views)은 `#views`에서 열립니다. **10초**를 눌러 보세요. 로봇은 출발점에서 동쪽으로 20 m, 북쪽으로 20 m 이동한 위치에 있고 정면은 북쪽을 향합니다.
+
+모든 실습에서 가상 작업장의 원점은 동경 127°, 북위 37°, WGS84 타원체 높이 0 m입니다. 원점에서 동쪽(E), 북쪽(N), 위쪽(U)을 양의 방향으로 삼고 각 축의 좌표를 미터 단위로 표시합니다. 이를 ENU 좌표계라고 합니다. CesiumJS에서 **지구 전체**를 누르면 작업장의 원점이 표시됩니다. 실제 센서, 위치 권한이나 Cesium ion 토큰은 필요 없습니다.
 
 두 사이트는 [빌드 스크립트](packages/widgets/scripts/build-twin.mjs)로 `twin/`에 엔진과 라이선스 고지문을 준비합니다. 첫 화면은 SVG입니다. 3D를 선택할 때 [Babylon.js](https://github.com/BabylonJS/Babylon.js) 모듈 또는 [CesiumJS](https://www.npmjs.com/package/cesium) 모듈을 따로 불러옵니다. 지구 보기에는 CesiumJS에 포함된 Natural Earth II 지도를 사용합니다. [주행 계산](packages/kinematics/src/robot-digital-twin.ts)의 기준값은 GNU Octave에서 [Modern Robotics 예제 생성기](packages/kinematics/fixtures/make_robot_digital_twin_fixtures.m)로 다시 만들 수 있습니다.
 

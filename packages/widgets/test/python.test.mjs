@@ -1,14 +1,43 @@
 import { readFileSync } from "node:fs"
 import { createRequire } from "node:module"
 import { beforeAll, expect, it } from "vitest"
+import { readNumpyWheel, wheelDirectory } from "../scripts/pyodide-wheel.mjs"
+import { loadLessonPackages } from "../src/python-packages.mjs"
 
 // Keep Node's native resolution for the WebAssembly and standard library.
 const { loadPyodide } = createRequire(import.meta.url)("pyodide")
 let runtime
 beforeAll(async () => {
-  runtime = await loadPyodide({ jsglobals: Object.create(null) })
+  await readNumpyWheel()
+  runtime = await loadPyodide({
+    jsglobals: Object.create(null),
+    // Use the verified copy for both the Node package cache and its fallback.
+    packageBaseUrl: wheelDirectory,
+  })
+  await loadLessonPackages(runtime, "import numpy as np")
   runtime.setStdin({ error: true })
 }, 60000)
+
+it.each([
+  ["# import numpy\nprint('numpy')", []],
+  ["import numpy.", []],
+  ["import scipy", []],
+  ["import numpy as np", ["numpy"]],
+  ["from numpy.linalg import norm", ["numpy"]],
+  ["import numpy, scipy", ["numpy"]],
+])("selects only local packages for %s", async (source, expected) => {
+  // Use Pyodide's parser but record requests without fetching any packages.
+  const requests = []
+  await loadLessonPackages(
+    {
+      pyodide_py: runtime.pyodide_py,
+      loadedPackages: runtime.loadedPackages,
+      loadPackage: (name) => requests.push(name),
+    },
+    source
+  )
+  expect(requests).toEqual(expected)
+})
 
 function run(source) {
   const lines = []
@@ -22,6 +51,12 @@ function run(source) {
     globals.destroy()
   }
 }
+
+it("computes a vector norm with the local Pyodide NumPy wheel", () => {
+  expect(
+    run("import numpy as np\nprint(np.__version__, np.linalg.norm([3, 4]))")
+  ).toBe("2.4.6 5.0")
+})
 
 // Check both the starting observation and the experiment suggested in the text.
 it.each([

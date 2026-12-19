@@ -298,29 +298,42 @@ $$
 
 <TextbookFigure number="slam-5" />
 
+## Babylon.js와 CesiumJS로 비교하기
+
+1. 파란 로봇에서 청록색 표지 A까지 잰 거리를 바꿉니다. 회색 눈금은 보정 전 위치이며, B는 직접 보지 않아도 로봇과 이동 오차를 공유해 추정 위치가 바뀝니다.
+2. **Babylon.js**에서 시점을 돌린 뒤 **CesiumJS**로 바꿔 주황색 점의 위치를 비교하세요.
+
+<SpatialLab lesson="slam" />
+
 ## Python으로 직접 실행하기
 
 **Python 코드**를 펼쳐 **실행**을 누르세요. **편집**을 누르면 값을 바꿔 다시 실행할 수 있습니다.
 A까지 다시 잰 거리 `reading_a`를 `3.0`에서 `5.0`으로 바꿔 보세요. 직접 관측하지 않은 B의 추정 위치도 8.25 m에서 7.75 m로 바뀝니다.
 
+NumPy의 내적 `observation @ state`로 A까지의 거리를 예측하고 세 위치를 각자의 Kalman gain으로 한 번에 보정합니다.
+
 ```python title="content/lessons/code/slam.py"
 # Change the reading of A and watch the estimate of B move too.
+import numpy as np
+
 reading_a = 3.0  # Metres from the robot to A
 robot, a, b = 2.0, 6.0, 8.0  # Prior positions in metres
 var_robot, var_a, var_sensor = 0.5, 0.25, 0.25  # Square metres
 cov_robot_b = 0.25  # Shared drive error in square metres
 
-expected = a - robot
-innovation = reading_a - expected
-variance = var_robot + var_a + var_sensor
-gain_robot = -var_robot / variance
-gain_a = var_a / variance
-gain_b = -cov_robot_b / variance
+state = np.array([robot, a, b])
+# The sensor measures A minus the robot position and does not see B.
+observation = np.array([-1, 1, 0])
+innovation = reading_a - observation @ state
+cross_covariance = np.array([-var_robot, var_a, -cov_robot_b])
+variance = observation @ cross_covariance + var_sensor
+gain = cross_covariance / variance
+updated = state + gain * innovation
 
-print(f"Kalman gain for B = {gain_b:.2f}")
-print(f"Robot = {robot + gain_robot * innovation:.2f} m")
-print(f"A = {a + gain_a * innovation:.2f} m")
-print(f"B = {b + gain_b * innovation:.2f} m")
+print(f"Kalman gain for B = {gain[2]:.2f}")
+print(f"Robot = {updated[0]:.2f} m")
+print(f"A = {updated[1]:.2f} m")
+print(f"B = {updated[2]:.2f} m")
 ```
 
 ## GNU Octave와 Scilab으로 확인하기

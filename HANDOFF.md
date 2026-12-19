@@ -2,6 +2,10 @@
 
 마지막 갱신: 2026-12-15 16:40 KST. 작업자: Claude Code 클라우드 세션.
 
+## 모든 실습 수업의 3D 보기와 NumPy (2026-12-19)
+
+두 사이트의 실습 22개에서 평면도, Babylon.js, CesiumJS를 번갈아 사용할 수 있습니다. 점검 로봇은 기존 `#views`, 나머지 수업은 `#spatial`에서 시작합니다. [3R 로봇 팔](content/lessons/forward-kinematics-3r.mdx) 등 수업별 모형은 같은 위치를 작업장과 지구 중심 좌표로 보여 줍니다. [NumFOCUS 지원 프로젝트](https://numfocus.org/sponsored-projects)인 NumPy의 배열과 연산을 모든 수업의 Python 예제에 사용합니다. [배포 파일과 라이선스](third_party/pyodide/README.md)는 Pyodide 버전과 함께 관리합니다.
+
 ## 점검 로봇의 디지털 트윈 (2026-12-19)
 
 [실습](content/lessons/robot-digital-twin.mdx)에서 원을 따라가는 점검 로봇의 모의 주행 기록을 평면도와 Babylon.js, CesiumJS로 확인합니다. 같은 시각의 작업장 좌표와 지구 중심 좌표를 비교합니다.

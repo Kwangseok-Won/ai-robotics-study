@@ -1,15 +1,15 @@
 "use client"
 
-import { useEffect, useMemo, useRef, useState } from "react"
+import { useCallback, useEffect, useMemo, useRef, useState } from "react"
 import { twinFrame } from "@workspace/kinematics/robot-digital-twin"
 import { formatValue } from "./sample-data"
 import { svgNum } from "./svg-number"
-import { loadTwin } from "./twin-loader.mjs"
-import type { TwinFrame, TwinView } from "./twin-types"
+import { TwinPanel, EarthPosition, type Mount } from "./twin-panel"
+import type { TwinFrame } from "./twin-types"
 import styles from "./robot-digital-twin.module.css"
 
-const modes = { plan: "평면도", babylon: "Babylon.js", cesium: "CesiumJS" }
-type Mode = keyof typeof modes
+const mountRover: Mount<TwinFrame> = (renderer, host, frame, assets) =>
+  renderer.createView(host, frame, assets)
 const times = [0, 10, 20, 30, 40]
 const fmt = (value: number) => formatValue(value, 2)
 const degrees = (frame: TwinFrame) => (frame.yaw * 180) / Math.PI
@@ -140,47 +140,13 @@ function YardPlan({ frame }: { frame: TwinFrame }) {
 export function RobotDigitalTwin({ baseUrl = "/" }: { baseUrl?: string }) {
   const [time, setTime] = useState(10)
   const [playing, setPlaying] = useState(false)
-  const [mode, setMode] = useState<Mode>("plan")
-  const [status, setStatus] = useState<"loading" | "ready" | "error">("ready")
-  const [globe, setGlobe] = useState(false)
-  const [attempt, setAttempt] = useState(0)
-  const host = useRef<HTMLDivElement>(null)
-  const view = useRef<TwinView | null>(null)
-  const assets = baseUrl + "twin/"
+  const pause = useCallback(() => setPlaying(false), [])
   const frame = useMemo(() => twinFrame(time), [time])
   const latest = useRef(frame)
 
   useEffect(() => {
     latest.current = frame
-    view.current?.update(frame)
   }, [frame])
-
-  useEffect(() => {
-    const element = host.current
-    if (!element || mode === "plan") return
-    let disposed = false
-    function fail() {
-      if (disposed) return
-      setStatus("error")
-      setPlaying(false)
-    }
-    element.addEventListener("webglcontextlost", fail, true)
-    const url = assets + mode + ".js" + (attempt ? "?retry=" + attempt : "")
-    loadTwin(url)
-      .then(({ createView }) => {
-        if (disposed) return
-        view.current = createView(element!, latest.current, assets)
-        setStatus("ready")
-      })
-      .catch(fail)
-    return () => {
-      disposed = true
-      element.removeEventListener("webglcontextlost", fail, true)
-      view.current?.dispose()
-      view.current = null
-      element.replaceChildren()
-    }
-  }, [assets, mode, attempt])
 
   useEffect(() => {
     if (!playing) return
@@ -204,96 +170,22 @@ export function RobotDigitalTwin({ baseUrl = "/" }: { baseUrl?: string }) {
     }
   }, [playing])
 
-  function switchTo(name: Mode) {
-    if (mode === name && status !== "error") return
-    setPlaying(false)
-    setGlobe(false)
-    setStatus(name === "plan" ? "ready" : "loading")
-    if (mode === name) setAttempt((n) => n + 1)
-    setMode(name)
-  }
-
   function seek(t: number) {
     setPlaying(false)
     setTime(t)
   }
 
   return (
-    <section
-      className={styles.root + " not-prose"}
-      data-twin=""
-      data-view={mode}
-      data-status={status}
-      aria-label="점검 로봇의 모의 주행"
+    <TwinPanel
+      kind="twin"
+      baseUrl={baseUrl}
+      mount={mountRover}
+      frame={frame}
+      pause={pause}
+      label="점검 로봇의 모의 주행"
+      plan={<YardPlan frame={frame} />}
+      planNote="화살표는 진행 방향, 청록색 선은 지나온 경로입니다."
     >
-      <div className={styles.modes} role="group" aria-label="주행 보기">
-        {(Object.keys(modes) as Mode[]).map((name) => (
-          <button
-            key={name}
-            type="button"
-            data-mode={name}
-            aria-pressed={mode === name}
-            onClick={() => switchTo(name)}
-          >
-            {modes[name]}
-          </button>
-        ))}
-      </div>
-      {mode === "cesium" && (
-        <link rel="stylesheet" href={assets + "cesium/Widgets/widgets.css"} />
-      )}
-      <div className={styles.viewport}>
-        {mode === "plan" ? (
-          <YardPlan frame={frame} />
-        ) : (
-          <div ref={host} className={styles.host} />
-        )}
-        {status !== "ready" && (
-          <div role="status" className={styles.message}>
-            {status === "loading" ? (
-              modes[mode] + " 불러오는 중…"
-            ) : (
-              <>
-                <span>
-                  3D 보기를 열 수 없습니다. 네트워크와 WebGL 설정을 확인하세요.
-                  평면도에서도 계속 실습할 수 있습니다.
-                </span>
-                <button type="button" onClick={() => switchTo(mode)}>
-                  다시 시도
-                </button>
-              </>
-            )}
-          </div>
-        )}
-      </div>
-      {mode !== "plan" && status === "ready" && (
-        <div className={styles.tools}>
-          {mode === "cesium" && (
-            <button
-              type="button"
-              data-globe=""
-              onClick={() => {
-                setPlaying(false)
-                view.current?.setGlobe?.(!globe)
-                setGlobe(!globe)
-              }}
-            >
-              {globe ? "작업장 보기" : "지구 전체"}
-            </button>
-          )}
-          <button
-            type="button"
-            data-camera=""
-            onClick={() => {
-              setPlaying(false)
-              view.current?.reset()
-              setGlobe(false)
-            }}
-          >
-            시점 복원
-          </button>
-        </div>
-      )}
       <div className={styles.controls}>
         <button
           type="button"
@@ -341,22 +233,7 @@ export function RobotDigitalTwin({ baseUrl = "/" }: { baseUrl?: string }) {
           진행 방향<b>{fmt(degrees(frame))}°</b>
         </span>
       </div>
-      <div className={styles.earth} data-ecef="">
-        <strong>지구 중심 좌표 (ECEF, m)</strong>
-        <div>
-          {[frame.x, frame.y, frame.z].map((value, i) => (
-            <span key={i}>
-              {"XYZ"[i]} <b>{fmt(value)}</b>
-            </span>
-          ))}
-        </div>
-      </div>
-      <div className={styles.note}>
-        {mode === "plan"
-          ? "화살표는 진행 방향, 청록색 선은 지나온 경로입니다."
-          : "드래그로 시점을 바꾸고 두 손가락이나 휠로 확대합니다."}{" "}
-        <a href={assets + "notices.txt"}>3D 라이선스</a>
-      </div>
-    </section>
+      <EarthPosition xyz={[frame.x, frame.y, frame.z]} />
+    </TwinPanel>
   )
 }

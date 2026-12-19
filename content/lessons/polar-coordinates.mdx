@@ -220,26 +220,36 @@ MuJoCo의 거리 센서(`rangefinder`)로 광선이 처음 만나는 표면까�
 
 광선 한 줄로 표면을 찾으므로 실제 센서의 빔 폭과 반사율에 따른 오차는 생략합니다.
 
+## Babylon.js와 CesiumJS로 비교하기
+
+1. 로봇을 (1, −1) m에 두고 파란 화살표로 표시한 정면 방향을 바꾸세요. 정면에서 왼쪽 60°, 거리 2 m인 청록색 관측선의 끝이 어떻게 움직이는지 살펴보세요.
+2. **Babylon.js**에서 시점을 돌린 뒤 **CesiumJS**로 바꿔 주황색 점의 위치를 비교하세요.
+
+<SpatialLab lesson="polar-coordinates" />
+
 ## Python으로 직접 실행하기
 
 **Python 코드**를 펼쳐 **실행**을 누르세요. **편집**을 누르면 값을 바꿔 다시 실행할 수 있습니다.
 `heading_deg`를 30에서 0으로 바꿔 봅니다. 같은 센서 관측을 사용해도 표지의 월드 좌표가 (1, 1) m에서 (2, 0.7321) m로 달라집니다.
 
+NumPy의 행렬 곱셈 `rotation @ reading`으로 센서가 측정한 벡터를 월드 좌표계의 방향에 맞게 회전합니다.
+
 ```python title="content/lessons/code/polar-coordinates.py"
 # Change the robot heading and keep the same sensor reading.
-from math import cos, radians, sin
+import numpy as np
 
 heading_deg = 30
 bearing_deg = 60
 distance_m = 2
 robot_x, robot_y = 1, -1  # World position in metres
 
-bearing = radians(bearing_deg)
-sensor_x = distance_m * cos(bearing)
-sensor_y = distance_m * sin(bearing)
-direction = radians(heading_deg + bearing_deg)
-world_x = robot_x + distance_m * cos(direction)
-world_y = robot_y + distance_m * sin(direction)
+bearing = np.deg2rad(bearing_deg)
+reading = distance_m * np.array([np.cos(bearing), np.sin(bearing)])
+sensor_x, sensor_y = reading
+heading = np.deg2rad(heading_deg)
+c, s = np.cos(heading), np.sin(heading)
+rotation = np.array([[c, -s], [s, c]])
+world_x, world_y = np.array([robot_x, robot_y]) + rotation @ reading
 
 print(f"Sensor = ({sensor_x:.4f}, {sensor_y:.4f}) m")
 print(f"World = ({world_x:.4f}, {world_y:.4f}) m")

@@ -1,5 +1,13 @@
-import type { Cartesian3, PolylineCollection } from "cesium"
+import type {
+  Cartesian3,
+  PolylineCollection,
+  Matrix4,
+  Scene,
+  PrimitiveCollection,
+} from "cesium"
 import type { TwinFrame, TwinView } from "./twin-types"
+
+import type { Diagram, Point, SpatialView, Tone } from "./spatial-types"
 
 declare const Cesium: typeof import("cesium")
 
@@ -42,57 +50,42 @@ function makeRover() {
   })
 }
 
-export function createView(
-  host: HTMLDivElement,
-  frame: TwinFrame,
-  assetBase: string
-): TwinView {
-  const { Cartesian3: V, Matrix4, Color, Material } = Cesium
-  const widget = new Cesium.CesiumWidget(host, {
-    baseLayer: false,
-    skyBox: false,
-    skyAtmosphere: false,
-    scene3DOnly: true,
-    requestRenderMode: true,
-    maximumRenderTimeChange: Infinity,
-    targetFrameRate: 30,
+function line(
+  collection: PolylineCollection,
+  positions: Cartesian3[],
+  width: number,
+  color: string,
+  arrow = false
+) {
+  const { Material, Color } = Cesium
+  collection.add({
+    positions,
+    width,
+    material: Material.fromType(arrow ? "PolylineArrow" : "Color", {
+      color: Color.fromCssColorString(color),
+    }),
   })
-  const { scene } = widget
-  const { camera, screenSpaceCameraController: controls } = scene
-  camera.constrainedAxis = V.UNIT_Z
-  controls.inertiaSpin = 0.4
-  controls.inertiaZoom = 0.4
-  scene.backgroundColor = Color.fromCssColorString("#0c1a2d")
-  const origin = V.fromDegrees(127, 37, 0)
-  const enu = Cesium.Transforms.eastNorthUpToFixedFrame(origin)
-  const center = Matrix4.multiplyByTranslation(
-    enu,
-    new V(0, 20, 0),
-    new Matrix4()
-  )
-  const yard = scene.primitives.add(new Cesium.PrimitiveCollection())
-  // In the local frame Cesium orbits freely, even through the ground plane.
-  scene.postUpdate.addEventListener(() => {
-    if (!yard.show) return
-    const { x, y, z } = camera.position
-    const tilt = Math.atan2(Math.hypot(x, y), z)
-    if (tilt > 1.05) camera.rotateUp(1.05 - tilt)
-  })
-  const lines = yard.add(new Cesium.PolylineCollection({ modelMatrix: enu }))
-  function line(
-    collection: PolylineCollection,
-    positions: Cartesian3[],
-    width: number,
-    color: string
-  ) {
-    collection.add({
-      positions,
-      width,
-      material: Material.fromType("Color", {
-        color: Color.fromCssColorString(color),
-      }),
-    })
+}
+
+function makeLabelStyle(scene: Scene) {
+  return {
+    font: "bold 14px sans-serif",
+    horizontalOrigin: Cesium.HorizontalOrigin.CENTER,
+    style: Cesium.LabelStyle.FILL_AND_OUTLINE,
+    outlineWidth: 3,
+    outlineColor: scene.backgroundColor,
   }
+}
+
+interface Site {
+  yard: PrimitiveCollection
+  enu: Matrix4
+  scene: Scene
+}
+
+function drawRover({ yard, enu, scene }: Site) {
+  const { Cartesian3: V, Matrix4 } = Cesium
+  const lines = yard.add(new Cesium.PolylineCollection({ modelMatrix: enu }))
   for (let i = -105; i <= 105; i += 5) {
     const color = i % 10 === 0 ? "#2b485e" : "#18354c"
     line(lines, [new V(i, -85, -0.15), new V(i, 125, -0.15)], 1, color)
@@ -117,13 +110,7 @@ export function createView(
   )
   points.add({ position: new V(0, 0, 0), pixelSize: 10 })
   points.add({ position: new V(0, 20, 0), pixelSize: 7 })
-  const labelStyle = {
-    font: "bold 14px sans-serif",
-    horizontalOrigin: Cesium.HorizontalOrigin.CENTER,
-    style: Cesium.LabelStyle.FILL_AND_OUTLINE,
-    outlineWidth: 3,
-    outlineColor: scene.backgroundColor,
-  }
+  const labelStyle = makeLabelStyle(scene)
   const labels = yard.add(new Cesium.LabelCollection({ modelMatrix: enu }))
   labels.add({ ...labelStyle, text: "N", position: new V(-4, 34) })
   labels.add({ ...labelStyle, text: "E", position: new V(15, 15.5) })
@@ -147,67 +134,229 @@ export function createView(
     if (yard.show) scene.requestRender()
   }
 
-  const marker = scene.primitives.add(new Cesium.PointPrimitiveCollection())
-  marker.add({
-    position: origin,
-    pixelSize: 13,
-    color: Color.ORANGE,
-    outlineWidth: 3,
-    outlineColor: scene.backgroundColor,
-  })
-  const coords = scene.primitives.add(new Cesium.LabelCollection())
-  coords.add({
-    ...labelStyle,
-    text: "37° N · 127° E",
-    position: origin,
-    pixelOffset: new Cesium.Cartesian2(0, -21),
-  })
-  function setGlobe(show: boolean) {
-    if (show && !widget.imageryLayers.length) {
-      widget.imageryLayers.addImageryProvider(
-        new Cesium.UrlTemplateImageryProvider({
-          url:
-            assetBase +
-            "cesium/Assets/Textures/NaturalEarthII/{z}/{x}/{reverseY}.jpg",
-          tilingScheme: new Cesium.GeographicTilingScheme(),
-          maximumLevel: 2,
-          credit: "Natural Earth",
-        })
-      )
-    }
-    yard.show = !show
-    marker.show = coords.show = scene.globe.show = show
-    controls.minimumZoomDistance = show ? 1e6 : 12
-    controls.maximumZoomDistance = show ? 9e7 : 220
-    widget.resize()
-    const ratio = host.clientWidth / Math.max(1, host.clientHeight) || 1
-    // A 60 degree field of view spans the longer side of the canvas.
-    const fit = Math.hypot(1, Math.sqrt(3) * Math.max(ratio, 1 / ratio))
-    if (show) {
-      camera.lookAtTransform(Matrix4.IDENTITY)
-      const height = (fit * 1.08 - 1) * Cesium.Ellipsoid.WGS84.maximumRadius
-      camera.setView({ destination: V.fromDegrees(127, 37, height) })
-    } else {
-      const range = 28 * fit
-      camera.lookAtTransform(
-        center,
-        new V(0, -range / 2, range * Math.sqrt(0.75))
-      )
-    }
-    scene.requestRender()
+  return update
+}
+
+export function createView(
+  host: HTMLDivElement,
+  frame: TwinFrame,
+  assetBase: string
+): TwinView {
+  return createSite(host, frame, assetBase, [0, 20, 0], 28, drawRover)
+}
+
+// Use bright strokes on the dark globe canvas. Each position is specified
+// in meters, in the same tangent frame as the original inspection robot.
+const palette: Record<Tone, string> = {
+  teal: "#2dd4bf",
+  blue: "#70baff",
+  red: "#ff7373",
+  slate: "#a4bbcc",
+  violet: "#c399ff",
+  amber: "#ffad13",
+}
+
+function drawLesson(
+  { yard, enu, scene }: Site,
+  { center: [e, n], radius }: Diagram
+) {
+  const { Cartesian3: V, Color } = Cesium
+  const grid = yard.add(new Cesium.PolylineCollection({ modelMatrix: enu }))
+  const step = radius / 4
+  const span = 4 * radius
+  // Keep the reference grid just below the tangent plane. At exactly zero
+  // height it would obscure parts of horizontal links as the camera turns.
+  const h = -radius * 0.01
+  for (let i = -16; i <= 16; i++) {
+    const color = i % 4 === 0 ? "#304f66" : "#18354c"
+    const x = e + i * step,
+      y = n + i * step
+    line(grid, [new V(x, n - span, h), new V(x, n + span, h)], 1, color)
+    line(grid, [new V(e - span, y, h), new V(e + span, y, h)], 1, color)
   }
-  update(frame)
-  const reset = () => setGlobe(false)
-  reset()
-  const observer = new ResizeObserver(() => setGlobe(scene.globe.show))
-  observer.observe(host)
-  return {
-    update,
-    reset,
-    setGlobe,
-    dispose() {
-      observer.disconnect()
-      widget.destroy()
-    },
+  const labels = yard.add(new Cesium.LabelCollection({ modelMatrix: enu }))
+  const style = makeLabelStyle(scene)
+  labels.add({ ...style, text: "N", position: new V(e, n + radius * 1.05) })
+  labels.add({ ...style, text: "E", position: new V(e + radius * 1.04, n) })
+  const lines = yard.add(new Cesium.PolylineCollection({ modelMatrix: enu }))
+  const points = yard.add(
+    new Cesium.PointPrimitiveCollection({ modelMatrix: enu })
+  )
+  function mark(at: Point, tone: Tone, size: number) {
+    points.add({
+      position: new V(...at),
+      pixelSize: size,
+      color: Color.fromCssColorString(palette[tone]),
+      outlineWidth: 2,
+      outlineColor: scene.backgroundColor,
+      disableDepthTestDistance: Number.POSITIVE_INFINITY,
+    })
+  }
+  // Several touch events may arrive between frames. Draw only the latest
+  // position, deferring work while the globe hides the local experiment.
+  let pending: Diagram | undefined
+  scene.preUpdate.addEventListener(() => {
+    if (!yard.show || !pending) return
+    const { strokes, dots, focus } = pending
+    pending = undefined
+    lines.removeAll()
+    points.removeAll()
+    for (const { points: path, tone, kind } of strokes) {
+      // A zero-length sightline, for example, has no direction.
+      const positions: Cartesian3[] = []
+      for (const pt of path) {
+        const v = new V(...pt)
+        if (
+          !positions.length ||
+          V.distance(v, positions[positions.length - 1]!) > 1e-8
+        )
+          positions.push(v)
+      }
+      if (positions.length < 2) continue
+      line(
+        lines,
+        positions,
+        kind === "link" ? 6 : kind === "arrow" ? 10 : 2.5,
+        palette[tone],
+        kind === "arrow"
+      )
+    }
+    for (const { at, tone, kind } of dots)
+      mark(at, tone, kind === "point" ? 8 : 11)
+    mark(focus, "amber", 15)
+  })
+  return function update(diagram: Diagram) {
+    pending = diagram
+    if (yard.show) scene.requestRender()
+  }
+}
+export function createLessonView(
+  host: HTMLDivElement,
+  frame: Diagram,
+  assetBase: string
+): SpatialView {
+  return createSite(
+    host,
+    frame,
+    assetBase,
+    frame.center,
+    frame.radius * 1.15,
+    (site) => drawLesson(site, frame)
+  )
+}
+
+function createSite<F>(
+  host: HTMLDivElement,
+  frame: F,
+  assetBase: string,
+  focus: Point,
+  radius: number,
+  draw: (site: Site) => (value: F) => void
+) {
+  const { Cartesian3: V, Matrix4, Color } = Cesium
+  const widget = new Cesium.CesiumWidget(host, {
+    baseLayer: false,
+    skyBox: false,
+    skyAtmosphere: false,
+    scene3DOnly: true,
+    requestRenderMode: true,
+    maximumRenderTimeChange: Infinity,
+    targetFrameRate: 30,
+    showRenderLoopErrors: false,
+  })
+  try {
+    const { scene } = widget
+    const { camera, screenSpaceCameraController: controls } = scene
+    camera.constrainedAxis = V.UNIT_Z
+    controls.inertiaSpin = 0.4
+    controls.inertiaZoom = 0.4
+    scene.backgroundColor = Color.fromCssColorString("#0c1a2d")
+    const origin = V.fromDegrees(127, 37, 0)
+    const enu = Cesium.Transforms.eastNorthUpToFixedFrame(origin)
+    const center = Matrix4.multiplyByTranslation(
+      enu,
+      new V(...focus),
+      new Matrix4()
+    )
+    const yard = scene.primitives.add(new Cesium.PrimitiveCollection())
+    // In the local frame Cesium orbits freely, even through the ground plane.
+    scene.postUpdate.addEventListener(() => {
+      if (!yard.show) return
+      const { x, y, z } = camera.position
+      const tilt = Math.atan2(Math.hypot(x, y), z)
+      if (tilt > 1.05) camera.rotateUp(1.05 - tilt)
+    })
+    const update = draw({ yard, enu, scene })
+    const labelStyle = makeLabelStyle(scene)
+    const marker = scene.primitives.add(new Cesium.PointPrimitiveCollection())
+    marker.add({
+      position: origin,
+      pixelSize: 13,
+      color: Color.ORANGE,
+      outlineWidth: 3,
+      outlineColor: scene.backgroundColor,
+    })
+    const coords = scene.primitives.add(new Cesium.LabelCollection())
+    coords.add({
+      ...labelStyle,
+      text: "37° N · 127° E",
+      position: origin,
+      pixelOffset: new Cesium.Cartesian2(0, -21),
+    })
+    function setGlobe(show: boolean) {
+      if (show && !widget.imageryLayers.length) {
+        widget.imageryLayers.addImageryProvider(
+          new Cesium.UrlTemplateImageryProvider({
+            url:
+              assetBase +
+              "cesium/Assets/Textures/NaturalEarthII/{z}/{x}/{reverseY}.jpg",
+            tilingScheme: new Cesium.GeographicTilingScheme(),
+            maximumLevel: 2,
+            credit: "Natural Earth",
+          })
+        )
+      }
+      yard.show = !show
+      marker.show = coords.show = scene.globe.show = show
+      controls.minimumZoomDistance = show ? 1e6 : radius * 0.4
+      controls.maximumZoomDistance = show ? 9e7 : radius * 8
+      camera.frustum.near = show ? 1 : Math.min(1, radius / 100)
+      widget.resize()
+      const ratio = host.clientWidth / Math.max(1, host.clientHeight) || 1
+      // A 60 degree field of view spans the longer side of the canvas.
+      const fit = Math.hypot(1, Math.sqrt(3) * Math.max(ratio, 1 / ratio))
+      if (show) {
+        camera.lookAtTransform(Matrix4.IDENTITY)
+        const height = (fit * 1.08 - 1) * Cesium.Ellipsoid.WGS84.maximumRadius
+        camera.setView({ destination: V.fromDegrees(127, 37, height) })
+      } else {
+        const range = radius * fit
+        camera.lookAtTransform(
+          center,
+          new V(0, -range / 2, range * Math.sqrt(0.75))
+        )
+      }
+      scene.requestRender()
+    }
+    update(frame)
+    const reset = () => setGlobe(false)
+    reset()
+    const observer = new ResizeObserver(() => setGlobe(scene.globe.show))
+    observer.observe(host)
+    return {
+      update,
+      reset,
+      setGlobe,
+      onRenderError(handler: () => void) {
+        scene.renderError.addEventListener(handler)
+      },
+      dispose() {
+        observer.disconnect()
+        widget.destroy()
+      },
+    }
+  } catch (error) {
+    widget.destroy()
+    throw error
   }
 }

@@ -35,6 +35,27 @@ it("links the symbol guide in each practical lesson to the same fragment", () =>
   }
 })
 
+it("offers a spatial view and NumPy in every practical lesson", () => {
+  for (const file of readdirSync(lessons).filter((f) => f.endsWith(".mdx"))) {
+    const slug = file.slice(0, -4)
+    const source = readFileSync(join(lessons, file), "utf8")
+    const rover = slug === "robot-digital-twin"
+    const sections = index.filter(
+      (item) =>
+        item.slug === slug && item.anchor === (rover ? "views" : "spatial")
+    )
+    expect(sections, slug).toHaveLength(1)
+    expect(sections[0].text, slug).toContain("CesiumJS")
+    expect(
+      source.match(/<(SpatialLab|RobotDigitalTwin)\b[^>]*>/g),
+      slug
+    ).toEqual([
+      rover ? "<RobotDigitalTwin />" : '<SpatialLab lesson="' + slug + '" />',
+    ])
+    expect(source, slug).toContain("import numpy as np")
+  }
+})
+
 it("links every practical lesson to its Python example", () => {
   const slugs = readdirSync(lessons)
     .filter((name) => name.endsWith(".mdx"))

@@ -185,14 +185,23 @@ cmake --build build-st --target mujoco_wasm
 
 결과 파일은 `wasm/dist`에 생깁니다. 이 수업은 npm 배포본으로 실행을 확인했습니다.
 
+## Babylon.js와 CesiumJS로 비교하기
+
+1. 회색 선은 세 joint 각도가 모두 0°인 출발 자세입니다. 둘째와 셋째 joint의 목표를 45°, −60°로 고정합니다. 첫째 joint의 목표를 바꾸며 파란 팔의 자세와 정지 상태에서의 초기 토크를 확인하세요.
+2. **Babylon.js**에서 시점을 돌린 뒤 **CesiumJS**로 바꿔 주황색 점의 위치를 비교하세요.
+
+<SpatialLab lesson="mujoco-wasm" />
+
 ## Python으로 직접 실행하기
 
 **Python 코드**를 펼쳐 **실행**을 누르세요. **편집**을 누르면 값을 바꿔 다시 실행할 수 있습니다.
 첫 번째 joint의 각도 오차를 30°로 둔 채 각속도 `speed_rad_s`를 0에서 1로 바꿔 보세요. 미분 항이 회전을 억제해 구동기 토크가 약 33.51 N·m에서 17.51 N·m로 줄어듭니다.
 
+각도 오차가 만드는 토크와 회전을 억제하는 토크를 NumPy의 `np.sum`으로 더해 구동기 토크를 구합니다.
+
 ```python title="content/lessons/code/mujoco-wasm.py"
 # Change the joint speed to see how damping affects actuator torque.
-from math import radians
+import numpy as np
 
 target_deg = 30.0
 current_deg = 0.0
@@ -200,12 +209,13 @@ speed_rad_s = 0.0
 kp = 64.0
 kv = 16.0
 
-error_rad = radians(target_deg - current_deg)
-position_torque = kp * error_rad
-torque = position_torque - kv * speed_rad_s
+error_rad = np.deg2rad(target_deg - current_deg)
+# Proportional torque corrects the error. Damping opposes the motion.
+terms = np.array([kp, kv]) * np.array([error_rad, -speed_rad_s])
+torque = np.sum(terms)
 
 print(f"Angle error = {error_rad:.4f} rad")
-print(f"Position term = {position_torque:.2f} N m")
+print(f"Position term = {terms[0]:.2f} N m")
 print(f"Actuator torque = {torque:.2f} N m")
 ```
 

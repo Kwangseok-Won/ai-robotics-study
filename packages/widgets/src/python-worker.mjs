@@ -1,6 +1,7 @@
 // Published next to the official ESM loader by copy-pyodide.mjs.
 // One run per worker. The page terminates it even for a synchronous Python loop.
 import { loadPyodide } from "./pyodide.mjs"
+import { loadLessonPackages } from "./python-packages.mjs"
 
 self.onmessage = async ({ data: source }) => {
   let python
@@ -10,6 +11,7 @@ self.onmessage = async ({ data: source }) => {
       // These arithmetic lessons do not need access to browser globals.
       jsglobals: Object.create(null),
     })
+    await loadLessonPackages(python, source)
     python.setStdin({ error: true })
   } catch {
     self.postMessage({ type: "unavailable" })

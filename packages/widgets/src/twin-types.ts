@@ -8,12 +8,15 @@ export interface TwinFrame {
   z: number
 }
 
-export interface TwinView {
-  update(frame: TwinFrame): void
+export interface View<Frame> {
+  update(frame: Frame): void
   reset(): void
   dispose(): void
+  onRenderError?(handler: () => void): void
   setGlobe?(value: boolean): void
 }
+
+export type TwinView = View<TwinFrame>
 
 export type TwinRenderer = {
   createView(

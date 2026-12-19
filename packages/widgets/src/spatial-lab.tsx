@@ -1,0 +1,220 @@
+"use client"
+
+import { useMemo, useState } from "react"
+import { enuToEcef } from "@workspace/kinematics/robot-digital-twin"
+import { formatValue } from "./sample-data"
+import { arms } from "./spatial-arms"
+import { control } from "./spatial-control"
+import { sensing } from "./spatial-sensing"
+import type { Diagram, Experiment, Point, Tone } from "./spatial-types"
+import { svgCircle, svgNum, svgPoints } from "./svg-number"
+import { EarthPosition, TwinPanel, type Mount } from "./twin-panel"
+import styles from "./robot-digital-twin.module.css"
+
+const experiments = { ...arms, ...control, ...sensing }
+export type SpatialLesson = keyof typeof experiments
+
+const mountLesson: Mount<Diagram> = (renderer, host, diagram, assets) =>
+  renderer.createLessonView(host, diagram, assets)
+
+const colors: Record<Tone, string> = {
+  teal: "#007f80",
+  blue: "#3268b7",
+  red: "#c94242",
+  slate: "#526a83",
+  violet: "#8151bd",
+  amber: "#ffad13",
+}
+
+function Plan({
+  diagram,
+  description,
+}: {
+  diagram: Diagram
+  description: string
+}) {
+  const { center, radius, focus, dots, strokes } = diagram
+  // Orthographic, north up. A square is radius/4 in both horizontal axes.
+  function project([x, y]: Point) {
+    return [
+      160 + (120 * (x - center[0])) / radius,
+      144 - (120 * (y - center[1])) / radius,
+    ] as const
+  }
+  const [x, y] = project(focus)
+  return (
+    <svg viewBox="0 0 320 288" role="img" aria-label={description}>
+      <g stroke="#cedfe5" strokeWidth="0.9">
+        {Array.from({ length: 11 }, (_, i) => (
+          <path key={i} d={`M${10 + 30 * i} 0v288 M0 ${i * 30 - 6}h320`} />
+        ))}
+      </g>
+      <g fill="#193047" fontWeight="600" fontSize="12" textAnchor="middle">
+        <path d="M21 13l-5 15 5-3 5 3z M49 40l-12-5v10z" />
+        <text x="21" y="44">
+          N
+        </text>
+        <text x="58" y="44">
+          E
+        </text>
+        <path
+          d="M12 261v5h60v-5"
+          fill="none"
+          stroke="#193047"
+          strokeWidth="2"
+        />
+        <text x="42" y="282">
+          {svgNum(radius / 2)} m
+        </text>
+      </g>
+      <g fill="none" strokeLinecap="round" strokeLinejoin="round">
+        {strokes.map(({ points, tone, kind }, i) => {
+          const path = points.map(project)
+          const end = path.at(-1)
+          const prior = path.at(-2)
+          const angle =
+            end && prior ? Math.atan2(end[1] - prior[1], end[0] - prior[0]) : 0
+          return (
+            <g key={i}>
+              <polyline
+                points={svgPoints(path)}
+                stroke={colors[tone]}
+                strokeWidth={kind === "link" ? 6 : 2.25}
+              />
+              {kind === "arrow" &&
+                end &&
+                prior &&
+                Math.hypot(end[0] - prior[0], end[1] - prior[1]) > 6 && (
+                  <path
+                    d="M0 0l-10 -5v10z"
+                    fill={colors[tone]}
+                    transform={`translate(${svgNum(end[0])} ${svgNum(end[1])}) rotate(${svgNum((angle * 180) / Math.PI)})`}
+                  />
+                )}
+            </g>
+          )
+        })}
+      </g>
+      {dots.map(({ at, tone, kind }, i) => (
+        <circle
+          key={i}
+          {...svgCircle(project(at), kind === "joint" ? 6 : 4.5)}
+          fill={colors[tone]}
+          stroke="white"
+          strokeWidth="1.5"
+        />
+      ))}
+      <g transform={`translate(${svgNum(x)} ${svgNum(y)})`}>
+        <circle r="9" stroke="#fff" fill={colors.amber} strokeWidth="3" />
+        <circle r="7.5" stroke="#663900" fill="none" strokeWidth="2" />
+      </g>
+    </svg>
+  )
+}
+
+export function SpatialLab({
+  lesson,
+  baseUrl = "/",
+}: {
+  lesson: SpatialLesson
+  baseUrl?: string
+}) {
+  // Navigating between two lessons must also reset the slider and camera.
+  return (
+    <Lesson key={lesson} experiment={experiments[lesson]} baseUrl={baseUrl} />
+  )
+}
+
+function Lesson({
+  experiment,
+  baseUrl,
+}: {
+  experiment: Experiment
+  baseUrl: string
+}) {
+  const { title, target, control, unit, min, max, step, initial, presets } =
+    experiment
+  const [value, setValue] = useState(initial)
+  const frame = useMemo(() => experiment.at(value), [experiment, value])
+  const { x, y, z } = enuToEcef(...frame.focus)
+  const label = (v: number) =>
+    v + (!unit || /^[°%회]$/.test(unit) ? "" : " ") + unit
+  return (
+    <TwinPanel
+      label={title}
+      baseUrl={baseUrl}
+      frame={frame}
+      mount={mountLesson}
+      kind="spatial"
+      plan={
+        <Plan
+          diagram={frame}
+          description={`${title}. 위에서 본 모습. ${frame.result}`}
+        />
+      }
+      planNote="북쪽(N)이 위, 동쪽(E)이 오른쪽입니다. 높이는 3D에서 확인하세요."
+    >
+      <label className={styles.controls}>
+        <span>{control}</span>
+        <input
+          type="range"
+          min={min}
+          max={max}
+          step={step}
+          value={value}
+          aria-label={control}
+          aria-valuetext={label(value)}
+          onChange={(e) => setValue(e.target.valueAsNumber)}
+        />
+        <b>{label(value)}</b>
+      </label>
+      <div
+        className={styles.presets}
+        role="group"
+        aria-label={control + " 선택"}
+      >
+        {presets.map((v) => (
+          <button
+            key={v}
+            type="button"
+            data-value={v}
+            aria-pressed={v === value}
+            onClick={() => setValue(v)}
+          >
+            {label(v)}
+          </button>
+        ))}
+      </div>
+      <div className={styles.reading} data-result="" aria-live="polite">
+        {frame.result}
+      </div>
+      <strong className={styles.target}>
+        <svg aria-hidden="true" viewBox="0 0 20 20" width="18" height="18">
+          <circle
+            cx="10"
+            cy="10"
+            r="8"
+            fill={colors.amber}
+            stroke="#663900"
+            strokeWidth="2"
+          />
+        </svg>
+        {target}
+      </strong>
+      <div className={styles.values} data-enu="">
+        {frame.focus.map((v, i) => (
+          <span key={i}>
+            {["동쪽 E", "북쪽 N", "위쪽 U"][i]}
+            <b>{formatValue(v, 4)} m</b>
+          </span>
+        ))}
+      </div>
+      <EarthPosition xyz={[x, y, z]} digits={4} />
+      <div className={styles.note}>
+        같은 점을 작업장 기준(ENU)과 지구 중심 기준(ECEF)으로 표시합니다.
+        CesiumJS의 <b>지구 전체</b>에서 가상 작업장의 원점(동경 127°, 북위 37°,
+        WGS84 타원체 높이 0 m)을 찾으세요.
+      </div>
+    </TwinPanel>
+  )
+}
