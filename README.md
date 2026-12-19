@@ -35,7 +35,7 @@ Modern Robotics(Northwestern University)와 Deep Learning(deeplearningbook.org)�
 - YOLO 객체 검출(object detection)과 로봇 팔의 역기구학(inverse kinematics): `content/lessons/yolo-robot-arm.mdx`
 - [행렬식과 그레이디언트](content/lessons/determinant-gradient.mdx)에서는 같은 점에서의 예측과 실제 변화, 2R 팔이 만들 수 있는 속도를 비교합니다.
 - [노름과 확률](content/lessons/norm-softmax.mdx)에서는 거리의 세 기준과 분류 점수의 해석을 살피고 센서 관측을 지도에 반영합니다.
-- 21개 수업의 본문에서 **MuJoCo 불러오기**를 누르면 WebAssembly 엔진이 실행됩니다. [3R 실습](content/lessons/mujoco-wasm.mdx)에서는 세 joint의 목표 각도를 바꿉니다. [YOLO 수업](https://kwangseok-won.github.io/ai-robotics-study/docusaurus/lessons/yolo-robot-arm/#mobile-rrrp-arm)에서는 저장한 검출 결과로 RRRP 팔을 움직입니다. 나머지 실습에서는 회전, 센서 관측, 충돌, 마찰과 제어를 수업의 계산과 비교합니다.
+- 22개 수업의 본문에서 **MuJoCo 불러오기**를 누르면 WebAssembly 엔진이 실행됩니다. [3R 실습](content/lessons/mujoco-wasm.mdx)에서는 세 joint의 목표 각도를 바꿉니다. [YOLO 수업](https://kwangseok-won.github.io/ai-robotics-study/docusaurus/lessons/yolo-robot-arm/#mobile-rrrp-arm)에서는 저장한 검출 결과로 RRRP 팔을 움직입니다. 나머지 실습에서는 회전, 센서 관측, 충돌, 마찰과 제어를 수업의 계산과 비교합니다.
 - [Riccati 방정식 실습](content/lessons/riccati.mdx)은 접선의 기울기에서 출발합니다. Brown 대학교의 예제에서 분모가 처음 0이 될 때 해가 어떻게 변하는지 확인합니다. 종료까지 남은 시간에 따라 제어 이득이 달라지는 이유를 살펴보고, MuJoCo로 회전 joint의 움직임을 확인합니다.
 - [극좌표 실습](content/lessons/polar-coordinates.mdx)에서는 센서가 읽은 거리와 방향을 월드 좌표로 바꾸고, 로봇의 광선이 벽에 닿는 범위를 찾습니다.
 - [원통좌표 실습](content/lessons/cylindrical-coordinates.mdx)에서는 반지름, 각도, 높이를 하나씩 고정해 좌표면을 살펴보고 MuJoCo로 RPP 로봇 팔의 속력을 측정합니다.
@@ -295,6 +295,12 @@ git config --get core.hooksPath
 [학습 안내의 GeoLite 실습](https://kwangseok-won.github.io/ai-robotics-study/lessons/#geolite)에서 **조회**를 누르면 MaxMind의 가상 예제로 시작합니다. **내 파일**을 선택하면 GeoLite2 Country, City, ASN의 `.mmdb`와 `.mmdb.gz`를 브라우저에서 읽습니다. 압축 전후 각각 96 MiB까지 지원합니다. MaxMind에서 받은 `.tar.gz`는 풀어서 `.mmdb`를 고르세요. [데이터 사용 조건](https://www.maxmind.com/en/geolite/eula)을 확인하고 최신 파일을 사용하세요.
 
 두 사이트는 빌드할 때 [공식 테스트 파일](third_party/maxmind-test)과 판독기를 하나의 [Web Worker](packages/widgets/scripts/build-geolite.mjs)로 묶습니다. 조회마다 실행하고 15초가 지나면 중지합니다. 방문자 IP 수집, 외부 조회 API, 위치 권한, 라이선스 키가 필요 없습니다. 실제 DB와 접속 기록은 저장소에 넣지 마세요.
+
+### 2.9 Babylon.js와 CesiumJS로 점검 로봇의 위치 읽기
+
+[점검 로봇 실습](https://kwangseok-won.github.io/ai-robotics-study/lessons/robot-digital-twin/#views)에서 **10초**를 누르고 **평면도 → Babylon.js → CesiumJS** 순서로 바꿔 보세요. 모의 주행 중 같은 순간을 작업장 좌표와 지구 중심 좌표로 비교합니다. **지구 전체**를 누르면 가상 출발점이 표시됩니다. 실제 센서, 위치 권한이나 Cesium ion 토큰이 필요 없습니다.
+
+두 사이트는 [빌드 스크립트](packages/widgets/scripts/build-twin.mjs)로 `twin/`에 엔진과 라이선스 고지문을 준비합니다. 첫 화면은 SVG입니다. 3D를 선택할 때 [Babylon.js](https://github.com/BabylonJS/Babylon.js) 모듈 또는 [CesiumJS](https://www.npmjs.com/package/cesium) 모듈을 따로 불러옵니다. 지구 보기에는 CesiumJS에 포함된 Natural Earth II 지도를 사용합니다. [주행 계산](packages/kinematics/src/robot-digital-twin.ts)의 기준값은 GNU Octave에서 [Modern Robotics 예제 생성기](packages/kinematics/fixtures/make_robot_digital_twin_fixtures.m)로 다시 만들 수 있습니다.
 
 ## 3. Octave와 Scilab 예제 실행
 

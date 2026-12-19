@@ -6,6 +6,12 @@ import GithubSlugger from "github-slugger"
 // Keep these public names stable even when the Korean wording changes.
 const names = new Map(
   Object.entries({
+    "실습-1-같은-시각을-세-화면에서-보기": "views",
+    "원을-도는-로봇의-위치와-방향": "circle",
+    "작업장과-지구를-잇는-좌표-변환": "enu-to-ecef",
+    "출발점의-지구-중심-좌표는-어떻게-구할까요": "wgs84-origin",
+    "실습-2-mujoco로-속도-확인하기": "mujoco-speed",
+    "babylonjs와-cesiumjs": "digital-twins",
     "geolite로-ip-주소-조회하기": "geolite",
     "python으로-직접-실행하기": "python",
     "실습-1-팔을-기울여-수평-반지름-바꾸기": "tilt",

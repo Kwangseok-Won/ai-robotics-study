@@ -33,6 +33,7 @@ export const experiments = {
   mahalanobis: observations,
   "polar-coordinates": sensors,
   "cylindrical-coordinates": () => import("./mj-cylindrical"),
+  "robot-digital-twin": () => import("./mj-twin"),
   "spherical-coordinates": () => import("./mj-spherical"),
   riccati: () => import("./mj-riccati"),
   "determinant-gradient": () => import("./mj-math"),

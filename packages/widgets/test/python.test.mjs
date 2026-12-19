@@ -92,6 +92,12 @@ it.each([
     "0.707        0.972",
   ],
   [
+    "robot-digital-twin",
+    "t = 5",
+    "East = 20.0000 m, North = 20.0000 m",
+    "East = 14.1421 m, North = 5.8579 m",
+  ],
+  [
     "robot-vision",
     "depth = 4.0",
     "Forward only: (257.50, 315.00)",

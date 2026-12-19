@@ -1,0 +1,268 @@
+---
+title: 디지털 트윈으로 점검 로봇의 위치 읽기
+sidebar_position: 23
+description: 점검 로봇이 가장 동쪽에 있을 때 어느 방향으로 움직일까요? Babylon.js의 작업장과 CesiumJS의 지구에서 같은 로봇을 찾고 MuJoCo로 속도를 확인합니다.
+---
+
+# 디지털 트윈으로 점검 로봇의 위치 읽기
+
+점검 로봇이 창고 앞에서 출발해 원을 한 바퀴 돕니다. 출발한 지 10초가 지나자 화면에 **동쪽 20 m, 북쪽 20 m**가 표시됩니다. 로봇은 출발점에서 보면 북동쪽에 있습니다. **지금 로봇의 앞쪽 카메라도 북동쪽을 보고 있을까요?**
+
+## 실습 1. 같은 시각을 세 화면에서 보기
+
+1. **평면도**에서 **0초**와 **10초**를 번갈아 누릅니다. 주황색 로봇 옆 화살표가 동쪽에서 북쪽으로 돌아갑니다. **재생**을 눌러 동쪽 좌표가 다시 줄어드는지 확인합니다.
+2. **10초**를 누르고 **Babylon.js**로 바꿉니다. 드래그해서 로봇을 위에서 내려다보세요. 두 손가락이나 휠로 확대할 수 있습니다. **시점 복원**을 누르면 처음 보던 각도로 돌아옵니다.
+3. **CesiumJS**에서 같은 위치를 찾습니다. **지구 전체**를 누르면 작업장 출발점이 표시됩니다. **작업장 보기**로 돌아와 **30초**를 누르세요. 북쪽 좌표는 10초와 같고 동쪽 좌표의 부호와 진행 방향이 바뀝니다.
+
+<RobotDigitalTwin />
+
+보기 전환 시 주행이 잠시 멈춥니다. 3D 엔진은 각 보기를 처음 열 때 받습니다. WebGL을 사용할 수 없는 기기에서도 평면도와 수치는 동작합니다. 로봇 모양과 화살표는 작은 화면에서도 보이도록 확대했습니다.
+
+실제 로봇의 센서가 보내는 위치와 방향으로 화면 속 모형을 계속 갱신하는 경우를 생각해 보세요. 이렇게 실제 대상의 상태를 반영하는 모형을 [디지털 트윈(digital twin)](https://en.wikipedia.org/w/index.php?title=Digital_twin&oldid=1391567383)이라고 합니다. [Cesium의 활용 사례](https://cesium.com/use-cases/digital-twins/)에서는 지구 위에 시설 모형과 센서 데이터를 함께 표시합니다. 이 실습은 그중 **같은 시각의 상태를 여러 화면에 반영하는 과정**을 모의 주행으로 재현합니다. 실제 기기나 위치 정보에 연결하지 않습니다.
+
+## 수식과 기호 읽기
+
+| 기호                    | 이 수업에서의 뜻                                                                                                           |
+| ----------------------- | -------------------------------------------------------------------------------------------------------------------------- |
+| $t,T$                   | 출발 후 지난 시간과 한 바퀴 도는 시간입니다. 단위는 초(s)이고 $T=40$입니다.                                                |
+| $r,\pi$                 | $r=20\,\mathrm{m}$는 원의 반지름입니다. 원주율 $\pi$는 원둘레를 지름으로 나눈 값입니다.                                    |
+| $\psi,\omega$           | 프사이(psi)는 동쪽을 기준으로 반시계 방향으로 잰 로봇의 진행 각도(yaw)입니다. 오메가(omega)는 초당 각도가 변하는 양입니다. |
+| $E,N,U$                 | 출발점에서 동쪽(East), 북쪽(North), 위쪽(Up)으로 잰 좌표입니다. 실습의 평평한 작업장에서는 $U=0$입니다.                    |
+| $\sin,\cos$             | 각도에 따라 반지름을 두 축에 나누어 나타낼 때 쓰는 사인과 코사인입니다.                                                    |
+| $\dot E,\dot N$         | 점은 시간에 따른 변화율입니다. 동쪽과 북쪽으로 움직이는 속도 성분이며 단위는 m/s입니다.                                    |
+| $X,Y,Z$                 | 지구 중심을 원점으로 두고 지구와 함께 회전하는 세 축의 좌표입니다. 단위는 m입니다.                                         |
+| $\lambda,\varphi,h$     | 람다(lambda)는 경도, 파이(phi)는 측지 위도, $h$는 기준 타원체에서 잰 높이입니다.                                           |
+| $R,\mathbf p,\mathbf q$ | $R$은 축 방향을 맞추는 회전행렬, $\mathbf p$는 출발점의 위치 벡터, $\mathbf q$는 로봇의 위치 벡터입니다.                   |
+
+## 원을 도는 로봇의 위치와 방향
+
+출발점은 $(0,0)$이고 원의 중심은 그보다 북쪽으로 20 m 떨어진 $(0,20)$입니다. 처음에는 중심에서 로봇까지의 선이 남쪽을 가리킵니다. 이 선을 반시계 방향으로 $\psi$만큼 돌리면 동쪽 성분은 $r\sin\psi$, 북쪽 성분은 $-r\cos\psi$입니다. 여기에 **중심의 위치**를 더합니다.
+
+$$
+\omega=\frac{2\pi}{T}=\frac{\pi}{20}\ \mathrm{rad/s},
+\qquad \psi=\omega t
+$$
+
+$$
+E=r\sin\psi,\qquad N=r-r\cos\psi
+$$
+
+10초에는 $\psi=\pi/2$입니다. 사인은 1이고 코사인은 0이므로 $E=20$, $N=20$입니다. 중심에서 로봇으로 향한 선은 동쪽을 가리키지만 로봇은 그 선과 직각인 **북쪽**으로 움직입니다. [극좌표 수업](/lessons/polar-coordinates)에서 다룬 각도와 이번 수업의 진행 각도가 가리키는 선을 구분하세요.
+
+| 시각 | 위치 $(E,N)$, m | 진행 각도   | 로봇 정면 |
+| ---- | --------------- | ----------- | --------- |
+| 0초  | $(0,0)$         | $0^\circ$   | 동쪽      |
+| 10초 | $(20,20)$       | $90^\circ$  | 북쪽      |
+| 20초 | $(0,40)$        | $180^\circ$ | 서쪽      |
+| 30초 | $(-20,20)$      | $270^\circ$ | 남쪽      |
+| 40초 | $(0,0)$         | $360^\circ$ | 동쪽      |
+
+## 작업장과 지구를 잇는 좌표 변환
+
+[**Babylon.js**](https://www.babylonjs.com/)에서는 카메라와 조명, 로봇과 건물을 한 **Scene**에 둡니다. Scene은 함께 그릴 물체와 그 물체를 보는 환경을 담습니다. [기본 좌표계](https://doc.babylonjs.com/features/featuresDeepDive/mesh/transforms/coordinateSystems/#babylonjs-and-gltf-conventions)의 위쪽이 $+y$축이므로 작업장의 $(E,N,U)$를 이 실습에서는 $(x,y,z)=(E,U,N)$에 대응시킵니다. [공식 예제](https://github.com/BabylonJS/Babylon.js#usage)처럼 카메라를 돌리면 보이는 방향이 달라집니다. 로봇의 위치 값은 그대로입니다.
+
+[**CesiumJS**](https://www.npmjs.com/package/cesium)에서는 작업장이 지구 어디에 있는지 정해야 합니다. 지구 모양을 나타내는 [WGS84 기준 타원체](https://cesium.com/learn/cesiumjs/ref-doc/Ellipsoid.html#.WGS84) 위에서 동경 $127^\circ$, 북위 $37^\circ$, 높이 0 m를 가상 출발점으로 정했습니다. 실제 시설을 재현한 위치는 아닙니다. **지구 전체**에서 지름 40 m인 경로는 너무 작아 출발점만 점으로 표시합니다.
+
+지구 중심 지구 고정 좌표계(Earth-centered, Earth-fixed, ECEF)에서 $X$축은 적도와 경도 0°가 만나는 곳을, $Y$축은 적도와 동경 90°가 만나는 곳을, $Z$축은 북극 쪽을 향합니다. 작업장 좌표계(ENU)의 동쪽과 북쪽은 이 축들과 방향이 다릅니다.
+
+[Modern Robotics 3.3.1절의 영상과 대본](https://modernrobotics.northwestern.edu/nu-gm-book-resource/3-3-1-homogeneous-transformation-matrices/)에서 한 점의 좌표를 바꾸는 방법을 적용합니다. [2017년 5월 공개본 89쪽 식 (3.62)](https://hades.mech.northwestern.edu/images/7/7f/MR.pdf#page=107)의 동차변환행렬은 회전 $R$과 평행이동 $\mathbf p$를 묶습니다. [90쪽 식 (3.65)](https://hades.mech.northwestern.edu/images/7/7f/MR.pdf#page=108)를 점에 적용하면 다음 두 단계가 됩니다.
+
+1. 로봇이 출발점에서 얼마나 떨어져 있는지 지구의 축으로 바꾸어 적습니다. 이것이 $R\mathbf q_{\mathrm{ENU}}$입니다.
+2. 지구 중심에서 출발점까지의 벡터 $\mathbf p$를 더합니다. 로봇의 진행 **방향**만 바꿔 적을 때는 이 덧셈을 생략합니다.
+
+$$
+\mathbf q_{\mathrm{ECEF}} =
+\mathbf p + R\mathbf q_{\mathrm{ENU}}
+$$
+
+[CesiumJS의 좌표 변환](https://cesium.com/learn/cesiumjs/ref-doc/Transforms.html#.eastNorthUpToFixedFrame)은 회전행렬의 열에 동쪽, 북쪽, 위쪽의 단위벡터를 차례로 놓습니다. 여기서는 $U=0$이므로 처음 두 열만 있으면 됩니다. 아래의 $\mathbf e$와 $\mathbf n$은 각각 동쪽과 북쪽입니다.
+
+$$
+\mathbf e =
+\begin{bmatrix}-\sin\lambda\\\cos\lambda\\0\end{bmatrix},
+\qquad
+\mathbf n =
+\begin{bmatrix}
+-\sin\varphi\cos\lambda\\
+-\sin\varphi\sin\lambda\\
+\cos\varphi
+\end{bmatrix}
+$$
+
+10초에는 $\mathbf p+20\mathbf e+20\mathbf n$을 계산합니다. 특히 $Z$에는 동쪽 이동이 기여하지 않습니다. 북쪽으로 20 m를 움직여 $Z$가 $20\cos 37^\circ\approx 15.97$ m 늘어납니다. **10초**와 **30초**에서 $Z$가 같은 이유를 화면에서 확인해 보세요.
+
+### 출발점의 지구 중심 좌표는 어떻게 구할까요?
+
+[Cartesian3.fromDegrees](https://cesium.com/learn/cesiumjs/ref-doc/Cartesian3.html#.fromDegrees)에 경도, 위도, 타원체 높이 순으로 넣은 값과 아래 코드를 비교할 수 있습니다. 타원체의 적도 반지름 $a=6378137$ m, 납작한 정도인 편평률 $f=1/298.257223563$을 씁니다. $e^2$은 이심률의 제곱이고 $\nu$는 해당 위도에서 동서 방향으로 잰 곡률 반지름입니다.
+
+$$
+e^2=f(2-f),\qquad
+\nu=\frac{a}{\sqrt{1-e^2\sin^2\varphi}}
+$$
+
+높이 $h=0$인 출발점의 위치는 다음과 같습니다. 식에 각도를 넣기 전에 코드에서 도를 라디안으로 바꿉니다.
+
+$$
+\mathbf p =
+\begin{bmatrix}
+\nu\cos\varphi\cos\lambda\\
+\nu\cos\varphi\sin\lambda\\
+\nu(1-e^2)\sin\varphi
+\end{bmatrix}
+$$
+
+이 실습의 경로는 출발점에서 타원체에 접하는 평면 위에 있습니다. 먼 거리를 이동하면 지표면이 휘므로 이 평면을 그대로 연장한 경로와 지표면을 따라가는 경로가 달라집니다.
+
+## 실습 2. MuJoCo로 속도 확인하기
+
+위치 식을 시간에 대해 미분하면 속도를 얻습니다. 원둘레 $2\pi r$를 40초 동안 움직이므로 속력 $r\omega$는 $\pi$ m/s입니다.
+
+$$
+\dot E=r\omega\cos\psi,\qquad
+\dot N=r\omega\sin\psi
+$$
+
+1. **MuJoCo 불러오기**를 누릅니다. 회전이 가능한 연결부인 joint에 막대를 붙이고 그 끝이 로봇의 경로를 그리게 합니다.
+2. **10초**에서 동쪽 속도는 0, 북쪽 속도는 약 3.142 m/s입니다. **표와 그래프로 살펴보기**를 열고 동쪽 좌표 그래프의 꼭대기를 찾으세요.
+3. 세로축을 **북쪽 N**으로 바꿉니다. 이번에는 **20초**에서 꼭대기에 도달합니다. 그 순간에도 로봇은 서쪽으로 움직입니다.
+
+<MujocoExperiment lesson="robot-digital-twin" />
+
+## Python으로 직접 실행하기
+
+**Python 코드**를 펼치고 **실행**을 누릅니다. 이어서 **편집**을 누르고 첫 줄 근처의 `t = 10`을 `t = 5`로 바꾸세요. 진행 방향은 45°이고 동쪽으로 14.1421 m, 북쪽으로 5.8579 m 이동합니다. [평면도](#views)에서 시간을 5초에 맞춰 비교해 보세요.
+
+```python title="content/lessons/code/robot-digital-twin.py"
+# Change t to compare the robot's local and Earth-fixed positions.
+from math import cos, pi, radians, sin, sqrt
+
+t = 10  # Seconds since the robot started facing east
+if not 0 <= t <= 40:
+    raise ValueError("Use a time from 0 to 40 seconds.")
+
+yaw = 2 * pi * t / 40
+east = 0 if t == 40 else 20 * sin(yaw)
+north = 20 * (1 - cos(yaw))
+
+# WGS84 origin at zero ellipsoidal height.
+lon, lat = radians(127), radians(37)
+f = 1 / 298.257223563
+e2 = f * (2 - f)
+radius = 6378137 / sqrt(1 - e2 * sin(lat) ** 2)
+x0 = radius * cos(lat) * cos(lon)
+y0 = radius * cos(lat) * sin(lon)
+z0 = radius * (1 - e2) * sin(lat)
+
+# Rotate the east and north offsets into ECEF and add the origin.
+x = x0 - sin(lon) * east - sin(lat) * cos(lon) * north
+y = y0 + cos(lon) * east - sin(lat) * sin(lon) * north
+z = z0 + cos(lat) * north
+print(f"t = {t:.2f} s, yaw = {yaw * 180 / pi:.2f} deg")
+print(f"East = {east:.4f} m, North = {north:.4f} m")
+print(f"ECEF = ({x:.4f}, {y:.4f}, {z:.4f}) m")
+```
+
+## GNU Octave와 Scilab으로 확인하기
+
+기본값 10초에서 두 프로그램의 계산 결과가 일치합니다. 40초로 바꾸면 위치는 출발점으로 돌아오고 누적 회전각은 360°입니다.
+
+```matlab title="content/lessons/code/robot-digital-twin.m"
+% Change t to compare the robot's local and Earth-fixed positions.
+t = 10;  % Seconds since the robot started facing east
+if !(0 <= t && t <= 40)
+    error("Use a time from 0 to 40 seconds.");
+end
+
+yaw = 2 * pi * t / 40;
+east = 20 * sin(yaw);
+if t == 40
+    east = 0;
+end
+north = 20 * (1 - cos(yaw));
+
+% WGS84 origin at zero ellipsoidal height.
+lon = 127 * pi / 180;
+lat = 37 * pi / 180;
+f = 1 / 298.257223563;
+e2 = f * (2 - f);
+radius = 6378137 / sqrt(1 - e2 * sin(lat)^2);
+x0 = radius * cos(lat) * cos(lon);
+y0 = radius * cos(lat) * sin(lon);
+z0 = radius * (1 - e2) * sin(lat);
+
+% Rotate the east and north offsets into ECEF and add the origin.
+x = x0 - sin(lon) * east - sin(lat) * cos(lon) * north;
+y = y0 + cos(lon) * east - sin(lat) * sin(lon) * north;
+z = z0 + cos(lat) * north;
+printf("t = %.2f s, yaw = %.2f deg\n", t, yaw * 180 / pi);
+printf("East = %.4f m, North = %.4f m\n", east, north);
+printf("ECEF = (%.4f, %.4f, %.4f) m\n", x, y, z);
+```
+
+```text title="content/lessons/code/robot-digital-twin.sce"
+// Change t to compare the robot's local and Earth-fixed positions.
+t = 10;  // Seconds since the robot started facing east
+if ~(0 <= t & t <= 40) then
+    error("Use a time from 0 to 40 seconds.");
+end
+
+yaw = 2 * %pi * t / 40;
+east = 20 * sin(yaw);
+if t == 40 then
+    east = 0;
+end
+north = 20 * (1 - cos(yaw));
+
+// WGS84 origin at zero ellipsoidal height.
+lon = 127 * %pi / 180;
+lat = 37 * %pi / 180;
+f = 1 / 298.257223563;
+e2 = f * (2 - f);
+radius = 6378137 / sqrt(1 - e2 * sin(lat)^2);
+x0 = radius * cos(lat) * cos(lon);
+y0 = radius * cos(lat) * sin(lon);
+z0 = radius * (1 - e2) * sin(lat);
+
+// Rotate the east and north offsets into ECEF and add the origin.
+x = x0 - sin(lon) * east - sin(lat) * cos(lon) * north;
+y = y0 + cos(lon) * east - sin(lat) * sin(lon) * north;
+z = z0 + cos(lat) * north;
+mprintf("t = %.2f s, yaw = %.2f deg\n", t, yaw * 180 / %pi);
+mprintf("East = %.4f m, North = %.4f m\n", east, north);
+mprintf("ECEF = (%.4f, %.4f, %.4f) m\n", x, y, z);
+```
+
+```text output="both"
+t = 10.00 s, yaw = 90.00 deg
+East = 20.0000 m, North = 20.0000 m
+ECEF = (-3069261.2051, 4073013.9556, 3817409.1331) m
+```
+
+## 확인 문제
+
+1. 로봇이 출발점의 북동쪽에 있으면 로봇 앞쪽도 북동쪽일까요?
+
+<details>
+<summary>답 보기</summary>
+
+위치는 출발점에서 로봇까지의 선으로, 진행 방향은 경로에 접하는 선으로 확인합니다. 10초에 로봇은 출발점의 북동쪽에 있지만 북쪽으로 움직입니다.
+
+</details>
+
+2. 10초와 30초에 지구 중심 좌표 중 어느 값이 같을까요?
+
+<details>
+<summary>답 보기</summary>
+
+두 시각 모두 $N=20$ m입니다. 동쪽 단위벡터의 $Z$ 성분이 0이므로 두 시각의 $Z$는 모두 약 3817409.13 m입니다. 화면에서 $X$와 $Y$가 달라지는 것도 확인해 보세요.
+
+</details>
+
+3. 작업장 보기를 지구 전체로 바꾸면 로봇의 주행 기록도 바뀔까요?
+
+<details>
+<summary>답 보기</summary>
+
+같은 시각의 로봇 위치와 방향을 유지합니다. 지구 전체에서는 출발점을 표시하고, 작업장에서는 로봇의 위치와 진행 방향을 자세히 보여 줍니다.
+
+</details>

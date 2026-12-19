@@ -7,6 +7,7 @@ export default [
   // Generated worker bundle and unmodified npm loaders in the static assets.
   globalIgnores([
     "public/geolite/worker.js",
+    "public/twin/**",
     "public/mujoco/mujoco.js",
     "public/pyodide/pyodide.mjs",
     "public/pyodide/pyodide.asm.mjs",

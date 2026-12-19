@@ -48,6 +48,7 @@
     "react": ">=19"
   },
   "devDependencies": {
+    "@babylonjs/core": "9.40.0",
     "@hey-api/openapi-ts": "0.99.0",
     "@mdx-js/mdx": "^3.1.1",
     "@types/hast": "3.0.5",
@@ -58,6 +59,7 @@
     "@types/three": "^0.187.0",
     "@workspace/typescript-config": "workspace:*",
     "buffer": "6.0.3",
+    "cesium": "1.148.1",
     "esbuild": "0.28.2",
     "mdast-util-mdx-jsx": "3.2.2",
     "mmdb-lib": "3.0.5",
