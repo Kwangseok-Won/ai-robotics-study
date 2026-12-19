@@ -92,6 +92,8 @@ $$
 
 ## 보충 수업
 
+- [행렬식과 그레이디언트로 로봇 팔의 움직임 읽기](/lessons/determinant-gradient)
+- [노름과 그리스 문자, 소프트맥스와 시그모이드](/lessons/norm-softmax)
 - [Riccati 방정식으로 joint의 속도 정하기](/lessons/riccati)
 - [브라우저에서 MuJoCo로 3R 로봇 팔 움직이기](/lessons/mujoco-wasm)
 - [극좌표로 로봇이 본 표지의 위치 구하기](/lessons/polar-coordinates)
