@@ -263,14 +263,23 @@ $k=2$, $N=200$이면 자유도 400인 분포의 2.5%와 97.5% 분위수를 각�
 시점 1의 평균 2.3097이 위쪽 경계를 살짝 벗어납니다. 각 시점에 적용하는 95% 구간이므로 여러 시점을 보면 이런 일이 생길 수 있습니다.
 한 번 주행하면서 연달아 얻은 200개 상태 오차는 서로 관련될 수 있으므로 독립 실험 200회의 공식을 바로 쓰지 마세요.
 
+## Babylon.js와 CesiumJS로 비교하기
+
+1. 로봇이 북쪽을 바라봅니다. 상관계수를 바꾸며 파란 A와 빨간 B 중 어느 점이 예측 위치를 둘러싼 청록색 타원에 들어오는지 확인합니다.
+2. **Babylon.js**에서 시점을 돌린 뒤 **CesiumJS**로 바꿔 주황색 점의 위치를 비교하세요.
+
+<SpatialLab lesson="mahalanobis" />
+
 ## Python으로 직접 실행하기
 
 **Python 코드**를 펼쳐 **실행**을 누르세요. **편집**을 누르면 값을 바꿔 다시 실행할 수 있습니다.
 상관계수 `rho`를 `0.8`에서 `-0.8`로 바꿔 보세요. A와 B의 제곱 거리가 서로 바뀌면서 95% 타원 안에 남는 후보도 A에서 B로 바뀝니다.
 
+NumPy의 `np.linalg.solve`로 연립방정식을 풀고 오차 벡터와 해의 내적 `delta @ scaled`로 거리의 제곱을 구합니다.
+
 ```python title="content/lessons/code/mahalanobis.py"
 # Change the correlation to see which observation passes the 95% gate.
-from math import log, sqrt
+import numpy as np
 
 rho = 0.8
 sigma_x, sigma_y = 0.4, 0.2  # Standard deviations in metres
@@ -278,12 +287,15 @@ errors = {"A": (0.4, 0.2), "B": (0.4, -0.2)}
 if not -1 < rho < 1:
     raise ValueError("Correlation must be between -1 and 1, excluding both.")
 
-limit = -2 * log(0.05)  # Two dimensions
+cov_xy = rho * sigma_x * sigma_y
+covariance = np.array([[sigma_x**2, cov_xy], [cov_xy, sigma_y**2]])
+limit = -2 * np.log(0.05)  # Two dimensions
 print(f"95% limit for d^2 = {limit:.4f}")
-for name, (x, y) in errors.items():
-    u = x / sigma_x
-    v = (y / sigma_y - rho * u) / sqrt(1 - rho**2)
-    squared_distance = u**2 + v**2
+for name, error in errors.items():
+    delta = np.array(error)
+    # Solve covariance @ scaled = delta without forming an inverse.
+    scaled = np.linalg.solve(covariance, delta)
+    squared_distance = delta @ scaled
     result = "keep" if squared_distance <= limit else "reject"
     print(f"{name}  d^2 = {squared_distance:.4f}  {result}")
 ```

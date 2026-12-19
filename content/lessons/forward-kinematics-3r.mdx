@@ -269,29 +269,37 @@ $M$ 자리에 $g_{st}(0)$을, 스크류 축 $\mathcal{S}_i$ 자리에 twist $\xi
 
 정기구학에는 매 순간의 각도를 넣습니다. 목표가 같아도 움직이는 동안에는 각도가 달라집니다. [MuJoCo 수업](/lessons/mujoco-wasm)에서 각도가 바뀌는 과정과 토크를 살펴봅니다.
 
+## Babylon.js와 CesiumJS로 비교하기
+
+1. 수평면에서 첫째 joint는 30°, 셋째 joint는 −60°로 고정합니다. 둘째 joint만 돌려 파란 팔의 끝이 청록색 원을 따라가는지 확인하세요.
+2. **Babylon.js**에서 시점을 돌린 뒤 **CesiumJS**로 바꿔 주황색 점의 위치를 비교하세요.
+
+<SpatialLab lesson="forward-kinematics-3r" />
+
 ## Python으로 직접 실행하기
 
 **Python 코드**를 펼쳐 **실행**을 누르세요. **편집**을 누르면 값을 바꿔 다시 실행할 수 있습니다.
 `joints_deg`를 `[0, 90, 0]`으로 바꿔 봅니다. 두 번째 링크와 세 번째 링크가 모두 위를 향해 End-effector의 위치가 (1, 1.2) m가 됩니다.
 
+NumPy의 `np.cumsum`으로 joint 각도를 차례로 더해 각 링크가 향하는 방향을 구합니다.
+
 ```python title="content/lessons/code/forward-kinematics-3r.py"
 # Bend one joint and track the direction of each link.
-from math import cos, radians, sin
+import numpy as np
 
 joints_deg = [30, 45, -60]
 lengths_m = [1.0, 0.8, 0.4]
 
-x, y = 0, 0
-heading_deg = 0
-for joint, length in zip(joints_deg, lengths_m):
-    # Each joint turns relative to the previous link.
-    heading_deg += joint
-    x += length * cos(radians(heading_deg))
-    y += length * sin(radians(heading_deg))
+# Each joint turns relative to the previous link.
+headings_deg = np.cumsum(joints_deg)
+angles = np.deg2rad(headings_deg)
+x = np.dot(lengths_m, np.cos(angles))
+y = np.dot(lengths_m, np.sin(angles))
+for heading_deg in headings_deg:
     print(f"Link direction = {heading_deg:g} deg")
 
 print(f"End-effector = ({x:.4f}, {y:.4f}) m")
-print(f"Final direction = {heading_deg:g} deg")
+print(f"Final direction = {headings_deg[-1]:g} deg")
 ```
 
 ## Octave와 Scilab으로 확인하기

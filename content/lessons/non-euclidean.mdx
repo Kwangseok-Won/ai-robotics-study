@@ -231,14 +231,23 @@ $u$가 1에 가까워질수록 화면에서는 경계까지 얼마 남지 않지
 
 </details>
 
+## Babylon.js와 CesiumJS로 비교하기
+
+1. 길이 1 m인 팔을 170°에서 −170°로 돌립니다. 청록색 호는 반시계 방향 20°, 보라색 호는 시계 방향 340°입니다. 각 경로를 절반씩 진행한 두 끝점은 얼마나 떨어져 있나요?
+2. **Babylon.js**에서 시점을 돌린 뒤 **CesiumJS**로 바꿔 주황색 점의 위치를 비교하세요.
+
+<SpatialLab lesson="non-euclidean" />
+
 ## Python으로 직접 실행하기
 
 **Python 코드**를 펼쳐 **실행**을 누르세요. **편집**을 누르면 값을 바꿔 다시 실행할 수 있습니다.
 `progress`를 0.5에서 1로 바꿔 봅니다. 중간에는 두 경로의 팔 끝이 원의 반대편에 있지만, 마지막에는 +20°를 돌아도 −340°를 돌아도 같은 점에 도착합니다.
 
+NumPy의 `np.column_stack`으로 두 경로의 x좌표와 y좌표를 나란히 놓아 각 행에 점 하나를 표시합니다.
+
 ```python title="content/lessons/code/non-euclidean.py"
 # Compare two routes to the same point on a unit circle.
-from math import cos, radians, sin
+import numpy as np
 
 start_deg = 170
 target_deg = -170
@@ -247,10 +256,10 @@ progress = 0.5  # 0 at the start, 1 at the finish
 # Wrap both turns to less than one revolution.
 ccw = (target_deg - start_deg) % 360
 cw = -((start_deg - target_deg) % 360)
-for direction, turn in [("CCW", ccw), ("CW", cw)]:
-    angle = radians(start_deg + progress * turn)
-    x = cos(angle)
-    y = sin(angle)
+turns = np.array([ccw, cw])
+angles = np.deg2rad(start_deg + progress * turns)
+tips = np.column_stack((np.cos(angles), np.sin(angles)))
+for direction, turn, (x, y) in zip(["CCW", "CW"], turns, tips):
     print(f"{direction} {turn:+g} deg")
     print(f"  Tip = ({x:.4f}, {y:.4f}) m")
 ```

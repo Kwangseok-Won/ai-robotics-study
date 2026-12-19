@@ -23,10 +23,14 @@ export function twinFrame(time: number) {
   const east = time % 20 === 0 ? 0 : 20 * Math.sin(yaw)
   const north = 20 * (1 - Math.cos(yaw))
 
-  // Add the east and north columns of the ENU-to-ECEF rotation, scaled
-  // by the offsets. The up component stays zero in this fixed local frame.
-  const x = x0 - Math.sin(lon) * east - Math.sin(lat) * Math.cos(lon) * north
-  const y = y0 + Math.cos(lon) * east - Math.sin(lat) * Math.sin(lon) * north
-  const z = z0 + Math.cos(lat) * north
-  return { time, east, north, yaw, x, y, z }
+  return { time, east, north, yaw, ...enuToEcef(east, north, 0) }
+}
+
+// Rotate a local offset into the earth-fixed axes and add the tangent point.
+export function enuToEcef(east: number, north: number, up: number) {
+  const radial = Math.cos(lat) * up - Math.sin(lat) * north
+  const x = x0 - Math.sin(lon) * east + Math.cos(lon) * radial
+  const y = y0 + Math.cos(lon) * east + Math.sin(lon) * radial
+  const z = z0 + Math.cos(lat) * north + Math.sin(lat) * up
+  return { x, y, z }
 }

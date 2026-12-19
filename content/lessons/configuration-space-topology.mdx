@@ -342,14 +342,23 @@ A는 그림에서 세 조각으로 보이지만 하나의 영역입니다.
 그래서 위의 연결 성분은 격자 그래프의 연결 성분입니다.
 이웃한 두 격자점 사이를 실제로 움직이는 동안 충돌하지 않는다는 보장은 따로 확인해야 합니다.
 
+## Babylon.js와 CesiumJS로 비교하기
+
+1. 첫째 joint를 230°에 고정하고 둘째 joint를 한 바퀴 돌려 보세요. 파란 팔과 가장 가까운 원판은 빨간색이며, 링크 반지름 0.05 m를 고려한 간격이 0 이하면 충돌입니다.
+2. **Babylon.js**에서 시점을 돌린 뒤 **CesiumJS**로 바꿔 주황색 점의 위치를 비교하세요.
+
+<SpatialLab lesson="configuration-space-topology" />
+
 ## Python으로 직접 실행하기
 
 **Python 코드**를 펼쳐 **실행**을 누르세요. **편집**을 누르면 값을 바꿔 다시 실행할 수 있습니다.
 `joint_2_deg`를 0에서 60으로 바꾸면 최소 간격이 원판 A의 −0.3112 m에서 원판 C의 0.1971 m로 바뀝니다. 360으로 바꾸면 0일 때와 세 간격이 모두 같습니다.
 
+NumPy의 `np.dot`으로 원판 중심이 링크 방향으로 얼마나 떨어져 있는지 구하고, `np.clip`으로 그 값을 링크 양 끝 사이로 제한합니다.
+
 ```python title="content/lessons/code/configuration-space-topology.py"
 # Turn joint 2 and check the gap to each disk in metres.
-from math import cos, hypot, radians, sin
+import numpy as np
 
 joint_1_deg = 230
 joint_2_deg = 0
@@ -360,17 +369,19 @@ disks = {
     "C": (-0.10, -0.95, 0.20),
 }
 
+angles = np.deg2rad([joint_1_deg, joint_1_deg + joint_2_deg])
+links = np.column_stack((np.cos(angles), np.sin(angles)))
+
 for name, (cx, cy, radius) in disks.items():
-    x, y = 0, 0
+    start = np.zeros(2)
     gaps = []
-    for angle in [joint_1_deg, joint_1_deg + joint_2_deg]:
-        ux, uy = cos(radians(angle)), sin(radians(angle))
-        # Project the disk centre onto the 1 m link.
-        along = (cx - x) * ux + (cy - y) * uy
-        t = min(1, max(0, along))
-        distance = hypot(cx - x - t * ux, cy - y - t * uy)
+    for link in links:
+        offset = np.array([cx, cy]) - start
+        # Project the disk centre onto the 1 m link, including its endpoints.
+        t = np.clip(np.dot(offset, link), 0, 1)
+        distance = np.linalg.norm(offset - t * link)
         gaps.append(distance - radius - link_radius)
-        x, y = x + ux, y + uy
+        start += link
     print(f"Disk {name} gap = {min(gaps):.4f} m")
 ```
 

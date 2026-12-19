@@ -472,31 +472,41 @@ $(R+B^{\mathsf T}PB)^{-1}$은 괄호 안의 행렬을 먼저 더한 뒤 그 합�
 
 </details>
 
+## Babylon.js와 CesiumJS로 비교하기
+
+1. 길이 1 m인 팔의 끝 2 cm를 확대합니다. 회전축은 화면 밖에 있고 보라색 점이 목표 0°입니다. 끝 가중치가 0인 2초 계획입니다. 시각을 0초에서 2초로 옮기며 이득이 0에 도달할 때 남는 오차를 읽어 보세요.
+2. **Babylon.js**에서 시점을 돌린 뒤 **CesiumJS**로 바꿔 주황색 점의 위치를 비교하세요.
+
+<SpatialLab lesson="riccati" />
+
 ## Python으로 직접 실행하기
 
 **Python 코드**를 펼쳐 **실행**을 누르세요. **편집**을 누르면 값을 바꿔 다시 실행할 수 있습니다.
 끝 가중치 `terminal_weight`를 `sqrt(2)`로 바꿔 보세요. 이득이 약 0.707로 일정해지고 2초 뒤의 오차는 1.836°에서 0.972°로 줄어듭니다.
 
+NumPy의 `np.linspace`로 시작과 중간, 종료 시각을 정하고 세 시점의 이득과 오차를 한 번에 계산합니다.
+
 ```python title="content/lessons/code/riccati.py"
 # Compare the joint error with different terminal weights.
-from math import cosh, sinh, sqrt
+from math import sqrt
+
+import numpy as np
 
 initial_deg = 4.0
 duration_s = 2.0
 terminal_weight = 0.0
 a = terminal_weight / sqrt(2)
 
-
-def u(s):
-    return cosh(s) + a * sinh(s)
-
+# Evaluate the start, midpoint and end of the same plan together.
+times = np.linspace(0, duration_s, 3)
+s = (duration_s - times) / sqrt(2)
+u = np.cosh(s) + a * np.sinh(s)
+slope = np.sinh(s) + a * np.cosh(s)
+gains = slope / (sqrt(2) * u)
+errors = initial_deg * u / u[0]
 
 print("t (s)  gain (1/s)  error (deg)")
-for t in (0, duration_s / 2, duration_s):
-    s = (duration_s - t) / sqrt(2)
-    slope = sinh(s) + a * cosh(s)
-    gain = slope / (sqrt(2) * u(s))
-    error = initial_deg * u(s) / u(duration_s / sqrt(2))
+for t, gain, error in zip(times, gains, errors):
     print(f"{t:5.1f}  {gain:10.3f}  {error:11.3f}")
 ```
 

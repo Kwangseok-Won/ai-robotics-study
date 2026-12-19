@@ -1176,22 +1176,35 @@ $$
 
 </details>
 
+## Babylon.js와 CesiumJS로 비교하기
+
+1. 길이 1 m인 팔의 끝 2 cm를 확대합니다. 회전축은 화면 밖에 있고 보라색 점이 목표 0°입니다. 처음 오차는 4°입니다. 끝 가중치를 0에서 2로 바꿔 보세요. 파란 팔의 끝이 빨간 기준선의 왼쪽 끝에 오면 LQR과의 각도 차이가 0°입니다.
+2. **Babylon.js**에서 시점을 돌린 뒤 **CesiumJS**로 바꿔 주황색 점의 위치를 비교하세요.
+
+<SpatialLab lesson="lqr-mpc" />
+
 ## Python으로 직접 실행하기
 
 **Python 코드**를 펼쳐 **실행**을 누르세요. **편집**을 누르면 값을 바꿔 다시 실행할 수 있습니다.
 두 구간을 내다볼 때 끝 가중치 `terminal_weight`를 0에서 2로 바꿔 보세요. 첫 명령이 약 −1.3333°에서 무한 구간 LQR과 같은 −2°로 바뀝니다.
 
+NumPy의 `np.linalg.solve`로 오차가 1°일 때 비용이 가장 작은 두 입력을 구하고, 첫 입력의 부호를 바꿔 첫 이득을 얻습니다.
+
 ```python title="content/lessons/code/lqr-mpc.py"
 # Change the terminal weight to compare two-step MPC with infinite-horizon LQR.
+import numpy as np
+
 error_deg = 4.0
 input_weight = 2.0
 terminal_weight = 0.0
 
-# Compute the gains backward from the end of the plan.
-last_gain = terminal_weight / (input_weight + terminal_weight)
-next_weight = 1 + input_weight * last_gain
-first_gain = next_weight / (input_weight + next_weight)
+# Set both derivatives of the two-step cost to zero for a 1-degree error.
+r, p = input_weight, terminal_weight
+matrix = np.array([[1 + r + p, p], [p, r + p]])
+moves = np.linalg.solve(matrix, [-1 - p, -p])
 
+# Scale the plan by the measured error and apply only the first move.
+first_gain = -moves[0]
 command_deg = -first_gain * error_deg
 print(f"First gain = {first_gain:.4f}")
 print(f"First move = {command_deg:.4f} deg")

@@ -1,20 +1,21 @@
 # Compare the joint error with different terminal weights.
-from math import cosh, sinh, sqrt
+from math import sqrt
+
+import numpy as np
 
 initial_deg = 4.0
 duration_s = 2.0
 terminal_weight = 0.0
 a = terminal_weight / sqrt(2)
 
-
-def u(s):
-    return cosh(s) + a * sinh(s)
-
+# Evaluate the start, midpoint and end of the same plan together.
+times = np.linspace(0, duration_s, 3)
+s = (duration_s - times) / sqrt(2)
+u = np.cosh(s) + a * np.sinh(s)
+slope = np.sinh(s) + a * np.cosh(s)
+gains = slope / (sqrt(2) * u)
+errors = initial_deg * u / u[0]
 
 print("t (s)  gain (1/s)  error (deg)")
-for t in (0, duration_s / 2, duration_s):
-    s = (duration_s - t) / sqrt(2)
-    slope = sinh(s) + a * cosh(s)
-    gain = slope / (sqrt(2) * u(s))
-    error = initial_deg * u(s) / u(duration_s / sqrt(2))
+for t, gain, error in zip(times, gains, errors):
     print(f"{t:5.1f}  {gain:10.3f}  {error:11.3f}")

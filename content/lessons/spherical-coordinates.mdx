@@ -218,14 +218,23 @@ $$
 
 </details>
 
+## Babylon.js와 CesiumJS로 비교하기
+
+1. 길이 4 m인 파란 팔이 수직축을 중심으로 초당 30°씩 회전합니다. 위쪽 축에서 잰 극각을 바꾸며 청록색 원의 반지름과 팔 끝의 속력을 비교하세요.
+2. **Babylon.js**에서 시점을 돌린 뒤 **CesiumJS**로 바꿔 주황색 점의 위치를 비교하세요.
+
+<SpatialLab lesson="spherical-coordinates" />
+
 ## Python으로 직접 실행하기
 
 **Python 코드**를 펼쳐 **실행**을 누르세요. **편집**을 누르면 값을 바꿔 다시 실행할 수 있습니다.
 팔 길이를 4 m로 두고 `phi_deg`를 30에서 90으로 바꿔 봅니다. 수평 반지름이 2 m에서 4 m로 늘면서 속력도 1.0472 m/s에서 2.0944 m/s로 증가합니다.
 
+NumPy의 `np.deg2rad`로 두 각도를 한 번에 라디안으로 바꾸고 수평 반지름에 방향 벡터를 곱해 x좌표와 y좌표를 구합니다.
+
 ```python title="content/lessons/code/spherical-coordinates.py"
 # Tilt the arm while keeping its length and turn rate fixed.
-from math import cos, radians, sin
+import numpy as np
 
 rho_m = 4
 theta_deg = 60
@@ -235,13 +244,11 @@ turn_deg_per_s = 30
 if rho_m < 0 or not 0 <= phi_deg <= 180:
     raise ValueError("Use rho >= 0 and a polar angle from 0 to 180 degrees.")
 
-theta = radians(theta_deg)
-phi = radians(phi_deg)
-radius = 0 if phi_deg == 180 else rho_m * sin(phi)
-x = radius * cos(theta)
-y = radius * sin(theta)
-z = rho_m * cos(phi)
-speed = radius * abs(radians(turn_deg_per_s))
+theta, phi = np.deg2rad([theta_deg, phi_deg])
+radius = 0 if phi_deg == 180 else rho_m * np.sin(phi)
+x, y = radius * np.array([np.cos(theta), np.sin(theta)])
+z = rho_m * np.cos(phi)
+speed = radius * abs(np.deg2rad(turn_deg_per_s))
 
 print(f"Horizontal radius = {radius:.4f} m")
 print(f"P = ({x:.4f}, {y:.4f}, {z:.4f}) m")

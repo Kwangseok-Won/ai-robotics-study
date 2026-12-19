@@ -336,8 +336,9 @@ function EditorPanel({
             <span role="status">{runner.result.status}</span>
           </div>
           <p>
-            첫 실행 때 Pyodide를 받습니다(압축 전 약 13 MB). 매번 새로 시작하며
-            수정한 코드는 새로고침하면 사라집니다. 신뢰하는 코드만 실행하세요.{" "}
+            첫 실행 때 Pyodide(약 13.5 MB)를 받고, NumPy를 쓰면 약 3 MB를 더
+            받습니다(압축 전). 매번 새로 시작하며 수정한 코드는 새로고침하면
+            사라집니다. 신뢰하는 코드만 실행하세요.{" "}
             <a
               href={baseUrl + "pyodide/pyodide-notices.txt"}
               target="_blank"

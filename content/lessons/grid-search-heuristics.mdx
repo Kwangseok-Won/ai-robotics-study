@@ -408,13 +408,24 @@ wavefront는 목표까지 어떻게 갈지 알려 주고, 거리 변환은 지�
 그림 10.10(c)의 왼쪽 아래 출발점(start)에서 굵은 선을 따라가 보십시오.
 경로는 아래쪽 가장자리($\theta_2 = 0$)를 넘어 위쪽 가장자리($\theta_2 = 2\pi$)에서 이어지고, 회색 장애물을 돌아 목표(goal)에 닿습니다.
 
+## Babylon.js와 CesiumJS로 비교하기
+
+1. 장애물 없이 첫째 joint를 50°로 고정하고 둘째 joint의 출발 각도를 300°에서 350°로 바꾸세요. 보라색 목표까지 한 칸에 10°씩 움직일 때 청록색 지름길과 회색 우회로를 비교하세요.
+2. **Babylon.js**에서 시점을 돌린 뒤 **CesiumJS**로 바꿔 주황색 점의 위치를 비교하세요.
+
+<SpatialLab lesson="grid-search-heuristics" />
+
 ## Python으로 직접 실행하기
 
 **Python 코드**를 펼쳐 **실행**을 누르세요. **편집**을 누르면 값을 바꿔 다시 실행할 수 있습니다.
 목표를 60°에 두고 출발 각도 `start_deg`를 300에서 350으로 바꿔 보세요. 정사각형에서는 거리가 24칸에서 29칸으로 늘지만, 토러스에서는 0°를 지나갈 수 있어 12칸에서 7칸으로 줄어듭니다.
 
+NumPy의 `np.mod`로 양방향의 칸 수를 한 바퀴 안으로 줄이고 `np.min`으로 더 짧은 거리를 고릅니다.
+
 ```python title="content/lessons/code/grid-search-heuristics.py"
 # Compare two ways to count steps from one joint angle to another.
+import numpy as np
+
 start_deg = 300
 goal_deg = 60
 step_deg = 10
@@ -427,11 +438,12 @@ if start_deg % step_deg or goal_deg % step_deg:
 cells = 360 // step_deg
 start = (start_deg % 360) // step_deg
 goal = (goal_deg % 360) // step_deg
-direct = abs(start - goal)
-wrapped = cells - direct
+# On a torus, count steps around the circle in both directions.
+turns = np.array([goal - start, start - goal])
+steps = np.mod(turns, cells)
 
-print(f"Square grid = {direct} steps")
-print(f"Torus = {min(direct, wrapped)} steps")
+print(f"Square grid = {abs(start - goal)} steps")
+print(f"Torus = {np.min(steps)} steps")
 ```
 
 ## Octave와 Scilab으로 확인하기

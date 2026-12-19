@@ -1,0 +1,56 @@
+import { expect, it } from "vitest"
+import { sensing } from "../src/spatial-sensing"
+
+it("projects the raised cube corner onto a plane 1 m east of the camera", () => {
+  const vision = sensing["robot-vision"]
+  const near = vision.at(2)
+  expect(near.focus).toEqual([2, 0.25, 0.5])
+  expect(near.dots.find((d) => d.tone === "blue")?.at).toEqual([1, 0.125, 0.65])
+  expect(near.result).toContain("(257.50, 315.00)")
+  expect(vision.at(4).result).toContain("(288.75, 277.50)")
+})
+
+it("intersects the detected apple ray with the selected height", () => {
+  const apple = sensing["yolo-robot-arm"]
+  expect(apple.at(0.04).focus[2]).toBeCloseTo(0.04, 12)
+  expect(apple.at(0.04).result).toContain("8.5 mm")
+  expect(apple.at(0).result).toContain("45.2 mm")
+})
+
+it("moves the corrected estimate toward the prediction as noise grows", () => {
+  const filter = sensing["kalman-filter"]
+  expect(filter.at(0.5).focus[0]).toBeCloseTo(3.2, 12)
+  expect(filter.at(1).focus[0]).toBeCloseTo(3.5, 12)
+})
+
+it("flips the 95% ellipse and the accepted observation with correlation", () => {
+  const gate = sensing.mahalanobis
+  expect(gate.at(0.8).result).toContain("A 1.11 (유지) · B 10.00 (제외)")
+  expect(gate.at(-0.8).result).toContain("A 10.00 (제외) · B 1.11 (유지)")
+  expect(gate.at(0.8).focus[1]).toBeCloseTo(
+    1 + 0.16 * Math.sqrt(-2 * Math.log(0.05)),
+    12
+  )
+})
+
+it("distinguishes the two most likely particles from their weighted mean", () => {
+  const particles = sensing["particle-filter"]
+  expect(particles.at(3).result).toContain("96.47% (3 m)")
+  const tied = particles.at(5)
+  expect(
+    tied.dots.filter((d) => d.tone === "violet").map((d) => d.at[0])
+  ).toEqual([4, 6])
+  expect(tied.focus[0]).toBeCloseTo(5, 12)
+})
+
+it("changes the inferred position of unseen B when observing A", () => {
+  expect(sensing.slam.at(3).focus).toEqual([8.25, 0, 0])
+  expect(sensing.slam.at(4).focus).toEqual([8, 0, 0])
+  expect(sensing.slam.at(5).focus).toEqual([7.75, 0, 0])
+})
+
+it("stalls at the local minimum or reaches the goal as the gap opens", () => {
+  const field = sensing["virtual-potential-fields"]
+  expect(field.at(0.6).focus[0]).toBeCloseTo(3.1, 5)
+  expect(Math.abs(field.at(1.2).focus[0] - 8.1)).toBeLessThan(0.01)
+})
