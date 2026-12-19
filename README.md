@@ -33,7 +33,9 @@ Modern Robotics(Northwestern University)와 Deep Learning(deeplearningbook.org)�
 - 회전과 강체 운동의 행렬 지수(matrix exponential): `content/lessons/matrix-exponential.mdx`
 - 로봇 비전(robot vision)과 카메라 기하: `content/lessons/robot-vision.mdx`
 - YOLO 객체 검출(object detection)과 로봇 팔의 역기구학(inverse kinematics): `content/lessons/yolo-robot-arm.mdx`
-- 17개 수업의 본문에서 **MuJoCo 불러오기**를 누르면 WebAssembly 엔진이 실행됩니다. [3R 실습](content/lessons/mujoco-wasm.mdx)에서는 세 joint의 목표 각도를 바꿉니다. [YOLO 수업](https://kwangseok-won.github.io/ai-robotics-study/docusaurus/lessons/yolo-robot-arm/#mobile-rrrp-arm)에서는 저장한 검출 결과로 RRRP 팔을 움직입니다. 나머지 실습에서는 회전, 센서 관측, 충돌, 마찰과 제어를 수업의 계산과 비교합니다.
+- [행렬식과 그레이디언트](content/lessons/determinant-gradient.mdx)에서는 같은 점에서의 예측과 실제 변화, 2R 팔이 만들 수 있는 속도를 비교합니다.
+- [노름과 확률](content/lessons/norm-softmax.mdx)에서는 거리의 세 기준과 분류 점수의 해석을 살피고 센서 관측을 지도에 반영합니다.
+- 19개 수업의 본문에서 **MuJoCo 불러오기**를 누르면 WebAssembly 엔진이 실행됩니다. [3R 실습](content/lessons/mujoco-wasm.mdx)에서는 세 joint의 목표 각도를 바꿉니다. [YOLO 수업](https://kwangseok-won.github.io/ai-robotics-study/docusaurus/lessons/yolo-robot-arm/#mobile-rrrp-arm)에서는 저장한 검출 결과로 RRRP 팔을 움직입니다. 나머지 실습에서는 회전, 센서 관측, 충돌, 마찰과 제어를 수업의 계산과 비교합니다.
 - [Riccati 방정식 실습](content/lessons/riccati.mdx)은 접선의 기울기에서 출발합니다. Brown 대학교의 예제에서 분모가 처음 0이 될 때 해가 어떻게 변하는지 확인합니다. 종료까지 남은 시간에 따라 제어 이득이 달라지는 이유를 살펴보고, MuJoCo로 회전 joint의 움직임을 확인합니다.
 - [극좌표 실습](content/lessons/polar-coordinates.mdx)에서는 센서가 읽은 거리와 방향을 월드 좌표로 바꾸고, 로봇의 광선이 벽에 닿는 범위를 찾습니다.
 - [마할라노비스 거리 실습](content/lessons/mahalanobis.mdx)에서는 같은 거리에서 발견한 표지 두 개 중 어느 쪽을 지도와 연결할지 오차 타원과 3D 확률밀도로 비교합니다.
@@ -66,7 +68,9 @@ GitHub Pages에서는 기기 안에서 검색하므로 검색어가 서버로 �
 
 두 사이트에서 링크나 그림에 마우스를 잠시 올리거나 **Tab** 키로 초점을 옮기면 미리보기가 열립니다. 휴대폰에서는 링크를 길게 누르거나 링크가 없는 그림을 한 번 누릅니다. 링크를 짧게 누르면 바로 이동합니다. **닫기**나 **Esc** 키로 닫을 수 있습니다. [Floating UI](https://floating-ui.com/docs/react)가 화면 안에서 미리보기 위치를 조절합니다. 수업 요약과 외부 자료 설명은 빌드할 때 수업 원문과 `content/lessons/sources.md`에서 가져옵니다. 미리보기를 위해 외부 웹 페이지를 요청하지 않습니다.
 
-수식은 [MathJax](https://www.mathjax.org/)로 빌드할 때 SVG로 변환합니다. 목차 미리보기에서도 본문의 수식을 읽을 수 있습니다. 별도 줄에 표시된 식을 누르거나 **Tab** 키로 이동한 뒤 **Enter** 키를 누르면 수식이 확대됩니다. **복사**를 누르면 TeX 원문을 가져올 수 있습니다. [학습 안내](content/lessons/intro.md)의 식 (4.3)으로 연습할 수 있습니다.
+수업 목차에서 [수식과 기호 읽기](https://kwangseok-won.github.io/ai-robotics-study/docusaurus/lessons/norm-softmax/#math-guide)를 고르면 대표 식에 숫자를 대입하는 과정과 기호표가 나옵니다. 별도 줄에 표시된 식을 누르거나 **Tab** 키로 이동한 뒤 **Enter** 키를 누르면 수식이 확대됩니다. **이 수업의 기호**를 펼치면 읽던 위치에서 기호표를 다시 볼 수 있습니다. **복사**를 누르면 TeX 원문을 가져올 수 있습니다. [학습 안내](content/lessons/intro.md)의 식 (4.3)으로 연습할 수 있습니다.
+
+수식은 [MathJax](https://www.mathjax.org/)로 빌드할 때 SVG로 변환합니다. 목차 미리보기에서도 본문의 수식을 읽을 수 있습니다. 새 수업에서도 기호표의 두 열에 **기호**와 **이 수업에서의 뜻**이라는 머리글을 붙이면 확대 창에서 같은 표를 사용합니다.
 
 push한 뒤 사이트에 반영되기까지 몇 분 걸립니다. 진행 상황은 저장소의 Actions 탭이나 다음 명령으로 봅니다.
 

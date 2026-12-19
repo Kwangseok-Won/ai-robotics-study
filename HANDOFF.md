@@ -2,6 +2,20 @@
 
 마지막 갱신: 2026-12-15 16:40 KST. 작업자: Claude Code 클라우드 세션.
 
+## 수업별 수식과 기호 읽기 (2026-12-19)
+
+수학 보충 수업 두 편을 포함한 19개 수업에 대표 식의 풀이와 기호표를 넣었습니다. 본문에서 같은 문자를 다른 뜻으로 쓸 때는 해당 식 옆에서 설명합니다. 예를 들어 [카메라](https://kwangseok-won.github.io/ai-robotics-study/lessons/robot-vision/#math-guide)와 [칼만 필터](https://kwangseok-won.github.io/ai-robotics-study/lessons/kalman-filter/#math-guide)에서 K의 뜻이 다릅니다.
+
+두 사이트에서 수식 확대 창의 **이 수업의 기호**를 펼치면 본문 기호표를 볼 수 있습니다. 표의 두 열에 **기호**와 **이 수업에서의 뜻**이라는 머리글을 붙입니다. 검색과 목차에서는 각 수업의 **수식과 기호 읽기**로 연결합니다.
+
+## 수학 보충 수업 두 편 (2026-12-19)
+
+[행렬식과 그레이디언트](content/lessons/determinant-gradient.mdx)에서는 정사각형의 넓이, 비용의 1차 근사와 2R 팔의 속도를 다룹니다. Modern Robotics 2017년 5월 공개본 172쪽과 174쪽의 원본 그림 두 개를 실었습니다. 교재의 GNU Octave 코드로 15개 자세를 확인하고, MuJoCo로 361개 자세에서 자코비안의 두 열을 측정합니다.
+
+[노름과 확률](content/lessons/norm-softmax.mdx)에서는 같은 오차를 세 가지 노름으로 잽니다. 그리스 문자 24개를 표로 모았습니다. 소프트맥스의 온도와 점수의 공통 이동량을 조절하고 MuJoCo 거리 센서의 관측을 점유 확률로 바꿉니다. 거리는 엔진이 한 번 계산합니다. 관측 횟수를 바꿀 때는 조건부 독립인 관측이 같은 결과를 반복했다고 가정합니다.
+
+원본 보고서 파일은 저장소에 넣지 않았습니다. 각 수업에 넣은 GNU Octave와 Scilab 예제의 출력은 서로 일치합니다. 두 사이트에서 320px와 390px 터치 화면, 1280px 화면을 검사했습니다. 표를 정렬한 직후에도 머리글의 글자가 잘 보이도록 색 대비를 높였습니다.
+
 ## 수업 문단의 영문 주소 (2026-12-19)
 
 두 사이트의 본문 제목, 목차, 검색 결과와 링크 미리보기가 같은 영문 주소를 사용합니다. 예를 들어 [RRRP 로봇 팔](https://kwangseok-won.github.io/ai-robotics-study/docusaurus/lessons/yolo-robot-arm/#rrrp-arm)의 주소는 `#rrrp-arm`입니다. 한글로 저장한 기존 북마크도 원래 문단으로 연결됩니다.

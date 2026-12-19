@@ -26,6 +26,8 @@ import { SVG_DECIMALS } from "../src/svg-number"
 // These models use none of the Math methods patched below. Importing the
 // whole kinematics package used to count an unrelated Math.tan in friction.ts.
 const ARITHMETIC_SVG = {
+  AreaLab: async () => (await import("../src/area-lab")).AreaLab,
+  NormLab: async () => (await import("../src/norm-probability")).NormLab,
   RiccatiPoles: async () => (await import("../src/riccati-poles")).RiccatiPoles,
   LqrFeedback: async () => (await import("../src/lqr-feedback")).LqrFeedback,
   JointLqg: async () => (await import("../src/joint-lqg")).JointLqg,
@@ -38,6 +40,11 @@ const ARITHMETIC_SVG = {
 /** The widgets that draw SVG, by the names the lessons use. */
 const WIDGETS: Record<string, () => Promise<ComponentType>> = {
   ...ARITHMETIC_SVG,
+  GradientLab: async () => (await import("../src/gradient-lab")).GradientLab,
+  ManipulabilityLab: async () =>
+    (await import("../src/manipulability-lab")).ManipulabilityLab,
+  ProbabilityLab: async () =>
+    (await import("../src/norm-probability")).ProbabilityLab,
   RiccatiFlow: async () => (await import("../src/riccati-flow")).RiccatiFlow,
   RiccatiClock: async () => (await import("../src/riccati-clock")).RiccatiClock,
   Planar3RArm: async () => (await import("../src/planar-3r-arm")).Planar3RArm,

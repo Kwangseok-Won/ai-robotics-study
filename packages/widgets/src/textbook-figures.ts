@@ -18,6 +18,8 @@ import figure316 from "./modern-robotics/figure-3-16.webp"
 import figure320 from "./modern-robotics/figure-3-20.webp"
 import figure41 from "./modern-robotics/figure-4-1.webp"
 import figure412 from "./modern-robotics/figure-4-12.webp"
+import figure51 from "./modern-robotics/figure-5-1.webp"
+import figure53 from "./modern-robotics/figure-5-3.webp"
 import figure61a from "./modern-robotics/figure-6-1a.webp"
 import figure61b from "./modern-robotics/figure-6-1b.webp"
 import figure67 from "./modern-robotics/figure-6-7.webp"
@@ -211,6 +213,22 @@ export const figures = {
       width: 780,
       height: 686,
       alt: "연습문제 4.2의 홈 자세. 수평 링크 ℓ₁과 ℓ₂는 y₀ 방향으로 펴져 있고, 끝의 좌표계 {b}는 기준 좌표계 {0}보다 ℓ₀만큼 높습니다. 직동 joint 4의 양의 방향은 위쪽입니다.",
+    },
+  ]),
+  "5.1": modernRobotics("그림 5.1", 172, [
+    {
+      image: figure51,
+      width: 1168,
+      height: 436,
+      alt: "왼쪽은 2R 로봇 팔의 링크 길이와 두 각도입니다. 오른쪽에서 첫째 joint만 돌리면 끝점 속도는 J₁ 방향, 둘째 joint만 돌리면 J₂ 방향입니다. 회전 방향이 바뀌면 화살표도 반대가 됩니다.",
+    },
+  ]),
+  "5.3": modernRobotics("그림 5.3", 174, [
+    {
+      image: figure53,
+      width: 1300,
+      height: 1060,
+      alt: "두 joint의 각속도로 그린 왼쪽 단위원이 오른쪽의 두 끝점 속도 타원으로 바뀝니다. 팔을 펴면 타원이 가늘고 팔을 굽히면 더 둥글어집니다.",
     },
   ]),
   "6.1": modernRobotics("그림 6.1", 220, [

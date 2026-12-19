@@ -92,6 +92,40 @@ function prose(node: Node, formulas?: Formula[]): string {
   return Array.from(node.childNodes, (child) => prose(child, formulas)).join("")
 }
 
+function withFormulas(
+  text: string,
+  formulas: Formula[],
+  index = 0
+): Description {
+  if (!text.includes(mathSlot)) return text
+  const [first, ...rest] = text.split(mathSlot)
+  const parts: (string | Formula)[] = [first!]
+  for (const part of rest) {
+    const formula = formulas[index++]
+    if (!formula) return ""
+    parts.push(formula, part)
+  }
+  return parts
+}
+
+// Unlike link previews, definitions must include every sentence and symbol.
+export function readLessonSymbols(target: Element) {
+  function cell(node: Element) {
+    const formulas: Formula[] = []
+    return withFormulas(prose(node, formulas), formulas)
+  }
+  const table = target
+    .closest("article")
+    ?.querySelector<HTMLTableElement>("table[data-math-guide]")
+  const rows = []
+  for (const row of Array.from(table?.tBodies[0]?.rows ?? [])) {
+    const [symbol, meaning] = Array.from(row.cells)
+    if (symbol && meaning)
+      rows.push({ symbol: cell(symbol), meaning: cell(meaning) })
+  }
+  return rows
+}
+
 export function previewExcerpt(
   text: string,
   formulas: Formula[],
@@ -117,17 +151,8 @@ export function previewExcerpt(
     result += (result ? " " : "") + sentence
     if (result.length >= 70) break
   }
-  const excerpt = concise(result)
-  if (!excerpt.includes(mathSlot)) return excerpt
-  let index = sentences.slice(0, start).join("").split(mathSlot).length - 1
-  const [first, ...rest] = excerpt.split(mathSlot)
-  const parts: (string | Formula)[] = [first!]
-  for (const part of rest) {
-    const formula = formulas[index++]
-    if (!formula) return ""
-    parts.push(formula, part)
-  }
-  return parts
+  const index = sentences.slice(0, start).join("").split(mathSlot).length - 1
+  return withFormulas(concise(result), formulas, index)
 }
 
 function textOf(node: Element | null, citation?: string) {

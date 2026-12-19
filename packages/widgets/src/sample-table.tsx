@@ -204,6 +204,7 @@ export default function SampleTable({
           background: #c9e2fc;
         }
         .summary button[aria-current],
+        .summary th[aria-sort] button:hover,
         .summary button:hover {
           background: #175dac;
           color: white;

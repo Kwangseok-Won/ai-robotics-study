@@ -33,6 +33,8 @@ export const experiments = {
   mahalanobis: observations,
   "polar-coordinates": sensors,
   riccati: () => import("./mj-riccati"),
+  "determinant-gradient": () => import("./mj-math"),
+  "norm-softmax": () => import("./mj-math"),
 }
 
 export type ExperimentLesson = keyof typeof experiments

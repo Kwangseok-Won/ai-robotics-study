@@ -11,6 +11,13 @@ description: 수업을 만들 때 참고한 사이트를 도메인별로 모으�
 새 도메인을 수업에 쓰면 이 명단에 추가합니다.
 어떤 사이트를 쓸 수 있는지는 저장소의 `AGENTS.md`에 있는 Sources 절이 정합니다.
 
+## 수학 보충 수업의 자료
+
+학습자가 제공한 두 보고서의 Markdown과 PDF를 대조했습니다. 실습에서 사용하는 그림과 계산 예제는 수업 안에 넣었습니다.
+
+- [행렬식과 그레이디언트](/lessons/determinant-gradient)는 「행렬식과 그레이디언트 그리고 다변수 함수」 1절부터 9절까지의 예제와 Modern Robotics 5장 도입부, 5.4절을 사용합니다. 2R 팔의 자코비안은 교재 코드와 MuJoCo의 속도 센서로 각각 확인합니다. 외력이 만드는 토크와 정지 상태를 유지하는 모터 토크의 부호를 구분했습니다.
+- [노름과 그리스 문자](/lessons/norm-softmax)는 「노름 그리스 문자 소프트맥스와 시그모이드」 1절부터 13절까지를 참고했습니다. 표준편차와 분산, 손실에서 두 항을 빼는 순서, 온도에 따른 미분 계수를 설명합니다. 점유 확률은 사전확률과 관측의 조건부 독립 가정을 밝힌 뒤 구합니다.
+
 ## 찾는 순서
 
 1. 교재의 해당 절을 끝까지 읽습니다. 교재는 Modern Robotics와 Deep Learning(deeplearningbook.org 웹판과 그 PDF 인쇄본)입니다.
@@ -388,7 +395,7 @@ description: 수업을 만들 때 참고한 사이트를 도메인별로 모으�
 - 2026년 12월 19일 [TanStack Table의 에이전트 스킬](https://tanstack.com/table/latest/docs/agent-skills)과 [TanStack Charts의 그래프 작성 지침](https://tanstack.com/charts/latest/docs/guides/ai-authoring)을 curl로 읽고 설치된 패키지와 대조했습니다. [LQR과 MPC](/lessons/lqr-mpc), [Riccati 방정식](/lessons/riccati)에서 Table 9.3.1은 주요 시점을 정렬하고 Charts 1.5.1은 모든 시점을 시간순으로 그립니다. 두 모델의 차이는 반올림하기 전에 구합니다.
 - 같은 날 [AG Grid의 React 스킬 안내](https://www.ag-grid.com/react-data-grid/skills/)와 [Community 패키지](https://www.npmjs.com/package/ag-grid-community)를 확인했습니다. npm 소개 페이지는 자동 요청을 차단해 [공식 배포 기록](https://registry.npmjs.org/ag-grid-community/37.0.0)과 배포 파일로 버전과 라이선스를 확인했습니다. 전체 표에는 MIT 라이선스로 제공되는 AG Grid Community 37.0.0을 사용합니다. 첫 열의 검색은 전체 표에만 적용됩니다.
 
-- 실습 수업 17개에서는 현재 조건에서 계산한 값을 같은 표와 그래프로 비교합니다. 학습 안내와 용어집, 이 페이지에서는 본문의 표에서 값을 가져옵니다.
+- 실습 수업 19개에서는 현재 조건에서 계산한 값을 같은 표와 그래프로 비교합니다. 학습 안내와 용어집, 이 페이지에서는 본문의 표에서 값을 가져옵니다.
 
 ### floating-ui.com
 

@@ -23,6 +23,10 @@ import { CartLqr } from "@workspace/widgets/cart-lqr"
 import { JointLqg } from "@workspace/widgets/joint-lqg"
 import { LqrSplit } from "@workspace/widgets/lqr-split"
 import { LqrHorizon } from "@workspace/widgets/lqr-horizon"
+import { AreaLab } from "@workspace/widgets/area-lab"
+import { GradientLab } from "@workspace/widgets/gradient-lab"
+import { ManipulabilityLab } from "@workspace/widgets/manipulability-lab"
+import { NormLab, ProbabilityLab } from "@workspace/widgets/norm-probability"
 import { RiccatiFlow } from "@workspace/widgets/riccati-flow"
 import { RiccatiPoles } from "@workspace/widgets/riccati-poles"
 import { RiccatiClock } from "@workspace/widgets/riccati-clock"
@@ -81,6 +85,11 @@ export const mdxComponents: MDXComponents = {
   h6: heading("h6"),
   LessonCode,
   ReferenceData,
+  AreaLab,
+  GradientLab,
+  ManipulabilityLab,
+  NormLab,
+  ProbabilityLab,
   MujocoLab: () => <MujocoLab baseUrl={`${process.env.BASE_PATH ?? ""}/`} />,
   MujocoExperiment: ({ lesson }: { lesson: ExperimentLesson }) => (
     <MujocoExperiment
