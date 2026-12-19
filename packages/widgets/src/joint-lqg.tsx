@@ -114,7 +114,7 @@ export function JointLqg() {
       </svg>
       <div className="gains">
         <div>
-          칼만 이득 <b>L = {step.kalmanGain.toFixed(2)}</b>
+          Kalman gain <b>L = {step.kalmanGain.toFixed(2)}</b>
         </div>
         <div>
           제어 이득 <b>K = {step.controlGain.toFixed(2)}</b>
