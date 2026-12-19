@@ -6,6 +6,16 @@ import GithubSlugger from "github-slugger"
 // Keep these public names stable even when the Korean wording changes.
 const names = new Map(
   Object.entries({
+    "실습-1-같은-점을-위와-옆에서-보기": "two-views",
+    "직교좌표로-바꾸기": "cylindrical-to-cartesian",
+    "하나를-고정하면-어떤-면이-생길까요": "coordinate-surfaces",
+    "실습-2-직교좌표에서-방향-되찾기": "cartesian-to-cylindrical",
+    "같은-방향이-두-각도로-보이는-이유": "equivalent-angles",
+    "실습-3-같은-각도로-돌-때-팔-끝의-속력-비교하기": "tip-speed",
+    "원을-따라간-거리와-두-점-사이-거리": "arc-and-chord",
+    "속도-화살표는-어느-방향일까요": "velocity-components",
+    "mujoco에서-rpp-팔-움직이기": "mujoco-rpp",
+    "축-위에서-잃는-움직임": "on-axis",
     "1-m의-차이-중-얼마나-반영할까요": "kalman-gain",
     "1단계-두-값의-차이를-얼마나-반영할까": "measurement-update",
     "2r-로봇-팔의-c-space는-토러스입니다": "two-link-torus",

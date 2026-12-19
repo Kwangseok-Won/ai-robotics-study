@@ -2,6 +2,10 @@
 
 마지막 갱신: 2026-12-15 16:40 KST. 작업자: Claude Code 클라우드 세션.
 
+## 원통좌표로 로봇 팔의 위치와 속력 구하기 (2026-12-19)
+
+[원통좌표 실습](content/lessons/cylindrical-coordinates.mdx)은 극좌표 수업에서 본 표지에 높이를 더합니다. 위에서 본 그림과 세로 단면을 비교하고, 3D에서 좌표 하나씩을 고정합니다. MuJoCo에서는 RPP 로봇 팔의 반지름을 바꿔 End-effector의 속력을 확인합니다.
+
 ## Husky로 Git 훅 관리 (2026-12-19)
 
 [README 2.3절](README.md#23-커밋과-pr-검사)에 설치와 확인 방법을 정리했습니다. 개발 환경에서 `pnpm install`을 실행하면 Husky가 Git 훅을 연결합니다. 검사 항목은 [pre-commit 설정](.pre-commit-config.yaml)에서 관리합니다. CI와 별도 Git 훅을 쓰는 환경은 자동 설치에서 제외합니다.

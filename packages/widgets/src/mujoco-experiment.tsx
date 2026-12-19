@@ -32,6 +32,7 @@ export const experiments = {
   "non-euclidean": hinge,
   mahalanobis: observations,
   "polar-coordinates": sensors,
+  "cylindrical-coordinates": () => import("./mj-cylindrical"),
   riccati: () => import("./mj-riccati"),
   "determinant-gradient": () => import("./mj-math"),
   "norm-softmax": () => import("./mj-math"),
