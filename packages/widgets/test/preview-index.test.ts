@@ -12,7 +12,7 @@ it("uses lesson metadata and indexes a linked section by decoded slug", () => {
   const { lessons, sources } = buildPreviewIndex(directory)
   expect(lessons[""]?.title).toBe("학습 안내")
   expect(lessons["grid-search-heuristics"]?.description).toContain("A*")
-  const section = lessons["grid-search-heuristics#wavefront와-거리-변환"]
+  const section = lessons["grid-search-heuristics#wavefront-distance-transform"]
   expect(section?.title).toBe("wavefront와 거리 변환")
   expect(section?.description).toContain("목표까지의 남은 비용")
   for (const [key, entry] of Object.entries(sources)) {

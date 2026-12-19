@@ -12,6 +12,7 @@ import { CoulombFriction } from "@workspace/widgets/coulomb-friction"
 import { FrictionConeSide } from "@workspace/widgets/friction-cone-side"
 import { FrictionPyramid } from "@workspace/widgets/friction-pyramid"
 import { WrenchCone } from "@workspace/widgets/wrench-cone"
+import { LessonTitle } from "@workspace/widgets/lesson-title"
 import { LessonCode } from "@workspace/widgets/lesson-code"
 import { ReferenceData } from "@workspace/widgets/reference-data"
 import { LqrFeedback } from "@workspace/widgets/lqr-feedback"
@@ -49,6 +50,8 @@ import { ScrewMotion } from "@workspace/widgets/screw-motion"
 // and the same MDX file also renders in apps/web.
 export default {
   ...MDXComponents,
+  // The default Docusaurus heading removes IDs from page titles.
+  h1: LessonTitle,
   LessonCode,
   ReferenceData,
   MujocoLab: function MujocoLesson() {

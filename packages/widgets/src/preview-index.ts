@@ -1,7 +1,7 @@
 // Build-time only. Both front ends use the same lesson slugs and citations.
 import { readdirSync, readFileSync } from "node:fs"
 import { join } from "node:path"
-import GithubSlugger from "github-slugger"
+import { createLessonAnchors } from "./lesson-anchors.mjs"
 import matter from "gray-matter"
 import type { Paragraph } from "mdast"
 import { fromMarkdown } from "mdast-util-from-markdown"
@@ -87,12 +87,12 @@ export function buildPreviewIndex(directory: string): PreviewIndex {
   // explicitly linked from other pages.
   for (const [slug, content] of pages) {
     if (![...targets].some((key) => key.startsWith(slug + "#"))) continue
-    const slugger = new GithubSlugger()
+    const anchorFor = createLessonAnchors()
     const { children } = fromMarkdown(content)
     for (const [i, node] of children.entries()) {
       if (node.type !== "heading") continue
       const title = toString(node)
-      const key = slug + "#" + slugger.slug(title)
+      const key = slug + "#" + anchorFor(title, node.depth).id
       if (!targets.has(key)) continue
       const next = children[i + 1]
       const summary = next?.type === "paragraph" && excerpt(next)

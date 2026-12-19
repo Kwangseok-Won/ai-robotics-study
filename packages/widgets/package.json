@@ -9,6 +9,7 @@
     "./remark-lesson-code": "./src/remark-lesson-code.ts",
     "./remark-lesson-data": "./src/remark-lesson-data.ts",
     "./remark-lesson-figures": "./src/remark-lesson-figures.ts",
+    "./remark-lesson-headings": "./src/remark-lesson-headings.ts",
     "./*": "./src/*.tsx"
   },
   "scripts": {

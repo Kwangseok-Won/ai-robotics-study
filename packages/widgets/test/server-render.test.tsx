@@ -102,6 +102,10 @@ const DRAWS_NO_SVG: Record<string, () => Promise<ReactElement>> = {
       />
     )
   },
+  LessonTitle: async () => {
+    const { LessonTitle } = await import("../src/lesson-title")
+    return <LessonTitle id="lesson-title">로봇 팔</LessonTitle>
+  },
   LessonCode: async () => {
     const { LessonCode } = await import("../src/lesson-code")
     return <LessonCode language="octave" path="demo.m" source="disp(1)" />
