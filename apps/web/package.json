@@ -3,6 +3,14 @@
   "version": "0.0.1",
   "type": "module",
   "private": true,
+  "browserslist": [
+    "chrome >= 111",
+    "edge >= 111",
+    "firefox >= 111",
+    "safari >= 16.4",
+    "ios_saf >= 16.4",
+    "and_chr >= 111"
+  ],
   "scripts": {
     "dev": "node ../../tools/search/build.mjs public && node ../../packages/widgets/scripts/copy-mujoco.mjs public && next dev",
     "build": "node ../../tools/search/build.mjs public && node ../../packages/widgets/scripts/copy-mujoco.mjs public && next build",

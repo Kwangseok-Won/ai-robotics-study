@@ -1,0 +1,11 @@
+{
+  "packageManager": "pnpm",
+  "workspaces": true,
+  "root": true,
+  "dep": ["prod", "dev", "optional"],
+  "reject": ["@workspace/*"],
+  "format": ["group"],
+  "upgrade": false,
+  "interactive": false,
+  "install": "never"
+}

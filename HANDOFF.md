@@ -2,6 +2,10 @@
 
 마지막 갱신: 2026-12-15 16:40 KST. 작업자: Claude Code 클라우드 세션.
 
+## 의존성과 브라우저 점검 (2026-12-19)
+
+[README 2절](README.md)에 점검 명령을 정리했습니다. `pnpm deps:check`는 선언한 버전 범위 안에서 후보를 찾습니다. `pnpm deps:latest`는 고정 버전과 주요 버전 변경도 보여 줍니다. 두 명령 모두 조회만 합니다. 사이트별 빌드 대상은 `pnpm browsers:web`과 `pnpm browsers:docs`로 확인합니다.
+
 ## Kalman gain 표기 (2026-12-19)
 
 본문과 실습 화면에서 Kalman gain으로 통일했습니다. 칼만 필터와 SLAM 수업에서는 K로 씁니다. LQG 실습에서는 Kalman gain을 L로, 제어 이득을 K로 씁니다.
