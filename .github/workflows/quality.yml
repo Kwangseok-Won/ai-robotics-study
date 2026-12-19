@@ -31,13 +31,17 @@ jobs:
           version: "0.13.9"
           python-version: "3.12"
       - run: pnpm install --frozen-lockfile
-      - name: Check only the commits introduced by the PR
+      - name: Check commit messages and files introduced by the PR
         if: github.event_name == 'pull_request'
         env:
           BASE_SHA: ${{ github.event.pull_request.base.sha }}
           HEAD_SHA: ${{ github.event.pull_request.head.sha }}
-        run: pnpm commitlint --from "$BASE_SHA" --to "$HEAD_SHA" --verbose
+        run: |
+          pnpm commitlint --from "$BASE_SHA" --to "$HEAD_SHA" --verbose
+          pnpm lint:staged --diff="$BASE_SHA...$HEAD_SHA"
       - run: uvx pre-commit@4.7.0 run --all-files
+        env:
+          SKIP: lint-staged
       - name: Reproduce the search contract and client
         run: |
           pnpm generate:api

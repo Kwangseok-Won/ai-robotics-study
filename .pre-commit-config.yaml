@@ -3,6 +3,8 @@ default_stages: [pre-commit]
 
 ci:
   autofix_prs: false
+  # The hosted app has no pnpm workspace. GitHub Actions checks the PR diff.
+  skip: [lint-staged]
 
 repos:
   - repo: https://github.com/pre-commit/pre-commit-hooks
@@ -16,6 +18,11 @@ repos:
         exclude: ^pnpm-lock\.yaml$
   - repo: local
     hooks:
+      - id: lint-staged
+        name: Check staged files with Prettier and ESLint
+        entry: pnpm run lint:staged
+        language: system
+        pass_filenames: false
       - id: commitlint
         name: Validate the commit message
         entry: pnpm exec commitlint --edit

@@ -2,6 +2,10 @@
 
 마지막 갱신: 2026-12-15 16:40 KST. 작업자: Claude Code 클라우드 세션.
 
+## 커밋할 파일 검사 (2026-12-19)
+
+[README 2.3절](README.md#23-커밋과-pr-검사)에 설치 순서를 적었습니다. 기존 pre-commit 훅으로 lint-staged를 실행합니다. Prettier는 서식을 검사하고, ESLint는 `apps/web`과 `packages/ui`에서 TypeScript와 TSX도 검사합니다. GitHub Actions에서는 PR에 포함된 파일을 검사합니다.
+
 ## 검색 API와 프로젝트 검사 (2026-12-19)
 
 기존 검색 API를 FastAPI로 옮기고, 여기서 내보낸 OpenAPI 문서로 두 사이트가 쓰는 타입과 검증 코드를 생성합니다. 커밋 검사와 공급망 검증을 추가합니다. GitHub Pages에서는 기기 안에서 검색하는 기본 설정을 유지합니다.
@@ -687,7 +691,7 @@ GNU Octave 9.4.0과 Scilab 2024.1.0의 실행 결과가 일치했습니다. 두 
 17. Deep Learning 교재의 1장과 9장 밖은 2017년 PDF 인쇄본(22번)과 지금 웹판의 문장을 아직 대조하지 않았습니다. 그 장을 수업에 쓸 때 같은 방법(문장 단위 대조, 숫자와 고유명사의 차이 확인)으로 웹판이 고친 곳을 찾고, 인용한 쪽을 명단의 쪽 대응표에 더합니다.
 18. 학습자 PC에서 turbo 2.11.13을 확인합니다(23번). main을 받은 뒤 `pnpm install`을 실행하고, `pnpm exec turbo --version`(2.11.13), `pnpm test`, `pnpm build`를 돌립니다. Windows용 turbo는 Visual C++ 재배포 패키지가 필요합니다. 이전 판이 PC에서 돌았다면 이미 설치되어 있습니다. 같은 때 사용 통계를 끄는 명령 두 개(`pnpm exec turbo telemetry disable`, `pnpm --filter web exec next telemetry disable`)를 한 번 실행합니다(24번). `pnpm exec turbo telemetry status`와 `pnpm --filter web exec next telemetry status`가 모두 `Status: Disabled`를 보여야 합니다. 이미 실행했다면 status만 봅니다.
 19. Codex Cloud 환경의 변수(environment variables)에 `TURBO_TELEMETRY_DISABLED=1`과 `NEXT_TELEMETRY_DISABLED=1`을 넣습니다(24번). Codex는 `.claude/settings.json`을 읽지 않습니다. turbo는 `scripts/install-deps.sh`가 끄지만 Next.js는 변수로만 꺼집니다. 비밀 값이 아니므로 일반 변수로 넣습니다. turbo의 `agentGuidance`(turbo가 AGENTS.md에 판별 문서 안내 블록을 쓰는 기능)는 꺼 둔 채입니다. 켤지는 학습자가 정합니다.
-20. ESLint가 TypeScript 파일을 검사하게 합니다(23번에서 찾은 문제). `packages/eslint-config/base.js`에 `.ts`, `.tsx`를 가리키는 설정을 넣고, 그 뒤에 나오는 경고를 확인해 정리합니다. 그때 `turbo/no-undeclared-env-vars` 규칙도 TypeScript 파일에 적용됩니다.
+20. 완료했습니다(2026-12-19). `packages/eslint-config/base.js`에 TypeScript 파서를 연결했습니다. `apps/web`과 `packages/ui`에서 `.ts`, `.tsx`를 포함한 27개 파일을 경고 없이 검사했습니다. `turbo/no-undeclared-env-vars`도 TypeScript 파일에 적용됩니다.
 21. 학습자 PC에서 수업 3의 기준값과 예제를 다시 실행합니다(25번). 클라우드 세션에는 Octave 11.3.0과 Scilab 2026.1.0이 없어서 apt의 Octave 8.4.0과 Scilab 2024.0.0을 썼습니다. main을 받은 뒤 `packages/kinematics` 폴더에서 Octave 11.3.0으로 `fixtures/make_camera_fixtures.m`을 실행해 `fixtures/camera.json`을 다시 만들고, `pnpm --filter @workspace/kinematics test`가 통과하는지 확인합니다. `content/lessons/code/robot_vision.m`과 `robot_vision.sce`도 실행해 수업에 실린 출력과 같은지 보고, 같으면 수업의 버전 표기를 11.3.0과 2026.1.0으로 바꿉니다.
 22. 학습자 PC의 브라우저에서 Modern Robotics 영상 Chapter 3.3.1(https://youtu.be/vlb3P7arbkU)의 길이를 확인합니다(25번). 클라우드 세션에서는 YouTube의 영상 페이지가 CAPTCHA로 막혀서, 수업 3은 위키의 영상 목록에 적힌 6분 22초를 적었습니다. 영상 목록의 길이가 YouTube보다 1초 긴 경우가 있으므로, YouTube가 6:21을 보여 주면 수업 3과 명단의 길이를 고칩니다.
 23. 선택: 코드 블록의 배경도 밝기를 따르게 할지 정합니다(25번). 지금은 Next.js 판(Shiki)과 Docusaurus 판(Prism)의 코드 블록이 정해진 배경색을 씁니다. 따르게 하려면 두 하이라이터의 색을 CSS 변수로 바꾸고, 명암비 시험(`packages/display/test/contrast.test.ts`)에 코드 색을 넣습니다.

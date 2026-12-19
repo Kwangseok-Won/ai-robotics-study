@@ -238,9 +238,19 @@ pnpm browsers:web --coverage=KR         # Estimated usage share in South Korea
 
 1.2절의 Node.js와 pnpm에 더해 uv를 준비합니다. 검색 API와 계약 테스트에는 Python 3.12 이상이 필요합니다.
 
-1. `uvx pre-commit@4.7.0 run --all-files`로 충돌 표시와 JSON, TOML, YAML 파일을 검사합니다. 자동으로 검사하려면 이 저장소에서 한 번 `uv tool install pre-commit==4.7.0`을 실행한 뒤 `pre-commit install`로 두 Git 훅을 설치합니다.
-2. 파일을 스테이징하고 `pnpm commit`을 실행하면 Commitizen이 커밋 작성을 안내합니다. 훅을 설치하면 commitlint가 제목과 본문을 검사합니다. [커밋 예시와 변경 내역, 릴리스 미리 보기](tools/release/README.md)를 참고하세요.
-3. [PR 검사](.github/workflows/quality.yml)는 새 커밋, 포맷, 타입, 테스트와 검색 계약을 확인합니다. [MegaLinter](https://megalinter.io/latest/)는 셸 스크립트와 주요 JSON 파일을 검사합니다. [pre-commit.ci](https://pre-commit.ci/#pricing)는 오픈 소스 저장소에 무료로 제공되는 별도 GitHub 앱입니다. 이 저장소의 Actions 검사는 앱을 설치하지 않아도 실행됩니다.
+처음 복제한 저장소의 루트에서 다음 명령으로 [Git 훅](.pre-commit-config.yaml)을 설치합니다. 이미 두 훅을 설치했다면 `pnpm install --frozen-lockfile`만 실행해도 새 설정이 적용됩니다.
+
+```bash
+pnpm install --frozen-lockfile
+uv tool install pre-commit==4.7.0
+uvx pre-commit install --install-hooks
+```
+
+1. `git add`로 커밋할 파일을 고릅니다. 한 파일의 일부만 고르려면 `git add -p`를 씁니다. `pnpm lint:staged`로 선택한 내용을 미리 검사할 수 있습니다.
+2. `git commit` 또는 `pnpm commit`을 실행하면 pre-commit이 충돌 표시와 JSON, TOML, YAML 파일을 검사합니다. [lint-staged](https://github.com/lint-staged/lint-staged#installation-and-setup)는 Prettier가 지원하는 파일의 서식을 검사합니다. [제외 목록](.prettierignore)을 따르며 파일을 자동으로 고치지 않습니다. `apps/web`과 `packages/ui`의 JavaScript, TypeScript, TSX 파일은 ESLint 경고가 있어도 커밋을 멈춥니다.
+3. 지적된 부분을 수정한 뒤 다시 스테이징합니다. `git diff --cached`로 커밋할 내용을 확인합니다. `commit-msg` 훅은 commitlint로 커밋 메시지를 검사합니다. [Commitizen 사용법과 릴리스 미리 보기](tools/release/README.md)를 참고하세요.
+
+[GitHub Actions](.github/workflows/quality.yml)는 PR에서 변경한 파일에 같은 검사를 적용하고 전체 서식, 린트, 타입, 테스트, 검색 계약과 정적 빌드도 확인합니다. [MegaLinter](https://megalinter.io/latest/)는 셸 스크립트와 주요 JSON 파일을 검사합니다. 별도 GitHub 앱인 [pre-commit.ci](https://pre-commit.ci/#pricing)는 오픈 소스 저장소에 무료이며, 이 앱에서는 pnpm이 필요한 lint-staged를 건너뜁니다.
 
 ### 2.4 검색 API를 변경할 때
 
