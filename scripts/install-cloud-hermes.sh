@@ -7,7 +7,7 @@ root=${1:-/workspace/scratch/hermes-gateway}
 mkdir -p -- "$root"
 root=$(cd -- "$root" && pwd -P)
 source_dir="$root/src"
-revision=a6d60eda2aa6d0bf59189a79647ca8e35600a141
+revision=a6a705983d77be85fa50121eb5f7768f4f6c321d
 python_version=3.14.10
 
 exec 9>>"$root/install.lock"
@@ -16,10 +16,10 @@ if [[ ! -e "$source_dir" && ! -L "$source_dir" ]]; then
   # Keep incomplete clones out of the path used by the running service.
   staging=$(mktemp -d "$root/.clone.XXXXXXXX")
   trap 'rm -rf -- "$staging"' EXIT
-  git clone --quiet --depth 1 --branch v0.23.6 \
+  git clone --quiet --depth 1 --branch v1.0.8 \
     https://github.com/NousResearch/hermes-agent.git "$staging/src"
   if [[ $(git -C "$staging/src" rev-parse HEAD) != "$revision" ]]; then
-    echo "Hermes v0.23.6 does not match the expected commit." >&2
+    echo "Hermes v1.0.8 does not match the expected commit." >&2
     exit 1
   fi
   mv -T -- "$staging/src" "$source_dir"

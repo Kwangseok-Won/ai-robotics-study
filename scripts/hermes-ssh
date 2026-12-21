@@ -1,0 +1,3 @@
+#!/bin/sh
+# Hermes Desktop supplies the profile and gateway command over SSH.
+exec python3 "$(dirname "$0")/start-cloud-hermes.py" --desktop-ssh "$@"

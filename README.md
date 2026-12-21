@@ -407,7 +407,7 @@ uv --directory apps/yolo-arm run --group detect yolo-arm
 
 ### 4.1 Hermes 데스크톱 앱
 
-- Windows의 Hermes Agent를 Codex Cloud에 연결할 때는 [연결 안내](CONNECT.md)를 따릅니다. 클라우드의 SSH 호스트 키가 달라지면 기존 연결의 세션 토큰도 갱신합니다.
+- Windows의 Hermes Agent에 [Codex Cloud SSH](CONNECT.md)를 한 번 등록하면 앱을 열 때 터널이 연결되고 인증 티켓은 자동으로 발급됩니다.
 
 - Hermes의 기본 작업 폴더는 `C:\opt\hermes`입니다. 이 폴더에는 AGENTS.md가 없으므로 첫 메시지에서 저장소 경로를 알려 줍니다. 예: "C:\opt\hermes\study\HANDOFF.md를 읽고 이어서 진행해 줘"
 - 위험한 작업이 아니면 승인을 묻지 않고 실행합니다. 기준은 Claude Code의 auto mode입니다.
