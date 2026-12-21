@@ -17,6 +17,8 @@ import { WrenchCone } from "@workspace/widgets/wrench-cone"
 import { LessonTitle } from "@workspace/widgets/lesson-title"
 import { GeoLiteLookup } from "@workspace/widgets/geolite-lookup"
 import { SpatialLab, type SpatialLesson } from "@workspace/widgets/spatial-lab"
+import { MjpcLab } from "@workspace/widgets/mjpc-lab"
+import { MjpcSpline } from "@workspace/widgets/mjpc-spline"
 import { OsqpLab } from "@workspace/widgets/osqp-lab"
 import { OsqpBenchmarks } from "@workspace/widgets/osqp-benchmarks"
 import { OsqpReuse } from "@workspace/widgets/osqp-reuse"
@@ -107,6 +109,8 @@ export const mdxComponents: MDXComponents = {
     )
   },
   CoverageRows,
+  MjpcLab,
+  MjpcSpline,
   OsqpBenchmarks,
   OsqpReuse,
   OsqpLab: () => <OsqpLab baseUrl={`${process.env.BASE_PATH ?? ""}/`} />,

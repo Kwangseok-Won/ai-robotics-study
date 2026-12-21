@@ -131,6 +131,7 @@ CesiumJS에서 **지구 전체**를 누르면 가상 작업장의 원점이 표�
 - [Gazebo에서 잰 벽이 RViz에서 어긋나는 이유](/lessons/rviz-gazebo)
 - [카트가 보이지 않으면 지나가도 될까요?](/lessons/opennav) · Open Navigation, CloudCompare, CVAT
 - [OSQP는 두 번째 명령을 왜 바꿀까요?](/lessons/osqp) · 이차계획, ADMM, 이동 한도와 끝 조건
+- [MuJoCo MPC는 왜 목표에서 더 먼 계획을 고를까요?](/lessons/mujoco-mpc) · Predictive Sampling, 보간, 물체가 밀린 뒤의 재계획
 - [구면좌표로 로봇 팔의 방향과 속력 구하기](/lessons/spherical-coordinates)
 - [마할라노비스 거리로 로봇의 관측 확인하기](/lessons/mahalanobis)
 - [비유클리드 기하와 로봇의 최단 경로](/lessons/non-euclidean)

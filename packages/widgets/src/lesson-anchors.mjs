@@ -6,6 +6,14 @@ import GithubSlugger from "github-slugger"
 // Keep these public names stable even when the Korean wording changes.
 const names = new Map(
   Object.entries({
+    "mujoco-mpc와-predictive-sampling": "mujoco-mpc",
+    "실습-1-네-계획의-비용-비교하기": "four-plans",
+    "한-칸씩-계산해서-순위가-바뀌는-지점-찾기": "cost-threshold",
+    "실습-2-점-사이의-힘-정하기": "interpolation",
+    "predictive-sampling으로-한-계획-고르기": "sampling",
+    "실습-3-mujoco에서-물체를-밀어-보기": "push",
+    "네발-로봇은-무엇에-비용을-매길까요": "quadruped",
+    "공식-mjpc-화면과-실습-연결하기": "mjpc-gui",
     "osqp와-이차계획": "osqp",
     "실습-1-두-명령을-한-점으로-표시하기": "plans",
     "두-번째-명령을-다시-계산하기": "second-move",

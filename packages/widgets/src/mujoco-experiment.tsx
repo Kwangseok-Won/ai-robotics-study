@@ -25,6 +25,7 @@ export const experiments = {
   "grid-search-heuristics": planning,
   "friction-cone": () => import("./mj-friction"),
   "lqr-mpc": hinge,
+  "mujoco-mpc": () => import("./mjpc-sampling"),
   osqp: () => import("./mj-osqp"),
   "virtual-potential-fields": planning,
   "particle-filter": observations,

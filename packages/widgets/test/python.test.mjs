@@ -110,6 +110,7 @@ it.each([
     "0.8660, 0.2500, -0.4330",
     "0.8660, -0.2500, 0.4330",
   ],
+  ["mujoco-mpc", "r = 0", "Best plan = B", "Best plan = A"],
   ["mujoco-wasm", "speed_rad_s = 1", "torque = 33.51", "torque = 17.51"],
   ["non-euclidean", "progress = 1", "(-1.0000, 0.0000)", "(-0.9848, -0.1736)"],
   ["norm-softmax", "temperature = 0.5", "0.6590   0.8808", "0.8638   0.8808"],

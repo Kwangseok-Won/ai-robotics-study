@@ -1,6 +1,12 @@
 import { coulombState } from "@workspace/kinematics/friction"
 import { descent } from "@workspace/kinematics/gradient-lab"
 import { jointLqr } from "@workspace/kinematics/lqr-mpc"
+import {
+  dt,
+  examplePlans,
+  goal,
+  rollout,
+} from "@workspace/kinematics/mujoco-mpc"
 import { jointPaths } from "@workspace/kinematics/non-euclidean"
 import {
   exampleLogits,
@@ -63,6 +69,22 @@ function closeUp(angle: number): Diagram {
     ],
   }
 }
+
+// Keep the east axis in metres. Map a second northward and a unit of cost
+// upward to 20 cm each so the two plans can be compared in one fixed frame.
+function particleTrace(plan: readonly number[]) {
+  const { steps } = rollout(plan, 0.1)
+  const states = [{ x: 0, total: 0 }, ...steps]
+  const points = states.map(({ x, total }, i): Point => [
+    x,
+    0.2 * i * dt,
+    0.2 * total,
+  ])
+  return { states, points }
+}
+
+const planA = particleTrace(examplePlans[1])
+const planB = particleTrace(examplePlans[2])
 
 export const control = {
   "determinant-gradient": {
@@ -266,6 +288,48 @@ export const control = {
       return {
         ...scene,
         result: `첫 이득 ${fmt(gain)} · 첫 명령 ${fmt(command)}° · 다음 오차 ${fmt(next)}° · LQR과의 각도 차이 ${fmt(Math.abs(next - reference))}°`,
+      }
+    },
+  },
+  "mujoco-mpc": {
+    title: "계획 A와 B의 위치와 누적 비용",
+    target: "계획 B의 현재 위치와 누적 비용",
+    control: "경과 시간",
+    unit: "s",
+    min: 0,
+    max: 1,
+    step: dt,
+    initial: 1,
+    presets: [0.2, 0.8, 1],
+    at(time) {
+      const i = Math.round(time / dt)
+      const focus = planB.points[i]!
+      const other = planA.points[i]!
+      const first = planA.states[i]!
+      const second = planB.states[i]!
+      const strokes: Stroke[] = [
+        {
+          points: [
+            [goal, 0, 0],
+            [goal, 0.2, 0],
+          ],
+          tone: "teal",
+        },
+        // Both plans use the same force through the first time step.
+        { points: planA.points.slice(0, 2), tone: "slate" },
+        { points: planA.points.slice(1), tone: "red" },
+        { points: planB.points.slice(1), tone: "blue" },
+        { points: [[focus[0], focus[1], 0], focus], tone: "blue" },
+      ]
+      if (i > 1)
+        strokes.push({ points: [[other[0], other[1], 0], other], tone: "red" })
+      return {
+        center: [0.125, 0.1, 0.076],
+        radius: 0.18,
+        focus,
+        strokes,
+        dots: [{ at: other, tone: "red" }],
+        result: `A는 ${first.x.toFixed(2)} m, 누적 비용 ${fmt(first.total)} · B는 ${second.x.toFixed(2)} m, 누적 비용 ${fmt(second.total)}`,
       }
     },
   },
