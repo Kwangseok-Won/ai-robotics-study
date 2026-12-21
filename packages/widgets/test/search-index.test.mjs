@@ -91,6 +91,8 @@ it("indexes lesson prose, glossary tables, citations and example code", () => {
   expect(pages.size).toBe(index.length)
   expect(pages.get("#")).toMatchObject({ title: "학습 안내", heading: "" })
   expect(pages.get("#geolite")?.text).toContain("AS29518")
+  expect(pages.get("osqp#qp")?.text).toContain("OSQP")
+  expect(pages.get("osqp#iterations")?.text).toContain("ADMM")
   expect(pages.get("opennav#nav2")?.text).toContain("getPath")
   expect(pages.get("opennav#cvat")?.text).toContain("annotations.xml")
   expect(pages.get("opennav#cloudcompare")?.text).toContain("warehouse.ply")

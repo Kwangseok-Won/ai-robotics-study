@@ -186,7 +186,10 @@ type MoveLimit = (typeof jointMoveLimits)[number]
  * Two moves, each with magnitude at most limit. All errors in this trial
  * are nonnegative. A null plan means no commands satisfy every constraint.
  */
-function limitedPlan(x: number, limit: MoveLimit, exact: boolean) {
+export function limitedPlan(x: number, limit: number, exact: boolean) {
+  if (![x, limit].every((v) => Number.isFinite(v) && v >= 0)) {
+    throw new RangeError("Expected a finite nonnegative error and move limit.")
+  }
   if (exact && x > 2 * limit) return null
 
   // With the terminal equality, b = -(x+a). Otherwise minimize over b

@@ -195,6 +195,11 @@ it("pairs numbered figure citations on each lesson page with local illustrations
       }
     }
     const cited = new Set<string>()
+    // The OSQP lesson reconstructs its five graphs from samples in a single
+    // interactive SVG. Its figure numbers belong only to this paper.
+    if (file === "osqp.mdx" && text.includes("<OsqpBenchmarks />")) {
+      for (const n of [1, 2, 3, 4, 5]) cited.add("그림 " + n)
+    }
     for (const key of keys) {
       expect(Object.hasOwn(figures, key), `${file}: ${key}`).toBe(true)
       used.add(key)

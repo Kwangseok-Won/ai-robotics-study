@@ -3,6 +3,7 @@ import friction from "../../kinematics/fixtures/friction.json"
 import plans from "../../kinematics/fixtures/lqr-horizon.json"
 import mujoco from "../../kinematics/fixtures/mujoco.json"
 import routes from "../../kinematics/fixtures/non-euclidean.json"
+import osqp from "../../kinematics/fixtures/osqp.json"
 import riccati from "../../kinematics/fixtures/riccati.json"
 import { control } from "../src/spatial-control"
 import type { Point } from "../src/spatial-types"
@@ -99,6 +100,28 @@ it("matches both Octave end weights and the direct two-move solution", () => {
   )
   expect(matched.dots.find((dot) => dot.tone === "red")?.at).toEqual(
     matched.focus
+  )
+})
+
+it("compares the two OSQP lesson plans at the tip of a 1 m link", () => {
+  const { at } = control.osqp
+  const optimal = osqp.cases.find((row) => row.limit === 1.5 && !row.hard)!.x!
+  for (let i = 0; i <= 40; i++) {
+    const t = i / 20
+    const pose = at(t)
+    const clipped = pose.dots.find((dot) => dot.tone === "red")!.at
+    const common = 4 + optimal[0]! * Math.min(t, 1)
+    const remaining = Math.max(0, t - 1)
+    expect(degrees(pose.focus)).toBeCloseTo(
+      common + optimal[1]! * remaining,
+      11
+    )
+    expect(degrees(clipped)).toBeCloseTo(common - remaining, 11)
+    const chord = 2000 * Math.sin((0.125 * remaining * Math.PI) / 180)
+    expect(pose.result).toContain(`끝점 간격 ${chord.toFixed(2)} mm`)
+  }
+  expect(at(2).result).toContain(
+    "1.250° · 한도만 적용 1.500° · 끝점 간격 4.36 mm"
   )
 })
 

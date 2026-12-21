@@ -15,6 +15,8 @@ import { WrenchCone } from "@workspace/widgets/wrench-cone"
 import { LessonTitle } from "@workspace/widgets/lesson-title"
 import { GeoLiteLookup } from "@workspace/widgets/geolite-lookup"
 import { SpatialLab, type SpatialLesson } from "@workspace/widgets/spatial-lab"
+import { OsqpLab } from "@workspace/widgets/osqp-lab"
+import { OsqpBenchmarks } from "@workspace/widgets/osqp-benchmarks"
 import { OpenNavFiles } from "@workspace/widgets/opennav-files"
 import { CoverageRows, OpenNavLab } from "@workspace/widgets/opennav-lab"
 import { RvizGazebo } from "@workspace/widgets/rviz-gazebo"
@@ -77,6 +79,10 @@ export default {
     return <SpatialLab lesson={lesson} baseUrl={useBaseUrl("/")} />
   },
   CoverageRows,
+  OsqpBenchmarks,
+  OsqpLab: function OptimizerLab() {
+    return <OsqpLab baseUrl={useBaseUrl("/")} />
+  },
   OpenNavLab: function NavigationLab() {
     return <OpenNavLab baseUrl={useBaseUrl("/")} />
   },

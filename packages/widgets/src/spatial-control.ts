@@ -9,6 +9,7 @@ import {
 } from "@workspace/kinematics/norm-probability"
 import { degToRad, planar3rJointPoints } from "@workspace/kinematics/planar3r"
 import { riccatiJoint } from "@workspace/kinematics/riccati"
+import { plannedAngle } from "./mj-osqp-model"
 import { example, lengths, radians } from "./mujoco-model"
 import type { Diagram, Experiment, Point, Stroke } from "./spatial-types"
 
@@ -265,6 +266,34 @@ export const control = {
       return {
         ...scene,
         result: `첫 이득 ${fmt(gain)} · 첫 명령 ${fmt(command)}° · 다음 오차 ${fmt(next)}° · LQR과의 각도 차이 ${fmt(Math.abs(next - reference))}°`,
+      }
+    },
+  },
+  osqp: {
+    title: "두 계획에 따른 팔 끝의 위치",
+    target: "QP 계획의 끝점",
+    control: "경과 시간",
+    unit: "s",
+    min: 0,
+    max: 2,
+    step: 0.05,
+    initial: 0,
+    presets: [0, 1, 2],
+    at(time) {
+      const angle = plannedAngle("qp", time)
+      const clipped = plannedAngle("clip", time)
+      const scene = closeUp(angle)
+      const other = tip(clipped)
+      scene.dots.push({ at: other, tone: "red" })
+      scene.strokes.push({
+        points: [other, [1.02, other[1], 0]],
+        tone: "red",
+      })
+      const [x, y] = scene.focus
+      const gap = Math.hypot(x - other[0], y - other[1]) * 1000
+      return {
+        ...scene,
+        result: `QP ${angle.toFixed(3)}° · 한도만 적용 ${clipped.toFixed(3)}° · 끝점 간격 ${gap.toFixed(2)} mm`,
       }
     },
   },
