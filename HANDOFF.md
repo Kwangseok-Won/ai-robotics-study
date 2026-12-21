@@ -4,7 +4,7 @@
 
 ## LQR과 MPC의 일곱 실습과 원문 대조 (2026-12-21)
 
-[LQR과 MPC 수업](content/lessons/lqr-mpc.mdx)에 예제와 강의의 표기·조건 차이를 넣었습니다. MIT의 이산시간 식과 워싱턴대 19~24쪽을 잇는 [LqrBackward](packages/widgets/src/lqr-backward.tsx)는 기존 jointLqrHorizon과 같은 계산을 사용합니다. 두 입력과 끝 오차는 GNU Octave와 Scilab의 lqr_horizon 예제로 확인할 수 있습니다. 워싱턴대의 이득 부호와 Caltech의 1 cm 가중치는 원본 페이지 이미지로 확인했습니다. 접근이 제한된 ScienceDirect 자료는 출처 기록에 남은 공개 범위만 사용했습니다.
+[LQR과 MPC 수업](content/lessons/lqr-mpc.mdx)에 예제와 강의의 표기·조건 차이를 넣었습니다. MIT의 이산시간 식과 워싱턴대 19쪽부터 24쪽까지를 잇는 [LqrBackward](packages/widgets/src/lqr-backward.tsx)는 기존 jointLqrHorizon과 같은 계산을 사용합니다. 두 입력과 끝 오차는 GNU Octave와 Scilab의 lqr_horizon 예제로 확인할 수 있습니다. 워싱턴대의 이득 부호와 Caltech의 1 cm 가중치는 원본 페이지 이미지로 확인했습니다. 접근이 제한된 ScienceDirect 자료는 출처 기록에 남은 공개 범위만 사용했습니다.
 
 ## LQR과 MPC에서 비용을 읽는 순서 (2026-12-21)
 
