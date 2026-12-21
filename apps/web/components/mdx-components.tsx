@@ -29,7 +29,8 @@ import { RobotDigitalTwin } from "@workspace/widgets/robot-digital-twin"
 import { LessonCode } from "@workspace/widgets/lesson-code"
 import { ReferenceData } from "@workspace/widgets/reference-data"
 import { LqrBellman } from "@workspace/widgets/lqr-bellman"
-import { LqrSpring } from "@workspace/widgets/lqr-spring"
+import { LqrBackward } from "@workspace/widgets/lqr-backward"
+import { LqrSpring, LqrSpringPair } from "@workspace/widgets/lqr-spring"
 import { LqrIntegral } from "@workspace/widgets/lqr-integral"
 import { LqrFeedback } from "@workspace/widgets/lqr-feedback"
 import { JointGainLab } from "@workspace/widgets/joint-gain-lab"
@@ -258,7 +259,9 @@ export const mdxComponents: MDXComponents = {
       <JointLqg />
     </div>
   ),
+  LqrBackward,
   LqrSpring,
+  LqrSpringPair,
   LqrIntegral,
   LqrBellman: () => <LqrBellman baseUrl={`${process.env.BASE_PATH ?? ""}/`} />,
   LqrFeedback: () => (
