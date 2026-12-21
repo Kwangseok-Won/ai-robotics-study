@@ -276,3 +276,47 @@ export function LqrSpring() {
     </section>
   )
 }
+
+// The two-mass plant used to compare state and input weights.
+export function LqrSpringPair() {
+  return (
+    <svg
+      viewBox="0 0 344 224"
+      role="img"
+      aria-label="지지점의 움직임이 두 스프링을 지나 아래 물체에 전달됩니다. 위 물체와 아래 물체의 위치와 속도를 함께 관찰합니다."
+      style={{
+        display: "block",
+        width: "100%",
+        maxWidth: "31rem",
+        margin: "1rem auto",
+      }}
+    >
+      <g
+        stroke="currentColor"
+        strokeWidth="2.4"
+        strokeLinecap="round"
+        fill="none"
+      >
+        <path d="M25 24H125 M75 24v8l-12 6 24 8-24 8 24 8-12 6v6 M75 102v8l-12 6 24 8-24 8 24 8-12 6v6" />
+        <path d="M15 10v30m-5-24 5-6 5 6m-10 18 5 6 5-6" />
+        <path d="M24 195H320" strokeDasharray="4 6" />
+      </g>
+      <rect x="35" y="74" width="80" height="28" rx="4" fill="#1d5796" />
+      <rect x="35" y="152" width="80" height="28" rx="4" fill="#984410" />
+      <g fill="currentColor" fontSize="14">
+        <text x="140" y="29">
+          움직이는 지지점 u = x₀
+        </text>
+        <text x="140" y="93">
+          위 물체의 위치 x₁, 속도
+        </text>
+        <text x="140" y="171">
+          아래 물체의 위치 x₂, 속도
+        </text>
+        <text x="140" y="215">
+          아래 물체의 목표 위치
+        </text>
+      </g>
+    </svg>
+  )
+}

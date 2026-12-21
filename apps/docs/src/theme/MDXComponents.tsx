@@ -28,7 +28,7 @@ import { LessonCode } from "@workspace/widgets/lesson-code"
 import { ReferenceData } from "@workspace/widgets/reference-data"
 import { LqrBellman } from "@workspace/widgets/lqr-bellman"
 import { LqrBackward } from "@workspace/widgets/lqr-backward"
-import { LqrSpring } from "@workspace/widgets/lqr-spring"
+import { LqrSpring, LqrSpringPair } from "@workspace/widgets/lqr-spring"
 import { LqrIntegral } from "@workspace/widgets/lqr-integral"
 import { LqrFeedback } from "@workspace/widgets/lqr-feedback"
 import { JointGainLab } from "@workspace/widgets/joint-gain-lab"
@@ -159,6 +159,7 @@ export default {
   WrenchCone,
   LqrBackward,
   LqrSpring,
+  LqrSpringPair,
   LqrIntegral,
   LqrBellman: function CostComparison() {
     return <LqrBellman baseUrl={useBaseUrl("/")} />

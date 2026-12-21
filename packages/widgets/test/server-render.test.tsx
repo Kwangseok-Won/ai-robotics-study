@@ -34,6 +34,7 @@ const ARITHMETIC_SVG = {
   AreaLab: async () => (await import("../src/area-lab")).AreaLab,
   NormLab: async () => (await import("../src/norm-probability")).NormLab,
   RiccatiPoles: async () => (await import("../src/riccati-poles")).RiccatiPoles,
+  LqrSpringPair: async () => (await import("../src/lqr-spring")).LqrSpringPair,
   LqrBackward: async () => (await import("../src/lqr-backward")).LqrBackward,
   LqrIntegral: async () => (await import("../src/lqr-integral")).LqrIntegral,
   LqrBellman: async () => (await import("../src/lqr-bellman")).LqrBellman,
