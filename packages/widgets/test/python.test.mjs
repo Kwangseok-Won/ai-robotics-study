@@ -119,6 +119,12 @@ it.each([
     "Blocked cells = 6\nShortest path = 9 m",
     "Blocked cells = 7\nShortest path = 11 m",
   ],
+  [
+    "osqp",
+    "limit = 2.0",
+    "Plan = (-1.5000, -1.2500)",
+    "Plan = (-2.0000, -1.0000)",
+  ],
   ["particle-filter", "use_wall = True", "(39.34%)", "(96.47%)"],
   [
     "polar-coordinates",

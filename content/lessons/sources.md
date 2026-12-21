@@ -439,7 +439,7 @@ Gilbert Strang과 Edwin Herman의 _Calculus Volume 3_에서 원통좌표와 구�
 - [CesiumJS의 npm 소개 페이지](https://www.npmjs.com/package/cesium)는 확인 화면(HTTP 403)을 돌려주었습니다. [공식 배포 기록](https://registry.npmjs.org/cesium/1.148.1)에서 버전 1.148.1과 Apache 2.0 라이선스를 확인했습니다. [npm 레지스트리](https://registry.npmjs.org/cesium)의 README는 [해당 버전의 원문](https://github.com/CesiumGS/cesium/blob/04544f78de646f72e4c1420523e7d79d7a8888fa/README.md)과 일치했습니다.
 - [Cartesian3.fromDegrees](https://cesium.com/learn/cesiumjs/ref-doc/Cartesian3.html#.fromDegrees)는 경도와 위도를 도 단위로, [WGS84 타원체](https://cesium.com/learn/cesiumjs/ref-doc/Ellipsoid.html#.WGS84) 표면에서 잰 높이를 미터 단위로 받습니다. [eastNorthUpToFixedFrame](https://cesium.com/learn/cesiumjs/ref-doc/Transforms.html#.eastNorthUpToFixedFrame)은 동쪽, 북쪽, 위쪽을 세 축으로 삼은 현장 좌표를 지구 고정 좌표로 바꾸는 행렬을 만듭니다. 위쪽은 타원체 표면에 수직인 방향입니다.
 
-- [3R 팔](/lessons/forward-kinematics-3r#spatial) 등 23개 수업과 [점검 로봇](/lessons/robot-digital-twin#views) 실습에서는 동경 127°, 북위 37°, WGS84 타원체 높이 0 m를 가상 작업장의 원점으로 정했습니다. 주황색으로 표시한 대상의 동쪽(E), 북쪽(N), 위쪽(U) 좌표는 미터 단위입니다. **지구 전체**에서 보이는 점은 작업장의 원점입니다.
+- [3R 팔](/lessons/forward-kinematics-3r#spatial) 등 24개 수업과 [점검 로봇](/lessons/robot-digital-twin#views) 실습에서는 동경 127°, 북위 37°, WGS84 타원체 높이 0 m를 가상 작업장의 원점으로 정했습니다. 주황색으로 표시한 대상의 동쪽(E), 북쪽(N), 위쪽(U) 좌표는 미터 단위입니다. **지구 전체**에서 보이는 점은 작업장의 원점입니다.
 
 ### RViz와 Gazebo
 
@@ -453,6 +453,15 @@ Gilbert Strang과 Edwin Herman의 _Calculus Volume 3_에서 원통좌표와 구�
 - [ROS 2의 서비스 품질(QoS) 호환표](https://docs.ros.org/en/lyrical/ROS-Framework/interfaces/topics/About-Quality-of-Service-Settings.html#qos-compatibilities)에 따르면 발행자가 `Best Effort`를 제공할 때 구독자가 `Reliable`을 요구하면 연결되지 않습니다. 브리지에서 `/scan`에 `SENSOR_DATA`를 사용한다면 [RViz의 Reliability Policy](https://github.com/ros2/rviz/blob/fd3d8d44b03785e01d6d028219323b41c90b7420/rviz_common/src/rviz_common/properties/qos_profile_property.cpp#L88-L96)를 **Best Effort**로 맞춥니다.
 - [Clock 메시지](https://docs.ros.org/en/lyrical/p/rosgraph_msgs/msg/Clock.html)와 [ROS 시간 설계 문서](https://design.ros2.org/articles/clock_and_time.html#ros-time)를 참고했습니다. Gazebo에서 ROS 2로 `/clock`을 한 방향으로 전달하고 RViz에 `use_sim_time:=true`를 설정하면 RViz가 시뮬레이션 시각을 사용합니다.
 - 영문 위키백과의 [Robot Operating System 중 rviz](https://en.wikipedia.org/w/index.php?title=Robot_Operating_System&oldid=1388558977#rviz)와 [Gazebo 중 Integration with ROS](https://en.wikipedia.org/w/index.php?title=Gazebo_%28simulator%29&oldid=1389726443#Integration_with_ROS)를 읽었습니다. 앞 문서에는 ROS 1과 ROS 2의 설명이 섞여 있습니다. 설치와 실행 명령은 Lyrical과 Jetty 공식 문서를 따랐습니다.
+
+### OSQP와 이차계획
+
+2026년 12월 21일에 [OSQP 수업](/lessons/osqp)의 식과 실험을 두 판에서 대조했습니다.
+
+- Bartolomeo Stellato, Goran Banjac, Paul Goulart, Alberto Bemporad, Stephen Boyd, [OSQP: an operator splitting solver for quadratic programs](https://web.stanford.edu/~boyd/papers/osqp.html), Mathematical Programming Computation 12, 637쪽부터 672쪽, 2020년. [최종본](https://web.stanford.edu/~boyd/papers/pdf/osqp.pdf) 638쪽 식 (2), 641쪽 식 (7)과 (8), 642쪽 식 (12), 645쪽 알고리즘 1, 646쪽 식 (26), 652쪽 6절, 663쪽 표 7, 665쪽 식 (36)을 참고했습니다. 두 이동량과 비용 곡면은 [LQR과 MPC 실습](/lessons/lqr-mpc#mpc-constraints)에서 출발해 직접 계산했습니다.
+- [arXiv:1711.08013](https://arxiv.org/abs/1711.08013)의 [v4 PDF 29쪽부터 33쪽](https://arxiv.org/pdf/1711.08013v4#page=29)은 최종본 656, 657, 658, 659, 661쪽에 실린 다섯 성능 그래프에 해당합니다. PDFium, pdftotext, Ghostscript로 두 판의 수식과 표를 대조했습니다. [그래프 추출 코드](https://github.com/Kwangseok-Won/ai-robotics-study/blob/main/tools/osqp/figures.py)로 v4의 점과 곡선에서 구간별 대표값을 구했습니다. [실습의 SVG](/lessons/osqp#benchmarks)에 표시한 값은 추정치입니다.
+- Kevin M. Lynch와 Frank C. Park의 [Modern Robotics 2017년 5월 공개본 414쪽 식 (11.12)](https://hades.mech.northwestern.edu/images/7/7f/MR.pdf#page=432)과 [11.3절 첫 영상 대본](https://modernrobotics.northwestern.edu/nu-gm-book-resource/11-3-motion-control-with-velocity-inputs-part-1-of-3/)에서 속도 명령과 오차의 부호를 확인했습니다. 교재 서버가 HTTP 503을 반환해 보관해 둔 공개본에서 확인했습니다.
+- 영어 위키백과 [Quadratic programming, 2026년 11월 19일 판](https://en.wikipedia.org/w/index.php?title=Quadratic_programming&oldid=1386663066)의 용어를 확인했습니다. 볼록성 조건은 논문 1.1절을 따릅니다. 대칭행렬이 양의 준정부호이면 충분합니다. 예를 들어 첫 변수의 제곱만 있는 비용은 둘째 방향으로 평평해도 볼록합니다.
 
 ### Open Navigation과 Nav2
 
@@ -487,7 +496,7 @@ Gilbert Strang과 Edwin Herman의 _Calculus Volume 3_에서 원통좌표와 구�
 ### numfocus.org
 
 - 2026년 12월 19일 [NumFOCUS의 후원 프로젝트 목록](https://numfocus.org/sponsored-projects)에서 NumPy와 GNU Octave를 확인했습니다. [NumPy 소개](https://numfocus.org/project/numpy)에서 2015년부터 후원을 받았다는 기록과 다차원 배열의 계산 기능을 확인했습니다. 두 페이지는 curl로 읽었으며 학기 구분이 없습니다.
-- 24개 수업의 Python 예제는 `import numpy as np`로 NumPy를 불러옵니다. [3R 팔](/lessons/forward-kinematics-3r#python)에서는 `np.cumsum`으로 joint 각도를 차례로 더해 각 링크의 방향을 구합니다. 같은 날 [Pyodide 314.0.8 배포본](https://registry.npmjs.org/pyodide/314.0.8)의 `pyodide-lock.json`에서 NumPy 2.4.6의 버전과 파일 검증값을 확인했습니다. 두 사이트 모두 [브라우저용 NumPy 파일](https://cdn.jsdelivr.net/pyodide/v314.0.8/full/numpy-2.4.6-cp314-cp314-pyemscripten_2026_0_wasm32.whl)을 함께 배포합니다.
+- 25개 수업의 Python 예제는 `import numpy as np`로 NumPy를 불러옵니다. [3R 팔](/lessons/forward-kinematics-3r#python)에서는 `np.cumsum`으로 joint 각도를 차례로 더해 각 링크의 방향을 구합니다. 같은 날 [Pyodide 314.0.8 배포본](https://registry.npmjs.org/pyodide/314.0.8)의 `pyodide-lock.json`에서 NumPy 2.4.6의 버전과 파일 검증값을 확인했습니다. 두 사이트 모두 [브라우저용 NumPy 파일](https://cdn.jsdelivr.net/pyodide/v314.0.8/full/numpy-2.4.6-cp314-cp314-pyemscripten_2026_0_wasm32.whl)을 함께 배포합니다.
 
 ### codemirror.net, code.haverbeke.berlin
 

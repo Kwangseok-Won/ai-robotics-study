@@ -42,6 +42,9 @@ const ARITHMETIC_SVG = {
 /** The widgets that draw SVG, by the names the lessons use. */
 const WIDGETS: Record<string, () => Promise<ComponentType>> = {
   ...ARITHMETIC_SVG,
+  OsqpLab: async () => (await import("../src/osqp-lab")).OsqpLab,
+  OsqpBenchmarks: async () =>
+    (await import("../src/osqp-benchmarks")).OsqpBenchmarks,
   GradientLab: async () => (await import("../src/gradient-lab")).GradientLab,
   ManipulabilityLab: async () =>
     (await import("../src/manipulability-lab")).ManipulabilityLab,

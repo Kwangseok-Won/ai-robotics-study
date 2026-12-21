@@ -12,6 +12,8 @@ import { CreateGround } from "@babylonjs/core/Meshes/Builders/groundBuilder.pure
 import { Mesh } from "@babylonjs/core/Meshes/mesh"
 import type { VertexData } from "@babylonjs/core/Meshes/mesh.vertexData"
 import { Scene } from "@babylonjs/core/scene"
+import { buildCostSurface } from "./osqp-surface-babylon"
+import type { SurfaceFrame } from "./osqp-surface-model"
 import { buildDiagram } from "./spatial-babylon"
 import type { Diagram, SpatialView } from "./spatial-types"
 import type { TwinFrame, TwinView } from "./twin-types"
@@ -320,6 +322,16 @@ export function createLessonView(
   return mountViewer(host, snapshot, buildDiagram)
 }
 
+export function createCostView(
+  host: HTMLDivElement,
+  initial: SurfaceFrame,
+  labels: HTMLElement
+) {
+  return mountViewer(host, initial, (scene, camera) =>
+    buildCostSurface(scene, camera, labels)
+  )
+}
+
 interface Subject<T> {
   maxBeta: number
   initialBeta: number
@@ -327,7 +339,7 @@ interface Subject<T> {
   aim(aspect: number, zoom: number): void
 }
 
-// Both views share the engine lifecycle and input handling. Each subject owns
+// All views share the engine lifecycle and input handling. Each subject owns
 // its geometry and camera framing in its own physical coordinate range.
 function mountViewer<T>(
   host: HTMLDivElement,

@@ -6,6 +6,17 @@ import GithubSlugger from "github-slugger"
 // Keep these public names stable even when the Korean wording changes.
 const names = new Map(
   Object.entries({
+    "osqp와-이차계획": "osqp",
+    "실습-1-두-명령을-한-점으로-표시하기": "plans",
+    "두-번째-명령을-다시-계산하기": "second-move",
+    "osqp에-넣는-이차계획-문제": "qp",
+    "한-단계씩-따라가는-admm": "iterations",
+    "두-잔차를-함께-보는-이유": "residuals",
+    "실습-2-아무리-반복해도-풀리지-않는-조건": "infeasibility",
+    "mujoco로-두-구간의-속도-명령-실행하기": "mujoco-servo",
+    "1초-뒤-다시-풀-때-쓸-수-있는-정보": "warm-start",
+    "논문-그림-1부터-5까지-읽기": "benchmarks",
+    "pc에서-osqp-패키지로-확인하기": "osqp-python",
     "open-navigation과-nav2": "opennav",
     "실습-1-짧아진-길을-따라가-보기": "warehouse",
     "실습-2-영상과-point-cloud를-같은-지도에-놓기": "files",
