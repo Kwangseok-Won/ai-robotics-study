@@ -2,6 +2,10 @@
 
 마지막 갱신: 2026-12-15 16:40 KST. 작업자: Claude Code 클라우드 세션.
 
+## MuJoCo MPC와 Predictive Sampling (2026-12-21)
+
+[MuJoCo MPC 수업](content/lessons/mujoco-mpc.mdx)에서 네 계획을 비교하고, 1초에 물체를 밀어 재계획합니다. [후보 선택](packages/kinematics/src/mujoco-mpc.ts)은 TypeScript로, [각 칸의 운동](packages/widgets/src/mjpc-model.ts)은 MuJoCo WebAssembly로 계산합니다. 원문 알고리즘 4에 따라 기준 후보를 포함해 총 N개를 평가합니다. 수업은 1축 모델의 이동 직후 상태에 비용을 매깁니다.
+
 ## Windows Hermes 자동 연결 (2026-12-21)
 
 [연결 안내](CONNECT.md)에 따라 Windows에서 한 번 등록하면 Hermes Agent가 SSH 연결과 일회용 인증 티켓을 관리합니다. 클라우드에서는 `scripts/hermes-ssh`를 통해 기존 기본 프로필과 대화를 사용합니다. 수동 연결은 복구용으로 남겼습니다. 환경 ID와 인증 정보는 저장소에 올리지 않습니다.

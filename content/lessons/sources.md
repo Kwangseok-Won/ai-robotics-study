@@ -454,6 +454,11 @@ Gilbert Strang과 Edwin Herman의 _Calculus Volume 3_에서 원통좌표와 구�
 - [Clock 메시지](https://docs.ros.org/en/lyrical/p/rosgraph_msgs/msg/Clock.html)와 [ROS 시간 설계 문서](https://design.ros2.org/articles/clock_and_time.html#ros-time)를 참고했습니다. Gazebo에서 ROS 2로 `/clock`을 한 방향으로 전달하고 RViz에 `use_sim_time:=true`를 설정하면 RViz가 시뮬레이션 시각을 사용합니다.
 - 영문 위키백과의 [Robot Operating System 중 rviz](https://en.wikipedia.org/w/index.php?title=Robot_Operating_System&oldid=1388558977#rviz)와 [Gazebo 중 Integration with ROS](https://en.wikipedia.org/w/index.php?title=Gazebo_%28simulator%29&oldid=1389726443#Integration_with_ROS)를 읽었습니다. 앞 문서에는 ROS 1과 ROS 2의 설명이 섞여 있습니다. 설치와 실행 명령은 Lyrical과 Jetty 공식 문서를 따랐습니다.
 
+### MuJoCo MPC와 Predictive Sampling
+
+- Taylor Howell, Nimrod Gileadi, Saran Tunyasuvunakool, Kevin Zakka, Tom Erez, Yuval Tassa, [Predictive Sampling: Real-time Behaviour Synthesis with MuJoCo](https://arxiv.org/abs/2212.00541), 2022년. [v2](https://arxiv.org/pdf/2212.00541v2)의 알고리즘 1, 4, 5를 대조했습니다. [보간 그래프](/lessons/mujoco-mpc#interpolation), [Walker 화면](/lessons/mujoco-mpc#mjpc-gui), [세 가지 동작](/lessons/mujoco-mpc#quadruped)은 © 2022 DeepMind, [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/)입니다. 각각 PDF 5쪽, 8쪽, 9쪽에서 해당 부분을 PNG로 발췌했습니다.
+- [Google DeepMind의 MuJoCo MPC](https://github.com/google-deepmind/mujoco_mpc) 중 [ParticleFixed 설정](https://github.com/google-deepmind/mujoco_mpc/blob/ff572a21e7c2bf9fda62e1862a758da7e9a8719b/mjpc/tasks/particle/task.xml)과 [샘플링 코드](https://github.com/google-deepmind/mujoco_mpc/blob/ff572a21e7c2bf9fda62e1862a758da7e9a8719b/mjpc/planners/sampling/planner.cc)를 참고했습니다. [실습](/lessons/mujoco-mpc#push)은 직선 레일과 고정된 난수열로 새로 계산했습니다. 공식 프로그램과 시간 간격, 비용을 계산하는 시점, 위험 민감도가 다릅니다.
+
 ### OSQP와 이차계획
 
 2026년 12월 21일에 [OSQP 수업](/lessons/osqp)의 식과 실험을 두 판에서 대조했습니다.

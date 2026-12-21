@@ -1,6 +1,7 @@
 import { expect, it } from "vitest"
 import friction from "../../kinematics/fixtures/friction.json"
 import plans from "../../kinematics/fixtures/lqr-horizon.json"
+import mjpc from "../../kinematics/fixtures/mjpc.json"
 import mujoco from "../../kinematics/fixtures/mujoco.json"
 import routes from "../../kinematics/fixtures/non-euclidean.json"
 import osqp from "../../kinematics/fixtures/osqp.json"
@@ -101,6 +102,33 @@ it("matches both Octave end weights and the direct two-move solution", () => {
   expect(matched.dots.find((dot) => dot.tone === "red")?.at).toEqual(
     matched.focus
   )
+})
+
+it("plots the two particle plans at the same time and scales cumulative cost into height", () => {
+  const { at } = control["mujoco-mpc"]
+  const { plans } = mjpc.find(({ r }) => r === 0.1)!
+  for (let i = 0; i <= 5; i++) {
+    const pose = at(i / 5)
+    const red = pose.dots.find((dot) => dot.tone === "red")!.at
+    for (const [index, point] of [
+      [1, red],
+      [2, pose.focus],
+    ] as const) {
+      const plan = plans[index]!
+      const x = i === 0 ? 0 : plan.x[i - 1]!
+      const sum = plan.stage.slice(0, i).reduce((a, b) => a + b, 0)
+      expect(point).toEqual([x, 0.04 * i, sum / 5].map(close))
+      expect(pose.result).toContain(
+        `${x.toFixed(2)} m, 누적 비용 ${sum.toFixed(4)}`
+      )
+    }
+  }
+  expect(at(1).strokes.find((s) => s.tone === "teal")?.points).toEqual([
+    [0.25, 0, 0],
+    [0.25, 0.2, 0],
+  ])
+  expect(at(1).focus[2]).toBeCloseTo(0.1245, 11)
+  expect(at(1).dots[0]!.at[2]).toBeCloseTo(0.1517, 11)
 })
 
 it("compares the two OSQP lesson plans at the tip of a 1 m link", () => {

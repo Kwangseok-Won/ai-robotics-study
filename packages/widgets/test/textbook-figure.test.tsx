@@ -19,6 +19,9 @@ const assets = new URL("../src/", import.meta.url)
 const numbers = Object.keys(figures) as FigureNumber[]
 
 const licensed = {
+  "mjpc-4": ["png", "CC BY 4.0"],
+  "mjpc-3": ["png", "CC BY 4.0"],
+  "mjpc-2": ["png", "CC BY 4.0"],
   "mit-lqr-18-1": ["png", "CC BY-NC-SA 4.0"],
   "wiki-pinhole": ["webp", "CC0 1.0"],
   "wiki-epipolar": ["webp", "CC BY-SA 3.0"],

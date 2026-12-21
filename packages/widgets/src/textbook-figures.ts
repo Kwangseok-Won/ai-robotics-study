@@ -57,6 +57,9 @@ import yolo3 from "./diagrams/yolo-3.svg"
 import coco5a from "./diagrams/coco-5a.svg"
 import coco6 from "./diagrams/coco-6.svg"
 import elqr84 from "./diagrams/elqr-8-4.svg"
+import mjpcTasks from "./reference-figures/mjpc-4.png"
+import mjpcGui from "./reference-figures/mjpc-3.png"
+import mjpcSpline from "./reference-figures/mjpc-2.png"
 import mitLqr from "./reference-figures/mit-lqr-18-1.png"
 import wikiPolar from "./reference-figures/wiki-polar.svg"
 import wikiCylindrical from "./reference-figures/wiki-cylindrical.png"
@@ -86,6 +89,17 @@ export interface FigureEntry {
     height: number
     alt: string
   }[]
+}
+
+const mjpcPaper = {
+  authors:
+    "Taylor Howell, Nimrod Gileadi, Saran Tunyasuvunakool, Kevin Zakka, Tom Erez, Yuval Tassa",
+  title: "Predictive Sampling: Real-time Behaviour Synthesis with MuJoCo",
+  publication: "arXiv:2212.00541v2, 2022",
+  license: {
+    name: "CC BY 4.0",
+    href: "https://creativecommons.org/licenses/by/4.0/",
+  },
 }
 
 // Only the May 2017 edition has this page offset.
@@ -814,6 +828,48 @@ export const figures = {
         width: 480,
         height: 294,
         alt: "지역 간 전력 700 MW, 53번과 54번 사이 선로 고장 조건입니다. 측정 잡음과 이상값을 포함하면 상태 비용이 0.001, 입력 비용이 0.003 증가합니다. 전체 비용은 1.675에서 1.679로 증가합니다.",
+      },
+    ],
+  },
+  "mjpc-4": {
+    ...mjpcPaper,
+    href: "https://arxiv.org/pdf/2212.00541v2#page=9",
+    label: "9쪽, 그림 4",
+    note: "© 2022 DeepMind. 원문에서 세 동작의 연속 그림과 소제목을 잘라 PNG로 변환했습니다.",
+    panels: [
+      {
+        image: mjpcTasks,
+        width: 1220,
+        height: 970,
+        alt: "왼쪽부터 시간순입니다. 위에서는 누워 있던 휴머노이드가 서고, 가운데에서는 뒤집힌 네발 로봇이 몸을 굴려 일어섭니다. 아래에서는 손이 정육면체를 돌려 목표 방향에 맞춥니다.",
+      },
+    ],
+  },
+  "mjpc-3": {
+    ...mjpcPaper,
+    href: "https://arxiv.org/pdf/2212.00541v2#page=8",
+    label: "8쪽, 그림 3",
+    note: "© 2022 DeepMind. 원문에서 화면 그림을 추출해 PNG로 저장했습니다.",
+    panels: [
+      {
+        image: mjpcGui,
+        width: 972,
+        height: 721,
+        alt: "MJPC의 Walker 화면입니다. 왼쪽은 목표와 계획 설정입니다. 중앙에는 흰 후보 경로와 분홍색 계획이 있습니다. 오른쪽에는 비용과 명령, 계획 개선량과 계산 시간이 표시됩니다.",
+      },
+    ],
+  },
+  "mjpc-2": {
+    ...mjpcPaper,
+    href: "https://arxiv.org/pdf/2212.00541v2#page=5",
+    label: "5쪽, 그림 2",
+    note: "© 2022 DeepMind. 원문에서 그래프와 범례를 잘라 PNG로 변환했습니다.",
+    panels: [
+      {
+        image: mjpcSpline,
+        width: 908,
+        height: 765,
+        alt: "가로축은 시간, 세로축은 입력입니다. 검은 제어점을 분홍색 계단, 주황색 직선, 파란색 곡선으로 잇습니다. 파란 선은 가장 높은 검은 점보다 위로 올라갑니다.",
       },
     ],
   },
