@@ -26,3 +26,21 @@ for i = 1:size(cases, 1)
     end
     mprintf('%d %3d %2d %9.6f %9.6f %9.6f\n', N, R, p, K, u0, x0+u0);
 end
+
+// Unroll the same recursion for two moves, then follow the fixed plan.
+R = 2;
+for P2 = [0 2]
+    K1 = P2 / (R + P2);
+    P1 = 1 + R*K1;
+    K0 = P1 / (R + P1);
+    P0 = 1 + R*K0;
+    a = -K0*x0;
+    x1 = x0 + a;
+    b = -K1*x1;
+    if K1 == 0 then
+        b = 0;  // Avoid printing negative zero.
+    end
+    x2 = x1 + b;
+    mprintf('P2=%d K1=%.4f P1=%.4f K0=%.4f P0=%.4f\n', P2, K1, P1, K0, P0);
+    mprintf('x0=%d a=%.4f x1=%.4f b=%.4f x2=%.4f\n', x0, a, x1, b, x2);
+end
