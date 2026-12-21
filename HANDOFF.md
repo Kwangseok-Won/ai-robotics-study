@@ -2,6 +2,10 @@
 
 마지막 갱신: 2026-12-15 16:40 KST. 작업자: Claude Code 클라우드 세션.
 
+## LQR과 MPC에서 비용을 읽는 순서 (2026-12-21)
+
+[LQR과 MPC 수업](content/lessons/lqr-mpc.mdx)에서 MIT의 위치 응답과 제곱 오차, Berkeley의 구간 근사, Stanford의 현재 비용과 남은 비용을 각각 본문에서 확인합니다. 원문에서 인용한 문장, 직접 계산한 도표, 4° joint 예제를 구분했습니다. 다음 수업에서도 참고 쪽을 소개할 때는 그 쪽에서 던진 질문과 가정, 기호의 뜻, 예제에 대입하는 과정을 같은 자리에 설명합니다.
+
 ## MuJoCo MPC와 Predictive Sampling (2026-12-21)
 
 [MuJoCo MPC 수업](content/lessons/mujoco-mpc.mdx)에서 네 계획을 비교하고, 1초에 물체를 밀어 재계획합니다. [후보 선택](packages/kinematics/src/mujoco-mpc.ts)은 TypeScript로, [각 칸의 운동](packages/widgets/src/mjpc-model.ts)은 MuJoCo WebAssembly로 계산합니다. 원문 알고리즘 4에 따라 기준 후보를 포함해 총 N개를 평가합니다. 수업은 1축 모델의 이동 직후 상태에 비용을 매깁니다.

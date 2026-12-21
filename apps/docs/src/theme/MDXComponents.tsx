@@ -26,6 +26,9 @@ import { RvizGazebo } from "@workspace/widgets/rviz-gazebo"
 import { RobotDigitalTwin } from "@workspace/widgets/robot-digital-twin"
 import { LessonCode } from "@workspace/widgets/lesson-code"
 import { ReferenceData } from "@workspace/widgets/reference-data"
+import { LqrBellman } from "@workspace/widgets/lqr-bellman"
+import { LqrSpring } from "@workspace/widgets/lqr-spring"
+import { LqrIntegral } from "@workspace/widgets/lqr-integral"
 import { LqrFeedback } from "@workspace/widgets/lqr-feedback"
 import { JointGainLab } from "@workspace/widgets/joint-gain-lab"
 import { CartLqr } from "@workspace/widgets/cart-lqr"
@@ -153,6 +156,11 @@ export default {
   FrictionConeSide,
   FrictionPyramid,
   WrenchCone,
+  LqrSpring,
+  LqrIntegral,
+  LqrBellman: function CostComparison() {
+    return <LqrBellman baseUrl={useBaseUrl("/")} />
+  },
   LqrFeedback,
   JointGainLab,
   CartLqr,

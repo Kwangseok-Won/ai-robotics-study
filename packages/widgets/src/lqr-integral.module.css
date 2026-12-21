@@ -1,0 +1,174 @@
+.root {
+  --panel-bg: #fff;
+  --selected-bg: #e6f1ff;
+  --accent-text: #134b8b;
+  --frame-border: #a0b6ce;
+  --root-bg: #f1f6fb;
+  --exact-bg: #ccefe7;
+  --exact-text: #006356;
+  --extra-bg: #ffefd8;
+  --extra-text: #914204;
+  container-type: inline-size;
+  margin: 1.25rem 0;
+  padding: clamp(0.65rem, 2vw, 1rem);
+  border: 1px solid var(--frame-border);
+  border-radius: 1rem;
+  background: var(--root-bg);
+  font-size: 0.94rem;
+  line-height: 1.5;
+  font-variant-numeric: tabular-nums;
+  word-break: keep-all;
+}
+:global(.dark) .root,
+:global([data-theme="dark"]) .root {
+  --panel-bg: #132436;
+  --selected-bg: #1b3551;
+  --accent-text: #95ccff;
+  --frame-border: #536882;
+  --root-bg: #101e30;
+  --exact-bg: #16403a;
+  --exact-text: #77ebd1;
+  --extra-bg: #462f1d;
+  --extra-text: #ffb781;
+}
+.root strong {
+  text-wrap: balance;
+}
+.root button {
+  min-height: 44px;
+  padding: 0.3rem 0;
+  border: 1px solid var(--frame-border);
+  border-radius: 0.55rem;
+  background: var(--panel-bg);
+  color: inherit;
+  font: inherit;
+  font-weight: 600;
+}
+.root button:enabled,
+.target {
+  cursor: pointer;
+  touch-action: manipulation;
+}
+.root button:enabled:hover {
+  border-color: var(--accent-text);
+}
+.root button:disabled {
+  background: transparent;
+  border-style: dashed;
+  cursor: default;
+}
+.root button[aria-pressed="true"] {
+  border-color: var(--accent-text);
+  box-shadow: inset 0 0 0 1px var(--accent-text);
+  background: var(--selected-bg);
+  color: var(--accent-text);
+}
+.target:focus:not(:focus-visible) {
+  outline: none;
+}
+.root :focus-visible {
+  outline: 3px solid var(--accent-text);
+  outline-offset: 2px;
+}
+.choices,
+.nav {
+  display: grid;
+  gap: 0.3rem;
+  align-items: center;
+  margin: 0.75rem 0;
+  text-align: center;
+}
+.choices {
+  grid-template-columns: repeat(5, 1fr);
+}
+.nav {
+  grid-template-columns: 1fr 4rem 1fr;
+}
+.columns {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 0.85rem;
+  align-items: start;
+}
+.plot {
+  display: block;
+  width: 100%;
+  max-width: 30rem;
+  height: auto;
+  margin: auto;
+  border-radius: 0.75rem;
+  background: var(--panel-bg);
+}
+.root dl,
+.root dt,
+.root dd {
+  margin: 0;
+  padding: 0;
+}
+.root dl > div {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  justify-content: space-between;
+  column-gap: 0.5rem;
+  padding: 0.25rem 0;
+}
+.root dd {
+  font-weight: 650;
+}
+.root .totals {
+  padding: 0.45rem;
+}
+.totals dt::before {
+  display: inline-block;
+  content: "";
+  width: 0.9rem;
+  height: 0.75rem;
+  margin-right: 0.45rem;
+  border: 1px solid currentColor;
+  border-radius: 0.12rem;
+}
+.exact {
+  color: var(--exact-text);
+}
+.exact dt::before {
+  background: var(--exact-bg);
+}
+.extra {
+  color: var(--extra-text);
+}
+.extra dt::before {
+  background: repeating-linear-gradient(
+    135deg,
+    var(--extra-bg) 0 3px,
+    currentColor 3px 4px
+  );
+}
+.detail {
+  padding: 0.8rem;
+  border-radius: 0.75rem;
+  background: var(--panel-bg);
+}
+.nav b,
+.area {
+  color: var(--accent-text);
+}
+.root dl .area {
+  display: grid;
+  gap: 0.2rem;
+  border-top: 1px solid var(--frame-border);
+  margin-top: 0.4rem;
+  padding-top: 0.6rem;
+  font-weight: 650;
+}
+.tip {
+  margin-top: 0.75rem;
+}
+@container (min-width: 39rem) {
+  .columns {
+    grid-template-columns: minmax(0, 1.3fr) minmax(0, 1fr);
+  }
+  .detail {
+    padding: 1rem;
+  }
+}

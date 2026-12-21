@@ -617,6 +617,7 @@ Brown 대학교 Vladimir Dobrushkin의 APMA 0330, Part 1.2 _Riccati Equations_ �
 ### pages.github.berkeley.edu, people.eecs.berkeley.edu
 
 - Shankar Sastry, Forrest Laine, Claire Tomlin, _Optimal control and the linear quadratic regulator_, 2021년 2월 3일. UC Berkeley EE290-005, 2021년 봄 [강의 사이트 PDF](https://pages.github.berkeley.edu/ee290-005/sp21-site/assets/lec/LQR_Tomlin.pdf)와 [Sastry 교수의 자료실 PDF](https://people.eecs.berkeley.edu/~sastry/pubs/Pdfs%20of%202021/SastryOptimal2021.pdf)를 curl로 받았습니다. 파일의 바이트는 다르지만 15쪽 모두 pdftotext로 추출한 내용과 144 dpi로 렌더링한 그림이 일치합니다.
+- [구간별 적분 실습](/lessons/lqr-mpc#berkeley-discretization)은 10쪽 식 (30), (31)에서 끝 비용을 0으로 두고, 11쪽의 Euler 적분 설명을 한 구절 인용합니다. 1초 동안 같은 각속도를 유지하면서 구간 수만 바꿔 직사각형 합과 적분값을 비교합니다.
 - [11\~12쪽 식 (44)\~(52)](https://people.eecs.berkeley.edu/~sastry/pubs/Pdfs%20of%202021/SastryOptimal2021.pdf#page=11)는 시간 간격 $h$로 연속 모델을 이산화합니다. 식 (48)\~(49)의 $u=Kx$는 음의 부호를 이득 안에 넣습니다. 수업에서는 $u=-Kx$로 씁니다.
 - [13\~14쪽 식 (53)\~(62)](https://pages.github.berkeley.edu/ee290-005/sp21-site/assets/lec/LQR_Tomlin.pdf#page=13)는 동역학을 등식 제약으로 두고 이차 비용을 최소화합니다. 식 (61) 바로 아래의 설명에는 $Gz=g$라고 쓰였지만 식 (57), (59), (61), (62)에서 $Gz+g=0$이므로 $Gz=-g$입니다. [두 입력을 나누는 예제](/lessons/lqr-mpc#equal-input-split)에서는 $g=2$를 오른쪽으로 옮겨 $a+b=-2$를 얻습니다.
 - [5쪽 1.2절](https://people.eecs.berkeley.edu/~sastry/pubs/Pdfs%20of%202021/SastryOptimal2021.pdf#page=5)의 보조 변수 $p$에 대한 전개식에서 상태에 대한 비용의 미분 앞에 음의 부호가 필요합니다. $\dot p=-\partial H/\partial x$에서 $H$에 포함된 비용도 함께 미분합니다. 10쪽 식 (35)에서 상태 비용에 해당하는 항은 $-Qx$입니다.
@@ -869,6 +870,7 @@ CS237B 항목입니다.
 
 Stephen Boyd의 [Model Predictive Control](https://web.stanford.edu/class/ee364b/lectures/mpc_slides.pdf)은 [Stanford EE364b 2026년 봄 강의 목록](https://web.stanford.edu/class/ee364b/lectures.html)에 있습니다. PDF는 2008년에 만든 25쪽짜리 자료입니다.
 
+- [4°에서 첫 명령 구하기](/lessons/lqr-mpc#lqr-half-error)에서는 PDF 2쪽부터 5쪽의 한 칸 비용과 Bellman 방정식을 거쳐 [PDF 6쪽의 이차 가치 함수](/lessons/lqr-mpc#stanford-bellman)를 설명합니다. 한 구절을 인용하고 같은 두 입력의 비용을 SVG와 React Three Fiber, Babylon.js로 다시 그렸습니다. 11쪽의 끝 조건과 15쪽의 끝 비용을 구분합니다.
 - PDF 6쪽은 LQR의 남은 최소 비용 $V(x)=x^{\mathsf T}Px$와 상태 피드백을, 15쪽은 끝 비용과 $V$가 같을 때의 최적 입력을 설명합니다. 16쪽은 제어 법칙을 미리 계산하는 explicit MPC를 다룹니다.
 - PDF 7\~9쪽은 끝 상태를 $x(T)=0$으로 정합니다. 상태 3개와 입력 2개를 각각 절댓값 1과 0.5 이하로 제한한 예입니다. 이 예에서는 $T\le 9$이면 조건을 만족하는 계획이 없습니다. 9쪽 점선 8.83은 무한 구간의 최소 비용입니다. 12쪽은 한 번 세운 계획과 매번 다시 세운 계획의 비용을 비교합니다.
 - PDF 11쪽은 입력을 $t+T-1$까지 정하는데 단계 비용의 합에는 $t+T$의 입력까지 들어갑니다. 수업에서는 입력을 $T$개만 정합니다. 15쪽은 제약을 어긴 만큼 비용을 부과하는 방법을, 25쪽은 입력 변화량 자체에 한계를 두는 방법을 소개합니다.
@@ -969,6 +971,7 @@ Krishna R. Pattipati, 코네티컷대학교 ECE 6435, Adv Numerical Methods in S
 ### introcontrol.mit.edu
 
 - [MIT 6.3100 Dynamic System Modeling and Control Design, 2024년 가을](https://introcontrol.mit.edu/fall24). 11월 13일 Linear Quadratic Regulator [슬라이드](https://introcontrol.mit.edu/_static/fall24/lectures/Linear_Quadratic_Regulator.pdf) 46쪽과 [배포본](https://introcontrol.mit.edu/_static/fall24/lectures/Linear_Quadratic_Regulator-handout.pdf) 36쪽을 curl로 받아 pdftotext로 읽고 그래프를 PDF에서 확인했습니다.
+- [스프링 실습](/lessons/lqr-mpc#mit-response)은 10쪽의 모델과 16쪽의 극점으로 두 위치 응답을 다시 계산했습니다. 17쪽의 제곱 오차 설명을 한 구절 인용하고 위치 비용의 누적값을 SVG로 그렸습니다. 16쪽부터 19쪽은 배포본 14쪽부터 17쪽과 대응합니다. 이 강의와 Berkeley, Stanford EE364b의 인용 구절을 pdftotext, PDFium, PDF.js와 Ghostscript로 대조했습니다.
 - 슬라이드 18\~19쪽(배포본 16\~17쪽)은 연속시간(continuous-time) 비용을 적분합니다. 슬라이드 21쪽과 38\~39쪽(배포본 19쪽과 32쪽)은 스프링으로 연결한 두 물체의 움직임을 보여 줍니다. 입력 $u(t)=x_0(t)$는 위쪽 스프링을 매단 지지대의 위치입니다. $R=1$로 두고 $Q$를 $I_4$, $10I_4$, $100I_4$로 키울수록 초기 입력이 커집니다.
 - 그래프마다 세로축 눈금이 다릅니다. 그래프 끝에서 읽은 지지대와 두 물체의 위치가 앞의 모델에서 구한 평형 조건과 맞지 않아, 수업에서는 초기 입력의 크기만 비교합니다.
 

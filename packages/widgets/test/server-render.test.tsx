@@ -34,6 +34,8 @@ const ARITHMETIC_SVG = {
   AreaLab: async () => (await import("../src/area-lab")).AreaLab,
   NormLab: async () => (await import("../src/norm-probability")).NormLab,
   RiccatiPoles: async () => (await import("../src/riccati-poles")).RiccatiPoles,
+  LqrIntegral: async () => (await import("../src/lqr-integral")).LqrIntegral,
+  LqrBellman: async () => (await import("../src/lqr-bellman")).LqrBellman,
   LqrFeedback: async () => (await import("../src/lqr-feedback")).LqrFeedback,
   JointLqg: async () => (await import("../src/joint-lqg")).JointLqg,
   LqrSplit: async () => (await import("../src/lqr-split")).LqrSplit,
@@ -45,6 +47,7 @@ const ARITHMETIC_SVG = {
 /** The widgets that draw SVG, by the names the lessons use. */
 const WIDGETS: Record<string, () => Promise<ComponentType>> = {
   ...ARITHMETIC_SVG,
+  LqrSpring: async () => (await import("../src/lqr-spring")).LqrSpring,
   OsqpLab: async () => (await import("../src/osqp-lab")).OsqpLab,
   OsqpBenchmarks: async () =>
     (await import("../src/osqp-benchmarks")).OsqpBenchmarks,

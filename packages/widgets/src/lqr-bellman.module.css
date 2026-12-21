@@ -1,0 +1,36 @@
+.modes,
+.actions {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 0.4rem;
+}
+.actions {
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+}
+.modes button,
+.actions button {
+  padding-inline: 0.1rem;
+  font-size: 0.9rem;
+}
+.chart {
+  display: block;
+  max-width: 32rem;
+  width: 100%;
+  height: auto;
+  margin: 0.7rem auto;
+}
+.detail {
+  margin-top: 0.7rem;
+  padding: 0.7rem;
+  border-radius: 0.6rem;
+  background: var(--panel-bg);
+}
+.detail strong {
+  display: block;
+  color: var(--accent-text);
+  margin-bottom: 0.35rem;
+}
+.surface {
+  width: 100%;
+  margin-top: 0.7rem;
+}

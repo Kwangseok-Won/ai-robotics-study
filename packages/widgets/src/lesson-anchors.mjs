@@ -95,6 +95,13 @@ const names = new Map(
     "gnu-octave와-scilab으로-현재-위치-확인하기": "octave-scilab-position",
     "gnu-octave와-scilab으로-확인하기": "gnu-octave-scilab",
     "joint의-움직임을-한-줄로-쓰기": "joint-motion",
+    "mit에서-두-움직임을-비교하는-방법": "mit-response",
+    "위치와-입력을-한-점수로-합치기": "mit-weights",
+    "berkeley에서-적분을-구간별-덧셈으로-바꾸는-방법":
+      "berkeley-discretization",
+    "stanford의-비용식에서-이득-구하기": "stanford-bellman",
+    "이번-비용과-남은-비용을-나란히-비교하기": "future-cost",
+    "한-구간의-적분과-두-구간의-비용-비교하기": "cost-code",
     "lqr이-오차의-절반을-되돌리는-이유": "lqr-half-error",
     "mpc가-두-구간만-내다보는-경우": "two-step-mpc",
     "mujoco-실습-nis가-0이면-위치도-맞을까요": "mujoco-zero-nis",

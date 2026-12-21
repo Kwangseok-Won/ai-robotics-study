@@ -16,7 +16,7 @@ import type { SurfaceFrame } from "./osqp-surface-model"
 
 const ThreeSurface = lazy(() => import("./osqp-surface-r3f"))
 type Engine = "r3f" | "babylon"
-type Props = SurfaceFrame & { baseUrl?: string }
+type Props = SurfaceFrame & { baseUrl?: string; bellman?: boolean }
 
 class Boundary extends Component<{ children: ReactNode }, { failed: boolean }> {
   state = { failed: false }
@@ -217,7 +217,11 @@ function Renderer({
   )
 }
 
-export function OsqpSurface({ baseUrl = "/", ...frame }: Props) {
+export function OsqpSurface({
+  baseUrl = "/",
+  bellman = false,
+  ...frame
+}: Props) {
   const [engine, setEngine] = useState<Engine>("r3f")
   return (
     <div data-osqp-surface="" className="surface">
@@ -240,7 +244,7 @@ export function OsqpSurface({ baseUrl = "/", ...frame }: Props) {
       <div className="legend">
         <span>
           <i className="current" />
-          반복 후보 x
+          {bellman ? "선택한 계획" : "반복 후보 x"}
         </span>
         {frame.projected && (
           <span>
@@ -254,7 +258,7 @@ export function OsqpSurface({ baseUrl = "/", ...frame }: Props) {
             최적점
           </span>
         )}
-        {frame.solution && (
+        {frame.solution && !bellman && (
           <span>
             <i className="allowed" />
             {frame.hard
@@ -268,6 +272,8 @@ export function OsqpSurface({ baseUrl = "/", ...frame }: Props) {
       <div>
         두 입력 a, b를 각각 −3°부터 0°까지 표시합니다. 곡면의 높이는 비용
         J입니다.
+        {bellman &&
+          " 축의 범위는 그림에 보이는 구간입니다. 입력에 한도는 없습니다."}
         {frame.hard &&
           frame.projected &&
           " 네모는 z의 첫 두 성분만 표시합니다. 두 값의 합이 −4°인지 따로 확인하세요."}
