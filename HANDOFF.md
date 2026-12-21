@@ -2,6 +2,10 @@
 
 마지막 갱신: 2026-12-15 16:40 KST. 작업자: Claude Code 클라우드 세션.
 
+## Windows Hermes 자동 연결 (2026-12-21)
+
+[연결 안내](CONNECT.md)에 따라 Windows에서 한 번 등록하면 Hermes Agent가 SSH 연결과 일회용 인증 티켓을 관리합니다. 클라우드에서는 `scripts/hermes-ssh`를 통해 기존 기본 프로필과 대화를 사용합니다. 수동 연결은 복구용으로 남겼습니다. 환경 ID와 인증 정보는 저장소에 올리지 않습니다.
+
 ## 두 구간 MPC와 OSQP (2026-12-21)
 
 [OSQP 수업](content/lessons/osqp.mdx)은 [LQR과 MPC](content/lessons/lqr-mpc.mdx)의 4° 오차를 사용합니다. 브라우저에서는 논문 알고리즘 1을 두 입력에 맞춰 풀고 [PC 예제](tools/osqp/verify.py)에서는 OSQP 패키지로 같은 문제를 풉니다. 원문 그림의 판독값과 수업에서 새로 계산한 joint 예제를 구별합니다.

@@ -41,6 +41,26 @@ def service_environment(root):
     }
 
 
+def run_desktop_ssh(root, args):
+    """Run the Desktop SSH protocol in the same profile as the local gateway."""
+    os.umask(0o077)
+    cli = root / "src/.venv/bin/hermes"
+    if not cli.is_file():
+        raise SystemExit("Run scripts/start-cloud-hermes.py once to install Hermes.")
+    env = service_environment(root)
+    os.chdir(root / "work")
+    # Stdout and stdin belong exclusively to the gateway ticket protocol.
+    if ("attach" in args and "--start" in args
+            and (root / "profile/.cloud-computer-use-ready").is_file()):
+        try:
+            subprocess.run([cli, "computer-use", "screen", "start"], env=env,
+                           stdin=subprocess.DEVNULL, stdout=subprocess.DEVNULL,
+                           stderr=subprocess.DEVNULL, timeout=8, check=True)
+        except (OSError, subprocess.SubprocessError):
+            print("Bot Screen unavailable. Continuing SSH attach.", file=sys.stderr)
+    os.execve(cli, [str(cli), *args], env)
+
+
 def desktop_token(profile):
     token_file = profile / "desktop.token"
     # Preserve existing pairings on this host. Give a restored copy its own token.
@@ -130,4 +150,7 @@ def start(root, port):
 
 
 if __name__ == "__main__":
-    start(ROOT, PORT)
+    if sys.argv[1:2] == ["--desktop-ssh"]:
+        run_desktop_ssh(ROOT, sys.argv[2:])
+    else:
+        start(ROOT, PORT)
