@@ -347,10 +347,13 @@ $$
 
 각 $a$에서 가장 좋은 둘째 입력은 $b=-(4+a)/2$입니다. **−1°**와 **−2°**를 번갈아 누르면 주황색 점이 움직입니다. $a=-2$, $b=-1$일 때 보라색 고리와 겹칩니다. React Three Fiber와 Babylon.js에서 같은 곡면을 돌려 볼 수 있습니다. 두 축의 $-3°$부터 $0°$까지는 그림에 보이는 범위입니다. 위의 계산에서는 입력 크기에 제한을 두지 않았습니다.
 
-다시 수업의 문자 $x,u$로 쓰면 이번 비용과 남은 비용의 합은 다음 한 줄입니다.
+다시 수업의 문자 $x,u$로 쓰고 이번 비용과 남은 비용의 합을 완전제곱식으로 정리합니다.
 
 $$
-x^2+2u^2+2(x+u)^2=2x^2+4(u+x/2)^2.
+\begin{aligned}
+&x^2+2u^2+2(x+u)^2\\
+&\quad=2x^2+4(u+x/2)^2.
+\end{aligned}
 $$
 
 매번 지금 측정한 오차에 따라 $u=-x/2$를 고르면 마지막 제곱이 사라집니다. 이렇게 상태를 다시 측정해 명령을 정하는 것이 피드백(feedback)입니다. [GNU Octave와 Scilab으로 계산 확인하기](#cost-code)에서 직사각형의 합과 두 입력의 비용을 직접 계산할 수 있습니다.
@@ -385,7 +388,8 @@ $x_0=4$이면 최소 비용은 $2\cdot4^2=32$입니다.
 
 $$
 \begin{aligned}
-A^{\mathsf T}S+SA-SBR^{-1}B^{\mathsf T}S+Q&=0,\\
+0&=A^{\mathsf T}S+SA+Q\\
+&\quad-SBR^{-1}B^{\mathsf T}S,\\
 K&=R^{-1}B^{\mathsf T}S.
 \end{aligned}
 $$
@@ -552,8 +556,10 @@ $$
 위 식의 $P_k$와 $P_{k+1}$에 같은 값 $P$를 넣어 봅니다.
 
 $$
-P=1+\frac{RP}{R+P}
-\quad\Longrightarrow\quad P^2-P-R=0
+\begin{aligned}
+P&=1+\frac{RP}{R+P}\\
+\Longrightarrow\quad P^2-P-R&=0
+\end{aligned}
 $$
 
 화살표는 왼쪽 식에서 오른쪽 식을 얻는다는 뜻입니다. 양변에 $R+P$를 곱한 뒤 양쪽에 있는 $RP$를 지웁니다.
@@ -569,8 +575,10 @@ $R=2$이면 두 해는 $2$와 $-1$입니다.
 이 joint의 무한 구간 해는 양의 근입니다. 아래첨자 $\infty$는 무한 구간에서 쓸 값이고 $\sqrt{1+4R}$은 제곱하면 $1+4R$이 되는 양수입니다.
 
 $$
-P_\infty=\frac{1+\sqrt{1+4R}}{2},\qquad
-K_\infty=\frac{P_\infty}{R+P_\infty}
+\begin{aligned}
+P_\infty&=\frac{1+\sqrt{1+4R}}{2},\\
+K_\infty&=\frac{P_\infty}{R+P_\infty}
+\end{aligned}
 $$
 
 $p=P_\infty$로 시작하면 거꾸로 몇 번을 계산해도 $P_k=P_\infty$이고 모든 이득이 같습니다.
@@ -903,8 +911,10 @@ $b=-(x+a)$를 앞의 두 구간 비용에 넣으면 끝 비용은 0이 됩니다
 지금 입력 $a$에 따라 달라지는 부분만 모읍니다.
 
 $$
-2a^2+3(x+a)^2
-=5(a+3x/5)^2+6x^2/5
+\begin{aligned}
+&2a^2+3(x+a)^2\\
+&\quad=5(a+3x/5)^2+6x^2/5
+\end{aligned}
 $$
 
 제곱항을 0으로 만드는 $a=-3x/5$를 먼저 확인합니다.
@@ -1113,8 +1123,10 @@ $x/2>U$이면 $a=-U$가 첫 제곱 $(a+x/2)^2$을 가장 작게 만듭니다.
 따라서 $a$를 먼저 구한 뒤 그 결과를 사용해 $b$를 구합니다.
 
 $$
-a=-\min(U,x/2),\qquad
-b=-\min(U,(x+a)/2)
+\begin{aligned}
+a&=-\min(U,x/2),\\
+b&=-\min(U,(x+a)/2)
+\end{aligned}
 $$
 
 여기서 $\min$은 괄호 안의 두 값 중 작은 값을 고릅니다. 첫 명령에서 $x/2$가 한도 $U$보다 크면 $U$를 고른 뒤 앞에 음수 부호를 붙입니다.
@@ -1244,7 +1256,8 @@ $x_1=4+u_0+d+w_0$을 대입하고 $w_0$에 대해 평균을 냅니다.
 
 $$
 \begin{aligned}
-\mathbb E[J]&=16+2u_0^2+2(4+u_0+d)^2+4\sigma^2\\
+\mathbb E[J]&=16+2u_0^2+4\sigma^2\\
+&\quad+2(4+u_0+d)^2\\
 &=16+(4+d)^2+4\sigma^2\\
 &\quad+4\left(u_0+\frac{4+d}{2}\right)^2.
 \end{aligned}
@@ -1427,8 +1440,11 @@ $$
 [Duke 5쪽 식 (9), (10)](https://people.duke.edu/~hpgavin/MultivariableControl/HJB.pdf#page=5)은 매 순간에 내는 비용을 세 항으로 나눕니다.
 
 $$
-\ell(x,u)=\tfrac12 x^{\mathsf T}R_1x
-+x^{\mathsf T}R_{12}u+\tfrac12 u^{\mathsf T}R_2u.
+\begin{aligned}
+\ell(x,u)&=\tfrac12 x^{\mathsf T}R_1x\\
+&\quad+x^{\mathsf T}R_{12}u\\
+&\quad+\tfrac12 u^{\mathsf T}R_2u.
+\end{aligned}
 $$
 
 첫 항은 상태, 마지막 항은 입력만으로 결정됩니다. 가운데 항은 상태와 입력을 함께 곱합니다. 수레 예제는 이 조합에 별도 비용을 매기지 않으므로 $R_{12}=0$입니다. $R_1=Q$, $R_2=R$로 이름을 바꿔 모든 시각의 비용을 더합니다.
