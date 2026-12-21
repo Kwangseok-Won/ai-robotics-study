@@ -1,6 +1,35 @@
 import { expect, it } from "vitest"
 import { jointIterations, qpLimits } from "@workspace/kinematics/osqp"
-import { feasibleSegment, surfaceGrid, vertex } from "../src/osqp-surface-model"
+import {
+  feasibleSegment,
+  positionLabels,
+  surfaceGrid,
+  vertex,
+} from "../src/osqp-surface-model"
+
+it.each([false, true])(
+  "projects both input coordinates even with hard = %s",
+  (hard) => {
+    const { x, z } = jointIterations(1.5, hard)[2]!
+    const solution = hard ? null : ([-1.5, -1.25] as const)
+    const children = Array.from({ length: 10 }, () => ({ style: {} }))
+    const host = { children } as unknown as HTMLElement
+    positionLabels(
+      host,
+      { current: x, projected: [z[0]!, z[1]!], limit: 1.5, hard, solution },
+      ([a, b]) => [-a / 3, -b / 3]
+    )
+    const markers = children.slice(7).filter((c) => "visibility" in c.style)
+    const inputs = [x, [z[0]!, z[1]!], ...(solution ? [solution] : [])]
+    expect(markers.map((c) => c.style)).toEqual(
+      inputs.map(([a, b]) => ({
+        left: (-a! / 3) * 100 + "%",
+        top: (-b! / 3) * 100 + "%",
+        visibility: "visible",
+      }))
+    )
+  }
+)
 
 it("draws the same cost and texture in both coordinate systems", () => {
   const three = surfaceGrid(-1)

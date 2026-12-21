@@ -103,6 +103,7 @@ function Renderer({
             <span key={i}>{name}</span>
           ))}
           <i data-point="current" />
+          {frame.projected && <i data-point="projected" />}
           {frame.solution && (
             <i
               data-point="solution"
@@ -171,17 +172,25 @@ function Renderer({
           padding: 1px 4px;
         }
         .overlay i {
-          width: 14px;
-          height: 14px;
+          width: 11px;
+          height: 11px;
           box-sizing: border-box;
           border-radius: 50%;
           background: #ed790d;
           border: 2px solid #fff;
           box-shadow: 0 0 0 1px #953e00;
         }
+        .overlay i[data-point="projected"] {
+          width: 17px;
+          height: 17px;
+          border-radius: 0;
+          background: transparent;
+          border: 2px solid #005963;
+          box-shadow: 0 0 0 1px #fff;
+        }
         .overlay i[data-point="solution"] {
-          width: 23px;
-          height: 23px;
+          width: 28px;
+          height: 28px;
           background: transparent;
           border: 3px solid #6f32a6;
           box-shadow: 0 0 0 1.5px #fff;
@@ -231,8 +240,14 @@ export function OsqpSurface({ baseUrl = "/", ...frame }: Props) {
       <div className="legend">
         <span>
           <i className="current" />
-          반복 후보
+          반복 후보 x
         </span>
+        {frame.projected && (
+          <span>
+            <i className="projected" />
+            사영한 두 값
+          </span>
+        )}
         {frame.solution && (
           <span>
             <i className="solution" />
@@ -253,6 +268,9 @@ export function OsqpSurface({ baseUrl = "/", ...frame }: Props) {
       <div>
         두 입력 a, b를 각각 −3°부터 0°까지 표시합니다. 곡면의 높이는 비용
         J입니다.
+        {frame.hard &&
+          frame.projected &&
+          " 네모는 z의 첫 두 성분만 표시합니다. 두 값의 합이 −4°인지 따로 확인하세요."}
         {!frame.solution && " 두 제약을 함께 만족하는 점은 없습니다."}
         {engine === "babylon" && (
           <>
@@ -304,6 +322,9 @@ export function OsqpSurface({ baseUrl = "/", ...frame }: Props) {
         .current {
           background: #ed790d;
           border-radius: 50%;
+        }
+        .projected {
+          border: 2px solid #148890;
         }
         .solution {
           border: 3px solid #8c52c5;

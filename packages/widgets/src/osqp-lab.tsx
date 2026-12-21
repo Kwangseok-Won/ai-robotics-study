@@ -254,6 +254,7 @@ export function OsqpLab({ baseUrl = "/" }: { baseUrl?: string }) {
               <OsqpSurface
                 {...{ hard, limit, solution, baseUrl }}
                 current={row.x}
+                projected={step === 0 ? null : [row.z[0]!, row.z[1]!]}
               />
             ) : (
               <>
