@@ -20,6 +20,8 @@ import { MjpcSpline } from "@workspace/widgets/mjpc-spline"
 import { OsqpLab } from "@workspace/widgets/osqp-lab"
 import { OsqpBenchmarks } from "@workspace/widgets/osqp-benchmarks"
 import { OsqpReuse } from "@workspace/widgets/osqp-reuse"
+import { MppiCorner } from "@workspace/widgets/mppi-corner"
+import { CheetahContact } from "@workspace/widgets/cheetah-contact"
 import { OpenNavFiles } from "@workspace/widgets/opennav-files"
 import { CoverageRows, OpenNavLab } from "@workspace/widgets/opennav-lab"
 import { RvizGazebo } from "@workspace/widgets/rviz-gazebo"
@@ -89,6 +91,8 @@ export default {
   MjpcSpline,
   OsqpBenchmarks,
   OsqpReuse,
+  MppiCorner,
+  CheetahContact,
   OsqpLab: function OptimizerLab() {
     return <OsqpLab baseUrl={useBaseUrl("/")} />
   },

@@ -12,6 +12,7 @@ import {
   last,
 } from "./mj-hinge-model"
 import { useMjModel, usePlayback } from "./mj-shared"
+import { PredictiveSampling } from "./mj-predictive-sampling"
 import { LessonData } from "./lesson-data"
 import { ServoComparison } from "./servo-comparison"
 import { servoRows } from "./servo-data"
@@ -193,6 +194,7 @@ export default function Hinge({
   const control = lesson === "lqr-mpc"
   const tilted = lesson === "matrix-exponential"
   const [choice, setChoice] = useState(0)
+  const [sampling, setSampling] = useState(false)
   const [spin, setSpin] = useState(30)
   const speed = tilted ? spin : (control ? controlSpeeds : arcSpeeds)[choice]!
   const sim = useMjModel(mj, hingeXml(lesson))
@@ -213,6 +215,18 @@ export default function Hinge({
     [frames, control, tilted]
   )
   if (!frames) return null
+  if (control && sampling && sim) {
+    return (
+      <>
+        <div className="mj-row">
+          <button type="button" onClick={() => setSampling(false)}>
+            속도 비교로 돌아가기
+          </button>
+        </div>
+        <PredictiveSampling mj={mj} sim={sim} />
+      </>
+    )
+  }
   const frame = frames[step]!
   return (
     <>
@@ -253,6 +267,17 @@ export default function Hinge({
               {label}
             </button>
           ))}
+          {control && (
+            <button
+              type="button"
+              onClick={() => {
+                reset()
+                setSampling(true)
+              }}
+            >
+              Predictive Sampling
+            </button>
+          )}
         </div>
       )}
       {control ? (

@@ -459,6 +459,42 @@ Gilbert Strang과 Edwin Herman의 _Calculus Volume 3_에서 원통좌표와 구�
 - Taylor Howell, Nimrod Gileadi, Saran Tunyasuvunakool, Kevin Zakka, Tom Erez, Yuval Tassa, [Predictive Sampling: Real-time Behaviour Synthesis with MuJoCo](https://arxiv.org/abs/2212.00541), 2022년. [v2](https://arxiv.org/pdf/2212.00541v2)의 알고리즘 1, 4, 5를 대조했습니다. [보간 그래프](/lessons/mujoco-mpc#interpolation), [Walker 화면](/lessons/mujoco-mpc#mjpc-gui), [세 가지 동작](/lessons/mujoco-mpc#quadruped)은 © 2022 DeepMind, [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/)입니다. 각각 PDF 5쪽, 8쪽, 9쪽에서 해당 부분을 PNG로 발췌했습니다.
 - [Google DeepMind의 MuJoCo MPC](https://github.com/google-deepmind/mujoco_mpc) 중 [ParticleFixed 설정](https://github.com/google-deepmind/mujoco_mpc/blob/ff572a21e7c2bf9fda62e1862a758da7e9a8719b/mjpc/tasks/particle/task.xml)과 [샘플링 코드](https://github.com/google-deepmind/mujoco_mpc/blob/ff572a21e7c2bf9fda62e1862a758da7e9a8719b/mjpc/planners/sampling/planner.cc)를 참고했습니다. [실습](/lessons/mujoco-mpc#push)은 직선 레일과 고정된 난수열로 새로 계산했습니다. 공식 프로그램과 시간 간격, 비용을 계산하는 시점, 위험 민감도가 다릅니다.
 
+### MIT Cheetah 3와 접촉 힘
+
+Jared Di Carlo, Patrick M. Wensing, Benjamin Katz, Gerardo Bledt, Sangbae Kim. _Dynamic Locomotion in the MIT Cheetah 3 Through Convex Model-Predictive Control_, IROS 2018, DOI `10.1109/IROS.2018.8594448`. 2026년 12월 21일에 [LQR과 MPC 실습 9](/lessons/lqr-mpc#cheetah-contact)의 자료를 대조했습니다.
+
+- [MIT Biomimetic Robotics Lab의 발표 목록](https://biomimetics.mit.edu/publications/e9ca891c-35de-4be5-896c-780feae67fd4)과 [MIT DSpace](https://dspace.mit.edu/entities/publication/bc8c7e1e-5830-443f-a879-787947111fcf)에서 제목과 발표 시기를 확인했습니다. DSpace는 `convex_mpc_2fix.pdf`를 저자 최종 원고로 소개하고 [새 항목](https://dspace.mit.edu/entities/publication/96d12c0a-997a-4e3f-a3e8-75a9c8072231)으로 안내합니다. 새 항목과 [다운로드](https://dspace.mit.edu/bitstreams/474e8173-7b22-46e6-a51b-3d8e8a383357/download)에서는 사람인지 확인하는 화면이 나왔습니다. [IEEE Xplore 인용 목록](https://ieeexplore.ieee.org/document/8594448/citations)과 [ACM 서지 페이지](https://dl.acm.org/doi/10.1109/IROS.2018.8594448)도 직접 확인하지 못했습니다. 인용 횟수는 사용하지 않았습니다.
+- [ResearchGate 330591547](https://www.researchgate.net/publication/330591547_Dynamic_Locomotion_in_the_MIT_Cheetah_3_Through_Convex_Model-Predictive_Control)에 공동 저자 Patrick Wensing이 2020년 2월 11일에 올린 [8쪽 PDF](https://www.researchgate.net/profile/Patrick-Wensing/publication/330591547_Dynamic_Locomotion_in_the_MIT_Cheetah_3_Through_Convex_Model-Predictive_Control/links/5e422789458515072d91a9c8/Dynamic-Locomotion-in-the-MIT-Cheetah-3-Through-Convex-Model-Predictive-Control.pdf)를 pdftotext로 읽고 식과 표를 쪽 이미지에서 확인했습니다. [ResearchGate 356295502](https://www.researchgate.net/publication/356295502_Dynamic_Locomotion_in_the_MIT_Cheetah_3_Through_Convex_Model-Predictive_Control)는 제목과 초록이 같고 원문은 요청해야 합니다. [Crossref의 출판 기록](https://api.crossref.org/works/10.1109/IROS.2018.8594448)은 1\~9쪽입니다. 수업 쪽수는 모두 Wensing 공개본 기준입니다.
+
+  ![상태 추정값을 두 경로에서 사용합니다. 땅에 닿은 발은 MPC가 정한 힘을, 공중에 있는 발은 다음 착지까지의 발 궤적을 따릅니다.](../../packages/widgets/src/diagrams/cheetah-2.svg "figure:cheetah-2")
+
+- 3쪽 식 (4)의 힘과 토크를 [Modern Robotics 5.2절 영상과 대본](https://modernrobotics.northwestern.edu/nu-gm-book-resource/5-2-statics-of-open-chains/)과 대조했습니다. 땅이 발에 가하는 힘을 기준으로 외력 토크를 구합니다. 다른 부하가 없을 때 정적 평형을 유지하는 모터 토크는 이와 부호가 반대입니다.
+- 2쪽의 로봇 설명은 45 kg, 5쪽 표 I은 43 kg입니다. 두 값이 다른 이유는 명시하지 않습니다. 실습에서는 표 I의 값을 씁니다. 3쪽 식 (5)는 중력 벡터를 빼고 4쪽 식 (16)은 더합니다. 표 I의 $g_z=-9.8\ \mathrm{m/s^2}$에 맞춰 위쪽을 양으로 정하고 중력의 크기 $9.8$을 한 번 뺍니다.
+- 1쪽 초록의 20\~30 Hz, 2쪽 그림 2의 MPC 블록에 표시한 30 Hz, 5쪽 V.A절의 보행별 25\~50 Hz를 구분합니다. 6쪽 V.D절의 제자리 점프와 7쪽 V.E절의 트레드밀 달리기는 서로 다른 실험입니다. 6쪽의 풀이 도구는 qpOASES입니다.
+- [Modern Robotics 12.2.1절 영상과 대본](https://modernrobotics.northwestern.edu/nu-gm-book-resource/12-2-1-friction/)과 보관한 [2017년 5월판 484쪽 식 (12.16)](https://hades.mech.northwestern.edu/images/7/7f/MR.pdf#page=502)을 대조했습니다. 교재 485쪽의 내접 사각뿔과 논문 4쪽 식 (23), (24)의 외접 사각뿔은 허용하는 힘의 범위가 다릅니다.
+
+### MuJoCo와 Predictive Sampling
+
+Taylor Howell, Nimrod Gileadi, Saran Tunyasuvunakool, Kevin Zakka, Tom Erez, Yuval Tassa. _Predictive Sampling: Real-time Behaviour Synthesis with MuJoCo_. DOI `10.48550/arXiv.2212.00541`. 2026년 12월 21일에 [ResearchGate에 실린 초판](https://www.researchgate.net/publication/365943391_Predictive_Sampling_Real-time_Behaviour_Synthesis_with_MuJoCo)과 [arXiv의 제출 이력](https://arxiv.org/abs/2212.00541)을 확인했습니다. [2022년 12월 1일 초판](https://arxiv.org/pdf/2212.00541v1)과 [12월 24일 개정판](https://arxiv.org/pdf/2212.00541v2)은 각각 14쪽입니다. 두 PDF를 pdftotext로 대조하고 알고리즘과 표의 행과 열은 원본 쪽에서 확인했습니다. [LQR과 MPC 실습 2](/lessons/lqr-mpc#predictive-sampling)는 개정판을 따릅니다.
+
+- [6쪽 알고리즘 4](https://arxiv.org/pdf/2212.00541v2#page=6)는 기존 계획 하나와 새 계획 $N-1$개를 시험합니다. 두 판 모두 [14쪽 알고리즘 5](https://arxiv.org/pdf/2212.00541v2#page=14)의 반복 범위는 0부터 $N$까지입니다. 양 끝을 포함하면 한 개가 더 생깁니다. 실습에서는 알고리즘 4에 맞춰 0부터 $N-1$까지 번호를 붙였습니다.
+- [7쪽 4.2절](https://arxiv.org/pdf/2212.00541v2#page=7)과 [9쪽 시뮬레이션](https://arxiv.org/pdf/2212.00541v2#page=9)에서 휴머노이드와 네 발 로봇이 일어서고 로봇 손이 정육면체를 돌립니다. 저자들이 보고한 계획 갱신 시간은 한 번에 1\~20 ms입니다. 브라우저 실습의 속도와 구분합니다. [14쪽 표 1](https://arxiv.org/pdf/2212.00541v2#page=14)의 $(P,N,T,\sigma)$는 차례로 $(3,10,23,0.125)$, $(3,10,35,0.25)$, $(6,10,25,0.1)$입니다. 초판에서는 $T$ 열에 $H$를 썼습니다. 실습의 회전 joint와 비용, 두 구간의 명령, 고정한 표본은 수업용입니다.
+- [8쪽의 MPPI 비교](https://arxiv.org/pdf/2212.00541v2#page=8)에서 온도를 무한대로 보낸다는 표현에 주의합니다. [Williams 외의 알고리즘 2](https://arxiv.org/pdf/1707.02342v1#page=8)처럼 $\lambda$를 지수의 분모에 두면 $\lambda$가 커질수록 가중치가 균등해집니다. 최저 비용 후보가 하나일 때 그 후보로 집중하는 극한은 $\lambda\to0^+$입니다. 역수 $1/\lambda$로 쓰면 무한대로 갑니다. 최저 비용이 같으면 가중치는 여러 후보에 나뉩니다.
+
+### AutoRally와 MPPI
+
+2026년 12월 21일에 [LQR과 MPC 실습 8](/lessons/lqr-mpc#mppi-corner)의 자료를 확인했습니다. 아래 네 곳의 논문 기록은 같은 학회 논문을 가리킵니다.
+
+- Grady Williams, Paul Drews, Brian Goldfain, James M. Rehg, Evangelos A. Theodorou. _Aggressive driving with model predictive path integral control_, ICRA 2016, 1433\~1440쪽. DOI `10.1109/ICRA.2016.7487277`. [일리노이대학교의 공개 초록](https://experts.illinois.edu/en/publications/aggressive-driving-with-model-predictive-path-integral-control/)과 [ResearchGate 서지 정보](https://www.researchgate.net/publication/303885795_Aggressive_driving_with_model_predictive_path_integral_control)를 대조했습니다. ResearchGate에서는 저자에게 원문을 요청해야 합니다. [ACM](https://dl.acm.org/doi/10.1109/ICRA.2016.7487277)과 [IEEE Xplore](https://ieeexplore.ieee.org/document/7487277)에서는 원문을 확인하지 못했습니다. 이 학회 논문의 식 번호나 실험 표를 인용하지 않았습니다.
+- Evan Ackerman, [IEEE Spectrum 기사](https://spectrum.ieee.org/autonomous-mini-rally-car-teaches-itself-to-powerslide), 2016년 5월 18일. 본문을 읽고 [조지아 공대의 실험 설명](https://news.gatech.edu/news/2016/05/23/new-technique-controls-autonomous-vehicles-extreme-conditions)(5월 23일)과 대조했습니다. 학교는 2,500개가 넘는 후보를 1/60초 미만에 계산한다고 설명합니다. 기사에 적힌 8 m/s는 목표 속도입니다. 학교가 소개한 실물 크기 환산 속도와 구분합니다.
+- [조지아 공대 ACDS 연구실](https://sites.gatech.edu/acds/mppi/)에서 ICRA 2016의 위치와 주행 영상을 확인할 수 있습니다. ICRA 2017과 TRO 2018에 붙은 두 링크는 같은 문서 번호 `8558663`으로 연결됩니다. 두 논문을 구분할 때는 이 링크를 쓰지 않았습니다.
+- 같은 다섯 저자, [Information Theoretic Model Predictive Control: Theory and Applications to Autonomous Driving](https://arxiv.org/abs/1707.02342v1), arXiv:1707.02342v1. [2쪽](https://arxiv.org/pdf/1707.02342v1#page=2)과 [20쪽 문헌 19](https://arxiv.org/pdf/1707.02342v1#page=20)에서 앞선 학회 논문과의 관계를 확인했습니다. [8쪽 알고리즘 1과 2](https://arxiv.org/pdf/1707.02342v1#page=8)는 pdftotext와 Ghostscript로 추출하고 PDFium으로 그린 쪽에서 가중치와 첫 입력을 확인했습니다. 실습에서는 가중치를 구한 뒤 입력을 합치는 부분만 사용합니다.
+- [Modern Robotics 2017년판 526쪽 식 (13.18)](https://hades.mech.northwestern.edu/images/7/7f/MR.pdf#page=544)과 [13.3.1절 영상 및 대본](https://modernrobotics.northwestern.edu/nu-gm-book-resource/13-3-1-modeling-of-nonholonomic-wheeled-mobile-robots/)입니다. 원본 서버가 응답하지 않아 보관한 2017년 5월 3일 판을 두 운영체제에서 대조했습니다. 이 모델로 만든 코너의 위치와 비용은 수업에서 계산한 값입니다.
+
+후속 연구의 [12쪽 주행 자료](https://arxiv.org/pdf/1707.02342v1#page=12)에는 사람이 차를 미끄러뜨린 기록도 있습니다. 이 연구의 30분과 2016년 기사의 초기 학습 시간을 구분했습니다. [17쪽 VII.B절과 그림 9](https://arxiv.org/pdf/1707.02342v1#page=17)의 목표 속도는 11 m/s입니다. 차체 방향을 나타내는 기호는 실제 차 크기와 비례하지 않습니다.
+
+![오른쪽에서 왼쪽으로 달리며 코너를 도는 차입니다. 이동 방향은 궤적의 접선을 따릅니다. 차의 앞부분은 그보다 코너 안쪽을 향합니다.](../../packages/widgets/src/diagrams/autorally-9.svg "figure:autorally-9")
+
 ### OSQP와 이차계획
 
 2026년 12월 21일에 [OSQP 수업](/lessons/osqp)의 식과 실험을 두 판에서 대조했습니다.

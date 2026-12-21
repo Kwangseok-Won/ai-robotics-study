@@ -14,6 +14,28 @@
 
 [연결 안내](CONNECT.md)에 따라 Windows에서 한 번 등록하면 Hermes Agent가 SSH 연결과 일회용 인증 티켓을 관리합니다. 클라우드에서는 `scripts/hermes-ssh`를 통해 기존 기본 프로필과 대화를 사용합니다. 수동 연결은 복구용으로 남겼습니다. 환경 ID와 인증 정보는 저장소에 올리지 않습니다.
 
+## MIT Cheetah 3와 접촉 힘 계획 (2026-12-21)
+
+[LQR과 MPC](content/lessons/lqr-mpc.mdx) 실습 9에서 **두 발**과 **모두 공중**을 차례로 누릅니다. 끝 속도 가중치가 3이면 첫 구간의 수직 반력 합이 421.4 N에서 737.45 N으로 커집니다. **한 발**을 누르면 666 N에서 멈춥니다. 40 ms씩 두 구간의 수직 속도만 계산하는 수업용 예제입니다. 수평 힘을 두 방향으로 나눠 제한할 때의 차이는 [마찰 원뿔](content/lessons/friction-cone.mdx) 실습과 연결했습니다.
+
+[자료 목록](content/lessons/sources.md)에 학습자가 보낸 다섯 주소와 DOI `10.1109/IROS.2018.8594448`을 모았습니다. MIT에서 서지를 확인했습니다. 쪽수와 식은 공동 저자 Patrick Wensing이 공개한 8쪽 원고를 따릅니다. IEEE Xplore 인용 목록과 ACM 서지 페이지는 직접 확인하지 못했습니다.
+
+논문 식 (4)는 원문의 부호를 유지했습니다. 지면 반력이 만드는 외력 토크와 다른 부하가 없는 정적 평형에서 모터가 내는 토크를 구분했습니다.
+
+Windows와 Linux에서 `cheetah_contact.m`과 `cheetah_contact.sce`의 출력이 일치했습니다. GNU Octave의 `qp`와 Modern Robotics의 `EulerStep`으로 기준값을 구했습니다. Next.js와 Docusaurus의 정적 빌드를 390 px와 1280 px에서 열어 30가지 설정의 힘, 속도와 화살표 길이를 대조했습니다.
+
+## MuJoCo와 Predictive Sampling (2026-12-21)
+
+Howell 외의 arXiv:2212.00541 초판과 개정판을 대조했습니다. [LQR과 MPC](content/lessons/lqr-mpc.mdx) 실습 2에서 **MuJoCo 불러오기**와 **Predictive Sampling**을 차례로 누릅니다. 회전 joint를 4°에서 출발시켜 두 명령을 한 쌍으로 시험합니다. 두 번째 탐색은 첫 명령을 실행하기 전에 같은 상태에서 계획을 다시 고릅니다. 후보 수는 개정판 6쪽 알고리즘 4를 따릅니다. 실습 8에서는 같은 세 후보를 놓고 MPPI의 가중평균과 비교합니다.
+
+`predictive_sampling.m`과 `predictive_sampling.sce`를 Windows와 Linux에서 실행했습니다. 두 환경에서 Octave와 Scilab의 출력이 일치했습니다. `make_predictive_sampling_fixtures.m`은 행렬 지수함수와 Modern Robotics의 `MatrixExp3`로 각도를 따로 구합니다. 두 환경에서 만든 `predictive-sampling.json`의 SHA-256이 일치했습니다.
+
+## AutoRally와 MPPI (2026-12-21)
+
+[LQR과 MPC](content/lessons/lqr-mpc.mdx) 실습 8에서 세 각속도를 가중평균한 뒤 예측한 위치와 세 후보의 위치를 가중평균한 결과를 비교합니다. 실제 차가 미끄러질 때의 차체 방향과 이동 방향을 별도 그림으로 설명했습니다. 실습은 옆으로 미끄러지지 않는 바퀴를 가정합니다. [자료 목록](content/lessons/sources.md)에서 ICRA 2016의 공개 초록과 후속 연구의 계산 절차를 구분했습니다.
+
+Windows와 Linux에서 GNU Octave와 Scilab 예제의 출력이 일치했습니다. Modern Robotics의 `MatrixExp6`로 기준값을 만들었습니다. 두 사이트의 정적 빌드에서 390 px와 1280 px로 조작하고 각 조건에서 위치와 막대 길이를 기준값과 대조했습니다.
+
 ## 두 구간 MPC와 OSQP (2026-12-21)
 
 [OSQP 수업](content/lessons/osqp.mdx)은 [LQR과 MPC](content/lessons/lqr-mpc.mdx)의 4° 오차를 사용합니다. 브라우저에서는 논문 알고리즘 1을 두 입력에 맞춰 풀고 [PC 예제](tools/osqp/verify.py)에서는 OSQP 패키지로 같은 문제를 풉니다. 원문 그림의 판독값과 수업에서 새로 계산한 joint 예제를 구별합니다.
@@ -786,6 +808,7 @@ GNU Octave 9.4.0과 Scilab 2024.1.0의 실행 결과가 일치했습니다. 두 
 
 ## 수동 조회가 필요한 자료
 
+- [Aggressive driving with model predictive path integral control](https://ieeexplore.ieee.org/document/7487277), ICRA 2016, DOI `10.1109/ICRA.2016.7487277`. 일리노이대학교의 공개 초록을 확인했습니다. ResearchGate에서는 저자에게 원문을 요청해야 합니다. 학회 논문 본문 대조가 남았습니다. 실습 8의 계산 절차는 별도 후속 연구인 [arXiv:1707.02342v1](https://arxiv.org/pdf/1707.02342v1#page=8)을 따릅니다.
 - [The Riccati Equation](https://link.springer.com/book/10.1007/978-3-642-58223-3), DOI `10.1007/978-3-642-58223-3`. [2장](https://link.springer.com/chapter/10.1007/978-3-642-58223-3_2)과 [7장](https://link.springer.com/chapter/10.1007/978-3-642-58223-3_7)은 공개 초록까지 확인했습니다. 장 본문은 구독이 필요합니다.
 - `www.sciencedirect.com`에 직접 연결할 수 없어 검색에서 공개된 부분을 확인했습니다. [Ordinary Differential Equations](https://www.sciencedirect.com/science/article/pii/B9780080471112500236), DOI `10.1016/B978-0-08-047111-2.50023-6`의 16.514절과 16.515절, [Discrete-Time Fake Riccati Equations for Kalman Filtering and Receding-Horizon Control](https://www.sciencedirect.com/science/article/pii/S0090526796800168), DOI `10.1016/S0090-5267(96)80016-8`의 III.A절은 전체 수식과 인쇄본 대조가 남았습니다.
 

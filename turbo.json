@@ -66,6 +66,9 @@
         "$TURBO_ROOT$/content/lessons/lqr-mpc.mdx",
         "$TURBO_ROOT$/content/lessons/code/joint_lqg.*",
         "$TURBO_ROOT$/content/lessons/code/kleinman.*",
+        "$TURBO_ROOT$/content/lessons/code/mppi_corner.*",
+        "$TURBO_ROOT$/content/lessons/code/cheetah_contact.*",
+        "$TURBO_ROOT$/content/lessons/code/predictive_sampling.*",
         "$TURBO_ROOT$/content/lessons/riccati.mdx",
         "$TURBO_ROOT$/content/lessons/code/riccati*.m",
         "$TURBO_ROOT$/content/lessons/code/riccati*.sce"

@@ -60,6 +60,8 @@ import elqr84 from "./diagrams/elqr-8-4.svg"
 import mjpcTasks from "./reference-figures/mjpc-4.png"
 import mjpcGui from "./reference-figures/mjpc-3.png"
 import mjpcSpline from "./reference-figures/mjpc-2.png"
+import autorally9 from "./diagrams/autorally-9.svg"
+import cheetah2 from "./diagrams/cheetah-2.svg"
 import mitLqr from "./reference-figures/mit-lqr-18-1.png"
 import wikiPolar from "./reference-figures/wiki-polar.svg"
 import wikiCylindrical from "./reference-figures/wiki-cylindrical.png"
@@ -870,6 +872,44 @@ export const figures = {
         width: 908,
         height: 765,
         alt: "가로축은 시간, 세로축은 입력입니다. 검은 제어점을 분홍색 계단, 주황색 직선, 파란색 곡선으로 잇습니다. 파란 선은 가장 높은 검은 점보다 위로 올라갑니다.",
+      },
+    ],
+  },
+  "cheetah-2": {
+    authors:
+      "Jared Di Carlo, Patrick M. Wensing, Benjamin Katz, Gerardo Bledt, Sangbae Kim",
+    title:
+      "Dynamic Locomotion in the MIT Cheetah 3 Through Convex Model-Predictive Control",
+    publication: "IROS 2018, 저자 공개본",
+    href: "https://www.researchgate.net/profile/Patrick-Wensing/publication/330591547_Dynamic_Locomotion_in_the_MIT_Cheetah_3_Through_Convex_Model-Predictive_Control/links/5e422789458515072d91a9c8/Dynamic-Locomotion-in-the-MIT-Cheetah-3-Through-Convex-Model-Predictive-Control.pdf#page=2",
+    label: "2쪽, 그림 2",
+    illustration: true,
+    note: "발의 접촉 여부에 따라 나뉘는 두 제어 경로를 간추렸습니다.",
+    panels: [
+      {
+        image: cheetah2,
+        width: 480,
+        height: 338,
+        alt: "상태 추정값을 두 경로에서 사용합니다. 땅에 닿은 발은 MPC가 정한 힘을, 공중에 있는 발은 다음 착지까지의 발 궤적을 따릅니다.",
+      },
+    ],
+  },
+  "autorally-9": {
+    authors:
+      "Grady Williams, Paul Drews, Brian Goldfain, James M. Rehg, Evangelos A. Theodorou",
+    title:
+      "Information Theoretic Model Predictive Control: Theory and Applications to Autonomous Driving",
+    publication: "arXiv:1707.02342v1, 2017년",
+    href: "https://arxiv.org/pdf/1707.02342v1#page=17",
+    label: "17쪽, 그림 9",
+    illustration: true,
+    note: "두 방향의 차이를 강조한 개념도입니다. 차의 크기와 각도는 실측값을 나타내지 않습니다.",
+    panels: [
+      {
+        image: autorally9,
+        width: 480,
+        height: 250,
+        alt: "오른쪽에서 왼쪽으로 달리며 코너를 도는 차입니다. 이동 방향은 궤적의 접선을 따릅니다. 차의 앞부분은 그보다 코너 안쪽을 향합니다.",
       },
     ],
   },
