@@ -91,6 +91,17 @@ it("indexes lesson prose, glossary tables, citations and example code", () => {
   expect(pages.size).toBe(index.length)
   expect(pages.get("#")).toMatchObject({ title: "학습 안내", heading: "" })
   expect(pages.get("#geolite")?.text).toContain("AS29518")
+  expect(pages.get("lqr-mpc#mit-response")?.text).toContain(
+    "Squaring penalizes"
+  )
+  expect(pages.get("lqr-mpc#berkeley-discretization")?.text).toContain(
+    "Euler Integration"
+  )
+  expect(pages.get("lqr-mpc#stanford-bellman")?.text).toContain(
+    "value function is quadratic"
+  )
+  expect(pages.get("lqr-mpc#future-cost")?.text).toContain("미래까지 합산")
+  expect(pages.get("lqr-mpc#cost-code")?.text).toContain("비용")
   expect(pages.get("mujoco-mpc#sampling")?.text).toContain(
     "Predictive Sampling"
   )

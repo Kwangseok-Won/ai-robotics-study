@@ -16,19 +16,18 @@ import type { SurfaceFrame } from "./osqp-surface-model"
 
 const ThreeSurface = lazy(() => import("./osqp-surface-r3f"))
 type Engine = "r3f" | "babylon"
-type Props = SurfaceFrame & { baseUrl?: string }
+type Props = SurfaceFrame & { baseUrl?: string; bellman?: boolean }
 
-class Boundary extends Component<{ children: ReactNode }, { failed: boolean }> {
+class Boundary extends Component<
+  { children: ReactNode; fallback: ReactNode },
+  { failed: boolean }
+> {
   state = { failed: false }
   static getDerivedStateFromError() {
     return { failed: true }
   }
   render() {
-    return this.state.failed ? (
-      <p role="status">3D를 열 수 없습니다. 평면도에서 계속 실습하세요.</p>
-    ) : (
-      this.props.children
-    )
+    return this.state.failed ? this.props.fallback : this.props.children
   }
 }
 
@@ -36,10 +35,12 @@ function Renderer({
   frame,
   engine,
   baseUrl,
+  fallback,
 }: {
   frame: SurfaceFrame
   engine: Engine
   baseUrl: string
+  fallback: ReactNode
 }) {
   const labels = useRef<HTMLDivElement>(null)
   const host = useRef<HTMLDivElement>(null)
@@ -80,10 +81,7 @@ function Renderer({
       if (engine === "babylon") element.replaceChildren()
     }
   }, [engine, baseUrl, failed])
-  if (failed)
-    return (
-      <p role="status">3D 보기를 열 수 없습니다. 평면도에서 계속 실습하세요.</p>
-    )
+  if (failed) return fallback
   return (
     <>
       <div className="plot">
@@ -217,8 +215,20 @@ function Renderer({
   )
 }
 
-export function OsqpSurface({ baseUrl = "/", ...frame }: Props) {
+export function OsqpSurface({
+  baseUrl = "/",
+  bellman = false,
+  ...frame
+}: Props) {
   const [engine, setEngine] = useState<Engine>("r3f")
+  const fallback = (
+    <p role="status">
+      3D 보기를 열 수 없습니다.{" "}
+      {bellman
+        ? "위의 막대그래프에서 비용을 비교하세요."
+        : "평면도에서 계속 실습하세요."}
+    </p>
+  )
   return (
     <div data-osqp-surface="" className="surface">
       <div role="group" aria-label="3D 렌더러 선택" className="options">
@@ -234,13 +244,18 @@ export function OsqpSurface({ baseUrl = "/", ...frame }: Props) {
           </button>
         ))}
       </div>
-      <Boundary key={engine}>
-        <Renderer frame={frame} engine={engine} baseUrl={baseUrl} />
+      <Boundary key={engine} fallback={fallback}>
+        <Renderer
+          frame={frame}
+          engine={engine}
+          baseUrl={baseUrl}
+          fallback={fallback}
+        />
       </Boundary>
       <div className="legend">
         <span>
           <i className="current" />
-          반복 후보 x
+          {bellman ? "선택한 계획" : "반복 후보 x"}
         </span>
         {frame.projected && (
           <span>
@@ -254,7 +269,7 @@ export function OsqpSurface({ baseUrl = "/", ...frame }: Props) {
             최적점
           </span>
         )}
-        {frame.solution && (
+        {frame.solution && !bellman && (
           <span>
             <i className="allowed" />
             {frame.hard
@@ -268,6 +283,8 @@ export function OsqpSurface({ baseUrl = "/", ...frame }: Props) {
       <div>
         두 입력 a, b를 각각 −3°부터 0°까지 표시합니다. 곡면의 높이는 비용
         J입니다.
+        {bellman &&
+          " 축의 범위는 그림에 보이는 구간입니다. 입력에 한도는 없습니다."}
         {frame.hard &&
           frame.projected &&
           " 네모는 z의 첫 두 성분만 표시합니다. 두 값의 합이 −4°인지 따로 확인하세요."}
