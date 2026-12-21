@@ -28,6 +28,8 @@ import { SVG_DECIMALS } from "../src/svg-number"
 const ARITHMETIC_SVG = {
   MjpcLab: async () => (await import("../src/mjpc-lab")).MjpcLab,
   MjpcSpline: async () => (await import("../src/mjpc-spline")).MjpcSpline,
+  CheetahContact: async () =>
+    (await import("../src/cheetah-contact")).CheetahContact,
   OsqpReuse: async () => (await import("../src/osqp-reuse")).OsqpReuse,
   CoverageRows: async () => (await import("../src/opennav-lab")).CoverageRows,
   OpenNavLab: async () => (await import("../src/opennav-lab")).OpenNavLab,
@@ -50,6 +52,7 @@ const ARITHMETIC_SVG = {
 const WIDGETS: Record<string, () => Promise<ComponentType>> = {
   ...ARITHMETIC_SVG,
   LqrSpring: async () => (await import("../src/lqr-spring")).LqrSpring,
+  MppiCorner: async () => (await import("../src/mppi-corner")).MppiCorner,
   OsqpLab: async () => (await import("../src/osqp-lab")).OsqpLab,
   OsqpBenchmarks: async () =>
     (await import("../src/osqp-benchmarks")).OsqpBenchmarks,

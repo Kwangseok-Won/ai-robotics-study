@@ -1,0 +1,27 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="480" height="250" viewBox="0 0 480 250" role="img" aria-labelledby="title desc" lang="ko">
+  <title id="title">코너에서 차체 방향과 이동 방향이 다를 때</title>
+  <desc id="desc">오른쪽에서 왼쪽으로 달리며 코너를 도는 차입니다. 이동 방향은 궤적의 접선을 따릅니다. 차의 앞부분은 그보다 코너 안쪽을 향합니다.</desc>
+  <rect width="480" height="250" rx="12" fill="#f7fafc"/>
+  <g fill="none" stroke-linecap="round">
+    <path d="M462 163 C399 91 338 77 265 77 S84 94 59 233" stroke="#d4e2ea" stroke-width="76"/>
+    <path d="M462 163 C399 91 338 77 265 77 S84 94 59 233" stroke="#546e82" stroke-width="3" stroke-dasharray="7 8"/>
+    <path d="M413 116 L391 99 L416 101 M392 99 L403 120" stroke="#546e82" stroke-width="3" stroke-linejoin="round"/>
+  </g>
+  <g transform="translate(265 77) rotate(-30)">
+    <path d="M-35 -24h19 M16 -24h19 M-35 24h19 M16 24h19" stroke="#16354a" stroke-width="8" stroke-linecap="round"/>
+    <rect x="-48" y="-21" width="96" height="42" rx="10" fill="#fff" stroke="#16354a" stroke-width="3"/>
+    <path d="M-23 -16 L-10 -13 V13 L-23 16Z M29 -15 H36 V15 H29Z" fill="#68889c"/>
+    <path d="M-44 -14v8 M-44 6v8" stroke="#a63c0f" stroke-width="5"/>
+    <path d="M0 0H-142" stroke="#a63c0f" stroke-width="4"/>
+    <path d="M-155 0 L-136 -8 V8Z" fill="#a63c0f"/>
+  </g>
+  <path d="M265 77H76" stroke="#005d99" stroke-width="4"/>
+  <path d="M61 77 L80 69 V85Z" fill="#005d99"/>
+  <circle cx="265" cy="77" r="5" fill="#16354a"/>
+  <path d="M193 77 A72 72 0 0 0 202.65 113" fill="none" stroke="#16354a" stroke-width="2.5"/>
+  <g font-family="Noto Sans CJK KR, Malgun Gothic, sans-serif" font-size="20" font-weight="700">
+    <text x="47" y="47" fill="#005d99">이동 방향</text>
+    <text x="134" y="186" fill="#a63c0f">차체 방향</text>
+    <text x="282" y="218" fill="#16354a" font-weight="400">점선: 주행 궤적</text>
+  </g>
+</svg>

@@ -1,0 +1,28 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="480" height="338" viewBox="0 0 480 338" role="img" aria-labelledby="title desc" lang="ko">
+  <title id="title">Cheetah 3의 발이 땅에 닿을 때와 뜰 때</title>
+  <desc id="desc">상태 추정값을 두 경로에서 사용합니다. 땅에 닿은 발은 MPC가 정한 힘을, 공중에 있는 발은 다음 착지까지의 발 궤적을 따릅니다.</desc>
+  <rect width="480" height="338" rx="12" fill="#f5f9fa"/>
+  <defs>
+    <marker id="a" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="4" markerHeight="4" orient="auto"><path d="M0 0 10 5 0 10Z" fill="#344f65"/></marker>
+  </defs>
+  <g fill="none" stroke="#344f65" stroke-width="2.5" marker-end="url(#a)">
+    <path d="M120 61V99"/><path d="M355 61V99"/><path d="M244 37H225"/>
+    <path d="M120 158V184"/><path d="M120 239V257H191V273"/><path d="M355 239V257H289V273"/>
+  </g>
+  <rect x="16" y="13" width="205" height="48" rx="7" fill="#d9e9fa"/>
+  <rect x="244" y="13" width="220" height="48" rx="7" fill="#dee7ed"/>
+  <rect x="16" y="102" width="205" height="56" rx="7" fill="#c0eee3"/>
+  <rect x="16" y="187" width="205" height="52" rx="7" fill="#dcefea"/>
+  <rect x="244" y="102" width="220" height="137" rx="7" fill="#f7e7c9"/>
+  <rect x="52" y="276" width="376" height="49" rx="7" fill="#17354c"/>
+  <g font-family="'Malgun Gothic','Noto Sans CJK KR',sans-serif" font-size="18" text-anchor="middle" fill="#17354c">
+    <text x="118" y="44">목표 속도와 접촉 순서</text><text x="354" y="44">현재 상태 추정</text>
+    <text x="118" y="128" font-weight="bold">땅에 닿은 발</text><text x="118" y="150">MPC로 힘 계획</text>
+    <text x="118" y="209">첫 구간의 힘을</text><text x="118" y="230">몸체 좌표계로 변환</text>
+    <text x="354" y="128" font-weight="bold">공중에 있는 발</text>
+    <path d="M282 179Q354 108 426 179" fill="none" stroke="#945214" stroke-dasharray="5 4" stroke-width="2.5"/>
+    <circle cx="282" cy="179" r="5" fill="#945214"/><circle cx="426" cy="179" r="5" fill="#945214"/>
+    <text x="354" y="209">다음 착지까지</text><text x="354" y="230">발 궤적 계획</text>
+    <text x="240" y="307" fill="white" font-weight="bold">각 다리의 joint 토크 제어</text>
+  </g>
+</svg>
