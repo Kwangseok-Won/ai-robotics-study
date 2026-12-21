@@ -19,6 +19,7 @@ import { GeoLiteLookup } from "@workspace/widgets/geolite-lookup"
 import { SpatialLab, type SpatialLesson } from "@workspace/widgets/spatial-lab"
 import { OsqpLab } from "@workspace/widgets/osqp-lab"
 import { OsqpBenchmarks } from "@workspace/widgets/osqp-benchmarks"
+import { OsqpReuse } from "@workspace/widgets/osqp-reuse"
 import { OpenNavFiles } from "@workspace/widgets/opennav-files"
 import { CoverageRows, OpenNavLab } from "@workspace/widgets/opennav-lab"
 import { RvizGazebo } from "@workspace/widgets/rviz-gazebo"
@@ -107,6 +108,7 @@ export const mdxComponents: MDXComponents = {
   },
   CoverageRows,
   OsqpBenchmarks,
+  OsqpReuse,
   OsqpLab: () => <OsqpLab baseUrl={`${process.env.BASE_PATH ?? ""}/`} />,
   OpenNavLab: () => <OpenNavLab baseUrl={`${process.env.BASE_PATH ?? ""}/`} />,
   OpenNavFiles: () => (

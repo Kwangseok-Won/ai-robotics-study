@@ -17,6 +17,7 @@ import { GeoLiteLookup } from "@workspace/widgets/geolite-lookup"
 import { SpatialLab, type SpatialLesson } from "@workspace/widgets/spatial-lab"
 import { OsqpLab } from "@workspace/widgets/osqp-lab"
 import { OsqpBenchmarks } from "@workspace/widgets/osqp-benchmarks"
+import { OsqpReuse } from "@workspace/widgets/osqp-reuse"
 import { OpenNavFiles } from "@workspace/widgets/opennav-files"
 import { CoverageRows, OpenNavLab } from "@workspace/widgets/opennav-lab"
 import { RvizGazebo } from "@workspace/widgets/rviz-gazebo"
@@ -80,6 +81,7 @@ export default {
   },
   CoverageRows,
   OsqpBenchmarks,
+  OsqpReuse,
   OsqpLab: function OptimizerLab() {
     return <OsqpLab baseUrl={useBaseUrl("/")} />
   },

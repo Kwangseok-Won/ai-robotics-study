@@ -5,6 +5,7 @@ export type SurfaceFrame = {
   limit: number
   hard: boolean
   current: Inputs
+  projected: Inputs | null
   solution: Inputs | null
 }
 
@@ -136,6 +137,7 @@ export function positionLabels(
     [0, 0],
     frame.current,
   ]
+  if (frame.projected) positions.push(frame.projected)
   if (frame.solution) positions.push(frame.solution)
   positions.forEach((point, i) => {
     const label = host.children[i] as HTMLElement | undefined
