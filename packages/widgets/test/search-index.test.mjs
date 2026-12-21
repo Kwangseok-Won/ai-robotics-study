@@ -102,6 +102,10 @@ it("indexes lesson prose, glossary tables, citations and example code", () => {
   )
   expect(pages.get("lqr-mpc#future-cost")?.text).toContain("미래까지 합산")
   expect(pages.get("lqr-mpc#cost-code")?.text).toContain("비용")
+  expect(pages.get("lqr-mpc#backward-recursion")?.text).toContain(
+    "Riccati difference equation"
+  )
+  expect(pages.get("lqr-mpc#uw-backward")?.text).toContain("Kalman Gain")
   expect(pages.get("mujoco-mpc#sampling")?.text).toContain(
     "Predictive Sampling"
   )

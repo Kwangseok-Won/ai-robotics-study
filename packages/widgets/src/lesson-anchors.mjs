@@ -197,6 +197,7 @@ const names = new Map(
     "로봇이-실제로-사용하는-공분산": "innovation-covariance",
     "링크를-벡터로-보기": "link-vectors",
     "마지막-구간부터-거꾸로-계산하기": "backward-recursion",
+    "워싱턴대학교-강의의-여섯-장을-두-구간에-대입하기": "uw-backward",
     "마찰-원뿔과-마찰각": "friction-cone-and-angle",
     "만들고-관찰하기": "build-and-observe",
     "멈추면-어떻게-길을-찾을까요": "escaping-local-minima",
