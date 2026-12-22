@@ -1,0 +1,364 @@
+import { describe, expect, it } from "vitest"
+import reference from "../fixtures/lagrangian.json"
+import {
+  GRAVITY,
+  detourAction,
+  detourSlope,
+  gravityTorque,
+  handMass,
+  jointTorque,
+  kineticEnergy,
+  kineticSlope,
+  lineOfForce,
+  linkGravityTorque,
+  linkKinetic,
+  linkMomentum,
+  linkPotential,
+  linkTorqueByForce,
+  massAccelerations,
+  massMatrix,
+  massPositions,
+  massVelocities,
+  oneLink,
+  potentialEnergy,
+  steadyTorque,
+  throwAction,
+  throwHeight,
+  throwPath,
+  throwSlope,
+  torqueAbout,
+  unitArm,
+  velocityTorque,
+  type Arm,
+  type Pair,
+} from "../src/lagrangian"
+
+const DEG = Math.PI / 180
+
+const arms = reference.arms.map((row) => ({
+  arm: { masses: row.masses, lengths: row.lengths } as unknown as Arm,
+  theta: row.theta as unknown as Pair,
+  speed: row.speed as unknown as Pair,
+  acceleration: row.acceleration as unknown as Pair,
+  gravity: row.gravity,
+  tau: row.tau,
+  M: row.M,
+  c: row.c,
+  g: row.g,
+  kinetic: row.kinetic,
+  potential: row.potential,
+  accelerations: row.accelerations,
+}))
+
+/** Torques from F = ma: every force on a mass, times its lever arm about the joint. */
+function torqueByForces(
+  theta: Pair,
+  speed: Pair,
+  acceleration: Pair,
+  arm: Arm,
+  gravity: number
+) {
+  const at = massPositions(theta, arm)
+  const force = massAccelerations(theta, speed, acceleration, arm).map(
+    ([x, y], i): Pair => [arm.masses[i]! * x, arm.masses[i]! * (y + gravity)]
+  )
+  return [
+    torqueAbout([0, 0], at[0], force[0]!) +
+      torqueAbout([0, 0], at[1], force[1]!),
+    torqueAbout(at[0], at[1], force[1]!),
+  ]
+}
+
+/** Equation (8.3) with central differences of the two energies. */
+function torqueByEnergies(
+  theta: Pair,
+  speed: Pair,
+  acceleration: Pair,
+  arm: Arm,
+  gravity: number
+) {
+  const e = 1e-4
+  const moved = (p: Pair, i: number, d: number): Pair =>
+    i === 0 ? [p[0] + d, p[1]] : [p[0], p[1] + d]
+  const L = (q: Pair, w: Pair) =>
+    kineticEnergy(q, w, arm) - potentialEnergy(q, arm, gravity)
+  const momentum = (t: number, i: number) => {
+    const q: Pair = [
+      theta[0] + speed[0] * t + (acceleration[0] * t * t) / 2,
+      theta[1] + speed[1] * t + (acceleration[1] * t * t) / 2,
+    ]
+    const w: Pair = [
+      speed[0] + acceleration[0] * t,
+      speed[1] + acceleration[1] * t,
+    ]
+    return (L(q, moved(w, i, e)) - L(q, moved(w, i, -e))) / (2 * e)
+  }
+  return [0, 1].map(
+    (i) =>
+      (momentum(e, i) - momentum(-e, i)) / (2 * e) -
+      (L(moved(theta, i, e), speed) - L(moved(theta, i, -e), speed)) / (2 * e)
+  )
+}
+
+describe("Octave reference, worked out with the Newton-Euler algorithm", () => {
+  it.each(arms)("needs $tau at $theta, $speed, $acceleration", (row) => {
+    const { arm, theta, speed, acceleration, gravity } = row
+    const tau = jointTorque(theta, speed, acceleration, arm, gravity)
+    const M = massMatrix(theta[1], arm)
+    const c = velocityTorque(theta[1], speed, arm).total
+    const g = gravityTorque(theta, arm, gravity)
+    const acc = massAccelerations(theta, speed, acceleration, arm)
+    for (const i of [0, 1] as const) {
+      expect(tau[i]).toBeCloseTo(row.tau[i]!, 11)
+      expect(c[i]).toBeCloseTo(row.c[i]!, 11)
+      expect(g[i]).toBeCloseTo(row.g[i]!, 11)
+      for (const j of [0, 1] as const) {
+        expect(M[i][j]).toBeCloseTo(row.M[i]![j]!, 11)
+        // Second differences lose about half of the digits.
+        expect(acc[i][j]).toBeCloseTo(row.accelerations[i]![j]!, 8)
+      }
+    }
+    expect(kineticEnergy(theta, speed, arm)).toBeCloseTo(row.kinetic, 11)
+    expect(potentialEnergy(theta, arm, gravity)).toBeCloseTo(row.potential, 9)
+  })
+
+  it.each(arms)("takes the energy from the speeds at $theta", (row) => {
+    const { arm, theta, speed, kinetic } = row
+    const [first, second] = massVelocities(theta, speed, arm)
+    expect(
+      (arm.masses[0] * (first[0] ** 2 + first[1] ** 2) +
+        arm.masses[1] * (second[0] ** 2 + second[1] ** 2)) /
+        2
+    ).toBeCloseTo(kinetic, 11)
+    const e = 1e-4
+    expect(
+      (kineticEnergy([theta[0], theta[1] + e], speed, arm) -
+        kineticEnergy([theta[0], theta[1] - e], speed, arm)) /
+        (2 * e)
+    ).toBeCloseTo(kineticSlope(theta[1], speed, arm), 6)
+  })
+
+  it.each(arms)("gives the same torque from F = ma at $theta", (row) => {
+    const { arm, theta, speed, acceleration, gravity, tau } = row
+    const byForce = torqueByForces(theta, speed, acceleration, arm, gravity)
+    expect(byForce[0]).toBeCloseTo(tau[0]!, 11)
+    expect(byForce[1]).toBeCloseTo(tau[1]!, 11)
+  })
+
+  it.each(arms)("gives the same torque from the energies at $theta", (row) => {
+    const { arm, theta, speed, acceleration, gravity, tau } = row
+    const slopes = torqueByEnergies(theta, speed, acceleration, arm, gravity)
+    expect(slopes[0]).toBeCloseTo(tau[0]!, 5)
+    expect(slopes[1]).toBeCloseTo(tau[1]!, 5)
+  })
+
+  it.each(reference.links)("holds one link at $theta with $tau", (row) => {
+    const { theta, speed, acceleration, tau, g } = row
+    expect(linkGravityTorque(theta, oneLink)).toBeCloseTo(g, 12)
+    const growth =
+      linkMomentum(speed + acceleration, oneLink) - linkMomentum(speed, oneLink)
+    expect(growth + linkGravityTorque(theta, oneLink)).toBeCloseTo(tau, 12)
+    expect(linkTorqueByForce(theta, speed, acceleration, oneLink)).toBeCloseTo(
+      tau,
+      12
+    )
+  })
+
+  it.each(reference.handMass)("feels $along kg along link 2 at $q2", (row) => {
+    const felt = handMass(row.q2, unitArm)
+    expect(felt.along).toBeCloseTo(row.along, 10)
+    expect(felt.across).toBeCloseTo(row.across, 10)
+    expect(row.coupling).toBeCloseTo(0, 10)
+  })
+
+  it.each(reference.throws)("integrates a throw to $height m", (row) => {
+    const { height, duration, sign, action } = row
+    expect(throwAction(height, 1, duration, sign as 1 | -1)).toBeCloseTo(
+      action,
+      11
+    )
+  })
+
+  it("is flat where a search finds the smallest action", () => {
+    expect(reference.flatHeight).toBeCloseTo(throwHeight(1), 7)
+    expect(reference.flatHeightOfSum).toBeCloseTo(-throwHeight(1), 7)
+    expect(throwSlope(throwHeight(1), 1, 1)).toBeCloseTo(0, 12)
+    expect(throwSlope(-throwHeight(1), 1, 1, -1)).toBeCloseTo(0, 12)
+    for (const sign of [1, -1] as const)
+      for (const h of [-1.5, 0.4, 2])
+        expect(
+          (throwAction(h + 1e-4, 1, 1, sign) -
+            throwAction(h - 1e-4, 1, 1, sign)) /
+            2e-4
+        ).toBeCloseTo(throwSlope(h, 1, 1, sign), 9)
+    // The flat path is the free fall y = g t (T - t) / 2.
+    for (const t of [0, 0.2, 0.5, 0.9])
+      expect(throwPath(t, throwHeight(1), 1)).toBeCloseTo(
+        (GRAVITY * t * (1 - t)) / 2,
+        12
+      )
+  })
+
+  it.each(reference.detours)("integrates a detour of $size m", (row) => {
+    const { size, duration, action } = row
+    expect(detourAction(size, 1, 4, duration)).toBeCloseTo(action, 11)
+    const slope =
+      (detourAction(size + 1e-4, 1, 4, duration) -
+        detourAction(size - 1e-4, 1, 4, duration)) /
+      2e-4
+    expect(slope).toBeCloseTo(detourSlope(size, 1, 4, duration), 9)
+  })
+})
+
+describe("line of a force", () => {
+  it("gives torque = force times distance about both joints", () => {
+    for (const elbow of [15, 60, 90, 135])
+      for (const speed of [
+        [1, 0],
+        [0, 1],
+        [1, 1],
+        [2, -1],
+      ] as const) {
+        const theta: Pair = [0, elbow * DEG]
+        const [, hand] = massPositions(theta, unitArm)
+        const [, force] = massAccelerations(theta, speed, [0, 0], unitArm)
+        const size = Math.hypot(...force)
+        const tau = jointTorque(theta, speed, [0, 0], unitArm, 0)
+        ;[[0, 0] as Pair, [1, 0] as Pair].forEach((joint, i) => {
+          const line = lineOfForce(joint, hand, force)!
+          expect(size * line.distance).toBeCloseTo(Math.abs(tau[i]!), 12)
+          // The foot lies on the line, and the way to it is square to the force.
+          expect(
+            (line.foot[0] - joint[0]) * force[0] +
+              (line.foot[1] - joint[1]) * force[1]
+          ).toBeCloseTo(0, 12)
+          expect(torqueAbout(line.foot, hand, force)).toBeCloseTo(0, 12)
+        })
+      }
+  })
+
+  it("has no line without a force", () => {
+    expect(lineOfForce([0, 0], [1, 1], [0, 0])).toBeNull()
+  })
+})
+
+describe("torque that keeps joint 1 at a constant speed", () => {
+  it("leaves the acceleration of joint 1 at zero", () => {
+    for (const row of arms) {
+      const { arm, theta, speed, gravity } = row
+      for (const tau2 of [0, 3.7]) {
+        const tau1 = steadyTorque(theta, speed, tau2, arm, gravity)
+        const [, [shared, own]] = massMatrix(theta[1], arm)
+        const rest = jointTorque(theta, speed, [0, 0], arm, gravity)
+        const a2 = (tau2 - rest[1]) / own
+        const check = jointTorque(theta, speed, [0, a2], arm, gravity)
+        expect(shared).toBeCloseTo(massMatrix(theta[1], arm)[0][1], 12)
+        expect(check[0]).toBeCloseTo(tau1, 10)
+        expect(check[1]).toBeCloseTo(tau2, 10)
+      }
+    }
+  })
+})
+
+describe("numbers quoted in the lesson", () => {
+  const table = (elbow: number, speed: Pair, gravity = 0) =>
+    jointTorque([0, elbow * DEG], speed, [0, 0], unitArm, gravity).map((v) =>
+      (Math.abs(v) < 0.005 ? 0 : v).toFixed(2)
+    )
+  const force = (elbow: number, speed: Pair) => {
+    const theta: Pair = [0, elbow * DEG]
+    const [, hand] = massPositions(theta, unitArm)
+    const [, push] = massAccelerations(theta, speed, [0, 0], unitArm)
+    return {
+      size: Math.hypot(...push).toFixed(2),
+      distances: [[0, 0] as Pair, [1, 0] as Pair].map((joint) =>
+        lineOfForce(joint, hand, push)!.distance.toFixed(2)
+      ),
+    }
+  }
+
+  it("lets motor 2 work while only joint 1 turns", () => {
+    expect(table(90, [1, 0])).toEqual(["0.00", "1.00"])
+    expect(force(90, [1, 0])).toEqual({
+      size: "1.41",
+      distances: ["0.00", "0.71"],
+    })
+    expect(table(90, [2, 0])).toEqual(["0.00", "4.00"])
+    expect(force(90, [2, 0]).size).toBe("5.66")
+    expect(table(0, [1, 0])).toEqual(["0.00", "0.00"])
+    expect(table(0, [2, 0])).toEqual(["0.00", "0.00"])
+  })
+
+  it("needs more than the sum of both when both joints turn", () => {
+    expect(table(90, [0, 1])).toEqual(["-1.00", "0.00"])
+    expect(table(90, [1, 1])).toEqual(["-3.00", "1.00"])
+    const c = velocityTorque(90 * DEG, [1, 1], unitArm)
+    expect(c.centripetal[0]).toBeCloseTo(-1, 12)
+    expect(c.coriolis[0]).toBeCloseTo(-2, 12)
+  })
+
+  it("needs far more against gravity", () => {
+    expect(table(90, [1, 0], GRAVITY)).toEqual(["19.62", "1.00"])
+    expect(table(90, [0, 0], GRAVITY)).toEqual(["19.62", "0.00"])
+    // The two are equal for the elbow at sqrt(g / L1).
+    expect(Math.sqrt(GRAVITY).toFixed(2)).toBe("3.13")
+    expect(((Math.sqrt(GRAVITY) * 60) / (2 * Math.PI)).toFixed(0)).toBe("30")
+  })
+
+  it("adds two slopes for one link", () => {
+    const parts = (degrees: number, speed: number, acceleration: number) => {
+      const hold = linkGravityTorque(degrees * DEG, oneLink)
+      const now = linkMomentum(speed, oneLink)
+      const later = linkMomentum(speed + acceleration, oneLink)
+      return [hold, now, later, hold + later - now].map((v) => v.toFixed(2))
+    }
+    expect(parts(30, 1, 2)).toEqual(["8.50", "0.50", "1.50", "9.50"])
+    expect(parts(90, 1, 2)).toEqual(["0.00", "0.50", "1.50", "1.00"])
+    expect(parts(0, 1, 2)).toEqual(["9.81", "0.50", "1.50", "10.81"])
+    expect(parts(0, 3, 2)).toEqual(["9.81", "1.50", "2.50", "10.81"])
+    expect(parts(0, 3, 0)).toEqual(["9.81", "1.50", "1.50", "9.81"])
+    expect(linkPotential(90 * DEG, oneLink).toFixed(2)).toBe("9.81")
+    expect(linkKinetic(2, oneLink)).toBeCloseTo(1, 12)
+  })
+
+  it("has a slope of the kinetic energy over the elbow angle", () => {
+    const energy = (elbow: number, speed: number) =>
+      kineticEnergy([0, elbow * DEG], [speed, 0], unitArm)
+    expect([0, 90, 180].map((elbow) => energy(elbow, 1).toFixed(2))).toEqual([
+      "2.50",
+      "1.50",
+      "0.50",
+    ])
+    const slope = (elbow: number, speed: number) =>
+      kineticSlope(elbow * DEG, [speed, 0], unitArm)
+    expect(slope(90, 1).toFixed(2)).toBe("-1.00")
+    expect(slope(90, 2).toFixed(2)).toBe("-4.00")
+    expect(slope(0, 1)).toBeCloseTo(0, 12)
+    // The torque of motor 2 is the slope with the other sign.
+    for (const elbow of [0, 30, 90, 150])
+      for (const speed of [0.5, 1, 2])
+        expect(
+          jointTorque([0, elbow * DEG], [speed, 0], [0, 0], unitArm, 0)[1]
+        ).toBeCloseTo(-slope(elbow, speed), 12)
+    const speedOfHand = (elbow: number) =>
+      Math.hypot(...massVelocities([0, elbow * DEG], [1, 0], unitArm)[1])
+    expect([0, 90].map((elbow) => speedOfHand(elbow).toFixed(2))).toEqual([
+      "2.00",
+      "1.41",
+    ])
+  })
+
+  it("finds the real throw where the action is flat", () => {
+    expect(throwHeight(1).toFixed(2)).toBe("1.23")
+    expect([0.5, 1.23, 2].map((h) => throwAction(h, 1, 1).toFixed(2))).toEqual([
+      "-2.60",
+      "-4.01",
+      "-2.41",
+    ])
+    expect(Math.abs(throwSlope(1.23, 1, 1))).toBeLessThan(0.05)
+    expect(Math.abs(throwSlope(-1.23, 1, 1, -1))).toBeLessThan(0.05)
+    expect(detourAction(0.5, 1, 4, 1).toFixed(2)).toBe("0.37")
+    expect(detourAction(0.5, 1, 4, 2).toFixed(2)).toBe("-0.19")
+    expect((Math.PI / 2).toFixed(2)).toBe("1.57")
+  })
+})
