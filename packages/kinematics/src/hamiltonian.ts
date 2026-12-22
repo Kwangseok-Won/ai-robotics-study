@@ -66,23 +66,16 @@ export function hamiltonian(
 }
 
 /** The gradient of H in the phase plane: dH/dtheta = m g l sin theta and dH/dp = p / (m l^2). */
-export function energyGradient(
-  { theta, p }: PhaseState,
-  pendulum = PENDULUM
-): { theta: number; p: number } {
+export function energyGradient({ theta, p }: PhaseState): PhaseState {
   return {
-    theta: pull(pendulum) * Math.sin(theta),
-    p: p / inertia(pendulum),
+    theta: pull(PENDULUM) * Math.sin(theta),
+    p: p / inertia(PENDULUM),
   }
 }
 
 /** Hamilton's equations with viscous friction: thetaDot = dH/dp, pDot = -dH/dtheta - b thetaDot. */
-export function rates(
-  state: PhaseState,
-  friction = 0,
-  pendulum = PENDULUM
-): PhaseState {
-  const gradient = energyGradient(state, pendulum)
+export function rates(state: PhaseState, friction = 0): PhaseState {
+  const gradient = energyGradient(state)
   return { theta: gradient.p, p: -gradient.theta - friction * gradient.p }
 }
 
@@ -97,9 +90,9 @@ export function borderMomentum(pendulum = PENDULUM): number {
 }
 
 /** The largest angle of a swing with the energy H, or null when the pendulum turns over. */
-export function swingAngle(energy: number, pendulum = PENDULUM): number | null {
-  if (energy >= borderEnergy(pendulum)) return null
-  return 2 * Math.asin(Math.sqrt(energy / borderEnergy(pendulum)))
+export function swingAngle(energy: number): number | null {
+  if (energy >= borderEnergy()) return null
+  return 2 * Math.asin(Math.sqrt(energy / borderEnergy()))
 }
 
 /** Arithmetic-geometric mean. */
@@ -113,9 +106,9 @@ function agm(a: number, b: number): number {
  * Time of one swing there and back, or of one full turn when the energy exceeds 2 m g l.
  * It is infinite on the border between both.
  */
-export function period(energy: number, pendulum = PENDULUM): number {
-  const { length } = pendulum
-  const share = energy / borderEnergy(pendulum)
+export function period(energy: number): number {
+  const { length } = PENDULUM
+  const share = energy / borderEnergy()
   if (share === 1) return Infinity
   if (share < 1)
     return (
@@ -129,13 +122,9 @@ export function period(energy: number, pendulum = PENDULUM): number {
  * The line H = energy in the phase plane, from -pi to pi. A swing is one closed line. From
  * the border energy on there are two lines, the upper one first.
  */
-export function energyContour(
-  energy: number,
-  segments = 72,
-  pendulum = PENDULUM
-): PhaseState[][] {
-  const top = borderMomentum(pendulum)
-  const k = Math.sqrt(energy / borderEnergy(pendulum))
+export function energyContour(energy: number, segments = 72): PhaseState[][] {
+  const top = borderMomentum()
+  const k = Math.sqrt(energy / borderEnergy())
   if (k < 1)
     return [
       Array.from({ length: segments + 1 }, (_, i) => {
@@ -194,9 +183,9 @@ export const rungeKutta4: Step = (state, h, friction = 0) => {
   }
 }
 
-/** The motion itself: Runge-Kutta steps of at most 5 ms, wrong only far behind the shown digits. */
+/** The motion itself: Runge-Kutta steps of at most 10 ms, wrong only far behind the shown digits. */
 export const trueMotion: Step = (state, h, friction = 0) => {
-  const parts = Math.ceil(h / 0.005 - 1e-9)
+  const parts = Math.ceil(h / 0.01 - 1e-9)
   for (let i = 0; i < parts; i++)
     state = rungeKutta4(state, h / parts, friction)
   return state

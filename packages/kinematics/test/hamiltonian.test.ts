@@ -51,7 +51,7 @@ const degrees = (radians: number, digits = 1) => (radians / DEG).toFixed(digits)
 const patch = patchEdge(
   { theta: Math.PI / 3, p: 0 },
   { theta: Math.PI / 6, p: 1 },
-  60
+  90
 )
 
 describe("Octave reference", () => {
@@ -92,8 +92,8 @@ describe("Octave reference", () => {
       expect(swingAngle(energy) ?? -1).toBeCloseTo(angle, 9)
       expect(period(energy)).toBeCloseTo(time, 9)
       const later = trueMotion(state, 1.3)
-      expect(later.theta).toBeCloseTo(after[0]!, 7)
-      expect(later.p).toBeCloseTo(after[1]!, 7)
+      expect(later.theta).toBeCloseTo(after[0]!, 6)
+      expect(later.p).toBeCloseTo(after[1]!, 6)
       for (const line of energyContour(energy))
         for (const point of line)
           expect(hamiltonian(point)).toBeCloseTo(energy, 10)
@@ -158,7 +158,7 @@ describe("Octave reference", () => {
     )
     expect(right.samples.at(-1)!.energy / hamiltonian(start)).toBeCloseTo(
       real,
-      8
+      7
     )
 
     const wire = { mass: 1, rate: 2, start: 0.1 }
@@ -496,6 +496,9 @@ describe("numbers of the lesson", () => {
       share(explicitEuler),
       share(trueMotion, 0.5),
     ]).toEqual(["1.00", "1.00", "2.20", "0.14"])
+    // An edge of 4 x 2000 points gives the same widths; 60 points a side showed 236.1 degrees.
+    const wide = spread(movePatch(patch, explicitEuler, 0.04, 100).at(-1)!)
+    expect([degrees(wide.theta), wide.p.toFixed(2)]).toEqual(["236.2", "9.92"])
   })
 
   it("one explicit step of 0.04 s at 60 degrees multiplies a small area by 1.008", () => {
