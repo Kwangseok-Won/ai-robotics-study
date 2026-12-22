@@ -334,23 +334,48 @@ GNU Octave 9.4.0과 Scilab 2024.1.0의 실행 결과가 일치했습니다. 두 
 
 75. 73번의 완료 기록과 74번의 문장을 PR로 main에 합칩니다. 학습자 원문: "PR 만들어 합치기".
 
-76. 이 클라우드 세션(`ai-robotics-study`)의 대화를 2027-01-03 오후 4시 PT(2027-01-04 09:00 KST)까지 학습자 PC의 Hermes에 정기적으로 자동으로 동기화합니다. 학습자 원문: "Hermes 에이전트에 지금 이 `[ai-robotics-study](session_01DEkCU5YCsfveL4dueWopGz)` 세션 또한 Jan 3rd, 4 PM PT까지 정기적으로 자동으로 동기화하고 싶다". 방법을 고른 말: "비공개 저장소로 동기화".
-77. 모든 세션의 권한 확인에서 위험한 작업을 빼고 모두 자동으로 허가합니다. 학습자 원문: "모든 세션, 모든 권한 확인에 대해서 dangerous를 제외하고 전부 자동 허가". 9번과 같은 기준을 씁니다.
+76. Docusaurus 판의 첫 페이지가 학습 안내로 한 번만 이동하게 합니다(다음 단계 40번). JavaScript를 켰을 때와 껐을 때 모두 같아야 하고, GitHub Pages의 base path 아래에서도 동작해야 합니다. 요청 원문: "the home page moves to the lessons page once, with JavaScript on and off, and keeps working under the GitHub Pages base path".
+
+77. 76번의 작업을 PR로 main에 합치고 배포합니다. 학습자 원문: "PR 만들고 병합".
+
+78. 이 클라우드 세션(`ai-robotics-study`)의 대화를 2027-01-03 오후 4시 PT(2027-01-04 09:00 KST)까지 학습자 PC의 Hermes에 정기적으로 자동으로 동기화합니다. 학습자 원문: "Hermes 에이전트에 지금 이 `[ai-robotics-study](session_01DEkCU5YCsfveL4dueWopGz)` 세션 또한 Jan 3rd, 4 PM PT까지 정기적으로 자동으로 동기화하고 싶다". 방법을 고른 말: "비공개 저장소로 동기화".
+79. 모든 세션의 권한 확인에서 위험한 작업을 빼고 모두 자동으로 허가합니다. 학습자 원문: "모든 세션, 모든 권한 확인에 대해서 dangerous를 제외하고 전부 자동 허가". 9번과 같은 기준을 씁니다.
+80. 78번과 79번의 기록과 규칙을 PR로 main에 합칩니다. 학습자 원문: "PR 만들어 합치기".
 
 ## 상태
 
-- 77번: 적용했습니다. 위험한 작업만 막고 나머지는 묻지 않는 자동 모드(auto mode)를 씁니다. 모든 확인을 건너뛰는 `bypassPermissions`와 모든 명령을 허용하는 규칙은 쓰지 않습니다. 둘 다 위험한 작업까지 통과시키기 때문입니다. 모든 에이전트가 따르도록 AGENTS.md의 Rules에도 적었습니다.
+- 80번: 78번과 79번의 커밋을 [PR 하나](https://github.com/Kwangseok-Won/ai-robotics-study/pull/76)로 main에 합칩니다. 앞의 PR처럼 병합 커밋을 씁니다. AGENTS.md, README.md, HANDOFF.md만 바뀌고 수업과 위젯은 그대로입니다. 같은 때 다른 세션의 PR도 76번과 77번을 써서, 이 PR의 번호를 78번과 79번으로 바꿨습니다. 이 PR의 커밋 메시지에는 바꾸기 전의 번호가 남아 있습니다. 합친 시각과 배포 결과는 GitHub의 PR과 Actions 화면에 남습니다.
+
+- 79번: 적용했습니다. 위험한 작업만 막고 나머지는 묻지 않는 자동 모드(auto mode)를 씁니다. 모든 확인을 건너뛰는 `bypassPermissions`와 모든 명령을 허용하는 규칙은 쓰지 않습니다. 둘 다 위험한 작업까지 통과시키기 때문입니다. 모든 에이전트가 따르도록 AGENTS.md의 Rules에도 적었습니다.
   - 이 클라우드 세션: 이미 자동 모드로 동작합니다.
   - PC의 Claude Code: 2026-12-22 18:23 KST에 PC 세션이 사용자 설정의 기본 권한 모드를 `auto`로 정했습니다. 학습자가 그 세션에도 같은 말을 직접 썼습니다. 기존 허용 규칙 297개는 그대로입니다. 새로 시작하는 세션부터 적용됩니다(README.md 4.2).
   - 새 클라우드 세션: 저장소의 설정 파일로는 자동 모드를 기본값으로 만들 수 없습니다. 학습자가 시작할 때 Auto를 고릅니다(README.md 4.4).
   - Hermes: 9번에서 같은 기준을 넣었습니다.
   - 사람이 직접 답하는 확인은 어느 모드에나 남습니다. 클라우드 환경 변경, PC 연결, 키 저장이 그렇습니다. PR과 병합은 지금처럼 학습자가 요청할 때 합니다.
 
-- 76번: 동작합니다. 클라우드 세션이 새 글을 올리고, PC의 Hermes가 매시간 15분에 가져갑니다. 학습자는 2026-12-22 17:53 KST에 비공개 저장소를 거치는 방법을 골랐고, 비공개 저장소 [hermes-session-sync](https://github.com/Kwangseok-Won/hermes-session-sync)를 만들었습니다. 18:12에는 PC 세션에서 설치를 승인했습니다. 쓰는 방법과 멈추는 방법은 README.md 4.6에 있습니다.
+- 78번: 동작합니다. 클라우드 세션이 새 글을 올리고, PC의 Hermes가 매시간 15분에 가져갑니다. 학습자는 2026-12-22 17:53 KST에 비공개 저장소를 거치는 방법을 골랐고, 비공개 저장소 [hermes-session-sync](https://github.com/Kwangseok-Won/hermes-session-sync)를 만들었습니다. 18:12에는 PC 세션에서 설치를 승인했습니다. 쓰는 방법과 멈추는 방법은 README.md 4.6에 있습니다.
   - 클라우드 쪽: 이 컨테이너의 `~/.claude/settings.json`에 훅(hook) 두 개를 넣었습니다. Claude의 답이 끝날 때마다 새 글을 비공개 저장소에 올리고, 긴 작업 중에는 20분에 한 번 올립니다. 첫 두 번의 실행으로 글 621개를 올렸고, 이메일 주소와 키가 들어 있지 않은 것을 검사했습니다.
-  - PC 쪽: 18:13에 예약 작업 `ai-robotics-session-sync`(ID `439ac004f738`)를 만들었습니다. 첫 실행은 9분 동안 멈춰 있어서 PC 세션이 끝냈습니다. Hermes는 자기 안에 든 git을 먼저 쓰는데, 이 git은 자격 증명 도구를 고르는 창을 띄우고 답을 기다립니다. PC에 설치된 git을 직접 부르도록 고쳤습니다. 18:30의 실행은 3분 만에 성공했고, 글 634개가 빠짐없이 순서대로 들어갔습니다. 19:15의 정기 실행은 아직 확인하지 않았습니다.
+  - PC 쪽: 18:13에 예약 작업 `ai-robotics-session-sync`(ID `439ac004f738`)를 만들었습니다. 첫 실행은 9분 동안 멈춰 있어서 PC 세션이 끝냈습니다. Hermes는 자기 안에 든 git을 먼저 쓰는데, 이 git은 자격 증명 도구를 고르는 창을 띄우고 답을 기다립니다. PC에 설치된 git을 직접 부르도록 고쳤습니다. 18:30의 실행은 3분 만에 성공했고, 글 634개가 빠짐없이 순서대로 들어갔습니다. 19:15의 정기 실행도 약 2분 만에 성공했고, 그사이에 쓴 글까지 647개가 빠짐없이 들어갔습니다.
   - 시험한 것: 올리는 스크립트는 시험 14가지를 통과했습니다. 짧아진 기록, 겹친 실행, 끊긴 연결, GitHub에서 고친 파일이 들어 있습니다. PC용 스크립트는 PC와 같은 Hermes 1.0.8을 클라우드에 설치하고 실제 비공개 저장소로 실행했습니다. 글이 모두 순서대로 들어갔고, 끝나는 시각이 지난 실행에서 작업이 스스로 멈췄습니다. 고친 뒤에는 끝나지 않는 git을 제한 시간 뒤에 그 프로세스까지 끝내는 것도 확인했습니다.
   - PC가 이 세션을 직접 가져오지 못하는 이유: 이 세션은 2026-12-04에 PC 사용을 허용받았습니다. 그런 세션은 신뢰하는 기기에서만 열리고, 이 제한은 되돌릴 수 없습니다(README.md 4.4). PC의 `claude --teleport`와 `list_events`가 모두 거절되었고, 이 제한은 우회하지 않았습니다. 비공개 저장소와 Hermes에 놓인 사본은 이 제한의 보호를 받지 않습니다.
+
+- 77번: 76번의 커밋을 PR 하나로 main에 합칩니다. 앞의 PR처럼 병합 커밋을 씁니다. 배포가 끝나면 온라인의 첫 페이지를 JavaScript를 켜고 끈 채로 다시 엽니다. 합친 시각과 배포 결과는 GitHub의 PR과 Actions 화면에 남습니다.
+
+- 76번: 완료. [첫 페이지](apps/docs/src/pages/index.tsx)에서 `<Redirect>`를 빼고 meta refresh와 링크만 남겼습니다. JavaScript를 켜도, 꺼도 학습 안내로 한 번 이동합니다. 작업 브랜치 `claude/laughing-albattani-fqkefa`에서 만들었고 77번에서 main에 합칩니다.
+  - 원인: 학습 안내로 가는 이동이 세 번까지 시작됐습니다. 정적 HTML의 meta refresh와 `<Redirect>`가 한 번씩 시작합니다. 나머지 한 번은 `<Head>` 때문입니다. `<Head>`가 쓰는 react-helmet-async는 하이드레이션 때 정적 HTML의 refresh 태그를 지우고 새 태그를 넣습니다. 새 태그가 이동을 다시 시작하면 먼저 보낸 문서 요청이 `net::ERR_ABORTED`로 끊깁니다.
+  - 고른 방법: Next.js 판처럼 `<meta>`를 `<Head>` 밖에 씁니다. React 19는 정적 HTML의 태그를 그대로 쓰므로 이동이 한 번만 시작됩니다. `<Redirect>`만 빼고 태그를 `<Head>`에 두는 방법과 같은 조건에서 75번씩 비교했습니다. `<Head>`에 두면 39번은 이동이 두 번 시작됐고, 고른 방법은 한 번도 없었습니다. 두 번 시작돼도 Chromium이 대개 중복을 걸러 냅니다. 태그의 변화를 기록하는 스크립트를 페이지에 넣었을 때는 24번 끊겼습니다.
+  - 고르지 않은 방법:
+    - `<Head>` 안의 `<noscript>`: Docusaurus 3.10.2가 정적 HTML에 쓰지 않습니다. JavaScript를 끄면 첫 페이지에 머뭅니다.
+    - 본문의 `<noscript>`와 `<Redirect>`: 한 번만 이동하지만, 스크립트를 받지 못하면 빈 화면에 머뭅니다. 느린 휴대폰 조건(왕복 150 ms, 1.6 Mbit/s, CPU 4배 느림)에서 학습 안내가 보일 때까지 5.0초가 걸렸습니다. 고른 방법은 2.8초입니다.
+    - `@docusaurus/plugin-client-redirects`: 이미 있는 주소에는 동작하지 않습니다. 첫 페이지를 지우면 사이트 제목의 링크가 깨진 링크로 잡혀 빌드가 실패합니다.
+    - 스크립트가 없는 정적 페이지: 같은 조건에서 1.3초로 가장 빠릅니다. 빌드 플러그인을 따로 관리해야 해서 넣지 않았습니다.
+  - 측정: Pages와 같은 환경 변수로 빌드하고 `/ai-robotics-study/docusaurus/` 아래에서 열었습니다. 390 px와 1280 px에서 JavaScript를 켜고 36번, 끄고 36번 열었습니다. 매번 학습 안내 문서를 한 번 받아 한 번 이동했고, 실패한 요청은 0이었습니다. 고치기 전에는 JavaScript를 켠 12번 모두 두 번 이동했고 7번이 끊겼습니다.
+  - 다른 경우: 수업에서 사이트 제목이나 집 모양 아이콘을 누를 때, 스크립트를 모두 막았을 때, 개발 서버에서 열 때도 한 번 이동합니다. 뒤로 가면 첫 페이지에 들어오기 전의 페이지가 열립니다.
+  - 사이트 확인: 31개 페이지를 모두 390 px로 열고 끝까지 내렸습니다. 학습 안내부터는 사이트 안에서 이동하며 한 번 더 열었습니다. 콘솔 메시지, 하이드레이션 오류, 실패한 요청, 가로 넘침은 없었습니다.
+  - 검사: `pnpm format:check`, `pnpm test`, `pnpm typecheck`, `pnpm lint`, `python3 tools/sources/check_sources.py`, `python3 tools/lessons/check_tildes.py`가 통과했습니다.
+  - 설명 페이지: [첫 페이지 이동 비교](https://claude.ai/artifact/23NDHCRsAe1TsKfry5veMx)에서 다섯 방법의 실제 기록을 한 단계씩 넘겨 볼 수 있습니다. 지금은 학습자만 열 수 있습니다.
+  - 남은 것: Chromium에서만 확인했습니다. 배포된 사이트는 main에 합친 뒤에 바뀝니다.
+  - 따로 본 것: 로컬에서 Docusaurus 판의 404 화면을 연 뒤 수업으로 이동하면 검색창의 styled-jsx 경고 두 개가 콘솔에 나옵니다. 배포된 사이트는 없는 주소에 Next.js 판의 404 화면을 보여 주므로 이 경로가 없습니다.
 
 - 75번: AGENTS.md와 HANDOFF.md만 바꾼 커밋을 PR 하나로 main에 합칩니다. 앞의 PR처럼 병합 커밋을 씁니다. 수업과 위젯은 바뀌지 않습니다. 합친 시각과 배포 결과는 GitHub의 PR과 Actions 화면에 남습니다.
 
@@ -883,7 +908,7 @@ GNU Octave 9.4.0과 Scilab 2024.1.0의 실행 결과가 일치했습니다. 두 
 13. 완료했습니다. 24번에서 20번부터 24번까지를 PR #3(https://github.com/Kwangseok-Won/ai-robotics-study/pull/3)으로 main에 합쳤습니다. Pages workflow의 결과와 온라인 확인은 24번 상태에 적습니다.
 14. 21번에서 쓴 용어의 한국어 표기를 PC에서 셉니다(9번, 11번과 함께 합니다). "컴퓨터 비전"은 용어 규칙 자료 CV(WikiDocs 책 6651)의 제목에 쓰이지만 횟수는 아직 세지 않았습니다. "로봇 비전"도 셉니다. 영어로 둔 후보는 image, pixel, feature, corresponding points, epipolar line, epipole, fundamental matrix, essential matrix, camera matrix, extrinsic parameters, intrinsic parameters, focal length, pose estimation, rank, singular value, null space, homogeneous coordinates, pooling, fully connected layer, inference, fine-tuning, outlier, invertible, residual입니다. 25번의 수업 3에서 더 생긴 후보는 optical axis, principal point, image plane, virtual image plane, normalized image coordinates, pinhole camera model, camera calibration, camera resectioning, ray, skew, disparity, baseline, epipolar geometry, Perspective-n-Point, RANSAC, camera center, radial distortion, tangential distortion입니다. 수업 3은 깊이(depth), 잡음(noise), 렌즈의 왜곡(lens distortion), 배율(scale factor), 자세 추정(pose estimation)을 한국어로 쓰고 영어를 괄호에 붙였습니다. 이 다섯 표기도 함께 셉니다.
 15. 로봇 비전 주제를 준비합니다. 핵심 교재에는 카메라 기하가 없습니다. Modern Robotics에서 카메라는 예제 3.19(95쪽)처럼 좌표계 $\{d\}$로만 나오고, $T_{db}$와 $T_{de}$는 카메라 측정으로 구할 수 있다고 가정합니다. 2017년판 PDF에 pinhole, focal length, epipolar라는 말은 없습니다. Deep Learning 교재 12.2절은 전처리(contrast normalization, dataset augmentation)만 다룹니다. 그래서 명단의 도메인(MIT OCW 등)에서 카메라 기하를 끝까지 다룬 .edu 강의를 먼저 찾습니다. Jinyong Jeong 블로그의 "Camera Models and distortion (Perspective, Fisheye, Omni)"와 "Opencv Camera model 정리" 글도 후보입니다. 차례는 pinhole camera model과 camera matrix, feature와 대응하는 점, epipolar geometry($E$, $F$), pose estimation 순서를 제안합니다. 25번에서 수업 3(`content/lessons/robot-vision.mdx`)으로 만들었습니다. feature 검출과 대응점 찾기, triangulation, 렌즈 왜곡의 모델은 다음 수업 후보로 남았습니다.
-16. 선택: 새 클라우드 컨테이너마다 pnpm 도구 캐시의 자리표시 파일 문제(21번)가 생기는지 확인합니다. 생기면 `scripts/install-deps.sh`가 `pnpm install` 뒤에 그 `install.js`를 실행하게 할지 정합니다. 31번과 40번의 컨테이너에서도 같은 문제가 다시 생겼습니다.
+16. 선택: 새 클라우드 컨테이너마다 pnpm 도구 캐시의 자리표시 파일 문제(21번)가 생기는지 확인합니다. 생기면 `scripts/install-deps.sh`가 `pnpm install` 뒤에 그 `install.js`를 실행하게 할지 정합니다. 31번, 40번, 76번의 컨테이너에서도 같은 문제가 다시 생겼습니다.
 17. Deep Learning 교재의 1장과 9장 밖은 2017년 PDF 인쇄본(22번)과 지금 웹판의 문장을 아직 대조하지 않았습니다. 그 장을 수업에 쓸 때 같은 방법(문장 단위 대조, 숫자와 고유명사의 차이 확인)으로 웹판이 고친 곳을 찾고, 인용한 쪽을 명단의 쪽 대응표에 더합니다.
 18. 학습자 PC에서 turbo 2.11.13을 확인합니다(23번). main을 받은 뒤 `pnpm install`을 실행하고, `pnpm exec turbo --version`(2.11.13), `pnpm test`, `pnpm build`를 돌립니다. Windows용 turbo는 Visual C++ 재배포 패키지가 필요합니다. 이전 판이 PC에서 돌았다면 이미 설치되어 있습니다. 같은 때 사용 통계를 끄는 명령 두 개(`pnpm exec turbo telemetry disable`, `pnpm --filter web exec next telemetry disable`)를 한 번 실행합니다(24번). `pnpm exec turbo telemetry status`와 `pnpm --filter web exec next telemetry status`가 모두 `Status: Disabled`를 보여야 합니다. 이미 실행했다면 status만 봅니다.
 19. Codex Cloud 환경의 변수(environment variables)에 `TURBO_TELEMETRY_DISABLED=1`과 `NEXT_TELEMETRY_DISABLED=1`을 넣습니다(24번). Codex는 `.claude/settings.json`을 읽지 않습니다. turbo는 `scripts/install-deps.sh`가 끄지만 Next.js는 변수로만 꺼집니다. 비밀 값이 아니므로 일반 변수로 넣습니다. turbo의 `agentGuidance`(turbo가 AGENTS.md에 판별 문서 안내 블록을 쓰는 기능)는 꺼 둔 채입니다. 켤지는 학습자가 정합니다.
@@ -907,12 +932,12 @@ GNU Octave 9.4.0과 Scilab 2024.1.0의 실행 결과가 일치했습니다. 두 
 37. 선택: 위젯이 글자로 보여 주는 반올림 오차 값을 정합니다(40번 상태의 남은 위험). 먼저 학습자가 휴대폰에서 쓰는 브라우저로 Pages의 수업 1, 2, 4를 열고, 학습자 PC에서 Playwright의 WebKit과 Firefox로 같은 페이지의 콘솔에 #418이 나는지 봅니다. 나면 그 값만 하이드레이션 뒤에 쓰는 방법(`useEffect`)을 검토합니다. 보여 주는 숫자의 시험은 그대로 통과해야 합니다.
 38. 주소 바로 뒤에 괄호나 조사가 붙은 자동 링크(autolink)를 고칩니다(41번). GFM은 이런 주소를 다음 빈칸까지 읽어, `(https://...)로`의 `)로`까지 주소로 삼고 404를 냅니다. 41번에서 PR #13 링크 3개를 고친 뒤에도 HANDOFF.md에 32개, README.md에 4개, `content/lessons/sources.md`에 3개, AGENTS.md에 1개가 남았습니다. 이 가운데 5개는 `www.intel.com은`처럼 `www.`로 시작하는 주소 뒤에 조사가 붙은 것입니다(HANDOFF.md 4개, `content/lessons/sources.md` 1개). README.md, HANDOFF.md, AGENTS.md에서는 `https://` 주소를 `<...>`로 감싸거나 주소 뒤에 빈칸을 둡니다. `content/lessons/sources.md`는 Docusaurus가 MDX로 읽으므로 `<...>`를 쓰면 빌드가 실패합니다. 이 파일과 `www.`로 시작하는 주소에는 주소 뒤에 빈칸을 두거나 `[이름](주소)` 링크를 씁니다. AGENTS.md는 학습자가 허락한 뒤에 고칩니다. `tools/lessons/check_tildes.py`처럼 이런 링크를 찾는 검사를 Pages workflow에 넣을지도 정합니다.
 39. 선택: 위젯에서 README 1.4절의 `css` 상수를 쓰려면 먼저 `packages/widgets`의 vitest가 styled-jsx 변환을 하게 합니다(41번). 지금은 이 변환이 없어 `css` 태그가 실행될 때 오류를 내고, 그 위젯의 렌더 시험이 실패합니다. 지금 위젯은 모두 템플릿 문자열을 `<style jsx>` 안에 직접 씁니다.
-40. 선택: Docusaurus 판의 첫 페이지(`apps/docs/src/pages/index.tsx`)가 학습 안내로 한 번만 이동하게 합니다(41번). 지금은 meta refresh와 클라이언트 쪽 `<Redirect>`를 함께 씁니다. JavaScript를 켠 브라우저에서는 `<Redirect>`가 주소를 `/lessons/`로 바꾸고, meta refresh가 학습 안내 문서를 한 번 더 받습니다. 41번에서 JavaScript를 켜고 22번 열었을 때 3번은 문서 요청 하나가 `net::ERR_ABORTED`로 끊겼습니다. 학습 안내는 매번 열렸습니다. 고칠 때는 meta refresh를 `<noscript>` 안에 두는 방법과 `<Redirect>`를 빼는 방법을 비교하고, JavaScript를 켠 경우와 끈 경우를 모두 확인합니다. Next.js 판 첫 페이지는 meta refresh와 링크만 씁니다.
+40. 완료(76번): Docusaurus 판의 첫 페이지는 meta refresh 하나로 학습 안내에 한 번만 이동합니다. 이 태그는 `<Head>`에 넣지 않습니다. 이유는 76번 상태에 있습니다.
 41. 완료(74번): AGENTS.md의 Docusaurus styled-jsx 설명에 `apps/docs/styled-jsx-container-queries.js`를 더했습니다. 자세한 설명은 README 1.4절에 있습니다.
 
 42. 학습자 PC에서 다시 그린 그림의 기준값과 Autoware 수업의 기준값을 다시 만듭니다(42번, 69번, 72번). 클라우드의 Octave 8.4.0과 Scilab 2024.0.0으로 처음 만들었습니다. main을 받은 뒤 README.md 3절의 명령으로 `make_wrench_hull_fixtures.m`, `make_pure_pursuit_fixtures.m`과 69번의 스크립트 14개를 Octave 11.3.0에서 실행하고 `pnpm --filter @workspace/kinematics test`가 통과하는지 봅니다. JSON이 바뀌면 차이를 이 파일에 적습니다. `content/lessons/code/grasp_wrench_hull.m`과 `grasp_wrench_hull.sce`를 Octave 11.3.0과 Scilab 2026.1.0으로 실행해 수업 7의 출력과 비교합니다. `autoware.m`과 `autoware.sce`도 실행해 Autoware 수업의 출력과 비교합니다. 새 그림에 쓴 용어도 9번에서 함께 셉니다. 후보는 파지 품질, positive span, 파지 행렬, 외란, grasp wrench space, grasp wrench hull, least squares, residual, plateau(꼭대기), 대원(great circle), 측지선(geodesic), 위도, 경도, 쌍곡평면, 푸앵카레 원판, 클라인 원판, 전방 주시 거리(look-ahead distance), 조향각, 조향 지연, 회전 중심(center of rotation), 자전거 모델(bicycle model), 차로, 인지(perception), 위치 추정(localization), pure pursuit입니다.
 43. 학습자 PC의 WSL에서 [Autoware 계획 시뮬레이션](content/lessons/autoware.mdx#planning-simulation)을 실행합니다(72번). 수업의 명령은 Ubuntu 24.04 클라우드 컨테이너에서 확인했고 WSL에서는 아직 실행하지 않았습니다. `sudo sysctl -w net.core.rmem_max=2147483647`이 WSL에서 되는지, `xhost`가 설치되어 있는지, RViz2 창이 뜨는지 먼저 봅니다. 창이 뜨지 않으면 `docker compose logs`에서 수신 버퍼 오류를 찾습니다. 이 오류가 나도 컨테이너는 켜진 채로 남습니다. 이미지를 지운 뒤 Windows의 디스크 사용량을 줄이려면 WSL의 가상 디스크를 따로 압축해야 합니다. 이어서 [기록 프로그램](tools/autoware/README.md)으로 MPC와 pure pursuit를 한 번씩 달립니다. 가장 큰 조향각이 각각 16.0°와 19.5° 근처인지 비교합니다. 수업과 다른 명령이나 화면은 수업에 고쳐 적습니다.
-44. 76번: 19:15의 정기 실행에서 새 글이 들어왔는지 확인합니다. 끝나는 시각은 2027-01-04 09:00 KST이고, PC의 마지막 실행은 그날 09:15입니다. 그 뒤에 작업이 스스로 멈췄는지 확인하고 이 컨테이너의 훅을 지웁니다. 이 클라우드 세션은 신뢰하는 기기에서만 열려서 예약으로 깨울 수 없습니다(2026-12-22에 확인). 그래서 이 일은 학습자가 세션을 열었을 때 합니다.
+44. 78번: 동기화가 끝난 뒤에 정리합니다. 끝나는 시각은 2027-01-04 09:00 KST이고, PC의 마지막 실행은 그날 09:15입니다. 그 뒤에 PC의 작업이 스스로 멈췄는지 확인하고 이 컨테이너의 훅을 지웁니다. 이 클라우드 세션은 신뢰하는 기기에서만 열려서 예약으로 깨울 수 없습니다(2026-12-22에 확인). 그래서 이 일은 학습자가 세션을 열었을 때 합니다.
 
 ## 실행 방법
 
