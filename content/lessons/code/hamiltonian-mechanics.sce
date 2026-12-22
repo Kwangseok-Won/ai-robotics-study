@@ -11,8 +11,9 @@ function H = energy(theta, p)       // H in J
   H = p^2 / (2 * m * l^2) + m * g * l * (1 - cos(theta));
 endfunction
 
-names = ["explicit Euler", "semi-implicit Euler", "RK4"];
+names = ["explicit", "semi", "RK4"];   // semi: semi-implicit Euler
 mprintf("The top needs %.2f J.\n", energy(%pi, 0));
+mprintf("method    time lowest highest  angle\n");
 for method = 1:3
   theta = %pi / 2;                  // let go at 90 degrees, at rest
   p = 0;
@@ -40,6 +41,6 @@ for method = 1:3
     low = min(low, energy(theta, p));
     high = max(high, energy(theta, p));
   end
-  mprintf("%-19s %5.2f s, %7.4f to %7.4f J, last angle %6.1f deg\n", ..
+  mprintf("%-8s %5.2f %6.4f %7.4f %6.1f\n", ..
           names(method), t, low, high, theta * 180 / %pi);
 end

@@ -211,7 +211,15 @@ export function CircuitBuilder() {
             ]}
           />
           <div className="verdict" aria-live="polite">
-            <Verdict tone={left === 0 ? "stick" : loop ? "neutral" : "slip"}>
+            <Verdict
+              tone={
+                left === 0
+                  ? "stick"
+                  : loop || loops || hint
+                    ? "neutral"
+                    : "slip"
+              }
+            >
               {verdict}
             </Verdict>
           </div>

@@ -35,6 +35,7 @@ const rooms: { value: Name; label: string }[] = [
 ]
 const WIDTH = 330
 const CHARGER: Cell = [0, 0]
+const BOLT = "M27 56L18 69H24L21 80L31 65H25Z"
 
 export function RoomTour() {
   const [name, setName] = useState<Name>("empty")
@@ -187,19 +188,26 @@ export function RoomTour() {
               )
             })}
             <polyline className="trail" points={svgPoints(line)} />
-            <path className="charger" d="M31 52L20 66H27L24 77L35 63H28Z" />
+            <path className="charger" d={BOLT} />
             <Robot
               at={middle(here)}
               trip={moves > 0 ? line.slice(-moves - 1) : undefined}
               scale={1.3}
             />
           </svg>
-          <Legend
-            items={[
-              { tone: "circumscribed", label: "충전기" },
-              { tone: "accent", shape: "line", label: "로봇이 지나온 길" },
-            ]}
-          />
+          <div className="signs">
+            <span>
+              <svg viewBox="16 54 17 28" aria-hidden="true">
+                <path className="charger" d={BOLT} />
+              </svg>
+              충전기
+            </span>
+            <Legend
+              items={[
+                { tone: "accent", shape: "line", label: "로봇이 지나온 길" },
+              ]}
+            />
+          </div>
         </div>
         <div>
           <div className="verdict" aria-live="polite">
@@ -250,7 +258,7 @@ export function RoomTour() {
               ["지나온 칸", `${path.length} / ${cells.length}`],
               [
                 "충전기로 돌아온 길의 최고 기록",
-                best[name] ? `${best[name]}칸` : "없음",
+                best[name] ? `${best[name]}칸` : "아직 없음",
               ],
               ...(painted
                 ? ([
@@ -276,6 +284,21 @@ export function RoomTour() {
           width: 100%;
           max-width: 26rem;
           margin: 0.5rem auto 0;
+        }
+        .signs {
+          display: flex;
+          gap: 0.75rem;
+          font-size: 0.8rem;
+        }
+        .signs span {
+          display: inline-flex;
+          align-items: center;
+          gap: 0.3rem;
+          margin-top: 0.4rem;
+        }
+        .signs svg {
+          width: 0.7rem;
+          margin: 0;
         }
         .wall {
           fill: color-mix(in srgb, var(--fr-weight) 60%, var(--fr-gap));

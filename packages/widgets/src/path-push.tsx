@@ -66,7 +66,7 @@ function CostPlot({
       />
       <polygon
         className="obstacle"
-        points={svgPoints([...total, ...string.toReversed()])}
+        points={svgPoints([...total, ...[...string].reverse()])}
       />
       <polyline className="gap" points={svgPoints(string)} />
       <polyline className="total" points={svgPoints(total)} />

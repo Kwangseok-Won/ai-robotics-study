@@ -6,8 +6,9 @@ torque = @(theta) -m * g * l * sin(theta);     % -dH/dtheta in N m
 energy = @(theta, p) p^2 / (2 * m * l^2) ...   % H in J
          + m * g * l * (1 - cos(theta));
 
-names = {"explicit Euler", "semi-implicit Euler", "RK4"};
+names = {"explicit", "semi", "RK4"};   % semi: semi-implicit Euler
 printf("The top needs %.2f J.\n", energy(pi, 0));
+printf("method    time lowest highest  angle\n");
 for method = 1:3
   theta = pi / 2;                   % let go at 90 degrees, at rest
   p = 0;
@@ -35,6 +36,6 @@ for method = 1:3
     low = min(low, energy(theta, p));
     high = max(high, energy(theta, p));
   end
-  printf("%-19s %5.2f s, %7.4f to %7.4f J, last angle %6.1f deg\n", ...
+  printf("%-8s %5.2f %6.4f %7.4f %6.1f\n", ...
          names{method}, t, low, high, theta * 180 / pi);
 end

@@ -11,6 +11,7 @@
 %     across one edge as the shortest solution (pinv), two edges as a linear system,
 %   - the turning body with ScrewToAxis, VecTose3 and MatrixExp6 of the Modern Robotics
 %     library, and the numbers of its Example 3.23.
+%   - the ball of the MuJoCo lab by integrating its equation of motion with lsode.
 1;
 
 function out = num(value)
@@ -160,6 +161,24 @@ for q = [0.5, 0.5, 0.5, 0.5, 2, 2; 0, 4, 8, 4, 2, 2; 0, 0, 0, 0, -1, -1; 0, 0, 0
     num(q(1)), num(q(2:3)), num(q(4:5)), num(velocity(1:2)), num(V));
 end
 
+% A ball of radius 0.1 m in air that flows through the channel. MuJoCo pushes it with the
+% drag of its inertia box and with a tiny viscous part (MuJoCo documentation, Fluid forces).
+balls = {};
+rho = 1.2; viscosity = 2e-5; radius = 0.1;
+for q = [5, 5, 10, 10, 20, 20; 0, 0.5, 0, 0.5, 0, 0.5]
+  mass = q(1) / 1000;
+  inertia = 0.4 * mass * radius ^ 2;
+  r = sqrt(1.5 * inertia / mass);
+  air = @(x) 1 / (2 - min(x, 4) / 4);
+  push = @(v) (2 * rho * r ^ 2 * abs(v) * v + 6 * viscosity * pi * r * v) / mass;
+  ball = @(t) lsode(@(s, t) [s(2); push(air(s(1)) - s(2))], [0; q(2)], [0, t])(end, :);
+  passes = [fzero(@(t) ball(t)(1) - 2, [1, 20]), fzero(@(t) ball(t)(1) - 4, [1, 20])];
+  states = [ball(2), ball(4), ball(6)];
+  at_post = ball(passes(1));
+  balls{end + 1} = sprintf('{ "grams": %s, "start": %s, "passes": [%s], "states": [%s], "atPost": %s }', ...
+    num(q(1)), num(q(2)), num(passes), num(states), num(at_post(2)));
+end
+
 fid = fopen(fullfile(here, 'flow.json'), 'wb');
 fprintf(fid, '{\n');
 fprintf(fid, '  "channels": [%s],\n', list(channels));
@@ -171,6 +190,7 @@ fprintf(fid, '  "tilted": %s,\n', num(second));
 fprintf(fid, '  "puffs": [%s],\n', list(puffs));
 fprintf(fid, '  "pixels": [%s],\n', list(pixels));
 fprintf(fid, '  "greys": [%s],\n', list(greys));
-fprintf(fid, '  "bodies": [%s]\n', list(bodies));
+fprintf(fid, '  "bodies": [%s],\n', list(bodies));
+fprintf(fid, '  "balls": [%s]\n', list(balls));
 fprintf(fid, '}\n');
 assert(fclose(fid) == 0);

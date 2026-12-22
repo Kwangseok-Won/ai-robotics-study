@@ -47,7 +47,8 @@ export function ObstacleCost() {
   const cost = costOf(D)
   const push = -slopeOf(D)
   const bend = Array.from({ length: 21 }, (_, i) => (i / 20) * epsilon)
-  const curve: number[][] = byDistance
+  type Spot = readonly [x: number, y: number]
+  const curve: Spot[] = byDistance
     ? [-0.5, ...bend, 1.1].map((d) => [x(d), COST.base - COST.unit * costOf(d)])
     : [
         [x(-0.5), COST.base - COST.unit],
@@ -56,7 +57,7 @@ export function ObstacleCost() {
         [x(1.1), COST.base],
       ]
   const pushes = (byDistance ? [-0.5, 0, epsilon, 1.1] : [-0.5, 1.1]).map(
-    (d) => [x(d), PUSH.base + PUSH.unit * slopeOf(d)]
+    (d): Spot => [x(d), PUSH.base + PUSH.unit * slopeOf(d)]
   )
   const center = x(D) + RADIUS
   const shove = arrow([center, MIDDLE], [center + 62 * push, MIDDLE], 13)
@@ -101,7 +102,12 @@ export function ObstacleCost() {
           <text x="6" y="16">
             기둥
           </text>
-          <text x={svgNum(center)} y="16" textAnchor="middle">
+          <text
+            className="robot-name"
+            x={svgNum(center)}
+            y="16"
+            textAnchor="middle"
+          >
             로봇
           </text>
           {byDistance && (
@@ -248,6 +254,13 @@ export function ObstacleCost() {
         }
         .title {
           font-weight: 600;
+        }
+        /* The edge of the pole ends before it reaches the letters. */
+        .robot-name {
+          paint-order: stroke;
+          stroke: var(--fr-gap);
+          stroke-linejoin: round;
+          stroke-width: 4px;
         }
         .tick {
           fill: var(--fr-muted);

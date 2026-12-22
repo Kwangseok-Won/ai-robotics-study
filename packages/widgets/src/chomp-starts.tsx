@@ -4,7 +4,7 @@
  * The straight path leads into a gap that is too narrow. The reader bends the first path
  * and lets the updates run: below the centre of the upper pole the path falls back into the
  * gap, above it the path goes around (chomp.ts). The second picture shows why: the cost of
- * the path over its height is a hill between two valleys.
+ * the path over its distance from the straight line is a hill between two valleys.
  */
 
 import { useId, useMemo, useState } from "react"
@@ -30,28 +30,29 @@ import { svgCircle, svgLine, svgNum, svgPoints } from "./svg-number"
 
 const POINTS = 30
 const MOST = 20
-/** The line through the centres of both poles, where the height of a path is read. */
+/** The x of both poles, where the distance of a path from the straight line is read. */
 const MIDDLE = 4
 
 const bent = (bend: number) => straightPath(narrowGap, POINTS, [0, bend])
-type Spot = readonly [height: number, cost: number]
-const HILL: Spot[] = Array.from({ length: 67 }, (_, i) => {
-  const path = bent(i / 20)
+type Spot = readonly [aside: number, cost: number]
+const HILL: Spot[] = Array.from({ length: 84 }, (_, i) => {
+  const path = bent((i - 17) / 20)
   return [heightAt(narrowGap, path, MIDDLE), costs(narrowGap, path).total]
 })
 
-/** The cost of a first path over its height, and the updates of one path on this hill. */
+/** The cost of the first paths, and the updates of one of them on this hill. */
 function CostHill({ trail }: { trail: readonly Spot[] }) {
-  const x = (height: number) => 36 + 86 * height
+  const x = (aside: number) => 88 + 71 * aside
   const y = (cost: number) => 130 - 34 * cost
-  const at = ([height, cost]: Spot) => [x(height), y(cost)] as const
+  const at = ([aside, cost]: Spot) => [x(aside), y(cost)] as const
   const now = trail.at(-1)!
   const pole = narrowGap.obstacles[0]!
+  const near = pole.y - pole.r
   return (
     <svg
       viewBox="0 0 324 182"
       role="img"
-      aria-label={`경로의 높이에 따른 비용. 기둥 중심 높이에 언덕이 있고 양쪽에 골짜기가 있습니다. 지금 경로는 높이 ${fmt(now[0]).replace("-", "−")} m, 비용 ${fmt(now[1])}에 있습니다.`}
+      aria-label={`경로가 곧은 길에서 벗어난 거리에 따른 비용. 기둥의 중심에 언덕이 있고 양쪽에 골짜기가 있습니다. 지금 경로는 거리 ${fmt(now[0]).replace("-", "−")} m, 비용 ${fmt(now[1])}에 있습니다.`}
     >
       <text className="title" x="0" y="12">
         비용의 합 {fmt(now[1])}
@@ -66,32 +67,34 @@ function CostHill({ trail }: { trail: readonly Spot[] }) {
       ))}
       <rect
         className="pole"
-        x={svgNum(x(pole.y - pole.r))}
+        x={svgNum(x(near))}
         y="131"
-        width={svgNum(86 * 2 * pole.r)}
+        width={svgNum(71 * 2 * pole.r)}
         height="18"
       />
-      <text className="place" x={svgNum(x(0.08))} y="144" textAnchor="middle">
+      <rect
+        className="pole"
+        x="26"
+        y="131"
+        width={svgNum(x(-near) - 26)}
+        height="18"
+      />
+      <text className="place" x={svgNum(x(0))} y="144" textAnchor="middle">
         틈
       </text>
       <text className="place" x={svgNum(x(pole.y))} y="144" textAnchor="middle">
         기둥
       </text>
-      <text className="place" x={svgNum(x(2.65))} y="144" textAnchor="middle">
+      <text className="place" x={svgNum(x(2.67))} y="144" textAnchor="middle">
         바깥쪽
       </text>
-      {[0, 1, 2, 3].map((height) => (
-        <text
-          key={height}
-          x={svgNum(x(height))}
-          y="163"
-          textAnchor={height === 3 ? "end" : "middle"}
-        >
-          {height === 3 ? "3 m" : height}
+      {[0, 1, 2, 3].map((aside) => (
+        <text key={aside} x={svgNum(x(aside))} y="163" textAnchor="middle">
+          {aside}
         </text>
       ))}
       <text x="318" y="179" textAnchor="end">
-        기둥이 있는 곳에서 경로의 높이
+        기둥이 선 곳에서 옆으로 벗어난 거리 (m)
       </text>
       <polyline className="hill" points={svgPoints(HILL.map(at))} />
       {trail.slice(0, -1).map((spot, i) => (
@@ -164,7 +167,9 @@ export function ChompStarts() {
   const verdict =
     D > 0
       ? `기둥을 비켜 갑니다. 여유는 ${cm(D)}입니다.`
-      : `로봇이 기둥에 ${cm(D)} 파고듭니다.${stuck ? " 더 고칠 방향이 없습니다." : ""}`
+      : stuck
+        ? `${cm(D)} 파고든 채로 더 고칠 방향이 없습니다.`
+        : `로봇이 기둥에 ${cm(D)} 파고듭니다.`
   return (
     <FrictionFigure label="처음 경로를 바꿔 다시 고치기">
       <Verdict tone={D > 0 ? "stick" : "slip"}>{verdict}</Verdict>
@@ -176,11 +181,11 @@ export function ChompStarts() {
             first={paths[0]!}
             top={3.45}
             bottom={-2.6}
-            label={`위에서 본 바닥. 두 기둥 사이의 틈이 로봇보다 좁습니다. ${bend.toFixed(1)} m 굽힌 처음 경로를 ${count}번 고쳤습니다. ${verdict}`}
+            label={`위에서 본 바닥. 두 기둥 사이의 틈이 로봇보다 좁습니다. 옆으로 ${bend.toFixed(1)} m 굽힌 처음 경로를 ${count}번 고쳤습니다. ${verdict}`}
           />
           <RangeField
             id={`${id}-bend`}
-            label="처음에 굽힌 높이"
+            label="옆으로 굽힌 거리"
             value={bend}
             min={0}
             max={2}

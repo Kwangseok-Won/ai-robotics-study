@@ -58,12 +58,13 @@ it("keeps the energy and the drawing inside its fixed sphere", () => {
 it("gives the numbers that the lesson quotes", () => {
   expect(hamiltonian.presets).toEqual([0, 0.5, 2.38])
   expect(hamiltonian.at(0).result).toBe(
-    "축까지 가장 가까운 거리 0.00 m · 그때 높이는 가장 낮은 점보다 0.0 cm 위"
+    "축까지 가장 가까운 거리 0.0 cm · 그때 높이는 가장 낮은 점보다 0.0 cm 위"
   )
   expect(hamiltonian.at(0.5).result).toBe(
-    "축까지 가장 가까운 거리 0.22 m · 그때 높이는 가장 낮은 점보다 1.2 cm 위"
+    "축까지 가장 가까운 거리 21.8 cm · 그때 높이는 가장 낮은 점보다 1.2 cm 위"
   )
-  expect(hamiltonian.at(1).result).toContain("0.43 m")
-  expect(hamiltonian.at(2.38).result).toContain("1.00 m")
+  expect(hamiltonian.at(0.01).result).toContain("거리 0.4 cm")
+  expect(hamiltonian.at(1).result).toContain("거리 43.3 cm")
+  expect(hamiltonian.at(2.38).result).toContain("거리 100.0 cm")
   expect(CIRCLE_MOMENTUM.toFixed(2)).toBe("2.38")
 })

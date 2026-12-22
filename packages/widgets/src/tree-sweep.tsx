@@ -42,7 +42,6 @@ const floors = {
 }
 const WIDTH = 344
 const EDGE = 8
-const tones = ["accent", "force", "tangent", "cone", "contact2"]
 
 export function TreeSweep() {
   const [name, setName] = useState<Name>("square")
@@ -154,9 +153,8 @@ export function TreeSweep() {
             {loops.map((loop, i) => (
               <polygon
                 key={loop[0]!.join()}
-                className="loop"
+                className={i === 0 ? "loop" : "loop missed"}
                 points={svgPoints(loop.map(spot))}
-                style={{ stroke: `var(--fr-${tones[i % tones.length]})` }}
               />
             ))}
             {bordersOf(cells).map((border) => {
@@ -202,6 +200,7 @@ export function TreeSweep() {
                 label: "큰 칸을 이은 가지",
               },
               { tone: "accent", shape: "line", label: "로봇이 도는 고리" },
+              { tone: "force", shape: "line", label: "로봇이 못 가는 고리" },
             ]}
           />
         </div>
@@ -242,7 +241,10 @@ export function TreeSweep() {
                   ? `${turnsOf(first).length}번`
                   : "고리가 하나일 때 셉니다",
               ],
-              ["가장 적게 꺾은 길", best[name] ? `${best[name]}번` : "없음"],
+              [
+                "가장 적게 꺾은 길",
+                best[name] ? `${best[name]}번` : "아직 없음",
+              ],
             ]}
           />
         </div>
@@ -291,8 +293,12 @@ export function TreeSweep() {
         }
         .loop {
           fill: none;
+          stroke: var(--fr-accent);
           stroke-width: 4px;
           stroke-linejoin: round;
+        }
+        .missed {
+          stroke: var(--fr-force);
         }
         .handle {
           cursor: pointer;

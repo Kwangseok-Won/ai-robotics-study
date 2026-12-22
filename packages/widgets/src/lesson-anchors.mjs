@@ -8,7 +8,21 @@ const names = new Map(
   Object.entries({
     // lagrangian-mechanics
     "같은-이름-다른-뜻": "same-names",
-    // hamiltonian-mechanics
+    "실습-1-저절로-높이-오르는-진자": "climbing-pendulum",
+    "두-줄의-순서": "order-of-two-lines",
+    "정확한-방법과-에너지가-새지-않는-방법": "accuracy-and-drift",
+    "실습-2-에너지의-지도": "energy-map",
+    "움직임은-등고선을-따라갑니다": "hamilton-equations",
+    "명시적-오일러가-바깥으로-나가는-이유": "why-explicit-euler-climbs",
+    "실습-3-시작-상태-한-뭉치": "patch-of-states",
+    "반암시적-오일러가-넓이를-지키는-이유": "symplectic-area",
+    "lagrangian의-접선에서-hamiltonian-읽기": "legendre-transform",
+    "에너지가-변하지-않는-이유": "energy-conservation",
+    "모터와-마찰이-있을-때": "motor-and-friction-power",
+    "명시적-오일러의-한-걸음을-손으로-계산하기": "euler-step-by-hand",
+    "로봇-프로그램에서-쓰는-곳": "hamiltonian-in-robots",
+    "같은-이름을-다른-곳에서-만나면": "other-hamiltonians",
+    "mujoco로-시뮬레이터의-에너지-확인하기": "mujoco-energy",
     // eulerian-path
     // flow-descriptions
     // chomp

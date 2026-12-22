@@ -1,13 +1,14 @@
 /**
  * Flow fields read by a sensor that stays and by a sensor that moves.
  *
- * Every quantity comes from one rule: a sensor with the velocity x' in a field phi(x, t)
- * reads d(phi)/dt = d(phi)/dt at its place + x' . grad(phi). The place is fixed for x' = 0
- * (Eulerian reading); for a sensor that drifts with the flow it is the material derivative.
+ * Every quantity comes from one rule. What a sensor reads changes each second by the change
+ * at its place plus its own velocity times the slope of the field. A sensor on a post has no
+ * velocity and keeps the first part (Eulerian reading); for a sensor that drifts with the flow
+ * the sum is the material derivative.
  * Metres and seconds, angles in radians, x to the right and y up unless a comment says more.
  */
 
-export type Vec2 = readonly [number, number]
+export type Vec2 = [number, number]
 
 const FULL_TURN = 2 * Math.PI
 

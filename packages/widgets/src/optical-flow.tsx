@@ -34,6 +34,7 @@ import {
   svgId,
 } from "./friction-shared"
 import { usePlayback } from "./mj-shared"
+import { PointLegend } from "./point-legend"
 import { svgCircle, svgLine, svgNum } from "./svg-number"
 
 const text = (value: number) => fmt(value, 1).replace("-", "−")
@@ -436,9 +437,9 @@ export function OpticalFlow() {
                   ]
                 : []),
               { tone: "force", label: "계산한 움직임", shape: "line" },
-              { tone: "weight", label: "실제 움직임 (점)" },
             ]}
           />
+          <PointLegend items={[{ tone: "weight", label: "실제 움직임" }]} />
           <Changes pixels={pixels} />
         </div>
       </div>

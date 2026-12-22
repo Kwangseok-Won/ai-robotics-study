@@ -350,6 +350,18 @@ describe("numbers quoted in the lesson on Eulerian and Hamiltonian paths", () =>
     expect(shortestPatrol(OFFICE)).toMatchObject({ length: 110, count: 15 })
   })
 
+  it("gives the patrols of the programs when one corridor is closed", () => {
+    const patrols = HALL.corridors.map(
+      (closed) =>
+        shortestPatrol({
+          ...HALL,
+          corridors: HALL.corridors.filter((corridor) => corridor !== closed),
+        }).length
+    )
+    // Without the short corridor between Q and R the patrol grows from 98 m to 106 m.
+    expect(patrols).toEqual([86, 106, 86, 64, 90, 58])
+  })
+
   it("counts dark and light cells and all sweeps", () => {
     const count = (pillar?: Cell) => {
       const cells = cellsOf(5, 5, pillar && [pillar])

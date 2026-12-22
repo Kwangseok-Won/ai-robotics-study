@@ -31,6 +31,7 @@ import {
 } from "./friction-shared"
 import { usePlayback } from "./mj-shared"
 import { PendulumShape, bobAt } from "./pendulum-shape"
+import { PointLegend } from "./point-legend"
 import { svgCircle, svgLine, svgNum, svgPoints } from "./svg-number"
 
 const methods = {
@@ -307,10 +308,11 @@ export function IntegratorLab() {
         <div>
           <Pendulum run={run} step={step} />
           <Playback>{controls}</Playback>
-          <Legend
+          <PointLegend
+            ring
             items={[
               { tone: "muted", label: "놓은 높이", shape: "dash" },
-              { tone: "tangent", label: "방향을 바꾼 곳", shape: "line" },
+              { tone: "tangent", label: "방향을 바꾼 곳" },
             ]}
           />
         </div>

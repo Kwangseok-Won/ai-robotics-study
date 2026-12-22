@@ -81,7 +81,7 @@ export const hamiltonian: Experiment = {
         { at: hook, tone: "slate", kind: "joint" },
         { at: fromHook(track[0]!), tone: "blue", kind: "point" },
       ],
-      result: `축까지 가장 가까운 거리 ${near.toFixed(2)} m · 그때 높이는 가장 낮은 점보다 ${(100 * height).toFixed(1)} cm 위`,
+      result: `축까지 가장 가까운 거리 ${(100 * near).toFixed(1)} cm · 그때 높이는 가장 낮은 점보다 ${(100 * height).toFixed(1)} cm 위`,
     }
   },
 }

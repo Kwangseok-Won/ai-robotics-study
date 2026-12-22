@@ -75,7 +75,9 @@ it("opens the elbow as fast as the independent integration when a part is missin
     expect(end(run).t).toBeCloseTo(straight, 2)
     for (const [i, t] of [0.2, 0.4].entries()) {
       const sample = run.samples.find((s) => Math.abs(s.t - t) < 1e-9)!
-      expect(Math.abs(elbowDegrees(sample) - after[i]!)).toBeLessThan(0.1)
+      // The first-order method is off by up to half a step of 1 ms, and the elbow of
+      // the quickest run covers 0.33 degrees in one step there.
+      expect(Math.abs(elbowDegrees(sample) - after[i]!)).toBeLessThan(0.17)
     }
     for (const sample of run.samples) expect(sample.speed).toBeCloseTo(speed, 8)
   }

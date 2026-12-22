@@ -43,8 +43,8 @@ interface Sheet {
   /** From metres to the drawing. */
   to: (point: readonly [number, number]) => XY
   labels: readonly (readonly [x: number, y: number, text: string])[]
-  /** Side on which the number of passes stands. */
-  side: Readonly<Record<string, -1 | 1>>
+  /** Where the name of a junction stands, in a room next to it. */
+  name: (place: string) => XY
 }
 
 const sheets: Record<Name, Sheet> = {
@@ -60,7 +60,7 @@ const sheets: Record<Name, Sheet> = {
       [180, 180, "12 m"],
       [180, 256, "32 m"],
     ],
-    side: { P: 1, Q: -1, R: 1, S: -1 },
+    name: (place) => [place === "P" || place === "R" ? 21 : -21, -13],
   },
   office: {
     plan: OFFICE,
@@ -70,10 +70,13 @@ const sheets: Record<Name, Sheet> = {
       [75, 57, "6 m"],
       [160, 57, "4 m"],
       [262, 57, "8 m"],
-      [218, 66, "3 m"],
-      [218, 132, "5 m"],
+      [217, 68, "3 m"],
+      [217, 134, "5 m"],
     ],
-    side: { A2: -1, A3: 1, B1: 1, B4: -1, C2: -1, C3: 1 },
+    name: (place) => [
+      place.endsWith("1") || place.endsWith("3") ? 23 : -23,
+      place.startsWith("B") ? 24 : -13,
+    ],
   },
 }
 
@@ -100,7 +103,7 @@ export function InspectionRoute() {
   const [picked, setPicked] = useState<number | null>(null)
   const [best, setBest] = useState<Partial<Record<Name, number>>>({})
   const [hint, setHint] = useState("")
-  const { plan, height, to, labels, side } = sheets[name]
+  const { plan, height, to, labels, name: nameAt } = sheets[name]
   const { places, names, corridors } = plan
   const ends = corridors.map((corridor) => corridor.ends)
   const odd = oddNodes(places.length, ends)
@@ -215,6 +218,7 @@ export function InspectionRoute() {
             )}
             {places.map((place, node) => {
               const [x, y] = to(place)
+              const [right, down] = nameAt(names[node]!)
               const state = !odd.includes(node)
                 ? "even"
                 : passes[node]! % 2
@@ -230,19 +234,12 @@ export function InspectionRoute() {
                 >
                   <circle className="target" cx={x} cy={y} r="25" />
                   <circle className="dot" cx={x} cy={y} r="13" />
-                  <text x={x} y={y + 5} textAnchor="middle">
+                  <text className="count" x={x} y={y + 5} textAnchor="middle">
+                    {passes[node]}
+                  </text>
+                  <text x={x + right} y={y + down} textAnchor="middle">
                     {names[node]}
                   </text>
-                  {state !== "even" && (
-                    <text
-                      className="count"
-                      x={x + 21 * side[names[node]!]!}
-                      y={y - 13}
-                      textAnchor="middle"
-                    >
-                      {passes[node]}
-                    </text>
-                  )}
                 </g>
               )
             })}
@@ -279,12 +276,12 @@ export function InspectionRoute() {
                     ([from, to]) =>
                       `${names[from]}-${names[to]} ${distance[from]![to]} m`
                   )
-                  .join(", ") || "없음",
+                  .join(", ") || "아직 없음",
               ],
               ["로봇이 간 거리", route ? `${step} / ${length} m` : "0 m"],
               [
                 "지금까지 가장 짧은 길",
-                best[name] ? `${best[name]} m` : "없음",
+                best[name] ? `${best[name]} m` : "아직 없음",
               ],
             ]}
           />
@@ -362,9 +359,6 @@ export function InspectionRoute() {
           font-size: 14px;
           font-weight: 700;
           pointer-events: none;
-        }
-        .even text {
-          font-weight: 400;
         }
         .odd .count {
           fill: var(--fr-slip);

@@ -164,7 +164,7 @@ export function LegendreLab() {
   const pendulum = { mass: Number(mass), length: LENGTH }
   const { slope, intercept } = tangentOfLagrangian(ANGLE, speed, pendulum)
   return (
-    <FrictionFigure label="Lagrangian의 접선에서 해밀턴 함수를 읽는 실습">
+    <FrictionFigure label="Lagrangian의 접선에서 Hamiltonian을 읽는 실습">
       <div className="layout">
         <div>
           <Choices

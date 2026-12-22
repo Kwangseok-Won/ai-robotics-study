@@ -24,7 +24,6 @@ import {
 
 import {
   FrictionFigure,
-  Legend,
   Playback,
   RadioChoices,
   Values,
@@ -37,6 +36,7 @@ import {
 import { usePlayback } from "./mj-shared"
 import { PendulumShape } from "./pendulum-shape"
 import { AxisNote, MAP, PhaseAxes, SIZE, onMap } from "./phase-map"
+import { PointLegend } from "./point-legend"
 import { svgCircle, svgPoints } from "./svg-number"
 
 const rules = {
@@ -221,7 +221,7 @@ export function PhaseArea() {
             dots={inside[step]!}
             label={`각도와 운동량의 지도 위에 놓인 시작 상태 한 뭉치. ${time}에 넓이는 처음의 ${ratio(now)}배, 각도의 폭은 ${fmtDeg(width.theta)}, 운동량의 폭은 ${fmt(width.p)}입니다.`}
           />
-          <Legend
+          <PointLegend
             items={[
               { tone: "weight", label: "시작할 때의 뭉치", shape: "dash" },
               {

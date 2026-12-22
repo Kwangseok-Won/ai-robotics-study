@@ -24,10 +24,13 @@ const orange = "#b55309"
 const ink = "#183956"
 const grey = "#445464"
 const speeds = [1, 2]
-const terms = [
-  { key: "velocity", label: "속도 항" },
-  { key: "gravity", label: "중력 항" },
-] as const
+/** What motor 2 gives of the torque in equation (8.10). */
+const torques: readonly (Parts & { label: string })[] = [
+  { label: "두 항 모두", velocity: true, gravity: true },
+  { label: "속도 항 없이", velocity: false, gravity: true },
+  { label: "중력 항 없이", velocity: true, gravity: false },
+  { label: "둘 다 없이", velocity: false, gravity: false },
+]
 const columns = [
   { label: "시간", unit: "초", digits: 2 },
   { label: "모자란 토크", unit: "N·m", digits: 2 },
@@ -92,8 +95,8 @@ function Picture({
         중력
       </text>
       <g strokeWidth="3" fill="none">
-        <path d="M236 104h22" stroke={blue} strokeWidth="2.5" />
-        <path d="M236 130h22" stroke={orange} strokeDasharray="6 4" />
+        <path d="M232 104h26" stroke={blue} strokeWidth="2.5" />
+        <path d="M232 130h26" stroke={orange} strokeDasharray="6 4" />
       </g>
       <text x="264" y="109">
         추 2가 간 길
@@ -168,11 +171,11 @@ function Picture({
 
 export default function Lagrangian({ mj }: { mj: MainModule }) {
   const [speed, setSpeed] = useState(1)
-  const [parts, setParts] = useState<Parts>({ velocity: true, gravity: true })
+  const [choice, setChoice] = useState(0)
   const sim = useMjModel(mj, armXml)
   const result = useMemo(
-    () => sim && holdElbow(mj, sim, speed, parts),
-    [mj, sim, speed, parts]
+    () => sim && holdElbow(mj, sim, speed, torques[choice]!),
+    [mj, sim, speed, choice]
   )
   const last = (result?.samples.length ?? 1) - 1
   const { step, reset, controls, setStep } = usePlayback(last, FRAME)
@@ -203,13 +206,13 @@ export default function Lagrangian({ mj }: { mj: MainModule }) {
       </div>
       <div className="mj-row" role="group" aria-label="모터 2의 토크">
         모터 2의 토크
-        {terms.map(({ key, label }) => (
+        {torques.map(({ label }, i) => (
           <button
             type="button"
-            key={key}
-            aria-pressed={parts[key]}
+            key={label}
+            aria-pressed={choice === i}
             onClick={() => {
-              setParts({ ...parts, [key]: !parts[key] })
+              setChoice(i)
               reset()
             }}
           >

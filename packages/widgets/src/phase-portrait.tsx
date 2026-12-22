@@ -28,7 +28,6 @@ import {
   Choices,
   DEG,
   FrictionFigure,
-  Legend,
   Playback,
   RadioChoices,
   RangeField,
@@ -53,7 +52,8 @@ import {
   minus,
   onMap,
 } from "./phase-map"
-import { svgCircle, svgLine, svgNum, svgPoints } from "./svg-number"
+import { PointLegend } from "./point-legend"
+import { svgCircle, svgNum, svgPoints } from "./svg-number"
 
 const rules = {
   motion: "실제 운동",
@@ -189,7 +189,7 @@ function EnergyMap({
             points={svgPoints(
               (line.length === 1
                 ? line[0]!
-                : [...line[0]!, ...line[1]!.toReversed()]
+                : [...line[0]!, ...[...line[1]!].reverse()]
               ).map(onMap)
             )}
           />
@@ -403,7 +403,7 @@ export function PhasePortrait() {
             label={`진자의 에너지 지도. ${fmt(now.t)}초에 각도 ${minus(fmtDeg(now.theta))}, 운동량 ${minus(fmt(now.p))}, 에너지 ${fmt(now.energy)} J입니다. ${verdict}`}
             onPick={(state) => place(Math.round(state.theta / DEG), state.p)}
           />
-          <Legend
+          <PointLegend
             items={[
               { tone: "accent", label: "시작 에너지의 선", shape: "dash" },
               {
@@ -412,6 +412,17 @@ export function PhasePortrait() {
                 shape: "line",
               },
               { tone: "weight", label: "움직이는 쪽", shape: "line" },
+              ...(rule === "motion"
+                ? []
+                : [
+                    {
+                      tone:
+                        rule === "explicit"
+                          ? ("slip" as const)
+                          : ("stick" as const),
+                      label: `${fmt(STEP, 1)}초마다의 상태`,
+                    },
+                  ]),
             ]}
           />
           <Playback>{controls}</Playback>

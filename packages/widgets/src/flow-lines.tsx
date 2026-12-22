@@ -320,11 +320,11 @@ export function FlowLines() {
   return (
     <FrictionFigure label="도는 바람 속에서 굴뚝의 연기와 풍선을 견주는 실습">
       <Choices
-        label="바람의 방향"
+        label="바람"
         value={name}
         options={[
-          { value: "turning", label: "돈다" },
-          { value: "steady", label: "그대로다" },
+          { value: "turning", label: "도는 바람" },
+          { value: "steady", label: "일정한 바람" },
         ]}
         onChange={(next) => {
           setName(next)
