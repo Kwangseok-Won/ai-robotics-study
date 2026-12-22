@@ -341,8 +341,17 @@ GNU Octave 9.4.0과 Scilab 2024.1.0의 실행 결과가 일치했습니다. 두 
 78. 이 클라우드 세션(`ai-robotics-study`)의 대화를 2027-01-03 오후 4시 PT(2027-01-04 09:00 KST)까지 학습자 PC의 Hermes에 정기적으로 자동으로 동기화합니다. 학습자 원문: "Hermes 에이전트에 지금 이 `[ai-robotics-study](session_01DEkCU5YCsfveL4dueWopGz)` 세션 또한 Jan 3rd, 4 PM PT까지 정기적으로 자동으로 동기화하고 싶다". 방법을 고른 말: "비공개 저장소로 동기화".
 79. 모든 세션의 권한 확인에서 위험한 작업을 빼고 모두 자동으로 허가합니다. 학습자 원문: "모든 세션, 모든 권한 확인에 대해서 dangerous를 제외하고 전부 자동 허가". 9번과 같은 기준을 씁니다.
 80. 78번과 79번의 기록과 규칙을 PR로 main에 합칩니다. 학습자 원문: "PR 만들어 합치기".
+81. 아래 자료로 학습자료를 만듭니다. 학습자는 주소만 네 묶음으로 보냈고, 두 PDF에는 "Hermes에게 위임"이라고 적었습니다.
+    - 라그랑주 역학: <https://en.wikipedia.org/wiki/Lagrangian_mechanics>, <https://www.math.utah.edu/~cherk/teach/5500-19/3-19.pdf>, [Tatum 13장](<https://phys.libretexts.org/Bookshelves/Classical_Mechanics/Classical_Mechanics_(Tatum)/13%3A_Lagrangian_Mechanics>)과 13.1절. Hermes에게 위임: <https://www.ks.uiuc.edu/Services/Class/PHYS480/qm_PDF/chp1.pdf>
+    - 해밀턴 역학: <https://en.wikipedia.org/wiki/Hamiltonian_mechanics>, <https://www.mit.edu/~ashrstnv/hamiltonian.html>, [MIT 8.223 강의 15](https://ocw.mit.edu/courses/8-223-classical-mechanics-ii-january-iap-2017/09ab68ae8e7987debc025892e00c0f1f_MIT8_223IAP17_Lec15.pdf), [MIT 18.013A 16.3절](https://ocw.mit.edu/ans7870/18/18.013a/textbook/HTML/chapter16/section03.html), [Tatum 14장](<https://phys.libretexts.org/Bookshelves/Classical_Mechanics/Classical_Mechanics_(Tatum)/14:_Hamiltonian_Mechanics>). Hermes에게 위임: <https://astro.pas.rochester.edu/~aquillen/ast233/lectures/ham1.pdf>
+    - 오일러 경로와 오일러 관점: <https://en.wikipedia.org/wiki/Eulerian_path>, <https://discrete.openmathbooks.org/dmoi2/sec_paths.html>, <https://en.wikipedia.org/wiki/Lagrangian_and_Eulerian_specification_of_the_flow_field>, [MIT RES.12-001 글 1](https://ocw.mit.edu/courses/res-12-001-topics-in-fluid-dynamics-fall-2024/mitres_12_001_f24_essay1_pt1.pdf), [Doerr와 Levasseur 9.4절](<https://math.libretexts.org/Bookshelves/Combinatorics_and_Discrete_Mathematics/Applied_Discrete_Structures_(Doerr_and_Levasseur)/09:_Graph_Theory/9.04:_Traversals-_Eulerian_and_Hamiltonian_Graphs>)
+    - CHOMP: [MoveIt 1 문서](https://docs.ros.org/en/melodic/api/moveit_tutorials/html/doc/chomp_planner/chomp_planner_tutorial.html), [MoveIt 2 문서](https://moveit.picknik.ai/main/doc/how_to_guides/chomp_planner/chomp_planner_tutorial.html)
 
 ## 상태
+
+- 81번: 진행 중입니다. 2026-12-22 23:58 KST에 Claude Code 클라우드 세션이 시작했습니다. 브랜치는 `claude/keen-davinci-l8if32`입니다.
+  - 주소 18개를 열어 보았습니다. 16개는 클라우드에서 열립니다. Hermes에게 맡긴 두 PDF는 클라우드에서 열리지 않습니다. `www.ks.uiuc.edu`는 연결을 끊고, `astro.pas.rochester.edu`는 404를 돌려줍니다.
+  - 순서: 두 PDF를 PC의 Hermes에게 맡깁니다. 그동안 나머지 자료를 끝까지 읽고 수업의 구성을 정합니다. 이어서 계산 모듈과 기준값, 실습, 예제 코드, 수업 글을 만들고 두 사이트에서 확인합니다.
 
 - 80번: 78번과 79번의 커밋을 [PR 하나](https://github.com/Kwangseok-Won/ai-robotics-study/pull/76)로 main에 합칩니다. 앞의 PR처럼 병합 커밋을 씁니다. AGENTS.md, README.md, HANDOFF.md만 바뀌고 수업과 위젯은 그대로입니다. 같은 때 다른 세션의 PR도 76번과 77번을 써서, 이 PR의 번호를 78번과 79번으로 바꿨습니다. 이 PR의 커밋 메시지에는 바꾸기 전의 번호가 남아 있습니다. 합친 시각과 배포 결과는 GitHub의 PR과 Actions 화면에 남습니다.
 
