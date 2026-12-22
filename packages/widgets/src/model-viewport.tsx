@@ -67,12 +67,15 @@ function webGLAvailable() {
 export function ModelViewport({
   name,
   start,
+  views = [],
   header,
   children,
   caption,
 }: {
   name: string
   start: { yaw: number; pitch: number }
+  /** Extra buttons that turn the model to a named view. */
+  views?: readonly { label: string; yaw: number; pitch: number }[]
   header?: ReactNode
   children: ReactNode
   caption: ReactNode
@@ -153,9 +156,20 @@ export function ModelViewport({
       </div>
       <div className="tools">
         드래그하거나 방향키로 돌려 보세요.
-        <button type="button" onClick={() => setManualView(null)}>
-          시점 초기화
-        </button>
+        <span className="views">
+          {views.map(({ label, yaw, pitch }) => (
+            <button
+              key={label}
+              type="button"
+              onClick={() => setManualView({ yaw, pitch })}
+            >
+              {label}
+            </button>
+          ))}
+          <button type="button" onClick={() => setManualView(null)}>
+            시점 초기화
+          </button>
+        </span>
       </div>
       {caption}
       <style jsx>{`
@@ -193,6 +207,11 @@ export function ModelViewport({
         .tools {
           font-size: 0.85rem;
           margin-bottom: 0.7rem;
+        }
+        .views {
+          display: flex;
+          flex-wrap: wrap;
+          gap: 0.5rem;
         }
         button,
         .choices > :global(label) > :global(select) {

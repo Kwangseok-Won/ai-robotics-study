@@ -115,6 +115,8 @@ const WIDGETS: Record<string, () => Promise<ComponentType>> = {
     (await import("../src/potential-field")).PotentialField,
   TwoFingerGrasp: async () =>
     (await import("../src/two-finger-grasp")).TwoFingerGrasp,
+  GraspWrenchHull: async () =>
+    (await import("../src/grasp-wrench-hull")).GraspWrenchHull,
 }
 
 /** The other widgets the lessons use, rendered as the lessons render them. */

@@ -25,6 +25,7 @@ description: 쿨롱 마찰에서 마찰 원뿔, 피라미드 근사, 렌치 원�
 3. 3차원 마찰 원뿔을 모서리가 유한한 피라미드로 바꿀 때 생기는 오차를 잽니다.
 4. 접촉 힘(contact force)을 렌치(wrench)로 바꾸어 렌치 원뿔(wrench cone)을 만들고, 여러 접촉의 렌치 원뿔을 합칩니다.
 5. 두 손가락으로 정삼각형을 쥐는 교재 그림 12.22에서 force closure를 판정하고, 그림 설명의 경계 조건을 바로잡습니다.
+6. 여러 접촉이 만들 수 있는 렌치의 범위를 평면과 3D로 그리고, 외란을 얼마나 잘 버티는지 파지 품질(grasp quality)로 비교합니다.
 
 ## 수식과 기호 읽기
 
@@ -35,14 +36,15 @@ description: 쿨롱 마찰에서 마찰 원뿔, 피라미드 근사, 렌치 원�
 블록을 $3\,\mathrm{N}$으로 당기면 $3\,\mathrm{N}$만큼만 마찰력이 생깁니다.
 $5\,\mathrm{N}$으로 당겨도 등호가 성립해 아직 버팁니다.
 
-| 기호                    | 이 수업에서의 뜻                                                                                                      |
-| ----------------------- | --------------------------------------------------------------------------------------------------------------------- |
-| $f_n$, $f_t$            | 접촉면에 수직인 법선력(normal force)과 면을 따르는 접선력(tangential force)의 크기입니다.                             |
-| $\mu$, $\mu_s$, $\mu_k$ | 마찰 계수(friction coefficient)는 단위가 없는 비율입니다. 아래 첨자 $s$는 정지 마찰, $k$는 운동 마찰을 가리킵니다.    |
-| $N$, $\mathrm{N}$       | 식의 $N$은 법선력 $f_n$입니다. 숫자 뒤의 $\mathrm{N}$은 힘의 단위 뉴턴(newton)입니다.                                 |
-| $W$, $P$, $F$           | 블록 실습에서는 각각 무게, 당기는 힘, 마찰력의 크기입니다. $P-F$는 당기는 방향으로 남는 힘입니다.                     |
-| $f$, $\mathcal{F}$      | $f$는 힘의 크기와 방향을 담은 벡터입니다. 힘이 물체를 돌리려는 효과까지 함께 적으면 렌치(wrench) $\mathcal{F}$입니다. |
-| $F$, $k$                | force closure를 판정할 때 $F$는 렌치를 열로 나란히 놓은 행렬이고 $k$는 각 열에 곱할 가중치를 모은 벡터입니다.         |
+| 기호                                 | 이 수업에서의 뜻                                                                                                      |
+| ------------------------------------ | --------------------------------------------------------------------------------------------------------------------- |
+| $f_n$, $f_t$                         | 접촉면에 수직인 법선력(normal force)과 면을 따르는 접선력(tangential force)의 크기입니다.                             |
+| $\mu$, $\mu_s$, $\mu_k$              | 마찰 계수(friction coefficient)는 단위가 없는 비율입니다. 아래 첨자 $s$는 정지 마찰, $k$는 운동 마찰을 가리킵니다.    |
+| $N$, $\mathrm{N}$                    | 식의 $N$은 법선력 $f_n$입니다. 숫자 뒤의 $\mathrm{N}$은 힘의 단위 뉴턴(newton)입니다.                                 |
+| $W$, $P$, $F$                        | 블록 실습에서는 각각 무게, 당기는 힘, 마찰력의 크기입니다. $P-F$는 당기는 방향으로 남는 힘입니다.                     |
+| $f$, $\mathcal{F}$                   | $f$는 힘의 크기와 방향을 담은 벡터입니다. 힘이 물체를 돌리려는 효과까지 함께 적으면 렌치(wrench) $\mathcal{F}$입니다. |
+| $F$, $k$                             | force closure를 판정할 때 $F$는 렌치를 열로 나란히 놓은 행렬이고 $k$는 각 열에 곱할 가중치를 모은 벡터입니다.         |
+| $\mathcal{W}$, $\tilde{\mathcal{W}}$ | 여러 접촉이 만들 수 있는 렌치의 범위입니다. 실습 6에서 씁니다. 블록의 무게 $W$와 구별하십시오.                        |
 
 ## 쿨롱 마찰
 
@@ -576,6 +578,7 @@ CS237B 16쪽판 노트(10쪽)는 파지 품질(grasp quality)을 다른 기준�
 모서리 렌치들의 convex hull(grasp wrench hull) 안에 들어가는, 원점을 중심으로 한 가장 큰 공의 반지름 $\varepsilon$입니다.
 반지름이 0이면 원점이 hull의 안쪽에 없으므로 force closure가 아닙니다.
 2025년 겨울 7강 슬라이드([lecture_7.pdf](https://web.stanford.edu/class/cs237b/pdfs/slide/lecture_7.pdf) PDF 65쪽)는 가장 나쁜 경우에 접촉 렌치 크기의 합이 외란 렌치(disturbance wrench)의 $1/\varepsilon$배가 되어야 한다고 설명합니다.
+hull과 그 안의 공은 [실습 6](#wrench-hull-lab)에서 그림으로 봅니다.
 교재 12.1.7.3절(482\~483쪽)도 form closure의 품질을 원점에 중심을 둔 가장 큰 공의 반지름으로 잽니다.
 교재는 모멘트와 힘의 단위가 다르므로 물체의 크기를 나타내는 길이(characteristic length) $r$를 골라 모멘트 $m$을 힘 $m/r$로 바꾸는 방법을 흔히 쓴다고 설명합니다.
 교재의 집합 (12.15)는 접촉마다 힘의 상한을 두고, CS237B의 hull은 모든 모서리 계수의 합을 1로 둡니다.
@@ -636,6 +639,57 @@ $\gamma > 0$은 노트가 torsional friction coefficient라고 부르는 상수�
 11. 두 손가락 위치를 모두 0.95로 옮기고 $\mu$를 1.500으로 올리십시오. 같은 높이라서 필요한 마찰 계수는 0.577이고 force closure입니다. $k = (2.25, 1.00, 1.00, 2.25)$이고 $\varepsilon$은 0.018입니다. 두 접촉점이 가까워서 그림에는 화살표와 $\beta$ 표시가 없습니다. 이어서 두 위치를 모두 0.05로 옮기면 $k$는 그대로이고 $\varepsilon$은 0.405로 커집니다. 두 접촉점이 가까이 붙어 있으면 힘의 합은 0으로 두고 모멘트만 만들기 어려워서 $\varepsilon$이 작습니다.
 12. **왼쪽 손가락 위치**를 0.05, **오른쪽 손가락 위치**를 0.95로 옮기십시오. $\beta_1$은 87.3°, $\beta_2$는 27.3°이고 필요한 마찰 계수는 21.362입니다. $\mu$가 1.500이어도 force closure가 아닙니다.
 
+## 인터랙티브 실습 6: 렌치의 범위와 파지 품질
+
+CS237B 16쪽판 노트([cs237b_lecture_7.pdf](https://web.stanford.edu/class/cs237b/pdfs/lecture/cs237b_lecture_7.pdf) 5\~10쪽)는 여러 접촉이 함께 만들 수 있는 렌치의 범위를 그려서 force closure와 파지 품질을 설명합니다.
+그림 5.6과 그림 5.10\~5.13입니다.
+노트에는 그림을 다시 실어도 된다는 이용 조건이 없고, 그림의 좌표도 적혀 있지 않습니다.
+그래서 그림을 싣는 대신 본문의 정의대로 정사각형의 예를 계산하고 새로 그렸습니다.
+정사각형의 크기, 접촉 위치, 마찰 계수는 이 수업에서 고른 값입니다.
+
+접촉 $i$의 마찰 원뿔에서 $j$번째 모서리 방향의 힘을 $f_{i,j}$, 그 힘이 만드는 렌치를 $w_{i,j}$라고 씁니다.
+$f_{i,j}$는 법선 성분이 1이 되도록 잡습니다.
+접촉 힘은 $f_{i,j}$에 0 이상의 가중치 $\alpha_{i,j}$를 곱해 더한 것이므로, 접촉 $i$의 법선력은 $\sum_j \alpha_{i,j}$입니다.
+노트는 이 가중치를 두 가지 방법으로 제한합니다.
+
+$$
+\begin{aligned}
+w &= \sum_i \sum_j \alpha_{i,j}\, w_{i,j}, \qquad \alpha_{i,j} \ge 0 \\
+\mathcal{W} &: \ \sum_j \alpha_{i,j} \le 1 \ \text{for all } i \\
+\tilde{\mathcal{W}} &: \ \sum_i \sum_j \alpha_{i,j} = 1
+\end{aligned}
+$$
+
+- $\mathcal{W}$는 **grasp wrench space**입니다(5쪽). 접촉마다 누르는 힘이 1을 넘지 않을 때 만들 수 있는 렌치 $w$의 집합입니다.
+- $\tilde{\mathcal{W}}$는 **grasp wrench hull**입니다(9\~10쪽). 모든 접촉이 누르는 힘을 더해 1일 때 만들 수 있는 렌치의 집합이고, 점 $w_{i,j}$들의 convex hull입니다. $\mathcal{W}$ 안에 있고 계산하기가 더 쉽습니다.
+
+원점이 $\tilde{\mathcal{W}}$의 안쪽에 있으면 force closure입니다(10쪽).
+노트는 이때의 파지 품질을 두 가지 값으로 잽니다.
+
+- $\varepsilon$은 원점을 중심으로 $\tilde{\mathcal{W}}$ 안에 들어가는 가장 큰 공의 반지름입니다. 가장 버티기 어려운 방향을 봅니다. 크기가 1인 외란이 그 방향으로 오면 법선력의 합이 적어도 $1/\varepsilon$이어야 버팁니다.
+- $\tilde{\mathcal{W}}$의 부피는 평균적인 경우를 보는 값(average-case metric)입니다. $\varepsilon$이 같은 파지를 비교할 때 씁니다.
+
+정사각형은 한 변이 2이고 질량 중심이 원점에 있습니다.
+모멘트는 변의 절반인 1로 나누어 힘과 단위를 맞춥니다(노트 4쪽 방주 7의 $\lambda$).
+접촉 1은 윗변을 아래로 누르고, 접촉 2와 접촉 3은 아랫변을 위로 누릅니다.
+둘째 그림은 노트의 그림처럼 $f_x$를 빼고 $f_y$와 $m_z$만 그립니다. 노트의 토크 $\tau$가 $m_z$입니다.
+위젯은 $\mathcal{W}$와 $\tilde{\mathcal{W}}$를 W와 W̃로, $w_{1,1}$을 $w_{11}$로 적습니다.
+
+<GraspWrenchHull />
+
+순서대로 해 보십시오.
+
+1. 처음 화면에는 접촉 1과 접촉 2가 있고 **마찰 계수 μ**는 0.30입니다. **모서리의 힘이 만드는 렌치** 표에서 $w_{11} = (0.20, 0.30, -1.00)$을 찾아 손으로 확인하십시오. 접촉점은 $p = (-0.5, 1)$이고 힘은 $f_{11} = (0.3, -1)$이므로 $m_z = p_x f_y - p_y f_x = 0.5 - 0.3 = 0.2$입니다.
+2. 둘째 그림의 회색 영역 W를 보십시오. 모멘트 $m_z$가 0.00부터 1.60까지이고 음수가 없습니다. 노트의 그림 5.6(6쪽)처럼 접촉 힘이 물체를 한 방향으로만 돌리는 경우이고, 그래서 force closure가 아닙니다(9쪽). **크기가 1인 외란을 버티는 데 필요한 법선력의 합** 표를 보면 버틸 수 있는 것은 **시계 방향 모멘트**뿐이고, 법선력의 합 1.25가 필요합니다.
+3. **접촉**을 1, 2, 3으로 바꾸십시오. 노트의 그림 5.10(9쪽)처럼 접촉을 하나 더하는 경우입니다. 접촉 3은 $m_z$가 음수인 렌치를 만듭니다. W의 모멘트가 −0.80부터 1.60까지로 넓어지고 원점이 W̃의 안쪽에 들어옵니다. force closure이고 $\varepsilon$은 0.185입니다.
+4. 회색 W와 점선 W̃를 비교하십시오. 노트의 그림 5.11(10쪽)이 보여 주는 차이입니다. W̃는 여섯 점 $w_{i,j}$의 convex hull이고 W 안에 있습니다. 부피는 W̃가 0.840, W가 3.840입니다.
+5. 같은 화면에서 외란의 표를 다시 보십시오. **아래로 미는 힘**은 법선력의 합 1.00으로 버팁니다. 가장 버티기 어려운 방향에는 5.42가 필요하고, 이 값이 $1/\varepsilon$입니다. 그 외란은 $(m_z, f_x, f_y) = (0.62, 0.62, 0.49)$입니다. 물체를 반시계 방향으로 돌리면서 오른쪽 위로 미는 외란입니다.
+6. **접촉**을 1, 3으로 바꾸십시오. $\varepsilon$은 0.185로 같은데 W̃의 부피는 0.840에서 0.240으로 줄어듭니다. 노트의 그림 5.12와 그림 5.13(10쪽)이 비교하는 내용입니다. 가장 버티기 어려운 방향에 필요한 법선력의 합도 5.42로 같습니다. 아래로 미는 힘은 1.00에서 2.67로, 시계 방향 모멘트는 1.25에서 3.33으로 커집니다. 접촉 2가 있으면 이 두 외란을 더 작은 힘으로 버팁니다.
+7. **3D로 살펴보기**를 누른 다음 **정면**을 누르십시오. 평면 그림과 같은 모양이고 공이 W̃의 테두리에 닿지 않습니다. 원점에서 테두리까지의 거리는 0.268로 $\varepsilon$보다 큽니다. 시점을 돌리면 공이 $f_x$ 방향으로 기운 면에 닿는 것이 보입니다. 그래서 $f_x$를 뺀 그림만으로는 $\varepsilon$을 읽을 수 없습니다.
+8. **접촉**을 1, 2, 3으로 되돌리고 **접촉 1의 위치**를 0.00으로 옮기십시오. $\varepsilon$이 0.300으로 커지고, 가장 버티기 어려운 외란은 옆으로 미는 힘이 됩니다. 두 변이 모두 가로 방향이라서 옆으로 버티는 힘은 마찰력뿐이고, 마찰력은 법선력의 $\mu$배까지입니다. 그래서 접촉을 두 변의 어디에 놓아도 $\varepsilon$은 $\mu$보다 커지지 않습니다.
+9. **예시**의 **마찰 없는 세 접촉**을 누르십시오. $\mu$가 0이고 접촉 1은 −0.30에 있습니다. 평면 그림에서는 원점이 점선 삼각형 안에 있지만 force closure가 아닙니다. 3D 그림에서 **옆면**을 누르면 세 접촉의 점이 모두 $m_z$축 위에 놓이고, W̃에는 $f_x$ 방향의 두께가 없습니다. 만들 수 있는 렌치가 모두 $f_x = 0$이라서 오른쪽이나 왼쪽으로 미는 힘은 버틸 수 없습니다.
+10. **처음 값**을 누르고 **마찰 계수 μ**를 0.50과 0.55로 바꾸십시오. 0.50에서는 force closure가 아니고, 0.55에서는 force closure이며 $\varepsilon$은 0.033입니다. 두 접촉점을 잇는 직선은 두 법선과 $\tan^{-1} 0.5 = 26.6°$를 이룹니다. 실습 5의 조건대로 마찰각이 이보다 커야 하므로 경계는 $\mu = 0.5$입니다.
+
 ## Babylon.js와 CesiumJS로 비교하기
 
 1. 수직항력 10 N, 정지 마찰계수 0.5, 운동 마찰계수 0.4입니다. 멈춰 있던 1 kg 상자를 동쪽으로 1초간 당깁니다. 파란 화살표는 당기는 힘, 빨간 화살표는 마찰력입니다. 두 길이는 1 N당 0.3 m입니다.
@@ -677,8 +731,8 @@ print(f"Net force = {pull_n + friction_n:.2f} N")
 
 아래 스크립트는 이 수업의 숫자 가운데 다음 일곱 가지를 다시 계산합니다.
 마찰각, 블록 당기기, 동전과 책, 피라미드의 비율, 그림 12.19의 렌치, 예 12.7, 그림 12.22의 세 경우입니다.
-파지 품질 $\varepsilon$, 그리고 실습 단계나 확인 문제에만 나오는 값은 이 스크립트에 없습니다.
-이 값들은 아래에서 설명하는 테스트가 확인합니다.
+파지 품질 $\varepsilon$은 [정사각형의 파지 품질 계산하기](#grasp-quality-code)의 스크립트가 계산합니다.
+실습 단계나 확인 문제에만 나오는 값은 두 스크립트에 없고, 아래에서 설명하는 테스트가 확인합니다.
 렌치의 모멘트는 Modern Robotics 라이브러리의 `VecToso3`로 $[p]f$를 계산합니다.
 force closure는 위에서 본 행렬식 공식으로 판정하고, 해가 있으면 가장 작은 성분이 1인 $k$를 출력합니다.
 저장소 루트에서 실행하십시오.
@@ -1123,11 +1177,237 @@ end
 
 Scilab 2026.1.0의 출력은 Octave의 출력과 글자 하나까지 같습니다.
 
+### 정사각형의 파지 품질 계산하기
+
+아래 스크립트는 실습 6의 정사각형에서 모서리 렌치, $\varepsilon$, $\tilde{\mathcal{W}}$의 부피를 계산합니다.
+모서리 렌치 세 개가 평면 하나를 정합니다. 나머지 렌치가 모두 그 평면의 한쪽에 있으면 그 평면에 hull의 면이 있습니다.
+원점에서 가장 가까운 면까지의 거리가 $\varepsilon$입니다.
+부피는 Octave의 `convhulln`으로 구합니다.
+
+```matlab title="content/lessons/code/grasp_wrench_hull.m"
+% Grasp quality of a square held by two or three contacts (lesson 7): the wrenches of
+% the cone edges, the radius of the largest ball about the origin in their convex hull
+% (the grasp wrench hull of the CS237B notes) and the volume of that hull.
+% Run from the repository root with GNU Octave:
+%   octave-cli --no-gui --quiet content/lessons/code/grasp_wrench_hull.m
+half = 1;                       % half the side of the square; its centre is the origin
+P = [-0.5 0.5 -0.5; 1 -1 -1];   % contact 1 on the top edge, 2 and 3 on the bottom edge
+normals = [0 0 0; -1 1 1];      % unit normals, into the square
+
+function W = edge_wrenches(P, normals, mu, half)
+  % One column (m_z / half, f_x, f_y) per cone edge n + mu t and n - mu t.
+  W = zeros(3, 0);
+  for i = 1:columns(P)
+    n = normals(:, i);
+    t = [-n(2); n(1)];          % the normal turned 90 degrees left
+    for f = [n + mu * t, n - mu * t]
+      m = P(1, i) * f(2) - P(2, i) * f(1);
+      W(:, end + 1) = [m / half; f];
+    end
+  end
+end
+
+function quality = ball_radius(W)
+  % Three wrenches span a plane. When all the others lie on one side of it, the plane
+  % holds a face of the hull, and the ball cannot reach past it. The result is 0 when
+  % the origin is on a face or outside.
+  quality = Inf;
+  N = columns(W);
+  for i = 1:N-2
+    for j = i+1:N-1
+      for k = j+1:N
+        n = cross(W(:, j) - W(:, i), W(:, k) - W(:, i));
+        if norm(n) < 1e-9
+          continue;             % three wrenches on one line
+        end
+        n = n / norm(n);
+        height = n' * W - n' * W(:, i);
+        if all(height < 1e-9)   % n points out of the hull
+          quality = min(quality, n' * W(:, i));
+        end
+        if all(height > -1e-9)  % n points into the hull
+          quality = min(quality, -n' * W(:, i));
+        end
+      end
+    end
+  end
+  if quality < 1e-9
+    quality = 0;
+  end
+end
+
+mu = 0.3;
+printf('edge wrenches (m_z, f_x, f_y), mu %.2f\n', mu);
+W = edge_wrenches(P, normals, mu, half);
+for c = 1:columns(W)
+  printf('  w%d%d = (%5.2f, %5.2f, %5.2f)\n', ceil(c / 2), mod(c + 1, 2) + 1, W(:, c));
+end
+
+names = {'1, 2', '1, 2, 3', '1, 3'};
+choices = {[1 2], [1 2 3], [1 3]};
+for mu = [0.3 0.5 0.55]
+  printf('mu %.2f\n', mu);
+  for c = 1:3
+    W = edge_wrenches(P(:, choices{c}), normals(:, choices{c}), mu, half);
+    quality = ball_radius(W);
+    [~, volume] = convhulln(W');
+    if quality > 0
+      printf('  contacts %-7s volume %.4f, epsilon %.4f, 1 / epsilon %.2f\n', ...
+             names{c}, volume, quality, 1 / quality);
+    else
+      printf('  contacts %-7s volume %.4f, no force closure\n', names{c}, volume);
+    end
+  end
+end
+```
+
+클라우드 세션의 Octave 8.4.0에서 실행한 결과입니다.
+
+```text output="octave"
+edge wrenches (m_z, f_x, f_y), mu 0.30
+  w11 = ( 0.20,  0.30, -1.00)
+  w12 = ( 0.80, -0.30, -1.00)
+  w21 = ( 0.20, -0.30,  1.00)
+  w22 = ( 0.80,  0.30,  1.00)
+  w31 = (-0.80, -0.30,  1.00)
+  w32 = (-0.20,  0.30,  1.00)
+mu 0.30
+  contacts 1, 2    volume 0.2400, no force closure
+  contacts 1, 2, 3 volume 0.8400, epsilon 0.1846, 1 / epsilon 5.42
+  contacts 1, 3    volume 0.2400, epsilon 0.1846, 1 / epsilon 5.42
+mu 0.50
+  contacts 1, 2    volume 0.6667, no force closure
+  contacts 1, 2, 3 volume 1.6667, epsilon 0.2887, 1 / epsilon 3.46
+  contacts 1, 3    volume 0.6667, epsilon 0.2887, 1 / epsilon 3.46
+mu 0.55
+  contacts 1, 2    volume 0.8067, epsilon 0.0330, 1 / epsilon 30.35
+  contacts 1, 2, 3 volume 1.9067, epsilon 0.3123, 1 / epsilon 3.20
+  contacts 1, 3    volume 0.8067, epsilon 0.3123, 1 / epsilon 3.20
+```
+
+$\varepsilon$은 접촉 1, 2, 3과 접촉 1, 3에서 같고 부피는 다릅니다.
+접촉 1과 2는 $\mu = 0.5$까지 force closure가 아니고 0.55에서 force closure가 됩니다.
+
+Scilab에는 `convhulln`이 없어서 부피를 빼고 계산합니다.
+
+```text title="content/lessons/code/grasp_wrench_hull.sce"
+// Grasp quality of a square held by two or three contacts (lesson 7): the wrenches of
+// the cone edges and the radius of the largest ball about the origin in their convex
+// hull (the grasp wrench hull of the CS237B notes).
+// Scilab has no convhulln, so this version leaves out the volume of the hull.
+// Run from the repository root with Scilab:
+//   WScilex-cli -nb -quit -f content/lessons/code/grasp_wrench_hull.sce
+half = 1;                       // half the side of the square; its centre is the origin
+P = [-0.5 0.5 -0.5; 1 -1 -1];   // contact 1 on the top edge, 2 and 3 on the bottom edge
+normals = [0 0 0; -1 1 1];      // unit normals, into the square
+
+function W = edge_wrenches(P, normals, mu, half)
+    // One column (m_z / half, f_x, f_y) per cone edge n + mu t and n - mu t.
+    W = zeros(3, 2 * size(P, 2));
+    for i = 1:size(P, 2)
+        n = normals(:, i);
+        t = [-n(2); n(1)];      // the normal turned 90 degrees left
+        F = [n + mu * t, n - mu * t];
+        for j = 1:2
+            m = P(1, i) * F(2, j) - P(2, i) * F(1, j);
+            W(:, 2 * i - 2 + j) = [m / half; F(:, j)];
+        end
+    end
+endfunction
+
+function c = cross3(a, b)
+    c = [a(2) * b(3) - a(3) * b(2); a(3) * b(1) - a(1) * b(3); a(1) * b(2) - a(2) * b(1)];
+endfunction
+
+function quality = ball_radius(W)
+    // Three wrenches span a plane. When all the others lie on one side of it, the plane
+    // holds a face of the hull, and the ball cannot reach past it. The result is 0 when
+    // the origin is on a face or outside.
+    quality = %inf;
+    N = size(W, 2);
+    for i = 1:N-2
+        for j = i+1:N-1
+            for k = j+1:N
+                n = cross3(W(:, j) - W(:, i), W(:, k) - W(:, i));
+                if norm(n) < 1e-9 then
+                    continue;           // three wrenches on one line
+                end
+                n = n / norm(n);
+                height = n' * W - n' * W(:, i);
+                if and(height < 1e-9) then    // n points out of the hull
+                    quality = min(quality, n' * W(:, i));
+                end
+                if and(height > -1e-9) then   // n points into the hull
+                    quality = min(quality, -n' * W(:, i));
+                end
+            end
+        end
+    end
+    if quality < 1e-9 then
+        quality = 0;
+    end
+endfunction
+
+mu = 0.3;
+mprintf("edge wrenches (m_z, f_x, f_y), mu %.2f\n", mu);
+W = edge_wrenches(P, normals, mu, half);
+for c = 1:size(W, 2)
+    mprintf("  w%d%d = (%5.2f, %5.2f, %5.2f)\n", ceil(c / 2), pmodulo(c + 1, 2) + 1, ..
+            W(1, c), W(2, c), W(3, c));
+end
+
+names = ["1, 2", "1, 2, 3", "1, 3"];
+choices = list([1 2], [1 2 3], [1 3]);
+for mu = [0.3 0.5 0.55]
+    mprintf("mu %.2f\n", mu);
+    for c = 1:3
+        W = edge_wrenches(P(:, choices(c)), normals(:, choices(c)), mu, half);
+        quality = ball_radius(W);
+        if quality > 0 then
+            mprintf("  contacts %-7s epsilon %.4f, 1 / epsilon %.2f\n", ..
+                    names(c), quality, 1 / quality);
+        else
+            mprintf("  contacts %-7s no force closure\n", names(c));
+        end
+    end
+end
+```
+
+클라우드 세션의 Scilab 2024.0.0에서 실행한 결과입니다.
+부피를 뺀 나머지 숫자는 Octave의 결과와 같습니다.
+
+```text output="scilab"
+edge wrenches (m_z, f_x, f_y), mu 0.30
+  w11 = ( 0.20,  0.30, -1.00)
+  w12 = ( 0.80, -0.30, -1.00)
+  w21 = ( 0.20, -0.30,  1.00)
+  w22 = ( 0.80,  0.30,  1.00)
+  w31 = (-0.80, -0.30,  1.00)
+  w32 = (-0.20,  0.30,  1.00)
+mu 0.30
+  contacts 1, 2    no force closure
+  contacts 1, 2, 3 epsilon 0.1846, 1 / epsilon 5.42
+  contacts 1, 3    epsilon 0.1846, 1 / epsilon 5.42
+mu 0.50
+  contacts 1, 2    no force closure
+  contacts 1, 2, 3 epsilon 0.2887, 1 / epsilon 3.46
+  contacts 1, 3    epsilon 0.2887, 1 / epsilon 3.46
+mu 0.55
+  contacts 1, 2    epsilon 0.0330, 1 / epsilon 30.35
+  contacts 1, 2, 3 epsilon 0.3123, 1 / epsilon 3.20
+  contacts 1, 3    epsilon 0.3123, 1 / epsilon 3.20
+```
+
+### 위젯의 숫자를 확인하는 방법
+
 위젯과 테스트는 TypeScript로 같은 계산을 합니다(`packages/kinematics/src/friction.ts`).
 테스트의 기준값은 Octave로 따로 만듭니다(`packages/kinematics/fixtures/make_friction_fixtures.m`).
 기준값을 만드는 스크립트는 (12.14)를 행렬식 공식 대신 Octave의 선형 계획법 함수 `glpk`로 직접 풉니다.
 마찰각 11가지, 마찰 원뿔 안팎의 힘 36가지, 블록과 동전 23가지, 피라미드 근사 36가지, 렌치 16가지, positive span 판정 49가지, 정삼각형 위의 손가락 위치 25쌍(마찰 계수 세 가지씩)과 그림 12.22의 세 경우, 다른 접촉 쌍 7가지를 위젯의 계산과 비교합니다.
-이 수업에 적은 숫자와 다섯 실습의 단계에 적은 숫자도 테스트합니다.
+실습 6의 계산은 `packages/kinematics/src/wrench-hull.ts`에 있습니다.
+`make_wrench_hull_fixtures.m`은 정사각형의 파지 120가지와 임의로 고른 파지 40가지를 Octave의 `convhulln`과 `glpk`로 계산합니다.
+$\varepsilon$, 두 범위의 부피, 여섯 외란에 필요한 법선력의 합을 이 기준값과 비교합니다.
+이 수업에 적은 숫자와 여섯 실습의 단계에 적은 숫자도 테스트합니다.
 
 ## 확인 문제
 
@@ -1228,6 +1508,20 @@ $k = (2, 1, 2, 1)$이고 성분이 모두 양수이므로 form closure입니다.
 오른쪽 손가락을 옮긴 행렬에서는 같은 공식이 $(-2, 0, -2, 0)$을 줍니다.
 부호를 맞추면 $(2, 0, 2, 0)$이고 성분 둘이 0입니다.
 rank가 3이므로 $F k = 0$의 해는 $(1, 0, 1, 0)$의 배수뿐이고, 성분이 모두 양수인 해가 없으므로 form closure가 아닙니다.
+
+</details>
+
+**문제 8.** 실습 6의 접촉 1과 접촉 3을 둘 다 변의 가운데인 0으로 옮기면 $\varepsilon$과 $\tilde{\mathcal{W}}$의 부피는 어떻게 됩니까? 접촉 2는 없고 $\mu = 0.3$입니다.
+
+<details>
+<summary>정답 보기</summary>
+
+부피는 0.240 그대로이고 $\varepsilon$은 0.185에서 0.208로 커집니다.
+두 접촉점이 오른쪽으로 0.5씩 움직이면 $m_z = p_x f_y - p_y f_x$에 $0.5 f_y$가 더해지고, $f_x$와 $f_y$는 바뀌지 않습니다.
+모든 렌치를 $(m_z + 0.5 f_y, f_x, f_y)$로 옮기는 이 변환의 행렬식은 1이라서 부피가 그대로입니다.
+원점에서 가장 가까운 면까지의 거리는 달라져서 $1/\varepsilon$이 5.42에서 4.82로 줄어듭니다.
+실습 6에서 **접촉**을 1, 3으로 고르고 두 위치를 0.00으로 옮겨 확인하십시오.
+실습 6의 6단계에서는 $\varepsilon$이 같고 부피가 달랐습니다. 두 값은 서로 다른 성질을 잽니다.
 
 </details>
 

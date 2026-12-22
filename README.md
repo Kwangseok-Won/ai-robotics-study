@@ -343,7 +343,7 @@ SCILAB="C:/Program Files/scilab-2026.1.0/bin/WScilex-cli.exe"
 
 그림을 PNG로 저장하는 스크립트는 `octave-cli.exe` 대신 같은 폴더의 `octave.exe`로 실행하고 `--no-gui`를 붙입니다. 2026-12-04 점검에서 `octave-cli.exe`로는 보이지 않는 figure를 저장하지 못했습니다(4.4).
 
-테스트의 기준값을 다시 만들 때는 저장소 루트에서 다음을 실행합니다. `packages/kinematics/fixtures`의 `fk_planar_3r.json`, `matrix_exp.json`, `camera.json`, `yolo_arm.json`, `cspace.json`, `friction.json`이 새로 써집니다. 이 PC에서 `make_cspace_fixtures.m`은 2분쯤, `make_friction_fixtures.m`은 30초쯤 걸립니다. 기준값은 이 PC의 Octave 11.3.0으로만 만듭니다. 클라우드에 설치되는 Octave 8.4.0은 일부 값을 잘못 기록합니다(4.4).
+테스트의 기준값을 다시 만들 때는 저장소 루트에서 다음을 실행합니다. `packages/kinematics/fixtures`의 `fk_planar_3r.json`, `matrix_exp.json`, `camera.json`, `yolo_arm.json`, `cspace.json`, `friction.json`, `wrench-hull.json`이 새로 써집니다. 이 PC에서 `make_cspace_fixtures.m`은 2분쯤, `make_friction_fixtures.m`은 30초쯤 걸립니다. 기준값은 이 PC의 Octave 11.3.0으로만 만듭니다. 클라우드에 설치되는 Octave 8.4.0은 일부 값을 잘못 기록합니다(4.4).
 
 ```bash
 "$OCTAVE" --no-gui --quiet packages/kinematics/fixtures/make_fixtures.m
@@ -352,10 +352,13 @@ SCILAB="C:/Program Files/scilab-2026.1.0/bin/WScilex-cli.exe"
 "$OCTAVE" --no-gui --quiet packages/kinematics/fixtures/make_yolo_arm_fixtures.m
 "$OCTAVE" --no-gui --quiet packages/kinematics/fixtures/make_cspace_fixtures.m
 "$OCTAVE" --no-gui --quiet packages/kinematics/fixtures/make_friction_fixtures.m
+"$OCTAVE" --no-gui --quiet packages/kinematics/fixtures/make_wrench_hull_fixtures.m
 "$OCTAVE" --no-gui --quiet packages/kinematics/fixtures/make_cart_lqr_fixtures.m
 "$OCTAVE" --no-gui --quiet packages/kinematics/fixtures/make_lqg_fixtures.m
 pnpm test
 ```
+
+`make_wrench_hull_fixtures.m`은 수업 7 실습 6의 파지 160가지에서 convex hull의 부피와 외란을 버티는 힘을 `convhulln`과 `glpk`로 구합니다. 숫자를 `%.17g`로 직접 쓰므로 `jsonencode`의 문제를 받지 않습니다. 결과는 `packages/kinematics/fixtures/wrench-hull.json`에 기록합니다. 지금 파일은 클라우드의 Octave 8.4.0으로 만들었습니다. 이 PC에서 다시 만들어 비교합니다(HANDOFF.md 다음 단계 42번).
 
 `make_cart_lqr_fixtures.m`은 Octave의 `control` 패키지로 두 이득을 구합니다. Modern Robotics의 `MatrixExp3`로 막대 끝의 방향도 확인합니다. 결과는 `packages/kinematics/fixtures/cart-lqr.json`에 기록합니다.
 

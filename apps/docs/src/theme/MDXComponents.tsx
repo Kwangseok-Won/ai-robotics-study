@@ -57,6 +57,7 @@ import { PotentialField } from "@workspace/widgets/potential-field"
 import { MpcLimits } from "@workspace/widgets/mpc-limits"
 import { LqrMpc } from "@workspace/widgets/lqr-mpc"
 import { TwoFingerGrasp } from "@workspace/widgets/two-finger-grasp"
+import { GraspWrenchHull } from "@workspace/widgets/grasp-wrench-hull"
 import {
   DetectAndReach,
   YoloArmScenes,
@@ -178,4 +179,5 @@ export default {
   MpcLimits,
   LqrMpc,
   TwoFingerGrasp,
+  GraspWrenchHull,
 }

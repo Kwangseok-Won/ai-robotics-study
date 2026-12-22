@@ -265,6 +265,8 @@ WikiDocs 책 5942는 아직 더하지 않았습니다.
 | line of sight                         | line of sight                | 집계하지 않았습니다. 교재의 말을 영어로 씁니다.                                                                                     |
 | internal force                        | internal force               | 집계하지 않았습니다. 영어로 쓰고, 수업 7은 "두 손가락이 서로 누르는 힘"으로 풀어 씁니다.                                            |
 | characteristic length                 | characteristic length        | 집계하지 않았습니다. 영어로 쓰고, 수업 7은 "물체의 크기를 나타내는 길이"로 풀어 씁니다.                                             |
+| grasp wrench space                    | grasp wrench space           | 집계하지 않았습니다. CS237B 노트의 이름을 영어로 쓰고, 뜻은 수업 7의 실습 6에 적습니다.                                             |
+| grasp wrench hull                     | grasp wrench hull            | 집계하지 않았습니다. convex hull처럼 영어로 쓰고, 뜻은 수업 7의 실습 6에 적습니다.                                                  |
 
 ## 수식 표기
 
