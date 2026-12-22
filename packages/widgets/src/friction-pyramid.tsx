@@ -41,6 +41,7 @@ import {
   RangeField,
   Verdict,
   arrow,
+  decimalsApart,
   fmt,
   svgId,
   svgPointer,
@@ -721,8 +722,8 @@ function ObliqueView({
         <SvgText at={fLabelAt} size={font} base="f" tone="force" bold />
       </svg>
       <p className="hint">
-        그림을 드래그하거나 화살표 키를 눌러 보는 방향을 바꿉니다. 색은 위에서
-        본 단면과 같습니다.{" "}
+        그림을 드래그하거나, 그림을 누른 뒤 화살표 키로 보는 방향을 바꿉니다.
+        색은 위에서 본 단면과 같습니다.{" "}
         <button type="button" className="reset" onClick={orbit.reset}>
           시점 초기화
         </button>
@@ -945,13 +946,8 @@ export function FrictionPyramid() {
 
   // An exceeded limit can round to the load itself (e.g. 0.369707… and
   // 0.37 at μ = 0.5, n = 4, γ = 28°). Keep the readout consistent with the verdict.
-  const capacity = (limit: number, inside: boolean) => {
-    let digits = 3
-    while (!inside && digits < 8 && fmt(limit, digits) === fmt(ft, digits)) {
-      digits++
-    }
-    return fmt(limit, digits)
-  }
+  const capacity = (limit: number, inside: boolean) =>
+    fmt(limit, inside ? 3 : decimalsApart(limit, ft, 3, 8))
   const capacities = [
     { term: "원뿔 (μ)", value: fmt(mu, 3) },
     ...(showIns

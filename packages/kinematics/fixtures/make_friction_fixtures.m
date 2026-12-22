@@ -403,11 +403,11 @@ for i = 1:rows(capCases)
   end
 end
 
-% The worked example of the lesson: mu = 0.5, f = (0.2, 0.1, 1).
+% A hand-checked example: mu = 0.5, f = (0.2, 0.1, 1), k = (0.5, 0.3, 0.1, 0.1).
 E4 = [polygon_vertices(0.5, 4, 'inscribed', 0), ones(4, 1)]';
 kExample = [0.5; 0.3; 0.1; 0.1];
 if norm(E4 * kExample - [0.2; 0.1; 1]) > 1e-15
-  error('the weights of the lesson example do not give f');
+  error('the weights of the hand-checked example do not give f');
 end
 weightsExample = struct('mu', 0.5, 'f', [0.2, 0.1, 1], 'k', kExample', 'sum', (E4 * kExample)');
 

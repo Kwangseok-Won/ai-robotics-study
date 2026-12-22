@@ -34,6 +34,7 @@ import {
   RangeField,
   Verdict,
   arrow,
+  decimalsApart,
   fmt,
   fmtDeg,
   svgPointer,
@@ -867,17 +868,6 @@ function PlacementMap({
 }
 
 /* --------------------------------- Widget ---------------------------------- */
-
-/**
- * The decimals, at least `digits` and at most `most`, that write a and b as two
- * different numbers, so that a value just past a threshold never reads the same as
- * the threshold.
- */
-function decimalsApart(a: number, b: number, digits: number, most: number) {
-  let d = digits
-  while (d < most && fmt(a, d) === fmt(b, d)) d++
-  return d
-}
 
 export function TwoFingerGrasp() {
   const id = useId()

@@ -37,6 +37,7 @@ import {
   Verdict,
   arrow,
   coneTriangle,
+  decimalsApart,
   fmt,
   fmtDeg,
   toSvg,
@@ -1121,9 +1122,7 @@ const signed = (n: number) => (n < 0 ? `−${-n}` : `${n}`)
  * "27.5° > 27.5°"; two read "27.50° > 27.47°".
  */
 function strictDigits(a: number, b: number, digits: number): number {
-  let d = digits
-  while (d < digits + 2 && fmt(a, d) === fmt(b, d)) d++
-  return d
+  return decimalsApart(a, b, digits, digits + 2)
 }
 
 export function FrictionConeSide() {

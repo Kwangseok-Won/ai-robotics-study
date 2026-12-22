@@ -26,6 +26,22 @@ export function fmt(value: number, digits = 2): string {
   return v.toFixed(digits)
 }
 
+/**
+ * The decimals, at least `digits` and at most `most`, that write a and b as two
+ * different numbers, so that a value just past a threshold never reads the same as
+ * the threshold. Two equal numbers get `most`.
+ */
+export function decimalsApart(
+  a: number,
+  b: number,
+  digits: number,
+  most: number
+): number {
+  let d = digits
+  while (d < most && fmt(a, d) === fmt(b, d)) d++
+  return d
+}
+
 /** An angle given in radians, written in degrees: "26.6°". */
 export function fmtDeg(radians: number, digits = 1): string {
   return `${fmt(radians / DEG, digits)}°`
