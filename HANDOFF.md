@@ -334,17 +334,15 @@ GNU Octave 9.4.0과 Scilab 2024.1.0의 실행 결과가 일치했습니다. 두 
 
 75. 73번의 완료 기록과 74번의 문장을 PR로 main에 합칩니다. 학습자 원문: "PR 만들어 합치기".
 
-76. 이 클라우드 세션(`ai-robotics-study`)의 대화를 2027-01-03 오후 4시 PT(2027-01-04 09:00 KST)까지 학습자 PC의 Hermes에 정기적으로 자동으로 동기화합니다. 학습자 원문: "Hermes 에이전트에 지금 이 `[ai-robotics-study](session_01DEkCU5YCsfveL4dueWopGz)` 세션 또한 Jan 3rd, 4 PM PT까지 정기적으로 자동으로 동기화하고 싶다".
+76. 이 클라우드 세션(`ai-robotics-study`)의 대화를 2027-01-03 오후 4시 PT(2027-01-04 09:00 KST)까지 학습자 PC의 Hermes에 정기적으로 자동으로 동기화합니다. 학습자 원문: "Hermes 에이전트에 지금 이 `[ai-robotics-study](session_01DEkCU5YCsfveL4dueWopGz)` 세션 또한 Jan 3rd, 4 PM PT까지 정기적으로 자동으로 동기화하고 싶다". 방법을 고른 말: "비공개 저장소로 동기화".
 
 ## 상태
 
-- 76번: 학습자의 결정을 기다립니다. 대화를 Hermes에 넣는 단계는 확인했고, 이 세션에서 PC까지 옮기는 방법이 남았습니다. 아직 동기화되지 않습니다.
-  - PC에서 확인한 것(2026-12-22 17:39\~17:45 KST): Hermes 1.0.8의 예약 작업이 돌고 있습니다. 그 가운데 `claude-cloud-session-refresh`는 다른 저장소의 클라우드 세션 하나를 `claude --teleport`로 매시간 가져오고, 같은 시각에 스스로 멈춥니다. 이 세션도 같은 방법으로 가져올 수 있는지 시험했습니다.
-  - 막힌 이유: 이 세션은 2026-12-04에 PC 사용을 허용받았습니다. 그런 세션은 신뢰하는 기기에서만 열리고, 이 제한은 되돌릴 수 없습니다(README.md 4.4). PC의 Claude Code는 신뢰하는 기기로 등록되어 있지 않아서 teleport와 `list_events`가 모두 거절되었습니다. teleport의 메시지는 "This session requires a trusted device, and this computer isn't one. Open it at claude.ai/code or in the Claude app to verify your device and keep using the session."입니다. 이 제한은 우회하지 않았고, PC에 새로 설치하거나 예약한 것도 없습니다.
-  - PC를 등록하는 방법은 자동 동기화에 맞지 않습니다. Claude Code 안에서 `/login`을 하면 등록된다는 안내가 CLI에 있지만, [공식 문서](https://code.claude.com/docs/en/remote-control#trusted-devices)는 로그인한 지 18시간이 지나면 다시 확인하라고 합니다. 이 방법은 시험하지 않았습니다.
-  - teleport는 마지막 압축(compaction) 뒤의 대화만 그대로 가져옵니다. 이 세션은 압축이 잦아서, 한 시간마다 가져왔다면 Claude가 쓴 글의 약 38%가 빠졌을 것으로 계산됩니다.
-  - 시험한 것: 이 컨테이너에 남은 전체 기록에서 대화 글만 뽑아 Hermes가 읽는 파일로 만들었습니다. 글은 605개이고 약 0.34 MB입니다. PC에 설치된 것과 같은 `claude_sync.py`와 Hermes 1.0.8로 시험했더니 빠진 글이 없었습니다. 대화가 늘어난 뒤 다시 실행하면 사본 하나만 최신으로 남았습니다. 대화 내용은 이 공개 저장소에 올리지 않습니다.
-  - 학습자가 고를 것: 첫째, 새 비공개 GitHub 저장소에 대화 글을 올리고 PC의 Hermes가 매시간 가져갑니다. 지금까지의 대화도 모두 들어갑니다. 둘째, PC 사용을 허용하지 않은 새 클라우드 세션에서 이어서 작업하고, PC에 있는 방법으로 그 세션을 매시간 가져옵니다. 이 세션의 대화는 들어가지 않습니다.
+- 76번: 클라우드 쪽은 동작합니다. PC의 예약 작업은 학습자의 승인을 기다립니다. 학습자는 2026-12-22 17:53 KST에 비공개 저장소를 거치는 방법을 골랐고, 비공개 저장소 [hermes-session-sync](https://github.com/Kwangseok-Won/hermes-session-sync)를 만들었습니다. 쓰는 방법과 멈추는 방법은 README.md 4.6에 있습니다.
+  - 클라우드 쪽: 이 컨테이너의 `~/.claude/settings.json`에 훅(hook) 두 개를 넣었습니다. Claude의 답이 끝날 때마다 새 글을 비공개 저장소에 올리고, 긴 작업 중에는 20분에 한 번 올립니다. 첫 두 번의 실행으로 글 621개를 올렸고, 이메일 주소와 키가 들어 있지 않은 것을 검사했습니다.
+  - PC 쪽: PC의 git이 로그인 창 없이 비공개 저장소를 읽었고, 받은 스크립트의 SHA-256도 일치했습니다. PC 세션 "Hermes 동기화 준비 점검 (76번 요청)"은 매시간 도는 작업을 설치하기 전에 학습자의 답을 그 대화에서 직접 받겠다고 했습니다. 다른 세션이 전한 승인만으로는 설치하지 않습니다. 그래서 PC에는 아직 새로 설치하거나 예약한 것이 없습니다.
+  - 시험한 것: 올리는 스크립트는 시험 14가지를 통과했습니다. 짧아진 기록, 겹친 실행, 끊긴 연결, GitHub에서 고친 파일이 들어 있습니다. PC용 스크립트는 PC와 같은 Hermes 1.0.8을 클라우드에 설치하고 실제 비공개 저장소로 실행했습니다. 글이 모두 순서대로 들어갔고, 끝나는 시각이 지난 실행에서 작업이 스스로 멈췄습니다.
+  - PC가 이 세션을 직접 가져오지 못하는 이유: 이 세션은 2026-12-04에 PC 사용을 허용받았습니다. 그런 세션은 신뢰하는 기기에서만 열리고, 이 제한은 되돌릴 수 없습니다(README.md 4.4). PC의 `claude --teleport`와 `list_events`가 모두 거절되었고, 이 제한은 우회하지 않았습니다. 비공개 저장소와 Hermes에 놓인 사본은 이 제한의 보호를 받지 않습니다.
 
 - 75번: AGENTS.md와 HANDOFF.md만 바꾼 커밋을 PR 하나로 main에 합칩니다. 앞의 PR처럼 병합 커밋을 씁니다. 수업과 위젯은 바뀌지 않습니다. 합친 시각과 배포 결과는 GitHub의 PR과 Actions 화면에 남습니다.
 
@@ -906,7 +904,7 @@ GNU Octave 9.4.0과 Scilab 2024.1.0의 실행 결과가 일치했습니다. 두 
 
 42. 학습자 PC에서 다시 그린 그림의 기준값과 Autoware 수업의 기준값을 다시 만듭니다(42번, 69번, 72번). 클라우드의 Octave 8.4.0과 Scilab 2024.0.0으로 처음 만들었습니다. main을 받은 뒤 README.md 3절의 명령으로 `make_wrench_hull_fixtures.m`, `make_pure_pursuit_fixtures.m`과 69번의 스크립트 14개를 Octave 11.3.0에서 실행하고 `pnpm --filter @workspace/kinematics test`가 통과하는지 봅니다. JSON이 바뀌면 차이를 이 파일에 적습니다. `content/lessons/code/grasp_wrench_hull.m`과 `grasp_wrench_hull.sce`를 Octave 11.3.0과 Scilab 2026.1.0으로 실행해 수업 7의 출력과 비교합니다. `autoware.m`과 `autoware.sce`도 실행해 Autoware 수업의 출력과 비교합니다. 새 그림에 쓴 용어도 9번에서 함께 셉니다. 후보는 파지 품질, positive span, 파지 행렬, 외란, grasp wrench space, grasp wrench hull, least squares, residual, plateau(꼭대기), 대원(great circle), 측지선(geodesic), 위도, 경도, 쌍곡평면, 푸앵카레 원판, 클라인 원판, 전방 주시 거리(look-ahead distance), 조향각, 조향 지연, 회전 중심(center of rotation), 자전거 모델(bicycle model), 차로, 인지(perception), 위치 추정(localization), pure pursuit입니다.
 43. 학습자 PC의 WSL에서 [Autoware 계획 시뮬레이션](content/lessons/autoware.mdx#planning-simulation)을 실행합니다(72번). 수업의 명령은 Ubuntu 24.04 클라우드 컨테이너에서 확인했고 WSL에서는 아직 실행하지 않았습니다. `sudo sysctl -w net.core.rmem_max=2147483647`이 WSL에서 되는지, `xhost`가 설치되어 있는지, RViz2 창이 뜨는지 먼저 봅니다. 창이 뜨지 않으면 `docker compose logs`에서 수신 버퍼 오류를 찾습니다. 이 오류가 나도 컨테이너는 켜진 채로 남습니다. 이미지를 지운 뒤 Windows의 디스크 사용량을 줄이려면 WSL의 가상 디스크를 따로 압축해야 합니다. 이어서 [기록 프로그램](tools/autoware/README.md)으로 MPC와 pure pursuit를 한 번씩 달립니다. 가장 큰 조향각이 각각 16.0°와 19.5° 근처인지 비교합니다. 수업과 다른 명령이나 화면은 수업에 고쳐 적습니다.
-44. 76번의 방법을 학습자가 정하면 PC에 예약 작업을 만들고, 두 번 실행해 새 글이 들어오는지 확인합니다. 끝나는 시각은 2027-01-04 09:00 KST입니다.
+44. 76번: 학습자가 PC 세션에서 설치를 승인하면 예약 작업 `ai-robotics-session-sync`의 첫 실행과 다음 정기 실행에서 새 글이 들어오는지 확인합니다. 그 뒤 README.md 4.6에서 아직 설치하지 않았다는 문장을 지웁니다. 끝나는 시각은 2027-01-04 09:00 KST이고, 그날 09:15의 마지막 실행 뒤에 클라우드 컨테이너의 훅을 지웁니다.
 
 ## 실행 방법
 
