@@ -1,11 +1,511 @@
 "use client"
 
-import { FrictionFigure } from "./friction-shared"
+/**
+ * Which motor has to work while a joint turns at a constant speed? The force that keeps
+ * the outer mass on its path, the line along which it acts, and how far each joint is
+ * from that line. An arm that stands upright adds the torque against gravity.
+ */
+
+import { useId, useState } from "react"
+
+import {
+  GRAVITY,
+  gravityTorque,
+  lineOfForce,
+  massAccelerations,
+  massPositions,
+  unitArm,
+  velocityTorque,
+  type Pair,
+} from "@workspace/kinematics/lagrangian"
+
+import { ArmDrawing, TorqueArc } from "./arm-parts"
+import {
+  Choices,
+  DEG,
+  FrictionFigure,
+  Legend,
+  RadioChoices,
+  RangeField,
+  Verdict,
+  arrow,
+  fmt,
+} from "./friction-shared"
+import { svgLine, svgNum, svgPoints } from "./svg-number"
+
+const SCALE = 104
+/** Metres that the arrow of 1 N is long. A longer one than LONGEST gets a break mark. */
+const PER_NEWTON = 0.2
+const LONGEST = 1.35
+/** The path and the faint arms look this many seconds ahead. */
+const AHEAD = 0.5
+const JOINTS: readonly [Pair, Pair] = [
+  [0, 0],
+  [unitArm.lengths[0], 0],
+]
+
+const at = ([x, y]: Pair): [number, number] => [76 + SCALE * x, 196 - SCALE * y]
+const text = (value: number, digits = 2) => fmt(value, digits).replace("-", "−")
+const torqueText = (value: number) => `${text(value)} N·m`
+
+/** What acts on the outer mass when both joints keep their speeds. */
+function analyse(elbow: number, speed: Pair, upright: boolean) {
+  const theta: Pair = [0, elbow * DEG]
+  const [, hand] = massPositions(theta, unitArm)
+  const [, push] = massAccelerations(theta, speed, [0, 0], unitArm)
+  const force: Pair = [unitArm.masses[1] * push[0], unitArm.masses[1] * push[1]]
+  const turning = velocityTorque(theta[1], speed, unitArm).total
+  const holding = gravityTorque(theta, unitArm, upright ? GRAVITY : 0)
+  return {
+    theta,
+    hand,
+    force,
+    size: Math.hypot(...force),
+    lines: JOINTS.map((joint) => lineOfForce(joint, hand, force)),
+    turning,
+    holding,
+    motor: [turning[0] + holding[0], turning[1] + holding[1]] as Pair,
+  }
+}
+
+function Picture({
+  state,
+  speed,
+  upright,
+  label,
+}: {
+  state: ReturnType<typeof analyse>
+  speed: Pair
+  upright: boolean
+  label: string
+}) {
+  const { theta, hand, force, size, lines, motor } = state
+  const later = (t: number): Pair => [
+    theta[0] + speed[0] * t,
+    theta[1] + speed[1] * t,
+  ]
+  const pose = (t: number) => {
+    const [elbow, tip] = massPositions(later(t), unitArm)
+    return [at([0, 0]), at(elbow), at(tip)]
+  }
+  const moving = speed[0] !== 0 || speed[1] !== 0
+  const path = Array.from({ length: 25 }, (_, i) => pose((AHEAD * i) / 24)[2]!)
+  const heading = arrow(path[22]!, path[24]!, 9)
+
+  const pushed = size > 1e-9
+  const unit: Pair = pushed ? [force[0] / size, force[1] / size] : [0, 0]
+  const along = (metres: number): Pair => [
+    hand[0] + metres * unit[0],
+    hand[1] + metres * unit[1],
+  ]
+  const rim = 10 / SCALE
+  const tip = rim + Math.min(LONGEST, PER_NEWTON * size)
+  const shaft = pushed ? arrow(at(along(rim)), at(along(tip)), 13) : null
+  const broken = PER_NEWTON * size > LONGEST
+  // The line runs from the mass a little past the last joint that it meets.
+  const reach = Math.max(
+    tip - 0.24,
+    ...lines.flatMap((line) =>
+      line
+        ? (line.foot[0] - hand[0]) * unit[0] +
+          (line.foot[1] - hand[1]) * unit[1]
+        : []
+    )
+  )
+  const levers = lines.flatMap((line, i) => {
+    if (!line || line.distance < 0.03) return []
+    const joint = JOINTS[i]!
+    const { foot, distance } = line
+    const back: Pair = [
+      (joint[0] - foot[0]) / distance,
+      (joint[1] - foot[1]) / distance,
+    ]
+    const size = Math.min(0.07, distance / 2)
+    const corner = (a: number, b: number) =>
+      at([
+        foot[0] + size * (a * back[0] + b * unit[0]),
+        foot[1] + size * (a * back[1] + b * unit[1]),
+      ])
+    return {
+      i,
+      distance,
+      ends: [at(joint), at(foot)] as const,
+      square: [corner(1, 0), corner(1, 1), corner(0, 1)],
+      label: at([
+        0.4 * joint[0] + 0.6 * foot[0] + 0.17 * unit[0],
+        0.4 * joint[1] + 0.6 * foot[1] + 0.17 * unit[1],
+      ]),
+    }
+  })
+  // Beyond the mass on the side away from the force; below it when that is to the right.
+  const flat = unit[0] < -0.8
+  const tag = flat
+    ? at([hand[0], hand[1] - 0.24])
+    : at([hand[0] - 0.17 * unit[0], hand[1] - 0.17 * unit[1]])
+
+  return (
+    <svg viewBox="0 0 340 300" role="img" aria-label={label}>
+      {!upright && (
+        <rect className="table" x="3" y="3" width="334" height="294" rx="12" />
+      )}
+      <text className="view" x="14" y="24">
+        {upright ? "옆에서 본 팔" : "위에서 본 책상"}
+      </text>
+      {upright && (
+        <g className="gravity">
+          <line x1="314" y1="14" x2="314" y2="44" />
+          <polygon points="314,54 309,43 319,43" />
+          <text x="304" y="34" textAnchor="end">
+            중력
+          </text>
+        </g>
+      )}
+      {moving && (
+        <>
+          <ArmDrawing points={pose(AHEAD)} opacity={0.14} />
+          <ArmDrawing points={pose(AHEAD / 2)} opacity={0.24} />
+          <polyline className="path" points={svgPoints(path)} />
+          {heading && <polygon className="path-head" points={heading.head} />}
+        </>
+      )}
+      {pushed && (
+        <line
+          className="action"
+          {...svgLine(at(hand), at(along(reach + 0.24)))}
+        />
+      )}
+      {levers.map(({ i, ends, square }) => (
+        <g key={i} className="lever">
+          <line {...svgLine(...ends)} />
+          <polyline points={svgPoints(square)} />
+        </g>
+      ))}
+      <ArmDrawing points={pose(0)} />
+      {levers.map(({ i, distance, label: [x, y] }) =>
+        distance > 0.6 ? (
+          <text key={i} className="distance" x={svgNum(x)} y={svgNum(y + 4)}>
+            {fmt(distance)} m
+          </text>
+        ) : null
+      )}
+      {shaft && (
+        <g className="force">
+          <line {...shaft.line} />
+          <polygon points={shaft.head} />
+          {broken && (
+            <g className="break">
+              {[0.36, 0.42].map((metres) => {
+                const [x, y] = at(along(metres))
+                return (
+                  <line
+                    key={metres}
+                    {...svgLine(
+                      [
+                        x - 6 * unit[1] - 3 * unit[0],
+                        y - 6 * unit[0] + 3 * unit[1],
+                      ],
+                      [
+                        x + 6 * unit[1] + 3 * unit[0],
+                        y + 6 * unit[0] - 3 * unit[1],
+                      ]
+                    )}
+                  />
+                )
+              })}
+            </g>
+          )}
+          <text
+            x={svgNum(tag[0])}
+            y={svgNum(tag[1] + 4)}
+            textAnchor={flat || Math.abs(unit[0]) < 0.35 ? "middle" : "start"}
+          >
+            {fmt(size)} N
+          </text>
+        </g>
+      )}
+      {JOINTS.map((joint, i) => {
+        const x = [14, 188][i]!
+        return (
+          <g key={i} className="motor">
+            <TorqueArc center={at(joint)} torque={motor[i]!} />
+            <text className="name" x={x} y="246">
+              joint {i + 1}
+            </text>
+            <text x={x} y="264">
+              속도 {fmt(speed[i]!, 1)} rad/s
+            </text>
+            <text className="value" x={x} y="284">
+              토크 {torqueText(motor[i]!)}
+            </text>
+          </g>
+        )
+      })}
+      <style jsx>{`
+        svg {
+          display: block;
+          width: 100%;
+          max-width: 27rem;
+          margin: 0.5rem auto 0;
+        }
+        text {
+          fill: currentColor;
+          font-size: 13px;
+          font-variant-numeric: tabular-nums;
+        }
+        .table {
+          fill: color-mix(in srgb, currentColor 5%, transparent);
+          stroke: var(--fr-border);
+        }
+        .view {
+          fill: var(--fr-muted);
+        }
+        .name {
+          font-weight: 600;
+        }
+        .gravity line {
+          stroke: var(--fr-weight);
+          stroke-width: 3px;
+        }
+        .gravity polygon {
+          fill: var(--fr-weight);
+        }
+        .path {
+          fill: none;
+          stroke: var(--fr-muted);
+          stroke-width: 1.5px;
+          stroke-dasharray: 2 4;
+        }
+        .path-head {
+          fill: var(--fr-muted);
+        }
+        .action {
+          stroke: var(--fr-force);
+          stroke-width: 1.5px;
+          stroke-dasharray: 7 5;
+        }
+        .lever line {
+          stroke: currentColor;
+          stroke-width: 2px;
+        }
+        .lever polyline {
+          fill: none;
+          stroke: currentColor;
+          stroke-width: 1px;
+        }
+        .distance {
+          text-anchor: middle;
+          font-weight: 600;
+        }
+        .force line {
+          stroke: var(--fr-force);
+          stroke-width: 4px;
+        }
+        .force .break line {
+          stroke: var(--fr-gap);
+          stroke-width: 2.5px;
+        }
+        .force polygon,
+        .force text {
+          fill: var(--fr-force);
+        }
+        .force text {
+          font-size: 14px;
+          font-weight: 600;
+        }
+        .value {
+          fill: var(--fr-accent);
+          font-size: 15px;
+          font-weight: 700;
+        }
+      `}</style>
+    </svg>
+  )
+}
+
+/** Where the torque of each motor comes from. */
+function Parts({ state }: { state: ReturnType<typeof analyse> }) {
+  const { lines, turning, holding, motor } = state
+  const rows: [string, readonly string[]][] = [
+    [
+      "힘의 선까지 거리",
+      lines.map((line) => (line ? `${fmt(line.distance)} m` : "힘 없음")),
+    ],
+    ["돌리는 데 드는 토크", turning.map(torqueText)],
+    ["중력을 버티는 토크", holding.map(torqueText)],
+    ["모터의 토크", motor.map(torqueText)],
+  ]
+  return (
+    <table>
+      <thead>
+        <tr>
+          <td />
+          <th scope="col">joint 1</th>
+          <th scope="col">joint 2</th>
+        </tr>
+      </thead>
+      <tbody>
+        {rows.map(([name, values]) => (
+          <tr key={name}>
+            <th scope="row">{name}</th>
+            {values.map((value, i) => (
+              <td key={i}>{value}</td>
+            ))}
+          </tr>
+        ))}
+      </tbody>
+      <style jsx>{`
+        table {
+          display: table;
+          width: 100%;
+          margin: 0;
+          border-collapse: collapse;
+          font-size: 0.85rem;
+          font-variant-numeric: tabular-nums;
+          line-height: 1.35;
+        }
+        thead,
+        tr {
+          border: 0;
+          background: none;
+        }
+        th,
+        td {
+          padding: 0.28rem 0.1rem;
+          border: 0;
+          border-top: 1px solid var(--fr-border);
+          background: none;
+          color: inherit;
+          text-align: right;
+          white-space: nowrap;
+        }
+        thead th,
+        thead td {
+          border-top: 0;
+        }
+        tbody th {
+          color: var(--fr-muted);
+          font-weight: normal;
+          text-align: left;
+          white-space: normal;
+        }
+        tbody tr:last-child > * {
+          color: inherit;
+          font-weight: 700;
+        }
+      `}</style>
+    </table>
+  )
+}
+
+/** Speeds in rad/s that a tap on the first row sets. Joint 2 turns with 1 rad/s or not. */
+const presets: Record<"first" | "second" | "both", Pair> = {
+  first: [1, 0],
+  second: [0, 1],
+  both: [1, 1],
+}
 
 export function ArmTorque() {
+  const id = useId()
+  const [speed, setSpeed] = useState<Pair>(presets.first)
+  const [elbow, setElbow] = useState(90)
+  const [plane, setPlane] = useState<"flat" | "upright">("flat")
+  const upright = plane === "upright"
+  const state = analyse(elbow, speed, upright)
+  const { size, motor } = state
+  const works = motor.map((value) => Math.abs(value) >= 0.005)
+  const verdict =
+    works[0] && works[1]
+      ? "두 모터가 모두 토크를 냅니다."
+      : works[0]
+        ? "joint 1의 모터만 토크를 냅니다."
+        : works[1]
+          ? "joint 2의 모터만 토크를 냅니다."
+          : "두 모터 모두 토크를 내지 않습니다."
+  const turning =
+    speed[1] === 0
+      ? speed[0] === 0
+        ? null
+        : "first"
+      : speed[0] === 0
+        ? "second"
+        : "both"
   return (
-    <FrictionFigure label="ArmTorque">
-      <svg viewBox="0 0 10 10" />
+    <FrictionFigure label="어느 모터가 토크를 낼까요? 실습">
+      <Choices
+        label="도는 joint"
+        value={turning}
+        options={[
+          { value: "first", label: "joint 1만" },
+          { value: "second", label: "joint 2만" },
+          { value: "both", label: "둘 다" },
+        ]}
+        onChange={(value) => setSpeed(presets[value])}
+      />
+      <RangeField
+        id={`${id}-speed`}
+        label="joint 1의 속도"
+        value={speed[0]}
+        min={0}
+        max={2}
+        step={0.5}
+        display={`${fmt(speed[0], 1)} rad/s`}
+        onChange={(value) => setSpeed([value, speed[1]])}
+      />
+      <RangeField
+        id={`${id}-elbow`}
+        label="팔꿈치 각도"
+        value={elbow}
+        min={0}
+        max={150}
+        step={15}
+        display={`${elbow}°`}
+        onChange={setElbow}
+      />
+      <RadioChoices
+        name={`${id}-plane`}
+        label="팔"
+        value={plane}
+        options={[
+          { value: "flat", label: "책상에 눕힘" },
+          { value: "upright", label: "수직으로 세움" },
+        ]}
+        onChange={setPlane}
+      />
+      <div className="layout">
+        <Picture
+          state={state}
+          speed={speed}
+          upright={upright}
+          label={`${upright ? "세운" : "책상 위에 누운"} 팔. 팔꿈치 각도 ${elbow}도, 추 2를 돌리는 힘 ${fmt(size)} N. joint 1의 모터 ${torqueText(motor[0])}, joint 2의 모터 ${torqueText(motor[1])}.`}
+        />
+        <div>
+          <Verdict tone="neutral">{verdict}</Verdict>
+          <Parts state={state} />
+          <Legend
+            items={[
+              { tone: "force", shape: "line", label: "추 2를 돌리는 힘" },
+              { tone: "force", shape: "dash", label: "힘의 선" },
+              { tone: "accent", shape: "line", label: "모터의 토크" },
+              { tone: "muted", shape: "dash", label: "0.5초 동안 지나갈 길" },
+            ]}
+          />
+        </div>
+      </div>
+      <style jsx>{`
+        .layout {
+          display: grid;
+          gap: 0.75rem;
+        }
+        .layout > :global(*) {
+          min-width: 0;
+        }
+        @container (min-width: 640px) {
+          .layout {
+            grid-template-columns: minmax(0, 7fr) minmax(0, 6fr);
+            align-items: center;
+          }
+        }
+      `}</style>
     </FrictionFigure>
   )
 }

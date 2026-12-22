@@ -7,6 +7,7 @@ import GithubSlugger from "github-slugger"
 const names = new Map(
   Object.entries({
     // lagrangian-mechanics
+    "같은-이름-다른-뜻": "same-names",
     // hamiltonian-mechanics
     // eulerian-path
     // flow-descriptions

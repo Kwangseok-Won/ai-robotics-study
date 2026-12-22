@@ -68,6 +68,7 @@ import { MoveItChomp } from "@workspace/widgets/moveit-chomp"
 import { EnergyTorque } from "@workspace/widgets/energy-torque"
 import { ActionLab } from "@workspace/widgets/action-lab"
 import { ArmTorque } from "@workspace/widgets/arm-torque"
+import { ElbowEnergy } from "@workspace/widgets/elbow-energy"
 import { PhasePortrait } from "@workspace/widgets/phase-portrait"
 import { LegendreLab } from "@workspace/widgets/legendre-lab"
 import { IntegratorLab } from "@workspace/widgets/integrator-lab"
@@ -76,6 +77,7 @@ import { BridgeWalk } from "@workspace/widgets/bridge-walk"
 import { CircuitBuilder } from "@workspace/widgets/circuit-builder"
 import { InspectionRoute } from "@workspace/widgets/inspection-route"
 import { RoomTour } from "@workspace/widgets/room-tour"
+import { TreeSweep } from "@workspace/widgets/tree-sweep"
 import { GrayCode } from "@workspace/widgets/gray-code"
 import { ChannelFlow } from "@workspace/widgets/channel-flow"
 import { FieldDrive } from "@workspace/widgets/field-drive"
@@ -83,6 +85,7 @@ import { FlowLines } from "@workspace/widgets/flow-lines"
 import { OpticalFlow } from "@workspace/widgets/optical-flow"
 import { ObstacleCost } from "@workspace/widgets/obstacle-cost"
 import { PathPush } from "@workspace/widgets/path-push"
+import { PathSpread } from "@workspace/widgets/path-spread"
 import { ChompStarts } from "@workspace/widgets/chomp-starts"
 import { LqrStateWeights } from "@workspace/widgets/lqr-state-weights"
 import { HyperbolicDisks } from "@workspace/widgets/hyperbolic-disks"
@@ -396,6 +399,11 @@ export const mdxComponents: MDXComponents = {
       <ArmTorque />
     </div>
   ),
+  ElbowEnergy: () => (
+    <div className="not-prose">
+      <ElbowEnergy />
+    </div>
+  ),
   PhasePortrait: () => (
     <div className="not-prose">
       <PhasePortrait />
@@ -436,6 +444,11 @@ export const mdxComponents: MDXComponents = {
       <RoomTour />
     </div>
   ),
+  TreeSweep: () => (
+    <div className="not-prose">
+      <TreeSweep />
+    </div>
+  ),
   GrayCode: () => (
     <div className="not-prose">
       <GrayCode />
@@ -469,6 +482,11 @@ export const mdxComponents: MDXComponents = {
   PathPush: () => (
     <div className="not-prose">
       <PathPush />
+    </div>
+  ),
+  PathSpread: () => (
+    <div className="not-prose">
+      <PathSpread />
     </div>
   ),
   ChompStarts: () => (
