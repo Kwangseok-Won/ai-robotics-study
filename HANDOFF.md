@@ -471,8 +471,14 @@ GNU Octave 9.4.0과 Scilab 2024.1.0의 실행 결과가 일치했습니다. 두 
     - CHOMP: [MoveIt 1 문서](https://docs.ros.org/en/melodic/api/moveit_tutorials/html/doc/chomp_planner/chomp_planner_tutorial.html), [MoveIt 2 문서](https://moveit.picknik.ai/main/doc/how_to_guides/chomp_planner/chomp_planner_tutorial.html)
 82. Pyodide가 필요한 작업을 Codex 에이전트에게 넘깁니다. 학습자 원문: "to-do: pyodide가 필요한 작업은 codex 에이전트에게 인계".
 83. Codex에게 넘기는 일보다 main에 합치고 GitHub Pages에 배포하는 일을 먼저 합니다. 교실 노트북은 공휴일이 아닌 평일 오전 10시(KST)부터 씁니다. 학습자 원문: "claude.ai에서 pyodide를 사용할 수 없기 때문에 codex 위임을 요청한 건데, 그것 때문에 `main`으로 합치는 작업이 미뤄진다면 codex 위임 순위를 미루고 `main` 합치기를 우선하여 GitHub Pages 배포가 이루어지도록 할 것."
+84. 83번의 배포를 확인하다가 고친 Python 내려받기를 PR로 main에 합치고 배포합니다. 학습자 원문: "pr - `main`으로 merge - 배포".
+85. 학습자가 react-three-rapier의 주소 세 개를 보냈습니다. 덧붙인 말은 없었습니다. react-three-rapier는 React Three Fiber(r3f)로 그린 3차원 장면에 Rapier 물리 엔진을 연결하는 라이브러리입니다. 문서를 읽고 로봇 실습에 씁니다. 주소: [문서](https://pmndrs.github.io/react-three-rapier/), [GitHub](https://github.com/pmndrs/react-three-rapier), [npm](https://www.npmjs.com/package/@react-three/rapier)
 
 ## 상태
+
+- 85번: 문서와 소스 코드를 읽고 어느 수업에 쓸지 정하는 중입니다.
+
+- 84번: 아래 83번에 적은 Python 내려받기 수정을 PR로 main에 합칩니다. 합친 시각과 배포 결과는 GitHub의 PR과 Actions 화면에 남습니다.
 
 - 83번: [PR](https://github.com/Kwangseok-Won/ai-robotics-study/pull/77)을 2026-12-23 04:32 KST에 main에 합쳤고, 배포는 04:36에 끝났습니다. 온라인에서 새 수업 다섯 개를 두 사이트, 390 px과 1280 px, 밝은 화면과 어두운 화면으로 열었습니다. Python, MuJoCo, Babylon.js, CesiumJS도 두 사이트에서 실행했습니다. 새 수업 다섯 개의 Python 예제는 이 세션에서 만들었습니다. 이 세션의 Node.js에서 Pyodide가 실행되므로 Codex를 기다리지 않았습니다. 앞으로도 새 수업은 교실에서 노트북을 켜는 평일 10:00 KST 전에 배포합니다.
   - 배포 뒤에 찾은 문제: Python을 처음 실행할 때 파일을 받는 시간이 90초를 넘으면, 받는 중에도 실행을 멈췄습니다. 다시 누르면 가장 큰 파일을 처음부터 받으므로 초당 80 KB인 망에서는 끝나지 않았습니다. 81번 이전부터 있던 문제입니다.
@@ -480,7 +486,7 @@ GNU Octave 9.4.0과 Scilab 2024.1.0의 실행 결과가 일치했습니다. 두 
   - 독립 검토에서 찾은 것: 받은 양을 세는 첫 방식은 Chrome과 Edge가 컴파일해 둔 WebAssembly를 다시 쓰지 못하게 해서 두 번째 실행부터 느렸습니다. 지금은 응답의 복사본으로 셉니다. 이 방식을 바꿀 때는 `python-downloads.mjs`의 주석을 먼저 읽습니다.
   - 잰 값: 초당 80 KB로 보내는 서버에서 두 사이트 모두 약 165초에 실행을 마쳤습니다. NumPy 파일만 초당 25 KB로 보내면 약 126초가 걸렸습니다. 연결이 끊기거나 서버가 503으로 답하면 1초 안에 안내합니다. 다시 실행하는 시간의 중앙값은 2.4초로 고치기 전과 같습니다.
   - Chromium 158, WebKitGTK 2.52.6, Firefox 162.0.2에서 확인했습니다. 배포 전에 열어 둔 탭에 새 파일이 섞여도 실행됩니다. 시험은 `packages/widgets/test/use-python.test.ts`와 `python.test.mjs`에 있습니다.
-  - 이 고침은 브랜치 `claude/keen-davinci-l8if32`에만 있습니다. 학습자가 요청하면 PR로 합칩니다.
+  - 이 고침은 84번에서 main에 합칩니다.
 
 - 82번: 83번에 따라 뒤로 미뤘습니다. 지금 Codex에게 넘길 일은 없습니다. 넘기는 방법은 위의 "Codex에게 Python 예제를 넘기는 방법" 절에 남겼습니다.
 
