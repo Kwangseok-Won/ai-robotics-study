@@ -437,6 +437,8 @@ codex    # Codex CLI
 
 VS Code의 Claude Code 확장이나 Codex 앱에서 이 폴더를 열어도 됩니다.
 
+이 PC의 Claude Code는 자동 모드(auto mode)로 시작합니다. 2026-12-22에 사용자 설정 `C:\Users\user\.claude\settings.json`의 `permissions.defaultMode`를 `auto`로 정했습니다. 위험한 작업은 막히고 나머지는 묻지 않고 실행됩니다. VS Code 확장은 마지막으로 고른 모드를 먼저 씁니다. 다른 모드로 시작하면 입력창 아래의 모드 표시에서 Auto를 한 번 고릅니다([공식 문서](https://code.claude.com/docs/en/permission-modes#switch-permission-modes)).
+
 ### 4.3 휴대폰에서 이 PC에 맡기기(Claude Code 원격 제어)
 
 Octave, Scilab 실행이나 기준값 생성처럼 이 PC에서만 되는 일을 휴대폰에서 맡길 때 씁니다.
@@ -463,6 +465,7 @@ Octave, Scilab 실행이나 기준값 생성처럼 이 PC에서만 되는 일을
 ### 4.4 Claude Code 클라우드 세션
 
 - https://claude.ai/code 에서 저장소 `Kwangseok-Won/ai-robotics-study`를 고르고 세션을 시작합니다.
+- 시작할 때 권한 모드를 Auto로 고릅니다. claude.ai/code에서는 입력창의 + 버튼에서 Permission mode를, 휴대폰 앱에서는 + 버튼에서 Permission을 누릅니다. Auto에서는 위험한 작업이 막히고 나머지는 묻지 않고 실행됩니다. 저장소의 설정 파일에 적은 `auto`는 적용되지 않으므로 앱에서 고릅니다([공식 문서](https://code.claude.com/docs/en/permission-modes#switch-permission-modes)).
 - 세션이 시작되면 `.claude/settings.json`의 SessionStart 훅(hook)이 `scripts/install-deps.sh`로 의존성을 설치합니다.
 - 클라우드 환경을 새로 만들거나 고칠 때는 다음처럼 설정합니다.
   - Setup script: `scripts/cloud-setup.sh`의 내용
