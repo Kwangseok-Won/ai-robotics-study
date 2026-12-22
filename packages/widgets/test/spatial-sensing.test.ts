@@ -1,7 +1,41 @@
 import { expect, it } from "vitest"
 import warehouse from "../../kinematics/fixtures/opennav.json"
+import pursuit from "../../kinematics/fixtures/pure-pursuit.json"
 import scans from "../../kinematics/fixtures/rviz-gazebo.json"
 import { sensing } from "../src/spatial-sensing"
+
+it("sees one goal of the map from every heading of the car", () => {
+  const lab = sensing.autoware
+  const cases = pursuit.goals.filter(
+    ({ pose, goal }) =>
+      pose[0] === 0 && pose[1] === 0 && goal[0] === 8 && goal[1] === 0
+  )
+  expect(cases.map(({ pose }) => pose[2])).toEqual([-40, -30, 0, 10, 30])
+  for (const { pose, inCar, steer } of cases) {
+    const { focus, dots, strokes, result } = lab.at(pose[2]!)
+    const phi = (pose[2]! * Math.PI) / 180
+    const [ahead, left] = inCar as [number, number]
+    expect(focus).toEqual([8, 0, 0])
+    expect(result).toContain(`앞 ${ahead.toFixed(2)} m`)
+    expect(result).toContain(
+      left === 0
+        ? "정면"
+        : `${left > 0 ? "왼쪽" : "오른쪽"} ${Math.abs(left).toFixed(2)} m`
+    )
+    expect(result).toContain(
+      `${Math.abs((steer * 180) / Math.PI).toFixed(steer ? 1 : 0)}°`
+    )
+    const foot = [ahead * Math.cos(phi), ahead * Math.sin(phi), 0]
+    expect(dots.find((dot) => dot.tone === "red")!.at).toEqual(
+      foot.map((value) => expect.closeTo(value, 10))
+    )
+    const arc = strokes.find(({ tone }) => tone === "teal")!.points
+    expect(arc[0]).toEqual([0, 0, 0])
+    expect(arc.at(-1)).toEqual(
+      [8, 0, 0].map((value) => expect.closeTo(value, 10))
+    )
+  }
+})
 
 it("follows the cart detour and draws both warehouse footprints at their real heights", () => {
   const lab = sensing.opennav

@@ -31,7 +31,13 @@ import {
   type TrapShape,
 } from "@workspace/kinematics/potential-traps"
 
-import { RadioChoices, RangeField, Verdict, svgId } from "./friction-shared"
+import {
+  RadioChoices,
+  RangeField,
+  Verdict,
+  svgId,
+  Values,
+} from "./friction-shared"
 import { ModelToggle } from "./model-toggle"
 import { RebuiltFigure } from "./rebuilt-figure"
 import { svgLine, svgNum, svgPoints } from "./svg-number"
@@ -305,39 +311,6 @@ function WayChart({
 }
 
 /** Names and values in two columns at every width. */
-function Values({ items }: { items: readonly (readonly [string, string])[] }) {
-  return (
-    <dl>
-      {items.map(([term, value]) => (
-        <div key={term}>
-          <dt>{term}</dt>
-          <dd>{value}</dd>
-        </div>
-      ))}
-      <style jsx>{`
-        dl {
-          margin: 0;
-          font-variant-numeric: tabular-nums;
-        }
-        div {
-          display: flex;
-          justify-content: space-between;
-          gap: 0.75rem;
-          padding: 0.12rem 0;
-        }
-        dt {
-          color: var(--fr-muted);
-          font-weight: normal;
-        }
-        dd {
-          margin: 0;
-          font-weight: 600;
-        }
-      `}</style>
-    </dl>
-  )
-}
-
 const fixed = (value: number, digits = 2) =>
   minus((Math.abs(value) < 0.5 * 10 ** -digits ? 0 : value).toFixed(digits))
 const place = (q: FieldPoint) => `(${fixed(q[0])}, ${fixed(q[1])})`

@@ -114,6 +114,10 @@ it("indexes lesson prose, glossary tables, citations and example code", () => {
   expect(pages.get("opennav#nav2")?.text).toContain("getPath")
   expect(pages.get("opennav#cvat")?.text).toContain("annotations.xml")
   expect(pages.get("opennav#cloudcompare")?.text).toContain("warehouse.ply")
+  expect(pages.get("autoware#look-ahead-rule")?.text).toContain("4.35 m")
+  expect(pages.get("autoware#steering-command")?.text).toContain(
+    "steering_tire_angle"
+  )
   expect(pages.get("#geolite")?.text).not.toContain("GeoLiteLookup")
   expect(pages.get("robot-digital-twin#views")?.text).toContain("Babylon.js")
   expect(pages.get("rviz-gazebo#laser-scan")?.text).toContain("angle_increment")

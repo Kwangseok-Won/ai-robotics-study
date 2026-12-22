@@ -522,6 +522,44 @@ export function Facts({
   )
 }
 
+/** Short terms and values, one pair per line at every width. */
+export function Values({
+  items,
+}: {
+  items: readonly (readonly [string, string])[]
+}) {
+  return (
+    <dl>
+      {items.map(([term, value]) => (
+        <div key={term}>
+          <dt>{term}</dt>
+          <dd>{value}</dd>
+        </div>
+      ))}
+      <style jsx>{`
+        dl {
+          margin: 0;
+          font-variant-numeric: tabular-nums;
+        }
+        div {
+          display: flex;
+          justify-content: space-between;
+          gap: 0.75rem;
+          padding: 0.12rem 0;
+        }
+        dt {
+          color: var(--fr-muted);
+          font-weight: normal;
+        }
+        dd {
+          margin: 0;
+          font-weight: 600;
+        }
+      `}</style>
+    </dl>
+  )
+}
+
 /**
  * Legend of a drawing. `shape` draws the swatch as a filled square, a short thick
  * line or a dashed line in the colour of `tone`.

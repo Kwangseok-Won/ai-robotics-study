@@ -26,6 +26,7 @@ import { SVG_DECIMALS } from "../src/svg-number"
 // These models use none of the Math methods patched below. Importing the
 // whole kinematics package used to count an unrelated Math.tan in friction.ts.
 const ARITHMETIC_SVG = {
+  AutowareMap: async () => (await import("../src/autoware-map")).AutowareMap,
   LqrStateWeights: async () =>
     (await import("../src/lqr-state-weights")).LqrStateWeights,
   GluedPatches: async () => (await import("../src/glued-patches")).GluedPatches,
@@ -126,6 +127,8 @@ const WIDGETS: Record<string, () => Promise<ComponentType>> = {
     (await import("../src/two-finger-grasp")).TwoFingerGrasp,
   GraspWrenchHull: async () =>
     (await import("../src/grasp-wrench-hull")).GraspWrenchHull,
+  SteeringArc: async () => (await import("../src/steering-arc")).SteeringArc,
+  PursuitLab: async () => (await import("../src/pursuit-lab")).PursuitLab,
   HyperbolicDisks: async () =>
     (await import("../src/hyperbolic-disks")).HyperbolicDisks,
   VanishingPoint: async () =>

@@ -28,6 +28,8 @@ fastapi.tiangolo.com
 ultralytics.com
 *.ultralytics.com
 mujoco.org
+docs.autoware.org
+autowarefoundation.github.io
 download.pytorch.org
 github.com
 release-assets.githubusercontent.com

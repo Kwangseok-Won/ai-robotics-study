@@ -60,6 +60,9 @@ import { MpcLimits } from "@workspace/widgets/mpc-limits"
 import { LqrMpc } from "@workspace/widgets/lqr-mpc"
 import { TwoFingerGrasp } from "@workspace/widgets/two-finger-grasp"
 import { GraspWrenchHull } from "@workspace/widgets/grasp-wrench-hull"
+import { AutowareMap } from "@workspace/widgets/autoware-map"
+import { SteeringArc } from "@workspace/widgets/steering-arc"
+import { PursuitLab } from "@workspace/widgets/pursuit-lab"
 import { LqrStateWeights } from "@workspace/widgets/lqr-state-weights"
 import { HyperbolicDisks } from "@workspace/widgets/hyperbolic-disks"
 import { VanishingPoint } from "@workspace/widgets/vanishing-point"
@@ -330,6 +333,21 @@ export const mdxComponents: MDXComponents = {
   GraspWrenchHull: () => (
     <div className="not-prose">
       <GraspWrenchHull />
+    </div>
+  ),
+  AutowareMap: () => (
+    <div className="not-prose">
+      <AutowareMap />
+    </div>
+  ),
+  SteeringArc: () => (
+    <div className="not-prose">
+      <SteeringArc />
+    </div>
+  ),
+  PursuitLab: () => (
+    <div className="not-prose">
+      <PursuitLab />
     </div>
   ),
   LqrStateWeights: () => (
