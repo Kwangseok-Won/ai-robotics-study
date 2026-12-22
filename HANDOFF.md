@@ -340,7 +340,7 @@ GNU Octave 9.4.0과 Scilab 2024.1.0의 실행 결과가 일치했습니다. 두 
 
 - 76번: 완료. [첫 페이지](apps/docs/src/pages/index.tsx)에서 `<Redirect>`를 빼고 meta refresh와 링크만 남겼습니다. JavaScript를 켜도, 꺼도 학습 안내로 한 번 이동합니다. 작업 브랜치 `claude/laughing-albattani-fqkefa`에 push했고, main에 합칠지는 학습자가 정합니다.
   - 원인: 학습 안내로 가는 이동이 세 번까지 시작됐습니다. 정적 HTML의 meta refresh와 `<Redirect>`가 한 번씩 시작합니다. 나머지 한 번은 `<Head>` 때문입니다. `<Head>`가 쓰는 react-helmet-async는 하이드레이션 때 정적 HTML의 refresh 태그를 지우고 새 태그를 넣습니다. 새 태그가 이동을 다시 시작하면 먼저 보낸 문서 요청이 `net::ERR_ABORTED`로 끊깁니다.
-  - 고른 방법: Next.js 판처럼 `<meta>`를 `<Head>` 밖에 씁니다. React 19는 정적 HTML의 태그를 그대로 쓰므로 이동이 한 번만 시작됩니다. `<Redirect>`만 빼고 태그를 `<Head>`에 두면, 응답을 120 ms 늦추고 JavaScript를 켠 24번 가운데 8번에서 이동이 두 번 시작됐습니다. Chromium이 중복을 걸러서 끊긴 요청은 없었지만, 그 기능을 끄면 16번 가운데 3번이 끊겼습니다.
+  - 고른 방법: Next.js 판처럼 `<meta>`를 `<Head>` 밖에 씁니다. React 19는 정적 HTML의 태그를 그대로 쓰므로 이동이 한 번만 시작됩니다. `<Redirect>`만 빼고 태그를 `<Head>`에 두는 방법과 같은 조건에서 75번씩 비교했습니다. `<Head>`에 두면 39번은 이동이 두 번 시작됐고, 고른 방법은 한 번도 없었습니다. 두 번 시작돼도 Chromium이 대개 중복을 걸러 냅니다. 태그의 변화를 기록하는 스크립트를 페이지에 넣었을 때는 24번 끊겼습니다.
   - 고르지 않은 방법:
     - `<Head>` 안의 `<noscript>`: Docusaurus 3.10.2가 정적 HTML에 쓰지 않습니다. JavaScript를 끄면 첫 페이지에 머뭅니다.
     - 본문의 `<noscript>`와 `<Redirect>`: 한 번만 이동하지만, 스크립트를 받지 못하면 빈 화면에 머뭅니다. 느린 휴대폰 조건(왕복 150 ms, 1.6 Mbit/s, CPU 4배 느림)에서 학습 안내가 보일 때까지 5.0초가 걸렸습니다. 고른 방법은 2.8초입니다.
@@ -350,6 +350,7 @@ GNU Octave 9.4.0과 Scilab 2024.1.0의 실행 결과가 일치했습니다. 두 
   - 다른 경우: 수업에서 사이트 제목이나 집 모양 아이콘을 누를 때, 스크립트를 모두 막았을 때, 개발 서버에서 열 때도 한 번 이동합니다. 뒤로 가면 첫 페이지에 들어오기 전의 페이지가 열립니다.
   - 사이트 확인: 31개 페이지를 모두 390 px로 열고 끝까지 내렸습니다. 학습 안내부터는 사이트 안에서 이동하며 한 번 더 열었습니다. 콘솔 메시지, 하이드레이션 오류, 실패한 요청, 가로 넘침은 없었습니다.
   - 검사: `pnpm format:check`, `pnpm test`, `pnpm typecheck`, `pnpm lint`, `python3 tools/sources/check_sources.py`, `python3 tools/lessons/check_tildes.py`가 통과했습니다.
+  - 설명 페이지: [첫 페이지 이동 비교](https://claude.ai/artifact/23NDHCRsAe1TsKfry5veMx)에서 다섯 방법의 실제 기록을 한 단계씩 넘겨 볼 수 있습니다. 지금은 학습자만 열 수 있습니다.
   - 남은 것: Chromium에서만 확인했습니다. 배포된 사이트는 main에 합친 뒤에 바뀝니다.
   - 따로 본 것: 로컬에서 Docusaurus 판의 404 화면을 연 뒤 수업으로 이동하면 검색창의 styled-jsx 경고 두 개가 콘솔에 나옵니다. 배포된 사이트는 없는 주소에 Next.js 판의 404 화면을 보여 주므로 이 경로가 없습니다.
 
