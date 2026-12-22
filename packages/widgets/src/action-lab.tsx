@@ -173,7 +173,7 @@ function Plots({ study }: { study: Study }) {
         svg {
           display: block;
           width: 100%;
-          max-width: 30rem;
+          max-width: 27rem;
           margin: 0.6rem auto 0;
         }
         text {

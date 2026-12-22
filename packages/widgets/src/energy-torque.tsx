@@ -23,15 +23,20 @@ import { svgCircle, svgLine, svgNum, svgPoints } from "./svg-number"
 
 const text = (value: number, digits = 2) => fmt(value, digits).replace("-", "−")
 
-/** A piece of the tangent at (x, y), kept between two x. `slope` is up per right in px. */
+/** The curves end at these heights; a tangent may reach a little farther. */
+const [CEILING, FLOOR] = [30, 142]
+
+/** A piece of the tangent at (x, y), kept inside the plot. `slope` is up per right in px. */
 function tangent(
   [x, y]: readonly [number, number],
   slope: number,
   [left, right]: readonly [number, number]
 ) {
   const run = 44 / Math.hypot(1, slope)
-  const a = Math.max(left, x - run)
-  const b = Math.min(right, x + run)
+  const above = Math.min(run, (y - CEILING) / Math.abs(slope))
+  const below = Math.min(run, (FLOOR - y) / Math.abs(slope))
+  const a = Math.max(left, x - (slope > 0 ? below : above))
+  const b = Math.min(right, x + (slope > 0 ? above : below))
   return svgLine([a, y + slope * (x - a)], [b, y - slope * (b - x)])
 }
 
@@ -113,7 +118,13 @@ function PotentialView({
       <circle className="point" {...svgCircle(point, 5)} />
       <ArmDrawing points={[PIVOT, mass]} />
       <TorqueArc center={PIVOT} torque={torque} radius={23} />
-      <text className="slope" x="294" y="126" textAnchor="end">
+      {/* The curve leaves the upper left free, or the lower right. */}
+      <text
+        className="slope"
+        x={degrees < 0 ? 132 : 294}
+        y={degrees < 0 ? 50 : 126}
+        textAnchor={degrees < 0 ? "start" : "end"}
+      >
         기울기 {text(slope)} N·m
       </text>
       <style jsx>{`

@@ -111,6 +111,42 @@ export function TorqueArc({
   )
 }
 
+/** Something drawn that a label must not touch: a line of this half width, or a disc. */
+export type Stroke = readonly [from: Point, to: Point, half: number]
+
+/** Free space in px between a label's box and the nearest of the strokes. */
+function clearance(center: Point, half: Point, strokes: readonly Stroke[]) {
+  let least = Infinity
+  for (const [from, to, width] of strokes)
+    for (let i = 0; i <= 40; i++) {
+      const x = from[0] + ((to[0] - from[0]) * i) / 40
+      const y = from[1] + ((to[1] - from[1]) * i) / 40
+      const dx = Math.max(Math.abs(x - center[0]) - half[0], 0)
+      const dy = Math.max(Math.abs(y - center[1]) - half[1], 0)
+      least = Math.min(least, Math.hypot(dx, dy) - width)
+    }
+  return least
+}
+
+/** The first place for a label that keeps 3.5 px free all around, or else the best one. */
+export function freePlace(
+  places: readonly Point[],
+  half: Point,
+  strokes: readonly Stroke[]
+): Point {
+  let best = places[0]!
+  let most = -Infinity
+  for (const place of places) {
+    const free = clearance(place, half, strokes)
+    if (free > 3.5) return place
+    if (free > most) {
+      best = place
+      most = free
+    }
+  }
+  return best
+}
+
 interface LedgerEntry {
   term: string
   value: string

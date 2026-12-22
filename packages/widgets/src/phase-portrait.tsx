@@ -76,6 +76,15 @@ const DURATION = 8
 const levels = [27, borderEnergy(), 13, 7, 2]
 const lines = levels.map((energy) => energyContour(energy))
 
+/** The largest momentum on the map. */
+const TOP = 8
+
+/** The largest starting momentum, in steps of 0.1, whose path stays on the map (ml^2 = 1). */
+const strongest = (degrees: number) =>
+  Math.floor(
+    10 * Math.sqrt(TOP ** 2 - 2 * hamiltonian({ theta: degrees * DEG, p: 0 }))
+  ) / 10
+
 /** The same angle between -180 and 180 degrees. */
 const wrap = (theta: number) =>
   theta - 2 * Math.PI * Math.floor((theta + Math.PI) / (2 * Math.PI))
@@ -159,7 +168,7 @@ function EnergyMap({
       ? null
       : arrow(
           here,
-          [here[0] + (36 * x) / length, here[1] + (36 * y) / length],
+          [here[0] + (30 * x) / length, here[1] + (30 * y) / length],
           9
         )
   }
@@ -172,7 +181,7 @@ function EnergyMap({
     if (!at) return
     const degrees = Math.round((at[0] - CENTER[0]) / WIDTH / DEG)
     const p = Math.round((10 * (CENTER[1] - at[1])) / HEIGHT) / 10
-    if (Math.abs(degrees) > 180 || Math.abs(p) > 8) return
+    if (Math.abs(degrees) > 180 || Math.abs(p) > TOP) return
     onPick({ theta: Math.max(-179, Math.min(179, degrees)) * DEG, p })
   }
   return (
@@ -354,8 +363,9 @@ export function PhasePortrait() {
     (name) => starts[name].angle === angle && starts[name].p === p
   )
   const place = (nextAngle: number, nextP: number) => {
+    const limit = strongest(nextAngle)
     setAngle(nextAngle)
-    setP(nextP)
+    setP(Math.max(-limit, Math.min(limit, nextP)))
     reset()
   }
   const digits = Math.abs(start.energy - borderEnergy()) < 0.01 ? 4 : 2
@@ -472,8 +482,8 @@ export function PhasePortrait() {
             id={`${id}-p`}
             label="시작 운동량"
             value={p}
-            min={-8}
-            max={8}
+            min={-strongest(angle)}
+            max={strongest(angle)}
             step={0.1}
             display={minus(fmt(p, 1))}
             onChange={(next) => place(angle, next)}

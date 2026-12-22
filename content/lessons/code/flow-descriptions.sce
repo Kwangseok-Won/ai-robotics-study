@@ -16,8 +16,9 @@ function v = tidy(v)                 // writes 0.000 instead of -0.000
   v = round(v * 1e6) / 1e6 + 0;
 endfunction
 
-mprintf("robot %.1f m/s, wall thermometer %.1f -> %.1f C\n", ..
-        speed, room(start, 0), room(start, seconds));
+mprintf("robot speed: %.1f m/s\n", speed);
+mprintf("wall thermometer: %.1f -> %.1f C\n", ..
+        room(start, 0), room(start, seconds));
 
 // The reading stands still where warming + slope * speed * cos(heading) = 0.
 c = -warming / (slope * speed);

@@ -292,9 +292,9 @@ $$
 $$
 
 따라서 $\nabla_\theta L=J^\mathsf T\nabla f$입니다. 아래첨자 $\theta$는 두 각도에 대해 각각 미분한다는 뜻입니다.
-첫 성분은 첫째 joint만 돌릴 때의 비용 변화율이고 둘째 성분은 둘째 joint만 돌릴 때의 비용 변화율입니다.
+첫 성분은 첫째 joint만 돌릴 때의 비용 변화율이고 둘째 성분은 둘째 joint만 돌릴 때의 비용 변화율입니다. [CHOMP 수업](/lessons/chomp)에서는 팔의 여러 점에 이 식을 적용해 경로를 장애물에서 밀어냅니다.
 
-힘을 옮길 때도 전치행렬이 등장합니다. 아래에서 $\mathbf F_{\rm ext}$는 **환경이 팔에 가하는 힘**입니다. 외력이 joint에 만들어 내는 토크는 $J^\mathsf T\mathbf F_{\rm ext}$입니다. 중력과 다른 부하를 무시하고 정지하려면 두 토크의 합이 0이어야 합니다.
+힘을 옮길 때도 전치행렬이 등장합니다. 아래에서 $\mathbf F_{\rm ext}$는 **환경이 팔에 가하는 힘**입니다. 외력이 joint에 만들어 내는 토크는 $J^\mathsf T\mathbf F_{\rm ext}$입니다. 중력과 다른 부하를 무시하고 정지하려면 두 토크의 합이 0이어야 합니다. 중력을 버티는 토크는 [라그랑주 역학 수업](/lessons/lagrangian-mechanics)에서 구합니다.
 
 $$
 \tau_{\rm motor}=-J^\mathsf T\mathbf F_{\rm ext}.

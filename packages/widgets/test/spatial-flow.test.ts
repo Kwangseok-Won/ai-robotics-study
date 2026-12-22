@@ -11,8 +11,10 @@ const velocity = (points: (readonly number[])[]) =>
 it("moves the axis and leaves the robot at 2 m/s", () => {
   expect([flow.min, flow.max, flow.step]).toEqual([0, 8, 1])
   for (const distance of distances) {
-    const { strokes, dots, focus, result } = flow.at(distance)
+    const { strokes, dots, center, focus, result } = flow.at(distance)
     expect(focus).toEqual([0, 0, 0])
+    // The lines E and N cross at the center of the scene, which is the post.
+    expect(center).toEqual(focus)
     expect(dots[0]!.at).toEqual([distance, CIRCLE, 0])
     const arrows = strokes.filter(({ kind }) => kind === "arrow")
     // The robot is a quarter turn ahead of the x axis and drives to the west.

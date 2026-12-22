@@ -272,7 +272,7 @@ export function MoveItChomp() {
   return (
     <FrictionFigure label="MoveIt 2의 CHOMP가 고친 경로의 기록">
       <Choices
-        label="장면"
+        label="Scene"
         value={name}
         options={[
           { value: "far", label: "기둥 30 cm" },

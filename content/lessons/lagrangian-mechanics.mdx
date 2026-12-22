@@ -62,7 +62,7 @@ joint 1의 토크는 joint 1만 돌 때 0이고 joint 2만 돌 때 −1.00 N·m�
 
 ### 위치 에너지는 각도에 대한 기울기를 봅니다
 
-위치 에너지는 무게에 높이를 곱한 값입니다. 높이가 $0.5\sin\theta$이므로 $2\times9.81\times0.5\sin\theta=9.81\sin\theta$ J입니다. 기울기는 각도를 1 rad 올릴 때 에너지가 몇 J 늘어나는지를 나타내고, 30°에서는 $9.81\cos30^\circ\approx8.50$입니다. 조금 올리는 데 에너지가 많이 들수록 모터는 세게 버텨야 합니다. 똑바로 선 링크는 조금 기울여도 높이가 거의 변하지 않으므로 힘들지 않습니다.
+위치 에너지는 무게에 높이를 곱한 값입니다. 높이가 $0.5\sin\theta$이므로 $2\times9.81\times0.5\sin\theta=9.81\sin\theta$ J입니다. 기울기는 각도를 1 rad 올릴 때 에너지가 몇 J 늘어나는지를 나타내고, 30°에서는 $9.81\cos30^\circ\approx8.50$ N·m입니다. 조금 올리는 데 에너지가 많이 들수록 모터는 세게 버텨야 합니다. 똑바로 선 링크는 조금 기울여도 높이가 거의 변하지 않으므로 힘들지 않습니다.
 
 ### 운동 에너지는 속도에 대한 기울기가 변하는 양을 봅니다
 
@@ -102,7 +102,9 @@ $$
 
 ### 실제로 가는 길에서 작용은 평평합니다
 
-곡선이 평평한 곳의 값을 정류값(stationary value)이라고 합니다. 골짜기의 바닥도 언덕의 꼭대기도 정류값입니다. 던진 상자의 실제 길은 언제나 골짜기의 바닥입니다. 용수철에 달린 추는 반주기인 1.57초보다 짧은 1초에는 바닥이고, 더 긴 2초에는 꼭대기입니다. 길의 모든 부분에서 작용이 평평하다는 조건을 시간마다 적으면, 다음 절에 나오는 오일러-라그랑주 방정식이 됩니다.
+곡선이 평평한 곳의 값을 정류값(stationary value)이라고 합니다. 골짜기의 바닥도 언덕의 꼭대기도 정류값입니다. 던진 상자의 실제 길은 언제나 골짜기의 바닥입니다. 용수철에 달린 추는 반주기인 1.57초보다 짧은 1초에는 바닥이고, 더 긴 2초에는 이 그래프의 꼭대기입니다. 그래프에는 없지만, 한쪽으로 갔다가 반대쪽을 거쳐 돌아오는 길은 2초에도 작용이 더 큽니다. 그래서 모든 길 가운데 가장 큰 값은 아닙니다.
+
+길의 모든 부분에서 작용이 평평하다는 조건을 시간마다 적으면, 다음 절에 나오는 오일러-라그랑주 방정식이 됩니다.
 
 자연이 작용을 가장 작게 만든다는 설명을 자주 만납니다. 영문 위키백과의 [Lagrangian mechanics](https://en.wikipedia.org/w/index.php?title=Lagrangian_mechanics&oldid=1392759292#Introduction)도 서론에서는 최소라고 쓰고, 그 아래 Mathematical formulation에서는 최소가 아닐 때도 있는 임계점(critical point)이라고 씁니다. 뒤의 설명이 맞습니다. [유타 대학교 강의 노트의 첫 쪽](https://www.math.utah.edu/~cherk/teach/5500-19/3-19.pdf#page=1)도 이 오해를 먼저 바로잡습니다.
 
@@ -141,7 +143,7 @@ $$
 
 ### 토크를 구하는 식 하나
 
-세 실습에서 한 계산을 교재는 식 하나로 씁니다. [교재 272쪽](https://hades.mech.northwestern.edu/images/7/7f/MR.pdf#page=290)의 오일러-라그랑주 방정식(Euler-Lagrange equation)입니다.
+실습 2와 3에서 한 계산을 교재는 식 하나로 씁니다. [교재 272쪽](https://hades.mech.northwestern.edu/images/7/7f/MR.pdf#page=290)의 오일러-라그랑주 방정식(Euler-Lagrange equation)입니다.
 
 $$
 f=\frac{d}{dt}\frac{\partial\mathcal L}{\partial\dot q}-\frac{\partial\mathcal L}{\partial q}
@@ -235,9 +237,10 @@ $$
 
 $$
 \begin{aligned}
-M_{11}&=\mathfrak m_1L_1^2+\mathfrak m_2(L_1^2+2L_1L_2\cos\theta_2+L_2^2)\\
-M_{12}&=\mathfrak m_2(L_1L_2\cos\theta_2+L_2^2)\\
-M_{22}&=\mathfrak m_2L_2^2
+M_{11}={}&\mathfrak m_1L_1^2\\
+&+\mathfrak m_2(L_1^2+2L_1L_2\cos\theta_2+L_2^2)\\
+M_{12}={}&\mathfrak m_2(L_1L_2\cos\theta_2+L_2^2)\\
+M_{22}={}&\mathfrak m_2L_2^2
 \end{aligned}
 $$
 
@@ -305,7 +308,7 @@ joint가 셋보다 많으면 손으로 미분할 식이 금세 길어집니다. 
 
 ## 같은 이름, 다른 뜻
 
-오일러, 라그랑주, 해밀턴은 여러 분야에 이름을 남겼습니다. 이름이 비슷해도 서로 다른 내용입니다.
+오일러, 라그랑주, 해밀턴은 여러 분야에 이름을 남겼습니다. 이름이 비슷해도 가리키는 것은 다릅니다.
 
 | 이름                       | 뜻                                                                             | 다루는 수업                                       |
 | -------------------------- | ------------------------------------------------------------------------------ | ------------------------------------------------- |
@@ -507,7 +510,7 @@ $\sin30^\circ\times2^2=2.00$ N·m이고 90°일 때의 4.00 N·m의 절반입니
 <details>
 <summary>답 보기</summary>
 
-식 (8.10)의 첫 줄에 $\tau_1=0$과 $\ddot\theta_2=0$을 넣으면 $0=3\ddot\theta_1-3$입니다. $\ddot\theta_1=1$ rad/s²이므로 joint 1은 1초에 1 rad/s씩 빨라지기 시작합니다. 팔을 오므리는 스케이트 선수와 같습니다. 실습 1에서 **둘 다**를 누르면 모터 1이 버티던 −3.00 N·m를 볼 수 있습니다.
+식 (8.10)의 첫 줄에 $\tau_1=0$과 $\ddot\theta_2=0$을 넣으면 $0=3\ddot\theta_1-3$입니다. $\ddot\theta_1=1$ rad/s²이므로 joint 1은 1초에 1 rad/s씩 빨라지기 시작합니다. 팔을 오므리는 스케이트 선수와 같습니다. 실습 1에서 **둘 다**를 누르면 모터 1이 버티던 −3.00 N·m가 보입니다.
 
 </details>
 
@@ -517,7 +520,7 @@ $\sin30^\circ\times2^2=2.00$ N·m이고 90°일 때의 4.00 N·m의 절반입니
 - [Practice Exercises for Modern Robotics](https://hades.mech.northwestern.edu/images/e/ef/MR_practice_exercises.pdf#page=59)의 문제 8.1. 회전 joint와 직동 joint가 하나씩 있는 팔의 토크를 같은 순서로 구합니다. 문제는 55쪽, 풀이는 62쪽에 있습니다. 풀이 (h)의 끝점 $(0,\theta_2)$는 $(\theta_2,0)$으로 읽어야 합니다.
 - 강의 영상 [8.1절 1부](https://modernrobotics.northwestern.edu/nu-gm-book-resource/chapter-8-1-lagrangian-formulation-of-dynamics-part-1-of-2/)(6분 41초), [2부](https://modernrobotics.northwestern.edu/nu-gm-book-resource/8-1-lagrangian-formulation-of-dynamics-part-2-of-2/)(5분 35초), [8.1.3절](https://modernrobotics.northwestern.edu/nu-gm-book-resource/8-1-3-understanding-the-mass-matrix/)(5분 21초). 1부는 항 하나의 미분을, 2부는 속도 항의 뜻을, 마지막 영상은 질량 행렬을 다룹니다.
 - 영문 위키백과의 [Lagrangian mechanics](https://en.wikipedia.org/w/index.php?title=Lagrangian_mechanics&oldid=1392759292). 지금은 Introduction, Equations of motion, Pendulum on a movable support만 읽어도 충분합니다. 전자기학과 특수한 Lagrangian을 다루는 뒷부분은 나중에 읽어도 됩니다.
-- [Tatum의 Classical Mechanics 13장](<https://phys.libretexts.org/Bookshelves/Classical_Mechanics/Classical_Mechanics_(Tatum)/13%3A_Lagrangian_Mechanics>). 13.4절에서 뉴턴의 운동 법칙으로부터 같은 방정식을 유도합니다. 운동 에너지를 $T$, 위치 에너지를 $V$로 씁니다.
-- [Cherkaev의 유타 대학교 강의 노트](https://www.math.utah.edu/~cherk/teach/5500-19/3-19.pdf). 1쪽에서 작용이 언제나 최소는 아니라고 설명합니다.
+- [Tatum의 Classical Mechanics 13장](<https://phys.libretexts.org/Bookshelves/Classical_Mechanics/Classical_Mechanics_(Tatum)/13%3A_Lagrangian_Mechanics>). 13.4절에서 뉴턴의 운동 법칙으로부터 같은 방정식을 유도합니다. 운동 에너지를 $T$, 위치 에너지를 $V$로 쓰고, 화면에 (13.4.16)으로 표시되는 식이 식 (8.3)에서 $f$가 0인 경우입니다. 13.9절은 작용이 최대일 때도 있다고 쓰지만, 작용이 더 큰 길은 언제나 있습니다.
+- [Cherkaev의 유타 대학교 강의 노트](https://www.math.utah.edu/~cherk/teach/5500-19/3-19.pdf). 1쪽에서 작용이 언제나 최소는 아니라고 설명합니다. 같은 쪽은 두 에너지의 차이를 작용이라고 부르고 적분에 $dx$를 적었는데, 작용은 그 차이를 시간 $t$로 적분한 값입니다.
 - [Moriconi, Condition for minimal Harmonic Oscillator Action](https://arxiv.org/abs/2104.07475v1). 실습 4의 용수철에서 작용이 최소인 시간이 반주기까지임을 보입니다.
 - [MuJoCo 문서의 Computation](https://mujoco.readthedocs.io/en/stable/computation/index.html). `mj_inverse`와 `qfrc_bias`가 계산하는 값을 정의합니다.

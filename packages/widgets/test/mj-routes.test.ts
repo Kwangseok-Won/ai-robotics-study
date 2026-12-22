@@ -108,6 +108,12 @@ it("gives the numbers that the lesson quotes", () => {
   expect(rounded(plannedTime(routes.few, 0.5))).toBe(50.3)
   expect(rounded(plannedTime(routes.many, 0.5))).toBe(62.1)
   expect(rounded(time("many", 0.5) - time("few", 0.5))).toBe(11.8)
+  expect(rounded(time("few", 0.5) - time("few", 1))).toBe(4.2)
+  expect(rounded(time("many", 0.25) - time("few", 0.25))).toBe(8.8)
+  expect(Math.max(...legsOf(routes.few), ...legsOf(routes.many))).toBeCloseTo(
+    2.1,
+    12
+  )
 })
 
 it("compares both robots at the same time", () => {
@@ -115,7 +121,13 @@ it("compares both robots at the same time", () => {
   const last = b!.samples.length - 1
   const row = raceRow(a!.samples, b!.samples, last)
   expect(row[0]).toBeCloseTo(time("many", 0.5), 12)
-  expect(row[1]).toBeCloseTo(0, 1)
+  expect(row[1]).toBe(0)
   expect(row.slice(4)).toEqual([12, 18])
-  expect(raceRow(a!.samples, b!.samples, 200)[1]).toBeGreaterThan(0)
+  // The table of the lab points at the largest lead.
+  const rows = b!.samples.map((_, k) => raceRow(a!.samples, b!.samples, k))
+  const best = rows.reduce((top, next) => (next[1]! > top[1]! ? next : top))
+  expect(best[0]!.toFixed(1)).toBe("48.3")
+  expect(best[1]!.toFixed(2)).toBe("2.91")
+  // The robot with fewer turns is never behind, so the plot starts at 0 m.
+  expect(Math.min(...rows.map((next) => next[1]!))).toBe(0)
 })

@@ -25,6 +25,10 @@ const SCALE = 180
 const x = (D: number) => 116 + SCALE * D
 const MIDDLE = 58
 const RADIUS = 36
+/** Lower edge of the view from above. */
+const FLOOR = 124
+/** Radius of the pole on the screen. */
+const POLE = 162
 /** Height of the line that measures the distance. */
 const RULER = 114
 
@@ -60,6 +64,7 @@ export function ObstacleCost() {
     (d): Spot => [x(d), PUSH.base + PUSH.unit * slopeOf(d)]
   )
   const center = x(D) + RADIUS
+  const ring = POLE + SCALE * epsilon
   const shove = arrow([center, MIDDLE], [center + 62 * push, MIDDLE], 13)
   const dot = COST.base - COST.unit * cost
   const verdict = byDistance
@@ -84,13 +89,13 @@ export function ObstacleCost() {
           role="img"
           aria-label={`기둥 옆에 선 로봇과 두 그래프. 거리 ${signed(D)} m에서 비용은 ${fmt(cost)}, 미는 세기는 ${fmt(push)}입니다.`}
         >
-          <svg width="324" height="124">
-            <circle className="pole" {...svgCircle([x(-0.9), MIDDLE], 162)} />
+          <svg width="324" height={FLOOR}>
+            <circle className="pole" {...svgCircle([x(-0.9), MIDDLE], POLE)} />
             {byDistance && (
-              <svg y="22" width="324" height="102">
+              <svg y="22" width="324" height={FLOOR - 22}>
                 <circle
                   className="ring"
-                  {...svgCircle([x(-0.9), MIDDLE - 22], 162 + SCALE * epsilon)}
+                  {...svgCircle([x(-0.9), MIDDLE - 22], ring)}
                 />
               </svg>
             )}
@@ -102,19 +107,9 @@ export function ObstacleCost() {
           <text x="6" y="16">
             기둥
           </text>
-          <text
-            className="robot-name"
-            x={svgNum(center)}
-            y="16"
-            textAnchor="middle"
-          >
+          <text className="halo" x={svgNum(center)} y="16" textAnchor="middle">
             로봇
           </text>
-          {byDistance && (
-            <text x={svgNum(x(epsilon) + 5)} y="118">
-              ε
-            </text>
-          )}
           {shove ? (
             <g className="push">
               <line {...shove.line} />
@@ -173,15 +168,30 @@ export function ObstacleCost() {
               {d === 1 ? "1 m" : signed(d).replace(/\.?0+$/, "") || "0"}
             </text>
           ))}
-          <line className="surface" {...svgLine([x(0), 124], [x(0), 338])} />
+          <line className="surface" {...svgLine([x(0), FLOOR], [x(0), 338])} />
           <line className="now" {...svgLine([x(D), MIDDLE], [x(D), 338])} />
           <path
             className="gap"
             d={`M${svgNum(x(0))} ${RULER - 5}v10m0-5H${svgNum(x(D))}m0-5v10`}
           />
-          <text x={svgNum((x(0) + x(D)) / 2)} y="109" textAnchor="middle">
+          <text
+            className="halo"
+            x={svgNum((x(0) + x(D)) / 2)}
+            y="109"
+            textAnchor="middle"
+          >
             D
           </text>
+          {byDistance && (
+            <text
+              className="halo"
+              x={svgNum(x(-0.9) + Math.sqrt(ring ** 2 - (FLOOR - MIDDLE) ** 2))}
+              y={FLOOR + 14}
+              textAnchor="middle"
+            >
+              ε
+            </text>
+          )}
           <polyline className="cost" points={svgPoints(curve)} />
           <polyline className="strength" points={svgPoints(pushes)} />
           {byDistance && (
@@ -255,8 +265,8 @@ export function ObstacleCost() {
         .title {
           font-weight: 600;
         }
-        /* The edge of the pole ends before it reaches the letters. */
-        .robot-name {
+        /* Lines end before they reach the letters. */
+        .halo {
           paint-order: stroke;
           stroke: var(--fr-gap);
           stroke-linejoin: round;

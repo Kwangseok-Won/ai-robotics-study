@@ -10,8 +10,9 @@ room = @(x, t) 18 + slope * x + warming * t;
 place = @(heading, t) start + speed * cosd(heading) * t;
 tidy = @(v) round(v * 1e6) / 1e6 + 0;    % writes 0.000 instead of -0.000
 
-printf("robot %.1f m/s, wall thermometer %.1f -> %.1f C\n", ...
-       speed, room(start, 0), room(start, seconds));
+printf("robot speed: %.1f m/s\n", speed);
+printf("wall thermometer: %.1f -> %.1f C\n", ...
+       room(start, 0), room(start, seconds));
 
 % The reading stands still where warming + slope * speed * cos(heading) = 0.
 c = -warming / (slope * speed);

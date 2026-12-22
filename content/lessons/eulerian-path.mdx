@@ -14,7 +14,7 @@ description: 다리를 한 번씩 건너 보고, 홀수를 세어 그런 길이 
 
 1. 로봇은 북쪽에 있습니다. 색이 진한 다리를 누르면 로봇이 건너가고, 건넌 다리에는 번호가 붙습니다. 건널 다리가 없는 땅에서 막힐 때까지 이어서 누르세요.
 2. **처음부터**를 누르고 다른 땅을 누르면 그곳에서 출발합니다. 출발하는 땅과 건너는 순서를 바꿔 보세요. 몇 번을 해도 **이 지도의 최고 기록**은 6개를 넘지 못합니다.
-3. **8개**를 고릅니다. 왼쪽 끝에 북쪽과 남쪽을 잇는 다리가 생겼습니다. 북쪽에서 출발하면 많아야 7개를 건넙니다. **서쪽 섬**을 눌러 그곳에서 출발하고 서-동-북-남-서-북-서-남-동 순서로 가면 8개를 모두 건넙니다.
+3. **8개**를 고릅니다. 왼쪽 끝에 북쪽과 남쪽을 잇는 다리가 생겼습니다. 북쪽에서 출발하면 많아야 7개를 건넙니다. **처음부터**를 누르고 **서쪽 섬**에서 출발해 서-동-북-남-서-북-서-남-동 순서로 가면 8개를 모두 건넙니다.
 4. **처음부터**를 누르고 땅 이름 아래의 점을 봅니다. 점 하나가 그 땅에 닿은 다리 하나입니다. 점은 둘씩 묶었고, 짝이 없는 점에는 빨간 테두리를 둘렀습니다. 빨간 테두리가 있는 곳은 방금 출발한 서쪽 섬과 도착한 동쪽 섬뿐입니다.
 5. **9개**를 고릅니다. 빨간 테두리가 하나도 없습니다. 이번에는 어느 땅에서 출발해도 9개를 모두 건너 출발한 땅으로 돌아오는 길이 있습니다.
 
@@ -26,7 +26,7 @@ description: 다리를 한 번씩 건너 보고, 홀수를 세어 그런 길이 
 
 더 오래 시도하면 길이 나온다고 생각하기 쉽습니다. 홀수인 땅이 네 곳이면 시도를 늘려도 결과는 같습니다.
 
-지도에서 땅을 점으로, 다리를 선으로 줄여 그리면 건물이나 바닥에도 같은 방법을 씁니다. 점을 노드(node), 선을 엣지(edge)라고 하고, 노드와 엣지를 모은 것을 그래프(graph)라고 합니다. [Modern Robotics 2017년 5월 공개본 364쪽 10.2.3절](https://hades.mech.northwestern.edu/images/7/7f/MR.pdf#page=382)은 로봇의 자세를 노드로, 부딪히지 않고 옮겨 가는 움직임을 엣지로 놓습니다. 이 수업에서는 땅과 갈림길이 노드이고 다리와 복도가 엣지입니다. 한 노드에 닿은 엣지의 수를 그 노드의 **차수**(degree)라고 합니다. 땅 이름 아래에 있던 점의 수입니다.
+지도에서 땅을 점으로, 다리를 선으로 줄여 그리면 건물이나 바닥에도 같은 방법을 씁니다. 점을 노드(node), 선을 엣지(edge)라고 하고, 노드와 엣지를 모은 것을 그래프(graph)라고 합니다. [Modern Robotics 2017년 5월 공개본 364쪽 10.2.3절](https://hades.mech.northwestern.edu/images/7/7f/MR.pdf#page=382)은 로봇의 형상(configuration)을 노드로, 부딪히지 않고 옮겨 가는 움직임을 엣지로 놓습니다. 이 수업에서는 땅과 갈림길이 노드이고 다리와 복도가 엣지입니다. 한 노드에 닿은 엣지의 수를 그 노드의 **차수**(degree)라고 합니다. 땅 이름 아래에 있던 점의 수입니다.
 
 | 지도 | 차수(북, 남, 서, 동) | 홀수인 땅 | 모두 건너는 길         |
 | ---- | -------------------- | --------- | ---------------------- |
@@ -34,11 +34,13 @@ description: 다리를 한 번씩 건너 보고, 홀수를 세어 그런 길이 
 | 8개  | 4, 4, 5, 3           | 두 곳     | 두 섬을 양 끝으로 둠   |
 | 9개  | 4, 4, 6, 4           | 없음      | 어디서 출발해도 돌아옴 |
 
-모든 엣지를 꼭 한 번씩 지나는 길을 **오일러 경로**(Eulerian path)라고 합니다. 출발한 노드에서 끝나면 **오일러 회로**(Eulerian circuit)입니다. 같은 노드는 여러 번 지나도 됩니다. 그런 길이 있는지는 홀수인 노드를 세어 판정합니다. 규칙은 [영문 위키백과 Eulerian path의 Properties 절](https://en.wikipedia.org/w/index.php?title=Eulerian_path&oldid=1388275772#Properties)에 있습니다.
+모든 엣지를 꼭 한 번씩 지나는 길을 **오일러 경로**(Eulerian path)라고 합니다. 출발한 노드에서 끝나면 **오일러 회로**(Eulerian circuit)입니다. 같은 노드는 여러 번 지나도 됩니다. 그런 길이 있는지는 차수가 홀수인 노드를 세어 판정합니다. 줄여서 홀수인 노드라고 하겠습니다. 규칙은 [영문 위키백과 Eulerian path의 Properties 절](https://en.wikipedia.org/w/index.php?title=Eulerian_path&oldid=1388275772#Properties)에 있습니다.
 
 - 홀수인 노드가 없으면 오일러 회로가 있습니다. 어느 노드에서 출발해도 됩니다.
 - 홀수인 노드가 둘이면 하나에서 출발해 다른 하나에서 끝나는 오일러 경로가 있습니다.
 - 홀수인 노드가 넷 이상이면 둘 다 없습니다.
+
+홀수인 노드가 하나나 셋인 그래프는 없습니다. 까닭은 [수식과 기호 읽기](#handshaking-lemma)에서 설명합니다.
 
 세 규칙은 엣지가 있는 노드가 모두 한 덩어리로 이어져 있을 때 맞습니다. 서로 떨어진 두 건물은 차수가 모두 짝수여도 한 번에 순찰하지 못합니다.
 
@@ -65,9 +67,9 @@ description: 다리를 한 번씩 건너 보고, 홀수를 세어 그런 길이 
 
 ### 고리가 늘 닫히는 이유
 
-처음 길의 양 끝은 홀수인 서쪽 섬과 동쪽 섬입니다. 이 길이 쓴 다리를 빼면 남은 다리의 수는 네 땅에서 모두 짝수입니다. 짝수인 땅에 들어온 로봇에게는 나갈 다리가 반드시 하나 남아 있습니다. 나갈 다리가 떨어질 수 있는 곳은 출발하면서 다리 하나를 먼저 쓴 땅뿐입니다. 그래서 로봇은 출발한 땅에서만 막히고, 그 순간 고리가 완성됩니다.
+처음 길의 양 끝은 홀수인 서쪽 섬과 동쪽 섬입니다. 이 길이 쓴 다리를 빼면 남은 다리의 수는 네 땅에서 모두 짝수입니다. 짝수인 땅에 들어온 로봇에게는 나갈 다리가 적어도 하나 남아 있습니다. 나갈 다리가 떨어질 수 있는 곳은 출발하면서 다리 하나를 먼저 쓴 땅뿐입니다. 그래서 로봇은 출발한 땅에서만 막히고, 그 순간 고리가 완성됩니다.
 
-지도가 한 덩어리로 이어져 있으므로 다리가 남았다면 지금까지의 길 위에 남은 다리가 닿은 땅이 있습니다. 그 땅에서 고리를 만들어 끼우는 일을 다리가 남지 않을 때까지 되풀이합니다. 이 방법이 1873년에 발표된 [Hierholzer의 알고리즘](https://en.wikipedia.org/w/index.php?title=Eulerian_path&oldid=1388275772#Hierholzer's_algorithm)입니다. 다리 하나를 한 번씩만 다루므로 계산 시간은 엣지의 수에 비례합니다.
+지도가 한 덩어리로 이어져 있으므로, 다리가 남았다면 그 가운데 하나는 지금까지 지나온 땅에 닿아 있습니다. 그 땅에서 고리를 만들어 끼웁니다. 다리가 남지 않을 때까지 되풀이합니다. 이 방법이 1873년에 발표된 [Hierholzer의 알고리즘](https://en.wikipedia.org/w/index.php?title=Eulerian_path&oldid=1388275772#Hierholzer's_algorithm)입니다. 다리 하나를 한 번씩만 다루므로 계산 시간은 엣지의 수에 비례합니다.
 
 <details>
 <summary>한 번도 막히지 않고 건너는 규칙</summary>
@@ -134,12 +136,12 @@ T자 갈림길의 차수는 3입니다. 그래서 건물에는 홀수인 갈림�
 
 두 문제는 닮아 보여서 섞기 쉽습니다. Euler와 edge가 모두 e로 시작한다고 기억하면 덜 헷갈립니다.
 
-홀수를 세는 것처럼 모든 그래프에 통하는 빠른 판정법은 해밀턴 경로에는 알려져 있지 않습니다. 해밀턴 경로가 있는지 묻는 문제는 [NP-complete](https://en.wikipedia.org/w/index.php?title=Hamiltonian_path&oldid=1361551365)로 분류됩니다. 노드 수 $n$이 늘어날 때 계산 시간이 $n^2$이나 $n^3$처럼 거듭제곱 정도로만 늘어나는 방법을 아직 아무도 찾지 못한 문제들입니다. 풀지 못한다는 말로 읽으면 안 됩니다. 작은 방은 컴퓨터가 길을 하나씩 따져서 답을 냅니다. 실습의 네 방도 그렇게 확인했습니다. 다음 실습처럼 칸을 잘 나누면 큰 방에서도 답을 바로 얻습니다.
+홀수를 세는 것처럼 모든 그래프에 통하는 빠른 판정법은 해밀턴 경로에는 알려져 있지 않습니다. 해밀턴 경로가 있는지 묻는 문제는 [NP-complete](https://en.wikipedia.org/w/index.php?title=Hamiltonian_path&oldid=1361551365)로 분류됩니다. 노드 수 $n$이 늘어날 때 계산 시간이 $n^2$이나 $n^3$처럼 거듭제곱 정도로만 늘어나는 방법을 아직 아무도 찾지 못한 문제들입니다. 풀 수 없다는 뜻은 아닙니다. 작은 방은 컴퓨터가 길을 하나씩 따져서 답을 냅니다. 실습의 네 방도 그렇게 확인했습니다. 다음 실습처럼 칸을 잘 나누면 큰 방에서도 답을 바로 얻습니다.
 
 <details>
 <summary>여러 지점을 가장 짧게 도는 순서</summary>
 
-점검할 지점 $n$곳을 한 번씩 들르고 돌아오는 로봇을 생각합니다. 어느 두 지점이든 곧바로 오갈 수 있으면 해밀턴 회로는 언제나 있습니다. 문제는 그 수입니다. 출발점과 방향을 구별하지 않으면 $(n-1)!/2$가지입니다.
+점검할 지점 $n$곳을 한 번씩 들르고 돌아오는 로봇을 생각합니다. 지점이 셋 이상이고 어느 두 지점이든 곧바로 오갈 수 있으면 해밀턴 회로는 언제나 있습니다. 문제는 그 수입니다. 출발점과 방향을 구별하지 않으면 $(n-1)!/2$가지입니다.
 
 | 지점 수 | 도는 순서      |
 | ------: | -------------- |
@@ -203,7 +205,7 @@ T자 갈림길의 차수는 3입니다. 그래서 건물에는 홀수인 갈림�
 
 세 자리 코드 여덟 개를 노드로 놓고 한 자리만 다른 코드끼리 엣지로 이으면 정육면체가 됩니다. 그레이 코드는 정육면체의 꼭짓점을 한 번씩 지나 000으로 돌아옵니다. 곧 해밀턴 회로입니다. [Applied Discrete Structures 9.4절](<https://math.libretexts.org/Bookshelves/Combinatorics_and_Discrete_Mathematics/Applied_Discrete_Structures_(Doerr_and_Levasseur)/09%3A_Graph_Theory/9.04%3A_Traversals-_Eulerian_and_Hamiltonian_Graphs>)도 여덟 구간으로 나뉜 다이얼로 같은 내용을 설명합니다.
 
-그레이 코드를 쓰면 엔코더가 더 정밀해진다고 오해하기 쉽습니다. 구간의 크기는 두 코드가 똑같이 45°입니다. 각도를 더 잘게 나누려면 원판의 고리를 늘려야 합니다. 1° 단위로 읽으려면 $2^9=512$이므로 고리가 9개 필요합니다.
+그레이 코드를 쓰면 엔코더가 더 정밀해진다고 오해하기 쉽습니다. 구간의 크기는 두 코드가 똑같이 45°입니다. 각도를 더 잘게 나누려면 자리를 늘려야 합니다. 한 구간이 1°보다 작으려면 구간이 360개보다 많아야 합니다. $2^8=256$은 모자라고 $2^9=512$이므로 아홉 자리를 씁니다.
 
 ## 수식과 기호 읽기
 
@@ -211,12 +213,14 @@ T자 갈림길의 차수는 3입니다. 그래서 건물에는 홀수인 갈림�
 | -------------------------- | ------------------------------------------------------------------------ |
 | $\mathcal N$, $\mathcal E$ | 노드의 모음과 엣지의 모음. 교재의 표기를 따릅니다.                       |
 | $\lvert\mathcal E\rvert$   | 엣지의 수                                                                |
-| $\deg(v)$                  | 노드 $v$의 차수. $v$에 닿은 엣지의 수                                    |
+| $\deg(i)$                  | 노드 $i$의 차수. $i$에 닿은 엣지의 수                                    |
 | $\ell(e)$                  | 엣지 $e$의 길이(m)                                                       |
-| $d(u,v)$                   | 노드 $u$에서 $v$까지 가장 짧은 거리(m)                                   |
+| $d(i,j)$                   | 노드 $i$에서 $j$까지 가장 짧은 거리(m)                                   |
+| $L$, $h$                   | 순찰 길의 길이(m), 홀수인 노드의 수                                      |
 | $N$, $m$, $c$              | 큰 칸의 수, 이은 곳의 수, 서로 떨어진 덩어리의 수                        |
 | $D$                        | 로봇이 한 번에 훑는 폭(m)                                                |
 | $k$, $g$                   | 원판의 구간 번호와 그 구간의 그레이 코드                                 |
+| $b_2$, $b_1$, $b_0$        | 이진수의 앞, 가운데, 끝자리. 그레이 코드는 $g_2$, $g_1$, $g_0$           |
 | $\oplus$                   | 두 이진수를 자리마다 비교해 다르면 1, 같으면 0을 적는 연산(exclusive OR) |
 | $\lfloor x\rfloor$         | $x$를 넘지 않는 가장 큰 정수                                             |
 
@@ -225,7 +229,7 @@ T자 갈림길의 차수는 3입니다. 그래서 건물에는 홀수인 갈림�
 엣지 하나는 양 끝 노드의 차수를 1씩 늘립니다. 그래서 차수를 모두 더하면 엣지 수의 두 배입니다.
 
 $$
-\sum_{v\in\mathcal N}\deg(v)=2\,\lvert\mathcal E\rvert
+\sum_{i\in\mathcal N}\deg(i)=2\,\lvert\mathcal E\rvert
 $$
 
 다리가 7개인 지도에서는 $3+3+5+3=14=2\times7$입니다. 홀수를 홀수 번 더하면 합이 홀수가 됩니다. 오른쪽은 짝수이므로 홀수인 노드는 짝수 개여야 합니다. 홀수인 갈림길이 하나나 세 곳뿐인 건물은 없습니다.
@@ -243,17 +247,17 @@ $$
 홀수인 갈림길을 짝지어 가장 짧은 길로 이은 거리를 더합니다. 그 합이 가장 작은 짝을 고릅니다.
 
 $$
-L=\sum_{e\in\mathcal E}\ell(e)+\min_{\text{짝}}\sum_{(u,v)}d(u,v)
+L=\sum_{e\in\mathcal E}\ell(e)+\min_{\text{짝}}\sum_{(i,j)}d(i,j)
 $$
 
-고리 복도에서는 $86+\min(12,\,20,\,20)=98$ m입니다. 홀수인 노드가 $2k$개이면 짝을 짓는 방법은 $1\cdot3\cdot5\cdots(2k-1)$가지입니다. 네 곳이면 3가지, 여섯 곳이면 15가지, 열 곳이면 945가지입니다. 수가 빨리 늘지만 모두 따지지 않고 [가장 짧은 짝을 찾는 알고리즘](https://en.wikipedia.org/w/index.php?title=Chinese_postman_problem&oldid=1388739972#Undirected_solution_and_T-joins)이 있습니다. 갈림길이 많은 건물에서도 답을 빨리 구합니다.
+고리 복도에서는 $86+\min(12,\,20,\,20)=98$ m입니다. 홀수인 노드가 $h$개이면 짝을 짓는 방법은 $1\cdot3\cdot5\cdots(h-1)$가지입니다. 네 곳이면 3가지, 여섯 곳이면 15가지, 열 곳이면 945가지입니다. 수가 빨리 늘지만 모두 따지지 않고 [가장 짧은 짝을 찾는 알고리즘](https://en.wikipedia.org/w/index.php?title=Chinese_postman_problem&oldid=1388739972#Undirected_solution_and_T-joins)이 있습니다. 갈림길이 많은 건물에서도 답을 빨리 구합니다.
 
 ### 고리의 수
 
-실습 5의 고리는 가지를 굵게 칠한 모양의 테두리입니다. 떨어진 덩어리마다 바깥 테두리가 하나씩 있습니다. 가지가 빙 둘러 닫힌 곳마다 안쪽 테두리가 하나 더 있습니다. 그런 곳의 수는 $m-N+c$입니다. 바깥과 안쪽 테두리를 더하면 고리의 수입니다.
+실습 5의 고리는 가지를 굵게 칠한 모양의 테두리입니다. 떨어진 덩어리마다 바깥 테두리가 하나씩 있습니다. 가지가 빙 둘러 닫힌 곳마다 안쪽 테두리가 하나 더 있습니다. 큰 칸 $N$개가 덩어리 $c$개로 붙어 있으려면 $N-c$곳만 이으면 됩니다. 그보다 더 이은 곳마다 닫힌 곳이 하나씩 생기므로 그 수는 $m-(N-c)$입니다. 바깥과 안쪽 테두리를 더하면 고리의 수입니다.
 
 $$
-(m-N+c)+c=m-N+2c
+c+(m-N+c)=m-N+2c
 $$
 
 처음 상태는 큰 칸이 9개, 이은 곳이 6곳, 덩어리가 3개입니다. $6-9+6=3$이라서 고리가 셋입니다. 두 곳을 더 이어 한 덩어리가 되면 $8-9+2=1$이고, 한 곳을 더 이으면 $9-9+2=2$입니다. 고리가 하나이려면 한 덩어리이면서 이은 곳이 $N-1$곳이어야 합니다. 그것이 신장 트리입니다.
@@ -278,12 +282,12 @@ $$
 
 110을 넣으면 $b_2=1$, $b_1=1\oplus1=0$, $b_0=0\oplus0=0$이라서 100, 곧 4번 구간입니다.
 
-길이가 $L$인 팔의 각도를 $\varepsilon$만큼 잘못 읽으면 팔 끝의 위치는 $2L\sin(\varepsilon/2)$만큼 어긋납니다. $L=0.5$ m, $\varepsilon=157.5^\circ$를 넣으면 0.98 m입니다. $\varepsilon=22.5^\circ$이면 0.20 m입니다.
+길이가 $r$인 팔의 각도를 $\varepsilon$만큼 잘못 읽으면 팔 끝의 위치는 $2r\sin(\varepsilon/2)$만큼 어긋납니다. $r=0.5$ m, $\varepsilon=157.5^\circ$를 넣으면 0.98 m입니다. $\varepsilon=22.5^\circ$이면 0.20 m입니다.
 
 <details>
 <summary>해밀턴 회로가 있다고 바로 알 수 있는 경우</summary>
 
-노드가 $n$개이고 $n\ge3$일 때, 모든 노드의 차수가 $n/2$ 이상이면 해밀턴 회로가 있습니다. [Dirac의 정리](https://en.wikipedia.org/w/index.php?title=Hamiltonian_path&oldid=1361551365#Bondy%E2%80%93Chv%C3%A1tal_theorem)입니다. 이 조건에 맞지 않아도 회로가 있을 때가 많습니다. 4×4 방은 노드가 16개인데 차수는 많아야 4입니다. $n/2=8$에 못 미치지만 돌아오는 길이 있습니다. 그래서 칸으로 나눈 바닥에서는 이 정리가 거의 쓸모없습니다.
+두 노드를 잇는 엣지가 하나를 넘지 않고 노드가 $n\ge3$개일 때, 모든 노드의 차수가 $n/2$ 이상이면 해밀턴 회로가 있습니다. [Dirac의 정리](https://en.wikipedia.org/w/index.php?title=Hamiltonian_path&oldid=1361551365#Bondy%E2%80%93Chv%C3%A1tal_theorem)입니다. 이 조건에 맞지 않아도 회로가 있을 때가 많습니다. 4×4 방은 노드가 16개인데 차수는 많아야 4입니다. $n/2=8$에 못 미치지만 돌아오는 길이 있습니다. 그래서 칸으로 나눈 바닥에서는 이 정리가 거의 쓸모없습니다.
 
 </details>
 
@@ -309,17 +313,17 @@ $$
 
 <MujocoExperiment lesson="eulerian-path" />
 
-속력을 올리고 낮추는 가속도 $a$는 0.5 m/s²로 두었습니다. 길이가 $d$인 곧은 구간을 최고 속력 $v$로 달리는 시간은 다음과 같습니다.
+속력을 올리고 낮추는 가속도 $a$는 0.5 m/s²로 두었습니다. 길이가 $s$인 곧은 구간을 최고 속력 $v$로 달리는 시간은 다음과 같습니다.
 
 $$
-t(d)=
+t(s)=
 \begin{cases}
-\dfrac dv+\dfrac va & d\ge\dfrac{v^2}a\\[2ex]
-2\sqrt{\dfrac da} & d<\dfrac{v^2}a
+\dfrac sv+\dfrac va & s\ge\dfrac{v^2}a\\[2ex]
+2\sqrt{\dfrac sa} & s<\dfrac{v^2}a
 \end{cases}
 $$
 
-$d/v$는 처음부터 끝까지 최고 속력으로 달리는 시간이고, $v/a$는 멈춘 상태에서 출발해 다시 멈추느라 더 드는 시간입니다. 0.5 m/s에서는 $0.5/0.5=1$초입니다. 제자리에서 도는 데 또 1초가 걸립니다. 그래서 한 번 꺾을 때마다 약 2초, 여섯 번 더 꺾으면 약 12초가 더 듭니다.
+$s/v$는 처음부터 끝까지 최고 속력으로 달리는 시간이고, $v/a$는 멈춘 상태에서 출발해 다시 멈추느라 더 드는 시간입니다. 0.5 m/s에서는 $0.5/0.5=1$초입니다. 제자리에서 도는 데 또 1초가 걸립니다. 그래서 한 번 꺾을 때마다 약 2초, 여섯 번 더 꺾으면 약 12초가 더 듭니다.
 
 구간이 $v^2/a$보다 짧으면 최고 속력에 닿기 전에 속력을 낮춰야 합니다. 1 m/s에서는 $1^2/0.5=2$ m보다 짧은 구간이 모두 그렇습니다. 이 방에서 가장 긴 구간은 2.1 m입니다. 속력을 두 배로 올려도 대부분의 구간에서 그 속력을 쓰지 못합니다.
 
@@ -329,7 +333,7 @@ $d/v$는 처음부터 끝까지 최고 속력으로 달리는 시간이고, $v/a
 
 ## GNU Octave와 Scilab으로 확인하기
 
-실습 3의 고리 복도를 계산합니다. `A`에는 두 갈림길을 잇는 복도의 수를, `D`에는 가장 짧은 거리를 적습니다. 한 줄의 합이 그 갈림길의 차수입니다. `for k` 반복문은 갈림길 `k`를 거쳐 가는 길이 더 짧으면 거리를 고칩니다. 홀수인 갈림길을 짝짓는 세 가지 방법을 비교해 순찰 길의 길이를 출력합니다.
+실습 3의 고리 복도를 계산합니다. `A`에는 두 갈림길을 잇는 복도의 수를, `dist`에는 가장 짧은 거리를 적습니다. `A`의 한 줄을 더하면 그 갈림길의 차수입니다. `for k` 반복문은 갈림길 `k`를 거쳐 가는 길이 더 짧으면 거리를 고칩니다. 홀수인 갈림길을 짝짓는 세 가지 방법을 비교해 순찰 길의 길이를 출력합니다.
 
 [Modern Robotics 364쪽](https://hades.mech.northwestern.edu/images/7/7f/MR.pdf#page=382)은 두 노드 사이의 값을 하나만 적는 행렬로 그래프를 나타냅니다. Q와 R 사이처럼 복도가 둘이면 한 칸에 둘을 적지 못합니다. 그래서 수와 거리를 두 행렬에 나눠 적었습니다.
 
@@ -343,19 +347,19 @@ if closed > 0
   corridors(closed, :) = [];
 end
 
-% A counts the corridors between two junctions, D holds the shortest distances.
+% A counts the corridors between two junctions, dist holds the shortest distances.
 A = zeros(4, 4);
-D = 1000 * (1 - eye(4, 4));
+dist = 1000 * (1 - eye(4, 4));
 for row = 1:size(corridors, 1)
   a = corridors(row, 1);
   b = corridors(row, 2);
   A(a, b) = A(a, b) + 1;
   A(b, a) = A(a, b);
-  D(a, b) = min(D(a, b), corridors(row, 3));
-  D(b, a) = D(a, b);
+  dist(a, b) = min(dist(a, b), corridors(row, 3));
+  dist(b, a) = dist(a, b);
 end
 for k = 1:4
-  D = min(D, D(:, k) * ones(1, 4) + ones(4, 1) * D(k, :));
+  dist = min(dist, dist(:, k) * ones(1, 4) + ones(4, 1) * dist(k, :));
 end
 
 degree = sum(A, 2);
@@ -376,8 +380,8 @@ for i = 1:size(pairings, 1)
   for j = 1:2:size(pairings, 2)
     a = odd(pairings(i, j));
     b = odd(pairings(i, j + 1));
-    extra = extra + D(a, b);
-    printf('%s-%s %d m, ', names(a), names(b), D(a, b));
+    extra = extra + dist(a, b);
+    printf('%s-%s %d m, ', names(a), names(b), dist(a, b));
   end
   printf('again %d m\n', extra);
   best = min(best, extra);
@@ -395,19 +399,19 @@ if closed > 0 then
   corridors(closed, :) = [];
 end
 
-// A counts the corridors between two junctions, D holds the shortest distances.
+// A counts the corridors between two junctions, dist holds the shortest distances.
 A = zeros(4, 4);
-D = 1000 * (1 - eye(4, 4));
+dist = 1000 * (1 - eye(4, 4));
 for row = 1:size(corridors, 1)
   a = corridors(row, 1);
   b = corridors(row, 2);
   A(a, b) = A(a, b) + 1;
   A(b, a) = A(a, b);
-  D(a, b) = min(D(a, b), corridors(row, 3));
-  D(b, a) = D(a, b);
+  dist(a, b) = min(dist(a, b), corridors(row, 3));
+  dist(b, a) = dist(a, b);
 end
 for k = 1:4
-  D = min(D, D(:, k) * ones(1, 4) + ones(4, 1) * D(k, :));
+  dist = min(dist, dist(:, k) * ones(1, 4) + ones(4, 1) * dist(k, :));
 end
 
 degree = sum(A, 2);
@@ -428,8 +432,8 @@ for i = 1:size(pairings, 1)
   for j = 1:2:size(pairings, 2)
     a = odd(pairings(i, j));
     b = odd(pairings(i, j + 1));
-    extra = extra + D(a, b);
-    mprintf("%s-%s %d m, ", names(a), names(b), D(a, b));
+    extra = extra + dist(a, b);
+    mprintf("%s-%s %d m, ", names(a), names(b), dist(a, b));
   end
   mprintf("again %d m\n", extra);
   best = min(best, extra);
@@ -509,9 +513,9 @@ $20-1=19$곳을 잇습니다. 길은 $4ND=4\times20\times0.25=20$ m입니다. �
 ## 참고 자료
 
 - [영문 위키백과, Eulerian path](https://en.wikipedia.org/w/index.php?title=Eulerian_path&oldid=1388275772). 판정 규칙과 두 알고리즘을 확인했습니다. 이 글은 오일러 경로를 trail이라고도 부릅니다. 이 분야에서 path는 노드를 다시 지나지 않는 길을 뜻할 때가 많습니다.
-- [Discrete Mathematics: An Open Introduction 2판 4.4절](https://discrete.openmathbooks.org/dmoi2/sec_paths.html). 그림과 연습문제 11개로 차수를 세어 보기에 좋습니다. 본문은 해밀턴 경로를 찾는 문제가 컴퓨터로 풀기에 너무 어렵다고 적었는데, 모든 그래프에 통하는 빠른 방법이 알려지지 않았다는 뜻입니다. 6번 풀이는 모든 $n$에서 완전 그래프에 회로가 있다고 하지만, 노드가 둘이면 회로를 만들 수 없습니다. [4판 2.4절](https://discrete.openmathbooks.org/dmoi4/sec_gt-paths.html)은 두 곳을 고쳤고 이름도 Euler trail로 바꿨습니다.
+- [Discrete Mathematics: An Open Introduction 2판 4.4절](https://discrete.openmathbooks.org/dmoi2/sec_paths.html). 그림과 연습문제 11개로 차수를 세어 보기에 좋습니다. 본문은 해밀턴 경로를 찾는 문제가 컴퓨터로 풀기에 너무 어렵다고 적었는데, 모든 그래프에 통하는 빠른 방법이 알려지지 않았다는 뜻입니다. 6번 풀이는 모든 $n$에서 완전 그래프에 회로가 있다고 하지만, 노드가 둘이면 회로를 만들 수 없습니다. [4판 2.4절](https://discrete.openmathbooks.org/dmoi4/sec_gt-paths.html)은 너무 어렵다는 문장에 "in general"(일반적으로)을 더했고, 6번 풀이는 싣지 않았습니다. 이름도 Euler trail로 바꿨습니다.
 - [Applied Discrete Structures 9.4절](<https://math.libretexts.org/Bookshelves/Combinatorics_and_Discrete_Mathematics/Applied_Discrete_Structures_(Doerr_and_Levasseur)/09%3A_Graph_Theory/9.04%3A_Traversals-_Eulerian_and_Hamiltonian_Graphs>). 오일러 정리의 증명과 그레이 코드 다이얼을 참고했습니다. 연습문제 9는 리그전(round-robin tournament)의 결과를 나타낸 그래프에 언제나 해밀턴 회로가 있음을 보이라고 합니다. 언제나 있는 것은 해밀턴 경로입니다. 같은 쪽의 답도 경로만 증명합니다.
-- [Modern Robotics 10.2.3절 강의 영상](https://modernrobotics.northwestern.edu/nu-gm-book-resource/10-2-3-graphs-and-trees/). 그래프와 트리를 로봇의 경로계획에 쓰는 방법을 설명합니다.
+- [Modern Robotics 10.2.3절 강의 영상](https://modernrobotics.northwestern.edu/nu-gm-book-resource/10-2-3-graphs-and-trees/). 로봇이 움직일 수 있는 공간을 그래프로 나타내는 방법을 설명합니다. 영상의 트리는 뿌리 노드에서 뻗어 나가는, 방향이 있는 그래프입니다. 이 수업의 트리에는 방향이 없습니다.
 - [영문 위키백과, Gray code](https://en.wikipedia.org/w/index.php?title=Gray_code&oldid=1390039053). 그레이 코드를 만들고 되돌리는 계산을 확인했습니다.
 - [MIT 2.12 Introduction to Robotics 2장](https://ocw.mit.edu/courses/2-12-introduction-to-robotics-fall-2005/9158f91fc935aae58345446fc110f6e7_chapter2.pdf#page=14) 14\~16쪽. 엔코더의 구조와 절대 엔코더가 필요한 까닭을 설명합니다.
 

@@ -6,7 +6,7 @@ import type { Experiment, Point, Stroke } from "./spatial-types"
 export const RATE = 0.5
 export const CIRCLE = 4
 /** Drawn length of an arrow for 1 m/s. */
-export const REACH = 1.4
+export const REACH = 2
 
 const flat = ([x, y]: Vec2): Point => [x, y, 0]
 
@@ -56,8 +56,9 @@ export const flow: Experiment = {
     }
     const speed = (place: Vec2) => Math.hypot(...velocity(place)).toFixed(1)
     return {
-      center: [4, 0, 0],
-      radius: 8,
+      // The lines E and N cross at the origin of {s}, where the post stands.
+      center: [0, 0, 0],
+      radius: 12,
       focus: [0, 0, 0],
       strokes: [
         arc(distance, CIRCLE, 0, 360, "blue"),
@@ -69,7 +70,7 @@ export const flow: Experiment = {
             ]
           : []),
         { tone: "slate", points: [flat(axis), flat(robot)] },
-        { tone: "slate", kind: "link", points: [flat(axis), [distance, 0, 3]] },
+        { tone: "slate", kind: "link", points: [flat(axis), [distance, 0, 4]] },
         arrow(robot, "blue"),
       ],
       dots: [{ at: flat(robot), tone: "blue", kind: "robot" }],

@@ -19,7 +19,7 @@ import {
   type Pair,
 } from "@workspace/kinematics/lagrangian"
 
-import { ArmDrawing, TorqueArc } from "./arm-parts"
+import { ArmDrawing, TorqueArc, freePlace, type Stroke } from "./arm-parts"
 import {
   Choices,
   DEG,
@@ -44,7 +44,22 @@ const JOINTS: readonly [Pair, Pair] = [
   [unitArm.lengths[0], 0],
 ]
 
-const at = ([x, y]: Pair): [number, number] => [76 + SCALE * x, 196 - SCALE * y]
+type Point = [number, number]
+const at = ([x, y]: Pair): Point => [76 + SCALE * x, 204 - SCALE * y]
+/** Where the readouts of the two joints begin. */
+const COLUMNS = [14, 188] as const
+/** The edges of the picture, its heading and the readouts: no label goes there. */
+const FRAME: readonly Stroke[] = [
+  [[0, 0], [340, 0], 5],
+  [[0, 0], [0, 306], 5],
+  [[340, 0], [340, 306], 5],
+  [[0, 20], [110, 20], 8],
+  ...COLUMNS.flatMap((x): Stroke[] => [
+    [[x, 247], [x + 44, 247], 6],
+    [[x, 265], [x + 86, 265], 7],
+    [[x, 285], [x + 104, 285], 8],
+  ]),
+]
 const text = (value: number, digits = 2) => fmt(value, digits).replace("-", "−")
 const torqueText = (value: number) => `${text(value)} N·m`
 
@@ -130,23 +145,82 @@ function Picture({
       i,
       distance,
       ends: [at(joint), at(foot)] as const,
-      square: [corner(1, 0), corner(1, 1), corner(0, 1)],
-      label: at([
-        0.4 * joint[0] + 0.6 * foot[0] + 0.17 * unit[0],
-        0.4 * joint[1] + 0.6 * foot[1] + 0.17 * unit[1],
-      ]),
+      square: [corner(1, 0), corner(1, 1), corner(0, 1)] as const,
     }
   })
-  // Beyond the mass on the side away from the force; below it when that is to the right.
-  const flat = unit[0] < -0.8
-  const tag = flat
-    ? at([hand[0], hand[1] - 0.24])
-    : at([hand[0] - 0.17 * unit[0], hand[1] - 0.17 * unit[1]])
+
+  const [shoulder, elbow, mass] = pose(0) as [Point, Point, Point]
+  const strokes: Stroke[] = [
+    ...FRAME,
+    [shoulder, elbow, 3.5],
+    [elbow, mass, 3.5],
+    [shoulder, shoulder, motor[0] ? 27 : 15],
+    [elbow, elbow, motor[1] ? 27 : 10],
+    [mass, mass, 10],
+    ...levers.flatMap(({ ends, square: [a, b, c] }): Stroke[] => [
+      [...ends, 1],
+      [a, b, 0.5],
+      [b, c, 0.5],
+    ]),
+  ]
+  if (pushed) strokes.push([mass, at(along(reach + 0.24)), 1])
+  if (shaft)
+    strokes.push(
+      [mass, at(along(tip)), 2],
+      [at(along(tip - 0.12)), at(along(tip - 0.05)), 6]
+    )
+  if (upright) strokes.push([[284, 30], [318, 30], 26])
+  // The length of a lever stands beside it, first on the side to which the force points.
+  const distances = levers.flatMap(({ i, distance, ends: [joint, foot] }) => {
+    if (distance <= 0.6) return []
+    const [dx, dy] = [foot[0] - joint[0], foot[1] - joint[1]]
+    const long = Math.hypot(dx, dy)
+    const side = 5 + 21 * Math.abs(unit[0]) + 6 * Math.abs(unit[1])
+    const beside = (more: number) =>
+      [side + more, -side - more].flatMap((off) =>
+        [0.6, 0.65, 0.7, 0.55, 0.5, 0.75, 0.4, 0.3].map((part): Point => [
+          joint[0] + part * dx + off * unit[0],
+          joint[1] + part * dy - off * unit[1],
+        ])
+      )
+    const past = 8 + (21 * Math.abs(dx) + 6 * Math.abs(dy)) / long
+    const place = freePlace(
+      [
+        ...beside(0),
+        ...beside(4),
+        [foot[0] + (past * dx) / long, foot[1] + (past * dy) / long],
+        ...beside(8),
+        ...beside(14),
+      ],
+      [21, 6],
+      strokes
+    )
+    strokes.push([[place[0] - 21, place[1]], [place[0] + 21, place[1]], 6])
+    return { i, distance, place }
+  })
+  // The size of the force stands beyond the mass, or as near to that as there is room.
+  const newtons = `${fmt(size)} N`
+  const wide = 4.2 * newtons.length - 3
+  const away = Math.atan2(unit[1], -unit[0])
+  const tag = freePlace(
+    [0, 5, 10].flatMap((more) =>
+      [0, 30, -30, 60, -60, 90, -90, 120, -120].map((turn): Point => {
+        const [x, y] = [
+          Math.cos(away + turn * DEG),
+          Math.sin(away + turn * DEG),
+        ]
+        const far = 14 + more + wide * Math.abs(x) + 6 * Math.abs(y)
+        return [mass[0] + far * x, mass[1] + far * y]
+      })
+    ),
+    [wide, 6],
+    strokes
+  )
 
   return (
-    <svg viewBox="0 0 340 300" role="img" aria-label={label}>
+    <svg viewBox="0 0 340 306" role="img" aria-label={label}>
       {!upright && (
-        <rect className="table" x="3" y="3" width="334" height="294" rx="12" />
+        <rect className="table" x="3" y="3" width="334" height="300" rx="12" />
       )}
       <text className="view" x="14" y="24">
         {upright ? "옆에서 본 팔" : "위에서 본 책상"}
@@ -181,13 +255,11 @@ function Picture({
         </g>
       ))}
       <ArmDrawing points={pose(0)} />
-      {levers.map(({ i, distance, label: [x, y] }) =>
-        distance > 0.6 ? (
-          <text key={i} className="distance" x={svgNum(x)} y={svgNum(y + 4)}>
-            {fmt(distance)} m
-          </text>
-        ) : null
-      )}
+      {distances.map(({ i, distance, place: [x, y] }) => (
+        <text key={i} className="distance" x={svgNum(x)} y={svgNum(y + 5)}>
+          {fmt(distance)} m
+        </text>
+      ))}
       {shaft && (
         <g className="force">
           <line {...shaft.line} />
@@ -214,27 +286,23 @@ function Picture({
               })}
             </g>
           )}
-          <text
-            x={svgNum(tag[0])}
-            y={svgNum(tag[1] + 4)}
-            textAnchor={flat || Math.abs(unit[0]) < 0.35 ? "middle" : "start"}
-          >
-            {fmt(size)} N
+          <text x={svgNum(tag[0])} y={svgNum(tag[1] + 5)}>
+            {newtons}
           </text>
         </g>
       )}
       {JOINTS.map((joint, i) => {
-        const x = [14, 188][i]!
+        const x = COLUMNS[i]!
         return (
           <g key={i} className="motor">
             <TorqueArc center={at(joint)} torque={motor[i]!} />
-            <text className="name" x={x} y="246">
+            <text className="name" x={x} y="252">
               joint {i + 1}
             </text>
-            <text x={x} y="264">
+            <text x={x} y="270">
               속도 {fmt(speed[i]!, 1)} rad/s
             </text>
-            <text className="value" x={x} y="284">
+            <text className="value" x={x} y="290">
               토크 {torqueText(motor[i]!)}
             </text>
           </g>
@@ -311,6 +379,7 @@ function Picture({
         .force text {
           font-size: 14px;
           font-weight: 600;
+          text-anchor: middle;
         }
         .value {
           fill: var(--fr-accent);

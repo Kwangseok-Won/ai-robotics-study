@@ -202,9 +202,11 @@ export function sweep(
 export function raceRow(first: Sample[], second: Sample[], step: number) {
   const a = first[Math.min(step, first.length - 1)]!
   const b = second[Math.min(step, second.length - 1)]!
+  const lead = a.metres - b.metres
   return [
     Math.max(a.t, b.t),
-    a.metres - b.metres,
+    // At the end both robots stand less than a millimetre from the goal.
+    Math.abs(lead) < 1e-3 ? 0 : lead,
     a.metres,
     b.metres,
     a.turns,

@@ -411,6 +411,26 @@ describe("numbers quoted in the lesson", () => {
     expect((Math.PI / 2).toFixed(2)).toBe("1.57")
   })
 
+  it("finds a path with a larger action than rest even where rest is the top of the curve", () => {
+    // Out to one side, back through the middle to the other side: x = 0.5 sin(2 pi t / T).
+    const action = (duration: number) => {
+      const steps = 2000
+      const dt = duration / steps
+      const rate = (2 * Math.PI) / duration
+      let total = 0
+      for (let i = 0; i < steps; i++) {
+        const t = (i + 0.5) * dt
+        const x = 0.5 * Math.sin(rate * t)
+        const v = 0.5 * rate * Math.cos(rate * t)
+        total += (v ** 2 / 2 - (4 * x ** 2) / 2) * dt
+      }
+      return total
+    }
+    expect(detourAction(0, 1, 4, 2)).toBeCloseTo(0, 12)
+    expect(action(2)).toBeGreaterThan(0.7)
+    expect(action(2)).toBeCloseTo((0.25 * 2 * (Math.PI ** 2 - 4)) / 4, 6)
+  })
+
   it("needs a torque at the resting joint while the other one speeds up", () => {
     const tau = jointTorque([0, 90 * DEG], [0, 0], [1, 0], unitArm, 0)
     expect(tau[0]).toBeCloseTo(3, 12)

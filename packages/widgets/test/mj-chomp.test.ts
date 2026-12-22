@@ -77,6 +77,15 @@ it("gives the numbers that the lesson quotes", () => {
   expect(row(5, 4)).toEqual(["1.4", "0.9", undefined, "6.0"])
   expect(row(10, 1)).toEqual(["13.9", "6.3", undefined, "24.4"])
   expect(row(0, 1).slice(0, 3)).toEqual(["-25.0", "-1.1", "0.62"])
+  // The shoulder has to swing from 120 to 88.6 degrees and back.
+  const [fast, slow] = [find(5, 1), find(5, 4)]
+  const turned = [fast.swing, slow.swing, fast.reached, slow.reached]
+  expect(turned.map((angle) => angle.toFixed(1))).toEqual([
+    "88.6",
+    "88.6",
+    "91.8",
+    "89.0",
+  ])
   const end = find(0, 1).samples.at(-1)!.q
   expect(end.map((angle) => (angle / DEG).toFixed(1))).toEqual([
     "112.5",

@@ -33,9 +33,11 @@
   padding: 0.38rem 0.7rem;
   cursor: pointer;
 }
-.root
-  :global(.mj-row)
-  button:is(:hover, [aria-pressed="true"], :global(.mj-key)) {
+.root :global(.mj-row) button:hover {
+  background-color: #dce9f6;
+  border-color: #175dac;
+}
+.root :global(.mj-row) button:is([aria-pressed="true"], :global(.mj-key)) {
   background-color: #175dac;
   color: white;
   border-color: #175dac;

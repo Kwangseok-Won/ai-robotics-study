@@ -61,7 +61,9 @@ function Picture({ degrees, speed }: { degrees: number; speed: number }) {
   // The tangent, up per right in pixels, over the same length for every slope.
   const steep = (slope * 14.5) / (plotX(1 / DEG) - plotX(0))
   const half = 46 / Math.hypot(1, steep)
-  const from = Math.max(plotX(0), point[0] - half)
+  // Its upper end stays below the heading.
+  const room = (point[1] - plotY(10.2)) / Math.abs(steep)
+  const from = Math.max(plotX(0), point[0] - Math.min(half, room))
   const to = Math.min(plotX(180), point[0] + half)
   return (
     <svg
@@ -95,7 +97,7 @@ function Picture({ degrees, speed }: { degrees: number; speed: number }) {
           />
           <text
             className="tick"
-            x="162"
+            x="157"
             y={svgNum(plotY(value) + 4)}
             textAnchor="end"
           >
@@ -127,7 +129,7 @@ function Picture({ degrees, speed }: { degrees: number; speed: number }) {
         svg {
           display: block;
           width: 100%;
-          max-width: 30rem;
+          max-width: 27rem;
           margin: 0.6rem auto 0;
         }
         text {

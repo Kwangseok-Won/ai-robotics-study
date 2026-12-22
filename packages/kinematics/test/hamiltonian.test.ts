@@ -410,6 +410,8 @@ describe("numbers of the lesson", () => {
     }
     expect(armGain("explicit", 0.01, 500).toFixed(2)).toBe("7.20")
     expect(armGain("semi-implicit", 0.01, 500).toFixed(2)).toBe("2.55")
+    // The same number of torques as RK4 with 0.01 s.
+    expect(armGain("semi-implicit", 0.0025, 2000).toFixed(2)).toBe("0.61")
     expect(Math.abs(armGain("rk4", 0.01, 500))).toBeLessThan(0.00001)
   })
 
@@ -587,10 +589,16 @@ describe("numbers of the lesson", () => {
     expect((Math.max(...values) - Math.min(...values)).toFixed(3)).toBe("0.013")
   })
 
-  it("with 0.4 s the semi-implicit pendulum passes the top after about four minutes", () => {
-    const { samples, over } = run("semi-implicit", 0.4, 600)
-    expect(over).toBe(true)
-    expect(samples.at(-1)!.t.toFixed(1)).toBe("239.2")
+  it("with 0.6 s the semi-implicit pendulum passes the top at 12.60 s, RK4 loses nearly all", () => {
+    // The motion is chaotic with such a step, so the start must not matter here.
+    for (const shift of [0, 1e-12, 1e-8, 1e-5]) {
+      const start = { theta: Math.PI / 2 + shift, p: 0 }
+      const { samples, over } = simulate(semiImplicitEuler, start, 0.6, 20)
+      expect(over).toBe(true)
+      expect(samples.at(-1)!.t.toFixed(2)).toBe("12.60")
+    }
+    expect(run("semi-implicit", 0.38, 1000).over).toBe(false)
+    expect(run("rk4", 0.6).samples.at(-1)!.energy).toBeLessThan(0.001)
   })
 
   it("the bead keeps -0.02 J and gains 0.53 J, from 0.02 to 0.55 J", () => {

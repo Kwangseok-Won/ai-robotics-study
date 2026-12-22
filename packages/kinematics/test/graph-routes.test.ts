@@ -17,6 +17,7 @@ import {
   eulerTest,
   nodesAlong,
   oddNodes,
+  otherEnd,
   pairings,
   patrol,
   pieces,
@@ -300,10 +301,49 @@ describe("numbers quoted in the lesson on Eulerian and Hamiltonian paths", () =>
     expect(oddNodes(LANDS, bridgesOf(6))).toEqual([NORTH, SOUTH])
   })
 
+  it("leaves two odd places when any one bridge is added or removed", () => {
+    const seven = bridgesOf(7)
+    for (let i = 0; i < seven.length; i++)
+      expect(
+        oddNodes(
+          LANDS,
+          seven.filter((_, k) => k !== i)
+        )
+      ).toHaveLength(2)
+    for (const from of [NORTH, SOUTH, WEST, EAST])
+      for (const to of [NORTH, SOUTH, WEST, EAST])
+        if (from < to)
+          expect(oddNodes(LANDS, [...seven, [from, to]])).toHaveLength(2)
+  })
+
   it("fails in 31 of 135 drives that pick each bridge at random", () => {
     const { chance } = allWalks(bridgesOf(8), WEST)
     expect(chance).toBeCloseTo(104 / 135, 12)
     expect(((1 - chance) * 100).toFixed(0)).toBe("23")
+  })
+
+  it("never fails when the rest of the bridges stays in one piece", () => {
+    const edges = bridgesOf(8)
+    const ends: number[] = []
+    const drive = (node: number, used: number[]) => {
+      const open = unusedAt(edges, used, node)
+      if (open.length === 0) {
+        ends.push(used.length)
+        return
+      }
+      // Fleury: a bridge that splits the rest comes last.
+      const safe = open.filter((edge) => {
+        const rest = edges.filter((_, i) => i !== edge && !used.includes(i))
+        const piece = pieces(LANDS, rest)
+        const [from, to] = edges[edge]!
+        return piece[from] === piece[to]
+      })
+      for (const edge of safe.length ? safe : open)
+        drive(otherEnd(edges[edge]!, node), [...used, edge])
+    }
+    drive(WEST, [])
+    expect(ends.length).toBeGreaterThan(50)
+    expect(new Set(ends)).toEqual(new Set([8]))
   })
 
   it("splices a detour into the drive that got stuck", () => {
@@ -348,6 +388,33 @@ describe("numbers quoted in the lesson on Eulerian and Hamiltonian paths", () =>
     expect(metres(OFFICE, "A2-A3 C2-C3 B1-B4")).toBe(112)
     expect(metres(OFFICE, "A2-B1 A3-B4 C2-C3")).toBe(110)
     expect(shortestPatrol(OFFICE)).toMatchObject({ length: 110, count: 15 })
+  })
+
+  it("has 3, 15 and 945 pairings for 4, 6 and 10 junctions", () => {
+    const count = (nodes: number) => pairings([...Array(nodes).keys()]).length
+    expect([4, 6, 10].map(count)).toEqual([3, 15, 945])
+    const { distance } = shortestWays(HALL)
+    expect([0, 1, 2].map((i) => distance[i]!.slice(i + 1))).toEqual([
+      [6, 10, 16],
+      [4, 10],
+      [6],
+    ])
+  })
+
+  it("needs 90 m in the hall when the robot may stop somewhere else", () => {
+    const { distance } = shortestWays(HALL)
+    // Two of the four odd junctions become the start and the end.
+    const extra = [0, 1, 2, 3].flatMap((a) =>
+      [0, 1, 2, 3].flatMap((b) => (a < b ? [distance[a]![b]!] : []))
+    )
+    expect(totalLength(HALL) + Math.min(...extra)).toBe(90)
+    const twice = [...HALL.corridors, HALL.corridors[1]!]
+    const route = eulerRoute(
+      twice.map(({ ends }) => ends),
+      0
+    )
+    expect(route.nodes.at(-1)).toBe(3)
+    expect(route.edges).toHaveLength(7)
   })
 
   it("gives the patrols of the programs when one corridor is closed", () => {
@@ -427,10 +494,10 @@ describe("numbers quoted in the lesson on Eulerian and Hamiltonian paths", () =>
         const loops = routeAround(cells, joins)
         if (loops.length === 1) found.push(turnsOf(loops[0]!).length)
       }
-      return [Math.min(...found), Math.max(...found)]
+      return [Math.min(...found), Math.max(...found), found.length]
     }
-    expect(least(cellsOf(3, 3))).toEqual([12, 20])
-    expect(least(CUPBOARD_FLOOR)).toEqual([12, 18])
+    expect(least(cellsOf(3, 3))).toEqual([12, 20, 192])
+    expect(least(CUPBOARD_FLOOR)).toEqual([12, 18, 110])
   })
 
   it("joins the loops of the widget with two taps", () => {
@@ -468,5 +535,57 @@ describe("numbers quoted in the lesson on Eulerian and Hamiltonian paths", () =>
       [...Array(8).keys()].map((k) => bitsOf(grayCode(k), 3).join(""))
     ).toEqual("000 001 011 010 110 111 101 100".split(" "))
     expect(sameCell([0, 1], [0, 1])).toBe(true)
+    const worst = (code: "natural" | "gray") =>
+      [...Array(8).keys()].map((k) => worstError(45 * k, 3, code))
+    expect(worst("natural")).toEqual([
+      157.5, 22.5, 67.5, 22.5, 157.5, 22.5, 67.5, 22.5,
+    ])
+    expect(worst("gray")).toEqual(Array(8).fill(22.5))
+    expect(bitsUnder(247.5, 3, "gray")).toEqual([1, 1, 1])
+    expect(sectorOf([1, 1, 1], "gray")).toBe(5)
+  })
+
+  it("has no closed one-bit code for five sectors, but one for six", () => {
+    const closed = (length: number) => {
+      let found = 0
+      const walk = (codes: number[]) => {
+        const last = codes.at(-1)!
+        if (codes.length === length) {
+          if ([1, 2, 4].includes(last ^ codes[0]!)) found++
+          return
+        }
+        for (const bit of [1, 2, 4])
+          if (!codes.includes(last ^ bit)) walk([...codes, last ^ bit])
+      }
+      walk([0])
+      return found
+    }
+    expect(closed(5)).toBe(0)
+    expect(closed(6)).toBeGreaterThan(0)
+  })
+
+  it("comes back on a floor of 6 rows and 7 columns", () => {
+    // The first row, the other rows without their first cells, then these cells.
+    const route: Cell[] = [...Array(7).keys()].map((column) => [0, column])
+    for (let row = 1; row < 6; row++)
+      for (let i = 0; i < 6; i++) route.push([row, row % 2 ? 6 - i : i + 1])
+    for (let row = 5; row > 0; row--) route.push([row, 0])
+    expect(new Set(route.map(String)).size).toBe(42)
+    route.forEach((cell, i) =>
+      expect(isNeighbour(cell, route[(i + 1) % 42]!)).toBe(true)
+    )
+    expect(cellsOf(7, 7).filter(isDark)).toHaveLength(25)
+  })
+
+  it("counts the closed tours through 5, 10 and 20 places", () => {
+    const tours = (places: number) => {
+      let product = 1n
+      for (let i = 2n; i < places; i++) product *= i
+      return product / 2n
+    }
+    expect([5, 10].map(tours)).toEqual([12n, 181440n])
+    expect((Number(tours(20)) / 1e16).toFixed(2)).toBe("6.08")
+    const years = Number(tours(20)) / 1e9 / (365.25 * 86400)
+    expect(years.toFixed(1)).toBe("1.9")
   })
 })

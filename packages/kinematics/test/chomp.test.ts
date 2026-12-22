@@ -221,6 +221,17 @@ describe("numbers quoted in the CHOMP lesson", () => {
     }
   })
 
+  it("prices the free path higher than the one inside when the string is tight", () => {
+    const tight = { ...twoPoles, lambda: 0.25 }
+    const stuck = run(tight, 30).costs[20]!
+    expect(stuck.total.toFixed(2)).toBe("8.83")
+    expect(costs(tight, wide.paths[20]!).total.toFixed(2)).toBe("10.38")
+    // The straight path takes the time 1 for 7.1 m: half of the squared speed.
+    const straight = costs(twoPoles, straightPath(twoPoles, 30)).smooth
+    expect(straight).toBeCloseTo(7.1 ** 2 / 2, 12)
+    expect(straight.toFixed(1)).toBe("25.2")
+  })
+
   it("cuts a pole between three points that are all free", () => {
     const { paths, costs: list } = run(twoPoles, 3)
     expect(cm(list[20]!.nearest)).toBe("44.5")
@@ -228,7 +239,7 @@ describe("numbers quoted in the CHOMP lesson", () => {
   })
 
   it("turns distances into costs and pushes", () => {
-    const rows = [-0.3, 0, 0.1, 0.25, 0.5].map((D) => [
+    const rows = [-0.3, 0, 0.1, 0.2, 0.25, 0.5].map((D) => [
       obstacleCost(D, 0.5).toFixed(2),
       Math.abs(costSlope(D, 0.5)).toFixed(2),
     ])
@@ -236,6 +247,7 @@ describe("numbers quoted in the CHOMP lesson", () => {
       ["0.55", "1.00"],
       ["0.25", "1.00"],
       ["0.16", "0.80"],
+      ["0.09", "0.60"],
       ["0.06", "0.50"],
       ["0.00", "0.00"],
     ])
@@ -303,6 +315,8 @@ describe("numbers quoted in the CHOMP lesson", () => {
       else low = bend
     }
     expect(low.toFixed(3)).toBe("1.284")
+    // That path passes the pole 5 cm outside of its centre at y = 1.2 m.
+    expect(cm(height(low) - 1.2)).toBe("4.6")
     const hill = Array.from({ length: 41 }, (_, i) => i / 20).map(
       (bend) => costs(narrowGap, straightPath(narrowGap, 30, [0, bend])).total
     )
@@ -374,6 +388,9 @@ describe("numbers quoted in the CHOMP lesson", () => {
     }
     expect(heights(3)).toEqual(["-0.3354", "-0.6209", "-0.7977"])
     expect(heights(31)).toEqual(["-0.2963", "-0.5791", "-0.7691"])
+    expect([3, 7, 15, 31].map((n) => Number(heights(n)[0]).toFixed(3))).toEqual(
+      ["-0.335", "-0.300", "-0.297", "-0.296"]
+    )
     // The same points moved alone, with half of their largest stable step.
     const alone = (n: number) => {
       const path = straightPath(threePoints, n)
@@ -387,6 +404,36 @@ describe("numbers quoted in the CHOMP lesson", () => {
       "-0.156",
       "-0.039",
       "-0.010",
+    ])
+    expect([3, 31].map((n) => alone(n).toFixed(4))).toEqual([
+      "-0.6250",
+      "-0.0098",
+    ])
+  })
+
+  it("prints the same table as the two programs", () => {
+    const table = (n: number) => {
+      let path = straightPath(threePoints, n)
+      const rows = []
+      for (let k = 0; k <= 3; k++) {
+        const { total, nearest } = costs(threePoints, path)
+        const middle = path[(n - 1) / 2]![1]!
+        rows.push([middle, total, nearest].map((value) => value.toFixed(4)))
+        path = covariantStep(path, paperGradient(threePoints, path))
+      }
+      return rows
+    }
+    expect(table(3)).toEqual([
+      ["0.0000", "1.8418", "-0.5000"],
+      ["-0.3354", "1.3901", "-0.1646"],
+      ["-0.6209", "1.0757", "0.1209"],
+      ["-0.7977", "0.9886", "0.2977"],
+    ])
+    expect(table(31)).toEqual([
+      ["0.0000", "1.8630", "-0.5000"],
+      ["-0.2963", "1.4616", "-0.2037"],
+      ["-0.5791", "1.1258", "0.0791"],
+      ["-0.7691", "1.0125", "0.2691"],
     ])
   })
 

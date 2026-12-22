@@ -7,19 +7,19 @@ if closed > 0 then
   corridors(closed, :) = [];
 end
 
-// A counts the corridors between two junctions, D holds the shortest distances.
+// A counts the corridors between two junctions, dist holds the shortest distances.
 A = zeros(4, 4);
-D = 1000 * (1 - eye(4, 4));
+dist = 1000 * (1 - eye(4, 4));
 for row = 1:size(corridors, 1)
   a = corridors(row, 1);
   b = corridors(row, 2);
   A(a, b) = A(a, b) + 1;
   A(b, a) = A(a, b);
-  D(a, b) = min(D(a, b), corridors(row, 3));
-  D(b, a) = D(a, b);
+  dist(a, b) = min(dist(a, b), corridors(row, 3));
+  dist(b, a) = dist(a, b);
 end
 for k = 1:4
-  D = min(D, D(:, k) * ones(1, 4) + ones(4, 1) * D(k, :));
+  dist = min(dist, dist(:, k) * ones(1, 4) + ones(4, 1) * dist(k, :));
 end
 
 degree = sum(A, 2);
@@ -40,8 +40,8 @@ for i = 1:size(pairings, 1)
   for j = 1:2:size(pairings, 2)
     a = odd(pairings(i, j));
     b = odd(pairings(i, j + 1));
-    extra = extra + D(a, b);
-    mprintf("%s-%s %d m, ", names(a), names(b), D(a, b));
+    extra = extra + dist(a, b);
+    mprintf("%s-%s %d m, ", names(a), names(b), dist(a, b));
   end
   mprintf("again %d m\n", extra);
   best = min(best, extra);
