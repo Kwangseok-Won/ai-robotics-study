@@ -334,7 +334,29 @@ GNU Octave 9.4.0과 Scilab 2024.1.0의 실행 결과가 일치했습니다. 두 
 
 75. 73번의 완료 기록과 74번의 문장을 PR로 main에 합칩니다. 학습자 원문: "PR 만들어 합치기".
 
+76. Docusaurus 판의 첫 페이지가 학습 안내로 한 번만 이동하게 합니다(다음 단계 40번). JavaScript를 켰을 때와 껐을 때 모두 같아야 하고, GitHub Pages의 base path 아래에서도 동작해야 합니다. 요청 원문: "the home page moves to the lessons page once, with JavaScript on and off, and keeps working under the GitHub Pages base path".
+
+77. 76번의 작업을 PR로 main에 합치고 배포합니다. 학습자 원문: "PR 만들고 병합".
+
 ## 상태
+
+- 77번: 76번의 커밋을 PR 하나로 main에 합칩니다. 앞의 PR처럼 병합 커밋을 씁니다. 배포가 끝나면 온라인의 첫 페이지를 JavaScript를 켜고 끈 채로 다시 엽니다. 합친 시각과 배포 결과는 GitHub의 PR과 Actions 화면에 남습니다.
+
+- 76번: 완료. [첫 페이지](apps/docs/src/pages/index.tsx)에서 `<Redirect>`를 빼고 meta refresh와 링크만 남겼습니다. JavaScript를 켜도, 꺼도 학습 안내로 한 번 이동합니다. 작업 브랜치 `claude/laughing-albattani-fqkefa`에서 만들었고 77번에서 main에 합칩니다.
+  - 원인: 학습 안내로 가는 이동이 세 번까지 시작됐습니다. 정적 HTML의 meta refresh와 `<Redirect>`가 한 번씩 시작합니다. 나머지 한 번은 `<Head>` 때문입니다. `<Head>`가 쓰는 react-helmet-async는 하이드레이션 때 정적 HTML의 refresh 태그를 지우고 새 태그를 넣습니다. 새 태그가 이동을 다시 시작하면 먼저 보낸 문서 요청이 `net::ERR_ABORTED`로 끊깁니다.
+  - 고른 방법: Next.js 판처럼 `<meta>`를 `<Head>` 밖에 씁니다. React 19는 정적 HTML의 태그를 그대로 쓰므로 이동이 한 번만 시작됩니다. `<Redirect>`만 빼고 태그를 `<Head>`에 두는 방법과 같은 조건에서 75번씩 비교했습니다. `<Head>`에 두면 39번은 이동이 두 번 시작됐고, 고른 방법은 한 번도 없었습니다. 두 번 시작돼도 Chromium이 대개 중복을 걸러 냅니다. 태그의 변화를 기록하는 스크립트를 페이지에 넣었을 때는 24번 끊겼습니다.
+  - 고르지 않은 방법:
+    - `<Head>` 안의 `<noscript>`: Docusaurus 3.10.2가 정적 HTML에 쓰지 않습니다. JavaScript를 끄면 첫 페이지에 머뭅니다.
+    - 본문의 `<noscript>`와 `<Redirect>`: 한 번만 이동하지만, 스크립트를 받지 못하면 빈 화면에 머뭅니다. 느린 휴대폰 조건(왕복 150 ms, 1.6 Mbit/s, CPU 4배 느림)에서 학습 안내가 보일 때까지 5.0초가 걸렸습니다. 고른 방법은 2.8초입니다.
+    - `@docusaurus/plugin-client-redirects`: 이미 있는 주소에는 동작하지 않습니다. 첫 페이지를 지우면 사이트 제목의 링크가 깨진 링크로 잡혀 빌드가 실패합니다.
+    - 스크립트가 없는 정적 페이지: 같은 조건에서 1.3초로 가장 빠릅니다. 빌드 플러그인을 따로 관리해야 해서 넣지 않았습니다.
+  - 측정: Pages와 같은 환경 변수로 빌드하고 `/ai-robotics-study/docusaurus/` 아래에서 열었습니다. 390 px와 1280 px에서 JavaScript를 켜고 36번, 끄고 36번 열었습니다. 매번 학습 안내 문서를 한 번 받아 한 번 이동했고, 실패한 요청은 0이었습니다. 고치기 전에는 JavaScript를 켠 12번 모두 두 번 이동했고 7번이 끊겼습니다.
+  - 다른 경우: 수업에서 사이트 제목이나 집 모양 아이콘을 누를 때, 스크립트를 모두 막았을 때, 개발 서버에서 열 때도 한 번 이동합니다. 뒤로 가면 첫 페이지에 들어오기 전의 페이지가 열립니다.
+  - 사이트 확인: 31개 페이지를 모두 390 px로 열고 끝까지 내렸습니다. 학습 안내부터는 사이트 안에서 이동하며 한 번 더 열었습니다. 콘솔 메시지, 하이드레이션 오류, 실패한 요청, 가로 넘침은 없었습니다.
+  - 검사: `pnpm format:check`, `pnpm test`, `pnpm typecheck`, `pnpm lint`, `python3 tools/sources/check_sources.py`, `python3 tools/lessons/check_tildes.py`가 통과했습니다.
+  - 설명 페이지: [첫 페이지 이동 비교](https://claude.ai/artifact/23NDHCRsAe1TsKfry5veMx)에서 다섯 방법의 실제 기록을 한 단계씩 넘겨 볼 수 있습니다. 지금은 학습자만 열 수 있습니다.
+  - 남은 것: Chromium에서만 확인했습니다. 배포된 사이트는 main에 합친 뒤에 바뀝니다.
+  - 따로 본 것: 로컬에서 Docusaurus 판의 404 화면을 연 뒤 수업으로 이동하면 검색창의 styled-jsx 경고 두 개가 콘솔에 나옵니다. 배포된 사이트는 없는 주소에 Next.js 판의 404 화면을 보여 주므로 이 경로가 없습니다.
 
 - 75번: AGENTS.md와 HANDOFF.md만 바꾼 커밋을 PR 하나로 main에 합칩니다. 앞의 PR처럼 병합 커밋을 씁니다. 수업과 위젯은 바뀌지 않습니다. 합친 시각과 배포 결과는 GitHub의 PR과 Actions 화면에 남습니다.
 
@@ -867,7 +889,7 @@ GNU Octave 9.4.0과 Scilab 2024.1.0의 실행 결과가 일치했습니다. 두 
 13. 완료했습니다. 24번에서 20번부터 24번까지를 PR #3(https://github.com/Kwangseok-Won/ai-robotics-study/pull/3)으로 main에 합쳤습니다. Pages workflow의 결과와 온라인 확인은 24번 상태에 적습니다.
 14. 21번에서 쓴 용어의 한국어 표기를 PC에서 셉니다(9번, 11번과 함께 합니다). "컴퓨터 비전"은 용어 규칙 자료 CV(WikiDocs 책 6651)의 제목에 쓰이지만 횟수는 아직 세지 않았습니다. "로봇 비전"도 셉니다. 영어로 둔 후보는 image, pixel, feature, corresponding points, epipolar line, epipole, fundamental matrix, essential matrix, camera matrix, extrinsic parameters, intrinsic parameters, focal length, pose estimation, rank, singular value, null space, homogeneous coordinates, pooling, fully connected layer, inference, fine-tuning, outlier, invertible, residual입니다. 25번의 수업 3에서 더 생긴 후보는 optical axis, principal point, image plane, virtual image plane, normalized image coordinates, pinhole camera model, camera calibration, camera resectioning, ray, skew, disparity, baseline, epipolar geometry, Perspective-n-Point, RANSAC, camera center, radial distortion, tangential distortion입니다. 수업 3은 깊이(depth), 잡음(noise), 렌즈의 왜곡(lens distortion), 배율(scale factor), 자세 추정(pose estimation)을 한국어로 쓰고 영어를 괄호에 붙였습니다. 이 다섯 표기도 함께 셉니다.
 15. 로봇 비전 주제를 준비합니다. 핵심 교재에는 카메라 기하가 없습니다. Modern Robotics에서 카메라는 예제 3.19(95쪽)처럼 좌표계 $\{d\}$로만 나오고, $T_{db}$와 $T_{de}$는 카메라 측정으로 구할 수 있다고 가정합니다. 2017년판 PDF에 pinhole, focal length, epipolar라는 말은 없습니다. Deep Learning 교재 12.2절은 전처리(contrast normalization, dataset augmentation)만 다룹니다. 그래서 명단의 도메인(MIT OCW 등)에서 카메라 기하를 끝까지 다룬 .edu 강의를 먼저 찾습니다. Jinyong Jeong 블로그의 "Camera Models and distortion (Perspective, Fisheye, Omni)"와 "Opencv Camera model 정리" 글도 후보입니다. 차례는 pinhole camera model과 camera matrix, feature와 대응하는 점, epipolar geometry($E$, $F$), pose estimation 순서를 제안합니다. 25번에서 수업 3(`content/lessons/robot-vision.mdx`)으로 만들었습니다. feature 검출과 대응점 찾기, triangulation, 렌즈 왜곡의 모델은 다음 수업 후보로 남았습니다.
-16. 선택: 새 클라우드 컨테이너마다 pnpm 도구 캐시의 자리표시 파일 문제(21번)가 생기는지 확인합니다. 생기면 `scripts/install-deps.sh`가 `pnpm install` 뒤에 그 `install.js`를 실행하게 할지 정합니다. 31번과 40번의 컨테이너에서도 같은 문제가 다시 생겼습니다.
+16. 선택: 새 클라우드 컨테이너마다 pnpm 도구 캐시의 자리표시 파일 문제(21번)가 생기는지 확인합니다. 생기면 `scripts/install-deps.sh`가 `pnpm install` 뒤에 그 `install.js`를 실행하게 할지 정합니다. 31번, 40번, 76번의 컨테이너에서도 같은 문제가 다시 생겼습니다.
 17. Deep Learning 교재의 1장과 9장 밖은 2017년 PDF 인쇄본(22번)과 지금 웹판의 문장을 아직 대조하지 않았습니다. 그 장을 수업에 쓸 때 같은 방법(문장 단위 대조, 숫자와 고유명사의 차이 확인)으로 웹판이 고친 곳을 찾고, 인용한 쪽을 명단의 쪽 대응표에 더합니다.
 18. 학습자 PC에서 turbo 2.11.13을 확인합니다(23번). main을 받은 뒤 `pnpm install`을 실행하고, `pnpm exec turbo --version`(2.11.13), `pnpm test`, `pnpm build`를 돌립니다. Windows용 turbo는 Visual C++ 재배포 패키지가 필요합니다. 이전 판이 PC에서 돌았다면 이미 설치되어 있습니다. 같은 때 사용 통계를 끄는 명령 두 개(`pnpm exec turbo telemetry disable`, `pnpm --filter web exec next telemetry disable`)를 한 번 실행합니다(24번). `pnpm exec turbo telemetry status`와 `pnpm --filter web exec next telemetry status`가 모두 `Status: Disabled`를 보여야 합니다. 이미 실행했다면 status만 봅니다.
 19. Codex Cloud 환경의 변수(environment variables)에 `TURBO_TELEMETRY_DISABLED=1`과 `NEXT_TELEMETRY_DISABLED=1`을 넣습니다(24번). Codex는 `.claude/settings.json`을 읽지 않습니다. turbo는 `scripts/install-deps.sh`가 끄지만 Next.js는 변수로만 꺼집니다. 비밀 값이 아니므로 일반 변수로 넣습니다. turbo의 `agentGuidance`(turbo가 AGENTS.md에 판별 문서 안내 블록을 쓰는 기능)는 꺼 둔 채입니다. 켤지는 학습자가 정합니다.
@@ -891,7 +913,7 @@ GNU Octave 9.4.0과 Scilab 2024.1.0의 실행 결과가 일치했습니다. 두 
 37. 선택: 위젯이 글자로 보여 주는 반올림 오차 값을 정합니다(40번 상태의 남은 위험). 먼저 학습자가 휴대폰에서 쓰는 브라우저로 Pages의 수업 1, 2, 4를 열고, 학습자 PC에서 Playwright의 WebKit과 Firefox로 같은 페이지의 콘솔에 #418이 나는지 봅니다. 나면 그 값만 하이드레이션 뒤에 쓰는 방법(`useEffect`)을 검토합니다. 보여 주는 숫자의 시험은 그대로 통과해야 합니다.
 38. 주소 바로 뒤에 괄호나 조사가 붙은 자동 링크(autolink)를 고칩니다(41번). GFM은 이런 주소를 다음 빈칸까지 읽어, `(https://...)로`의 `)로`까지 주소로 삼고 404를 냅니다. 41번에서 PR #13 링크 3개를 고친 뒤에도 HANDOFF.md에 32개, README.md에 4개, `content/lessons/sources.md`에 3개, AGENTS.md에 1개가 남았습니다. 이 가운데 5개는 `www.intel.com은`처럼 `www.`로 시작하는 주소 뒤에 조사가 붙은 것입니다(HANDOFF.md 4개, `content/lessons/sources.md` 1개). README.md, HANDOFF.md, AGENTS.md에서는 `https://` 주소를 `<...>`로 감싸거나 주소 뒤에 빈칸을 둡니다. `content/lessons/sources.md`는 Docusaurus가 MDX로 읽으므로 `<...>`를 쓰면 빌드가 실패합니다. 이 파일과 `www.`로 시작하는 주소에는 주소 뒤에 빈칸을 두거나 `[이름](주소)` 링크를 씁니다. AGENTS.md는 학습자가 허락한 뒤에 고칩니다. `tools/lessons/check_tildes.py`처럼 이런 링크를 찾는 검사를 Pages workflow에 넣을지도 정합니다.
 39. 선택: 위젯에서 README 1.4절의 `css` 상수를 쓰려면 먼저 `packages/widgets`의 vitest가 styled-jsx 변환을 하게 합니다(41번). 지금은 이 변환이 없어 `css` 태그가 실행될 때 오류를 내고, 그 위젯의 렌더 시험이 실패합니다. 지금 위젯은 모두 템플릿 문자열을 `<style jsx>` 안에 직접 씁니다.
-40. 선택: Docusaurus 판의 첫 페이지(`apps/docs/src/pages/index.tsx`)가 학습 안내로 한 번만 이동하게 합니다(41번). 지금은 meta refresh와 클라이언트 쪽 `<Redirect>`를 함께 씁니다. JavaScript를 켠 브라우저에서는 `<Redirect>`가 주소를 `/lessons/`로 바꾸고, meta refresh가 학습 안내 문서를 한 번 더 받습니다. 41번에서 JavaScript를 켜고 22번 열었을 때 3번은 문서 요청 하나가 `net::ERR_ABORTED`로 끊겼습니다. 학습 안내는 매번 열렸습니다. 고칠 때는 meta refresh를 `<noscript>` 안에 두는 방법과 `<Redirect>`를 빼는 방법을 비교하고, JavaScript를 켠 경우와 끈 경우를 모두 확인합니다. Next.js 판 첫 페이지는 meta refresh와 링크만 씁니다.
+40. 완료(76번): Docusaurus 판의 첫 페이지는 meta refresh 하나로 학습 안내에 한 번만 이동합니다. 이 태그는 `<Head>`에 넣지 않습니다. 이유는 76번 상태에 있습니다.
 41. 완료(74번): AGENTS.md의 Docusaurus styled-jsx 설명에 `apps/docs/styled-jsx-container-queries.js`를 더했습니다. 자세한 설명은 README 1.4절에 있습니다.
 
 42. 학습자 PC에서 다시 그린 그림의 기준값과 Autoware 수업의 기준값을 다시 만듭니다(42번, 69번, 72번). 클라우드의 Octave 8.4.0과 Scilab 2024.0.0으로 처음 만들었습니다. main을 받은 뒤 README.md 3절의 명령으로 `make_wrench_hull_fixtures.m`, `make_pure_pursuit_fixtures.m`과 69번의 스크립트 14개를 Octave 11.3.0에서 실행하고 `pnpm --filter @workspace/kinematics test`가 통과하는지 봅니다. JSON이 바뀌면 차이를 이 파일에 적습니다. `content/lessons/code/grasp_wrench_hull.m`과 `grasp_wrench_hull.sce`를 Octave 11.3.0과 Scilab 2026.1.0으로 실행해 수업 7의 출력과 비교합니다. `autoware.m`과 `autoware.sce`도 실행해 Autoware 수업의 출력과 비교합니다. 새 그림에 쓴 용어도 9번에서 함께 셉니다. 후보는 파지 품질, positive span, 파지 행렬, 외란, grasp wrench space, grasp wrench hull, least squares, residual, plateau(꼭대기), 대원(great circle), 측지선(geodesic), 위도, 경도, 쌍곡평면, 푸앵카레 원판, 클라인 원판, 전방 주시 거리(look-ahead distance), 조향각, 조향 지연, 회전 중심(center of rotation), 자전거 모델(bicycle model), 차로, 인지(perception), 위치 추정(localization), pure pursuit입니다.
