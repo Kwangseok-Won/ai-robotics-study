@@ -15,6 +15,7 @@ const names = new Map(
     "autoware가-거리를-정하는-규칙": "look-ahead-rule",
     "모퉁이-앞에서-먼저-속력을-줄입니다": "corner-speed",
     "기본값인-mpc는-지연을-보상합니다": "delay-compensation",
+    "실습-4-실제-autoware의-두-제어기-비교하기": "recorded-drives",
     "목표점을-지나는-원의-반지름": "goal-curvature",
     "곡률에서-앞바퀴-각도-구하기": "steering-angle",
     "차의-위치와-방향은-어디에서-오나요": "vehicle-pose",

@@ -8,6 +8,7 @@ import {
   SPACING,
   TICK,
   WHEELBASE,
+  arcTo,
   cornerPath,
   curvatureAt,
   curvatureFor,
@@ -15,6 +16,7 @@ import {
   lookaheadRule,
   nearestIndex,
   pathError,
+  pathThrough,
   pursue,
   pursuitCurvature,
   steerFor,
@@ -22,6 +24,7 @@ import {
   toCar,
   wheelAngles,
   type PathPoint,
+  type Point,
 } from "../src/pure-pursuit"
 
 const corner = cornerPath(20, 10, 25)
@@ -147,6 +150,26 @@ describe("geometry", () => {
     }
   })
 
+  it("draws that arc from the rear axle to the goal", () => {
+    const pose = { x: 1, y: 2, phi: 0.4 }
+    for (const goal of [
+      [8, 9],
+      [8, -1],
+      [1 + 5 * Math.cos(0.4), 2 + 5 * Math.sin(0.4)],
+    ] as const) {
+      const curvature = pursuitCurvature(...toCar(pose, goal))
+      const [start, ...rest] = arcTo(pose, goal)
+      expect(start).toEqual([1, 2])
+      expect(rest.at(-1)![0]).toBeCloseTo(goal[0], 12)
+      expect(rest.at(-1)![1]).toBeCloseTo(goal[1], 12)
+      for (const point of rest)
+        expect(pursuitCurvature(...toCar(pose, point))).toBeCloseTo(
+          curvature,
+          12
+        )
+    }
+  })
+
   it("extends the last segment when the path ends inside the circle", () => {
     const end = corner.at(-1)!
     const pose = { x: end.x, y: end.y - 2, phi: end.phi }
@@ -196,6 +219,21 @@ describe("look-ahead rule", () => {
     expect(lookaheadRule(1, 0, 0).distance).toBe(LOOKAHEAD_MIN)
     expect(lookaheadRule(5, 0.1, 0).distance).toBe(LOOKAHEAD_MIN)
     expect(lookaheadRule(8, 0, 0).distance).toBe(LOOKAHEAD_MAX)
+  })
+})
+
+it("fills in a recorded path at equal steps", () => {
+  const recorded = corner
+    .filter((_, i) => i % 2 === 0)
+    .map(({ x, y }): Point => [x, y])
+  const path = pathThrough(recorded)
+  expect(Math.abs(path.length - corner.length)).toBeLessThan(3)
+  path.forEach(({ s, x, y, phi }, i) => {
+    expect(s).toBeCloseTo(i * SPACING, 12)
+    const near = nearestIndex(corner, { x, y, phi })
+    expect(corner[near]!.s).toBeGreaterThan(s - 0.06)
+    expect(corner[near]!.s).toBeLessThan(s + 0.06)
+    expect(Math.abs(pathError(corner, { x, y, phi }, near))).toBeLessThan(1e-3)
   })
 })
 

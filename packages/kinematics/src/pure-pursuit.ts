@@ -68,6 +68,25 @@ export function pursuitCurvature(ahead: number, left: number) {
   return (2 * left) / (ahead * ahead + left * left)
 }
 
+/** Points on that circle from the rear axle to the goal, both in the frame of the map. */
+export function arcTo(pose: Pose, goal: Point, parts = 16) {
+  const [ahead, left] = toCar(pose, goal)
+  const turn = 2 * Math.atan2(left, ahead)
+  const chord = Math.hypot(ahead, left)
+  return Array.from({ length: parts + 1 }, (_, i): Point => {
+    const part = (turn * i) / parts
+    const reach =
+      Math.abs(turn) < 1e-6
+        ? (chord * i) / parts
+        : (chord * Math.sin(part / 2)) / Math.sin(turn / 2)
+    const heading = pose.phi + part / 2
+    return [
+      pose.x + reach * Math.cos(heading),
+      pose.y + reach * Math.sin(heading),
+    ]
+  })
+}
+
 /** Steering angle that drives the rear axle along a circle of this curvature. */
 export const steerFor = (curvature: number) =>
   clamp(Math.atan(WHEELBASE * curvature), -MAX_STEER, MAX_STEER)
@@ -126,6 +145,29 @@ export function cornerPath(before: number, radius: number, after: number) {
       })
   }
   return points
+}
+
+/** Path through these points along straight lines, for a plan that was recorded. */
+export function pathThrough(points: readonly Point[]) {
+  const path: PathPoint[] = []
+  let start = 0
+  for (let i = 1; i < points.length; i++) {
+    const [x, y] = points[i - 1]!
+    const [nextX, nextY] = points[i]!
+    const length = Math.hypot(nextX - x, nextY - y)
+    const phi = Math.atan2(nextY - y, nextX - x)
+    while (path.length * SPACING < start + length) {
+      const s = path.length * SPACING
+      path.push({
+        s,
+        x: x + (s - start) * Math.cos(phi),
+        y: y + (s - start) * Math.sin(phi),
+        phi,
+      })
+    }
+    start += length
+  }
+  return path
 }
 
 /**

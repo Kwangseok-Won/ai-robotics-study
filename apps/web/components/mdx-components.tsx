@@ -63,6 +63,7 @@ import { GraspWrenchHull } from "@workspace/widgets/grasp-wrench-hull"
 import { AutowareMap } from "@workspace/widgets/autoware-map"
 import { SteeringArc } from "@workspace/widgets/steering-arc"
 import { PursuitLab } from "@workspace/widgets/pursuit-lab"
+import { AutowareDrive } from "@workspace/widgets/autoware-drive"
 import { LqrStateWeights } from "@workspace/widgets/lqr-state-weights"
 import { HyperbolicDisks } from "@workspace/widgets/hyperbolic-disks"
 import { VanishingPoint } from "@workspace/widgets/vanishing-point"
@@ -348,6 +349,11 @@ export const mdxComponents: MDXComponents = {
   PursuitLab: () => (
     <div className="not-prose">
       <PursuitLab />
+    </div>
+  ),
+  AutowareDrive: () => (
+    <div className="not-prose">
+      <AutowareDrive />
     </div>
   ),
   LqrStateWeights: () => (

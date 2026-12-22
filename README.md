@@ -44,7 +44,7 @@ Modern Robotics(Northwestern University)와 Deep Learning(deeplearningbook.org)�
 - [점검 로봇의 디지털 트윈 실습](content/lessons/robot-digital-twin.mdx)에서는 원을 따라 움직이는 로봇의 위치와 진행 방향을 평면도와 두 가지 3D 보기에서 비교합니다.
 - [Gazebo에서 잰 벽이 RViz에서 어긋나는 이유](content/lessons/rviz-gazebo.mdx)에서는 센서 장착 위치를 25 cm 잘못 입력했을 때 RViz에 표시되는 벽의 위치가 어떻게 달라지는지 확인합니다. [PC 실습 안내](tools/rviz-gazebo/README.md)에 따라 ROS 2 Lyrical과 Gazebo Jetty로 같은 실험을 해 볼 수 있습니다.
 - [카트가 보이지 않으면 지나가도 될까요?](content/lessons/opennav.mdx)에서는 CVAT 주석과 CloudCompare의 Point Cloud를 Nav2 지도와 대조합니다. [PC 실습 자료](tools/opennav/README.md)로 같은 창고에서 경로를 계획할 수 있습니다.
-- [자율주행차는 앞바퀴를 얼마나 돌릴까요?](content/lessons/autoware.mdx)에서는 Autoware의 센서 데이터가 앞바퀴 각도가 되기까지를 따라갑니다. 보는 거리와 조향 지연, 바닥의 마찰을 바꾸며 모퉁이를 돕니다.
+- [자율주행차는 앞바퀴를 얼마나 돌릴까요?](content/lessons/autoware.mdx)에서는 Autoware의 센서 데이터가 앞바퀴 각도가 되기까지를 따라갑니다. 보는 거리와 조향 지연, 바닥의 마찰을 바꾸며 모퉁이를 돕니다. [기록 프로그램](tools/autoware/README.md)으로 실제 Autoware의 주행도 직접 기록할 수 있습니다.
 - [OSQP는 두 번째 명령을 왜 바꿀까요?](content/lessons/osqp.mdx)에서는 두 입력의 비용 곡면과 논문의 성능 그래프를 살펴봅니다. [공식 패키지 검산](tools/osqp/verify.py)과 [그림 수치 추출](tools/osqp/figures.py)도 따라 할 수 있습니다.
 - [마할라노비스 거리 실습](content/lessons/mahalanobis.mdx)에서는 같은 거리에서 발견한 표지 두 개 중 어느 쪽을 지도와 연결할지 오차 타원과 3D 확률밀도로 비교합니다.
 - [비유클리드 기하 실습](content/lessons/non-euclidean.mdx)에서는 회전 joint가 지날 수 있는 경로를 고르고, 구면·평면·쌍곡평면에서 만든 삼각형의 내각 합을 비교합니다.

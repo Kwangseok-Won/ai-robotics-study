@@ -129,6 +129,8 @@ const WIDGETS: Record<string, () => Promise<ComponentType>> = {
     (await import("../src/grasp-wrench-hull")).GraspWrenchHull,
   SteeringArc: async () => (await import("../src/steering-arc")).SteeringArc,
   PursuitLab: async () => (await import("../src/pursuit-lab")).PursuitLab,
+  AutowareDrive: async () =>
+    (await import("../src/autoware-drive")).AutowareDrive,
   HyperbolicDisks: async () =>
     (await import("../src/hyperbolic-disks")).HyperbolicDisks,
   VanishingPoint: async () =>

@@ -14,13 +14,13 @@ import {
   LOOKAHEAD_MAX,
   LOOKAHEAD_MIN,
   TICK,
+  arcTo,
   cornerPath,
   curvatureAt,
   lookaheadRule,
   nearestIndex,
   pathError,
   pursue,
-  toCar,
   type Point,
 } from "@workspace/kinematics/pure-pursuit"
 
@@ -29,6 +29,7 @@ import {
   DEG,
   FrictionFigure,
   Legend,
+  Playback,
   RadioChoices,
   RangeField,
   Verdict,
@@ -74,25 +75,6 @@ function drive(speed: number, lookahead: number | "rule", delay: Delay) {
     lookahead,
     compensate: delay === "compensated",
     ...(delay === "none" && { delay: 0, lag: 0 }),
-  })
-}
-
-/** Points on the circle that the car aims to drive, from the rear axle to the goal. */
-function aim(pose: { x: number; y: number; phi: number }, goal: Point) {
-  const [ahead, left] = toCar(pose, goal)
-  const turn = 2 * Math.atan2(left, ahead)
-  const chord = Math.hypot(ahead, left)
-  return Array.from({ length: 17 }, (_, i): Point => {
-    const part = (turn * i) / 16
-    const reach =
-      Math.abs(turn) < 1e-6
-        ? (chord * i) / 16
-        : (chord * Math.sin(part / 2)) / Math.sin(turn / 2)
-    const heading = pose.phi + part / 2
-    return at([
-      pose.x + reach * Math.cos(heading),
-      pose.y + reach * Math.sin(heading),
-    ])
   })
 }
 
@@ -142,7 +124,10 @@ function TopView({
         </g>
       )}
       <CarTop at={here} heading={now.phi} steer={now.steer} scale={SCALE} />
-      <polyline className="arc" points={svgPoints(aim(now.seen, now.goal))} />
+      <polyline
+        className="arc"
+        points={svgPoints(arcTo(now.seen, now.goal).map(at))}
+      />
       <circle className="goal" {...svgCircle(at(now.goal), 5.5)} />
       <g className="ruler">
         <path d="M20 40V34H120V40" />
@@ -483,7 +468,7 @@ export function PursuitLab() {
             predicted={delay === "compensated"}
             label={`위에서 본 직각 모퉁이와 차의 자취. ${fmt(now.t, 1)}초에 차는 경로의 ${side(now.error)}으로 ${fmt(Math.abs(now.error))} m 벗어나 있습니다. ${verdict}`}
           />
-          {controls}
+          <Playback>{controls}</Playback>
           <Legend
             items={[
               { tone: "muted", label: "계획한 경로", shape: "dash" },
@@ -532,40 +517,6 @@ export function PursuitLab() {
         .sum {
           margin: 0.35rem 0 0;
           font-variant-numeric: tabular-nums;
-        }
-        .layout :global(.mj-playback) {
-          max-width: 27rem;
-          margin: 0.5rem auto 0;
-        }
-        .layout :global(.mj-row) {
-          display: flex;
-          flex-wrap: wrap;
-          gap: 0.4rem;
-        }
-        .layout :global(.mj-row button) {
-          flex: 1 1 auto;
-          min-height: 2.5rem;
-          padding: 0 0.5rem;
-          border: 1px solid var(--fr-border);
-          border-radius: 0.375rem;
-          background: transparent;
-          color: inherit;
-          font: inherit;
-          cursor: pointer;
-        }
-        .layout :global(.mj-row .mj-key) {
-          border-color: var(--fr-accent);
-          background: color-mix(in srgb, var(--fr-accent) 16%, transparent);
-          font-weight: 600;
-        }
-        .layout :global(.mj-row button:disabled) {
-          opacity: 0.55;
-          cursor: default;
-        }
-        .layout :global(.mj-playback input) {
-          width: 100%;
-          margin: 0.6rem 0 0;
-          accent-color: var(--fr-accent);
         }
         @container (min-width: 640px) {
           .layout {

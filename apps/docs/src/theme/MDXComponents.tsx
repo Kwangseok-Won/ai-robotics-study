@@ -61,6 +61,7 @@ import { GraspWrenchHull } from "@workspace/widgets/grasp-wrench-hull"
 import { AutowareMap } from "@workspace/widgets/autoware-map"
 import { SteeringArc } from "@workspace/widgets/steering-arc"
 import { PursuitLab } from "@workspace/widgets/pursuit-lab"
+import { AutowareDrive } from "@workspace/widgets/autoware-drive"
 import { LqrStateWeights } from "@workspace/widgets/lqr-state-weights"
 import { HyperbolicDisks } from "@workspace/widgets/hyperbolic-disks"
 import { VanishingPoint } from "@workspace/widgets/vanishing-point"
@@ -209,6 +210,7 @@ export default {
   AutowareMap,
   SteeringArc,
   PursuitLab,
+  AutowareDrive,
   LqrStateWeights,
   HyperbolicDisks,
   VanishingPoint,

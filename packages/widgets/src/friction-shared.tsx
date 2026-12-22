@@ -425,6 +425,51 @@ export function RadioChoices<T extends string>({
   )
 }
 
+/** The playback controls of mj-shared.tsx in the look of these widgets. */
+export function Playback({ children }: { children: ReactNode }) {
+  return (
+    <div className="playback">
+      {children}
+      <style jsx>{`
+        .playback {
+          max-width: 27rem;
+          margin: 0.5rem auto 0;
+        }
+        .playback :global(.mj-row) {
+          display: flex;
+          flex-wrap: wrap;
+          gap: 0.4rem;
+        }
+        .playback :global(.mj-row button) {
+          flex: 1 1 auto;
+          min-height: 2.5rem;
+          padding: 0 0.5rem;
+          border: 1px solid var(--fr-border);
+          border-radius: 0.375rem;
+          background: transparent;
+          color: inherit;
+          font: inherit;
+          cursor: pointer;
+        }
+        .playback :global(.mj-row .mj-key) {
+          border-color: var(--fr-accent);
+          background: color-mix(in srgb, var(--fr-accent) 16%, transparent);
+          font-weight: 600;
+        }
+        .playback :global(.mj-row button:disabled) {
+          opacity: 0.55;
+          cursor: default;
+        }
+        .playback :global(input) {
+          width: 100%;
+          margin: 0.6rem 0 0;
+          accent-color: var(--fr-accent);
+        }
+      `}</style>
+    </div>
+  )
+}
+
 /* -------------------------------- Readouts -------------------------------- */
 
 /** Colours of the custom properties, for legends and verdicts. */

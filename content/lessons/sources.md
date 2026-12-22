@@ -544,8 +544,9 @@ Taylor Howell, Nimrod Gileadi, Saran Tunyasuvunakool, Kevin Zakka, Tom Erez, Yuv
   - EKF 문서는 카이제곱 분포로 정한 한계 49.5와 46.1을 마할라노비스 거리에 적용한다고 설명합니다. 이 값은 거리의 제곱에 쓰는 한계입니다. 코드도 제곱하지 않은 거리와 비교하므로 실제로는 훨씬 먼 관측까지 받아들입니다. 표준편차가 0.1 m일 때 한 방향의 한계는 0.70 m여야 하지만 코드에서는 4.95 m입니다.
   - [차량 정보 문서](https://autowarefoundation.github.io/autoware_core/main/common/autoware_vehicle_info_utils/)의 최소 회전 반지름 예 3.253 m와 4.253 m는 앞뒤 바퀴 축 사이의 거리가 2.74 m일 때의 값입니다. 기본 차량의 2.79 m로 계산하면 3.312 m와 4.331 m입니다.
   - Core의 [simple_pure_pursuit 코드](https://github.com/autowarefoundation/autoware_core/blob/main/control/autoware_simple_pure_pursuit/src/simple_pure_pursuit.cpp)는 `base_link`에서 축간거리의 절반만큼 뒤로 물러난 점을 뒷바퀴 축으로 씁니다. `base_link`가 이미 뒷바퀴 축에 있으므로 기준점이 어긋납니다. 수업은 Universe의 `autoware_pure_pursuit`를 따릅니다.
-- 가져오는 방법: 2026년 12월 22일 클라우드 세션에서 curl로 받았습니다. 첫 주소는 `main/home/`으로 이동합니다. 모든 페이지는 주소 뒤에 `index.md`를 붙이면 Markdown으로도 받을 수 있지만 그림이 빠집니다. 코드와 설정 파일은 raw.githubusercontent.com에서 받았습니다.
-- 계획 시뮬레이션의 명령은 문서와 저장소의 파일에서 옮겼고, 이 저장소를 만들면서 실행하지는 않았습니다.
+- 가져오는 방법: 2026년 12월 22일 클라우드 세션에서 curl로 받았습니다. 첫 주소는 `main/home/`으로 이동합니다. 모든 페이지는 주소 뒤에 `index.md`를 붙이면 Markdown으로도 받을 수 있지만 그림이 빠집니다. 코드와 설정 파일은 raw.githubusercontent.com에서, 예제 지도는 autoware-files.s3.us-west-2.amazonaws.com에서 받았습니다. 지도의 SHA-256 값은 [설치 스크립트](https://github.com/autowarefoundation/autoware/blob/2.0.0/ansible/roles/demo_artifacts/tasks/main.yaml)에 적힌 값과 같았습니다.
+- 실행한 것: 2026년 12월 22일에 공식 이미지 `universe-jazzy-2.0.0`으로 계획 시뮬레이션을 켜고 수업의 명령을 처음부터 끝까지 따라 했습니다. Ubuntu 24.04 클라우드 컨테이너에서 가상 화면으로 실행했습니다. 이 환경에서만 `privileged`를 끄고 네트워크를 끊었으며, 대신 수신 버퍼의 한도를 미리 높였습니다. 실습 1의 토픽 15개 중 14개가 같은 이름과 형식으로 흐르는 것도 확인했습니다. 나머지 `/sensing/vehicle_velocity_converter/twist_with_covariance`는 실제 센서가 없는 계획 시뮬레이션에는 나오지 않습니다.
+- 주행 기록: [기록 프로그램](https://github.com/Kwangseok-Won/ai-robotics-study/blob/main/tools/autoware/README.md)으로 MPC와 pure pursuit를 네 번씩 달렸고, 그중 속력이 비슷한 두 주행을 실습 4에 썼습니다. 가장 큰 조향 명령은 MPC가 15.9\~16.0°, pure pursuit가 19.3\~19.7°였습니다. 기록에는 차의 위치와 각도, 제어기가 따라가던 길만 담았습니다. 지도의 차선은 옮기지 않았습니다.
 
 ### www.ri.cmu.edu
 
