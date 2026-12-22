@@ -1,6 +1,6 @@
 # HANDOFF
 
-마지막 갱신: 2026-12-22 KST. 작업자: Claude Code 클라우드 세션.
+마지막 갱신: 2026-12-23 KST. 작업자: Claude Code 클라우드 세션.
 
 ## Autoware로 배우는 자동차의 조향 (2026-12-22)
 
@@ -185,6 +185,31 @@ GNU Octave 9.4.0과 Scilab 2024.1.0의 실행 결과가 일치했습니다. 두 
 
 학습자가 지정한 표기 Scene, joint, End-effector를 용어집과 수업 화면에 반영했습니다. YOLO 수업에 로봇 비전의 카메라 실습, Modern Robotics 그림 2.13, 4.12, 6.1과 연습문제 4.2의 조건을 넣었습니다. 두 사이트를 GitHub Pages 경로로 빌드했고, Chromium에서 너비 390 px와 1280 px로 그림 로딩과 카메라 조작을 확인했습니다. 테스트 133개를 통과했습니다. 변경 사항은 클라우드 작업 브랜치에 있습니다.
 
+## Codex에게 넘긴 일: 새 수업 다섯 개의 Python 예제 (2026-12-23)
+
+Pyodide로 실행하는 Python 예제는 Codex가 만듭니다(82번). 대상은 81번의 새 수업 다섯 개입니다. 수업의 나머지 부분은 Claude Code가 만듭니다. 수업 본문이 브랜치 `claude/keen-davinci-l8if32`에 올라온 뒤에 시작합니다. 그때 이 절에 수업마다 계산할 것과 출력할 값을 적습니다.
+
+Codex에게 할 말: `HANDOFF.md의 "Codex에게 넘긴 일"을 읽고 진행해 줘`
+
+| 수업                               | 만들 파일                                       | 상태              |
+| ---------------------------------- | ----------------------------------------------- | ----------------- |
+| 라그랑주 역학                      | `content/lessons/code/lagrangian-mechanics.py`  | 본문을 기다립니다 |
+| 해밀턴 역학                        | `content/lessons/code/hamiltonian-mechanics.py` | 본문을 기다립니다 |
+| 오일러 경로와 해밀턴 경로          | `content/lessons/code/eulerian-path.py`         | 본문을 기다립니다 |
+| 흐름의 오일러 관점과 라그랑주 관점 | `content/lessons/code/flow-descriptions.py`     | 본문을 기다립니다 |
+| CHOMP                              | `content/lessons/code/chomp.py`                 | 본문을 기다립니다 |
+
+순서는 다음과 같습니다. 예제를 넣는 방법과 실행 한도는 [README 2.7절](README.md#27-브라우저에서-python-예제-실행)에 있습니다.
+
+1. `claude/keen-davinci-l8if32`의 최신 커밋에서 브랜치 `codex/python-examples`를 만듭니다.
+2. `.py` 파일을 25\~60줄로 씁니다. 패키지는 NumPy만 씁니다. 학습자가 바꾸는 값은 맨 위의 한 줄에 둡니다. 이름, 주석, 출력은 영어로 씁니다.
+3. 수업의 `## GNU Octave와 Scilab으로 확인하기` 바로 앞에 `## Python으로 직접 실행하기`를 넣습니다. 무엇을 계산하는지, 어느 줄을 바꾸면 무엇이 달라지는지 쓰고 코드 블록을 둡니다. 코드 블록은 `.py` 파일과 글자까지 같아야 합니다. [Autoware 수업](content/lessons/autoware.mdx#python)이 본보기입니다.
+4. `packages/widgets/test/python.test.mjs`에서 수업 이름이 적힌 주석을 찾아 시험 한 줄로 바꿉니다. 수업 이름, 바꾼 줄, 바꾸기 전과 뒤의 출력을 적습니다.
+5. `pnpm --filter @workspace/widgets test`, `python3 tools/lessons/check_tildes.py`, `pnpm format:check`를 실행합니다. 두 사이트의 개발 서버에서 **실행**을 눌러 출력을 확인합니다. 화면 폭 390 px에서도 봅니다.
+6. 커밋하고 `codex/python-examples`를 올립니다. 81번 세션이 이 브랜치를 합칩니다.
+
+예제가 들어올 때까지 `search-index.test.mjs`의 시험 두 개와 `lesson-code.test.tsx`의 시험 한 개가 실패합니다. 수업마다 Python 예제가 있는지 확인하는 시험입니다. 이 상태로는 main에 합치지 않습니다.
+
 ## 진행 중인 요청
 
 학습자가 2026-12-04 오전에 다음을 요청했습니다.
@@ -346,8 +371,12 @@ GNU Octave 9.4.0과 Scilab 2024.1.0의 실행 결과가 일치했습니다. 두 
     - 해밀턴 역학: <https://en.wikipedia.org/wiki/Hamiltonian_mechanics>, <https://www.mit.edu/~ashrstnv/hamiltonian.html>, [MIT 8.223 강의 15](https://ocw.mit.edu/courses/8-223-classical-mechanics-ii-january-iap-2017/09ab68ae8e7987debc025892e00c0f1f_MIT8_223IAP17_Lec15.pdf), [MIT 18.013A 16.3절](https://ocw.mit.edu/ans7870/18/18.013a/textbook/HTML/chapter16/section03.html), [Tatum 14장](<https://phys.libretexts.org/Bookshelves/Classical_Mechanics/Classical_Mechanics_(Tatum)/14:_Hamiltonian_Mechanics>). Hermes에게 위임: <https://astro.pas.rochester.edu/~aquillen/ast233/lectures/ham1.pdf>
     - 오일러 경로와 오일러 관점: <https://en.wikipedia.org/wiki/Eulerian_path>, <https://discrete.openmathbooks.org/dmoi2/sec_paths.html>, <https://en.wikipedia.org/wiki/Lagrangian_and_Eulerian_specification_of_the_flow_field>, [MIT RES.12-001 글 1](https://ocw.mit.edu/courses/res-12-001-topics-in-fluid-dynamics-fall-2024/mitres_12_001_f24_essay1_pt1.pdf), [Doerr와 Levasseur 9.4절](<https://math.libretexts.org/Bookshelves/Combinatorics_and_Discrete_Mathematics/Applied_Discrete_Structures_(Doerr_and_Levasseur)/09:_Graph_Theory/9.04:_Traversals-_Eulerian_and_Hamiltonian_Graphs>)
     - CHOMP: [MoveIt 1 문서](https://docs.ros.org/en/melodic/api/moveit_tutorials/html/doc/chomp_planner/chomp_planner_tutorial.html), [MoveIt 2 문서](https://moveit.picknik.ai/main/doc/how_to_guides/chomp_planner/chomp_planner_tutorial.html)
+82. Pyodide가 필요한 작업을 Codex 에이전트에게 넘깁니다. 학습자 원문: "to-do: pyodide가 필요한 작업은 codex 에이전트에게 인계".
 
 ## 상태
+
+- 82번: 81번의 새 수업 다섯 개에서 Python 예제를 떼어 Codex에게 넘깁니다. 할 일은 위의 "Codex에게 넘긴 일" 절에 있습니다. 앞으로 만드는 수업의 Python 예제도 같은 방법으로 넘깁니다.
+  - 순서: Claude Code가 수업 본문을 올리고 값을 적습니다. 그다음 PC의 Codex CLI를 시작합니다. 2026-12-23 00:54 KST에 PC는 연결되어 있지 않았습니다.
 
 - 81번: 진행 중입니다. 2026-12-22 23:58 KST에 Claude Code 클라우드 세션이 시작했습니다. 브랜치는 `claude/keen-davinci-l8if32`입니다.
   - 주소 18개를 열어 보았습니다. 16개는 클라우드에서 열립니다. Hermes에게 맡긴 두 PDF는 클라우드에서 열리지 않습니다. `www.ks.uiuc.edu`는 연결을 끊고, `astro.pas.rochester.edu`는 404를 돌려줍니다.

@@ -82,7 +82,7 @@ export const chomp: Experiment = {
           kind: "joint" as const,
         })),
       ],
-      result: `기둥에 닿는 점 ${touching}개 / ${points}개 · 가운데 자세와 기둥 사이 ${gap(pose)}`,
+      result: `기둥에 닿는 점 ${touching}개 / ${points}개 · 가운데 자세에서 팔과 기둥 사이: ${gap(pose)}`,
     }
   },
 }
