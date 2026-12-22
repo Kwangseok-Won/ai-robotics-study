@@ -365,6 +365,14 @@ pnpm test
 
 `make_lqg_fixtures.m`은 측정값, 센서 표준편차, 입력 가중치를 바꾼 30가지 경우를 최소제곱법으로 풉니다. Modern Robotics의 `EulerStep`으로 다음 각도 오차를 구합니다. 결과는 `packages/kinematics/fixtures/lqg.json`에 기록합니다.
 
+원문의 그림을 계산해서 다시 그린 실습의 기준값은 다음 명령으로 만듭니다. 결과는 같은 폴더의 JSON 파일에 기록합니다. 예를 들어 `make_newton_ik_fixtures.m`은 `newton-ik.json`을 씁니다. 숫자를 `%.17g`로 직접 쓰므로 `jsonencode`의 문제를 받지 않습니다. 지금 파일은 클라우드의 Octave 8.4.0으로 만들었습니다. 이 PC에서 다시 만들어 비교합니다(HANDOFF.md 다음 단계 42번).
+
+```bash
+for name in bearing door_corridor glued_patches graph_search hyperbolic_disks iou_shift lqr_figures newton_ik pole_crossing potential_traps range_distribution slam_graph stereo_triangles vanishing_point; do
+  "$OCTAVE" --no-gui --quiet "packages/kinematics/fixtures/make_${name}_fixtures.m"
+done
+```
+
 ### 3.1 수업 4의 Python 예제(`apps/yolo-arm`)
 
 MuJoCo로 탁자, 로봇 팔, 물체, 고정 카메라를 그리고, 카메라 image에 COCO로 학습한 Ultralytics YOLO26s를 적용합니다. 찾은 box의 중심을 탁자 위의 점으로 되돌리고, 역기구학으로 joint 값을 구해 팔을 그 점에 보냅니다. 준비물은 uv(https://docs.astral.sh/uv/)입니다. uv가 Python 3.13과 패키지를 프로젝트 폴더의 `.venv`에 설치합니다.

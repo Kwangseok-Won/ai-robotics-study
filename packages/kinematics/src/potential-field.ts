@@ -8,9 +8,24 @@ export const fieldRange = 1.5
 export const fieldGoalX = 8.1
 export const fieldCenterX = 4
 
-/** Quadratic goal potential and finite-range obstacle potentials (MR §10.6.1). */
-export function potentialAt([x, y]: FieldPoint, gap: number, goalY: number) {
-  const dx = fieldGoalX - x
+/** A round obstacle. */
+export interface Disk {
+  readonly center: FieldPoint
+  readonly radius: number
+}
+
+/**
+ * Quadratic goal potential and obstacle potentials (MR §10.6.1). An obstacle acts up
+ * to `range` from its edge. Without a limit (Infinity) its potential is equation
+ * (10.3), k / (2 d^2) with k = 0.3.
+ */
+export function diskField(
+  [x, y]: FieldPoint,
+  [goalX, goalY]: FieldPoint,
+  disks: readonly Disk[],
+  range: number = fieldRange
+) {
+  const dx = goalX - x
   const dy = goalY - y
   const attraction: FieldPoint = [0.2 * dx, 0.2 * dy]
   let potential = 0.1 * (dx * dx + dy * dy)
@@ -18,30 +33,42 @@ export function potentialAt([x, y]: FieldPoint, gap: number, goalY: number) {
   let rx = 0
   let ry = 0
 
-  const height = fieldRadius + gap / 2
-  for (const cy of [height, -height]) {
-    const u = x - fieldCenterX
-    const v = y - cy
-    const radius = Math.hypot(u, v)
-    const d = radius - fieldRadius
+  for (const { center, radius } of disks) {
+    const u = x - center[0]
+    const v = y - center[1]
+    const fromCenter = Math.hypot(u, v)
+    const d = fromCenter - radius
     // Subtracting the center from a boundary point (e.g. 4.9 - 4) can
     // leave a few ulps of apparent clearance at this coordinate scale.
     if (d <= Number.EPSILON * fieldCenterX) {
-      throw new RangeError("The field is defined outside both disks.")
+      throw new RangeError("The field is defined outside the disks.")
     }
     clearance = Math.min(clearance, d)
-    if (d >= fieldRange) continue
+    if (d >= range) continue
 
     // The negative radial derivative points along the outward unit normal.
-    const excess = 1 / d - 1 / fieldRange
+    const excess = 1 / d - 1 / range
     potential += 0.15 * excess ** 2
     const magnitude = (0.3 * excess) / (d * d)
-    rx += magnitude * (u / radius)
-    ry += magnitude * (v / radius)
+    rx += magnitude * (u / fromCenter)
+    ry += magnitude * (v / fromCenter)
   }
   const repulsion: FieldPoint = [rx, ry]
   const force: FieldPoint = [attraction[0] + rx, attraction[1] + ry]
   return { potential, attraction, repulsion, force, clearance }
+}
+
+/** The field of the lesson's first exercise: two disks with a gap between them. */
+export function potentialAt(q: FieldPoint, gap: number, goalY: number) {
+  const height = fieldRadius + gap / 2
+  return diskField(
+    q,
+    [fieldGoalX, goalY],
+    [height, -height].map((y) => ({
+      center: [fieldCenterX, y],
+      radius: fieldRadius,
+    }))
+  )
 }
 
 /** Forward Euler on q' = -grad P for the lesson's discrete settings. */

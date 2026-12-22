@@ -66,7 +66,7 @@ description: 수업을 만들 때 참고한 사이트를 도메인별로 모으�
   ![그림 6.1(b). 두 링크와 목표점까지의 선분이 이루는 삼각형에 밑동의 각 α, 팔꿈치 안쪽 각 β, 목표 방향각 γ가 표시되어 있습니다.](../../packages/widgets/src/modern-robotics/figure-6-1b.webp "figure:6.1")
   ![뉴턴 방법의 첫 단계에서 θ₀에 그은 접선이 가로축과 만나는 점을 다음 추정값 θ₁로 정합니다. 공개본은 반복 횟수를 아래 첨자로 표시합니다.](../../packages/widgets/src/modern-robotics/figure-6-7.webp "figure:6.7")
 
-- 강의 사이트: modernrobotics.northwestern.edu의 영상 페이지마다 영상의 대본(transcript)이 있습니다. 수업 4는 [6.2절 Part 2 페이지](https://modernrobotics.northwestern.edu/nu-gm-book-resource/6-2-numerical-inverse-kinematics-part-2-of-2/)를 링크합니다. 대본은 수치 역기구학을 "a 4-joint RRRP arm"에 적용하고, 4번 반복한 뒤 남은 오차가 눈에 보이지 않는다고 말합니다. 이 팔을 SCARA라고 부르지는 않습니다. 2026년 12월 6일 클라우드 세션에서 curl로 받았습니다.
+- 강의 사이트: modernrobotics.northwestern.edu의 영상 페이지마다 영상의 대본(transcript)이 있습니다. 수업 4는 [6.2절 Part 2 페이지](https://modernrobotics.northwestern.edu/nu-gm-book-resource/6-2-numerical-inverse-kinematics-part-2-of-2/)를 링크합니다. 대본은 수치 역기구학을 "a 4-joint RRRP arm"에 적용하고, 4번 반복한 뒤 남은 오차가 눈에 보이지 않는다고 말합니다. 이 팔을 SCARA라고 부르지는 않습니다. 2026년 12월 6일 클라우드 세션에서 curl로 받았습니다. 수업 4의 `NewtonIkSteps`는 이 반복을 수업의 팔로 다시 계산합니다(2026년 12월 22일). 대본에는 링크의 길이와 joint 값이 없어 수업의 값을 썼습니다.
 - 틀린 곳: 6장에서 찾은 세 곳이고, 두 정오표 모두에 없습니다(2026년 12월 6일 확인). 앞의 두 곳은 쪽 그림에서 문장을 확인했습니다.
   - 2017년판 221쪽(개정판 219쪽)의 "If $x^2 + y^2$ lies outside the range $[L_1 - L_2, L_1 + L_2]$ then no solution exists."는 길이의 제곱을 길이와 비교합니다. 219쪽이 적은 workspace의 반지름과 맞추면, $\sqrt{x^2 + y^2}$가 이 범위 밖에 있을 때 해가 없습니다. $L_1 < L_2$이면 안쪽 반지름이 $L_2 - L_1$이므로 $|L_1 - L_2| \le \sqrt{x^2 + y^2} \le L_1 + L_2$로 씁니다. 수업 4는 근호를 넣어 적고 이 문장을 경고 상자에 실었습니다.
   - 6.5절 Summary(2017년판 235쪽, 개정판 233쪽)는 반복식을 $\dot\theta^{i+1} = \theta^i + J^\dagger(\theta^i)\mathcal{V}$로 적었습니다. 왼쪽의 점(dot)이 잘못 들어갔습니다. 230\~231쪽과 부록 A는 $\theta^{i+1}$로 씁니다.
@@ -83,7 +83,7 @@ description: 수업을 만들 때 참고한 사이트를 도메인별로 모으�
 
   ![차체 중심에서 왼쪽과 오른쪽 바퀴까지의 거리는 각각 d입니다. 두 바퀴는 차체의 x축을 따라 앞으로 구릅니다.](../../packages/widgets/src/modern-robotics/figure-13-22.webp "figure:13.22")
 
-- [가상 퍼텐셜 필드 실습](/lessons/virtual-potential-fields)은 [10.6절 영상과 대본](https://modernrobotics.northwestern.edu/nu-gm-book-resource/10-6-virtual-potential-fields/)(5분 9초)과 [2017년판 386\~392쪽](https://hades.mech.northwestern.edu/images/7/7f/MR.pdf#page=404)(PDF 404\~410쪽)을 따릅니다. 영상 페이지의 HTML을 읽고 두 판의 PDF에서 10.6절 전체를 대조했습니다. 388쪽 그림 10.21은 세 장애물의 예입니다. 수업에서는 장애물을 둘로 줄이고 389쪽 식 (10.5) 아래의 영향 범위가 있는 퍼텐셜을 씁니다.
+- [가상 퍼텐셜 필드 실습](/lessons/virtual-potential-fields)은 [10.6절 영상과 대본](https://modernrobotics.northwestern.edu/nu-gm-book-resource/10-6-virtual-potential-fields/)(5분 9초)과 [2017년판 386\~392쪽](https://hades.mech.northwestern.edu/images/7/7f/MR.pdf#page=404)(PDF 404\~410쪽)을 따릅니다. 영상 페이지의 HTML을 읽고 두 판의 PDF에서 10.6절 전체를 대조했습니다. 388쪽 그림 10.21은 세 장애물의 예입니다. 수업에서는 장애물을 둘로 줄이고 389쪽 식 (10.5) 아래의 영향 범위가 있는 퍼텐셜을 씁니다. 2026년 12월 22일에는 영상에 나오는 두 경로를 계산으로 다시 만들었습니다. 영상 화면은 싣지 않았습니다. 원 세 개는 그림 10.21과 비슷하게 새로 놓았고 장애물의 높이는 387쪽 식 (10.3)으로 구했습니다.
 
   ![왼쪽에 작은 원 두 개, 오른쪽 아래에 큰 원 하나가 있습니다. 가운데 더하기 기호가 목표입니다. 퍼텐셜의 높이, 등고선과 힘의 방향을 비교하면 작은 원 두 개 왼쪽에도 주변보다 낮은 곳이 보입니다.](../../packages/widgets/src/modern-robotics/figure-10-21.webp "figure:10.21")
 
@@ -109,7 +109,7 @@ description: 수업을 만들 때 참고한 사이트를 도메인별로 모으�
   ![가운데 목표 칸의 점수는 0입니다. 회색 장애물을 피해 상하좌우로 움직일 때 목표까지 필요한 최소 걸음 수가 각 칸에 적혀 있습니다.](../../packages/widgets/src/modern-robotics/figure-10-11.webp "figure:10.11")
 
 - 수업 5, 6의 Scene: 그림 10.2의 장애물 A, B, C는 삼각형입니다. 수업 5, 6은 원판 장애물을 그리는 Illinois ECE 470 20강을 따랐습니다. 그래서 C-Space 장애물의 모양과 격자점의 개수는 수업의 Scene에서 잰 값이고, 교재 그림과 비교하지 않습니다.
-- 수업 5, 6의 영상: 2.3.1절(4분 36초), 2.3.2절(3분 51초), 10.2.1절(4분 43초), 10.2.3절(2분 24초), 10.2.4절(9분 25초), 10.4절(4분 25초)입니다. 강의 사이트의 영상 페이지에는 길이가 없어서 2026년 12월 7일에 YouTube의 lengthSeconds 값을 적었습니다. 10.2.1절 영상은 그림 10.2의 연결 성분 세 개가 가장자리를 붙여 어떻게 이어지는지 설명합니다. 10.2.1절 페이지의 주소는 `10-2-c-space-obstacles/`이고 제목은 "10.2.1."로 시작합니다. 2.3.1절 영상은 위상이 같다는 것을 "smoothly deformed"로 말하고, 교재는 "continuously deformed"로 씁니다. 수업은 교재의 정의를 씁니다.
+- 수업 5, 6의 영상: 2.3.1절(4분 36초), 2.3.2절(3분 51초), 10.2.1절(4분 43초), 10.2.3절(2분 24초), 10.2.4절(9분 25초), 10.4절(4분 25초)입니다. 강의 사이트의 영상 페이지에는 길이가 없어서 2026년 12월 7일에 YouTube의 lengthSeconds 값을 적었습니다. 10.2.1절 영상은 그림 10.2의 연결 성분 세 개가 가장자리를 붙여 어떻게 이어지는지 설명합니다. 10.2.1절 페이지의 주소는 `10-2-c-space-obstacles/`이고 제목은 "10.2.1."로 시작합니다. 2.3.1절 영상은 위상이 같다는 것을 "smoothly deformed"로 말하고, 교재는 "continuously deformed"로 씁니다. 수업은 교재의 정의를 씁니다. 2026년 12월 22일에 `AStarSteps`는 10.2.4절 대본의 탐색을, `PoleCrossing`은 2.3.2절 대본과 27쪽의 설명을 다시 계산했습니다. 10.2.4절 대본은 엣지 비용 일곱 개와 휴리스틱을 말하고 노드 2와 3 사이의 비용은 말하지 않습니다. 이 비용은 수업에서 12로 정했습니다. `GluedPatches`는 26쪽의 표 2.2를 다시 그렸습니다.
 
   ![2R 로봇 팔이 삼각형 장애물 A, B, C를 피하는 동안의 자세와 두 joint 각도로 그린 C-Space의 경로가 같은 번호로 이어집니다.](../../packages/widgets/src/modern-robotics/figure-10-2.webp "figure:10.2")
 
@@ -234,6 +234,7 @@ description: 수업을 만들 때 참고한 사이트를 도메인별로 모으�
 | [Spherical coordinate system](https://en.wikipedia.org/w/index.php?title=Spherical_coordinate_system&oldid=1383917922)                                | 1383917922 (2026-11-05) | 구면좌표  |
 | [Mahalanobis distance](https://en.wikipedia.org/w/index.php?title=Mahalanobis_distance&oldid=1366599290)                                              | 1366599290 (2026-07-29) | 거리 실습 |
 | [Hyperbolic triangle](https://en.wikipedia.org/w/index.php?title=Hyperbolic_triangle&oldid=1390067861)                                                | 1390067861 (2026-12-07) | 기하 실습 |
+| [Poincaré disk model](https://en.wikipedia.org/w/index.php?title=Poincar%C3%A9_disk_model&oldid=1334133907)                                           | 1334133907 (2026-01-21) | 기하 실습 |
 
 - [MuJoCo 실습](/lessons/mujoco-wasm)의 _MuJoCo_ 문서는 2026년 12월 18일에 curl로 본문과 참고문헌을 끝까지 확인했습니다. [구조](https://en.wikipedia.org/w/index.php?title=MuJoCo&oldid=1391433616#Architecture)와 [수치 적분](https://en.wikipedia.org/w/index.php?title=MuJoCo&oldid=1391433616#Numerical_integration)을 참고했습니다. 요약 상자의 안정판 3.14.0은 이전 버전입니다. 실습은 공식 npm 배포본 4.2.0을 씁니다.
 - [극좌표 실습](/lessons/polar-coordinates)의 _Polar coordinate system_ 문서는 2026년 12월 18일에 curl로 받아 본문과 TeX 수식을 끝까지 검토했습니다. [변환 절](https://en.wikipedia.org/w/index.php?title=Polar_coordinate_system&oldid=1382008000#Converting_between_polar_and_Cartesian_coordinates)의 첫 문장에서 사인과 코사인의 순서가 바뀌었습니다. 바로 아래 식 $x=r\cos\varphi$, $y=r\sin\varphi$가 맞습니다. 면적 배율은 부호 있는 반지름까지 허용할 경우 $|r|$입니다. 미분기하 절의 $\cos\delta\approx1-\delta^2/2$는 2차 근사입니다. 속도와 반지름 방향의 단위벡터를 외적하면 두 방향이 직교할 때만 크기가 1입니다.
@@ -248,6 +249,7 @@ description: 수업을 만들 때 참고한 사이트를 도메인별로 모으�
 - 2026년 12월 17일(UTC)에 두 문서의 HTML을 curl로 받았습니다. lxml로 본문과 수식의 TeX 원문을 추출해 끝까지 읽었습니다. 두 변의 길이를 $a=b=r$, 그 사이의 각을 $C=\pi/2$, 맞은편 변의 길이를 $c$로 놓습니다. 두 밑각은 $A=B$입니다.
   - _Spherical trigonometry_ 문서의 [직각 구면삼각형에 대한 네이피어 법칙](https://en.wikipedia.org/w/index.php?title=Spherical_trigonometry&oldid=1388600249#Napier%27s_rules_for_right_spherical_triangles) (R1)과 (R8)은 단위 구면에서 $\cos c=\cos^2r$과 $\cos A=\sin A\cos r$을 줍니다. 따라서 $\cot A=\cos r$입니다. [Area and spherical excess](https://en.wikipedia.org/w/index.php?title=Spherical_trigonometry&oldid=1388600249#Area_and_spherical_excess)의 지라르 정리에 따라 넓이는 $A+B+C-\pi$입니다. Cosine rules 절에서 평면의 식에 가까워지는 조건을 “small interior angles”라고 썼습니다. 실제 조건은 같은 절의 바로 다음 식처럼 구의 반지름에 비해 세 변이 짧은 것입니다. 세 내각이 모두 0에 가까워질 수는 없습니다.
   - _Hyperbolic triangle_ 문서의 [Trigonometry of right triangles](https://en.wikipedia.org/w/index.php?title=Hyperbolic_triangle&oldid=1390067861#Trigonometry_of_right_triangles)에서 곡률 $-1$일 때 $\cosh c=\cosh^2r$, $\tan A=\tanh r/\sinh r$입니다. 쌍곡탄젠트의 정의를 대입하면 $\tan A=1/\cosh r$입니다. [Area](https://en.wikipedia.org/w/index.php?title=Hyperbolic_triangle&oldid=1390067861#Area) 절에서 넓이는 $\pi-A-B-C$입니다. 두 공간 모두 넓이를 구할 때 각은 라디안으로 나타냅니다. 이 절의 식과 별도로 [Standardized Gaussian curvature](https://en.wikipedia.org/w/index.php?title=Hyperbolic_triangle&oldid=1390067861#Standardized_Gaussian_curvature) 절에서 $R=1/\sqrt{-K}$를 대입해 넓이를 확인했습니다.
+  - _Poincaré disk model_ 문서는 2026년 12월 22일에 curl로 받아 끝까지 읽었습니다. [Relation to the Klein disk model](https://en.wikipedia.org/w/index.php?title=Poincar%C3%A9_disk_model&oldid=1334133907#Relation_to_the_Klein_disk_model) 절에 따르면 클라인 원판의 측지선은 곧은 현이고, 두 원판의 측지선은 경계의 같은 두 점을 지납니다. `HyperbolicDisks`가 이 절의 식을 씁니다.
 
 - Robotics 문서는 학습자가 2026년 12월 5일에 보충 자료로 추가했습니다. 로봇공학 전체를 개관하는 문서입니다. 로봇 설계의 네 요소(power source, mechanical construction, control system, software), 응용 분야, 고용 문제, 연구 분야를 다룹니다. 수업 1의 더 읽을거리에 넣었습니다. 수업 2(행렬 지수)와 직접 이어지는 내용은 없습니다.
 - 틀린 곳: Robotics 문서의 Research 절은 기구학과 동역학의 용어를 교재와 다르게 설명합니다. 이 문단은 수업에 옮기지 않습니다.
@@ -360,7 +362,7 @@ description: 수업을 만들 때 참고한 사이트를 도메인별로 모으�
 
 ### digitalcommons.unl.edu
 
-- Alisa Favinger, [The Polar Coordinate System](https://digitalcommons.unl.edu/mathmidexppap/12/), University of Nebraska-Lincoln, MAT Exam Expository Papers 12, 2008년 7월. 지도교수는 Jim Lewis입니다. 학위 과정의 해설 자료로 DOI나 arXiv 번호는 기재되어 있지 않습니다. 2026년 12월 18일에 curl로 받아 pdftotext와 pdftoppm으로 [원문 30쪽](https://digitalcommons.unl.edu/cgi/viewcontent.cgi?article=1011&context=mathmidexppap)을 확인했습니다. 인쇄 쪽 번호가 도중에 4로 돌아가므로 뷰어 쪽을 씁니다. 그림 전재 허락을 확인할 수 없어 좌표와 벽을 직접 계산해 SVG와 3D 모형으로 그렸습니다.
+- Alisa Favinger, [The Polar Coordinate System](https://digitalcommons.unl.edu/mathmidexppap/12/), University of Nebraska-Lincoln, MAT Exam Expository Papers 12, 2008년 7월. 지도교수는 Jim Lewis입니다. 학위 과정의 해설 자료로 DOI나 arXiv 번호는 기재되어 있지 않습니다. 2026년 12월 18일에 curl로 받아 pdftotext와 pdftoppm으로 [원문 30쪽](https://digitalcommons.unl.edu/cgi/viewcontent.cgi?article=1011&context=mathmidexppap)을 확인했습니다. 인쇄 쪽 번호가 도중에 4로 돌아가므로 뷰어 쪽을 씁니다. 그림 전재 허락을 확인할 수 없어 좌표와 벽을 직접 계산해 SVG와 3D 모형으로 그렸습니다. 2026년 12월 22일에는 항법 예의 규칙에 맞춰 방위각을 월드 각도로 바꾸는 그림을 계산해 추가했습니다. 이날 클라우드에서는 Cloudflare 확인 화면(HTTP 403)이 나와 원문을 다시 열지 못했습니다.
 - [극좌표 실습](/lessons/polar-coordinates)에 5쪽과 6쪽의 같은 점, 11쪽의 직선과 사분면, 27쪽과 28쪽의 항법 예를 반영했습니다. 웹 초록의 각도 환산식에는 분수선이 빠져 있습니다. 7쪽의 음의 반지름 표기에서 각도는 $\theta+(2n+1)\pi$이며 $n=0$도 허용합니다. 12쪽과 13쪽에서 $r\ge0$으로 제한하고 각도를 고정하면 반직선입니다.
 - 17쪽과 18쪽의 $\tan76^\circ$는 약 4.01078입니다. 20쪽 렘니스케이트 식은 $\cos(2\theta)$를 써야 합니다. 23쪽과 24쪽에서 코사인 항의 부호를 바꾸면 좌우가, 사인 항의 부호를 바꾸면 위아래가 바뀝니다. 26쪽에서 $r=a\cos\theta$와 $r=a\sin\theta$인 원의 중심은 각각 $(a/2,0)$과 $(0,a/2)$입니다.
 
@@ -594,7 +596,7 @@ MIT OpenCourseWare입니다.
 - Alan H. Guth의 MIT 8.286 The Early Universe, 2013년 가을 [10강 Introduction to Non-Euclidean Spaces](https://ocw.mit.edu/courses/8-286-the-early-universe-fall-2013/resources/lecture-10-introduction-to-non-euclidean-spaces/)입니다. 2013년 10월 10일 강의입니다. 2026년 12월 17일(UTC)에 curl로 강의 페이지, [영어 대본](https://ocw.mit.edu/courses/8-286-the-early-universe-fall-2013/a5797d0353558704dd159fea99440aae_YfbXB_MSkSY.pdf) 30쪽, [슬라이드](https://ocw.mit.edu/courses/8-286-the-early-universe-fall-2013/2e8c1c73e91550dada56fff1f3c30e79_MIT8_286F13_lec10.pdf) 8쪽과 [자막](https://ocw.mit.edu/courses/8-286-the-early-universe-fall-2013/c79f1c6944e7520ebeed36be3a862582_YfbXB_MSkSY.vtt)을 받았습니다. pdftotext로 대본을 끝까지 읽고 pdftoppm으로 슬라이드의 그림과 식을 확인했습니다. 아래 번호는 슬라이드 오른쪽 아래의 빨간 번호입니다.
   - 14번(PDF 4쪽)은 점 하나를 지나는 평행선이 하나뿐이라고 적습니다. 영상 30분 12초처럼 그 점은 주어진 직선 밖에 있어야 합니다. 16번(PDF 5쪽)은 평행선 공준과 삼각형의 내각 합을 연결합니다.
   - [대본 17\~18쪽](https://ocw.mit.edu/courses/8-286-the-early-universe-fall-2013/a5797d0353558704dd159fea99440aae_YfbXB_MSkSY.pdf#page=17)과 영상 39분 33초부터 41분 25초까지는 대원과 구면삼각형을 설명합니다. 북극과 적도의 두 점을 대원의 짧은 호로 이으면 적도의 두 내각은 각각 직각입니다. 두 점의 경도가 90° 차이 나면 북극에서도 두 호가 직각으로 만나므로 내각 합은 270°입니다. 대본 18쪽의 “liver disease”는 문맥상 적도 위의 나머지 두 꼭짓점을 가리킵니다.
-  - [19\~22번(PDF 6쪽)](https://ocw.mit.edu/courses/8-286-the-early-universe-fall-2013/2e8c1c73e91550dada56fff1f3c30e79_MIT8_286F13_lec10.pdf#page=6)은 쌍곡평면의 삼각형과 클라인 원판의 거리 공식을 다룹니다. 20번에서 한 점을 원점에 고정하고 다른 점을 $(r,0)$에 놓으면 거리는 $d=a\operatorname{arcosh}(1/\sqrt{1-r^2})$입니다. 이 식을 간단히 쓰면 $d=a\operatorname{artanh}r$입니다. 여기서 $a>0$, $0\le r<1$입니다. 영상 47분 20초와 대본 20쪽에서는 분모가 발산한다고 했습니다. 실제로 $r$이 1에 가까워지면 분모는 0에 가까워지고 분수의 값과 거리가 발산합니다.
+  - [19\~22번(PDF 6쪽)](https://ocw.mit.edu/courses/8-286-the-early-universe-fall-2013/2e8c1c73e91550dada56fff1f3c30e79_MIT8_286F13_lec10.pdf#page=6)은 쌍곡평면의 삼각형과 클라인 원판의 거리 공식을 다룹니다. 20번에는 두 점만 있고 원판의 테두리와 측지선은 없습니다. 클라인 원판의 측지선이 곧은 현이라는 설명은 위의 _Poincaré disk model_ 문서로 확인했습니다. 20번에서 한 점을 원점에 고정하고 다른 점을 $(r,0)$에 놓으면 거리는 $d=a\operatorname{arcosh}(1/\sqrt{1-r^2})$입니다. 이 식을 간단히 쓰면 $d=a\operatorname{artanh}r$입니다. 여기서 $a>0$, $0\le r<1$입니다. 영상 47분 20초와 대본 20쪽에서는 분모가 발산한다고 했습니다. 실제로 $r$이 1에 가까워지면 분모는 0에 가까워지고 분수의 값과 거리가 발산합니다.
   - 22\~24번(PDF 6\~7쪽)은 짧은 구간의 길이를 다음 식으로 계산합니다.
 
     $$
@@ -675,9 +677,11 @@ Brown 대학교 Vladimir Dobrushkin의 APMA 0330, Part 1.2 _Riccati Equations_ �
 - 24쪽(슬라이드 25번)에서는 이전 가중치에 비례해 표본을 먼저 뽑고 운동 모델에 따라 옮깁니다. 이때 새 가중치는 관측 우도만으로 계산합니다. 33쪽처럼 관측을 반영한 뒤 다시 뽑는 순서라면 이 표본을 다음 단계 첫머리에서 또 뽑지 않습니다.
 - 28쪽의 systematic resampling은 첫 점 하나를 $(0,1/N]$에서 균일하게 뽑고 $1/N$ 간격으로 총 $N$개 점을 놓습니다. 각 점에서 누적 가중치가 그 점의 값 이상이 되는 첫 표본을 고릅니다. 9행은 합집합 기호를 쓰지만 같은 표본이 여러 번 뽑히면 그 수만큼 보관합니다. 새 가중치는 각각 $1/N$입니다.
 - 35\~51쪽은 지도의 여러 곳에 흩어진 표본이 한곳에 모이는 과정을, 53\~58쪽은 천장 조명으로 위치를 추정하는 예를 보여 줍니다. 34쪽은 다시 뽑으면 표본이 유력한 영역에 남는다고 설명합니다. 표본 수가 유한하면 다시 뽑는 과정에서 실제 위치 주변의 표본이 모두 사라질 수도 있습니다. 59\~60쪽은 로봇을 갑자기 다른 곳으로 옮겼을 때 임의의 위치와 방향을 가진 표본을 섞어 다시 위치를 찾는 방법을 소개합니다.
+- [파티클 필터 수업](/lessons/particle-filter)의 `DoorCorridor`는 4쪽과 18\~22쪽의 복도를 후보 11개로 다시 계산합니다(2026년 12월 22일). 슬라이드에는 문의 간격과 센서의 확률이 숫자로 적혀 있지 않습니다. 문의 위치 2, 4, 8 m와 우도 0.9, 0.1은 수업에서 정했습니다.
 
 - UC Berkeley CS 287의 Pieter Abbeel이 작성한 _EKF, UKF_입니다. [2012년 가을판](https://people.eecs.berkeley.edu/~pabbeel/cs287-fa12/slides/EKF_UKF.pdf)은 한 쪽에 슬라이드 두 장씩 17쪽이고 [2013년 가을판](https://people.eecs.berkeley.edu/~pabbeel/cs287-fa13/slides/EKF_UKF.pdf)은 한 장씩 35쪽입니다. 2026년 12월 17일에 두 PDF를 curl로 받고 pdftotext로 끝까지 읽었습니다. pdftoppm으로 모든 쪽의 수식과 그림을 대조했습니다. 아래 쪽수는 2013년판 PDF 기준입니다.
   - 2\~3쪽은 칼만 필터(Kalman filter)의 예측과 보정을 설명합니다. 7\~11쪽은 비선형 함수에서 입력의 분산이 커질 때 평균 근처의 접선으로 출력을 예측하면 생기는 오차를 보여 줍니다. 23쪽은 EKF의 식입니다. 3쪽과 23쪽은 초기 시점이 0이고 $t$에서 $t+1$로 예측하므로 첫 반복은 $t=0$에서 시작합니다. 슬라이드에는 1부터라고 적혀 있습니다.
+  - [칼만 필터 수업](/lessons/kalman-filter)의 `RangeDistribution`은 7\~10쪽의 비교를 수업의 거리 함수로 다시 계산합니다(2026년 12월 22일). 슬라이드에는 함수의 식과 분산 값이 없어 수업에서 정했습니다.
   - 25\~28쪽은 같은 함수에 여러 점(sigma points)을 넣는 UKF와 EKF를 비교합니다. [30쪽](https://people.eecs.berkeley.edu/~pabbeel/cs287-fa13/slides/EKF_UKF.pdf#page=30)과 [2012년판 16쪽 위](https://people.eecs.berkeley.edu/~pabbeel/cs287-fa12/slides/EKF_UKF.pdf#page=16)는 원래의 unscented transform에서 정규분포에 $n+\kappa=3$을 제안합니다. 1차원에서 평균이 $\mu$, 분산이 $P$이면 가운데 점 $\mu$의 가중치는 $2/3$, 양쪽 점 $\mu\pm\sqrt{3P}$의 가중치는 각각 $1/6$입니다. 32쪽의 퀴즈는 접선이 수평일 때 입력의 불확실성이 출력에 미치는 영향을 EKF가 놓치는 예입니다.
   - [34쪽](https://people.eecs.berkeley.edu/~pabbeel/cs287-fa13/slides/EKF_UKF.pdf#page=34)과 [2012년판 17쪽 위](https://people.eecs.berkeley.edu/~pabbeel/cs287-fa12/slides/EKF_UKF.pdf#page=17)는 _Probabilistic Robotics_ 표 3.4를 인용합니다. 2행의 운동 모델에 넣을 값은 아직 구하지 않은 평균 $\mu_t$ 대신 입력 $u_t$입니다. 4행에서 이동 오차의 공분산을 더하고 5행에서 그 결과로 점을 새로 정한 뒤 6행에서 관측 모델에 넣습니다. 이 표는 이동 오차와 관측 오차의 공분산을 각각 $R_t,Q_t$로 씁니다. 2\~3쪽과 23쪽은 각각 $Q_t,R_t$로 씁니다.
 
@@ -748,13 +752,14 @@ MIT에서 쓴 컴퓨터 비전 교재의 웹판입니다.
 - 고른 이유: 수업 3의 주제를 다루는 `.edu` 자료 네 가지를 비교했습니다. 이 교재, 아래의 CMU 16-385(2020년 봄)와 Stanford CS231A(2025년 봄), 위 ocw.mit.edu의 6.801(2020년 가을)입니다. 이 교재가 가장 최근이고, 모든 장이 공개되어 있고, 라이선스가 있습니다. pinhole camera(5.3절), homogeneous coordinates(38장), intrinsic parameters와 extrinsic parameters와 calibration(39장), epipolar geometry(40.3절), bundle adjustment(44장)를 한 교재에서 다룹니다.
 - 다루지 않는 것: Perspective-n-Point와 eight-point algorithm은 이름으로 나오지 않고, 점의 정규화도 없습니다. 렌즈 왜곡은 39.3.4절에서 말로만 설명합니다. 이런 내용은 아래 CMU 16-385 슬라이드와 영문 위키백과로 보충합니다.
 - 좌표계: 카메라 좌표계는 $X$가 왼쪽, $Y$가 위쪽, $Z$가 앞쪽입니다(그림 39.5). 39.3.1절은 image 배열처럼 원점을 왼쪽 위에 두면 $a$, $b$가 음수가 되고, Python과 OpenCV가 이렇게 둔다고 씁니다. 이 좌표계를 $Z$축으로 180° 돌리면 수업 3의 카메라 좌표계가 되고 $a$, $b$가 양수가 됩니다. 39.4절은 $P_C = R(P_W - T)$로 쓰고 $T$를 카메라의 위치라고 씁니다. Modern Robotics 기호로는 $R = R_{cs}$, $T = p_{sc}$, $p_{cs} = -RT$입니다. 40.3.4절의 $P_2 = RP_1 + T$, $E = T_\times R$, $p_2^{\mathsf T}Ep_1 = 0$(식 (40.3)\~(40.6))은 수업 3과 같은 방향입니다.
-- 수업 3에 쓴 곳: 39.3.1절과 그림 39.5(축의 방향과 pixel 좌표의 원점), 40.3.1절의 식 (40.1)(disparity와 깊이), 40.3.3절(epipole의 정의), 40.3.4절의 식 (40.3)\~(40.6)(essential matrix)입니다. 더 읽을거리에 5.3절, 38장, 39장, 40.3절을 넣었습니다.
+- 수업 3에 쓴 곳: 39.3.1절과 그림 39.5(축의 방향과 pixel 좌표의 원점), 40.3.1절의 식 (40.1)(disparity와 깊이), 40.3.3절(epipole의 정의), 40.3.4절의 식 (40.3)\~(40.6)(essential matrix)입니다. 더 읽을거리에 5.3절, 38장, 39장, 40.3절을 넣었습니다. `StereoTriangles`는 40.3.1절의 닮은 삼각형을 수업의 카메라 값으로 다시 계산합니다(2026년 12월 22일). 책의 그림에는 숫자가 없습니다.
 
   ![초점 거리가 2인 카메라에서 점 P(6, 3, 6)을 영상면에 투영합니다. 초록색 x축은 왼쪽, y축은 위를 향합니다. 7열 5행의 격자에서 0부터 세면 p의 열과 행은 왼쪽 아래가 원점일 때 (1, 3), 왼쪽 위가 원점일 때 (1, 1)입니다.](../../packages/widgets/src/diagrams/mit-39-5.svg "figure:mit-39.5")
 
 - 틀린 곳: 2026년 12월 5일에 식과 숫자를 numpy로 다시 계산해 확인했습니다.
   - 40.3.4.1절의 $F = K^{-\mathsf T}EK^{\mathsf T}$는 틀렸습니다. pixel 좌표가 $c = Kp$이므로 $F = K^{-\mathsf T}EK^{-1}$이 맞고, 두 카메라의 $K$가 다르면 $K_2^{-\mathsf T}EK_1^{-1}$입니다. 임의의 카메라로 계산하면 바른 식의 상대 residual은 $4 \times 10^{-20}$, 교재의 식은 $4.4 \times 10^{-3}$이었습니다. 수업 3은 $F$를 아래 CMU 16-385 12강 슬라이드로 확인했습니다.
   - 40.3.4.3절은 잡음이 있는 $E$에서 epipole을 $E$와 $E^{\mathsf T}$의 가장 작은 eigenvalue의 eigenvector로 구한다고 씁니다. 잡음이 있으면 $\lVert Ee \rVert$를 가장 작게 하는 답은 SVD의 singular vector입니다.
+  - 40.3.1절의 그림은 두 카메라의 $x$축을 왼쪽으로 그렸습니다. 이 방향이면 식 (40.1)의 분모는 $x_R - x_L$이어야 합니다. 책의 분모 $x_L - x_R$은 $x$축이 오른쪽일 때 맞고, 수업 3은 오른쪽을 씁니다.
   - 40.3.2.1절은 $\lambda_{\min} > \lambda_c$로 corner를 고르는 기준을 Harris corner detector로 소개합니다. 이 기준은 Shi와 Tomasi의 기준입니다.
   - 40.4.1절은 disparity가 카메라 parameter와 관계없다고 쓰지만, 식 (40.1)에 따라 disparity는 $fT/Z$입니다. 이어서 깊이를 $z = 1/d$로 적었는데, $fT$가 빠졌습니다.
   - 39.6절은 $y_h = -798$에서 $\theta = \arctan(y_h/a) = 14.6°$로 적었습니다. $a \simeq 3103$으로 계산하면 $-14.4°$입니다. 같은 문단은 두 그림을 모두 "on the right"로 부릅니다.
@@ -820,9 +825,10 @@ University of Illinois Urbana-Champaign의 Svetlana Lazebnik이 강의 자료를
   - CMU 16-824 Visual Learning and Recognition(2026년 가을): 검출 강의 슬라이드가 CMU 로그인이 필요한 canvas.cmu.edu에만 있어서 받지 않았습니다.
   - Michigan EECS 498/598(Justin Johnson): 강의 페이지와 슬라이드가 HTTP 404였습니다.
   - MIT OCW 6.8300 Advances in Computer Vision(2025년 봄): 강의 소개에 객체 검출이 없습니다. 위 Stanford CS231A(2025년 봄)와 CMU 16-385(2020년 봄)에도 객체 검출 강의가 없습니다.
-- 수업 4에 쓴 곳: [12강 Object detection: Introduction](https://slazebni.cs.illinois.edu/spring26/lec12_detection_intro.pdf)(2026년 3월 24일, 슬라이드 47장)의 슬라이드 3(검출기의 출력은 bounding box, class label, confidence score), 5\~10(IoU), 11\~17(NMS), 20\~30(precision, recall, AP, mAP), 37(COCO의 AP@[.50:.05:.95])입니다. 더 읽을거리에 12강과 [13강 Object detection cont.](https://slazebni.cs.illinois.edu/spring26/lec13_detection.pdf)(2026년 3월 26일, 슬라이드 53장)을 넣었습니다. 13강은 anchor box, Faster R-CNN, anchor를 쓰지 않는 검출기(FCOS, CornerNet, CenterNet)를 다룹니다. 두 강의를 끝까지 읽었고, 식, 표, 사진이 있는 슬라이드는 그림으로 확인했습니다.
+- 수업 4에 쓴 곳: [12강 Object detection: Introduction](https://slazebni.cs.illinois.edu/spring26/lec12_detection_intro.pdf)(2026년 3월 24일, 슬라이드 47장)의 슬라이드 3(검출기의 출력은 bounding box, class label, confidence score), 5\~10(IoU), 11\~17(NMS), 20\~30(precision, recall, AP, mAP), 37(COCO의 AP@[.50:.05:.95])입니다. 더 읽을거리에 12강과 [13강 Object detection cont.](https://slazebni.cs.illinois.edu/spring26/lec13_detection.pdf)(2026년 3월 26일, 슬라이드 53장)을 넣었습니다. 13강은 anchor box, Faster R-CNN, anchor를 쓰지 않는 검출기(FCOS, CornerNet, CenterNet)를 다룹니다. 두 강의를 끝까지 읽었고, 식, 표, 사진이 있는 슬라이드는 그림으로 확인했습니다. `IouGrades`는 슬라이드 5\~10의 등급을 정사각형 두 개로 다시 계산합니다(2026년 12월 22일).
 - AP 예의 확인: 12강 슬라이드 21\~28은 점수가 0.99, 0.95, 0.90, 0.5, 0.10인 검출 5개와 정답 box 3개로 precision-recall 곡선을 한 점씩 그립니다. 맞은 검출은 0.99, 0.95, 0.10입니다. 다시 계산하면 (precision, recall) 점은 (1, 1/3), (1, 2/3), (2/3, 2/3), (1/2, 2/3), (3/5, 1)이고 슬라이드와 같습니다. AP는 모든 점을 쓰는 interpolation으로 13/15 = 0.8667, VOC 2007의 11점 방식으로 0.8545, COCO의 101점 방식으로 0.8653입니다.
 - 틀린 곳:
+  - 12강 슬라이드 8은 IoU를 0.51로 적었습니다. PDF에 있는 두 box의 좌표로 계산하면 0.557입니다. 슬라이드 9와 10의 0.72와 0.91은 그림과 맞습니다.
   - 12강 슬라이드 21\~28의 recall 식은 분모를 "true positive test instances"라고 적었습니다. 예는 정답 box 전체(3개)로 나누므로 분모는 정답 box의 수입니다.
   - 12강 슬라이드 29와 30의 "AP = 0.86"은 13/15 = 0.8667을 버림한 값입니다. 반올림하면 0.87입니다.
   - 12강 슬라이드 47의 "7x speedup over Faster R-CNN (45-155 FPS vs. 7-18 FPS)"은 대략의 값입니다. YOLO v1 논문의 숫자로는 45/7 ≈ 6.4, 155/18 ≈ 8.6입니다.
@@ -852,6 +858,7 @@ University of Illinois Urbana-Champaign의 Svetlana Lazebnik이 강의 자료를
 - 수업 3에서 25쪽과 48쪽의 ray를 다룹니다. 33쪽의 $(u_0,v_0)$는 principal point입니다. 카메라 중심은 3차원 공간의 점입니다. 39쪽의 배율은 카메라 좌표의 $Z_c$입니다. 월드 좌표의 $Z_w$는 카메라의 자세에 따라 이 값과 다를 수 있습니다.
 - 같은 학기 [11월 28일 강의 23](https://www.cs.columbia.edu/~allen/F17/notes.html)의 [Potential Field Path Planning](https://www.cs.columbia.edu/~allen/F17/NOTES/potentialfield.pdf)을 curl로 받았습니다. pdftotext로 19쪽을 읽고, 그림과 이미지로 들어간 수식은 pdftoppm으로 확인했습니다.
 - [가상 퍼텐셜 필드 실습](/lessons/virtual-potential-fields)에서 7쪽의 안장점, 13쪽의 합력, 15쪽의 경사하강법, 16\~17쪽의 U자 모양 장애물을 다룹니다. 4쪽과 9쪽에서 기울기로 힘과 속도를 설명할 때 음수가 빠져 있습니다. 5쪽, 13쪽, 15쪽의 부호를 씁니다. 목표까지의 거리를 그대로 퍼텐셜로 쓰면 목표 밖에서 기울기의 크기가 일정하고 방향은 위치에 따라 바뀝니다.
+- 강의 자료에는 그림을 다시 실어도 된다는 이용 조건이 없습니다. 16\~17쪽의 U자 장애물은 설명에 맞춰 새로 놓고 움직임을 계산해 SVG로 그렸습니다(2026년 12월 22일). 슬라이드에 크기가 없어 U자의 크기와 위치는 수업에서 정했습니다.
 
   ![예시 함수의 등고선과 힘의 방향입니다. 최댓점에서는 화살표가 사방으로 퍼집니다. 안장점에서는 좌우에서 모이고 위아래로 퍼집니다. 최솟점에서는 사방에서 모입니다.](../../packages/widgets/src/diagrams/columbia-4-2.svg "figure:columbia-4.2")
 
@@ -859,6 +866,7 @@ University of Illinois Urbana-Champaign의 Svetlana Lazebnik이 강의 자료를
 
 - McGill University COMP 765 Spatial Representation and Mobile Robotics의 프로젝트 보고서입니다. Hani Safadi의 [Local Path Planning Using Virtual Potential Field](https://www.cs.mcgill.ca/~hsafad/robotics/)는 2007년 4월 18일 작성됐습니다. 학기는 따로 적혀 있지 않습니다. 끝에 슬래시를 붙인 주소에서 curl로 HTML을 받아 Windows-1252로 읽었습니다. 그림과 Java 부록도 확인했습니다.
 - 2절의 장애물 퍼텐셜에는 목표까지 거리의 제곱이 곱해져 있습니다. [가상 퍼텐셜 필드 실습](/lessons/virtual-potential-fields)에는 3절의 보조 힘, 5절의 짧은 벽과 긴 벽 비교, 6절의 한계를 반영했습니다. 2절의 $F=-\nabla U$ 다음 성분 표기에는 음수가 빠져 있습니다. 부록의 `Robot.updatePosition`도 3절의 빈 공간 방향을 그대로 계산하지 않고 조건에 따라 속도 성분을 바꿉니다.
+- 보고서에는 그림을 다시 실어도 된다는 이용 조건이 없습니다. 5절의 짧은 벽과 긴 벽은 보고서처럼 작은 원을 이어 붙여 새로 만들고 움직임을 계산했습니다(2026년 12월 22일). 벽의 크기, 보조 힘의 세기와 지속 시간, 빈 공간의 방향을 고르는 규칙은 수업에서 정했습니다. 2절에서 추가로 곱하는 목표 거리의 제곱은 넣지 않았습니다.
 
 ### www.cse.psu.edu
 
@@ -868,7 +876,7 @@ University of Illinois Urbana-Champaign의 Svetlana Lazebnik이 강의 자료를
 ### courses.grainger.illinois.edu
 
 - University of Illinois Urbana-Champaign, Derek Hoiem의 CS 445 Computational Photography, 2025년 봄. [12강 슬라이드](https://courses.grainger.illinois.edu/cs445/sp2025/lectures/Lecture%2012%20-%20Pinhole%20Camera%20Model%20-%20Online.pdf) 51쪽을 읽었습니다.
-- 27쪽의 투영식은 동차좌표의 배율을 생략합니다. 42쪽은 배율을 명시합니다. 수업 3에서는 44쪽의 소실점을 실습 1의 camera matrix로 구합니다.
+- 27쪽의 투영식은 동차좌표의 배율을 생략합니다. 42쪽은 배율을 명시합니다. 수업 3에서는 44쪽의 소실점을 실습 1의 camera matrix로 구합니다. `VanishingPoint`는 17쪽의 철로 사진 대신 실습 1의 정육면체로 평행한 모서리가 모이는 점을 계산합니다(2026년 12월 22일).
 - University of Illinois Urbana-Champaign, TAM 212 Introductory Dynamics, [Spherical coordinates](https://courses.grainger.illinois.edu/tam212/su2025/rvs.xhtml). 2026년 12월 19일에 curl로 읽었습니다. URL에는 2025년 여름을 뜻하는 su2025가 들어가고, 저작권 표시는 Matthew West, 2012년과 2013년입니다. [강의 안내](https://courses.grainger.illinois.edu/tam212/su2025/info.xhtml)의 시험 일정은 2013년 가을입니다.
   - [좌표 변환](https://courses.grainger.illinois.edu/tam212/su2025/rvs.xhtml#rvs-ec)과 [속도](https://courses.grainger.illinois.edu/tam212/su2025/rvs.xhtml#rvs-ep)에 쓰인 $\phi$는 수평면에서 위로 잰 고도각(elevation)입니다. 고도각은 $\pi/2$에서 수업의 극각을 뺀 값입니다. [각도 범위](https://courses.grainger.illinois.edu/tam212/su2025/rvs.xhtml#rvs-tc)에 빠진 남극의 고도각은 $-\pi/2$입니다.
   - [단위 벡터](https://courses.grainger.illinois.edu/tam212/su2025/rvs.xhtml#rvs-eb)의 유도 과정에서 마지막 등식의 $\sin^2\theta$에 곱할 벡터는 $\hat{\jmath}$입니다. [각속도](https://courses.grainger.illinois.edu/tam212/su2025/rvs.xhtml#rvs-ew) 첫 줄에서 고도각이 증가할 때의 회전축은 $-\hat{\mathbf e}_\theta$입니다. 둘째 줄과 같이 $-\dot\phi\,\hat{\mathbf e}_\theta$를 씁니다.
@@ -905,7 +913,7 @@ CS237B 항목입니다.
 
 [LQR과 MPC 보충 수업](/lessons/lqr-mpc)에는 두 강의의 자료를 썼습니다. PDF를 curl로 받아 pdftotext로 읽고 식과 그래프는 원본과 대조했습니다.
 
-Stephen Boyd의 [Model Predictive Control](https://web.stanford.edu/class/ee364b/lectures/mpc_slides.pdf)은 [Stanford EE364b 2026년 봄 강의 목록](https://web.stanford.edu/class/ee364b/lectures.html)에 있습니다. PDF는 2008년에 만든 25쪽짜리 자료입니다.
+Stephen Boyd의 [Model Predictive Control](https://web.stanford.edu/class/ee364b/lectures/mpc_slides.pdf)은 [Stanford EE364b 2026년 봄 강의 목록](https://web.stanford.edu/class/ee364b/lectures.html)에 있습니다. PDF는 2008년에 만든 25쪽짜리 자료입니다. 9쪽의 비용 그래프에 쓴 $A$와 $B$는 난수이고 값이 적혀 있지 않습니다. `MpcHorizonCost`는 같은 그래프를 수업의 joint로 다시 계산합니다(2026년 12월 22일).
 
 - [4°에서 첫 명령 구하기](/lessons/lqr-mpc#lqr-half-error)에서는 PDF 2쪽부터 5쪽의 한 칸 비용과 Bellman 방정식을 거쳐 [PDF 6쪽의 이차 가치 함수](/lessons/lqr-mpc#stanford-bellman)를 설명합니다. 한 구절을 인용하고 같은 두 입력의 비용을 SVG와 React Three Fiber, Babylon.js로 다시 그렸습니다. 11쪽의 끝 조건과 15쪽의 끝 비용을 구분합니다.
 - PDF 6쪽은 LQR의 남은 최소 비용 $V(x)=x^{\mathsf T}Px$와 상태 피드백을, 15쪽은 끝 비용과 $V$가 같을 때의 최적 입력을 설명합니다. 16쪽은 제어 법칙을 미리 계산하는 explicit MPC를 다룹니다.
@@ -917,6 +925,7 @@ Dimitry Gorinevsky의 [Stanford EE392m Control Engineering in Industry, 2005년 
 - 14-3은 첫 입력을 적용하고 다음 상태에서 다시 계획하는 원리를 설명합니다. 14-14\~14-16은 계산에 한 구간을 씁니다. 지금 적용하는 $u(t)$는 직전에 구한 값이고 새 계획의 첫 입력은 $u(t+1)$입니다.
 - 14-13은 입력 크기를 제한하고 입력 변화량의 제곱에 비용을 매깁니다. 14-16의 $DU$에는 첫 변화량 $u(t+1)-u(t)$이 빠져 있습니다. 14-17의 선형항이 $+f^{\mathsf T}U$이므로 제약이 비활성이고 $Q$가 양의 정부호일 때 14-18의 해에는 음의 부호가 필요합니다. $U^\star=-Q^{-1}f$입니다.
 - 14-21\~14-25는 직선 차로에서 차의 방향각이 작다고 가정합니다. 시속 50마일로 달리며 0.2초씩 20구간, 곧 4초 앞을 내다봅니다. 약 2초에 횡방향 오차가 남아 있는데도 방향각의 변화율이 음수에서 양수로 바뀝니다. 14-25의 그래프는 방향각을 도(°), 변화율을 초당 도(°/s)로 표시합니다.
+- 2026년 12월 22일에 14-22의 식으로 다시 계산했습니다. 14-24의 아래 그래프는 제목이 방향각이지만 막대의 높이가 $VT_s\approx4.47$입니다. 14-22의 식으로는 $T_s=0.2$입니다. 14-23의 비용으로 14-25의 조건을 계산하면 $r$을 0.01부터 3283까지 바꿔도 차가 중앙을 3\~5 cm 지나칩니다. 원본 그래프는 중앙을 지나치지 않습니다. 방향각에도 비용을 매기면 원본과 비슷해지므로 슬라이드에 적지 않은 항이 있는 것으로 보입니다. 이 부분은 추정입니다. 수업의 `LaneSteering`은 MPC를 쓰지 않고 14-22의 식으로 직접 조향합니다.
 
 ### sites.engineering.ucsb.edu
 
@@ -970,7 +979,7 @@ Dimitry Gorinevsky의 [Stanford EE392m Control Engineering in Industry, 2005년 
 
 ### lewisgroup.uta.edu
 
-- F. L. Lewis, UT Arlington, [Linear Quadratic Regulator (LQR) State Feedback Design](https://lewisgroup.uta.edu/Lectures/lqr.pdf). 학기는 표시되지 않았습니다. 1998년 저작물의 2019년 9월 16일 개정본입니다. curl로 받은 PDF 10쪽을 pdftotext로 읽고, 그림은 PyMuPDF로 선과 눈금을 추출해 계산 결과와 대조했습니다. 실습의 수레 그림과 곡선은 직접 그렸습니다.
+- F. L. Lewis, UT Arlington, [Linear Quadratic Regulator (LQR) State Feedback Design](https://lewisgroup.uta.edu/Lectures/lqr.pdf). 학기는 표시되지 않았습니다. 1998년 저작물의 2019년 9월 16일 개정본입니다. curl로 받은 PDF 10쪽을 pdftotext로 읽고, 그림은 PyMuPDF로 선과 눈금을 추출해 계산 결과와 대조했습니다. 실습의 수레 그림과 곡선은 직접 그렸습니다. `CartLoop`는 5쪽의 설계 단계와 제어 루프를 6\~7쪽의 수치로 다시 계산합니다(2026년 12월 22일).
 - [2쪽 식 (5)](https://lewisgroup.uta.edu/Lectures/lqr.pdf#page=2)에서 고정한 이득 $K$가 비용 식에 직접 보이지 않아도 $P$는 그 이득에 따라 달라집니다. [3쪽 식 (6), (7)](https://lewisgroup.uta.edu/Lectures/lqr.pdf#page=3)로 최적 이득을 정한 뒤에는 초기 상태에 따라 비용이 달라집니다.
 - [6쪽](https://lewisgroup.uta.edu/Lectures/lqr.pdf#page=6)의 출력 행렬은 $C=[0\;0\;1\;0]$입니다. [8쪽](https://lewisgroup.uta.edu/Lectures/lqr.pdf#page=8)의 `plot(t,y)`는 막대 각도만 그립니다. 수레 위치까지 보려면 `lsim`이 반환한 상태의 첫째 열과 셋째 열을 함께 그려야 합니다. 여기서 `lsim`에 넣은 0은 외부 명령입니다. 상태 피드백은 이미 `Ac`에 들어 있습니다.
 - 7쪽의 초기 상태 $[0.1,0,0.1,0]^{\mathsf T}$와 달리 [8쪽](https://lewisgroup.uta.edu/Lectures/lqr.pdf#page=8)과 [10쪽](https://lewisgroup.uta.edu/Lectures/lqr.pdf#page=10) 그래프에서 각도는 0 근처에서 시작합니다. 초기 상태를 $[0.1,0,0,0.1]^{\mathsf T}$로 놓고 각 곡선의 표본 401개를 대조했습니다. 그림의 세로 눈금에서 읽은 값과 계산값의 차이는 위치에서 0.00052 m, 각도에서 0.00052 rad보다 작았습니다. 원본 그림을 만든 초기 조건은 추정으로 표시했습니다.
@@ -1010,7 +1019,7 @@ Krishna R. Pattipati, 코네티컷대학교 ECE 6435, Adv Numerical Methods in S
 - [MIT 6.3100 Dynamic System Modeling and Control Design, 2024년 가을](https://introcontrol.mit.edu/fall24). 11월 13일 Linear Quadratic Regulator [슬라이드](https://introcontrol.mit.edu/_static/fall24/lectures/Linear_Quadratic_Regulator.pdf) 46쪽과 [배포본](https://introcontrol.mit.edu/_static/fall24/lectures/Linear_Quadratic_Regulator-handout.pdf) 36쪽을 curl로 받아 pdftotext로 읽고 그래프를 PDF에서 확인했습니다.
 - [스프링 실습](/lessons/lqr-mpc#mit-response)은 10쪽의 모델과 16쪽의 극점으로 두 위치 응답을 다시 계산했습니다. 17쪽의 제곱 오차 설명을 한 구절 인용하고 위치 비용의 누적값을 SVG로 그렸습니다. 16쪽부터 19쪽은 배포본 14쪽부터 17쪽과 대응합니다. 이 강의와 Berkeley, Stanford EE364b의 인용 구절을 pdftotext, PDFium, PDF.js와 Ghostscript로 대조했습니다.
 - 슬라이드 18\~19쪽(배포본 16\~17쪽)은 연속시간(continuous-time) 비용을 적분합니다. 슬라이드 21쪽과 38\~39쪽(배포본 19쪽과 32쪽)은 스프링으로 연결한 두 물체의 움직임을 보여 줍니다. 입력 $u(t)=x_0(t)$는 위쪽 스프링을 매단 지지대의 위치입니다. $R=1$로 두고 $Q$를 $I_4$, $10I_4$, $100I_4$로 키울수록 초기 입력이 커집니다.
-- 그래프마다 세로축 눈금이 다릅니다. 그래프 끝에서 읽은 지지대와 두 물체의 위치가 앞의 모델에서 구한 평형 조건과 맞지 않아, 수업에서는 초기 입력의 크기만 비교합니다.
+- 그래프마다 세로축 눈금이 다르고, 지지대의 그래프는 모델의 $x_0$보다 1만큼 높습니다. 27쪽의 $m=1$, $k=2$, $b=1.4$와 $R=1$로 39쪽과 40쪽의 여섯 실험을 계산하고 지지대의 위치에 1을 더하면 원본 곡선과 맞습니다(2026년 12월 22일). 16쪽의 입력 그래프도 1만큼 높습니다. 수업의 `LqrSpringInput`과 `LqrStateWeights`는 1을 더하지 않은 값을 그립니다. 16쪽에는 $k$, $m$, $b$의 값이 없어 27쪽의 값을 빌렸습니다.
 
 ### faculty.eng.ufl.edu
 
@@ -1028,7 +1037,7 @@ Krishna R. Pattipati, 코네티컷대학교 ECE 6435, Adv Numerical Methods in S
 
 ### courses.cs.washington.edu
 
-- Chris Mavrogiannis의 [University of Washington CSE 478 Autonomous Robotics, 2020년 겨울](https://courses.cs.washington.edu/courses/cse478/20wi/). 2월 10일 강의 [Linear Quadratic Regulator](https://courses.cs.washington.edu/courses/cse478/20wi/site/resources/lec15_lqr.pdf) 40쪽을 curl로 받아 pdftotext로 읽고 식을 PDF와 대조했습니다.
+- Chris Mavrogiannis의 [University of Washington CSE 478 Autonomous Robotics, 2020년 겨울](https://courses.cs.washington.edu/courses/cse478/20wi/). 2월 10일 강의 [Linear Quadratic Regulator](https://courses.cs.washington.edu/courses/cse478/20wi/site/resources/lec15_lqr.pdf) 40쪽을 curl로 받아 pdftotext로 읽고 식을 PDF와 대조했습니다. `LqrCostParabola`는 20\~23쪽의 두 포물선을 수업의 joint 값($x_0=4°$, $Q=1$, $R=2$)으로 다시 계산합니다(2026년 12월 22일).
 - 19\~25쪽은 끝 비용을 두지 않아 마지막 입력 $u_{T-1}$이 0입니다. 21쪽의 최소화 변수 $u_T$는 $u_{T-1}$이 맞습니다. 22쪽에서 Kalman Gain이라고 부른 $K_{T-2}$는 LQR의 상태 피드백 이득(state feedback gain)입니다. 24쪽도 $K_t$에 음의 부호를 포함합니다.
 - 39쪽은 가우스 잡음(Gaussian noise)이 답을 바꾸지 않는다고 씁니다. Stanford EE266 자료 4\~5쪽처럼 상태를 모두 관측하고 매 구간 독립적으로 평균 0인 잡음이 더해지면 최적 이득은 같습니다. 기대 비용은 달라질 수 있습니다.
 
@@ -1142,6 +1151,7 @@ Jinyong Jeong의 블로그입니다.
     - 틀린 곳: omni 모델은 새 좌표계의 중심을 $C_\epsilon = (0, 0, \epsilon)$으로 적었지만, 바로 아래 식 $P_\epsilon = (x_s, y_s, z_s + \epsilon)$에 맞는 중심은 $(0, 0, -\epsilon)$입니다. 수업 3의 더 읽을거리에도 적었습니다. $\epsilon$을 정하는 $d$를 conic의 foci라고 부르지만, $d$는 두 초점 사이의 거리입니다. normalized image coordinates의 점을 pixel이라고 부릅니다. 수식의 곱셈 기호 몇 개가 위첨자 별표($k_{1}^{*}$)로 보입니다. 오타로 "VIsual", "Catadioptic", "Pincusion"이 있습니다.
     - 부정확한 곳: radial distortion을 렌즈 중앙부와 바깥 영역의 굴절률 차이로 설명합니다. Stanford CS231A 노트 1의 6절과 2025년 3강 슬라이드는 optical axis에서 멀어질수록 배율이 달라지는 현상으로 설명합니다.
   - 왜곡 모델의 꼴: 두 글은 OpenCV처럼 $x_d = x(1 + k_1r^2 + k_2r^4 + k_3r^6)$으로 곱합니다. CMU 16-385 10강과 Stanford CS231A는 $x'' = x'/\lambda$, $\lambda = 1 + k_1r^2 + \cdots$처럼 나눕니다. 같은 $k_1 > 0$이 두 꼴에서 점을 반대 방향으로 옮깁니다. $k_1 = 0.1$, $r = 0.8$이면 곱하는 꼴은 0.8512, 나누는 꼴은 0.7519입니다. 계수를 옮겨 쓸 때는 어느 꼴인지 먼저 확인합니다.
+- SLAM 수업에 쓴 글: 2026년 12월 22일에 [Graph-based SLAM with Landmark](https://jinyongjeong.github.io/2017/02/26/lec14_Least_square_SLAM_landmark/)와 바로 앞의 두 글(lec12, lec13)의 본문을 끝까지 읽었습니다. 글 속의 그림은 확인하지 않았습니다. 노드는 로봇과 landmark의 위치이고 엣지는 odometry와 landmark 관측입니다. [SLAM 수업](/lessons/slam)의 `SlamGraph`는 이 정의에 수업의 왕복 실습 값을 넣어 계산합니다.
 - 가져오는 방법: 2026년 12월 4일 클라우드 세션에서 curl로 바로 받았습니다. robots.txt는 모든 경로를 허용합니다. `tools/terms/crawl.py`가 태그 페이지(`/tag/SLAM/`, `/tag/math/`, `/tag/paper/`)에서 글 주소를 모읍니다.
 
 ### www.ultralytics.com, docs.ultralytics.com
@@ -1304,6 +1314,7 @@ Stanford의 이론 전산 그룹 서버에 있는 개인 페이지입니다.
 - [가상 파일 시스템](https://deepwiki.com/google-deepmind/mujoco/8.2-webassembly-build#asset-management-and-vfs)에서 예로 든 `FS.writeFile`은 Emscripten의 파일 시스템에 쓰는 함수입니다. MuJoCo의 `MjVFS`는 메시 같은 외부 파일을 따로 등록해 전달하는 객체입니다. [공식 테스트](https://github.com/google-deepmind/mujoco/blob/b16e0983/wasm/tests/bindings_test.ts#L2716-L2757)처럼 외부 파일이 없는 모델은 XML 문자열을 바로 읽을 수 있습니다.
 - [빌드와 테스트](https://deepwiki.com/google-deepmind/mujoco/8.2-webassembly-build#build-test-and-ci-workflow)가 시간 진행 예로 연결한 [117\~140행](https://github.com/google-deepmind/mujoco/blob/b16e0983/wasm/tests/bindings_test.ts#L117-L140)은 모델을 읽고 테스트를 준비하고 정리하는 코드입니다. [354\~360행](https://github.com/google-deepmind/mujoco/blob/b16e0983/wasm/tests/bindings_test.ts#L354-L360)에서 실제로 `mj_step`으로 시간을 진행하고 `mj_forward`로 계산값을 다시 구합니다.
 - [메모리 관리](https://deepwiki.com/google-deepmind/mujoco/8.2-webassembly-build#buffer-api-and-memory-management)의 `GetView()`는 npm 4.2.0 실행 결과와 일치합니다. [README 317\~337행](https://github.com/google-deepmind/mujoco/blob/4.2.0/wasm/README.md#L317-L337)의 `getView()`와 배열을 인수로 받는 생성자는 이 버전의 타입 선언과 다릅니다. [공식 테스트](https://github.com/google-deepmind/mujoco/blob/4.2.0/wasm/tests/bindings_test.ts#L141-L166)는 원소 개수를 인수로 주거나 `DoubleBuffer.FromArray(...)`를 씁니다.
+- [MuJoCo 수업](/lessons/mujoco-wasm)의 `WasmBuildFiles`는 빌드할 때 만드는 파일과 실행할 때 받는 파일의 순서를 새로 그린 도해입니다. 2026년 12월 22일에는 DeepWiki가 curl에 HTTP 429와 브라우저 확인 화면을 돌려주어 다시 열지 못했습니다. 파일과 순서는 MuJoCo 4.2.0의 공식 README, CMake 설정과 바인딩 생성 스크립트로 확인했습니다.
 
 ## 도구 문서
 

@@ -124,6 +124,12 @@ $$
 | `mujoco.d.ts` | 개발 중 TypeScript로 함수 이름과 인수의 타입을 검사합니다.     |
 
 [DeepWiki의 바인딩 생성 과정](https://deepwiki.com/google-deepmind/mujoco/8.2-webassembly-build#binding-generation-process)을 따라가면 Python 도구가 MuJoCo의 C 함수 정보를 읽어 C++ 연결 코드를 만듭니다. Emscripten은 이 코드와 엔진을 브라우저에서 실행할 수 있도록 컴파일합니다.
+아래 그림에서 ①부터 ④까지 화살표를 따라가 보세요.
+
+<WasmBuildFiles />
+
+①과 ②는 MuJoCo를 배포하는 쪽에서 미리 마친 일이고, ③과 ④는 이 페이지를 연 브라우저가 하는 일입니다.
+`mujoco.d.ts`에서는 아래로 내려가는 화살표가 없습니다. 타입 검사는 개발할 때 끝나므로 브라우저는 이 파일을 받지 않습니다.
 
 이 페이지는 **MuJoCo 불러오기**를 눌렀을 때 같은 사이트에서 첫 두 파일을 받습니다. 스마트폰 브라우저에서 각도와 위치를 계산합니다.
 PC에서 MuJoCo를 실행하거나 원격 접속을 열 필요가 없습니다. WebGL 2는 선택 사항인 3D 모형에 쓰입니다.

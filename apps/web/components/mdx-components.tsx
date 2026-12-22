@@ -60,6 +60,29 @@ import { MpcLimits } from "@workspace/widgets/mpc-limits"
 import { LqrMpc } from "@workspace/widgets/lqr-mpc"
 import { TwoFingerGrasp } from "@workspace/widgets/two-finger-grasp"
 import { GraspWrenchHull } from "@workspace/widgets/grasp-wrench-hull"
+import { LqrStateWeights } from "@workspace/widgets/lqr-state-weights"
+import { HyperbolicDisks } from "@workspace/widgets/hyperbolic-disks"
+import { VanishingPoint } from "@workspace/widgets/vanishing-point"
+import { IouGrades } from "@workspace/widgets/iou-grades"
+import { GluedPatches } from "@workspace/widgets/glued-patches"
+import { CartLoop } from "@workspace/widgets/cart-loop"
+import { LaneSteering } from "@workspace/widgets/lane-steering"
+import { WasmBuildFiles } from "@workspace/widgets/wasm-build-files"
+import { StereoTriangles } from "@workspace/widgets/stereo-triangles"
+import { NewtonIkSteps } from "@workspace/widgets/newton-ik-steps"
+import { RangeDistribution } from "@workspace/widgets/range-distribution"
+import { DoorCorridor } from "@workspace/widgets/door-corridor"
+import { AStarSteps } from "@workspace/widgets/a-star-steps"
+import { PoleCrossing } from "@workspace/widgets/pole-crossing"
+import { LqrSpringInput } from "@workspace/widgets/lqr-spring-input"
+import { LqrCostParabola } from "@workspace/widgets/lqr-cost-parabola"
+import { MpcHorizonCost } from "@workspace/widgets/mpc-horizon-cost"
+import { SlamGraph } from "@workspace/widgets/slam-graph"
+import { BearingCompass } from "@workspace/widgets/bearing-compass"
+import {
+  PotentialStarts,
+  PotentialTraps,
+} from "@workspace/widgets/potential-traps"
 import {
   DetectAndReach,
   YoloArmScenes,
@@ -307,6 +330,111 @@ export const mdxComponents: MDXComponents = {
   GraspWrenchHull: () => (
     <div className="not-prose">
       <GraspWrenchHull />
+    </div>
+  ),
+  LqrStateWeights: () => (
+    <div className="not-prose">
+      <LqrStateWeights />
+    </div>
+  ),
+  HyperbolicDisks: () => (
+    <div className="not-prose">
+      <HyperbolicDisks />
+    </div>
+  ),
+  VanishingPoint: () => (
+    <div className="not-prose">
+      <VanishingPoint />
+    </div>
+  ),
+  IouGrades: () => (
+    <div className="not-prose">
+      <IouGrades />
+    </div>
+  ),
+  GluedPatches: () => (
+    <div className="not-prose">
+      <GluedPatches />
+    </div>
+  ),
+  CartLoop: () => (
+    <div className="not-prose">
+      <CartLoop />
+    </div>
+  ),
+  LaneSteering: () => (
+    <div className="not-prose">
+      <LaneSteering />
+    </div>
+  ),
+  WasmBuildFiles: () => (
+    <div className="not-prose">
+      <WasmBuildFiles />
+    </div>
+  ),
+  StereoTriangles: () => (
+    <div className="not-prose">
+      <StereoTriangles />
+    </div>
+  ),
+  NewtonIkSteps: () => (
+    <div className="not-prose">
+      <NewtonIkSteps />
+    </div>
+  ),
+  RangeDistribution: () => (
+    <div className="not-prose">
+      <RangeDistribution />
+    </div>
+  ),
+  DoorCorridor: () => (
+    <div className="not-prose">
+      <DoorCorridor />
+    </div>
+  ),
+  AStarSteps: () => (
+    <div className="not-prose">
+      <AStarSteps />
+    </div>
+  ),
+  PoleCrossing: () => (
+    <div className="not-prose">
+      <PoleCrossing />
+    </div>
+  ),
+  LqrSpringInput: () => (
+    <div className="not-prose">
+      <LqrSpringInput />
+    </div>
+  ),
+  LqrCostParabola: () => (
+    <div className="not-prose">
+      <LqrCostParabola />
+    </div>
+  ),
+  MpcHorizonCost: () => (
+    <div className="not-prose">
+      <MpcHorizonCost />
+    </div>
+  ),
+  SlamGraph: () => (
+    <div className="not-prose">
+      <SlamGraph />
+    </div>
+  ),
+  BearingCompass: () => (
+    <div className="not-prose">
+      <BearingCompass />
+    </div>
+  ),
+  PotentialStarts: () => (
+    <div className="not-prose">
+      <PotentialStarts />
+    </div>
+  ),
+  PotentialTraps: () => (
+    <div className="not-prose">
+      <PotentialTraps />
     </div>
   ),
   a: ({ href = "", children, ...props }) =>
