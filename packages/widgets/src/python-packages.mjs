@@ -7,6 +7,11 @@ export async function loadLessonPackages(python, source) {
   } finally {
     imports.destroy()
   }
-  await python.loadPackage("numpy", { messageCallback() {} })
+  await python.loadPackage("numpy", {
+    messageCallback() {},
+    // The build checks the hash. If the browser checked it too, it would hold
+    // the file back until the last byte, and a slow download would look dead.
+    checkIntegrity: false,
+  })
   if (!python.loadedPackages.numpy) throw new Error("NumPy unavailable")
 }

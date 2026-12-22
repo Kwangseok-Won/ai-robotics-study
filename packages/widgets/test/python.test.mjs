@@ -40,6 +40,19 @@ it.each([
   expect(requests).toEqual(expected)
 })
 
+it("lets the browser hand over the NumPy wheel part by part", async () => {
+  const requests = []
+  await loadLessonPackages(
+    {
+      pyodide_py: runtime.pyodide_py,
+      loadedPackages: runtime.loadedPackages,
+      loadPackage: (name, options) => requests.push({ name, ...options }),
+    },
+    "import numpy as np"
+  )
+  expect(requests).toMatchObject([{ name: "numpy", checkIntegrity: false }])
+})
+
 it("reports every downloaded part and keeps the response intact", async () => {
   // The smallest WebAssembly module, sent in two parts.
   const parts = [
