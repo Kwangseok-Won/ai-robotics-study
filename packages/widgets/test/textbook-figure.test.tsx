@@ -37,6 +37,18 @@ const licensed = {
   "libre-polar-conversion": ["png", "CC BY-NC 3.0"],
 } as const
 
+/**
+ * Figures of another source that one widget of the lesson rebuilds. Their numbers belong
+ * to that source: the OSQP paper and the CS237B notes on grasping.
+ */
+const rebuilt: Record<string, { widget: string; figures: string[] }> = {
+  "osqp.mdx": { widget: "OsqpBenchmarks", figures: ["1", "2", "3", "4", "5"] },
+  "friction-cone.mdx": {
+    widget: "GraspWrenchHull",
+    figures: ["5.6", "5.10", "5.11", "5.12", "5.13"],
+  },
+}
+
 function panelPath(key: string, image: FigureEntry["panels"][number]["image"]) {
   const src = typeof image === "string" ? image : image.src
   // Vite inlines small SVGs during tests. Compare their bytes to the local file.
@@ -198,10 +210,10 @@ it("pairs numbered figure citations on each lesson page with local illustrations
       }
     }
     const cited = new Set<string>()
-    // The OSQP lesson reconstructs its five graphs from samples in a single
-    // interactive SVG. Its figure numbers belong only to this paper.
-    if (file === "osqp.mdx" && text.includes("<OsqpBenchmarks />")) {
-      for (const n of [1, 2, 3, 4, 5]) cited.add("그림 " + n)
+    const own = rebuilt[file]
+    if (own) {
+      expect(text, file).toContain(`<${own.widget} />`)
+      for (const number of own.figures) cited.add(`그림 ${number}`)
     }
     for (const key of keys) {
       expect(Object.hasOwn(figures, key), `${file}: ${key}`).toBe(true)
