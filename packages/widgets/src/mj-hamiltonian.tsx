@@ -222,7 +222,7 @@ export default function Hamiltonian({ mj }: { mj: MainModule }) {
           stroke="#d1dce6"
           strokeWidth="1.5"
         />
-        <text x={JOINT[0]} y="16" textAnchor="middle" fill={grey}>
+        <text x={JOINT[0]} y="12" textAnchor="middle" fill={grey}>
           맨 위
         </text>
         <g

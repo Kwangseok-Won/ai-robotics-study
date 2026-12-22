@@ -24,6 +24,7 @@ import figure53 from "./modern-robotics/figure-5-3.webp"
 import figure61a from "./modern-robotics/figure-6-1a.webp"
 import figure61b from "./modern-robotics/figure-6-1b.webp"
 import figure67 from "./modern-robotics/figure-6-7.webp"
+import figure82 from "./modern-robotics/figure-8-2.webp"
 import figure102 from "./modern-robotics/figure-10-2.webp"
 import figure1010a from "./modern-robotics/figure-10-10a.webp"
 import figure1010b from "./modern-robotics/figure-10-10b.webp"
@@ -274,6 +275,14 @@ export const figures = {
       width: 1156,
       height: 604,
       alt: "뉴턴 방법의 첫 단계에서 θ₀에 그은 접선이 가로축과 만나는 점을 다음 추정값 θ₁로 정합니다. 공개본은 반복 횟수를 아래 첨자로 표시합니다.",
+    },
+  ]),
+  "8.2": modernRobotics("그림 8.2", 277, [
+    {
+      image: figure82,
+      width: 1367,
+      height: 424,
+      alt: "팔꿈치를 90도로 굽힌 두 링크 팔이 세 번 그려져 있습니다. joint 1만 돌면 끝점의 가속도가 joint 1을, joint 2만 돌면 joint 2를 향합니다. 둘 다 돌면 두 가속도에 코리올리 가속도가 아래로 더해집니다.",
     },
   ]),
   "10.2": modernRobotics("그림 10.2", 359, [
