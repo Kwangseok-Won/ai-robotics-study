@@ -34,3 +34,9 @@ autoware-files.s3.us-west-2.amazonaws.com
 download.pytorch.org
 github.com
 release-assets.githubusercontent.com
+discrete.openmathbooks.org
+docs.ros.org
+math.libretexts.org
+moveit.picknik.ai
+mujoco.readthedocs.io
+phys.libretexts.org
