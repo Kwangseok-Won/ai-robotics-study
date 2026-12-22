@@ -20,10 +20,10 @@ import {
 } from "./friction-shared"
 import { usePlayback } from "./mj-shared"
 import {
+  gap,
   poleHeight,
   poleRadius,
   scenes,
-  thinnest,
   type Name,
   type Path,
   type Place,
@@ -211,7 +211,7 @@ function CostPlot({ scene, updates }: { scene: Scene; updates: number }) {
           </text>
         </g>
       ))}
-      {[0, last / 2, last].map((count) => (
+      {[0, Math.round(last / 2), last].map((count) => (
         <text
           key={count}
           x={svgNum(x(count))}
@@ -259,13 +259,6 @@ function CostPlot({ scene, updates }: { scene: Scene; updates: number }) {
       `}</style>
     </svg>
   )
-}
-
-function gap({ distance, touches }: Pose) {
-  if (distance === null)
-    return `${fmt((poleRadius - thinnest) * 100, 1)} cm 넘게 파고듦`
-  const size = fmt(Math.abs(distance) * 100, 1)
-  return touches ? `${size} cm 파고듦` : `${size} cm`
 }
 
 export function MoveItChomp() {

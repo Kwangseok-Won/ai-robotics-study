@@ -60,6 +60,11 @@ it("computes a vector norm with the local Pyodide NumPy wheel", () => {
 
 // Check both the starting observation and the experiment suggested in the text.
 it.each([
+  // lagrangian-mechanics
+  // hamiltonian-mechanics
+  // eulerian-path
+  // flow-descriptions
+  // chomp
   [
     "autoware",
     "wheels_react_late = False",

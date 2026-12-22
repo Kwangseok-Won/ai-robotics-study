@@ -65,6 +65,25 @@ import { SteeringArc } from "@workspace/widgets/steering-arc"
 import { PursuitLab } from "@workspace/widgets/pursuit-lab"
 import { AutowareDrive } from "@workspace/widgets/autoware-drive"
 import { MoveItChomp } from "@workspace/widgets/moveit-chomp"
+import { EnergyTorque } from "@workspace/widgets/energy-torque"
+import { ActionLab } from "@workspace/widgets/action-lab"
+import { ArmTorque } from "@workspace/widgets/arm-torque"
+import { PhasePortrait } from "@workspace/widgets/phase-portrait"
+import { LegendreLab } from "@workspace/widgets/legendre-lab"
+import { IntegratorLab } from "@workspace/widgets/integrator-lab"
+import { PhaseArea } from "@workspace/widgets/phase-area"
+import { BridgeWalk } from "@workspace/widgets/bridge-walk"
+import { CircuitBuilder } from "@workspace/widgets/circuit-builder"
+import { InspectionRoute } from "@workspace/widgets/inspection-route"
+import { RoomTour } from "@workspace/widgets/room-tour"
+import { GrayCode } from "@workspace/widgets/gray-code"
+import { ChannelFlow } from "@workspace/widgets/channel-flow"
+import { FieldDrive } from "@workspace/widgets/field-drive"
+import { FlowLines } from "@workspace/widgets/flow-lines"
+import { OpticalFlow } from "@workspace/widgets/optical-flow"
+import { ObstacleCost } from "@workspace/widgets/obstacle-cost"
+import { PathPush } from "@workspace/widgets/path-push"
+import { ChompStarts } from "@workspace/widgets/chomp-starts"
 import { LqrStateWeights } from "@workspace/widgets/lqr-state-weights"
 import { HyperbolicDisks } from "@workspace/widgets/hyperbolic-disks"
 import { VanishingPoint } from "@workspace/widgets/vanishing-point"
@@ -360,6 +379,101 @@ export const mdxComponents: MDXComponents = {
   MoveItChomp: () => (
     <div className="not-prose">
       <MoveItChomp />
+    </div>
+  ),
+  EnergyTorque: () => (
+    <div className="not-prose">
+      <EnergyTorque />
+    </div>
+  ),
+  ActionLab: () => (
+    <div className="not-prose">
+      <ActionLab />
+    </div>
+  ),
+  ArmTorque: () => (
+    <div className="not-prose">
+      <ArmTorque />
+    </div>
+  ),
+  PhasePortrait: () => (
+    <div className="not-prose">
+      <PhasePortrait />
+    </div>
+  ),
+  LegendreLab: () => (
+    <div className="not-prose">
+      <LegendreLab />
+    </div>
+  ),
+  IntegratorLab: () => (
+    <div className="not-prose">
+      <IntegratorLab />
+    </div>
+  ),
+  PhaseArea: () => (
+    <div className="not-prose">
+      <PhaseArea />
+    </div>
+  ),
+  BridgeWalk: () => (
+    <div className="not-prose">
+      <BridgeWalk />
+    </div>
+  ),
+  CircuitBuilder: () => (
+    <div className="not-prose">
+      <CircuitBuilder />
+    </div>
+  ),
+  InspectionRoute: () => (
+    <div className="not-prose">
+      <InspectionRoute />
+    </div>
+  ),
+  RoomTour: () => (
+    <div className="not-prose">
+      <RoomTour />
+    </div>
+  ),
+  GrayCode: () => (
+    <div className="not-prose">
+      <GrayCode />
+    </div>
+  ),
+  ChannelFlow: () => (
+    <div className="not-prose">
+      <ChannelFlow />
+    </div>
+  ),
+  FieldDrive: () => (
+    <div className="not-prose">
+      <FieldDrive />
+    </div>
+  ),
+  FlowLines: () => (
+    <div className="not-prose">
+      <FlowLines />
+    </div>
+  ),
+  OpticalFlow: () => (
+    <div className="not-prose">
+      <OpticalFlow />
+    </div>
+  ),
+  ObstacleCost: () => (
+    <div className="not-prose">
+      <ObstacleCost />
+    </div>
+  ),
+  PathPush: () => (
+    <div className="not-prose">
+      <PathPush />
+    </div>
+  ),
+  ChompStarts: () => (
+    <div className="not-prose">
+      <ChompStarts />
     </div>
   ),
   LqrStateWeights: () => (

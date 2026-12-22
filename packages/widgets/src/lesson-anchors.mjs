@@ -6,6 +6,11 @@ import GithubSlugger from "github-slugger"
 // Keep these public names stable even when the Korean wording changes.
 const names = new Map(
   Object.entries({
+    // lagrangian-mechanics
+    // hamiltonian-mechanics
+    // eulerian-path
+    // flow-descriptions
+    // chomp
     "실습-1-데이터가-지나가는-길-따라가기": "components",
     "실습-2-앞쪽의-한-점을-지나는-원-그리기": "goal-circle",
     "두-앞바퀴의-각도가-다른-이유": "ackermann",

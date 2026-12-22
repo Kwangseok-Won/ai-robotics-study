@@ -4,6 +4,7 @@
  * of it, y to its left and z up.
  */
 
+import { fmt } from "./friction-shared"
 import recorded from "./moveit-chomp.json"
 
 export type Place = readonly [number, number, number]
@@ -82,4 +83,12 @@ export const scenes: Record<Name, Scene> = {
   far: read("far"),
   near: read("near"),
   via: read("via"),
+}
+
+/** How far the arm is from the pole, or how deep it is inside, in Korean. */
+export function gap({ distance, touches }: Pose): string {
+  if (distance === null)
+    return `${fmt((poleRadius - thinnest) * 100, 1)} cm 넘게 파고듦`
+  const size = fmt(Math.abs(distance) * 100, 1)
+  return touches ? `${size} cm 파고듦` : `${size} cm`
 }

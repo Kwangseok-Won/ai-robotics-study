@@ -132,6 +132,29 @@ const WIDGETS: Record<string, () => Promise<ComponentType>> = {
   PursuitLab: async () => (await import("../src/pursuit-lab")).PursuitLab,
   AutowareDrive: async () =>
     (await import("../src/autoware-drive")).AutowareDrive,
+  EnergyTorque: async () => (await import("../src/energy-torque")).EnergyTorque,
+  ActionLab: async () => (await import("../src/action-lab")).ActionLab,
+  ArmTorque: async () => (await import("../src/arm-torque")).ArmTorque,
+  PhasePortrait: async () =>
+    (await import("../src/phase-portrait")).PhasePortrait,
+  LegendreLab: async () => (await import("../src/legendre-lab")).LegendreLab,
+  IntegratorLab: async () =>
+    (await import("../src/integrator-lab")).IntegratorLab,
+  PhaseArea: async () => (await import("../src/phase-area")).PhaseArea,
+  BridgeWalk: async () => (await import("../src/bridge-walk")).BridgeWalk,
+  CircuitBuilder: async () =>
+    (await import("../src/circuit-builder")).CircuitBuilder,
+  InspectionRoute: async () =>
+    (await import("../src/inspection-route")).InspectionRoute,
+  RoomTour: async () => (await import("../src/room-tour")).RoomTour,
+  GrayCode: async () => (await import("../src/gray-code")).GrayCode,
+  ChannelFlow: async () => (await import("../src/channel-flow")).ChannelFlow,
+  FieldDrive: async () => (await import("../src/field-drive")).FieldDrive,
+  FlowLines: async () => (await import("../src/flow-lines")).FlowLines,
+  OpticalFlow: async () => (await import("../src/optical-flow")).OpticalFlow,
+  ObstacleCost: async () => (await import("../src/obstacle-cost")).ObstacleCost,
+  PathPush: async () => (await import("../src/path-push")).PathPush,
+  ChompStarts: async () => (await import("../src/chomp-starts")).ChompStarts,
   HyperbolicDisks: async () =>
     (await import("../src/hyperbolic-disks")).HyperbolicDisks,
   VanishingPoint: async () =>
