@@ -6,6 +6,7 @@ type Result = {
 }
 
 type Reply =
+  | { type: "loading"; bytes: number }
   | { type: "ready" | "unavailable" }
   | { type: "done" | "error" | "limit"; text: string }
 
@@ -42,19 +43,41 @@ export function usePython(baseUrl: string) {
     try {
       const worker = new Worker(baseUrl + "pyodide/worker.mjs", {
         type: "module",
+        // The worker reports its downloads only to a page that names it.
+        name: "lesson-python",
       })
       current.current = worker
       setRunning(true)
       setResult({ status: "Python을 불러오는 중…" })
-      // Allow more time for the first download than the actual computation.
-      timer.current = window.setTimeout(() => finish(unavailable), 90000)
+      // A slow connection may need minutes for the first download. Give up
+      // only when nothing arrives.
+      const waitForDownload = () => {
+        window.clearTimeout(timer.current)
+        timer.current = window.setTimeout(() => finish(unavailable), 90000)
+      }
+      waitForDownload()
+      const start = performance.now()
+      let loading = true
       worker.onerror = worker.onmessageerror = () => {
         if (worker === current.current) finish(unavailable)
       }
       worker.onmessage = ({ data }: MessageEvent<Reply>) => {
         if (worker !== current.current) return
         switch (data.type) {
+          case "loading": {
+            // A program that downloads something keeps its own limit.
+            if (!loading) break
+            waitForDownload()
+            const megabytes = Math.round(data.bytes / 1e6)
+            // Files from the browser cache usually take less time.
+            if (megabytes && performance.now() - start > 3000) {
+              const status = `Python을 불러오는 중… ${megabytes} MB`
+              setResult((old) => (old.status === status ? old : { status }))
+            }
+            break
+          }
           case "ready":
+            loading = false
             setResult({ status: "실행 중…" })
             window.clearTimeout(timer.current)
             timer.current = window.setTimeout(

@@ -23,10 +23,12 @@ await copyFile(
   new URL("../src/python-worker.mjs", import.meta.url),
   join(directory, "worker.mjs")
 )
-await copyFile(
-  new URL("../src/python-packages.mjs", import.meta.url),
-  join(directory, "python-packages.mjs")
-)
+for (const name of ["python-downloads.mjs", "python-packages.mjs"]) {
+  await copyFile(
+    new URL("../src/" + name, import.meta.url),
+    join(directory, name)
+  )
+}
 await writeFile(join(directory, numpy.name), numpy.bytes)
 await copyFile(
   join(wheelDirectory, "pyodide-notices.txt"),

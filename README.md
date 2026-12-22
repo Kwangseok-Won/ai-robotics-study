@@ -300,7 +300,7 @@ git config --get core.hooksPath
 
 32개 수업의 Python 예제는 모두 `import numpy as np`로 [NumPy](https://numfocus.org/project/numpy)를 불러옵니다. 여기서 `np`는 NumPy의 짧은 이름입니다. 예를 들어 `print(np.linalg.norm([3, 4]))`를 추가하면 길이 `5.0`이 출력됩니다.
 
-처음 실행할 때 같은 사이트에서 [Pyodide](https://pyodide.org/en/stable/) 314.0.8과 실행용 모듈 약 13.5 MB를 받습니다. NumPy를 가져오는 코드에는 NumPy 2.4.6 약 3 MB가 추가됩니다. 합계는 HTTP 압축 전 약 16.5 MB입니다. 각 실행은 브라우저의 새 Web Worker에서 시작합니다. **중지**를 누르거나 코드를 접으면 실행이 끝납니다. 실행 시간은 10초, 출력 한도는 32 KiB입니다. 대화형 입력과 추가 패키지 설치는 제공하지 않습니다. 신뢰하는 코드만 실행하세요. JavaScript가 꺼져 있으면 코드 원문만 읽을 수 있습니다.
+처음 실행할 때 같은 사이트에서 [Pyodide](https://pyodide.org/en/stable/) 314.0.8과 실행용 모듈 약 13.5 MB를 받습니다. NumPy를 가져오는 코드에는 NumPy 2.4.6 약 3 MB가 추가됩니다. 합계는 HTTP 압축 전 약 16.5 MB입니다. 3초 넘게 걸리면 지금까지 불러온 양을 보여 줍니다. 망이 느려도 받는 동안에는 기다립니다. 연결이 끊기거나 90초 동안 아무것도 오지 않으면 멈춥니다. 각 실행은 브라우저의 새 Web Worker에서 시작합니다. **중지**를 누르거나 코드를 접으면 실행이 끝납니다. 실행 시간은 10초, 출력 한도는 32 KiB입니다. 대화형 입력과 추가 패키지 설치는 제공하지 않습니다. 신뢰하는 코드만 실행하세요. JavaScript가 꺼져 있으면 코드 원문만 읽을 수 있습니다.
 
 수업을 추가할 때는 `content/lessons/code/`에 수업과 이름이 같은 `.py` 파일을 두고, 본문의 `python` 코드 블록에 `title="content/lessons/code/example.py"`처럼 경로를 지정합니다. 두 사이트의 개발 서버와 빌드는 [복사 스크립트](packages/widgets/scripts/copy-pyodide.mjs)로 Pyodide의 핵심 파일 5개, 실행용 모듈, [NumPy 휠](third_party/pyodide/README.md)과 [라이선스 고지문](third_party/pyodide/pyodide-notices.txt)을 각 사이트의 `pyodide/`에 둡니다. 복사할 때와 테스트할 때 휠의 SHA-256을 `pyodide-lock.json`의 값과 대조합니다.
 

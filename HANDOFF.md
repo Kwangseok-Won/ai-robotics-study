@@ -471,10 +471,22 @@ GNU Octave 9.4.0과 Scilab 2024.1.0의 실행 결과가 일치했습니다. 두 
     - CHOMP: [MoveIt 1 문서](https://docs.ros.org/en/melodic/api/moveit_tutorials/html/doc/chomp_planner/chomp_planner_tutorial.html), [MoveIt 2 문서](https://moveit.picknik.ai/main/doc/how_to_guides/chomp_planner/chomp_planner_tutorial.html)
 82. Pyodide가 필요한 작업을 Codex 에이전트에게 넘깁니다. 학습자 원문: "to-do: pyodide가 필요한 작업은 codex 에이전트에게 인계".
 83. Codex에게 넘기는 일보다 main에 합치고 GitHub Pages에 배포하는 일을 먼저 합니다. 교실 노트북은 공휴일이 아닌 평일 오전 10시(KST)부터 씁니다. 학습자 원문: "claude.ai에서 pyodide를 사용할 수 없기 때문에 codex 위임을 요청한 건데, 그것 때문에 `main`으로 합치는 작업이 미뤄진다면 codex 위임 순위를 미루고 `main` 합치기를 우선하여 GitHub Pages 배포가 이루어지도록 할 것."
+84. 83번의 배포를 확인하다가 고친 Python 내려받기를 PR로 main에 합치고 배포합니다. 학습자 원문: "pr - `main`으로 merge - 배포".
+85. 학습자가 react-three-rapier의 주소 세 개를 보냈습니다. 덧붙인 말은 없었습니다. react-three-rapier는 React Three Fiber(r3f)로 그린 3차원 장면에 Rapier 물리 엔진을 연결하는 라이브러리입니다. 문서를 읽고 로봇 실습에 씁니다. 주소: [문서](https://pmndrs.github.io/react-three-rapier/), [GitHub](https://github.com/pmndrs/react-three-rapier), [npm](https://www.npmjs.com/package/@react-three/rapier)
 
 ## 상태
 
-- 83번: [PR](https://github.com/Kwangseok-Won/ai-robotics-study/pull/77)로 main에 합칩니다. 합친 시각과 배포 결과는 GitHub의 PR과 Actions 화면에 남습니다. 새 수업 다섯 개의 Python 예제는 이 세션에서 만들었습니다. 이 세션의 Node.js에서 Pyodide가 실행되므로 Codex를 기다리지 않았습니다. 앞으로도 새 수업은 교실에서 노트북을 켜는 평일 10:00 KST 전에 배포합니다.
+- 85번: 문서와 소스 코드를 읽고 어느 수업에 쓸지 정하는 중입니다.
+
+- 84번: 아래 83번에 적은 Python 내려받기 수정을 PR로 main에 합칩니다. 합친 시각과 배포 결과는 GitHub의 PR과 Actions 화면에 남습니다.
+
+- 83번: [PR](https://github.com/Kwangseok-Won/ai-robotics-study/pull/77)을 2026-12-23 04:32 KST에 main에 합쳤고, 배포는 04:36에 끝났습니다. 온라인에서 새 수업 다섯 개를 두 사이트, 390 px과 1280 px, 밝은 화면과 어두운 화면으로 열었습니다. Python, MuJoCo, Babylon.js, CesiumJS도 두 사이트에서 실행했습니다. 새 수업 다섯 개의 Python 예제는 이 세션에서 만들었습니다. 이 세션의 Node.js에서 Pyodide가 실행되므로 Codex를 기다리지 않았습니다. 앞으로도 새 수업은 교실에서 노트북을 켜는 평일 10:00 KST 전에 배포합니다.
+  - 배포 뒤에 찾은 문제: Python을 처음 실행할 때 파일을 받는 시간이 90초를 넘으면, 받는 중에도 실행을 멈췄습니다. 다시 누르면 가장 큰 파일을 처음부터 받으므로 초당 80 KB인 망에서는 끝나지 않았습니다. 81번 이전부터 있던 문제입니다.
+  - 고친 것(커밋 `96bce3b`, `56e52da`, `826721c`): 데이터가 오는 동안에는 기다리고, 90초 동안 아무것도 오지 않을 때만 멈춥니다. 연결이 끊기면 바로 알립니다. 3초가 넘게 걸리면 지금까지 불러온 양을 MB로 보여 줍니다. NumPy 파일은 브라우저가 해시(hash)를 확인하느라 다 받을 때까지 진행을 알려 주지 않았습니다. 해시는 사이트를 빌드할 때 확인하므로 브라우저의 확인을 껐습니다.
+  - 독립 검토에서 찾은 것: 받은 양을 세는 첫 방식은 Chrome과 Edge가 컴파일해 둔 WebAssembly를 다시 쓰지 못하게 해서 두 번째 실행부터 느렸습니다. 지금은 응답의 복사본으로 셉니다. 이 방식을 바꿀 때는 `python-downloads.mjs`의 주석을 먼저 읽습니다.
+  - 잰 값: 초당 80 KB로 보내는 서버에서 두 사이트 모두 약 165초에 실행을 마쳤습니다. NumPy 파일만 초당 25 KB로 보내면 약 126초가 걸렸습니다. 연결이 끊기거나 서버가 503으로 답하면 1초 안에 안내합니다. 다시 실행하는 시간의 중앙값은 2.4초로 고치기 전과 같습니다.
+  - Chromium 158, WebKitGTK 2.52.6, Firefox 162.0.2에서 확인했습니다. 배포 전에 열어 둔 탭에 새 파일이 섞여도 실행됩니다. 시험은 `packages/widgets/test/use-python.test.ts`와 `python.test.mjs`에 있습니다.
+  - 이 고침은 84번에서 main에 합칩니다.
 
 - 82번: 83번에 따라 뒤로 미뤘습니다. 지금 Codex에게 넘길 일은 없습니다. 넘기는 방법은 위의 "Codex에게 Python 예제를 넘기는 방법" 절에 남겼습니다.
 
@@ -1067,7 +1079,7 @@ GNU Octave 9.4.0과 Scilab 2024.1.0의 실행 결과가 일치했습니다. 두 
 34. 완료(39번): 수업 5, 6을 마쳤습니다. 출처 노트는 학습자 PC의 `C:\opt\hermes\work\cspace\factsheet.md`에 있습니다.
 35. 수업 5, 6이 인용한 교재의 쪽을 2019년 개정판(`MR-v2.pdf`)에서 찾아 명단의 교재 절에 적습니다(39번). 10장부터는 두 판의 쪽 차이가 다르므로 개정판의 목차에서 다시 찾습니다.
 36. 수업 8 후보는 교재 10.5절(Sampling Methods)과 Illinois ECE 470 21강입니다(42번에서 수업 7은 마찰 원뿔이 되었습니다). 격자를 쓰기 어려운 높은 차원의 C-Space에서 RRT와 PRM으로 경로를 찾습니다.
-37. 선택: 위젯이 글자로 보여 주는 반올림 오차 값을 정합니다(40번 상태의 남은 위험). 먼저 학습자가 휴대폰에서 쓰는 브라우저로 Pages의 수업 1, 2, 4를 열고, 학습자 PC에서 Playwright의 WebKit과 Firefox로 같은 페이지의 콘솔에 #418이 나는지 봅니다. 나면 그 값만 하이드레이션 뒤에 쓰는 방법(`useEffect`)을 검토합니다. 보여 주는 숫자의 시험은 그대로 통과해야 합니다.
+37. 선택: 위젯이 글자로 보여 주는 반올림 오차 값을 정합니다(40번 상태의 남은 위험). 2026-12-23에 클라우드에서 WebKitGTK 2.52.6과 Firefox 162.0.2로 두 사이트의 35쪽을 모두 열었고, #418은 나지 않았습니다. 페이지의 숫자를 일부러 바꾸면 두 브라우저 모두 #418을 기록하는 것도 확인했습니다. iPhone의 Safari는 수학 함수의 구현이 달라 아직 모릅니다. 학습자가 iPhone을 쓰면 수업 1, 2, 4를 열어 봅니다. #418이 나면 그 값만 하이드레이션 뒤에 쓰는 방법(`useEffect`)을 검토합니다. 보여 주는 숫자의 시험은 그대로 통과해야 합니다.
 38. 주소 바로 뒤에 괄호나 조사가 붙은 자동 링크(autolink)를 고칩니다(41번). GFM은 이런 주소를 다음 빈칸까지 읽어, `(https://...)로`의 `)로`까지 주소로 삼고 404를 냅니다. 41번에서 PR #13 링크 3개를 고친 뒤에도 HANDOFF.md에 32개, README.md에 4개, `content/lessons/sources.md`에 3개, AGENTS.md에 1개가 남았습니다. 이 가운데 5개는 `www.intel.com은`처럼 `www.`로 시작하는 주소 뒤에 조사가 붙은 것입니다(HANDOFF.md 4개, `content/lessons/sources.md` 1개). README.md, HANDOFF.md, AGENTS.md에서는 `https://` 주소를 `<...>`로 감싸거나 주소 뒤에 빈칸을 둡니다. `content/lessons/sources.md`는 Docusaurus가 MDX로 읽으므로 `<...>`를 쓰면 빌드가 실패합니다. 이 파일과 `www.`로 시작하는 주소에는 주소 뒤에 빈칸을 두거나 `[이름](주소)` 링크를 씁니다. AGENTS.md는 학습자가 허락한 뒤에 고칩니다. `tools/lessons/check_tildes.py`처럼 이런 링크를 찾는 검사를 Pages workflow에 넣을지도 정합니다.
 39. 선택: 위젯에서 README 1.4절의 `css` 상수를 쓰려면 먼저 `packages/widgets`의 vitest가 styled-jsx 변환을 하게 합니다(41번). 지금은 이 변환이 없어 `css` 태그가 실행될 때 오류를 내고, 그 위젯의 렌더 시험이 실패합니다. 지금 위젯은 모두 템플릿 문자열을 `<style jsx>` 안에 직접 씁니다.
 40. 완료(76번): Docusaurus 판의 첫 페이지는 meta refresh 하나로 학습 안내에 한 번만 이동합니다. 이 태그는 `<Head>`에 넣지 않습니다. 이유는 76번 상태에 있습니다.
