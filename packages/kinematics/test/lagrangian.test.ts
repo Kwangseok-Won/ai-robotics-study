@@ -16,6 +16,7 @@ import {
   linkPotential,
   linkTorqueByForce,
   massAccelerations,
+  massForces,
   massMatrix,
   massPositions,
   massVelocities,
@@ -59,8 +60,8 @@ function torqueByForces(
   gravity: number
 ) {
   const at = massPositions(theta, arm)
-  const force = massAccelerations(theta, speed, acceleration, arm).map(
-    ([x, y], i): Pair => [arm.masses[i]! * x, arm.masses[i]! * (y + gravity)]
+  const force = massForces(theta, speed, acceleration, arm).map(
+    ([x, y], i): Pair => [x, y + arm.masses[i]! * gravity]
   )
   return [
     torqueAbout([0, 0], at[0], force[0]!) +
@@ -299,7 +300,7 @@ describe("numbers quoted in the lesson", () => {
   const force = (elbow: number, speed: Pair) => {
     const theta: Pair = [0, elbow * DEG]
     const [, hand] = massPositions(theta, unitArm)
-    const [, push] = massAccelerations(theta, speed, [0, 0], unitArm)
+    const [, push] = massForces(theta, speed, [0, 0], unitArm)
     return {
       size: Math.hypot(...push).toFixed(2),
       distances: [[0, 0] as Pair, [1, 0] as Pair].map((joint) =>
@@ -417,7 +418,17 @@ describe("numbers quoted in the lesson", () => {
     expect((GRAVITY * 0.5 ** 2 * 0.5).toFixed(2)).toBe("1.23")
     expect(detourAction(0.5, 1, 4, 1).toFixed(2)).toBe("0.37")
     expect(detourAction(0.5, 1, 4, 2).toFixed(2)).toBe("-0.19")
-    expect((Math.PI / 2).toFixed(2)).toBe("1.57")
+  })
+
+  it("turns the resting spring from the bottom to the top at half a swing", () => {
+    // 1 kg on 4 N/m: a full swing takes 2 pi sqrt(m / k).
+    const swing = 2 * Math.PI * Math.sqrt(1 / 4)
+    expect(swing.toFixed(2)).toBe("3.14")
+    expect((swing / 2).toFixed(2)).toBe("1.57")
+    for (const size of [-0.5, 0.5]) {
+      expect(detourAction(size, 1, 4, 0.99 * (swing / 2))).toBeGreaterThan(0)
+      expect(detourAction(size, 1, 4, 1.01 * (swing / 2))).toBeLessThan(0)
+    }
   })
 
   it("finds a path with a larger action than rest even where rest is the top of the curve", () => {
@@ -493,6 +504,24 @@ describe("numbers quoted in the lesson", () => {
       "34.16",
     ])
     expect(felt.map((mass) => mass.across)).toEqual([1, 1, 1])
+    // The hand moves along link 2 when the turn of link 2 undoes the rest. How much
+    // faster than the hand is mass 1 then?
+    const faster = (elbow: number) => {
+      const theta: Pair = [0, elbow * DEG]
+      const speed: Pair = [1, -1 - Math.cos(theta[1])]
+      const [first, second] = massVelocities(theta, speed, unitArm)
+      expect(second[0] * Math.sin(theta[1])).toBeCloseTo(
+        second[1] * Math.cos(theta[1]),
+        12
+      )
+      return Math.hypot(...first) / Math.hypot(...second)
+    }
+    expect(faster(10).toFixed(1)).toBe("5.8")
+    for (const elbow of [90, 150, 10])
+      expect(1 + faster(elbow) ** 2).toBeCloseTo(
+        handMass(elbow * DEG, unitArm).along,
+        10
+      )
   })
 
   it("confirms the answers to the questions", () => {

@@ -18,17 +18,25 @@ const place = ([along, up]: Pair): Point => [
 ]
 /** Length of the arrow for the weight of 1 kg in m. */
 const WEIGHT = 0.42
+/**
+ * The arrows stand this far in front of the arm in m. No link hides them there, and
+ * from above, where they have no length, they stay under the joints.
+ */
+const FRONT = 0.06
 
 const text = (value: number) =>
   (Math.abs(value) < 0.005 ? 0 : value).toFixed(2).replace("-", "−")
-const weight = ([x, y, z]: Point): Stroke => ({
-  tone: "red",
-  kind: "arrow",
-  points: [
-    [x, y, z],
-    [x, y, z - WEIGHT],
-  ],
-})
+const weight = ([x, y, z]: Point): Stroke => {
+  const [east, north] = [x + FRONT * Math.sin(TURN), y - FRONT * Math.cos(TURN)]
+  return {
+    tone: "red",
+    kind: "arrow",
+    points: [
+      [east, north, z],
+      [east, north, z - WEIGHT],
+    ],
+  }
+}
 const joint = (at: Point): Dot => ({ at, tone: "slate", kind: "joint" })
 
 /** The arm of the lesson stands upright and rests. How much do its motors hold? */

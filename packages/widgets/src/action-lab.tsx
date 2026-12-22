@@ -186,7 +186,6 @@ function Plots({ study }: { study: Study }) {
         }
         .tick {
           fill: var(--fr-muted);
-          font-size: 12px;
         }
         .grid {
           stroke: color-mix(in srgb, currentColor 14%, transparent);
@@ -358,10 +357,15 @@ export function ActionLab() {
       <Plots study={study} />
       <Ledger
         items={[
-          { term: "작용", value: `${text(study.action(study.size))} J·s` },
+          {
+            term: "작용",
+            value: `${text(study.action(study.size))} J·s`,
+            widest: "00.00 J·s",
+          },
           {
             term: "곡선의 기울기",
             value: `${text(study.slope, 1)} J·s/m`,
+            widest: "−00.0 J·s/m",
             tone: "tangent",
           },
         ]}

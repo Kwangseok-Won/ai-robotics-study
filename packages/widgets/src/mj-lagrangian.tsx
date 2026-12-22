@@ -118,7 +118,7 @@ function Picture({
             stroke="#d1dce6"
           />
           <text
-            x="38"
+            x="34"
             y={svgNum(plotY(degrees) + 5)}
             textAnchor="end"
             fill={grey}

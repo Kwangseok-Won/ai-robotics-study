@@ -48,6 +48,24 @@ it("holds each weight at its horizontal distance from the joint", () => {
   }
 })
 
+it("draws each weight straight down, in front of the arm", () => {
+  for (const angle of angles) {
+    const { elbow, hand, strokes } = pose(angle)
+    const arrows = strokes.filter(({ kind }) => kind === "arrow")
+    expect(arrows).toHaveLength(2)
+    for (const [i, mass] of [elbow, hand].entries()) {
+      const [from, to] = arrows[i]!.points
+      expect(from![2]).toBe(mass[2])
+      expect(to!.slice(0, 2)).toEqual(from!.slice(0, 2))
+      expect(to![2]).toBeLessThan(from![2])
+      // The step to the front is square to the plane of the arm: no lever arm changes.
+      const front = [from![0] - mass[0], from![1] - mass[1]] as const
+      expect(front[0] * elbow[0] + front[1] * elbow[1]).toBeCloseTo(0, 12)
+      expect(Math.hypot(...front)).toBeCloseTo(0.06, 12)
+    }
+  }
+})
+
 it("stays inside its fixed sphere", () => {
   for (const angle of angles) {
     const { center, radius, strokes } = lagrangian.at(angle)

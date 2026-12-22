@@ -144,7 +144,6 @@ function PotentialView({
         }
         .tick {
           fill: var(--fr-muted);
-          font-size: 12px;
         }
         .grid {
           stroke: color-mix(in srgb, currentColor 14%, transparent);
@@ -188,6 +187,8 @@ function PotentialView({
 const speedX = (speed: number) => 118 + 42.4 * speed
 const speedRange = [33, 330] as const
 const kineticY = (energy: number) => 136 - 17 * energy
+/** Pixels up per pixel to the right for a slope of 1 J s. */
+const steepness = (kineticY(0) - kineticY(1)) / (speedX(1) - speedX(0))
 const kineticCurve = svgPoints(
   Array.from({ length: 71 }, (_, i) => {
     const speed = -2 + i / 10
@@ -212,7 +213,7 @@ function KineticView({
       ...rest,
       momentum,
       point,
-      line: tangent(point, (momentum * 17) / 42.4, speedRange),
+      line: tangent(point, momentum * steepness, speedRange),
     }
   })
   const [now, later] = times
@@ -221,7 +222,7 @@ function KineticView({
     <svg
       viewBox="0 0 340 168"
       role="img"
-      aria-label={`운동 에너지와 속도의 그래프. 지금 기울기 ${text(now!.momentum)} J·s, 1초 뒤 기울기 ${text(later!.momentum)} J·s, 1초 동안 늘어난 양 ${text(growth)} N·m.`}
+      aria-label={`운동 에너지와 속도의 그래프. 지금 기울기 ${text(now!.momentum)} J·s, 1초 뒤 기울기 ${text(later!.momentum)} J·s, 1초에 변하는 양 ${text(growth)} N·m.`}
     >
       <text className="title" x="33" y="14">
         운동 에너지 (J)
@@ -301,7 +302,6 @@ function KineticView({
         }
         .tick {
           fill: var(--fr-muted);
-          font-size: 12px;
         }
         .grid {
           stroke: color-mix(in srgb, currentColor 14%, transparent);
@@ -390,7 +390,11 @@ export function EnergyTorque() {
           "+",
           { term: "가속하는 몫", value: text(speeding), tone: "tangent" },
           "=",
-          { term: "모터의 토크", value: `${text(torque)} N·m` },
+          {
+            term: "모터의 토크",
+            value: `${text(torque)} N·m`,
+            widest: "00.00 N·m",
+          },
         ]}
       />
       <p>힘과 거리로 따로 구한 토크: {text(byForce)} N·m</p>

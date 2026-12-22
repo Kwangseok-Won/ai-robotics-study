@@ -68,6 +68,18 @@ export function massAccelerations(
   return [first, [first[0] + second[0], first[1] + second[1]] as Pair] as const
 }
 
+/** What moves each mass, all pulls and pushes added up: its mass times its acceleration. */
+export function massForces(
+  theta: Pair,
+  speed: Pair,
+  acceleration: Pair,
+  arm: Arm
+) {
+  const [first, second] = massAccelerations(theta, speed, acceleration, arm)
+  const force = ([x, y]: Pair, mass: number): Pair => [mass * x, mass * y]
+  return [force(first, arm.masses[0]), force(second, arm.masses[1])] as const
+}
+
 /** Kinetic energy K1 + K2 of page 274. It does not depend on theta1. */
 export function kineticEnergy(
   [, q2]: Pair,

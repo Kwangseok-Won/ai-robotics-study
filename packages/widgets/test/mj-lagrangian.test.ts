@@ -94,4 +94,9 @@ it("gives the numbers that the lesson quotes", () => {
   expect(start!.needed.toFixed(2)).toBe("10.81")
   expect(start!.inverse.toFixed(2)).toBe("10.81")
   expect(start!.given.toFixed(2)).toBe("9.81")
+  // Every 0.001 s with the semi-implicit Euler method, which MuJoCo calls Euler.
+  withArm(({ model }) => {
+    expect(model.opt.timestep).toBe(0.001)
+    expect(model.opt.integrator).toBe(mj.mjtIntegrator.mjINT_EULER.value)
+  })
 })

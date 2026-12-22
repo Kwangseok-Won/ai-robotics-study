@@ -11,8 +11,9 @@ import { useId, useState } from "react"
 import {
   GRAVITY,
   gravityTorque,
+  jointTorque,
   lineOfForce,
-  massAccelerations,
+  massForces,
   massPositions,
   unitArm,
   velocityTorque,
@@ -53,7 +54,7 @@ const FRAME: readonly Stroke[] = [
   [[0, 0], [340, 0], 5],
   [[0, 0], [0, 306], 5],
   [[340, 0], [340, 306], 5],
-  [[0, 20], [110, 20], 8],
+  [[234, 20], [340, 20], 8],
   ...COLUMNS.flatMap((x): Stroke[] => [
     [[x, 247], [x + 44, 247], 6],
     [[x, 265], [x + 86, 265], 7],
@@ -67,19 +68,17 @@ const torqueText = (value: number) => `${text(value)} N·m`
 function analyse(elbow: number, speed: Pair, upright: boolean) {
   const theta: Pair = [0, elbow * DEG]
   const [, hand] = massPositions(theta, unitArm)
-  const [, push] = massAccelerations(theta, speed, [0, 0], unitArm)
-  const force: Pair = [unitArm.masses[1] * push[0], unitArm.masses[1] * push[1]]
-  const turning = velocityTorque(theta[1], speed, unitArm).total
-  const holding = gravityTorque(theta, unitArm, upright ? GRAVITY : 0)
+  const [, force] = massForces(theta, speed, [0, 0], unitArm)
+  const gravity = upright ? GRAVITY : 0
   return {
     theta,
     hand,
     force,
     size: Math.hypot(...force),
     lines: JOINTS.map((joint) => lineOfForce(joint, hand, force)),
-    turning,
-    holding,
-    motor: [turning[0] + holding[0], turning[1] + holding[1]] as Pair,
+    turning: velocityTorque(theta[1], speed, unitArm).total,
+    holding: gravityTorque(theta, unitArm, gravity),
+    motor: jointTorque(theta, speed, [0, 0], unitArm, gravity),
   }
 }
 
@@ -117,13 +116,15 @@ function Picture({
   const tip = rim + Math.min(LONGEST, PER_NEWTON * size)
   const shaft = pushed ? arrow(at(along(rim)), at(along(tip)), 13) : null
   const broken = PER_NEWTON * size > LONGEST
-  // The line runs from the mass a little past the last joint that it meets.
+  // The line runs past the disc of a joint that it meets, or a little past the foot of
+  // the longest way to it.
   const reach = Math.max(
-    tip - 0.24,
+    tip,
     ...lines.flatMap((line) =>
       line
         ? (line.foot[0] - hand[0]) * unit[0] +
-          (line.foot[1] - hand[1]) * unit[1]
+          (line.foot[1] - hand[1]) * unit[1] +
+          Math.max(0.1, 0.24 - line.distance)
         : []
     )
   )
@@ -163,13 +164,14 @@ function Picture({
       [b, c, 0.5],
     ]),
   ]
-  if (pushed) strokes.push([mass, at(along(reach + 0.24)), 1])
+  if (pushed) strokes.push([mass, at(along(reach)), 1])
+  for (let i = 0; i < 24; i += 4) strokes.push([path[i]!, path[i + 4]!, 1])
   if (shaft)
     strokes.push(
       [mass, at(along(tip)), 2],
       [at(along(tip - 0.12)), at(along(tip - 0.05)), 6]
     )
-  if (upright) strokes.push([[284, 30], [318, 30], 26])
+  if (upright) strokes.push([[284, 60], [318, 60], 24])
   // The length of a lever stands beside it, first on the side to which the force points.
   const distances = levers.flatMap(({ i, distance, ends: [joint, foot] }) => {
     if (distance <= 0.6) return []
@@ -222,14 +224,14 @@ function Picture({
       {!upright && (
         <rect className="table" x="3" y="3" width="334" height="300" rx="12" />
       )}
-      <text className="view" x="14" y="24">
+      <text className="view" x="326" y="24" textAnchor="end">
         {upright ? "옆에서 본 팔" : "위에서 본 책상"}
       </text>
       {upright && (
         <g className="gravity">
-          <line x1="314" y1="14" x2="314" y2="44" />
-          <polygon points="314,54 309,43 319,43" />
-          <text x="304" y="34" textAnchor="end">
+          <line x1="314" y1="40" x2="314" y2="70" />
+          <polygon points="314,80 309,69 319,69" />
+          <text x="304" y="60" textAnchor="end">
             중력
           </text>
         </g>
@@ -243,10 +245,7 @@ function Picture({
         </>
       )}
       {pushed && (
-        <line
-          className="action"
-          {...svgLine(at(hand), at(along(reach + 0.24)))}
-        />
+        <line className="action" {...svgLine(at(hand), at(along(reach)))} />
       )}
       {levers.map(({ i, ends, square }) => (
         <g key={i} className="lever">

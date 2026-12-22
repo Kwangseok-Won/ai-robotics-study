@@ -11,7 +11,7 @@ import { useId, useState } from "react"
 import {
   kineticEnergy,
   kineticSlope,
-  massAccelerations,
+  massForces,
   massPositions,
   massVelocities,
   torqueAbout,
@@ -59,7 +59,7 @@ function Picture({ degrees, speed }: { degrees: number; speed: number }) {
   )
   const point = [plotX(degrees), plotY(energy)] as const
   // The tangent, up per right in pixels, over the same length for every slope.
-  const steep = (slope * 14.5) / (plotX(1 / DEG) - plotX(0))
+  const steep = (slope * (plotY(0) - plotY(1))) / (plotX(1 / DEG) - plotX(0))
   const half = 46 / Math.hypot(1, steep)
   // Its upper end stays below the heading.
   const room = (point[1] - plotY(10.2)) / Math.abs(steep)
@@ -142,7 +142,6 @@ function Picture({ degrees, speed }: { degrees: number; speed: number }) {
         }
         .tick {
           fill: var(--fr-muted);
-          font-size: 12px;
         }
         .grid {
           stroke: color-mix(in srgb, currentColor 14%, transparent);
@@ -189,11 +188,8 @@ export function ElbowEnergy() {
   const theta: Pair = [0, degrees * DEG]
   const slope = kineticSlope(theta[1], [speed, 0], unitArm)
   const [elbow, hand] = massPositions(theta, unitArm)
-  const [, push] = massAccelerations(theta, [speed, 0], [0, 0], unitArm)
-  const byForce = torqueAbout(elbow, hand, [
-    unitArm.masses[1] * push[0],
-    unitArm.masses[1] * push[1],
-  ])
+  const [, force] = massForces(theta, [speed, 0], [0, 0], unitArm)
+  const byForce = torqueAbout(elbow, hand, force)
   return (
     <FrictionFigure label="팔꿈치 각도와 운동 에너지 실습">
       <RangeField

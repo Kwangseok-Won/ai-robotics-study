@@ -150,6 +150,8 @@ export function freePlace(
 interface LedgerEntry {
   term: string
   value: string
+  /** The longest value that can appear: its width stays free, so nothing moves. */
+  widest?: string
   tone?: "cone" | "tangent" | "accent"
 }
 
@@ -169,7 +171,9 @@ export function Ledger({
         ) : (
           <div key={item.term}>
             <span>{item.term}</span>
-            <strong className={item.tone}>{item.value}</strong>
+            <strong className={item.tone} data-widest={item.widest}>
+              {item.value}
+            </strong>
           </div>
         )
       )}
@@ -178,6 +182,7 @@ export function Ledger({
           display: flex;
           justify-content: center;
           align-items: flex-end;
+          align-items: last baseline;
           gap: 0.7rem;
           margin-top: 0.75rem;
           padding: 0.5rem 0.4rem;
@@ -204,6 +209,13 @@ export function Ledger({
         strong {
           font-size: 1.05rem;
           white-space: nowrap;
+        }
+        strong::before {
+          content: attr(data-widest);
+          display: block;
+          height: 0;
+          overflow: hidden;
+          visibility: hidden;
         }
         .cone {
           color: color-mix(in srgb, var(--fr-cone) 70%, currentColor);
