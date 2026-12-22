@@ -53,7 +53,7 @@ description: Open Navigation의 Nav2로 창고 경로를 계획합니다. CVAT �
 
 1. **File → Open**으로 `warehouse.ply`를 엽니다. [지원 파일 형식](https://www.cloudcompare.org/doc/wiki/index.php/FILE_I/O) 중 ASCII PLY로 만들었습니다. `warehouse.pcd`는 ROS 2 예제에서 PCL로 읽습니다.
 2. 위에서 본 상태에서 옆으로 돌려 세 높이를 찾습니다. 바닥은 0 m에 63점, 카트는 0.75 m에 4점, 선반은 1.50 m에 24점입니다. 처음 영상에서 본 카트 중심 주위에 점 네 개가 있습니다.
-3. 점들을 선택하고 **Edit → Scalar fields → Export coordinate(s) to SF(s)**에서 Z를 선택합니다. **Edit → Scalar fields → Filter by value**로 0.2 m부터 1.5 m까지 남겨 새로 내보내면 28점이 됩니다.
+3. 점들을 선택하고 **Edit → Scalar fields → Export coordinate(s) to SF(s)** 메뉴에서 Z를 선택합니다. **Edit → Scalar fields → Filter by value**로 0.2 m부터 1.5 m까지 남겨 새로 내보내면 28점이 됩니다.
 4. 새 Point Cloud만 선택하고 **File → Save**에서 PLY와 **ASCII**를 선택합니다. 위 검사에 파일을 넣어 보세요. 점의 순서가 바뀌어도 좌표 28개를 비교합니다. 1 m보다 높은 점만 남긴다면 카트의 네 점도 사라집니다.
 
 ## 수식과 기호 읽기
