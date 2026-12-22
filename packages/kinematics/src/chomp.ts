@@ -556,12 +556,11 @@ const degrees = (...angles: number[]) =>
   angles.map((angle) => (angle * Math.PI) / 180)
 
 /** The arm of the C-Space lesson folds its forearm past the disk B. */
-export const foldingArm = (shoulder = 120): Problem =>
-  planarArm({
-    start: degrees(shoulder, 60),
-    goal: degrees(shoulder, 170),
-    obstacles: CSPACE_OBSTACLES,
-    radius: 0.12,
-    epsilon: 0.2,
-    lambda: 0.02,
-  })
+export const foldingArm: Problem = planarArm({
+  start: degrees(120, 60),
+  goal: degrees(120, 170),
+  obstacles: CSPACE_OBSTACLES,
+  radius: 0.12,
+  epsilon: 0.2,
+  lambda: 0.02,
+})

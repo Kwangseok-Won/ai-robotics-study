@@ -82,6 +82,7 @@ it("gives the numbers that the lesson quotes", () => {
     "0.53",
     "0.52",
   ])
+  expect(postSpeed - find(5, 0.5).atPost).toBeGreaterThan(0.1)
   // Started at rest.
   expect([5, 10, 20].map((grams) => arrival(grams, 0))).toEqual([
     "8.26",

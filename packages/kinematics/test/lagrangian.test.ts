@@ -204,22 +204,31 @@ describe("Octave reference, worked out with the Newton-Euler algorithm", () => {
   it("is flat where a search finds the smallest action", () => {
     expect(reference.flatHeight).toBeCloseTo(throwHeight(1), 7)
     expect(reference.flatHeightOfSum).toBeCloseTo(-throwHeight(1), 7)
-    expect(throwSlope(throwHeight(1), 1, 1)).toBeCloseTo(0, 12)
-    expect(throwSlope(-throwHeight(1), 1, 1, -1)).toBeCloseTo(0, 12)
-    for (const sign of [1, -1] as const)
-      for (const h of [-1.5, 0.4, 2])
-        expect(
-          (throwAction(h + 1e-4, 1, 1, sign) -
-            throwAction(h - 1e-4, 1, 1, sign)) /
-            2e-4
-        ).toBeCloseTo(throwSlope(h, 1, 1, sign), 9)
-    // The flat path is the free fall y = g t (T - t) / 2.
-    for (const t of [0, 0.2, 0.5, 0.9])
-      expect(throwPath(t, throwHeight(1), 1)).toBeCloseTo(
-        (GRAVITY * t * (1 - t)) / 2,
-        12
-      )
   })
+
+  it.each([0.6, 1, 1.7])(
+    "is flat along the free fall when a throw takes %d s",
+    (duration) => {
+      const best = throwHeight(duration)
+      expect(throwSlope(best, 1, duration)).toBeCloseTo(0, 12)
+      expect(throwSlope(-best, 1, duration, -1)).toBeCloseTo(0, 12)
+      for (const sign of [1, -1] as const)
+        for (const h of [-1.5, 0.4, 2])
+          expect(
+            (throwAction(h + 1e-4, 1, duration, sign) -
+              throwAction(h - 1e-4, 1, duration, sign)) /
+              2e-4
+          ).toBeCloseTo(throwSlope(h, 1, duration, sign), 9)
+      // Free fall that starts and ends in the hand: y = g t (T - t) / 2.
+      for (const part of [0, 0.2, 0.5, 0.9]) {
+        const t = part * duration
+        expect(throwPath(t, best, duration)).toBeCloseTo(
+          (GRAVITY * t * (duration - t)) / 2,
+          12
+        )
+      }
+    }
+  )
 
   it.each(reference.detours)("integrates a detour of $size m", (row) => {
     const { size, duration, action } = row

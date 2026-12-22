@@ -60,15 +60,25 @@ it("computes a vector norm with the local Pyodide NumPy wheel", () => {
 
 // Check both the starting observation and the experiment suggested in the text.
 it.each([
-  // lagrangian-mechanics
+  [
+    "lagrangian-mechanics",
+    "joint_2_speed = 1.0",
+    "Joint 1     0.00    0.00     0.00\nJoint 2     0.00   -1.00     1.00",
+    "Joint 1    -3.00    0.00    -3.00\nJoint 2    -1.00   -2.00     1.00",
+  ],
   [
     "hamiltonian-mechanics",
     "momentum_first = True",
-    "after one step: 9.89 J\nOver the top after 4.40 s",
+    "after one step 9.89 J\nOver the top at 4.40 s",
     "Always between 9.29 and 10.37 J",
   ],
   // eulerian-path
-  // flow-descriptions
+  [
+    "flow-descriptions",
+    "width_end = 3.0",
+    "0.667 x 0.111 = 0.074",
+    "0.400 x -0.040 = -0.016",
+  ],
   [
     "chomp",
     "string_weight = 0.25",

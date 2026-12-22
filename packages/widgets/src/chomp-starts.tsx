@@ -196,8 +196,7 @@ export function ChompStarts() {
           <UpdateControls
             id={id}
             updates={count}
-            most={MOST}
-            stuck={stuck}
+            most={paths.length - 1}
             onChange={setUpdates}
           />
         </div>

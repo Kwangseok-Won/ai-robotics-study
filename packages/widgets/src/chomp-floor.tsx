@@ -173,14 +173,12 @@ export function UpdateControls({
   id,
   updates,
   most,
-  stuck = false,
   onChange,
 }: {
   id: string
   updates: number
+  /** How many updates lower the cost of this path: none when it is stuck from the start. */
   most: number
-  /** No update lowers the cost of this path. */
-  stuck?: boolean
   onChange: (updates: number) => void
 }) {
   return (
@@ -189,7 +187,7 @@ export function UpdateControls({
         <button
           type="button"
           className="key"
-          disabled={stuck || updates === most}
+          disabled={updates === most}
           onClick={() => onChange(updates + 1)}
         >
           한 번 고치기
@@ -210,7 +208,7 @@ export function UpdateControls({
         max={most}
         step={1}
         display={`${updates}번`}
-        disabled={stuck}
+        disabled={most === 0}
         onChange={onChange}
       />
       <style jsx>{`

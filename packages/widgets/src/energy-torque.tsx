@@ -174,7 +174,7 @@ function PotentialView({
           stroke-width: 2px;
         }
         .slope {
-          fill: color-mix(in srgb, var(--fr-cone) 75%, currentColor);
+          fill: color-mix(in srgb, var(--fr-cone) 70%, currentColor);
           font-size: 14px;
           font-weight: 700;
         }
@@ -221,7 +221,7 @@ function KineticView({
     <svg
       viewBox="0 0 340 168"
       role="img"
-      aria-label={`운동 에너지와 속도의 그래프. 지금 기울기 ${text(now!.momentum)}, 1초 뒤 기울기 ${text(later!.momentum)}, 1초 동안 늘어난 양 ${text(growth)} N·m.`}
+      aria-label={`운동 에너지와 속도의 그래프. 지금 기울기 ${text(now!.momentum)} J·s, 1초 뒤 기울기 ${text(later!.momentum)} J·s, 1초 동안 늘어난 양 ${text(growth)} N·m.`}
     >
       <text className="title" x="33" y="14">
         운동 에너지 (J)
@@ -276,8 +276,8 @@ function KineticView({
           <text x="70" y={48.5 + 16 * i}>
             {name}
           </text>
-          <text x="192" y={48.5 + 16 * i} textAnchor="end">
-            기울기 {text(momentum)}
+          <text x="216" y={48.5 + 16 * i} textAnchor="end">
+            기울기 {text(momentum)} J·s
           </text>
         </g>
       ))}
@@ -326,7 +326,7 @@ function KineticView({
           stroke-width: 2px;
         }
         .slope {
-          fill: color-mix(in srgb, var(--fr-tangent) 75%, currentColor);
+          fill: color-mix(in srgb, var(--fr-tangent) 70%, currentColor);
           font-size: 14px;
           font-weight: 700;
         }

@@ -18,15 +18,14 @@ export const FRAME = STEPS_PER_FRAME * TIMESTEP
 /** Seconds that the servos get after the last command to settle. */
 const HOLD = 0.5
 
-const arm = foldingArm()
 /** The only one of the poles that the folding arm comes near. */
-export const pole = arm.obstacles[1]!
-const { paths } = improve(arm, straightPath(arm, 30), 10)
+export const pole = foldingArm.obstacles[1]!
+const { paths } = improve(foldingArm, straightPath(foldingArm, 30), 10)
 
 /** The joint angles of the path after so many updates, and its clearance in metres. */
 export const plan = (updates: number) => ({
-  path: whole(arm, paths[updates]!),
-  planned: clearance(arm, paths[updates]!),
+  path: whole(foldingArm, paths[updates]!),
+  planned: clearance(foldingArm, paths[updates]!),
 })
 
 const servo = `kp="200" kv="40" forcerange="-60 60"`

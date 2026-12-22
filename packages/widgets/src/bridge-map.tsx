@@ -91,7 +91,7 @@ function behind(bridge: number, land: number): XY {
   const other = end === a ? b : a
   return [
     end[0] + 19 * Math.sign(end[0] - other[0]),
-    end[1] + 14 * Math.sign(end[1] - other[1]),
+    end[1] + 12 * Math.sign(end[1] - other[1]),
   ]
 }
 

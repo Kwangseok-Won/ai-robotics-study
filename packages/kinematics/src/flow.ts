@@ -161,16 +161,20 @@ export function puffPlace(
   ]
 }
 
-const spread = (end: number, parts: number, point: (t: number) => Vec2) =>
-  Array.from({ length: parts + 1 }, (_, i) => point((end * i) / parts))
+/** The points of a line at 61 times that are spread evenly over `from` to `to`. */
+const trace = (from: number, to: number, point: (t: number) => Vec2) =>
+  Array.from({ length: 61 }, (_, i) => point(from + ((to - from) * i) / 60))
 
-/** Pathline: one balloon at all times up to `now`. */
-export const pathline = (now: number, wind: Wind = turningWind, parts = 60) =>
-  spread(now, parts, (t) => puffPlace(0, t, wind))
+/** Pathline: one puff at all times from `released` to `now`. */
+export const pathline = (
+  now: number,
+  wind: Wind = turningWind,
+  released = 0
+): Vec2[] => trace(released, now, (t) => puffPlace(released, t, wind))
 
 /** Streakline: all puffs at one time. The first point is the oldest one. */
-export const streakline = (now: number, wind: Wind = turningWind, parts = 60) =>
-  spread(now, parts, (released) => puffPlace(released, now, wind))
+export const streakline = (now: number, wind: Wind = turningWind): Vec2[] =>
+  trace(0, now, (released) => puffPlace(released, now, wind))
 
 /**
  * A robot at `place` goes straight against the wind of `now`. Where it is nearest to the

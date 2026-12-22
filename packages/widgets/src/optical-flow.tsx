@@ -153,20 +153,23 @@ function Pictures({
         })}
       </g>
       <circle className="ring" {...svgCircle(EYE, RADIUS)} />
+      {pixels.map(({ place }, i) => {
+        const [x, y] = look([Math.round(place[0]), Math.round(place[1])])
+        const box = { x: x - 7, y: y - 7, width: 14, height: 14, rx: 2 }
+        return (
+          <g key={i} className={`frame first${i}`}>
+            <rect className="casing" {...box} />
+            <rect {...box} />
+          </g>
+        )
+      })}
       {shown && (
         <g className="answer">
+          <line className="casing" {...shown.line} />
           <line {...shown.line} />
           <polygon points={shown.head} />
         </g>
       )}
-      {pixels.map(({ place }, i) => {
-        const [x, y] = look([Math.round(place[0]), Math.round(place[1])])
-        return (
-          <g key={i} className={`frame first${i}`}>
-            <rect x={x - 7} y={y - 7} width="14" height="14" rx="2" />
-          </g>
-        )
-      })}
       <text className="title" x={left + size / 2} y="13" textAnchor="middle">
         가능한 움직임
       </text>
@@ -290,6 +293,15 @@ function Pictures({
         }
         .answer polygon {
           fill: var(--fr-force);
+          paint-order: stroke;
+          stroke: var(--fr-gap);
+          stroke-linejoin: round;
+          stroke-width: 3px;
+        }
+        .answer .casing,
+        .frame .casing {
+          stroke: var(--fr-gap);
+          stroke-width: 6px;
         }
         .true {
           fill: currentColor;
@@ -392,7 +404,7 @@ export function OpticalFlow() {
       />
       <RangeField
         id={`${id}-direction`}
-        label="변의 기울기"
+        label="변을 돌린 각도"
         value={degrees}
         min={0}
         max={90}
@@ -424,14 +436,14 @@ export function OpticalFlow() {
             items={[
               {
                 tone: "cone",
-                label: "pixel 1이 허락하는 움직임",
+                label: "pixel 1과 맞는 움직임",
                 shape: "line",
               },
               ...(second
                 ? [
                     {
                       tone: "tangent" as const,
-                      label: "pixel 2가 허락하는 움직임",
+                      label: "pixel 2와 맞는 움직임",
                       shape: "dash" as const,
                     },
                   ]

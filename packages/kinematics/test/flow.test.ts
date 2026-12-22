@@ -27,6 +27,7 @@ import {
   steadyWind,
   streakline,
   turningVelocity,
+  turningWind,
   upwindPass,
   windAt,
   windRadius,
@@ -165,6 +166,10 @@ describe("agreement of the parts", () => {
       near(path[0]!, [0, 0], 12)
       near(smoke.at(-1)!, [0, 0], 12)
       near(path.at(-1)!, [...smoke[0]!], 12)
+      // The way of a younger puff starts at the chimney as well and ends in the smoke.
+      const way = pathline(now, turningWind, now / 4)
+      near(way[0]!, [0, 0], 12)
+      near(way.at(-1)!, [...smoke[15]!], 12)
     }
   })
 
@@ -224,7 +229,7 @@ describe("numbers quoted in the flow lesson", () => {
 
   it("exercise 2: the thermometer of the robot after five seconds", () => {
     const end = (speed: number, degrees: number) => {
-      const [x] = robotPlace([3, 2.5], speed, degrees * DEG, 5)
+      const [x] = robotPlace([3, 3], speed, degrees * DEG, 5)
       return [
         at(readingRate(speed, degrees * DEG).total, 3),
         at(roomTemperature(x, 5), 1),

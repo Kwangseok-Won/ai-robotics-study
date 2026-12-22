@@ -181,14 +181,18 @@ export function Ledger({
           gap: 0.7rem;
           margin-top: 0.75rem;
           padding: 0.5rem 0.4rem;
+          border: 1px solid color-mix(in srgb, currentColor 10%, transparent);
           border-radius: 0.5rem;
-          background: color-mix(in srgb, currentColor 5%, transparent);
+          background: var(--fr-gap);
           font-variant-numeric: tabular-nums;
         }
         div > div {
           display: grid;
           justify-items: center;
           text-align: center;
+        }
+        div > div + div {
+          margin-left: 1rem;
         }
         span {
           color: var(--fr-muted);
@@ -202,10 +206,10 @@ export function Ledger({
           white-space: nowrap;
         }
         .cone {
-          color: color-mix(in srgb, var(--fr-cone) 75%, currentColor);
+          color: color-mix(in srgb, var(--fr-cone) 70%, currentColor);
         }
         .tangent {
-          color: color-mix(in srgb, var(--fr-tangent) 75%, currentColor);
+          color: color-mix(in srgb, var(--fr-tangent) 70%, currentColor);
         }
         .accent {
           color: var(--fr-accent);

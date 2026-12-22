@@ -475,10 +475,14 @@ describe("numbers of the lesson", () => {
     }
     expect(width(0)).toEqual(["60.0", "2.00"])
     expect(width(50)).toEqual(["45.8", "5.04"])
-    for (const frame of frames)
+    for (const frame of frames) {
       expect((enclosedArea(frame) / enclosedArea(patch)).toFixed(2)).toBe(
         "1.00"
       )
+      // So the two widths never both drop below those of the first rectangle.
+      const { theta, p } = spread(frame)
+      expect(theta * p).toBeGreaterThan(0.999 * enclosedArea(patch))
+    }
   })
 
   it("exercise 3: after 4 s the area is 1.00, 1.00, 2.20 and 0.14 times the first one", () => {

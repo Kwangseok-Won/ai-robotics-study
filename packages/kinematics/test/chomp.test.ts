@@ -145,7 +145,7 @@ describe("CHOMP against Octave", () => {
   )
 
   it("moves the arm like the product of exponentials says", () => {
-    const arm = foldingArm()
+    const arm = foldingArm
     const { paths } = improve(arm, straightPath(arm, 30), 10)
     paths.forEach((path, i) =>
       close(values(arm, path), fixture.arm.values[i]!, 9)
@@ -236,6 +236,12 @@ describe("numbers quoted in the CHOMP lesson", () => {
     const { paths, costs: list } = run(twoPoles, 3)
     expect(cm(list[20]!.nearest)).toBe("44.5")
     expect(cm(clearance(twoPoles, paths[20]!))).toBe("-5.8")
+  })
+
+  it("ends a run when no update lowers the cost any more", () => {
+    const { paths, costs: list } = run({ ...twoPoles, lambda: 0.23 }, 3)
+    expect([paths.length, list.length]).toEqual([20, 20])
+    expect(run(twoPoles, 30).paths).toHaveLength(21)
   })
 
   it("turns distances into costs and pushes", () => {
@@ -438,7 +444,7 @@ describe("numbers quoted in the CHOMP lesson", () => {
   })
 
   it("turns a push at the hand into a push on both joints", () => {
-    const arm = foldingArm()
+    const arm = foldingArm
     const hand = arm.body([Math.PI / 2, Math.PI / 2])[9]!
     expect(hand.x).toBeCloseTo(-1, 12)
     expect(hand.y).toBeCloseTo(1, 12)
@@ -451,7 +457,7 @@ describe("numbers quoted in the CHOMP lesson", () => {
   })
 
   it("frees the arm at the fifth update by swinging the first joint", () => {
-    const arm = foldingArm()
+    const arm = foldingArm
     const { paths } = improve(arm, straightPath(arm, 30), 20)
     expect(firstFree(arm, paths)).toBe(5)
     expect([0, 5, 10].map((i) => cm(clearance(arm, paths[i]!)))).toEqual([

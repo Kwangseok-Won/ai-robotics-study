@@ -23,7 +23,13 @@ it("draws the walk so far and the step of plain binary", () => {
     walked.forEach(({ points }, i) =>
       expect(points).toEqual([shots[i]!.focus, shots[i + 1]!.focus])
     )
-    expect(strokes.filter(({ tone }) => tone === "slate")).toHaveLength(12)
+    // The other edges of the twelve are grey, none is drawn twice.
+    const edges = strokes.filter(({ kind }) => kind !== "arrow")
+    expect(edges.filter(({ tone }) => tone === "slate")).toHaveLength(12 - k)
+    expect(
+      new Set(edges.map(({ points }) => points.map(String).sort().join(" ")))
+        .size
+    ).toBe(12)
     // Each changed bit moves the arrow along one axis of the cube.
     const { points } = strokes.find(({ kind }) => kind === "arrow")!
     const bits = [3, 1, 2, 1, 3, 1, 2, 1][k]!
@@ -47,5 +53,7 @@ it("says what the lesson quotes", () => {
   expect(routes.at(0).result).toBe(
     "그레이 코드 100 → 000, 1비트 · 이진수 111 → 000, 3비트"
   )
-  expect(routes.at(4).focus).toEqual([0, 1, 1])
+  // The digits of the code are the east, north and up coordinates.
+  expect(routes.at(4).focus).toEqual([1, 1, 0])
+  expect(routes.at(7).focus).toEqual([1, 0, 0])
 })

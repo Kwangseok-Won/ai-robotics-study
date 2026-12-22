@@ -172,6 +172,7 @@ function EnergyMap({
           9
         )
   }
+  // The steepest way up depends on the scales of the axes: this one holds for the drawn map.
   const arrows = [
     ["uphill", point(slope.theta / WIDTH, -slope.p / HEIGHT)],
     ["motion", point(motion.theta * WIDTH, -motion.p * HEIGHT)],
@@ -325,8 +326,8 @@ function EnergyMap({
           stroke: var(--fr-force);
         }
         g.motion {
-          fill: currentColor;
-          stroke: currentColor;
+          fill: var(--fr-weight);
+          stroke: var(--fr-weight);
         }
         g line {
           stroke-width: 3px;
@@ -371,11 +372,14 @@ export function PhasePortrait() {
   const digits = Math.abs(start.energy - borderEnergy()) < 0.01 ? 4 : 2
   const energy = `${fmt(start.energy, digits)} J`
   const border = `${fmt(borderEnergy(), digits)} J`
+  // The word joiner keeps the degree sign and its particle on one line.
   const verdict =
     rule === "motion"
       ? reach === null
         ? `${energy}은 ${border} 이상입니다. 진자가 맨 위를 넘어 돕니다.`
-        : `${energy}은 ${border}보다 작습니다. ${fmtDeg(reach)}까지 올라갔다가 되돌아옵니다.`
+        : reach === 0
+          ? `${energy}입니다. 진자가 맨 아래에 가만히 매달려 있습니다.`
+          : `${energy}은 ${border}보다 작습니다. ${fmtDeg(reach)}\u2060까지 올라갔다가 되돌아옵니다.`
       : run.over
         ? `${fmt(end.t)}초에 맨 위를 넘어갑니다.`
         : `에너지가 ${fmt(run.lowest)} J과 ${fmt(run.highest)} J 사이에 머뭅니다.`
@@ -438,7 +442,9 @@ export function PhasePortrait() {
           <Playback>{controls}</Playback>
         </div>
         <div>
-          <Verdict tone={run.over ? "slip" : "neutral"}>{verdict}</Verdict>
+          <div className="message">
+            <Verdict tone={run.over ? "slip" : "neutral"}>{verdict}</Verdict>
+          </div>
           <div className="readout">
             <svg viewBox="0 0 92 92" aria-hidden="true">
               <PendulumShape
@@ -463,7 +469,7 @@ export function PhasePortrait() {
               items={[
                 [
                   reach === null ? "한 바퀴 도는 시간" : "한 번 오가는 시간",
-                  `${fmt(time)}초`,
+                  reach === 0 ? "없음" : `${fmt(time)}초`,
                 ],
               ]}
             />
@@ -513,6 +519,12 @@ export function PhasePortrait() {
             grid-template-columns: minmax(0, 7fr) minmax(0, 5fr);
             align-items: center;
             column-gap: 1.5rem;
+          }
+          /* Room for two lines, so that the sliders below stay in place. */
+          .message {
+            display: grid;
+            align-items: end;
+            min-height: calc(2lh + 1.2rem);
           }
         }
       `}</style>

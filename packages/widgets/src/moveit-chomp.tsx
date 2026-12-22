@@ -316,7 +316,7 @@ export function MoveItChomp() {
           <Values
             items={[
               ["자세", `${step + 1} / ${path.poses.length}`],
-              ["이 자세에서 팔과 기둥 사이", gap(pose)],
+              ["팔과 기둥 사이", gap(pose)],
               ["이 경로의 장애물 비용", fmt(scene.cost[path.updates]!, 1)],
               [
                 "MoveIt의 결과",

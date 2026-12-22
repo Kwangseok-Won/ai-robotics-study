@@ -28,7 +28,7 @@ joint 1은 1초에 1 rad(약 57°)씩 일정한 속도로 돕니다. joint 2는 
 
 줄에 매달아 돌리던 돌은 줄을 놓으면 곧게 날아갑니다. 원을 그리며 돌게 하려면 중심 쪽으로 계속 당겨야 합니다. 이 힘이 구심력(centripetal force)입니다. 질량이 $\mathfrak m$인 추가 반지름 $r$인 원을 각속도 $\omega$로 돌 때 구심력의 크기는 $\mathfrak m r\omega^2$입니다. 추 2는 joint 1에서 $\sqrt{1^2+1^2}\approx1.41$ m 떨어져 있으므로 $1\times1.41\times1^2=1.41$ N으로 당겨야 합니다.
 
-토크를 구할 때 곱하는 거리는 joint에서 힘의 선까지 잰 가장 짧은 거리입니다. 추 2를 당기는 힘은 원의 중심인 joint 1을 향합니다. 선이 joint 1을 지나가므로 거리는 0 m이고 토크도 0입니다. joint 2에서는 선까지 0.71 m 떨어져 있습니다. $1.41\times0.71\approx1.00$ N·m를 joint 2의 모터가 냅니다. joint 2만 돌리면 반대입니다. 힘이 joint 2를 향하므로 joint 2의 모터는 쉬고, 선에서 1 m 떨어진 joint 1의 모터가 버팁니다.
+토크를 구할 때 곱하는 거리는 joint에서 힘의 선까지 잰 가장 짧은 거리입니다. 추 2를 당기는 힘은 원의 중심인 joint 1을 향합니다. 선이 joint 1을 지나가므로 거리는 0 m이고 토크도 0입니다. joint 2에서는 선까지 0.71 m 떨어져 있습니다. $1.41\times0.71\approx1.00$ N·m를 joint 2의 모터가 냅니다. 추 1을 당기는 힘은 링크 1을 따라 두 joint를 모두 지나가므로 토크를 만들지 않습니다. joint 2만 돌리면 반대입니다. 힘이 joint 2를 향하므로 joint 2의 모터는 쉬고, 선에서 1 m 떨어진 joint 1의 모터가 버팁니다.
 
 팔을 굽힌 채 제자리에서 돌아 보면 아래팔이 바깥으로 펴지려 합니다. 굽힌 모양을 지키려면 팔꿈치에 힘을 줘야 합니다. joint 2의 모터가 하는 역할이 이것입니다. 구심력에는 각속도의 제곱이 들어 있어서, 로봇이 두 배 빨리 돌면 팔꿈치가 버틸 토크는 네 배가 됩니다.
 
@@ -53,7 +53,7 @@ joint 1의 토크는 joint 1만 돌 때 0이고 joint 2만 돌 때 −1.00 N·m�
 수직으로 세운 링크 하나로 시작합니다. 길이는 0.5 m이고 끝에 2 kg짜리 추가 달려 있습니다. 각도는 수평에서 잽니다.
 
 1. 처음 각도는 30°입니다. **위치 에너지**(potential energy) 그래프에서 초록색 접선의 기울기가 8.50 N·m입니다. 모터가 중력을 버티는 몫입니다.
-2. **운동 에너지**(kinetic energy) 그래프를 봅니다. 주황색 접선의 기울기가 지금은 0.50이고 1초 뒤에는 1.50입니다. 1초에 변하는 양 1.00 N·m가 가속하는 몫입니다. 둘을 더한 9.50 N·m가 모터의 토크이고, 맨 아래에 있는 힘과 거리로 따로 구한 값과 같습니다.
+2. **운동 에너지**(kinetic energy) 그래프를 봅니다. 주황색 접선의 기울기가 지금은 0.50 J·s이고 1초 뒤에는 1.50 J·s입니다. 1초에 변하는 양 1.00 N·m가 가속하는 몫입니다. 둘을 더한 9.50 N·m가 모터의 토크이고, 맨 아래에 있는 힘과 거리로 따로 구한 값과 같습니다.
 3. **각도**를 90°로 올립니다. 추가 가장 높아 위치 에너지도 9.81 J로 가장 큽니다. 그런데 곡선이 평평해서 중력을 버티는 몫은 0.00입니다. 0°에서는 위치 에너지가 0 J인데도 9.81 N·m로 버텨야 합니다.
 4. 각도를 0°에 두고 **속도**를 3.0 rad/s로 올립니다. 두 기울기는 1.50과 2.50으로 커지지만 1초에 변하는 양은 1.00 그대로입니다. 모터의 토크도 10.81 N·m 그대로입니다.
 5. **가속도**를 0.0으로 내립니다. 추는 여전히 빠르게 도는데 가속하는 몫은 0.00입니다. 중력을 버티는 9.81 N·m만 남습니다.
@@ -66,7 +66,7 @@ joint 1의 토크는 joint 1만 돌 때 0이고 joint 2만 돌 때 −1.00 N·m�
 
 ### 운동 에너지는 속도에 대한 기울기가 변하는 양을 봅니다
 
-추의 빠르기는 $v=0.5\dot\theta$입니다. 운동 에너지는 $\frac12\times2\times v^2=0.25\dot\theta^2$ J이고, 속도에 대한 기울기는 $0.5\dot\theta$입니다. 이 기울기를 일반화 운동량(generalized momentum)이라고 합니다. 일정한 속도로 돌면 이 값은 커도 변하지 않습니다. 변할 때만 가속하는 몫이 생깁니다. 빠르게 도는 팔에는 늘 큰 토크가 든다고 생각하기 쉬운데, 링크가 하나일 때는 그렇지 않습니다.
+추의 빠르기는 $v=0.5\dot\theta$입니다. 운동 에너지는 $\frac12\times2\times v^2=0.25\dot\theta^2$ J이고, 속도에 대한 기울기는 $0.5\dot\theta$입니다. 이 기울기를 일반화 운동량(generalized momentum)이라고 하고 단위는 J·s입니다. 일정한 속도로 돌면 이 값은 커도 변하지 않습니다. 변할 때만 가속하는 몫이 생깁니다. 빠르게 도는 팔에는 늘 큰 토크가 든다고 생각하기 쉬운데, 링크가 하나일 때는 그렇지 않습니다.
 
 ## 실습 3. 팔꿈치 각도가 운동 에너지를 바꿉니다
 
@@ -95,7 +95,7 @@ $$
 
 1. 1 kg짜리 상자를 위로 던지고 1초 뒤 같은 높이에서 받습니다. 파란 길은 0.50 m까지 올라가고 작용은 −2.60 J·s입니다. 접선이 기울어 있습니다. 상자는 이 길로 가지 않습니다.
 2. **1.23**을 누릅니다. 접선이 평평해지고 파란 길이 점선과 겹칩니다. 상자가 실제로 가는 길입니다. 여기에서는 높이를 조금 바꿔도 작용이 거의 변하지 않습니다.
-3. 에너지를 **운동 + 위치**로 바꿉니다. 같은 길인데 곡선의 기울기가 13.1입니다. **−1.23**을 누르면 평평해지지만, 손보다 아래로 내려갔다가 저절로 올라오는 길입니다. 상자는 그렇게 움직일 수 없습니다.
+3. 에너지를 **운동 + 위치**로 바꿉니다. 같은 길인데 곡선의 기울기가 13.1 J·s/m입니다. **−1.23**을 누르면 평평해지지만, 손보다 아래로 내려갔다가 저절로 올라오는 길입니다. 상자는 그렇게 움직일 수 없습니다.
 4. **용수철에 달린 추**를 고르고 시간을 **2초**로 바꾼 뒤 **0.00**을 누릅니다. 추가 가운데에 가만히 있는 길이고 여기에서도 접선이 평평합니다. 이번에는 언덕의 꼭대기라서 그래프의 다른 길은 모두 작용이 더 작습니다.
 
 <ActionLab />
@@ -124,7 +124,7 @@ $$
 
 </details>
 
-길 하나에 점수를 매기고 점수가 평평해지는 길을 찾는 방법은 로봇의 경로를 다듬을 때도 씁니다. [CHOMP 수업](/lessons/chomp)에서는 장애물까지의 거리와 움직임의 부드러움으로 점수를 매깁니다.
+길 하나에 점수를 매기고 점수가 평평해지는 길을 찾는 방법은 로봇의 경로를 다듬을 때도 씁니다. [CHOMP 수업](/lessons/chomp)에서는 장애물까지의 거리와 움직임의 매끄러움으로 점수를 매깁니다.
 
 ## 수식과 기호 읽기
 
@@ -135,8 +135,8 @@ $$
 | $\tau_1,\ \tau_2$                              | 두 모터가 내는 토크(N·m)입니다.                                                                                                           |
 | $\mathfrak m_1,\ \mathfrak m_2,\ L_1,\ L_2$    | 추 1과 추 2의 질량, 두 링크의 길이입니다. 실습에서는 1 kg과 1 m입니다.                                                                    |
 | $\mathcal K,\ \mathcal P,\ \mathcal L$         | 운동 에너지, 위치 에너지, Lagrangian입니다. 단위는 J입니다.                                                                               |
-| $\frac{\partial\mathcal L}{\partial\theta}$    | 편미분(partial derivative)입니다. 다른 값은 모두 멈추고 $\theta$만 움직일 때 $\mathcal L$의 기울기입니다.                                 |
-| $\frac{d}{dt}$                                 | 시간이 흐를 때 1초에 변하는 양입니다. 각도와 속도가 모두 함께 변합니다.                                                                   |
+| $\dfrac{\partial\mathcal L}{\partial\theta}$   | 편미분(partial derivative)입니다. 다른 값은 모두 멈추고 $\theta$만 움직일 때 $\mathcal L$의 기울기입니다.                                 |
+| $\dfrac{d}{dt}$                                | 시간이 흐를 때 1초에 변하는 양입니다. 각도와 속도가 모두 함께 변합니다.                                                                   |
 | $M(\theta),\ c(\theta,\dot\theta),\ g(\theta)$ | 가속, 속도, 중력 때문에 드는 토크를 정하는 값입니다. $M$은 질량 행렬(mass matrix)입니다. 괄호 없이 $g$만 쓰면 중력가속도 9.81 m/s²입니다. |
 
 편미분이 처음이라면 [한 좌표만 움직여 기울기를 구하는 실습](/lessons/determinant-gradient#linear-approximation)을 먼저 해 보세요.
@@ -157,13 +157,15 @@ $$
 \tag{8.8}
 $$
 
-$\mathcal L$에 $\mathcal K-\mathcal P$를 넣으면 세 부분으로 나뉩니다. 위치 에너지에는 속도가 없으므로 첫 부분에는 $\mathcal K$만 남습니다.
+$\mathcal L$에 $\mathcal K-\mathcal P$를 넣으면 항이 셋이 됩니다. 위치 에너지에는 속도가 없으므로 첫째 항에는 $\mathcal K$만 남습니다.
 
-| 항                                                            | 실습에서 본 값                                                           |
-| ------------------------------------------------------------- | ------------------------------------------------------------------------ |
-| $\frac{d}{dt}\frac{\partial\mathcal K}{\partial\dot\theta_i}$ | 운동 에너지의 속도 기울기가 1초에 변하는 양. 실습 2의 가속하는 몫입니다. |
-| $-\frac{\partial\mathcal K}{\partial\theta_i}$                | 부호를 바꾼 운동 에너지의 각도 기울기. 실습 3에서 구했습니다.            |
-| $+\frac{\partial\mathcal P}{\partial\theta_i}$                | 위치 에너지의 각도 기울기. 실습 2의 중력을 버티는 몫입니다.              |
+$$
+\tau_i=\frac{d}{dt}\frac{\partial\mathcal K}{\partial\dot\theta_i}-\frac{\partial\mathcal K}{\partial\theta_i}+\frac{\partial\mathcal P}{\partial\theta_i}
+$$
+
+1. 첫째 항은 운동 에너지의 속도 기울기가 1초에 변하는 양입니다. 실습 2의 가속하는 몫입니다.
+2. 둘째 항은 운동 에너지의 각도 기울기에서 부호를 바꾼 값입니다. 실습 3에서 구했습니다.
+3. 셋째 항은 위치 에너지의 각도 기울기입니다. 실습 2의 중력을 버티는 몫입니다.
 
 각도 두 개만 알면 두 추의 위치가 모두 정해집니다. 링크가 추를 당기고 미는 힘은 식에 나오지 않습니다. 길이가 변하지 않는 링크의 힘은 모두 더했을 때 팔의 에너지를 바꾸지 않습니다. 힘으로 풀 때보다 다룰 값이 적은 이유입니다.
 
@@ -274,13 +276,13 @@ $$
 
 팔을 수직으로 세우고 $\theta=(0^\circ,\ 90^\circ)$, 두 joint의 속도는 1 rad/s, 가속도는 1 rad/s²로 둡니다. 맞는 토크는 $(20.62,\ 3.00)$ N·m입니다. 아래의 GNU Octave 프로그램에서 `speed`와 `acceleration`을 `[1; 1]`로, `gravity`를 `9.81`로 바꾸면 이 값이 나옵니다.
 
-| 실수                                                         | joint 1 | joint 2 |
-| ------------------------------------------------------------ | ------- | ------- |
-| 시간으로 미분할 때 $\cos\theta_2$를 상수로 두었습니다.       | 23.62   | 4.00    |
-| $-\frac{\partial\mathcal L}{\partial\theta}$를 빼먹었습니다. | 1.00    | 1.00    |
-| $\mathcal K+\mathcal P$로 시작했습니다.                      | −18.62  | 3.00    |
-| $\theta_2$를 수평에서 쟀습니다.                              | 20.62   | 2.00    |
-| 속도 항을 모두 빼고 $M\ddot\theta+g$만 구했습니다.           | 23.62   | 2.00    |
+| 실수                                                          | joint&nbsp;1 | joint&nbsp;2 |
+| ------------------------------------------------------------- | ------------ | ------------ |
+| 시간으로 미분할 때 $\cos\theta_2$를 상수로 두었습니다.        | 23.62        | 4.00         |
+| $-\dfrac{\partial\mathcal L}{\partial\theta}$를 빼먹었습니다. | 1.00         | 1.00         |
+| $\mathcal K+\mathcal P$로 시작했습니다.                       | −18.62       | 3.00         |
+| $\theta_2$를 수평에서 쟀습니다.                               | 20.62        | 2.00         |
+| 속도 항을 모두 빼고 $M\ddot\theta+g$만 구했습니다.            | 23.62        | 2.00         |
 
 </details>
 
@@ -310,16 +312,16 @@ joint가 셋보다 많으면 손으로 미분할 식이 금세 길어집니다. 
 
 오일러, 라그랑주, 해밀턴은 여러 분야에 이름을 남겼습니다. 이름이 비슷해도 가리키는 것은 다릅니다.
 
-| 이름                       | 뜻                                                                             | 다루는 수업                                       |
-| -------------------------- | ------------------------------------------------------------------------------ | ------------------------------------------------- |
-| 오일러-라그랑주 방정식     | 두 에너지로 토크를 구하는 식입니다.                                            | 이 수업                                           |
-| 해밀턴 역학의 Hamiltonian  | 각도와 운동량으로 쓴 전체 에너지입니다.                                        | [해밀턴 역학](/lessons/hamiltonian-mechanics)     |
-| 최적 제어의 Hamiltonian    | 지금 드는 비용과 로봇의 모델을 합친 식입니다.                                  | [LQR과 MPC](/lessons/lqr-mpc#continuous-lqr-gain) |
-| Hamiltonian Monte Carlo    | 경로에 가상의 운동량을 주어 막힌 곳을 벗어나는 방법입니다.                     | [CHOMP](/lessons/chomp)                           |
-| 오일러 방법                | 지금의 속도로 조금 뒤의 위치를 계산합니다. 시뮬레이터가 시간을 나눌 때 씁니다. | [해밀턴 역학](/lessons/hamiltonian-mechanics)     |
-| 오일러 경로, 해밀턴 경로   | 모든 길을 한 번씩, 모든 장소를 한 번씩 지나는 순서입니다.                      | [순찰 길 정하기](/lessons/eulerian-path)          |
-| 오일러 관점, 라그랑주 관점 | 흐름을 한자리에서 보는 방법과 물체를 따라가며 보는 방법입니다.                 | [흐름 읽기](/lessons/flow-descriptions)           |
-| 라그랑주 승수              | 조건을 지키며 비용을 줄일 때 조건마다 붙이는 값입니다.                         | [LQR과 MPC](/lessons/lqr-mpc#equal-input-split)   |
+| 이름                       | 뜻                                                                             | 다루는 수업                                                      |
+| -------------------------- | ------------------------------------------------------------------------------ | ---------------------------------------------------------------- |
+| 오일러-라그랑주 방정식     | 두 에너지로 토크를 구하는 식입니다.                                            | 이 수업                                                          |
+| 해밀턴 역학의 Hamiltonian  | 각도와 운동량으로 쓴 전체 에너지입니다.                                        | [해밀턴 역학](/lessons/hamiltonian-mechanics#energy-map)         |
+| 최적 제어의 Hamiltonian    | 지금 드는 비용과 로봇의 모델을 합친 식입니다.                                  | [LQR과 MPC](/lessons/lqr-mpc#continuous-lqr-gain)                |
+| Hamiltonian Monte Carlo    | 경로에 가상의 운동량을 주어 막힌 곳을 벗어나는 방법입니다.                     | [CHOMP](/lessons/chomp#escape)                                   |
+| 오일러 방법                | 지금의 속도로 조금 뒤의 위치를 계산합니다. 시뮬레이터가 시간을 나눌 때 씁니다. | [해밀턴 역학](/lessons/hamiltonian-mechanics#order-of-two-lines) |
+| 오일러 경로, 해밀턴 경로   | 모든 길을 한 번씩, 모든 장소를 한 번씩 지나는 순서입니다.                      | [순찰 길 정하기](/lessons/eulerian-path#eulerian-or-hamiltonian) |
+| 오일러 관점, 라그랑주 관점 | 흐름을 한자리에서 보는 방법과 물체를 따라가며 보는 방법입니다.                 | [흐름 읽기](/lessons/flow-descriptions#two-descriptions)         |
+| 라그랑주 승수              | 조건을 지키며 비용을 줄일 때 조건마다 붙이는 값입니다.                         | [LQR과 MPC](/lessons/lqr-mpc#equal-input-split)                  |
 
 ## Babylon.js와 CesiumJS로 비교하기
 
@@ -355,6 +357,59 @@ $$
 필요한 토크가 두 줄로 나옵니다. 첫 줄은 식 (8.10)으로 구했고, 둘째 줄은 MuJoCo의 `mj_inverse`가 구했습니다. `mj_inverse`는 각도, 속도, 가속도를 받아 그렇게 움직이는 데 필요한 토크를 돌려주는 함수입니다. MuJoCo는 [뉴턴-오일러 방법](https://mujoco.readthedocs.io/en/stable/computation/index.html)으로 링크를 차례로 따라가며 속도 항과 중력 항을 구합니다. 에너지를 미분하지 않았는데 토크는 식 (8.10)과 같습니다.
 
 MuJoCo로 로봇을 다룰 때는 속도 항과 중력 항을 더한 값을 `qfrc_bias`에서 읽습니다. 이름에 중력이 보이지 않아도 $g(\theta)$가 들어 있습니다. 이 값을 모터에 그대로 보내면 마찰이 없는 팔에서 joint의 가속도가 0이 됩니다.
+
+## Python으로 직접 실행하기
+
+**Python 코드**를 펼치고 **실행**을 누릅니다. 이 코드는 힘을 계산하지 않습니다. 운동 에너지에서 위치 에너지를 뺀 $L$을 함수로 적고, 각도와 속도를 조금씩 움직여 $L$이 얼마나 변하는지 잽니다. `growth`는 속도에 대한 기울기가 1초에 느는 양이고, `slope`는 각도에 대한 기울기입니다. 앞에서 뒤를 빼면 식 (8.3)의 토크입니다. joint 1만 1 rad/s로 도는데 토크는 joint 2에만 1.00 N·m가 필요합니다. 실습 1의 첫 화면과 같은 값입니다.
+
+**편집**을 누르고 `joint_2_speed = 0.0`을 `1.0`으로 바꿔 다시 실행합니다. 두 joint가 함께 돌면 joint 1의 토크는 0.00에서 -3.00 N·m로 바뀝니다. joint 2의 토크는 1.00 N·m 그대로입니다. 두 항이 똑같이 1.00씩 줄어서 차이가 변하지 않습니다.
+
+```python title="content/lessons/code/lagrangian-mechanics.py"
+# Find the motor torques of a two-link arm from its energies alone.
+import numpy as np
+
+joint_2_speed = 0.0  # rad/s, try 1.0
+joint_1_speed = 1.0  # rad/s
+elbow_deg = 90.0
+gravity = 0.0  # m/s^2: 0 for an arm on a table, 9.81 for one that stands up
+
+
+def lagrangian(angle, speed):
+    # Two links of 1 m. The elbow and the hand weigh 1 kg each.
+    a, b = angle[0], angle[0] + angle[1]
+    elbow_velocity = speed[0] * np.array([-np.sin(a), np.cos(a)])
+    link_2 = np.array([-np.sin(b), np.cos(b)])
+    hand_velocity = elbow_velocity + (speed[0] + speed[1]) * link_2
+    kinetic = (np.sum(elbow_velocity**2) + np.sum(hand_velocity**2)) / 2
+    potential = gravity * (2 * np.sin(a) + np.sin(b))
+    return kinetic - potential
+
+
+def slopes(function, point, tiny=1e-4):
+    # Move one entry at a time and see how much the result changes.
+    up = [function(point + move) for move in tiny * np.eye(2)]
+    down = [function(point - move) for move in tiny * np.eye(2)]
+    return (np.array(up) - np.array(down)) / (2 * tiny)
+
+
+angle = np.radians([0.0, elbow_deg])
+speed = np.array([joint_1_speed, joint_2_speed])
+
+
+def speed_slopes(time):
+    # Both joints keep their speed, so only the angles change with time.
+    return slopes(lambda s: lagrangian(angle + speed * time, s), speed)
+
+
+growth = (speed_slopes(1e-4) - speed_slopes(-1e-4)) / 2e-4
+angle_slopes = slopes(lambda a: lagrangian(a, speed), angle)
+torque = growth - angle_slopes
+
+print("         growth - slope = torque in N m")
+for joint in range(2):
+    row = np.round([growth[joint], angle_slopes[joint], torque[joint]], 2)
+    print("Joint %d   %6.2f  %6.2f   %6.2f" % (joint + 1, *(row + 0.0)))
+```
 
 ## GNU Octave와 Scilab으로 확인하기
 
@@ -517,7 +572,7 @@ $\sin30^\circ\times2^2=2.00$ N·m이고 90°일 때의 4.00 N·m의 절반입니
 ## 참고 자료
 
 - [Modern Robotics 8장의 첫머리와 8.1절](https://hades.mech.northwestern.edu/images/7/7f/MR.pdf#page=289) 271\~282쪽. 두 링크 팔의 에너지에서 식 (8.10)까지 유도하고 구심 항, 코리올리 항, 질량 행렬을 설명합니다. 2017년 5월 공개본을 기준으로 쪽수를 적었습니다. 277쪽 식 (8.14)의 왼쪽 $\mathcal K(\theta)$는 [정오표](https://hades.mech.northwestern.edu/index.php/Modern_Robotics_Errata,_First_Edition_Version_1)에서 $\mathcal K(\theta,\dot\theta)$로 고쳤습니다.
-- [Practice Exercises for Modern Robotics](https://hades.mech.northwestern.edu/images/e/ef/MR_practice_exercises.pdf#page=59)의 문제 8.1. 회전 joint와 직동 joint가 하나씩 있는 팔의 토크를 같은 순서로 구합니다. 문제는 55쪽, 풀이는 62쪽에 있습니다. 풀이 (h)의 끝점 $(0,\theta_2)$는 $(\theta_2,0)$으로 읽어야 합니다.
+- [Practice Exercises for Modern Robotics](https://hades.mech.northwestern.edu/images/e/ef/MR_practice_exercises.pdf#page=59)의 문제 8.1. 회전 joint와 직동 joint가 하나씩 있는 팔의 토크를 같은 순서로 구합니다. 문제는 55쪽, 풀이는 62쪽에서 시작합니다. 63쪽 풀이 (h)의 끝점 $(0,\theta_2)$는 $(\theta_2,0)$으로 읽어야 합니다.
 - 강의 영상 [8.1절 1부](https://modernrobotics.northwestern.edu/nu-gm-book-resource/chapter-8-1-lagrangian-formulation-of-dynamics-part-1-of-2/)(6분 41초), [2부](https://modernrobotics.northwestern.edu/nu-gm-book-resource/8-1-lagrangian-formulation-of-dynamics-part-2-of-2/)(5분 35초), [8.1.3절](https://modernrobotics.northwestern.edu/nu-gm-book-resource/8-1-3-understanding-the-mass-matrix/)(5분 21초). 1부는 항 하나의 미분을, 2부는 속도 항의 뜻을, 마지막 영상은 질량 행렬을 다룹니다.
 - 영문 위키백과의 [Lagrangian mechanics](https://en.wikipedia.org/w/index.php?title=Lagrangian_mechanics&oldid=1392759292). 지금은 Introduction, Equations of motion, Pendulum on a movable support만 읽어도 충분합니다. 전자기학과 특수한 Lagrangian을 다루는 뒷부분은 나중에 읽어도 됩니다.
 - [Tatum의 Classical Mechanics 13장](<https://phys.libretexts.org/Bookshelves/Classical_Mechanics/Classical_Mechanics_(Tatum)/13%3A_Lagrangian_Mechanics>). 13.4절에서 뉴턴의 운동 법칙으로부터 같은 방정식을 유도합니다. 운동 에너지를 $T$, 위치 에너지를 $V$로 쓰고, 화면에 (13.4.16)으로 표시되는 식이 식 (8.3)에서 $f$가 0인 경우입니다. 13.9절은 작용이 최대일 때도 있다고 쓰지만, 작용이 더 큰 길은 언제나 있습니다.

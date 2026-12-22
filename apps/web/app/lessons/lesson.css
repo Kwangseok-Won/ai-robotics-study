@@ -57,6 +57,11 @@
   text-decoration: none;
 }
 
+/* A word joiner keeps the sign with the last word: it never gets a line of its own. */
+.lesson .hash-link::before {
+  content: "\2060";
+}
+
 @media (hover: hover) {
   .lesson .hash-link {
     opacity: 0;
@@ -74,6 +79,8 @@
   display: block;
   overflow-x: auto;
   overflow-y: hidden;
+  /* The curve of a last-row letter reaches a fraction of a pixel below its box. */
+  padding-bottom: 1px;
   margin: 1em 0;
   /* Equations with \tag{} carry an inline min-width as wide as the formula; drop it so
      the box keeps the column width and the formula scrolls inside it on phones. */

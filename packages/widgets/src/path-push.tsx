@@ -50,7 +50,10 @@ function CostPlot({
     ({ smooth }, i) => [x(i), y(lambda * smooth)] as const
   )
   const total = costs.map((cost, i) => [x(i), y(cost.total)] as const)
+  const end = x(costs.length - 1)
   const now = costs[updates]!
+  // The words next to the line of the first free path need 90 pixels.
+  const side = x(free) > 230 ? -1 : 1
   return (
     <svg
       viewBox="0 0 324 138"
@@ -62,7 +65,7 @@ function CostPlot({
       </text>
       <polygon
         className="string"
-        points={svgPoints([...string, [x(MOST), y(0)], [x(0), y(0)]])}
+        points={svgPoints([...string, [end, y(0)], [x(0), y(0)]])}
       />
       <polygon
         className="obstacle"
@@ -94,7 +97,12 @@ function CostPlot({
       {free > 0 && updates >= free && (
         <g>
           <line className="free" {...svgLine([x(free), 26], [x(free), y(0)])} />
-          <text className="passes" x={svgNum(x(free) + 5)} y="37">
+          <text
+            className="passes"
+            x={svgNum(x(free) + 5 * side)}
+            y="37"
+            textAnchor={side < 0 ? "end" : "start"}
+          >
             {free}번부터 비켜 감
           </text>
         </g>
@@ -173,8 +181,10 @@ export function PathPush() {
     const run = improve(problem, straightPath(problem, Number(points)), MOST)
     return { problem, ...run, free: firstFree(problem, run.paths) }
   }, [lambda, points])
-  const path = paths[updates]!
-  const now = costs[updates]!
+  // A run ends before the last update when nothing lowers the cost any more.
+  const count = Math.min(updates, paths.length - 1)
+  const path = paths[count]!
+  const now = costs[count]!
   const D = clearance(problem, path)
   const verdict =
     D > 0
@@ -195,12 +205,12 @@ export function PathPush() {
             bottom={-2.2}
             above
             note={`경로의 길이 ${fmt(now.length)} m`}
-            label={`위에서 본 바닥. 기둥 두 개 사이로 가는 경로를 ${updates}번 고쳤습니다. ${verdict}`}
+            label={`위에서 본 바닥. 기둥 두 개 사이로 가는 경로를 ${count}번 고쳤습니다. ${verdict}`}
           />
           <UpdateControls
             id={id}
-            updates={updates}
-            most={MOST}
+            updates={count}
+            most={paths.length - 1}
             onChange={setUpdates}
           />
           <Legend
@@ -216,12 +226,7 @@ export function PathPush() {
           />
         </div>
         <div>
-          <CostPlot
-            costs={costs}
-            lambda={lambda}
-            updates={updates}
-            free={free}
-          />
+          <CostPlot costs={costs} lambda={lambda} updates={count} free={free} />
           <Legend
             items={[
               { tone: "tangent", label: `장애물 비용 ${fmt(now.obstacle)}` },

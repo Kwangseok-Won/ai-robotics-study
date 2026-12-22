@@ -67,6 +67,8 @@ export function ObstacleCost() {
   const ring = POLE + SCALE * epsilon
   const shove = arrow([center, MIDDLE], [center + 62 * push, MIDDLE], 13)
   const dot = COST.base - COST.unit * cost
+  // The tangent at the dot starts inside the graph.
+  const back = Math.min(0.16, D + 0.5)
   const verdict = byDistance
     ? D < 0
       ? "기둥 속에서는 어디서나 세기 1로 밀어냅니다."
@@ -149,7 +151,7 @@ export function ObstacleCost() {
               />
               <text
                 className="tick"
-                x="21"
+                x="18"
                 y={svgNum(Number(y) + 4)}
                 textAnchor="end"
               >
@@ -198,7 +200,7 @@ export function ObstacleCost() {
             <line
               className="slope"
               {...svgLine(
-                [x(D - 0.16), dot - 0.16 * COST.unit * push],
+                [x(D - back), dot - back * COST.unit * push],
                 [x(D + 0.16), dot + 0.16 * COST.unit * push]
               )}
             />

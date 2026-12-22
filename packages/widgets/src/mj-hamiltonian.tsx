@@ -263,7 +263,8 @@ export default function Hamiltonian({ mj }: { mj: MainModule }) {
           <>
             <div>
               토크 {torque} N·m로 가만히 버틸 수 있는 각도는{" "}
-              {formatValue(holds(torque), 1)}°입니다.
+              {/* The word joiner keeps the particle next to the degree sign. */}
+              {formatValue(holds(torque), 1)}°{"\u2060"}입니다.
             </div>
             <div style={{ color: blue }}>
               모터가 한 일 {joules(end.work, 2)}, 얻은 에너지{" "}

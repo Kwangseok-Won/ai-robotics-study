@@ -69,7 +69,7 @@ function Picture({ degrees, speed }: { degrees: number; speed: number }) {
     <svg
       viewBox="0 0 340 208"
       role="img"
-      aria-label={`위에서 본 팔과 운동 에너지 그래프. 팔꿈치 각도 ${degrees}도, 추 2의 빠르기 ${fmt(quick)} m/s, 운동 에너지 ${fmt(energy)} J, 기울기 ${text(slope)}.`}
+      aria-label={`위에서 본 팔과 운동 에너지 그래프. 팔꿈치 각도 ${degrees}도, 추 2의 빠르기 ${fmt(quick)} m/s, 운동 에너지 ${fmt(energy)} J, 기울기 ${text(slope)} N·m.`}
     >
       <text className="title" x="8" y="14">
         위에서 본 팔

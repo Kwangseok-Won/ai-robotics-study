@@ -30,13 +30,17 @@ export function PathSpread() {
   const [way, setWay] = useState<"together" | "alone">("together")
 
   const push = POINTS.map((i) => Number(pushed.includes(i)))
-  const moves = way === "together" ? shareWithNeighbors(push) : push
+  // Seven points move by whole eighths: 0.625 has to round to 0.63 on the screen.
+  const moves =
+    way === "together"
+      ? shareWithNeighbors(push).map((move) => Math.round(8 * move) / 8)
+      : push
   const unit = 100 / Math.max(2, ...moves)
   const y = (i: number) => REST - unit * (moves[i - 1] ?? 0)
   const moved = moves.filter((move) => move > 0).length
   const verdict =
     pushed.length === 0
-      ? "아래의 단추로 점을 하나 밀어 보세요."
+      ? "아래의 버튼으로 점을 하나 밀어 보세요."
       : `점 ${pushed.length}개를 밀었더니 ${moved}개가 움직였습니다.`
   return (
     <FrictionFigure label="이웃과 함께 움직이기">

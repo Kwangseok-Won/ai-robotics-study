@@ -9,6 +9,7 @@
 import { useEffect, useState } from "react"
 
 import {
+  pathline,
   puffPlace,
   steadyWind,
   streakline,
@@ -31,14 +32,18 @@ import {
 import { usePlayback } from "./mj-shared"
 import { svgCircle, svgLine, svgNum, svgPoints } from "./svg-number"
 
-const winds = { turning: turningWind, steady: steadyWind }
+/**
+ * Each wind, how long it is shown, and how old the smoke is that the robot can meet. The
+ * steady wind carries the balloon out of the picture after 20 s.
+ */
+const winds = {
+  turning: { wind: turningWind, seconds: 60, ages: [5, 15, 30] },
+  steady: { wind: steadyWind, seconds: 20, ages: [5, 15, 20] },
+}
 type Name = keyof typeof winds
-const ages = ["none", "5", "15", "30"] as const
-type Age = (typeof ages)[number]
 
-/** Steps of the clock per second, and how long each wind is shown. */
+/** Steps of the clock per second. */
 const TICKS = 2
-const SECONDS: Record<Name, number> = { turning: 60, steady: 20 }
 
 const SIZE = 332
 const UNIT = 3.9
@@ -83,12 +88,6 @@ function plume(now: number, wind: Wind): Vec2[] {
   }
   return [...sides[0], ...sides[1].reverse()]
 }
-
-/** The way of the air that left the chimney at `released`, up to `now`. */
-const wayOf = (released: number, now: number, wind: Wind): Vec2[] =>
-  Array.from({ length: 61 }, (_, i) =>
-    at(puffPlace(released, released + ((now - released) * i) / 60, wind))
-  )
 
 function Air({
   wind,
@@ -144,7 +143,7 @@ function Air({
       />
       <polyline
         className="way"
-        points={svgPoints(wayOf(released, time, wind))}
+        points={svgPoints(pathline(time, wind, released).map(at))}
       />
       <rect
         className="chimney"
@@ -261,7 +260,6 @@ function Air({
         }
         .tag {
           fill: var(--fr-gap);
-          fill-opacity: 0.88;
         }
         .balloon,
         .robot {
@@ -306,17 +304,19 @@ function Air({
 
 export function FlowLines() {
   const [name, setName] = useState<Name>("turning")
-  const [smelled, setSmelled] = useState<Age>("none")
-  const wind = winds[name]
-  const last = SECONDS[name] * TICKS
-  const { step, setStep, controls } = usePlayback(last, 0.05)
-  // The lines have their full shape at half a turn.
+  /** Which of the ages the robot has met, or -1 without a robot. */
+  const [met, setMet] = useState(-1)
+  const { wind, seconds, ages } = winds[name]
+  const { step, setStep, controls } = usePlayback(seconds * TICKS, 0.05)
+  // The clock starts at half a turn, where the lines have their full shape. Another wind
+  // sets it again, and the steady one then shows the end of its shorter clock.
   useEffect(() => setStep(30 * TICKS), [setStep])
   const time = step / TICKS
-  const age = smelled === "none" ? null : Math.min(time, Number(smelled))
+  // No smoke is older than the clock.
+  const age = met < 0 ? null : Math.min(time, ages[met]!)
   const place = puffPlace(age === null ? 0 : time - age, time, wind)
   const away = `${fmt(Math.hypot(...place), 1)} m`
-  const quarters = [1, 2, 3, 4].map((i) => String((SECONDS[name] * i) / 4))
+  const quarters = [1, 2, 3, 4].map((i) => String((seconds * i) / 4))
   return (
     <FrictionFigure label="도는 바람 속에서 굴뚝의 연기와 풍선을 견주는 실습">
       <Choices
@@ -326,19 +326,16 @@ export function FlowLines() {
           { value: "turning", label: "도는 바람" },
           { value: "steady", label: "일정한 바람" },
         ]}
-        onChange={(next) => {
-          setName(next)
-          setStep((SECONDS[next] * TICKS) / (next === "turning" ? 2 : 1))
-        }}
+        onChange={setName}
       />
       <Choices
         label="로봇이 만난 연기"
-        value={smelled}
-        options={ages.map((value) => ({
-          value,
-          label: value === "none" ? "없음" : `${value}초`,
-        }))}
-        onChange={setSmelled}
+        value={`${met}`}
+        options={[
+          { value: "-1", label: "없음" },
+          ...ages.map((old, i) => ({ value: `${i}`, label: `${old}초` })),
+        ]}
+        onChange={(value) => setMet(Number(value))}
       />
       <div className="layout">
         <Air wind={wind} time={time} age={age} />

@@ -75,7 +75,7 @@ const COUNT = 100
 /** 60 +- 30 degrees and -1 to 1 kg m^2/s. */
 const MIDDLE = { theta: Math.PI / 3, p: 0 }
 const HALF = { theta: Math.PI / 6, p: 1 }
-const EDGE = patchEdge(MIDDLE, HALF, 60)
+const EDGE = patchEdge(MIDDLE, HALF, 90)
 /** Nine states inside the patch, for the dots and the small pendulums. */
 const INSIDE: PhaseState[] = [-0.7, 0, 0.7].flatMap((p) =>
   [-0.7, 0, 0.7].map((theta) => ({
@@ -122,6 +122,7 @@ function PatchMap({
         {dots.map((state, i) => (
           <circle key={i} className="dot" {...svgCircle(onMap(state), 3)} />
         ))}
+        <polygon className="edge" points={outline(frames.now)} />
       </g>
       <PhaseAxes />
       <style jsx>{`
@@ -152,7 +153,7 @@ function PatchMap({
         }
         .start {
           fill: none;
-          stroke: currentColor;
+          stroke: var(--fr-weight);
           stroke-width: 1.75px;
           stroke-dasharray: 5 4;
         }
@@ -163,6 +164,9 @@ function PatchMap({
         }
         .now {
           fill: color-mix(in srgb, var(--patch) 28%, transparent);
+        }
+        .edge {
+          fill: none;
           stroke: var(--patch);
           stroke-width: 2px;
           stroke-linejoin: round;

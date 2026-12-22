@@ -50,8 +50,8 @@ const TOP = 30
 const FLOOR = TOP + UNIT * DEEP
 const X = (metres: number) => LEFT + UNIT * metres
 const Y = (metres: number) => FLOOR - UNIT * metres
-/** Length of an arrow for 1 m/s. */
-const REACH = 90
+/** Length of an arrow for 1 m/s. At 0.4 m/s it still ends below the wall thermometer. */
+const REACH = 80
 const text = (value: number, digits: number) =>
   fmt(value, digits).replace("-", "−")
 
@@ -160,7 +160,7 @@ function Room({
       >
         {reading}
       </text>
-      <circle className="fixed" {...svgCircle([X(START[0]), TOP], 6)} />
+      <circle className="fixed" {...svgCircle([X(START[0]), TOP - 4], 6)} />
       <text className="wall" x={X(START[0])} y="15" textAnchor="middle">
         벽 온도계 {wall}
       </text>

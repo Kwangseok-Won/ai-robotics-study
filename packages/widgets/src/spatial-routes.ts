@@ -5,11 +5,14 @@ const TRACKS = 3
 const SECTORS = 8
 const sectors = Array.from({ length: SECTORS }, (_, k) => k)
 
-/** Corner of a cube for three bits: the last bit east, the middle one north, the first up. */
-const corner = (bits: readonly number[]): Point => [
-  bits[2]!,
-  bits[1]!,
-  bits[0]!,
+/**
+ * Corner of a cube for three bits: they are its east, north and up coordinates, in this order.
+ * In the default view the steps that change all three bits then cross the cube in full length.
+ */
+const corner = ([east, north, up]: readonly number[]): Point => [
+  east!,
+  north!,
+  up!,
 ]
 const gray = sectors.map((k) => codeAt(k, TRACKS, "gray"))
 const natural = sectors.map((k) => codeAt(k, TRACKS, "natural"))
@@ -20,8 +23,17 @@ const edges = natural.flatMap((a, i) =>
   natural
     .slice(i + 1)
     .filter((b) => changes(a, b) === 1)
-    .map((b): Stroke => ({ tone: "slate", points: [corner(a), corner(b)] }))
+    .map((b) => [a, b])
 )
+/** Whether the Gray code walks along this edge on its way to sector `k`. */
+const isWalked = (edge: number[][], k: number) =>
+  sectors
+    .slice(1, k + 1)
+    .some((i) =>
+      edge.every((end) =>
+        [gray[i - 1]!, gray[i]!].some((bits) => changes(bits, end) === 0)
+      )
+    )
 
 /** The Gray code as a walk along the edges of a cube, next to the steps of plain binary. */
 export const routes: Experiment = {
@@ -43,7 +55,10 @@ export const routes: Experiment = {
       radius: 1,
       focus: corner(gray[k]!),
       strokes: [
-        ...edges,
+        // An edge of the walk is drawn once, so that no grey line shows through it.
+        ...edges
+          .filter((edge) => !isWalked(edge, k))
+          .map((edge): Stroke => ({ tone: "slate", points: edge.map(corner) })),
         ...sectors.slice(1, k + 1).map((i): Stroke => ({
           tone: "teal",
           kind: "link",

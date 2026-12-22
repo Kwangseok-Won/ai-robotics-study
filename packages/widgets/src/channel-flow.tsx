@@ -43,8 +43,9 @@ const ROW = 0.5
 
 const UNIT = 60
 const LEFT = 34
-const MIDDLE = 114
-const BANK = 22
+const MIDDLE = 110
+/** From the middle of the river to the edge of the map, 18 units past the widest river. */
+const SHORE = 108
 /** Length of an arrow for 1 m/s. */
 const REACH = 40
 const X = (metres: number) => LEFT + UNIT * metres
@@ -79,9 +80,9 @@ function River({
 }) {
   const half = (x: number) => (UNIT * channelWidth(x, channel)) / 2
   const end = channel.length
-  const bank = (side: 1 | -1, out = 0): Vec2[] => [
-    [X(0), MIDDLE + side * (half(0) + out)],
-    [X(end), MIDDLE + side * (half(end) + out)],
+  const bank = (side: 1 | -1): Vec2[] => [
+    [X(0), MIDDLE + side * half(0)],
+    [X(end), MIDDLE + side * half(end)],
   ]
   const post: Vec2 = [X(gauge), MIDDLE - half(gauge) / 2]
   const speed = (x: number) => channelSpeed(x, channel)
@@ -92,10 +93,9 @@ function River({
   /** A label on the land clears the bank along its whole width of about 52 units. */
   const below = (x: number) =>
     MIDDLE + Math.max(half(x), half(x === 0 ? 0.9 : end - 0.9)) + 13
-  const axis = MIDDLE + Math.max(half(0), half(end)) + BANK + 15
   return (
     <svg
-      viewBox={`0 0 332 ${svgNum(axis + 5)}`}
+      viewBox="0 0 332 237"
       role="img"
       aria-label={`위에서 본 강. 시각 ${fmt(step / TICKS, 1)}초에 말뚝은 ${fmt(gauge, 1)} m, 로봇은 ${fmt(boat)} m 지점에 있습니다. 물의 속도는 말뚝에서 ${fmt(speed(gauge))} m/s, 로봇이 있는 곳에서 ${fmt(speed(boat))} m/s입니다.`}
     >
@@ -107,7 +107,11 @@ function River({
         <g key={side}>
           <polygon
             className="land"
-            points={svgPoints([...bank(side), ...bank(side, BANK).reverse()])}
+            points={svgPoints([
+              ...bank(side),
+              [X(end), MIDDLE + side * SHORE],
+              [X(0), MIDDLE + side * SHORE],
+            ])}
           />
           <polyline className="bank" points={svgPoints(bank(side))} />
         </g>
@@ -137,9 +141,10 @@ function River({
           </g>
         </g>
       )}
+      {/* At the end of the river the name leaves room for the clock. */}
       <text
         className="name post-name"
-        x={svgNum(X(gauge))}
+        x={svgNum(Math.min(X(gauge), X(end) - 8))}
         y={svgNum(MIDDLE - half(gauge) - 6)}
         textAnchor="middle"
       >
@@ -169,7 +174,7 @@ function River({
           key={x}
           className="tick"
           x={X(x)}
-          y={svgNum(axis)}
+          y={MIDDLE + SHORE + 14}
           textAnchor="middle"
         >
           {x === end ? `${x} m` : x}
@@ -322,7 +327,7 @@ function Records({
       aria-label={
         over
           ? `시간에 따른 속도. 말뚝의 유속계는 계속 ${fmt(speed(gauge))} m/s입니다. 로봇은 ${fmt(speed(0))} m/s로 출발해 ${seconds}초 뒤 ${fmt(speed(channel.length))} m/s가 됩니다.`
-          : `장소에 따른 속도. 말뚝은 ${fmt(gauge, 1)} m의 ${fmt(speed(gauge))} m/s, 로봇은 ${fmt(boat)} m의 ${fmt(speed(boat))} m/s로 같은 곡선 위에 있습니다. 로봇이 있는 곳에서 속도는 1 m마다 ${text(growth, 3)} m/s 늘어납니다.`
+          : `장소에 따른 속도. 말뚝은 ${fmt(gauge, 1)} m의 ${fmt(speed(gauge))} m/s, 로봇은 ${fmt(boat)} m의 ${fmt(speed(boat))} m/s로 같은 곡선 위에 있습니다. 로봇이 있는 곳에서 속도는 1 m마다 ${text(growth, 3)} m/s 달라집니다.`
       }
     >
       <text className="title" x="0" y="12">
@@ -534,7 +539,7 @@ export function ChannelFlow() {
               ["로봇의 속도", `${fmt(speed)} m/s`],
               [
                 "1초에 빨라지는 양",
-                `${fmt(speed, 3)} × ${text(channelGrowth(boat, channel), 3)} = ${text(channelGain(boat, channel), 3)} m/s`,
+                `${fmt(speed, 3)} × ${text(channelGrowth(boat, channel), 3)} ≈ ${text(channelGain(boat, channel), 3)} m/s`,
               ],
             ]}
           />

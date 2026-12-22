@@ -90,7 +90,7 @@ function Plots({ study }: { study: Study }) {
     <svg
       viewBox="0 0 340 198"
       role="img"
-      aria-label={`왼쪽은 시간에 따른 길, 오른쪽은 길을 바꿀 때의 작용 곡선. 크기 ${text(size)} m에서 작용 ${text(action(size))} J·s, 기울기 ${text(slope, 1)}.`}
+      aria-label={`왼쪽은 시간에 따른 길, 오른쪽은 길을 바꿀 때의 작용 곡선. 크기 ${text(size)} m에서 작용 ${text(action(size))} J·s, 기울기 ${text(slope, 1)} J·s/m.`}
     >
       <text className="title" x="8" y="16">
         {study.title}
@@ -361,7 +361,7 @@ export function ActionLab() {
           { term: "작용", value: `${text(study.action(study.size))} J·s` },
           {
             term: "곡선의 기울기",
-            value: text(study.slope, 1),
+            value: `${text(study.slope, 1)} J·s/m`,
             tone: "tangent",
           },
         ]}

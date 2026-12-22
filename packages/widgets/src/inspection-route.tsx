@@ -106,6 +106,7 @@ export function InspectionRoute() {
   const { plan, height, to, labels, name: nameAt } = sheets[name]
   const { places, names, corridors } = plan
   const ends = corridors.map((corridor) => corridor.ends)
+  const degree = degrees(places.length, ends)
   const odd = oddNodes(places.length, ends)
   const { extra, repeated, length, route } = useMemo(
     () => patrol(plan, pairs),
@@ -130,7 +131,7 @@ export function InspectionRoute() {
     setHint("")
     if (!odd.includes(node))
       return setHint(
-        `${names[node]}에는 복도가 ${passes[node]}개 닿습니다. 짝수라서 이을 필요가 없습니다.`
+        `${names[node]}에는 복도가 ${degree[node]}개 닿습니다. 짝수라서 이을 필요가 없습니다.`
       )
     if (pairs.flat().includes(node))
       return setHint(`${names[node]}에는 이미 짝이 있습니다.`)

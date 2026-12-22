@@ -46,7 +46,8 @@ const EDGE = 8
 export function TreeSweep() {
   const [name, setName] = useState<Name>("square")
   const [joins, setJoins] = useState<readonly Join[]>(SQUARE_START)
-  const [drives, setDrives] = useState(false)
+  /** How often the robot has been sent round since the joins last changed. */
+  const [sent, setSent] = useState(0)
   const [best, setBest] = useState<Partial<Record<Name, number>>>({})
   const { cells, start, rows, columns } = floors[name]
   const big = WIDTH / columns
@@ -68,7 +69,7 @@ export function TreeSweep() {
 
   const change = (next: readonly Join[], floor = name) => {
     setJoins(next)
-    setDrives(false)
+    setSent(0)
     const around = routeAround(floors[floor].cells, next)
     if (around.length === 1)
       setBest({
@@ -187,8 +188,9 @@ export function TreeSweep() {
               )
             })}
             <Robot
+              key={sent}
               at={spot(first[0]!)}
-              trip={drives ? [...first, first[0]!].map(spot) : undefined}
+              trip={sent > 0 ? [...first, first[0]!].map(spot) : undefined}
               scale={0.9}
             />
           </svg>
@@ -216,10 +218,7 @@ export function TreeSweep() {
             items={[
               {
                 label: "로봇 보내기",
-                onClick: () => {
-                  setDrives(false)
-                  setTimeout(() => setDrives(true))
-                },
+                onClick: () => setSent(sent + 1),
                 main: true,
               },
               {
