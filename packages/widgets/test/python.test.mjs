@@ -2,6 +2,7 @@ import { readFileSync } from "node:fs"
 import { createRequire } from "node:module"
 import { beforeAll, expect, it } from "vitest"
 import { readNumpyWheel, wheelDirectory } from "../scripts/pyodide-wheel.mjs"
+import { countDownloads } from "../src/python-downloads.mjs"
 import { loadLessonPackages } from "../src/python-packages.mjs"
 
 // Keep Node's native resolution for the WebAssembly and standard library.
@@ -37,6 +38,40 @@ it.each([
     source
   )
   expect(requests).toEqual(expected)
+})
+
+it("reports every downloaded part and keeps the response intact", async () => {
+  // The smallest WebAssembly module, sent in two parts.
+  const parts = [
+    [0x00, 0x61, 0x73, 0x6d],
+    [0x01, 0x00, 0x00, 0x00],
+  ]
+  const scope = {
+    async fetch(name) {
+      if (name === "missing") return new Response("Not found", { status: 404 })
+      if (name === "empty") return new Response(null, { status: 204 })
+      return new Response(
+        new ReadableStream({
+          start(controller) {
+            for (const part of parts) controller.enqueue(new Uint8Array(part))
+            controller.close()
+          },
+        }),
+        { headers: { "content-type": "application/wasm" } }
+      )
+    },
+  }
+  const reports = []
+  countDownloads(scope, (bytes) => reports.push(bytes))
+  const module = await WebAssembly.compileStreaming(scope.fetch("module"))
+  expect(module).toBeInstanceOf(WebAssembly.Module)
+  expect(reports).toEqual([4, 8])
+
+  const missing = await scope.fetch("missing")
+  expect([missing.status, await missing.text()]).toEqual([404, "Not found"])
+  expect((await scope.fetch("empty")).body).toBeNull()
+  // The count goes on from file to file.
+  expect(reports).toEqual([4, 8, 17])
 })
 
 function run(source) {

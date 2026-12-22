@@ -1,7 +1,14 @@
 // Published next to the official ESM loader by copy-pyodide.mjs.
 // One run per worker. The page terminates it even for a synchronous Python loop.
 import { loadPyodide } from "./pyodide.mjs"
+import { countDownloads } from "./python-downloads.mjs"
 import { loadLessonPackages } from "./python-packages.mjs"
+
+// A tab left open since before this message existed starts an unnamed worker
+// and would take the message for a failure.
+if (self.name) {
+  countDownloads(self, (bytes) => self.postMessage({ type: "loading", bytes }))
+}
 
 self.onmessage = async ({ data: source }) => {
   let python
