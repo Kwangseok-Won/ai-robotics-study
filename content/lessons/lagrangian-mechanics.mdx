@@ -148,17 +148,16 @@ f=\frac{d}{dt}\frac{\partial\mathcal L}{\partial\dot q}-\frac{\partial\mathcal L
 \tag{8.3}
 $$
 
-$q$는 로봇의 자세를 정하는 값이고 일반화 좌표(generalized coordinates)라고 합니다. $f$는 그 값을 움직이는 힘인 일반화 힘(generalized force)입니다. 로봇 팔에서는 $q$가 joint 각도 $\theta$이고 $f$가 모터의 토크 $\tau$입니다. joint마다 한 번씩 계산합니다.
+$q$는 로봇의 자세를 정하는 값이고 일반화 좌표(generalized coordinates)라고 합니다. $f$는 그 값을 움직이는 힘인 일반화 힘(generalized force)입니다. 로봇 팔에서는 $q$가 joint 각도 $\theta$이고 $f$가 모터의 토크 $\tau$입니다. joint마다 한 번씩 계산하고, $i$는 joint의 번호입니다.
 
 $$
-\tau_i=\frac{d}{dt}\frac{\partial\mathcal L}{\partial\dot\theta_i}-\frac{\partial\mathcal L}{\partial\theta_i},
-\qquad i=1,2
+\tau_i=\frac{d}{dt}\frac{\partial\mathcal L}{\partial\dot\theta_i}-\frac{\partial\mathcal L}{\partial\theta_i}
 \tag{8.8}
 $$
 
 $\mathcal L$에 $\mathcal K-\mathcal P$를 넣으면 세 부분으로 나뉩니다. 위치 에너지에는 속도가 없으므로 첫 부분에는 $\mathcal K$만 남습니다.
 
-| 식의 부분                                                     | 실습에서 본 값                                                           |
+| 항                                                            | 실습에서 본 값                                                           |
 | ------------------------------------------------------------- | ------------------------------------------------------------------------ |
 | $\frac{d}{dt}\frac{\partial\mathcal K}{\partial\dot\theta_i}$ | 운동 에너지의 속도 기울기가 1초에 변하는 양. 실습 2의 가속하는 몫입니다. |
 | $-\frac{\partial\mathcal K}{\partial\theta_i}$                | 부호를 바꾼 운동 에너지의 각도 기울기. 실습 3에서 구했습니다.            |
@@ -298,7 +297,7 @@ $$
 
 ### 로봇 제어기에 넣을 때
 
-식 (8.10)에는 마찰과 바깥에서 미는 힘이 없습니다. joint의 마찰이 속도에 비례하면 $b\dot\theta$를 더합니다([교재 314쪽](https://hades.mech.northwestern.edu/images/7/7f/MR.pdf#page=332)). End-effector가 물체를 밀 때는 [자코비안으로 옮긴 토크](/lessons/determinant-gradient#joint-torques) $J^T(\theta)\mathcal F_{tip}$을 더합니다([교재 315쪽](https://hades.mech.northwestern.edu/images/7/7f/MR.pdf#page=333)).
+식 (8.10)에는 마찰과 바깥에서 미는 힘이 없습니다. joint의 마찰이 속도에 비례하면 $b\dot\theta$를 더합니다([교재 314쪽](https://hades.mech.northwestern.edu/images/7/7f/MR.pdf#page=332)). End-effector가 물체를 밀 때는 [자코비안으로 옮긴 토크](/lessons/determinant-gradient#joint-torques) $J^{\mathsf T}(\theta)\mathcal F_{\text{tip}}$을 더합니다([교재 315쪽](https://hades.mech.northwestern.edu/images/7/7f/MR.pdf#page=333)).
 
 제어기는 목표 가속도에 PID가 구한 보정을 더하고, 지금의 각도와 속도로 식 (8.10)을 계산해 모터에 보냅니다. 이런 제어기를 computed torque controller라고 합니다([교재 429쪽 식 (11.35)](https://hades.mech.northwestern.edu/images/7/7f/MR.pdf#page=447)). 토크의 대부분을 모델이 미리 계산하므로 PID는 남은 오차만 고칩니다.
 
@@ -326,7 +325,7 @@ joint가 셋보다 많으면 손으로 미분할 식이 금세 길어집니다. 
 1. **Babylon.js**에서 **0°** 버튼을 누릅니다. 앞으로 곧게 뻗은 팔을 joint 1은 29.43 N·m, joint 2는 9.81 N·m로 버팁니다. joint 1에서 추 2까지 수평 거리는 2.00 m입니다.
 2. **90°** 버튼을 누릅니다. 추 2가 팔꿈치 바로 위에 섭니다. joint 2의 토크는 0.00 N·m가 되고 joint 1의 토크는 19.62 N·m로 줄어듭니다.
 3. **180°** 버튼을 누릅니다. 접은 팔을 버티는 joint 1의 토크는 9.81 N·m입니다. 뻗었을 때의 3분의 1입니다. joint 2의 토크는 −9.81 N·m이고 0°와 반대쪽으로 버팁니다.
-4. **CesiumJS**로 바꾸고 화면을 끌어 위에서 내려다봅니다. 팔이 선 평면은 동쪽에서 30° 돌아가 있는데 토크는 같습니다.
+4. **CesiumJS**로 바꿉니다. 팔은 동쪽에서 북쪽으로 30° 돌아간 방향으로 서 있는데 토크는 그대로입니다.
 
 <SpatialLab lesson="lagrangian-mechanics" />
 
@@ -356,7 +355,7 @@ MuJoCo로 로봇을 다룰 때는 속도 항과 중력 항을 더한 값을 `qfr
 
 ## GNU Octave와 Scilab으로 확인하기
 
-실습 1의 토크를 두 방법으로 구합니다. `sum`은 식 (8.10)의 세 묶음을 더한 값입니다. `from energies`는 각도와 속도를 조금씩 움직여 식 (8.3)의 기울기를 잰 값이고 미분한 공식을 쓰지 않습니다. 둘째 줄의 `speed = [1; 0]`을 `[1; 1]`로 바꾸면 두 열이 모두 −3.00과 1.00이 됩니다.
+실습 1의 토크를 두 방법으로 구합니다. `sum`은 식 (8.10)의 세 묶음을 더한 값입니다. `from energies`는 각도와 속도를 조금씩 움직여 식 (8.3)의 기울기를 잰 값이고, 손으로 미분한 식은 쓰지 않습니다. 둘째 줄의 `speed = [1; 0]`을 `[1; 1]`로 바꾸면 두 줄이 모두 −3.00과 1.00이 됩니다.
 
 ```matlab title="content/lessons/code/lagrangian-mechanics.m"
 % Motor torques of a two-joint arm: by formula and from the energies alone.
@@ -391,10 +390,12 @@ c = s2 * [-(2 * speed(1) * speed(2) + speed(2)^2); speed(1)^2];
 g = gravity * [2 * cos(angle(1)) + cos(sum(angle)); cos(sum(angle))];
 parts = [M * acceleration, c, g];
 
-rows = round(100 * [parts, sum(parts, 2), from_energies]) / 100 + 0;
-printf("        M*acc      c      g    sum   from energies\n");
-for joint = 1:2
-    printf("Joint %d %5.2f %6.2f %6.2f %6.2f %7.2f N m\n", joint, rows(joint, :));
+names = {"M * acceleration", "velocity terms", "gravity terms", ...
+         "sum", "from energies"};
+tau = round(100 * [parts, sum(parts, 2), from_energies]) / 100 + 0;
+printf("N m               Joint 1  Joint 2\n");
+for k = 1:5
+    printf("%-16s  %7.2f  %7.2f\n", names{k}, tau(1, k), tau(2, k));
 end
 ```
 
@@ -436,17 +437,22 @@ c = s2 * [-(2 * speed(1) * speed(2) + speed(2)^2); speed(1)^2];
 g = gravity * [2 * cos(angle(1)) + cos(sum(angle)); cos(sum(angle))];
 parts = [M * acceleration, c, g];
 
-rows = round(100 * [parts, sum(parts, "c"), from_energies]) / 100 + 0;
-mprintf("        M*acc      c      g    sum   from energies\n");
-for joint = 1:2
-    mprintf("Joint %d %5.2f %6.2f %6.2f %6.2f %7.2f N m\n", joint, rows(joint, :));
+names = ["M * acceleration", "velocity terms", "gravity terms", ..
+         "sum", "from energies"];
+tau = round(100 * [parts, sum(parts, "c"), from_energies]) / 100 + 0;
+mprintf("N m               Joint 1  Joint 2\n");
+for k = 1:5
+    mprintf("%-16s  %7.2f  %7.2f\n", names(k), tau(1, k), tau(2, k));
 end
 ```
 
 ```text output="both"
-        M*acc      c      g    sum   from energies
-Joint 1  0.00   0.00   0.00   0.00    0.00 N m
-Joint 2  0.00   1.00   0.00   1.00    1.00 N m
+N m               Joint 1  Joint 2
+M * acceleration     0.00     0.00
+velocity terms       0.00     1.00
+gravity terms        0.00     0.00
+sum                  0.00     1.00
+from energies        0.00     1.00
 ```
 
 ## 확인 문제

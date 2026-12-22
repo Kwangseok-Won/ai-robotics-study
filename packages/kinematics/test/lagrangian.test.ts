@@ -69,36 +69,58 @@ function torqueByForces(
   ]
 }
 
-/** Equation (8.3) with central differences of the two energies. */
-function torqueByEnergies(
+type Lagrangian = (theta: Pair, speed: Pair) => number
+
+/**
+ * Equation (8.3) with central differences of L. The two switches leave out a step:
+ * the angles stand still while time passes, or the slope over the angle is forgotten.
+ */
+function differentiate(
+  L: Lagrangian,
   theta: Pair,
   speed: Pair,
   acceleration: Pair,
-  arm: Arm,
-  gravity: number
+  { movingAngles = true, angleSlope = true } = {}
 ) {
   const e = 1e-4
   const moved = (p: Pair, i: number, d: number): Pair =>
     i === 0 ? [p[0] + d, p[1]] : [p[0], p[1] + d]
-  const L = (q: Pair, w: Pair) =>
-    kineticEnergy(q, w, arm) - potentialEnergy(q, arm, gravity)
-  const momentum = (t: number, i: number) => {
+  const momentum = (time: number, i: number) => {
+    const t = movingAngles ? time : 0
     const q: Pair = [
       theta[0] + speed[0] * t + (acceleration[0] * t * t) / 2,
       theta[1] + speed[1] * t + (acceleration[1] * t * t) / 2,
     ]
     const w: Pair = [
-      speed[0] + acceleration[0] * t,
-      speed[1] + acceleration[1] * t,
+      speed[0] + acceleration[0] * time,
+      speed[1] + acceleration[1] * time,
     ]
     return (L(q, moved(w, i, e)) - L(q, moved(w, i, -e))) / (2 * e)
   }
   return [0, 1].map(
     (i) =>
       (momentum(e, i) - momentum(-e, i)) / (2 * e) -
-      (L(moved(theta, i, e), speed) - L(moved(theta, i, -e), speed)) / (2 * e)
+      (angleSlope
+        ? (L(moved(theta, i, e), speed) - L(moved(theta, i, -e), speed)) /
+          (2 * e)
+        : 0)
   )
 }
+
+/** The torques from the energies alone, without any of the formulas (8.9). */
+const torqueByEnergies = (
+  theta: Pair,
+  speed: Pair,
+  acceleration: Pair,
+  arm: Arm,
+  gravity: number
+) =>
+  differentiate(
+    (q, w) => kineticEnergy(q, w, arm) - potentialEnergy(q, arm, gravity),
+    theta,
+    speed,
+    acceleration
+  )
 
 describe("Octave reference, worked out with the Newton-Euler algorithm", () => {
   it.each(arms)("needs $tau at $theta, $speed, $acceleration", (row) => {
@@ -287,11 +309,25 @@ describe("numbers quoted in the lesson", () => {
     expect(force(90, [2, 0]).size).toBe("5.66")
     expect(table(0, [1, 0])).toEqual(["0.00", "0.00"])
     expect(table(0, [2, 0])).toEqual(["0.00", "0.00"])
+    expect(force(0, [2, 0])).toEqual({
+      size: "8.00",
+      distances: ["0.00", "0.00"],
+    })
+    expect((1 / DEG).toFixed(0)).toBe("57")
   })
 
   it("needs more than the sum of both when both joints turn", () => {
     expect(table(90, [0, 1])).toEqual(["-1.00", "0.00"])
     expect(table(90, [1, 1])).toEqual(["-3.00", "1.00"])
+    // The accelerations in the text next to the figure of page 277.
+    const [, hand] = massAccelerations([0, 90 * DEG], [1, 1], [0, 0], unitArm)
+    expect(hand![0]).toBeCloseTo(-1, 12)
+    expect(hand![1]).toBeCloseTo(-4, 12)
+    expect(force(90, [1, 1]).size).toBe("4.12")
+    expect(force(90, [0, 1])).toEqual({
+      size: "1.00",
+      distances: ["1.00", "0.00"],
+    })
     const c = velocityTorque(90 * DEG, [1, 1], unitArm)
     expect(c.centripetal[0]).toBeCloseTo(-1, 12)
     expect(c.coriolis[0]).toBeCloseTo(-2, 12)
@@ -342,9 +378,10 @@ describe("numbers quoted in the lesson", () => {
         ).toBeCloseTo(-slope(elbow, speed), 12)
     const speedOfHand = (elbow: number) =>
       Math.hypot(...massVelocities([0, elbow * DEG], [1, 0], unitArm)[1])
-    expect([0, 90].map((elbow) => speedOfHand(elbow).toFixed(2))).toEqual([
+    expect([0, 90, 180].map((elbow) => speedOfHand(elbow).toFixed(2))).toEqual([
       "2.00",
       "1.41",
+      "0.00",
     ])
   })
 
@@ -357,8 +394,91 @@ describe("numbers quoted in the lesson", () => {
     ])
     expect(Math.abs(throwSlope(1.23, 1, 1))).toBeLessThan(0.05)
     expect(Math.abs(throwSlope(-1.23, 1, 1, -1))).toBeLessThan(0.05)
+    expect(throwSlope(1.23, 1, 1, -1).toFixed(1)).toBe("13.1")
+    // The two sums worked out by hand, with 1000 short steps of the path.
+    const steps = 1000
+    const sum = (f: (t: number) => number) =>
+      Array.from({ length: steps }, (_, i) => f((i + 0.5) / steps)).reduce(
+        (total, value) => total + value / steps,
+        0
+      )
+    expect(sum((t) => (4 * (1 - 2 * t)) ** 2 / 2)).toBeCloseTo(8 / 3, 5)
+    expect(sum((t) => GRAVITY * 4 * t * (1 - t)).toFixed(2)).toBe("6.54")
+    expect(((6.54 * 3) / 16).toFixed(2)).toBe("1.23")
+    expect((GRAVITY * 0.5 ** 2 * 0.5).toFixed(2)).toBe("1.23")
     expect(detourAction(0.5, 1, 4, 1).toFixed(2)).toBe("0.37")
     expect(detourAction(0.5, 1, 4, 2).toFixed(2)).toBe("-0.19")
     expect((Math.PI / 2).toFixed(2)).toBe("1.57")
+  })
+
+  it("needs a torque at the resting joint while the other one speeds up", () => {
+    const tau = jointTorque([0, 90 * DEG], [0, 0], [1, 0], unitArm, 0)
+    expect(tau[0]).toBeCloseTo(3, 12)
+    expect(tau[1]).toBeCloseTo(1, 12)
+    // Question 6: motor 1 is off while motor 2 keeps the speed of joint 2.
+    const c = jointTorque([0, 90 * DEG], [1, 1], [0, 0], unitArm, 0)
+    expect(-c[0] / massMatrix(90 * DEG, unitArm)[0]![0]!).toBeCloseTo(1, 12)
+  })
+
+  it("shows what each typical mistake does to the torques", () => {
+    const theta: Pair = [0, 90 * DEG]
+    const ones: Pair = [1, 1]
+    const K: Lagrangian = (q, w) => kineticEnergy(q, w, unitArm)
+    const P = (q: Pair) => potentialEnergy(q, unitArm, GRAVITY)
+    const L: Lagrangian = (q, w) => K(q, w) - P(q)
+    const print = (tau: readonly number[]) => tau.map((v) => v.toFixed(2))
+    const solve = (f: Lagrangian, options = {}) =>
+      print(differentiate(f, theta, ones, ones, options))
+    expect(solve(L)).toEqual(["20.62", "3.00"])
+    expect(print(jointTorque(theta, ones, ones, unitArm, GRAVITY))).toEqual([
+      "20.62",
+      "3.00",
+    ])
+    expect(solve(L, { movingAngles: false })).toEqual(["23.62", "4.00"])
+    expect(solve(L, { angleSlope: false })).toEqual(["1.00", "1.00"])
+    expect(solve((q, w) => K(q, w) + P(q))).toEqual(["-18.62", "3.00"])
+    // Both links measured from the horizontal: each one turns with its own speed.
+    const absolute: Lagrangian = ([a, b], [u, v]) => {
+      const x = -u * Math.sin(a) - v * Math.sin(b)
+      const y = u * Math.cos(a) + v * Math.cos(b)
+      return (
+        (u * u + x * x + y * y) / 2 - GRAVITY * (2 * Math.sin(a) + Math.sin(b))
+      )
+    }
+    expect(solve(absolute)).toEqual(["20.62", "2.00"])
+    const c = jointTorque(theta, ones, [0, 0], unitArm, 0)
+    expect(
+      print(
+        jointTorque(theta, ones, ones, unitArm, GRAVITY).map(
+          (value, i) => value - c[i]!
+        )
+      )
+    ).toEqual(["23.62", "2.00"])
+  })
+
+  it("feels heavier along link 2 than across it", () => {
+    const felt = [90, 150, 10].map((elbow) => handMass(elbow * DEG, unitArm))
+    expect(felt.map((mass) => mass.along.toFixed(2))).toEqual([
+      "2.00",
+      "5.00",
+      "34.16",
+    ])
+    expect(felt.map((mass) => mass.across)).toEqual([1, 1, 1])
+  })
+
+  it("confirms the answers to the questions", () => {
+    expect(table(90, [1.5, 0])).toEqual(["0.00", "2.25"])
+    expect(table(30, [2, 0])).toEqual(["0.00", "2.00"])
+    expect(Number(force(30, [2, 0]).size)).toBeGreaterThan(5.66)
+    expect(Number(force(30, [2, 0]).distances[1])).toBeLessThan(0.71)
+    expect(linkGravityTorque(45 * DEG, oneLink).toFixed(2)).toBe("6.94")
+    for (const speed of [1, 3])
+      expect(
+        (
+          linkGravityTorque(45 * DEG, oneLink) +
+          linkMomentum(speed + 2, oneLink) -
+          linkMomentum(speed, oneLink)
+        ).toFixed(2)
+      ).toBe("7.94")
   })
 })

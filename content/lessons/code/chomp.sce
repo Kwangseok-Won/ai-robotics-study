@@ -39,4 +39,4 @@ for k = 0:3
   end
   q = q - h ^ 2 * (T \ g);  // (19)
 end
-mprintf("first move without neighbours %.4f\n", alone);
+mprintf("first move alone %.4f\n", alone);

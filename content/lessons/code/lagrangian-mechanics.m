@@ -30,8 +30,10 @@ c = s2 * [-(2 * speed(1) * speed(2) + speed(2)^2); speed(1)^2];
 g = gravity * [2 * cos(angle(1)) + cos(sum(angle)); cos(sum(angle))];
 parts = [M * acceleration, c, g];
 
-rows = round(100 * [parts, sum(parts, 2), from_energies]) / 100 + 0;
-printf("        M*acc      c      g    sum   from energies\n");
-for joint = 1:2
-    printf("Joint %d %5.2f %6.2f %6.2f %6.2f %7.2f N m\n", joint, rows(joint, :));
+names = {"M * acceleration", "velocity terms", "gravity terms", ...
+         "sum", "from energies"};
+tau = round(100 * [parts, sum(parts, 2), from_energies]) / 100 + 0;
+printf("N m               Joint 1  Joint 2\n");
+for k = 1:5
+    printf("%-16s  %7.2f  %7.2f\n", names{k}, tau(1, k), tau(2, k));
 end

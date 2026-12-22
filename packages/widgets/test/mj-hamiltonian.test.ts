@@ -1,6 +1,7 @@
 import loadMujoco from "@mujoco/mujoco"
 import { semiImplicitEuler, simulate } from "@workspace/kinematics/hamiltonian"
 import { describe, expect, it } from "vitest"
+import reference from "../../kinematics/fixtures/hamiltonian.json"
 import {
   FRAME,
   energyRow,
@@ -57,6 +58,11 @@ describe("without a motor", () => {
       return [lowest.toFixed(digits), highest.toFixed(digits)]
     }
     expect(shown(0.04, 2)).toEqual(["-0.52", "0.56"])
+    // Added to 9.81 J this is the band of exercise 1.
+    expect([9.81 - 0.52, 9.81 + 0.56].map((e) => e.toFixed(2))).toEqual([
+      "9.29",
+      "10.37",
+    ])
     expect(shown(0.01, 2)).toEqual(["-0.13", "0.14"])
     expect(shown(0.002, 4)).toEqual(["-0.0269", "0.0270"])
   })
@@ -131,7 +137,36 @@ describe("with a weak motor", () => {
     for (const torque of [0.5, 1, 2])
       for (const { energy, work } of pump(torque).samples)
         expect(Math.abs(energy - work)).toBeLessThan(0.06)
-    const end = pump(1).samples.at(-1)!
-    expect(end.work.toFixed(2)).toBe("19.68")
+    const works = [0.5, 1, 2].map((torque) => pump(torque).samples.at(-1)!.work)
+    expect(works.map((work) => work.toFixed(2))).toEqual([
+      "22.21",
+      "19.68",
+      "25.19",
+    ])
+    // The same work follows from the energy at every turn (Octave).
+    works.forEach((work, i) =>
+      expect(work).toBeCloseTo(reference.motor[i]!.work, 1)
+    )
+  })
+
+  it("moves the pendulum by the work over the torque: 7, 3 and 2 full turns", () => {
+    const path = (torque: number) => {
+      const { samples } = pump(torque)
+      const angles = samples.map(({ theta }) => theta)
+      const moved = angles
+        .slice(1)
+        .reduce((sum, theta, i) => sum + Math.abs(theta - angles[i]!), 0)
+      expect(samples.at(-1)!.work / torque).toBeCloseTo(moved, 0)
+      return samples.at(-1)!.work / torque
+    }
+    const paths = [0.5, 1, 2].map(path)
+    expect(paths.map((angle) => angle.toFixed(1))).toEqual([
+      "44.4",
+      "19.7",
+      "12.6",
+    ])
+    expect(paths.map((angle) => Math.round(angle / (2 * Math.PI)))).toEqual([
+      7, 3, 2,
+    ])
   })
 })

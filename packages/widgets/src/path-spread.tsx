@@ -39,7 +39,7 @@ export function PathSpread() {
       ? "아래의 단추로 점을 하나 밀어 보세요."
       : `점 ${pushed.length}개를 밀었더니 ${moved}개가 움직였습니다.`
   return (
-    <FrictionFigure label="밀기를 이웃과 나누기">
+    <FrictionFigure label="이웃과 함께 움직이기">
       <Verdict tone="neutral">{verdict}</Verdict>
       <div className="string">
         <svg

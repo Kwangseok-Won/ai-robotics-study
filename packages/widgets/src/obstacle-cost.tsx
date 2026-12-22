@@ -75,7 +75,7 @@ export function ObstacleCost() {
       : "부딪히지 않습니다. 비용은 0입니다."
 
   return (
-    <FrictionFigure label="거리에서 비용과 밀기로">
+    <FrictionFigure label="거리로 비용과 미는 세기 정하기">
       <Verdict tone={D < 0 ? "slip" : "neutral"}>{verdict}</Verdict>
       <div className="layout">
         <svg

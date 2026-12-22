@@ -30,6 +30,7 @@ import {
   upwindPass,
   windAt,
   windRadius,
+  type Pattern,
   type Vec2,
 } from "../src/flow"
 
@@ -310,5 +311,88 @@ describe("numbers quoted in the flow lesson", () => {
       expect(Math.hypot(vx, vy)).toBe(probe)
       expect(turningVelocity(0.5, [d, 0], [d, 4])).toEqual([-2, 0])
     }
+  })
+
+  it("3D view: the car of Modern Robotics, Example 3.23", () => {
+    const axis: Vec2 = [2, -1]
+    near(turningVelocity(2, axis, [0, 0]), [-2, -4], 12)
+    const [vx, vy] = turningVelocity(2, axis, [4, 0.4])
+    near([vx, vy], [-2.8, 4], 12)
+    // In the axes of the car, whose x axis points against the fixed one: R = diag(-1, 1, -1).
+    near([-vx, vy], [2.8, 4], 12)
+  })
+
+  it("exercise 1: a second behind the post the robot is faster than the rate says", () => {
+    expect(at(channelSpeed(2) + channelGain(2))).toBe("0.74")
+    expect(at(channelSpeed(buoyPlace(4.5)))).toBe("0.76")
+  })
+
+  it("exercise 3: a steady wind leads the robot to the chimney", () => {
+    for (const age of [5, 15, 20])
+      expect(
+        at(
+          upwindPass(puffPlace(20 - age, 20, steadyWind), 20, steadyWind).miss,
+          1
+        )
+      ).toBe("0.0")
+  })
+
+  it("formulas: the river in its short form", () => {
+    for (const x of [0, 1, 2, 3, 4]) {
+      expect(channelSpeed(x) * channelWidth(x)).toBeCloseTo(1, 12)
+      expect(4 / (8 - x)).toBeCloseTo(channelSpeed(x), 12)
+      expect(4 / (8 - x) ** 2).toBeCloseTo(channelGrowth(x), 12)
+    }
+    for (const t of [0, 1, 3.5, 4.5, 6]) {
+      const x = buoyPlace(t)
+      expect(8 - Math.sqrt(64 - 8 * t)).toBeCloseTo(x, 12)
+      expect(4 / Math.sqrt(64 - 8 * t)).toBeCloseTo(channelSpeed(x), 12)
+      expect(16 / (64 - 8 * t) ** 1.5).toBeCloseTo(channelGain(x), 12)
+    }
+    expect((64 - 8 * 3.5) ** 1.5).toBe(216)
+    expect(at(16 / 216, 3)).toBe("0.074")
+  })
+
+  it("formulas and programs: the headings with a constant reading", () => {
+    const degrees = (speed: number) =>
+      steadyHeadings(speed).map((angle) => at(angle / DEG))
+    expect(degrees(0.4)).toEqual(["120.00", "240.00"])
+    expect(degrees(0.2)).toEqual(["180.00"])
+    expect(degrees(0.1)).toEqual([])
+    expect(degrees(0.5)).toEqual(["113.58", "246.42"])
+    expect(-0.2 / 0.5).toBe(-0.4)
+  })
+
+  it("formulas: the circle of the turning wind", () => {
+    expect(windRadius()).toBeCloseTo(120 / (2 * Math.PI), 12)
+    const [wx, wy] = windAt(5)
+    expect(at(Math.atan2(wy, wx) / DEG)).toBe("30.00")
+    expect(at(19.1 * (1 - Math.cos(30 * DEG)), 1)).toBe("2.6")
+  })
+
+  it("exercise 4 and formulas: what the pixels measure", () => {
+    const table = (pattern: Pattern, degrees: number) =>
+      edgesOf(pattern, degrees * DEG).map((edge) => {
+        const { ix, iy, it: later } = edgeChange(edge)
+        return [ix, iy, later].map((value) => at(value, 1))
+      })
+    expect(table("edge", 0)).toEqual([["40.0", "0.0", "-80.0"]])
+    expect(table("edge", 45)).toEqual([["28.3", "28.3", "-84.9"]])
+    expect(table("edge", 90)).toEqual([["0.0", "40.0", "-40.0"]])
+    expect(table("stripe", 0)[1]).toEqual(["-40.0", "0.0", "80.0"])
+    expect(table("corner", 0)[1]).toEqual(["0.0", "40.0", "-40.0"])
+    // Both (2, 1) and (3, 0) fit the edge at 45 degrees: u + v = 3.
+    const { ix, iy, it: later } = edgeChange(45 * DEG)
+    expect(2 * ix + iy + later).toBeCloseTo(0, 10)
+    expect(3 * ix + later).toBeCloseTo(0, 10)
+  })
+
+  it("quiz: the end of the river, the sum of one gauge and one pixel", () => {
+    expect([channelSpeed(4), channelGrowth(4), channelGain(4)]).toEqual([
+      1, 0.25, 0.25,
+    ])
+    expect(at(channelSpeed(3) * 6, 1)).toBe("4.8")
+    expect(at(buoyPlace(6), 1)).toBe("4.0")
+    near(normalFlow({ ix: 30, iy: 0, it: -90 }), [3, 0], 12)
   })
 })

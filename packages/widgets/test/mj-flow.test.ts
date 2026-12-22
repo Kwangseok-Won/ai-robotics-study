@@ -2,6 +2,7 @@ import loadMujoco from "@mujoco/mujoco"
 import { expect, it } from "vitest"
 import { balls } from "../../kinematics/fixtures/flow.json"
 import {
+  RADIUS,
   airPlace,
   ballRow,
   ballXml,
@@ -92,4 +93,19 @@ it("gives the numbers that the lesson quotes", () => {
     "0.49",
     "0.44",
   ])
+})
+
+it("lets the gap shrink and grow again after a start from rest", () => {
+  const rows = find(5, 0).samples.map(ballRow)
+  const gaps = rows.map(([, gap]) => gap!)
+  const least = gaps.indexOf(Math.min(...gaps))
+  expect(gaps[0]!.toFixed(3)).toBe("0.500")
+  expect(gaps[least]!.toFixed(2)).toBe("0.12")
+  expect(Math.round(rows[least]![0]!)).toBe(4)
+  expect(gaps.at(-1)!.toFixed(2)).toBe("0.22")
+})
+
+it("compares the lightest ball with the air that it displaces", () => {
+  const grams = 1000 * 1.2 * (4 / 3) * Math.PI * RADIUS ** 3
+  expect(grams.toFixed(1)).toBe("5.0")
 })
