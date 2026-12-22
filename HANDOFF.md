@@ -336,9 +336,13 @@ GNU Octave 9.4.0과 Scilab 2024.1.0의 실행 결과가 일치했습니다. 두 
 
 76. Docusaurus 판의 첫 페이지가 학습 안내로 한 번만 이동하게 합니다(다음 단계 40번). JavaScript를 켰을 때와 껐을 때 모두 같아야 하고, GitHub Pages의 base path 아래에서도 동작해야 합니다. 요청 원문: "the home page moves to the lessons page once, with JavaScript on and off, and keeps working under the GitHub Pages base path".
 
+77. 76번의 작업을 PR로 main에 합치고 배포합니다. 학습자 원문: "PR 만들고 병합".
+
 ## 상태
 
-- 76번: 완료. [첫 페이지](apps/docs/src/pages/index.tsx)에서 `<Redirect>`를 빼고 meta refresh와 링크만 남겼습니다. JavaScript를 켜도, 꺼도 학습 안내로 한 번 이동합니다. 작업 브랜치 `claude/laughing-albattani-fqkefa`에 push했고, main에 합칠지는 학습자가 정합니다.
+- 77번: 76번의 커밋을 PR 하나로 main에 합칩니다. 앞의 PR처럼 병합 커밋을 씁니다. 배포가 끝나면 온라인의 첫 페이지를 JavaScript를 켜고 끈 채로 다시 엽니다. 합친 시각과 배포 결과는 GitHub의 PR과 Actions 화면에 남습니다.
+
+- 76번: 완료. [첫 페이지](apps/docs/src/pages/index.tsx)에서 `<Redirect>`를 빼고 meta refresh와 링크만 남겼습니다. JavaScript를 켜도, 꺼도 학습 안내로 한 번 이동합니다. 작업 브랜치 `claude/laughing-albattani-fqkefa`에서 만들었고 77번에서 main에 합칩니다.
   - 원인: 학습 안내로 가는 이동이 세 번까지 시작됐습니다. 정적 HTML의 meta refresh와 `<Redirect>`가 한 번씩 시작합니다. 나머지 한 번은 `<Head>` 때문입니다. `<Head>`가 쓰는 react-helmet-async는 하이드레이션 때 정적 HTML의 refresh 태그를 지우고 새 태그를 넣습니다. 새 태그가 이동을 다시 시작하면 먼저 보낸 문서 요청이 `net::ERR_ABORTED`로 끊깁니다.
   - 고른 방법: Next.js 판처럼 `<meta>`를 `<Head>` 밖에 씁니다. React 19는 정적 HTML의 태그를 그대로 쓰므로 이동이 한 번만 시작됩니다. `<Redirect>`만 빼고 태그를 `<Head>`에 두는 방법과 같은 조건에서 75번씩 비교했습니다. `<Head>`에 두면 39번은 이동이 두 번 시작됐고, 고른 방법은 한 번도 없었습니다. 두 번 시작돼도 Chromium이 대개 중복을 걸러 냅니다. 태그의 변화를 기록하는 스크립트를 페이지에 넣었을 때는 24번 끊겼습니다.
   - 고르지 않은 방법:
