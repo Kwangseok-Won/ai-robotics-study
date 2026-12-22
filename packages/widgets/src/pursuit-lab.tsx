@@ -39,7 +39,11 @@ import { usePlayback } from "./mj-shared"
 import { svgCircle, svgLine, svgNum, svgPoints } from "./svg-number"
 
 const road = cornerPath(20, 10, 25)
-/** Width of the lane in metres, and how far the car may drift before it touches a line. */
+/**
+ * Width of the lane in metres, and how far the rear axle may drift on a straight road
+ * before the side of the car touches a line. In the corner the front of the car swings
+ * wider, so a smaller error does not prove that the whole car stayed in its lane.
+ */
 const LANE = 3.5
 const MARGIN = LANE / 2 - HALF_WIDTH
 const SHORTEST = 3
@@ -409,7 +413,7 @@ export function PursuitLab() {
   const verdict = run.lost
     ? `${fmt(end.t, 1)}초에 경로를 잃었습니다.`
     : worst < MARGIN
-      ? `차로 안에서 달렸습니다. 가장 크게 벗어난 거리는 ${fmt(worst)} m입니다.`
+      ? `끝까지 따라갔습니다. 가장 크게 벗어난 거리는 ${fmt(worst)} m입니다.`
       : `차선을 넘었습니다. ${side(inside - outside)}으로 ${fmt(worst)} m까지 벗어났습니다.`
 
   return (
@@ -495,7 +499,7 @@ export function PursuitLab() {
               { tone: "tangent", label: "지금 설정", shape: "line" },
               {
                 tone: "slip",
-                label: `차선에 닿는 ${fmt(MARGIN)} m`,
+                label: `곧은 길에서 차선에 닿는 ${fmt(MARGIN)} m`,
                 shape: "dash",
               },
             ]}

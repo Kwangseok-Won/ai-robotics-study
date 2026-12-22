@@ -1,6 +1,7 @@
 import { describe, expect, it } from "vitest"
 import reference from "../fixtures/pure-pursuit.json"
 import {
+  FRONT_OVERHANG,
   HALF_WIDTH,
   LOOKAHEAD_MAX,
   LOOKAHEAD_MIN,
@@ -323,6 +324,11 @@ describe("numbers quoted in the Autoware lesson", () => {
     expect(worst({ speed: 5, lookahead: "rule" }).off).toBeLessThan(margin)
   })
 
+  it("leaves the outer front corner 0.16 m inside the line on the exact circle", () => {
+    const corner = Math.hypot(10 + HALF_WIDTH, WHEELBASE + FRONT_OVERHANG) - 10
+    expect((3.5 / 2 - corner).toFixed(2)).toBe("0.16")
+  })
+
   it.each([
     { speed: 5, lookahead: 3, lostAt: 9.5 },
     { speed: 8, lookahead: 5, lostAt: 6.6 },
@@ -368,6 +374,14 @@ describe("numbers quoted in the Autoware lesson", () => {
     )
     expect(lookaheadRule(5, 1 / 10, 0).byCurvature).toBeCloseTo(-12, 12)
     expect(lookaheadRule(8, 0, 0).bySpeed).toBeCloseTo(19.2, 12)
+    const seconds = (speed: number) =>
+      lookaheadRule(speed, 0, 0).distance / speed
+    for (const speed of [1.82, 3, 5, 6.25]) {
+      expect(seconds(speed)).toBeCloseTo(2.4, 12)
+    }
+    expect(seconds(1.8)).toBeGreaterThan(2.4)
+    expect(seconds(6.3)).toBeLessThan(2.4)
+    expect(seconds(8).toFixed(1)).toBe("1.9")
     const quiz = lookaheadRule(4, 1 / 20, 0.2)
     expect(quiz.bySpeed + quiz.byCurvature + quiz.byError).toBeCloseTo(3.6, 12)
     expect(quiz.distance).toBe(LOOKAHEAD_MIN)

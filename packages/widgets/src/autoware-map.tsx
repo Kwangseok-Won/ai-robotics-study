@@ -307,7 +307,7 @@ export function AutowareMap() {
   const verdict = !silent
     ? "모든 부분이 데이터를 주고받습니다."
     : silent === "control"
-      ? "제어를 껐습니다. 차에 앞바퀴 각도를 보낼 곳이 없습니다."
+      ? "제어를 껐습니다. 차에 앞바퀴 각도를 보내 주는 곳이 없습니다."
       : `${parts[silent].name} 쪽을 껐습니다. ${list(cut)} 쪽으로 가던 입력이 끊깁니다.`
 
   return (

@@ -333,11 +333,14 @@ GNU Octave 9.4.0과 Scilab 2024.1.0의 실행 결과가 일치했습니다. 두 
 ## 상태
 
 - 73번: 작업 브랜치 `claude/keen-davinci-l8if32`를 PR로 합칩니다. 최근의 PR처럼 병합 커밋을 써서 커밋을 하나씩 남깁니다. 합친 뒤에는 Pages 배포가 끝났는지 보고, 바뀐 수업을 두 사이트에서 열어 확인합니다.
+  - 합치기 전에 Autoware 수업을 한 번 더 검토해 12건을 고쳤습니다. 가장 큰 것은 PC 실습에 빠진 단계입니다. 컨테이너 안에서는 네트워크 수신 버퍼의 한도를 올릴 수 없어서, PC에서 먼저 올리지 않으면 Autoware가 시작하지 않습니다. 앞의 확인에서는 한도를 미리 올려 두어 이 문제를 놓쳤습니다. 이번에는 기본 한도에서 오류를 확인한 뒤, 고친 명령을 빈 홈 폴더에서 끝까지 실행했습니다. 컨테이너의 권한도 `privileged`에서 `NET_ADMIN`으로 줄였습니다.
+  - 실습 3은 차가 끝까지 따라가면 차로 안에서 달렸다고 표시했습니다. 모퉁이에서는 앞쪽 바깥 모서리가 차선을 넘을 수 있으므로 벗어난 거리만 보여 주게 고쳤습니다.
+  - 나머지는 YOLOX와 OSQP가 맡는 일, 앞을 보는 시간이 일정한 속력의 범위, 가상으로 만드는 부분, 확인 문제 5번, 자료 목록의 두 문장, 기록 프로그램의 설명입니다.
 
 - 72번은 [Autoware 수업](content/lessons/autoware.mdx)에 반영했습니다. 실습 목록은 이 파일 맨 위에 있습니다.
   - 읽은 자료: Autoware 2.0.0의 문서, 원본 저장소의 README와 기본 설정값, pure pursuit와 MPC의 코드입니다. 조향의 바탕은 교재 13.3.1.3절과 13.3.4절, 카네기멜런 대학교 보고서 두 편에서 확인했습니다.
   - 계산: [pure-pursuit.ts](packages/kinematics/src/pure-pursuit.ts)가 원의 반지름, 두 앞바퀴의 각도, 모퉁이 주행을 구합니다. Octave로 만든 기준값과 비교하고, 수업에 적은 숫자도 모두 시험합니다. MuJoCo의 자동차는 바퀴가 미끄러지지 않을 때 자전거 모델과 0.12 m 안에서 같은 길을 달립니다.
-  - 실제 실행: 클라우드 컨테이너의 Docker에서 Autoware 2.0.0의 계획 시뮬레이션을 켰습니다. PC 실습은 설정 파일과 예제 지도만 받는 순서로 줄이고, 빈 홈 폴더에서 그대로 따라 해 확인했습니다. [기록 프로그램](tools/autoware/README.md)으로 MPC와 pure pursuit를 네 번씩 달렸습니다. 수업의 식으로 구한 조향각은 실제 pure pursuit의 명령과 평균 0.06° 다릅니다. 같은 계획을 따라간 수업의 자동차는 실제 기록에서 옆으로 0.02 m 안에 있습니다.
+  - 실제 실행: 클라우드 컨테이너의 Docker에서 Autoware 2.0.0의 계획 시뮬레이션을 켰습니다. PC 실습은 설정 파일과 예제 지도만 받는 순서로 줄이고, 빈 홈 폴더에서 그대로 따라 해 확인했습니다. [기록 프로그램](tools/autoware/README.md)으로 MPC와 pure pursuit를 다섯 번씩 달렸습니다. 수업의 식으로 구한 조향각은 실제 pure pursuit의 명령과 평균 0.06° 다릅니다. 같은 계획을 따라간 수업의 자동차는 실제 기록에서 옆으로 0.02 m 안에 있습니다.
   - 실습에 쓴 값: 바퀴 사이의 거리, 조향 지연 0.24초, 시간 상수 0.27초, 전방 주시 거리의 규칙은 Autoware의 기본 설정을 따릅니다. 차로의 폭 3.5 m, 모퉁이의 반지름 10 m, 세 가지 속력은 수업에서 정했습니다.
   - Autoware 문서에서 찾은 오류: `base_link`의 정의가 문서마다 다릅니다. MPC 유도 과정의 첨자와 각도, 칼만 필터의 관측식, EKF의 오차 한계, 회전 반지름 예제에도 맞지 않는 값이 있습니다. 바른 값과 확인한 방법은 [자료 목록](content/lessons/sources.md)에 있습니다.
   - 화면 확인: 두 사이트를 GitHub Pages와 같은 설정으로 빌드했습니다. 새 수업을 390 px와 1280 px, 밝은 테마와 어두운 테마로 열어 실습 순서를 모두 따라 했습니다. 본문의 숫자와 화면이 같았고 콘솔 오류와 가로 넘침은 없었습니다. 굵은 글씨를 고친 수업 7개, 학습 안내, 용어집, 자료 목록도 같은 조건으로 열었습니다.
@@ -882,7 +885,7 @@ GNU Octave 9.4.0과 Scilab 2024.1.0의 실행 결과가 일치했습니다. 두 
 41. AGENTS.md의 Docusaurus styled-jsx 설명(네 가지를 함께 유지)에 `apps/docs/styled-jsx-container-queries.js`를 더합니다(42번). `babel.config.js`는 이 파일을 styled-jsx의 CSS 플러그인과 Babel 플러그인으로 함께 등록합니다. styled-jsx가 CSS를 변환하기 전에 `@container`의 조건을 숨기고, 변환한 뒤에 되돌립니다. 이 파일이 빠지면 Docusaurus 판에서 위젯의 `@container` 규칙이 깨집니다. README 1.4절에는 적었고, AGENTS.md는 학습자가 승인하면 고칩니다.
 
 42. 학습자 PC에서 다시 그린 그림의 기준값과 Autoware 수업의 기준값을 다시 만듭니다(42번, 69번, 72번). 클라우드의 Octave 8.4.0과 Scilab 2024.0.0으로 처음 만들었습니다. main을 받은 뒤 README.md 3절의 명령으로 `make_wrench_hull_fixtures.m`, `make_pure_pursuit_fixtures.m`과 69번의 스크립트 14개를 Octave 11.3.0에서 실행하고 `pnpm --filter @workspace/kinematics test`가 통과하는지 봅니다. JSON이 바뀌면 차이를 이 파일에 적습니다. `content/lessons/code/grasp_wrench_hull.m`과 `grasp_wrench_hull.sce`를 Octave 11.3.0과 Scilab 2026.1.0으로 실행해 수업 7의 출력과 비교합니다. `autoware.m`과 `autoware.sce`도 실행해 Autoware 수업의 출력과 비교합니다. 새 그림에 쓴 용어도 9번에서 함께 셉니다. 후보는 파지 품질, positive span, 파지 행렬, 외란, grasp wrench space, grasp wrench hull, least squares, residual, plateau(꼭대기), 대원(great circle), 측지선(geodesic), 위도, 경도, 쌍곡평면, 푸앵카레 원판, 클라인 원판, 전방 주시 거리(look-ahead distance), 조향각, 조향 지연, 회전 중심(center of rotation), 자전거 모델(bicycle model), 차로, 인지(perception), 위치 추정(localization), pure pursuit입니다.
-43. 학습자 PC의 WSL에서 [Autoware 계획 시뮬레이션](content/lessons/autoware.mdx#planning-simulation)을 실행합니다(72번). 수업의 명령은 Ubuntu 24.04 클라우드 컨테이너에서 확인했고 WSL에서는 아직 실행하지 않았습니다. `xhost`가 설치되어 있는지, RViz2 창이 뜨는지 먼저 봅니다. 컨테이너가 바로 꺼지면 `docker compose logs`에서 수신 버퍼(`rmem_max`) 오류를 찾습니다. 이어서 [기록 프로그램](tools/autoware/README.md)으로 MPC와 pure pursuit를 한 번씩 달립니다. 가장 큰 조향각이 각각 16.0°와 19.5° 근처인지 비교합니다. 수업과 다른 명령이나 화면은 수업에 고쳐 적습니다.
+43. 학습자 PC의 WSL에서 [Autoware 계획 시뮬레이션](content/lessons/autoware.mdx#planning-simulation)을 실행합니다(72번). 수업의 명령은 Ubuntu 24.04 클라우드 컨테이너에서 확인했고 WSL에서는 아직 실행하지 않았습니다. `sudo sysctl -w net.core.rmem_max=2147483647`이 WSL에서 되는지, `xhost`가 설치되어 있는지, RViz2 창이 뜨는지 먼저 봅니다. 창이 뜨지 않으면 `docker compose logs`에서 수신 버퍼 오류를 찾습니다. 이 오류가 나도 컨테이너는 켜진 채로 남습니다. 이미지를 지운 뒤 Windows의 디스크 사용량을 줄이려면 WSL의 가상 디스크를 따로 압축해야 합니다. 이어서 [기록 프로그램](tools/autoware/README.md)으로 MPC와 pure pursuit를 한 번씩 달립니다. 가장 큰 조향각이 각각 16.0°와 19.5° 근처인지 비교합니다. 수업과 다른 명령이나 화면은 수업에 고쳐 적습니다.
 
 ## 실행 방법
 

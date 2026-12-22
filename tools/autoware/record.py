@@ -33,8 +33,8 @@ MAP = Header(frame_id="map")
 START = (3726.573, 73725.811, 0.48175)
 GOAL = (3780.212, 73717.993, -1.09127)
 TICK = 0.1
-# Points of the plan are 0.1 m apart. Keep every second one, from 4.5 m behind the car to
-# 14 m ahead of it.
+# Autoware spaces the plan by 0.1 m behind the car and by 0.1 s of driving ahead of it.
+# Keep every second point, from 45 behind the car (4.5 m) to 140 ahead of it.
 BEHIND, AHEAD, THIN = 45, 140, 2
 
 
@@ -141,7 +141,7 @@ class Driver(Node):
     def record(self):
         """Samples from the moment the car moves until it has stood still for a second."""
         rows, still = [], 0
-        due = time.monotonic()
+        begun = due = time.monotonic()
         while still < 1 / TICK:
             due += TICK
             self.wait(due - time.monotonic())
@@ -150,6 +150,8 @@ class Driver(Node):
             if rows or moving:
                 rows.append(row)
                 still = 0 if moving else still + 1
+            elif due - begun > 30:
+                sys.exit("The car has not moved for 30 seconds. Is something in its way?")
         return rows
 
 

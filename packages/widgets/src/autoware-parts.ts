@@ -22,9 +22,9 @@ export const topics = {
     from: "sensing",
     what: "모든 LiDAR를 합친 Point Cloud",
   },
-  "/sensing/camera/camera*/image_rect_color": {
+  "/sensing/camera/camera*/image_raw": {
     from: "sensing",
-    what: "렌즈 왜곡을 보정한 영상",
+    what: "신호등을 찾을 카메라 영상",
   },
   "/sensing/imu/imu_data": {
     from: "sensing",
@@ -129,7 +129,7 @@ export const parts: Record<
     page: "perception",
     reads: [
       "/sensing/lidar/concatenated/pointcloud",
-      "/sensing/camera/camera*/image_rect_color",
+      "/sensing/camera/camera*/image_raw",
       "/map/get_differential_pointcloud_map",
       "/map/vector_map",
       "/localization/kinematic_state",
