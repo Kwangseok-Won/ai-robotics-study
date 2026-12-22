@@ -1,6 +1,30 @@
 # HANDOFF
 
-마지막 갱신: 2026-12-15 16:40 KST. 작업자: Claude Code 클라우드 세션.
+마지막 갱신: 2026-12-22 KST. 작업자: Claude Code 클라우드 세션.
+
+## 싣지 못하는 그림을 계산해서 다시 그리기 (2026-12-22)
+
+이용 조건 때문에 싣지 못하고 글로만 소개하던 그림을 모든 수업에서 찾았습니다. 원문의 정의, 식, 숫자로 다시 계산해 실습 22개를 만들었습니다. 그림마다 원문 링크가 있고, 원문에 없어서 수업이 정한 값은 캡션에 적었습니다. 공통 틀은 [RebuiltFigure](packages/widgets/src/rebuilt-figure.tsx)입니다.
+
+| 수업                                                               | 실습에서 해 보는 것                                           | 다시 계산한 원문                           |
+| ------------------------------------------------------------------ | ------------------------------------------------------------- | ------------------------------------------ |
+| [마찰 원뿔](content/lessons/friction-cone.mdx)                     | 렌치의 범위와 파지 품질 비교                                  | Stanford CS237B 파지 노트                  |
+| [극좌표](content/lessons/polar-coordinates.mdx)                    | 나침반의 방위각을 월드 각도로 바꾸기                          | Favinger의 글                              |
+| [가상 퍼텐셜 필드](content/lessons/virtual-potential-fields.mdx)   | 출발점 바꾸기, 막힌 곳에서 빠져나오기                         | 10.6절 영상, Columbia 강의                 |
+| [격자 탐색](content/lessons/grid-search-heuristics.mdx)            | A\*가 노드를 꺼내는 순서                                      | 10.2.4절 영상                              |
+| [C-Space의 위상](content/lessons/configuration-space-topology.mdx) | 펼친 조각의 가장자리, 북극을 지나는 점                        | 교재 표 2.2, 2.3.2절 영상                  |
+| [로봇 비전](content/lessons/robot-vision.mdx)                      | 소실점, disparity와 깊이의 닮은 삼각형                        | Illinois CS 445, MIT 컴퓨터 비전 교재      |
+| [YOLO 로봇 팔](content/lessons/yolo-robot-arm.mdx)                 | IoU의 등급, 수치 역기구학의 반복                              | Illinois CS 444, 6.2절 영상                |
+| [LQR과 MPC](content/lessons/lqr-mpc.mdx)                           | 용수철 입력, 비용 곡선, 상태 가중치, 구간 수, 차로 복귀, 수레 | MIT, 워싱턴대, Stanford, UT Arlington 강의 |
+| [칼만 필터](content/lessons/kalman-filter.mdx)                     | 분포를 곡선과 접선에 통과시키기                               | Berkeley CS 287(2013년 가을)               |
+| [파티클 필터](content/lessons/particle-filter.mdx)                 | 문을 두 번 감지해 위치 가려내기                               | Berkeley CS 287(2019년 가을)               |
+| [SLAM](content/lessons/slam.mdx)                                   | 복도 예제를 그래프로 그려 맞추기                              | 영문 위키백과                              |
+| [비유클리드 기하](content/lessons/non-euclidean.mdx)               | 두 원판에 그린 같은 측지선                                    | 영문 위키백과                              |
+| [브라우저의 MuJoCo](content/lessons/mujoco-wasm.mdx)               | 빌드할 때와 실행할 때의 파일                                  | DeepWiki                                   |
+
+## 검색 API와 FastAPI 공식 지침 (2026-12-22)
+
+[FastAPI의 AI 개발 안내](https://fastapi.tiangolo.com/ai-development/)에 맞춰 [검색 API](tools/search/README.md)를 고쳤습니다. 서버는 시작할 때 접속 정보와 색인 파일을 한 번 읽습니다. `fastapi dev`, Gunicorn, `opensearch.py serve`가 같은 앱을 실행합니다. Codex와 Claude Code는 `fastapi` 스킬을 거쳐 설치된 버전의 공식 지침을 읽습니다.
 
 ## LQR과 MPC의 일곱 실습과 원문 대조 (2026-12-21)
 
@@ -281,7 +305,38 @@ GNU Octave 9.4.0과 Scilab 2024.1.0의 실행 결과가 일치했습니다. 두 
 
 68. 학습자가 다시 보낸 Brown 대학교의 Mathematica와 Maple 자료에서 첫 예제를 비교합니다. 분모의 영점을 차례로 찾고 초기값에서 출발한 해가 어디까지 이어지는지 확인합니다.
 
+69. 학습자가 그림을 다루는 규칙을 정했습니다. 원문은 "직접 인용/발췌할 수 없는 자료는 본문 내용을 토대로 계산하여 SVG, r3f, Babylon.js, cesium 등으로 재구성"입니다. 51번과 56번을 넓힌 규칙입니다. 먼저 수업 7의 CS237B 그림을 다시 그리고, 이어서 모든 수업에서 말로만 소개한 그림을 찾아 다시 그립니다.
+
+70. 학습자가 [FastAPI의 AI 개발 안내](https://fastapi.tiangolo.com/ai-development/)를 보냈습니다. 덧붙인 말은 없었습니다. 이 저장소의 FastAPI 서비스인 검색 API에 적용합니다.
+
+71. 학습자가 [Alembic 문서](https://alembic.sqlalchemy.org/en/latest/)를 보냈습니다. 덧붙인 말은 없었습니다. Alembic은 SQLAlchemy로 만든 데이터베이스에서 테이블 구조의 변경 이력을 관리하는 도구입니다. 이 저장소에 쓸 곳이 있는지 확인합니다.
+
+72. 학습자가 [Autoware 문서](https://docs.autoware.org/)를 보냈습니다. 덧붙인 말은 없었습니다. Autoware는 ROS 2로 만든 오픈소스 자율주행 소프트웨어입니다. 문서를 읽고 이 저장소의 다른 수업과 이어지는 학습 자료를 만듭니다.
+
 ## 상태
+
+- 72번은 진행 중입니다. Autoware 문서와 원본 저장소의 README, 기본 설정값, 제어기 코드를 읽었습니다. 조향의 바탕이 되는 교재 13.3.1.3절과 13.3.4절, 카네기멜런 대학교 보고서 두 편도 확인했습니다. 수업 하나와 실습을 만들 차례입니다.
+
+- 71번: 지금은 관리할 데이터베이스가 없어서 설치하지 않았습니다. 잠금 파일 어디에도 SQLAlchemy, SQLModel, Alembic이 없습니다. 검색 API는 OpenSearch에 접속하고 두 사이트는 정적 파일입니다. README.md 2.5절에 도입 조건을 한 문장으로 적었습니다.
+  - 데이터를 SQL에 저장하는 서비스를 만들 때의 계획입니다. 서비스는 `apps/` 아래 별도 uv 프로젝트로 두고 SQLAlchemy 2.0 이상이나 SQLModel을 씁니다. `uv add "alembic>=1.20,<1.21"`로 설치합니다. Alembic은 유의적 버전을 따르지 않으므로 부 버전까지 고정합니다. 1.20은 Python 3.10 이상과 SQLAlchemy 2.0 이상에서 동작합니다.
+  - 설정은 `pyproject.toml`에 둡니다. `alembic revision --autogenerate`가 만든 파일은 사람이 검토합니다. 자동 생성은 테이블이나 열의 이름 변경을 삭제와 추가로 읽습니다. CI에서는 `alembic check`로 빠진 변경을 찾습니다.
+  - 무엇을 저장할지는 학습자가 정합니다. 예를 들면 확인 문제의 풀이 기록, 실습 설정, 센서 측정 기록이 있습니다. GitHub Pages는 서버 프로그램을 실행하지 않으므로 이 서비스는 PC나 별도 서버에서 실행해야 합니다.
+
+- 70번은 [검색 API](tools/search/README.md)에 반영했습니다.
+  - 스킬: [`fastapi`](.agents/skills/fastapi/SKILL.md)는 잠긴 버전의 FastAPI에 들어 있는 공식 스킬의 위치를 알려 줍니다. 안내에 나온 `uvx library-skills`는 `.venv` 안을 가리키는 링크를 만듭니다. 그 경로에는 Python 버전이 들어가고 Windows에서는 모양이 달라서 저장소에 넣지 않았습니다.
+  - 코드: 앱을 만드는 함수 두 개를 모듈의 `app` 하나로 바꾸고 `pyproject.toml`에 `entrypoint = "api:app"`을 적었습니다. 접속 정보와 색인은 수명 주기 의존성(lifespan dependency)이 서버를 시작할 때 한 번 읽습니다. 이 기능이 들어온 0.166 이상을 요구합니다. 본문 크기는 계속 `SearchRoute`가 검사합니다. FastAPI의 `max_body_size`는 크기를 미리 알린 본문을 `text/plain`으로 거절해서 문서에 적은 오류 형식과 어긋납니다.
+  - 검사: 내보낸 `openapi.json`과 생성한 타입은 바뀌지 않았습니다. API 시험 16개와 색인기 시험 5개가 통과했습니다. OpenSearch를 흉내 낸 HTTPS 서버에 연결해 `fastapi run`, `fastapi dev`, Gunicorn, `opensearch.py serve`로 실행했습니다. 정상 요청과 잘못된 요청 여섯 가지의 응답이 네 방식에서 같았습니다. 실제 OpenSearch 클러스터에는 연결하지 않았습니다.
+  - 적용하지 않은 것: FastAPI Cloud 배포와 그 플러그인입니다. 학습자가 정한 `fastapi[standard-no-fastapi-cloud-cli]`를 유지합니다.
+
+- 69번은 수업 13개에 실습 22개로 반영했습니다. 목록은 이 파일 맨 위의 표에 있습니다.
+  - 찾은 방법: 모든 수업에서 원문의 그림, 표, 그래프를 가리키면서 보여 주지 않는 곳을 찾았습니다. 다시 그릴 곳은 22군데였고 21군데를 그렸습니다. 수업 7의 [실습 6](content/lessons/friction-cone.mdx)은 그보다 먼저 만들었습니다.
+  - 그리지 못한 것: [비유클리드 기하](content/lessons/non-euclidean.mdx)의 실습 2 앞에서 소개하는 Cohn 외 논문의 평면 팔 그림입니다(선행판 14쪽, 학술지판 22쪽). 가운데 joint가 한 바퀴 넘게 돌며 장애물을 피합니다. 원문에 링크의 길이와 장애물의 위치가 없어서 계산할 수 없습니다. 값을 추측해 그리지 않았습니다.
+  - 계산: 수치는 `packages/kinematics/src`의 모듈이 구하고, Octave 스크립트 14개가 만든 기준값과 비교해 시험합니다. 기준값은 클라우드의 Octave 8.4.0으로 처음 만들었습니다. PC에서 다시 만드는 일은 다음 단계 42번입니다.
+  - 원문에서 새로 찾은 오류: MIT 컴퓨터 비전 교재 40.3.1절의 그림은 두 카메라의 x축을 왼쪽으로 그렸지만 식 (40.1)은 오른쪽일 때 맞습니다. Illinois CS 444 12강 슬라이드 8의 IoU 0.51은 그려진 두 box로 계산하면 0.557입니다. 자세한 내용은 [자료 목록](content/lessons/sources.md)에 있습니다.
+  - 고친 시험: 수업 7의 실습 6을 넣은 커밋 dd304ba에서 `textbook-figure.test.tsx`가 실패했습니다. 원문 그림의 번호를 부르면 그 그림이 같은 수업에 있어야 하는데, 이 시험이 다시 그린 그림을 몰랐습니다. 시험의 `rebuilt` 목록에 위젯과 그림 번호를 적도록 고쳤습니다. 다른 자료의 그림 번호를 수업에서 부를 때 이 목록에 더합니다.
+  - 규칙: [AGENTS.md](AGENTS.md)의 Learning material 절에 학습자의 말을 인용해 넣었습니다. 작업 브랜치의 별도 커밋이고, main에 합치면 적용됩니다.
+  - 화면 확인: 두 사이트를 GitHub Pages와 같은 설정으로 빌드했습니다. 그림이 들어간 수업 13개를 390 px와 1280 px, 밝은 테마와 어두운 테마로 열었습니다. 콘솔 오류와 가로 넘침은 없었습니다. 가상 퍼텐셜 필드와 극좌표 수업에 적힌 실습 순서는 두 사이트에서 그대로 따라 해 보았습니다.
+  - 함께 고친 것: 수업 7개에서 `**`가 굵은 글씨로 바뀌지 않고 글자로 남은 곳이 37군데 있었습니다(de613c1). 닫는 `**` 앞이 괄호나 단위 기호이고 바로 뒤에 조사가 붙으면 Markdown이 굵은 글씨로 읽지 않습니다. 조사를 띄거나 기호를 굵은 글씨 밖으로 옮겼습니다. `lesson-emphasis.test.ts`가 모든 수업에서 남은 `**`와 `$`를 찾습니다.
 
 - 68번은 [분모가 처음 0이 되는 곳](content/lessons/riccati.mdx#분모가-처음-0이-되는-곳)에 반영했습니다. 원본 두 곳에서 HTTP 503이 돌아와 두 보관본을 다시 확인했습니다. 초기값이 −1일 때 4.1785는 세 번째 양의 영점입니다. 첫 영점은 약 2.223378입니다. 실습의 급수 계산을 베셀 함수와 수치 적분으로 대조했습니다. 학습자 PC와 클라우드의 Octave 기준 파일이 일치했습니다. 두 환경에서 GNU Octave와 Scilab으로 구한 영점도 소수점 아래 여섯 자리까지 일치했습니다.
 
@@ -386,6 +441,8 @@ GNU Octave 9.4.0과 Scilab 2024.1.0의 실행 결과가 일치했습니다. 두 
   - 검토: 교재의 쪽 번호와 식을 대조하고 파지 예제의 수치를 독립적으로 계산했습니다. 음의 법선력과 한 평면에 놓인 렌치의 처리를 고쳤습니다. 두 접촉점이 겹치거나 파지가 불가능할 때의 조건을 본문과 두 예제에 반영했습니다. 원뿔 그림이 잘리는 경우와 피라미드의 한계값이 반올림으로 하중과 같아 보이는 경우도 고쳤습니다. Claude Artifact 게시는 별도 작업입니다.
   - [PR #19](https://github.com/Kwangseok-Won/ai-robotics-study/pull/19)에서 Copilot 의견을 반영했습니다. 접선력 손잡이는 방향키로 크기와 방향을 조절합니다. 마찰 한계가 0일 때 작은 하중도 미끄러지는지 시험합니다. 위치 지도는 방향키로 칸을 옮기고 Enter나 스페이스바로 선택할 수 있습니다. 두 사이트 모두 Chromium에서 390 px와 1280 px로 다섯 실습을 조작했습니다. Octave 9.4.0과 Scilab 2024.1.0에서 수정한 예제의 출력이 본문과 일치했고, 경계 조건을 여덟 가지씩 확인했습니다.
   - 수업 3은 [PR #21](https://github.com/Kwangseok-Won/ai-robotics-study/pull/21)로 보완했습니다. 학습자가 보낸 위키백과 두 문서와 대학 강의 PDF 다섯 개를 읽고, 투영과 역투영, 카메라 위치, 소실점을 실습 1의 정육면체로 설명했습니다. 자료별 기호 차이와 식의 오류는 참고 자료 명단에 적었습니다.
+  - 합친 뒤의 최종 검토(2026-12-22): 수업 7의 인용과 숫자를 원문과 다시 대조했습니다(b627ddb). 7쪽짜리 CS237B 노트가 이전 판임을 밝히고 인용마다 어느 노트인지 적었습니다. 선형 계획법의 목적 함수 설명을 교재 480쪽의 문장에 맞췄습니다. 한계값과 접선력이 같은 숫자로 보이지 않도록 자릿수를 늘리는 함수는 세 위젯이 함께 씁니다. 컨테이너 쿼리 플러그인은 따옴표 안의 글자를 바꾸지 않습니다.
+  - 실습 6(2026-12-22): CS237B 노트의 파지 그림을 본문의 정의로 다시 계산했습니다(dd304ba). 정사각형을 잡은 세 가지 파지에서 렌치의 범위와 파지 품질을 비교합니다. Octave의 `convhulln`과 `glpk`로 만든 파지 160가지의 기준값과 대조합니다.
 - 41번: 2026-12-08 19:21부터 22:24 KST까지 Claude Code 클라우드 세션에서 했습니다. 40번과 같은 브랜치 `claude/ecstatic-mccarthy-0qjbbh`에서 이어 했습니다.
   - main 합치기: 40번 뒤에 main에 들어온 PR #12(39번, 수업 5와 6)를 브랜치에 합쳤습니다(9f66af1). 겹친 곳은 HANDOFF.md의 번호였습니다. PR #12가 요청 39번, 상태 39번, 다음 단계 35, 36을 먼저 썼으므로, 이 브랜치의 기록을 요청 40번, 상태 40번, 다음 단계 37로 옮기고 그 번호를 가리키는 곳도 고쳤습니다.
   - 수업 5, 6의 위젯: `CSpaceTorus`, `CSpaceDistanceMaps`, `CSpaceAStar`는 SVG 숫자를 `toFixed`로 반올림해 소수 둘째, 셋째, 넷째 자리까지 썼습니다. 그래서 시험의 여덟 경우에서도 SVG가 바뀌지 않았습니다. 다만 화살촉 꼭짓점처럼 반올림하지 않은 값이 있어 -4.8999999999999995 같은 글자가 SVG에 남았습니다. 세 위젯도 `svgNum`, `svgPoints`, `svgLine`, `svgCircle`, `svgViewBox`로 쓰게 했고, `cspace-shared.tsx`의 `r2`는 지웠습니다(1eee85e). 격자의 각도처럼 정수인 값은 엔진마다 같으므로 그대로 씁니다. SVG를 그리는 위젯은 이제 아홉 개입니다.
@@ -797,6 +854,8 @@ GNU Octave 9.4.0과 Scilab 2024.1.0의 실행 결과가 일치했습니다. 두 
 39. 선택: 위젯에서 README 1.4절의 `css` 상수를 쓰려면 먼저 `packages/widgets`의 vitest가 styled-jsx 변환을 하게 합니다(41번). 지금은 이 변환이 없어 `css` 태그가 실행될 때 오류를 내고, 그 위젯의 렌더 시험이 실패합니다. 지금 위젯은 모두 템플릿 문자열을 `<style jsx>` 안에 직접 씁니다.
 40. 선택: Docusaurus 판의 첫 페이지(`apps/docs/src/pages/index.tsx`)가 학습 안내로 한 번만 이동하게 합니다(41번). 지금은 meta refresh와 클라이언트 쪽 `<Redirect>`를 함께 씁니다. JavaScript를 켠 브라우저에서는 `<Redirect>`가 주소를 `/lessons/`로 바꾸고, meta refresh가 학습 안내 문서를 한 번 더 받습니다. 41번에서 JavaScript를 켜고 22번 열었을 때 3번은 문서 요청 하나가 `net::ERR_ABORTED`로 끊겼습니다. 학습 안내는 매번 열렸습니다. 고칠 때는 meta refresh를 `<noscript>` 안에 두는 방법과 `<Redirect>`를 빼는 방법을 비교하고, JavaScript를 켠 경우와 끈 경우를 모두 확인합니다. Next.js 판 첫 페이지는 meta refresh와 링크만 씁니다.
 41. AGENTS.md의 Docusaurus styled-jsx 설명(네 가지를 함께 유지)에 `apps/docs/styled-jsx-container-queries.js`를 더합니다(42번). `babel.config.js`는 이 파일을 styled-jsx의 CSS 플러그인과 Babel 플러그인으로 함께 등록합니다. styled-jsx가 CSS를 변환하기 전에 `@container`의 조건을 숨기고, 변환한 뒤에 되돌립니다. 이 파일이 빠지면 Docusaurus 판에서 위젯의 `@container` 규칙이 깨집니다. README 1.4절에는 적었고, AGENTS.md는 학습자가 승인하면 고칩니다.
+
+42. 학습자 PC에서 다시 그린 그림의 기준값을 다시 만듭니다(42번, 69번). 클라우드의 Octave 8.4.0과 Scilab 2024.0.0으로 처음 만들었습니다. main을 받은 뒤 README.md 3절의 명령으로 `make_wrench_hull_fixtures.m`과 스크립트 14개를 Octave 11.3.0에서 실행하고 `pnpm --filter @workspace/kinematics test`가 통과하는지 봅니다. JSON이 바뀌면 차이를 이 파일에 적습니다. `content/lessons/code/grasp_wrench_hull.m`과 `grasp_wrench_hull.sce`를 Octave 11.3.0과 Scilab 2026.1.0으로 실행해 수업 7의 출력과 비교합니다. 새 그림에 쓴 용어도 9번에서 함께 셉니다. 후보는 파지 품질, positive span, 파지 행렬, 외란, grasp wrench space, grasp wrench hull, least squares, residual, plateau(꼭대기), 대원(great circle), 측지선(geodesic), 위도, 경도, 쌍곡평면, 푸앵카레 원판, 클라인 원판입니다.
 
 ## 실행 방법
 
