@@ -27,6 +27,7 @@ import { SVG_DECIMALS } from "../src/svg-number"
 // whole kinematics package used to count an unrelated Math.tan in friction.ts.
 const ARITHMETIC_SVG = {
   AutowareMap: async () => (await import("../src/autoware-map")).AutowareMap,
+  MoveItChomp: async () => (await import("../src/moveit-chomp")).MoveItChomp,
   LqrStateWeights: async () =>
     (await import("../src/lqr-state-weights")).LqrStateWeights,
   GluedPatches: async () => (await import("../src/glued-patches")).GluedPatches,

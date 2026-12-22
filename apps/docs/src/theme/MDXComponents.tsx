@@ -62,6 +62,7 @@ import { AutowareMap } from "@workspace/widgets/autoware-map"
 import { SteeringArc } from "@workspace/widgets/steering-arc"
 import { PursuitLab } from "@workspace/widgets/pursuit-lab"
 import { AutowareDrive } from "@workspace/widgets/autoware-drive"
+import { MoveItChomp } from "@workspace/widgets/moveit-chomp"
 import { LqrStateWeights } from "@workspace/widgets/lqr-state-weights"
 import { HyperbolicDisks } from "@workspace/widgets/hyperbolic-disks"
 import { VanishingPoint } from "@workspace/widgets/vanishing-point"
@@ -211,6 +212,7 @@ export default {
   SteeringArc,
   PursuitLab,
   AutowareDrive,
+  MoveItChomp,
   LqrStateWeights,
   HyperbolicDisks,
   VanishingPoint,
