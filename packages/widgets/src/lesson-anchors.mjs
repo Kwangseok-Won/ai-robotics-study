@@ -9,7 +9,7 @@ const names = new Map(
     "실습-1-데이터가-지나가는-길-따라가기": "components",
     "실습-2-앞쪽의-한-점을-지나는-원-그리기": "goal-circle",
     "두-앞바퀴의-각도가-다른-이유": "ackermann",
-    "실습-3-몇-초-앞을-보고-돌릴까요": "look-ahead",
+    "실습-3-몇-초-앞을-볼까요": "look-ahead",
     "가까운-점을-볼-때-흔들리는-이유": "steering-delay",
     "먼-점을-볼-때-모퉁이를-자르는-이유": "cut-corner",
     "autoware가-거리를-정하는-규칙": "look-ahead-rule",

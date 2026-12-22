@@ -21,7 +21,7 @@ const blue = "#155ecc"
 const orange = "#b55309"
 const ink = "#183956"
 const speeds = [3, 5, 8]
-const frictions = [0.8, 0.5, 0.3, 0.2, 0.1]
+const frictions = [0.8, 0.3, 0.2, 0.1]
 const columns = [
   { label: "시간", unit: "초", digits: 2 },
   { label: "차이", unit: "°/s", digits: 1 },

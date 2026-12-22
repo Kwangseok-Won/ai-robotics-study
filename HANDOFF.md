@@ -2,6 +2,20 @@
 
 마지막 갱신: 2026-12-22 KST. 작업자: Claude Code 클라우드 세션.
 
+## Autoware로 배우는 자동차의 조향 (2026-12-22)
+
+[Autoware 문서](https://docs.autoware.org/)를 바탕으로 [자율주행차는 앞바퀴를 얼마나 돌릴까요?](content/lessons/autoware.mdx)를 만들었습니다. 센서 데이터가 앞바퀴 각도가 되기까지의 길을 따라가고, 마지막 단계인 제어를 직접 계산합니다.
+
+| 실습                                                 | 해 보는 것                                                             |
+| ---------------------------------------------------- | ---------------------------------------------------------------------- |
+| [구성 요소](packages/widgets/src/autoware-map.tsx)   | 한 부분을 끄고 어디까지 입력이 끊기는지 보기                           |
+| [목표점](packages/widgets/src/steering-arc.tsx)      | 앞쪽의 한 점을 지나는 원과 앞바퀴 각도 구하기                          |
+| [모퉁이](packages/widgets/src/pursuit-lab.tsx)       | 전방 주시 거리, 속력, 조향 지연에 따라 경로에서 벗어나는 거리 비교하기 |
+| [미끄러운 모퉁이](packages/widgets/src/mj-car.tsx)   | MuJoCo의 자동차를 마찰 계수가 다른 바닥에서 돌게 하기                  |
+| [차의 방향](packages/widgets/src/spatial-sensing.ts) | 지도에 고정한 목표점을 Babylon.js와 CesiumJS에서 차의 좌표로 보기      |
+
+PC에서 Autoware의 계획 시뮬레이션을 여는 순서도 2.0.0 버전 문서에서 옮겼습니다. 이 부분은 아직 실행하지 않았습니다. 다음 단계 43번입니다.
+
 ## 싣지 못하는 그림을 계산해서 다시 그리기 (2026-12-22)
 
 이용 조건 때문에 싣지 못하고 글로만 소개하던 그림을 모든 수업에서 찾았습니다. 원문의 정의, 식, 숫자로 다시 계산해 실습 22개를 만들었습니다. 그림마다 원문 링크가 있고, 원문에 없어서 수업이 정한 값은 캡션에 적었습니다. 공통 틀은 [RebuiltFigure](packages/widgets/src/rebuilt-figure.tsx)입니다.
@@ -315,7 +329,13 @@ GNU Octave 9.4.0과 Scilab 2024.1.0의 실행 결과가 일치했습니다. 두 
 
 ## 상태
 
-- 72번은 진행 중입니다. Autoware 문서와 원본 저장소의 README, 기본 설정값, 제어기 코드를 읽었습니다. 조향의 바탕이 되는 교재 13.3.1.3절과 13.3.4절, 카네기멜런 대학교 보고서 두 편도 확인했습니다. 수업 하나와 실습을 만들 차례입니다.
+- 72번은 [Autoware 수업](content/lessons/autoware.mdx)에 반영했습니다. 실습 목록은 이 파일 맨 위에 있습니다.
+  - 읽은 자료: Autoware 2.0.0의 문서, 원본 저장소의 README와 기본 설정값, pure pursuit와 MPC의 코드입니다. 조향의 바탕은 교재 13.3.1.3절과 13.3.4절, 카네기멜런 대학교 보고서 두 편에서 확인했습니다.
+  - 계산: [pure-pursuit.ts](packages/kinematics/src/pure-pursuit.ts)가 원의 반지름, 두 앞바퀴의 각도, 모퉁이 주행을 구합니다. Octave로 만든 기준값과 비교하고, 수업에 적은 숫자도 모두 시험합니다. MuJoCo의 자동차는 바퀴가 미끄러지지 않을 때 자전거 모델과 0.12 m 안에서 같은 길을 달립니다.
+  - 실습에 쓴 값: 바퀴 사이의 거리, 조향 지연 0.24초, 시간 상수 0.27초, 전방 주시 거리의 규칙은 Autoware의 기본 설정을 따릅니다. 차로의 폭 3.5 m, 모퉁이의 반지름 10 m, 세 가지 속력은 수업에서 정했습니다.
+  - Autoware 문서에서 찾은 오류: `base_link`의 정의가 문서마다 다릅니다. MPC 유도 과정의 첨자와 각도, 칼만 필터의 관측식, EKF의 오차 한계, 회전 반지름 예제에도 맞지 않는 값이 있습니다. 바른 값과 확인한 방법은 [자료 목록](content/lessons/sources.md)에 있습니다.
+  - 화면 확인: 두 사이트를 GitHub Pages와 같은 설정으로 빌드했습니다. 새 수업을 390 px와 1280 px, 밝은 테마와 어두운 테마로 열어 실습 순서를 모두 따라 했습니다. 본문의 숫자와 화면이 같았고 콘솔 오류와 가로 넘침은 없었습니다. 굵은 글씨를 고친 수업 7개, 학습 안내, 용어집, 자료 목록도 같은 조건으로 열었습니다.
+  - 함께 고친 것: README.md와 학습 안내에 적힌 수업 개수가 하나씩 모자랐습니다. Python, 세 가지 공간 보기, MuJoCo가 있는 수업은 27개이고 `#spatial` 주소가 있는 수업은 26개입니다.
 
 - 71번: 지금은 관리할 데이터베이스가 없어서 설치하지 않았습니다. 잠금 파일 어디에도 SQLAlchemy, SQLModel, Alembic이 없습니다. 검색 API는 OpenSearch에 접속하고 두 사이트는 정적 파일입니다. README.md 2.5절에 도입 조건을 한 문장으로 적었습니다.
   - 데이터를 SQL에 저장하는 서비스를 만들 때의 계획입니다. 서비스는 `apps/` 아래 별도 uv 프로젝트로 두고 SQLAlchemy 2.0 이상이나 SQLModel을 씁니다. `uv add "alembic>=1.20,<1.21"`로 설치합니다. Alembic은 유의적 버전을 따르지 않으므로 부 버전까지 고정합니다. 1.20은 Python 3.10 이상과 SQLAlchemy 2.0 이상에서 동작합니다.
@@ -855,7 +875,8 @@ GNU Octave 9.4.0과 Scilab 2024.1.0의 실행 결과가 일치했습니다. 두 
 40. 선택: Docusaurus 판의 첫 페이지(`apps/docs/src/pages/index.tsx`)가 학습 안내로 한 번만 이동하게 합니다(41번). 지금은 meta refresh와 클라이언트 쪽 `<Redirect>`를 함께 씁니다. JavaScript를 켠 브라우저에서는 `<Redirect>`가 주소를 `/lessons/`로 바꾸고, meta refresh가 학습 안내 문서를 한 번 더 받습니다. 41번에서 JavaScript를 켜고 22번 열었을 때 3번은 문서 요청 하나가 `net::ERR_ABORTED`로 끊겼습니다. 학습 안내는 매번 열렸습니다. 고칠 때는 meta refresh를 `<noscript>` 안에 두는 방법과 `<Redirect>`를 빼는 방법을 비교하고, JavaScript를 켠 경우와 끈 경우를 모두 확인합니다. Next.js 판 첫 페이지는 meta refresh와 링크만 씁니다.
 41. AGENTS.md의 Docusaurus styled-jsx 설명(네 가지를 함께 유지)에 `apps/docs/styled-jsx-container-queries.js`를 더합니다(42번). `babel.config.js`는 이 파일을 styled-jsx의 CSS 플러그인과 Babel 플러그인으로 함께 등록합니다. styled-jsx가 CSS를 변환하기 전에 `@container`의 조건을 숨기고, 변환한 뒤에 되돌립니다. 이 파일이 빠지면 Docusaurus 판에서 위젯의 `@container` 규칙이 깨집니다. README 1.4절에는 적었고, AGENTS.md는 학습자가 승인하면 고칩니다.
 
-42. 학습자 PC에서 다시 그린 그림의 기준값을 다시 만듭니다(42번, 69번). 클라우드의 Octave 8.4.0과 Scilab 2024.0.0으로 처음 만들었습니다. main을 받은 뒤 README.md 3절의 명령으로 `make_wrench_hull_fixtures.m`과 스크립트 14개를 Octave 11.3.0에서 실행하고 `pnpm --filter @workspace/kinematics test`가 통과하는지 봅니다. JSON이 바뀌면 차이를 이 파일에 적습니다. `content/lessons/code/grasp_wrench_hull.m`과 `grasp_wrench_hull.sce`를 Octave 11.3.0과 Scilab 2026.1.0으로 실행해 수업 7의 출력과 비교합니다. 새 그림에 쓴 용어도 9번에서 함께 셉니다. 후보는 파지 품질, positive span, 파지 행렬, 외란, grasp wrench space, grasp wrench hull, least squares, residual, plateau(꼭대기), 대원(great circle), 측지선(geodesic), 위도, 경도, 쌍곡평면, 푸앵카레 원판, 클라인 원판입니다.
+42. 학습자 PC에서 다시 그린 그림의 기준값과 Autoware 수업의 기준값을 다시 만듭니다(42번, 69번, 72번). 클라우드의 Octave 8.4.0과 Scilab 2024.0.0으로 처음 만들었습니다. main을 받은 뒤 README.md 3절의 명령으로 `make_wrench_hull_fixtures.m`, `make_pure_pursuit_fixtures.m`과 69번의 스크립트 14개를 Octave 11.3.0에서 실행하고 `pnpm --filter @workspace/kinematics test`가 통과하는지 봅니다. JSON이 바뀌면 차이를 이 파일에 적습니다. `content/lessons/code/grasp_wrench_hull.m`과 `grasp_wrench_hull.sce`를 Octave 11.3.0과 Scilab 2026.1.0으로 실행해 수업 7의 출력과 비교합니다. `autoware.m`과 `autoware.sce`도 실행해 Autoware 수업의 출력과 비교합니다. 새 그림에 쓴 용어도 9번에서 함께 셉니다. 후보는 파지 품질, positive span, 파지 행렬, 외란, grasp wrench space, grasp wrench hull, least squares, residual, plateau(꼭대기), 대원(great circle), 측지선(geodesic), 위도, 경도, 쌍곡평면, 푸앵카레 원판, 클라인 원판, 전방 주시 거리(look-ahead distance), 조향각, 조향 지연, 회전 중심(center of rotation), 자전거 모델(bicycle model), 차로, 인지(perception), 위치 추정(localization), pure pursuit입니다.
+43. 학습자 PC에서 [Autoware 계획 시뮬레이션](content/lessons/autoware.mdx#planning-simulation)을 실행합니다(72번). 수업의 명령은 2.0.0 버전 문서에서 옮겼고 아직 실행한 적이 없습니다. 문서가 확인한 환경은 Ubuntu 22.04와 24.04입니다. WSL의 Ubuntu에서는 RViz2 창이 뜨는지 먼저 봅니다. MPC와 pure pursuit로 같은 모퉁이를 달려 `steering_tire_angle`을 비교합니다. 수업과 다른 명령이나 화면은 수업에 고쳐 적습니다.
 
 ## 실행 방법
 

@@ -551,7 +551,7 @@ Taylor Howell, Nimrod Gileadi, Saran Tunyasuvunakool, Kevin Zakka, Tom Erez, Yuv
 
 Carnegie Mellon University의 Robotics Institute입니다. 두 보고서를 2026년 12월 22일에 curl로 받아 읽었습니다. 라이선스가 적혀 있지 않아 그림은 옮기지 않고 링크만 합니다. PDF의 쪽 번호는 Coulter가 인쇄된 쪽보다 6쪽, Snider가 7쪽 많습니다.
 
-- R. Craig Coulter, [Implementation of the Pure Pursuit Path Tracking Algorithm](https://www.ri.cmu.edu/pub_files/pub3/coulter_r_craig_1992_1/coulter_r_craig_1992_1.pdf), CMU-RI-TR-92-01, 1992. 끝까지 읽었습니다. [Autoware 수업](/lessons/autoware)에서 원의 반지름을 구하는 과정(4\~6쪽)과 전방 주시 거리의 영향(8쪽)을 썼습니다. 보고서의 좌표는 옆이 $x$, 앞이 $y$입니다.
+- R. Craig Coulter, [Implementation of the Pure Pursuit Path Tracking Algorithm](https://www.ri.cmu.edu/pub_files/pub3/coulter_r_craig_1992_1/coulter_r_craig_1992_1.pdf), CMU-RI-TR-92-01, 1992. 끝까지 읽었습니다. [Autoware 수업](/lessons/autoware)에서 원의 반지름을 구하는 과정(4\~6쪽)과 전방 주시 거리의 영향(8쪽), 미끄러짐과 조향 지연이라는 두 한계(9쪽)를 썼습니다. 보고서의 좌표는 옆이 $x$, 앞이 $y$입니다.
 - Jarrod M. Snider, [Automatic Steering Methods for Autonomous Automobile Path Tracking](https://www.ri.cmu.edu/pub_files/2009/2/Automatic_Steering_Methods_for_Autonomous_Automobile_Path_Tracking.pdf), CMU-RI-TR-09-08, 2009. 자전거 모델과 pure pursuit(8\~13쪽), 다른 방법과의 비교(66쪽)를 읽었습니다. 식 (3)과 식 (4)를 이어 쓰면 수업의 조향각 식이 됩니다.
 
 ### GeoLite와 MaxMind DB
