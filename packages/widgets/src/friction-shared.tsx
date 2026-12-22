@@ -181,7 +181,7 @@ export function FrictionFigure({
       <style jsx>{`
         .fr-root {
           --fr-border: color-mix(in srgb, currentColor 18%, transparent);
-          --fr-muted: color-mix(in srgb, currentColor 72%, transparent);
+          --fr-muted: color-mix(in srgb, currentColor 74%, transparent);
           --fr-faint: color-mix(in srgb, currentColor 30%, transparent);
           --fr-surface: color-mix(in srgb, currentColor 4%, transparent);
           --fr-body: color-mix(in srgb, currentColor 10%, transparent);

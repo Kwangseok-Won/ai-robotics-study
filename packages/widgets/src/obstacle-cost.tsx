@@ -87,7 +87,7 @@ export function ObstacleCost() {
       <div className="layout">
         <svg
           className="plot"
-          viewBox="0 0 324 356"
+          viewBox="0 0 324 359"
           role="img"
           aria-label={`기둥 옆에 선 로봇과 두 그래프. 거리 ${signed(D)} m에서 비용은 ${fmt(cost)}, 미는 세기는 ${fmt(push)}입니다.`}
         >
@@ -164,7 +164,7 @@ export function ObstacleCost() {
               key={d}
               className="tick"
               x={svgNum(x(d))}
-              y="353"
+              y="356"
               textAnchor="middle"
             >
               {d === 1 ? "1 m" : signed(d).replace(/\.?0+$/, "") || "0"}

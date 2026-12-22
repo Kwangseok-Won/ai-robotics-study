@@ -194,14 +194,16 @@ export function PathPush() {
         : `로봇이 기둥에 ${cm(D)} 파고듭니다.`
   return (
     <FrictionFigure label="경로를 한 번씩 고치기">
-      <Verdict tone={D > 0 ? "stick" : "slip"}>{verdict}</Verdict>
+      <div className="verdict">
+        <Verdict tone={D > 0 ? "stick" : "slip"}>{verdict}</Verdict>
+      </div>
       <div className="layout">
         <div>
           <ChompFloor
             problem={problem}
             path={path}
             first={paths[0]!}
-            top={2.3}
+            top={1.75}
             bottom={-2.2}
             above
             note={`경로의 길이 ${fmt(now.length)} m`}
@@ -261,6 +263,10 @@ export function PathPush() {
         </div>
       </div>
       <style jsx>{`
+        /* Room for the longest verdict on a phone, so that nothing below it moves. */
+        .verdict {
+          min-height: 3.9rem;
+        }
         .layout {
           display: grid;
           gap: 0.75rem;
@@ -272,6 +278,9 @@ export function PathPush() {
           margin-top: 0.9rem;
         }
         @container (min-width: 640px) {
+          .verdict {
+            min-height: 0;
+          }
           .layout {
             grid-template-columns: minmax(0, 7fr) minmax(0, 5fr);
             align-items: center;
