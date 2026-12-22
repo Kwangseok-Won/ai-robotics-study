@@ -4,7 +4,7 @@ version = "0.1.0"
 description = "Optional read-only FastAPI service for the public lesson index."
 requires-python = ">=3.12"
 dependencies = [
-    "fastapi[standard-no-fastapi-cloud-cli]>=0.124",
+    "fastapi[standard-no-fastapi-cloud-cli]>=0.166",
     "gunicorn>=25; sys_platform != 'win32'",
     "uvicorn>=0.34",
 ]
@@ -14,6 +14,9 @@ dev = [
     "pytest>=8",
     "schemathesis>=4.10,<5",
 ]
+
+[tool.fastapi]
+entrypoint = "api:app"
 
 [tool.pytest.ini_options]
 testpaths = ["."]

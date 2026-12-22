@@ -6,7 +6,7 @@ from unittest.mock import Mock
 
 import pytest
 import schemathesis
-from api import CONTRACT, MAX_BODY_BYTES, PROBLEM_JSON, ROUTE, build_app
+from api import CONTRACT, MAX_BODY_BYTES, PROBLEM_JSON, ROUTE, app, load_lessons
 from fastapi.testclient import TestClient
 from opensearch import LIMIT, MAX_QUERY_LENGTH
 from test_opensearch import ROW
@@ -20,8 +20,18 @@ def lessons():
 
 
 @pytest.fixture
-def client(lessons):
-    return TestClient(build_app(lessons))
+def service(lessons):
+    """The app with a mock index in place of the one it loads at startup."""
+    app.dependency_overrides[load_lessons] = lambda: lessons
+    yield app
+    app.dependency_overrides.clear()
+
+
+@pytest.fixture
+def client(service):
+    # Lifespan dependencies are ready only inside the context manager.
+    with TestClient(service) as client:
+        yield client
 
 
 def assert_problem(response, status):
@@ -48,8 +58,8 @@ def test_export_matches_running_contract(client):
     assert result["schema"]["maxItems"] == LIMIT
 
 
-def test_search_contract_in_process(lessons):
-    schema = schemathesis.openapi.from_asgi("/openapi.json", build_app(lessons))
+def test_search_contract_in_process(service, lessons):
+    schema = schemathesis.openapi.from_asgi("/openapi.json", service)
     operation = schema[ROUTE]["POST"]
     for query in (
         "RRRP",
@@ -102,3 +112,25 @@ def test_unavailable_cluster(client, lessons):
     assert_problem(response, 503)
     assert "sensitive" not in response.text
     assert "RRRP" not in response.text
+
+
+def test_loads_the_index_once_at_startup(service, lessons):
+    loads = []
+
+    def load():
+        loads.append(1)
+        return lessons
+
+    service.dependency_overrides[load_lessons] = load
+    with TestClient(service) as client:
+        assert loads == [1]
+        for _ in range(2):
+            assert client.post(ROUTE, json={"q": "RRRP"}).json() == [ROW]
+    assert loads == [1]
+
+
+def test_does_not_start_without_settings(monkeypatch):
+    for name in ("OPENSEARCH_URL", "LESSON_INDEX"):
+        monkeypatch.delenv(name, raising=False)
+    with pytest.raises(KeyError, match="OPENSEARCH_URL"), TestClient(app):
+        pass

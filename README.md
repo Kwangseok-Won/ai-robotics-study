@@ -273,13 +273,14 @@ git config --get core.hooksPath
 
 - `pnpm lint:api`는 [Spectral](https://stoplight.io/open-source/spectral)로 문서를 검사합니다. [oasdiff](https://github.com/oasdiff/oasdiff)는 PR 기준 브랜치의 이전 계약과 비교해 호환성이 깨진 변경을 찾습니다. 첫 계약에는 비교할 이전 파일이 없습니다.
 - `pnpm test:api`는 Schemathesis로 실제 FastAPI 응답을 검사합니다. OpenSearch 연결은 모의 객체를 사용합니다. [검색 서버 실행과 오류 응답](tools/search/README.md)을 참고하세요.
+- `uv run --locked --directory tools/search fastapi dev --port 8787`을 실행하면 코드를 고칠 때마다 서버가 다시 시작됩니다. 필요한 환경 변수는 [FastAPI 명령으로 실행하기](tools/search/README.md#32-fastapi-명령으로-실행하기)에 있습니다.
 - [@hey-api/openapi-ts](https://www.npmjs.com/package/@hey-api/openapi-ts)가 생성한 타입과 [Zod](https://zod.dev/) 검증기를 사용합니다. [Ky](https://www.npmjs.com/package/ky)로 같은 출처에서만 결과를 받습니다. GitHub Pages에서는 정적 색인만 내려받습니다.
 
 ### 2.5 의존성 목록과 출처 확인
 
 **Actions → Dependency inventory → Run workflow**에서 `main`을 선택하면 잠금 파일을 바탕으로 CycloneDX와 SPDX 목록을 만들고 OSV-Scanner, Trivy, Grype로 공개 보안 공지와 대조합니다. 서명과 증명 게시는 별도로 선택합니다. [결과 읽기, Socket CLI, Cosign 검증](tools/supply-chain/README.md)에 실행 범위를 정리했습니다.
 
-현재 검색에는 OpenSearch를 사용합니다. Drizzle을 사용하는 데이터베이스 코드를 추가할 때는 [전용 ESLint 설정](packages/eslint-config/README.md)을 선택할 수 있습니다.
+현재 검색에는 OpenSearch를 사용합니다. Drizzle을 사용하는 데이터베이스 코드를 추가할 때는 [전용 ESLint 설정](packages/eslint-config/README.md)을 선택할 수 있습니다. Python 서비스에 SQL 데이터베이스를 추가하면 [Alembic](https://alembic.sqlalchemy.org/en/latest/)으로 테이블 구조의 변경 이력을 관리합니다. 지금은 SQL 데이터베이스가 없어서 설치하지 않았습니다.
 
 ### 2.6 배포본과 GitHub 릴리스
 
@@ -390,10 +391,11 @@ uv --directory apps/yolo-arm run --group detect yolo-arm
 
 [LQR과 MPC](content/lessons/lqr-mpc.mdx)와 [Riccati 방정식](content/lessons/riccati.mdx)에서 **MuJoCo 불러오기 → 표와 그래프로 차이 비교**를 누르세요. TanStack Table은 주요 시점, TanStack Charts는 전체 시간에 걸친 차이를 보여 줍니다. **전체 101행 보기** 또는 **전체 201행 보기**를 누르면 AG Grid Community로 0.01초 간격의 값을 검색하고 정렬할 수 있습니다.
 
-이 실습을 수정할 때 Codex는 [프로젝트 스킬](.agents/skills), Claude Code는 [같은 지침](.claude/skills)을 사용할 수 있습니다. 필요한 스킬 이름을 요청에 넣어도 됩니다.
+이 실습이나 검색 API를 수정할 때 Codex는 [프로젝트 스킬](.agents/skills), Claude Code는 [같은 지침](.claude/skills)을 사용할 수 있습니다. 필요한 스킬 이름을 요청에 넣어도 됩니다.
 
 - `tanstack-table-charts`는 `pnpm install`로 설치한 Table과 Charts 버전의 개발 문서를 찾습니다. pnpm이 두 패키지의 스킬을 연결할지 묻는 경우에도 프로젝트 스킬은 그대로 쓸 수 있습니다. 설치 폴더에 있는 문서를 직접 참조합니다.
 - `ag-dev`는 Community 기능 구현과 검증을 안내합니다. `ag-update`는 버전 변경에 앞서 영향 범위를 조사합니다. [원본과 프로젝트용 수정 범위](third_party/ag-grid-skills/NOTICE.md)를 참고하세요.
+- `fastapi`는 잠금 파일에 적힌 버전의 FastAPI가 함께 배포하는 [공식 지침](https://fastapi.tiangolo.com/ai-development/)을 찾습니다. 기존 코드를 새 버전에 맞출 때 읽는 업그레이드 안내도 그 안에 있습니다. "fastapi 스킬의 업그레이드 안내로 검색 API를 검토해 줘"처럼 요청합니다.
 
 어떤 에이전트를 쓰든 규칙은 AGENTS.md 하나를 따릅니다. Claude Code는 CLAUDE.md를 거쳐 AGENTS.md를 읽고, Codex는 AGENTS.md를 직접 읽습니다. 새 대화를 시작하면 먼저 "HANDOFF.md를 읽고 이어서 진행해 줘"라고 하면 됩니다.
 

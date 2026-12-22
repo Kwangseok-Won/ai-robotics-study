@@ -199,13 +199,13 @@ def main():
             lessons.index()
             print(f"Indexed {len(lessons.rows)} sections in {lessons.path}")
             return
+        # The settings above are valid. The app loads them again when it starts.
+        os.environ["LESSON_INDEX"] = str(args.file)
         # The index command remains usable with only the Python standard library.
         import uvicorn
-        from api import build_app
+        from api import app
 
-        uvicorn.run(
-            build_app(lessons), host="127.0.0.1", port=args.port, access_log=False
-        )
+        uvicorn.run(app, host="127.0.0.1", port=args.port, access_log=False)
     except KeyError as error:
         parser.error(f"Missing environment variable or response field {error}")
     except RuntimeError as error:
