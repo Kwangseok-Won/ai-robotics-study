@@ -329,7 +329,7 @@ export function FlowLines() {
         onChange={setName}
       />
       <Choices
-        label="로봇이 만난 연기"
+        label="만난 연기"
         value={`${met}`}
         options={[
           { value: "-1", label: "없음" },

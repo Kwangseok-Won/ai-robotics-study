@@ -538,7 +538,7 @@ export function ChannelFlow() {
               ["말뚝의 유속계", `${fmt(channelSpeed(gauge, channel))} m/s`],
               ["로봇의 속도", `${fmt(speed)} m/s`],
               [
-                "1초에 빨라지는 양",
+                "1초당 변화",
                 `${fmt(speed, 3)} × ${text(channelGrowth(boat, channel), 3)} ≈ ${text(channelGain(boat, channel), 3)} m/s`,
               ],
             ]}

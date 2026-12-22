@@ -320,7 +320,7 @@ function Changes({ pixels }: { pixels: Pixel[] }) {
       <caption>변이 지나갈 때 pixel이 잰 밝기의 차이</caption>
       <thead>
         <tr>
-          <th scope="col" />
+          <td />
           <th scope="col">오른쪽 pixel</th>
           <th scope="col">아래 pixel</th>
           <th scope="col">다음 사진</th>
@@ -390,7 +390,7 @@ export function OpticalFlow() {
   return (
     <FrictionFigure label="작은 창으로 본 물체의 움직임을 pixel로 계산하는 실습">
       <Choices
-        label="창에 보이는 것"
+        label="보이는 것"
         value={pattern}
         options={[
           { value: "edge", label: "변 하나" },
@@ -418,7 +418,7 @@ export function OpticalFlow() {
       <Verdict tone={crossing ? "stick" : "neutral"}>
         {crossing
           ? `두 줄이 한 점에서 만납니다. 움직임은 ${words(answer)} pixel입니다.`
-          : `${second ? "두 줄이 겹쳐" : "줄이 하나라"} 답이 정해지지 않습니다. 가장 짧은 답은 ${words(answer)} pixel입니다.`}
+          : `${second ? "두 줄이 겹쳐" : "줄이 하나라"} 답이 여럿입니다. 가장 짧은 답은 ${words(answer)} pixel입니다.`}
       </Verdict>
       <div className="layout">
         <div>
