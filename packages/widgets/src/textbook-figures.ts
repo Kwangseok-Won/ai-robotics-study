@@ -9,6 +9,7 @@ import slam4 from "./diagrams/slam-4.svg"
 import slam2 from "./diagrams/slam-2.svg"
 import slam1 from "./diagrams/slam-1.svg"
 import wheels from "./modern-robotics/figure-13-22.webp"
+import figure1310 from "./modern-robotics/figure-13-10.webp"
 import figure29 from "./modern-robotics/figure-2-9.webp"
 import table22 from "./diagrams/table-2-2.svg"
 import figure213 from "./modern-robotics/figure-2-13.webp"
@@ -369,6 +370,14 @@ export const figures = {
       width: 1156,
       height: 492,
       alt: "두 손가락으로 정삼각형을 쥡니다. (a)에서는 두 마찰 원뿔이 좁고, (b)에서는 두 접촉점을 잇는 점선이 양쪽 원뿔 안을 지납니다.",
+    },
+  ]),
+  "13.10": modernRobotics("그림 13.10", 525, [
+    {
+      image: figure1310,
+      width: 1189,
+      height: 709,
+      alt: "자동차가 왼쪽으로 가장 작게 돕니다. 네 바퀴의 축을 늘인 점선이 모두 회전 중심 CoR에서 만나고, CoR은 뒷바퀴 축을 늘인 선 위에 있습니다.",
     },
   ]),
   "13.22": modernRobotics("그림 13.22", 547, [

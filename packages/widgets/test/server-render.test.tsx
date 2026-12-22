@@ -26,6 +26,16 @@ import { SVG_DECIMALS } from "../src/svg-number"
 // These models use none of the Math methods patched below. Importing the
 // whole kinematics package used to count an unrelated Math.tan in friction.ts.
 const ARITHMETIC_SVG = {
+  AutowareMap: async () => (await import("../src/autoware-map")).AutowareMap,
+  LqrStateWeights: async () =>
+    (await import("../src/lqr-state-weights")).LqrStateWeights,
+  GluedPatches: async () => (await import("../src/glued-patches")).GluedPatches,
+  IouGrades: async () => (await import("../src/iou-grades")).IouGrades,
+  WasmBuildFiles: async () =>
+    (await import("../src/wasm-build-files")).WasmBuildFiles,
+  MpcHorizonCost: async () =>
+    (await import("../src/mpc-horizon-cost")).MpcHorizonCost,
+  AStarSteps: async () => (await import("../src/a-star-steps")).AStarSteps,
   MjpcLab: async () => (await import("../src/mjpc-lab")).MjpcLab,
   MjpcSpline: async () => (await import("../src/mjpc-spline")).MjpcSpline,
   CheetahContact: async () =>
@@ -115,6 +125,37 @@ const WIDGETS: Record<string, () => Promise<ComponentType>> = {
     (await import("../src/potential-field")).PotentialField,
   TwoFingerGrasp: async () =>
     (await import("../src/two-finger-grasp")).TwoFingerGrasp,
+  GraspWrenchHull: async () =>
+    (await import("../src/grasp-wrench-hull")).GraspWrenchHull,
+  SteeringArc: async () => (await import("../src/steering-arc")).SteeringArc,
+  PursuitLab: async () => (await import("../src/pursuit-lab")).PursuitLab,
+  AutowareDrive: async () =>
+    (await import("../src/autoware-drive")).AutowareDrive,
+  HyperbolicDisks: async () =>
+    (await import("../src/hyperbolic-disks")).HyperbolicDisks,
+  VanishingPoint: async () =>
+    (await import("../src/vanishing-point")).VanishingPoint,
+  CartLoop: async () => (await import("../src/cart-loop")).CartLoop,
+  LaneSteering: async () => (await import("../src/lane-steering")).LaneSteering,
+  StereoTriangles: async () =>
+    (await import("../src/stereo-triangles")).StereoTriangles,
+  NewtonIkSteps: async () =>
+    (await import("../src/newton-ik-steps")).NewtonIkSteps,
+  RangeDistribution: async () =>
+    (await import("../src/range-distribution")).RangeDistribution,
+  DoorCorridor: async () => (await import("../src/door-corridor")).DoorCorridor,
+  PoleCrossing: async () => (await import("../src/pole-crossing")).PoleCrossing,
+  LqrSpringInput: async () =>
+    (await import("../src/lqr-spring-input")).LqrSpringInput,
+  LqrCostParabola: async () =>
+    (await import("../src/lqr-cost-parabola")).LqrCostParabola,
+  SlamGraph: async () => (await import("../src/slam-graph")).SlamGraph,
+  BearingCompass: async () =>
+    (await import("../src/bearing-compass")).BearingCompass,
+  PotentialStarts: async () =>
+    (await import("../src/potential-traps")).PotentialStarts,
+  PotentialTraps: async () =>
+    (await import("../src/potential-traps")).PotentialTraps,
 }
 
 /** The other widgets the lessons use, rendered as the lessons render them. */

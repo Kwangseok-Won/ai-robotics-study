@@ -19,6 +19,7 @@ apps/yolo-arm/weights/
 third_party/
 packages/kinematics/fixtures/*.json
 packages/widgets/src/yolo-arm/*.json
+packages/widgets/src/autoware-drive.json
 tools/terms/*.json
 tools/terms/*.jsonl
 

@@ -1,6 +1,45 @@
 # HANDOFF
 
-마지막 갱신: 2026-12-15 16:40 KST. 작업자: Claude Code 클라우드 세션.
+마지막 갱신: 2026-12-22 KST. 작업자: Claude Code 클라우드 세션.
+
+## Autoware로 배우는 자동차의 조향 (2026-12-22)
+
+[Autoware 문서](https://docs.autoware.org/)를 바탕으로 [자율주행차는 앞바퀴를 얼마나 돌릴까요?](content/lessons/autoware.mdx)를 만들었습니다. 센서 데이터가 앞바퀴 각도가 되기까지의 길을 따라가고, 마지막 단계인 제어를 직접 계산합니다.
+
+| 실습                                                      | 해 보는 것                                                             |
+| --------------------------------------------------------- | ---------------------------------------------------------------------- |
+| [구성 요소](packages/widgets/src/autoware-map.tsx)        | 한 부분을 끄고 어디까지 입력이 끊기는지 보기                           |
+| [목표점](packages/widgets/src/steering-arc.tsx)           | 앞쪽의 한 점을 지나는 원과 앞바퀴 각도 구하기                          |
+| [모퉁이](packages/widgets/src/pursuit-lab.tsx)            | 전방 주시 거리, 속력, 조향 지연에 따라 경로에서 벗어나는 거리 비교하기 |
+| [실제 주행 기록](packages/widgets/src/autoware-drive.tsx) | Autoware 2.0.0이 MPC와 pure pursuit로 달린 기록을 수업의 식과 비교하기 |
+| [미끄러운 모퉁이](packages/widgets/src/mj-car.tsx)        | MuJoCo의 자동차를 마찰 계수가 다른 바닥에서 돌게 하기                  |
+| [차의 방향](packages/widgets/src/spatial-sensing.ts)      | 지도에 고정한 목표점을 Babylon.js와 CesiumJS에서 차의 좌표로 보기      |
+
+PC에서 Autoware의 계획 시뮬레이션을 여는 순서도 실었습니다. 공식 이미지 2.0.0으로 Ubuntu 24.04에서 끝까지 실행해 확인했고, 실습의 주행 기록도 그때 만들었습니다. 학습자 PC의 WSL에서는 아직 실행하지 않았습니다. 다음 단계 43번입니다.
+
+## 싣지 못하는 그림을 계산해서 다시 그리기 (2026-12-22)
+
+이용 조건 때문에 싣지 못하고 글로만 소개하던 그림을 모든 수업에서 찾았습니다. 원문의 정의, 식, 숫자로 다시 계산해 실습 22개를 만들었습니다. 그림마다 원문 링크가 있고, 원문에 없어서 수업이 정한 값은 캡션에 적었습니다. 공통 틀은 [RebuiltFigure](packages/widgets/src/rebuilt-figure.tsx)입니다.
+
+| 수업                                                               | 실습에서 해 보는 것                                           | 다시 계산한 원문                           |
+| ------------------------------------------------------------------ | ------------------------------------------------------------- | ------------------------------------------ |
+| [마찰 원뿔](content/lessons/friction-cone.mdx)                     | 렌치의 범위와 파지 품질 비교                                  | Stanford CS237B 파지 노트                  |
+| [극좌표](content/lessons/polar-coordinates.mdx)                    | 나침반의 방위각을 월드 각도로 바꾸기                          | Favinger의 글                              |
+| [가상 퍼텐셜 필드](content/lessons/virtual-potential-fields.mdx)   | 출발점 바꾸기, 막힌 곳에서 빠져나오기                         | 10.6절 영상, Columbia 강의                 |
+| [격자 탐색](content/lessons/grid-search-heuristics.mdx)            | A\*가 노드를 꺼내는 순서                                      | 10.2.4절 영상                              |
+| [C-Space의 위상](content/lessons/configuration-space-topology.mdx) | 펼친 조각의 가장자리, 북극을 지나는 점                        | 교재 표 2.2, 2.3.2절 영상                  |
+| [로봇 비전](content/lessons/robot-vision.mdx)                      | 소실점, disparity와 깊이의 닮은 삼각형                        | Illinois CS 445, MIT 컴퓨터 비전 교재      |
+| [YOLO 로봇 팔](content/lessons/yolo-robot-arm.mdx)                 | IoU의 등급, 수치 역기구학의 반복                              | Illinois CS 444, 6.2절 영상                |
+| [LQR과 MPC](content/lessons/lqr-mpc.mdx)                           | 용수철 입력, 비용 곡선, 상태 가중치, 구간 수, 차로 복귀, 수레 | MIT, 워싱턴대, Stanford, UT Arlington 강의 |
+| [칼만 필터](content/lessons/kalman-filter.mdx)                     | 분포를 곡선과 접선에 통과시키기                               | Berkeley CS 287(2013년 가을)               |
+| [파티클 필터](content/lessons/particle-filter.mdx)                 | 문을 두 번 감지해 위치 가려내기                               | Berkeley CS 287(2019년 가을)               |
+| [SLAM](content/lessons/slam.mdx)                                   | 복도 예제를 그래프로 그려 맞추기                              | 영문 위키백과                              |
+| [비유클리드 기하](content/lessons/non-euclidean.mdx)               | 두 원판에 그린 같은 측지선                                    | 영문 위키백과                              |
+| [브라우저의 MuJoCo](content/lessons/mujoco-wasm.mdx)               | 빌드할 때와 실행할 때의 파일                                  | DeepWiki                                   |
+
+## 검색 API와 FastAPI 공식 지침 (2026-12-22)
+
+[FastAPI의 AI 개발 안내](https://fastapi.tiangolo.com/ai-development/)에 맞춰 [검색 API](tools/search/README.md)를 고쳤습니다. 서버는 시작할 때 접속 정보와 색인 파일을 한 번 읽습니다. `fastapi dev`, Gunicorn, `opensearch.py serve`가 같은 앱을 실행합니다. Codex와 Claude Code는 `fastapi` 스킬을 거쳐 설치된 버전의 공식 지침을 읽습니다.
 
 ## LQR과 MPC의 일곱 실습과 원문 대조 (2026-12-21)
 
@@ -281,7 +320,52 @@ GNU Octave 9.4.0과 Scilab 2024.1.0의 실행 결과가 일치했습니다. 두 
 
 68. 학습자가 다시 보낸 Brown 대학교의 Mathematica와 Maple 자료에서 첫 예제를 비교합니다. 분모의 영점을 차례로 찾고 초기값에서 출발한 해가 어디까지 이어지는지 확인합니다.
 
+69. 학습자가 그림을 다루는 규칙을 정했습니다. 원문은 "직접 인용/발췌할 수 없는 자료는 본문 내용을 토대로 계산하여 SVG, r3f, Babylon.js, cesium 등으로 재구성"입니다. 51번과 56번을 넓힌 규칙입니다. 먼저 수업 7의 CS237B 그림을 다시 그리고, 이어서 모든 수업에서 말로만 소개한 그림을 찾아 다시 그립니다.
+
+70. 학습자가 [FastAPI의 AI 개발 안내](https://fastapi.tiangolo.com/ai-development/)를 보냈습니다. 덧붙인 말은 없었습니다. 이 저장소의 FastAPI 서비스인 검색 API에 적용합니다.
+
+71. 학습자가 [Alembic 문서](https://alembic.sqlalchemy.org/en/latest/)를 보냈습니다. 덧붙인 말은 없었습니다. Alembic은 SQLAlchemy로 만든 데이터베이스에서 테이블 구조의 변경 이력을 관리하는 도구입니다. 이 저장소에 쓸 곳이 있는지 확인합니다.
+
+72. 학습자가 [Autoware 문서](https://docs.autoware.org/)를 보냈습니다. 덧붙인 말은 없었습니다. Autoware는 ROS 2로 만든 오픈소스 자율주행 소프트웨어입니다. 문서를 읽고 이 저장소의 다른 수업과 이어지는 학습 자료를 만듭니다.
+
+73. 69번부터 72번까지의 작업과 42번의 남은 수정을 PR로 main에 합치고 배포합니다. 학습자 원문: "PR 합치고 배포".
+
 ## 상태
+
+- 73번: 작업 브랜치 `claude/keen-davinci-l8if32`를 PR로 합칩니다. 최근의 PR처럼 병합 커밋을 써서 커밋을 하나씩 남깁니다. 합친 뒤에는 Pages 배포가 끝났는지 보고, 바뀐 수업을 두 사이트에서 열어 확인합니다.
+  - 합치기 전에 Autoware 수업을 한 번 더 검토해 12건을 고쳤습니다. 가장 큰 것은 PC 실습에 빠진 단계입니다. 컨테이너 안에서는 네트워크 수신 버퍼의 한도를 올릴 수 없어서, PC에서 먼저 올리지 않으면 Autoware가 시작하지 않습니다. 앞의 확인에서는 한도를 미리 올려 두어 이 문제를 놓쳤습니다. 이번에는 기본 한도에서 오류를 확인한 뒤, 고친 명령을 빈 홈 폴더에서 끝까지 실행했습니다. 컨테이너의 권한도 `privileged`에서 `NET_ADMIN`으로 줄였습니다.
+  - 실습 3은 차가 끝까지 따라가면 차로 안에서 달렸다고 표시했습니다. 모퉁이에서는 앞쪽 바깥 모서리가 차선을 넘을 수 있으므로 벗어난 거리만 보여 주게 고쳤습니다.
+  - 나머지는 YOLOX와 OSQP가 맡는 일, 앞을 보는 시간이 일정한 속력의 범위, 가상으로 만드는 부분, 확인 문제 5번, 자료 목록의 두 문장, 기록 프로그램의 설명입니다.
+
+- 72번은 [Autoware 수업](content/lessons/autoware.mdx)에 반영했습니다. 실습 목록은 이 파일 맨 위에 있습니다.
+  - 읽은 자료: Autoware 2.0.0의 문서, 원본 저장소의 README와 기본 설정값, pure pursuit와 MPC의 코드입니다. 조향의 바탕은 교재 13.3.1.3절과 13.3.4절, 카네기멜런 대학교 보고서 두 편에서 확인했습니다.
+  - 계산: [pure-pursuit.ts](packages/kinematics/src/pure-pursuit.ts)가 원의 반지름, 두 앞바퀴의 각도, 모퉁이 주행을 구합니다. Octave로 만든 기준값과 비교하고, 수업에 적은 숫자도 모두 시험합니다. MuJoCo의 자동차는 바퀴가 미끄러지지 않을 때 자전거 모델과 0.12 m 안에서 같은 길을 달립니다.
+  - 실제 실행: 클라우드 컨테이너의 Docker에서 Autoware 2.0.0의 계획 시뮬레이션을 켰습니다. PC 실습은 설정 파일과 예제 지도만 받는 순서로 줄이고, 빈 홈 폴더에서 그대로 따라 해 확인했습니다. [기록 프로그램](tools/autoware/README.md)으로 MPC와 pure pursuit를 다섯 번씩 달렸습니다. 수업의 식으로 구한 조향각은 실제 pure pursuit의 명령과 평균 0.06° 다릅니다. 같은 계획을 따라간 수업의 자동차는 실제 기록에서 옆으로 0.02 m 안에 있습니다.
+  - 실습에 쓴 값: 바퀴 사이의 거리, 조향 지연 0.24초, 시간 상수 0.27초, 전방 주시 거리의 규칙은 Autoware의 기본 설정을 따릅니다. 차로의 폭 3.5 m, 모퉁이의 반지름 10 m, 세 가지 속력은 수업에서 정했습니다.
+  - Autoware 문서에서 찾은 오류: `base_link`의 정의가 문서마다 다릅니다. MPC 유도 과정의 첨자와 각도, 칼만 필터의 관측식, EKF의 오차 한계, 회전 반지름 예제에도 맞지 않는 값이 있습니다. 바른 값과 확인한 방법은 [자료 목록](content/lessons/sources.md)에 있습니다.
+  - 화면 확인: 두 사이트를 GitHub Pages와 같은 설정으로 빌드했습니다. 새 수업을 390 px와 1280 px, 밝은 테마와 어두운 테마로 열어 실습 순서를 모두 따라 했습니다. 본문의 숫자와 화면이 같았고 콘솔 오류와 가로 넘침은 없었습니다. 굵은 글씨를 고친 수업 7개, 학습 안내, 용어집, 자료 목록도 같은 조건으로 열었습니다.
+  - 함께 고친 것: README.md와 학습 안내에 적힌 수업 개수가 하나씩 모자랐습니다. Python, 세 가지 공간 보기, MuJoCo가 있는 수업은 27개이고 `#spatial` 주소가 있는 수업은 26개입니다.
+
+- 71번: 지금은 관리할 데이터베이스가 없어서 설치하지 않았습니다. 잠금 파일 어디에도 SQLAlchemy, SQLModel, Alembic이 없습니다. 검색 API는 OpenSearch에 접속하고 두 사이트는 정적 파일입니다. README.md 2.5절에 도입 조건을 한 문장으로 적었습니다.
+  - 데이터를 SQL에 저장하는 서비스를 만들 때의 계획입니다. 서비스는 `apps/` 아래 별도 uv 프로젝트로 두고 SQLAlchemy 2.0 이상이나 SQLModel을 씁니다. `uv add "alembic>=1.20,<1.21"`로 설치합니다. Alembic은 유의적 버전을 따르지 않으므로 부 버전까지 고정합니다. 1.20은 Python 3.10 이상과 SQLAlchemy 2.0 이상에서 동작합니다.
+  - 설정은 `pyproject.toml`에 둡니다. `alembic revision --autogenerate`가 만든 파일은 사람이 검토합니다. 자동 생성은 테이블이나 열의 이름 변경을 삭제와 추가로 읽습니다. CI에서는 `alembic check`로 빠진 변경을 찾습니다.
+  - 무엇을 저장할지는 학습자가 정합니다. 예를 들면 확인 문제의 풀이 기록, 실습 설정, 센서 측정 기록이 있습니다. GitHub Pages는 서버 프로그램을 실행하지 않으므로 이 서비스는 PC나 별도 서버에서 실행해야 합니다.
+
+- 70번은 [검색 API](tools/search/README.md)에 반영했습니다.
+  - 스킬: [`fastapi`](.agents/skills/fastapi/SKILL.md)는 잠긴 버전의 FastAPI에 들어 있는 공식 스킬의 위치를 알려 줍니다. 안내에 나온 `uvx library-skills`는 `.venv` 안을 가리키는 링크를 만듭니다. 그 경로에는 Python 버전이 들어가고 Windows에서는 모양이 달라서 저장소에 넣지 않았습니다.
+  - 코드: 앱을 만드는 함수 두 개를 모듈의 `app` 하나로 바꾸고 `pyproject.toml`에 `entrypoint = "api:app"`을 적었습니다. 접속 정보와 색인은 수명 주기 의존성(lifespan dependency)이 서버를 시작할 때 한 번 읽습니다. 이 기능이 들어온 0.166 이상을 요구합니다. 본문 크기는 계속 `SearchRoute`가 검사합니다. FastAPI의 `max_body_size`는 크기를 미리 알린 본문을 `text/plain`으로 거절해서 문서에 적은 오류 형식과 어긋납니다.
+  - 검사: 내보낸 `openapi.json`과 생성한 타입은 바뀌지 않았습니다. API 시험 16개와 색인기 시험 5개가 통과했습니다. OpenSearch를 흉내 낸 HTTPS 서버에 연결해 `fastapi run`, `fastapi dev`, Gunicorn, `opensearch.py serve`로 실행했습니다. 정상 요청과 잘못된 요청 여섯 가지의 응답이 네 방식에서 같았습니다. 실제 OpenSearch 클러스터에는 연결하지 않았습니다.
+  - 적용하지 않은 것: FastAPI Cloud 배포와 그 플러그인입니다. 학습자가 정한 `fastapi[standard-no-fastapi-cloud-cli]`를 유지합니다.
+
+- 69번은 수업 13개에 실습 22개로 반영했습니다. 목록은 이 파일 맨 위의 표에 있습니다.
+  - 찾은 방법: 모든 수업에서 원문의 그림, 표, 그래프를 가리키면서 보여 주지 않는 곳을 찾았습니다. 다시 그릴 곳은 22군데였고 21군데를 그렸습니다. 수업 7의 [실습 6](content/lessons/friction-cone.mdx)은 그보다 먼저 만들었습니다.
+  - 그리지 못한 것: [비유클리드 기하](content/lessons/non-euclidean.mdx)의 실습 2 앞에서 소개하는 Cohn 외 논문의 평면 팔 그림입니다(선행판 14쪽, 학술지판 22쪽). 가운데 joint가 한 바퀴 넘게 돌며 장애물을 피합니다. 원문에 링크의 길이와 장애물의 위치가 없어서 계산할 수 없습니다. 값을 추측해 그리지 않았습니다.
+  - 계산: 수치는 `packages/kinematics/src`의 모듈이 구하고, Octave 스크립트 14개가 만든 기준값과 비교해 시험합니다. 기준값은 클라우드의 Octave 8.4.0으로 처음 만들었습니다. PC에서 다시 만드는 일은 다음 단계 42번입니다.
+  - 원문에서 새로 찾은 오류: MIT 컴퓨터 비전 교재 40.3.1절의 그림은 두 카메라의 x축을 왼쪽으로 그렸지만 식 (40.1)은 오른쪽일 때 맞습니다. Illinois CS 444 12강 슬라이드 8의 IoU 0.51은 그려진 두 box로 계산하면 0.557입니다. 자세한 내용은 [자료 목록](content/lessons/sources.md)에 있습니다.
+  - 고친 시험: 수업 7의 실습 6을 넣은 커밋 dd304ba에서 `textbook-figure.test.tsx`가 실패했습니다. 원문 그림의 번호를 부르면 그 그림이 같은 수업에 있어야 하는데, 이 시험이 다시 그린 그림을 몰랐습니다. 시험의 `rebuilt` 목록에 위젯과 그림 번호를 적도록 고쳤습니다. 다른 자료의 그림 번호를 수업에서 부를 때 이 목록에 더합니다.
+  - 규칙: [AGENTS.md](AGENTS.md)의 Learning material 절에 학습자의 말을 인용해 넣었습니다. 별도 커밋(80d4706)이라서 이 규칙만 되돌릴 수 있습니다.
+  - 화면 확인: 두 사이트를 GitHub Pages와 같은 설정으로 빌드했습니다. 그림이 들어간 수업 13개를 390 px와 1280 px, 밝은 테마와 어두운 테마로 열었습니다. 콘솔 오류와 가로 넘침은 없었습니다. 가상 퍼텐셜 필드와 극좌표 수업에 적힌 실습 순서는 두 사이트에서 그대로 따라 해 보았습니다.
+  - 함께 고친 것: 수업 7개에서 `**`가 굵은 글씨로 바뀌지 않고 글자로 남은 곳이 37군데 있었습니다(de613c1). 닫는 `**` 앞이 괄호나 단위 기호이고 바로 뒤에 조사가 붙으면 Markdown이 굵은 글씨로 읽지 않습니다. 조사를 띄거나 기호를 굵은 글씨 밖으로 옮겼습니다. `lesson-emphasis.test.ts`가 모든 수업에서 남은 `**`와 `$`를 찾습니다.
 
 - 68번은 [분모가 처음 0이 되는 곳](content/lessons/riccati.mdx#분모가-처음-0이-되는-곳)에 반영했습니다. 원본 두 곳에서 HTTP 503이 돌아와 두 보관본을 다시 확인했습니다. 초기값이 −1일 때 4.1785는 세 번째 양의 영점입니다. 첫 영점은 약 2.223378입니다. 실습의 급수 계산을 베셀 함수와 수치 적분으로 대조했습니다. 학습자 PC와 클라우드의 Octave 기준 파일이 일치했습니다. 두 환경에서 GNU Octave와 Scilab으로 구한 영점도 소수점 아래 여섯 자리까지 일치했습니다.
 
@@ -379,13 +463,15 @@ GNU Octave 9.4.0과 Scilab 2024.1.0의 실행 결과가 일치했습니다. 두 
     - `graspQuality`: force closure의 경계에서 정확히 0을 돌려줍니다. 이전에는 3e-17 같은 값이 남았습니다.
     - 컨테이너 쿼리 플러그인: CSS 주석 안의 `@container`는 건드리지 않습니다. 시험을 하나 더해 Docusaurus 시험은 4개입니다.
     - 단추 이름: 예시를 고르는 단추 묶음의 이름 "예"는 대답의 "예"로 읽힐 수 있어서 "예시"로 바꿨습니다.
-    - 그대로 둔 것: 1280 px에서 라디오 단추의 둘째 항목이 줄을 바꾸는 것, μ가 0.2 이하일 때 피라미드 그림이 좁아지는 것, 어두운 테마에서 힘과 미끄럼의 색이 가까운 것, `FrictionConeSide`에서 μ 1.5와 |f| 1.5일 때 화살표 끝이 잘리는 것, `WrenchCone`에서 7,200가지 조합 가운데 2가지의 글자가 겹치는 것입니다. 모두 읽을 수 있어서 고치지 않았습니다.
-  - 수업 본문(16:33 KST): `content/lessons/friction-cone.mdx`를 썼습니다(10d583a). 쿨롱 마찰, 마찰 원뿔과 마찰각, 피라미드 근사, 렌치 원뿔, force closure의 다섯 절에 실습이 하나씩 있고, Octave와 Scilab 출력, 확인 문제 5개, 더 읽을거리, 출처가 이어집니다. 실습 단계와 확인 문제에 나오는 숫자는 모두 `friction.test.ts`에서 시험합니다(kinematics 시험 360개, 위젯 시험 152개).
+    - 그대로 둔 것: 1280 px에서 라디오 단추의 둘째 항목이 줄을 바꾸는 것, μ가 0.2 이하일 때 피라미드 그림이 좁아지는 것, 어두운 테마에서 힘과 미끄러짐의 색이 가까운 것, `FrictionConeSide`에서 μ 1.5와 |f| 1.5일 때 화살표 끝이 잘리는 것, `WrenchCone`에서 7,200가지 조합 가운데 2가지의 글자가 겹치는 것입니다. 모두 읽을 수 있어서 고치지 않았습니다.
+  - 수업 본문(16:33 KST): `content/lessons/friction-cone.mdx`를 썼습니다(10d583a). 쿨롱 마찰, 마찰 원뿔과 마찰각, 피라미드 근사, 렌치 원뿔, force closure의 다섯 절에 실습이 하나씩 있고, Octave와 Scilab 출력, 확인 문제 7개, 더 읽을거리, 출처가 이어집니다. 실습 단계와 확인 문제에 나오는 숫자는 모두 `friction.test.ts`에서 시험합니다(kinematics 시험 360개, 위젯 시험 152개).
     - Prettier: 본문에 `lecture_5.pdf`를 링크 없이 쓴 두 곳에서, Prettier가 그 밑줄을 같은 문단의 수식 안 밑줄과 짝지어 `*`로 바꿨습니다(`lecture*5.pdf`, `\alpha*{i,j}`). 두 곳을 링크로 바꿔 해결했습니다. 링크 글자 안의 밑줄은 Prettier가 건드리지 않습니다.
     - 화면: 두 사이트를 Pages 경로로 빌드했습니다. Chromium에서 수업 5, 6, 7을 390 px와 1280 px, 밝은 테마와 어두운 테마로 열어 가로 넘침, 콘솔 오류, MathJax 오류, 글자로 남은 `**`와 `$`가 없는 것을 확인했습니다. 다섯 위젯은 390 px에서 한 열, 1280 px에서 두 열로 놓였습니다. 처음에는 렌치 실습 2단계의 인라인 수식(388 px)이 390 px 화면을 넘쳐서 둘로 나눴습니다.
   - 검토: 교재의 쪽 번호와 식을 대조하고 파지 예제의 수치를 독립적으로 계산했습니다. 음의 법선력과 한 평면에 놓인 렌치의 처리를 고쳤습니다. 두 접촉점이 겹치거나 파지가 불가능할 때의 조건을 본문과 두 예제에 반영했습니다. 원뿔 그림이 잘리는 경우와 피라미드의 한계값이 반올림으로 하중과 같아 보이는 경우도 고쳤습니다. Claude Artifact 게시는 별도 작업입니다.
   - [PR #19](https://github.com/Kwangseok-Won/ai-robotics-study/pull/19)에서 Copilot 의견을 반영했습니다. 접선력 손잡이는 방향키로 크기와 방향을 조절합니다. 마찰 한계가 0일 때 작은 하중도 미끄러지는지 시험합니다. 위치 지도는 방향키로 칸을 옮기고 Enter나 스페이스바로 선택할 수 있습니다. 두 사이트 모두 Chromium에서 390 px와 1280 px로 다섯 실습을 조작했습니다. Octave 9.4.0과 Scilab 2024.1.0에서 수정한 예제의 출력이 본문과 일치했고, 경계 조건을 여덟 가지씩 확인했습니다.
   - 수업 3은 [PR #21](https://github.com/Kwangseok-Won/ai-robotics-study/pull/21)로 보완했습니다. 학습자가 보낸 위키백과 두 문서와 대학 강의 PDF 다섯 개를 읽고, 투영과 역투영, 카메라 위치, 소실점을 실습 1의 정육면체로 설명했습니다. 자료별 기호 차이와 식의 오류는 참고 자료 명단에 적었습니다.
+  - 합친 뒤의 최종 검토(2026-12-22): 수업 7의 인용과 숫자를 원문과 다시 대조했습니다(b627ddb). 7쪽짜리 CS237B 노트가 이전 판임을 밝히고 인용마다 어느 노트인지 적었습니다. 선형 계획법의 목적 함수 설명을 교재 480쪽의 문장에 맞췄습니다. 한계값과 접선력이 같은 숫자로 보이지 않도록 자릿수를 늘리는 함수는 세 위젯이 함께 씁니다. 컨테이너 쿼리 플러그인은 따옴표 안의 글자를 바꾸지 않습니다.
+  - 실습 6(2026-12-22): CS237B 노트의 파지 그림을 본문의 정의로 다시 계산했습니다(dd304ba). 정사각형을 잡은 세 가지 파지에서 렌치의 범위와 파지 품질을 비교합니다. Octave의 `convhulln`과 `glpk`로 만든 파지 160가지의 기준값과 대조합니다.
 - 41번: 2026-12-08 19:21부터 22:24 KST까지 Claude Code 클라우드 세션에서 했습니다. 40번과 같은 브랜치 `claude/ecstatic-mccarthy-0qjbbh`에서 이어 했습니다.
   - main 합치기: 40번 뒤에 main에 들어온 PR #12(39번, 수업 5와 6)를 브랜치에 합쳤습니다(9f66af1). 겹친 곳은 HANDOFF.md의 번호였습니다. PR #12가 요청 39번, 상태 39번, 다음 단계 35, 36을 먼저 썼으므로, 이 브랜치의 기록을 요청 40번, 상태 40번, 다음 단계 37로 옮기고 그 번호를 가리키는 곳도 고쳤습니다.
   - 수업 5, 6의 위젯: `CSpaceTorus`, `CSpaceDistanceMaps`, `CSpaceAStar`는 SVG 숫자를 `toFixed`로 반올림해 소수 둘째, 셋째, 넷째 자리까지 썼습니다. 그래서 시험의 여덟 경우에서도 SVG가 바뀌지 않았습니다. 다만 화살촉 꼭짓점처럼 반올림하지 않은 값이 있어 -4.8999999999999995 같은 글자가 SVG에 남았습니다. 세 위젯도 `svgNum`, `svgPoints`, `svgLine`, `svgCircle`, `svgViewBox`로 쓰게 했고, `cspace-shared.tsx`의 `r2`는 지웠습니다(1eee85e). 격자의 각도처럼 정수인 값은 엔진마다 같으므로 그대로 씁니다. SVG를 그리는 위젯은 이제 아홉 개입니다.
@@ -797,6 +883,9 @@ GNU Octave 9.4.0과 Scilab 2024.1.0의 실행 결과가 일치했습니다. 두 
 39. 선택: 위젯에서 README 1.4절의 `css` 상수를 쓰려면 먼저 `packages/widgets`의 vitest가 styled-jsx 변환을 하게 합니다(41번). 지금은 이 변환이 없어 `css` 태그가 실행될 때 오류를 내고, 그 위젯의 렌더 시험이 실패합니다. 지금 위젯은 모두 템플릿 문자열을 `<style jsx>` 안에 직접 씁니다.
 40. 선택: Docusaurus 판의 첫 페이지(`apps/docs/src/pages/index.tsx`)가 학습 안내로 한 번만 이동하게 합니다(41번). 지금은 meta refresh와 클라이언트 쪽 `<Redirect>`를 함께 씁니다. JavaScript를 켠 브라우저에서는 `<Redirect>`가 주소를 `/lessons/`로 바꾸고, meta refresh가 학습 안내 문서를 한 번 더 받습니다. 41번에서 JavaScript를 켜고 22번 열었을 때 3번은 문서 요청 하나가 `net::ERR_ABORTED`로 끊겼습니다. 학습 안내는 매번 열렸습니다. 고칠 때는 meta refresh를 `<noscript>` 안에 두는 방법과 `<Redirect>`를 빼는 방법을 비교하고, JavaScript를 켠 경우와 끈 경우를 모두 확인합니다. Next.js 판 첫 페이지는 meta refresh와 링크만 씁니다.
 41. AGENTS.md의 Docusaurus styled-jsx 설명(네 가지를 함께 유지)에 `apps/docs/styled-jsx-container-queries.js`를 더합니다(42번). `babel.config.js`는 이 파일을 styled-jsx의 CSS 플러그인과 Babel 플러그인으로 함께 등록합니다. styled-jsx가 CSS를 변환하기 전에 `@container`의 조건을 숨기고, 변환한 뒤에 되돌립니다. 이 파일이 빠지면 Docusaurus 판에서 위젯의 `@container` 규칙이 깨집니다. README 1.4절에는 적었고, AGENTS.md는 학습자가 승인하면 고칩니다.
+
+42. 학습자 PC에서 다시 그린 그림의 기준값과 Autoware 수업의 기준값을 다시 만듭니다(42번, 69번, 72번). 클라우드의 Octave 8.4.0과 Scilab 2024.0.0으로 처음 만들었습니다. main을 받은 뒤 README.md 3절의 명령으로 `make_wrench_hull_fixtures.m`, `make_pure_pursuit_fixtures.m`과 69번의 스크립트 14개를 Octave 11.3.0에서 실행하고 `pnpm --filter @workspace/kinematics test`가 통과하는지 봅니다. JSON이 바뀌면 차이를 이 파일에 적습니다. `content/lessons/code/grasp_wrench_hull.m`과 `grasp_wrench_hull.sce`를 Octave 11.3.0과 Scilab 2026.1.0으로 실행해 수업 7의 출력과 비교합니다. `autoware.m`과 `autoware.sce`도 실행해 Autoware 수업의 출력과 비교합니다. 새 그림에 쓴 용어도 9번에서 함께 셉니다. 후보는 파지 품질, positive span, 파지 행렬, 외란, grasp wrench space, grasp wrench hull, least squares, residual, plateau(꼭대기), 대원(great circle), 측지선(geodesic), 위도, 경도, 쌍곡평면, 푸앵카레 원판, 클라인 원판, 전방 주시 거리(look-ahead distance), 조향각, 조향 지연, 회전 중심(center of rotation), 자전거 모델(bicycle model), 차로, 인지(perception), 위치 추정(localization), pure pursuit입니다.
+43. 학습자 PC의 WSL에서 [Autoware 계획 시뮬레이션](content/lessons/autoware.mdx#planning-simulation)을 실행합니다(72번). 수업의 명령은 Ubuntu 24.04 클라우드 컨테이너에서 확인했고 WSL에서는 아직 실행하지 않았습니다. `sudo sysctl -w net.core.rmem_max=2147483647`이 WSL에서 되는지, `xhost`가 설치되어 있는지, RViz2 창이 뜨는지 먼저 봅니다. 창이 뜨지 않으면 `docker compose logs`에서 수신 버퍼 오류를 찾습니다. 이 오류가 나도 컨테이너는 켜진 채로 남습니다. 이미지를 지운 뒤 Windows의 디스크 사용량을 줄이려면 WSL의 가상 디스크를 따로 압축해야 합니다. 이어서 [기록 프로그램](tools/autoware/README.md)으로 MPC와 pure pursuit를 한 번씩 달립니다. 가장 큰 조향각이 각각 16.0°와 19.5° 근처인지 비교합니다. 수업과 다른 명령이나 화면은 수업에 고쳐 적습니다.
 
 ## 실행 방법
 

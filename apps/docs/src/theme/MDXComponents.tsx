@@ -57,6 +57,34 @@ import { PotentialField } from "@workspace/widgets/potential-field"
 import { MpcLimits } from "@workspace/widgets/mpc-limits"
 import { LqrMpc } from "@workspace/widgets/lqr-mpc"
 import { TwoFingerGrasp } from "@workspace/widgets/two-finger-grasp"
+import { GraspWrenchHull } from "@workspace/widgets/grasp-wrench-hull"
+import { AutowareMap } from "@workspace/widgets/autoware-map"
+import { SteeringArc } from "@workspace/widgets/steering-arc"
+import { PursuitLab } from "@workspace/widgets/pursuit-lab"
+import { AutowareDrive } from "@workspace/widgets/autoware-drive"
+import { LqrStateWeights } from "@workspace/widgets/lqr-state-weights"
+import { HyperbolicDisks } from "@workspace/widgets/hyperbolic-disks"
+import { VanishingPoint } from "@workspace/widgets/vanishing-point"
+import { IouGrades } from "@workspace/widgets/iou-grades"
+import { GluedPatches } from "@workspace/widgets/glued-patches"
+import { CartLoop } from "@workspace/widgets/cart-loop"
+import { LaneSteering } from "@workspace/widgets/lane-steering"
+import { WasmBuildFiles } from "@workspace/widgets/wasm-build-files"
+import { StereoTriangles } from "@workspace/widgets/stereo-triangles"
+import { NewtonIkSteps } from "@workspace/widgets/newton-ik-steps"
+import { RangeDistribution } from "@workspace/widgets/range-distribution"
+import { DoorCorridor } from "@workspace/widgets/door-corridor"
+import { AStarSteps } from "@workspace/widgets/a-star-steps"
+import { PoleCrossing } from "@workspace/widgets/pole-crossing"
+import { LqrSpringInput } from "@workspace/widgets/lqr-spring-input"
+import { LqrCostParabola } from "@workspace/widgets/lqr-cost-parabola"
+import { MpcHorizonCost } from "@workspace/widgets/mpc-horizon-cost"
+import { SlamGraph } from "@workspace/widgets/slam-graph"
+import { BearingCompass } from "@workspace/widgets/bearing-compass"
+import {
+  PotentialStarts,
+  PotentialTraps,
+} from "@workspace/widgets/potential-traps"
 import {
   DetectAndReach,
   YoloArmScenes,
@@ -178,4 +206,30 @@ export default {
   MpcLimits,
   LqrMpc,
   TwoFingerGrasp,
+  GraspWrenchHull,
+  AutowareMap,
+  SteeringArc,
+  PursuitLab,
+  AutowareDrive,
+  LqrStateWeights,
+  HyperbolicDisks,
+  VanishingPoint,
+  IouGrades,
+  GluedPatches,
+  CartLoop,
+  LaneSteering,
+  WasmBuildFiles,
+  StereoTriangles,
+  NewtonIkSteps,
+  RangeDistribution,
+  DoorCorridor,
+  AStarSteps,
+  PoleCrossing,
+  LqrSpringInput,
+  LqrCostParabola,
+  MpcHorizonCost,
+  SlamGraph,
+  BearingCompass,
+  PotentialStarts,
+  PotentialTraps,
 }

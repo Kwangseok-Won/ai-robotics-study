@@ -118,6 +118,46 @@ test("a comment that mentions @container stays a comment", () => {
   assert.match(code, /label\.jsx-\d+\{color:red;\}/)
 })
 
+test("a quoted string that mentions @container stays as written", () => {
+  const code = compile(
+    `export function Demo() {
+      return (
+        <div className="layout">
+          <label>x</label>
+          <style jsx>{\`
+            .layout { container-type: inline-size; display: grid; }
+            .layout::before { content: "@container  wide   (min-width: 1px) {"; }
+            .layout::after { content: '@container (x) {'; }
+            @container (min-width: 640px) {
+              .layout { grid-template-columns: 1fr 1fr; }
+            }
+          \`}</style>
+        </div>
+      )
+    }`,
+    join(appDir, "src/demo-string.jsx")
+  )
+  assert.doesNotMatch(code, /styled-jsx-container-/)
+  // Both strings keep their spaces, and only the real rule is a container query.
+  assert.ok(
+    code.includes('content:\\"@container  wide   (min-width: 1px) {\\";'),
+    "the double-quoted string is unchanged"
+  )
+  assert.ok(
+    code.includes("content:'@container (x) {';"),
+    "the single-quoted string is unchanged"
+  )
+  assert.match(
+    code,
+    /@container \(min-width: 640px\)\{\.layout\.jsx-\d+\{grid-template-columns:1fr 1fr;\}\}/
+  )
+  assert.equal(
+    code.replace(/content:(\\"|')@container[^;]*;/g, "").match(/@container/g)
+      ?.length,
+    1
+  )
+})
+
 test("restore leaves text without a hidden prelude unchanged", () => {
   const css = ".a{b:c}@media (min-width:1px){.a{b:d}}"
   assert.equal(restore(css), css)

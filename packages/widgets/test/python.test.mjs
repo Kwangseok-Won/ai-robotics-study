@@ -61,6 +61,12 @@ it("computes a vector norm with the local Pyodide NumPy wheel", () => {
 // Check both the starting observation and the experiment suggested in the text.
 it.each([
   [
+    "autoware",
+    "wheels_react_late = False",
+    "Look  8.0 m ahead: 0.27 m",
+    "Look  8.0 m ahead: 0.68 m",
+  ],
+  [
     "configuration-space-topology",
     "joint_2_deg = 60",
     "A gap = -0.3112",

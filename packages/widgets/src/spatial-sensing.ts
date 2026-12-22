@@ -28,6 +28,15 @@ import {
   scanAngles,
   wallX,
 } from "@workspace/kinematics/rviz-gazebo"
+import {
+  FRONT_OVERHANG,
+  HALF_WIDTH,
+  REAR_OVERHANG,
+  WHEELBASE,
+  pursuitCurvature,
+  steerFor,
+  toCar,
+} from "@workspace/kinematics/pure-pursuit"
 import { slamDefault, slamUpdate } from "@workspace/kinematics/slam"
 import type { Experiment, Point, Stroke, Tone } from "./spatial-types"
 
@@ -85,6 +94,77 @@ const appleRay = pixelRay(
 )
 
 export const sensing = {
+  autoware: {
+    title: "같은 목표점을 보는 차의 방향",
+    target: "지도에 고정된 목표점",
+    control: "지도에서 본 차의 방향",
+    unit: "°",
+    min: -40,
+    max: 40,
+    step: 5,
+    initial: 0,
+    presets: [-30, 0, 30],
+    at(degrees) {
+      const phi = (degrees * Math.PI) / 180
+      const goal = [8, 0] as const
+      const pose = { x: 0, y: 0, phi }
+      const [ahead, left] = toCar(pose, goal)
+      const curvature = pursuitCurvature(ahead, left)
+      const steer = (steerFor(curvature) * 180) / Math.PI
+      // From metres ahead and to the left of the rear axle to the map.
+      const place = (x: number, y: number, z = 0): Point => [
+        x * Math.cos(phi) - y * Math.sin(phi),
+        x * Math.sin(phi) + y * Math.cos(phi),
+        z,
+      ]
+      const front = WHEELBASE + FRONT_OVERHANG
+      const corners = [
+        [-REAR_OVERHANG, -HALF_WIDTH],
+        [front, -HALF_WIDTH],
+        [front, HALF_WIDTH],
+        [-REAR_OVERHANG, HALF_WIDTH],
+      ] as const
+      const rim = (z: number) =>
+        line(
+          "blue",
+          ...[...corners, corners[0]].map(([x, y]) => place(x, y, z))
+        )
+      // The circle leaves the rear axle along the heading and meets the goal.
+      const turn = 2 * Math.atan2(left, ahead)
+      const arc = Array.from({ length: 25 }, (_, i): Point => {
+        const part = (turn * i) / 24
+        return Math.abs(turn) < 1e-9
+          ? place((ahead * i) / 24, 0)
+          : place(Math.sin(part) / curvature, (1 - Math.cos(part)) / curvature)
+      })
+      const sideways = (value: number, digits: number) =>
+        Math.abs(value) < 1e-9
+          ? null
+          : `${value > 0 ? "왼쪽" : "오른쪽"} ${Math.abs(value).toFixed(digits)}`
+      const aside = sideways(left, 2)
+      const wheel = sideways(steer, 1)
+      return {
+        center: [3.6, 0, 0.9],
+        radius: 6,
+        focus: [goal[0], goal[1], 0],
+        dots: [
+          { at: [0, 0, 0], tone: "violet" },
+          { at: place(ahead, 0), tone: "red", kind: "point" },
+        ],
+        strokes: [
+          rim(0),
+          rim(2.5),
+          ...corners.map(([x, y]) =>
+            line("blue", place(x, y), place(x, y, 2.5))
+          ),
+          line("slate", place(0, 0), place(8, 0)),
+          line("red", place(ahead, 0), [goal[0], goal[1], 0]),
+          line("teal", ...arc),
+        ],
+        result: `목표점은 앞 ${ahead.toFixed(2)} m, ${aside ? `${aside} m` : "정면"} · 앞바퀴 ${wheel ? `${wheel}°` : "0°"}`,
+      }
+    },
+  },
   opennav: {
     title: "선반과 카트를 돌아가는 11 m 경로",
     target: "로봇 중심을 바닥에 투영한 점",

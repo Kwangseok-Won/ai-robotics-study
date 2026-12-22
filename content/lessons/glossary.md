@@ -43,6 +43,7 @@ JJ는 용어를 대부분 영어 그대로 씁니다. 예를 들어 Kalman은 69
 
 2026년 12월 15일에 학습자 PC에서 수업 7(마찰 원뿔)의 용어 31개를 같은 아홉 자료로 셌습니다(`tools/terms/terms_counts.json`).
 아래 표에서 마찰, 접촉, 파지, 렌치에 관한 행이 그 결과입니다.
+파지 품질(grasp quality)과 positive span의 횟수는 같은 날 PC에서 문맥 검색으로 따로 셌습니다. 두 용어는 다음 집계부터 `terms_counts.json`에 들어갑니다.
 2026년 12월 18일에는 같은 방법으로 연속시간 LQR 실습의 용어 10개, LQG 실습의 용어 4개, Brown 대학교 Riccati 예제의 용어 2개를 셌습니다.
 WikiDocs 책 5942는 아직 더하지 않았습니다.
 
@@ -264,6 +265,8 @@ WikiDocs 책 5942는 아직 더하지 않았습니다.
 | line of sight                         | line of sight                | 집계하지 않았습니다. 교재의 말을 영어로 씁니다.                                                                                     |
 | internal force                        | internal force               | 집계하지 않았습니다. 영어로 쓰고, 수업 7은 "두 손가락이 서로 누르는 힘"으로 풀어 씁니다.                                            |
 | characteristic length                 | characteristic length        | 집계하지 않았습니다. 영어로 쓰고, 수업 7은 "물체의 크기를 나타내는 길이"로 풀어 씁니다.                                             |
+| grasp wrench space                    | grasp wrench space           | 집계하지 않았습니다. CS237B 노트의 이름을 영어로 쓰고, 뜻은 수업 7의 실습 6에 적습니다.                                             |
+| grasp wrench hull                     | grasp wrench hull            | 집계하지 않았습니다. convex hull처럼 영어로 쓰고, 뜻은 수업 7의 실습 6에 적습니다.                                                  |
 
 ## 수식 표기
 

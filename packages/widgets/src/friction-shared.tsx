@@ -26,6 +26,22 @@ export function fmt(value: number, digits = 2): string {
   return v.toFixed(digits)
 }
 
+/**
+ * The decimals, at least `digits` and at most `most`, that write a and b as two
+ * different numbers, so that a value just past a threshold never reads the same as
+ * the threshold. Two equal numbers get `most`.
+ */
+export function decimalsApart(
+  a: number,
+  b: number,
+  digits: number,
+  most: number
+): number {
+  let d = digits
+  while (d < most && fmt(a, d) === fmt(b, d)) d++
+  return d
+}
+
 /** An angle given in radians, written in degrees: "26.6°". */
 export function fmtDeg(radians: number, digits = 1): string {
   return `${fmt(radians / DEG, digits)}°`
@@ -409,6 +425,51 @@ export function RadioChoices<T extends string>({
   )
 }
 
+/** The playback controls of mj-shared.tsx in the look of these widgets. */
+export function Playback({ children }: { children: ReactNode }) {
+  return (
+    <div className="playback">
+      {children}
+      <style jsx>{`
+        .playback {
+          max-width: 27rem;
+          margin: 0.5rem auto 0;
+        }
+        .playback :global(.mj-row) {
+          display: flex;
+          flex-wrap: wrap;
+          gap: 0.4rem;
+        }
+        .playback :global(.mj-row button) {
+          flex: 1 1 auto;
+          min-height: 2.5rem;
+          padding: 0 0.5rem;
+          border: 1px solid var(--fr-border);
+          border-radius: 0.375rem;
+          background: transparent;
+          color: inherit;
+          font: inherit;
+          cursor: pointer;
+        }
+        .playback :global(.mj-row .mj-key) {
+          border-color: var(--fr-accent);
+          background: color-mix(in srgb, var(--fr-accent) 16%, transparent);
+          font-weight: 600;
+        }
+        .playback :global(.mj-row button:disabled) {
+          opacity: 0.55;
+          cursor: default;
+        }
+        .playback :global(input) {
+          width: 100%;
+          margin: 0.6rem 0 0;
+          accent-color: var(--fr-accent);
+        }
+      `}</style>
+    </div>
+  )
+}
+
 /* -------------------------------- Readouts -------------------------------- */
 
 /** Colours of the custom properties, for legends and verdicts. */
@@ -500,6 +561,44 @@ export function Facts({
           dd {
             margin-bottom: 0.35rem;
           }
+        }
+      `}</style>
+    </dl>
+  )
+}
+
+/** Short terms and values, one pair per line at every width. */
+export function Values({
+  items,
+}: {
+  items: readonly (readonly [string, string])[]
+}) {
+  return (
+    <dl>
+      {items.map(([term, value]) => (
+        <div key={term}>
+          <dt>{term}</dt>
+          <dd>{value}</dd>
+        </div>
+      ))}
+      <style jsx>{`
+        dl {
+          margin: 0;
+          font-variant-numeric: tabular-nums;
+        }
+        div {
+          display: flex;
+          justify-content: space-between;
+          gap: 0.75rem;
+          padding: 0.12rem 0;
+        }
+        dt {
+          color: var(--fr-muted);
+          font-weight: normal;
+        }
+        dd {
+          margin: 0;
+          font-weight: 600;
         }
       `}</style>
     </dl>

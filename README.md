@@ -1,6 +1,6 @@
 # AI 로보틱스 학습 저장소
 
-Modern Robotics(Northwestern University)와 Deep Learning(deeplearningbook.org)을 따라가는 입문자용 학습 노트입니다. 25개 수업에서 로봇 모형을 움직이고 브라우저에서 Python과 NumPy로 직접 계산할 수 있습니다. 같은 주제의 GNU Octave와 Scilab 예제도 제공합니다.
+Modern Robotics(Northwestern University)와 Deep Learning(deeplearningbook.org)을 따라가는 입문자용 학습 노트입니다. 27개 수업에서 로봇 모형을 움직이고 브라우저에서 Python과 NumPy로 직접 계산할 수 있습니다. 같은 주제의 GNU Octave와 Scilab 예제도 제공합니다.
 
 - GitHub: https://github.com/Kwangseok-Won/ai-robotics-study
 - 휴대폰에서 보기: https://kwangseok-won.github.io/ai-robotics-study/ (1.1절)
@@ -36,7 +36,7 @@ Modern Robotics(Northwestern University)와 Deep Learning(deeplearningbook.org)�
 - YOLO 객체 검출(object detection)과 로봇 팔의 역기구학(inverse kinematics): `content/lessons/yolo-robot-arm.mdx`
 - [행렬식과 그레이디언트](content/lessons/determinant-gradient.mdx)에서는 같은 점에서의 예측과 실제 변화, 2R 팔이 만들 수 있는 속도를 비교합니다.
 - [노름과 확률](content/lessons/norm-softmax.mdx)에서는 거리의 세 기준과 분류 점수의 해석을 살피고 센서 관측을 지도에 반영합니다.
-- 25개 수업의 본문에서 **MuJoCo 불러오기**를 누르면 WebAssembly 엔진이 실행됩니다. [3R 실습](content/lessons/mujoco-wasm.mdx)에서는 세 joint의 목표 각도를 바꿉니다. [YOLO 수업](https://kwangseok-won.github.io/ai-robotics-study/docusaurus/lessons/yolo-robot-arm/#mobile-rrrp-arm)에서는 저장한 검출 결과로 RRRP 팔을 움직입니다. 나머지 실습에서는 회전, 센서 관측, 충돌, 마찰과 제어를 수업의 계산과 비교합니다.
+- 27개 수업의 본문에서 **MuJoCo 불러오기**를 누르면 WebAssembly 엔진이 실행됩니다. [3R 실습](content/lessons/mujoco-wasm.mdx)에서는 세 joint의 목표 각도를 바꿉니다. [YOLO 수업](https://kwangseok-won.github.io/ai-robotics-study/docusaurus/lessons/yolo-robot-arm/#mobile-rrrp-arm)에서는 저장한 검출 결과로 RRRP 팔을 움직입니다. 나머지 실습에서는 회전, 센서 관측, 충돌, 마찰과 제어를 수업의 계산과 비교합니다.
 - [Riccati 방정식 실습](content/lessons/riccati.mdx)은 접선의 기울기에서 출발합니다. Brown 대학교의 예제에서 분모가 처음 0이 될 때 해가 어떻게 변하는지 확인합니다. 종료까지 남은 시간에 따라 제어 이득이 달라지는 이유를 살펴보고, MuJoCo로 회전 joint의 움직임을 확인합니다.
 - [극좌표 실습](content/lessons/polar-coordinates.mdx)에서는 센서가 읽은 거리와 방향을 월드 좌표로 바꾸고, 로봇의 광선이 벽에 닿는 범위를 찾습니다.
 - [원통좌표 실습](content/lessons/cylindrical-coordinates.mdx)에서는 반지름, 각도, 높이를 하나씩 고정해 좌표면을 살펴보고 MuJoCo로 RPP 로봇 팔의 속력을 측정합니다.
@@ -44,6 +44,7 @@ Modern Robotics(Northwestern University)와 Deep Learning(deeplearningbook.org)�
 - [점검 로봇의 디지털 트윈 실습](content/lessons/robot-digital-twin.mdx)에서는 원을 따라 움직이는 로봇의 위치와 진행 방향을 평면도와 두 가지 3D 보기에서 비교합니다.
 - [Gazebo에서 잰 벽이 RViz에서 어긋나는 이유](content/lessons/rviz-gazebo.mdx)에서는 센서 장착 위치를 25 cm 잘못 입력했을 때 RViz에 표시되는 벽의 위치가 어떻게 달라지는지 확인합니다. [PC 실습 안내](tools/rviz-gazebo/README.md)에 따라 ROS 2 Lyrical과 Gazebo Jetty로 같은 실험을 해 볼 수 있습니다.
 - [카트가 보이지 않으면 지나가도 될까요?](content/lessons/opennav.mdx)에서는 CVAT 주석과 CloudCompare의 Point Cloud를 Nav2 지도와 대조합니다. [PC 실습 자료](tools/opennav/README.md)로 같은 창고에서 경로를 계획할 수 있습니다.
+- [자율주행차는 앞바퀴를 얼마나 돌릴까요?](content/lessons/autoware.mdx)에서는 Autoware의 센서 데이터가 앞바퀴 각도가 되기까지를 따라갑니다. 보는 거리와 조향 지연, 바닥의 마찰을 바꾸며 모퉁이를 돕니다. [기록 프로그램](tools/autoware/README.md)으로 실제 Autoware의 주행도 직접 기록할 수 있습니다.
 - [OSQP는 두 번째 명령을 왜 바꿀까요?](content/lessons/osqp.mdx)에서는 두 입력의 비용 곡면과 논문의 성능 그래프를 살펴봅니다. [공식 패키지 검산](tools/osqp/verify.py)과 [그림 수치 추출](tools/osqp/figures.py)도 따라 할 수 있습니다.
 - [마할라노비스 거리 실습](content/lessons/mahalanobis.mdx)에서는 같은 거리에서 발견한 표지 두 개 중 어느 쪽을 지도와 연결할지 오차 타원과 3D 확률밀도로 비교합니다.
 - [비유클리드 기하 실습](content/lessons/non-euclidean.mdx)에서는 회전 joint가 지날 수 있는 경로를 고르고, 구면·평면·쌍곡평면에서 만든 삼각형의 내각 합을 비교합니다.
@@ -273,13 +274,14 @@ git config --get core.hooksPath
 
 - `pnpm lint:api`는 [Spectral](https://stoplight.io/open-source/spectral)로 문서를 검사합니다. [oasdiff](https://github.com/oasdiff/oasdiff)는 PR 기준 브랜치의 이전 계약과 비교해 호환성이 깨진 변경을 찾습니다. 첫 계약에는 비교할 이전 파일이 없습니다.
 - `pnpm test:api`는 Schemathesis로 실제 FastAPI 응답을 검사합니다. OpenSearch 연결은 모의 객체를 사용합니다. [검색 서버 실행과 오류 응답](tools/search/README.md)을 참고하세요.
+- `uv run --locked --directory tools/search fastapi dev --port 8787`을 실행하면 코드를 고칠 때마다 서버가 다시 시작됩니다. 필요한 환경 변수는 [FastAPI 명령으로 실행하기](tools/search/README.md#32-fastapi-명령으로-실행하기)에 있습니다.
 - [@hey-api/openapi-ts](https://www.npmjs.com/package/@hey-api/openapi-ts)가 생성한 타입과 [Zod](https://zod.dev/) 검증기를 사용합니다. [Ky](https://www.npmjs.com/package/ky)로 같은 출처에서만 결과를 받습니다. GitHub Pages에서는 정적 색인만 내려받습니다.
 
 ### 2.5 의존성 목록과 출처 확인
 
 **Actions → Dependency inventory → Run workflow**에서 `main`을 선택하면 잠금 파일을 바탕으로 CycloneDX와 SPDX 목록을 만들고 OSV-Scanner, Trivy, Grype로 공개 보안 공지와 대조합니다. 서명과 증명 게시는 별도로 선택합니다. [결과 읽기, Socket CLI, Cosign 검증](tools/supply-chain/README.md)에 실행 범위를 정리했습니다.
 
-현재 검색에는 OpenSearch를 사용합니다. Drizzle을 사용하는 데이터베이스 코드를 추가할 때는 [전용 ESLint 설정](packages/eslint-config/README.md)을 선택할 수 있습니다.
+현재 검색에는 OpenSearch를 사용합니다. Drizzle을 사용하는 데이터베이스 코드를 추가할 때는 [전용 ESLint 설정](packages/eslint-config/README.md)을 선택할 수 있습니다. Python 서비스에 SQL 데이터베이스를 추가하면 [Alembic](https://alembic.sqlalchemy.org/en/latest/)으로 테이블 구조의 변경 이력을 관리합니다. 지금은 SQL 데이터베이스가 없어서 설치하지 않았습니다.
 
 ### 2.6 배포본과 GitHub 릴리스
 
@@ -291,7 +293,7 @@ git config --get core.hooksPath
 
 [구면좌표 실습](https://kwangseok-won.github.io/ai-robotics-study/lessons/spherical-coordinates/#python)에서 **Python 코드 → 실행**을 누릅니다. **편집**으로 `phi_deg`를 30에서 90으로 바꾼 뒤 다시 실행하면 팔 끝의 속력이 1.0472 m/s에서 2.0944 m/s로 바뀝니다. 수정 내용은 페이지를 새로고침하면 사라집니다.
 
-25개 수업의 Python 예제는 모두 `import numpy as np`로 [NumPy](https://numfocus.org/project/numpy)를 불러옵니다. 여기서 `np`는 NumPy의 짧은 이름입니다. 예를 들어 `print(np.linalg.norm([3, 4]))`를 추가하면 길이 `5.0`이 출력됩니다.
+27개 수업의 Python 예제는 모두 `import numpy as np`로 [NumPy](https://numfocus.org/project/numpy)를 불러옵니다. 여기서 `np`는 NumPy의 짧은 이름입니다. 예를 들어 `print(np.linalg.norm([3, 4]))`를 추가하면 길이 `5.0`이 출력됩니다.
 
 처음 실행할 때 같은 사이트에서 [Pyodide](https://pyodide.org/en/stable/) 314.0.8과 실행용 모듈 약 13.5 MB를 받습니다. NumPy를 가져오는 코드에는 NumPy 2.4.6 약 3 MB가 추가됩니다. 합계는 HTTP 압축 전 약 16.5 MB입니다. 각 실행은 브라우저의 새 Web Worker에서 시작합니다. **중지**를 누르거나 코드를 접으면 실행이 끝납니다. 실행 시간은 10초, 출력 한도는 32 KiB입니다. 대화형 입력과 추가 패키지 설치는 제공하지 않습니다. 신뢰하는 코드만 실행하세요. JavaScript가 꺼져 있으면 코드 원문만 읽을 수 있습니다.
 
@@ -305,9 +307,9 @@ git config --get core.hooksPath
 
 ### 2.9 Babylon.js와 CesiumJS로 작업장과 지구에서 같은 점 찾기
 
-25개 수업에서 **평면도 → Babylon.js → CesiumJS** 순으로 보기를 바꿔 보세요. 주황색으로 표시한 대상의 위치를 세 화면에서 비교할 수 있습니다.
+27개 수업에서 **평면도 → Babylon.js → CesiumJS** 순으로 보기를 바꿔 보세요. 주황색으로 표시한 대상의 위치를 세 화면에서 비교할 수 있습니다.
 
-1. [3R 팔 수업](https://kwangseok-won.github.io/ai-robotics-study/lessons/forward-kinematics-3r/#spatial)을 비롯한 24개 수업의 공간 실습은 `#spatial`에서 열립니다. 3R 팔의 둘째 joint를 45°로 맞추면 주황색 점으로 표시한 End-effector는 원점에서 동쪽으로 1.4595 m, 북쪽으로 1.3763 m 떨어져 있습니다. [Python 실행 결과](https://kwangseok-won.github.io/ai-robotics-study/lessons/forward-kinematics-3r/#python)와 대조해 보세요.
+1. [3R 팔 수업](https://kwangseok-won.github.io/ai-robotics-study/lessons/forward-kinematics-3r/#spatial)을 비롯한 26개 수업의 공간 실습은 `#spatial`에서 열립니다. 3R 팔의 둘째 joint를 45°로 맞추면 주황색 점으로 표시한 End-effector는 원점에서 동쪽으로 1.4595 m, 북쪽으로 1.3763 m 떨어져 있습니다. [Python 실행 결과](https://kwangseok-won.github.io/ai-robotics-study/lessons/forward-kinematics-3r/#python)와 대조해 보세요.
 2. [점검 로봇 실습](https://kwangseok-won.github.io/ai-robotics-study/lessons/robot-digital-twin/#views)은 `#views`에서 열립니다. **10초**를 눌러 보세요. 로봇은 출발점에서 동쪽으로 20 m, 북쪽으로 20 m 이동한 위치에 있고 정면은 북쪽을 향합니다.
 
 모든 실습에서 가상 작업장의 원점은 동경 127°, 북위 37°, WGS84 타원체 높이 0 m입니다. 원점에서 동쪽(E), 북쪽(N), 위쪽(U)을 양의 방향으로 삼고 각 축의 좌표를 미터 단위로 표시합니다. 이를 ENU 좌표계라고 합니다. CesiumJS에서 **지구 전체**를 누르면 작업장의 원점이 표시됩니다. 실제 센서, 위치 권한이나 Cesium ion 토큰은 필요 없습니다.
@@ -343,7 +345,7 @@ SCILAB="C:/Program Files/scilab-2026.1.0/bin/WScilex-cli.exe"
 
 그림을 PNG로 저장하는 스크립트는 `octave-cli.exe` 대신 같은 폴더의 `octave.exe`로 실행하고 `--no-gui`를 붙입니다. 2026-12-04 점검에서 `octave-cli.exe`로는 보이지 않는 figure를 저장하지 못했습니다(4.4).
 
-테스트의 기준값을 다시 만들 때는 저장소 루트에서 다음을 실행합니다. `packages/kinematics/fixtures`의 `fk_planar_3r.json`, `matrix_exp.json`, `camera.json`, `yolo_arm.json`, `cspace.json`, `friction.json`이 새로 써집니다. 이 PC에서 `make_cspace_fixtures.m`은 2분쯤, `make_friction_fixtures.m`은 30초쯤 걸립니다. 기준값은 이 PC의 Octave 11.3.0으로만 만듭니다. 클라우드에 설치되는 Octave 8.4.0은 일부 값을 잘못 기록합니다(4.4).
+테스트의 기준값을 다시 만들 때는 저장소 루트에서 다음을 실행합니다. `packages/kinematics/fixtures`의 `fk_planar_3r.json`, `matrix_exp.json`, `camera.json`, `yolo_arm.json`, `cspace.json`, `friction.json`, `wrench-hull.json`이 새로 써집니다. 이 PC에서 `make_cspace_fixtures.m`은 2분쯤, `make_friction_fixtures.m`은 30초쯤 걸립니다. 기준값은 이 PC의 Octave 11.3.0으로만 만듭니다. 클라우드에 설치되는 Octave 8.4.0은 일부 값을 잘못 기록합니다(4.4).
 
 ```bash
 "$OCTAVE" --no-gui --quiet packages/kinematics/fixtures/make_fixtures.m
@@ -352,14 +354,25 @@ SCILAB="C:/Program Files/scilab-2026.1.0/bin/WScilex-cli.exe"
 "$OCTAVE" --no-gui --quiet packages/kinematics/fixtures/make_yolo_arm_fixtures.m
 "$OCTAVE" --no-gui --quiet packages/kinematics/fixtures/make_cspace_fixtures.m
 "$OCTAVE" --no-gui --quiet packages/kinematics/fixtures/make_friction_fixtures.m
+"$OCTAVE" --no-gui --quiet packages/kinematics/fixtures/make_wrench_hull_fixtures.m
 "$OCTAVE" --no-gui --quiet packages/kinematics/fixtures/make_cart_lqr_fixtures.m
 "$OCTAVE" --no-gui --quiet packages/kinematics/fixtures/make_lqg_fixtures.m
 pnpm test
 ```
 
+`make_wrench_hull_fixtures.m`은 수업 7 실습 6의 파지 160가지에서 convex hull의 부피와 외란을 버티는 힘을 `convhulln`과 `glpk`로 구합니다. 숫자를 `%.17g`로 직접 쓰므로 `jsonencode`의 문제를 받지 않습니다. 결과는 `packages/kinematics/fixtures/wrench-hull.json`에 기록합니다. 지금 파일은 클라우드의 Octave 8.4.0으로 만들었습니다. 이 PC에서 다시 만들어 비교합니다(HANDOFF.md 다음 단계 42번).
+
 `make_cart_lqr_fixtures.m`은 Octave의 `control` 패키지로 두 이득을 구합니다. Modern Robotics의 `MatrixExp3`로 막대 끝의 방향도 확인합니다. 결과는 `packages/kinematics/fixtures/cart-lqr.json`에 기록합니다.
 
 `make_lqg_fixtures.m`은 측정값, 센서 표준편차, 입력 가중치를 바꾼 30가지 경우를 최소제곱법으로 풉니다. Modern Robotics의 `EulerStep`으로 다음 각도 오차를 구합니다. 결과는 `packages/kinematics/fixtures/lqg.json`에 기록합니다.
+
+원문의 그림을 계산해서 다시 그린 실습과 자율주행 자동차 수업의 기준값은 다음 명령으로 만듭니다. 결과는 같은 폴더의 JSON 파일에 기록합니다. 예를 들어 `make_newton_ik_fixtures.m`은 `newton-ik.json`을 씁니다. 숫자를 `%.17g`로 직접 쓰므로 `jsonencode`의 문제를 받지 않습니다. 지금 파일은 클라우드의 Octave 8.4.0으로 만들었습니다. 이 PC에서 다시 만들어 비교합니다(HANDOFF.md 다음 단계 42번).
+
+```bash
+for name in bearing door_corridor glued_patches graph_search hyperbolic_disks iou_shift lqr_figures newton_ik pole_crossing potential_traps pure_pursuit range_distribution slam_graph stereo_triangles vanishing_point; do
+  "$OCTAVE" --no-gui --quiet "packages/kinematics/fixtures/make_${name}_fixtures.m"
+done
+```
 
 ### 3.1 수업 4의 Python 예제(`apps/yolo-arm`)
 
@@ -387,10 +400,11 @@ uv --directory apps/yolo-arm run --group detect yolo-arm
 
 [LQR과 MPC](content/lessons/lqr-mpc.mdx)와 [Riccati 방정식](content/lessons/riccati.mdx)에서 **MuJoCo 불러오기 → 표와 그래프로 차이 비교**를 누르세요. TanStack Table은 주요 시점, TanStack Charts는 전체 시간에 걸친 차이를 보여 줍니다. **전체 101행 보기** 또는 **전체 201행 보기**를 누르면 AG Grid Community로 0.01초 간격의 값을 검색하고 정렬할 수 있습니다.
 
-이 실습을 수정할 때 Codex는 [프로젝트 스킬](.agents/skills), Claude Code는 [같은 지침](.claude/skills)을 사용할 수 있습니다. 필요한 스킬 이름을 요청에 넣어도 됩니다.
+이 실습이나 검색 API를 수정할 때 Codex는 [프로젝트 스킬](.agents/skills), Claude Code는 [같은 지침](.claude/skills)을 사용할 수 있습니다. 필요한 스킬 이름을 요청에 넣어도 됩니다.
 
 - `tanstack-table-charts`는 `pnpm install`로 설치한 Table과 Charts 버전의 개발 문서를 찾습니다. pnpm이 두 패키지의 스킬을 연결할지 묻는 경우에도 프로젝트 스킬은 그대로 쓸 수 있습니다. 설치 폴더에 있는 문서를 직접 참조합니다.
 - `ag-dev`는 Community 기능 구현과 검증을 안내합니다. `ag-update`는 버전 변경에 앞서 영향 범위를 조사합니다. [원본과 프로젝트용 수정 범위](third_party/ag-grid-skills/NOTICE.md)를 참고하세요.
+- `fastapi`는 잠금 파일에 적힌 버전의 FastAPI가 함께 배포하는 [공식 지침](https://fastapi.tiangolo.com/ai-development/)을 찾습니다. 기존 코드를 새 버전에 맞출 때 읽는 업그레이드 안내도 그 안에 있습니다. "fastapi 스킬의 업그레이드 안내로 검색 API를 검토해 줘"처럼 요청합니다.
 
 어떤 에이전트를 쓰든 규칙은 AGENTS.md 하나를 따릅니다. Claude Code는 CLAUDE.md를 거쳐 AGENTS.md를 읽고, Codex는 AGENTS.md를 직접 읽습니다. 새 대화를 시작하면 먼저 "HANDOFF.md를 읽고 이어서 진행해 줘"라고 하면 됩니다.
 

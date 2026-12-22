@@ -97,10 +97,20 @@ caddy run --config tools/search/Caddyfile
 export LESSON_INDEX="$PWD/apps/web/out/lesson-search.json"
 uv run --locked --no-dev --directory tools/search gunicorn \
   --bind 127.0.0.1:8787 --workers 2 --worker-class asgi --no-control-socket \
-  'api:create_app()'
+  api:app
 ```
 
-두 실행 방식은 같은 포트를 사용합니다. 한 번에 하나만 실행합니다.
+### 3.2 FastAPI 명령으로 실행하기
+
+코드를 고치면서 바로 확인할 때는 [FastAPI CLI](https://fastapi.tiangolo.com/fastapi-cli/)를 씁니다. 앱의 위치 `api:app`은 [pyproject.toml](pyproject.toml)의 `[tool.fastapi]`에 적어 두었습니다. 3.1의 환경 변수를 설정한 창에서 실행합니다.
+
+```bash
+uv run --locked --directory tools/search fastapi dev --port 8787
+```
+
+`fastapi dev`는 코드가 바뀌면 서버를 다시 시작합니다. 수정하지 않고 실행만 할 때는 `dev`를 `run`으로 바꾸고 `--host 127.0.0.1`을 붙입니다. 세 실행 방식의 앱은 같습니다. 시작할 때 접속 정보와 색인 파일을 한 번 읽고, 빠진 값이 있으면 서버가 시작되지 않습니다.
+
+세 방식이 같은 포트를 사용하므로 한 번에 하나만 실행합니다.
 
 ## 4. 검색 API 계약과 검사
 
@@ -125,3 +135,7 @@ pnpm generate:api
 pnpm lint:api
 pnpm test:api
 ```
+
+테스트에서는 `app.dependency_overrides[load_lessons]`로 예제 검색 결과를 넣습니다. 색인은 서버가 시작할 때 읽으므로 `with TestClient(app) as client:` 안에서 요청합니다.
+
+AI 에이전트에게 맡길 때는 `fastapi` 스킬을 사용합니다. 이 스킬은 [Develop with AI](https://fastapi.tiangolo.com/ai-development/)의 안내에 따라 설치된 FastAPI 패키지에 들어 있는 공식 지침을 찾아 읽게 합니다.

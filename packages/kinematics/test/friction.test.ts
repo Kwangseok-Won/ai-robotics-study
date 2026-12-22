@@ -460,7 +460,7 @@ describe("pyramid approximations", () => {
     }
   })
 
-  it("gives the weights of the lesson example", () => {
+  it("gives the weights of a hand-checked example", () => {
     const { mu, f, k, sum } = fixture.weightsExample
     const mine = pyramidWeights(f, mu)
     expect(mine).not.toBeNull()
@@ -554,6 +554,14 @@ describe("positive span", () => {
   })
 
   it("gives an offset planar hull zero radius in either winding order", () => {
+    // The plane x + y + z = 1 through three unit points.
+    const triangle: Vec3[] = [
+      [1, 0, 0],
+      [0, 1, 0],
+      [0, 0, 1],
+    ]
+    expect(positivelySpans3(triangle)).toBe(false)
+    expect(hullBallRadius3(triangle)).toBe(0)
     const square: Vec3[] = [
       [0, 0, 1],
       [1, 0, 1],
