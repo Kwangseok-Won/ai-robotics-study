@@ -4,20 +4,31 @@ import { loadPyodide } from "./pyodide.mjs"
 import { countDownloads } from "./python-downloads.mjs"
 import { loadLessonPackages } from "./python-packages.mjs"
 
-// A tab left open since before this message existed starts an unnamed worker
-// and would take the message for a failure.
-if (self.name) {
-  countDownloads(self, (bytes) => self.postMessage({ type: "loading", bytes }))
-}
+// Pyodide only logs a failed download of its WebAssembly file and then waits
+// forever.
+const failedDownload = new Promise((_, fail) =>
+  countDownloads(
+    self,
+    (bytes) => {
+      // A tab left open since before this message existed starts an unnamed
+      // worker and would take the message for a failure.
+      if (self.name) self.postMessage({ type: "loading", bytes })
+    },
+    fail
+  )
+)
 
 self.onmessage = async ({ data: source }) => {
   let python
   try {
-    python = await loadPyodide({
-      indexURL: new URL("./", import.meta.url).href,
-      // These arithmetic lessons do not need access to browser globals.
-      jsglobals: Object.create(null),
-    })
+    python = await Promise.race([
+      loadPyodide({
+        indexURL: new URL("./", import.meta.url).href,
+        // These arithmetic lessons do not need access to browser globals.
+        jsglobals: Object.create(null),
+      }),
+      failedDownload,
+    ])
     await loadLessonPackages(python, source)
     python.setStdin({ error: true })
   } catch {

@@ -1,6 +1,6 @@
 import { readFileSync } from "node:fs"
 import { createRequire } from "node:module"
-import { beforeAll, expect, it } from "vitest"
+import { beforeAll, expect, it, vi } from "vitest"
 import { readNumpyWheel, wheelDirectory } from "../scripts/pyodide-wheel.mjs"
 import { countDownloads } from "../src/python-downloads.mjs"
 import { loadLessonPackages } from "../src/python-packages.mjs"
@@ -53,38 +53,69 @@ it("lets the browser hand over the NumPy wheel part by part", async () => {
   expect(requests).toMatchObject([{ name: "numpy", checkIntegrity: false }])
 })
 
-it("reports every downloaded part and keeps the response intact", async () => {
-  // The smallest WebAssembly module, sent in two parts.
-  const parts = [
-    [0x00, 0x61, 0x73, 0x6d],
-    [0x01, 0x00, 0x00, 0x00],
-  ]
-  const scope = {
-    async fetch(name) {
-      if (name === "missing") return new Response("Not found", { status: 404 })
-      if (name === "empty") return new Response(null, { status: 204 })
-      return new Response(
+// The smallest WebAssembly module, sent in two parts.
+const wasmParts = [
+  new Uint8Array([0x00, 0x61, 0x73, 0x6d]),
+  new Uint8Array([0x01, 0x00, 0x00, 0x00]),
+]
+
+it("reports every downloaded part and leaves the response alone", async () => {
+  const responses = {
+    module: new Response(
+      new ReadableStream({
+        start(controller) {
+          for (const part of wasmParts) controller.enqueue(part)
+          controller.close()
+        },
+      }),
+      { headers: { "content-type": "application/wasm" } }
+    ),
+    text: new Response("NumPy"),
+    empty: new Response(null, { status: 204 }),
+  }
+  const scope = { fetch: async (name) => responses[name] }
+  const reports = []
+  const fail = vi.fn()
+  countDownloads(scope, (bytes) => reports.push(bytes), fail)
+
+  // Chrome keeps compiled WebAssembly only for a response of its own.
+  const module = scope.fetch("module")
+  expect(await module).toBe(responses.module)
+  expect(await WebAssembly.compileStreaming(module)).toBeInstanceOf(
+    WebAssembly.Module
+  )
+  await vi.waitFor(() => expect(reports).toEqual([4, 8]))
+  // The count goes on from file to file.
+  expect(await (await scope.fetch("text")).text()).toBe("NumPy")
+  await vi.waitFor(() => expect(reports).toEqual([4, 8, 13]))
+  expect((await scope.fetch("empty")).body).toBeNull()
+  expect(fail).not.toHaveBeenCalled()
+})
+
+it.each([
+  ["a lost connection", () => Promise.reject(new TypeError("offline"))],
+  ["a missing file", async () => new Response("Not found", { status: 404 })],
+  [
+    "a download that breaks off",
+    async () =>
+      new Response(
         new ReadableStream({
           start(controller) {
-            for (const part of parts) controller.enqueue(new Uint8Array(part))
-            controller.close()
+            controller.enqueue(wasmParts[0])
           },
-        }),
-        { headers: { "content-type": "application/wasm" } }
-      )
-    },
-  }
-  const reports = []
-  countDownloads(scope, (bytes) => reports.push(bytes))
-  const module = await WebAssembly.compileStreaming(scope.fetch("module"))
-  expect(module).toBeInstanceOf(WebAssembly.Module)
-  expect(reports).toEqual([4, 8])
-
-  const missing = await scope.fetch("missing")
-  expect([missing.status, await missing.text()]).toEqual([404, "Not found"])
-  expect((await scope.fetch("empty")).body).toBeNull()
-  // The count goes on from file to file.
-  expect(reports).toEqual([4, 8, 17])
+          pull(controller) {
+            controller.error(new TypeError("connection closed"))
+          },
+        })
+      ),
+  ],
+])("reports %s", async (_, download) => {
+  const scope = { fetch: download }
+  const fail = vi.fn()
+  countDownloads(scope, () => {}, fail)
+  // Pyodide's own request may fail or succeed. The page hears about it anyway.
+  await scope.fetch("pyodide.asm.wasm").catch(() => {})
+  await vi.waitFor(() => expect(fail).toHaveBeenCalledOnce())
 })
 
 function run(source) {
