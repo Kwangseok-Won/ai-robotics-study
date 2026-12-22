@@ -128,6 +128,9 @@ description: 수업을 만들 때 참고한 사이트를 도메인별로 모으�
 - [라그랑주 역학 수업](/lessons/lagrangian-mechanics)은 Modern Robotics 8장의 첫머리와 [8.1절 271\~282쪽](https://hades.mech.northwestern.edu/images/7/7f/MR.pdf#page=289)을 따릅니다. 2017년 5월 공개본과 2019년 12월 개정판을 낱말 단위로 비교했습니다. 8.1절의 PDF 쪽은 두 판이 같고, 인쇄된 쪽은 개정판이 2쪽 작습니다. joint의 마찰은 314쪽, End-effector가 미는 힘은 315쪽, 제어기는 429쪽 식 (11.35)와 432쪽 식 (11.37)에서 가져왔습니다. End-effector에서 느껴지는 무게는 281쪽 식 (8.21)이고, 이 무게의 타원은 282쪽에 있습니다. 그림 8.2는 출처를 적고 원본을 실었습니다.
   - 277쪽 식 (8.14)의 왼쪽 $\mathcal K(\theta)$는 $\mathcal K(\theta,\dot\theta)$입니다. [2017년판 정오표](https://hades.mech.northwestern.edu/index.php/Modern_Robotics_Errata,_First_Edition_Version_1)에 있고 개정판에서는 고쳤습니다.
   - 433쪽은 $\dot M-2C$의 성질을 Proposition 8.1.2라고 부릅니다. 맞는 이름은 8.1.2절에 있는 Proposition 8.1입니다. 두 판이 모두 같고 정오표에는 없습니다.
+
+  ![팔꿈치를 90도로 굽힌 두 링크 팔이 세 번 그려져 있습니다. joint 1만 돌면 끝점의 가속도가 joint 1을, joint 2만 돌면 joint 2를 향합니다. 둘 다 돌면 두 가속도에 코리올리 가속도가 아래로 더해집니다.](../../packages/widgets/src/modern-robotics/figure-8-2.webp "figure:8.2")
+
 - [Practice Exercises for Modern Robotics](https://hades.mech.northwestern.edu/images/e/ef/MR_practice_exercises.pdf#page=59)(2018년 12월 6일, 108쪽)에서는 문제 8.1을 혼자 풀 문제로 소개합니다. 문제는 55쪽, 풀이는 62쪽에서 시작합니다. 출처를 적으면 원본 내용을 다시 쓸 수 있습니다.
   - 63쪽 풀이 8.1(h)는 $\theta_1=0$일 때 End-effector의 위치를 $(0,\theta_2)$로 적었습니다. $(\theta_2,0)$이 맞고, 그 아래의 행렬은 바르게 적혀 있습니다.
   - 67쪽 풀이 8.9의 위치 에너지에는 중력가속도가 빠져 있고 $\frac12$이 잘못 붙어 있습니다. 68쪽과 71쪽의 풀이 8.11에도 틀린 행렬 이름과 빠진 항이 있지만, 마지막 토크는 식 (8.9)와 같습니다.
