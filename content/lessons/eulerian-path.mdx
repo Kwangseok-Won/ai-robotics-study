@@ -34,7 +34,7 @@ description: 다리를 한 번씩 건너 보고, 홀수를 세어 그런 길이 
 | 8개  | 4, 4, 5, 3           | 두 곳     | 두 섬을 양 끝으로 둠   |
 | 9개  | 4, 4, 6, 4           | 없음      | 어디서 출발해도 돌아옴 |
 
-모든 엣지를 꼭 한 번씩 지나는 길을 **오일러 경로**(Eulerian path)라고 합니다. 출발한 노드에서 끝나면 **오일러 회로**(Eulerian circuit)입니다. 같은 노드는 여러 번 지나도 됩니다. 그런 길이 있는지는 차수가 홀수인 노드를 세어 판정합니다. 줄여서 홀수인 노드라고 하겠습니다. 규칙은 [영문 위키백과 Eulerian path의 Properties 절](https://en.wikipedia.org/w/index.php?title=Eulerian_path&oldid=1388275772#Properties)에 있습니다.
+모든 엣지를 꼭 한 번씩 지나는 길을 **오일러 경로**(Eulerian path)라고 합니다. 한붓그리기가 이 길을 찾는 놀이입니다. 연필을 떼지 않고 모든 선을 한 번씩만 긋습니다. 출발한 노드에서 끝나면 **오일러 회로**(Eulerian circuit)입니다. 같은 노드는 여러 번 지나도 됩니다. 그런 길이 있는지는 차수가 홀수인 노드를 세어 판정합니다. 줄여서 홀수인 노드라고 하겠습니다. 규칙은 [영문 위키백과 Eulerian path의 Properties 절](https://en.wikipedia.org/w/index.php?title=Eulerian_path&oldid=1388275772#Properties)에 있습니다.
 
 - 홀수인 노드가 없으면 오일러 회로가 있습니다. 어느 노드에서 출발해도 됩니다.
 - 홀수인 노드가 둘이면 하나에서 출발해 다른 하나에서 끝나는 오일러 경로가 있습니다.
@@ -127,7 +127,7 @@ T자 갈림길의 차수는 3입니다. 그래서 건물에는 홀수인 갈림�
 
 이번에는 칸이 노드이고 맞닿은 두 칸 사이가 엣지입니다. 모든 노드를 꼭 한 번씩 지나는 길을 **해밀턴 경로**(Hamiltonian path)라고 합니다. 마지막 노드에서 출발한 노드로 곧바로 돌아와 닫히면 **해밀턴 회로**(Hamiltonian cycle)입니다. 지나지 않은 엣지가 남아도 됩니다.
 
-|                     | 오일러 경로          | 해밀턴 경로                     |
+| 구분                | 오일러 경로          | 해밀턴 경로                     |
 | ------------------- | -------------------- | ------------------------------- |
 | 한 번씩 지나는 것   | 엣지(다리, 복도)     | 노드(칸, 방)                    |
 | 다시 지나도 되는 것 | 노드                 | 없음                            |
@@ -333,6 +333,50 @@ $s/v$는 처음부터 끝까지 최고 속력으로 달리는 시간이고, $v/a
 
 시뮬레이션의 시간 간격은 0.005초이고 implicitfast 적분법을 씁니다. 로봇의 몸은 한 변이 0.2 m이고 작은 칸의 한 변은 0.3 m입니다.
 
+## Python으로 직접 실행하기
+
+**Python 코드**를 펼치고 **실행**을 누릅니다. 글자 두 개가 다리 하나입니다. `"NW"`는 북쪽(N)과 서쪽 섬(W)을 잇는 다리입니다. 프로그램은 먼저 땅마다 다리를 셉니다. 네 곳이 모두 홀수(odd)이므로 다리 7개를 한 번씩 건너는 길이 없다고 답합니다.
+
+**편집**을 누르고 `extra_bridges = []`를 `extra_bridges = ["NS"]`로 바꿔 다시 실행합니다. 북쪽과 남쪽을 잇는 다리가 생기면 홀수인 곳은 서쪽 섬과 동쪽 섬만 남습니다. 프로그램이 찾은 길은 W에서 출발해 다리 8개를 모두 건너고 E에서 끝납니다. `extra_bridges = ["NS", "WE"]`로 바꾸면 다리 9개를 모두 건너고 출발한 곳으로 돌아옵니다.
+
+```python title="content/lessons/code/eulerian-path.py"
+# Count the bridges at each place, then walk over every bridge once.
+import numpy as np
+
+extra_bridges = []  # Try ["NS"], then ["NS", "WE"]
+bridges = ["NW", "NW", "SW", "SW", "NE", "SE", "WE"] + extra_bridges
+
+# North bank, south bank, west island, east island
+places = "NSWE"
+unused = np.zeros((4, 4), dtype=int)
+for a, b in bridges:
+    i, j = places.index(a), places.index(b)
+    unused[i, j] += 1
+    unused[j, i] += 1
+
+degree = unused.sum(axis=1)
+odd = np.flatnonzero(degree % 2)
+for place, count in zip(places, degree):
+    print(f"{place}: {count} bridges,", "odd" if count % 2 else "even")
+
+if len(odd) > 2:
+    print("No walk uses every bridge once")
+else:
+    # Walk on while a bridge is left here. At a dead end, write down the
+    # place and step back until a place with an unused bridge comes up.
+    trail, walk = [odd[0] if len(odd) else 0], []
+    while trail:
+        here = trail[-1]
+        if unused[here].any():
+            there = np.flatnonzero(unused[here])[0]
+            unused[here, there] -= 1
+            unused[there, here] -= 1
+            trail.append(there)
+        else:
+            walk.append(places[trail.pop()])
+    print(f"All {len(walk) - 1} bridges:", "-".join(walk[::-1]))
+```
+
 ## GNU Octave와 Scilab으로 확인하기
 
 실습 3의 고리 복도를 계산합니다. `A`에는 두 갈림길을 잇는 복도의 수를, `dist`에는 가장 짧은 거리를 적습니다. `A`의 한 줄을 더하면 그 갈림길의 차수입니다. `for k` 반복문은 갈림길 `k`를 거쳐 가는 길이 더 짧으면 거리를 고칩니다. 홀수인 갈림길을 짝짓는 세 가지 방법을 비교해 순찰 길의 길이를 출력합니다.
@@ -516,7 +560,7 @@ $20-1=19$곳을 잇습니다. 길은 $4ND=4\times20\times0.25=20$ m입니다. �
 
 - [영문 위키백과, Eulerian path](https://en.wikipedia.org/w/index.php?title=Eulerian_path&oldid=1388275772). 판정 규칙과 두 알고리즘을 확인했습니다. 이 글은 오일러 경로를 trail이라고도 부릅니다. 이 분야에서 path는 노드를 다시 지나지 않는 길을 뜻할 때가 많습니다.
 - [Discrete Mathematics: An Open Introduction 2판 4.4절](https://discrete.openmathbooks.org/dmoi2/sec_paths.html). 그림과 연습문제 11개로 차수를 세어 보기에 좋습니다. 본문은 해밀턴 경로를 찾는 문제가 컴퓨터로 풀기에 너무 어렵다고 적었는데, 모든 그래프에 통하는 빠른 방법이 알려지지 않았다는 뜻입니다. 6번 풀이는 노드 $n$개가 서로 모두 이어진 그래프에 언제나 해밀턴 회로가 있다고 하지만, 노드가 둘이면 회로를 만들 수 없습니다. [4판 2.4절](https://discrete.openmathbooks.org/dmoi4/sec_gt-paths.html)은 너무 어렵다는 문장에 "in general"(일반적으로)을 더했고, 6번 풀이는 싣지 않았습니다. 이름도 Euler trail로 바꿨습니다.
-- [Applied Discrete Structures 9.4절](<https://math.libretexts.org/Bookshelves/Combinatorics_and_Discrete_Mathematics/Applied_Discrete_Structures_(Doerr_and_Levasseur)/09%3A_Graph_Theory/9.04%3A_Traversals-_Eulerian_and_Hamiltonian_Graphs>). 오일러 정리의 증명과 그레이 코드 다이얼을 참고했습니다. 연습문제 9는 리그전(round-robin tournament)의 결과를 나타낸 그래프에 언제나 해밀턴 회로가 있음을 보이라고 합니다. 언제나 있는 것은 해밀턴 경로입니다. 같은 쪽의 답도 경로만 증명합니다.
+- [Applied Discrete Structures 9.4절](<https://math.libretexts.org/Bookshelves/Combinatorics_and_Discrete_Mathematics/Applied_Discrete_Structures_(Doerr_and_Levasseur)/09%3A_Graph_Theory/9.04%3A_Traversals-_Eulerian_and_Hamiltonian_Graphs>). 오일러 정리의 증명과 그레이 코드 다이얼을 참고했습니다. 연습문제 2는 한붓그리기 문제입니다. 연습문제 9는 리그전(round-robin tournament)의 결과를 나타낸 그래프에 언제나 해밀턴 회로가 있음을 보이라고 합니다. 언제나 있는 것은 해밀턴 경로입니다. 같은 쪽의 답도 경로만 증명합니다.
 - [Modern Robotics 10.2.3절 강의 영상](https://modernrobotics.northwestern.edu/nu-gm-book-resource/10-2-3-graphs-and-trees/). 로봇이 움직일 수 있는 공간을 그래프로 나타내는 방법을 설명합니다. 영상의 트리는 뿌리 노드에서 뻗어 나가는, 방향이 있는 그래프입니다. 이 수업의 트리에는 방향이 없습니다.
 - [영문 위키백과, Gray code](https://en.wikipedia.org/w/index.php?title=Gray_code&oldid=1390039053). 그레이 코드를 만들고 되돌리는 계산을 확인했습니다.
 - [MIT 2.12 Introduction to Robotics 2장](https://ocw.mit.edu/courses/2-12-introduction-to-robotics-fall-2005/9158f91fc935aae58345446fc110f6e7_chapter2.pdf#page=14) 14\~16쪽. 엔코더의 구조와 절대 엔코더가 필요한 까닭을 설명합니다.

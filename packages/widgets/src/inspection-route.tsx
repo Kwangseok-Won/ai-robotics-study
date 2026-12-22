@@ -364,8 +364,8 @@ export function InspectionRoute() {
         .odd .count {
           fill: var(--fr-slip);
         }
-        .paired .count {
-          fill: var(--fr-stick);
+        .picked .count {
+          fill: currentColor;
         }
         .verdict {
           min-height: 3.9rem;

@@ -72,7 +72,12 @@ it.each([
     "after one step 9.89 J\nOver the top at 4.40 s",
     "Always between 9.29 and 10.37 J",
   ],
-  // eulerian-path
+  [
+    "eulerian-path",
+    'extra_bridges = ["NS"]',
+    "No walk uses every bridge once",
+    "All 8 bridges: W-N-S-W-N-E-S-W-E",
+  ],
   [
     "flow-descriptions",
     "width_end = 3.0",

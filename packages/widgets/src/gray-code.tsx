@@ -116,7 +116,7 @@ export function GrayCode() {
             aria-label={`로봇 팔은 ${angle}도, 엔코더가 읽은 코드는 ${bits.join("")}, 그 뜻은 ${readAngle}도`}
           >
             {Array.from({ length: SECTORS }, (_, k) => {
-              const middle = at(153, sectorMiddle(k, TRACKS))
+              const [x, y] = at(153, sectorMiddle(k, TRACKS))
               return (
                 <g key={k}>
                   {codeAt(k, TRACKS, code).map((bit, ring) => (
@@ -128,8 +128,8 @@ export function GrayCode() {
                   ))}
                   <text
                     className={k === read ? "read" : ""}
-                    x={middle[0]}
-                    y={svgNum(middle[1] + 5)}
+                    x={svgNum(x + 8 * Math.sign(x - 180))}
+                    y={svgNum(y + 5)}
                     textAnchor="middle"
                   >
                     {codeAt(k, TRACKS, code).join("")}
