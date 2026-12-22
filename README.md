@@ -437,6 +437,8 @@ codex    # Codex CLI
 
 VS Code의 Claude Code 확장이나 Codex 앱에서 이 폴더를 열어도 됩니다.
 
+이 PC의 Claude Code는 자동 모드(auto mode)로 시작합니다. 2026-12-22에 사용자 설정 `C:\Users\user\.claude\settings.json`의 `permissions.defaultMode`를 `auto`로 정했습니다. 위험한 작업은 막히고 나머지는 묻지 않고 실행됩니다. VS Code 확장은 마지막으로 고른 모드를 먼저 씁니다. 다른 모드로 시작하면 입력창 아래의 모드 표시에서 Auto를 한 번 고릅니다([공식 문서](https://code.claude.com/docs/en/permission-modes#switch-permission-modes)).
+
 ### 4.3 휴대폰에서 이 PC에 맡기기(Claude Code 원격 제어)
 
 Octave, Scilab 실행이나 기준값 생성처럼 이 PC에서만 되는 일을 휴대폰에서 맡길 때 씁니다.
@@ -463,6 +465,7 @@ Octave, Scilab 실행이나 기준값 생성처럼 이 PC에서만 되는 일을
 ### 4.4 Claude Code 클라우드 세션
 
 - https://claude.ai/code 에서 저장소 `Kwangseok-Won/ai-robotics-study`를 고르고 세션을 시작합니다.
+- 시작할 때 권한 모드를 Auto로 고릅니다. claude.ai/code에서는 입력창의 + 버튼에서 Permission mode를, 휴대폰 앱에서는 + 버튼에서 Permission을 누릅니다. Auto에서는 위험한 작업이 막히고 나머지는 묻지 않고 실행됩니다. 저장소의 설정 파일에 적은 `auto`는 적용되지 않으므로 앱에서 고릅니다([공식 문서](https://code.claude.com/docs/en/permission-modes#switch-permission-modes)).
 - 세션이 시작되면 `.claude/settings.json`의 SessionStart 훅(hook)이 `scripts/install-deps.sh`로 의존성을 설치합니다.
 - 클라우드 환경을 새로 만들거나 고칠 때는 다음처럼 설정합니다.
   - Setup script: `scripts/cloud-setup.sh`의 내용
@@ -528,7 +531,7 @@ MUJOCO_GL=egl uv run --no-project --python 3.12 --with mujoco==3.17.0 python <�
 
 ### 4.6 Hermes와 Claude Code의 대화 기록 공유
 
-Hermes와 이 PC의 Claude Code는 서로의 대화 기록을 읽을 수 있습니다. 공유는 이 PC 안에서만 합니다. 이 저장소는 공개 저장소이므로 대화 기록을 저장소에 올리지 않습니다.
+Hermes와 이 PC의 Claude Code는 서로의 대화 기록을 읽을 수 있습니다. 공유는 이 PC 안에서만 합니다. 이 저장소는 공개 저장소이므로 대화 기록을 저장소에 올리지 않습니다. 예외는 `ai-robotics-study` 클라우드 세션 하나이고, 학습자가 승인한 비공개 저장소를 거칩니다. 이 절의 끝에 설명이 있습니다.
 
 | 방향                 | 방법                                                                                                                                                                                                                                                                                                               |
 | -------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
@@ -543,9 +546,24 @@ Hermes와 이 PC의 Claude Code는 서로의 대화 기록을 읽을 수 있습�
 
 주의할 점입니다.
 
-- 클라우드 세션(claude.ai/code)의 대화는 Anthropic 클라우드에만 있어서 이 PC에서 읽을 수 없습니다. 클라우드 세션에서 Hermes 기록이 필요하면, 이 PC의 원격 제어 세션에 맡기는 방법(4.4)으로 물어봅니다. 원격 제어 세션도 `hermes-history` 스킬을 씁니다. 클라우드 세션의 결과는 지금처럼 HANDOFF.md와 git 기록으로 넘깁니다.
+- 클라우드 세션(claude.ai/code)의 대화는 이 PC의 `~/.claude/projects`에 저장되지 않습니다. 이 PC에 작업을 맡기도록 승인하지 않은 클라우드 세션은 Hermes 스킬 `session-sharing`의 `cloud_pull.py`로 가져올 수 있습니다. 승인한 세션(4.4)은 신뢰하는 기기에서만 열리므로 이 방법으로 가져올 수 없습니다. 이 저장소의 `ai-robotics-study` 클라우드 세션이 그런 세션이라서 아래의 자동 동기화를 따로 만들었습니다.
+- 클라우드 세션에서 Hermes 기록이 필요하면, 이 PC의 원격 제어 세션에 맡기는 방법(4.4)으로 물어봅니다. 원격 제어 세션도 `hermes-history` 스킬을 씁니다. 클라우드 세션의 결과는 지금처럼 HANDOFF.md와 git 기록으로 넘깁니다.
 - 가져온 Claude Code 대화는 가져온 때까지의 내용만 담습니다. 그 뒤의 내용은 Hermes가 원본 기록에서 읽습니다.
 - 예약 작업은 `hermes cron list`로 보고, `hermes cron pause 5347e27e1cc6`으로 멈추고, `hermes cron remove 5347e27e1cc6`으로 지웁니다.
+
+#### `ai-robotics-study` 클라우드 세션의 자동 동기화
+
+2026-12-22에 학습자가 정한 방법입니다. 이 세션의 대화 글을 비공개 저장소 [hermes-session-sync](https://github.com/Kwangseok-Won/hermes-session-sync)에 올리고, PC의 Hermes가 매시간 가져갑니다. 2027-01-04 09:00 KST(2027-01-03 오후 4시 PT)까지의 글만 옮깁니다.
+
+1. 클라우드 세션의 훅(hook)이 Claude의 답이 끝날 때마다 새 글을 비공개 저장소에 올립니다. 긴 작업 중에는 20분에 한 번 올립니다.
+2. Hermes 예약 작업 `ai-robotics-session-sync`가 매시간 15분에 그 파일을 받아 사본을 새로 고칩니다. AI 모델은 쓰지 않습니다.
+3. Hermes의 세션 목록에서 제목이 `[Claude 날짜] ai-robotics-study 클라우드 세션`인 대화를 엽니다. 대화가 늘면 이 사본이 새 사본으로 바뀝니다. 이어서 쓰거나 고정한 사본은 그대로 두고 새 사본을 옆에 만듭니다.
+
+- 사용자와 Claude가 쓴 글과 시각만 들어갑니다. 도구 출력과 추론은 빠지고, 이메일 주소와 키는 가립니다.
+- 사본은 신뢰하는 기기의 보호를 받지 않습니다. GitHub 계정이나 PC의 Hermes를 볼 수 있는 사람은 이 대화를 읽을 수 있습니다. Hermes에서 사본을 이어서 쓰면 그 글이 Hermes에 연결된 모델 회사로 전달됩니다.
+- 끝나는 시각이 지난 첫 실행에서 작업이 스스로 멈춥니다. 그 뒤에는 비공개 저장소를 지워도 되고, Hermes의 사본은 남습니다.
+- 더 일찍 멈추려면 PC에서 `hermes cron pause ai-robotics-session-sync`를 실행하고, 클라우드 세션의 Claude에게 훅을 지우라고 말합니다.
+- 클라우드 컨테이너가 새로 만들어지면 훅이 없어집니다. 다시 설치하는 방법은 비공개 저장소의 README.md에 있습니다.
 
 ## 5. 문제 해결
 
@@ -554,6 +572,7 @@ Hermes와 이 PC의 Claude Code는 서로의 대화 기록을 읽을 수 있습�
 | Codex Cloud 환경 준비가 "Environment setup encountered a problem"으로 끝남 | 저장소가 SHA-256 형식이면 Codex Cloud가 준비하지 못합니다. `git rev-parse --show-object-format`의 결과가 `sha1`인지 확인합니다. 이 저장소는 2026-12-04에 SHA-1로 옮겼고, 원래 저장소는 `ai-robotics-study-sha256`으로 보관했습니다.                                                                                                                                                                                                                                                                                                                                                      |
 | 클라우드 세션이 원격 제어 목록의 `opt` 폴더를 쓰지 못함(not_available)     | 이 PC가 그 폴더를 클라우드 세션에 제공하지 않는 상태입니다. 원인은 확실하지 않습니다. `C:\opt`는 숨김 폴더가 아니고 홈 폴더 아래도 아니므로, 남은 원인 후보는 두 가지입니다. Claude 데스크톱 앱을 최신 판으로 업데이트합니다. 앱의 업데이트 확인 기능을 쓰거나, https://claude.ai/download 의 설치 파일로 다시 설치합니다. 그리고 Claude 데스크톱 앱의 Settings, Claude Code, Remote Control 화면에서 `opt` 폴더 항목과, 클라우드 세션이 이 PC에서 명령을 실행하도록 허용되어 있는지 확인합니다. 그동안에는 클라우드 세션이 이 PC의 원격 제어 환경에 세션을 만들어 작업을 맡깁니다(4.4). |
 | 휴대폰에서 이 PC 환경이 오프라인으로 보임                                  | 원격 제어가 꺼져 있습니다. 7절의 `status`로 확인하고 `start`로 다시 켭니다.                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                              |
+| Hermes 예약 작업의 git이 비공개 저장소에서 멈춤                            | Hermes는 자기 안에 든 git을 먼저 씁니다. 이 git은 어떤 자격 증명 도구를 쓸지 묻는 창(`git-credential-helper-selector`)을 띄우고 답을 기다립니다. 스크립트에서 PC에 설치된 `C:/Program Files/Git/cmd/git.exe`를 직접 부르고 `-c credential.helper= -c credential.helper=manager`를 붙입니다.                                                                                                                                                                                                                                                                                              |
 | 휴대폰 사이트에 새 수업이 보이지 않음                                      | 배포가 아직 끝나지 않았거나 실패했습니다. `gh run list --workflow pages.yml`로 상태를 보고, 실패했으면 `gh run view <id> --log-failed`로 원인을 봅니다.                                                                                                                                                                                                                                                                                                                                                                                                                                  |
 | Next.js 빌드가 글꼴을 내려받지 못함                                        | `next/font/google` 대신 `geist` 패키지의 로컬 글꼴을 씁니다.                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                             |
 | 도구가 `/tmp`를 `C:\tmp`로 읽음                                            | `C:/Users/user/AppData/Local/...`처럼 Windows 경로를 넘깁니다.                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                           |
