@@ -118,6 +118,49 @@ it("indexes lesson prose, glossary tables, citations and example code", () => {
   expect(pages.get("autoware#steering-command")?.text).toContain(
     "steering_tire_angle"
   )
+  expect(pages.get("lagrangian-mechanics#line-of-force")?.text).toContain(
+    "토크를 구할 때 곱하는 거리는 joint에서 힘의 선까지 잰 가장 짧은 거리입니다"
+  )
+  expect(pages.get("lagrangian-mechanics#stationary-action")?.text).toContain(
+    "정류값(stationary value)"
+  )
+  expect(
+    pages.get("lagrangian-mechanics#mujoco-missing-torque")?.text
+  ).toContain("이름에 중력이 보이지 않아도")
+  expect(pages.get("hamiltonian-mechanics#order-of-two-lines")?.text).toContain(
+    "반암시적 오일러"
+  )
+  expect(pages.get("hamiltonian-mechanics#energy-map")?.text).toContain(
+    "등고선"
+  )
+  expect(pages.get("hamiltonian-mechanics#patch-of-states")?.text).toContain(
+    "리우빌 정리"
+  )
+  expect(pages.get("eulerian-path#odd-nodes")?.text).toContain(
+    "다리가 홀수 개인 땅에는 짝이 없는 다리가 하나 남습니다"
+  )
+  expect(pages.get("eulerian-path#pair-odd-nodes")?.text).toContain(
+    "가장 가까운 두 곳부터 잇는 방법은 그럴듯하지만 이 건물에서는 손해입니다"
+  )
+  expect(pages.get("eulerian-path#spanning-tree-coverage")?.text).toContain(
+    "가지에 한 손을 댄 채 걷는다고 생각해 보세요"
+  )
+  expect(pages.get("flow-descriptions#two-descriptions")?.text).toContain(
+    "라그랑주 관점(Lagrangian description)"
+  )
+  expect(pages.get("flow-descriptions#following-a-smell")?.text).toContain(
+    "유맥선 위에 있고"
+  )
+  expect(pages.get("flow-descriptions#material-derivative")?.text).toContain(
+    "물질 도함수"
+  )
+  expect(pages.get("chomp#two-costs")?.text).toContain(
+    "출발점과 목표 사이에 고무줄을 걸고"
+  )
+  expect(pages.get("chomp#hill")?.text).toContain("지역 최솟값(local minimum)")
+  expect(pages.get("chomp#moveit-parameters")?.text).toContain(
+    "No input trajectory specified"
+  )
   expect(pages.get("#geolite")?.text).not.toContain("GeoLiteLookup")
   expect(pages.get("robot-digital-twin#views")?.text).toContain("Babylon.js")
   expect(pages.get("rviz-gazebo#laser-scan")?.text).toContain("angle_increment")

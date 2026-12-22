@@ -125,6 +125,27 @@ description: 수업을 만들 때 참고한 사이트를 도메인별로 모으�
   ![두 손가락으로 정삼각형을 쥡니다. (a)에서는 두 마찰 원뿔이 좁고, (b)에서는 두 접촉점을 잇는 점선이 양쪽 원뿔 안을 지납니다.](../../packages/widgets/src/modern-robotics/figure-12-22.webp "figure:12.22")
 
 - 수업 7의 영상: 강의 사이트의 12.1.7절, 12.2.1절, 12.2.2절, 12.2.3절 영상 페이지를 링크합니다. 2026년 12월 15일 클라우드 세션에서 curl로 받아 12.1.7절, 12.2.1절, 12.2.3절의 대본을 끝까지 읽었습니다. 12.2.1절 대본은 사각뿔 근사를 원뿔보다 작은 근사("an underapproximation")라고 부르고, 테플론이나 얼음은 마찰 계수가 0에 가깝고 고무는 1 근처라고 말합니다. 12.2.3절 대본은 force closure가 접촉 위치, 접촉 법선, 마찰 계수에만 달려 있다고 말하고, 손가락 끝이 말랑하면 두 손가락으로도 공간의 force closure를 만들 수 있다고 덧붙입니다. 12.2.2절 페이지는 제목만 확인했습니다. 영상 길이는 적지 않았습니다. 같은 날 YouTube 영상 페이지가 클라우드 세션에는 Google의 자동 요청 차단 페이지(HTTP 429)를, 학습자 PC에는 봇이 아님을 확인하라는 로그인 요구(`LOGIN_REQUIRED`)를 돌려주어 그 자리에서 멈췄습니다.
+- [라그랑주 역학 수업](/lessons/lagrangian-mechanics)은 Modern Robotics 8장의 첫머리와 [8.1절 271\~282쪽](https://hades.mech.northwestern.edu/images/7/7f/MR.pdf#page=289)을 따릅니다. 2017년 5월 공개본과 2019년 12월 개정판을 낱말 단위로 비교했습니다. 8.1절의 PDF 쪽은 두 판이 같고, 인쇄된 쪽은 개정판이 2쪽 작습니다. joint의 마찰은 314쪽, End-effector가 미는 힘은 315쪽, 제어기는 429쪽 식 (11.35)와 432쪽 식 (11.37)에서 가져왔습니다. End-effector에서 느껴지는 무게는 281쪽 식 (8.21)이고, 이 무게의 타원은 282쪽에 있습니다. 그림 8.2는 출처를 적고 원본을 실었습니다.
+  - 277쪽 식 (8.14)의 왼쪽 $\mathcal K(\theta)$는 $\mathcal K(\theta,\dot\theta)$입니다. [2017년판 정오표](https://hades.mech.northwestern.edu/index.php/Modern_Robotics_Errata,_First_Edition_Version_1)에 있고 개정판에서는 고쳤습니다.
+  - 433쪽은 $\dot M-2C$의 성질을 Proposition 8.1.2라고 부릅니다. 맞는 이름은 8.1.2절에 있는 Proposition 8.1입니다. 두 판이 모두 같고 정오표에는 없습니다.
+
+  ![팔꿈치를 90도로 굽힌 두 링크 팔이 세 번 그려져 있습니다. joint 1만 돌면 끝점의 가속도가 joint 1을, joint 2만 돌면 joint 2를 향합니다. 둘 다 돌면 두 가속도에 코리올리 가속도가 아래로 더해집니다.](../../packages/widgets/src/modern-robotics/figure-8-2.webp "figure:8.2")
+
+- [Practice Exercises for Modern Robotics](https://hades.mech.northwestern.edu/images/e/ef/MR_practice_exercises.pdf#page=59)(2018년 12월 6일, 108쪽)에서는 문제 8.1을 혼자 풀 문제로 소개합니다. 문제는 55쪽, 풀이는 62쪽에서 시작합니다. 출처를 적으면 원본 내용을 다시 쓸 수 있습니다.
+  - 63쪽 풀이 8.1(h)는 $\theta_1=0$일 때 End-effector의 위치를 $(0,\theta_2)$로 적었습니다. $(\theta_2,0)$이 맞고, 그 아래의 행렬은 바르게 적혀 있습니다.
+  - 67쪽 풀이 8.9의 위치 에너지에는 중력가속도가 빠져 있고 $\frac12$이 잘못 붙어 있습니다. 68쪽과 71쪽의 풀이 8.11에도 틀린 행렬 이름과 빠진 항이 있지만, 마지막 토크는 식 (8.9)와 같습니다.
+- 강의 영상 8.1절 [1부](https://modernrobotics.northwestern.edu/nu-gm-book-resource/chapter-8-1-lagrangian-formulation-of-dynamics-part-1-of-2/)(6분 41초)와 [2부](https://modernrobotics.northwestern.edu/nu-gm-book-resource/8-1-lagrangian-formulation-of-dynamics-part-2-of-2/)(5분 35초), [8.1.3절](https://modernrobotics.northwestern.edu/nu-gm-book-resource/8-1-3-understanding-the-mass-matrix/)(5분 21초)은 대본을 끝까지 읽었습니다. 화면은 보지 못했습니다. 길이는 위키의 영상 목록에 적힌 값입니다.
+  - 1부 대본의 theta_i-squared는 각속도의 제곱으로 읽습니다.
+  - 2부는 속도 항을 운동량의 변화로 설명합니다. 그림으로는 좋지만 값은 힘과 다릅니다. 질량 $m(x)$가 위치에 따라 변할 때 힘은 $m\ddot x+\frac12m'\dot x^2$이고, 운동량이 1초에 변하는 양은 $m\ddot x+m'\dot x^2$입니다.
+- [해밀턴 역학 수업](/lessons/hamiltonian-mechanics)에서는 Modern Robotics 2017년판 [8.5절 298\~300쪽](https://hades.mech.northwestern.edu/images/7/7f/MR.pdf#page=316)의 적분 알고리즘과 319\~320쪽의 `EulerStep`, `ForwardDynamicsTrajectory`를 다룹니다. 299쪽의 식은 각도와 속도를 모두 한 걸음 전의 값으로 고치는 명시적 오일러입니다. 라이브러리의 `ForwardDynamicsTrajectory`로 joint가 둘인 팔을 0.01초 간격으로 떨어뜨려 보니 에너지가 5초 동안 약 7.2 J 늘었습니다. 300쪽은 RK4 같은 고차 방법을 권합니다. 책의 오류는 아니며, 수업에서는 이 차이를 직접 봅니다.
+- [8.5절 영상과 대본](https://modernrobotics.northwestern.edu/nu-gm-book-resource/8-5-forward-dynamics-of-open-chains/)은 모터와 마찰을 뺀 팔의 에너지가 거의 일정한지 보아 시뮬레이터를 검사합니다. 같은 검사를 수업의 진자와 MuJoCo 실습에 썼습니다.
+- [8.1절 272쪽](https://hades.mech.northwestern.edu/images/7/7f/MR.pdf#page=290)에서 토크와 각속도의 곱이 일률이라는 설명을 가져왔습니다.
+- [순찰 길 수업](/lessons/eulerian-path)은 Modern Robotics 2017년판 [10.2.3절 364쪽](https://hades.mech.northwestern.edu/images/7/7f/MR.pdf#page=382)의 노드, 엣지, 행렬 표현에서 출발합니다. 이 행렬은 두 노드 사이에 값을 하나만 적으므로 나란한 복도 두 개를 나타내지 못합니다. GNU Octave 예제는 복도의 수와 거리를 두 행렬에 나눠 적습니다. [304쪽](https://hades.mech.northwestern.edu/images/7/7f/MR.pdf#page=322)에서는 joint마다 달린 엔코더를 확인했습니다.
+  - 364쪽은 행렬의 값이 0이거나 음수이면 엣지가 없다고 하고, 365쪽의 `cost` 행렬은 음수일 때만 없다고 합니다. 2019년 12월 개정판의 두 문장도 같고 정오표에는 항목이 없습니다. 코드를 쓸 때는 0의 뜻을 먼저 정해야 합니다.
+  - 364쪽과 [10.2.3절 영상의 대본](https://modernrobotics.northwestern.edu/nu-gm-book-resource/10-2-3-graphs-and-trees/)은 트리를 방향이 있는 그래프로 정의합니다. 수업의 신장 트리에는 방향이 없습니다. 대본은 2026년 12월 22일에 curl로 받아 끝까지 읽었습니다.
+- [흐름 읽기 수업](/lessons/flow-descriptions)은 Modern Robotics 3.3.2절(97\~102쪽)을 씁니다. 99쪽 식 (3.73) 다음의 설명은 $v_s$를 고정 좌표계의 원점에 있는 물체 위의 점의 속도라고 풀이합니다. 101\~102쪽 예제 3.23의 자동차로 같은 값을 계산합니다. 강의 영상은 [3.3.2 Twists (Part 1 of 2)](https://modernrobotics.northwestern.edu/nu-gm-book-resource/3-3-2-twists-part-1-of-2/)입니다.
+- 2017년 5월 공개본과 2019년 12월 개정판을 비교했습니다. 100쪽 식 (3.76) 다음의 식은 $[\mathcal V_s]$에서 대괄호가 빠졌고, 97쪽 예제 3.19의 $130/\sqrt2$는 $160/\sqrt2$입니다. 두 곳 모두 2017년판 정오표에 있고 수업에는 쓰지 않았습니다.
+- [CHOMP 수업](/lessons/chomp)은 2017년판 [357쪽](https://hades.mech.northwestern.edu/images/7/7f/MR.pdf#page=375)의 최적화 방법 소개, [10.6.3절 391쪽](https://hades.mech.northwestern.edu/images/7/7f/MR.pdf#page=409)의 자코비안의 전치로 joint에 거는 힘을 구하는 식, [10.7절 392쪽](https://hades.mech.northwestern.edu/images/7/7f/MR.pdf#page=410)을 씁니다. [10.7절 영상의 대본](https://modernrobotics.northwestern.edu/nu-gm-book-resource/10-7-nonlinear-optimization/)도 끝까지 읽었습니다. 점마다 부호 있는 거리를 재는 방법과, RRT로 찾은 거친 경로를 최적화로 다듬는 조합이 나옵니다. 인용한 쪽에서는 틀린 곳을 찾지 못했습니다. 10.6절의 식 (10.4)와 10.6.4절에는 정오표의 수정이 있으며 수업은 이 부분을 쓰지 않습니다.
 - 선행지식: 위키의 Prerequisites 절에 교재를 읽는 데 필요한 배경 지식이 있습니다. 위키는 선형대수 복습 부록(Modern Robotics Linear Algebra Review)도 함께 제공합니다.
 - Deep Learning 교재: 쪽수는 deeplearningbook.org 웹판(HTML)에 찍힌 쪽 번호입니다. 2026년 12월 5일에 1장, 9장, 12장을 받아 쪽 번호를 확인했습니다. 9장은 326\~366쪽, 12장은 438\~481쪽이고, 12.2절(Computer Vision)은 447쪽에서 시작합니다. 수업 1의 더 읽을거리에 그림 1.2(6쪽)를 넣었습니다. 9.1절(328쪽)은 아래 위키백과 Feature (computer vision) 문서의 메모에서 인용합니다. 아래 참고만 하는 자료의 설명을 대조할 때도 이 교재를 썼습니다. 같은 곳의 PDF 인쇄본 쪽은 아래 표에 있습니다.
 - 틀린 곳: Deep Learning 웹판에서 식 (9.10) 바로 아래 문장(347쪽)은 "where percent is the modulo operation"입니다. 식 (9.10)의 %는 modulo operation을 나타내는 기호이므로 "where % is the modulo operation"이 맞습니다. 2017년 PDF 인쇄본(356쪽)은 그렇게 적었습니다. 웹판은 2017년 4월 뒤에 본문의 %를 percent로 바꾸었습니다. 9.11절의 "10 percent"(365쪽)가 그 예입니다. 같은 교정이 기호를 설명하는 이 문장에도 들어간 것으로 보입니다. 저자의 정오표 문서는 웹판의 오류를 기록하지 않고 발견하는 대로 고친다고 씁니다. 그래서 이 항목은 정오표에 없습니다(2026년 12월 5일 확인).
@@ -182,60 +203,77 @@ description: 수업을 만들 때 참고한 사이트를 도메인별로 모으�
 영문 위키백과입니다.
 학습자가 2026년 12월 4일에 모든 수업의 참고 자료로 추가했습니다.
 
-| 문서                                                                                                                                                  | 읽은 판                 | 수업      |
-| ----------------------------------------------------------------------------------------------------------------------------------------------------- | ----------------------- | --------- |
-| [Kinematics](https://en.wikipedia.org/w/index.php?title=Kinematics&oldid=1383498860)                                                                  | 1383498860 (2026-11-03) | 수업 1    |
-| [Forward kinematics](https://en.wikipedia.org/w/index.php?title=Forward_kinematics&oldid=1384651947)                                                  | 1384651947 (2026-11-09) | 수업 1    |
-| [Product of exponentials formula](https://en.wikipedia.org/w/index.php?title=Product_of_exponentials_formula&oldid=1356253030)                        | 1356253030 (2026-05-26) | 수업 1    |
-| [Rodrigues' rotation formula](https://en.wikipedia.org/w/index.php?title=Rodrigues%27_rotation_formula&oldid=1371698922)                              | 1371698922 (2026-08-27) | 수업 2    |
-| [Axis-angle representation](https://en.wikipedia.org/w/index.php?title=Axis%E2%80%93angle_representation&oldid=1386424888)                            | 1386424888 (2026-11-18) | 수업 2    |
-| [Screw axis](https://en.wikipedia.org/w/index.php?title=Screw_axis&oldid=1379477737)                                                                  | 1379477737 (2026-10-10) | 수업 2    |
-| [Robotics](https://en.wikipedia.org/w/index.php?title=Robotics&oldid=1389412634)                                                                      | 1389412634 (2026-12-03) | 수업 1    |
-| [Outline of computer vision](https://en.wikipedia.org/w/index.php?title=Outline_of_computer_vision&oldid=1349613121)                                  | 1349613121 (2026-04-18) | 수업 1    |
-| [Pose (computer vision)](https://en.wikipedia.org/w/index.php?title=Pose_%28computer_vision%29&oldid=1359658706)                                      | 1359658706 (2026-06-16) | 수업 1, 3 |
-| [Feature (computer vision)](https://en.wikipedia.org/w/index.php?title=Feature_%28computer_vision%29&oldid=1380968617)                                | 1380968617 (2026-10-19) | 수업 1, 3 |
-| [Fundamental matrix (computer vision)](https://en.wikipedia.org/w/index.php?title=Fundamental_matrix_%28computer_vision%29&oldid=1388299003)          | 1388299003 (2026-11-27) | 수업 2, 3 |
-| [Essential matrix](https://en.wikipedia.org/w/index.php?title=Essential_matrix&oldid=1388274755)                                                      | 1388274755 (2026-11-27) | 수업 2, 3 |
-| [Pinhole camera model](https://en.wikipedia.org/w/index.php?title=Pinhole_camera_model&oldid=1364592852)                                              | 1364592852 (2026-07-17) | 수업 3    |
-| [Camera matrix](https://en.wikipedia.org/w/index.php?title=Camera_matrix&oldid=1308050758)                                                            | 1308050758 (2025-08-27) | 수업 3    |
-| [Camera resectioning](https://en.wikipedia.org/w/index.php?title=Camera_resectioning&oldid=1370686483)                                                | 1370686483 (2026-08-22) | 수업 3    |
-| [Epipolar geometry](https://en.wikipedia.org/w/index.php?title=Epipolar_geometry&oldid=1339202506)                                                    | 1339202506 (2026-02-19) | 수업 3    |
-| [Perspective-n-Point](https://en.wikipedia.org/w/index.php?title=Perspective-n-Point&oldid=1361824110)                                                | 1361824110 (2026-06-30) | 수업 3    |
-| [Eight-point algorithm](https://en.wikipedia.org/w/index.php?title=Eight-point_algorithm&oldid=1379516489)                                            | 1379516489 (2026-10-10) | 수업 3    |
-| [Object detection](https://en.wikipedia.org/w/index.php?title=Object_detection&oldid=1385954532)                                                      | 1385954532 (2026-11-16) | 수업 4    |
-| [You Only Look Once](https://en.wikipedia.org/w/index.php?title=You_Only_Look_Once&oldid=1388602079)                                                  | 1388602079 (2026-11-29) | 수업 4    |
-| [Inverse kinematics](https://en.wikipedia.org/w/index.php?title=Inverse_kinematics&oldid=1380700181)                                                  | 1380700181 (2026-10-17) | 수업 4    |
-| [Configuration space (physics)](https://en.wikipedia.org/w/index.php?title=Configuration_space_%28physics%29&oldid=1383107182)                        | 1383107182 (2026-11-01) | 수업 5    |
-| [3D rotation group](https://en.wikipedia.org/w/index.php?title=3D_rotation_group&oldid=1387252307)                                                    | 1387252307 (2026-11-23) | 수업 5    |
-| [Metric space](https://en.wikipedia.org/w/index.php?title=Metric_space&oldid=1382363198)                                                              | 1382363198 (2026-10-28) | 수업 6    |
-| [Distance transform](https://en.wikipedia.org/w/index.php?title=Distance_transform&oldid=1330308298)                                                  | 1330308298 (2025-12-30) | 수업 6    |
-| [Heuristic](https://en.wikipedia.org/w/index.php?title=Heuristic&oldid=1389435946)                                                                    | 1389435946 (2026-12-03) | 수업 6    |
-| [A* search algorithm](https://en.wikipedia.org/w/index.php?title=A*_search_algorithm&oldid=1389390175)                                                | 1389390175 (2026-12-03) | 수업 6    |
-| [Admissible heuristic](https://en.wikipedia.org/w/index.php?title=Admissible_heuristic&oldid=1376833995)                                              | 1376833995 (2026-09-26) | 수업 6    |
-| [Consistent heuristic](https://en.wikipedia.org/w/index.php?title=Consistent_heuristic&oldid=1307549552)                                              | 1307549552 (2025-08-24) | 수업 6    |
-| [Friction](https://en.wikipedia.org/w/index.php?title=Friction&oldid=1390799154)                                                                      | 1390799154 (2026-12-11) | 수업 7    |
-| [Linear-quadratic regulator](https://en.wikipedia.org/w/index.php?title=Linear%E2%80%93quadratic_regulator&oldid=1390720089#Model_predictive_control) | 1390720089 (2026-12-10) | 제어 보충 |
-| [Model predictive control](https://en.wikipedia.org/w/index.php?title=Model_predictive_control&oldid=1380354265#MPC_vs._LQR)                          | 1380354265 (2026-10-15) | 제어 보충 |
-| [Inverted pendulum](https://en.wikipedia.org/w/index.php?title=Inverted_pendulum&oldid=1381754437#Inverted_pendulum_on_a_cart)                        | 1381754437 (2026-10-24) | 제어 보충 |
-| [Linear-quadratic-Gaussian control](https://en.wikipedia.org/w/index.php?title=Linear%E2%80%93quadratic%E2%80%93Gaussian_control&oldid=1337444202)    | 1337444202 (2026-02-09) | 제어 보충 |
-| [Riccati equation](https://en.wikipedia.org/w/index.php?title=Riccati_equation&oldid=1391088489)                                                      | 1391088489 (2026-12-12) | 제어 보충 |
-| [Algebraic Riccati equation](https://en.wikipedia.org/w/index.php?title=Algebraic_Riccati_equation&oldid=1388308743)                                  | 1388308743 (2026-11-27) | 제어 보충 |
-| [Motion planning](https://en.wikipedia.org/w/index.php?title=Motion_planning&oldid=1389936419#Artificial_potential_fields)                            | 1389936419 (2026-12-06) | 경로 보충 |
-| [CodeMirror](https://en.wikipedia.org/w/index.php?title=CodeMirror&oldid=1388572542)                                                                  | 1388572542 (2026-11-28) | 학습 안내 |
-| [MathJax](https://en.wikipedia.org/w/index.php?title=MathJax&oldid=1388563732)                                                                        | 1388563732 (2026-11-28) | 학습 안내 |
-| [Particle filter](https://en.wikipedia.org/w/index.php?title=Particle_filter&oldid=1388833893)                                                        | 1388833893 (2026-11-30) | 위치 추정 |
-| [Kalman filter](https://en.wikipedia.org/w/index.php?title=Kalman_filter&oldid=1389837966)                                                            | 1389837966 (2026-12-06) | 위치 추정 |
-| [Simultaneous localization and mapping](https://en.wikipedia.org/w/index.php?title=Simultaneous_localization_and_mapping&oldid=1391420222)            | 1391420222 (2026-12-14) | SLAM      |
-| [Non-Euclidean geometry](https://en.wikipedia.org/w/index.php?title=Non-Euclidean_geometry&oldid=1360873892)                                          | 1360873892 (2026-06-24) | 기하 실습 |
-| [Spherical trigonometry](https://en.wikipedia.org/w/index.php?title=Spherical_trigonometry&oldid=1388600249)                                          | 1388600249 (2026-11-29) | 기하 실습 |
-| [MuJoCo](https://en.wikipedia.org/w/index.php?title=MuJoCo&oldid=1391433616)                                                                          | 1391433616 (2026-12-14) | MuJoCo    |
-| [Polar coordinate system](https://en.wikipedia.org/w/index.php?title=Polar_coordinate_system&oldid=1382008000)                                        | 1382008000 (2026-10-26) | 극좌표    |
-| [Cylindrical coordinate system](https://en.wikipedia.org/w/index.php?title=Cylindrical_coordinate_system&oldid=1370094845)                            | 1370094845 (2026-08-19) | 원통좌표  |
-| [Spherical coordinate system](https://en.wikipedia.org/w/index.php?title=Spherical_coordinate_system&oldid=1383917922)                                | 1383917922 (2026-11-05) | 구면좌표  |
-| [Mahalanobis distance](https://en.wikipedia.org/w/index.php?title=Mahalanobis_distance&oldid=1366599290)                                              | 1366599290 (2026-07-29) | 거리 실습 |
-| [Hyperbolic triangle](https://en.wikipedia.org/w/index.php?title=Hyperbolic_triangle&oldid=1390067861)                                                | 1390067861 (2026-12-07) | 기하 실습 |
-| [Poincaré disk model](https://en.wikipedia.org/w/index.php?title=Poincar%C3%A9_disk_model&oldid=1334133907)                                           | 1334133907 (2026-01-21) | 기하 실습 |
-| [Ackermann steering geometry](https://en.wikipedia.org/w/index.php?title=Ackermann_steering_geometry&oldid=1392660812)                                | 1392660812 (2026-12-21) | Autoware  |
+| 문서                                                                                                                                                                           | 읽은 판                 | 수업            |
+| ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ | ----------------------- | --------------- |
+| [Kinematics](https://en.wikipedia.org/w/index.php?title=Kinematics&oldid=1383498860)                                                                                           | 1383498860 (2026-11-03) | 수업 1          |
+| [Forward kinematics](https://en.wikipedia.org/w/index.php?title=Forward_kinematics&oldid=1384651947)                                                                           | 1384651947 (2026-11-09) | 수업 1          |
+| [Product of exponentials formula](https://en.wikipedia.org/w/index.php?title=Product_of_exponentials_formula&oldid=1356253030)                                                 | 1356253030 (2026-05-26) | 수업 1          |
+| [Rodrigues' rotation formula](https://en.wikipedia.org/w/index.php?title=Rodrigues%27_rotation_formula&oldid=1371698922)                                                       | 1371698922 (2026-08-27) | 수업 2          |
+| [Axis-angle representation](https://en.wikipedia.org/w/index.php?title=Axis%E2%80%93angle_representation&oldid=1386424888)                                                     | 1386424888 (2026-11-18) | 수업 2          |
+| [Screw axis](https://en.wikipedia.org/w/index.php?title=Screw_axis&oldid=1379477737)                                                                                           | 1379477737 (2026-10-10) | 수업 2          |
+| [Robotics](https://en.wikipedia.org/w/index.php?title=Robotics&oldid=1389412634)                                                                                               | 1389412634 (2026-12-03) | 수업 1          |
+| [Outline of computer vision](https://en.wikipedia.org/w/index.php?title=Outline_of_computer_vision&oldid=1349613121)                                                           | 1349613121 (2026-04-18) | 수업 1          |
+| [Pose (computer vision)](https://en.wikipedia.org/w/index.php?title=Pose_%28computer_vision%29&oldid=1359658706)                                                               | 1359658706 (2026-06-16) | 수업 1, 3       |
+| [Feature (computer vision)](https://en.wikipedia.org/w/index.php?title=Feature_%28computer_vision%29&oldid=1380968617)                                                         | 1380968617 (2026-10-19) | 수업 1, 3, 흐름 |
+| [Fundamental matrix (computer vision)](https://en.wikipedia.org/w/index.php?title=Fundamental_matrix_%28computer_vision%29&oldid=1388299003)                                   | 1388299003 (2026-11-27) | 수업 2, 3       |
+| [Essential matrix](https://en.wikipedia.org/w/index.php?title=Essential_matrix&oldid=1388274755)                                                                               | 1388274755 (2026-11-27) | 수업 2, 3       |
+| [Pinhole camera model](https://en.wikipedia.org/w/index.php?title=Pinhole_camera_model&oldid=1364592852)                                                                       | 1364592852 (2026-07-17) | 수업 3          |
+| [Camera matrix](https://en.wikipedia.org/w/index.php?title=Camera_matrix&oldid=1308050758)                                                                                     | 1308050758 (2025-08-27) | 수업 3          |
+| [Camera resectioning](https://en.wikipedia.org/w/index.php?title=Camera_resectioning&oldid=1370686483)                                                                         | 1370686483 (2026-08-22) | 수업 3          |
+| [Epipolar geometry](https://en.wikipedia.org/w/index.php?title=Epipolar_geometry&oldid=1339202506)                                                                             | 1339202506 (2026-02-19) | 수업 3          |
+| [Perspective-n-Point](https://en.wikipedia.org/w/index.php?title=Perspective-n-Point&oldid=1361824110)                                                                         | 1361824110 (2026-06-30) | 수업 3          |
+| [Eight-point algorithm](https://en.wikipedia.org/w/index.php?title=Eight-point_algorithm&oldid=1379516489)                                                                     | 1379516489 (2026-10-10) | 수업 3          |
+| [Object detection](https://en.wikipedia.org/w/index.php?title=Object_detection&oldid=1385954532)                                                                               | 1385954532 (2026-11-16) | 수업 4          |
+| [You Only Look Once](https://en.wikipedia.org/w/index.php?title=You_Only_Look_Once&oldid=1388602079)                                                                           | 1388602079 (2026-11-29) | 수업 4          |
+| [Inverse kinematics](https://en.wikipedia.org/w/index.php?title=Inverse_kinematics&oldid=1380700181)                                                                           | 1380700181 (2026-10-17) | 수업 4          |
+| [Configuration space (physics)](https://en.wikipedia.org/w/index.php?title=Configuration_space_%28physics%29&oldid=1383107182)                                                 | 1383107182 (2026-11-01) | 수업 5          |
+| [3D rotation group](https://en.wikipedia.org/w/index.php?title=3D_rotation_group&oldid=1387252307)                                                                             | 1387252307 (2026-11-23) | 수업 5          |
+| [Metric space](https://en.wikipedia.org/w/index.php?title=Metric_space&oldid=1382363198)                                                                                       | 1382363198 (2026-10-28) | 수업 6          |
+| [Distance transform](https://en.wikipedia.org/w/index.php?title=Distance_transform&oldid=1330308298)                                                                           | 1330308298 (2025-12-30) | 수업 6          |
+| [Heuristic](https://en.wikipedia.org/w/index.php?title=Heuristic&oldid=1389435946)                                                                                             | 1389435946 (2026-12-03) | 수업 6          |
+| [A* search algorithm](https://en.wikipedia.org/w/index.php?title=A*_search_algorithm&oldid=1389390175)                                                                         | 1389390175 (2026-12-03) | 수업 6          |
+| [Admissible heuristic](https://en.wikipedia.org/w/index.php?title=Admissible_heuristic&oldid=1376833995)                                                                       | 1376833995 (2026-09-26) | 수업 6          |
+| [Consistent heuristic](https://en.wikipedia.org/w/index.php?title=Consistent_heuristic&oldid=1307549552)                                                                       | 1307549552 (2025-08-24) | 수업 6          |
+| [Friction](https://en.wikipedia.org/w/index.php?title=Friction&oldid=1390799154)                                                                                               | 1390799154 (2026-12-11) | 수업 7          |
+| [Linear-quadratic regulator](https://en.wikipedia.org/w/index.php?title=Linear%E2%80%93quadratic_regulator&oldid=1390720089#Model_predictive_control)                          | 1390720089 (2026-12-10) | 제어 보충       |
+| [Model predictive control](https://en.wikipedia.org/w/index.php?title=Model_predictive_control&oldid=1380354265#MPC_vs._LQR)                                                   | 1380354265 (2026-10-15) | 제어 보충       |
+| [Inverted pendulum](https://en.wikipedia.org/w/index.php?title=Inverted_pendulum&oldid=1381754437#Inverted_pendulum_on_a_cart)                                                 | 1381754437 (2026-10-24) | 제어 보충       |
+| [Linear-quadratic-Gaussian control](https://en.wikipedia.org/w/index.php?title=Linear%E2%80%93quadratic%E2%80%93Gaussian_control&oldid=1337444202)                             | 1337444202 (2026-02-09) | 제어 보충       |
+| [Riccati equation](https://en.wikipedia.org/w/index.php?title=Riccati_equation&oldid=1391088489)                                                                               | 1391088489 (2026-12-12) | 제어 보충       |
+| [Algebraic Riccati equation](https://en.wikipedia.org/w/index.php?title=Algebraic_Riccati_equation&oldid=1388308743)                                                           | 1388308743 (2026-11-27) | 제어 보충       |
+| [Motion planning](https://en.wikipedia.org/w/index.php?title=Motion_planning&oldid=1389936419#Artificial_potential_fields)                                                     | 1389936419 (2026-12-06) | 경로 보충       |
+| [CodeMirror](https://en.wikipedia.org/w/index.php?title=CodeMirror&oldid=1388572542)                                                                                           | 1388572542 (2026-11-28) | 학습 안내       |
+| [MathJax](https://en.wikipedia.org/w/index.php?title=MathJax&oldid=1388563732)                                                                                                 | 1388563732 (2026-11-28) | 학습 안내       |
+| [Particle filter](https://en.wikipedia.org/w/index.php?title=Particle_filter&oldid=1388833893)                                                                                 | 1388833893 (2026-11-30) | 위치 추정       |
+| [Kalman filter](https://en.wikipedia.org/w/index.php?title=Kalman_filter&oldid=1389837966)                                                                                     | 1389837966 (2026-12-06) | 위치 추정       |
+| [Simultaneous localization and mapping](https://en.wikipedia.org/w/index.php?title=Simultaneous_localization_and_mapping&oldid=1391420222)                                     | 1391420222 (2026-12-14) | SLAM            |
+| [Non-Euclidean geometry](https://en.wikipedia.org/w/index.php?title=Non-Euclidean_geometry&oldid=1360873892)                                                                   | 1360873892 (2026-06-24) | 기하 실습       |
+| [Spherical trigonometry](https://en.wikipedia.org/w/index.php?title=Spherical_trigonometry&oldid=1388600249)                                                                   | 1388600249 (2026-11-29) | 기하 실습       |
+| [MuJoCo](https://en.wikipedia.org/w/index.php?title=MuJoCo&oldid=1391433616)                                                                                                   | 1391433616 (2026-12-14) | MuJoCo          |
+| [Polar coordinate system](https://en.wikipedia.org/w/index.php?title=Polar_coordinate_system&oldid=1382008000)                                                                 | 1382008000 (2026-10-26) | 극좌표          |
+| [Cylindrical coordinate system](https://en.wikipedia.org/w/index.php?title=Cylindrical_coordinate_system&oldid=1370094845)                                                     | 1370094845 (2026-08-19) | 원통좌표        |
+| [Spherical coordinate system](https://en.wikipedia.org/w/index.php?title=Spherical_coordinate_system&oldid=1383917922)                                                         | 1383917922 (2026-11-05) | 구면좌표        |
+| [Mahalanobis distance](https://en.wikipedia.org/w/index.php?title=Mahalanobis_distance&oldid=1366599290)                                                                       | 1366599290 (2026-07-29) | 거리 실습       |
+| [Hyperbolic triangle](https://en.wikipedia.org/w/index.php?title=Hyperbolic_triangle&oldid=1390067861)                                                                         | 1390067861 (2026-12-07) | 기하 실습       |
+| [Poincaré disk model](https://en.wikipedia.org/w/index.php?title=Poincar%C3%A9_disk_model&oldid=1334133907)                                                                    | 1334133907 (2026-01-21) | 기하 실습       |
+| [Ackermann steering geometry](https://en.wikipedia.org/w/index.php?title=Ackermann_steering_geometry&oldid=1392660812)                                                         | 1392660812 (2026-12-21) | Autoware        |
+| [Lagrangian mechanics](https://en.wikipedia.org/w/index.php?title=Lagrangian_mechanics&oldid=1392759292)                                                                       | 1392759292 (2026-12-22) | 라그랑주        |
+| [Separatrix (mathematics)](https://en.wikipedia.org/w/index.php?title=Separatrix_%28mathematics%29&oldid=1325538394)                                                           | 1325538394 (2025-12-03) | 해밀턴          |
+| [Liouville's theorem (Hamiltonian)](https://en.wikipedia.org/w/index.php?title=Liouville%27s_theorem_%28Hamiltonian%29&oldid=1384972708)                                       | 1384972708 (2026-11-11) | 해밀턴          |
+| [Symplectic integrator](https://en.wikipedia.org/w/index.php?title=Symplectic_integrator&oldid=1341751154)                                                                     | 1341751154 (2026-03-04) | 해밀턴          |
+| [Semi-implicit Euler method](https://en.wikipedia.org/w/index.php?title=Semi-implicit_Euler_method&oldid=1386831255)                                                           | 1386831255 (2026-11-20) | 해밀턴          |
+| [Hamiltonian mechanics](https://en.wikipedia.org/w/index.php?title=Hamiltonian_mechanics&oldid=1389596760)                                                                     | 1389596760 (2026-12-04) | 해밀턴          |
+| [Pendulum (mechanics)](https://en.wikipedia.org/w/index.php?title=Pendulum_%28mechanics%29&oldid=1391115577)                                                                   | 1391115577 (2026-12-12) | 해밀턴          |
+| [Eulerian path](https://en.wikipedia.org/w/index.php?title=Eulerian_path&oldid=1388275772)                                                                                     | 1388275772 (2026-11-27) | 순찰 길         |
+| [Seven Bridges of Königsberg](https://en.wikipedia.org/w/index.php?title=Seven_Bridges_of_K%C3%B6nigsberg&oldid=1382855268)                                                    | 1382855268 (2026-10-30) | 순찰 길         |
+| [Chinese postman problem](https://en.wikipedia.org/w/index.php?title=Chinese_postman_problem&oldid=1388739972)                                                                 | 1388739972 (2026-11-29) | 순찰 길         |
+| [Hamiltonian path](https://en.wikipedia.org/w/index.php?title=Hamiltonian_path&oldid=1361551365)                                                                               | 1361551365 (2026-06-28) | 순찰 길         |
+| [Rotary encoder](https://en.wikipedia.org/w/index.php?title=Rotary_encoder&oldid=1388869940)                                                                                   | 1388869940 (2026-11-30) | 순찰 길         |
+| [Gray code](https://en.wikipedia.org/w/index.php?title=Gray_code&oldid=1390039053)                                                                                             | 1390039053 (2026-12-07) | 순찰 길         |
+| [Lagrangian and Eulerian specification of the flow field](https://en.wikipedia.org/w/index.php?title=Lagrangian_and_Eulerian_specification_of_the_flow_field&oldid=1392254987) | 1392254987 (2026-12-18) | 흐름            |
+| [Material derivative](https://en.wikipedia.org/w/index.php?title=Material_derivative&oldid=1375981221)                                                                         | 1375981221 (2026-09-21) | 흐름            |
+| [Optical flow](https://en.wikipedia.org/w/index.php?title=Optical_flow&oldid=1384537808)                                                                                       | 1384537808 (2026-11-08) | 흐름            |
+| [Streamlines, streaklines, and pathlines](https://en.wikipedia.org/w/index.php?title=Streamlines,_streaklines,_and_pathlines&oldid=1392203934)                                 | 1392203934 (2026-12-18) | 흐름            |
 
 - [MuJoCo 실습](/lessons/mujoco-wasm)의 _MuJoCo_ 문서는 2026년 12월 18일에 curl로 본문과 참고문헌을 끝까지 확인했습니다. [구조](https://en.wikipedia.org/w/index.php?title=MuJoCo&oldid=1391433616#Architecture)와 [수치 적분](https://en.wikipedia.org/w/index.php?title=MuJoCo&oldid=1391433616#Numerical_integration)을 참고했습니다. 요약 상자의 안정판 3.14.0은 이전 버전입니다. 실습은 공식 npm 배포본 4.2.0을 씁니다.
 - [극좌표 실습](/lessons/polar-coordinates)의 _Polar coordinate system_ 문서는 2026년 12월 18일에 curl로 받아 본문과 TeX 수식을 끝까지 검토했습니다. [변환 절](https://en.wikipedia.org/w/index.php?title=Polar_coordinate_system&oldid=1382008000#Converting_between_polar_and_Cartesian_coordinates)의 첫 문장에서 사인과 코사인의 순서가 바뀌었습니다. 바로 아래 식 $x=r\cos\varphi$, $y=r\sin\varphi$가 맞습니다. 면적 배율은 부호 있는 반지름까지 허용할 경우 $|r|$입니다. 미분기하 절의 $\cos\delta\approx1-\delta^2/2$는 2차 근사입니다. 속도와 반지름 방향의 단위벡터를 외적하면 두 방향이 직교할 때만 크기가 1입니다.
@@ -360,6 +398,25 @@ description: 수업을 만들 때 참고한 사이트를 도메인별로 모으�
 - Simultaneous localization and mapping 문서를 2026년 12월 17일에 curl로 받아 끝까지 읽었습니다. 일반 링크와 고정 링크에서 읽은 본문과 수식 15개가 일치합니다. [Algorithms 절](https://en.wikipedia.org/w/index.php?title=Simultaneous_localization_and_mapping&oldid=1391420222#Algorithms)은 로봇의 위치와 지도를 함께 추정하는 방법으로 칼만 필터와 파티클 필터, 사후확률밀도를 최대화하는 방법을 소개합니다. [GraphSLAM 절](https://en.wikipedia.org/w/index.php?title=Simultaneous_localization_and_mapping&oldid=1391420222#GraphSLAM)은 서로 다른 위치에서 같은 표지를 관측하면 두 관측이 연결된다고 설명합니다. [Loop closure 절](https://en.wikipedia.org/w/index.php?title=Simultaneous_localization_and_mapping&oldid=1391420222#Loop_closure)은 전에 방문한 장소를 알아보고 추정 결과를 갱신하는 문제를 다룹니다.
   - [수학적 설명](https://en.wikipedia.org/w/index.php?title=Simultaneous_localization_and_mapping&oldid=1391420222#Mathematical_description_of_the_problem)의 위치 갱신 식은 합을 구하는 항에 이전 지도 $m_{t-1}$이 없습니다. 지도 갱신 식은 구하려는 지도 $m_t$와 조건으로 고정한 위치 $x_t$까지 합산합니다. 지도가 변하지 않는다고 가정하면 이전 위치에 대해 합이나 적분을 구하고 현재 위치와 지도는 함께 남겨야 합니다.
   - [Sensing 절](https://en.wikipedia.org/w/index.php?title=Simultaneous_localization_and_mapping&oldid=1391420222#Sensing)은 여러 종류의 센서와 통계적 독립이 필수라고 단정합니다. 카메라 한 대로도 SLAM을 수행할 수 있습니다. 이때 실제 거리를 미터 단위로 정하려면 길이를 아는 물체 같은 추가 정보가 필요합니다. 측정 오차 사이에 상관관계가 있으면 공분산에 반영할 수 있습니다.
+- [라그랑주 역학 수업](/lessons/lagrangian-mechanics)은 이 문서의 Introduction, Equations of motion, Pendulum on a movable support를 읽을거리로 권합니다. 받은 HTML을 각주까지 끝까지 읽었습니다. 라이선스는 CC BY-SA 4.0입니다.
+  - Introduction은 작용을 가능한 모든 길에 대해 더한 값이라고 설명하고, 실제로 가는 길에서 최소라고 씁니다. 작용은 길 하나를 따라 Lagrangian을 시간으로 적분한 값이고, 실제 길에서는 정류값입니다. 같은 문서의 Mathematical formulation은 최소가 아닐 때도 있는 critical point라고 바르게 씁니다.
+  - 첫머리는 정류값이 최대일 때도 있다고 씁니다. 운동 에너지에서 위치 에너지를 뺀 Lagrangian의 작용은 최대가 되지 않습니다. 짧게 떨면서 가는 길은 작용이 언제나 더 큽니다.
+  - 운동 에너지가 속도로만 정해진다는 문장은 직교좌표에서 맞습니다. joint 각도로 쓰면 팔꿈치 각도가 들어가고, 속도 항이 여기에서 나옵니다.
+  - 구속 조건이 모두 holonomic일 때만 쓸 수 있다는 문장은 너무 강합니다. 속도에 대해 일차인 조건은 라그랑주 승수로 다룹니다(교재 8.7절 301\~302쪽).
+  - 구속력이 입자마다 움직이는 방향과 수직이라 일을 하지 않는다는 설명은, 서로 연결된 추에는 맞지 않습니다. 링크의 힘은 추마다 일을 하고, 모두 더했을 때 0입니다.
+  - Bernoulli가 1708년에 원리를 소개했다는 문장도 틀렸습니다. Jacob Bernoulli는 1705년 8월 16일에 세상을 떠났습니다.
+- [해밀턴 역학 수업](/lessons/hamiltonian-mechanics)은 Hamiltonian mechanics 문서의 Overview, Deriving Hamilton's equations, Hamiltonian as the total system energy와 [구면 진자 예](https://en.wikipedia.org/w/index.php?title=Hamiltonian_mechanics&oldid=1389596760#Example)를 사용합니다. Conservation of energy 절의 마지막 문단은 마찰을 퍼텐셜에 넣어 설명합니다. joint의 점성 마찰은 퍼텐셜로 나타낼 수 없습니다. 마찰이 있어도 Hamiltonian은 에너지 $\mathcal K+\mathcal P$와 같고, 그 값이 $\dot{\mathcal H}=-b\dot\theta^2$으로 줄어듭니다.
+- Liouville's theorem 문서의 Poisson bracket 절에 적힌 $D\rho/Dt=\{H,\rho\}$는 $\partial\rho/\partial t=\{H,\rho\}$로 읽어야 합니다. 정리에 따르면 움직이는 점을 따라 잰 $D\rho/Dt$는 0입니다. Damped harmonic oscillator 절의 풀이는 원래 방정식을 만족하지 않습니다. $B_i$의 괄호 안은 $P_i/m+\alpha Q_i$이고, $p_i$의 식에서도 $2\alpha B_i$ 자리에 $\alpha B_i$가 와야 합니다. 두 식은 수업에 쓰지 않았습니다.
+- Pendulum 문서의 Compound pendulum 절에서 각가속도의 첫 식에는 앞의 음의 부호가 빠져 있습니다. 두 줄 위의 토크 식에는 있습니다. 같은 절의 큰 진폭 주기는 $\operatorname K(\sin^2(\theta_{\max}/2))$로 적혀 있습니다. 문서가 정한 $\operatorname K(k)$, $k=\sin(\theta_0/2)$에 맞추면 제곱이 없어야 합니다. GNU Octave의 `ellipke`는 $k^2$을 받으므로 제곱한 값을 넣습니다.
+- Semi-implicit Euler method 문서의 안정 조건 가운데 실근의 첫 경우는 부등호 방향이 반대입니다. 수업에는 스프링에서 정확히 지켜지는 식만 소개했습니다.
+- Separatrix 문서는 출처를 더 달아 달라는 안내가 붙은 짧은 문서입니다. 단어의 뜻을 확인하는 데만 썼습니다.
+- [순찰 길 수업](/lessons/eulerian-path)은 Eulerian path 문서의 Properties 절에서 판정 규칙을, Fleury's algorithm 절과 Hierholzer's algorithm 절에서 길을 만드는 방법을 확인했습니다. 다리가 8개인 지도에서는 Fleury의 규칙을 지키는 모든 선택을 따져 한 번도 막히지 않음을 확인했습니다.
+- Seven Bridges of Königsberg와 Eulerian path 문서의 첫머리는 Euler가 문제를 1736년에 풀었다고 합니다. 앞 문서의 본문에는 1735년 8월 26일에 발표하고 1741년에 출판했다고 적혀 있습니다. 수업에는 본문의 두 해를 적었습니다.
+- Chinese postman problem 문서의 Undirected solution and T-joins 절에서 홀수인 노드를 짝짓는 풀이를, 첫머리에서 이름의 유래를 가져왔습니다.
+- Hamiltonian path 문서는 Bondy-Chvátal 정리의 해를 본문에 1972년, 정리의 제목에 1976년으로 적습니다. 수업에는 같은 절에 있는 1952년의 Dirac 정리만 쓰고 해는 적지 않았습니다.
+- Rotary encoder 문서의 Standard binary encoding 절에서 경계에 걸린 엔코더와 로봇 팔의 예를 가져왔습니다. 각도는 반시계 방향으로 재고 가장 안쪽 고리가 가장 큰 자리입니다. 수업도 이 약속을 따릅니다. Gray code 문서는 본문을 끝까지 읽고 참고 문헌 목록은 읽지 않았습니다.
+- [흐름 읽기 수업](/lessons/flow-descriptions)에 쓴 곳: 강에 띄운 보트와 강둑에 앉은 사람의 비유, 오일러가 두 방법을 1755년과 1759년에 모두 소개했다는 History 절, 물질 도함수의 정의, 세 줄이 갈라지는 움직이는 그림, Horn-Schunck 방법과 오일러-라그랑주 방정식의 관계입니다.
+- 틀린 곳: Streamlines, streaklines, and pathlines의 그림 설명은 유선을 속도장의 등고선(contours of the velocity field)이라고 씁니다. 2차원 비압축성 흐름에서 유선은 흐름 함수(stream function)의 등고선입니다. 같은 문서는 유선이 서로 만나지 않는다고 쓰는데, 속도가 0인 점에서는 만날 수 있습니다. 첫째 내용은 수업의 참고 자료에 적었습니다.
 - 가져오는 방법: MediaWiki API(`https://en.wikipedia.org/w/api.php?action=query&prop=extracts|revisions&rvprop=ids|timestamp&explaintext=1&titles=<문서>&format=json&formatversion=2`)를 연락처를 적은 User-Agent로 부르면 본문과 판 번호를 함께 받습니다. curl로 바로 받을 수 있습니다. 2026년 12월 5일에 연락처를 적지 않은 일반 User-Agent로 부를 때 HTTP 429(요청 한도 초과)를 몇 번 받았습니다. 응답의 Retry-After 시간만큼 기다린 뒤 다시 부르면 받습니다. Wikimedia API의 요청 한도는 2026년에 새로 생겼고 바뀔 수 있다고 안내되어 있습니다.
 
 ### digitalcommons.unl.edu
@@ -384,6 +441,11 @@ description: 수업을 만들 때 참고한 사이트를 도메인별로 모으�
 - Gregory Hartman, Troy Siemers, Dimplekumar Chalishajar, Brian Heinold, [APEX Calculus 3e 9.4절 Introduction to Polar Coordinates](https://math.libretexts.org/Bookshelves/Calculus/Calculus_3e_%28Apex%29/09%3A_Curves_in_the_Plane/9.04%3A_Introduction_to_Polar_Coordinates), 2021년 1월 2일판. [직교좌표 변환의 직각삼각형](https://math.libretexts.org/@api/deki/files/8138/9.38.PNG?revision=1)은 [CC BY-NC 3.0](https://creativecommons.org/licenses/by-nc/3.0/)입니다.
   - 예제 9.4.2의 $(-1,1)$을 atan2로 다시 계산했습니다. 9.4.4에서 $\theta=0$일 때의 극좌표는 $(2,0)$입니다. 9.4.6의 $\sin\theta/\cos^2\theta$는 $\theta=\pi/2+k\pi$인 곳에서 정의되지 않습니다. 9.4.7에서 $(-1/2,4\pi/3)$의 직교좌표는 $(1/4,\sqrt3/4)$입니다.
 - Ken Kuttler, [A First Course in Linear Algebra 8.2절 Spherical and Cylindrical Coordinates](<https://math.libretexts.org/Bookshelves/Linear_Algebra/A_First_Course_in_Linear_Algebra_(Kuttler)/08:_Some_Curvilinear_Coordinate_Systems/8.02:_Spherical_and_Cylindrical_Coordinates>), Lyryx. 학기 표기가 없는 2022년 9월 17일판을 2026년 12월 19일에 curl로 읽었습니다. 이 책의 좌표 순서는 $(\rho,\phi,\theta)$입니다. 수업과 기호의 뜻은 같고 두 각의 순서가 바뀝니다. 예제 8.2.1의 $z=\sqrt{x^2+y^2}/\sqrt3$은 위로 열린 원뿔입니다. 예제 8.2.2의 $y=x$에서 $z$축을 벗어난 점은 $\theta=\pi/4$ 또는 $5\pi/4$입니다. $z$축 위에서는 방위각을 정할 수 없습니다.
+- Al Doerr, Ken Levasseur, [Applied Discrete Structures 9.4절 Traversals: Eulerian and Hamiltonian Graphs](<https://math.libretexts.org/Bookshelves/Combinatorics_and_Discrete_Mathematics/Applied_Discrete_Structures_(Doerr_and_Levasseur)/09%3A_Graph_Theory/9.04%3A_Traversals-_Eulerian_and_Hamiltonian_Graphs>), University of Massachusetts Lowell. 학기 표기가 없는 2026년 9월 1일판을 2026년 12월 22일에 curl로 받아 본문, 그림 13개, 연습문제 11개를 끝까지 읽었습니다. 라이선스는 CC BY-NC-SA 3.0입니다. [순찰 길 수업](/lessons/eulerian-path)에서 오일러 정리의 증명과 그레이 코드 다이얼을 참고했습니다. 연필을 떼지 않고 그리는 연습문제 2는 오일러 경로를 한붓그리기로 소개할 때 썼습니다. 다이얼 그림은 옮기지 않고 수업의 각도와 자리 순서로 새로 그렸습니다.
+  - 연습문제 9(b)는 리그전 그래프에 언제나 해밀턴 회로가 있음을 보이라고 합니다. 언제나 있는 것은 해밀턴 경로입니다. 팀이 셋이면 여덟 가지 결과 가운데 여섯 가지에 회로가 없습니다. 같은 쪽의 답은 경로만 증명합니다.
+  - 정리 9.4.2는 그래프 전체가 이어져 있어야 한다고 합니다. 엣지가 없는 노드가 따로 떨어져 있어도 오일러 경로는 있을 수 있습니다.
+  - 정리의 증명에서 남은 엣지를 아무거나 골라 새 길을 시작하라는 말은 그대로 따르면 지금 길과 만나지 않는 고리가 나올 수 있습니다. 수업에서는 지금 길 위에 있고 엣지가 남은 노드에서 고리를 시작합니다.
+  - 다이얼의 구간은 시계 방향으로 세고 가장 안쪽 고리가 가장 작은 자리입니다. 수업과 반대입니다.
 
 ### openstax.org, math.libretexts.org
 
@@ -401,6 +463,15 @@ Gilbert Strang과 Edwin Herman의 _Calculus Volume 3_에서 원통좌표와 구�
 - Steven W. Ellingson, _Electromagnetics I_ 4.4절 Spherical Coordinates, Virginia Tech. 학기 표시가 없는 [Engineering LibreTexts 2022년 9월 12일판](<https://eng.libretexts.org/Bookshelves/Electrical_Engineering/Electro-Optics/Book:_Electromagnetics_I_(Ellingson)/04:_Vector_Analysis/4.04:_Spherical_Coordinates>)과 [Physics LibreTexts 2020년 4월 2일판](<https://phys.libretexts.org/Bookshelves/Electricity_and_Magnetism/Electromagnetics_I_(Ellingson)/04%3A_Vector_Analysis/4.04%3A_Spherical_Coordinates>)을 2026년 12월 19일에 curl로 비교했습니다. 두 판은 본문과 그림이 같습니다. 이 절의 $r,\theta,\phi$는 각각 수업의 $\rho,\phi,\theta$입니다.
   - 두 판의 예제 4.4.1은 $y\ne0$인 곳에서 $\hat{\mathbf x}\,xz/y$를 구면좌표로 표현합니다. 바로 앞의 내적 표에 따르면 풀이에서 $\cos\theta\cot\phi$ 앞에 올 단위 벡터는 $\hat{\boldsymbol\theta}$입니다.
   - [넓이](<https://eng.libretexts.org/Bookshelves/Electrical_Engineering/Electro-Optics/Book:_Electromagnetics_I_(Ellingson)/04:_Vector_Analysis/4.04:_Spherical_Coordinates#Integration_Over_Area>)와 [부피](<https://phys.libretexts.org/Bookshelves/Electricity_and_Magnetism/Electromagnetics_I_(Ellingson)/04%3A_Vector_Analysis/4.04%3A_Spherical_Coordinates#Integration_Over_Volume>)를 구하는 첫 줄에서 적분 구간과 미분 기호의 순서가 어긋납니다. 다음 줄에서 분리한 식처럼 반지름 $r$은 $0$부터 $a$까지, 극각 $\theta$는 $0$부터 $\pi$까지, 방위각 $\phi$는 $0$부터 $2\pi$까지 적분합니다. 구의 겉넓이를 구할 때는 $r=a$로 고정합니다.
+- Jeremy Tatum, [Classical Mechanics 13장 Lagrangian Mechanics](<https://phys.libretexts.org/Bookshelves/Classical_Mechanics/Classical_Mechanics_(Tatum)/13%3A_Lagrangian_Mechanics>), Physics LibreTexts. 학기 표시가 없습니다. 13.1절부터 13.9절까지 2026년 12월 22일에 curl로 받아 끝까지 읽었습니다. 절마다 마지막으로 고친 날은 2022년 3월 5일에서 2026년 1월 18일 사이입니다. 라이선스는 CC BY-NC 4.0입니다.
+- [라그랑주 역학 수업](/lessons/lagrangian-mechanics)은 뉴턴의 운동 법칙에서 오일러-라그랑주 방정식을 유도하는 13.4절을 안내합니다.
+- 화면에 표시되는 식 번호가 본문이 부르는 번호와 다릅니다. 본문의 13.4.12, 13.4.13, 13.4.14는 화면에서 (13.4.14), (13.4.15), (13.4.16)입니다. 13.8절과 13.9절의 뒷부분도 그렇습니다. 수업에는 화면의 번호를 적었습니다.
+  - 13.9절은 작용이 최대일 때도 있다고 씁니다. $T-V$의 작용은 최소이거나 안장점입니다.
+  - 13.6절은 원뿔 안을 도는 비누의 길을 타원이라고 적었습니다. 계산하면 닫히지 않는 장미꽃 모양입니다. 같은 절의 운동량 $mr^2\dot\phi$는 $mr^2\sin^2\alpha\,\dot\phi$로 고쳐 읽습니다.
+  - 13.7절의 식 (13.7.2)부터 (13.7.4)까지는 부호와 인수가 틀렸습니다. (13.7.5)부터는 맞습니다.
+- 빅토리아 대학교 Jeremy Tatum의 _Classical Mechanics_ [14장 Hamiltonian Mechanics](<https://phys.libretexts.org/Bookshelves/Classical_Mechanics/Classical_Mechanics_(Tatum)/14%3A_Hamiltonian_Mechanics>), Physics LibreTexts. 14.1절부터 14.5절까지를 2026년 12월 22일에 curl로 읽었습니다. 절마다 마지막 수정일이 2022년 3월 5일부터 2025년 6월 1일까지 다릅니다. 라이선스는 CC BY-NC 4.0입니다.
+- [해밀턴 역학 수업](/lessons/hamiltonian-mechanics)은 [14.1절](<https://phys.libretexts.org/Bookshelves/Classical_Mechanics/Classical_Mechanics_(Tatum)/14%3A_Hamiltonian_Mechanics/14.01%3A_Introduction_to_Hamiltonian_Mechanics>)에서 라그랑주 역학과 비교한 문장을 소개합니다.
+  - 14.3절 식 (14.3.6) 앞에서 새 변수로 적은 $\dot p_i$는 $p_i$입니다. 14.4절 식 (14.4.7)의 $\dot p_\varphi=\partial H/\partial\varphi$ 앞에는 음의 부호가 있어야 합니다. 값이 0이어서 결과는 달라지지 않습니다.
 
 ### vkorotkine.github.io
 
@@ -457,6 +528,7 @@ Gilbert Strang과 Edwin Herman의 _Calculus Volume 3_에서 원통좌표와 구�
 - [ROS 2의 서비스 품질(QoS) 호환표](https://docs.ros.org/en/lyrical/ROS-Framework/interfaces/topics/About-Quality-of-Service-Settings.html#qos-compatibilities)에 따르면 발행자가 `Best Effort`를 제공할 때 구독자가 `Reliable`을 요구하면 연결되지 않습니다. 브리지에서 `/scan`에 `SENSOR_DATA`를 사용한다면 [RViz의 Reliability Policy](https://github.com/ros2/rviz/blob/fd3d8d44b03785e01d6d028219323b41c90b7420/rviz_common/src/rviz_common/properties/qos_profile_property.cpp#L88-L96)를 **Best Effort**로 맞춥니다.
 - [Clock 메시지](https://docs.ros.org/en/lyrical/p/rosgraph_msgs/msg/Clock.html)와 [ROS 시간 설계 문서](https://design.ros2.org/articles/clock_and_time.html#ros-time)를 참고했습니다. Gazebo에서 ROS 2로 `/clock`을 한 방향으로 전달하고 RViz에 `use_sim_time:=true`를 설정하면 RViz가 시뮬레이션 시각을 사용합니다.
 - 영문 위키백과의 [Robot Operating System 중 rviz](https://en.wikipedia.org/w/index.php?title=Robot_Operating_System&oldid=1388558977#rviz)와 [Gazebo 중 Integration with ROS](https://en.wikipedia.org/w/index.php?title=Gazebo_%28simulator%29&oldid=1389726443#Integration_with_ROS)를 읽었습니다. 앞 문서에는 ROS 1과 ROS 2의 설명이 섞여 있습니다. 설치와 실행 명령은 Lyrical과 Jetty 공식 문서를 따랐습니다.
+- [ROS 1 Melodic의 CHOMP 문서](https://docs.ros.org/en/melodic/api/moveit_tutorials/html/doc/chomp_planner/chomp_planner_tutorial.html)는 MoveIt 1의 옛 문서입니다. 저자와 날짜는 없습니다. 2026년 12월 22일에 curl로 받아 끝까지 읽었습니다. 원본 저장소의 `package.xml`에는 BSD로 적혀 있습니다. `roslaunch`로 시작하는 명령은 ROS 2에서 실행되지 않습니다. OMPL이 찾은 경로를 CHOMP로 다듬는 `chomp/OptimizerAdapter`는 이 문서에만 있습니다. [CHOMP 수업](/lessons/chomp)에서는 옛 문서라는 점만 알립니다. 설정 이름이 틀린 곳은 위의 MoveIt 2 문서와 같습니다.
 
 ### MuJoCo MPC와 Predictive Sampling
 
@@ -554,6 +626,7 @@ Carnegie Mellon University의 Robotics Institute입니다. 두 보고서를 2026
 
 - R. Craig Coulter, [Implementation of the Pure Pursuit Path Tracking Algorithm](https://www.ri.cmu.edu/pub_files/pub3/coulter_r_craig_1992_1/coulter_r_craig_1992_1.pdf), CMU-RI-TR-92-01, 1992. 끝까지 읽었습니다. [Autoware 수업](/lessons/autoware)에서 원의 반지름을 구하는 과정(4\~6쪽)과 전방 주시 거리의 영향(8쪽), 미끄러짐과 조향 지연이라는 두 한계(9쪽)를 썼습니다. 보고서의 좌표는 옆이 $x$, 앞이 $y$입니다.
 - Jarrod M. Snider, [Automatic Steering Methods for Autonomous Automobile Path Tracking](https://www.ri.cmu.edu/pub_files/2009/2/Automatic_Steering_Methods_for_Autonomous_Automobile_Path_Tracking.pdf), CMU-RI-TR-09-08, 2009. 자전거 모델과 pure pursuit(8\~13쪽), 다른 방법과의 비교(66쪽)를 읽었습니다. 식 (3)과 식 (4)를 이어 쓰면 수업의 조향각 식이 됩니다.
+- Nathan Ratliff, Matt Zucker, J. Andrew Bagnell, Siddhartha Srinivasa, [CHOMP: Gradient Optimization Techniques for Efficient Motion Planning](https://www.ri.cmu.edu/pub_files/2009/5/icra09-chomp.pdf), ICRA 2009, 489\~494쪽, DOI 10.1109/ROBOT.2009.5152817. 올라온 파일은 8쪽짜리 원고("PREPRINT")라서 수업에는 PDF의 쪽 번호를 적었습니다. 2026년 12월 22일에 curl로 받아 끝까지 읽었습니다. [CHOMP 수업](/lessons/chomp)에서 CHOMP의 전체 이름(1쪽)과, 한 점의 기울기를 경로 전체에 퍼뜨린다는 설명(2쪽)을 썼습니다. [소개 쪽](https://www.ri.cmu.edu/publications/chomp-gradient-optimization-techniques-for-efficient-motion-planning/)은 저작권자의 허락 없이 다시 올리지 말라고 적으므로 그림은 옮기지 않았습니다. 틀린 곳은 두 군데입니다. 5쪽의 매끄러움 비용에는 $\tfrac12$이 빠져 있고, 4쪽의 장애물 비용의 합에는 첫 구간($q_0$에서 $q_1$)이 빠져 있습니다.
 
 ### GeoLite와 MaxMind DB
 
@@ -569,7 +642,7 @@ Carnegie Mellon University의 Robotics Institute입니다. 두 보고서를 2026
 ### numfocus.org
 
 - 2026년 12월 19일 [NumFOCUS의 후원 프로젝트 목록](https://numfocus.org/sponsored-projects)에서 NumPy와 GNU Octave를 확인했습니다. [NumPy 소개](https://numfocus.org/project/numpy)에서 2015년부터 후원을 받았다는 기록과 다차원 배열의 계산 기능을 확인했습니다. 두 페이지는 curl로 읽었으며 학기 구분이 없습니다.
-- 25개 수업의 Python 예제는 `import numpy as np`로 NumPy를 불러옵니다. [3R 팔](/lessons/forward-kinematics-3r#python)에서는 `np.cumsum`으로 joint 각도를 차례로 더해 각 링크의 방향을 구합니다. 같은 날 [Pyodide 314.0.8 배포본](https://registry.npmjs.org/pyodide/314.0.8)의 `pyodide-lock.json`에서 NumPy 2.4.6의 버전과 파일 검증값을 확인했습니다. 두 사이트 모두 [브라우저용 NumPy 파일](https://cdn.jsdelivr.net/pyodide/v314.0.8/full/numpy-2.4.6-cp314-cp314-pyemscripten_2026_0_wasm32.whl)을 함께 배포합니다.
+- 32개 수업의 Python 예제는 `import numpy as np`로 NumPy를 불러옵니다. [3R 팔](/lessons/forward-kinematics-3r#python)에서는 `np.cumsum`으로 joint 각도를 차례로 더해 각 링크의 방향을 구합니다. 같은 날 [Pyodide 314.0.8 배포본](https://registry.npmjs.org/pyodide/314.0.8)의 `pyodide-lock.json`에서 NumPy 2.4.6의 버전과 파일 검증값을 확인했습니다. 두 사이트 모두 [브라우저용 NumPy 파일](https://cdn.jsdelivr.net/pyodide/v314.0.8/full/numpy-2.4.6-cp314-cp314-pyemscripten_2026_0_wasm32.whl)을 함께 배포합니다.
 
 ### codemirror.net, code.haverbeke.berlin
 
@@ -634,6 +707,22 @@ MIT OpenCourseWare입니다.
     24번의 $g_{xx}g_{yy}-g_{xy}^2>0$에 $g_{xx}>0$도 필요합니다. 두 조건은 0이 아닌 방향에서 길이의 제곱이 양수임을 보장합니다. 곡률의 부호는 이 조건으로 정해지지 않습니다. 영상 59분 29초에서도 두 개념을 구분합니다.
 
   - 우주 팽창을 설명한 5번(PDF 2쪽)에서 $\sinh$와 $\cosh$를 “hypergeometric functions”라고 적었습니다. 표준 명칭은 쌍곡함수(hyperbolic functions)입니다.
+- 강의: [8.223 Classical Mechanics II](https://ocw.mit.edu/courses/8-223-classical-mechanics-ii-january-iap-2017/), 2017년 1월(IAP). 강사는 Matthew Evans입니다. 수업을 들은 학생들이 강의 노트를 옮겨 적었습니다. [15강 Introduction to Hamiltonian Mechanics](https://ocw.mit.edu/courses/8-223-classical-mechanics-ii-january-iap-2017/09ab68ae8e7987debc025892e00c0f1f_MIT8_223IAP17_Lec15.pdf) PDF 11쪽을 2026년 12월 22일에 모두 읽고 쪽 그림과 대조했습니다. 라이선스는 CC BY-NC-SA 4.0입니다.
+- [해밀턴 역학 수업](/lessons/hamiltonian-mechanics)에서는 4\~7쪽의 르장드르 변환과, Hamiltonian이 에너지와 달라지는 7쪽의 회전 좌표계를 사용합니다.
+  - 4쪽은 르장드르 변환이 $x$의 함수라고 적었습니다. 5, 6쪽처럼 기울기 $s$의 함수로 읽어야 합니다. 8쪽의 "The differential on the right is the Hamiltonian"은 바로 위 식의 왼쪽을 가리킵니다.
+- 강의: [18.013A Calculus with Applications](https://ocw.mit.edu/courses/18-013a-calculus-with-applications-spring-2005/), 2005년 봄, Daniel Kleitman. 온라인 교재 [16.3절](https://ocw.mit.edu/ans7870/18/18.013a/textbook/HTML/chapter16/section03.html)과 앞뒤 절을 읽었습니다. 질점의 Hamiltonian을 짧게 정리한 글입니다. 16.2절 스프링 퍼텐셜의 둘째 식에는 필요 없는 음의 부호가 붙어 있습니다. 첫 식의 $k(x-x_e)^2/2$가 맞습니다. 강의 페이지의 라이선스는 CC BY-NC-SA 4.0입니다.
+- 강의: [6.890 Algorithmic Lower Bounds: Fun with Hardness Proofs](https://ocw.mit.edu/courses/6-890-algorithmic-lower-bounds-fun-with-hardness-proofs-fall-2014/), 2014년 가을. 강사는 Erik Demaine입니다. [8강 필기 노트](https://ocw.mit.edu/courses/6-890-algorithmic-lower-bounds-fun-with-hardness-proofs-fall-2014/55dbe5108d9e5b469c85fac88eb27419_MIT6_890F14_Lec8.pdf) 10쪽을 2026년 12월 22일에 curl로 받아 끝까지 읽었습니다. [순찰 길 수업](/lessons/eulerian-path)의 MuJoCo 실습에서 9쪽의 꺾는 횟수가 가장 적은 길로 깎는 문제(minimum-turn milling)를 소개합니다. 라이선스는 CC BY-NC-SA 4.0입니다. 인용한 쪽에서는 틀린 곳을 찾지 못했습니다.
+- 강의: [2.12 Introduction to Robotics](https://ocw.mit.edu/courses/2-12-introduction-to-robotics-fall-2005/), 2005년 가을. 강사는 H. Harry Asada와 John Leonard이고 노트는 Asada가 썼습니다. [2장](https://ocw.mit.edu/courses/2-12-introduction-to-robotics-fall-2005/9158f91fc935aae58345446fc110f6e7_chapter2.pdf) 가운데 2.5절과 2.6절(13\~18쪽)을 같은 날 읽었습니다. [순찰 길 수업](/lessons/eulerian-path)에서 14\~16쪽의 엔코더 구조와 절대 엔코더가 필요한 까닭을 소개합니다. 라이선스는 CC BY-NC-SA 4.0입니다. 인용한 쪽에서는 틀린 곳을 찾지 못했습니다.
+
+[흐름 읽기 수업](/lessons/flow-descriptions)에 두 강의의 자료를 썼습니다. 2026년 12월 22일에 curl로 받았습니다.
+
+- RES.12-001 Topics in Fluid Dynamics, 2024년 가을. James F. Price(Woods Hole Oceanographic Institution)의 [Lagrangian and Eulerian Representations of Fluid Flow, Part 1](https://ocw.mit.edu/courses/res-12-001-topics-in-fluid-dynamics-fall-2024/mitres_12_001_f24_essay1_pt1.pdf)입니다. 2006년 6월에 쓰고 2023년 8월에 고친 글이고, 84쪽을 글과 쪽 그림으로 끝까지 읽었습니다.
+  - 쓴 곳: 9\~12쪽의 두 관점, 11쪽 식 (4), 12쪽 각주 9(두 방법을 모두 오일러가 먼저 썼다는 설명), 27\~31쪽의 떠다니는 부표, 28쪽 각주 18(수심 15 m의 drogue), 36\~37쪽의 물질 도함수입니다.
+  - 이용 조건: 17쪽은 CC BY-NC-SA라고 씁니다. 4쪽은 public domain이라는 말을 함께 써서 서로 맞지 않습니다. CC BY-NC-SA로 다루고 그림은 옮기지 않았습니다.
+  - 틀린 곳: 34쪽 식 (26)과 41쪽 식 (48)의 $u=U_o+x(1+2t)^{-1}$은 $U_o=0$일 때만 맞습니다. $U_o$가 있으면 $x$ 자리에 $x-U_ot$를 넣어야 합니다. 65쪽 식 (116), (117)의 $\exp(t)$는 $\exp(-t)$입니다. 53쪽 식 (85)의 열전도 항은 부호가 반대입니다. 52쪽은 물의 동점성계수를 $10^{-4}$ m²/s로 적었는데 73쪽 표의 값으로 계산하면 약 $10^{-6}$ m²/s입니다. 11쪽은 물질 도함수를 3.5절에서 다룬다고 쓰지만 3.2절에 있습니다. 수업에는 이 식들을 쓰지 않았습니다.
+- 16.01 Unified Engineering, 2005년 가을. Mark Drela의 Fluids 강의 노트 [8](https://ocw.mit.edu/courses/16-01-unified-engineering-i-ii-iii-iv-fall-2005-spring-2006/c37f038e7f899163071e1b9914a66f8d_f08_new_fall.pdf)과 [10](https://ocw.mit.edu/courses/16-01-unified-engineering-i-ii-iii-iv-fall-2005-spring-2006/4151de0738c5f37b728c261a04fe743c_f10_fall.pdf)입니다. 각 3쪽이고 그림까지 끝까지 읽었습니다. 이용 조건은 CC BY-NC-SA 4.0입니다.
+  - 쓴 곳: 강의 노트 8의 2쪽은 유적선을 연기 한 덩어리로, 유맥선을 굴뚝 연기로 설명합니다. 강의 노트 10은 움직이는 센서의 기록에서 물질 도함수를 유도합니다.
+  - 틀린 곳: 강의 노트 8의 1쪽은 유선, 유적선, 유맥선을 모두 trajectory라고 부릅니다. 한 조각이 지나온 궤적은 유적선뿐입니다. 이 내용은 수업 본문에 적었습니다.
 
 ### groups.csail.mit.edu
 
@@ -822,6 +911,8 @@ MIT에서 쓴 컴퓨터 비전 교재의 웹판입니다.
   - softmax의 부호: 24장(24.4절, 24.8절)과 9.7.3절은 softmax를 $e^{-\tau z}$, $e^{-z_j}$처럼 음의 지수로 씁니다. 9.7.3절은 $z$를 "the unnormalized log probabilities of each class"라고 부르므로 $e^{+z}$여야 합니다. PyTorch도 $e^{+z}$를 씁니다. 9.7.3절의 합은 첨자 $i$와 $k$를 섞었습니다.
   - 오타: 50.4절의 "we apply an classifier the image patch", "does the predicted label matches", "might not appropriate", 그림 50.18 설명의 "the the", 24장의 "pointwies"(24.9절), "priniciple"(24.6절)입니다. 24.7절의 "(MLPs, Chapter 12,"는 괄호가 닫히지 않았습니다. 24장 참고 문헌 [5]는 Lamott의 Bird by Bird를 1980년 책으로 적었습니다. 이 책은 1994년에 나왔습니다.
 - 가져오는 방법: 2026년 12월 5일 클라우드 세션에서 curl로 받았습니다. 그림은 HTML이 가리키는 PNG를 따로 받아 확인했습니다. 2026년 12월 6일에도 같은 방법으로 받았습니다.
+- [흐름 읽기 수업](/lessons/flow-descriptions)의 실습 4에 [48장 Optical Flow Estimation](https://visionbook.mit.edu/optical_flow.html)을 썼습니다. 2026년 12월 22일에 이 장을 curl로 받아 끝까지 읽었습니다. 48.2.2절은 aperture problem과 이발소 회전 간판을, 48.3.2절은 창 안의 모든 pixel로 식을 세우는 방법을 설명합니다.
+- 틀린 곳: 48.3.3절의 한 줄은 두 사진의 이름을 서로 바꾸어 적었습니다. 식 (48.1)과 비교해 확인했습니다. 수업에는 이 절을 쓰지 않았습니다.
 
 ### www.cs.cmu.edu
 
@@ -839,6 +930,8 @@ Carnegie Mellon University입니다.
   - 강의 첫 페이지의 일정표는 3월 30일(W)을 "Bag of works"로 적었습니다. "Bag of words"가 맞고, 2020년 3월 30일은 월요일입니다.
 - 가져오는 방법: 2026년 12월 5일 클라우드 세션에서 curl로 받았습니다. 수식은 슬라이드 그림에 있으므로 pdftotext로 뽑은 글과 함께 쪽 그림을 확인합니다.
 - 수업 4: 16-385(2020년 봄)에는 객체 검출 강의가 없습니다. 이름에 detection이 들어간 강의는 "Feature and corner detection" 하나입니다.
+- Yoav Gabriely, Elon Rimon, [Spanning-Tree Based Coverage of Continuous Areas by a Mobile Robot](https://www.cs.cmu.edu/~motionplanning/papers/sbp_papers/integrated4/gabriely_spanning.pdf), Technion, 1999년 12월 1일. Carnegie Mellon University의 motion planning 논문 모음에 있는 원고입니다. 2026년 12월 22일에 curl로 받아 PDF 20쪽을 끝까지 읽었습니다. PDF의 쪽 번호는 인쇄된 쪽에 1을 더한 수입니다. [순찰 길 수업](/lessons/eulerian-path)의 실습 5는 4쪽의 방법을 따릅니다. 어느 칸도 두 번 지나지 않음은 10쪽의 정리 1에서, 길의 길이 $4ND$는 같은 쪽의 정리 2에서 확인했습니다. 이용 조건이 적혀 있지 않아 그림은 옮기지 않고 방의 배치와 길을 새로 계산했습니다.
+  - 같은 그림 9의 결과를 12쪽은 95%, 15쪽은 92%로 적습니다. 16쪽은 큰 칸의 지름을 $2R$라고 하지만, 한 변이 $2D$인 정사각형의 대각선은 $2\sqrt2D=R$입니다. 그림과 참고 문헌의 번호가 "??"로 남은 곳도 있습니다. 4쪽의 방법과 10쪽의 정리에는 영향이 없습니다.
 
 ### slazebni.cs.illinois.edu
 
@@ -1041,6 +1134,7 @@ Krishna R. Pattipati, 코네티컷대학교 ECE 6435, Adv Numerical Methods in S
 - [LQR과 MPC 보충 수업](/lessons/lqr-mpc)에서는 Discrete-time Riccati Equations 절의 이산시간(discrete-time) LQR과 LQR with input and state constraints 절의 입력 제약을 다룹니다.
 - 이산시간 Riccati 식에서 $S[n]$으로 $S[n-1]$을 구하면서 같은 $S[n]$으로 $u^\star[n]$을 구합니다. 뒤의 Finite-horizon LQR derivation (general form) 절과 시점을 맞추면 $u^\star[k]$의 이득 $K[k]$는 다음 시점의 $S[k+1]$로 구합니다.
 - LQR via Fitted Value Iteration 예제는 최적해가 양의 정부호(positive definite)라고 씁니다. $Q\succeq 0$만으로는 보장되지 않습니다. 예를 들어 $A=1/2$, $B=1$, $Q=0$, $R=1$이면 입력을 늘 0으로 두어 비용이 0이 됩니다. 이때 $S=0$입니다.
+- MIT, Russ Tedrake의 Underactuated Robotics [2장 The Simple Pendulum](https://underactuated.mit.edu/pend.html)을 2026년 12월 22일에 curl로 받아 끝까지 읽었습니다. 마지막 수정일은 2026년 10월 11일입니다. 공개 라이선스 표시는 없습니다. [해밀턴 역학 수업](/lessons/hamiltonian-mechanics)에서 약한 모터로 진자를 세우는 실습 다음에 읽을 글로 소개합니다. 에너지를 맞추는 제어(energy-shaping control)를 다음 장에서 소개한다고 쓴 문장이 있지만, 그 내용은 같은 장의 뒤쪽에 있습니다.
 
 ### introcontrol.mit.edu
 
@@ -1267,6 +1361,11 @@ Ultralytics의 웹사이트와 문서 사이트입니다.
   - 틀린 곳: 초록의 지연 시간 범위는 단위 앞에 쉼표가 들어가 "11.8,ms"로 깨졌습니다. 보충 자료의 표 S7은 공개한 가중치의 `o2m` 1.00/0.71과 `topk` 8/5를 적었는데, 본문(손실 가중치 0.8에서 0.1로, topk 10과 7/1)은 이 값을 설명하지 않습니다.
   - 같은 이름의 다른 논문: arXiv에는 Ultralytics가 쓰지 않은 YOLO26 분석 논문도 있습니다(arXiv:2509.25164v5, arXiv:2601.12882v2). 첫 쪽만 읽었고 수업에는 쓰지 않았습니다.
 - 가져오는 방법: 2026년 12월 6일 클라우드 세션에서 curl로 받고 pdftotext로 글을 뽑았습니다. 줄바꿈의 하이픈과 분수는 `-layout`, `-raw` 출력과 쪽 그림으로 확인했습니다. 논문 검색은 arXiv API(`https://export.arxiv.org/api/query?search_query=all:YOLO26`)를 썼습니다.
+- M. Moriconi, [Condition for minimal Harmonic Oscillator Action](https://arxiv.org/abs/2104.07475v1), arXiv:2104.07475v1, 2021년 4월 13일. 6쪽을 끝까지 읽었습니다. 라이선스는 CC BY 4.0입니다. [라그랑주 역학 수업](/lessons/lagrangian-mechanics)의 실습 4에서 용수철에 달린 추의 작용이 최소인 시간이 반주기까지라는 근거로 인용합니다. 실습의 값은 직접 계산했습니다.
+- J. Joe Payne, Daniel A. Hagen, Denis Garagic, Aaron M. Johnson, [Multi-Momentum Observer Contact Estimation for Bipedal Robots](https://arxiv.org/abs/2412.03462v2), arXiv:2412.03462v2, 2026년 2월 10일. 8쪽을 모두 읽었습니다. [해밀턴 역학 수업](/lessons/hamiltonian-mechanics)에서 [3쪽 식 (2)\~(5)](https://arxiv.org/pdf/2412.03462v2#page=3)의 momentum observer를 소개합니다. 2 N·m로 밀었을 때 0.02초 뒤에 1.26 N·m가 나오는 예는 수업에서 계산했습니다. 논문의 그림은 싣지 않았습니다. arXiv의 비독점 배포 조건이어서 그림을 다시 쓸 권한은 따로 없습니다.
+- Nare Karapetyan, Kelly Benson, Chris McKinney, Perouz Taslakian, Ioannis Rekleitis, [Efficient Multi-Robot Coverage of a Known Environment](https://arxiv.org/abs/1808.02541), IROS 2017, arXiv:1808.02541, DOI 10.1109/IROS.2017.8206000. 2026년 12월 22일에 curl로 받아 7쪽을 끝까지 읽었습니다. arXiv의 라이선스는 CC BY-NC-SA 4.0입니다. [순찰 길 수업](/lessons/eulerian-path)에서 중국인 우체부 문제를 바닥 훑기에 쓴 예로 소개합니다. 실험에 쓴 로봇의 수가 5쪽에는 1, 4, 8, 16, 20, 32대로, 6쪽 표 II의 설명에는 2, 4, 8, 16, 20, 32대로 다르게 적혀 있습니다. 수업에는 이 숫자를 쓰지 않았습니다.
+- Wanting Jin, Thomas Wiedemann, Han Fan, Achim Lilienthal, Alcherio Martinoli, [Mapping the Wind to Find the Source: Online Physics-Informed Gas Source Localization with Mobile Robots](https://arxiv.org/abs/2611.25067v1), arXiv:2611.25067v1, 2026년 11월 18일. CC BY 4.0입니다. 2026년 12월 22일에 18쪽 가운데 1\~6쪽과, 7\~17쪽에서 측정과 시뮬레이션을 다룬 문단을 읽었습니다.
+- [흐름 읽기 수업](/lessons/flow-descriptions)에 쓴 곳: 2쪽은 장애물과 맴도는 공기 때문에 바람의 반대쪽이 틀린 길이 되는 경우를 듭니다. 10쪽 식 (39)는 로봇에 단 풍속계의 값에 로봇의 속도를 더합니다. 장애물이 없어도 바람의 방향이 변하면 굴뚝을 비껴간다는 계산은 이 논문에 없고 수업이 직접 한 것입니다.
 
 ### users.wpi.edu
 
@@ -1343,6 +1442,115 @@ Stanford의 이론 전산 그룹 서버에 있는 개인 페이지입니다.
 - [빌드와 테스트](https://deepwiki.com/google-deepmind/mujoco/8.2-webassembly-build#build-test-and-ci-workflow)가 시간 진행 예로 연결한 [117\~140행](https://github.com/google-deepmind/mujoco/blob/b16e0983/wasm/tests/bindings_test.ts#L117-L140)은 모델을 읽고 테스트를 준비하고 정리하는 코드입니다. [354\~360행](https://github.com/google-deepmind/mujoco/blob/b16e0983/wasm/tests/bindings_test.ts#L354-L360)에서 실제로 `mj_step`으로 시간을 진행하고 `mj_forward`로 계산값을 다시 구합니다.
 - [메모리 관리](https://deepwiki.com/google-deepmind/mujoco/8.2-webassembly-build#buffer-api-and-memory-management)의 `GetView()`는 npm 4.2.0 실행 결과와 일치합니다. [README 317\~337행](https://github.com/google-deepmind/mujoco/blob/4.2.0/wasm/README.md#L317-L337)의 `getView()`와 배열을 인수로 받는 생성자는 이 버전의 타입 선언과 다릅니다. [공식 테스트](https://github.com/google-deepmind/mujoco/blob/4.2.0/wasm/tests/bindings_test.ts#L141-L166)는 원소 개수를 인수로 주거나 `DoubleBuffer.FromArray(...)`를 씁니다.
 - [MuJoCo 수업](/lessons/mujoco-wasm)의 `WasmBuildFiles`는 빌드할 때 만드는 파일과 실행할 때 받는 파일의 순서를 새로 그린 도해입니다. 2026년 12월 22일에는 DeepWiki가 curl에 HTTP 429와 브라우저 확인 화면을 돌려주어 다시 열지 못했습니다. 파일과 순서는 MuJoCo 4.2.0의 공식 README, CMake 설정과 바인딩 생성 스크립트로 확인했습니다.
+
+### www.math.utah.edu
+
+- Andrej Cherkaev, [Introduction to Lagrangian mechanics](https://www.math.utah.edu/~cherk/teach/5500-19/3-19.pdf), University of Utah, M-5500/6880-001 Calculus of Variations, 2019년 봄 학기. 12쪽을 끝까지 읽고 쪽마다 그림으로도 확인했습니다. 강의 이름과 학기는 [강의 페이지](https://www.math.utah.edu/~cherk/teach/5500-19/5500-19.html)에서 확인했습니다. 이용 조건이 적혀 있지 않아 링크만 싣습니다.
+- [라그랑주 역학 수업](/lessons/lagrangian-mechanics)은 1쪽에서 작용이 언제나 최소는 아니라는 설명을 인용합니다. 같은 쪽은 두 에너지의 차이를 작용이라고 부르고 적분에 $dx$를 적었습니다. 그 차이가 Lagrangian이고, 시간 $t$로 적분한 값이 작용입니다.
+- 이 노트의 식은 다시 계산한 뒤에 쓰십시오.
+  - 2쪽 예 1.2의 힘은 두 물체를 서로 밀어내는 부호입니다. 중력은 당기는 힘입니다.
+  - 3쪽 용수철 사슬의 운동 방정식 $M\ddot x=P^TCPx$에는 음의 부호가 빠져 있습니다.
+  - 5쪽 예 1.4의 해와 주기 $2\pi$는 틀렸습니다. 주기는 $4\pi\sqrt{a/g}$입니다.
+  - 10쪽 예 2.2의 조건 $r>c\pi$는 $r>\pi/c$입니다.
+
+### mujoco.readthedocs.io
+
+MuJoCo의 공식 문서입니다. Copyright DeepMind Technologies Limited라고 표시되어 있습니다.
+
+- [Fluid forces](https://mujoco.readthedocs.io/en/stable/computation/fluid.html)를 2026년 12월 22일에 curl로 받아 끝까지 읽었습니다. XML reference에서는 `option`의 wind, density, viscosity와 `geom`의 fluidshape, fluidcoef만 확인했습니다. [흐름 읽기 수업](/lessons/flow-descriptions)의 바람에 실려 가는 공이 이 힘을 씁니다. 문서는 제대로 된 유체 시뮬레이션이 MuJoCo의 범위 밖이라고 밝힙니다.
+- 틀린 곳: 타원체 모델 부분은 $\beta$를 매질의 동점성계수(kinematic viscosity)라고 부르고 물의 값을 $0.89\times10^{-4}$ m²/s로 적습니다. 힘의 식에는 점성계수(dynamic viscosity, Pa s)가 들어가야 단위가 맞고, XML reference도 공기 0.00002, 물 0.0009로 적습니다. 실습은 공기의 점성계수를 씁니다.
+- MuJoCo 문서의 [Computation](https://mujoco.readthedocs.io/en/stable/computation/index.html), 2026년 12월 22일의 stable 판. General framework, Numerical integration, Inverse dynamics를 읽었습니다. 문서의 라이선스는 google-deepmind/mujoco 저장소의 README에 CC BY 4.0으로 적혀 있습니다. [라그랑주 역학 수업](/lessons/lagrangian-mechanics)은 `mj_inverse`와 `qfrc_bias`의 뜻, 기본 적분 방법인 `Euler`가 반암시적이라는 설명을 여기에서 가져왔습니다. 식 (8.10)의 토크와 `mj_inverse`의 토크가 같은지는 MuJoCo 4.2.0에서 확인했습니다.
+- [MuJoCo 문서](https://mujoco.readthedocs.io/en/stable/computation/index.html#numerical-integration)의 Computation 장 가운데 Numerical integration 절을 2026년 12월 22일에 curl로 받아 끝까지 읽었습니다. [XML 문서의 energy 플래그](https://mujoco.readthedocs.io/en/stable/XMLreference.html#option-flag-energy) 설명도 확인했습니다. [해밀턴 역학 수업](/lessons/hamiltonian-mechanics)의 MuJoCo 실습에 썼습니다.
+- 절의 첫 문단은 적분 방법이 넷이라고 적었지만, 같은 절의 목록에는 `Euler`, `RK4`, `implicit`, `implicitfast`, `discrete` 다섯 가지가 있습니다. 4.2.0의 `mjtIntegrator`에도 다섯 개가 있습니다.
+- 문서는 에너지가 보존되는 시스템에서 간격을 4분의 1로 줄인 다른 방법보다 `RK4`가 낫다고 합니다. joint가 둘인 팔을 5초 떨어뜨리면 그대로입니다. 진자를 1시간 흔들면 0.1초 간격의 RK4에는 9.81 J 가운데 7.47 J만 남고, 0.025초 간격의 반암시적 오일러는 9.48 J과 10.16 J 사이에 머뭅니다.
+- 문서 아래에는 DeepMind Technologies Limited의 저작권 표시가 있고, 저장소의 README는 문서에 CC BY 4.0을, 코드에 Apache-2.0을 적용합니다.
+
+### personalrobotics-files.cs.washington.edu
+
+University of Washington의 Personal Robotics Lab이 논문 파일을 올리는 주소입니다. [연구실의 논문 소개 쪽](https://personalrobotics.cs.washington.edu/publications/zucker2013chomp/)에서 이 PDF로 이어집니다.
+
+- Matt Zucker 외 7명, [CHOMP: Covariant Hamiltonian Optimization for Motion Planning](https://personalrobotics-files.cs.washington.edu/zucker2013chomp.pdf), The International Journal of Robotics Research 32(9-10), 2013, 1164\~1193쪽, DOI 10.1177/0278364913488805. [CHOMP 수업](/lessons/chomp)의 식 (1), (2), (3), (11), (12), (19), (21)과 쪽 번호는 이 논문을 따릅니다. PDF의 쪽 번호는 인쇄된 쪽에서 1163을 뺀 수입니다.
+- 가져오는 방법: 2026년 12월 22일 클라우드 세션에서 curl로 30쪽을 모두 받아 끝까지 읽었습니다. 식이 있는 쪽은 그림으로도 확인했습니다. 저자가 www.ri.cmu.edu에 올린 [원고](https://www.ri.cmu.edu/pub_files/2013/5/CHOMP_IJRR.pdf)(45쪽)와도 대조했습니다.
+- 라이선스: 첫 쪽에 "© The Author(s) 2013"과 SAGE의 이용 허락 주소가 있습니다. 그림은 옮기지 않았습니다. 수업의 그림은 식으로 다시 계산했습니다.
+- 틀린 곳:
+  - 1169쪽 그림의 오른쪽에서 장애물에서 멀어지는 화살표에 $\nabla c$라고 적혀 있습니다. 그 방향은 $-\nabla c$입니다.
+  - 1170쪽 식 (6)의 부분적분은 $\bar\xi'$와 $\bar\xi$의 자리가 바뀌어 있습니다. 바로 뒤의 식 (7)은 맞습니다.
+  - 1171쪽 식 (16)의 합은 $t=1$에서 $n+1$까지로 적혀 있습니다. 0에서 $n$까지가 맞습니다. 식 (2)와 같아지려면 $\Delta t$도 곱해야 합니다.
+  - 1174쪽 식 (20)의 오른쪽에는 물체마다 거리를 구하는 함수가 빠져 있습니다. 그대로 읽으면 오른쪽이 점이 되어 왼쪽의 거리와 맞지 않습니다.
+  - 1174쪽 식 (21)의 가운데 조건은 $0<D\le\varepsilon$입니다. $D=0$이 빠져 있습니다. 2009년 논문의 4쪽은 $0\le D\le\varepsilon$으로 바르게 적었습니다.
+  - 1177쪽과 1178쪽의 3단계는 새 경로를 확률 $p(\xi_{t+1},\gamma_{t+1})/p(\xi_t,\gamma_t)$로 버린다고 적습니다. 이 확률로 받아들여야 원하는 분포가 나옵니다.
+  - 1180쪽의 목표 집합을 다루는 갱신 식은 마지막 항의 부호가 반대입니다.
+  - 1183쪽의 19.7 %는 표 1의 값으로 계산하면 19.4 %입니다.
+- [해밀턴 역학 수업](/lessons/hamiltonian-mechanics)은 Zucker 외 논문의 [1177쪽](https://personalrobotics-files.cs.washington.edu/zucker2013chomp.pdf#page=14)에서 가상 운동량을 소개합니다.
+
+### www.mit.edu
+
+- 학습자가 보낸 [Hamiltonian operator 노트](https://www.mit.edu/~ashrstnv/hamiltonian.html)입니다. 계정 이름은 ashrstnv이고 저자의 이름은 없습니다. 페이지에는 2025년 10월 21일에 생성했다고 적혀 있습니다. 색인 페이지는 강의와 교재를 바탕으로 했으며 정확한 출처를 달지 않는다고 밝힙니다. 이용 조건은 적혀 있지 않습니다.
+- 양자역학의 연산자를 다루므로 [해밀턴 역학 수업](/lessons/hamiltonian-mechanics)에서는 같은 이름의 다른 개념으로만 소개합니다. 교환자 계산의 $+1/\hbar^2$은 $(-i/\hbar)^2=-1/\hbar^2$이므로 음의 부호여야 합니다. 결과가 0이어서 결론은 달라지지 않습니다.
+
+### discrete.openmathbooks.org
+
+Oscar Levin의 공개 교재 _Discrete Mathematics: An Open Introduction_입니다. 학기 구분은 없습니다. 2026년 12월 22일에 curl로 받아 읽었습니다.
+
+- [2판 4.4절 Euler Paths and Circuits](https://discrete.openmathbooks.org/dmoi2/sec_paths.html): 본문, 그림 16개, 연습문제 11개와 풀이를 끝까지 읽었습니다. 라이선스는 CC BY-SA 4.0입니다. [순찰 길 수업](/lessons/eulerian-path)의 참고 자료에서 차수를 세는 연습으로 소개합니다.
+- [4판 2.4절 Euler Trails and Circuits](https://discrete.openmathbooks.org/dmoi4/sec_gt-paths.html): 2024년 8월판을 2026년 10월 15일에 다시 만든 페이지입니다. 절 전체와 뒤에 모은 이 절의 풀이와 힌트를 읽었습니다. 라이선스는 CC BY-NC-SA 4.0입니다.
+- 2판에서 고쳐 읽을 곳:
+  - 연습문제 앞의 마지막 문단은 해밀턴 경로를 찾는 문제가 컴퓨터로 풀기에 너무 어렵다고 합니다. 모든 그래프에서 빠르게 답하는 방법이 알려지지 않았다는 뜻입니다. 4판은 이 문장에 "in general"을 더했습니다.
+  - 6번 풀이는 모든 $n$에서 완전 그래프 $K_n$에 해밀턴 회로가 있다고 합니다. 회로는 $n\ge3$일 때만 있습니다. 같은 풀이의 "subgroup"은 "subgraph"입니다.
+  - 7번 풀이의 조건 $m=n$에는 $n\ge2$가 더 필요합니다. 5번 풀이는 $m$과 $n$이 모두 홀수이면 오일러 경로가 없다고 하지만 $K_{1,1}$에는 있습니다. 4판은 5번, 6번, 7번의 풀이를 싣지 않습니다.
+
+### xlinux.nist.gov
+
+NIST의 _Dictionary of Algorithms and Data Structures_입니다. 편집자는 Paul E. Black입니다.
+
+- [Chinese postman problem](https://xlinux.nist.gov/dads/HTML/chinesePostman.html) 항목을 2026년 12월 22일에 curl로 받아 끝까지 읽었습니다. 2020년 11월 2일에 고친 판입니다. 본문의 저작권은 CRC Press에 있습니다. [순찰 길 수업](/lessons/eulerian-path)에서 쓰레기차와 통학 버스의 예를 소개합니다. 틀린 곳은 찾지 못했습니다.
+
+### people.csail.mit.edu
+
+MIT CSAIL 연구자의 홈페이지입니다.
+
+- [Eulerian Video Magnification](https://people.csail.mit.edu/mrub/evm/)은 Hao-Yu Wu, Michael Rubinstein, Eugene Shih, John Guttag, Frédo Durand, William T. Freeman이 SIGGRAPH 2012에 발표한 연구의 페이지입니다. [흐름 읽기 수업](/lessons/flow-descriptions)이 영상 처리에서도 두 관점의 이름을 쓰는 예로 소개합니다.
+- 읽은 방법: 2026년 12월 22일에 페이지와 8쪽짜리 [논문](https://people.csail.mit.edu/mrub/papers/vidmag.pdf)을 curl로 받아 끝까지 읽었습니다. 2012년 6월 18일의 정오표는 그림 두 개와 낱말 하나를 고치며, 수업에 쓴 내용과 관계없습니다.
+- 이용 조건: 공개 라이선스를 찾지 못했습니다. 그림과 영상을 옮기지 않고 링크만 답니다.
+
+### oceanservice.noaa.gov
+
+미국 해양대기청(NOAA) National Ocean Service의 교육 페이지입니다.
+
+- [Currents Tutorial의 How are currents measured?](https://oceanservice.noaa.gov/education/tutorial_currents/06measure1.html) 여섯 쪽을 2026년 12월 22일에 curl로 받아 끝까지 읽었습니다. [흐름 읽기 수업](/lessons/flow-descriptions)이 해류를 재는 두 방법의 이름(Lagrangian measurement, Eulerian measurement)을 이 페이지에서 확인했습니다.
+- 틀린 곳: 첫 쪽은 물이 지나는 길을 처음 기술한 수학자를 라그랑주라고 씁니다. 영문 위키백과의 History 절과 Price의 글 12쪽은 두 방법을 모두 오일러가 먼저 썼다고 밝힙니다. 이 내용은 수업 본문에 적었습니다. 둘째 쪽은 1노트를 초속 20.251969인치로 적는데, 계산하면 20.2537인치입니다.
+- 이용 조건: [안내 페이지](https://oceanservice.noaa.gov/disclaimer.html)는 따로 표시하지 않은 자료를 공공 정보로 보고 나누거나 복사할 수 있다고 씁니다.
+
+### www.ndbc.noaa.gov
+
+NOAA National Data Buoy Center의 자료 설명 페이지입니다.
+
+- [Measurement Descriptions and Units](https://www.ndbc.noaa.gov/faq/measdes.shtml)를 2026년 12월 22일에 curl로 받아 끝까지 읽었습니다. [흐름 읽기 수업](/lessons/flow-descriptions)이 두 관점의 기록을 비교할 때 썼습니다. 묶어 둔 부표의 표에는 위치 열이 없고, 떠다니는 부표와 무인 수상정의 표에는 줄마다 `LAT`와 `LON`이 있습니다.
+- 이용 조건: 페이지에 적혀 있지 않습니다. 표를 옮기지 않고 링크만 답니다.
+
+### www2.whoi.edu
+
+Woods Hole Oceanographic Institution의 James F. Price가 쓰는 홈페이지입니다.
+
+- 동영상 [basinmovie.mp4](https://www2.whoi.edu/staff/jprice/wp-content/uploads/sites/199/2022/06/basinmovie.mp4)(466 KB, 약 3초)는 Price의 글 15쪽 그림 5의 설명에 링크된 해류 계산입니다. 고정된 화살표, 떠다니는 조각, 두 가지를 겹친 화면이 차례로 나옵니다. 2026년 12월 22일에 받아 화면을 직접 확인했습니다. [흐름 읽기 수업](/lessons/flow-descriptions)이 링크합니다.
+- 이용 조건: 파일과 설명에 적혀 있지 않습니다. 옮기지 않고 링크만 답니다.
+
+### moveit.picknik.ai
+
+PickNik Robotics가 관리하는 MoveIt 2의 공식 문서입니다. [CHOMP 수업](/lessons/chomp)의 실습 5와 설정값, PC 실습에 썼습니다. 학기 구분은 없습니다.
+
+- 읽은 곳: [CHOMP 문서](https://moveit.picknik.ai/main/doc/how_to_guides/chomp_planner/chomp_planner_tutorial.html)(Rolling판)를 2026년 12월 22일에 curl로 받아 끝까지 읽었습니다. 원본은 [moveit2_tutorials](https://github.com/moveit/moveit2_tutorials)의 커밋 `2cdf951`입니다. 설정 19개를 설명합니다.
+- 라이선스: 쪽 아래에 "© Copyright 2026, PickNik Robotics."가 있습니다. 원본 저장소는 BSD 3-Clause입니다. 그림은 옮기지 않았습니다.
+- 확인한 방법: 문서의 설명을 MoveIt 2.15.2의 소스 코드(`moveit_planners/chomp`), Panda 예제의 `chomp_planning.yaml`, 공식 이미지 `moveit/moveit2:lyrical-release`에서 실행한 결과와 대조했습니다. CHOMP의 소스 파일 여덟 개는 2.15.2와 2.15.3에서 같습니다.
+- 틀리거나 오해하기 쉬운 곳:
+  - `trajectory_initialization_method`가 `trajectory_initializaiton_method`로 적혀 있습니다. 그대로 옮겨 적으면 무시됩니다.
+  - `use_hamiltonian_montecarlo`도 설정 파일의 이름 `use_hamiltonian_monte_carlo`와 다릅니다. 이 값은 읽는 코드가 없습니다.
+  - `obstacle_cost_weight`가 1.0이면 반드시 지키는 조건이 된다고 하지만 비용에 곱하는 수입니다.
+  - `ridge_factor`를 잡음이라고 하지만 행렬의 대각선에 더하는 정해진 수입니다.
+  - `use_stochastic_descent`가 더 빠르고 반드시 수렴한다고 합니다. 기둥을 30 cm에 두고 세 번씩 계획했을 때 켜면 121\~161번, 끄면 11번 반복했습니다.
+  - `fillTrajectory`로 OMPL의 경로에서 시작하는 방법은 2.15.2에서 `No input trajectory specified` 오류로 끝납니다.
+  - `chomp_demo.launch.py`로 가는 링크는 404로 끝납니다.
+- 실행한 것: Ubuntu 24.04의 Docker에서 가상 화면으로 수업의 명령을 끝까지 실행했습니다. Windows의 WSL에서는 아직 실행하지 않았습니다. 경로의 기록은 [기록 프로그램](https://github.com/Kwangseok-Won/ai-robotics-study/blob/main/tools/moveit-chomp/README.md)으로 만들었습니다.
 
 ## 도구 문서
 

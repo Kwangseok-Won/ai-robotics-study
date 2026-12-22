@@ -204,11 +204,19 @@
   overflow-wrap: break-word;
 }
 
+/* A word joiner keeps the "#" of a heading with the last word: hidden or not, it never gets a
+   line of its own. */
+.markdown .hash-link::before {
+  content: "\2060#";
+}
+
 /* MathJax SVG output: keep wide display equations scrollable on small screens. */
 mjx-container[display="true"] {
   display: block;
   overflow-x: auto;
   overflow-y: hidden;
+  /* The curve of a last-row letter reaches a fraction of a pixel below its box. */
+  padding-bottom: 1px;
   margin: 1em 0;
   /* Equations with \tag{} carry an inline min-width as wide as the formula; drop it so
      the box keeps the column width and the formula scrolls inside it on phones. */

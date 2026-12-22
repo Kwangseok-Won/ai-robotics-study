@@ -5,13 +5,27 @@ import { enuToEcef } from "@workspace/kinematics/robot-digital-twin"
 import { formatValue } from "./sample-data"
 import { arms } from "./spatial-arms"
 import { control } from "./spatial-control"
+import { lagrangian } from "./spatial-lagrangian"
+import { hamiltonian } from "./spatial-hamiltonian"
+import { routes } from "./spatial-routes"
+import { flow } from "./spatial-flow"
+import { chomp } from "./spatial-chomp"
 import { sensing } from "./spatial-sensing"
 import type { Diagram, Experiment, Point, Tone } from "./spatial-types"
 import { svgCircle, svgNum, svgPoints } from "./svg-number"
 import { EarthPosition, TwinPanel, type Mount } from "./twin-panel"
 import styles from "./robot-digital-twin.module.css"
 
-const experiments = { ...arms, ...control, ...sensing }
+const experiments = {
+  ...arms,
+  ...control,
+  ...sensing,
+  "lagrangian-mechanics": lagrangian,
+  "hamiltonian-mechanics": hamiltonian,
+  "eulerian-path": routes,
+  "flow-descriptions": flow,
+  chomp,
+}
 export type SpatialLesson = keyof typeof experiments
 
 const mountLesson: Mount<Diagram> = (renderer, host, diagram, assets) =>

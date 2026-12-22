@@ -1146,7 +1146,7 @@ h=\begin{bmatrix}4\\0\end{bmatrix}.
 \end{aligned}
 $$
 
-**제약은 어떻게 함께 풀까요?** [MIT의 18-4쪽](https://ocw.mit.edu/courses/16-30-feedback-control-systems-fall-2010/55d0aa6e1e4631a0c3366fb68028ae50_MIT16_30F10_lec18.pdf#page=4)은 입력 제곱합에 $\lambda(a+b+2)$를 더합니다. 직선 위에서는 괄호 안이 0이므로 비용이 그대로입니다. $\lambda$는 라그랑주 승수(Lagrange multiplier)입니다.
+**제약은 어떻게 함께 풀까요?** [MIT의 18-4쪽](https://ocw.mit.edu/courses/16-30-feedback-control-systems-fall-2010/55d0aa6e1e4631a0c3366fb68028ae50_MIT16_30F10_lec18.pdf#page=4)은 입력 제곱합에 $\lambda(a+b+2)$를 더합니다. 직선 위에서는 괄호 안이 0이므로 비용이 그대로입니다. $\lambda$는 라그랑주 승수(Lagrange multiplier)입니다. 라그랑주의 이름이 붙은 다른 말은 [같은 이름, 다른 뜻](/lessons/lagrangian-mechanics#same-names)에 모았습니다.
 $a,b,\lambda$ 각각에 대한 편미분을 0으로 놓으면 $2a+\lambda=0$, $2b+\lambda=0$, $a+b+2=0$입니다. 처음 두 식 때문에 $a=b$이고 마지막 식 때문에 둘 다 $-1$입니다.
 
 이제 **전체 비용**에 같은 항을 더합니다. Berkeley 식 (60)의 $Hz+h+G^{\mathsf T}\lambda=0$은 두 입력에 대한 편미분이 0이라는 뜻입니다.
@@ -1577,7 +1577,7 @@ $$
 
 입력 $u$로 미분하면 $Ru+B^{\mathsf T}Px$가 됩니다. $R$이 양의 정부호(positive definite)라는 말은 0이 아닌 모든 입력에서 $u^{\mathsf T}Ru>0$이라는 뜻입니다. 따라서 미분값이 0일 때 최소입니다.
 
-[Duke 5\~6쪽](https://people.duke.edu/~hpgavin/MultivariableControl/HJB.pdf#page=5)은 Euler-Lagrange 방정식으로 같은 결론을 얻습니다. 운동 방정식이라는 제약에 붙인 벡터를 코스테이트(costate) $\lambda$라고 합니다. 이 문제에서 $\lambda$의 각 성분은 상태 한 성분을 조금 바꿀 때 남은 최소 비용이 얼마나 민감하게 변하는지 나타냅니다. 식 (11)은 다음과 같습니다.
+[Duke 5\~6쪽](https://people.duke.edu/~hpgavin/MultivariableControl/HJB.pdf#page=5)은 [오일러-라그랑주 방정식](/lessons/lagrangian-mechanics)(Euler-Lagrange equation)으로 같은 결론을 얻습니다. 운동 방정식이라는 제약에 붙인 벡터를 코스테이트(costate) $\lambda$라고 합니다. 이 문제에서 $\lambda$의 각 성분은 상태 한 성분을 조금 바꿀 때 남은 최소 비용이 얼마나 민감하게 변하는지 나타냅니다. 식 (11)은 다음과 같습니다.
 
 $$
 u^*=-R_2^{-1}(B^{\mathsf T}\lambda+R_{12}^{\mathsf T}x).
@@ -1958,7 +1958,7 @@ $\tau=0$이면 $r=1$이므로 $S=0$입니다. $\tau$를 늘리면 $r$이 0에 �
 
 [Laub가 쓴 《The Riccati Equation》 7장 공개 초록](https://link.springer.com/chapter/10.1007/978-3-642-58223-3_7)은 행렬을 곱해도 그 안에 머무르는 공간(invariant subspace)을 이용해 해를 구하는 수치 계산법을 다룹니다. 이 joint에서는 그런 공간을 **원점을 지나는 직선**으로 그려 볼 수 있습니다.
 
-[코네티컷대학교 14강 PDF 20\~27쪽](https://cyberlab.engr.uconn.edu/wp-content/uploads/sites/2576/2018/09/lecture14.pdf#page=20)의 Hamiltonian 행렬 $Z$를 여기서는 $H$로 씁니다. 강의에서 오른쪽 위에 붙은 $-S$는 $-BR^{-1}B^{\mathsf T}$입니다. 이 기호는 앞에서 쓴 시간 함수 $S(\tau)$와 구별합니다.
+[코네티컷대학교 14강 PDF 20\~27쪽](https://cyberlab.engr.uconn.edu/wp-content/uploads/sites/2576/2018/09/lecture14.pdf#page=20)의 Hamiltonian 행렬 $Z$를 여기서는 $H$로 씁니다. 역학에서 $H$로 쓰는 [Hamiltonian](/lessons/hamiltonian-mechanics)은 에너지를 나타내는 함수입니다. 강의에서 오른쪽 위에 붙은 $-S$는 $-BR^{-1}B^{\mathsf T}$입니다. 이 기호는 앞에서 쓴 시간 함수 $S(\tau)$와 구별합니다.
 
 $$
 \begin{aligned}

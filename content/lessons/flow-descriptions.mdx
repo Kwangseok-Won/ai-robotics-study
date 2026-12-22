@@ -1,0 +1,574 @@
+---
+title: 오일러 관점과 라그랑주 관점으로 흐름 읽기
+sidebar_position: 32
+description: 강에 박은 말뚝과 떠내려가는 로봇의 기록을 비교하고, 달리는 로봇의 온도계가 읽는 변화를 두 몫으로 나눕니다. 같은 방법으로 연기를 거슬러 가던 로봇이 굴뚝을 비껴가는 이유와, pixel 하나로는 물체의 움직임을 다 알아내지 못하는 이유를 계산합니다.
+---
+
+# 오일러 관점과 라그랑주 관점으로 흐름 읽기
+
+강을 조사하던 로봇 보트가 모터를 끕니다. 이제 물과 똑같은 속도로 떠내려갑니다. 강이 좁아지는 구간을 지나는 6초 동안 로봇의 속도는 0.50 m/s에서 1.00 m/s로 커집니다. 같은 구간에 박은 말뚝에는 물의 속도를 재는 유속계가 달려 있습니다. 유속계의 값은 언제 보아도 같습니다. 말뚝을 다른 자리에 박아도 그 자리의 값은 시간이 지나도 변하지 않습니다. **물의 속도가 어느 자리에서도 변하지 않는데, 물에 실려 가는 로봇은 어떻게 빨라질까요?**
+
+벽에 건 온도계와 로봇에 단 온도계도 같은 방에서 서로 다른 변화를 기록합니다. 카메라의 pixel과 물체 위의 한 점도 그렇습니다. 이 수업에서는 세 경우를 모두 같은 식으로 계산합니다.
+
+## 실습 1. 말뚝과 떠내려가는 로봇
+
+강의 4 m 구간을 위에서 내려다본 그림입니다. 물은 왼쪽에서 오른쪽으로 흐르고, 강의 너비는 2 m에서 1 m로 줄어듭니다. 말뚝의 유속계(current meter)는 그 자리를 지나는 물의 속도를 잽니다. 로봇의 속도는 로봇의 위치가 1초에 얼마나 바뀌는지로 구합니다.
+
+1. **재생**을 누릅니다. 로봇은 0.50 m/s로 들어와 6.0초 뒤 1.00 m/s로 나갑니다. 말뚝의 유속계는 내내 0.67 m/s입니다.
+2. **말뚝의 위치**를 3.0 m와 4.0 m로 옮겨 봅니다. 유속계의 값은 0.80 m/s, 1.00 m/s로 달라집니다. 시간에 따른 그래프는 어느 자리에서나 평평합니다.
+3. 말뚝을 2.0 m로 되돌리고 재생 위치를 3.5초로 옮깁니다. 로봇이 말뚝 옆을 지나는 순간입니다. 이때만 두 값이 0.67 m/s로 같습니다.
+4. **그래프의 가로축**에서 **장소**를 누릅니다. 말뚝과 로봇은 지금 곡선의 같은 점에 있습니다. 작은 삼각형은 이 자리의 기울기입니다. 하류로 1 m 갈 때 물이 0.111 m/s 빨라집니다.
+5. 맨 아래의 **1초당 변화**를 봅니다. 로봇은 1초에 0.667 m를 가고, 1 m마다 0.111 m/s씩 빨라집니다. 곱하면 1초에 0.074 m/s입니다. 이어서 재생하면 말뚝은 그 점에 머물고, 로봇은 곡선을 따라 올라갑니다.
+6. **강 끝의 너비**를 **3 m**로 바꾸고 재생 위치를 4.5초로 옮깁니다. 넓어지는 강에서는 로봇이 느려집니다. 1초당 변화가 −0.016 m/s입니다. 음수는 그만큼 느려진다는 뜻입니다. **2 m**를 누르면 강의 너비가 어디서나 같으므로 로봇의 속도도 내내 0.50 m/s입니다.
+
+<ChannelFlow />
+
+### 로봇이 빨라지는 이유
+
+물은 거의 압축되지 않습니다. 그래서 1초 동안 지나가는 물의 양은 강의 어느 단면에서나 같습니다. 강의 깊이가 어디서나 같다고 하면 이 양은 속도와 너비의 곱으로 정해지므로, 너비가 절반이 되면 속도는 두 배가 됩니다. 이 강에서는 속도와 너비의 곱이 어디서나 1 m²/s입니다. 깊이 1 m마다 1초에 물 1 m³가 지나간다는 뜻입니다. 너비가 1.5 m인 가운데에서는 1 ÷ 1.5 ≈ 0.67 m/s입니다.
+
+이 계산에 시간은 나오지 않습니다. 물의 속도는 자리에 따라서만 달라집니다. 말뚝은 자리를 지키므로 늘 같은 값을 읽습니다. 로봇은 느린 자리에서 빠른 자리로 실려 가므로 빨라집니다.
+
+모든 자리의 속도가 시간에 따라 변하지 않는 흐름을 정상 유동(steady flow)이라고 합니다. 이 말을 '물이 일정한 속도로 흐른다'로 읽기 쉽습니다. 정상 유동 속의 물도 좁은 곳으로 들어가면 빨라집니다.
+
+0.074 m/s는 말뚝 옆을 지나는 순간의 변화율입니다. 강이 계속 좁아지므로 로봇은 갈수록 더 급하게 빨라집니다. 그래서 1초 뒤인 4.5초의 속도는 0.67 + 0.07 = 0.74 m/s보다 조금 큰 0.76 m/s입니다.
+
+이 그림은 지나가는 물의 양만 맞춘 모델입니다. 강가의 마찰, 물결, 물을 미는 힘은 계산하지 않았습니다.
+
+### 같은 강을 읽는 두 방법
+
+말뚝은 한 자리를 정해 두고 그 자리를 지나는 물을 차례로 잽니다. 이 방법을 **오일러 관점**(Eulerian description)이라고 합니다. 모든 자리에 말뚝이 있다고 생각하면, 자리와 시각을 정할 때마다 속도가 하나씩 나옵니다. 이렇게 모든 자리의 속도를 모은 것이 유동장(flow field)입니다.
+
+로봇은 물 한 조각을 정해 두고 그 조각을 따라갑니다. 이 방법을 **라그랑주 관점**(Lagrangian description)이라고 합니다. 기록에는 그 조각이 지나온 자리와 그때의 속도가 남습니다.
+
+흐름은 하나이고 읽는 방법이 둘입니다. 그래서 로봇이 말뚝 옆을 지나는 순간에는 두 값이 같습니다. [영문 위키백과](https://en.wikipedia.org/w/index.php?title=Lagrangian_and_Eulerian_specification_of_the_flow_field&oldid=1392254987)는 두 관점을 강에 띄운 보트와 강둑에 앉은 사람에 빗댑니다. 정의와 실제 바다에서 비교한 이야기는 해양학자 Price가 쓴 [MIT 공개 강의 자료 9\~12쪽](https://ocw.mit.edu/courses/res-12-001-topics-in-fluid-dynamics-fall-2024/mitres_12_001_f24_essay1_pt1.pdf#page=9)에 나옵니다.
+
+두 관점의 이름은 수학자 오일러와 라그랑주에게서 왔습니다. 두 방법을 모두 먼저 쓴 사람은 오일러입니다(위키백과의 History 절). 라그랑주 역학의 Lagrangian이나 그래프의 오일러 경로와는 사람의 이름만 같습니다. 차이는 [라그랑주 역학 수업](/lessons/lagrangian-mechanics#same-names)에 정리했습니다.
+
+### 바다에서는 두 방법을 모두 씁니다
+
+해류(ocean current)도 두 방법으로 잽니다. [미국 해양대기청(NOAA)의 설명](https://oceanservice.noaa.gov/education/tutorial_currents/06measure1.html)은 물에 실려 다니는 부표(buoy)로 재는 것을 Lagrangian measurement, 한자리에 묶어 둔 계측기로 재는 것을 Eulerian measurement라고 부릅니다. 이 글은 물이 지나는 길을 라그랑주가 처음 기술했다고 소개하지만, 그 방법도 오일러가 먼저 썼습니다.
+
+2022년 11월에는 떠다니는 부표 약 1300개가 전 세계 바다에서 위치와 수온을 보내고 있었습니다([Price의 글 28\~29쪽](https://ocw.mit.edu/courses/res-12-001-topics-in-fluid-dynamics-fall-2024/mitres_12_001_f24_essay1_pt1.pdf#page=28)). 약 3초짜리 [해류 계산 동영상](https://www2.whoi.edu/staff/jprice/wp-content/uploads/sites/199/2022/06/basinmovie.mp4)은 같은 바다를 두 방법으로 차례로 보여 줍니다. 자리를 지키는 검은 화살표가 먼저 나오고, 떠다니는 초록 점이 이어지고, 마지막에 둘이 겹칩니다.
+
+두 기록은 표의 열부터 다릅니다. [NOAA의 부표 자료 형식](https://www.ndbc.noaa.gov/faq/measdes.shtml)을 보면 묶어 둔 부표의 기록에는 위치가 없습니다. 떠다니는 부표의 기록에는 줄마다 위도(`LAT`)와 경도(`LON`)가 있습니다. 무인 수상정(uncrewed surface vehicle)도 이 형식을 씁니다. 움직이는 로봇의 센서값을 저장할 때도 시각과 위치를 함께 적어야 합니다. 위치가 없으면 값이 시간 때문에 변했는지, 자리가 바뀌어서 변했는지 나중에 구별하지 못합니다.
+
+<details>
+<summary>떠내려가는 로봇에 유속계를 달면 얼마를 읽을까요?</summary>
+
+0 m/s입니다. 로봇과 주위의 물이 같은 속도로 움직이므로, 로봇에서 보면 물이 멈춰 있습니다. 그래서 떠다니는 부표의 속도는 위치가 바뀐 양으로 구합니다.
+
+로봇이 스스로 달릴 때도 조심해야 합니다. 로봇에 단 풍속계(anemometer)는 로봇에서 본 바람의 속도를 잽니다. 그 자리에 부는 바람을 알려면 로봇의 속도를 더해야 합니다. [이동 로봇으로 가스가 새는 곳을 찾는 연구](https://arxiv.org/abs/2611.25067v1)의 10쪽 식 (39)가 이 덧셈입니다.
+
+</details>
+
+## 실습 2. 온도계를 싣고 달리는 로봇
+
+강에서는 움직이는 로봇의 값이 변하고 말뚝의 값은 그대로였습니다. 이번에는 거꾸로 만들어 봅니다. 벽 온도계의 값은 계속 오르는데 로봇의 온도계는 꼼짝하지 않게 하는 것이 목표입니다.
+
+방의 모든 자리가 1초에 0.1 °C씩 데워집니다. 오른쪽으로 1 m 갈 때마다 0.5 °C씩 더 따뜻합니다. 로봇은 방 한가운데에서 출발하고, 벽 온도계는 출발점 바로 위쪽의 벽에 걸려 있습니다. 출발할 때는 두 온도계가 모두 19.5 °C입니다. 방향은 오른쪽이 0°이고 시계 반대 방향으로 커집니다. 실제 방은 이렇게 빨리 데워지지 않습니다. 5초 만에 차이가 보이도록 크게 정한 값입니다.
+
+1. **속력**에서 **정지**를 고르고 **재생**을 누릅니다. 5초 뒤에 두 온도계가 모두 20.0 °C입니다. 로봇이 읽는 변화는 1초에 0.100 °C입니다.
+2. 속력 **0.4**를 고릅니다. 방향은 0°입니다. 따뜻한 쪽으로 달리면 읽는 변화가 1초에 0.300 °C로 커집니다. 5초 뒤의 온도계는 21.0 °C입니다.
+3. **180°** 버튼을 누릅니다. 찬 쪽으로 달린 로봇은 19.0 °C를 읽습니다. 방은 데워졌는데 로봇의 온도계는 내려갔습니다.
+4. **90°** 버튼을 누릅니다. 온도가 같은 자리만 지나가므로 움직여서 생기는 몫이 0.000입니다. 벽 온도계와 똑같이 20.0 °C입니다.
+5. **가는 방향**을 조금씩 옮겨 **로봇이 읽는 변화**를 0.000으로 만들어 보세요. 120°와 240°에서 됩니다. 벽 온도계는 20.0 °C인데 로봇의 온도계는 출발할 때의 19.5 °C 그대로입니다.
+6. 속력을 **0.2**로 낮추면 180°에서만 0.000이 됩니다. **0.1**에서는 어느 방향으로도 되지 않습니다. 가장 작은 변화가 180°의 0.050입니다.
+
+<FieldDrive />
+
+### 로봇이 읽는 변화는 두 몫입니다
+
+로봇이 멈춰 있어도 방은 1초에 0.1 °C씩 데워집니다. 로봇이 달리면 온도가 다른 자리로 옮겨 가므로 변화가 하나 더 생깁니다. 따뜻한 쪽으로 1초에 0.4 m를 가면 0.4 × 0.5 = 0.2 °C가 더해집니다. 말로 쓰면 다음과 같습니다.
+
+**읽는 변화 = 그 자리의 변화 + 센서의 속도 × 기울기**
+
+기울기(gradient)는 1 m 갈 때 값이 얼마나 달라지는지를 나타냅니다. 비스듬히 달릴 때는 온도가 달라지는 방향으로 간 거리만 셉니다. 120°로 달리는 로봇은 1초에 0.4 m를 가지만 왼쪽으로는 0.2 m만 갑니다. 그래서 0.2 × 0.5 = 0.1 °C가 내려가고, 방이 데워진 0.1 °C와 상쇄됩니다.
+
+실습 1의 강도 같은 식으로 읽습니다.
+
+| 센서               | 그 자리의 변화 + 움직인 몫 | 1초에 읽는 변화 |
+| ------------------ | -------------------------- | --------------- |
+| 강의 말뚝          | 0 + 0                      | 0 m/s           |
+| 떠내려가는 로봇    | 0 + 0.667 × 0.111          | 0.074 m/s       |
+| 벽 온도계          | 0.1 + 0                    | 0.1 °C          |
+| 120°로 달리는 로봇 | 0.1 − 0.2 × 0.5            | 0 °C            |
+
+식에 넣는 속도는 언제나 센서의 속도입니다. 말뚝은 0이고, 떠내려가는 로봇은 그 자리의 물의 속도이고, 달리는 로봇은 땅에서 본 로봇의 속도입니다. 제자리에 떠 있는 드론은 바람 속에서도 속도가 0이므로 벽 온도계처럼 그 자리의 변화만 읽습니다. 모터를 끄고 물이나 바람에 실려 갈 때 읽는 변화는 따로 이름이 있습니다. **물질 도함수**(material derivative)라고 하고 $D/Dt$로 씁니다.
+
+로봇의 기록만 보고 방이 식는다고 판단하면 틀립니다. 3번의 로봇은 데워지는 방에서 온도가 내려가는 기록을 남겼습니다. 온도를 잰 자리를 함께 보아야 두 몫을 나눌 수 있습니다.
+
+### 온도가 같은 줄도 움직입니다
+
+그림의 분홍색 세로줄은 지금 19.5 °C인 자리를 이은 줄입니다. 방이 데워지면 이 줄은 찬 쪽으로 옮겨 갑니다. 1초에 0.1 °C 오르고 1 m에 0.5 °C 다르므로 0.1 ÷ 0.5 = 0.2 m/s로 움직입니다. 온도계의 값을 지키려면 로봇이 이 줄과 함께 가야 합니다. 왼쪽으로 가는 속도가 0.2 m/s이면 되고, 줄을 따라 위나 아래로는 얼마나 빨리 가든 상관없습니다. 속력이 0.4 m/s이면 비스듬히 위로 가는 120°와 비스듬히 아래로 가는 240°가 모두 답입니다. 0.1 m/s로는 줄을 따라잡지 못합니다.
+
+## 실습 3. 바람이 도는 날의 굴뚝 연기
+
+위에서 내려다본 굴뚝입니다. 연기가 계속 나오고, 0초에는 굴뚝에서 풍선도 하나 놓았습니다. 바람은 어디서나 2 m/s이고, 방향이 1분에 한 바퀴씩 시계 반대 방향으로 돕니다. 작은 화살표는 지금 공기가 가는 쪽을 가리킵니다.
+
+1. 처음 화면은 30.0초입니다. 파란 줄은 풍선이 지나온 길, 주황색 줄은 굴뚝에서 나온 연기, 청록색 점선은 굴뚝에서 지금 바람을 따라 이은 줄입니다. 같은 굴뚝에서 같은 바람을 탔는데 풍선의 길은 오른쪽으로, 연기는 왼쪽으로 휩니다. 풍선은 굴뚝에서 38.2 m 떨어져 있습니다.
+2. **일정한 바람**을 누릅니다. 세 줄이 하나로 겹칩니다.
+3. **도는 바람**으로 되돌리고 **60초**를 누릅니다. 풍선은 굴뚝 위쪽에 원을 그리고 굴뚝으로 돌아왔습니다. 연기는 굴뚝 아래쪽에 원을 그립니다.
+4. **30초**로 되돌리고 로봇이 **만난 연기**에서 **15초**를 고릅니다. 분홍색 로봇은 굴뚝을 떠난 지 15초 된 연기 속에 있습니다. 지금 부는 바람을 거슬러 곧장 가면 굴뚝에서 19.1 m 떨어진 곳을 지나갑니다.
+5. **5초**를 고르면 2.6 m, **30초**를 고르면 38.2 m 비껴갑니다. 30초까지는 오래된 연기일수록 더 크게 빗나갑니다.
+6. **일정한 바람**을 누릅니다. 오래된 연기를 만나도 비껴가는 거리가 0.0 m입니다. 바람을 거슬러 가면 굴뚝이 나옵니다.
+
+<FlowLines />
+
+### 유선, 유적선, 유맥선
+
+| 줄                 | 만드는 방법                                                      |
+| ------------------ | ---------------------------------------------------------------- |
+| 유선(streamline)   | 한순간의 바람 화살표를 따라 이은 줄입니다.                       |
+| 유적선(pathline)   | 공기 한 조각이 지나온 길입니다. 풍선이 이 길을 보여 줍니다.      |
+| 유맥선(streakline) | 굴뚝을 차례로 지나온 공기가 지금 있는 자리를 모두 이은 줄입니다. |
+
+유선은 한순간의 유동장만 보고 그리므로 오일러 관점의 그림입니다. 유적선은 조각 하나를 따라가며 그리므로 라그랑주 관점의 그림입니다. 바람이 시간에 따라 변하지 않으면 세 줄이 같아서 구별할 일이 없습니다. 바람의 방향이 변하면 세 줄이 갈라집니다.
+
+굴뚝 연기를 보면 연기가 그 줄을 따라 날아간다고 생각하기 쉽습니다. 도는 바람에서 **한 칸 진행**을 여러 번 눌러 보세요. 연기 줄 전체가 지금 바람의 방향으로 나란히 옮겨 가고, 굴뚝에서 새 연기가 이어 붙습니다. 줄은 휘어 있어도 조각들은 모두 같은 방향으로 움직입니다.
+
+[MIT 항공우주공학과의 강의 노트](https://ocw.mit.edu/courses/16-01-unified-engineering-i-ii-iii-iv-fall-2005-spring-2006/c37f038e7f899163071e1b9914a66f8d_f08_new_fall.pdf) 2쪽도 유적선을 연기 한 덩어리로, 유맥선을 굴뚝 연기로 설명합니다. 이 노트의 첫 문단은 세 줄을 모두 trajectory라고 부르는데, 한 조각이 실제로 지나온 궤적은 유적선 하나입니다.
+
+### 냄새를 따라가는 로봇
+
+가스가 새는 곳을 찾는 로봇은 냄새를 맡으면 바람을 거슬러 올라가는 방법을 자주 씁니다. 지금 바람을 거슬러 가는 길은 유선입니다. 그런데 로봇이 만난 연기는 유맥선 위에 있고, 굴뚝에서 그 자리까지 유적선을 따라 왔습니다. 바람이 일정하면 이 길들이 같으므로 굴뚝을 찾습니다. 바람의 방향이 변했으면 유선을 거슬러 가다가 굴뚝을 비껴가기 쉽습니다.
+
+굴뚝을 찾으려면 연기가 온 파란 줄을 거꾸로 따라가야 합니다. 실습의 바람은 모든 자리에서 같으므로, 지난 15초의 바람 기록을 거꾸로 더하면 이 길이 나옵니다. 바람이 자리마다 다르면 한 자리의 기록만으로는 길을 구하지 못합니다.
+
+[가스가 새는 곳을 찾는 로봇의 2026년 논문](https://arxiv.org/abs/2611.25067v1) 2쪽은 장애물과 맴도는 공기 때문에 바람의 반대쪽이 틀린 길이 되는 경우를 듭니다. 실습에서는 장애물이 없는데도 바람의 방향이 변해서 같은 일이 생겼습니다.
+
+## 실습 4. 카메라의 pixel은 말뚝입니다
+
+카메라의 pixel은 사진에서 제자리를 지키며 그 자리의 밝기만 잽니다. 물체가 지나가면 pixel이 읽는 밝기가 변합니다. 로봇은 이 변화에서 거꾸로 물체의 움직임을 계산합니다. 사진 속의 이런 움직임을 optical flow라고 합니다.
+
+실습의 물체는 사진 한 장(frame)이 지날 때마다 오른쪽으로 2 pixel, 아래로 1 pixel 움직입니다. 그런데 작은 창으로 물체의 일부만 보입니다. 오른쪽 그림에서 동그란 점이 실제 움직임이고, 색이 있는 줄은 pixel이 잰 밝기와 맞는 움직임을 모두 모은 것입니다.
+
+1. **재생**을 누릅니다. 창에서는 세로 변이 오른쪽으로만 가는 것처럼 보입니다. 계산한 움직임도 오른쪽 2.0, 아래 0.0 pixel입니다. 아래로 간 1 pixel이 사라졌습니다.
+2. **변을 돌린 각도**를 45°로 옮깁니다. 물체는 똑같이 움직이는데 답은 오른쪽 1.5, 아래 1.5 pixel로 바뀝니다. 90°에서는 오른쪽 0.0, 아래 1.0 pixel입니다. 세 경우 모두 청록색 줄은 점을 지납니다.
+3. **변을 돌린 각도**를 0°로 되돌리고 **나란한 변**을 고릅니다. pixel이 둘로 늘었지만 두 줄이 겹쳐서 답이 여전히 정해지지 않습니다.
+4. **꼭짓점**을 고릅니다. 방향이 다른 두 변에서 얻은 두 줄이 한 점에서 만납니다. 오른쪽 2.0, 아래 1.0 pixel로 실제 움직임과 같습니다.
+
+<OpticalFlow />
+
+### 식은 하나인데 모르는 값은 둘입니다
+
+물체 위의 한 점은 움직여도 밝기가 변하지 않는다고 가정합니다(brightness constancy). 그 점을 따라가며 밝기를 읽으면 변화가 0입니다. 실습 2에서 온도계의 값을 19.5 °C로 지킨 로봇과 같은 상황입니다. 실습 2의 식에서 읽는 변화를 0으로 놓고, 오른쪽으로 가는 속도를 $u$, 아래로 가는 속도를 $v$라고 씁니다. 단위는 사진 한 장마다 움직이는 pixel 수입니다.
+
+$$
+I_x\,u+I_y\,v+I_t=0
+$$
+
+$I_x$와 $I_y$는 오른쪽 pixel과 아래 pixel이 이 pixel보다 얼마나 밝은지를 나타냅니다. 밝기의 기울기입니다. $I_t$는 다음 사진에서 이 pixel이 얼마나 밝아지는지를 나타냅니다. 실습의 표에 있는 값이고, 어두워지면 음수입니다. 세로 변에서는 $40u+0v-80=0$이므로 $u=2$입니다. $v$에는 어떤 값을 넣어도 식이 맞습니다.
+
+실습 2에서도 왼쪽으로 0.2 m/s이기만 하면 위나 아래로 얼마나 빨리 가든 온도계가 그대로였습니다. 식 하나로는 모르는 값 하나만 정해집니다. 작은 창으로 변 하나만 볼 때 생기는 이 문제를 aperture problem이라고 합니다. 이발소의 회전 간판은 옆으로 도는데 줄무늬가 위나 아래로 흐르는 것처럼 보입니다. 이것도 같은 문제입니다. 두 이야기 모두 [Foundations of Computer Vision 48.2.2절](https://visionbook.mit.edu/optical_flow.html#the-aperture-problem)에 나옵니다.
+
+답이 정해지지 않을 때 실습은 줄 위에서 가장 짧은 움직임을 그립니다. 변에 수직인 움직임이고 normal flow라고 합니다.
+
+### 로봇은 꼭짓점을 찾습니다
+
+꼭짓점에서는 방향이 다른 두 변에서 식을 하나씩 얻으므로 움직임이 하나로 정해집니다. [영문 위키백과의 Feature 문서](https://en.wikipedia.org/w/index.php?title=Feature_%28computer_vision%29&oldid=1380968617)도 edge는 1차원 구조, corner는 2차원 구조라고 구별합니다. 그래서 로봇은 꼭짓점처럼 찾기 쉬운 점을 골라 따라가고, 그 점들로 [자세 추정](/lessons/robot-vision#pose-estimation)을 합니다. 실제 사진에는 창 안의 모든 pixel에서 식을 세우고, 식들의 오차 제곱의 합이 가장 작은 $u$와 $v$를 고르는 방법을 씁니다([같은 책 48.3.2절](https://visionbook.mit.edu/optical_flow.html#gradient-based-optical-flow-estimation)).
+
+이 계산은 밝기가 변하지 않는다는 가정에 기댑니다. 조명이 바뀌거나 그림자가 지나가면 움직이지 않은 물체도 움직인 것으로 나옵니다. 무늬 없는 벽에서는 $I_x$와 $I_y$가 모두 0이어서 아무것도 구하지 못합니다.
+
+영상 처리에서도 두 관점의 이름을 씁니다. [Eulerian Video Magnification](https://people.csail.mit.edu/mrub/evm/)은 점을 따라가지 않고 pixel마다 색과 밝기의 변화를 크게 키웁니다. 이 방법으로 얼굴에 피가 도는 모습을 영상에서 보여 줍니다.
+
+## 수식과 기호 읽기
+
+| 기호                                  | 이 수업에서의 뜻                                                                                             |
+| ------------------------------------- | ------------------------------------------------------------------------------------------------------------ |
+| $\mathbf x$, $t$                      | 자리(m)와 시각(초)입니다. 굵은 글자는 여러 성분을 모은 벡터입니다.                                           |
+| $\mathbf v(\mathbf x,t)$              | 유동장입니다. 시각 $t$에 자리 $\mathbf x$를 지나는 물이나 공기의 속도(m/s)입니다. 성분은 $u$와 $v$로 씁니다. |
+| $\mathbf a$                           | 물 조각의 이름표입니다. 0초에 있던 자리를 이름으로 씁니다.                                                   |
+| $\mathbf X(\mathbf a,t)$              | 이름표가 $\mathbf a$인 조각이 시각 $t$에 있는 자리(m)입니다.                                                 |
+| $\varphi$                             | 센서가 재는 값입니다. 물의 속도 $u$, 온도 $T$, 밝기 $I$가 들어갑니다.                                        |
+| $\dfrac{\partial\varphi}{\partial t}$ | 자리를 고정했을 때 1초에 변하는 양입니다.                                                                    |
+| $\nabla\varphi$                       | 기울기입니다. $x$ 방향과 $y$ 방향으로 1 m 갈 때 달라지는 양을 모은 벡터입니다.                               |
+| $\dot{\mathbf x}$                     | 센서의 속도(m/s)입니다. 글자 위의 점은 1초에 변하는 양을 뜻합니다.                                           |
+| $\dfrac{D}{Dt}$                       | 물질 도함수입니다. 흐름에 실려 갈 때 1초에 변하는 양입니다.                                                  |
+| $s$, $\psi$                           | 로봇의 속력(m/s)과 가는 방향입니다.                                                                          |
+| $I_x$, $I_y$, $I_t$                   | 이 pixel보다 오른쪽 pixel이 밝은 만큼, 아래 pixel이 밝은 만큼, 다음 사진에서 이 pixel이 밝아지는 만큼입니다. |
+| $\omega_s$, $v_s$                     | 강체가 도는 각속도(rad/s)와, 강체에 붙인 넓은 판이 원점에서 움직이는 속도(m/s)입니다.                        |
+
+### 두 관점을 잇는 식
+
+떠내려가는 로봇의 속도는 로봇이 지금 있는 자리의 물의 속도와 같습니다. 이 문장을 그대로 식으로 씁니다.
+
+$$
+\frac{\partial\mathbf X(\mathbf a,t)}{\partial t}=\mathbf v\bigl(\mathbf X(\mathbf a,t),\,t\bigr)
+$$
+
+왼쪽은 조각 하나를 따라가며 잰 속도이고, 오른쪽은 그 조각이 지금 있는 자리에서 읽은 유동장입니다. [Price의 글 11쪽 식 (4)](https://ocw.mit.edu/courses/res-12-001-topics-in-fluid-dynamics-fall-2024/mitres_12_001_f24_essay1_pt1.pdf#page=11)와 같은 식입니다.
+
+실습 1에서 강의 너비는 $2-x/4$ m입니다. 하류 쪽 속도는 1 m²/s를 너비로 나눈 값입니다.
+
+$$
+u(x)=\frac{1}{2-x/4}=\frac{4}{8-x}
+$$
+
+0초에 $x=0$을 지난 로봇의 위치는 다음과 같습니다.
+
+$$
+X(t)=8-\sqrt{64-8t}
+$$
+
+3.5초를 넣으면 $8-\sqrt{36}=2$ m입니다. 실습에서 로봇이 말뚝 옆을 지난 시각과 맞습니다.
+
+<details>
+<summary>로봇의 위치는 어떻게 구했을까요?</summary>
+
+로봇의 속도 $dX/dt$에 유동장의 값 $4/(8-X)$를 넣고 $8-X$를 왼쪽으로 옮깁니다.
+
+$$
+(8-X)\,\frac{dX}{dt}=4
+$$
+
+양쪽을 0초부터 $t$까지 적분하면 $8X-\dfrac{X^2}{2}=4t$입니다. 이차방정식 $X^2-16X+8t=0$의 두 해 가운데 0초에 0 m인 해가 위의 식입니다.
+
+</details>
+
+### 물질 도함수
+
+센서가 시각 $t$에 자리 $\mathbf x(t)$에 있으면 읽는 값은 $\varphi(\mathbf x(t),t)$입니다. 아주 짧은 시간 $\Delta t$ 동안 두 가지가 변합니다.
+
+- 그 자리의 값이 $\dfrac{\partial\varphi}{\partial t}\,\Delta t$만큼 변합니다.
+- 센서가 $\dot{\mathbf x}\,\Delta t$만큼 옮겨 갑니다. 그곳의 값은 $\nabla\varphi\cdot\dot{\mathbf x}\,\Delta t$만큼 다릅니다. [기울기로 변화를 예측하는 방법](/lessons/determinant-gradient#linear-approximation)과 같은 계산입니다.
+
+두 변화를 더하고 $\Delta t$로 나누면 센서가 1초에 읽는 변화가 나옵니다. 가운데 점은 내적입니다.
+
+$$
+\frac{d}{dt}\,\varphi(\mathbf x(t),t)=\frac{\partial\varphi}{\partial t}+\dot{\mathbf x}\cdot\nabla\varphi
+$$
+
+실습 2에서 말로 쓴 식입니다. 흐름에 실려 가는 센서에서는 $\dot{\mathbf x}=\mathbf v$이고, 이때의 변화율이 물질 도함수입니다.
+
+$$
+\frac{D\varphi}{Dt}=\frac{\partial\varphi}{\partial t}+\mathbf v\cdot\nabla\varphi
+$$
+
+둘째 항 $\mathbf v\cdot\nabla\varphi$는 흐름에 실려 자리를 옮긴 몫이고, 이류(advection)라고 부릅니다.
+
+[Price의 글 36\~37쪽](https://ocw.mit.edu/courses/res-12-001-topics-in-fluid-dynamics-fall-2024/mitres_12_001_f24_essay1_pt1.pdf#page=36)이 이 식을 유도합니다. [MIT 강의 노트](https://ocw.mit.edu/courses/16-01-unified-engineering-i-ii-iii-iv-fall-2005-spring-2006/4151de0738c5f37b728c261a04fe743c_f10_fall.pdf)는 같은 식을 substantial derivative라고 부르고, 땅에 둔 압력 센서와 비행기에 단 압력 센서의 기록을 비교하며 시작합니다. 그 밖의 이름은 [영문 위키백과의 Material derivative](https://en.wikipedia.org/w/index.php?title=Material_derivative&oldid=1375981221)에 모여 있습니다.
+
+### 말뚝 옆을 지나는 로봇의 가속도
+
+$\varphi$에 물의 속도 $u$를 넣으면 물질 도함수는 로봇의 가속도입니다. 정상 유동이므로 $\partial u/\partial t=0$입니다. $u=4/(8-x)$를 $x$로 미분하면 $4/(8-x)^2$입니다. $x=2$ m를 넣습니다.
+
+$$
+\frac{Du}{Dt}=u\,\frac{du}{dx}=\frac46\times\frac4{36}\approx0.074\ \mathrm{m/s^2}
+$$
+
+로봇의 위치만 알아도 같은 값이 나옵니다. $X(t)$를 한 번 미분하면 속도 $4/\sqrt{64-8t}$이고, 한 번 더 미분하면 가속도입니다. 3.5초를 넣습니다.
+
+$$
+\begin{aligned}
+\frac{d^2X}{dt^2}&=\frac{16}{(64-8t)^{3/2}}\\[0.6em]
+&=\frac{16}{216}\approx0.074\ \mathrm{m/s^2}
+\end{aligned}
+$$
+
+위의 계산은 말뚝들의 기록만 썼고, 아래의 계산은 로봇의 기록만 썼습니다.
+
+### 온도계의 값이 변하지 않는 방향
+
+실습 2의 온도는 $T=18+0.5x+0.1t$입니다. $x$는 왼쪽 벽에서 잰 거리(m)입니다. 기울기는 $\nabla T=(0.5,\,0)$이고 로봇의 속도는 $\dot{\mathbf x}=(s\cos\psi,\,s\sin\psi)$입니다.
+
+$$
+\frac{dT}{dt}=0.1+0.5\,s\cos\psi
+$$
+
+이 값을 0으로 놓으면 $\cos\psi=-0.2/s$입니다.
+
+- 0.4 m/s에서는 $\cos\psi=-0.5$이므로 120°와 240°입니다.
+- 0.2 m/s에서는 $\cos\psi=-1$이므로 180° 하나입니다.
+- 0.1 m/s에서는 $\cos\psi=-2$입니다. 이런 방향은 없습니다.
+
+### 도는 바람이 그리는 원
+
+풍선은 2 m/s로 60초 동안 120 m를 날아 굴뚝으로 돌아옵니다. 120 m가 원의 둘레이므로 반지름은 $R=120/(2\pi)\approx19.1$ m입니다. 30초에는 반원을 돌아 지름만큼 떨어져 있습니다. 그래서 풍선과 굴뚝 사이가 38.2 m입니다.
+
+로봇이 만난 연기도 같은 반지름의 원을 따라 왔습니다. 연기가 오는 동안 바람이 돈 각도를 $\theta$라고 합시다. 지금 부는 바람은 연기가 온 길의 끝에서 원에 접합니다. 굴뚝에서 그 접선까지의 거리가 로봇이 비껴가는 거리입니다. 원의 중심에서 접선까지는 $R$이고, 굴뚝은 접선 쪽으로 $R\cos\theta$만큼 나와 있습니다. 두 값을 뺍니다.
+
+$$
+R\,(1-\cos\theta)
+$$
+
+바람은 5초에 30° 돕니다. 5초 된 연기를 만나면 $19.1\times(1-\cos30^\circ)\approx2.6$ m 비껴갑니다. 15초이면 90°이므로 19.1 m, 30초이면 180°이므로 38.2 m입니다.
+
+### 줄 하나와 줄 둘
+
+45° 돌린 변에서는 식이 $28.3u+28.3v-84.9=0$이고, 간단히 쓰면 $u+v=3$입니다. 실제 움직임 $(2,1)$도 맞고 $(3,0)$도 맞습니다. 원점에서 이 줄까지 가장 짧은 화살표가 $(1.5,1.5)$입니다.
+
+꼭짓점에서는 식이 둘입니다.
+
+$$
+\begin{aligned}
+40u+0v&=80\\
+0u+40v&=40
+\end{aligned}
+$$
+
+두 식을 함께 풀면 $u=2$, $v=1$입니다. 나란한 변에서는 둘째 식이 $-40u+0v=-80$입니다. 첫째 식의 부호만 바꾼 식이어서 새로 알려 주는 것이 없습니다. 두 식의 계수로 만든 [행렬식](/lessons/determinant-gradient)이 0인 경우입니다.
+
+사진 전체의 움직임을 한꺼번에 구하는 Horn-Schunck 방법은 오일러-라그랑주 방정식을 풉니다([영문 위키백과의 Optical flow](https://en.wikipedia.org/w/index.php?title=Optical_flow&oldid=1384537808)). [라그랑주 역학](/lessons/lagrangian-mechanics)에서 운동 방정식을 얻을 때 쓰는 그 방정식입니다.
+
+## Babylon.js와 CesiumJS로 비교하기
+
+로봇이 원을 그리며 돌 때도 '로봇은 얼마나 빠른가'와 '이 자리는 얼마나 빠른가'를 구별합니다. 로봇에 아주 넓은 판을 붙였다고 상상해 보세요. 판은 로봇과 함께 돕니다. 원점에 선 말뚝은 지금 그 자리를 지나가는 판의 속도를 읽습니다.
+
+로봇은 반지름 4 m인 원을 1초에 0.5 rad씩 돕니다. 속력은 언제나 0.5 × 4 = 2.0 m/s입니다. 바꾸는 값은 말뚝에서 회전축까지의 거리입니다. 주황색 점이 원점의 말뚝입니다. 빨간 화살표는 그 자리를 지나는 판의 속도이고, 파란 화살표는 로봇의 속도입니다. 청록색 호는 말뚝 자리를 지나는 판의 점이 도는 길입니다.
+
+1. **Babylon.js**에서 **0 m**를 누릅니다. 판이 말뚝을 중심으로 돌기 때문에 말뚝은 0.0 m/s를 읽고, 빨간 화살표가 없습니다. 로봇은 2.0 m/s로 달리고 있습니다.
+2. **4 m**를 누릅니다. 말뚝과 로봇의 값이 모두 2.0 m/s입니다. 화살표의 방향은 다릅니다. 로봇은 서쪽으로 가고, 말뚝을 지나는 판은 남쪽으로 갑니다.
+3. **8 m**를 누릅니다. 빨간 화살표만 두 배로 길어집니다. 말뚝의 값은 4.0 m/s로 커지고, 로봇은 그대로 2.0 m/s입니다.
+4. **CesiumJS**로 바꿉니다. 동쪽과 북쪽의 위치, 화살표의 방향과 값이 같습니다.
+
+<SpatialLab lesson="flow-descriptions" />
+
+Modern Robotics는 강체의 움직임을 각속도 $\omega_s$와 속도 $v_s$로 나타내고, 둘을 묶어 spatial twist $\mathcal V_s$라고 부릅니다. $v_s$를 로봇의 속도로 오해하기 쉽지만, $v_s$는 이 말뚝의 값입니다. [99쪽](https://hades.mech.northwestern.edu/images/7/7f/MR.pdf#page=117)의 설명도 같습니다. 움직이는 물체가 한없이 크다고 상상하면, $v_s$는 지금 고정 좌표계의 원점에 있는 그 물체 위의 점이 움직이는 속도입니다. 회전축까지의 거리가 $d$이면 크기는 $|\omega_s|\,d$입니다. 8 m에서는 $0.5\times8=4.0$ m/s입니다. twist를 처음 배운다면 [3.3.2절의 강의 영상](https://modernrobotics.northwestern.edu/nu-gm-book-resource/3-3-2-twists-part-1-of-2/)을 먼저 보세요.
+
+<details>
+<summary>교재의 자동차로 계산하기</summary>
+
+[101쪽 예제 3.23](https://hades.mech.northwestern.edu/images/7/7f/MR.pdf#page=119)의 자동차는 $\omega_s=(0,0,2)$ rad/s로 돌고, 회전축은 $r_s=(2,-1,0)$ m에 있습니다. 고정 좌표계의 원점에서 읽는 속도(m/s)는 다음과 같습니다.
+
+$$
+v_s=\omega_s\times(-r_s)=(-2,\,-4,\,0)
+$$
+
+자동차에 붙인 물체 좌표계의 원점은 $p=(4,\,0.4,\,0)$ m에 있습니다. 이 점의 속도(m/s)는 다릅니다.
+
+$$
+\dot p=\omega_s\times(p-r_s)=(-2.8,\,4,\,0)
+$$
+
+교재의 body twist에 나오는 $v_b=(2.8,\,4,\,0)$은 이 $\dot p$를 자동차의 축으로 다시 쓴 값입니다. 좌표계를 바꾸는 일과 관점을 바꾸는 일은 다릅니다. 오일러 관점과 라그랑주 관점은 어느 좌표계에서나 씁니다.
+
+</details>
+
+## MuJoCo로 바람에 실려 가는 공 보기
+
+실습 1의 로봇은 물과 똑같은 속도로 떠내려간다고 정했습니다. 실제 물체에는 질량이 있습니다. 강과 같은 모양의 통로에 같은 속도로 바람을 보내고, 지름 20 cm인 공이 바람을 얼마나 잘 따라가는지 봅니다. 공은 공기에 떠 있고 공기가 미는 힘만 받는다고 정했습니다.
+
+1. **MuJoCo 불러오기**를 누르고 **재생**을 누릅니다. 5 g 공은 공기와 같은 0.50 m/s로 출발하지만 점점 뒤처집니다. 주황색 고리가 함께 출발한 공기입니다. 공기는 6.00초, 공은 6.99초에 통로를 빠져나갑니다.
+2. 마지막 줄을 봅니다. 말뚝 옆을 지날 때 공은 0.55 m/s이고 말뚝의 값은 0.67 m/s입니다. 공의 속도를 그 자리의 바람으로 믿으면 0.1 m/s 넘게 틀립니다.
+3. **10 g**과 **20 g**을 고릅니다. 무거울수록 늦어서 7.23초, 7.46초가 걸립니다.
+4. **5 g**을 고르고 출발을 **정지**로 바꿉니다. 멈춰 있던 공도 바람에 밀려 빨라지지만 끝까지 바람보다 느립니다. 8.26초가 걸립니다.
+5. **표와 그래프로 살펴보기**를 누릅니다. 공과 공기의 속도 차이는 출발할 때 0.500 m/s에서 4초 무렵 0.12 m/s까지 줄어듭니다. 그 뒤에는 공기가 갈수록 급하게 빨라져서 차이가 다시 커지고, 끝에서는 0.22 m/s입니다.
+
+<MujocoExperiment lesson="flow-descriptions" />
+
+### 공이 늘 조금 늦는 이유
+
+공기는 공과 속도가 다를 때만 공을 밉니다. 이 힘을 항력(drag)이라고 합니다. 속도가 같으면 힘이 0이므로 공은 그 속도를 유지합니다. 그런데 통로가 좁아지면서 공 주위의 공기는 계속 빨라집니다. 공도 빨라지려면 공기가 밀어 주어야 하고, 그러려면 공이 공기보다 느려야 합니다. 무거운 공은 더 큰 힘이 필요하므로 더 많이 늦습니다.
+
+MuJoCo의 바람은 Scene 전체에 하나뿐입니다. 그래서 이 실습의 프로그램은 계산하는 스텝마다 공이 있는 자리의 유동장을 읽고, 그 값을 `model.opt.wind`에 넣습니다. [두 관점을 잇는 식](#link-between-views)의 $\mathbf v(\mathbf X(\mathbf a,t),t)$를 코드로 옮긴 것입니다.
+
+MuJoCo는 공기를 시뮬레이션하지 않습니다. 속도 차이와 공기의 밀도, 점성으로 힘만 계산합니다. [MuJoCo 문서](https://mujoco.readthedocs.io/en/stable/computation/fluid.html)도 제대로 된 유체 시뮬레이션은 범위 밖이라고 밝힙니다. 이 실습에는 빨라지는 공기가 공을 미는 압력과 부력이 빠져 있습니다. 5 g 공은 같은 부피의 공기와 질량이 거의 같습니다. 이렇게 가벼운 공은 실제로는 여기에서 본 것보다 공기를 더 잘 따라갑니다.
+
+바다의 떠다니는 부표도 그냥 두면 바람에 밀려 물과 다르게 움직입니다. 그래서 수심 15 m에 drogue라는 커다란 저항체를 매달아 그 깊이의 물과 함께 움직이게 합니다. drogue를 잃은 부표의 기록은 바람에 밀린 만큼 고쳐서 씁니다([Price의 글 28쪽 각주 18](https://ocw.mit.edu/courses/res-12-001-topics-in-fluid-dynamics-fall-2024/mitres_12_001_f24_essay1_pt1.pdf#page=28)).
+
+## Python으로 직접 실행하기
+
+**Python 코드**를 펼치고 **실행**을 누릅니다. 실습 1의 떠내려가는 로봇을 0.001초마다 그 자리의 물과 같은 속도로 옮깁니다. 로봇의 속도는 0.500 m/s에서 1.000 m/s로 커지고, 2 m 지점의 말뚝에 달린 유속계(gauge)의 값은 0.667 m/s 그대로입니다. 마지막 두 줄은 로봇이 유속계 옆을 지날 때 1초에 빨라지는 양입니다. 로봇의 속도를 직접 비교해도 0.074이고, 그 자리의 속도에 기울기를 곱해도 0.074입니다.
+
+**편집**을 누르고 `width_end = 1.0`을 `3.0`으로 바꿔 다시 실행합니다. 강이 넓어지면 로봇은 느려집니다. 유속계 옆에서 두 값이 모두 −0.016으로 바뀝니다.
+
+```python title="content/lessons/code/flow-descriptions.py"
+# Let a robot drift down a river and compare it with a gauge on a post.
+import numpy as np
+
+width_end = 1.0  # m, try 3.0
+width_start, river_length = 2.0, 4.0  # m
+flow = 1.0  # m^2/s, the same through every cross-section
+gauge_x = 2.0  # m
+dt = 0.001  # s
+
+
+def water_speed(x):
+    width = width_start + (width_end - width_start) * x / river_length
+    return flow / width
+
+
+# The robot always moves with the water at the place where it is now.
+places = [0.0]
+while places[-1] < river_length:
+    places.append(places[-1] + dt * water_speed(places[-1]))
+places = np.array(places)
+robot = water_speed(places)
+gauge = water_speed(gauge_x)
+
+print("time    robot at   robot       gauge")
+for i in range(0, len(places), 1000):
+    print(f"{i * dt:3.0f} s   {places[i]:.2f} m   {robot[i]:.3f} m/s", end="")
+    print(f"   {gauge:.3f} m/s")
+
+# How fast does the robot gain speed while it passes the gauge?
+i = np.searchsorted(places, gauge_x)
+gain = (robot[i + 1] - robot[i - 1]) / (2 * dt)
+slope = (water_speed(gauge_x + 0.001) - water_speed(gauge_x - 0.001)) / 0.002
+print(f"Gain beside the gauge: {gain:.3f} m/s every second")
+print(f"Speed x slope: {gauge:.3f} x {slope:.3f} = {gauge * slope:.3f}")
+```
+
+## GNU Octave와 Scilab으로 확인하기
+
+실습 2의 방에서 온도계의 값이 변하지 않는 방향을 찾습니다. 출력의 `rule`은 [온도계의 식](#constant-reading)으로 구한 변화입니다. `stopwatch`는 0.001초 간격으로 읽은 두 온도의 차이를 시간으로 나눈 값입니다. 두 방법의 답이 같습니다. 마지막 열은 5초 뒤에 로봇이 읽는 온도입니다.
+
+위쪽의 `speed`를 `0.2`, `0.1`, `0.5`로 바꿔 실행해 보세요. 변하지 않는 방향의 개수가 하나, 없음, 둘로 바뀝니다.
+
+```matlab title="content/lessons/code/flow-descriptions.m"
+% A robot carries a thermometer through a room that is being warmed.
+speed = 0.4;                         % m/s: change this line
+
+slope = 0.5;                         % deg C per meter to the right
+warming = 0.1;                       % deg C per second at every place
+start = 3;                           % m from the left wall
+seconds = 5;
+
+room = @(x, t) 18 + slope * x + warming * t;
+place = @(heading, t) start + speed * cosd(heading) * t;
+tidy = @(v) round(v * 1e6) / 1e6 + 0;    % writes 0.000 instead of -0.000
+
+printf("robot speed: %.1f m/s\n", speed);
+printf("wall thermometer: %.1f -> %.1f C\n", ...
+       room(start, 0), room(start, seconds));
+
+% The reading stands still where warming + slope * speed * cos(heading) = 0.
+c = -warming / (slope * speed);
+steady = [];
+if abs(c) <= 1
+  steady = unique([acosd(c), 360 - acosd(c)]);
+end
+printf("headings with a constant reading: %d\n", numel(steady));
+
+% Compare the rule with two readings that are a millisecond apart.
+dt = 0.001;
+printf("heading   rule  stopwatch  after %d s\n", seconds);
+for heading = unique([0, 90, 180, steady])
+  rule = warming + slope * speed * cosd(heading);
+  stopwatch = (room(place(heading, dt), dt) - room(start, 0)) / dt;
+  last = room(place(heading, seconds), seconds);
+  printf("%7.2f %6.3f %10.3f %7.1f C\n", ...
+         heading, tidy(rule), tidy(stopwatch), last);
+end
+```
+
+```text title="content/lessons/code/flow-descriptions.sce"
+// A robot carries a thermometer through a room that is being warmed.
+speed = 0.4;                         // m/s: change this line
+
+slope = 0.5;                         // deg C per meter to the right
+warming = 0.1;                       // deg C per second at every place
+start = 3;                           // m from the left wall
+seconds = 5;
+
+function T = room(x, t)
+  T = 18 + slope * x + warming * t;
+endfunction
+function x = place(heading, t)
+  x = start + speed * cosd(heading) * t;
+endfunction
+function v = tidy(v)                 // writes 0.000 instead of -0.000
+  v = round(v * 1e6) / 1e6 + 0;
+endfunction
+
+mprintf("robot speed: %.1f m/s\n", speed);
+mprintf("wall thermometer: %.1f -> %.1f C\n", ..
+        room(start, 0), room(start, seconds));
+
+// The reading stands still where warming + slope * speed * cos(heading) = 0.
+c = -warming / (slope * speed);
+steady = [];
+if abs(c) <= 1 then
+  steady = unique([acosd(c), 360 - acosd(c)]);
+end
+mprintf("headings with a constant reading: %d\n", size(steady, "*"));
+
+// Compare the rule with two readings that are a millisecond apart.
+dt = 0.001;
+mprintf("heading   rule  stopwatch  after %d s\n", seconds);
+for heading = unique([0, 90, 180, steady])
+  rule = warming + slope * speed * cosd(heading);
+  stopwatch = (room(place(heading, dt), dt) - room(start, 0)) / dt;
+  final = room(place(heading, seconds), seconds);
+  mprintf("%7.2f %6.3f %10.3f %7.1f C\n", ..
+          heading, tidy(rule), tidy(stopwatch), final);
+end
+```
+
+```text output="both"
+robot speed: 0.4 m/s
+wall thermometer: 19.5 -> 20.0 C
+headings with a constant reading: 2
+heading   rule  stopwatch  after 5 s
+   0.00  0.300      0.300    21.0 C
+  90.00  0.100      0.100    20.0 C
+ 120.00  0.000      0.000    19.5 C
+ 180.00 -0.100     -0.100    19.0 C
+ 240.00  0.000      0.000    19.5 C
+```
+
+## 확인 문제
+
+1. 강의 끝에서 너비는 1 m이고, 물은 하류로 1 m 갈 때마다 0.25 m/s씩 빨라집니다. 이곳을 지나는 로봇은 1초에 얼마나 빨라지고 있을까요?
+
+<details>
+<summary>답 보기</summary>
+
+물의 속도는 1 ÷ 1 = 1.00 m/s이고, 1.00 × 0.25 = 0.25이므로 1초에 0.25 m/s씩 빨라집니다. 실습 1에서 강 끝의 너비를 **1 m**로 두고 재생 위치를 6.0초로 옮기면 1.000 × 0.250 ≈ 0.250이 나옵니다.
+
+</details>
+
+2. 3.0 m에 박은 말뚝은 6초 내내 0.80 m/s를 읽습니다. 0.80 m/s에 6초를 곱하면 4.8 m입니다. 로봇은 6초 동안 4.0 m를 갔습니다. 두 값은 왜 다를까요?
+
+<details>
+<summary>답 보기</summary>
+
+말뚝의 값은 3.0 m 자리의 속도입니다. 로봇은 그 자리에 오기 전까지 더 느린 자리를 지나왔습니다. 4.8 m는 6초 동안 말뚝 앞을 지나간 물의 길이입니다. 한 자리의 속도를 더해서 길을 구하려면 속도가 모든 자리에서 같아야 합니다. 실습 3의 바람이 그런 경우입니다.
+
+</details>
+
+3. 실습 2의 방에서 로봇이 0.5 m/s로 달립니다. 온도계의 값이 변하지 않는 방향은 몇 도일까요?
+
+<details>
+<summary>답 보기</summary>
+
+$\cos\psi=-0.2/0.5=-0.4$이므로 약 113.6°와 246.4°입니다. Octave나 Scilab 프로그램의 `speed`를 `0.5`로 바꾸면 113.58과 246.42가 나옵니다.
+
+</details>
+
+4. 창고를 도는 로봇의 온도 기록이 1분 동안 3 °C 내려갔습니다. 창고가 식고 있다고 보고해도 될까요?
+
+<details>
+<summary>답 보기</summary>
+
+안 됩니다. 로봇이 찬 쪽으로 움직여도 온도는 내려갑니다. 실습 2에서 0.4 m/s, 180°로 달린 로봇은 데워지는 방에서 온도가 내려가는 기록을 남깁니다. 온도를 잰 자리를 함께 보고 두 몫을 나눠야 합니다.
+
+</details>
+
+5. 사진 속의 굴뚝 연기가 S자로 휘어 있습니다. 연기 조각들이 S자를 그리며 날아갔다고 말해도 되는 때는 언제일까요?
+
+<details>
+<summary>답 보기</summary>
+
+바람이 시간에 따라 변하지 않았을 때입니다. 그때는 유맥선과 유적선이 같습니다. 바람의 방향이 변했다면 연기 조각은 저마다 다른 길로 왔습니다. 실습 3에서 **일정한 바람**과 **도는 바람**을 번갈아 고르며 파란 줄과 주황색 줄을 비교해 보세요.
+
+</details>
+
+6. 어떤 pixel의 오른쪽 pixel은 그 pixel보다 30만큼 밝고, 아래 pixel은 밝기가 같습니다. 다음 사진에서 그 pixel은 90만큼 어두워집니다. 물체는 어떻게 움직였을까요?
+
+<details>
+<summary>답 보기</summary>
+
+$I_x=30$, $I_y=0$, $I_t=-90$입니다. $30u+0v-90=0$이므로 오른쪽으로 3 pixel 움직였습니다. $v$는 식에서 사라지므로 위나 아래로 얼마나 움직였는지는 알아내지 못합니다. 실습 4에서 **변 하나**와 0°를 고른 경우와 같습니다. 방향이 다른 변을 하나 더 보아야 합니다.
+
+</details>
+
+## 참고 자료
+
+- [Price, Lagrangian and Eulerian Representations of Fluid Flow, Part 1](https://ocw.mit.edu/courses/res-12-001-topics-in-fluid-dynamics-fall-2024/mitres_12_001_f24_essay1_pt1.pdf). MIT OpenCourseWare 2024년 가을 자료이고 CC BY-NC-SA입니다. 9\~12쪽은 두 관점, 27\~31쪽은 부표로 하는 측정, 36\~37쪽은 물질 도함수를 다룹니다.
+- [Drela, MIT 16.01 Fluids 강의 노트 10](https://ocw.mit.edu/courses/16-01-unified-engineering-i-ii-iii-iv-fall-2005-spring-2006/4151de0738c5f37b728c261a04fe743c_f10_fall.pdf). 움직이는 센서의 기록에서 물질 도함수를 유도하는 세 쪽짜리 노트입니다.
+- [영문 위키백과의 Streamlines, streaklines, and pathlines](https://en.wikipedia.org/w/index.php?title=Streamlines,_streaklines,_and_pathlines&oldid=1392203934). 세 줄이 갈라지는 움직이는 그림이 있습니다. 그림 설명은 점선을 속도장의 등고선(contours)이라고 부르는데, 유선은 속도 화살표를 따라 이은 줄입니다.
+- [Torralba, Isola, Freeman, Foundations of Computer Vision 48장](https://visionbook.mit.edu/optical_flow.html). 창 안의 모든 pixel로 optical flow를 구하는 방법까지 이어집니다.
+- [Modern Robotics 3.3.2절](https://hades.mech.northwestern.edu/images/7/7f/MR.pdf#page=115). 강체의 속도를 body twist와 spatial twist로 나타냅니다.
+- [Jin 외, Mapping the Wind to Find the Source](https://arxiv.org/abs/2611.25067v1). 움직이는 로봇의 풍속계 기록으로 가스가 새는 곳을 찾습니다.
