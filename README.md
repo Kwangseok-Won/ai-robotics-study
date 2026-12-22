@@ -543,7 +543,8 @@ Hermes와 이 PC의 Claude Code는 서로의 대화 기록을 읽을 수 있습�
 
 주의할 점입니다.
 
-- 클라우드 세션(claude.ai/code)의 대화는 Anthropic 클라우드에만 있어서 이 PC에서 읽을 수 없습니다. 클라우드 세션에서 Hermes 기록이 필요하면, 이 PC의 원격 제어 세션에 맡기는 방법(4.4)으로 물어봅니다. 원격 제어 세션도 `hermes-history` 스킬을 씁니다. 클라우드 세션의 결과는 지금처럼 HANDOFF.md와 git 기록으로 넘깁니다.
+- 클라우드 세션(claude.ai/code)의 대화는 이 PC의 `~/.claude/projects`에 저장되지 않습니다. 이 PC에 작업을 맡기도록 승인하지 않은 클라우드 세션은 Hermes 스킬 `session-sharing`의 `cloud_pull.py`로 가져올 수 있습니다. 승인한 세션(4.4)은 신뢰하는 기기에서만 열리므로 이 방법으로 가져올 수 없습니다. 이 저장소의 `ai-robotics-study` 클라우드 세션이 그런 세션입니다.
+- 클라우드 세션에서 Hermes 기록이 필요하면, 이 PC의 원격 제어 세션에 맡기는 방법(4.4)으로 물어봅니다. 원격 제어 세션도 `hermes-history` 스킬을 씁니다. 클라우드 세션의 결과는 지금처럼 HANDOFF.md와 git 기록으로 넘깁니다.
 - 가져온 Claude Code 대화는 가져온 때까지의 내용만 담습니다. 그 뒤의 내용은 Hermes가 원본 기록에서 읽습니다.
 - 예약 작업은 `hermes cron list`로 보고, `hermes cron pause 5347e27e1cc6`으로 멈추고, `hermes cron remove 5347e27e1cc6`으로 지웁니다.
 
