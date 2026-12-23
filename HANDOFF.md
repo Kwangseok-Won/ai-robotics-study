@@ -493,7 +493,8 @@ GNU Octave 9.4.0과 Scilab 2024.1.0의 실행 결과가 일치했습니다. 두 
   - Rapier의 순서: 막대를 먼저, 손가락을 나중에 만듭니다. Rapier 0.19.2는 두 물체가 천천히 스치면 접촉점을 새로 구하지 않고 나중에 만든 물체에 붙여 둡니다. 순서를 바꾸면 막대가 허공에 떠 있습니다. `packages/widgets/test/rapier-stage.test.tsx`가 이 순서를 확인합니다.
   - Rapier의 설정: 기본값은 게임에 맞춰져 있어서 `packages/widgets/src/rapier-stage.tsx`에서 네 가지를 바꿨습니다. 이유와 값은 수업의 `#physics-settings`에 있습니다.
   - 라이선스: 고지 파일은 `third_party/rapier/rapier-notices.txt`입니다. `packages/widgets/scripts/copy-rapier.mjs`가 두 사이트로 복사하고, 실험 아래에 링크가 있습니다.
-  - 남은 일: 화면 확인, 두 사이트의 빌드, 본문 재검토입니다. 하위 에이전트의 독립 검토는 한도가 풀린 뒤에 합니다.
+  - 확인: 본문을 교재 494\~501쪽과 다시 비교했습니다. 두 사이트를 390 px과 1280 px, 밝은 화면과 어두운 화면으로 열었고 Rapier, MuJoCo, CesiumJS, Python 실습을 실행했습니다. 본문의 `pnpm` 명령은 새 폴더에서 적힌 대로 실행했습니다.
+  - 남은 일: 다른 에이전트의 독립 검토입니다. 주간 사용 한도 때문에 아직 하지 못했습니다. 이 수업은 작업 브랜치에만 있고 `main`에는 없습니다.
 
 - 84번: 아래 83번에 적은 Python 내려받기 수정을 [PR](https://github.com/Kwangseok-Won/ai-robotics-study/pull/78)로 2026-12-23 08:59 KST에 main에 합쳤고, 배포는 09:02에 끝났습니다. 온라인의 두 사이트에서 새 파일 세 개(`worker.mjs`, `python-downloads.mjs`, `python-packages.mjs`)가 저장소의 파일과 같은지 확인했습니다. 81번의 수업 다섯 개와 `friction-cone`의 Python 예제는 한 번 누르면 끝까지 실행됩니다.
 

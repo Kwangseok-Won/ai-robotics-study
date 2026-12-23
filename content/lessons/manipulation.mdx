@@ -91,7 +91,7 @@ description: 손가락 두 개에 얹은 막대, 손가락으로 받친 물체, 
 1. 마찰 계수 0.50, 가속도 0에서 시작합니다. 네 힘이 모두 마찰 원뿔 안에 있습니다. **Rapier로 실험하기**를 누르고 **실험 시작**을 누릅니다. 아치가 서 있습니다.
 2. **마찰 계수 μ**를 0.30으로 내립니다. 필요한 마찰 계수는 0.309입니다. 네 화살표가 붉게 바뀝니다. 다시 실험하면 돌이 바로 벌어지며 무너집니다.
 3. 마찰 계수를 0.50으로 되돌리고 **쟁반의 가속도**를 0.30 g로 올립니다. 필요한 마찰 계수가 0.467로 커졌지만 아직 0.50보다 작습니다. 실험에서도 무너지지 않습니다.
-4. 가속도를 0.45 g로 올립니다. 필요한 마찰 계수는 0.531입니다. 실험하면 출발하고 0.21초 뒤에 무너집니다.
+4. 가속도를 0.45 g로 올립니다. 필요한 마찰 계수는 0.531입니다. 실험하면 시작하고 0.21초 뒤에 무너집니다.
 5. 마찰 계수를 0.80으로 올리고 가속도를 0.60 g로 바꿉니다. 계산도 실험도 버팁니다.
 
 <ArchTray />
@@ -147,12 +147,13 @@ $$
 
 $$
 \begin{gathered}
-\mathcal{F}_\text{ext}+\sum_i k_i\mathcal{F}_i=\mathcal{G}\dot{\mathcal{V}}-[\mathrm{ad}_{\mathcal{V}}]^\top\mathcal{G}\mathcal{V}\\
+\mathcal{F}_\text{ext}+\sum_i k_i\mathcal{F}_i\\
+{}=\mathcal{G}\dot{\mathcal{V}}-[\mathrm{ad}_{\mathcal{V}}]^\top\mathcal{G}\mathcal{V}\\
 k_i\ge 0,\quad \mathcal{F}_i\in\mathcal{WC}_i
 \end{gathered} \tag{12.31}
 $$
 
-왼쪽은 물체가 받는 렌치를 모두 더한 값이고, 오른쪽은 그 렌치가 만드는 가속도입니다. 힘은 질량에 가속도를 곱한 값이라는 법칙을 회전까지 넣어 적었습니다. $\mathcal{WC}_i$는 접촉점 $i$의 렌치 원뿔입니다. 아주 느리게 움직이면 오른쪽이 0이 되고, 실습 1에서 쓴 준정적 조건이 됩니다.
+등호 앞은 물체가 받는 렌치를 모두 더한 값입니다. 등호 뒤는 질량에 가속도를 곱한 값이고, 회전까지 넣어 적었습니다. $\mathcal{WC}_i$는 접촉점 $i$의 렌치 원뿔입니다. 아주 느리게 움직이면 등호 뒤가 0이 되고, 실습 1에서 쓴 준정적 조건이 됩니다.
 
 $$
 \begin{gathered}
@@ -189,17 +190,29 @@ $a=0$이면 $T=1.5\,mg$, $a=3g$이면 $T=0$입니다. 실습 3에서 읽은 값�
 교재는 아래 손가락의 힘을 마찰 원뿔의 왼쪽 모서리 $\mathcal{F}_1$과 오른쪽 모서리 $\mathcal{F}_2$로 나누고, 위 손가락의 힘을 $\mathcal{F}_3$으로 적습니다.
 
 $$
-k_1\mathcal{F}_1+k_2\mathcal{F}_2+k_3\mathcal{F}_3+(0,0,-mg)=(0,ma_x,0) \tag{12.33}
+\begin{gathered}
+k_1\mathcal{F}_1+k_2\mathcal{F}_2+k_3\mathcal{F}_3\\
+{}+(0,0,-mg)\\
+{}=(0,ma_x,0)
+\end{gathered} \tag{12.33}
 $$
 
 $$
-\mathcal{F}_1=\tfrac{1}{\sqrt2}(-4,-1,1),\quad \mathcal{F}_2=\tfrac{1}{\sqrt2}(-2,1,1),\quad \mathcal{F}_3=(1,-1,0)
+\begin{aligned}
+\mathcal{F}_1&=\tfrac{1}{\sqrt2}(-4,-1,1)\\
+\mathcal{F}_2&=\tfrac{1}{\sqrt2}(-2,1,1)\\
+\mathcal{F}_3&=(1,-1,0)
+\end{aligned}
 $$
 
 세 줄을 $k_1$, $k_2$, $k_3$에 대해 풀면 다음과 같습니다([498쪽](https://hades.mech.northwestern.edu/images/7/7f/MR.pdf#page=516)).
 
 $$
-k_1=-\frac{(a_x+g)m}{2\sqrt2},\qquad k_2=\frac{(a_x+5g)m}{2\sqrt2},\qquad k_3=-\frac{(a_x-3g)m}{2}
+\begin{aligned}
+k_1&=-\frac{(a_x+g)m}{2\sqrt2}\\
+k_2&=\frac{(a_x+5g)m}{2\sqrt2}\\
+k_3&=-\frac{(a_x-3g)m}{2}
+\end{aligned}
 $$
 
 셋이 모두 0 이상이어야 하므로 $-5g\le a_x\le -g$입니다. $a_x=-g$에서는 $k_1=0$입니다. 힘이 오른쪽 모서리에만 걸린다는 뜻이고, 실습 3의 2단계에서 본 모습입니다. 아래 Octave 프로그램이 이 세 값을 계산합니다.
@@ -277,7 +290,7 @@ $\mu=0.5$이면 $0.110\,W$부터 $0.25\,W$까지라서 답이 여럿입니다. $
 아래 프로그램은 실습 2의 막대와 손가락입니다. PC에 Node.js와 pnpm이 있으면 새 프로젝트에서 실행할 수 있습니다.
 
 ```bash
-pnpm create vite stick --template react-ts
+pnpm create vite stick --template react-ts --no-interactive
 cd stick
 pnpm add three@0.188 @react-three/fiber@9 @react-three/rapier@2.2
 pnpm add -D @types/three@0.188
@@ -403,17 +416,13 @@ Rapier의 마찰 계수는 하나입니다. 정지 마찰과 운동 마찰을 �
 
 ### 문서를 그대로 따라 하면 막히는 곳
 
-2026년 12월 23일에 react-three-rapier 2.2.0의 안내문을 끝까지 읽고 하나씩 실행했습니다. 처음 쓸 때 걸리기 쉬운 곳은 다음과 같습니다.
+2026년 12월 23일에 react-three-rapier 2.2.0의 안내문을 끝까지 읽고 하나씩 실행했습니다. 콜라이더(collider)는 부딪힘을 계산할 때 쓰는 물체의 모양입니다. 처음 쓸 때 걸리기 쉬운 곳은 다음과 같습니다.
 
-| 안내문의 코드                             | 이렇게 고칩니다                                             |
-| ----------------------------------------- | ----------------------------------------------------------- |
-| `interpolation={false}`                   | `interpolate={false}`                                       |
-| `<BoxCollider>`, `<SphereCollider>`       | `<CuboidCollider>`, `<BallCollider>`                        |
-| `<boxBufferGeometry />`                   | `<boxGeometry />`                                           |
-| `<RigidBody mass={5}>`                    | 질량은 `<CuboidCollider mass={5}>`처럼 콜라이더에 적습니다. |
-| `<RigidBody friction={mu}>`를 나중에 바꿈 | 처음 값만 읽습니다. 콜라이더의 `friction`을 바꿉니다.       |
-
-콜라이더(collider)는 부딪힘을 계산할 때 쓰는 물체의 모양입니다. 상자는 `<CuboidCollider>`에 가로, 세로, 높이의 절반을 적습니다.
+- `interpolation={false}`는 `interpolate={false}`로 적습니다.
+- `<BoxCollider>`는 `<CuboidCollider>`로, `<SphereCollider>`는 `<BallCollider>`로 적습니다. 상자에는 가로, 세로, 높이의 절반을 넣습니다.
+- `<boxBufferGeometry />`는 `<boxGeometry />`로 적습니다.
+- `<RigidBody mass={5}>`의 질량은 쓰이지 않습니다. `<CuboidCollider mass={5}>`처럼 콜라이더에 적습니다.
+- `<RigidBody friction={mu}>`는 처음 값만 읽습니다. 나중에 바꾸려면 콜라이더의 `friction`을 바꿉니다.
 
 ## Python으로 직접 실행하기
 

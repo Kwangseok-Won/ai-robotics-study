@@ -228,6 +228,10 @@ export default function CarriedByHand({ mj }: { mj: MainModule }) {
           width: 100%;
           border-collapse: collapse;
         }
+        th,
+        td {
+          padding: 0.25rem 0.5rem;
+        }
         th {
           text-align: left;
           font-weight: 400;
@@ -237,8 +241,8 @@ export default function CarriedByHand({ mj }: { mj: MainModule }) {
         }
         td,
         thead th:not(:first-child) {
-          padding-left: 0.75rem;
           text-align: right;
+          white-space: nowrap;
         }
       `}</style>
     </>

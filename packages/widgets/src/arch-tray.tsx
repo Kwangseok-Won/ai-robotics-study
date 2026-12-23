@@ -290,12 +290,12 @@ export function ArchTray({ baseUrl }: { baseUrl?: string }) {
           }
         >
           {fell !== null
-            ? `Rapier: 출발하고 ${fmt(fell)}초 뒤에 무너졌습니다.`
+            ? `Rapier: 시작하고 ${fmt(fell)}초 뒤에 무너졌습니다.`
             : !sample
               ? "Rapier: 위의 설정으로 실험할 준비가 되었습니다."
               : running
                 ? `Rapier: 실제보다 ${SLOW}배 느리게 보여 줍니다. ${fmt(sample.time, 1)}초`
-                : "Rapier: 1초 동안 가속해도 무너지지 않았습니다."}
+                : "Rapier: 1초가 지나도 무너지지 않았습니다."}
         </Verdict>
         <style jsx>{`
           .go {

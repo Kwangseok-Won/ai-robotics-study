@@ -82,7 +82,7 @@ export function RapierLoader<Props extends object>({
           </span>
         </div>
       )}
-      <p className="footer">
+      <p className="licence">
         <a
           href={baseUrl + "rapier/rapier-notices.txt"}
           target="_blank"
@@ -92,10 +92,15 @@ export function RapierLoader<Props extends object>({
         </a>
       </p>
       <style jsx>{`
-        .footer {
+        /* Docusaurus gives the class name footer the look of its page footer. */
+        .licence {
           margin: 0.5rem 0 0;
           font-size: 0.8125rem;
           color: var(--fr-muted);
+        }
+        .licence a {
+          color: inherit;
+          text-decoration: underline;
         }
         .start {
           display: flex;
