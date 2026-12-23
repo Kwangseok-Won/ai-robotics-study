@@ -8,8 +8,9 @@ examples  runs content/lessons/code/*.m and *.sce and compares what they print w
 The learner's PC does not have Octave and Scilab on PATH: README.md section 3 passes their paths.
 
 Usage: python tools/octave/recheck.py fixtures|examples [name ...] [--octave PATH] [--scilab PATH]
-                                      [--jobs N] [--tolerance X] [--keep DIR]
-The exit code is 1 when a script fails or a result differs by more than the tolerance.
+                                      [--jobs N] [--timeout SECONDS] [--tolerance X] [--keep DIR]
+The exit code is 1 when a script fails or leaves its file unwritten, or when a result differs by more
+than the tolerance.
 """
 
 import argparse
@@ -18,6 +19,7 @@ import math
 import os
 import re
 import shutil
+import signal
 import subprocess
 import sys
 import tempfile
@@ -30,6 +32,7 @@ FIXTURES = ROOT / "packages/kinematics/fixtures"
 LESSONS = ROOT / "content/lessons"
 LISTING = re.compile(r'^```\w+ title="content/lessons/code/([^"]+)\.(m|sce)"')
 OUTPUT = re.compile(r'^```text output="(both|octave|scilab)"')
+JSON_NAME = re.compile(r"[\w-]+\.json")
 NUMBER = re.compile(r"[-+]?\d+(?:\.\d*)?(?:[eE][-+]?\d+)?")
 # A lesson may leave out lines in the middle of a long output and says how many.
 SKIPPED = re.compile(r"^\(가운데 (\d+)줄 생략\)$")
@@ -45,31 +48,53 @@ SECOND_RUN = {
 }
 
 
-def run(command):
+def chosen(files, names, name_of):
+    """The files with these names, or all files when no name is given. An unknown name is an error."""
+    if unknown := sorted(set(names) - {name_of(path) for path in files}):
+        sys.exit(f"no script has the name {', '.join(unknown)}")
+    return [path for path in files if name_of(path) in names] if names else files
+
+
+def stop(process):
+    """End a program that runs too long, and return what it printed."""
+    process.terminate()  # a wrapper script can pass this on to the program that it started
+    try:
+        return process.communicate(timeout=10)[0]
+    except subprocess.TimeoutExpired as late:
+        process.kill()
+        process.wait()
+        return late.stdout or b""
+
+
+def run(options, command):
     """Run a script from the root of the repository: exit code, printed text and seconds."""
     start = time.monotonic()
+    process = subprocess.Popen(
+        [str(part) for part in command],
+        cwd=ROOT,
+        stdin=subprocess.DEVNULL,
+        stdout=subprocess.PIPE,
+        stderr=subprocess.STDOUT,
+    )
     try:
-        done = subprocess.run(
-            [str(part) for part in command],
-            cwd=ROOT,
-            stdin=subprocess.DEVNULL,
-            stdout=subprocess.PIPE,
-            stderr=subprocess.STDOUT,
-            timeout=900,
-        )
-        code, text = done.returncode, done.stdout.decode("utf-8", "replace")
-    except subprocess.TimeoutExpired as late:
-        code, text = -1, (late.stdout or b"").decode("utf-8", "replace") + "\nstopped after 900 s"
-    return code, text.replace("\r\n", "\n"), time.monotonic() - start
+        printed = process.communicate(timeout=options.timeout)[0]
+        code, note = process.returncode, ""
+    except subprocess.TimeoutExpired:
+        printed = stop(process)
+        code, note = -1, f"\nstopped after {options.timeout:g} s"
+    text = printed.decode("utf-8", "replace").replace("\r\n", "\n")
+    return code, text + note, time.monotonic() - start
 
 
 def octave(options, script):
-    return run([options.octave, "--no-gui", "--quiet", script])
+    return run(options, [options.octave, "--no-gui", "--quiet", script])
 
 
 def scilab(options, script):
-    """With -quit alone, Scilab sometimes keeps waiting after a short script: exit() always ends it."""
-    return run([options.scilab, "-nb", "-quit", "-e", f"exec('{script.as_posix()}', -1); exit(0);"])
+    """With -quit alone, Scilab sometimes keeps waiting after a script: exit() always ends it."""
+    path = script.as_posix().replace("'", "''").replace('"', '""')
+    call = f"try, exec('{path}', -1); catch, disp(lasterror()); exit(1); end; exit(0);"
+    return run(options, [options.scilab, "-nb", "-quit", "-e", call])
 
 
 def run_example(options, script):
@@ -90,11 +115,11 @@ def run_example(options, script):
 
 
 def leaves(node, path=""):
-    """Every value of a JSON tree with its path."""
-    if isinstance(node, dict):
+    """Every value of a JSON tree with its path. An empty list or object is a value as well."""
+    if isinstance(node, dict) and node:
         for key, value in node.items():
             yield from leaves(value, f"{path}.{key}" if path else key)
-    elif isinstance(node, list):
+    elif isinstance(node, list) and node:
         for index, value in enumerate(node):
             yield from leaves(value, f"{path}[{index}]")
     else:
@@ -121,72 +146,91 @@ def compare_trees(old, new, tolerance):
     a, b = dict(leaves(old)), dict(leaves(new))
     details = [f"only committed: {path}" for path in a if path not in b]
     details += [f"only new: {path}" for path in b if path not in a]
-    numbers = [path for path in a if path in b and is_number(a[path]) and is_number(b[path])]
-    changed = [path for path in numbers if a[path] != b[path]]
+    numbers, changed, versions = 0, [], 0
     for path in a:
-        if path in b and path not in numbers and (type(a[path]), a[path]) != (type(b[path]), b[path]):
+        if path not in b:
+            continue
+        if is_number(a[path]) and is_number(b[path]):
+            numbers += 1
+            if a[path] != b[path]:
+                changed.append(path)
+        elif (type(a[path]), a[path]) != (type(b[path]), b[path]):
             details.append(f"{path}: {a[path]!r} -> {b[path]!r}")
-    versions = [d for d in details if "version" in d.split(":")[0].lower()]
+            versions += path.rsplit(".", 1)[-1] == "octaveVersion"
     worst = max(changed, key=excess, default=None)
-    note = f"{len(numbers)} numbers"
+    note = f"{numbers} numbers"
     verdict = "same"
     if worst is not None:
         gap = distance(a[worst], b[worst])
         note += f", {len(changed)} changed, at most {gap:.2g} at {worst}: {a[worst]!r} -> {b[worst]!r}"
         verdict = "close" if excess(worst) <= 1 else "DIFFERENT"
-    if len(details) > len(versions):
+    if len(details) > versions:
         verdict = "DIFFERENT"
     return verdict, note, details
 
 
 def report(verdict, name, note, details=(), limit=12):
-    print(f"{verdict:<9} {name}: {note}")
+    print(f"{verdict:<11} {name}: {note}")
     for line in details[:limit]:
         print(f"            {line}")
     if len(details) > limit:
         print(f"            and {len(details) - limit} more")
 
 
+def compare_file(path, before, written, tolerance):
+    """Verdict, note and details for one fixture file. `before` is its committed text and time."""
+    if before is None:
+        return "NEW", "not in the repository", []
+    if not path.exists():
+        return "MISSING", "a script deleted it", []
+    if path.stat().st_mtime_ns == before[1]:
+        if path.name in written:
+            return "NOT WRITTEN", "its script ended without an error and left it as it was", []
+        return "untouched", "no script wrote it", []
+    try:
+        new = json.loads(path.read_bytes())
+    except ValueError as error:
+        return "DIFFERENT", f"not valid JSON: {error}", []
+    return compare_trees(json.loads(before[0]), new, tolerance)
+
+
 def check_fixtures(options):
-    scripts = sorted(FIXTURES.glob("make_*fixtures.m"))
-    if options.names:
-        scripts = [s for s in scripts if s.stem.removeprefix("make_").removesuffix("_fixtures") in options.names]
+    scripts = chosen(
+        sorted(FIXTURES.glob("make_*fixtures.m")),
+        options.names,
+        lambda script: script.stem.removeprefix("make_").removesuffix("_fixtures"),
+    )
     committed = {path: (path.read_bytes(), path.stat().st_mtime_ns) for path in FIXTURES.glob("*.json")}
-    failed, bad = 0, 0
+    failed, bad, written, untouched = 0, 0, set(), []
     try:
         with ThreadPoolExecutor(options.jobs) as pool:
             results = list(pool.map(lambda script: octave(options, script), scripts))
         for script, (code, text, seconds) in zip(scripts, results, strict=True):
-            if code != 0:
+            if code == 0:
+                written |= set(JSON_NAME.findall(script.read_text(encoding="utf-8")))
+            else:
                 failed += 1
                 report("FAILED", script.name, f"exit code {code} after {seconds:.0f} s", text.strip().splitlines()[-8:])
-        slow = sorted(zip(results, scripts), key=lambda pair: -pair[0][2])[:3]
-        untouched = []
-        for path in sorted(FIXTURES.glob("*.json")):
+        for path in sorted({*committed, *FIXTURES.glob("*.json")}):
             before = committed.get(path)
-            if before is None:
-                report("NEW", path.name, "not in the repository")
-                bad += 1
-                continue
-            if path.stat().st_mtime_ns == before[1]:
+            verdict, note, details = compare_file(path, before, written, options.tolerance)
+            if verdict == "untouched":
                 untouched.append(path.name)
                 continue
-            verdict, note, details = compare_trees(
-                json.loads(before[0]), json.loads(path.read_bytes()), options.tolerance
-            )
             report(verdict, path.name, note, details)
-            bad += verdict == "DIFFERENT"
-            if options.keep and path.read_bytes() != before[0]:
+            bad += verdict not in ("same", "close")
+            if options.keep and before and path.exists() and path.read_bytes() != before[0]:
                 options.keep.mkdir(parents=True, exist_ok=True)
                 shutil.copyfile(path, options.keep / path.name)
     finally:
         for path, (data, _) in committed.items():
-            if path.read_bytes() != data:
+            if not path.exists() or path.read_bytes() != data:
                 path.write_bytes(data)
     if not options.names:
-        print("not written by an Octave script:", ", ".join(untouched) or "none")
+        print("not written in this run:", ", ".join(untouched) or "none")
+    slow = sorted(zip(results, scripts), key=lambda pair: -pair[0][2])[:3]
     print("slowest:", ", ".join(f"{script.name} {result[2]:.0f} s" for result, script in slow))
-    print(f"{len(scripts)} scripts, {failed} failed, {bad} files differ by more than {options.tolerance:g}")
+    print(f"{len(scripts)} scripts, {failed} failed, {bad} files are not the same within {options.tolerance:g}")
     return failed + bad
 
 
@@ -239,8 +283,7 @@ def compare_prints(quoted, printed, tolerance):
 def check_examples(options):
     quoted = quoted_outputs()
     files = [*sorted((LESSONS / "code").glob("*.m")), *sorted((LESSONS / "code").glob("*.sce"))]
-    if options.names:
-        files = [path for path in files if path.stem in options.names]
+    files = chosen(files, options.names, lambda path: path.stem)
     with ThreadPoolExecutor(options.jobs) as pool:
         results = list(pool.map(lambda path: run_example(options, path), files))
     counts = {}
@@ -266,10 +309,15 @@ def main():
     parser.add_argument("--octave", default="octave-cli")
     parser.add_argument("--scilab", default="scilab-cli")
     parser.add_argument("--jobs", type=int, default=max(2, (os.cpu_count() or 4) // 2))
+    parser.add_argument("--timeout", type=float, default=900, help="seconds that one script may run")
     parser.add_argument("--tolerance", type=float, default=1e-9)
     parser.add_argument("--keep", type=Path, help="copy the new fixture files that differ to this folder")
     options = parser.parse_args()
     sys.stdout.reconfigure(encoding="utf-8")
+    # A run that is told to stop, or whose terminal closes, also puts the committed files back.
+    for name in ("SIGTERM", "SIGHUP"):
+        if hasattr(signal, name):
+            signal.signal(getattr(signal, name), signal.default_int_handler)
     start = time.monotonic()
     problems = check_fixtures(options) if options.what == "fixtures" else check_examples(options)
     print(f"{time.monotonic() - start:.0f} s with {options.jobs} jobs")

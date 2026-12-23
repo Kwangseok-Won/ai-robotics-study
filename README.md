@@ -409,7 +409,7 @@ ROS 2 이름 수업의 기준값도 두 명령으로 만듭니다. 첫 명령은
 docker run --rm --network none -v "${PWD}:/src:ro" -w /src ros:lyrical python3 tools/ros/record_names.py > packages/kinematics/fixtures/ros2-names.json
 ```
 
-기준값과 수업에 실린 출력을 한꺼번에 다시 확인할 때는 다음 두 명령을 씁니다. 첫 명령은 기준값 스크립트 67개를 다시 실행해 저장소의 JSON과 비교하고, 원래 파일을 되돌려 놓습니다. 둘째 명령은 `content/lessons/code`의 예제를 모두 실행해 수업에 실린 출력과 비교합니다. `same`은 같다는 뜻이고, `close`는 차이가 10억분의 1보다 작다는 뜻입니다. 선형계획을 여러 번 풀어 찾는 마찰계수의 문턱값(`requiredMuLp`)은 여섯 자리쯤까지만 정해지므로 10만분의 1까지 `close`로 봅니다. `--keep <폴더>`를 붙이면 달라진 JSON을 그 폴더에 남깁니다.
+기준값과 수업에 실린 출력을 한꺼번에 다시 확인할 때는 다음 두 명령을 씁니다. 첫 명령은 기준값 스크립트 67개를 다시 실행해 저장소의 JSON과 비교하고, 원래 파일을 되돌려 놓습니다. 둘째 명령은 `content/lessons/code`의 예제를 모두 실행해 수업에 실린 출력과 비교합니다. `same`은 같다는 뜻이고, `close`는 차이가 10억분의 1보다 작다는 뜻입니다. 선형계획을 여러 번 풀어 찾는 마찰계수의 문턱값(`requiredMuLp`)은 여섯 자리쯤까지만 정해지므로 10만분의 1까지 `close`로 봅니다. 다른 판정이 하나라도 나오면 종료 코드가 1입니다. `DIFFERENT`는 값이 다르다는 뜻이고, `FAILED`는 스크립트가 오류로 끝났다는 뜻이고, `NOT WRITTEN`은 스크립트가 파일을 쓰지 않았다는 뜻입니다. `--keep <폴더>`를 붙이면 달라진 JSON을 그 폴더에 남깁니다.
 
 ```bash
 python tools/octave/recheck.py fixtures --octave "$OCTAVE"
@@ -560,7 +560,17 @@ dockerd > /tmp/dockerd.log 2>&1 &
 ```bash
 mkdir -p ~/pc-versions/scilab
 docker run -d --name octave11 --network none -v "$PWD:$PWD" -v /tmp:/tmp gnuoctave/octave:11.3.0 sleep infinity
-printf '#!/bin/bash\nexec docker exec -w "$PWD" octave11 octave-cli "$@"\n' > ~/pc-versions/octave-cli
+cat > ~/pc-versions/octave-cli <<'EOF'
+#!/bin/bash
+# docker exec passes no signal on: stop the Octave in the container when this script is stopped.
+pidfile="/tmp/octave-cli-$$.pid"
+trap 'docker exec octave11 sh -c "kill \$(cat $pidfile); rm -f $pidfile"; exit 130' INT TERM
+docker exec -w "$PWD" octave11 sh -c 'echo $$ > "$0"; exec octave-cli "$@"' "$pidfile" "$@" &
+wait $!
+code=$?
+docker exec octave11 rm -f "$pidfile"
+exit $code
+EOF
 chmod +x ~/pc-versions/octave-cli
 ```
 
@@ -571,7 +581,7 @@ curl -fsSL -o /tmp/octave-control.tar.gz https://deb.debian.org/debian/pool/main
 ~/pc-versions/octave-cli --eval "pkg install /tmp/octave-control.tar.gz"
 ```
 
-Scilab은 압축을 풀면 바로 실행됩니다. 리눅스의 Scilab은 `-quit`를 받고도 짧은 스크립트가 끝난 뒤 계속 기다릴 때가 있습니다. 그럴 때는 `-f <파일>` 대신 `-e "exec('<파일>', -1); exit(0);"`로 실행합니다. `recheck.py`는 이 방법을 씁니다.
+Scilab은 압축을 풀면 바로 실행됩니다. 리눅스의 Scilab은 `-quit`를 받고도 짧은 스크립트가 끝난 뒤 계속 기다릴 때가 있습니다. 그럴 때는 `-f <파일>` 대신 `-e "exec('<파일>', -1); exit(0);"`로 실행합니다. `recheck.py`는 이 방법을 쓰고, 예제에 오류가 나도 바로 끝나게 합니다.
 
 ```bash
 curl -fsSL https://www.scilab.org/download/2026.1.0/scilab-2026.1.0.bin.x86_64-linux-gnu.tar.xz | tar -xJ --strip-components=1 -C ~/pc-versions/scilab
@@ -583,6 +593,8 @@ curl -fsSL https://www.scilab.org/download/2026.1.0/scilab-2026.1.0.bin.x86_64-l
 python3 tools/octave/recheck.py fixtures --octave ~/pc-versions/octave-cli
 python3 tools/octave/recheck.py examples --octave ~/pc-versions/octave-cli --scilab ~/pc-versions/scilab/bin/scilab-cli
 ```
+
+스크립트 하나가 900초를 넘으면 멈춥니다. 느린 컴퓨터에서는 `--timeout 3600`처럼 늘립니다. 실행을 도중에 멈춰도 `recheck.py`가 원래 파일을 되돌려 놓습니다. 강제로 종료했을 때는 `git status packages/kinematics/fixtures`로 확인하고, 달라진 파일이 있으면 `git restore packages/kinematics/fixtures`로 되돌립니다.
 
 2026-12-23에 이 방법으로 기준값 스크립트 67개와 예제 112개를 실행했습니다. 기준값은 모두 `same`이나 `close`입니다. 예제는 `matrix_exp.sce`의 반올림 오차 한 줄이 다르고, 나머지 출력은 수업과 글자까지 같습니다.
 

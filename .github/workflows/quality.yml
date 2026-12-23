@@ -76,6 +76,8 @@ jobs:
         run: |
           python3 tools/sources/check_sources.py
           python3 tools/lessons/check_tildes.py
+      - name: Test the tool that repeats the Octave and Scilab runs
+        run: python3 -B -m unittest discover -s tools/octave
       - name: Build both static sites at the project Pages path
         env:
           STATIC_EXPORT: "1"
