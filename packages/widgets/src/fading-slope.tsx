@@ -66,7 +66,7 @@ const edge = (k: number) => 40 + WIDE * k
 const centre = (k: number) => edge(k) + WIDE / 2
 /** Height of a power of ten in the plot. */
 const DECADE = 7.6
-const level = (exponent: number) => 88 - DECADE * exponent
+const level = (exponent: number) => 92 - DECADE * exponent
 
 function Picture({
   storage,
@@ -95,7 +95,7 @@ function Picture({
         ? { x: from + 2, anchor: "start" as const }
         : { x: to - 2, anchor: "end" as const }
   return (
-    <svg viewBox="0 0 340 258" role="img" aria-label={label}>
+    <svg viewBox="0 0 340 276" role="img" aria-label={label}>
       <defs>
         <pattern
           id={svgId(id, "none")}
@@ -195,7 +195,7 @@ function Picture({
           <text
             className="strong"
             x={svgNum(zoneText.x)}
-            y="106"
+            y="110"
             textAnchor={zoneText.anchor}
           >
             기울기 없음
@@ -229,10 +229,13 @@ function Picture({
         />
       )}
       {[0, 10, 20, 30, 40, 50, 60].map((k) => (
-        <text key={k} x={svgNum(centre(k))} y="254" textAnchor="middle">
-          {k === 60 ? "60칸" : k}
+        <text key={k} x={svgNum(centre(k))} y="258" textAnchor="middle">
+          {k}
         </text>
       ))}
+      <text x="338" y="273" textAnchor="end">
+        목표에서 센 칸 수
+      </text>
       <style jsx>{`
         svg {
           display: block;
