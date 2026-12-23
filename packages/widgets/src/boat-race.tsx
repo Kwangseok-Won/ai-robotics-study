@@ -94,7 +94,7 @@ function Course({ run, time }: { run: Run; time: number }) {
       <polyline className="water" points={svgPoints(WAY)} />
       <circle className="water" {...svgCircle(MIDDLE, RADIUS)} />
       <line className="line" x1="84" y1="172" x2="84" y2="200" />
-      <text x="78" y="190" textAnchor="end">
+      <text x="68" y="190" textAnchor="end">
         결승선
       </text>
       <text x="20" y="102" textAnchor="middle">

@@ -324,7 +324,7 @@ export function RewardLearning() {
         value={rate}
         options={RATES.map((value) => ({
           value,
-          label: value === "0.02" ? "0.02 (논문)" : "0.2 (열 배 빠르게)",
+          label: value === "0.02" ? "0.02 (논문)" : "0.2 (열 배 크게)",
         }))}
         onChange={setRate}
       />

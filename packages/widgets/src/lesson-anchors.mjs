@@ -116,7 +116,7 @@ const names = new Map(
     "설정을-하나-바꾸기": "one-setting",
     // reward-design
     "실습-1-보트가-결승선에-가도록-점수-정하기": "boat-race",
-    "보상은-원하는-결과를-알려-주는-말입니다": "what-not-how",
+    "보상으로는-원하는-결과만-알려-줍니다": "what-not-how",
     "실습-2-목적지-옆에서-원을-그리는-로봇": "circling-robot",
     "실습-3-도움-점수로-길-가르치기": "learn-the-way",
     "잘-배우는-로봇이-빈틈을-먼저-찾습니다": "learning-finds-loopholes",

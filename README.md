@@ -62,7 +62,7 @@ Modern Robotics(Northwestern University)와 Deep Learning(deeplearningbook.org)�
 - [국소 최소점이 없는 지도로 길 찾기](content/lessons/harmonic-potential.mdx)에서는 빈칸마다 이웃의 평균을 넣어 로봇이 갇히지 않는 지도를 만듭니다. 이 지도에서도 긴 통로의 로봇이 멈추는 까닭을 컴퓨터가 숫자를 저장하는 방식에서 찾습니다.
 - [열은 왜 번지고 파동은 왜 모양을 지킬까요?](content/lessons/heat-and-waves.mdx)에서는 같은 봉우리에 열 규칙과 파동 규칙을 적용합니다. 열 패드의 두께와 줄을 당기는 힘을 바꾸고, 걸음이 클 때 계산이 터지는 까닭을 찾습니다.
 - [로봇의 눈에는 왜 지평선이 휘어 보일까요?](content/lessons/fisheye-lens.mdx)에서는 화성 탐사 로봇의 사진 속 지평선으로 어안렌즈의 식을 찾고, 그 식으로 로봇의 손이 컵을 찾아가게 합니다. [지평선을 찾는 프로그램](tools/fisheye/find_horizon.py)은 PC에서 실행할 수 있습니다.
-- [최고 점수를 받은 보트는 왜 결승선에 가지 않았을까요?](content/lessons/reward-design.mdx)에서는 보트 경주의 점수를 직접 정하고, 목적지에 가까워질 때 주는 점수가 로봇을 맴돌게 하는 까닭을 찾습니다. 1999년 논문의 학습 실험을 브라우저에서 다시 하고, 카메라의 점수에 속아 허공을 쥐는 로봇 손을 MuJoCo로 고칩니다.
+- [최고 점수를 받은 보트는 왜 결승선에 가지 않았을까요?](content/lessons/reward-design.mdx)에서는 보트 경주의 점수를 직접 정하고, 목적지에 가까워질 때 주는 점수가 로봇을 맴돌게 하는 까닭을 찾습니다. 1999년 논문의 학습 실험을 브라우저에서 다시 하고, 사진의 점수에 속아 허공을 쥐는 로봇 손을 MuJoCo로 고칩니다.
 - [OSQP는 두 번째 명령을 왜 바꿀까요?](content/lessons/osqp.mdx)에서는 두 입력의 비용 곡면과 논문의 성능 그래프를 살펴봅니다. [공식 패키지 검산](tools/osqp/verify.py)과 [그림 수치 추출](tools/osqp/figures.py)도 따라 할 수 있습니다.
 - [마할라노비스 거리 실습](content/lessons/mahalanobis.mdx)에서는 같은 거리에서 발견한 랜드마크 두 개 중 어느 쪽을 지도와 연결할지 오차 타원과 3D 확률밀도로 비교합니다.
 - [비유클리드 기하 실습](content/lessons/non-euclidean.mdx)에서는 회전 joint가 지날 수 있는 경로를 고르고, 구면·평면·쌍곡평면에서 만든 삼각형의 내각 합을 비교합니다.

@@ -761,20 +761,21 @@ Taylor Howell, Nimrod Gileadi, Saran Tunyasuvunakool, Kevin Zakka, Tom Erez, Yuv
 학습자가 보낸 OpenAI의 글과 Hacker News의 토론에서 시작해 찾은 자료입니다. [보상 수업](/lessons/reward-design)에 썼습니다. 2026년 12월 23일에 curl로 받았습니다. PDF의 글은 PDFium으로 뽑았습니다.
 
 - openai.com: Jack Clark, Dario Amodei, [Faulty reward functions in the wild](https://openai.com/index/faulty-reward-functions/), 2016년 12월 21일. 끝까지 읽었습니다. 보트가 점수를 모은 방법과 보상을 고치는 세 가지 방향을 썼습니다. 게임의 화면과 영상은 싣지 않았습니다. 물길의 길이와 표적의 자리를 수업에서 정해 점수를 계산했습니다.
-- openai.com: [Learning from human preferences](https://openai.com/index/learning-from-human-preferences/), 2017년 6월 13일. 끝까지 읽었습니다. 카메라와 물건 사이에 손을 둔 로봇의 사례를 썼습니다. 같은 연구의 논문 [arXiv:1706.03741](https://arxiv.org/abs/1706.03741)은 초록만 읽었습니다.
+- openai.com: Dario Amodei, Paul Christiano, Alex Ray, [Learning from human preferences](https://openai.com/index/learning-from-human-preferences/), 2017년 6월 13일. 끝까지 읽었습니다. 카메라와 물건 사이에 손을 둔 로봇의 사례를 썼습니다. 같은 연구의 논문 [arXiv:1706.03741](https://arxiv.org/abs/1706.03741)은 초록만 읽었습니다.
 - news.ycombinator.com: [Faulty Reward Functions in the Wild의 토론](https://news.ycombinator.com/item?id=13233864), 2016년 12월 22일. [댓글을 돌려주는 API](https://hn.algolia.com/api/v1/items/13233864)로 댓글을 모두 읽었습니다. 같은 길로 얻는 점수를 점점 줄이자는 제안(armada651)을 실습 1의 선택지로 만들었습니다. 이 방법의 한계는 수업에서 계산했습니다.
 - Andrew Y. Ng, Daishi Harada, Stuart Russell, [Policy invariance under reward transformations](https://people.eecs.berkeley.edu/~russell/papers/icml99-shaping.pdf), ICML 1999. UC Berkeley의 PDF 10쪽을 부록까지 읽었습니다. Stanford 대학교에 있는 [같은 논문](https://ai.stanford.edu/~ang/papers/shaping-icml99.pdf)은 글꼴에 글자 대응표가 없어 글을 뽑을 수 없습니다.
-  - 수업에 쓴 곳: 2쪽의 자전거와 축구 로봇, 4쪽의 식 (2)와 정리 1, 6쪽의 격자 바닥, 7쪽 각주 4의 학습률과 탐험 비율입니다. 6쪽 그림 1(a)는 같은 설정으로 다시 학습해 그렸습니다.
+  - 수업에 쓴 곳: 2쪽의 자전거와 축구 로봇, 4쪽의 식 (2)와 정리 1, 5쪽 증명에서 끝난 상태의 포텐셜을 0으로 두는 조건, 6쪽의 격자 바닥, 7쪽 각주 4의 학습률과 탐험 비율, 8쪽의 할인하지 않은 꼴에 관한 설명입니다. 논문은 제한 시간을 다루지 않습니다. 5쪽의 조건을 제한 시간이 있는 경주에 적용한 것은 이 수업입니다. 6쪽 그림 1(a)는 같은 설정으로 다시 학습해 그렸습니다.
   - 수업에서 정한 값: 연습 한 번을 1,000걸음에서 멈춥니다. 논문은 한도를 적지 않았습니다. "가까워질 때만 더하기"의 3점과 학습률 0.2도 수업의 값입니다. 3점은 한 번 오갈 때 잃는 2점보다 크게 골랐습니다. 논문의 학습률 0.02에서는 연습 500번 안에 맴돌기가 드러나지 않습니다.
   - 서로 다른 곳: 2쪽은 자전거가 아주 작은 원(tiny circles)을 그렸다고 적었습니다. 위키백과가 인용한 원래 논문은 반지름을 20\~50 m로 적었습니다. 수업에는 반지름을 적었습니다.
 - Richard S. Sutton, Andrew G. Barto, [Reinforcement Learning: An Introduction](https://web.archive.org/web/20250106205433if_/https://www.andrew.cmu.edu/course/10-703/textbook/BartoSutton.pdf) 2판, MIT Press, 2018년, CC BY-NC-ND 2.0. 카네기 멜런 대학교 10-703 강의가 공개한 548쪽 PDF입니다. 3.2절(53, 54쪽), 3.3절의 식 (3.8)(55쪽), 17.4절(469\~472쪽)을 읽었습니다. PDF 쪽은 책의 쪽에 22를 더합니다.
   - 접속: 2026년 12월 23일에 www.andrew.cmu.edu가 학습자 PC에서 연결되지 않았습니다. 웹 보관소(web.archive.org)가 2025년 1월 6일에 저장한 같은 파일을 받았고, 수업의 링크도 보관본을 가리킵니다.
+  - 대조: 저자의 사이트(incompleteideas.net)가 공개한 548쪽 판도 54, 55, 470쪽의 쪽 번호와 내용이 같습니다.
   - 쓰지 않은 판: Stanford 대학교 PSYCH 209의 [읽기 자료](https://web.stanford.edu/class/psych209/Readings/SuttonBartoIPRLBook2ndEd.pdf)는 2판의 2014, 2015년 초고입니다. 쪽 번호가 다르고 17.4절이 없습니다.
   - 이름이 다른 곳: 470쪽의 shaping은 쉬운 문제에서 어려운 문제로 보상을 차례로 바꾸는 방법입니다. Ng 외의 reward shaping은 처음부터 끝까지 같은 점수를 더하는 방법입니다.
 - Dario Amodei 외, [Concrete Problems in AI Safety](https://arxiv.org/abs/1606.06565v2), arXiv:1606.06565v2. 29쪽 가운데 2\~4쪽과 4절(7\~11쪽)을 읽었습니다. 7쪽의 청소 로봇과 10쪽의 여러 보상 함께 쓰기를 썼습니다.
   - 표현의 출처: 8쪽이 굿하트의 법칙으로 인용한 문장은 굿하트가 1975년에 쓴 문장이 아닙니다. 위키백과에 따르면 널리 알려진 표현은 1997년에 Marilyn Strathern이 Keith Hoskin의 글을 인용하며 정리한 문장입니다.
 - Ivaylo Popov 외, [Data-efficient Deep Reinforcement Learning for Dexterous Manipulation](https://arxiv.org/abs/1704.03073v1), arXiv:1704.03073v1. 12쪽 가운데 1, 6, 7쪽을 읽었습니다. 7쪽의 표 1과 보상을 정하다 겪은 실패를 썼습니다.
-- OpenAI 외, [Solving Rubik's Cube with a Robot Hand](https://arxiv.org/abs/1910.07113v1), arXiv:1910.07113v1. LaTeX 원본으로 51쪽을 부록까지 읽었습니다. 이 수업에는 14쪽의 보상 세 가지만 썼습니다.
+- OpenAI 외, [Solving Rubik's Cube with a Robot Hand](https://arxiv.org/abs/1910.07113v1), arXiv:1910.07113v1. LaTeX 원본으로 51쪽을 부록까지 읽었습니다. 이 수업에는 14쪽의 보상 세 가지와 44쪽 표 14의 할인율 0.998을 썼습니다.
 - 영문 위키백과의 Reward hacking과 Goodhart's law를 끝까지 읽었습니다. 읽은 판은 위의 표에 있습니다. 자전거가 그린 원의 반지름과 법칙의 이름에 썼습니다.
 - [TT Lab 블로그의 글](https://ttlab.hopto.org/blog/ai-papers/2026-06-29-imitation-vs-reinforcement-learning-robots): 로봇의 모방학습과 강화학습을 다룬 2026년 6월 29일 글을 끝까지 읽었습니다. 희소 보상과 보상 해킹의 한국어 표기, 희소 보상으로 배우기 어려운 까닭에 썼습니다.
 - Modern Robotics에는 강화학습이 나오지 않습니다. 10.7절의 식 (10.7)과 10.8절의 비용 함수를 보상과 이어 설명했습니다. Modern Robotics PDF의 410, 412쪽입니다.

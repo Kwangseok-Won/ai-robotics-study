@@ -142,7 +142,7 @@ function Photo({
         className={used ? "used" : ""}
         viewBox={`0 0 ${PICTURE[0]} ${PICTURE[1]}`}
         role="img"
-        aria-label={`카메라 ${number}이 본 손과 블록. ${eye === "front" ? "손의 앞에서" : "손의 옆에서"} 내려다봅니다.`}
+        aria-label={`카메라 ${number}에서 본 손과 블록. ${eye === "front" ? "손의 앞에서" : "손의 옆에서"} 내려다봅니다.`}
       >
         <polygon
           className="table"

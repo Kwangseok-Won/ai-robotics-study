@@ -197,7 +197,7 @@ export function CircleReward() {
       <Verdict tone={more ? "slip" : "neutral"}>
         <span role="status">
           {more
-            ? "목적지에 간 로봇보다 원을 돈 로봇의 점수가 더 높습니다."
+            ? "곧장 간 로봇보다 원을 도는 로봇의 점수가 더 높습니다."
             : part === 0
               ? "로봇이 목적지에서 가장 먼 곳에 있습니다."
               : part === 180
