@@ -33,6 +33,9 @@ OUTPUT = re.compile(r'^```text output="(both|octave|scilab)"')
 NUMBER = re.compile(r"[-+]?\d+(?:\.\d*)?(?:[eE][-+]?\d+)?")
 # A lesson may leave out lines in the middle of a long output and says how many.
 SKIPPED = re.compile(r"^\(가운데 (\d+)줄 생략\)$")
+# Values that a solver finds only roughly, with the tolerance of the tests: next to the threshold
+# of friction.json the weights grow without bound, so glpk places it to about six digits.
+LOOSE = {"requiredMuLp": 1e-5}
 # Lessons that quote a second run after the first one, with this line of the example changed.
 SECOND_RUN = {
     "autoware.m": ("wheels_react_late = true;", "wheels_react_late = false;"),
@@ -103,11 +106,17 @@ def is_number(value):
 
 def distance(a, b):
     """Absolute difference, or relative to the larger number once that is above 1."""
-    return abs(a - b) / max(1.0, abs(a), abs(b))
+    gap = abs(a - b) / max(1.0, abs(a), abs(b))
+    return gap if math.isfinite(gap) else math.inf
 
 
 def compare_trees(old, new, tolerance):
     """Verdict and details for two JSON trees."""
+
+    def excess(path):
+        """Difference of a value in units of its tolerance."""
+        return distance(a[path], b[path]) / max(tolerance, LOOSE.get(path.rsplit(".", 1)[-1], 0.0))
+
     a, b = dict(leaves(old)), dict(leaves(new))
     details = [f"only committed: {path}" for path in a if path not in b]
     details += [f"only new: {path}" for path in b if path not in a]
@@ -117,13 +126,13 @@ def compare_trees(old, new, tolerance):
         if path in b and path not in numbers and (type(a[path]), a[path]) != (type(b[path]), b[path]):
             details.append(f"{path}: {a[path]!r} -> {b[path]!r}")
     versions = [d for d in details if "version" in d.split(":")[0].lower()]
-    worst = max(changed, key=lambda path: distance(a[path], b[path]), default=None)
+    worst = max(changed, key=excess, default=None)
     note = f"{len(numbers)} numbers"
     verdict = "same"
     if worst is not None:
         gap = distance(a[worst], b[worst])
         note += f", {len(changed)} changed, at most {gap:.2g} at {worst}: {a[worst]!r} -> {b[worst]!r}"
-        verdict = "close" if gap <= tolerance and math.isfinite(gap) else "DIFFERENT"
+        verdict = "close" if excess(worst) <= 1 else "DIFFERENT"
     if len(details) > len(versions):
         verdict = "DIFFERENT"
     return verdict, note, details
