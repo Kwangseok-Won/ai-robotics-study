@@ -170,6 +170,12 @@ it.each([
     "20: cost 8.83, 13.6 cm inside a pole",
   ],
   [
+    "mppi-rollout",
+    "plans = 120",
+    "60 plans take 29 ms: 3 ticks late\nThe pole stood for 4 s",
+    "120 plans take 58 ms: 6 ticks late\nThe pole fell after 1.05 s",
+  ],
+  [
     "autoware",
     "wheels_react_late = False",
     "Look  8.0 m ahead: 0.27 m",

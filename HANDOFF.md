@@ -2,6 +2,24 @@
 
 마지막 갱신: 2026-12-23 KST. 작업자: Claude Code 클라우드 세션.
 
+## MPPI와 계산 지연 수업 (2026-12-23)
+
+86번에서 받은 자료로 보충 수업 [계획을 많이 비교할수록 막대가 덜 쓰러질까요?](content/lessons/mppi-rollout.mdx)를 만들었습니다. 수레 위의 막대를 MPPI로 세우면서, 후보를 늘려 계산이 늦어지면 막대가 쓰러지는 까닭을 찾습니다. 늦는 만큼 미리 예측하면 다시 버팁니다.
+
+| 실습                                                        | 바꾸는 것                                | 볼 것                                                                          |
+| ----------------------------------------------------------- | ---------------------------------------- | ------------------------------------------------------------------------------ |
+| [막대 세우기](packages/widgets/src/pole-gym.tsx)            | 한 번에 미는 방향, 두 가지 규칙          | Gymnasium의 `step()`이 돌려주는 다섯 값, `terminated`와 `truncated`의 차이     |
+| [후보 30개 섞기](packages/widgets/src/plan-mix.tsx)         | 온도 λ, 다른 후보                        | 섞은 계획의 비용이 가장 좋은 후보보다 낮아지는 때와 높아지는 때                |
+| [늦은 계획](packages/widgets/src/late-plans.tsx)            | 후보 수, 스레드 수, 계획을 시작하는 상태 | 스레드 5개와 후보 120개는 1.02초에 쓰러지고, 늦는 만큼 예측하면 6초를 버팁니다 |
+| [드론의 추락](packages/widgets/src/crash-count.tsx)         | 지연, 질량, 바람, 비트는 힘              | 추락을 5 m로 센 평균과 추락하지 않은 비행의 평균                               |
+| [온도의 한도](packages/widgets/src/constraint-types.tsx)    | 예측한 가장 높은 온도                    | 하드 제약, 소프트 제약, 한도를 목표값처럼 쓰는 방법의 판정과 벌점              |
+| [드론의 기울기](packages/widgets/src/spatial-rollout.ts)    | 원을 도는 속력                           | 15.7 m/s에서 필요한 추력 37.7 N이 한계 34 N을 넘습니다                         |
+| [사족보행 로봇의 후보](packages/widgets/src/mj-rollout.tsx) | 후보 수, 목표 각도를 뽑는 방법           | 기기에서 잰 계산 시간, 네 점을 곡선으로 이을 때와 칸마다 뽑을 때의 이동 거리   |
+
+- 계산은 [cart-pole-mppi.ts](packages/kinematics/src/cart-pole-mppi.ts), [quadrotor-tracking.ts](packages/kinematics/src/quadrotor-tracking.ts), [output-limits.ts](packages/kinematics/src/output-limits.ts)에 있습니다. 막대는 Gymnasium 1.4.0의 기록과, 나머지는 Octave 11.3.0의 값과 비교합니다. 20번씩 시험한 표도 자동 테스트가 다시 셉니다.
+- 계산 시간은 [speed.py](tools/rollout/speed.py)로 이 PC에서 쟀습니다. 전원을 연결하고 잰 값입니다. 배터리를 쓰거나 다른 작업이 많으면 더 느립니다.
+- 네 가지 계산 간격, 세 가지 제약, 드론의 원 비행은 원문의 그림을 옮기지 않고 본문의 정의와 숫자로 새로 그렸습니다.
+
 ## 라그랑주 역학부터 CHOMP까지 수업 다섯 개 (2026-12-23)
 
 81번에서 받은 자료로 보충 수업 다섯 개를 만들었습니다. 수업마다 로봇이 겪는 문제 하나로 시작하고, 실습에서 값을 바꿔 답을 찾은 뒤 수식을 읽습니다.
@@ -473,8 +491,29 @@ GNU Octave 9.4.0과 Scilab 2024.1.0의 실행 결과가 일치했습니다. 두 
 83. Codex에게 넘기는 일보다 main에 합치고 GitHub Pages에 배포하는 일을 먼저 합니다. 교실 노트북은 공휴일이 아닌 평일 오전 10시(KST)부터 씁니다. 학습자 원문: "claude.ai에서 pyodide를 사용할 수 없기 때문에 codex 위임을 요청한 건데, 그것 때문에 `main`으로 합치는 작업이 미뤄진다면 codex 위임 순위를 미루고 `main` 합치기를 우선하여 GitHub Pages 배포가 이루어지도록 할 것."
 84. 83번의 배포를 확인하다가 고친 Python 내려받기를 PR로 main에 합치고 배포합니다. 학습자 원문: "pr - `main`으로 merge - 배포".
 85. 학습자가 react-three-rapier의 주소 세 개를 보냈습니다. 덧붙인 말은 없었습니다. react-three-rapier는 React Three Fiber(r3f)로 그린 3차원 장면에 Rapier 물리 엔진을 연결하는 라이브러리입니다. 문서를 읽고 로봇 실습에 씁니다. 주소: [문서](https://pmndrs.github.io/react-three-rapier/), [GitHub](https://github.com/pmndrs/react-three-rapier), [npm](https://www.npmjs.com/package/@react-three/rapier)
+86. 학습자가 Gymnasium, MuJoCo의 rollout, 사족보행 로봇의 MPPI 논문(arXiv:2409.10469), 쿼드로터의 NMPC와 DFBC 비교 논문(arXiv:2109.01365), 산업용 MPC 조사 논문(Qin과 Badgwell, 2003)을 보냈습니다. 참고 자료로 [robotics-roadmap](https://woolimi.github.io/robotics-roadmap/)도 보냈습니다. 학습자 원문: "PR 만들어 합치기". 원문을 확인해 수업으로 만들고 PR로 main에 합칩니다. 2026-12-23에는 [Gymnasium의 설치 안내](https://github.com/Farama-Foundation/Gymnasium#installation)를 더 보냈습니다.
+87. 직접 발췌하거나 인용할 수 없는 부분은 다시 만듭니다. 학습자 원문: "직접 발췌 및 인용이 안 되는 부분은 SVG, r3f, Babylon.js PDFium, pdftotext, Ghostscript, PDF.js 등으로 재구성". 원문은 PDFium, pdftotext, Ghostscript, [PDF.js](https://mozilla.github.io/pdf.js/)로 정확히 읽고, 그림은 SVG, r3f, Babylon.js로 그립니다. AGENTS.md의 그림 규칙과 같은 뜻입니다.
+88. 학습자가 ROS의 패키지와 이름 규칙에 관한 주소를 보냈습니다. 덧붙인 말은 없었습니다. 수업으로 만듭니다.
+    - 패키지 이름: [REP 144](https://reps.openrobotics.org/rep-0144/)([이전 주소](https://www.ros.org/reps/rep-0144.html)), [JMU CS354의 패키지 실습](https://w3.cs.jmu.edu/spragunr/CS354_F22/labs/ros_packages/packaging.shtml), [패키지별 문서](https://design.ros2.org/articles/per_package_documentation.html)
+    - 토픽과 서비스 이름: [이름 규칙](https://design.ros2.org/articles/topic_and_service_names.html#ros-2-topic-and-service-name-constraints), [정적 이름 바꾸기](https://design.ros2.org/articles/static_remapping.html#ros-2-remapping-use-cases)
+    - 논문: [arXiv:2607.01304](https://arxiv.org/abs/2607.01304)
+89. 학습자가 [TanStack Query](https://tanstack.com/query/latest)의 주소를 보냈습니다. 덧붙인 말은 없었습니다. 두 사이트에서 쓸 곳이 있는지 확인합니다.
+90. 학습자가 [Fisheye lens](https://en.wikipedia.org/wiki/Fisheye_lens)(영문 위키백과)의 주소를 보냈습니다. 덧붙인 말은 없었습니다. 카메라 수업과 이어지는 수업으로 만듭니다.
 
 ## 상태
+
+- 90번: 원문(2026년 11월 19일판)을 끝까지 읽었습니다. 86번 PR 다음에 88번과 함께 진행합니다.
+
+- 89번: 문서의 첫 쪽을 받았습니다. 두 사이트가 서버에서 데이터를 가져오는 곳을 찾아 쓸 곳이 있는지 정합니다.
+
+- 88번: REP 144, 이름 규칙, 이름 바꾸기, 패키지별 문서, JMU 실습을 끝까지 읽었습니다. 논문 arXiv:2607.01304도 참고 문헌 앞의 26쪽까지 본문을 모두 읽었습니다. `www.ros.org`의 REP 144는 사람인지 확인하는 화면을 보여 주므로, 같은 글을 `reps.openrobotics.org`에서 읽었습니다. 수업의 명령은 PC의 ROS 2 Lyrical 컨테이너에서 확인합니다.
+
+- 87번: AGENTS.md의 그림 규칙과 같은 뜻이라서 규칙은 고치지 않았습니다. 86번 수업부터 이 순서로 만듭니다. PDF는 pdftotext와 PDFium으로 읽고, 식과 표는 쪽 그림에서 다시 확인합니다.
+
+- 86번: 수업을 만들었습니다. 내용은 맨 위의 절에 있습니다. PR로 main에 합칩니다. 합친 시각과 배포 결과는 GitHub의 PR과 Actions 화면에 남습니다.
+  - 원문에서 찾은 차이: 사족보행 로봇 논문의 2쪽 그림 설명은 식 (2)와 다르게 적혀 있습니다. 드론 논문의 표 V는 궤적이 76개라고 적었지만 추락률은 75번일 때만 맞습니다. Gymnasium 문서는 행동의 단위를 N으로 적었지만 모델이 100을 곱합니다. 자세한 내용은 [자료 목록](content/lessons/sources.md)에 있습니다.
+  - 용어: `quadruped robot`은 용어집 규칙에 따라 사족보행 로봇으로 씁니다. MuJoCo MPC 수업의 표기도 함께 바꿨습니다.
+  - 시험: 이 PC에서 전체 시험을 한꺼번에 돌리면 5초 제한에 걸리는 시험이 생깁니다. `--testTimeout=60000`으로는 위젯 시험 1,596개가 모두 통과했습니다. GitHub Actions에서는 기본 제한으로 확인합니다.
 
 - 85번: 문서와 소스 코드를 읽고 어느 수업에 쓸지 정하는 중입니다.
 
@@ -490,7 +529,7 @@ GNU Octave 9.4.0과 Scilab 2024.1.0의 실행 결과가 일치했습니다. 두 
 
 - 82번: 83번에 따라 뒤로 미뤘습니다. 지금 Codex에게 넘길 일은 없습니다. 넘기는 방법은 위의 "Codex에게 Python 예제를 넘기는 방법" 절에 남겼습니다.
 
-- 81번: 수업 다섯 개를 만들었습니다. 내용은 맨 위의 절에 있습니다. 자료 18개 가운데 16개는 클라우드에서 끝까지 읽었습니다. Hermes에게 맡긴 PDF 두 개와 새 용어의 횟수는 PC에서 결과가 오면 더합니다(다음 단계 45번).
+- 81번: 수업 다섯 개를 만들었습니다. 내용은 "라그랑주 역학부터 CHOMP까지 수업 다섯 개" 절에 있습니다. 자료 18개 가운데 16개는 클라우드에서 끝까지 읽었습니다. Hermes에게 맡긴 PDF 두 개와 새 용어의 횟수는 PC에서 결과가 오면 더합니다(다음 단계 45번).
   - 브랜치는 `claude/keen-davinci-l8if32`입니다.
   - 클라우드에서 열리지 않은 두 PDF: `www.ks.uiuc.edu`는 연결을 끊고, `astro.pas.rochester.edu`는 404를 돌려줍니다. PC의 세션에는 공개 보관본의 주소도 함께 적어 보냈습니다.
 

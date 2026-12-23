@@ -161,6 +161,13 @@ it("indexes lesson prose, glossary tables, citations and example code", () => {
   expect(pages.get("chomp#moveit-parameters")?.text).toContain(
     "No input trajectory specified"
   )
+  expect(pages.get("mppi-rollout#five-values")?.text).toContain("truncated")
+  expect(pages.get("mppi-rollout#late-plans")?.text).toContain(
+    "스레드(thread)는 계산을 나눠 맡는 일꾼"
+  )
+  expect(pages.get("mppi-rollout#install-gymnasium")?.text).toContain(
+    "gymnasium[mujoco]"
+  )
   expect(pages.get("#geolite")?.text).not.toContain("GeoLiteLookup")
   expect(pages.get("robot-digital-twin#views")?.text).toContain("Babylon.js")
   expect(pages.get("rviz-gazebo#laser-scan")?.text).toContain("angle_increment")

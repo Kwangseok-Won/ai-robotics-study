@@ -45,6 +45,7 @@ JJ는 용어를 대부분 영어 그대로 씁니다. 예를 들어 Kalman은 69
 아래 표에서 마찰, 접촉, 파지, 렌치에 관한 행이 그 결과입니다.
 파지 품질(grasp quality)과 positive span의 횟수는 같은 날 PC에서 문맥 검색으로 따로 셌습니다. 두 용어는 다음 집계부터 `terms_counts.json`에 들어갑니다.
 2026년 12월 18일에는 같은 방법으로 연속시간 LQR 실습의 용어 10개, LQG 실습의 용어 4개, Brown 대학교 Riccati 예제의 용어 2개를 셌습니다.
+2026년 12월 23일에는 MPPI 수업의 용어 16개를 셌습니다.
 WikiDocs 책 5942는 아직 더하지 않았습니다.
 
 ## 표기를 고르는 규칙
@@ -160,25 +161,36 @@ WikiDocs 책 5942는 아직 더하지 않았습니다.
 | grasp quality                     | 파지 품질           |                       | TF 1                                                                                                                                                      |
 | force closure                     | force closure       | 포스 클로저           | 포스 클로저 2(TF), force closure 1(TF). 한 자료의 두 번뿐이라서 영어로 씁니다. 수업 7은 포스 클로저를 한 번 함께 적습니다.                                |
 | form closure                      | form closure        | 폼 클로저             | 폼 클로저 1(TF). force closure와 맞춰 영어로 씁니다.                                                                                                      |
+| quadruped robot                   | 사족보행 로봇       | 네발 로봇             | 사족 4(ttlab 2, TF 2), 사족보행 1(ttlab). 네발은 나오지 않습니다.                                                                                         |
+| quadrotor                         | 드론                | 쿼드로터              | 드론 13(Py 3, DLB 1, ttlab 2, TF 7). 쿼드로터와 쿼드콥터는 나오지 않습니다.                                                                               |
+| thrust                            | 추력                |                       | 29(TF)                                                                                                                                                    |
+| thread                            | 스레드              | 쓰레드                | 스레드 83(기사 37, Py 36, ttlab 9, TF 1)                                                                                                                  |
 
 ## 제어
 
-| 영어                      | 이 저장소의 표기     | 다른 표기 | 근거(횟수)                                                                             |
-| ------------------------- | -------------------- | --------- | -------------------------------------------------------------------------------------- |
-| inverted pendulum         | 도립진자             |           | ttlab에서 도립진자 2, inverted pendulum 1, Inverted Pendulum 1                         |
-| state feedback            | 상태 피드백          |           | 3(ttlab 1, TF 2)                                                                       |
-| closed loop               | 폐루프               |           | 36(기사 6, ttlab 5, TF 25). TF의 닫힌 고리 2건은 SLAM에 쓰였습니다.                    |
-| linearization             | 선형화               | 선형 근사 | 선형화 57(기사 1, ttlab 5, JJ 33, TF 18), 선형 근사 2(JJ 1, TF 1), linearization 1(JJ) |
-| eigenvalue                | 고유값               | 고윳값    | 고유값 34(TF), 고윳값 1(ttlab)                                                         |
-| eigenvector               | 고유벡터             |           | 22(ttlab 1, TF 21)                                                                     |
-| costate                   | 코스테이트           |           | pasus에서 코스테이트 3, costate 1                                                      |
-| Riccati equation          | Riccati 방정식       |           | 0. 기존 수업처럼 이름은 원어로 씁니다.                                                 |
-| Lyapunov equation         | Lyapunov 방정식      |           | 0. 이름은 원어로 씁니다.                                                               |
-| Hamiltonian               | Hamiltonian          |           | 0. 원어로 씁니다.                                                                      |
-| Kalman gain               | Kalman gain          | 칼만 이득 | 칼만 이득 18(기사 7, ttlab 2, TF 9), Kalman gain 15(JJ), Kalman Gain 1(ttlab)          |
-| separation principle      | separation principle |           | 제어 용례 0. 표현 학습의 1건은 low-density separation principle입니다.                 |
-| linear quadratic Gaussian | LQG                  |           | 0. 원어와 약어를 함께 씁니다.                                                          |
-| robust control            | 강인 제어            | 강건제어  | 강인 제어 3(TF), 강건제어 2(ttlab)                                                     |
+| 영어                      | 이 저장소의 표기     | 다른 표기           | 근거(횟수)                                                                                               |
+| ------------------------- | -------------------- | ------------------- | -------------------------------------------------------------------------------------------------------- |
+| inverted pendulum         | 도립진자             |                     | ttlab에서 도립진자 2, inverted pendulum 1, Inverted Pendulum 1                                           |
+| state feedback            | 상태 피드백          |                     | 3(ttlab 1, TF 2)                                                                                         |
+| closed loop               | 폐루프               |                     | 36(기사 6, ttlab 5, TF 25). TF의 닫힌 고리 2건은 SLAM에 쓰였습니다.                                      |
+| linearization             | 선형화               | 선형 근사           | 선형화 57(기사 1, ttlab 5, JJ 33, TF 18), 선형 근사 2(JJ 1, TF 1), linearization 1(JJ)                   |
+| eigenvalue                | 고유값               | 고윳값              | 고유값 34(TF), 고윳값 1(ttlab)                                                                           |
+| eigenvector               | 고유벡터             |                     | 22(ttlab 1, TF 21)                                                                                       |
+| costate                   | 코스테이트           |                     | pasus에서 코스테이트 3, costate 1                                                                        |
+| Riccati equation          | Riccati 방정식       |                     | 0. 기존 수업처럼 이름은 원어로 씁니다.                                                                   |
+| Lyapunov equation         | Lyapunov 방정식      |                     | 0. 이름은 원어로 씁니다.                                                                                 |
+| Hamiltonian               | Hamiltonian          |                     | 0. 원어로 씁니다.                                                                                        |
+| Kalman gain               | Kalman gain          | 칼만 이득           | 칼만 이득 18(기사 7, ttlab 2, TF 9), Kalman gain 15(JJ), Kalman Gain 1(ttlab)                            |
+| separation principle      | separation principle |                     | 제어 용례 0. 표현 학습의 1건은 low-density separation principle입니다.                                   |
+| linear quadratic Gaussian | LQG                  |                     | 0. 원어와 약어를 함께 씁니다.                                                                            |
+| robust control            | 강인 제어            | 강건제어            | 강인 제어 3(TF), 강건제어 2(ttlab)                                                                       |
+| rollout                   | 롤아웃               |                     | 롤아웃 14(ttlab 12, DLB 2). DLB의 2회는 제품을 배포한다는 뜻입니다.                                      |
+| control period            | 제어 주기            |                     | 44(기사 22, ttlab 15, TF 7)                                                                              |
+| latency                   | 지연                 | 지연 시간, 레이턴시 | 지연 211(기사 88, Py 24, ttlab 58, TF 41), 지연 시간 15(기사 6, Py 7, DLB 1, ttlab 1), 레이턴시 1(ttlab) |
+| hard constraint           | 하드 제약            |                     | 하드 제약 1(TF), hard constraint 1(DLB)                                                                  |
+| soft constraint           | 소프트 제약          |                     | 3(TF)                                                                                                    |
+| episode                   | 에피소드             |                     | 13(기사 2, ttlab 11)                                                                                     |
+| reward                    | 보상                 |                     | 147(기사 26, DLB 12, ttlab 102, TF 7). 모자란 만큼 채운다는 뜻의 보상(compensation)도 섞여 있습니다.     |
 
 ## 딥러닝
 
@@ -265,6 +277,7 @@ WikiDocs 책 5942는 아직 더하지 않았습니다.
 | line of sight                         | line of sight                | 집계하지 않았습니다. 교재의 말을 영어로 씁니다.                                                                                     |
 | internal force                        | internal force               | 집계하지 않았습니다. 영어로 쓰고, 수업 7은 "두 손가락이 서로 누르는 힘"으로 풀어 씁니다.                                            |
 | characteristic length                 | characteristic length        | 집계하지 않았습니다. 영어로 쓰고, 수업 7은 "물체의 크기를 나타내는 길이"로 풀어 씁니다.                                             |
+| temperature (softmax)                 | 온도                         | 온도 50회와 temperature 18회 가운데 소프트맥스나 확률과 함께 쓴 용례가 없습니다. 수업에서 뜻을 함께 적습니다.                       |
 | grasp wrench space                    | grasp wrench space           | 집계하지 않았습니다. CS237B 노트의 이름을 영어로 쓰고, 뜻은 수업 7의 실습 6에 적습니다.                                             |
 | grasp wrench hull                     | grasp wrench hull            | 집계하지 않았습니다. convex hull처럼 영어로 쓰고, 뜻은 수업 7의 실습 6에 적습니다.                                                  |
 

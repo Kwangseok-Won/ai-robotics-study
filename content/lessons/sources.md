@@ -571,6 +571,29 @@ Taylor Howell, Nimrod Gileadi, Saran Tunyasuvunakool, Kevin Zakka, Tom Erez, Yuv
 
 ![오른쪽에서 왼쪽으로 달리며 코너를 도는 차입니다. 이동 방향은 궤적의 접선을 따릅니다. 차의 앞부분은 그보다 코너 안쪽을 향합니다.](../../packages/widgets/src/diagrams/autorally-9.svg "figure:autorally-9")
 
+### Gymnasium
+
+학습자가 2026년 12월 22일에 [저장소](https://github.com/Farama-Foundation/Gymnasium)와 [PyPI](https://pypi.org/project/gymnasium/)의 주소를, 다음 날 [설치 안내](https://github.com/Farama-Foundation/Gymnasium#installation)의 주소를 보냈습니다. 강화학습 환경을 같은 함수로 다루는 Python 라이브러리입니다. 판은 1.4.0이고 MIT License입니다. Python 3.10 이상이 필요합니다. [MPPI 수업](/lessons/mppi-rollout)의 실습 1과 설치 안내에 썼습니다.
+
+- gymnasium.farama.org: [InvertedPendulum](https://gymnasium.farama.org/environments/mujoco/inverted_pendulum/), [기본 사용법](https://gymnasium.farama.org/introduction/basic_usage/), [시간 제한 다루기](https://gymnasium.farama.org/tutorials/gymnasium_basics/handling_time_limits/) 문서를 curl로 받아 끝까지 읽고, 1.4.0의 환경 코드와 MJCF 파일을 대조했습니다.
+- 문서와 모델이 다른 곳: InvertedPendulum 문서의 표는 행동을 −3에서 3까지의 힘(N)으로 적습니다. 모델 파일은 모터의 `gear`가 100이므로 실제 힘은 −300 N에서 300 N까지입니다.
+- 실행: Windows 11에서 Python 3.13, MuJoCo 3.17.0으로 네 가지 방법의 에피소드를 [기록](https://github.com/Kwangseok-Won/ai-robotics-study/blob/main/tools/rollout/record_env.py)했습니다. 브라우저 실습은 이 기록과 자동 테스트로 비교합니다.
+
+### MPPI와 rollout
+
+학습자가 2026년 12월 22일에 보낸 자료입니다. [MPPI 수업](/lessons/mppi-rollout)에 썼습니다. 세 논문에는 그림을 다시 실을 수 있다는 허락이 없습니다. 수업의 그림은 본문의 식과 숫자로 계산해 새로 그렸습니다. PDF는 pdftotext와 PDFium으로 읽고, 식과 표는 쪽 그림에서 다시 확인했습니다.
+
+- Juan Alvarez-Padilla, John Z. Zhang, Sofia Kwok, John M. Dolan, Zachary Manchester, [Real-Time Whole-Body Control of Legged Robots with Model-Predictive Path Integral Control](https://arxiv.org/abs/2409.10469v1), arXiv:2409.10469v1, 2024년 9월 16일. 7쪽을 끝까지 읽었습니다. [ADS의 항목](https://ui.adsabs.harvard.edu/abs/2024arXiv240910469A/abstract)도 같은 논문입니다.
+  - 수업에 쓴 곳: 2쪽 식 (1)과 (2), 4쪽의 설정(1초에 100번, 0.01초씩 40칸, 후보 30개)과 상자 오르기, 5쪽의 온도와 보간 방법 비교, 6쪽의 후보 수 비교입니다.
+  - 서로 다른 곳: 2쪽 그림의 설명은 비용이 가장 낮은 후보의 첫 명령을 로봇에 보낸다고 적었습니다. 식 (2)와 [저자들의 코드](https://github.com/jrapudg/RTWholeBodyMPPI/blob/55e6dc35d042ed5f175ad6ae312c886282f32529/legged_mppi/whole_body_mppi/control/controllers/mppi_locomotion.py#L173-L186)는 후보를 모두 가중 평균합니다. 코드는 가장 낮은 비용을 0, 가장 높은 비용을 1로 맞춘 뒤 온도로 나눕니다. 이 단계는 식 (1)에 없습니다. 수업은 식 (2)와 코드를 따릅니다.
+- Sihao Sun, Angel Romero, Philipp Foehn, Elia Kaufmann, Davide Scaramuzza, [A Comparative Study of Nonlinear MPC and Differential-Flatness-Based Control for Quadrotor Agile Flight](https://arxiv.org/abs/2109.01365v6), arXiv:2109.01365v6. IEEE Transactions on Robotics 38(6), 2022년, 3357\~3373쪽, DOI `10.1109/TRO.2022.3177279`. arXiv PDF 17쪽을 끝까지 읽었습니다. [IEEE Xplore](https://ieeexplore.ieee.org/abstract/document/9794477)에서는 서지 정보만 확인했습니다.
+  - 수업에 쓴 곳: 7쪽 표 II의 질량과 로터의 최대 추력, 7쪽의 계산 주기, 9쪽의 실험 조건과 추락을 5 m로 세는 규칙, 표 V의 평균과 추락률, 13쪽 표 VI과 VII의 속력, 13쪽과 15쪽의 계산 시간과 결론입니다.
+  - 서로 다른 곳: 표 V의 설명은 궤적이 76개라고 적었습니다. 표의 추락률 68.0%, 26.7%, 9.3%는 76번으로는 나오지 않고 75번이면 모두 나옵니다. 수업은 75번으로 계산했습니다.
+- S. Joe Qin, Thomas A. Badgwell, [A survey of industrial model predictive control technology](https://utw10249.utweb.utexas.edu/edgar_group/che391/Lecture%20Notes/qinbadgwellMPC.pdf), Control Engineering Practice 11(7), 2003년, 733\~764쪽, DOI `10.1016/S0967-0661(02)00186-7`. 텍사스 대학교 오스틴의 CHE 391 강의 노트(utw10249.utweb.utexas.edu)에 올라온 출판본 32쪽을 끝까지 읽었습니다. PDF의 쪽에 732를 더하면 인쇄된 쪽입니다. 같은 논문의 [ScienceDirect](https://www.sciencedirect.com/science/article/pii/S0967066102001867), [Academia](https://www.academia.edu/20079441/A_survey_of_industrial_model_predictive_control_technology), [ResearchGate](https://www.researchgate.net/publication/215530758_A_Survey_of_Industrial_Model_Predictive_Control_Technology) 주소는 PC의 curl에 HTTP 403으로 답했습니다.
+  - 수업에 쓴 곳: 733쪽의 MPC 정의와 유래, 736쪽의 계산 간격 네 가지, 753쪽의 입력을 잘라 내는 방법, 754\~755쪽의 세 가지 제약, 758쪽의 적용 사례 수입니다. 사례 수는 1999년까지의 집계입니다.
+- MuJoCo의 [rollout.py](https://github.com/google-deepmind/mujoco/blob/main/python/mujoco/rollout.py)와 노트북 [rollout.ipynb](https://github.com/google-deepmind/mujoco/blob/main/python/rollout.ipynb), [Python 문서의 rollout 절](https://mujoco.readthedocs.io/en/stable/python.html#rollout)을 끝까지 읽었습니다. 코드는 Apache-2.0입니다. 노트북은 [Colab](https://colab.research.google.com/github/google-deepmind/mujoco/blob/main/python/rollout.ipynb)(colab.research.google.com)에서 실행할 수 있습니다. 실행 결과는 저장되어 있지 않으므로, 수업의 시간은 PC에서 [직접 쟀습니다](https://github.com/Kwangseok-Won/ai-robotics-study/blob/main/tools/rollout/speed.py).
+- woolimi.github.io: 학습자가 참고 자료로 보낸 [로봇공학 로드맵](https://woolimi.github.io/robotics-roadmap/)입니다. [저장소](https://github.com/woolimi/robotics-roadmap/tree/5dc3c0816296d9c54d680346a69c386b79006c5f)의 경로 추종 수업에 MPC와 MPPI가 있습니다. 코드는 MIT, 글과 그림은 CC BY-NC-SA 4.0입니다. 수업에는 링크만 실었습니다.
+
 ### OSQP와 이차계획
 
 2026년 12월 21일에 [OSQP 수업](/lessons/osqp)의 식과 실험을 두 판에서 대조했습니다.
@@ -642,7 +665,7 @@ Carnegie Mellon University의 Robotics Institute입니다. 두 보고서를 2026
 ### numfocus.org
 
 - 2026년 12월 19일 [NumFOCUS의 후원 프로젝트 목록](https://numfocus.org/sponsored-projects)에서 NumPy와 GNU Octave를 확인했습니다. [NumPy 소개](https://numfocus.org/project/numpy)에서 2015년부터 후원을 받았다는 기록과 다차원 배열의 계산 기능을 확인했습니다. 두 페이지는 curl로 읽었으며 학기 구분이 없습니다.
-- 32개 수업의 Python 예제는 `import numpy as np`로 NumPy를 불러옵니다. [3R 팔](/lessons/forward-kinematics-3r#python)에서는 `np.cumsum`으로 joint 각도를 차례로 더해 각 링크의 방향을 구합니다. 같은 날 [Pyodide 314.0.8 배포본](https://registry.npmjs.org/pyodide/314.0.8)의 `pyodide-lock.json`에서 NumPy 2.4.6의 버전과 파일 검증값을 확인했습니다. 두 사이트 모두 [브라우저용 NumPy 파일](https://cdn.jsdelivr.net/pyodide/v314.0.8/full/numpy-2.4.6-cp314-cp314-pyemscripten_2026_0_wasm32.whl)을 함께 배포합니다.
+- 33개 수업의 Python 예제는 `import numpy as np`로 NumPy를 불러옵니다. [3R 팔](/lessons/forward-kinematics-3r#python)에서는 `np.cumsum`으로 joint 각도를 차례로 더해 각 링크의 방향을 구합니다. 같은 날 [Pyodide 314.0.8 배포본](https://registry.npmjs.org/pyodide/314.0.8)의 `pyodide-lock.json`에서 NumPy 2.4.6의 버전과 파일 검증값을 확인했습니다. 두 사이트 모두 [브라우저용 NumPy 파일](https://cdn.jsdelivr.net/pyodide/v314.0.8/full/numpy-2.4.6-cp314-cp314-pyemscripten_2026_0_wasm32.whl)을 함께 배포합니다.
 
 ### codemirror.net, code.haverbeke.berlin
 
@@ -1557,10 +1580,10 @@ PickNik Robotics가 관리하는 MoveIt 2의 공식 문서입니다. [CHOMP 수�
 수업의 예제를 설치하고 실행하는 방법을 안내하려고 링크하는 도구의 공식 문서입니다.
 수업 내용의 근거로는 쓰지 않습니다.
 
-| 도메인         | 문서                                   | 쓴 수업 |
-| -------------- | -------------------------------------- | ------- |
-| mujoco.org     | [MuJoCo](https://mujoco.org/) 홈페이지 | 수업 4  |
-| docs.astral.sh | [uv](https://docs.astral.sh/uv/) 문서  | 수업 4  |
+| 도메인         | 문서                                   | 쓴 수업           |
+| -------------- | -------------------------------------- | ----------------- |
+| mujoco.org     | [MuJoCo](https://mujoco.org/) 홈페이지 | 수업 4            |
+| docs.astral.sh | [uv](https://docs.astral.sh/uv/) 문서  | 수업 4, MPPI 수업 |
 
 - mujoco.org: 수업 4의 Scene을 그린 물리 시뮬레이터 MuJoCo의 홈페이지입니다. MuJoCo는 `AGENTS.md`가 든 로봇공학 학습 주제의 하나입니다. 예제는 PyPI의 `mujoco` 4.1.0을 씁니다.
 - docs.astral.sh: Python 프로젝트 관리 도구 uv의 문서입니다. `AGENTS.md`의 Stack 절이 모든 Python 프로젝트에 uv를 쓰도록 정하고 이 문서를 가리킵니다.
