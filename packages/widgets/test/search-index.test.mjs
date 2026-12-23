@@ -168,6 +168,13 @@ it("indexes lesson prose, glossary tables, citations and example code", () => {
   expect(pages.get("mppi-rollout#install-gymnasium")?.text).toContain(
     "gymnasium[mujoco]"
   )
+  expect(pages.get("ros2-names#one-slash")?.text).toContain(
+    "두 로봇이 듣는 토픽의 전체 이름이 같으면"
+  )
+  expect(pages.get("ros2-names#frame-names")?.text).toContain("frame_prefix")
+  expect(pages.get("ros2-names#rep-144")?.text).toContain(
+    "wavefront_planner_launch"
+  )
   expect(pages.get("#geolite")?.text).not.toContain("GeoLiteLookup")
   expect(pages.get("robot-digital-twin#views")?.text).toContain("Babylon.js")
   expect(pages.get("rviz-gazebo#laser-scan")?.text).toContain("angle_increment")

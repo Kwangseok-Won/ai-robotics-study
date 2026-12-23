@@ -79,9 +79,9 @@ $$
 
 ### Babylon.js와 CesiumJS
 
-33개 수업에서 **평면도 → Babylon.js → CesiumJS** 순으로 보기를 바꿔 보세요. 평면도에서 오른쪽은 동쪽, 화면 위는 북쪽입니다. Babylon.js에서는 화면을 드래그해 옆에서도 살펴볼 수 있습니다.
+34개 수업에서 **평면도 → Babylon.js → CesiumJS** 순으로 보기를 바꿔 보세요. 평면도에서 오른쪽은 동쪽, 화면 위는 북쪽입니다. Babylon.js에서는 화면을 드래그해 옆에서도 살펴볼 수 있습니다.
 
-1. [3R 팔 수업](/lessons/forward-kinematics-3r#spatial)에서 둘째 joint의 각도를 45°로 맞춥니다. 주황색 점은 End-effector입니다. 보기를 바꿔도 동쪽 좌표는 1.4595 m, 북쪽 좌표는 1.3763 m입니다. 이 수업을 비롯한 32개 수업에는 공간 실습으로 바로 가는 `#spatial` 링크가 있습니다.
+1. [3R 팔 수업](/lessons/forward-kinematics-3r#spatial)에서 둘째 joint의 각도를 45°로 맞춥니다. 주황색 점은 End-effector입니다. 보기를 바꿔도 동쪽 좌표는 1.4595 m, 북쪽 좌표는 1.3763 m입니다. 이 수업을 비롯한 33개 수업에는 공간 실습으로 바로 가는 `#spatial` 링크가 있습니다.
 2. [점검 로봇 수업](/lessons/robot-digital-twin#views)의 공간 실습은 `#views`에서 열립니다. **10초**를 누르면 주황색 로봇이 출발점에서 동쪽으로 20 m, 북쪽으로 20 m 떨어진 곳에 있습니다. 로봇 정면의 화살표는 북쪽을 가리킵니다.
 
 CesiumJS에서 **지구 전체**를 누르면 가상 작업장의 원점이 표시됩니다. 모든 수업에서 원점은 동경 127°, 북위 37°, WGS84 타원체 높이 0 m입니다. 이 점에서 동쪽(E), 북쪽(N), 위쪽(U)을 양의 방향으로 삼고 좌표를 미터 단위로 표시합니다. 세 방향의 첫 글자를 따서 ENU 좌표계라고 부릅니다.
@@ -90,7 +90,7 @@ CesiumJS에서 **지구 전체**를 누르면 가상 작업장의 원점이 표�
 
 휴대폰에서도 **Python 코드**를 펼치고 **실행**을 누르면 바로 계산할 수 있습니다. [구면좌표 수업](/lessons/spherical-coordinates#python)에서 먼저 팔 끝의 속력을 확인하세요. **편집**을 누르고 `phi_deg`를 30에서 90으로 바꾼 뒤 다시 실행하면 속력이 두 배가 됩니다. **원본 복원**으로 처음 값으로 돌아갈 수 있습니다.
 
-33개 수업의 Python 예제는 모두 `import numpy as np`로 [NumPy](https://numfocus.org/project/numpy)를 불러옵니다. `np`는 NumPy를 짧게 부르는 이름입니다. 구면좌표 예제의 `np.deg2rad([theta_deg, phi_deg])`는 두 각도를 도 단위에서 라디안 단위로 한 번에 바꿉니다.
+34개 수업의 Python 예제는 모두 `import numpy as np`로 [NumPy](https://numfocus.org/project/numpy)를 불러옵니다. `np`는 NumPy를 짧게 부르는 이름입니다. 구면좌표 예제의 `np.deg2rad([theta_deg, phi_deg])`는 두 각도를 도 단위에서 라디안 단위로 한 번에 바꿉니다.
 
 예제를 처음 실행할 때 같은 사이트에서 [Pyodide](https://pyodide.org/en/stable/)와 실행용 모듈 약 13.5 MB, NumPy 약 3 MB를 받습니다. 합계는 압축 전 약 16.5 MB입니다. 계산은 브라우저에서 하며 매번 새로 시작합니다. 값을 코드에 직접 적고 `print()`로 출력하세요. `input()`과 추가 패키지 설치는 지원하지 않습니다. 실행 시간이 10초를 넘거나 출력이 32 KiB를 넘으면 중지합니다. 신뢰하는 코드만 실행하세요.
 
@@ -139,6 +139,7 @@ CesiumJS에서 **지구 전체**를 누르면 가상 작업장의 원점이 표�
 - [오일러 관점과 라그랑주 관점으로 흐름 읽기](/lessons/flow-descriptions) · 떠내려가는 로봇, 물질 도함수, 유선과 유맥선, optical flow
 - [CHOMP로 장애물에 부딪히는 경로 고치기](/lessons/chomp) · 궤적 최적화, 부호 있는 거리, 지역 최솟값, MoveIt 2
 - [계획을 많이 비교할수록 막대가 덜 쓰러질까요?](/lessons/mppi-rollout) · MPPI, Gymnasium, 롤아웃, 계산 지연
+- [똑같은 로봇을 한 대 더 켜면 왜 둘 다 움직일까요?](/lessons/ros2-names) · ROS 2의 토픽, 네임스페이스, 좌표계와 패키지의 이름
 - [구면좌표로 로봇 팔의 방향과 속력 구하기](/lessons/spherical-coordinates)
 - [마할라노비스 거리로 로봇의 관측 확인하기](/lessons/mahalanobis)
 - [비유클리드 기하와 로봇의 최단 경로](/lessons/non-euclidean)

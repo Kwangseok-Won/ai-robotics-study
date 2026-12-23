@@ -26,6 +26,7 @@ import { SVG_DECIMALS } from "../src/svg-number"
 // These models use none of the Math methods patched below. Importing the
 // whole kinematics package used to count an unrelated Math.tan in friction.ts.
 const ARITHMETIC_SVG = {
+  TwoRobots: async () => (await import("../src/two-robots")).TwoRobots,
   BridgeWalk: async () => (await import("../src/bridge-walk")).BridgeWalk,
   CircuitBuilder: async () =>
     (await import("../src/circuit-builder")).CircuitBuilder,
@@ -165,6 +166,7 @@ const WIDGETS: Record<string, () => Promise<ComponentType>> = {
   ConstraintTypes: async () =>
     (await import("../src/constraint-types")).ConstraintTypes,
   ControlRates: async () => (await import("../src/control-rates")).ControlRates,
+  FleetTraffic: async () => (await import("../src/fleet-traffic")).FleetTraffic,
   HyperbolicDisks: async () =>
     (await import("../src/hyperbolic-disks")).HyperbolicDisks,
   VanishingPoint: async () =>
@@ -194,6 +196,14 @@ const WIDGETS: Record<string, () => Promise<ComponentType>> = {
 
 /** The other widgets the lessons use, rendered as the lessons render them. */
 const DRAWS_NO_SVG: Record<string, () => Promise<ReactElement>> = {
+  NameSteps: async () => {
+    const { NameSteps } = await import("../src/name-steps")
+    return <NameSteps />
+  },
+  PackageNames: async () => {
+    const { PackageNames } = await import("../src/package-names")
+    return <PackageNames />
+  },
   OpenNavFiles: async () => {
     const { OpenNavFiles } = await import("../src/opennav-files")
     return <OpenNavFiles />

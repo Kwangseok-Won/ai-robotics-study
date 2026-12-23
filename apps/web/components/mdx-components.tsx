@@ -93,6 +93,10 @@ import { LatePlans } from "@workspace/widgets/late-plans"
 import { CrashCount } from "@workspace/widgets/crash-count"
 import { ControlRates } from "@workspace/widgets/control-rates"
 import { ConstraintTypes } from "@workspace/widgets/constraint-types"
+import { TwoRobots } from "@workspace/widgets/two-robots"
+import { NameSteps } from "@workspace/widgets/name-steps"
+import { FleetTraffic } from "@workspace/widgets/fleet-traffic"
+import { PackageNames } from "@workspace/widgets/package-names"
 import { LqrStateWeights } from "@workspace/widgets/lqr-state-weights"
 import { HyperbolicDisks } from "@workspace/widgets/hyperbolic-disks"
 import { VanishingPoint } from "@workspace/widgets/vanishing-point"
@@ -528,6 +532,26 @@ export const mdxComponents: MDXComponents = {
   ConstraintTypes: () => (
     <div className="not-prose">
       <ConstraintTypes />
+    </div>
+  ),
+  TwoRobots: () => (
+    <div className="not-prose">
+      <TwoRobots />
+    </div>
+  ),
+  NameSteps: () => (
+    <div className="not-prose">
+      <NameSteps />
+    </div>
+  ),
+  FleetTraffic: () => (
+    <div className="not-prose">
+      <FleetTraffic />
+    </div>
+  ),
+  PackageNames: () => (
+    <div className="not-prose">
+      <PackageNames />
     </div>
   ),
   LqrStateWeights: () => (

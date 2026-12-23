@@ -10,6 +10,7 @@ import { hamiltonian } from "./spatial-hamiltonian"
 import { routes } from "./spatial-routes"
 import { flow } from "./spatial-flow"
 import { chomp } from "./spatial-chomp"
+import { names } from "./spatial-names"
 import { rollout } from "./spatial-rollout"
 import { sensing } from "./spatial-sensing"
 import type { Diagram, Experiment, Point, Tone } from "./spatial-types"
@@ -27,6 +28,7 @@ const experiments = {
   "flow-descriptions": flow,
   chomp,
   "mppi-rollout": rollout,
+  "ros2-names": names,
 }
 export type SpatialLesson = keyof typeof experiments
 
