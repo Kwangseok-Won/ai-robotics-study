@@ -50,6 +50,7 @@ export function TwinPanel<F>({
   plan,
   kind,
   planNote,
+  globeNote = "지구에 표시된 점은 작업장의 기준점입니다. 작업장 보기로 돌아가면 조작한 결과가 보입니다.",
   children,
 }: {
   label: string
@@ -60,6 +61,7 @@ export function TwinPanel<F>({
   plan: ReactNode
   kind: "spatial" | "twin"
   planNote: string
+  globeNote?: string
   children: ReactNode
 }) {
   const [mode, setMode] = useState<Mode>("plan")
@@ -193,7 +195,7 @@ export function TwinPanel<F>({
         {mode === "plan"
           ? planNote
           : globe
-            ? "지구에 표시된 점은 작업장의 기준점입니다. 작업장 보기로 돌아가면 조작한 결과가 보입니다."
+            ? globeNote
             : "드래그로 시점을 바꾸고 두 손가락이나 휠로 확대합니다."}{" "}
         <a href={assets + "notices.txt"}>3D 라이선스</a>
       </div>
