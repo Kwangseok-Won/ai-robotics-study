@@ -40,3 +40,7 @@ math.libretexts.org
 moveit.picknik.ai
 mujoco.readthedocs.io
 phys.libretexts.org
+pmndrs.github.io
+r3f.docs.pmnd.rs
+rapier.rs
+www.npmjs.com

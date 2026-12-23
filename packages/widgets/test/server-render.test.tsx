@@ -158,6 +158,9 @@ const WIDGETS: Record<string, () => Promise<ComponentType>> = {
   ObstacleCost: async () => (await import("../src/obstacle-cost")).ObstacleCost,
   PathPush: async () => (await import("../src/path-push")).PathPush,
   ChompStarts: async () => (await import("../src/chomp-starts")).ChompStarts,
+  StickFingers: async () => (await import("../src/stick-fingers")).StickFingers,
+  CarriedBlock: async () => (await import("../src/carried-block")).CarriedBlock,
+  ArchTray: async () => (await import("../src/arch-tray")).ArchTray,
   HyperbolicDisks: async () =>
     (await import("../src/hyperbolic-disks")).HyperbolicDisks,
   VanishingPoint: async () =>
@@ -194,6 +197,10 @@ const DRAWS_NO_SVG: Record<string, () => Promise<ReactElement>> = {
   GeoLiteLookup: async () => {
     const { GeoLiteLookup } = await import("../src/geolite-lookup")
     return <GeoLiteLookup />
+  },
+  StickRun: async () => {
+    const { StickRun } = await import("../src/stick-run")
+    return <StickRun />
   },
   MujocoExperiment: async () => {
     const { MujocoExperiment } = await import("../src/mujoco-experiment")

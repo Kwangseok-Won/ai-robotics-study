@@ -63,6 +63,10 @@ import { SteeringArc } from "@workspace/widgets/steering-arc"
 import { PursuitLab } from "@workspace/widgets/pursuit-lab"
 import { AutowareDrive } from "@workspace/widgets/autoware-drive"
 import { MoveItChomp } from "@workspace/widgets/moveit-chomp"
+import { ArchTray } from "@workspace/widgets/arch-tray"
+import { CarriedBlock } from "@workspace/widgets/carried-block"
+import { StickFingers } from "@workspace/widgets/stick-fingers"
+import { StickRun } from "@workspace/widgets/stick-run"
 import { EnergyTorque } from "@workspace/widgets/energy-torque"
 import { ActionLab } from "@workspace/widgets/action-lab"
 import { ArmTorque } from "@workspace/widgets/arm-torque"
@@ -235,6 +239,14 @@ export default {
   PursuitLab,
   AutowareDrive,
   MoveItChomp,
+  StickFingers,
+  StickRun: function StickRunLesson() {
+    return <StickRun baseUrl={useBaseUrl("/")} />
+  },
+  CarriedBlock,
+  ArchTray: function ArchTrayLesson() {
+    return <ArchTray baseUrl={useBaseUrl("/")} />
+  },
   EnergyTorque,
   ActionLab,
   ArmTorque,

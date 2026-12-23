@@ -30,6 +30,7 @@ export const experiments = {
   "configuration-space-topology": planning,
   "grid-search-heuristics": planning,
   "friction-cone": () => import("./mj-friction"),
+  manipulation: () => import("./mj-manipulation"),
   "lqr-mpc": hinge,
   "mujoco-mpc": () => import("./mjpc-sampling"),
   osqp: () => import("./mj-osqp"),

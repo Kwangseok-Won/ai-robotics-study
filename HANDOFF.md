@@ -482,12 +482,18 @@ GNU Octave 9.4.0과 Scilab 2024.1.0의 실행 결과가 일치했습니다. 두 
 
 ## 상태
 
-- 86번: 주소 26개를 끝까지 읽는 중입니다. 다 읽은 뒤에 새 수업으로 만들 것과 기존 수업에 더할 것을 정합니다. 구면삼각형과 쌍곡삼각형은 `non-euclidean`에, 코사인 법칙은 `yolo-robot-arm`에 이미 조금 나옵니다. 85번의 수업과 나란히 진행합니다.
+- 86번: 주소 26개의 원문을 모두 받았고 끝까지 읽는 중입니다. 다 읽은 뒤에 새 수업으로 만들 것과 기존 수업에 더할 것을 정합니다. 구면삼각형과 쌍곡삼각형은 `non-euclidean`에, 코사인 법칙은 `yolo-robot-arm`에 이미 조금 나옵니다.
+  - 자료를 나눠 읽던 하위 에이전트 여섯 개가 2026-12-23 10시(KST) 무렵 주간 사용 한도에 걸려 멈췄습니다. 한도는 2026-12-29 03:00 KST에 풀립니다. 그 전에는 이 세션이 직접 읽습니다.
+  - 위키백과 문서 24개는 받은 판(oldid)을 기록해 두었습니다. 명단에는 수업을 만들 때 적습니다.
 
-- 85번: Modern Robotics 12.3절을 가르치는 새 수업 `manipulation`을 만드는 중입니다. 로봇이 물건을 쥐지 않고 옮기는 법을 다룹니다. react-three-rapier는 이 수업의 3차원 실험에 씁니다.
-  - 고른 이유: 12.3절은 접촉, 마찰, 관성력을 함께 다루는데 아직 수업이 없습니다. Rapier는 접촉과 마찰을 계산하는 물리 엔진이므로, 식으로 예측한 값을 실험으로 확인할 수 있습니다.
-  - 시험한 것: `@react-three/rapier` 2.2.0(Rapier 0.19.2)은 두 사이트의 개발 서버에서 같은 숫자를 냅니다. 두 손가락 위의 막대, 두 손가락으로 나르는 물체, 돌 세 개로 쌓은 아치를 실행했고 결과가 교재의 식과 맞습니다.
-  - 남은 일: 자료를 끝까지 읽고 위젯, Rapier 실험, MuJoCo 실습, Python, Octave, Scilab 예제와 본문을 만듭니다. 그 뒤에 독립 검토와 두 사이트의 빌드를 거칩니다.
+- 85번: Modern Robotics 12.3절을 가르치는 새 수업 [`manipulation`](content/lessons/manipulation.mdx)을 만들었습니다. 로봇이 물건을 쥐지 않고 옮기는 법을 다룹니다. react-three-rapier는 이 수업의 3차원 실험에 씁니다.
+  - 고른 이유: 12.3절은 접촉, 마찰, 관성력을 함께 다루는데 수업이 없었습니다. Rapier는 접촉과 마찰을 계산하는 물리 엔진이므로, 식으로 예측한 값을 실험으로 확인할 수 있습니다.
+  - 실습: 두 손가락 위의 막대(`StickFingers`), 같은 막대의 Rapier 실험(`StickRun`), 두 손가락으로 나르는 물체(`CarriedBlock`), 쟁반 위의 돌 아치와 Rapier 실험(`ArchTray`), 쟁반 위의 컵을 보는 3D 보기, MuJoCo 실습, Python, Octave, Scilab 예제가 있습니다. 학습자가 PC에서 따라 하는 react-three-rapier 코드도 있습니다.
+  - 계산: `packages/kinematics/src/manipulation.ts`에 있습니다. 기준값 `fixtures/manipulation.json`은 클라우드의 Octave 8.4.0으로 만들었습니다.
+  - Rapier의 순서: 막대를 먼저, 손가락을 나중에 만듭니다. Rapier 0.19.2는 두 물체가 천천히 스치면 접촉점을 새로 구하지 않고 나중에 만든 물체에 붙여 둡니다. 순서를 바꾸면 막대가 허공에 떠 있습니다. `packages/widgets/test/rapier-stage.test.tsx`가 이 순서를 확인합니다.
+  - Rapier의 설정: 기본값은 게임에 맞춰져 있어서 `packages/widgets/src/rapier-stage.tsx`에서 네 가지를 바꿨습니다. 이유와 값은 수업의 `#physics-settings`에 있습니다.
+  - 라이선스: 고지 파일은 `third_party/rapier/rapier-notices.txt`입니다. `packages/widgets/scripts/copy-rapier.mjs`가 두 사이트로 복사하고, 실험 아래에 링크가 있습니다.
+  - 남은 일: 화면 확인, 두 사이트의 빌드, 본문 재검토입니다. 하위 에이전트의 독립 검토는 한도가 풀린 뒤에 합니다.
 
 - 84번: 아래 83번에 적은 Python 내려받기 수정을 [PR](https://github.com/Kwangseok-Won/ai-robotics-study/pull/78)로 2026-12-23 08:59 KST에 main에 합쳤고, 배포는 09:02에 끝났습니다. 온라인의 두 사이트에서 새 파일 세 개(`worker.mjs`, `python-downloads.mjs`, `python-packages.mjs`)가 저장소의 파일과 같은지 확인했습니다. 81번의 수업 다섯 개와 `friction-cone`의 Python 예제는 한 번 누르면 끝까지 실행됩니다.
 
@@ -1096,7 +1102,7 @@ GNU Octave 9.4.0과 Scilab 2024.1.0의 실행 결과가 일치했습니다. 두 
 40. 완료(76번): Docusaurus 판의 첫 페이지는 meta refresh 하나로 학습 안내에 한 번만 이동합니다. 이 태그는 `<Head>`에 넣지 않습니다. 이유는 76번 상태에 있습니다.
 41. 완료(74번): AGENTS.md의 Docusaurus styled-jsx 설명에 `apps/docs/styled-jsx-container-queries.js`를 더했습니다. 자세한 설명은 README 1.4절에 있습니다.
 
-42. 학습자 PC에서 다시 그린 그림, Autoware 수업, 81번 새 수업 다섯 개의 기준값을 다시 만듭니다(42번, 69번, 72번, 81번). 클라우드의 Octave 8.4.0과 Scilab 2024.0.0으로 처음 만들었습니다. main을 받은 뒤 README.md 3절의 명령으로 `make_wrench_hull_fixtures.m`, `make_pure_pursuit_fixtures.m`과 69번의 스크립트 14개를 Octave 11.3.0에서 실행하고 `pnpm --filter @workspace/kinematics test`가 통과하는지 봅니다. JSON이 바뀌면 차이를 이 파일에 적습니다. `content/lessons/code/grasp_wrench_hull.m`과 `grasp_wrench_hull.sce`를 Octave 11.3.0과 Scilab 2026.1.0으로 실행해 수업 7의 출력과 비교합니다. `autoware`, `lagrangian-mechanics`, `hamiltonian-mechanics`, `eulerian-path`, `flow-descriptions`, `chomp`의 `.m`과 `.sce`도 실행해 각 수업에 실린 출력과 비교합니다. 새 그림에 쓴 용어도 9번에서 함께 셉니다. 후보는 파지 품질, positive span, 파지 행렬, 외란, grasp wrench space, grasp wrench hull, least squares, residual, plateau(꼭대기), 대원(great circle), 측지선(geodesic), 위도, 경도, 쌍곡평면, 푸앵카레 원판, 클라인 원판, 전방 주시 거리(look-ahead distance), 조향각, 조향 지연, 회전 중심(center of rotation), 자전거 모델(bicycle model), 차로, 인지(perception), 위치 추정(localization), pure pursuit입니다.
+42. 학습자 PC에서 다시 그린 그림, Autoware 수업, 81번 새 수업 다섯 개와 85번 수업의 기준값을 다시 만듭니다(42번, 69번, 72번, 81번, 85번). 클라우드의 Octave 8.4.0과 Scilab 2024.0.0으로 처음 만들었습니다. main을 받은 뒤 README.md 3절의 명령으로 `make_wrench_hull_fixtures.m`, `make_pure_pursuit_fixtures.m`과 69번의 스크립트 14개를 Octave 11.3.0에서 실행하고 `pnpm --filter @workspace/kinematics test`가 통과하는지 봅니다. JSON이 바뀌면 차이를 이 파일에 적습니다. `content/lessons/code/grasp_wrench_hull.m`과 `grasp_wrench_hull.sce`를 Octave 11.3.0과 Scilab 2026.1.0으로 실행해 수업 7의 출력과 비교합니다. `autoware`, `lagrangian-mechanics`, `hamiltonian-mechanics`, `eulerian-path`, `flow-descriptions`, `chomp`, `manipulation`의 `.m`과 `.sce`도 실행해 각 수업에 실린 출력과 비교합니다. 새 그림에 쓴 용어도 9번에서 함께 셉니다. 후보는 파지 품질, positive span, 파지 행렬, 외란, grasp wrench space, grasp wrench hull, least squares, residual, plateau(꼭대기), 대원(great circle), 측지선(geodesic), 위도, 경도, 쌍곡평면, 푸앵카레 원판, 클라인 원판, 전방 주시 거리(look-ahead distance), 조향각, 조향 지연, 회전 중심(center of rotation), 자전거 모델(bicycle model), 차로, 인지(perception), 위치 추정(localization), pure pursuit입니다.
 43. 학습자 PC의 WSL에서 [Autoware 계획 시뮬레이션](content/lessons/autoware.mdx#planning-simulation)을 실행합니다(72번). 수업의 명령은 Ubuntu 24.04 클라우드 컨테이너에서 확인했고 WSL에서는 아직 실행하지 않았습니다. `sudo sysctl -w net.core.rmem_max=2147483647`이 WSL에서 되는지, `xhost`가 설치되어 있는지, RViz2 창이 뜨는지 먼저 봅니다. 창이 뜨지 않으면 `docker compose logs`에서 수신 버퍼 오류를 찾습니다. 이 오류가 나도 컨테이너는 켜진 채로 남습니다. 이미지를 지운 뒤 Windows의 디스크 사용량을 줄이려면 WSL의 가상 디스크를 따로 압축해야 합니다. 이어서 [기록 프로그램](tools/autoware/README.md)으로 MPC와 pure pursuit를 한 번씩 달립니다. 가장 큰 조향각이 각각 16.0°와 19.5° 근처인지 비교합니다. 수업과 다른 명령이나 화면은 수업에 고쳐 적습니다.
 44. 78번: 동기화가 끝난 뒤에 정리합니다. 끝나는 시각은 2027-01-04 09:00 KST이고, PC의 마지막 실행은 그날 09:15입니다. 그 뒤에 PC의 작업이 스스로 멈췄는지 확인하고 이 컨테이너의 훅을 지웁니다. 이 클라우드 세션은 신뢰하는 기기에서만 열려서 예약으로 깨울 수 없습니다(2026-12-22에 확인). 그래서 이 일은 학습자가 세션을 열었을 때 합니다.
 45. 81번: PC의 세션 두 개가 끝나면 결과를 받습니다. 하나는 Hermes가 PDF 두 개를 읽은 노트이고, 다른 하나는 새 용어의 횟수입니다. 두 세션은 PC가 켜지고 Remote Control이 연결되면 스스로 시작합니다. 결과를 받으면 PDF에서 배울 내용을 라그랑주 역학과 해밀턴 역학 수업에 더하고, 용어집에 행을 넣고, 고른 표기가 지금 수업과 다르면 다섯 수업에서 함께 고칩니다.

@@ -161,6 +161,15 @@ it("indexes lesson prose, glossary tables, citations and example code", () => {
   expect(pages.get("chomp#moveit-parameters")?.text).toContain(
     "No input trajectory specified"
   )
+  expect(pages.get("manipulation#stick-slip")?.text).toContain(
+    "스틱슬립(stick-slip)"
+  )
+  expect(pages.get("manipulation#inertial-force")?.text).toContain(
+    "동적 파지(dynamic grasp)"
+  )
+  expect(pages.get("manipulation#readme-errors")?.text).toContain(
+    "CuboidCollider"
+  )
   expect(pages.get("#geolite")?.text).not.toContain("GeoLiteLookup")
   expect(pages.get("robot-digital-twin#views")?.text).toContain("Babylon.js")
   expect(pages.get("rviz-gazebo#laser-scan")?.text).toContain("angle_increment")

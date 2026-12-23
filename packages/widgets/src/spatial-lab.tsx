@@ -10,6 +10,7 @@ import { hamiltonian } from "./spatial-hamiltonian"
 import { routes } from "./spatial-routes"
 import { flow } from "./spatial-flow"
 import { chomp } from "./spatial-chomp"
+import { manipulation } from "./spatial-manipulation"
 import { sensing } from "./spatial-sensing"
 import type { Diagram, Experiment, Point, Tone } from "./spatial-types"
 import { svgCircle, svgNum, svgPoints } from "./svg-number"
@@ -25,6 +26,7 @@ const experiments = {
   "eulerian-path": routes,
   "flow-descriptions": flow,
   chomp,
+  manipulation,
 }
 export type SpatialLesson = keyof typeof experiments
 

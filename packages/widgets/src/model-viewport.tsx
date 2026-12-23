@@ -57,7 +57,7 @@ function ResponsiveModel({ children }: { children: ReactNode }) {
   )
 }
 
-function webGLAvailable() {
+export function webGLAvailable() {
   if (typeof document === "undefined") return false
   const gl = document.createElement("canvas").getContext("webgl2")
   gl?.getExtension("WEBGL_lose_context")?.loseContext()

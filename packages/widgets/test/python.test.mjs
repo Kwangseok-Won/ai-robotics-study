@@ -170,6 +170,12 @@ it.each([
     "20: cost 8.83, 13.6 cm inside a pole",
   ],
   [
+    "manipulation",
+    "finger_speed = 0.6",
+    "The centre stops at 12.0 cm, between the fingers.",
+    "After 0.78 s the centre passes the left finger: the stick falls.",
+  ],
+  [
     "autoware",
     "wheels_react_late = False",
     "Look  8.0 m ahead: 0.27 m",
