@@ -280,7 +280,7 @@ $$
 
 [계획 시뮬레이션](https://docs.autoware.org/main/simulation/planning-simulation/)은 위치 추정과 인식의 결과, 차의 움직임을 가상으로 만들고 계획과 제어를 실제 코드로 실행합니다. GPU가 없어도 됩니다. [설치 문서](https://docs.autoware.org/main/installation/)는 CPU 8코어와 메모리 16 GB를 요구합니다. 실습 4의 기록은 CPU가 4코어이고 GPU가 없는 컴퓨터에서 만들었습니다. 화면은 느렸지만 끝까지 달렸고, 메모리는 약 2 GB를 썼습니다.
 
-아래 명령은 2.0.0 버전의 공식 이미지로 Ubuntu 24.04에서 끝까지 실행해 확인했습니다. Windows의 WSL에서는 컨테이너가 연 창이 PC 화면에 뜨는 것까지 확인했습니다. 이 이미지는 아직 WSL에서 실행하지 못했습니다. 컨테이너에는 ROS 2 Jazzy가 들어 있어서 PC에 설치한 ROS 2와 버전이 달라도 됩니다.
+아래 명령은 2.0.0 버전의 공식 이미지로 Ubuntu 24.04에서 끝까지 실행해 확인했습니다. Windows의 WSL에서는 다른 컨테이너로 창이 PC 화면에 뜨는 것까지 확인했고, 이 이미지는 아직 실행하지 못했습니다. 컨테이너에는 ROS 2 Jazzy가 들어 있어서 PC에 설치한 ROS 2와 버전이 달라도 됩니다.
 
 ### 처음 한 번만 준비하기
 
@@ -313,7 +313,7 @@ sudo sysctl -w net.core.rmem_max=2147483647
 
 PC나 WSL을 다시 시작하면 원래 값으로 돌아가므로, 그때는 이 줄부터 다시 실행합니다.
 
-리눅스 PC에서는 컨테이너가 화면에 창을 띄우도록 먼저 허용합니다. `xhost`가 없다고 나오면 `sudo apt install x11-xserver-utils`로 설치합니다. WSL에서는 이 줄을 건너뜁니다. 허용하지 않아도 창이 뜹니다.
+리눅스 PC에서는 컨테이너가 화면에 창을 띄우도록 먼저 허용합니다. `xhost`가 없다고 나오면 `sudo apt install x11-xserver-utils`로 설치합니다. WSL에서는 아래 명령을 건너뜁니다. 허용하지 않아도 창이 뜹니다.
 
 ```bash
 xhost +local:docker

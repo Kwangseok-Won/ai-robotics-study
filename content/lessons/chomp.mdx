@@ -375,11 +375,11 @@ $$
 
 ## PC에서 MoveIt 2로 확인하기
 
-실습 5의 팔과 기둥을 PC에서 직접 계획해 봅니다. 아래 명령은 Ubuntu 24.04의 Docker에서 가상 화면을 띄워 끝까지 실행해 확인했습니다. Windows의 WSL에서는 컨테이너가 연 창이 PC 화면에 뜨는 것까지 확인했습니다. 이 이미지는 아직 WSL에서 실행하지 못했습니다. GPU는 없어도 됩니다.
+실습 5의 팔과 기둥을 PC에서 직접 계획해 봅니다. 아래 명령은 Ubuntu 24.04의 Docker에서 가상 화면을 띄워 끝까지 실행해 확인했습니다. Windows의 WSL에서는 다른 컨테이너로 창이 PC 화면에 뜨는 것까지 확인했고, MoveIt 2의 Docker 이미지는 아직 실행하지 못했습니다. GPU는 없어도 됩니다.
 
 ### 팔과 RViz2 띄우기
 
-리눅스 PC에서는 컨테이너가 화면에 창을 띄우도록 먼저 허용합니다. `xhost`가 없다고 나오면 `sudo apt install x11-xserver-utils`로 설치합니다. WSL에서는 이 줄을 건너뜁니다. 허용하지 않아도 창이 뜹니다.
+리눅스 PC에서는 컨테이너가 화면에 창을 띄우도록 먼저 허용합니다. `xhost`가 없다고 나오면 `sudo apt install x11-xserver-utils`로 설치합니다. WSL에서는 아래 명령을 건너뜁니다. 허용하지 않아도 창이 뜹니다.
 
 ```bash
 xhost +local:docker
