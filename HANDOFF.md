@@ -683,7 +683,7 @@ GNU Octave 9.4.0과 Scilab 2024.1.0의 실행 결과가 일치했습니다. 두 
     - 역함수, 미분, 행렬, 적분: [Inverse trigonometric functions](https://en.wikipedia.org/wiki/Inverse_trigonometric_functions), [Differentiation of trigonometric functions](https://en.wikipedia.org/wiki/Differentiation_of_trigonometric_functions), [Trigonometric functions of matrices](https://en.wikipedia.org/wiki/Trigonometric_functions_of_matrices), [Trigonometric integral](https://en.wikipedia.org/wiki/Trigonometric_integral)
     - 미분방정식: [Differential equation](https://en.wikipedia.org/wiki/Differential_equation), [Elliptic partial differential equation](https://en.wikipedia.org/wiki/Elliptic_partial_differential_equation), [Parabolic partial differential equation](https://en.wikipedia.org/wiki/Parabolic_partial_differential_equation), [Hyperbolic partial differential equation](https://en.wikipedia.org/wiki/Hyperbolic_partial_differential_equation), [Sine and cosine transforms](https://en.wikipedia.org/wiki/Sine_and_cosine_transforms)
 92. 85번의 수업과 91번의 수업 여덟 개를 PR로 main에 합치고 배포합니다. 81번에서 남은 실습 두 개도 함께 합칩니다. 학습자 원문: "PR 만들어 합치기".
-93. 학습자 PC에서 남은 확인 세 가지를 합니다(다음 단계 42, 46, 47번). 위험한 작업이 아니면 묻지 않고 진행합니다. 학습자 원문: "모든 세션, 모든 권한 확인에 대해서 dangerous를 제외하고 전부 자동 허가".
+93. 학습자 PC에서 남은 확인 세 가지를 합니다(다음 단계 42, 46, 47번). 위험한 작업이 아니면 묻지 않고 진행합니다. 학습자 원문: "모든 세션, 모든 권한 확인에 대해서 dangerous를 제외하고 전부 자동 허가". 이어서 이 작업을 PR로 main에 합치고 배포합니다. 열린 이슈가 없으면 필요 없는 브랜치를 지웁니다. 학습자 원문: "pr - merge - 모든 issue close?d이면 필요 없는 branch는 삭제".
 
 ## 상태
 
@@ -704,6 +704,9 @@ GNU Octave 9.4.0과 Scilab 2024.1.0의 실행 결과가 일치했습니다. 두 
     - [count_terms.py](tools/terms/count_terms.py): 자세(자세히), 음속(마음속), 라이다(카메라이다), 제어기(제어기술), 정점(측정점)처럼 다른 낱말 안의 글자는 세지 않습니다. 이 도구의 테스트를 `quality.yml`에 넣었습니다. configuration은 학습자가 형상으로 정했으므로 세지 않습니다.
   - 독립 검토: 에이전트 27개가 네 번에 나누어 검토했고, 찾은 곳은 다른 에이전트나 이 세션이 다시 확인해서 고쳤습니다. 첫 번째는 다시 실행하는 도구와 고친 기준값(19건), 두 번째는 용어집의 행과 세는 도구(18건), 세 번째와 네 번째는 우리말로 바꾼 문장과 그림(38건과 48건)을 봤습니다. 마지막 검토에서 고친 곳은 이상치의 뜻이 빠진 문장, 이차계획법과 이차계획 문제를 섞은 문장, 우도의 횟수(22회를 36회로), 픽셀 좌표를 이미지 좌표라고 부른 곳, 처음 나올 때 영어를 적지 않은 용어입니다. 새로 그린 그림 9개에는 문제가 없었습니다. 장면이라고 남아 있던 말도 Scene으로 고쳤습니다.
   - PC에 남은 것: 스크래치 폴더 `C:\opt\hermes\work\request-93`과 `C:\Users\user\AppData\Local\hermes\cache\scratch\request-93-*`는 지워도 됩니다. 다만 앞 폴더의 `moveit_check.py`는 46번에서 쓰므로 46번을 마친 뒤에 지웁니다. 필요한 메모리를 계산해서 모자라면 시작하지 않고, 충분하면 이미지를 받아 데모를 실행하는 스크립트입니다. 93번을 위해 만든 PC 세션 세 개도 닫아도 됩니다.
+  - 합치기와 브랜치: 합친 시각과 배포 결과는 GitHub의 PR과 Actions 화면에 남습니다. 2026-12-23 21:16 KST에 열린 이슈는 없었습니다. 브랜치는 커밋이 모두 `main`에 들어간 것만 지웁니다.
+    - 지울 브랜치: `claude/keen-davinci-l8if32`는 PR을 합치고 배포를 확인한 뒤에 GitHub에서 지웁니다. 클라우드 세션의 다음 작업은 `main`에서 새로 시작합니다.
+    - 남길 브랜치: `hermes/lesson-7-dwa`에는 열려 있는 [PR 15](https://github.com/Kwangseok-Won/ai-robotics-study/pull/15)의 커밋 5개가 있습니다. `hermes/reward-and-randomization`에서는 94번과 96번의 수업을 만들고 있습니다.
 
 - 92번: 완료했습니다. 85번, 91번과 81번의 남은 실습을 [PR 81](https://github.com/Kwangseok-Won/ai-robotics-study/pull/81)로 2026-12-23 15:05 KST에 `main`에 합쳤고, 15:09 KST에 두 사이트에 배포했습니다. 배포한 92쪽이 빌드와 같은 것을 확인했고, 새 수업의 Python, MuJoCo, Babylon.js, CesiumJS, Rapier 실험을 온라인에서 실행했습니다.
   - 합치기 전 검토: 에이전트 다섯이 공유 코드, 빌드와 용량, 기록, `main`과의 병합, 수업 사이의 이동을 나눠서 검토했습니다. 합치기를 막는 문제는 없었습니다.
