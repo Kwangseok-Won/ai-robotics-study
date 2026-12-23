@@ -26,6 +26,9 @@ import { SVG_DECIMALS } from "../src/svg-number"
 // These models use none of the Math methods patched below. Importing the
 // whole kinematics package used to count an unrelated Math.tan in friction.ts.
 const ARITHMETIC_SVG = {
+  // The robots start to learn after the first render, so the server draws an empty chart.
+  RewardLearning: async () =>
+    (await import("../src/reward-learning")).RewardLearning,
   TwoRobots: async () => (await import("../src/two-robots")).TwoRobots,
   BridgeWalk: async () => (await import("../src/bridge-walk")).BridgeWalk,
   CircuitBuilder: async () =>
@@ -210,6 +213,8 @@ const WIDGETS: Record<string, () => Promise<ComponentType>> = {
   LensCircle: async () => (await import("../src/lens-circle")).LensCircle,
   RoomViews: async () => (await import("../src/room-views")).RoomViews,
   MarsHorizon: async () => (await import("../src/mars-horizon")).MarsHorizon,
+  BoatRace: async () => (await import("../src/boat-race")).BoatRace,
+  CircleReward: async () => (await import("../src/circle-reward")).CircleReward,
   HyperbolicDisks: async () =>
     (await import("../src/hyperbolic-disks")).HyperbolicDisks,
   VanishingPoint: async () =>

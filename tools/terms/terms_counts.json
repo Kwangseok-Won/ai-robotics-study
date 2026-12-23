@@ -12527,6 +12527,164 @@
      "https://wikidocs.net/192158"
     ]
    }
+  },
+  "discount rate": {
+   "할인율": {
+    "total": 2,
+    "by_source": {
+     "robot-sw-engineer-exam": 2
+    },
+    "examples": [
+     "https://wikidocs.net/475910",
+     "https://wikidocs.net/475915"
+    ]
+   }
+  },
+  "learning rate": {
+   "learning rate": {
+    "total": 43,
+    "by_source": {
+     "dl-computer-vision": 5,
+     "dl-bible-representation-learning": 38
+    },
+    "examples": [
+     "https://wikidocs.net/137250",
+     "https://wikidocs.net/143446"
+    ]
+   },
+   "학습률": {
+    "total": 16,
+    "by_source": {
+     "robot-sw-engineer-exam": 3,
+     "dl-computer-vision": 4,
+     "python-ecosystem": 4,
+     "dl-bible-representation-learning": 5
+    },
+    "examples": [
+     "https://wikidocs.net/475915",
+     "https://wikidocs.net/152765"
+    ]
+   },
+   "러닝레이트": {
+    "total": 1,
+    "by_source": {
+     "dl-computer-vision": 1
+    },
+    "examples": [
+     "https://wikidocs.net/152765"
+    ]
+   }
+  },
+  "exploration": {
+   "탐험": {
+    "total": 20,
+    "by_source": {
+     "python-ecosystem": 13,
+     "robotics-tag": 7
+    },
+    "examples": [
+     "https://wikidocs.net/226614",
+     "https://wikidocs.net/226618"
+    ]
+   },
+   "exploration": {
+    "total": 10,
+    "by_source": {
+     "dl-bible-representation-learning": 8,
+     "robotics-tag": 2
+    },
+    "examples": [
+     "https://wikidocs.net/237894",
+     "https://wikidocs.net/192116"
+    ]
+   }
+  },
+  "sparse reward": {
+   "희소 보상": {
+    "total": 1,
+    "by_source": {
+     "robotics-tag": 1
+    },
+    "examples": [
+     "https://ttlab.hopto.org/blog/ai-papers/2026-06-29-imitation-vs-reinforcement-learning-robots"
+    ]
+   }
+  },
+  "reward shaping": {
+   "reward shaping": {
+    "total": 1,
+    "by_source": {
+     "robotics-tag": 1
+    },
+    "examples": [
+     "https://ttlab.hopto.org/blog/ai-papers/2026-06-29-imitation-vs-reinforcement-learning-robots"
+    ]
+   }
+  },
+  "reward hacking": {
+   "보상 해킹": {
+    "total": 4,
+    "by_source": {
+     "robotics-tag": 4
+    },
+    "examples": [
+     "https://ttlab.hopto.org/blog/ai-papers/2026-06-29-imitation-vs-reinforcement-learning-robots"
+    ]
+   },
+   "reward hacking": {
+    "total": 2,
+    "by_source": {
+     "robotics-tag": 2
+    },
+    "examples": [
+     "https://ttlab.hopto.org/blog/ai-papers/2026-06-29-humanoid-robot-whole-body-control",
+     "https://ttlab.hopto.org/blog/ai-papers/2026-06-29-imitation-vs-reinforcement-learning-robots"
+    ]
+   }
+  },
+  "camera ray, line of sight": {
+   "시선": {
+    "total": 11,
+    "by_source": {
+     "robot-sw-engineer-exam": 3,
+     "python-ecosystem": 1,
+     "robotics-tag": 6,
+     "techrraforming": 1
+    },
+    "examples": [
+     "https://wikidocs.net/475953",
+     "https://wikidocs.net/227902"
+    ]
+   },
+   "광선": {
+    "total": 4,
+    "by_source": {
+     "dl-computer-vision": 1,
+     "robotics-tag": 3
+    },
+    "examples": [
+     "https://wikidocs.net/148870",
+     "https://ttlab.hopto.org/blog/ai-papers/2026-06-29-robot-perception-3d-slam"
+    ]
+   },
+   "시야선": {
+    "total": 2,
+    "by_source": {
+     "techrraforming": 2
+    },
+    "examples": [
+     "https://www.techrraforming.com/lectures/path-planning/trajectory-smoothing"
+    ]
+   },
+   "line of sight": {
+    "total": 1,
+    "by_source": {
+     "techrraforming": 1
+    },
+    "examples": [
+     "https://www.techrraforming.com/lectures/path-planning/trajectory-smoothing"
+    ]
+   }
   }
  }
 }
