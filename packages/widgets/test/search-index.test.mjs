@@ -157,7 +157,7 @@ it("indexes lesson prose, glossary tables, citations and example code", () => {
   expect(pages.get("chomp#two-costs")?.text).toContain(
     "출발점과 목표 사이에 고무줄을 걸고"
   )
-  expect(pages.get("chomp#hill")?.text).toContain("지역 최솟값(local minimum)")
+  expect(pages.get("chomp#hill")?.text).toContain("국소 최소점(local minimum)")
   expect(pages.get("chomp#moveit-parameters")?.text).toContain(
     "No input trajectory specified"
   )

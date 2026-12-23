@@ -461,8 +461,8 @@ export const sensing = {
     },
   },
   slam: {
-    title: "표지 A만 다시 보고 B까지 보정하기",
-    target: "표지 B의 추정 위치",
+    title: "랜드마크 A만 다시 보고 B까지 보정하기",
+    target: "랜드마크 B의 추정 위치",
     control: "A까지 잰 거리",
     unit: "m",
     min: 2,

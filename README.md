@@ -52,12 +52,12 @@ Modern Robotics(Northwestern University)와 Deep Learning(deeplearningbook.org)�
 - [CHOMP로 장애물에 부딪히는 경로 고치기](content/lessons/chomp.mdx)에서는 처음 경로를 장애물 밖으로 밀어내고, 멈춘 경로를 빼내는 방법을 찾습니다. MoveIt 2의 실제 기록과도 비교합니다.
 - [로봇은 물건을 쥐지 않고도 옮길 수 있을까요?](content/lessons/manipulation.mdx)에서는 손가락에 얹은 막대와 쟁반에 쌓은 돌이 언제 떨어지는지 계산합니다. react-three-rapier로 만든 물리 엔진 실험과 비교합니다.
 - [OSQP는 두 번째 명령을 왜 바꿀까요?](content/lessons/osqp.mdx)에서는 두 입력의 비용 곡면과 논문의 성능 그래프를 살펴봅니다. [공식 패키지 검산](tools/osqp/verify.py)과 [그림 수치 추출](tools/osqp/figures.py)도 따라 할 수 있습니다.
-- [마할라노비스 거리 실습](content/lessons/mahalanobis.mdx)에서는 같은 거리에서 발견한 표지 두 개 중 어느 쪽을 지도와 연결할지 오차 타원과 3D 확률밀도로 비교합니다.
+- [마할라노비스 거리 실습](content/lessons/mahalanobis.mdx)에서는 같은 거리에서 발견한 랜드마크 두 개 중 어느 쪽을 지도와 연결할지 오차 타원과 3D 확률밀도로 비교합니다.
 - [비유클리드 기하 실습](content/lessons/non-euclidean.mdx)에서는 회전 joint가 지날 수 있는 경로를 고르고, 구면·평면·쌍곡평면에서 만든 삼각형의 내각 합을 비교합니다.
-- [SLAM 실습](content/lessons/slam.mdx)에서는 로봇이 표지 A를 다시 봤을 때 지금 보이지 않는 표지 B의 위치까지 함께 보정하는 과정을 살펴봅니다.
+- [SLAM 실습](content/lessons/slam.mdx)에서는 로봇이 랜드마크 A를 다시 봤을 때 지금 보이지 않는 랜드마크 B의 위치까지 함께 보정하는 과정을 살펴봅니다.
 - [칼만 필터 실습](content/lessons/kalman-filter.mdx)에서는 바퀴와 거리 센서의 오차를 바꿔 가며 KF, EKF, UKF가 로봇의 위치를 어떻게 보정하는지 비교합니다.
-- [파티클 필터 실습](content/lessons/particle-filter.mdx)에서는 복도에서 표지까지의 거리가 같은 두 위치를 왼쪽 벽까지의 거리로 구별합니다.
-- [가상 퍼텐셜 필드 실습](content/lessons/virtual-potential-fields.mdx)은 수업 6의 격자 탐색과 Modern Robotics 10.6절의 경사하강법을 비교합니다.
+- [파티클 필터 실습](content/lessons/particle-filter.mdx)에서는 복도에서 랜드마크까지의 거리가 같은 두 위치를 왼쪽 벽까지의 거리로 구별합니다.
+- [가상 포텐셜 필드 실습](content/lessons/virtual-potential-fields.mdx)은 수업 6의 격자 탐색과 Modern Robotics 10.6절의 경사하강법을 비교합니다.
 - [Riccati 방정식의 두 해 비교](https://kwangseok-won.github.io/ai-robotics-study/docusaurus/lessons/lqr-mpc/#riccati-solutions)에서는 목표를 4° 지나친 joint가 어느 방향으로 움직일지 예상합니다. 속도와 오차에 매긴 비용을 비교하고 이득을 한 번씩 개선합니다.
 - [LQR과 MPC 비교 실습](content/lessons/lqr-mpc.mdx)은 Modern Robotics 11장의 속도 제어에서 출발합니다. 두 입력의 합이 같아도 중간 오차가 달라지는 이유와 외란이 생겼을 때 피드백이 평균 비용을 얼마나 줄이는지 확인합니다. [실습 5](https://kwangseok-won.github.io/ai-robotics-study/docusaurus/lessons/lqr-mpc/#cart-pole-motion)에서는 도립진자(inverted pendulum)의 기울기와 각속도를 바꿔 수레가 막대를 받치고 원점으로 돌아오는 과정을 봅니다. [센서값과 추정값 비교 실습](https://kwangseok-won.github.io/ai-robotics-study/docusaurus/lessons/lqr-mpc/#lqg-sensor-feedback)에서는 칼만 필터가 추정한 각도로 LQR의 명령을 정합니다.
 - 참고 자료 명단: `content/lessons/sources.md`

@@ -101,7 +101,7 @@ $$
 
 [슬라이드 16쪽](https://introcontrol.mit.edu/_static/fall24/lectures/Linear_Quadratic_Regulator.pdf#page=16)의 두 열은 같은 목표 위치 1을 향해 가는 두 제어기입니다. 위에서부터 입력, 위치, 속도를 그렸습니다. 위 그래프의 $u(t)=x(t)$는 스프링 윗끝을 가리킵니다. 왼쪽은 물체가 목표를 조금 지나쳤다가 돌아옵니다. 오른쪽은 위치가 매끄럽게 1에 가까워집니다. 그런데 맨 위 그래프에서 **처음에 윗끝을 더 크게 옮기는 쪽도 오른쪽**입니다. 위치의 최고값만 보면 이 대가가 보이지 않습니다.
 
-원하는 움직임을 만들려면 윗끝을 어디에 두어야 할까요? 위의 운동 방정식을 $u$에 대해 풀면 나옵니다.
+원하는 움직임을 만들려면 윗끝을 어디에 두어야 할까요? 위의 운동방정식을 $u$에 대해 풀면 나옵니다.
 
 $$
 u=y+\frac{m\ddot y+b\dot y}{k}
@@ -1146,7 +1146,7 @@ h=\begin{bmatrix}4\\0\end{bmatrix}.
 \end{aligned}
 $$
 
-**제약은 어떻게 함께 풀까요?** [MIT의 18-4쪽](https://ocw.mit.edu/courses/16-30-feedback-control-systems-fall-2010/55d0aa6e1e4631a0c3366fb68028ae50_MIT16_30F10_lec18.pdf#page=4)은 입력 제곱합에 $\lambda(a+b+2)$를 더합니다. 직선 위에서는 괄호 안이 0이므로 비용이 그대로입니다. $\lambda$는 라그랑주 승수(Lagrange multiplier)입니다. 라그랑주의 이름이 붙은 다른 말은 [같은 이름, 다른 뜻](/lessons/lagrangian-mechanics#same-names)에 모았습니다.
+**제약은 어떻게 함께 풀까요?** [MIT의 18-4쪽](https://ocw.mit.edu/courses/16-30-feedback-control-systems-fall-2010/55d0aa6e1e4631a0c3366fb68028ae50_MIT16_30F10_lec18.pdf#page=4)은 입력 제곱합에 $\lambda(a+b+2)$를 더합니다. 직선 위에서는 괄호 안이 0이므로 비용이 그대로입니다. $\lambda$는 라그랑주 곱수(Lagrange multiplier)입니다. 라그랑주의 이름이 붙은 다른 말은 [같은 이름, 다른 뜻](/lessons/lagrangian-mechanics#same-names)에 모았습니다.
 $a,b,\lambda$ 각각에 대한 편미분을 0으로 놓으면 $2a+\lambda=0$, $2b+\lambda=0$, $a+b+2=0$입니다. 처음 두 식 때문에 $a=b$이고 마지막 식 때문에 둘 다 $-1$입니다.
 
 이제 **전체 비용**에 같은 항을 더합니다. Berkeley 식 (60)의 $Hz+h+G^{\mathsf T}\lambda=0$은 두 입력에 대한 편미분이 0이라는 뜻입니다.
@@ -1577,7 +1577,7 @@ $$
 
 입력 $u$로 미분하면 $Ru+B^{\mathsf T}Px$가 됩니다. $R$이 양의 정부호(positive definite)라는 말은 0이 아닌 모든 입력에서 $u^{\mathsf T}Ru>0$이라는 뜻입니다. 따라서 미분값이 0일 때 최소입니다.
 
-[Duke 5\~6쪽](https://people.duke.edu/~hpgavin/MultivariableControl/HJB.pdf#page=5)은 [오일러-라그랑주 방정식](/lessons/lagrangian-mechanics)(Euler-Lagrange equation)으로 같은 결론을 얻습니다. 운동 방정식이라는 제약에 붙인 벡터를 코스테이트(costate) $\lambda$라고 합니다. 이 문제에서 $\lambda$의 각 성분은 상태 한 성분을 조금 바꿀 때 남은 최소 비용이 얼마나 민감하게 변하는지 나타냅니다. 식 (11)은 다음과 같습니다.
+[Duke 5\~6쪽](https://people.duke.edu/~hpgavin/MultivariableControl/HJB.pdf#page=5)은 [오일러-라그랑주 방정식](/lessons/lagrangian-mechanics)(Euler-Lagrange equation)으로 같은 결론을 얻습니다. 운동방정식이라는 제약에 붙인 벡터를 코스테이트(costate) $\lambda$라고 합니다. 이 문제에서 $\lambda$의 각 성분은 상태 한 성분을 조금 바꿀 때 남은 최소 비용이 얼마나 민감하게 변하는지 나타냅니다. 식 (11)은 다음과 같습니다.
 
 $$
 u^*=-R_2^{-1}(B^{\mathsf T}\lambda+R_{12}^{\mathsf T}x).
@@ -2175,7 +2175,7 @@ $$
 
 ### 실제 로봇의 힘 계획은 왜 볼록 이차계획이 될까요?
 
-1. **몸체 운동을 근사합니다.** 같은 힘을 받아도 어느 발로 딛느냐에 따라 몸체의 회전이 달라집니다. 질량 중심에서 발까지의 벡터가 $r_i$이면 힘 $f_i$가 만드는 모멘트는 $r_i\times f_i$입니다. 논문은 몸체의 롤과 피치가 작다고 두고 회전 운동을 단순화합니다. 예측 구간별로 발 위치와 몸체 방향을 미리 추정하면 각 구간에서 힘과 다음 상태의 관계를 선형으로 나타낼 수 있습니다(공개본 3쪽 식 (6), (11)부터 (13), 4쪽 식 (16), (17)).
+1. **몸체 운동을 근사합니다.** 같은 힘을 받아도 어느 발로 딛느냐에 따라 몸체의 회전이 달라집니다. 무게중심에서 발까지의 벡터가 $r_i$이면 힘 $f_i$가 만드는 모멘트는 $r_i\times f_i$입니다. 논문은 몸체의 롤과 피치가 작다고 두고 회전 운동을 단순화합니다. 예측 구간별로 발 위치와 몸체 방향을 미리 추정하면 각 구간에서 힘과 다음 상태의 관계를 선형으로 나타낼 수 있습니다(공개본 3쪽 식 (6), (11)부터 (13), 4쪽 식 (16), (17)).
 2. **힘의 범위를 정합니다.** [4쪽 식 (18)부터 (24)](https://www.researchgate.net/profile/Patrick-Wensing/publication/330591547_Dynamic_Locomotion_in_the_MIT_Cheetah_3_Through_Convex_Model-Predictive_Control/links/5e422789458515072d91a9c8/Dynamic-Locomotion-in-the-MIT-Cheetah-3-Through-Convex-Model-Predictive-Control.pdf#page=4)에서 $u_i$는 한 구간의 발별 힘을 모은 벡터입니다. $D_i$는 그중 공중에 뜨는 발의 힘만 골라냅니다. $D_i u_i=0$이므로 그 힘은 0입니다. 딛는 발에는 수직 힘의 상하한과 수평 힘의 한도를 둡니다. 접촉 순서를 미리 정하므로 발을 들지 말지를 최적화 도중에 고를 필요가 없습니다.
 3. **힘만 미지수로 남깁니다.** 5쪽 식 (27)은 예측한 상태를 모은 $X$를 현재 상태 $x_0$와 각 구간의 힘을 모은 $U$로 나타냅니다.
 

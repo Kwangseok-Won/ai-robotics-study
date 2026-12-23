@@ -1,7 +1,7 @@
 ---
 title: 라그랑주 역학으로 로봇 팔의 토크 구하기
 sidebar_position: 29
-description: 링크가 두 개인 로봇 팔을 돌려 보며 가만히 있는 joint의 모터가 토크를 내는 이유를 찾습니다. 같은 토크를 운동 에너지와 위치 에너지의 기울기만으로 다시 구합니다. MuJoCo에서는 모터의 토크에서 항을 하나씩 빼고 팔이 어떻게 되는지 확인합니다.
+description: 링크가 두 개인 로봇 팔을 돌려 보며 가만히 있는 joint의 모터가 토크를 내는 이유를 찾습니다. 같은 토크를 운동에너지와 위치에너지의 기울기만으로 다시 구합니다. MuJoCo에서는 모터의 토크에서 항을 하나씩 빼고 팔이 어떻게 되는지 확인합니다.
 ---
 
 # 라그랑주 역학으로 로봇 팔의 토크 구하기
@@ -52,42 +52,42 @@ joint 1의 토크는 joint 1만 돌 때 0이고 joint 2만 돌 때 −1.00 N·m�
 
 위아래로 도는 링크 하나로 시작합니다. 길이는 0.5 m이고 끝에 2 kg짜리 추가 달려 있습니다. 각도 $\theta$는 수평에서 잽니다.
 
-1. 처음 각도는 30°입니다. **위치 에너지**(potential energy) 그래프에서 초록색 접선의 기울기가 8.50 N·m입니다. 모터가 중력을 버티는 몫입니다.
-2. **운동 에너지**(kinetic energy) 그래프를 봅니다. 주황색 접선의 기울기가 지금은 0.50 J·s이고 1초 뒤에는 1.50 J·s입니다. 1초에 변하는 양 1.00 N·m가 가속하는 몫입니다. 둘을 더한 9.50 N·m가 모터의 토크이고, 맨 아래에 있는 힘과 거리로 따로 구한 값과 같습니다.
-3. **각도**를 90°로 올립니다. 추가 가장 높아 위치 에너지도 9.81 J로 가장 큽니다. 그런데 곡선이 평평해서 중력을 버티는 몫은 0.00입니다. 0°에서는 위치 에너지가 0 J인데도 9.81 N·m로 버텨야 합니다.
+1. 처음 각도는 30°입니다. **위치에너지**(potential energy) 그래프에서 초록색 접선의 기울기가 8.50 N·m입니다. 모터가 중력을 버티는 몫입니다.
+2. **운동에너지**(kinetic energy) 그래프를 봅니다. 주황색 접선의 기울기가 지금은 0.50 J·s이고 1초 뒤에는 1.50 J·s입니다. 1초에 변하는 양 1.00 N·m가 가속하는 몫입니다. 둘을 더한 9.50 N·m가 모터의 토크이고, 맨 아래에 있는 힘과 거리로 따로 구한 값과 같습니다.
+3. **각도**를 90°로 올립니다. 추가 가장 높아 위치에너지도 9.81 J로 가장 큽니다. 그런데 곡선이 평평해서 중력을 버티는 몫은 0.00입니다. 0°에서는 위치에너지가 0 J인데도 9.81 N·m로 버텨야 합니다.
 4. 각도를 0°에 두고 **속도**를 3.0 rad/s로 올립니다. 두 기울기는 1.50과 2.50으로 커지지만 1초에 변하는 양은 1.00 그대로입니다. 모터의 토크도 10.81 N·m 그대로입니다.
 5. **가속도**를 0.0으로 내립니다. 추는 여전히 빠르게 도는데 가속하는 몫은 0.00입니다. 중력을 버티는 9.81 N·m만 남습니다.
 
 <EnergyTorque />
 
-### 위치 에너지는 각도에 대한 기울기를 봅니다
+### 위치에너지는 각도에 대한 기울기를 봅니다
 
-위치 에너지는 무게에 높이를 곱한 값입니다. 높이가 $0.5\sin\theta$이므로 $2\times9.81\times0.5\sin\theta=9.81\sin\theta$ J입니다. 기울기는 각도를 1 rad 올릴 때 에너지가 몇 J 늘어나는지를 나타내고, 30°에서는 $9.81\cos30^\circ\approx8.50$ N·m입니다. 1 J은 1 N·m이므로 이 기울기의 단위는 토크와 같습니다. 조금 올리는 데 에너지가 많이 들수록 모터는 세게 버텨야 합니다. 똑바로 선 링크는 조금 기울여도 높이가 거의 변하지 않으므로 버티는 토크도 거의 들지 않습니다.
+위치에너지는 무게에 높이를 곱한 값입니다. 높이가 $0.5\sin\theta$이므로 $2\times9.81\times0.5\sin\theta=9.81\sin\theta$ J입니다. 기울기는 각도를 1 rad 올릴 때 에너지가 몇 J 늘어나는지를 나타내고, 30°에서는 $9.81\cos30^\circ\approx8.50$ N·m입니다. 1 J은 1 N·m이므로 이 기울기의 단위는 토크와 같습니다. 조금 올리는 데 에너지가 많이 들수록 모터는 세게 버텨야 합니다. 똑바로 선 링크는 조금 기울여도 높이가 거의 변하지 않으므로 버티는 토크도 거의 들지 않습니다.
 
-### 운동 에너지는 속도에 대한 기울기가 변하는 양을 봅니다
+### 운동에너지는 속도에 대한 기울기가 변하는 양을 봅니다
 
-$\theta$ 위에 점을 찍은 $\dot\theta$는 각도가 1초에 변하는 양, 곧 joint의 속도입니다. 추의 빠르기는 $v=0.5\dot\theta$입니다. 운동 에너지는 $\frac12\times2\times v^2=0.25\dot\theta^2$ J이고, 속도에 대한 기울기는 $0.5\dot\theta$입니다. 이 기울기를 일반화 운동량(generalized momentum)이라고 하고 단위는 J·s입니다. 일정한 속도로 돌면 이 값은 커도 변하지 않습니다. 변할 때만 가속하는 몫이 생깁니다. 빠르게 도는 팔에는 늘 큰 토크가 든다고 생각하기 쉬운데, 링크가 하나일 때는 그렇지 않습니다.
+$\theta$ 위에 점을 찍은 $\dot\theta$는 각도가 1초에 변하는 양, 곧 joint의 속도입니다. 추의 빠르기는 $v=0.5\dot\theta$입니다. 운동에너지는 $\frac12\times2\times v^2=0.25\dot\theta^2$ J이고, 속도에 대한 기울기는 $0.5\dot\theta$입니다. 이 기울기를 일반화 운동량(generalized momentum)이라고 하고 단위는 J·s입니다. 일정한 속도로 돌면 이 값은 커도 변하지 않습니다. 변할 때만 가속하는 몫이 생깁니다. 빠르게 도는 팔에는 늘 큰 토크가 든다고 생각하기 쉬운데, 링크가 하나일 때는 그렇지 않습니다.
 
-## 실습 3. 팔꿈치 각도가 운동 에너지를 바꿉니다
+## 실습 3. 팔꿈치 각도가 운동에너지를 바꿉니다
 
-다시 책상에 눕힌 두 링크의 팔입니다. 실습 2의 두 몫만 더하면 joint 2의 토크는 0입니다. 누워 있으니 높이가 변하지 않고, 두 joint의 속도도 일정합니다. 그런데 실습 1에서는 1.00 N·m가 필요했습니다. 링크가 둘이면 운동 에너지가 팔꿈치 각도에 따라서도 달라지기 때문입니다.
+다시 책상에 눕힌 두 링크의 팔입니다. 실습 2의 두 몫만 더하면 joint 2의 토크는 0입니다. 누워 있으니 높이가 변하지 않고, 두 joint의 속도도 일정합니다. 그런데 실습 1에서는 1.00 N·m가 필요했습니다. 링크가 둘이면 운동에너지가 팔꿈치 각도에 따라서도 달라지기 때문입니다.
 
-1. 처음 상태는 실습 1과 같습니다. 그래프는 팔꿈치 각도에 따른 운동 에너지입니다. 90°에서 접선의 기울기는 −1.00 N·m이고, 부호를 바꾼 1.00 N·m가 joint 2의 토크입니다.
-2. **팔꿈치 각도**를 0°로 내립니다. 추 2가 joint 1에서 가장 멀어져 빠르기가 1.41 m/s에서 2.00 m/s로 커집니다. 운동 에너지는 가장 큰데 곡선이 평평해서 토크는 0.00 N·m입니다.
-3. 팔꿈치 각도를 180°로 올립니다. 추 2가 joint 1 위에 겹쳐 0.00 m/s가 되고 운동 에너지는 가장 작아집니다. 여기에서도 곡선이 평평하고 토크는 0.00 N·m입니다.
+1. 처음 상태는 실습 1과 같습니다. 그래프는 팔꿈치 각도에 따른 운동에너지입니다. 90°에서 접선의 기울기는 −1.00 N·m이고, 부호를 바꾼 1.00 N·m가 joint 2의 토크입니다.
+2. **팔꿈치 각도**를 0°로 내립니다. 추 2가 joint 1에서 가장 멀어져 빠르기가 1.41 m/s에서 2.00 m/s로 커집니다. 운동에너지는 가장 큰데 곡선이 평평해서 토크는 0.00 N·m입니다.
+3. 팔꿈치 각도를 180°로 올립니다. 추 2가 joint 1 위에 겹쳐 0.00 m/s가 되고 운동에너지는 가장 작아집니다. 여기에서도 곡선이 평평하고 토크는 0.00 N·m입니다.
 4. 90°로 돌아와 **joint 1의 속도**를 2.0 rad/s로 올립니다. 기울기가 −4.00 N·m로 가팔라지고 joint 2의 토크는 4.00 N·m가 됩니다. 실습 1에서 힘으로 구한 값과 같습니다.
 
 <ElbowEnergy />
 
-### 운동 에너지에서 위치 에너지를 빼는 이유
+### 운동에너지에서 위치에너지를 빼는 이유
 
-실습 2에서는 위치 에너지의 기울기를 그대로 썼고, 이번에는 운동 에너지의 기울기에서 부호를 바꿨습니다. 모터를 끄고 놓아 보면 이유가 보입니다. 세운 팔은 위치 에너지가 작아지는 쪽으로 떨어집니다. joint 1이 일정하게 도는 동안 풀어 둔 팔꿈치는 운동 에너지가 커지는 쪽으로 펴집니다. 한쪽은 작아지려 하고 다른 쪽은 커지려 하므로, 한 식에 넣을 때 한쪽에서 다른 쪽을 뺍니다.
+실습 2에서는 위치에너지의 기울기를 그대로 썼고, 이번에는 운동에너지의 기울기에서 부호를 바꿨습니다. 모터를 끄고 놓아 보면 이유가 보입니다. 세운 팔은 위치에너지가 작아지는 쪽으로 떨어집니다. joint 1이 일정하게 도는 동안 풀어 둔 팔꿈치는 운동에너지가 커지는 쪽으로 펴집니다. 한쪽은 작아지려 하고 다른 쪽은 커지려 하므로, 한 식에 넣을 때 한쪽에서 다른 쪽을 뺍니다.
 
 $$
 \mathcal L=\mathcal K-\mathcal P
 $$
 
-운동 에너지 $\mathcal K$에서 위치 에너지 $\mathcal P$를 뺀 이 함수를 Lagrangian이라고 합니다. joint의 각도와 속도를 넣으면 숫자 하나가 나옵니다. 단위는 J이지만 어디에 저장된 에너지는 아닙니다. 둘을 더한 전체 에너지는 [해밀턴 역학 수업](/lessons/hamiltonian-mechanics)에서 다룹니다.
+운동에너지 $\mathcal K$에서 위치에너지 $\mathcal P$를 뺀 이 함수를 Lagrangian이라고 합니다. joint의 각도와 속도를 넣으면 숫자 하나가 나옵니다. 단위는 J이지만 어디에 저장된 에너지는 아닙니다. 둘을 더한 전체 에너지는 [해밀턴 역학 수업](/lessons/hamiltonian-mechanics)에서 다룹니다.
 
 ## 실습 4. 상자가 실제로 가는 길 찾기
 
@@ -124,20 +124,20 @@ $$
 
 </details>
 
-길 하나에 점수를 매기고 점수가 평평해지는 길을 찾는 방법은 로봇의 경로를 다듬을 때도 씁니다. [CHOMP 수업](/lessons/chomp)에서는 장애물까지의 거리와 움직임의 매끄러움으로 점수를 매깁니다.
+길 하나에 점수를 매기고 점수가 평평해지는 길을 찾는 방법은 로봇의 경로를 다듬을 때도 씁니다. [CHOMP 수업](/lessons/chomp)에서는 장애물까지의 거리와 움직임의 부드러움으로 점수를 매깁니다.
 
 ## 수식과 기호 읽기
 
-| 기호                                           | 이 수업에서의 뜻                                                                                                                          |
-| ---------------------------------------------- | ----------------------------------------------------------------------------------------------------------------------------------------- |
-| $\theta_1,\ \theta_2$                          | joint의 각도입니다. $\theta_1$은 수평에서, 팔꿈치 각도 $\theta_2$는 링크 1을 곧게 늘인 선에서 잽니다.                                     |
-| $\dot\theta_1,\ \ddot\theta_1$                 | joint 1의 각속도(rad/s)와 각가속도(rad/s²)입니다. 점 하나는 1초에 변하는 양을 뜻합니다.                                                   |
-| $\tau_1,\ \tau_2$                              | 두 모터가 내는 토크(N·m)입니다.                                                                                                           |
-| $\mathfrak m_1,\ \mathfrak m_2,\ L_1,\ L_2$    | 추 1과 추 2의 질량, 두 링크의 길이입니다. 실습에서는 1 kg과 1 m입니다.                                                                    |
-| $\mathcal K,\ \mathcal P,\ \mathcal L$         | 운동 에너지, 위치 에너지, Lagrangian입니다. 단위는 J입니다.                                                                               |
-| $\dfrac{\partial\mathcal L}{\partial\theta}$   | 편미분(partial derivative)입니다. 다른 값은 모두 멈추고 $\theta$만 움직일 때 $\mathcal L$의 기울기입니다.                                 |
-| $\dfrac{d}{dt}$                                | 시간이 흐를 때 1초에 변하는 양입니다. 각도와 속도가 모두 함께 변합니다.                                                                   |
-| $M(\theta),\ c(\theta,\dot\theta),\ g(\theta)$ | 가속, 속도, 중력 때문에 드는 토크를 정하는 값입니다. $M$은 질량 행렬(mass matrix)입니다. 괄호 없이 $g$만 쓰면 중력가속도 9.81 m/s²입니다. |
+| 기호                                           | 이 수업에서의 뜻                                                                                                                         |
+| ---------------------------------------------- | ---------------------------------------------------------------------------------------------------------------------------------------- |
+| $\theta_1,\ \theta_2$                          | joint의 각도입니다. $\theta_1$은 수평에서, 팔꿈치 각도 $\theta_2$는 링크 1을 곧게 늘인 선에서 잽니다.                                    |
+| $\dot\theta_1,\ \ddot\theta_1$                 | joint 1의 각속도(rad/s)와 각가속도(rad/s²)입니다. 점 하나는 1초에 변하는 양을 뜻합니다.                                                  |
+| $\tau_1,\ \tau_2$                              | 두 모터가 내는 토크(N·m)입니다.                                                                                                          |
+| $\mathfrak m_1,\ \mathfrak m_2,\ L_1,\ L_2$    | 추 1과 추 2의 질량, 두 링크의 길이입니다. 실습에서는 1 kg과 1 m입니다.                                                                   |
+| $\mathcal K,\ \mathcal P,\ \mathcal L$         | 운동에너지, 위치에너지, Lagrangian입니다. 단위는 J입니다.                                                                                |
+| $\dfrac{\partial\mathcal L}{\partial\theta}$   | 편미분(partial derivative)입니다. 다른 값은 모두 멈추고 $\theta$만 움직일 때 $\mathcal L$의 기울기입니다.                                |
+| $\dfrac{d}{dt}$                                | 시간이 흐를 때 1초에 변하는 양입니다. 각도와 속도가 모두 함께 변합니다.                                                                  |
+| $M(\theta),\ c(\theta,\dot\theta),\ g(\theta)$ | 가속, 속도, 중력 때문에 드는 토크를 정하는 값입니다. $M$은 관성행렬(mass matrix)입니다. 괄호 없이 $g$만 쓰면 중력가속도 9.81 m/s²입니다. |
 
 편미분이 처음이라면 [한 좌표만 움직여 기울기를 구하는 실습](/lessons/determinant-gradient#linear-approximation)을 먼저 해 보세요.
 
@@ -157,15 +157,15 @@ $$
 \tag{8.8}
 $$
 
-$\mathcal L$에 $\mathcal K-\mathcal P$를 넣으면 항이 셋이 됩니다. 위치 에너지에는 속도가 없으므로 첫째 항에는 $\mathcal K$만 남습니다.
+$\mathcal L$에 $\mathcal K-\mathcal P$를 넣으면 항이 셋이 됩니다. 위치에너지에는 속도가 없으므로 첫째 항에는 $\mathcal K$만 남습니다.
 
 $$
 \tau_i=\frac{d}{dt}\frac{\partial\mathcal K}{\partial\dot\theta_i}-\frac{\partial\mathcal K}{\partial\theta_i}+\frac{\partial\mathcal P}{\partial\theta_i}
 $$
 
-1. 첫째 항은 운동 에너지의 속도 기울기가 1초에 변하는 양입니다. 실습 2의 가속하는 몫입니다.
-2. 둘째 항은 운동 에너지의 각도 기울기에서 부호를 바꾼 값입니다. 실습 3에서 구했습니다.
-3. 셋째 항은 위치 에너지의 각도 기울기입니다. 실습 2의 중력을 버티는 몫입니다.
+1. 첫째 항은 운동에너지의 속도 기울기가 1초에 변하는 양입니다. 실습 2의 가속하는 몫입니다.
+2. 둘째 항은 운동에너지의 각도 기울기에서 부호를 바꾼 값입니다. 실습 3에서 구했습니다.
+3. 셋째 항은 위치에너지의 각도 기울기입니다. 실습 2의 중력을 버티는 몫입니다.
 
 각도 두 개만 알면 두 추의 위치가 모두 정해집니다. 링크가 추를 당기고 미는 힘은 식에 나오지 않습니다. 길이가 변하지 않는 링크의 힘은 모두 더했을 때 팔의 에너지를 바꾸지 않습니다. 힘으로 풀 때보다 다룰 값이 적은 이유입니다.
 
@@ -287,7 +287,7 @@ $$
 </details>
 
 <details>
-<summary>속도 항은 질량 행렬이 자세마다 다르기 때문에 생깁니다</summary>
+<summary>속도 항은 관성행렬이 자세마다 다르기 때문에 생깁니다</summary>
 
 $M$에는 $\cos\theta_2$가 들어 있어서 팔꿈치 각도마다 값이 다릅니다. $c$의 항은 모두 $M$을 각도로 미분한 값에서 나옵니다([교재 278쪽 식 (8.17)](https://hades.mech.northwestern.edu/images/7/7f/MR.pdf#page=296)). 그래서 실습 1의 처음 화면처럼 팔꿈치가 멈춰 있어도 속도 항이 생깁니다. 서로 직각인 레일을 따라 움직이는 갠트리 로봇(gantry robot)은 어디에 있어도 $M$이 같으므로, 아무리 빨라도 $c$가 0입니다.
 
@@ -296,7 +296,7 @@ $M$에는 $\cos\theta_2$가 들어 있어서 팔꿈치 각도마다 값이 다�
 <details>
 <summary>End-effector를 밀면 방향마다 무게가 다릅니다</summary>
 
-책상 위에 멈춰 있는 팔의 모터를 끄고 End-effector를 손으로 밀어 봅니다. 링크 2와 직각인 방향으로는 추 2의 1 kg만 느껴집니다. 링크 2 방향으로 밀면 추 1도 따라 움직이는데, 손보다 $1/\sin\theta_2$배 빨라야 합니다. 그래서 $\mathfrak m_2+\mathfrak m_1/\sin^2\theta_2$로 느껴집니다. 90°에서는 두 추를 합한 2.00 kg이고 150°에서는 5.00 kg입니다. 거의 펴진 10°에서는 추 1이 5.8배 빨라야 해서 34.16 kg이나 됩니다. 두 추를 합쳐도 2 kg인 팔입니다. 이 무게는 [교재 281쪽 식 (8.21)](https://hades.mech.northwestern.edu/images/7/7f/MR.pdf#page=299)로 구합니다. [282쪽](https://hades.mech.northwestern.edu/images/7/7f/MR.pdf#page=300)과 [질량 행렬 영상](https://modernrobotics.northwestern.edu/nu-gm-book-resource/8-1-3-understanding-the-mass-matrix/)은 이 무게를 타원으로 그립니다.
+책상 위에 멈춰 있는 팔의 모터를 끄고 End-effector를 손으로 밀어 봅니다. 링크 2와 직각인 방향으로는 추 2의 1 kg만 느껴집니다. 링크 2 방향으로 밀면 추 1도 따라 움직이는데, 손보다 $1/\sin\theta_2$배 빨라야 합니다. 그래서 $\mathfrak m_2+\mathfrak m_1/\sin^2\theta_2$로 느껴집니다. 90°에서는 두 추를 합한 2.00 kg이고 150°에서는 5.00 kg입니다. 거의 펴진 10°에서는 추 1이 5.8배 빨라야 해서 34.16 kg이나 됩니다. 두 추를 합쳐도 2 kg인 팔입니다. 이 무게는 [교재 281쪽 식 (8.21)](https://hades.mech.northwestern.edu/images/7/7f/MR.pdf#page=299)로 구합니다. [282쪽](https://hades.mech.northwestern.edu/images/7/7f/MR.pdf#page=300)과 [관성행렬 영상](https://modernrobotics.northwestern.edu/nu-gm-book-resource/8-1-3-understanding-the-mass-matrix/)은 이 무게를 타원으로 그립니다.
 
 </details>
 
@@ -321,7 +321,7 @@ joint가 셋보다 많으면 손으로 미분할 식이 금세 길어집니다. 
 | 오일러 방법                | 지금의 속도로 조금 뒤의 위치를 계산합니다. 시뮬레이터가 시간을 나눌 때 씁니다.   | [해밀턴 역학](/lessons/hamiltonian-mechanics#order-of-two-lines) |
 | 오일러 경로, 해밀턴 경로   | 모든 길을 한 번씩, 모든 장소를 한 번씩 지나는 순서입니다.                        | [순찰 길 정하기](/lessons/eulerian-path#eulerian-or-hamiltonian) |
 | 오일러 관점, 라그랑주 관점 | 흐름을 한자리에서 보는 방법과 물체를 따라가며 보는 방법입니다.                   | [흐름 읽기](/lessons/flow-descriptions#two-descriptions)         |
-| 라그랑주 승수              | 조건을 지키며 비용을 줄일 때 조건마다 붙이는 값입니다.                           | [LQR과 MPC](/lessons/lqr-mpc#equal-input-split)                  |
+| 라그랑주 곱수              | 조건을 지키며 비용을 줄일 때 조건마다 붙이는 값입니다.                           | [LQR과 MPC](/lessons/lqr-mpc#equal-input-split)                  |
 
 ## Babylon.js와 CesiumJS로 비교하기
 
@@ -360,7 +360,7 @@ MuJoCo로 로봇을 다룰 때는 속도 항과 중력 항을 더한 값을 `qfr
 
 ## Python으로 직접 실행하기
 
-**Python 코드**를 펼치고 **실행**을 누릅니다. 이 코드는 힘을 계산하지 않습니다. 운동 에너지에서 위치 에너지를 뺀 $\mathcal L$을 함수로 적고, 각도와 속도를 조금씩 움직여 $\mathcal L$이 얼마나 변하는지 잽니다. `growth`는 속도에 대한 기울기가 1초에 변하는 양이고, `slope`는 각도에 대한 기울기입니다. 앞에서 뒤를 빼면 식 (8.3)의 토크입니다. joint 1만 1 rad/s로 도는데 토크는 joint 2에만 1.00 N·m가 필요합니다. 실습 1의 첫 화면과 같은 값입니다.
+**Python 코드**를 펼치고 **실행**을 누릅니다. 이 코드는 힘을 계산하지 않습니다. 운동에너지에서 위치에너지를 뺀 $\mathcal L$을 함수로 적고, 각도와 속도를 조금씩 움직여 $\mathcal L$이 얼마나 변하는지 잽니다. `growth`는 속도에 대한 기울기가 1초에 변하는 양이고, `slope`는 각도에 대한 기울기입니다. 앞에서 뒤를 빼면 식 (8.3)의 토크입니다. joint 1만 1 rad/s로 도는데 토크는 joint 2에만 1.00 N·m가 필요합니다. 실습 1의 첫 화면과 같은 값입니다.
 
 **편집**을 누르고 `joint_2_speed = 0.0`을 `1.0`으로 바꿔 다시 실행합니다. 두 joint가 함께 돌면 joint 1의 토크는 0.00에서 −3.00 N·m로 바뀝니다. joint 2의 토크는 1.00 N·m 그대로입니다. 두 항이 똑같이 1.00씩 줄어서 차이가 변하지 않습니다.
 
@@ -542,12 +542,12 @@ $\sin30^\circ\times2^2=2.00$ N·m이고 90°일 때의 4.00 N·m의 절반입니
 
 </details>
 
-4. 직각인 레일 위를 움직이는 갠트리 로봇은 빨리 달려도 구심 항과 코리올리 항이 없습니다. 이유를 질량 행렬로 설명해 보세요.
+4. 직각인 레일 위를 움직이는 갠트리 로봇은 빨리 달려도 구심 항과 코리올리 항이 없습니다. 이유를 관성행렬로 설명해 보세요.
 
 <details>
 <summary>답 보기</summary>
 
-두 항은 질량 행렬이 자세마다 다를 때 생깁니다. 갠트리 로봇의 운동 에너지는 레일 위의 위치와 상관없이 속도로만 정해집니다. 질량 행렬이 늘 같으므로 두 항은 0입니다. 실습 3의 그래프로 보면 곡선이 어디에서나 평평한 경우입니다.
+두 항은 관성행렬이 자세마다 다를 때 생깁니다. 갠트리 로봇의 운동에너지는 레일 위의 위치와 상관없이 속도로만 정해집니다. 관성행렬이 늘 같으므로 두 항은 0입니다. 실습 3의 그래프로 보면 곡선이 어디에서나 평평한 경우입니다.
 
 </details>
 
@@ -571,11 +571,11 @@ $\sin30^\circ\times2^2=2.00$ N·m이고 90°일 때의 4.00 N·m의 절반입니
 
 ## 참고 자료
 
-- [Modern Robotics 8장의 첫머리와 8.1절](https://hades.mech.northwestern.edu/images/7/7f/MR.pdf#page=289) 271\~282쪽. 두 링크 팔의 에너지에서 식 (8.10)까지 유도하고 구심 항, 코리올리 항, 질량 행렬을 설명합니다. 2017년 5월 공개본을 기준으로 쪽수를 적었습니다. 277쪽 식 (8.14)의 왼쪽 $\mathcal K(\theta)$는 [정오표](https://hades.mech.northwestern.edu/index.php/Modern_Robotics_Errata,_First_Edition_Version_1)에서 $\mathcal K(\theta,\dot\theta)$로 고쳤습니다.
+- [Modern Robotics 8장의 첫머리와 8.1절](https://hades.mech.northwestern.edu/images/7/7f/MR.pdf#page=289) 271\~282쪽. 두 링크 팔의 에너지에서 식 (8.10)까지 유도하고 구심 항, 코리올리 항, 관성행렬을 설명합니다. 2017년 5월 공개본을 기준으로 쪽수를 적었습니다. 277쪽 식 (8.14)의 왼쪽 $\mathcal K(\theta)$는 [정오표](https://hades.mech.northwestern.edu/index.php/Modern_Robotics_Errata,_First_Edition_Version_1)에서 $\mathcal K(\theta,\dot\theta)$로 고쳤습니다.
 - [Practice Exercises for Modern Robotics](https://hades.mech.northwestern.edu/images/e/ef/MR_practice_exercises.pdf#page=59)의 문제 8.1. 회전 joint와 직동 joint가 하나씩 있는 팔의 토크를 같은 순서로 구합니다. 문제는 55쪽, 풀이는 62쪽에서 시작합니다. 63쪽 풀이 (h)의 끝점 $(0,\theta_2)$는 $(\theta_2,0)$으로 읽어야 합니다.
-- 강의 영상 [8.1절 1부](https://modernrobotics.northwestern.edu/nu-gm-book-resource/chapter-8-1-lagrangian-formulation-of-dynamics-part-1-of-2/)(6분 41초), [2부](https://modernrobotics.northwestern.edu/nu-gm-book-resource/8-1-lagrangian-formulation-of-dynamics-part-2-of-2/)(5분 35초), [8.1.3절](https://modernrobotics.northwestern.edu/nu-gm-book-resource/8-1-3-understanding-the-mass-matrix/)(5분 21초). 1부는 항 하나의 미분을, 2부는 속도 항의 뜻을, 마지막 영상은 질량 행렬을 다룹니다.
+- 강의 영상 [8.1절 1부](https://modernrobotics.northwestern.edu/nu-gm-book-resource/chapter-8-1-lagrangian-formulation-of-dynamics-part-1-of-2/)(6분 41초), [2부](https://modernrobotics.northwestern.edu/nu-gm-book-resource/8-1-lagrangian-formulation-of-dynamics-part-2-of-2/)(5분 35초), [8.1.3절](https://modernrobotics.northwestern.edu/nu-gm-book-resource/8-1-3-understanding-the-mass-matrix/)(5분 21초). 1부는 항 하나의 미분을, 2부는 속도 항의 뜻을, 마지막 영상은 관성행렬을 다룹니다.
 - 영문 위키백과의 [Lagrangian mechanics](https://en.wikipedia.org/w/index.php?title=Lagrangian_mechanics&oldid=1392759292). 지금은 Introduction, Equations of motion, Pendulum on a movable support만 읽어도 충분합니다. 전자기학과 특수한 Lagrangian을 다루는 뒷부분은 나중에 읽어도 됩니다.
-- [Tatum의 Classical Mechanics 13장](<https://phys.libretexts.org/Bookshelves/Classical_Mechanics/Classical_Mechanics_(Tatum)/13%3A_Lagrangian_Mechanics>). 13.4절에서 뉴턴의 운동 법칙으로부터 같은 방정식을 유도합니다. 운동 에너지를 $T$, 위치 에너지를 $V$로 쓰고, 화면에 (13.4.16)으로 표시되는 식이 식 (8.3)에서 $f$가 0인 경우입니다. 13.9절은 작용이 최대일 때도 있다고 쓰지만, 작용이 더 큰 길은 언제나 있습니다.
+- [Tatum의 Classical Mechanics 13장](<https://phys.libretexts.org/Bookshelves/Classical_Mechanics/Classical_Mechanics_(Tatum)/13%3A_Lagrangian_Mechanics>). 13.4절에서 뉴턴의 운동 법칙으로부터 같은 방정식을 유도합니다. 운동에너지를 $T$, 위치에너지를 $V$로 쓰고, 화면에 (13.4.16)으로 표시되는 식이 식 (8.3)에서 $f$가 0인 경우입니다. 13.9절은 작용이 최대일 때도 있다고 쓰지만, 작용이 더 큰 길은 언제나 있습니다.
 - [Cherkaev의 유타 대학교 강의 노트](https://www.math.utah.edu/~cherk/teach/5500-19/3-19.pdf). 1쪽에서 작용이 언제나 최소는 아니라고 설명합니다. 같은 쪽은 두 에너지의 차이를 작용이라고 부르고 적분에 $dx$를 적었는데, 작용은 그 차이를 시간 $t$로 적분한 값입니다.
 - [Moriconi, Condition for minimal Harmonic Oscillator Action](https://arxiv.org/abs/2104.07475v1). 실습 4의 용수철에서 작용이 최소인 시간이 반주기까지임을 보입니다.
 - [MuJoCo 문서의 Computation](https://mujoco.readthedocs.io/en/stable/computation/index.html). `mj_inverse`와 `qfrc_bias`가 계산하는 값을 정의합니다.

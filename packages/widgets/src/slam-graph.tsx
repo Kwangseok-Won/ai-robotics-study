@@ -300,7 +300,7 @@ export function SlamGraph() {
       : `차이가 네 엣지에 나뉩니다. x₂ → A에 ${again} m, 다른 세 곳에 ${first} m씩입니다.`
   return (
     <RebuiltFigure
-      label="로봇의 위치와 표지를 이은 그래프"
+      label="로봇의 위치와 랜드마크를 이은 그래프"
       title="복도 예제를 그래프로 그려 한꺼번에 맞추기"
       source={SOURCE}
       note="원문에는 그림이 없습니다. 위치와 측정값, 오차의 표준편차는 이 수업의 복도 예제에서 가져왔습니다."

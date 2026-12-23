@@ -125,7 +125,7 @@ CesiumJS에서 **지구 전체**를 누르면 가상 작업장의 원점이 표�
 - [노름과 그리스 문자, 소프트맥스와 시그모이드](/lessons/norm-softmax)
 - [Riccati 방정식으로 joint의 속도 정하기](/lessons/riccati)
 - [브라우저에서 MuJoCo로 3R 로봇 팔 움직이기](/lessons/mujoco-wasm)
-- [극좌표로 로봇이 본 표지의 위치 구하기](/lessons/polar-coordinates)
+- [극좌표로 로봇이 본 랜드마크의 위치 구하기](/lessons/polar-coordinates)
 - [원통좌표로 로봇 팔의 위치와 속력 구하기](/lessons/cylindrical-coordinates)
 - [디지털 트윈으로 점검 로봇의 위치 읽기](/lessons/robot-digital-twin)
 - [Gazebo에서 잰 벽이 RViz에서 어긋나는 이유](/lessons/rviz-gazebo)
@@ -133,11 +133,11 @@ CesiumJS에서 **지구 전체**를 누르면 가상 작업장의 원점이 표�
 - [OSQP는 두 번째 명령을 왜 바꿀까요?](/lessons/osqp) · 이차계획, ADMM, 이동 한도와 끝 조건
 - [MuJoCo MPC는 왜 목표에서 더 먼 계획을 고를까요?](/lessons/mujoco-mpc) · Predictive Sampling, 보간, 물체가 밀린 뒤의 재계획
 - [자율주행차는 앞바퀴를 얼마나 돌릴까요?](/lessons/autoware) · Autoware, pure pursuit, 조향 지연, 마찰
-- [라그랑주 역학으로 로봇 팔의 토크 구하기](/lessons/lagrangian-mechanics) · 운동 에너지와 위치 에너지, 코리올리 항, 작용
+- [라그랑주 역학으로 로봇 팔의 토크 구하기](/lessons/lagrangian-mechanics) · 운동에너지와 위치에너지, 코리올리 항, 작용
 - [해밀턴 역학으로 시뮬레이션의 에너지 확인하기](/lessons/hamiltonian-mechanics) · 에너지, 운동량, 오일러 적분, RK4
 - [오일러 경로와 해밀턴 경로로 순찰 길 정하기](/lessons/eulerian-path) · 중국인 우체부 문제, 신장 트리, 그레이 코드, 엔코더
 - [오일러 관점과 라그랑주 관점으로 흐름 읽기](/lessons/flow-descriptions) · 떠내려가는 로봇, 물질 도함수, 유선과 유맥선, optical flow
-- [CHOMP로 장애물에 부딪히는 경로 고치기](/lessons/chomp) · 궤적 최적화, 부호 있는 거리, 지역 최솟값, MoveIt 2
+- [CHOMP로 장애물에 부딪히는 경로 고치기](/lessons/chomp) · 궤적 최적화, 부호 있는 거리, 국소 최소점, MoveIt 2
 - [로봇은 물건을 쥐지 않고도 옮길 수 있을까요?](/lessons/manipulation) · 동적 파지, 관성력, 선형 계획법, react-three-rapier
 - [구면좌표로 로봇 팔의 방향과 속력 구하기](/lessons/spherical-coordinates)
 - [마할라노비스 거리로 로봇의 관측 확인하기](/lessons/mahalanobis)
@@ -145,7 +145,7 @@ CesiumJS에서 **지구 전체**를 누르면 가상 작업장의 원점이 표�
 - [SLAM으로 로봇 위치와 지도 함께 추정하기](/lessons/slam)
 - [칼만 필터로 로봇 위치 보정하기](/lessons/kalman-filter)
 - [파티클 필터로 로봇 위치 추정하기](/lessons/particle-filter)
-- [가상 퍼텐셜 필드로 길 찾기](/lessons/virtual-potential-fields)
+- [가상 포텐셜 필드로 길 찾기](/lessons/virtual-potential-fields)
 - [LQR과 MPC는 언제 같은 입력을 고를까?](/lessons/lqr-mpc)
 
 ## GeoLite로 IP 주소 조회하기
