@@ -1,6 +1,6 @@
 <svg xmlns="http://www.w3.org/2000/svg" lang="ko" xmlns:xlink="http://www.w3.org/1999/xlink" role="img" aria-labelledby="title desc" width="480" height="366" viewBox="0 0 480 366">
   <title id="title">YOLO v1의 입력과 PASCAL VOC 검출 결과</title>
-  <desc id="desc">448 × 448 RGB 이미지에서 컨볼루션과 pooling으로 7 × 7 × 1024 피처 맵을 만듭니다. 피처 맵 전체를 두 fully connected layer에 통과시켜 7 × 7 × 30을 출력합니다. 각 칸에 상자 두 개의 값 10개와 종류별 확률 20개가 있습니다.</desc>
+  <desc id="desc">448 × 448 RGB 이미지에서 컨볼루션과 풀링으로 7 × 7 × 1024 피처 맵을 만듭니다. 피처 맵 전체를 두 완전연결층에 통과시켜 7 × 7 × 30을 출력합니다. 각 칸에 상자 두 개의 값 10개와 클래스별 확률 20개가 있습니다.</desc>
   <defs>
     <g id="arrow" fill="none" stroke="#476580" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round">
       <path d="M0 0H42M34 -7L42 0L34 7"/>
@@ -48,8 +48,8 @@
       </g>
     </g>
     <path d="M429 99H467V265H450" fill="none" stroke="#ae4b04" stroke-width="2.2"/>
-    <text x="16" y="209">컨볼루션 층 24개와 pooling을 거친 뒤</text>
-    <text x="16" y="234">피처 맵 전체를 두 fully connected layer에 보냅니다.</text>
+    <text x="16" y="209">컨볼루션층 24개와 풀링을 거친 뒤</text>
+    <text x="16" y="234">피처 맵 전체를 두 완전연결층에 보냅니다.</text>
     <rect x="13" y="250" width="439" height="106" rx="10" fill="#eef5fa"/>
     <text x="31" y="277" font-weight="700" fill="#ae4b04">한 칸의 값 30개</text>
     <text x="433" y="277" text-anchor="end" fill="#476580">PASCAL VOC</text>
@@ -62,6 +62,6 @@
       <text x="301" y="307">20</text>
     </g>
     <text x="99" y="340" text-anchor="middle">상자 2개 × 값 5개</text>
-    <text x="301" y="340" text-anchor="middle">종류별 확률 20개</text>
+    <text x="301" y="340" text-anchor="middle">클래스별 확률 20개</text>
   </g>
 </svg>

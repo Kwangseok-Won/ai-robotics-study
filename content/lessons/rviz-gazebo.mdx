@@ -1,7 +1,7 @@
 ---
 title: Gazebo에서 잰 벽이 RViz에서 어긋나는 이유
 sidebar_position: 24
-description: 로봇의 LiDAR로 같은 벽을 다섯 방향에서 봅니다. ROS 2의 LaserScan과 TF를 따라가며 점이 사라지거나 25 cm 어긋나는 원인을 찾습니다.
+description: 로봇의 라이다(LiDAR)로 같은 벽을 다섯 방향에서 봅니다. ROS 2의 LaserScan과 TF를 따라가며 점이 사라지거나 25 cm 어긋나는 원인을 찾습니다.
 ---
 
 # Gazebo에서 잰 벽이 RViz에서 어긋나는 이유
@@ -25,7 +25,7 @@ description: 로봇의 LiDAR로 같은 벽을 다섯 방향에서 봅니다. ROS
 
 ## 거리 다섯 개가 점 다섯 개가 되는 과정
 
-**1. Gazebo가 측정합니다.** 로봇이 바라보는 방향이 $+x$, 로봇의 왼쪽이 $+y$, 위쪽이 $+z$입니다. [Gazebo의 LiDAR 설정](https://gazebosim.org/docs/jetty/sensors/#lidar-sensor)에서 한 번에 쏘는 수평 광선을 5개로 정했습니다. 위에서 내려다보면 정면에서 반시계 방향으로 잰 각도가 양수입니다.
+**1. Gazebo가 측정합니다.** 로봇이 바라보는 방향이 $+x$, 로봇의 왼쪽이 $+y$, 위쪽이 $+z$입니다. [Gazebo의 라이다 설정](https://gazebosim.org/docs/jetty/sensors/#lidar-sensor)에서 한 번에 쏘는 수평 광선을 5개로 정했습니다. 위에서 내려다보면 정면에서 반시계 방향으로 잰 각도가 양수입니다.
 
 **2. 브리지가 옮깁니다.** [ros_gz_bridge](https://gazebosim.org/docs/jetty/ros2_integration/#launching-the-bridge-manually)가 Gazebo의 메시지를 ROS 2의 `sensor_msgs/msg/LaserScan` 형식으로 바꿉니다. `/scan`은 이 메시지가 오가는 통로인 토픽(topic)의 이름입니다. [LaserScan 메시지 정의](https://docs.ros.org/en/lyrical/p/sensor_msgs/msg/LaserScan.html)에 따라 기본 위치에서 한 번 받은 값을 풀어보겠습니다.
 

@@ -1,7 +1,7 @@
 ---
 title: 드론은 서울에서 부산까지 어느 방향으로 출발해야 할까요?
 sidebar_position: 41
-description: 위도와 경도 두 쌍으로 지구 위의 가장 짧은 길과 출발 방위각을 구합니다. 지구본과 Mercator 지도에서 길을 따라가며 방위각이 바뀌는 것을 보고, 가까운 거리에서 arccos 식이 틀리는 까닭을 확인하고, 같은 구면 삼각형으로 두 번의 회전을 한 번의 회전으로 합칩니다.
+description: 위도와 경도 두 쌍으로 지구 위의 가장 짧은 길과 출발 방위각을 구합니다. 지구본과 메르카토르 지도에서 길을 따라가며 방위각이 바뀌는 것을 보고, 가까운 거리에서 arccos 식이 틀리는 까닭을 확인하고, 같은 구면 삼각형으로 두 번의 회전을 한 번의 회전으로 합칩니다.
 ---
 
 # 드론은 서울에서 부산까지 어느 방향으로 출발해야 할까요?
@@ -16,7 +16,7 @@ description: 위도와 경도 두 쌍으로 지구 위의 가장 짧은 길과 �
 
 ## 실습 1. 가장 짧은 길을 따라가며 방위각 읽기
 
-첫 번째 그림은 경로의 가운데 위에서 내려다본 지구본이고, 두 번째 그림은 Mercator 지도입니다. 파란 선이 가장 짧은 길입니다. 붉은 화살표는 지금 날아가는 방향이고, 짧은 검은 선은 그 자리의 북쪽입니다. 둘 사이의 각이 방위각입니다. 회색 선 두 개는 출발점과 도착점에서 북극으로 가는 자오선(meridian)입니다. 주황색 점선은 방위각을 한 번도 바꾸지 않고 가는 길(rhumb line)입니다.
+첫 번째 그림은 경로의 가운데 위에서 내려다본 지구본이고, 두 번째 그림은 메르카토르(Mercator) 지도입니다. 파란 선이 가장 짧은 길입니다. 붉은 화살표는 지금 날아가는 방향이고, 짧은 검은 선은 그 자리의 북쪽입니다. 둘 사이의 각이 방위각입니다. 회색 선 두 개는 출발점과 도착점에서 북극으로 가는 자오선(meridian)입니다. 주황색 점선은 방위각을 한 번도 바꾸지 않고 가는 길(rhumb line)입니다.
 
 1. 처음 경로는 **서울 → 부산**입니다. 거리는 330.88 km이고 **출발할 때의 방위각**은 145.38°입니다. 처음에 구한 140.06°와 5.32° 다릅니다.
 2. **경로 위의 위치**를 100 %까지 천천히 옮기면서 **지금 방위각**을 읽습니다. 25 %에서 145.70°, 50 %에서 146.01°, 75 %에서 146.31°, 도착할 때 146.60°입니다. 길은 하나인데 방위각은 1.22° 커졌습니다.
@@ -31,7 +31,7 @@ description: 위도와 경도 두 쌍으로 지구 위의 가장 짧은 길과 �
 
 드론은 길을 따라 똑바로 날아갑니다. 바뀌는 것은 북쪽입니다. 나침반의 북쪽은 북극을 가리킵니다. 북반구에서 드론이 동쪽으로 움직이면 북극이 있는 방향이 왼쪽으로 돌아갑니다. 6단계의 길은 자오선을 거의 따라가므로 북쪽이 거의 돌지 않습니다.
 
-Mercator 지도는 자오선을 모두 나란한 세로선으로 그리고, 각도가 실제와 같도록 위도선의 간격을 극 쪽으로 갈수록 넓힙니다. 그래서 지도 위의 방향이 어디서나 나침반의 방향과 같고, 방위각이 일정한 길이 직선이 됩니다. 그 대신 가장 짧은 길이 휘어 보입니다. 지도에서 곧은 점선이 지구본에서는 남쪽으로 처진 먼 길입니다.
+메르카토르 지도는 자오선을 모두 나란한 세로선으로 그리고, 각도가 실제와 같도록 위도선의 간격을 극 쪽으로 갈수록 넓힙니다. 그래서 지도 위의 방향이 어디서나 나침반의 방향과 같고, 방위각이 일정한 길이 직선이 됩니다. 그 대신 가장 짧은 길이 휘어 보입니다. 지도에서 곧은 점선이 지구본에서는 남쪽으로 처진 먼 길입니다.
 
 ### 삼각형의 변도 각도입니다
 
@@ -449,7 +449,7 @@ $\cos(\gamma/2) = \cos 30°\cos 30° = 0.75$이므로 $\gamma/2 = 41.4096°$이�
 
 - Kevin M. Lynch, Frank C. Park, [Modern Robotics](https://hades.mech.northwestern.edu/images/7/7f/MR.pdf#page=93), 2017년 5월 공개본. 식 (3.23)은 75쪽, 식 (3.53)과 (3.54)는 86쪽, 식 (B.9)는 581쪽, 식 (B.15)는 582쪽입니다. 581쪽 식 (B.11)의 "r21 − 212"는 $r_{21} - r_{12}$이고, 582쪽 식 (B.13)에서 $Q$의 오른쪽 위 "q2 + ip3"는 $q_2 + iq_3$입니다. 강의 영상은 [Chapter 3: Rigid-Body Motions](https://www.youtube.com/playlist?list=PLggLP4f-rq01NLHOh2vVPPJZ0rxkbVFNc)입니다.
 - 영문 위키백과 [Spherical trigonometry](https://en.wikipedia.org/w/index.php?title=Spherical_trigonometry&oldid=1392510009), [Spherical law of cosines](https://en.wikipedia.org/w/index.php?title=Spherical_law_of_cosines&oldid=1381118142), [Solution of triangles](https://en.wikipedia.org/w/index.php?title=Solution_of_triangles&oldid=1388675069), [Half-side formula](https://en.wikipedia.org/w/index.php?title=Half-side_formula&oldid=1363251009), [Hyperbolic triangle](https://en.wikipedia.org/w/index.php?title=Hyperbolic_triangle&oldid=1390067861).
-- Robert G. Chamberlain, William H. Duquette, [Some Algorithms for Polygons on a Sphere](https://dataverse.jpl.nasa.gov/dataset.xhtml?persistentId=hdl:2014/41271), JPL, 2007. Mercator 지도에서 방위각이 일정한 길이 직선이라는 설명은 PDF의 2쪽과 8쪽에 있습니다.
+- Robert G. Chamberlain, William H. Duquette, [Some Algorithms for Polygons on a Sphere](https://dataverse.jpl.nasa.gov/dataset.xhtml?persistentId=hdl:2014/41271), JPL, 2007. 메르카토르 지도에서 방위각이 일정한 길이 직선이라는 설명은 PDF의 2쪽과 8쪽에 있습니다.
 - Robert G. Chamberlain, [GIS FAQ Q5.1: Great circle distance between 2 points](https://cs.nyu.edu/~visual/home/proj/tiger/gisfaq.html), 뉴욕 대학교 강의 자료에 실린 사본. arccos 식과 haversine 공식이 약한 곳을 다룹니다.
 - W. Kahan, [How Futile are Mindless Assessments of Roundoff in Floating-Point Computation?](https://people.eecs.berkeley.edu/~wkahan/Mindless.pdf#page=42), UC Berkeley, 2006년 1월 11일판. 11절(42\~45쪽)이 두 점 사이의 각을 구하는 식을 비교합니다.
 - Thomas Ruland, [On the Relation between two Rotation Metrics](https://arxiv.org/abs/1512.04219v1), arXiv:1512.04219v1, 2015. 식 (6)이 실습 3의 법칙입니다.

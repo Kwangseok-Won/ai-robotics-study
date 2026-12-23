@@ -20,11 +20,11 @@ export type PartId =
 export const topics = {
   "/sensing/lidar/concatenated/pointcloud": {
     from: "sensing",
-    what: "모든 LiDAR를 합친 Point Cloud",
+    what: "모든 라이다를 합친 Point Cloud",
   },
   "/sensing/camera/camera*/image_raw": {
     from: "sensing",
-    what: "신호등을 찾을 카메라 영상",
+    what: "신호등을 찾을 카메라 이미지",
   },
   "/sensing/imu/imu_data": {
     from: "sensing",
@@ -99,7 +99,7 @@ export const parts: Record<
   sensing: {
     name: "센서 처리",
     english: "Sensing",
-    job: "카메라, LiDAR, GNSS, IMU에서 온 데이터를 정리해 정해진 형식으로 보냅니다.",
+    job: "카메라, 라이다, GNSS, IMU에서 온 데이터를 정리해 정해진 형식으로 보냅니다.",
     page: "sensing",
     reads: ["/vehicle/status/velocity_status"],
   },
@@ -113,7 +113,7 @@ export const parts: Record<
   localization: {
     name: "위치 추정",
     english: "Localization",
-    job: "LiDAR로 본 주변을 지도와 맞추고 속도와 각속도를 더해 차의 위치와 방향을 구합니다.",
+    job: "라이다로 본 주변을 지도와 맞추고 속도와 각속도를 더해 차의 위치와 방향을 구합니다.",
     page: "localization",
     reads: [
       "/sensing/lidar/concatenated/pointcloud",
@@ -123,7 +123,7 @@ export const parts: Record<
     ],
   },
   perception: {
-    name: "인지",
+    name: "인식",
     english: "Perception",
     job: "주변의 차, 사람, 장애물, 신호등을 찾습니다.",
     page: "perception",

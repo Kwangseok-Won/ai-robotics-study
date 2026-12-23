@@ -235,7 +235,7 @@ $$
 위키백과의 [Product of exponentials formula](https://en.wikipedia.org/wiki/Product_of_exponentials_formula) 문서는 이 방법을 Roger W. Brockett이 1984년에 도입했다고 적습니다.
 장점으로는 좌표계를 베이스와 End-effector 두 개만 정한다는 점과 회전 joint와 직동 joint를 같은 방식으로 다룬다는 점을 듭니다.
 이 문서는 교재와 기호가 다릅니다.
-$M$ 자리에 $g_{st}(0)$을, 스크류 축 $\mathcal{S}_i$ 자리에 twist $\xi_i$를 씁니다.
+$M$ 자리에 $g_{st}(0)$을, 스크류 축 $\mathcal{S}_i$ 자리에 트위스트(twist) $\xi_i$를 씁니다.
 
 행렬 지수의 계산 방법은 교재 3장과 [다음 수업](/lessons/matrix-exponential)에서 다룹니다.
 이 수업에서는 결과가 방법 1과 같은지 확인합니다.
@@ -442,26 +442,26 @@ Octave 출력의 $x$, $y$와 같습니다.
 절마다 화면에서 벡터를 끌어 보는 데모가 있습니다.
 
 - ILA [3.1절](https://textbooks.math.gatech.edu/ila/matrix-transformations.html)의 예제 3.1.21과 [3.2절](https://textbooks.math.gatech.edu/ila/one-to-one-onto.html)의 예제 3.2.4, 3.2.18: 이 수업과 같은 joint가 세 개인 평면 로봇 팔을 joint 각도 $(\theta, \phi, \psi)$에서 손의 위치 $(x, y)$로 가는 변환으로 봅니다. 같은 위치에 닿는 joint 각도가 여럿이고, 아주 먼 점에는 닿지 못한다고 설명합니다. [교재 6장 도입부](https://hades.mech.northwestern.edu/images/7/7f/MR.pdf#page=237)(219쪽)가 다루는 역기구학(inverse kinematics) 해의 개수와 workspace입니다. ILA의 $\phi$는 joint 각도이고, 이 수업의 $\phi$는 End-effector의 방향입니다.
-- ILA [3.4절](https://textbooks.math.gatech.edu/ila/matrix-multiplication.html): 두 변환의 composition $T \circ U$는 $U$를 먼저 적용합니다. 예제 3.4.13의 데모에서 순서를 바꾸면 결과가 달라지는 것을 볼 수 있습니다. 식 (4.4)의 곱 $T_{01}T_{12}T_{23}T_{34}$도 순서를 바꿀 수 없습니다. 예제 3.4.27은 평면 회전 두 개를 이어 하면 각도를 더한 회전이 된다는 것을 행렬 곱으로 확인합니다.
-- ILA [3.3절](https://textbooks.math.gatech.edu/ila/linear-transformations.html)의 예제 3.3.8: 평행이동(translation)은 원점을 원점으로 보내지 않으므로 linear transformation이 될 수 없습니다. 동차변환행렬은 성분을 하나 늘려서 회전과 평행이동을 행렬 곱 하나로 씁니다.
+- ILA [3.4절](https://textbooks.math.gatech.edu/ila/matrix-multiplication.html): 두 변환의 합성(composition) $T \circ U$는 $U$를 먼저 적용합니다. 예제 3.4.13의 데모에서 순서를 바꾸면 결과가 달라지는 것을 볼 수 있습니다. 식 (4.4)의 곱 $T_{01}T_{12}T_{23}T_{34}$도 순서를 바꿀 수 없습니다. 예제 3.4.27은 평면 회전 두 개를 이어 하면 각도를 더한 회전이 된다는 것을 행렬 곱으로 확인합니다.
+- ILA [3.3절](https://textbooks.math.gatech.edu/ila/linear-transformations.html)의 예제 3.3.8: 평행이동(translation)은 원점을 원점으로 보내지 않으므로 선형변환(linear transformation)이 될 수 없습니다. 동차변환행렬은 성분을 하나 늘려서 회전과 평행이동을 행렬 곱 하나로 씁니다.
 - ILA [5.5절](https://textbooks.math.gatech.edu/ila/complex-eigenvalues.html)의 Note 5.5.13: 벡터의 회전각을 $\tan^{-1}(b/a)$로만 구하면 2사분면과 3사분면에서 틀린다고 경고합니다. 위의 $(-3, 4)$ 예가 이 경우입니다. 교재 219쪽도 사분면을 따지는 atan2를 씁니다.
 - John M. Erdman의 [Exercises and Problems in Linear Algebra](https://web.pdx.edu/~erdman/LINALG/Linalg_licensepage.html) 2.3절 Problem 6: 평면 회전행렬 $A(\theta)$에 대해 $A(\theta_1)A(\theta_2) = A(\theta_1+\theta_2)$를 확인하는 문제입니다. 링크의 각도가 joint 각도의 합이 되는 위의 표와 같은 성질입니다.
 
 로봇공학 전체를 개관하거나 다른 분야의 기구학을 보려면 아래 자료를 읽습니다.
 
-- 영문 위키백과의 [Robotics](https://en.wikipedia.org/wiki/Robotics): 로봇의 설계 요소, 응용 분야, 연구 분야를 개관합니다. Research 절은 정기구학을 joint를 손으로 조종해 End-effector를 움직이는 일(manual control of joints)로 설명하고, 동역학을 자연의 힘(natural forces)의 효과로 설명합니다. 교재의 정의와 다르므로 이 수업은 교재를 따릅니다. 정기구학은 joint 좌표로 End-effector 좌표계의 위치와 방향을 구하는 계산이고(137쪽), 동역학은 움직임을 일으키는 힘과 torque까지 따집니다([교재 6쪽](https://hades.mech.northwestern.edu/images/7/7f/MR.pdf#page=24)).
-- MIT 8.286 The Early Universe의 [2018년 가을 강의 노트](https://web.mit.edu/8.286/www/lecn18/) 2와 3: 팽창하는 우주를 노트 2는 기구학으로, 노트 3은 중력(gravity)이 정하는 동역학으로 다룹니다. 노트 2는 움직임을 scale factor $a(t)$ 하나로 기술하고(14쪽), 노트 3은 그 움직임을 정하는 힘을 다룹니다. 교재도 기구학(4\~6장)을 먼저 다루고 동역학(8장)을 뒤에서 다룹니다.
+- 영문 위키백과의 [Robotics](https://en.wikipedia.org/wiki/Robotics): 로봇의 설계 요소, 응용 분야, 연구 분야를 개관합니다. Research 절은 정기구학을 joint를 손으로 조종해 End-effector를 움직이는 일(manual control of joints)로 설명하고, 동역학을 자연의 힘(natural forces)의 효과로 설명합니다. 교재의 정의와 다르므로 이 수업은 교재를 따릅니다. 정기구학은 joint 좌표로 End-effector 좌표계의 위치와 방향을 구하는 계산이고(137쪽), 동역학은 움직임을 일으키는 힘과 토크까지 따집니다([교재 6쪽](https://hades.mech.northwestern.edu/images/7/7f/MR.pdf#page=24)).
+- MIT 8.286 The Early Universe의 [2018년 가을 강의 노트](https://web.mit.edu/8.286/www/lecn18/) 2와 3: 팽창하는 우주를 노트 2는 기구학으로, 노트 3은 중력(gravity)이 정하는 동역학으로 다룹니다. 노트 2는 움직임을 배율(scale factor) $a(t)$ 하나로 기술하고(14쪽), 노트 3은 그 움직임을 정하는 힘을 다룹니다. 교재도 기구학(4\~6장)을 먼저 다루고 동역학(8장)을 뒤에서 다룹니다.
 
 카메라로 물체의 자세를 알아내는 컴퓨터 비전(computer vision)도 이 수업의 동차변환행렬을 씁니다.
 로봇 비전(robot vision)은 [수업 3](/lessons/robot-vision)에서 다룹니다.
 미리 읽으려면 아래 문서를 봅니다.
 
-- 영문 위키백과의 [Pose (computer vision)](https://en.wikipedia.org/wiki/Pose_%28computer_vision%29): 자세(pose)를 물체의 위치와 방향으로 정의하고, 보통 변환행렬로 저장한다고 씁니다. 이 수업의 $T_{04}$는 $\{0\}$에서 본 End-effector 좌표계 $\{4\}$의 자세입니다. 교재도 동차변환행렬의 첫째 쓰임으로 강체의 위치와 방향을 나타내는 일을 듭니다([3.3.1.2절](https://hades.mech.northwestern.edu/images/7/7f/MR.pdf#page=109), 91쪽). 문서의 Camera pose 절은 Camera resectioning 문서에서 옮겨 온 부분입니다. 카메라의 자세를 extrinsic parameters라고 부르고, focal length 같은 카메라 자체의 값(intrinsic parameters)과 나눕니다.
-- 영문 위키백과의 [Feature (computer vision)](https://en.wikipedia.org/wiki/Feature_%28computer_vision%29) 문서는 image에서 edge, corner, blob 같은 feature를 찾고 기술하는 방법을 정리합니다. 문서의 Representation 절은 edge의 방향을 각도 하나로 나타내면 최댓값에서 최솟값으로 넘어가는 곳에서 값이 끊긴다고 씁니다. 예를 들어 350°와 10°는 20°만 차이 나는 방향이지만, 두 수를 그냥 평균하면 두 방향의 가운데인 0°와 정반대인 180°가 나옵니다. 이 수업의 End-effector 방향 $\phi$도 각도 하나이므로 같은 점을 조심합니다. [교재 2.3.2절](https://hades.mech.northwestern.edu/images/7/7f/MR.pdf#page=45)(27\~28쪽)은 위도와 경도 같은 explicit parametrization에 특이점(singularity)이 생기는 이유를 설명합니다. 교재는 회전행렬처럼 제약을 둔 implicit representation으로 이 문제를 피합니다.
-- 영문 위키백과의 [Outline of computer vision](https://en.wikipedia.org/wiki/Outline_of_computer_vision): 컴퓨터 비전의 하위 주제를 모은 목록 문서입니다. Pose estimation 묶음에 pinhole camera model, epipolar geometry, fundamental matrix, bundle adjustment가 있습니다. 로봇 비전 주제에서 다룰 개념의 목록으로 씁니다.
+- 영문 위키백과의 [Pose (computer vision)](https://en.wikipedia.org/wiki/Pose_%28computer_vision%29): 자세(pose)를 물체의 위치와 방향으로 정의하고, 보통 변환행렬로 저장한다고 씁니다. 이 수업의 $T_{04}$는 $\{0\}$에서 본 End-effector 좌표계 $\{4\}$의 자세입니다. 교재도 동차변환행렬의 첫째 쓰임으로 강체의 위치와 방향을 나타내는 일을 듭니다([3.3.1.2절](https://hades.mech.northwestern.edu/images/7/7f/MR.pdf#page=109), 91쪽). 문서의 Camera pose 절은 Camera resectioning 문서에서 옮겨 온 부분입니다. 카메라의 자세를 외부 파라미터(extrinsic parameters)라고 부르고, 초점거리(focal length) 같은 카메라 자체의 값인 내부 파라미터(intrinsic parameters)와 나눕니다.
+- 영문 위키백과의 [Feature (computer vision)](https://en.wikipedia.org/wiki/Feature_%28computer_vision%29) 문서는 이미지(image)에서 edge, corner, blob 같은 특징(feature)을 찾고 기술하는 방법을 정리합니다. 문서의 Representation 절은 edge의 방향을 각도 하나로 나타내면 최댓값에서 최솟값으로 넘어가는 곳에서 값이 끊긴다고 씁니다. 예를 들어 350°와 10°는 20°만 차이 나는 방향이지만, 두 수를 그냥 평균하면 두 방향의 가운데인 0°와 정반대인 180°가 나옵니다. 이 수업의 End-effector 방향 $\phi$도 각도 하나이므로 같은 점을 조심합니다. [교재 2.3.2절](https://hades.mech.northwestern.edu/images/7/7f/MR.pdf#page=45)(27\~28쪽)은 위도와 경도 같은 명시적 매개변수화(explicit parametrization)에 특이점(singularity)이 생기는 이유를 설명합니다. 교재는 회전행렬처럼 제약을 둔 암시적 표현(implicit representation)으로 이 문제를 피합니다.
+- 영문 위키백과의 [Outline of computer vision](https://en.wikipedia.org/wiki/Outline_of_computer_vision): 컴퓨터 비전의 하위 주제를 모은 목록 문서입니다. Pose estimation 묶음에 핀홀 카메라 모델(pinhole camera model), 에피폴라 기하(epipolar geometry), 기초행렬(fundamental matrix), bundle adjustment가 있습니다. 로봇 비전 주제에서 다룰 개념의 목록으로 씁니다.
 
-_Deep Learning_ 교재의 [그림 1.2](https://www.deeplearningbook.org/contents/intro.html)(6쪽)는 모델이 image에서 어떤 feature를 찾는지 보여 줍니다.
-아래 예에서 트럭을 분류하는 과정을 위에서 아래로 따라가세요. 첫 hidden layer는 짧은 선(edge)을, 둘째는 모서리(corner)와 윤곽(contour)을, 셋째는 바퀴와 창문 같은 물체의 부분을 찾습니다.
+_Deep Learning_ 교재의 [그림 1.2](https://www.deeplearningbook.org/contents/intro.html)(6쪽)는 모델이 이미지에서 어떤 특징을 찾는지 보여 줍니다.
+아래 예에서 트럭을 분류하는 과정을 위에서 아래로 따라가세요. 첫 은닉층(hidden layer)은 짧은 선(edge)을, 둘째는 모서리(corner)와 윤곽(contour)을, 셋째는 바퀴와 창문 같은 물체의 부분을 찾습니다.
 
 <TextbookFigure number="dl-1.2" />
 

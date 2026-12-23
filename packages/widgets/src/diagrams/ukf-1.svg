@@ -1,6 +1,6 @@
 <svg xmlns="http://www.w3.org/2000/svg" role="img" aria-labelledby="title desc" width="480" height="617" viewBox="0 0 480 617">
   <title id="title">비선형 변환을 거친 다섯 점과 출력 분포</title>
-  <desc id="desc">서로 독립인 x와 y는 각각 평균 0, 분산 0.5인 정규분포를 따릅니다. 다섯 점을 (x, y + x²)로 옮깁니다. 가로축 양 끝 두 점이 1만큼 올라갑니다. 출력의 세로 좌표 평균과 분산은 실제로 0.5와 1입니다. EKF는 0과 0.5, UKF는 0.5와 1.25로 예측합니다.</desc>
+  <desc id="desc">서로 독립인 x와 y는 각각 평균 0, 분산 0.5인 정규 분포를 따릅니다. 다섯 점을 (x, y + x²)로 옮깁니다. 가로축 양 끝 두 점이 1만큼 올라갑니다. 출력의 세로 좌표 평균과 분산은 실제로 0.5와 1입니다. EKF는 0과 0.5, UKF는 0.5와 1.25로 예측합니다.</desc>
   <rect width="480" height="617" fill="#fff"/>
   <g font-family="Noto Sans CJK KR, sans-serif" font-size="17" text-anchor="middle" fill="#172e42">
     <rect x="8" y="8" width="464" height="233" rx="10" fill="#eef5fa"/>
@@ -35,7 +35,7 @@
     <path d="M208 147L266 147" fill="none" stroke="#172e42" stroke-width="3"/>
     <path d="M262 142L272 147L262 152Z" fill="#172e42"/>
     <text x="240" y="128">변환</text>
-    <text x="240" y="265">x와 y는 독립이고 각각 정규분포를 따릅니다.</text>
+    <text x="240" y="265">x와 y는 독립이고 각각 정규 분포를 따릅니다.</text>
     <text x="240" y="293">각각의 평균은 0, 분산은 0.5입니다.</text>
     <text x="240" y="321">평균 가중치  ·  가운데 0, 나머지 네 점은 각각 ¼</text>
     <text x="240" y="349">공분산 가중치  ·  가운데 2, 나머지 네 점은 각각 ¼</text>

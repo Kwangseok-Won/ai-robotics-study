@@ -258,7 +258,7 @@ export function IouGrades() {
 
   return (
     <RebuiltFigure
-      label="두 box가 어긋난 정도와 IoU의 등급"
+      label="두 상자가 어긋난 정도와 IoU의 등급"
       title="얼마나 어긋나면 IoU의 등급이 바뀔까요?"
       source={{
         name: "Illinois CS 444 12강 슬라이드 5~10",
@@ -267,7 +267,7 @@ export function IouGrades() {
       note={
         <>
           기준 0.5, 0.7, 0.9와 등급의 이름은 슬라이드에서 가져왔습니다.
-          슬라이드는 사진 위의 두 box로 보여 주고, 여기서는 한 변이 1인 두
+          슬라이드는 사진 위의 두 상자로 보여 주고, 여기서는 한 변이 1인 두
           정사각형으로 계산했습니다.
         </>
       }
@@ -279,7 +279,7 @@ export function IouGrades() {
             dy={dy}
             overlap={overlap}
             limits={limits}
-            label={`한 변이 1인 정답 box와 예측 box입니다. 예측 box는 오른쪽으로 ${fmt(dx, 2)}, 아래로 ${fmt(dy, 2)}만큼 어긋나 있습니다. 겹친 넓이는 ${area(intersection)}, 합친 넓이는 ${area(union)}, IoU는 ${iou}입니다.`}
+            label={`한 변이 1인 정답 상자와 예측 상자입니다. 예측 상자는 오른쪽으로 ${fmt(dx, 2)}, 아래로 ${fmt(dy, 2)}만큼 어긋나 있습니다. 겹친 넓이는 ${area(intersection)}, 합친 넓이는 ${area(union)}, IoU는 ${iou}입니다.`}
           />
         </div>
         <div className="side">
@@ -319,7 +319,7 @@ export function IouGrades() {
           <GradeTable limits={limits} current={grade} />
         </div>
         <p className="caption">
-          세로 점선은 기준에 닿는 자리입니다. 예측 box의 오른쪽 변이 점선을
+          세로 점선은 기준에 닿는 자리입니다. 예측 상자의 오른쪽 변이 점선을
           넘으면 IoU가 그 기준보다 작아집니다.
         </p>
       </div>

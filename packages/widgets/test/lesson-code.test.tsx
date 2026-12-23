@@ -144,7 +144,8 @@ it("preserves every script and its console output, including spaces and blank li
       .trimEnd()
     expect(examples.get("content/lessons/code/" + file), file).toEqual(source)
   }
-})
+  // Parses every lesson, which can take more than the usual 5 s on a busy computer.
+}, 30_000)
 
 it("keeps marked results visible before hydration with literal, aligned output", async () => {
   const lesson = [

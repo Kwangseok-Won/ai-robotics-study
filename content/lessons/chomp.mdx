@@ -369,20 +369,27 @@ $$
 <details>
 <summary>MuJoCo 모델의 설정</summary>
 
-팔은 수평면에서 움직이므로 중력이 joint를 돌리지 않습니다. 링크의 질량은 2 kg과 1 kg이고 굵기의 절반은 5 cm입니다. 기둥의 반지름은 20 cm입니다. 두 joint의 위치 서보는 각도 차이에 200 N·m/rad를 곱하고 회전 속도에 40 N·m·s/rad를 곱해 뺀 토크를 냅니다. 토크는 60 N·m를 넘지 못합니다. 팔과 기둥의 마찰계수는 0.2입니다. 시간 간격은 0.002초, 적분 방법은 `implicitfast`입니다. 경로를 다 보낸 뒤 0.5초를 더 기다립니다.
+팔은 수평면에서 움직이므로 중력이 joint를 돌리지 않습니다. 링크의 질량은 2 kg과 1 kg이고 굵기의 절반은 5 cm입니다. 기둥의 반지름은 20 cm입니다. 두 joint의 위치 서보는 각도 차이에 200 N·m/rad를 곱하고 회전 속도에 40 N·m·s/rad를 곱해 뺀 토크를 냅니다. 토크는 60 N·m를 넘지 못합니다. 팔과 기둥의 마찰 계수는 0.2입니다. 시간 간격은 0.002초, 적분 방법은 `implicitfast`입니다. 경로를 다 보낸 뒤 0.5초를 더 기다립니다.
 
 </details>
 
 ## PC에서 MoveIt 2로 확인하기
 
-실습 5의 팔과 기둥을 PC에서 직접 계획해 봅니다. 아래 명령은 Ubuntu 24.04의 Docker에서 가상 화면을 띄워 끝까지 실행해 확인했습니다. Windows의 WSL에서는 아직 확인하지 못했습니다. GPU는 없어도 됩니다.
+실습 5의 팔과 기둥을 PC에서 직접 계획해 봅니다. 아래 명령은 Ubuntu 24.04의 Docker에서 가상 화면을 띄워 끝까지 실행해 확인했습니다. Windows의 WSL에서는 다른 컨테이너로 창이 PC 화면에 뜨는 것까지 확인했고, MoveIt 2의 Docker 이미지는 아직 실행하지 못했습니다. GPU는 없어도 됩니다.
 
 ### 팔과 RViz2 띄우기
 
-아래 첫 줄은 컨테이너가 이 PC의 화면에 창을 띄우도록 허용합니다. `xhost`가 없다고 나오면 `sudo apt install x11-xserver-utils`로 설치합니다. 둘째 줄을 처음 실행하면 이미지 1.7 GB를 내려받습니다. 풀린 이미지는 디스크를 6.5 GB 차지합니다. `--network none`은 컨테이너를 네트워크에서 떼어 놓습니다.
+리눅스 PC에서는 컨테이너가 화면에 창을 띄우도록 먼저 허용합니다. `xhost`가 없다고 나오면 `sudo apt install x11-xserver-utils`로 설치합니다. WSL에서는 아래 명령을 건너뜁니다. 허용하지 않아도 창이 뜹니다.
 
 ```bash
 xhost +local:docker
+```
+
+이제 컨테이너를 켭니다. 처음 실행하면 이미지 1.7 GB를 내려받습니다. 풀린 이미지는 디스크를 6.5 GB 차지합니다. `--network none`은 컨테이너를 네트워크에서 떼어 놓습니다.
+
+WSL은 이미지를 받는 동안 Windows의 메모리를 많이 씁니다. 기본 설정에서는 PC 메모리의 절반까지 씁니다. 메모리가 16 GB인 PC에서 2 GB가 남았을 때 받기 시작했더니 5분 만에 0.1 GB만 남아서 멈췄습니다. 이 PC에서 모자라지 않으려면 계산상 6.5 GB쯤 남아 있어야 합니다. 작업 관리자의 **성능** 탭에서 남은 메모리를 보고, 쓰지 않는 프로그램을 닫은 뒤에 시작하세요.
+
+```bash
 docker run -it --rm --name panda --network none -e DISPLAY -e QT_X11_NO_MITSHM=1 -v /tmp/.X11-unix:/tmp/.X11-unix moveit/moveit2:lyrical-release ros2 launch moveit_resources_panda_moveit_config demo.launch.py
 ```
 
@@ -428,11 +435,16 @@ docker run -it --rm --name panda --network none -e DISPLAY -e QT_X11_NO_MITSHM=1
 
 기둥을 0.30 m에 세우고 같은 순서로 계획합니다. 이제 `Terminated after 11 iterations`가 나오고, 몇 번을 눌러도 같습니다. 계산한 시간도 짧아집니다. 같은 컴퓨터에서 0.4\~0.6초 걸리던 계산이 0.15초로 줄었습니다. 모든 점이 받는 힘을 한꺼번에 쓰면 반복 횟수가 크게 줄기 때문입니다.
 
-실습을 마치면 컨테이너를 끝내고 화면 사용 허가를 되돌립니다. 이미지까지 지우면 6.5 GB가 비워집니다.
+실습을 마치면 컨테이너를 끝냅니다. 이미지까지 지우면 6.5 GB가 비워집니다.
+
+```bash
+docker image rm moveit/moveit2:lyrical-release
+```
+
+리눅스 PC에서는 화면 사용 허가도 되돌립니다.
 
 ```bash
 xhost -local:docker
-docker image rm moveit/moveit2:lyrical-release
 ```
 
 MoveIt 문서의 예제는 `moveit2_tutorials` 패키지를 직접 빌드해서 띄웁니다. 이 이미지에는 그 패키지가 없습니다. 문서에 있는 실행 파일 링크도 지금은 열리지 않으므로, 여기에서는 이미지에 든 Panda 예제를 썼습니다. ROS 1 Melodic용 [옛 문서](https://docs.ros.org/en/melodic/api/moveit_tutorials/html/doc/chomp_planner/chomp_planner_tutorial.html)의 명령은 ROS 2에서 실행되지 않습니다.

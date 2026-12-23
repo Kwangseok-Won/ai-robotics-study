@@ -10,6 +10,7 @@ import { join } from "node:path"
 import { fileURLToPath } from "node:url"
 import { expect, it } from "vitest"
 
+import { createLessonAnchors, formerFragments } from "../src/lesson-anchors.mjs"
 import { buildSearchIndex } from "../src/search-index.mjs"
 import { localSearch } from "../src/search"
 import { parseSections } from "../src/search-client"
@@ -21,6 +22,15 @@ const index = buildSearchIndex(lessons)
 
 it("uses the API section schema for every entry of the full static index", () => {
   expect(parseSections(index)).toEqual(index)
+})
+
+it("finds one lesson heading for every fragment from before a rewording", () => {
+  for (const [name, fragment] of formerFragments) {
+    const headings = index.filter(({ anchor }) => anchor === name)
+    expect(headings, name).toHaveLength(1)
+    const { legacy } = createLessonAnchors()(headings[0].heading, 2)
+    expect(fragment, name).not.toBe(legacy)
+  }
 })
 
 it("links the symbol guide in each practical lesson to the same fragment", () => {

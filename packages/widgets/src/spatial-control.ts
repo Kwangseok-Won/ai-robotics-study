@@ -120,7 +120,7 @@ export const control = {
   },
   "norm-softmax": {
     title: "소프트맥스 확률로 구한 평균 위치",
-    target: "세 후보의 가중평균",
+    target: "세 후보의 가중 평균",
     control: "온도 T",
     unit: "",
     min: 0.5,

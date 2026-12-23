@@ -15,7 +15,7 @@ description: Open Navigation의 Nav2로 창고 경로를 계획합니다. CVAT �
 1. **카트 관측**에서 **4 m**를 누릅니다. 로봇 중심은 카트의 북서쪽인 $(3.5,6.5)$ m에 있습니다.
 2. **1초 후 유지**를 누릅니다. 마지막으로 본 카트 위치를 기억하므로 여전히 위쪽 통로로 돌아갑니다.
 3. **1초 후 비움**에서 **4 m**를 누르세요. 경로가 짧아졌지만 검은 원이 카트 자리의 빨간 ×와 겹칩니다.
-4. **3초 후 만료**를 누릅니다. 기억에 시간제한을 두면 어떻게 되는지 살펴보세요. **CVAT 영상**과 **Point Cloud**는 처음 관측한 순간을 다시 보여 줍니다.
+4. **3초 후 만료**를 누릅니다. 기억에 시간제한을 두면 어떻게 되는지 살펴보세요. **CVAT 이미지**와 **Point Cloud**는 처음 관측한 순간을 다시 보여 줍니다.
 
 <OpenNavLab />
 
@@ -28,19 +28,19 @@ description: Open Navigation의 Nav2로 창고 경로를 계획합니다. CVAT �
 
 **지도에서 표시가 지워졌다는 사실만으로 통로가 비었다고 판단할 수 없습니다.** 실제 로봇에서는 새 관측으로 통로를 확인하고, 센서가 정상적으로 갱신되지 않을 때는 정지할 수 있어야 합니다.
 
-## 실습 2. 영상과 Point Cloud를 같은 지도에 놓기
+## 실습 2. 이미지와 Point Cloud를 같은 지도에 놓기
 
-천장에서 내려다본 합성 영상에 [CVAT](https://cvat.ai/)로 표시할 경계 상자 두 개를 준비했습니다. [CloudCompare](https://github.com/CloudCompare/CloudCompare)로 열 수 있는 Point Cloud는 같은 물체 표면에서 뽑은 3차원 점들의 모음입니다. 두 자료는 서로 다른 질문에 답합니다. 영상 상자는 물체의 종류와 영상에서의 위치를 알려 줍니다. 3차원 점에서는 높이를 잴 수 있습니다.
+천장에서 내려다본 합성 이미지(image)에 [CVAT](https://cvat.ai/)로 표시할 경계 상자(bounding box) 두 개를 준비했습니다. [CloudCompare](https://github.com/CloudCompare/CloudCompare)로 열 수 있는 Point Cloud는 같은 물체 표면에서 뽑은 3차원 점들의 모음입니다. 두 자료는 서로 다른 질문에 답합니다. 이미지의 상자는 물체의 종류와 이미지에서의 위치를 알려 줍니다. 3차원 점에서는 높이를 잴 수 있습니다.
 
-**PC 실습 전체**를 받으면 영상, 주석, Point Cloud, 지도, ROS 2 소스와 설정이 들어 있습니다. 휴대폰에서는 XML과 PLY를 각각 내려받아 아래 파일 검사에 그대로 넣어 볼 수 있습니다.
+**PC 실습 전체**를 받으면 이미지, 주석, Point Cloud, 지도, ROS 2 소스와 설정이 들어 있습니다. 휴대폰에서는 XML과 PLY를 각각 내려받아 아래 파일 검사에 그대로 넣어 볼 수 있습니다.
 
 <OpenNavFiles />
 
 ### CVAT에서 카트 상자 확인하기
 
-1. 새 영상 작업(task)을 만들고 직사각형 라벨 `shelf`와 `cart`를 추가합니다. `warehouse.png` 한 장을 넣습니다. **기존 작업에 적용하면 주석을 덮어쓸 수 있습니다.** [가져오기 안내](https://docs.cvat.ai/docs/dataset_management/import-datasets/)에 따라 빈 작업에서 연습하세요.
+1. 새 이미지 작업(task)을 만들고 직사각형 라벨 `shelf`와 `cart`를 추가합니다. `warehouse.png` 한 장을 넣습니다. **기존 작업에 적용하면 주석을 덮어쓸 수 있습니다.** [가져오기 안내](https://docs.cvat.ai/docs/dataset_management/import-datasets/)에 따라 빈 작업에서 연습하세요.
 2. **Upload annotations**에서 **CVAT 1.1**을 선택해 `annotations.xml`을 불러옵니다. 선반은 파란색이고 카트는 주황색입니다. 카트 상자의 오른쪽 변을 조금 옮겨 보세요.
-3. **CVAT for images 1.1**로 내보낸 ZIP을 풀고 `annotations.xml`을 위에서 검사합니다. 원래 경계와 비교해 가장 많이 움직인 변의 차이를 픽셀로 알려 줍니다. 별도로 제공한 **CVAT 데이터셋** ZIP에는 처음 영상과 주석이 함께 있습니다.
+3. **CVAT for images 1.1**로 내보낸 ZIP을 풀고 `annotations.xml`을 위에서 검사합니다. 원래 경계와 비교해 가장 많이 움직인 변의 차이를 픽셀로 알려 줍니다. 별도로 제공한 **CVAT 데이터셋** ZIP에는 처음 이미지와 주석이 함께 있습니다.
 
 [CVAT XML 명세](https://docs.cvat.ai/docs/dataset_management/formats/format-cvat/)의 `xtl, ytl`은 왼쪽 위 모서리이고 `xbr, ybr`은 오른쪽 아래 모서리입니다. 이 예제의 실제 좌표는 다음과 같습니다.
 
@@ -52,7 +52,7 @@ description: Open Navigation의 Nav2로 창고 경로를 계획합니다. CVAT �
 ### CloudCompare에서 바닥 걸러내기
 
 1. **File → Open**으로 `warehouse.ply`를 엽니다. [지원 파일 형식](https://www.cloudcompare.org/doc/wiki/index.php/FILE_I/O) 중 ASCII PLY로 만들었습니다. `warehouse.pcd`는 ROS 2 예제에서 PCL로 읽습니다.
-2. 위에서 본 상태에서 옆으로 돌려 세 높이를 찾습니다. 바닥은 0 m에 63점, 카트는 0.75 m에 4점, 선반은 1.50 m에 24점입니다. 처음 영상에서 본 카트 중심 주위에 점 네 개가 있습니다.
+2. 위에서 본 상태에서 옆으로 돌려 세 높이를 찾습니다. 바닥은 0 m에 63점, 카트는 0.75 m에 4점, 선반은 1.50 m에 24점입니다. 처음 이미지에서 본 카트 중심 주위에 점 네 개가 있습니다.
 3. 점들을 선택하고 **Edit → Scalar fields → Export coordinate(s) to SF(s)** 메뉴에서 Z를 선택합니다. **Edit → Scalar fields → Filter by value**로 0.2 m부터 1.5 m까지 남겨 새로 내보내면 28점이 됩니다.
 4. 새 Point Cloud만 선택하고 **File → Save**에서 PLY와 **ASCII**를 선택합니다. 위 검사에 파일을 넣어 보세요. 점의 순서가 바뀌어도 좌표 28개를 비교합니다. 1 m보다 높은 점만 남긴다면 카트의 네 점도 사라집니다.
 
@@ -60,16 +60,16 @@ description: Open Navigation의 Nav2로 창고 경로를 계획합니다. CVAT �
 
 | 기호       | 이 수업에서의 뜻                                                                         |
 | ---------- | ---------------------------------------------------------------------------------------- |
-| $u,v$      | 영상 왼쪽 위에서 오른쪽과 아래로 잰 픽셀 좌표입니다.                                     |
+| $u,v$      | 이미지 왼쪽 위에서 오른쪽과 아래로 잰 픽셀 좌표입니다.                                   |
 | $x,y,z$    | 지도의 서남쪽 모서리에서 동쪽, 북쪽, 위쪽으로 잰 거리(m)입니다.                          |
 | $i,j$      | 지도의 왼쪽 아래부터 0으로 세는 열 번호와 행 번호입니다.                                 |
 | $r$        | 지도에서 한 칸의 한 변이 나타내는 거리입니다. 웹에서는 1 m, Nav2 지도에서는 0.1 m입니다. |
 | $D,\theta$ | 로봇에서 카트 중심까지의 평면 거리(m)와 정면에서 반시계 방향으로 잰 방위각(rad)입니다.   |
 | $w,N$      | 한 번에 작업할 수 있는 폭(m)과 구역을 덮는 작업 줄의 개수입니다.                         |
 
-### 영상의 세로 좌표를 뒤집는 이유
+### 이미지의 세로 좌표를 뒤집는 이유
 
-이 실습은 위에서 수직으로 내려다본 정사영 영상입니다. 100 px가 1 m에 해당합니다. 영상의 $v$는 아래로 커지므로, 영상 높이 700에서 $v$를 빼면 바닥에서 위로 잰 픽셀 수가 됩니다.
+이 실습은 위에서 수직으로 내려다본 정사영 이미지입니다. 100 px가 1 m에 해당합니다. 이미지의 $v$는 아래로 커지므로, 이미지 높이 700에서 $v$를 빼면 바닥에서 위로 잰 픽셀 수가 됩니다.
 
 $$
 x=\frac{u}{100},\qquad y=\frac{700-v}{100}.
@@ -153,7 +153,7 @@ PC에서는 [Coverage Server의 설정](https://docs.nav2.org/lyrical/configurat
 | [rclcpp](https://docs.ros.org/en/lyrical/p/rclcpp/)                                                                      | C++로 작성한 ROS 2 노드가 센서값 등을 주고받도록 돕습니다.                                   |
 | [Spatio-Temporal Voxel Layer](https://docs.nav2.org/lyrical/tutorials/general_tutorials/navigation2_with_stvl/)          | 장애물이 있는 공간을 작은 입체 칸으로 나누고 설정한 시간 규칙에 따라 오래된 관측을 지웁니다. |
 | [Non-Persistent Voxel Layer](https://docs.ros.org/en/lyrical/p/nonpersistent_voxel_layer/)                               | 갱신할 때마다 직전에 표시한 장애물 칸을 비우고 사용 가능한 관측으로 다시 채웁니다.           |
-| [Vision Msgs](https://docs.ros.org/en/lyrical/p/vision_msgs/)                                                            | 영상에서 검출한 물체의 종류와 경계 상자 등을 전달하는 메시지 형식을 정합니다.                |
+| [Vision Msgs](https://docs.ros.org/en/lyrical/p/vision_msgs/)                                                            | 이미지에서 검출한 물체의 종류와 경계 상자 등을 전달하는 메시지 형식을 정합니다.              |
 | [Radar Msgs](https://github.com/ros2-gbp/radar_msgs-release/blob/release/lyrical/radar_msgs/0.2.2-5/msg/RadarReturn.msg) | 레이더가 측정한 거리, 방향, 도플러 속도 등을 전달하는 메시지 형식을 정합니다.                |
 | [Perception PCL](https://github.com/ros-perception/perception_pcl)                                                       | ROS에서 Point Cloud 처리 라이브러리인 PCL을 사용할 수 있도록 연결합니다.                     |
 | [Perception Open3D](https://github.com/ros-perception/perception_open3d)                                                 | ROS와 Open3D가 서로의 3차원 데이터를 쓸 수 있도록 자료 형식을 변환합니다.                    |
@@ -241,13 +241,13 @@ Perception Open3D의 `open3d_conversions`까지 별도로 빌드해 환경에 �
 
 ### 이동 기록이 없을 때 지도 만들기
 
-경로 계획 서버와 관측 노드를 먼저 종료하세요. 두 예제가 동시에 로봇 위치를 보내면 기준 좌표가 서로 충돌합니다. [가상 센서 실행 순서](https://github.com/Kwangseok-Won/ai-robotics-study/tree/main/tools/opennav/ros)에 따라 컴퓨터 시계를 사용해 EKF와 SLAM Toolbox를 켠 다음 `ros` 폴더에서 `python3 synthetic.py`를 실행합니다.
+경로계획 서버와 관측 노드를 먼저 종료하세요. 두 예제가 동시에 로봇 위치를 보내면 기준 좌표가 서로 충돌합니다. [가상 센서 실행 순서](https://github.com/Kwangseok-Won/ai-robotics-study/tree/main/tools/opennav/ros)에 따라 컴퓨터 시계를 사용해 EKF와 SLAM Toolbox를 켠 다음 `ros` 폴더에서 `python3 synthetic.py`를 실행합니다.
 
 가상 로봇은 4초간 정지한 뒤 10초 동안 매초 0.15 m씩 직진해 총 1.5 m를 이동합니다. 카트를 뺀 창고에서 정면의 선반까지 잰 거리는 2.5 m에서 1 m로 줄어듭니다. [확장 칼만 필터(EKF)](/lessons/kalman-filter)는 바퀴의 전진 속도와 관성 센서의 회전 속도를 결합합니다. [SLAM Toolbox](/lessons/slam)는 이 이동 기록과 여러 시점의 레이저 스캔을 맞춰 지도를 만듭니다. 이때 시작점을 기준으로 추정한 좌표는 제공한 정적 지도의 절대 좌표와 다를 수 있습니다.
 
 이 조건에서 지도 저장 명령을 실행해 한 칸이 0.1 m인 가로 100칸, 세로 70칸의 지도를 얻었습니다. 지도의 크기가 같아도 선반에 가려서 센서가 보지 못한 곳은 미확인 영역으로 남습니다.
 
-기본 경로 계획은 ROS 2 Lyrical과 Nav2를 사용합니다. OpenNav Coverage와 Perception Open3D 연동은 각 패키지를 별도로 준비한 경우에 실행하세요. 웹 실습은 ROS 2 설치 없이 동작합니다.
+기본 경로계획은 ROS 2 Lyrical과 Nav2를 사용합니다. OpenNav Coverage와 Perception Open3D 연동은 각 패키지를 별도로 준비한 경우에 실행하세요. 웹 실습은 ROS 2 설치 없이 동작합니다.
 
 ## Python으로 직접 실행하기
 

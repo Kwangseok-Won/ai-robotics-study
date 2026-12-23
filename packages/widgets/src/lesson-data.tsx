@@ -51,7 +51,7 @@ function OpenData({ rows, ...options }: Props) {
       ),
     [rows, options.labels]
   )
-  if (!samples.length) return <div role="status">비교할 표본이 없습니다.</div>
+  if (!samples.length) return <div role="status">비교할 샘플이 없습니다.</div>
   return (
     <>
       <SampleReport samples={samples} {...options} />

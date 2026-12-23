@@ -216,16 +216,16 @@ function TopView({
         X
       </text>
       <text x={svgNum(labelEnd)} y={svgNum(planeY - 9)} textAnchor="end">
-        {num(disparity)} pixel
+        {num(disparity)} 픽셀
       </text>
       <text x={svgNum(c2[0] + 15)} y={svgNum((c2[1] + planeY) / 2)} dy="0.6em">
-        f = {STEREO_CAMERA.fx} pixel
+        f = {STEREO_CAMERA.fx} 픽셀
       </text>
       <text x={svgNum(scaleX - 6)} y={svgNum(x[1] - 6)} textAnchor="end">
         z = {num(depth)} m
       </text>
       <text x={svgNum(scaleX - 6)} y={svgNum(planeY + 15)} textAnchor="end">
-        영상면
+        이미지 평면
       </text>
       <text x={svgNum(c1[0] - 9)} y={svgNum(c1[1] + 14)} textAnchor="end">
         카메라 1
@@ -325,7 +325,7 @@ function ImageRows({ columns }: { columns: StereoColumns }) {
       className="rows"
       viewBox={svgViewBox(0, 0, ROWS_WIDTH, line + 24)}
       role="img"
-      aria-label={`두 image에서 점 X가 찍힌 가로 좌표입니다. u₁은 ${num(u[0])}, u₂는 ${num(u[1])}이고 차이는 ${num(disparity)} pixel입니다.`}
+      aria-label={`두 이미지에서 점 X가 찍힌 가로 좌표입니다. u₁은 ${num(u[0])}, u₂는 ${num(u[1])}이고 차이는 ${num(disparity)} 픽셀입니다.`}
       fontSize={FONT}
     >
       {ROW.y.map((y, i) => {
@@ -373,10 +373,10 @@ function ImageRows({ columns }: { columns: StereoColumns }) {
         u₂ = {num(u[1])}
       </text>
       <text x={rowX(STEREO_CAMERA.width)} y={ROW.y[0] - 5} textAnchor="end">
-        image 1
+        이미지 1
       </text>
       <text x={rowX(STEREO_CAMERA.width)} y={ROW.y[1] - 5} textAnchor="end">
-        image 2
+        이미지 2
       </text>
       <text x={center} y={ROW.y[1] + ROW.height + 14} textAnchor="middle">
         {STEREO_CAMERA.cx}
@@ -386,7 +386,7 @@ function ImageRows({ columns }: { columns: StereoColumns }) {
         y={svgNum(line + 17)}
         textAnchor="middle"
       >
-        u₁ − u₂ = {num(disparity)} pixel
+        u₁ − u₂ = {num(disparity)} 픽셀
       </text>
       <style jsx>{`
         .rows {
@@ -449,8 +449,8 @@ export function StereoTriangles() {
 
   return (
     <RebuiltFigure
-      label="두 카메라의 disparity와 깊이를 잇는 닮은 삼각형"
-      title="disparity와 깊이를 잇는 닮은 삼각형"
+      label="두 카메라의 시차와 깊이를 잇는 닮은 삼각형"
+      title="시차와 깊이를 잇는 닮은 삼각형"
       source={{
         name: "Foundations of Computer Vision 40.3.1절의 그림 40.5와 식 (40.1)",
         href: "https://visionbook.mit.edu/3d_scene_understanding_stereo.html#fig-stereo",
@@ -458,9 +458,9 @@ export function StereoTriangles() {
       note={
         <>
           교재의 그림은 점 X가 꼭짓점인 두 삼각형을 비교하고 수치는 없습니다.
-          여기서는 disparity가 밑변이 되도록 카메라 1에 작은 삼각형을
-          그렸습니다. 값은 이 수업의 계산 예입니다. 영상면은 {STEREO_CAMERA.fx}{" "}
-          pixel이 {PLANE} m가 되도록 확대했고, 세로는 가로보다 줄였습니다.
+          여기서는 시차가 밑변이 되도록 카메라 1에 작은 삼각형을 그렸습니다.
+          값은 이 수업의 계산 예입니다. 이미지 평면은 {STEREO_CAMERA.fx} 픽셀이{" "}
+          {PLANE} m가 되도록 확대했고, 세로는 가로보다 줄였습니다.
         </>
       }
     >
@@ -471,11 +471,11 @@ export function StereoTriangles() {
             baseline={baseline}
             depth={depth}
             disparity={disparity}
-            label={`두 카메라를 위에서 본 그림입니다. 카메라 사이의 거리는 ${num(baseline)} m, 점 X의 깊이는 ${num(depth)} m입니다. 점은 카메라 1의 영상면에서 가운데의 왼쪽 ${num(-offset[0])} pixel, 카메라 2의 영상면에서 왼쪽 ${num(-offset[1])} pixel에 찍힙니다. 두 값의 차이는 ${num(disparity)} pixel입니다.`}
+            label={`두 카메라를 위에서 본 그림입니다. 카메라 사이의 거리는 ${num(baseline)} m, 점 X의 깊이는 ${num(depth)} m입니다. 점은 카메라 1의 이미지 평면에서 가운데의 왼쪽 ${num(-offset[0])} 픽셀, 카메라 2의 이미지 평면에서 왼쪽 ${num(-offset[1])} 픽셀에 찍힙니다. 두 값의 차이는 ${num(disparity)} 픽셀입니다.`}
           />
           <p className="caption">
             점선은 카메라 2의 광선을 카메라 1로 평행하게 옮긴 선입니다. 파란
-            선과 주황 선의 길이는 영상의 가운데{" "}
+            선과 주황 선의 길이는 이미지의 가운데{" "}
             {`u\u00a0=\u00a0${STEREO_CAMERA.cx}`}
             에서 점까지의 거리입니다.
           </p>
@@ -492,7 +492,7 @@ export function StereoTriangles() {
             />
             <RangeField
               id={`${id}-baseline`}
-              label="baseline b"
+              label="기준선 b"
               value={baseline}
               {...STEREO_LIMITS.baseline}
               display={`${num(baseline)} m`}
@@ -508,7 +508,7 @@ export function StereoTriangles() {
             items={[
               {
                 term: "진한 삼각형의 (u₁ − u₂) : f",
-                value: `${num(disparity)} pixel : ${f} pixel`,
+                value: `${num(disparity)} 픽셀 : ${f} 픽셀`,
               },
               {
                 term: "옅은 삼각형의 b : z",

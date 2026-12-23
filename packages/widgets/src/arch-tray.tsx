@@ -278,7 +278,7 @@ export function ArchTray({ baseUrl }: { baseUrl?: string }) {
           mu,
           acceleration,
           onStep,
-          label: `쟁반 위의 돌 세 개를 물리 엔진으로 움직인 장면. ${fell === null ? "아치가 서 있습니다." : "아치가 무너졌습니다."}`,
+          label: `쟁반 위의 돌 세 개를 물리 엔진으로 움직인 Scene. ${fell === null ? "아치가 서 있습니다." : "아치가 무너졌습니다."}`,
         }}
       >
         <button type="button" className="go" onClick={() => reset(true)}>

@@ -20,7 +20,7 @@ description: AI 로보틱스 학습 노트의 구성과 읽는 방법을 안내�
 ## 수식 읽기와 복사
 
 각 수업의 목차에서 **수식과 기호 읽기**를 고르면 대표 식에 수를 넣어 계산하는 과정과 기호표를 볼 수 있습니다.
-같은 문자도 수업에 따라 뜻이 달라집니다. 예를 들어 $K$는 [카메라](/lessons/robot-vision#math-guide)에서는 초점 거리 등 카메라의 내부 설정을 담은 행렬(intrinsic matrix)을, [칼만 필터](/lessons/kalman-filter#math-guide)에서는 관측을 얼마나 반영할지 정하는 Kalman gain을 나타냅니다.
+같은 문자도 수업에 따라 뜻이 달라집니다. 예를 들어 $K$는 [카메라](/lessons/robot-vision#math-guide)에서는 초점거리 등 카메라의 내부 설정을 담은 행렬(intrinsic matrix)을, [칼만 필터](/lessons/kalman-filter#math-guide)에서는 관측을 얼마나 반영할지 정하는 Kalman gain을 나타냅니다.
 
 [수업 1](/lessons/forward-kinematics-3r)의 평면 로봇 팔에는 회전하는 joint가 세 개 있습니다.
 그림 4.1에서 링크를 따라가며 각도의 기준을 확인해 보십시오.
@@ -81,7 +81,7 @@ $$
 
 44개 수업에서 **평면도 → Babylon.js → CesiumJS** 순으로 보기를 바꿔 보세요. 평면도에서 오른쪽은 동쪽, 화면 위는 북쪽입니다. Babylon.js에서는 화면을 드래그해 옆에서도 살펴볼 수 있습니다.
 
-1. [3R 팔 수업](/lessons/forward-kinematics-3r#spatial)에서 둘째 joint의 각도를 45°로 맞춥니다. 주황색 점은 End-effector입니다. 보기를 바꿔도 동쪽 좌표는 1.4595 m, 북쪽 좌표는 1.3763 m입니다. 이 수업을 비롯한 42개 수업에는 공간 실습으로 바로 가는 `#spatial` 링크가 있습니다.
+1. [3R 팔 수업](/lessons/forward-kinematics-3r#spatial)에서 둘째 joint의 각도를 45°로 맞춥니다. 주황색 점은 End-effector입니다. 보기를 바꿔도 동쪽 좌표는 1.4595 m, 북쪽 좌표는 1.3763 m입니다. 이 수업을 비롯한 43개 수업에는 공간 실습으로 바로 가는 `#spatial` 링크가 있습니다.
 2. [점검 로봇 수업](/lessons/robot-digital-twin#views)의 공간 실습은 `#views`에서 열립니다. **10초**를 누르면 주황색 로봇이 출발점에서 동쪽으로 20 m, 북쪽으로 20 m 떨어진 곳에 있습니다. 로봇 정면의 화살표는 북쪽을 가리킵니다.
 
 CesiumJS에서 **지구 전체**를 누르면 가상 작업장의 원점이 표시됩니다. 모든 수업에서 원점은 동경 127°, 북위 37°, WGS84 타원체 높이 0 m입니다. 이 점에서 동쪽(E), 북쪽(N), 위쪽(U)을 양의 방향으로 삼고 좌표를 미터 단위로 표시합니다. 세 방향의 첫 글자를 따서 ENU 좌표계라고 부릅니다.
@@ -130,11 +130,11 @@ CesiumJS에서 **지구 전체**를 누르면 가상 작업장의 원점이 표�
 - [디지털 트윈으로 점검 로봇의 위치 읽기](/lessons/robot-digital-twin)
 - [Gazebo에서 잰 벽이 RViz에서 어긋나는 이유](/lessons/rviz-gazebo)
 - [카트가 보이지 않으면 지나가도 될까요?](/lessons/opennav) · Open Navigation, CloudCompare, CVAT
-- [OSQP는 두 번째 명령을 왜 바꿀까요?](/lessons/osqp) · 이차계획, ADMM, 이동 한도와 끝 조건
+- [OSQP는 두 번째 명령을 왜 바꿀까요?](/lessons/osqp) · 이차계획법, ADMM, 이동 한도와 끝 조건
 - [MuJoCo MPC는 왜 목표에서 더 먼 계획을 고를까요?](/lessons/mujoco-mpc) · Predictive Sampling, 보간, 물체가 밀린 뒤의 재계획
-- [자율주행차는 앞바퀴를 얼마나 돌릴까요?](/lessons/autoware) · Autoware, pure pursuit, 조향 지연, 마찰
+- [자율주행차는 앞바퀴를 얼마나 돌릴까요?](/lessons/autoware) · Autoware, Pure Pursuit, 조향 지연, 마찰
 - [라그랑주 역학으로 로봇 팔의 토크 구하기](/lessons/lagrangian-mechanics) · 운동에너지와 위치에너지, 코리올리 항, 작용
-- [해밀턴 역학으로 시뮬레이션의 에너지 확인하기](/lessons/hamiltonian-mechanics) · 에너지, 운동량, 오일러 적분, RK4
+- [해밀턴 역학으로 시뮬레이션의 에너지 확인하기](/lessons/hamiltonian-mechanics) · 에너지, 운동량, 오일러 방법, RK4
 - [오일러 경로와 해밀턴 경로로 순찰 길 정하기](/lessons/eulerian-path) · 중국인 우체부 문제, 신장 트리, 그레이 코드, 엔코더
 - [오일러 관점과 라그랑주 관점으로 흐름 읽기](/lessons/flow-descriptions) · 떠내려가는 로봇, 물질 도함수, 유선과 유맥선, optical flow
 - [CHOMP로 장애물에 부딪히는 경로 고치기](/lessons/chomp) · 궤적 최적화, 부호 있는 거리, 국소 최소점, MoveIt 2

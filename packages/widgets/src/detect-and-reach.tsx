@@ -243,9 +243,9 @@ export function DetectAndReach() {
 
   const shownPhi = Number((phi / DEG).toFixed(1))
   const reachNote = !kept
-    ? `conf ${det.conf.toFixed(4)} ≤ threshold ${threshold.toFixed(2)}. 이 box는 버려지므로 로봇은 이 물체를 모릅니다.`
+    ? `신뢰도 ${det.conf.toFixed(4)} ≤ 임계값 ${threshold.toFixed(2)}. 이 상자는 버려지므로 로봇은 이 물체를 모릅니다.`
     : !hit
-      ? "ray가 높이 h의 평면과 만나지 않습니다."
+      ? "광선이 높이 h의 평면과 만나지 않습니다."
       : !solution
         ? wristDistance > L1 + L2
           ? `|w| = ${fmt(wristDistance, 4)} m가 L1 + L2 = ${fmt(L1 + L2, 2)} m보다 커서 닿지 않습니다.`
@@ -255,7 +255,7 @@ export function DetectAndReach() {
   return (
     <figure
       className={`${expStyles.root} ${styles.root}`}
-      aria-label="YOLO box에서 로봇 팔의 joint 값까지 계산하는 실습"
+      aria-label="YOLO 상자에서 로봇 팔의 joint 값까지 계산하는 실습"
     >
       <div className={`${expStyles.layout} ${styles.layout}`}>
         <div className={styles.views}>
@@ -264,7 +264,7 @@ export function DetectAndReach() {
               className={styles.image}
               viewBox={`-4 -4 ${IMAGE_W + 8} ${IMAGE_H + 8}`}
               role="group"
-              aria-label={`카메라 image와 YOLO box ${visible.length}개. 고른 box는 ${labelOf(det)}입니다.`}
+              aria-label={`카메라 이미지와 YOLO 상자 ${visible.length}개. 고른 상자는 ${labelOf(det)}입니다.`}
             >
               <image
                 href={SCENE_IMAGE}
@@ -360,10 +360,10 @@ export function DetectAndReach() {
               </g>
             </svg>
             <figcaption>
-              MuJoCo가 그린 카메라 image(640 × 480 pixel)와 YOLO26s의 box. box를
-              누르면 그 box를 고릅니다. 십자는 고른 box의 중심입니다.
+              MuJoCo가 그린 카메라 이미지(640 × 480 픽셀)와 YOLO26s의 상자.
+              상자를 누르면 그 상자를 고릅니다. 십자는 고른 상자의 중심입니다.
               {showTruth &&
-                " 초록 점선은 정답 box, 초록 점은 정답 점을 투영한 pixel입니다."}
+                " 초록 점선은 정답 상자, 초록 점은 정답 점을 투영한 픽셀입니다."}
             </figcaption>
           </figure>
 
@@ -493,8 +493,8 @@ export function DetectAndReach() {
             </svg>
             <figcaption>
               위에서 본 탁자. 옅은 영역은 카메라에 보이는 탁자, 점선 고리는 지금
-              φ에서 End-effector가 닿는 범위입니다. 보라 점선이 box 중심의
-              ray입니다.
+              φ에서 End-effector가 닿는 범위입니다. 보라 점선이 상자 중심의
+              광선입니다.
             </figcaption>
           </figure>
         </div>
@@ -503,7 +503,7 @@ export function DetectAndReach() {
           <fieldset className={expStyles.controls}>
             <legend>YOLO 출력</legend>
             <div className={expStyles.control}>
-              <label htmlFor={`${id}-box`}>고른 box</label>
+              <label htmlFor={`${id}-box`}>고른 상자</label>
               <select
                 id={`${id}-box`}
                 className={styles.select}
@@ -521,7 +521,7 @@ export function DetectAndReach() {
             </div>
             <SliderRow
               id={`${id}-conf`}
-              label="conf threshold"
+              label="신뢰도 임계값"
               value={threshold}
               min={0.05}
               max={0.95}
@@ -529,12 +529,12 @@ export function DetectAndReach() {
               onChange={(v) => setThreshold(Number(v.toFixed(2)))}
             />
             <p className={styles.note}>
-              conf가 threshold보다 큰 box {visible.length}개가 남습니다.
+              신뢰도가 임계값보다 큰 상자 {visible.length}개가 남습니다.
             </p>
           </fieldset>
 
           <fieldset className={expStyles.controls}>
-            <legend>back-projection과 역기구학</legend>
+            <legend>역투영과 역기구학</legend>
             <SliderRow
               id={`${id}-h`}
               label="물체 높이 h (m)"
@@ -599,11 +599,12 @@ export function DetectAndReach() {
 
           <table className={expStyles.readout}>
             <caption>
-              고른 box: {det.name} (class {det.cls}, conf {det.conf.toFixed(4)})
+              고른 상자: {det.name} (클래스 {det.cls}, 신뢰도{" "}
+              {det.conf.toFixed(4)})
             </caption>
             <tbody>
               <tr>
-                <th scope="row">box (x1, y1, x2, y2)</th>
+                <th scope="row">상자 (x1, y1, x2, y2)</th>
                 <td>{fmtVec(det.box, 2)}</td>
               </tr>
               <tr>
@@ -681,7 +682,7 @@ export function DetectAndReach() {
               {showTruth && truth && (
                 <>
                   <tr>
-                    <th scope="row">정답 box와의 IoU</th>
+                    <th scope="row">정답 상자와의 IoU</th>
                     <td>{fmt(iou!, 3)}</td>
                   </tr>
                   <tr>
@@ -699,7 +700,7 @@ export function DetectAndReach() {
           <p className={expStyles.formula}>
             {hit
               ? `t = (h − p_z)/d_z = (${fmt(height, 3)} − ${fmt(CAMERA[2], 3)})/(${fmt(ray.direction[2], 4)}) = ${fmt(hit.t, 4)} m`
-              : "d_z ≥ 0이면 ray가 아래 평면과 만나지 않습니다."}
+              : "d_z ≥ 0이면 광선이 아래 평면과 만나지 않습니다."}
           </p>
         </div>
       </div>

@@ -261,7 +261,7 @@ export function OsqpLab({ baseUrl = "/" }: { baseUrl?: string }) {
                 <Plan {...{ trace, step, hard, limit, solution }} />
                 <div className={styles.key}>
                   <span>반복 후보</span>
-                  <span>사영한 두 값</span>
+                  <span>투영한 두 값</span>
                   {solution && <span>최적점</span>}
                 </div>
                 <div className={styles.explain}>
@@ -308,7 +308,7 @@ export function OsqpLab({ baseUrl = "/" }: { baseUrl?: string }) {
                 <b>{pair(row.x)}</b>
               </div>
               <div>
-                <span>사영 z</span>
+                <span>투영 z</span>
                 <b>
                   {step === 0 ? "초기값 " : ""}
                   {pair(row.z)}
@@ -329,8 +329,8 @@ export function OsqpLab({ baseUrl = "/" }: { baseUrl?: string }) {
                 : step === 0
                   ? "세 벡터를 모두 0으로 놓았습니다. 한 단계씩 계산해 보세요."
                   : hard
-                    ? "사영의 세 번째 값은 두 입력의 합이 맞춰야 할 값입니다. 앞의 두 값이 아직 이 합을 만족하지 않을 수 있습니다."
-                    : "후보가 한도를 벗어나도 사영한 값은 한도 안에 있습니다. 두 잔차가 함께 작아지는지 확인하세요."}
+                    ? "투영의 세 번째 값은 두 입력의 합이 맞춰야 할 값입니다. 앞의 두 값이 아직 이 합을 만족하지 않을 수 있습니다."
+                    : "후보가 한도를 벗어나도 투영한 값은 한도 안에 있습니다. 두 잔차가 함께 작아지는지 확인하세요."}
             </div>
           </div>
         </div>

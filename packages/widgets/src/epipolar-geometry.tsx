@@ -159,7 +159,7 @@ export function EpipolarGeometry() {
   return (
     <figure
       className={`${expStyles.root} ${styles.root}`}
-      aria-label="두 카메라의 epipolar geometry 실습"
+      aria-label="두 카메라의 에피폴라 기하 실습"
     >
       <div className={expStyles.layout}>
         <div className={styles.views}>
@@ -219,7 +219,7 @@ export function EpipolarGeometry() {
               </text>
             </svg>
             <figcaption>
-              위에서 본 바닥. 파란 선은 x₁을 지나는 카메라 1의 ray입니다.
+              위에서 본 바닥. 파란 선은 x₁을 지나는 카메라 1의 광선입니다.
             </figcaption>
           </figure>
 
@@ -228,7 +228,7 @@ export function EpipolarGeometry() {
               className={`${styles.image} ${styles.draggable}`}
               viewBox={`-4 -4 ${IMAGE_W + 8} ${IMAGE_H + 8}`}
               role="img"
-              aria-label={`카메라 1의 image. x₁은 ${fmtPair(x1)}입니다. 끌어서 옮길 수 있습니다.`}
+              aria-label={`카메라 1의 이미지. x₁은 ${fmtPair(x1)}입니다. 끌어서 옮길 수 있습니다.`}
               onPointerDown={(event) => {
                 event.currentTarget.setPointerCapture(event.pointerId)
                 dragging.current = true
@@ -266,7 +266,7 @@ export function EpipolarGeometry() {
                 </text>
               </ImageFrame>
             </svg>
-            <figcaption>카메라 1의 image. 점 x₁을 끌어서 옮깁니다.</figcaption>
+            <figcaption>카메라 1의 이미지. 점 x₁을 끌어서 옮깁니다.</figcaption>
           </figure>
 
           <figure className={styles.view}>
@@ -274,7 +274,7 @@ export function EpipolarGeometry() {
               className={styles.image}
               viewBox={`-4 -4 ${IMAGE_W + 8} ${IMAGE_H + 8}`}
               role="img"
-              aria-label={`카메라 2의 image. epipolar line ${lineVisible2 ? "이 보입니다" : "이 image 밖에 있습니다"}. x₂는 ${x2 ? fmtPair(x2) : "카메라 뒤"}입니다.`}
+              aria-label={`카메라 2의 이미지. 에피폴라 선${lineVisible2 ? "이 보입니다" : "이 이미지 밖에 있습니다"}. x₂는 ${x2 ? fmtPair(x2) : "카메라 뒤"}입니다.`}
             >
               <ImageFrame clipId={clip2}>
                 {lineVisible2 && (
@@ -309,7 +309,7 @@ export function EpipolarGeometry() {
               </ImageFrame>
             </svg>
             <figcaption>
-              카메라 2의 image. 보라색 선이 epipolar line l₂ = F x₁이고, 옅은
+              카메라 2의 이미지. 보라색 선이 에피폴라 선 l₂ = F x₁이고, 옅은
               빨간 띠는 깊이를 바꿀 때 x₂가 지나는 자리입니다.
             </figcaption>
           </figure>
@@ -320,7 +320,7 @@ export function EpipolarGeometry() {
             <legend>점 X</legend>
             <SliderRow
               id={`${id}-u1`}
-              label="x₁의 u (pixel)"
+              label="x₁의 u (픽셀)"
               value={u1}
               min={0}
               max={IMAGE_W}
@@ -329,7 +329,7 @@ export function EpipolarGeometry() {
             />
             <SliderRow
               id={`${id}-v1`}
-              label="x₁의 v (pixel)"
+              label="x₁의 v (픽셀)"
               value={v1}
               min={0}
               max={IMAGE_H}
@@ -383,7 +383,7 @@ export function EpipolarGeometry() {
           </fieldset>
 
           <table className={expStyles.readout}>
-            <caption>대응하는 두 점과 epipolar 조건</caption>
+            <caption>대응하는 두 점과 에피폴라 조건</caption>
             <tbody>
               <tr>
                 <th scope="row">
@@ -398,10 +398,10 @@ export function EpipolarGeometry() {
                 <td>{fmtVec(xc2, 3)}</td>
               </tr>
               <tr>
-                <th scope="row">x₂ (pixel)</th>
+                <th scope="row">x₂ (픽셀)</th>
                 <td>
                   {x2 ? fmtPair(x2) : "카메라 2 뒤"}
-                  {x2 && !inImage(x2) ? " (image 밖)" : ""}
+                  {x2 && !inImage(x2) ? " (이미지 밖)" : ""}
                 </td>
               </tr>
               <tr>
@@ -415,13 +415,11 @@ export function EpipolarGeometry() {
               <tr>
                 <th scope="row">x₂에서 l₂까지</th>
                 <td>
-                  {distance === null
-                    ? "없음"
-                    : `${fmtResidual(distance)} pixel`}
+                  {distance === null ? "없음" : `${fmtResidual(distance)} 픽셀`}
                 </td>
               </tr>
               <tr>
-                <th scope="row">epipole e₁, e₂</th>
+                <th scope="row">에피폴 e₁, e₂</th>
                 <td>
                   {e1 ? fmtPair(e1) : "무한히 먼 점"},{" "}
                   {e2 ? fmtPair(e2) : "무한히 먼 점"}
@@ -431,7 +429,7 @@ export function EpipolarGeometry() {
                 <tr>
                   <th scope="row">u₁ − u₂, f b / (u₁ − u₂)</th>
                   <td>
-                    {fmt(disparity, 2)} pixel,{" "}
+                    {fmt(disparity, 2)} 픽셀,{" "}
                     {fmt((F_PIXELS * baseline) / disparity, 3)} m
                   </td>
                 </tr>

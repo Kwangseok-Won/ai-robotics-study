@@ -23,14 +23,14 @@ const estimated = { label: "추정 위치", unit: "m" }
 const absoluteError = { label: "절대 오차", unit: "m" }
 const reports = {
   start: {
-    title: "어디서 출발하면 가중평균과 실제 위치가 가장 다를까요?",
+    title: "어디서 출발하면 가중 평균과 실제 위치가 가장 다를까요?",
     description:
       "이동 거리는 1 m입니다. 벽까지의 거리도 함께 쓰면 같은 출발 위치에서 오차가 어떻게 바뀌는지 비교하세요.",
     columns: [
       { label: "출발", unit: "m", digits: 0 },
       absoluteError,
       actual,
-      { label: "가중평균", unit: "m" },
+      { label: "가중 평균", unit: "m" },
       { label: "랜드마크까지", unit: "m" },
       { label: "최대 가중치", unit: "%", digits: 2 },
     ],
@@ -249,7 +249,7 @@ export default function Observations({
             <div>
               랜드마크까지 {fmt(r.z)} m · 왼쪽 벽까지 {fmt(r.wall)} m
             </div>
-            <div>가중평균 {fmt(r.estimate)} m</div>
+            <div>가중 평균 {fmt(r.estimate)} m</div>
             <div>
               최대 가중치 {fmt(r.peak * 100)}% · {r.best.join(" m, ")} m
             </div>

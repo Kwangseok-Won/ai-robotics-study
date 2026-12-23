@@ -53,7 +53,7 @@ $$
 
 > A graph consists of a collection of nodes N and a collection of edges E, where each edge e connects two nodes.
 
-운동 계획에서 노드(node)는 보통 형상 하나를 나타냅니다.
+모션 플래닝에서 노드(node)는 보통 형상 하나를 나타냅니다.
 $N$은 노드 전체의 집합, $E$는 엣지 전체의 집합입니다. $e$는 그중 엣지 하나입니다.
 두 노드 사이의 엣지는 장애물을 파고들지 않고 한 형상에서 다른 형상으로 움직일 수 있다는 뜻입니다.
 엣지마다 양의 비용이 붙은 그래프를 가중 그래프(weighted graph)라고 합니다(364쪽).
@@ -387,8 +387,8 @@ wavefront의 점수는 자유 격자점만 지나 4방향으로 센 가장 짧�
 [가상 포텐셜 필드 실습](/lessons/virtual-potential-fields)에서 두 원 사이에 길이 있는데도 로봇이 멈추는 지점을 찾아 보십시오.
 걸음 수, 실제 거리, 이웃의 평균을 적은 세 지도에서 로봇이 가는 길은 [거리 지도 실습](/lessons/harmonic-potential#distance-maps)에서 비교합니다.
 
-영문 위키백과의 [Distance transform](https://en.wikipedia.org/w/index.php?title=Distance_transform&oldid=1330308298) 문서는 거리 변환을 image의 pixel마다 가장 가까운 장애물 pixel까지의 거리를 적은 지도라고 정의합니다.
-쓰는 메트릭에 따라 맨해튼, 유클리드, 체비쇼프 거리 변환이라고 부르고, 쓰임으로 로봇의 운동 계획과 경로 찾기를 듭니다.
+영문 위키백과의 [Distance transform](https://en.wikipedia.org/w/index.php?title=Distance_transform&oldid=1330308298) 문서는 거리 변환을 이미지(image)의 픽셀(pixel)마다 가장 가까운 장애물 픽셀까지의 거리를 적은 지도라고 정의합니다.
+쓰는 메트릭에 따라 맨해튼, 유클리드, 체비쇼프 거리 변환이라고 부르고, 쓰임으로 로봇의 모션 플래닝과 경로 찾기를 듭니다.
 같은 문서는 격자에서 정확한 유클리드 거리 변환을 구하려면 따로 처리할 것이 있다고 씁니다.
 
 두 지도는 0인 곳과 거리를 재는 길이 다릅니다.
@@ -969,7 +969,7 @@ B를 꺼내면 A의 비용이 5가 되고, A를 꺼내면 G의 비용이 7이 �
 Illinois ECE 470 [20강](https://publish.illinois.edu/ece470-intro-robotics/files/2026/11/ECE470FA26Lec20.pdf)은 2R 로봇 팔의 C-Space 장애물에서 격자 A*까지 이 수업과 같은 흐름입니다.
 11번 슬라이드는 토러스 격자의 엣지 비용, 13번은 토러스에서 잰 휴리스틱, 14번은 다시 여는 A*입니다.
 18번 슬라이드는 $72 \times 72$ 격자에서 $h = 0$이면 노드 3891개, 목표까지의 각도 차이의 크기를 휴리스틱으로 쓰면 1009개를 확장하고, 두 경우 모두 같은 4.30 rad의 경로를 찾는다고 보여 줍니다.
-[21강](https://publish.illinois.edu/ece470-intro-robotics/files/2026/11/ECE470FA26Lec21.pdf)은 차원이 높아 격자를 쓰기 어려울 때의 표본 기반 계획(sampling methods)과 포텐셜 함수를 다룹니다.
+[21강](https://publish.illinois.edu/ece470-intro-robotics/files/2026/11/ECE470FA26Lec21.pdf)은 차원이 높아 격자를 쓰기 어려울 때의 샘플링 기반 계획(sampling methods)과 포텐셜 함수를 다룹니다.
 
 WPI RBE 550의 [L07 슬라이드](https://users.wpi.edu/~zli11/teaching/rbe550_2018/LectureSlide_PDF/L07-DiscretePlanning.pdf)(2018년 봄) 38쪽과 41\~43쪽은 다익스트라 알고리즘, 휴리스틱만 보는 greedy best-first search, A\*를 차례로 비교합니다.
 44쪽의 허용성 정의에는 틀린 곳이 있어서 이 수업은 인용하지 않습니다. 자세한 내용은 [참고 자료 명단](/lessons/sources)에 있습니다.

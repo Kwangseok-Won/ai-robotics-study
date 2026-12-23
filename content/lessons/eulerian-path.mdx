@@ -177,7 +177,7 @@ T자 갈림길의 차수는 3입니다. 그래서 건물에는 홀수인 갈림�
 
 ## 실습 6. 구간의 경계에 걸린 엔코더
 
-해밀턴 회로는 로봇 팔 속의 센서에도 숨어 있습니다. 로봇 팔은 [joint마다 달린 엔코더(encoder)](https://hades.mech.northwestern.edu/images/7/7f/MR.pdf#page=322)로 joint 각도를 잽니다. 절대 엔코더(absolute encoder)는 무늬가 그려진 원판을 센서로 읽어 각도를 바로 압니다. 실습의 원판은 45°씩 여덟 구간으로 나뉘고, 구간마다 0과 1로 된 세 자리 코드가 적혀 있습니다. 센서 세 개가 안쪽, 가운데, 바깥쪽 자리를 하나씩 읽습니다. 알아보기 쉽게 원판을 고정하고 센서를 팔에 달았습니다.
+해밀턴 회로는 로봇 팔 속의 센서에도 숨어 있습니다. 로봇 팔은 [joint마다 달린 엔코더(encoder)](https://hades.mech.northwestern.edu/images/7/7f/MR.pdf#page=322)로 joint 각도를 잽니다. 절대형 엔코더(absolute encoder)는 무늬가 그려진 원판을 센서로 읽어 각도를 바로 압니다. 실습의 원판은 45°씩 여덟 구간으로 나뉘고, 구간마다 0과 1로 된 세 자리 코드가 적혀 있습니다. 센서 세 개가 안쪽, 가운데, 바깥쪽 자리를 하나씩 읽습니다. 알아보기 쉽게 원판을 고정하고 센서를 팔에 달았습니다.
 
 1. 로봇 팔은 180°에 있습니다. 3번 구간의 011과 4번 구간의 100이 만나는 경계입니다. 경계에 걸린 센서는 0과 1 가운데 어느 쪽으로도 읽힙니다. 처음에는 **읽은 코드**가 011이고 **각도 오차**는 22.5°입니다.
 2. **안쪽** 센서를 누릅니다. 안쪽만 먼저 1로 바뀌어 111로 읽힙니다. 엔코더는 팔이 337.5°에 있다고 말합니다. 각도 오차는 157.5°이고, 0.5 m 팔의 끝은 실제 위치에서 0.98 m 떨어진 곳으로 계산됩니다.
@@ -487,7 +487,7 @@ end
 mprintf("shortest patrol %d m\n", total + best);
 ```
 
-GNU Octave 8.4.0과 Scilab 2024.0.0에서 같은 결과가 나옵니다.
+GNU Octave 11.3.0과 Scilab 2026.1.0에서 같은 결과가 나옵니다.
 
 ```text output="both"
 all corridors 86 m
@@ -563,6 +563,6 @@ $20-1=19$곳을 잇습니다. 길은 $4ND=4\times20\times0.25=20$ m입니다. �
 - [Applied Discrete Structures 9.4절](<https://math.libretexts.org/Bookshelves/Combinatorics_and_Discrete_Mathematics/Applied_Discrete_Structures_(Doerr_and_Levasseur)/09%3A_Graph_Theory/9.04%3A_Traversals-_Eulerian_and_Hamiltonian_Graphs>). 오일러 정리의 증명과 그레이 코드 다이얼을 참고했습니다. 연습문제 2는 한붓그리기 문제입니다. 연습문제 9는 리그전(round-robin tournament)의 결과를 나타낸 그래프에 언제나 해밀턴 회로가 있음을 보이라고 합니다. 언제나 있는 것은 해밀턴 경로입니다. 같은 쪽의 답도 경로만 증명합니다.
 - [Modern Robotics 10.2.3절 강의 영상](https://modernrobotics.northwestern.edu/nu-gm-book-resource/10-2-3-graphs-and-trees/). 로봇이 움직일 수 있는 공간을 그래프로 나타내는 방법을 설명합니다. 영상의 트리는 뿌리 노드에서 뻗어 나가는, 방향이 있는 그래프입니다. 이 수업의 트리에는 방향이 없습니다.
 - [영문 위키백과, Gray code](https://en.wikipedia.org/w/index.php?title=Gray_code&oldid=1390039053). 그레이 코드를 만들고 되돌리는 계산을 확인했습니다.
-- [MIT 2.12 Introduction to Robotics 2장](https://ocw.mit.edu/courses/2-12-introduction-to-robotics-fall-2005/9158f91fc935aae58345446fc110f6e7_chapter2.pdf#page=14) 14\~16쪽. 엔코더의 구조와 절대 엔코더가 필요한 까닭을 설명합니다.
+- [MIT 2.12 Introduction to Robotics 2장](https://ocw.mit.edu/courses/2-12-introduction-to-robotics-fall-2005/9158f91fc935aae58345446fc110f6e7_chapter2.pdf#page=14) 14\~16쪽. 엔코더의 구조와 절대형 엔코더가 필요한 까닭을 설명합니다.
 
 Euler와 Hamilton의 이름은 [오일러-라그랑주 방정식](/lessons/lagrangian-mechanics#same-names)과 [해밀턴 역학](/lessons/hamiltonian-mechanics)에도 나옵니다. 같은 사람의 이름을 땄지만 내용은 서로 다릅니다.

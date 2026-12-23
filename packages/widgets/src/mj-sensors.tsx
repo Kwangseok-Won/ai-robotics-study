@@ -53,7 +53,7 @@ function Camera({ mj }: { mj: MainModule }) {
         className="mj-plot"
         viewBox="0 0 340 278"
         role="img"
-        aria-label={`카메라가 본 공의 중심 ${pixel(measured)} pixel. 옆에서 본 깊이 ${depth} m.`}
+        aria-label={`카메라가 본 공의 중심 ${pixel(measured)} 픽셀. 옆에서 본 깊이 ${depth} m.`}
       >
         <rect width="340" height="278" rx="12" fill="white" />
         <g stroke="#bbd0e4">
@@ -65,7 +65,7 @@ function Camera({ mj }: { mj: MainModule }) {
         </g>
         <g fontSize="14" fill={ink}>
           <text x="10" y="30">
-            영상
+            이미지
           </text>
           <text x="10" y="195">
             옆모습
@@ -129,18 +129,18 @@ function Camera({ mj }: { mj: MainModule }) {
         </label>
       </div>
       <div className="mj-readout" aria-live="polite">
-        <div style={{ color: blue }}>● MuJoCo {pixel(measured)} pixel</div>
-        <div style={{ color: orange }}>○ 투영식 {pixel(expected)} pixel</div>
+        <div style={{ color: blue }}>● MuJoCo {pixel(measured)} 픽셀</div>
+        <div style={{ color: orange }}>○ 투영식 {pixel(expected)} 픽셀</div>
         <div>
           월드 좌표 ({point.map((x) => Number(x.toFixed(4))).join(", ")}) m
         </div>
       </div>
       <LessonData
-        title="깊이에 따라 영상의 가로 좌표 u가 어떻게 달라질까요?"
+        title="깊이에 따라 이미지의 가로 좌표 u가 어떻게 달라질까요?"
         description={
           ray
-            ? "카메라에서 공을 향하는 방향을 고정합니다. 깊이가 달라도 같은 pixel에 찍힙니다."
-            : "공의 월드 좌표 y와 z를 고정합니다. 깊이가 커질수록 u는 영상 중심에 가까워집니다."
+            ? "카메라에서 공을 향하는 방향을 고정합니다. 깊이가 달라도 같은 픽셀에 찍힙니다."
+            : "공의 월드 좌표 y와 z를 고정합니다. 깊이가 커질수록 u는 이미지 중심에 가까워집니다."
         }
         columns={cameraColumns}
         rows={sweep.rows}

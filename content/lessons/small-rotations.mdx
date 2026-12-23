@@ -384,7 +384,7 @@ for steps in (36, 360, 3600):
 
 ## GNU Octave와 Scilab으로 확인하기
 
-3차원 보기의 좌표계를 행렬로 계산합니다. `simple`은 $I+[\hat\omega]d$이고 `exact`는 교재의 [식 (3.51)](https://hades.mech.northwestern.edu/images/7/7f/MR.pdf#page=102), 로드리게스 공식입니다. 마지막 부분은 어긋난 행렬에서 가장 가까운 회전행렬을 SVD(singular value decomposition)로 찾습니다. 이렇게 고치는 일을 직교화라고 합니다.
+3차원 보기의 좌표계를 행렬로 계산합니다. `simple`은 $I+[\hat\omega]d$이고 `exact`는 교재의 [식 (3.51)](https://hades.mech.northwestern.edu/images/7/7f/MR.pdf#page=102), 로드리게스 공식입니다. 마지막 부분은 어긋난 행렬에서 가장 가까운 회전행렬을 특이값 분해(singular value decomposition, SVD)로 찾습니다. 이렇게 고치는 일을 직교화라고 합니다.
 
 ```matlab title="content/lessons/code/small-rotations.m"
 % Turn a frame once about a slanted axis in small steps.

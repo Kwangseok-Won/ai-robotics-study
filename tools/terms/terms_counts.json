@@ -1103,15 +1103,14 @@
   },
   "pose": {
    "자세": {
-    "total": 351,
+    "total": 273,
     "by_source": {
-     "robot-sw-engineer-exam": 71,
-     "dl-computer-vision": 30,
-     "python-ecosystem": 10,
-     "dl-bible-representation-learning": 22,
-     "robotics-tag": 113,
-     "jinyongjeong-blog": 14,
-     "techrraforming": 91
+     "robot-sw-engineer-exam": 67,
+     "dl-computer-vision": 2,
+     "python-ecosystem": 3,
+     "dl-bible-representation-learning": 2,
+     "robotics-tag": 110,
+     "techrraforming": 89
     },
     "examples": [
      "https://wikidocs.net/475923",
@@ -2218,16 +2217,15 @@
     ]
    },
    "정점": {
-    "total": 25,
+    "total": 21,
     "by_source": {
-     "robot-sw-engineer-exam": 1,
      "python-ecosystem": 2,
      "dl-bible-representation-learning": 1,
-     "techrraforming": 21
+     "techrraforming": 18
     },
     "examples": [
-     "https://wikidocs.net/475920",
-     "https://wikidocs.net/345070"
+     "https://wikidocs.net/345070",
+     "https://wikidocs.net/237265"
     ]
    }
   },
@@ -3235,6 +3233,15 @@
    }
   },
   "Lagrange multiplier": {
+   "라그랑지 곱수": {
+    "total": 8,
+    "by_source": {
+     "deep-campus": 8
+    },
+    "examples": [
+     "https://pasus.tistory.com/m/35"
+    ]
+   },
    "Lagrange multiplier": {
     "total": 1,
     "by_source": {
@@ -3634,16 +3641,15 @@
   },
   "vertex (graph)": {
    "정점": {
-    "total": 25,
+    "total": 21,
     "by_source": {
-     "robot-sw-engineer-exam": 1,
      "python-ecosystem": 2,
      "dl-bible-representation-learning": 1,
-     "techrraforming": 21
+     "techrraforming": 18
     },
     "examples": [
-     "https://wikidocs.net/475920",
-     "https://wikidocs.net/345070"
+     "https://wikidocs.net/345070",
+     "https://wikidocs.net/237265"
     ]
    },
    "vertex": {
@@ -4136,6 +4142,16 @@
      "https://wikidocs.net/192159"
     ]
    },
+   "로컬 최소값": {
+    "total": 2,
+    "by_source": {
+     "dl-bible-representation-learning": 2
+    },
+    "examples": [
+     "https://wikidocs.net/202069",
+     "https://wikidocs.net/192159"
+    ]
+   },
    "지역 최적": {
     "total": 2,
     "by_source": {
@@ -4144,6 +4160,24 @@
     "examples": [
      "https://ttlab.hopto.org/blog/culture/2026-05-15-robotics-development-ros2-2026-nav2-moveit-isaac-sim-mujoco-lerobot-deep-dive",
      "https://ttlab.hopto.org/blog/ai/2026-03-17-robotics-ai-complete-guide"
+    ]
+   },
+   "극소값": {
+    "total": 2,
+    "by_source": {
+     "jinyongjeong-blog": 2
+    },
+    "examples": [
+     "https://jinyongjeong.github.io/2017/02/26/lec12_Least_square/"
+    ]
+   },
+   "지역 최소": {
+    "total": 1,
+    "by_source": {
+     "techrraforming": 1
+    },
+    "examples": [
+     "https://www.techrraforming.com/lectures/path-planning/rrt-sampling"
     ]
    },
    "local minimum": {
@@ -4833,6 +4867,26 @@
    }
   },
   "static equilibrium": {},
+  "equilibrium point": {
+   "평형점": {
+    "total": 11,
+    "by_source": {
+     "techrraforming": 11
+    },
+    "examples": [
+     "https://www.techrraforming.com/lectures/nonlinear-control/equilibria-linearization-limits"
+    ]
+   },
+   "equilibrium point": {
+    "total": 1,
+    "by_source": {
+     "dl-bible-representation-learning": 1
+    },
+    "examples": [
+     "https://wikidocs.net/202069"
+    ]
+   }
+  },
   "equilibrium (any use of 평형)": {
    "평형": {
     "total": 32,
@@ -5523,6 +5577,17 @@
      "https://wikidocs.net/227745"
     ]
    },
+   "진행방향": {
+    "total": 4,
+    "by_source": {
+     "dl-computer-vision": 1,
+     "jinyongjeong-blog": 3
+    },
+    "examples": [
+     "https://wikidocs.net/152765",
+     "https://jinyongjeong.github.io/2017/02/14/lec02_motion_observation_model/"
+    ]
+   },
    "진행 방향": {
     "total": 3,
     "by_source": {
@@ -5838,6 +5903,33 @@
     "examples": [
      "https://wikidocs.net/350805",
      "https://wikidocs.net/350806"
+    ]
+   }
+  },
+  "bias (of a sensor)": {
+   "bias": {
+    "total": 57,
+    "by_source": {
+     "robot-sw-engineer-exam": 1,
+     "dl-computer-vision": 16,
+     "dl-bible-representation-learning": 36,
+     "techrraforming": 4
+    },
+    "examples": [
+     "https://wikidocs.net/475955",
+     "https://wikidocs.net/152774"
+    ]
+   },
+   "바이어스": {
+    "total": 8,
+    "by_source": {
+     "robot-sw-engineer-exam": 3,
+     "dl-computer-vision": 1,
+     "techrraforming": 4
+    },
+    "examples": [
+     "https://wikidocs.net/475957",
+     "https://wikidocs.net/475926"
     ]
    }
   },
@@ -6768,6 +6860,26 @@
      "https://wikidocs.net/475955",
      "https://wikidocs.net/230336"
     ]
+   },
+   "왕복 시간": {
+    "total": 4,
+    "by_source": {
+     "robot-sw-engineer-exam": 3,
+     "robotics-tag": 1
+    },
+    "examples": [
+     "https://wikidocs.net/475954",
+     "https://wikidocs.net/475926"
+    ]
+   },
+   "왕복시간": {
+    "total": 2,
+    "by_source": {
+     "robotics-tag": 2
+    },
+    "examples": [
+     "https://ttlab.hopto.org/blog/ai-papers/2026-06-29-robot-perception-3d-slam"
+    ]
    }
   },
   "drone": {
@@ -6885,37 +6997,6 @@
     ]
    }
   },
-  "pinhole camera": {
-   "핀홀": {
-    "total": 10,
-    "by_source": {
-     "jinyongjeong-blog": 9,
-     "techrraforming": 1
-    },
-    "examples": [
-     "https://jinyongjeong.github.io/2020/06/19/SLAM-Opencv-Camera-model-%EC%A0%95%EB%A6%AC/",
-     "https://jinyongjeong.github.io/2020/06/15/Camera_and_distortion_model/"
-    ]
-   },
-   "바늘구멍": {
-    "total": 1,
-    "by_source": {
-     "robot-sw-engineer-exam": 1
-    },
-    "examples": [
-     "https://wikidocs.net/475926"
-    ]
-   },
-   "pin-hole": {
-    "total": 1,
-    "by_source": {
-     "jinyongjeong-blog": 1
-    },
-    "examples": [
-     "https://jinyongjeong.github.io/2020/06/15/Camera_and_distortion_model/"
-    ]
-   }
-  },
   "field of view": {
    "화각": {
     "total": 7,
@@ -6937,6 +7018,3189 @@
     "examples": [
      "https://wikidocs.net/148875",
      "https://ttlab.hopto.org/blog/culture/2026-04-15-tech-landscape-2026-llm-agents-physical-ai-robotics-bci-quantum-ar-vr-crispr-energy-governance-deep-dive-guide-2025"
+    ]
+   }
+  },
+  "least squares": {
+   "최소제곱": {
+    "total": 26,
+    "by_source": {
+     "robot-sw-engineer-exam": 4,
+     "techrraforming": 22
+    },
+    "examples": [
+     "https://wikidocs.net/475939",
+     "https://wikidocs.net/475940"
+    ]
+   },
+   "최소자승": {
+    "total": 22,
+    "by_source": {
+     "robotics-tag": 16,
+     "techrraforming": 6
+    },
+    "examples": [
+     "https://ttlab.hopto.org/blog/electronics/2026-08-02-inverse-kinematics-explained",
+     "https://ttlab.hopto.org/blog/electronics/2026-08-02-math-you-need-for-robotics"
+    ]
+   },
+   "최소 제곱": {
+    "total": 8,
+    "by_source": {
+     "dl-bible-representation-learning": 8
+    },
+    "examples": [
+     "https://wikidocs.net/202070",
+     "https://wikidocs.net/192160"
+    ]
+   },
+   "Least Squares": {
+    "total": 6,
+    "by_source": {
+     "python-ecosystem": 1,
+     "dl-bible-representation-learning": 3,
+     "jinyongjeong-blog": 1,
+     "techrraforming": 1
+    },
+    "examples": [
+     "https://wikidocs.net/230300",
+     "https://wikidocs.net/192160"
+    ]
+   },
+   "least squares": {
+    "total": 4,
+    "by_source": {
+     "dl-bible-representation-learning": 4
+    },
+    "examples": [
+     "https://wikidocs.net/192160"
+    ]
+   },
+   "Least squares": {
+    "total": 2,
+    "by_source": {
+     "dl-bible-representation-learning": 2
+    },
+    "examples": [
+     "https://wikidocs.net/202069",
+     "https://wikidocs.net/192160"
+    ]
+   },
+   "Least-squares": {
+    "total": 2,
+    "by_source": {
+     "dl-bible-representation-learning": 2
+    },
+    "examples": [
+     "https://wikidocs.net/192160"
+    ]
+   },
+   "최소자승법": {
+    "total": 1,
+    "by_source": {
+     "jinyongjeong-blog": 1
+    },
+    "examples": [
+     "https://jinyongjeong.github.io/2017/02/26/lec12_Least_square/"
+    ]
+   }
+  },
+  "residual": {
+   "잔차": {
+    "total": 52,
+    "by_source": {
+     "python-ecosystem": 1,
+     "dl-computer-vision": 4,
+     "techrraforming": 47
+    },
+    "examples": [
+     "https://wikidocs.net/230300",
+     "https://wikidocs.net/137253"
+    ]
+   },
+   "residual": {
+    "total": 48,
+    "by_source": {
+     "dl-computer-vision": 2,
+     "dl-bible-representation-learning": 46
+    },
+    "examples": [
+     "https://wikidocs.net/146367",
+     "https://wikidocs.net/137252"
+    ]
+   },
+   "Residual": {
+    "total": 22,
+    "by_source": {
+     "dl-computer-vision": 13,
+     "python-ecosystem": 2,
+     "dl-bible-representation-learning": 7
+    },
+    "examples": [
+     "https://wikidocs.net/146367",
+     "https://wikidocs.net/230300"
+    ]
+   }
+  },
+  "plateau": {},
+  "geodesic": {
+   "geodesic": {
+    "total": 1,
+    "by_source": {
+     "dl-bible-representation-learning": 1
+    },
+    "examples": [
+     "https://wikidocs.net/237894"
+    ]
+   }
+  },
+  "hyperbolic space": {},
+  "Poincaré disk": {},
+  "Klein disk": {
+   "Klein": {
+    "total": 2,
+    "by_source": {
+     "robot-sw-engineer-exam": 2
+    },
+    "examples": [
+     "https://wikidocs.net/475929",
+     "https://wikidocs.net/475933"
+    ]
+   }
+  },
+  "look-ahead distance": {
+   "전방주시거리": {
+    "total": 4,
+    "by_source": {
+     "techrraforming": 4
+    },
+    "examples": [
+     "https://www.techrraforming.com/lectures/mobile-navigation/path-tracking-pure-pursuit"
+    ]
+   },
+   "전방 주시 거리": {
+    "total": 3,
+    "by_source": {
+     "robot-sw-engineer-exam": 3
+    },
+    "examples": [
+     "https://wikidocs.net/475935",
+     "https://wikidocs.net/475937"
+    ]
+   },
+   "전방주시": {
+    "total": 3,
+    "by_source": {
+     "techrraforming": 3
+    },
+    "examples": [
+     "https://www.techrraforming.com/lectures/mobile-navigation/path-tracking-pure-pursuit"
+    ]
+   },
+   "lookahead": {
+    "total": 1,
+    "by_source": {
+     "techrraforming": 1
+    },
+    "examples": [
+     "https://www.techrraforming.com/lectures/mobile-navigation/path-tracking-pure-pursuit"
+    ]
+   }
+  },
+  "steering angle": {
+   "조향각": {
+    "total": 6,
+    "by_source": {
+     "robot-sw-engineer-exam": 4,
+     "techrraforming": 2
+    },
+    "examples": [
+     "https://wikidocs.net/475937",
+     "https://www.techrraforming.com/lectures/mobile-navigation/path-tracking-pure-pursuit"
+    ]
+   }
+  },
+  "steering": {
+   "조향": {
+    "total": 17,
+    "by_source": {
+     "robot-sw-engineer-exam": 6,
+     "python-ecosystem": 1,
+     "robotics-tag": 1,
+     "techrraforming": 9
+    },
+    "examples": [
+     "https://wikidocs.net/475925",
+     "https://wikidocs.net/475937"
+    ]
+   },
+   "Steering": {
+    "total": 3,
+    "by_source": {
+     "python-ecosystem": 3
+    },
+    "examples": [
+     "https://wikidocs.net/345050",
+     "https://wikidocs.net/345065"
+    ]
+   },
+   "steering": {
+    "total": 2,
+    "by_source": {
+     "robotics-tag": 2
+    },
+    "examples": [
+     "https://ttlab.hopto.org/blog/ai/2026-03-17-robotics-ai-complete-guide"
+    ]
+   }
+  },
+  "center of rotation": {},
+  "bicycle model": {
+   "자전거 모델": {
+    "total": 1,
+    "by_source": {
+     "techrraforming": 1
+    },
+    "examples": [
+     "https://www.techrraforming.com/lectures/mobile-navigation/path-tracking-pure-pursuit"
+    ]
+   }
+  },
+  "lane": {
+   "차선 인식": {
+    "total": 1,
+    "by_source": {
+     "python-ecosystem": 1
+    },
+    "examples": [
+     "https://wikidocs.net/226773"
+    ]
+   },
+   "차선": {
+    "total": 1,
+    "by_source": {
+     "robotics-tag": 1
+    },
+    "examples": [
+     "https://ttlab.hopto.org/blog/devops/autonomous_driving_robotics_tech_stack"
+    ]
+   }
+  },
+  "perception": {
+   "perception": {
+    "total": 35,
+    "by_source": {
+     "robot-sw-engineer-exam": 5,
+     "dl-bible-representation-learning": 20,
+     "robotics-tag": 9,
+     "techrraforming": 1
+    },
+    "examples": [
+     "https://wikidocs.net/475932",
+     "https://wikidocs.net/192118"
+    ]
+   },
+   "Perception": {
+    "total": 8,
+    "by_source": {
+     "robot-sw-engineer-exam": 2,
+     "dl-bible-representation-learning": 3,
+     "robotics-tag": 3
+    },
+    "examples": [
+     "https://wikidocs.net/475939",
+     "https://wikidocs.net/475940"
+    ]
+   },
+   "로봇 인식": {
+    "total": 8,
+    "by_source": {
+     "dl-bible-representation-learning": 1,
+     "robotics-tag": 7
+    },
+    "examples": [
+     "https://wikidocs.net/350803",
+     "https://ttlab.hopto.org/blog/ai-papers/2026-06-29-robot-perception-3d-slam"
+    ]
+   },
+   "인식 알고리즘": {
+    "total": 5,
+    "by_source": {
+     "python-ecosystem": 2,
+     "robot-sw-engineer-exam": 1,
+     "dl-bible-representation-learning": 1,
+     "robotics-tag": 1
+    },
+    "examples": [
+     "https://wikidocs.net/226643",
+     "https://wikidocs.net/475951"
+    ]
+   },
+   "인식 시스템": {
+    "total": 4,
+    "by_source": {
+     "python-ecosystem": 3,
+     "dl-bible-representation-learning": 1
+    },
+    "examples": [
+     "https://wikidocs.net/226643",
+     "https://wikidocs.net/249324"
+    ]
+   },
+   "인식 기술": {
+    "total": 2,
+    "by_source": {
+     "dl-computer-vision": 2
+    },
+    "examples": [
+     "https://wikidocs.net/151311"
+    ]
+   },
+   "인식 단계": {
+    "total": 2,
+    "by_source": {
+     "robot-sw-engineer-exam": 2
+    },
+    "examples": [
+     "https://wikidocs.net/475922"
+    ]
+   },
+   "환경 인식": {
+    "total": 2,
+    "by_source": {
+     "robotics-tag": 2
+    },
+    "examples": [
+     "https://ttlab.hopto.org/blog/ai/2026-06-18-humanoid-robot-investment-theme"
+    ]
+   },
+   "인지 알고리즘": {
+    "total": 1,
+    "by_source": {
+     "robot-sw-engineer-exam": 1
+    },
+    "examples": [
+     "https://wikidocs.net/475952"
+    ]
+   },
+   "인식 모듈": {
+    "total": 1,
+    "by_source": {
+     "robotics-tag": 1
+    },
+    "examples": [
+     "https://ttlab.hopto.org/blog/ai/2026-03-17-robotics-ai-complete-guide"
+    ]
+   }
+  },
+  "pure pursuit": {
+   "Pure Pursuit": {
+    "total": 28,
+    "by_source": {
+     "robot-sw-engineer-exam": 14,
+     "robotics-tag": 2,
+     "techrraforming": 12
+    },
+    "examples": [
+     "https://wikidocs.net/475934",
+     "https://wikidocs.net/475935"
+    ]
+   }
+  },
+  "baseline": {
+   "baseline": {
+    "total": 15,
+    "by_source": {
+     "dl-computer-vision": 1,
+     "python-ecosystem": 6,
+     "dl-bible-representation-learning": 4,
+     "robotics-tag": 4
+    },
+    "examples": [
+     "https://wikidocs.net/145910",
+     "https://wikidocs.net/237262"
+    ]
+   },
+   "베이스라인": {
+    "total": 13,
+    "by_source": {
+     "python-ecosystem": 8,
+     "robotics-tag": 3,
+     "techrraforming": 2
+    },
+    "examples": [
+     "https://wikidocs.net/234458",
+     "https://wikidocs.net/234456"
+    ]
+   },
+   "Baseline": {
+    "total": 4,
+    "by_source": {
+     "python-ecosystem": 3,
+     "robotics-tag": 1
+    },
+    "examples": [
+     "https://wikidocs.net/345052",
+     "https://wikidocs.net/234456"
+    ]
+   },
+   "기준선": {
+    "total": 2,
+    "by_source": {
+     "robotics-tag": 2
+    },
+    "examples": [
+     "https://ttlab.hopto.org/blog/ai-papers/2026-06-29-robot-perception-3d-slam"
+    ]
+   }
+  },
+  "relaxation": {
+   "완화 방법": {
+    "total": 1,
+    "by_source": {
+     "techrraforming": 1
+    },
+    "examples": [
+     "https://www.techrraforming.com/lectures/control-systems/pid-control"
+    ]
+   }
+  },
+  "random walk": {
+   "random walk": {
+    "total": 1,
+    "by_source": {
+     "dl-bible-representation-learning": 1
+    },
+    "examples": [
+     "https://wikidocs.net/237894"
+    ]
+   }
+  },
+  "navigation function": {},
+  "eikonal equation": {},
+  "single precision": {
+   "float32": {
+    "total": 22,
+    "by_source": {
+     "python-ecosystem": 5,
+     "dl-bible-representation-learning": 17
+    },
+    "examples": [
+     "https://wikidocs.net/227935",
+     "https://wikidocs.net/226636"
+    ]
+   },
+   "FP32": {
+    "total": 5,
+    "by_source": {
+     "robotics-tag": 5
+    },
+    "examples": [
+     "https://ttlab.hopto.org/blog/devops/autonomous_driving_robotics_tech_stack"
+    ]
+   }
+  },
+  "double precision": {
+   "float64": {
+    "total": 2,
+    "by_source": {
+     "python-ecosystem": 1,
+     "dl-bible-representation-learning": 1
+    },
+    "examples": [
+     "https://wikidocs.net/230308",
+     "https://wikidocs.net/192118"
+    ]
+   }
+  },
+  "angular momentum": {
+   "각운동량": {
+    "total": 1,
+    "by_source": {
+     "techrraforming": 1
+    },
+    "examples": [
+     "https://www.techrraforming.com/lectures/dynamics/rigid-body-inertia"
+    ]
+   }
+  },
+  "tension": {},
+  "speed of sound": {
+   "음속": {
+    "total": 10,
+    "by_source": {
+     "robot-sw-engineer-exam": 10
+    },
+    "examples": [
+     "https://wikidocs.net/475954",
+     "https://wikidocs.net/475955"
+    ]
+   },
+   "speed of sound": {
+    "total": 1,
+    "by_source": {
+     "gopigo-series": 1
+    },
+    "examples": [
+     "https://pythonprogramming.net/supplies-needed-raspberry-pi-gopigo-robot/"
+    ]
+   }
+  },
+  "thermal diffusivity": {},
+  "Courant number": {},
+  "insulation": {},
+  "underdamped": {
+   "부족감쇠": {
+    "total": 4,
+    "by_source": {
+     "robot-sw-engineer-exam": 1,
+     "techrraforming": 3
+    },
+    "examples": [
+     "https://wikidocs.net/475946",
+     "https://www.techrraforming.com/lectures/control-systems/time-response"
+    ]
+   },
+   "과소감쇠": {
+    "total": 1,
+    "by_source": {
+     "robotics-tag": 1
+    },
+    "examples": [
+     "https://ttlab.hopto.org/blog/electronics/2026-08-02-math-you-need-for-robotics"
+    ]
+   }
+  },
+  "critically damped": {
+   "임계감쇠": {
+    "total": 6,
+    "by_source": {
+     "robotics-tag": 1,
+     "techrraforming": 5
+    },
+    "examples": [
+     "https://ttlab.hopto.org/blog/electronics/2026-08-02-math-you-need-for-robotics",
+     "https://www.techrraforming.com/lectures/force-impedance-control/stiffness-damping-units"
+    ]
+   }
+  },
+  "overdamped": {
+   "과감쇠": {
+    "total": 4,
+    "by_source": {
+     "robotics-tag": 1,
+     "techrraforming": 3
+    },
+    "examples": [
+     "https://ttlab.hopto.org/blog/electronics/2026-08-02-math-you-need-for-robotics",
+     "https://www.techrraforming.com/lectures/force-impedance-control/stiffness-damping-units"
+    ]
+   }
+  },
+  "time constant": {
+   "시정수": {
+    "total": 33,
+    "by_source": {
+     "robot-sw-engineer-exam": 23,
+     "techrraforming": 10
+    },
+    "examples": [
+     "https://wikidocs.net/475934",
+     "https://wikidocs.net/475941"
+    ]
+   },
+   "time constant": {
+    "total": 1,
+    "by_source": {
+     "techrraforming": 1
+    },
+    "examples": [
+     "https://www.techrraforming.com/lectures/control-systems/time-response"
+    ]
+   }
+  },
+  "Gibbs phenomenon": {},
+  "sine integral": {},
+  "rhumb line": {},
+  "Mercator projection": {
+   "메르카토르": {
+    "total": 2,
+    "by_source": {
+     "python-ecosystem": 2
+    },
+    "examples": [
+     "https://wikidocs.net/229245"
+    ]
+   },
+   "Mercator": {
+    "total": 2,
+    "by_source": {
+     "python-ecosystem": 2
+    },
+    "examples": [
+     "https://wikidocs.net/229245"
+    ]
+   }
+  },
+  "pan and tilt": {
+   "팬틸트": {
+    "total": 1,
+    "by_source": {
+     "robotics-tag": 1
+    },
+    "examples": [
+     "https://ttlab.hopto.org/blog/ai/2026-03-03-arduino-electronics-for-developers"
+    ]
+   }
+  },
+  "line of sight": {
+   "시선": {
+    "total": 11,
+    "by_source": {
+     "robot-sw-engineer-exam": 3,
+     "python-ecosystem": 1,
+     "robotics-tag": 6,
+     "techrraforming": 1
+    },
+    "examples": [
+     "https://wikidocs.net/475953",
+     "https://wikidocs.net/227902"
+    ]
+   },
+   "시야선": {
+    "total": 2,
+    "by_source": {
+     "techrraforming": 2
+    },
+    "examples": [
+     "https://www.techrraforming.com/lectures/path-planning/trajectory-smoothing"
+    ]
+   },
+   "line of sight": {
+    "total": 1,
+    "by_source": {
+     "techrraforming": 1
+    },
+    "examples": [
+     "https://www.techrraforming.com/lectures/path-planning/trajectory-smoothing"
+    ]
+   }
+  },
+  "internal force": {},
+  "characteristic length": {},
+  "grasp wrench space": {
+   "GWS": {
+    "total": 3,
+    "by_source": {
+     "techrraforming": 3
+    },
+    "examples": [
+     "https://www.techrraforming.com/lectures/manipulation/grasp-planning"
+    ]
+   },
+   "Grasp Wrench Space": {
+    "total": 1,
+    "by_source": {
+     "techrraforming": 1
+    },
+    "examples": [
+     "https://www.techrraforming.com/lectures/manipulation/grasp-planning"
+    ]
+   }
+  },
+  "stationary point": {
+   "임계점": {
+    "total": 3,
+    "by_source": {
+     "robotics-tag": 2,
+     "techrraforming": 1
+    },
+    "examples": [
+     "https://ttlab.hopto.org/blog/culture/2026-04-15-tech-landscape-2026-llm-agents-physical-ai-robotics-bci-quantum-ar-vr-crispr-energy-governance-deep-dive-guide-2025",
+     "https://www.techrraforming.com/lectures/control-systems/stability-analysis"
+    ]
+   },
+   "stationary": {
+    "total": 1,
+    "by_source": {
+     "deep-campus": 1
+    },
+    "examples": [
+     "https://pasus.tistory.com/m/35"
+    ]
+   }
+  },
+  "separatrix": {},
+  "streamline": {
+   "streamline": {
+    "total": 1,
+    "by_source": {
+     "dl-bible-representation-learning": 1
+    },
+    "examples": [
+     "https://wikidocs.net/237894"
+    ]
+   }
+  },
+  "optical flow": {
+   "optical flow": {
+    "total": 1,
+    "by_source": {
+     "jinyongjeong-blog": 1
+    },
+    "examples": [
+     "https://jinyongjeong.github.io/2019/11/07/IROS2019_SLAM_list/"
+    ]
+   }
+  },
+  "spanning tree": {},
+  "saddle point": {},
+  "central angle": {},
+  "meridian": {},
+  "consistent heuristic": {},
+  "circular mean": {},
+  "covariance": {
+   "covariance": {
+    "total": 59,
+    "by_source": {
+     "dl-computer-vision": 1,
+     "dl-bible-representation-learning": 1,
+     "jinyongjeong-blog": 57
+    },
+    "examples": [
+     "https://wikidocs.net/149481",
+     "https://wikidocs.net/237894"
+    ]
+   },
+   "공분산": {
+    "total": 48,
+    "by_source": {
+     "robot-sw-engineer-exam": 11,
+     "dl-computer-vision": 1,
+     "robotics-tag": 7,
+     "techrraforming": 29
+    },
+    "examples": [
+     "https://wikidocs.net/475939",
+     "https://wikidocs.net/475940"
+    ]
+   },
+   "Covariance": {
+    "total": 9,
+    "by_source": {
+     "dl-computer-vision": 1,
+     "jinyongjeong-blog": 8
+    },
+    "examples": [
+     "https://wikidocs.net/149481",
+     "https://jinyongjeong.github.io/2017/03/04/lec15_Robust_Graph_SLAM/"
+    ]
+   }
+  },
+  "variance": {
+   "분산": {
+    "total": 138,
+    "by_source": {
+     "robot-sw-engineer-exam": 17,
+     "dl-computer-vision": 8,
+     "python-ecosystem": 37,
+     "dl-bible-representation-learning": 28,
+     "robotics-tag": 13,
+     "jinyongjeong-blog": 8,
+     "techrraforming": 27
+    },
+    "examples": [
+     "https://wikidocs.net/475911",
+     "https://wikidocs.net/475913"
+    ]
+   },
+   "variance": {
+    "total": 29,
+    "by_source": {
+     "python-ecosystem": 2,
+     "dl-bible-representation-learning": 20,
+     "jinyongjeong-blog": 5,
+     "techrraforming": 2
+    },
+    "examples": [
+     "https://wikidocs.net/233731",
+     "https://wikidocs.net/250152"
+    ]
+   }
+  },
+  "standard deviation": {
+   "standard deviation": {
+    "total": 18,
+    "by_source": {
+     "dl-bible-representation-learning": 18
+    },
+    "examples": [
+     "https://wikidocs.net/237894",
+     "https://wikidocs.net/192161"
+    ]
+   },
+   "표준편차": {
+    "total": 17,
+    "by_source": {
+     "robot-sw-engineer-exam": 7,
+     "dl-computer-vision": 1,
+     "python-ecosystem": 5,
+     "dl-bible-representation-learning": 3,
+     "techrraforming": 1
+    },
+    "examples": [
+     "https://wikidocs.net/475921",
+     "https://wikidocs.net/475923"
+    ]
+   },
+   "표준 편차": {
+    "total": 7,
+    "by_source": {
+     "dl-bible-representation-learning": 7
+    },
+    "examples": [
+     "https://wikidocs.net/192948",
+     "https://wikidocs.net/192118"
+    ]
+   }
+  },
+  "expected value": {
+   "expectation": {
+    "total": 17,
+    "by_source": {
+     "dl-bible-representation-learning": 17
+    },
+    "examples": [
+     "https://wikidocs.net/201379",
+     "https://wikidocs.net/237894"
+    ]
+   },
+   "기댓값": {
+    "total": 6,
+    "by_source": {
+     "dl-computer-vision": 2,
+     "techrraforming": 4
+    },
+    "examples": [
+     "https://wikidocs.net/146217",
+     "https://wikidocs.net/149481"
+    ]
+   },
+   "기대치": {
+    "total": 4,
+    "by_source": {
+     "dl-bible-representation-learning": 4
+    },
+    "examples": [
+     "https://wikidocs.net/189913",
+     "https://wikidocs.net/192159"
+    ]
+   },
+   "Expectation": {
+    "total": 3,
+    "by_source": {
+     "dl-bible-representation-learning": 3
+    },
+    "examples": [
+     "https://wikidocs.net/201378",
+     "https://wikidocs.net/201379"
+    ]
+   },
+   "기대값": {
+    "total": 1,
+    "by_source": {
+     "dl-bible-representation-learning": 1
+    },
+    "examples": [
+     "https://wikidocs.net/189913"
+    ]
+   }
+  },
+  "absolute value": {
+   "절댓값": {
+    "total": 14,
+    "by_source": {
+     "robot-sw-engineer-exam": 1,
+     "techrraforming": 13
+    },
+    "examples": [
+     "https://wikidocs.net/475946",
+     "https://www.techrraforming.com/lectures/motion-planning/cubic-time-scaling-limits"
+    ]
+   }
+  },
+  "normal distribution": {
+   "Gaussian distribution": {
+    "total": 21,
+    "by_source": {
+     "dl-computer-vision": 1,
+     "dl-bible-representation-learning": 17,
+     "jinyongjeong-blog": 3
+    },
+    "examples": [
+     "https://wikidocs.net/148870",
+     "https://wikidocs.net/201379"
+    ]
+   },
+   "normal distribution": {
+    "total": 19,
+    "by_source": {
+     "dl-bible-representation-learning": 18,
+     "jinyongjeong-blog": 1
+    },
+    "examples": [
+     "https://wikidocs.net/192160",
+     "https://wikidocs.net/192161"
+    ]
+   },
+   "정규 분포": {
+    "total": 13,
+    "by_source": {
+     "python-ecosystem": 1,
+     "dl-bible-representation-learning": 12
+    },
+    "examples": [
+     "https://wikidocs.net/236293",
+     "https://wikidocs.net/189913"
+    ]
+   },
+   "가우시안 분포": {
+    "total": 9,
+    "by_source": {
+     "dl-computer-vision": 4,
+     "dl-bible-representation-learning": 4,
+     "jinyongjeong-blog": 1
+    },
+    "examples": [
+     "https://wikidocs.net/148870",
+     "https://wikidocs.net/152474"
+    ]
+   },
+   "가우스 분포": {
+    "total": 9,
+    "by_source": {
+     "dl-bible-representation-learning": 9
+    },
+    "examples": [
+     "https://wikidocs.net/202069",
+     "https://wikidocs.net/192948"
+    ]
+   },
+   "정규분포": {
+    "total": 8,
+    "by_source": {
+     "python-ecosystem": 2,
+     "dl-bible-representation-learning": 1,
+     "techrraforming": 5
+    },
+    "examples": [
+     "https://wikidocs.net/234447",
+     "https://wikidocs.net/226631"
+    ]
+   },
+   "Normal Distribution": {
+    "total": 3,
+    "by_source": {
+     "jinyongjeong-blog": 2,
+     "techrraforming": 1
+    },
+    "examples": [
+     "https://jinyongjeong.github.io/2019/11/07/IROS2019_SLAM_list/",
+     "https://www.techrraforming.com/lectures/localization-slam/scan-matching"
+    ]
+   },
+   "Gaussian Distribution": {
+    "total": 2,
+    "by_source": {
+     "jinyongjeong-blog": 2
+    },
+    "examples": [
+     "https://jinyongjeong.github.io/2017/02/19/lec07_EIF/",
+     "https://jinyongjeong.github.io/2017/02/17/lec06_UKF/"
+    ]
+   }
+  },
+  "probability density": {
+   "확률밀도": {
+    "total": 4,
+    "by_source": {
+     "dl-computer-vision": 2,
+     "techrraforming": 2
+    },
+    "examples": [
+     "https://wikidocs.net/152474",
+     "https://www.techrraforming.com/lectures/statistics-probability/random-variables"
+    ]
+   },
+   "확률 밀도": {
+    "total": 2,
+    "by_source": {
+     "dl-bible-representation-learning": 2
+    },
+    "examples": [
+     "https://wikidocs.net/195337",
+     "https://wikidocs.net/189913"
+    ]
+   },
+   "probability density": {
+    "total": 1,
+    "by_source": {
+     "dl-bible-representation-learning": 1
+    },
+    "examples": [
+     "https://wikidocs.net/189913"
+    ]
+   },
+   "Probability density": {
+    "total": 1,
+    "by_source": {
+     "jinyongjeong-blog": 1
+    },
+    "examples": [
+     "https://jinyongjeong.github.io/2017/03/04/lec15_Robust_Graph_SLAM/"
+    ]
+   }
+  },
+  "likelihood": {
+   "likelihood": {
+    "total": 39,
+    "by_source": {
+     "dl-computer-vision": 2,
+     "dl-bible-representation-learning": 27,
+     "jinyongjeong-blog": 7,
+     "techrraforming": 3
+    },
+    "examples": [
+     "https://wikidocs.net/149469",
+     "https://wikidocs.net/146217"
+    ]
+   },
+   "우도": {
+    "total": 15,
+    "by_source": {
+     "python-ecosystem": 1,
+     "techrraforming": 14
+    },
+    "examples": [
+     "https://wikidocs.net/226639",
+     "https://www.techrraforming.com/lectures/sensor-fusion/particle-filter"
+    ]
+   },
+   "최대우도": {
+    "total": 10,
+    "by_source": {
+     "techrraforming": 10
+    },
+    "examples": [
+     "https://www.techrraforming.com/lectures/statistics-probability/probability-bayes",
+     "https://www.techrraforming.com/lectures/statistics-probability/random-variables"
+    ]
+   },
+   "Likelihood": {
+    "total": 5,
+    "by_source": {
+     "dl-computer-vision": 1,
+     "dl-bible-representation-learning": 1,
+     "jinyongjeong-blog": 3
+    },
+    "examples": [
+     "https://wikidocs.net/152025",
+     "https://wikidocs.net/189913"
+    ]
+   },
+   "가능도": {
+    "total": 4,
+    "by_source": {
+     "robot-sw-engineer-exam": 3,
+     "techrraforming": 1
+    },
+    "examples": [
+     "https://wikidocs.net/475940",
+     "https://www.techrraforming.com/lectures/statistics-probability/probability-bayes"
+    ]
+   },
+   "최대 우도": {
+    "total": 4,
+    "by_source": {
+     "dl-bible-representation-learning": 4
+    },
+    "examples": [
+     "https://wikidocs.net/195337",
+     "https://wikidocs.net/202069"
+    ]
+   },
+   "로그우도": {
+    "total": 4,
+    "by_source": {
+     "techrraforming": 4
+    },
+    "examples": [
+     "https://www.techrraforming.com/lectures/statistics-probability/estimation-mle"
+    ]
+   },
+   "우도 함수": {
+    "total": 2,
+    "by_source": {
+     "dl-bible-representation-learning": 2
+    },
+    "examples": [
+     "https://wikidocs.net/202069"
+    ]
+   },
+   "우도함수": {
+    "total": 1,
+    "by_source": {
+     "techrraforming": 1
+    },
+    "examples": [
+     "https://www.techrraforming.com/lectures/statistics-probability/estimation-mle"
+    ]
+   }
+  },
+  "correlation coefficient": {
+   "상관계수": {
+    "total": 1,
+    "by_source": {
+     "techrraforming": 1
+    },
+    "examples": [
+     "https://www.techrraforming.com/lectures/information-theory/sensor-information-value"
+    ]
+   }
+  },
+  "Mahalanobis distance": {
+   "마할라노비스": {
+    "total": 8,
+    "by_source": {
+     "robot-sw-engineer-exam": 6,
+     "techrraforming": 2
+    },
+    "examples": [
+     "https://wikidocs.net/475947",
+     "https://wikidocs.net/475952"
+    ]
+   },
+   "Mahalanobis": {
+    "total": 2,
+    "by_source": {
+     "dl-bible-representation-learning": 2
+    },
+    "examples": [
+     "https://wikidocs.net/350800"
+    ]
+   }
+  },
+  "gating": {
+   "게이팅": {
+    "total": 12,
+    "by_source": {
+     "robot-sw-engineer-exam": 12
+    },
+    "examples": [
+     "https://wikidocs.net/475947",
+     "https://wikidocs.net/475952"
+    ]
+   },
+   "gating": {
+    "total": 4,
+    "by_source": {
+     "robot-sw-engineer-exam": 2,
+     "dl-bible-representation-learning": 2
+    },
+    "examples": [
+     "https://wikidocs.net/475952",
+     "https://wikidocs.net/475957"
+    ]
+   }
+  },
+  "whitening": {},
+  "innovation": {
+   "혁신": {
+    "total": 55,
+    "by_source": {
+     "robot-sw-engineer-exam": 6,
+     "dl-computer-vision": 1,
+     "python-ecosystem": 38,
+     "dl-bible-representation-learning": 5,
+     "robotics-tag": 4,
+     "techrraforming": 1
+    },
+    "examples": [
+     "https://wikidocs.net/475947",
+     "https://wikidocs.net/475952"
+    ]
+   },
+   "innovation": {
+    "total": 7,
+    "by_source": {
+     "robot-sw-engineer-exam": 2,
+     "dl-bible-representation-learning": 4,
+     "techrraforming": 1
+    },
+    "examples": [
+     "https://wikidocs.net/475952",
+     "https://wikidocs.net/475957"
+    ]
+   }
+  },
+  "extended Kalman filter": {
+   "EKF": {
+    "total": 143,
+    "by_source": {
+     "robot-sw-engineer-exam": 18,
+     "robotics-tag": 6,
+     "jinyongjeong-blog": 89,
+     "techrraforming": 30
+    },
+    "examples": [
+     "https://wikidocs.net/475934",
+     "https://wikidocs.net/475939"
+    ]
+   },
+   "확장 칼만 필터": {
+    "total": 15,
+    "by_source": {
+     "robot-sw-engineer-exam": 1,
+     "robotics-tag": 4,
+     "techrraforming": 10
+    },
+    "examples": [
+     "https://wikidocs.net/475940",
+     "https://ttlab.hopto.org/blog/electronics/2026-08-02-math-you-need-for-robotics"
+    ]
+   },
+   "Extended Kalman Filter": {
+    "total": 11,
+    "by_source": {
+     "jinyongjeong-blog": 11
+    },
+    "examples": [
+     "https://jinyongjeong.github.io/2017/02/19/lec07_EIF/",
+     "https://jinyongjeong.github.io/2017/02/16/lec05_EKF_SLAM/"
+    ]
+   },
+   "Extended Kalman filter": {
+    "total": 4,
+    "by_source": {
+     "jinyongjeong-blog": 4
+    },
+    "examples": [
+     "https://jinyongjeong.github.io/2017/02/17/lec06_UKF/",
+     "https://jinyongjeong.github.io/2017/02/16/lec05_EKF_SLAM/"
+    ]
+   }
+  },
+  "outlier": {
+   "이상치": {
+    "total": 27,
+    "by_source": {
+     "robot-sw-engineer-exam": 6,
+     "dl-computer-vision": 3,
+     "python-ecosystem": 10,
+     "dl-bible-representation-learning": 2,
+     "robotics-tag": 4,
+     "techrraforming": 2
+    },
+    "examples": [
+     "https://wikidocs.net/475954",
+     "https://wikidocs.net/475957"
+    ]
+   },
+   "outlier": {
+    "total": 21,
+    "by_source": {
+     "dl-computer-vision": 3,
+     "dl-bible-representation-learning": 7,
+     "robotics-tag": 1,
+     "jinyongjeong-blog": 7,
+     "techrraforming": 3
+    },
+    "examples": [
+     "https://wikidocs.net/147017",
+     "https://wikidocs.net/148634"
+    ]
+   },
+   "Outlier": {
+    "total": 6,
+    "by_source": {
+     "python-ecosystem": 2,
+     "dl-bible-representation-learning": 2,
+     "jinyongjeong-blog": 2
+    },
+    "examples": [
+     "https://wikidocs.net/234461",
+     "https://wikidocs.net/226688"
+    ]
+   },
+   "아웃라이어": {
+    "total": 1,
+    "by_source": {
+     "python-ecosystem": 1
+    },
+    "examples": [
+     "https://wikidocs.net/234461"
+    ]
+   }
+  },
+  "weight (of a sample or a network)": {
+   "가중치": {
+    "total": 191,
+    "by_source": {
+     "robot-sw-engineer-exam": 22,
+     "dl-computer-vision": 89,
+     "python-ecosystem": 7,
+     "dl-bible-representation-learning": 35,
+     "robotics-tag": 20,
+     "jinyongjeong-blog": 2,
+     "techrraforming": 16
+    },
+    "examples": [
+     "https://wikidocs.net/475910",
+     "https://wikidocs.net/475915"
+    ]
+   }
+  },
+  "normalization": {
+   "normalization": {
+    "total": 234,
+    "by_source": {
+     "dl-computer-vision": 193,
+     "dl-bible-representation-learning": 41
+    },
+    "examples": [
+     "https://wikidocs.net/137250",
+     "https://wikidocs.net/137251"
+    ]
+   },
+   "정규화": {
+    "total": 77,
+    "by_source": {
+     "robot-sw-engineer-exam": 6,
+     "dl-computer-vision": 5,
+     "python-ecosystem": 8,
+     "dl-bible-representation-learning": 26,
+     "robotics-tag": 9,
+     "techrraforming": 23
+    },
+    "examples": [
+     "https://wikidocs.net/475915",
+     "https://wikidocs.net/475939"
+    ]
+   },
+   "표준화": {
+    "total": 38,
+    "by_source": {
+     "robot-sw-engineer-exam": 2,
+     "python-ecosystem": 15,
+     "dl-bible-representation-learning": 1,
+     "robotics-tag": 18,
+     "techrraforming": 2
+    },
+    "examples": [
+     "https://wikidocs.net/475918",
+     "https://wikidocs.net/475919"
+    ]
+   },
+   "Normalization": {
+    "total": 26,
+    "by_source": {
+     "dl-computer-vision": 8,
+     "dl-bible-representation-learning": 18
+    },
+    "examples": [
+     "https://wikidocs.net/152777",
+     "https://wikidocs.net/143446"
+    ]
+   }
+  },
+  "measurement": {
+   "측정값": {
+    "total": 68,
+    "by_source": {
+     "robot-sw-engineer-exam": 34,
+     "python-ecosystem": 3,
+     "dl-bible-representation-learning": 3,
+     "robotics-tag": 10,
+     "jinyongjeong-blog": 6,
+     "techrraforming": 12
+    },
+    "examples": [
+     "https://wikidocs.net/475910",
+     "https://wikidocs.net/475913"
+    ]
+   },
+   "measurement": {
+    "total": 67,
+    "by_source": {
+     "dl-bible-representation-learning": 13,
+     "gopigo-series": 2,
+     "jinyongjeong-blog": 51,
+     "techrraforming": 1
+    },
+    "examples": [
+     "https://wikidocs.net/201378",
+     "https://wikidocs.net/201379"
+    ]
+   },
+   "Measurement": {
+    "total": 9,
+    "by_source": {
+     "robot-sw-engineer-exam": 3,
+     "dl-bible-representation-learning": 1,
+     "jinyongjeong-blog": 5
+    },
+    "examples": [
+     "https://wikidocs.net/475913",
+     "https://wikidocs.net/475918"
+    ]
+   },
+   "관측치": {
+    "total": 4,
+    "by_source": {
+     "dl-bible-representation-learning": 4
+    },
+    "examples": [
+     "https://wikidocs.net/195337"
+    ]
+   },
+   "관측값": {
+    "total": 4,
+    "by_source": {
+     "jinyongjeong-blog": 4
+    },
+    "examples": [
+     "https://jinyongjeong.github.io/2017/02/21/lec10_Grid_map/",
+     "https://jinyongjeong.github.io/2017/02/19/lec08_SEIF/"
+    ]
+   },
+   "측정치": {
+    "total": 4,
+    "by_source": {
+     "techrraforming": 4
+    },
+    "examples": [
+     "https://www.techrraforming.com/lectures/control-systems/pid-control"
+    ]
+   }
+  },
+  "estimate": {
+   "estimate": {
+    "total": 31,
+    "by_source": {
+     "dl-bible-representation-learning": 28,
+     "robotics-tag": 2,
+     "jinyongjeong-blog": 1
+    },
+    "examples": [
+     "https://wikidocs.net/201378",
+     "https://wikidocs.net/201379"
+    ]
+   },
+   "추정값": {
+    "total": 16,
+    "by_source": {
+     "robot-sw-engineer-exam": 5,
+     "python-ecosystem": 1,
+     "techrraforming": 10
+    },
+    "examples": [
+     "https://wikidocs.net/475918",
+     "https://wikidocs.net/475940"
+    ]
+   },
+   "추정치": {
+    "total": 10,
+    "by_source": {
+     "dl-bible-representation-learning": 8,
+     "robotics-tag": 1,
+     "techrraforming": 1
+    },
+    "examples": [
+     "https://wikidocs.net/189913",
+     "https://wikidocs.net/192160"
+    ]
+   },
+   "Estimate": {
+    "total": 1,
+    "by_source": {
+     "jinyongjeong-blog": 1
+    },
+    "examples": [
+     "https://jinyongjeong.github.io/2017/02/20/lec09_SEIF_SLAM/"
+    ]
+   }
+  },
+  "logistic sigmoid": {
+   "sigmoid": {
+    "total": 42,
+    "by_source": {
+     "dl-computer-vision": 2,
+     "python-ecosystem": 2,
+     "dl-bible-representation-learning": 38
+    },
+    "examples": [
+     "https://wikidocs.net/137250",
+     "https://wikidocs.net/146367"
+    ]
+   },
+   "Sigmoid": {
+    "total": 21,
+    "by_source": {
+     "dl-computer-vision": 8,
+     "dl-bible-representation-learning": 12,
+     "robotics-tag": 1
+    },
+    "examples": [
+     "https://wikidocs.net/152768",
+     "https://wikidocs.net/153454"
+    ]
+   },
+   "시그모이드": {
+    "total": 10,
+    "by_source": {
+     "dl-computer-vision": 1,
+     "dl-bible-representation-learning": 9
+    },
+    "examples": [
+     "https://wikidocs.net/153454",
+     "https://wikidocs.net/202070"
+    ]
+   }
+  },
+  "logit": {
+   "logit": {
+    "total": 8,
+    "by_source": {
+     "python-ecosystem": 2,
+     "dl-bible-representation-learning": 6
+    },
+    "examples": [
+     "https://wikidocs.net/237161",
+     "https://wikidocs.net/192120"
+    ]
+   },
+   "Logit": {
+    "total": 1,
+    "by_source": {
+     "robotics-tag": 1
+    },
+    "examples": [
+     "https://ttlab.hopto.org/blog/devops/autonomous_driving_robotics_tech_stack"
+    ]
+   }
+  },
+  "odds": {
+   "오즈": {
+    "total": 20,
+    "by_source": {
+     "robot-sw-engineer-exam": 20
+    },
+    "examples": [
+     "https://wikidocs.net/475934",
+     "https://wikidocs.net/475939"
+    ]
+   },
+   "odds": {
+    "total": 8,
+    "by_source": {
+     "robot-sw-engineer-exam": 1,
+     "python-ecosystem": 2,
+     "jinyongjeong-blog": 5
+    },
+    "examples": [
+     "https://wikidocs.net/475940",
+     "https://wikidocs.net/227591"
+    ]
+   },
+   "Odds": {
+    "total": 1,
+    "by_source": {
+     "jinyongjeong-blog": 1
+    },
+    "examples": [
+     "https://jinyongjeong.github.io/2017/02/21/lec10_Grid_map/"
+    ]
+   }
+  },
+  "cross entropy": {
+   "cross-entropy": {
+    "total": 29,
+    "by_source": {
+     "dl-computer-vision": 4,
+     "dl-bible-representation-learning": 25
+    },
+    "examples": [
+     "https://wikidocs.net/150384",
+     "https://wikidocs.net/201379"
+    ]
+   },
+   "Cross Entropy": {
+    "total": 11,
+    "by_source": {
+     "dl-computer-vision": 9,
+     "dl-bible-representation-learning": 2
+    },
+    "examples": [
+     "https://wikidocs.net/152769",
+     "https://wikidocs.net/148870"
+    ]
+   },
+   "교차 엔트로피": {
+    "total": 8,
+    "by_source": {
+     "dl-bible-representation-learning": 8
+    },
+    "examples": [
+     "https://wikidocs.net/189913",
+     "https://wikidocs.net/192159"
+    ]
+   },
+   "cross entropy": {
+    "total": 6,
+    "by_source": {
+     "dl-bible-representation-learning": 6
+    },
+    "examples": [
+     "https://wikidocs.net/189913",
+     "https://wikidocs.net/192161"
+    ]
+   },
+   "크로스 엔트로피": {
+    "total": 2,
+    "by_source": {
+     "dl-computer-vision": 2
+    },
+    "examples": [
+     "https://wikidocs.net/148870"
+    ]
+   },
+   "Cross-Entropy": {
+    "total": 2,
+    "by_source": {
+     "dl-bible-representation-learning": 2
+    },
+    "examples": [
+     "https://wikidocs.net/237894"
+    ]
+   },
+   "Cross-entropy": {
+    "total": 2,
+    "by_source": {
+     "dl-bible-representation-learning": 2
+    },
+    "examples": [
+     "https://wikidocs.net/237894",
+     "https://wikidocs.net/192120"
+    ]
+   },
+   "Cross entropy": {
+    "total": 1,
+    "by_source": {
+     "dl-computer-vision": 1
+    },
+    "examples": [
+     "https://wikidocs.net/149479"
+    ]
+   }
+  },
+  "confidence (of a detection)": {
+   "confidence": {
+    "total": 33,
+    "by_source": {
+     "dl-computer-vision": 14,
+     "python-ecosystem": 5,
+     "dl-bible-representation-learning": 14
+    },
+    "examples": [
+     "https://wikidocs.net/136492",
+     "https://wikidocs.net/142645"
+    ]
+   },
+   "신뢰도": {
+    "total": 23,
+    "by_source": {
+     "robot-sw-engineer-exam": 4,
+     "dl-computer-vision": 5,
+     "python-ecosystem": 4,
+     "dl-bible-representation-learning": 2,
+     "robotics-tag": 4,
+     "techrraforming": 4
+    },
+    "examples": [
+     "https://wikidocs.net/475952",
+     "https://wikidocs.net/475953"
+    ]
+   },
+   "Confidence": {
+    "total": 17,
+    "by_source": {
+     "dl-computer-vision": 6,
+     "python-ecosystem": 2,
+     "dl-bible-representation-learning": 2,
+     "techrraforming": 7
+    },
+    "examples": [
+     "https://wikidocs.net/142645",
+     "https://wikidocs.net/234461"
+    ]
+   }
+  },
+  "threshold": {
+   "임계값": {
+    "total": 33,
+    "by_source": {
+     "robot-sw-engineer-exam": 23,
+     "dl-computer-vision": 4,
+     "robotics-tag": 4,
+     "techrraforming": 2
+    },
+    "examples": [
+     "https://wikidocs.net/475910",
+     "https://wikidocs.net/475911"
+    ]
+   },
+   "threshold": {
+    "total": 20,
+    "by_source": {
+     "dl-computer-vision": 7,
+     "python-ecosystem": 2,
+     "dl-bible-representation-learning": 8,
+     "robotics-tag": 1,
+     "jinyongjeong-blog": 2
+    },
+    "examples": [
+     "https://wikidocs.net/142645",
+     "https://wikidocs.net/230423"
+    ]
+   },
+   "Threshold": {
+    "total": 8,
+    "by_source": {
+     "dl-computer-vision": 5,
+     "python-ecosystem": 3
+    },
+    "examples": [
+     "https://wikidocs.net/147358",
+     "https://wikidocs.net/230423"
+    ]
+   },
+   "문턱값": {
+    "total": 6,
+    "by_source": {
+     "robot-sw-engineer-exam": 6
+    },
+    "examples": [
+     "https://wikidocs.net/475947",
+     "https://wikidocs.net/475952"
+    ]
+   },
+   "임곗값": {
+    "total": 2,
+    "by_source": {
+     "dl-computer-vision": 2
+    },
+    "examples": [
+     "https://wikidocs.net/147358"
+    ]
+   }
+  },
+  "inference": {
+   "추론": {
+    "total": 210,
+    "by_source": {
+     "robot-sw-engineer-exam": 2,
+     "python-ecosystem": 77,
+     "dl-computer-vision": 3,
+     "dl-bible-representation-learning": 44,
+     "robotics-tag": 79,
+     "techrraforming": 5
+    },
+    "examples": [
+     "https://wikidocs.net/475933",
+     "https://wikidocs.net/235930"
+    ]
+   },
+   "inference": {
+    "total": 46,
+    "by_source": {
+     "dl-computer-vision": 4,
+     "python-ecosystem": 1,
+     "dl-bible-representation-learning": 39,
+     "robotics-tag": 2
+    },
+    "examples": [
+     "https://wikidocs.net/153454",
+     "https://wikidocs.net/148875"
+    ]
+   },
+   "Inference": {
+    "total": 19,
+    "by_source": {
+     "dl-computer-vision": 7,
+     "python-ecosystem": 9,
+     "dl-bible-representation-learning": 2,
+     "robotics-tag": 1
+    },
+    "examples": [
+     "https://wikidocs.net/152025",
+     "https://wikidocs.net/345022"
+    ]
+   }
+  },
+  "fine-tuning": {
+   "fine-tuning": {
+    "total": 31,
+    "by_source": {
+     "dl-computer-vision": 7,
+     "dl-bible-representation-learning": 15,
+     "robotics-tag": 9
+    },
+    "examples": [
+     "https://wikidocs.net/136686",
+     "https://wikidocs.net/137253"
+    ]
+   },
+   "파인튜닝": {
+    "total": 26,
+    "by_source": {
+     "python-ecosystem": 1,
+     "robotics-tag": 25
+    },
+    "examples": [
+     "https://wikidocs.net/229780",
+     "https://ttlab.hopto.org/blog/ai-papers/2026-06-29-humanoid-robot-whole-body-control"
+    ]
+   },
+   "미세 조정": {
+    "total": 24,
+    "by_source": {
+     "dl-computer-vision": 2,
+     "python-ecosystem": 4,
+     "dl-bible-representation-learning": 7,
+     "robotics-tag": 10,
+     "techrraforming": 1
+    },
+    "examples": [
+     "https://wikidocs.net/136686",
+     "https://wikidocs.net/152024"
+    ]
+   },
+   "Fine-tuning": {
+    "total": 14,
+    "by_source": {
+     "dl-computer-vision": 5,
+     "python-ecosystem": 3,
+     "dl-bible-representation-learning": 4,
+     "robotics-tag": 2
+    },
+    "examples": [
+     "https://wikidocs.net/136686",
+     "https://wikidocs.net/137253"
+    ]
+   },
+   "미세조정": {
+    "total": 9,
+    "by_source": {
+     "robotics-tag": 9
+    },
+    "examples": [
+     "https://ttlab.hopto.org/blog/ai-papers/2026-06-29-robot-learning-from-human-video",
+     "https://ttlab.hopto.org/blog/ai-papers/2026-06-27-vla-models-rt2-openvla-review"
+    ]
+   },
+   "Fine-Tuning": {
+    "total": 4,
+    "by_source": {
+     "dl-computer-vision": 4
+    },
+    "examples": [
+     "https://wikidocs.net/147359",
+     "https://wikidocs.net/152762"
+    ]
+   },
+   "fine tuning": {
+    "total": 3,
+    "by_source": {
+     "dl-computer-vision": 3
+    },
+    "examples": [
+     "https://wikidocs.net/147236",
+     "https://wikidocs.net/148633"
+    ]
+   }
+  },
+  "pooling": {
+   "pooling": {
+    "total": 124,
+    "by_source": {
+     "dl-computer-vision": 110,
+     "dl-bible-representation-learning": 14
+    },
+    "examples": [
+     "https://wikidocs.net/152775",
+     "https://wikidocs.net/135874"
+    ]
+   },
+   "Pooling": {
+    "total": 44,
+    "by_source": {
+     "dl-computer-vision": 40,
+     "dl-bible-representation-learning": 4
+    },
+    "examples": [
+     "https://wikidocs.net/152775",
+     "https://wikidocs.net/135874"
+    ]
+   },
+   "풀링": {
+    "total": 11,
+    "by_source": {
+     "dl-computer-vision": 1,
+     "dl-bible-representation-learning": 10
+    },
+    "examples": [
+     "https://wikidocs.net/152775",
+     "https://wikidocs.net/195337"
+    ]
+   }
+  },
+  "fully connected layer": {
+   "fully connected": {
+    "total": 9,
+    "by_source": {
+     "dl-computer-vision": 5,
+     "dl-bible-representation-learning": 4
+    },
+    "examples": [
+     "https://wikidocs.net/136686",
+     "https://wikidocs.net/147359"
+    ]
+   },
+   "Fully connected": {
+    "total": 5,
+    "by_source": {
+     "dl-computer-vision": 5
+    },
+    "examples": [
+     "https://wikidocs.net/147359",
+     "https://wikidocs.net/136492"
+    ]
+   },
+   "Fully Connected": {
+    "total": 1,
+    "by_source": {
+     "dl-computer-vision": 1
+    },
+    "examples": [
+     "https://wikidocs.net/136492"
+    ]
+   },
+   "fully-connected": {
+    "total": 1,
+    "by_source": {
+     "dl-bible-representation-learning": 1
+    },
+    "examples": [
+     "https://wikidocs.net/193829"
+    ]
+   }
+  },
+  "characteristic polynomial": {
+   "특성방정식": {
+    "total": 18,
+    "by_source": {
+     "robot-sw-engineer-exam": 2,
+     "techrraforming": 16
+    },
+    "examples": [
+     "https://wikidocs.net/475944",
+     "https://wikidocs.net/475943"
+    ]
+   }
+  },
+  "dot product": {
+   "내적": {
+    "total": 8,
+    "by_source": {
+     "robotics-tag": 4,
+     "techrraforming": 4
+    },
+    "examples": [
+     "https://ttlab.hopto.org/blog/ai-papers/2026-06-29-world-models-for-robotics",
+     "https://www.techrraforming.com/lectures/linear-algebra/vectors-matrices"
+    ]
+   },
+   "dot product": {
+    "total": 5,
+    "by_source": {
+     "dl-bible-representation-learning": 4,
+     "techrraforming": 1
+    },
+    "examples": [
+     "https://wikidocs.net/192121",
+     "https://www.techrraforming.com/lectures/linear-algebra/vectors-matrices"
+    ]
+   },
+   "Dot Product": {
+    "total": 1,
+    "by_source": {
+     "python-ecosystem": 1
+    },
+    "examples": [
+     "https://wikidocs.net/227935"
+    ]
+   },
+   "inner product": {
+    "total": 1,
+    "by_source": {
+     "dl-bible-representation-learning": 1
+    },
+    "examples": [
+     "https://wikidocs.net/237894"
+    ]
+   },
+   "Dot product": {
+    "total": 1,
+    "by_source": {
+     "dl-bible-representation-learning": 1
+    },
+    "examples": [
+     "https://wikidocs.net/192121"
+    ]
+   }
+  },
+  "linearly independent": {
+   "선형독립": {
+    "total": 3,
+    "by_source": {
+     "techrraforming": 3
+    },
+    "examples": [
+     "https://www.techrraforming.com/lectures/linear-algebra/linear-transformations",
+     "https://www.techrraforming.com/lectures/linear-algebra/eigenvalues-eigenvectors"
+    ]
+   }
+  },
+  "orthonormal": {
+   "정규직교": {
+    "total": 3,
+    "by_source": {
+     "robotics-tag": 1,
+     "techrraforming": 2
+    },
+    "examples": [
+     "https://ttlab.hopto.org/blog/electronics/2026-08-02-forward-kinematics-explained",
+     "https://www.techrraforming.com/lectures/fourier-transforms/parseval-energy-normalization"
+    ]
+   }
+  },
+  "orthogonal projection": {
+   "직교 투영": {
+    "total": 1,
+    "by_source": {
+     "dl-bible-representation-learning": 1
+    },
+    "examples": [
+     "https://wikidocs.net/202070"
+    ]
+   },
+   "Orthogonal projection": {
+    "total": 1,
+    "by_source": {
+     "jinyongjeong-blog": 1
+    },
+    "examples": [
+     "https://jinyongjeong.github.io/2020/06/15/Camera_and_distortion_model/"
+    ]
+   },
+   "정사영": {
+    "total": 1,
+    "by_source": {
+     "techrraforming": 1
+    },
+    "examples": [
+     "https://www.techrraforming.com/lectures/linear-algebra/vectors-matrices"
+    ]
+   }
+  },
+  "linear transformation": {
+   "선형변환": {
+    "total": 16,
+    "by_source": {
+     "dl-computer-vision": 1,
+     "jinyongjeong-blog": 1,
+     "techrraforming": 14
+    },
+    "examples": [
+     "https://wikidocs.net/152775",
+     "https://jinyongjeong.github.io/2017/02/14/lec03_kalman_filter_and_EKF/"
+    ]
+   },
+   "linear transformation": {
+    "total": 6,
+    "by_source": {
+     "dl-bible-representation-learning": 5,
+     "jinyongjeong-blog": 1
+    },
+    "examples": [
+     "https://wikidocs.net/201378",
+     "https://wikidocs.net/201379"
+    ]
+   },
+   "선형 변환": {
+    "total": 6,
+    "by_source": {
+     "dl-bible-representation-learning": 3,
+     "jinyongjeong-blog": 3
+    },
+    "examples": [
+     "https://wikidocs.net/201378",
+     "https://jinyongjeong.github.io/2017/02/14/lec03_kalman_filter_and_EKF/"
+    ]
+   },
+   "linear map": {
+    "total": 2,
+    "by_source": {
+     "dl-bible-representation-learning": 2
+    },
+    "examples": [
+     "https://wikidocs.net/201378",
+     "https://wikidocs.net/237894"
+    ]
+   },
+   "선형 사상": {
+    "total": 1,
+    "by_source": {
+     "techrraforming": 1
+    },
+    "examples": [
+     "https://www.techrraforming.com/lectures/kinematics/jacobian"
+    ]
+   }
+  },
+  "composition (of transformations)": {
+   "변환의 합성": {
+    "total": 6,
+    "by_source": {
+     "robot-sw-engineer-exam": 1,
+     "techrraforming": 5
+    },
+    "examples": [
+     "https://wikidocs.net/475936",
+     "https://www.techrraforming.com/lectures/manipulation/pick-and-place"
+    ]
+   },
+   "composition of": {
+    "total": 1,
+    "by_source": {
+     "dl-bible-representation-learning": 1
+    },
+    "examples": [
+     "https://wikidocs.net/192121"
+    ]
+   },
+   "변환 합성": {
+    "total": 1,
+    "by_source": {
+     "techrraforming": 1
+    },
+    "examples": [
+     "https://www.techrraforming.com/lectures/manipulation/pick-and-place"
+    ]
+   }
+  },
+  "similar matrices": {},
+  "diagonalizable": {
+   "대각화": {
+    "total": 7,
+    "by_source": {
+     "techrraforming": 7
+    },
+    "examples": [
+     "https://www.techrraforming.com/lectures/dynamics/rigid-body-inertia",
+     "https://www.techrraforming.com/lectures/linear-algebra/eigenvalues-eigenvectors"
+    ]
+   }
+  },
+  "right-hand rule": {},
+  "symmetric matrix": {
+   "대칭행렬": {
+    "total": 4,
+    "by_source": {
+     "techrraforming": 4
+    },
+    "examples": [
+     "https://www.techrraforming.com/lectures/dynamics/rigid-body-inertia",
+     "https://www.techrraforming.com/lectures/linear-algebra/vectors-matrices"
+    ]
+   }
+  },
+  "positive definite": {
+   "양의 정부호": {
+    "total": 2,
+    "by_source": {
+     "techrraforming": 2
+    },
+    "examples": [
+     "https://www.techrraforming.com/lectures/optimization/quadratic-step-size"
+    ]
+   },
+   "positive definite": {
+    "total": 1,
+    "by_source": {
+     "jinyongjeong-blog": 1
+    },
+    "examples": [
+     "https://jinyongjeong.github.io/2017/02/17/lec06_UKF/"
+    ]
+   }
+  },
+  "rank (of a matrix)": {
+   "랭크": {
+    "total": 14,
+    "by_source": {
+     "python-ecosystem": 1,
+     "robotics-tag": 12,
+     "techrraforming": 1
+    },
+    "examples": [
+     "https://wikidocs.net/229298",
+     "https://ttlab.hopto.org/blog/electronics/2026-08-02-inverse-kinematics-explained"
+    ]
+   },
+   "full rank": {
+    "total": 2,
+    "by_source": {
+     "jinyongjeong-blog": 1,
+     "techrraforming": 1
+    },
+    "examples": [
+     "https://jinyongjeong.github.io/2017/02/26/lec14_Least_square_SLAM_landmark/",
+     "https://www.techrraforming.com/lectures/kinematics/singularities"
+    ]
+   },
+   "행렬의 계수": {
+    "total": 1,
+    "by_source": {
+     "techrraforming": 1
+    },
+    "examples": [
+     "https://www.techrraforming.com/lectures/state-space-control/state-observer-design"
+    ]
+   }
+  },
+  "singular value": {
+   "특이값": {
+    "total": 41,
+    "by_source": {
+     "python-ecosystem": 1,
+     "dl-bible-representation-learning": 1,
+     "robotics-tag": 26,
+     "techrraforming": 13
+    },
+    "examples": [
+     "https://wikidocs.net/226631",
+     "https://wikidocs.net/202070"
+    ]
+   },
+   "singular value": {
+    "total": 1,
+    "by_source": {
+     "dl-bible-representation-learning": 1
+    },
+    "examples": [
+     "https://wikidocs.net/192121"
+    ]
+   }
+  },
+  "null space": {
+   "영공간": {
+    "total": 15,
+    "by_source": {
+     "robotics-tag": 7,
+     "techrraforming": 8
+    },
+    "examples": [
+     "https://ttlab.hopto.org/blog/electronics/2026-08-02-math-you-need-for-robotics",
+     "https://ttlab.hopto.org/blog/ai-papers/2026-06-29-humanoid-robot-whole-body-control"
+    ]
+   },
+   "널스페이스": {
+    "total": 14,
+    "by_source": {
+     "robotics-tag": 14
+    },
+    "examples": [
+     "https://ttlab.hopto.org/blog/electronics/2026-08-02-inverse-kinematics-explained",
+     "https://ttlab.hopto.org/blog/electronics/2026-08-02-math-you-need-for-robotics"
+    ]
+   },
+   "null space": {
+    "total": 1,
+    "by_source": {
+     "robotics-tag": 1
+    },
+    "examples": [
+     "https://ttlab.hopto.org/blog/ai-papers/2026-06-29-humanoid-robot-whole-body-control"
+    ]
+   },
+   "null-space": {
+    "total": 1,
+    "by_source": {
+     "techrraforming": 1
+    },
+    "examples": [
+     "https://www.techrraforming.com/lectures/kinematics/inverse-kinematics"
+    ]
+   }
+  },
+  "invertible": {
+   "가역": {
+    "total": 9,
+    "by_source": {
+     "dl-bible-representation-learning": 4,
+     "robotics-tag": 1,
+     "techrraforming": 4
+    },
+    "examples": [
+     "https://wikidocs.net/202069",
+     "https://ttlab.hopto.org/blog/electronics/2026-08-02-inverse-kinematics-explained"
+    ]
+   },
+   "invertible": {
+    "total": 2,
+    "by_source": {
+     "dl-bible-representation-learning": 2
+    },
+    "examples": [
+     "https://wikidocs.net/202069"
+    ]
+   }
+  },
+  "inverse matrix": {
+   "역행렬": {
+    "total": 16,
+    "by_source": {
+     "robot-sw-engineer-exam": 3,
+     "dl-computer-vision": 3,
+     "robotics-tag": 3,
+     "jinyongjeong-blog": 1,
+     "techrraforming": 6
+    },
+    "examples": [
+     "https://wikidocs.net/475935",
+     "https://wikidocs.net/475936"
+    ]
+   },
+   "inverse matrix": {
+    "total": 1,
+    "by_source": {
+     "dl-computer-vision": 1
+    },
+    "examples": [
+     "https://wikidocs.net/149326"
+    ]
+   },
+   "matrix inverse": {
+    "total": 1,
+    "by_source": {
+     "jinyongjeong-blog": 1
+    },
+    "examples": [
+     "https://jinyongjeong.github.io/2017/02/16/lec05_EKF_SLAM/"
+    ]
+   }
+  },
+  "pseudoinverse": {
+   "의사역행렬": {
+    "total": 18,
+    "by_source": {
+     "robotics-tag": 11,
+     "techrraforming": 7
+    },
+    "examples": [
+     "https://ttlab.hopto.org/blog/electronics/2026-08-02-inverse-kinematics-explained",
+     "https://ttlab.hopto.org/blog/electronics/2026-08-02-math-you-need-for-robotics"
+    ]
+   },
+   "무어-펜로즈": {
+    "total": 2,
+    "by_source": {
+     "robotics-tag": 1,
+     "techrraforming": 1
+    },
+    "examples": [
+     "https://ttlab.hopto.org/blog/electronics/2026-08-02-inverse-kinematics-explained",
+     "https://www.techrraforming.com/lectures/linear-algebra/matrix-decompositions"
+    ]
+   },
+   "pseudoinverse": {
+    "total": 1,
+    "by_source": {
+     "robotics-tag": 1
+    },
+    "examples": [
+     "https://ttlab.hopto.org/blog/ai/2026-03-17-robotics-ai-complete-guide"
+    ]
+   },
+   "pseudo-inverse": {
+    "total": 1,
+    "by_source": {
+     "techrraforming": 1
+    },
+    "examples": [
+     "https://www.techrraforming.com/lectures/kinematics/inverse-kinematics"
+    ]
+   }
+  },
+  "column vector": {
+   "열벡터": {
+    "total": 2,
+    "by_source": {
+     "robot-sw-engineer-exam": 2
+    },
+    "examples": [
+     "https://wikidocs.net/475935",
+     "https://wikidocs.net/475936"
+    ]
+   }
+  },
+  "Cholesky decomposition": {
+   "Cholesky": {
+    "total": 7,
+    "by_source": {
+     "dl-bible-representation-learning": 1,
+     "jinyongjeong-blog": 6
+    },
+    "examples": [
+     "https://wikidocs.net/189913",
+     "https://jinyongjeong.github.io/2017/02/26/lec13_Least_square_SLAM/"
+    ]
+   },
+   "콜레스키": {
+    "total": 1,
+    "by_source": {
+     "dl-bible-representation-learning": 1
+    },
+    "examples": [
+     "https://wikidocs.net/189913"
+    ]
+   },
+   "촐레스키": {
+    "total": 1,
+    "by_source": {
+     "techrraforming": 1
+    },
+    "examples": [
+     "https://www.techrraforming.com/lectures/localization-slam/graph-slam"
+    ]
+   }
+  },
+  "condition number": {
+   "조건수": {
+    "total": 20,
+    "by_source": {
+     "robotics-tag": 11,
+     "techrraforming": 9
+    },
+    "examples": [
+     "https://ttlab.hopto.org/blog/electronics/2026-08-02-inverse-kinematics-explained",
+     "https://ttlab.hopto.org/blog/electronics/2026-08-02-math-you-need-for-robotics"
+    ]
+   },
+   "조건 수": {
+    "total": 4,
+    "by_source": {
+     "robot-sw-engineer-exam": 2,
+     "python-ecosystem": 2
+    },
+    "examples": [
+     "https://wikidocs.net/475929",
+     "https://wikidocs.net/475937"
+    ]
+   }
+  },
+  "analytic solution": {
+   "해석해": {
+    "total": 10,
+    "by_source": {
+     "robot-sw-engineer-exam": 2,
+     "robotics-tag": 8
+    },
+    "examples": [
+     "https://wikidocs.net/475936",
+     "https://wikidocs.net/475957"
+    ]
+   },
+   "닫힌 형태": {
+    "total": 6,
+    "by_source": {
+     "robotics-tag": 5,
+     "techrraforming": 1
+    },
+    "examples": [
+     "https://ttlab.hopto.org/blog/electronics/2026-08-02-forward-kinematics-explained",
+     "https://ttlab.hopto.org/blog/electronics/2026-08-02-inverse-kinematics-explained"
+    ]
+   },
+   "해석적 해": {
+    "total": 2,
+    "by_source": {
+     "techrraforming": 2
+    },
+    "examples": [
+     "https://www.techrraforming.com/lectures/kinematics/inverse-kinematics"
+    ]
+   },
+   "닫힌형": {
+    "total": 2,
+    "by_source": {
+     "techrraforming": 2
+    },
+    "examples": [
+     "https://www.techrraforming.com/lectures/kinematics/inverse-kinematics",
+     "https://www.techrraforming.com/lectures/dynamics/newton-euler"
+    ]
+   },
+   "closed form": {
+    "total": 1,
+    "by_source": {
+     "jinyongjeong-blog": 1
+    },
+    "examples": [
+     "https://jinyongjeong.github.io/2017/02/26/lec12_Least_square/"
+    ]
+   },
+   "closed-form": {
+    "total": 1,
+    "by_source": {
+     "techrraforming": 1
+    },
+    "examples": [
+     "https://www.techrraforming.com/lectures/kinematics/inverse-kinematics"
+    ]
+   }
+  },
+  "Hessian matrix": {
+   "hessian": {
+    "total": 1,
+    "by_source": {
+     "jinyongjeong-blog": 1
+    },
+    "examples": [
+     "https://jinyongjeong.github.io/2020/03/01/Jacobian_of_BA/"
+    ]
+   },
+   "Hessian": {
+    "total": 1,
+    "by_source": {
+     "jinyongjeong-blog": 1
+    },
+    "examples": [
+     "https://jinyongjeong.github.io/2019/11/07/IROS2019_SLAM_list/"
+    ]
+   }
+  },
+  "chain rule": {
+   "chain rule": {
+    "total": 3,
+    "by_source": {
+     "dl-computer-vision": 2,
+     "dl-bible-representation-learning": 1
+    },
+    "examples": [
+     "https://wikidocs.net/152775",
+     "https://wikidocs.net/152024"
+    ]
+   },
+   "연쇄법칙": {
+    "total": 3,
+    "by_source": {
+     "robotics-tag": 3
+    },
+    "examples": [
+     "https://ttlab.hopto.org/blog/electronics/2026-08-02-math-you-need-for-robotics"
+    ]
+   },
+   "Chain Rule": {
+    "total": 1,
+    "by_source": {
+     "dl-computer-vision": 1
+    },
+    "examples": [
+     "https://wikidocs.net/145607"
+    ]
+   },
+   "연쇄 규칙": {
+    "total": 1,
+    "by_source": {
+     "dl-bible-representation-learning": 1
+    },
+    "examples": [
+     "https://wikidocs.net/189913"
+    ]
+   }
+  },
+  "directional derivative": {},
+  "contour": {
+   "contour": {
+    "total": 2,
+    "by_source": {
+     "dl-computer-vision": 1,
+     "python-ecosystem": 1
+    },
+    "examples": [
+     "https://wikidocs.net/152376",
+     "https://wikidocs.net/233731"
+    ]
+   },
+   "윤곽선": {
+    "total": 2,
+    "by_source": {
+     "python-ecosystem": 1,
+     "dl-bible-representation-learning": 1
+    },
+    "examples": [
+     "https://wikidocs.net/226773",
+     "https://wikidocs.net/192116"
+    ]
+   },
+   "등고선": {
+    "total": 1,
+    "by_source": {
+     "python-ecosystem": 1
+    },
+    "examples": [
+     "https://wikidocs.net/233731"
+    ]
+   }
+  },
+  "curvature": {
+   "곡률": {
+    "total": 21,
+    "by_source": {
+     "robot-sw-engineer-exam": 8,
+     "techrraforming": 13
+    },
+    "examples": [
+     "https://wikidocs.net/475934",
+     "https://wikidocs.net/475935"
+    ]
+   }
+  },
+  "displacement": {
+   "변위": {
+    "total": 29,
+    "by_source": {
+     "robot-sw-engineer-exam": 3,
+     "techrraforming": 26
+    },
+    "examples": [
+     "https://wikidocs.net/475925",
+     "https://wikidocs.net/475955"
+    ]
+   }
+  },
+  "scale factor": {
+   "배율": {
+    "total": 13,
+    "by_source": {
+     "robot-sw-engineer-exam": 4,
+     "dl-bible-representation-learning": 1,
+     "techrraforming": 8
+    },
+    "examples": [
+     "https://wikidocs.net/475913",
+     "https://wikidocs.net/475921"
+    ]
+   },
+   "scale factor": {
+    "total": 1,
+    "by_source": {
+     "dl-bible-representation-learning": 1
+    },
+    "examples": [
+     "https://wikidocs.net/192120"
+    ]
+   },
+   "스케일 계수": {
+    "total": 1,
+    "by_source": {
+     "techrraforming": 1
+    },
+    "examples": [
+     "https://www.techrraforming.com/lectures/robot-calibration/offset-scale-identifiability"
+    ]
+   }
+  },
+  "Euclidean space": {
+   "유클리드 공간": {
+    "total": 2,
+    "by_source": {
+     "dl-computer-vision": 1,
+     "dl-bible-representation-learning": 1
+    },
+    "examples": [
+     "https://wikidocs.net/151311",
+     "https://wikidocs.net/202070"
+    ]
+   }
+  },
+  "Cartesian coordinates": {
+   "Cartesian": {
+    "total": 3,
+    "by_source": {
+     "robot-sw-engineer-exam": 1,
+     "techrraforming": 2
+    },
+    "examples": [
+     "https://wikidocs.net/475925",
+     "https://www.techrraforming.com/lectures/manipulation/pick-and-place"
+    ]
+   },
+   "카르테시안": {
+    "total": 1,
+    "by_source": {
+     "robotics-tag": 1
+    },
+    "examples": [
+     "https://ttlab.hopto.org/blog/culture/2026-05-16-ros2-robotics-stack-2026-jazzy-kilted-gazebo-moveit-isaac-sim-drake-foxglove-nav2-deep-dive"
+    ]
+   }
+  },
+  "polar coordinates": {
+   "극좌표": {
+    "total": 4,
+    "by_source": {
+     "robot-sw-engineer-exam": 4
+    },
+    "examples": [
+     "https://wikidocs.net/475924",
+     "https://wikidocs.net/475925"
+    ]
+   }
+  },
+  "cylindrical coordinates": {},
+  "spherical coordinates": {},
+  "elevation angle": {},
+  "controller": {
+   "제어기": {
+    "total": 177,
+    "by_source": {
+     "robot-sw-engineer-exam": 143,
+     "robotics-tag": 19,
+     "techrraforming": 15
+    },
+    "examples": [
+     "https://wikidocs.net/475908",
+     "https://wikidocs.net/475909"
+    ]
+   },
+   "Controller": {
+    "total": 24,
+    "by_source": {
+     "robot-sw-engineer-exam": 7,
+     "python-ecosystem": 4,
+     "dl-bible-representation-learning": 1,
+     "robotics-tag": 12
+    },
+    "examples": [
+     "https://wikidocs.net/475918",
+     "https://wikidocs.net/475944"
+    ]
+   },
+   "컨트롤러": {
+    "total": 24,
+    "by_source": {
+     "robot-sw-engineer-exam": 1,
+     "python-ecosystem": 3,
+     "dl-bible-representation-learning": 2,
+     "robotics-tag": 15,
+     "techrraforming": 3
+    },
+    "examples": [
+     "https://wikidocs.net/475918",
+     "https://wikidocs.net/226649"
+    ]
+   },
+   "controller": {
+    "total": 19,
+    "by_source": {
+     "robot-sw-engineer-exam": 2,
+     "python-ecosystem": 1,
+     "dl-bible-representation-learning": 2,
+     "robotics-tag": 13,
+     "techrraforming": 1
+    },
+    "examples": [
+     "https://wikidocs.net/475911",
+     "https://wikidocs.net/475919"
+    ]
+   }
+  },
+  "setpoint": {
+   "목표값": {
+    "total": 21,
+    "by_source": {
+     "robot-sw-engineer-exam": 15,
+     "python-ecosystem": 1,
+     "dl-computer-vision": 1,
+     "techrraforming": 4
+    },
+    "examples": [
+     "https://wikidocs.net/475915",
+     "https://wikidocs.net/475941"
+    ]
+   },
+   "설정치": {
+    "total": 7,
+    "by_source": {
+     "techrraforming": 7
+    },
+    "examples": [
+     "https://www.techrraforming.com/lectures/control-systems/pid-control"
+    ]
+   },
+   "설정값": {
+    "total": 6,
+    "by_source": {
+     "robot-sw-engineer-exam": 1,
+     "python-ecosystem": 4,
+     "robotics-tag": 1
+    },
+    "examples": [
+     "https://wikidocs.net/475914",
+     "https://wikidocs.net/229753"
+    ]
+   },
+   "setpoint": {
+    "total": 1,
+    "by_source": {
+     "techrraforming": 1
+    },
+    "examples": [
+     "https://www.techrraforming.com/lectures/control-systems/pid-control"
+    ]
+   }
+  },
+  "proportional control": {
+   "P 제어": {
+    "total": 2,
+    "by_source": {
+     "robot-sw-engineer-exam": 1,
+     "techrraforming": 1
+    },
+    "examples": [
+     "https://wikidocs.net/475944",
+     "https://www.techrraforming.com/lectures/control-systems/pid-control"
+    ]
+   }
+  },
+  "PD control": {
+   "PD 제어": {
+    "total": 3,
+    "by_source": {
+     "robot-sw-engineer-exam": 1,
+     "robotics-tag": 2
+    },
+    "examples": [
+     "https://wikidocs.net/475944",
+     "https://ttlab.hopto.org/blog/electronics/2026-08-02-math-you-need-for-robotics"
+    ]
+   },
+   "PD control": {
+    "total": 1,
+    "by_source": {
+     "robotics-tag": 1
+    },
+    "examples": [
+     "https://ttlab.hopto.org/blog/ai/2026-03-03-humanoid-robots-2026-complete-guide"
+    ]
+   }
+  },
+  "inverse dynamics": {
+   "역동역학": {
+    "total": 3,
+    "by_source": {
+     "techrraforming": 3
+    },
+    "examples": [
+     "https://www.techrraforming.com/lectures/dynamics/newton-euler",
+     "https://www.techrraforming.com/lectures/dynamics/lagrangian-dynamics"
+    ]
+   }
+  },
+  "algebraic Riccati equation": {},
+  "dynamic programming": {
+   "다이내믹 프로그래밍": {
+    "total": 1,
+    "by_source": {
+     "python-ecosystem": 1
+    },
+    "examples": [
+     "https://wikidocs.net/227753"
+    ]
+   }
+  },
+  "principle of optimality": {},
+  "quadratic programming": {
+   "이차계획법": {
+    "total": 3,
+    "by_source": {
+     "robotics-tag": 3
+    },
+    "examples": [
+     "https://ttlab.hopto.org/blog/electronics/2026-08-02-math-you-need-for-robotics",
+     "https://ttlab.hopto.org/blog/ai-papers/2026-06-29-humanoid-robot-whole-body-control"
+    ]
+   }
+  },
+  "terminal cost": {},
+  "stage cost": {
+   "running cost": {
+    "total": 1,
+    "by_source": {
+     "deep-campus": 1
+    },
+    "examples": [
+     "https://pasus.tistory.com/m/35"
+    ]
+   }
+  },
+  "infinite or finite horizon": {},
+  "basin of attraction": {
+   "흡인 영역": {
+    "total": 1,
+    "by_source": {
+     "techrraforming": 1
+    },
+    "examples": [
+     "https://www.techrraforming.com/lectures/nonlinear-control/equilibria-linearization-limits"
+    ]
+   }
+  },
+  "manipulability": {
+   "조작성": {
+    "total": 13,
+    "by_source": {
+     "robotics-tag": 5,
+     "techrraforming": 8
+    },
+    "examples": [
+     "https://ttlab.hopto.org/blog/electronics/2026-08-02-inverse-kinematics-explained",
+     "https://ttlab.hopto.org/blog/electronics/2026-08-02-math-you-need-for-robotics"
+    ]
+   },
+   "manipulability": {
+    "total": 1,
+    "by_source": {
+     "techrraforming": 1
+    },
+    "examples": [
+     "https://www.techrraforming.com/lectures/kinematics/jacobian"
+    ]
+   }
+  },
+  "moment labeling": {},
+  "weighted graph": {
+   "weighted graph": {
+    "total": 1,
+    "by_source": {
+     "dl-bible-representation-learning": 1
+    },
+    "examples": [
+     "https://wikidocs.net/237894"
+    ]
+   }
+  },
+  "ground reaction force": {
+   "지면 반력": {
+    "total": 1,
+    "by_source": {
+     "robotics-tag": 1
+    },
+    "examples": [
+     "https://ttlab.hopto.org/blog/ai-papers/2026-06-29-humanoid-robot-whole-body-control"
+    ]
+   }
+  },
+  "viscous friction": {
+   "점성 마찰": {
+    "total": 7,
+    "by_source": {
+     "robot-sw-engineer-exam": 5,
+     "robotics-tag": 2
+    },
+    "examples": [
+     "https://wikidocs.net/475934",
+     "https://wikidocs.net/475943"
+    ]
+   },
+   "점성": {
+    "total": 6,
+    "by_source": {
+     "robot-sw-engineer-exam": 1,
+     "robotics-tag": 1,
+     "techrraforming": 4
+    },
+    "examples": [
+     "https://wikidocs.net/475943",
+     "https://ttlab.hopto.org/blog/electronics/2026-08-02-robot-arm-control-loop"
+    ]
+   },
+   "Viscous": {
+    "total": 1,
+    "by_source": {
+     "techrraforming": 1
+    },
+    "examples": [
+     "https://www.techrraforming.com/lectures/dynamics/friction-contact"
+    ]
+   }
+  },
+  "drag": {},
+  "computer vision": {
+   "컴퓨터 비전": {
+    "total": 59,
+    "by_source": {
+     "dl-computer-vision": 16,
+     "python-ecosystem": 22,
+     "dl-bible-representation-learning": 13,
+     "robotics-tag": 6,
+     "techrraforming": 2
+    },
+    "examples": [
+     "https://wikidocs.net/152769",
+     "https://wikidocs.net/136667"
+    ]
+   },
+   "computer vision": {
+    "total": 16,
+    "by_source": {
+     "dl-computer-vision": 1,
+     "dl-bible-representation-learning": 14,
+     "gopigo-series": 1
+    },
+    "examples": [
+     "https://wikidocs.net/145607",
+     "https://wikidocs.net/201378"
+    ]
+   },
+   "Computer Vision": {
+    "total": 10,
+    "by_source": {
+     "robot-sw-engineer-exam": 4,
+     "dl-computer-vision": 1,
+     "python-ecosystem": 2,
+     "robotics-tag": 2,
+     "gopigo-series": 1
+    },
+    "examples": [
+     "https://wikidocs.net/475947",
+     "https://wikidocs.net/475952"
+    ]
+   },
+   "Computer vision": {
+    "total": 4,
+    "by_source": {
+     "dl-computer-vision": 4
+    },
+    "examples": [
+     "https://wikidocs.net/137250",
+     "https://wikidocs.net/147236"
+    ]
+   },
+   "컴퓨터비전": {
+    "total": 3,
+    "by_source": {
+     "dl-computer-vision": 3
+    },
+    "examples": [
+     "https://wikidocs.net/152376",
+     "https://wikidocs.net/148633"
+    ]
+   }
+  },
+  "robot vision": {
+   "로봇 비전": {
+    "total": 1,
+    "by_source": {
+     "python-ecosystem": 1
+    },
+    "examples": [
+     "https://wikidocs.net/236723"
+    ]
+   },
+   "Robot Vision": {
+    "total": 1,
+    "by_source": {
+     "robotics-tag": 1
+    },
+    "examples": [
+     "https://ttlab.hopto.org/blog/ai/2026-03-17-robotics-ai-complete-guide"
+    ]
+   }
+  },
+  "image": {
+   "image": {
+    "total": 1629,
+    "by_source": {
+     "dl-computer-vision": 161,
+     "python-ecosystem": 75,
+     "dl-bible-representation-learning": 1294,
+     "robotics-tag": 14,
+     "gopigo-series": 33,
+     "jinyongjeong-blog": 51,
+     "techrraforming": 1
+    },
+    "examples": [
+     "https://wikidocs.net/137910",
+     "https://wikidocs.net/138094"
+    ]
+   },
+   "이미지": {
+    "total": 1474,
+    "by_source": {
+     "dl-computer-vision": 527,
+     "python-ecosystem": 344,
+     "dl-bible-representation-learning": 470,
+     "robotics-tag": 96,
+     "jinyongjeong-blog": 29,
+     "techrraforming": 8
+    },
+    "examples": [
+     "https://wikidocs.net/152769",
+     "https://wikidocs.net/152765"
+    ]
+   },
+   "영상": {
+    "total": 236,
+    "by_source": {
+     "robot-sw-engineer-exam": 41,
+     "dl-computer-vision": 19,
+     "python-ecosystem": 43,
+     "dl-bible-representation-learning": 7,
+     "robotics-tag": 123,
+     "techrraforming": 3
+    },
+    "examples": [
+     "https://wikidocs.net/475911",
+     "https://wikidocs.net/475912"
+    ]
+   },
+   "Image": {
+    "total": 194,
+    "by_source": {
+     "dl-computer-vision": 98,
+     "python-ecosystem": 44,
+     "dl-bible-representation-learning": 38,
+     "robotics-tag": 6,
+     "gopigo-series": 1,
+     "jinyongjeong-blog": 7
+    },
+    "examples": [
+     "https://wikidocs.net/152774",
+     "https://wikidocs.net/137910"
     ]
    }
   },
@@ -6970,6 +10234,19 @@
      "https://wikidocs.net/147359"
     ]
    },
+   "Pixel": {
+    "total": 15,
+    "by_source": {
+     "dl-computer-vision": 6,
+     "python-ecosystem": 2,
+     "dl-bible-representation-learning": 6,
+     "robotics-tag": 1
+    },
+    "examples": [
+     "https://wikidocs.net/148870",
+     "https://wikidocs.net/136492"
+    ]
+   },
    "화소": {
     "total": 2,
     "by_source": {
@@ -6977,6 +10254,323 @@
     },
     "examples": [
      "https://wikidocs.net/475915"
+    ]
+   }
+  },
+  "feature point": {
+   "특징점": {
+    "total": 11,
+    "by_source": {
+     "robot-sw-engineer-exam": 7,
+     "dl-computer-vision": 2,
+     "robotics-tag": 2
+    },
+    "examples": [
+     "https://wikidocs.net/475939",
+     "https://wikidocs.net/475940"
+    ]
+   },
+   "feature point": {
+    "total": 3,
+    "by_source": {
+     "dl-bible-representation-learning": 3
+    },
+    "examples": [
+     "https://wikidocs.net/192150"
+    ]
+   },
+   "키포인트": {
+    "total": 1,
+    "by_source": {
+     "techrraforming": 1
+    },
+    "examples": [
+     "https://www.techrraforming.com/lectures/localization-slam/visual-slam"
+    ]
+   }
+  },
+  "feature extraction": {
+   "feature extract": {
+    "total": 72,
+    "by_source": {
+     "dl-computer-vision": 7,
+     "dl-bible-representation-learning": 65
+    },
+    "examples": [
+     "https://wikidocs.net/137250",
+     "https://wikidocs.net/148635"
+    ]
+   },
+   "특징 추출": {
+    "total": 26,
+    "by_source": {
+     "robot-sw-engineer-exam": 2,
+     "dl-computer-vision": 1,
+     "python-ecosystem": 5,
+     "dl-bible-representation-learning": 15,
+     "robotics-tag": 2,
+     "techrraforming": 1
+    },
+    "examples": [
+     "https://wikidocs.net/475952",
+     "https://wikidocs.net/149325"
+    ]
+   },
+   "Feature extract": {
+    "total": 9,
+    "by_source": {
+     "dl-computer-vision": 5,
+     "python-ecosystem": 1,
+     "dl-bible-representation-learning": 3
+    },
+    "examples": [
+     "https://wikidocs.net/142280",
+     "https://wikidocs.net/234457"
+    ]
+   },
+   "Feature Extract": {
+    "total": 5,
+    "by_source": {
+     "dl-computer-vision": 1,
+     "python-ecosystem": 1,
+     "dl-bible-representation-learning": 3
+    },
+    "examples": [
+     "https://wikidocs.net/147359",
+     "https://wikidocs.net/234457"
+    ]
+   },
+   "피처 추출": {
+    "total": 2,
+    "by_source": {
+     "dl-computer-vision": 1,
+     "python-ecosystem": 1
+    },
+    "examples": [
+     "https://wikidocs.net/147359",
+     "https://wikidocs.net/226775"
+    ]
+   }
+  },
+  "corresponding points": {
+   "대응점": {
+    "total": 4,
+    "by_source": {
+     "robotics-tag": 1,
+     "techrraforming": 3
+    },
+    "examples": [
+     "https://ttlab.hopto.org/blog/ai-papers/2026-06-29-robot-perception-3d-slam",
+     "https://www.techrraforming.com/lectures/localization-slam/scan-matching"
+    ]
+   },
+   "대응 관계": {
+    "total": 2,
+    "by_source": {
+     "robotics-tag": 1,
+     "jinyongjeong-blog": 1
+    },
+    "examples": [
+     "https://ttlab.hopto.org/blog/ai-papers/2026-06-29-imitation-vs-reinforcement-learning-robots",
+     "https://jinyongjeong.github.io/2017/02/16/lec05_EKF_SLAM/"
+    ]
+   },
+   "correspondence": {
+    "total": 2,
+    "by_source": {
+     "jinyongjeong-blog": 1,
+     "techrraforming": 1
+    },
+    "examples": [
+     "https://jinyongjeong.github.io/2017/02/16/lec05_EKF_SLAM/",
+     "https://www.techrraforming.com/lectures/localization-slam/scan-matching"
+    ]
+   }
+  },
+  "feature": {
+   "feature": {
+    "total": 913,
+    "by_source": {
+     "robot-sw-engineer-exam": 1,
+     "dl-computer-vision": 195,
+     "python-ecosystem": 31,
+     "dl-bible-representation-learning": 659,
+     "robotics-tag": 4,
+     "jinyongjeong-blog": 22,
+     "techrraforming": 1
+    },
+    "examples": [
+     "https://wikidocs.net/475940",
+     "https://wikidocs.net/152775"
+    ]
+   },
+   "특징": {
+    "total": 450,
+    "by_source": {
+     "robot-sw-engineer-exam": 33,
+     "dl-computer-vision": 50,
+     "python-ecosystem": 201,
+     "dl-bible-representation-learning": 96,
+     "robotics-tag": 41,
+     "jinyongjeong-blog": 7,
+     "techrraforming": 22
+    },
+    "examples": [
+     "https://wikidocs.net/475910",
+     "https://wikidocs.net/475913"
+    ]
+   },
+   "특성": {
+    "total": 194,
+    "by_source": {
+     "robot-sw-engineer-exam": 79,
+     "dl-computer-vision": 18,
+     "python-ecosystem": 27,
+     "dl-bible-representation-learning": 30,
+     "robotics-tag": 10,
+     "jinyongjeong-blog": 4,
+     "techrraforming": 26
+    },
+    "examples": [
+     "https://wikidocs.net/475908",
+     "https://wikidocs.net/475910"
+    ]
+   },
+   "Feature": {
+    "total": 167,
+    "by_source": {
+     "dl-computer-vision": 94,
+     "python-ecosystem": 10,
+     "dl-bible-representation-learning": 52,
+     "robotics-tag": 3,
+     "jinyongjeong-blog": 8
+    },
+    "examples": [
+     "https://wikidocs.net/153454",
+     "https://wikidocs.net/138094"
+    ]
+   },
+   "피처": {
+    "total": 35,
+    "by_source": {
+     "robot-sw-engineer-exam": 1,
+     "dl-computer-vision": 25,
+     "python-ecosystem": 5,
+     "dl-bible-representation-learning": 4
+    },
+    "examples": [
+     "https://wikidocs.net/475914",
+     "https://wikidocs.net/147359"
+    ]
+   },
+   "피쳐": {
+    "total": 7,
+    "by_source": {
+     "dl-computer-vision": 7
+    },
+    "examples": [
+     "https://wikidocs.net/147359",
+     "https://wikidocs.net/149469"
+    ]
+   }
+  },
+  "epipolar geometry": {},
+  "epipolar line": {},
+  "epipole": {},
+  "fundamental matrix": {},
+  "essential matrix": {},
+  "camera matrix": {
+   "projection matrix": {
+    "total": 2,
+    "by_source": {
+     "jinyongjeong-blog": 2
+    },
+    "examples": [
+     "https://jinyongjeong.github.io/2017/02/20/lec09_SEIF_SLAM/"
+    ]
+   },
+   "사영 행렬": {
+    "total": 1,
+    "by_source": {
+     "robotics-tag": 1
+    },
+    "examples": [
+     "https://ttlab.hopto.org/blog/electronics/2026-08-02-inverse-kinematics-explained"
+    ]
+   }
+  },
+  "extrinsic parameters": {
+   "외부 변수": {
+    "total": 3,
+    "by_source": {
+     "python-ecosystem": 3
+    },
+    "examples": [
+     "https://wikidocs.net/234459",
+     "https://wikidocs.net/345014"
+    ]
+   },
+   "외부 파라미터": {
+    "total": 1,
+    "by_source": {
+     "robotics-tag": 1
+    },
+    "examples": [
+     "https://ttlab.hopto.org/blog/ai-papers/2026-06-29-robot-perception-3d-slam"
+    ]
+   },
+   "Extrinsic": {
+    "total": 1,
+    "by_source": {
+     "robotics-tag": 1
+    },
+    "examples": [
+     "https://ttlab.hopto.org/blog/devops/autonomous_driving_robotics_tech_stack"
+    ]
+   }
+  },
+  "intrinsic parameters": {
+   "intrinsic": {
+    "total": 5,
+    "by_source": {
+     "dl-bible-representation-learning": 2,
+     "robotics-tag": 1,
+     "jinyongjeong-blog": 2
+    },
+    "examples": [
+     "https://wikidocs.net/192948",
+     "https://ttlab.hopto.org/blog/ai-papers/2026-06-29-robot-perception-3d-slam"
+    ]
+   },
+   "Intrinsic": {
+    "total": 4,
+    "by_source": {
+     "robotics-tag": 1,
+     "jinyongjeong-blog": 3
+    },
+    "examples": [
+     "https://ttlab.hopto.org/blog/devops/autonomous_driving_robotics_tech_stack",
+     "https://jinyongjeong.github.io/2020/06/19/SLAM-Opencv-Camera-model-%EC%A0%95%EB%A6%AC/"
+    ]
+   },
+   "내부 파라미터": {
+    "total": 3,
+    "by_source": {
+     "robot-sw-engineer-exam": 1,
+     "robotics-tag": 2
+    },
+    "examples": [
+     "https://wikidocs.net/475927",
+     "https://ttlab.hopto.org/blog/ai-papers/2026-06-29-robot-perception-3d-slam"
+    ]
+   },
+   "내부 변수": {
+    "total": 1,
+    "by_source": {
+     "python-ecosystem": 1
+    },
+    "examples": [
+     "https://wikidocs.net/226636"
     ]
    }
   },
@@ -7002,9 +10596,112 @@
      "https://jinyongjeong.github.io/2020/06/19/SLAM-Opencv-Camera-model-%EC%A0%95%EB%A6%AC/",
      "https://jinyongjeong.github.io/2020/06/15/Camera_and_distortion_model/"
     ]
+   },
+   "Focal length": {
+    "total": 1,
+    "by_source": {
+     "jinyongjeong-blog": 1
+    },
+    "examples": [
+     "https://jinyongjeong.github.io/2020/06/15/Camera_and_distortion_model/"
+    ]
    }
   },
+  "optical axis": {
+   "광축": {
+    "total": 1,
+    "by_source": {
+     "robot-sw-engineer-exam": 1
+    },
+    "examples": [
+     "https://wikidocs.net/475926"
+    ]
+   }
+  },
+  "principal point": {
+   "principal point": {
+    "total": 4,
+    "by_source": {
+     "jinyongjeong-blog": 4
+    },
+    "examples": [
+     "https://jinyongjeong.github.io/2020/06/19/SLAM-Opencv-Camera-model-%EC%A0%95%EB%A6%AC/",
+     "https://jinyongjeong.github.io/2020/06/15/Camera_and_distortion_model/"
+    ]
+   }
+  },
+  "image plane": {
+   "image plane": {
+    "total": 26,
+    "by_source": {
+     "jinyongjeong-blog": 26
+    },
+    "examples": [
+     "https://jinyongjeong.github.io/2020/06/19/SLAM-Opencv-Camera-model-%EC%A0%95%EB%A6%AC/",
+     "https://jinyongjeong.github.io/2020/06/15/Camera_and_distortion_model/"
+    ]
+   }
+  },
+  "normalized image coordinates": {
+   "normalized image coordinate": {
+    "total": 1,
+    "by_source": {
+     "jinyongjeong-blog": 1
+    },
+    "examples": [
+     "https://jinyongjeong.github.io/2020/06/15/Camera_and_distortion_model/"
+    ]
+   }
+  },
+  "pinhole camera": {
+   "핀홀": {
+    "total": 10,
+    "by_source": {
+     "jinyongjeong-blog": 9,
+     "techrraforming": 1
+    },
+    "examples": [
+     "https://jinyongjeong.github.io/2020/06/19/SLAM-Opencv-Camera-model-%EC%A0%95%EB%A6%AC/",
+     "https://jinyongjeong.github.io/2020/06/15/Camera_and_distortion_model/"
+    ]
+   },
+   "Pinhole": {
+    "total": 3,
+    "by_source": {
+     "jinyongjeong-blog": 3
+    },
+    "examples": [
+     "https://jinyongjeong.github.io/2020/06/19/SLAM-Opencv-Camera-model-%EC%A0%95%EB%A6%AC/",
+     "https://jinyongjeong.github.io/2020/06/15/Camera_and_distortion_model/"
+    ]
+   },
+   "바늘구멍": {
+    "total": 1,
+    "by_source": {
+     "robot-sw-engineer-exam": 1
+    },
+    "examples": [
+     "https://wikidocs.net/475926"
+    ]
+   }
+  },
+  "camera center": {},
   "calibration": {
+   "보정": {
+    "total": 127,
+    "by_source": {
+     "robot-sw-engineer-exam": 36,
+     "dl-computer-vision": 1,
+     "python-ecosystem": 6,
+     "robotics-tag": 31,
+     "jinyongjeong-blog": 19,
+     "techrraforming": 34
+    },
+    "examples": [
+     "https://wikidocs.net/475923",
+     "https://wikidocs.net/475940"
+    ]
+   },
    "캘리브레이션": {
     "total": 21,
     "by_source": {
@@ -7014,6 +10711,19 @@
     "examples": [
      "https://ttlab.hopto.org/blog/ai-papers/2026-06-29-robot-perception-3d-slam",
      "https://ttlab.hopto.org/blog/culture/2026-05-16-ros2-robotics-stack-2026-jazzy-kilted-gazebo-moveit-isaac-sim-drake-foxglove-nav2-deep-dive"
+    ]
+   },
+   "교정": {
+    "total": 11,
+    "by_source": {
+     "python-ecosystem": 6,
+     "dl-computer-vision": 2,
+     "robotics-tag": 1,
+     "techrraforming": 2
+    },
+    "examples": [
+     "https://wikidocs.net/236722",
+     "https://wikidocs.net/230336"
     ]
    },
    "calibration": {
@@ -7027,6 +10737,69 @@
     "examples": [
      "https://wikidocs.net/475923",
      "https://wikidocs.net/350806"
+    ]
+   },
+   "Calibration": {
+    "total": 6,
+    "by_source": {
+     "dl-bible-representation-learning": 1,
+     "robotics-tag": 2,
+     "jinyongjeong-blog": 2,
+     "techrraforming": 1
+    },
+    "examples": [
+     "https://wikidocs.net/350806",
+     "https://ttlab.hopto.org/blog/devops/autonomous_driving_robotics_tech_stack"
+    ]
+   },
+   "카메라 보정": {
+    "total": 2,
+    "by_source": {
+     "robot-sw-engineer-exam": 1,
+     "robotics-tag": 1
+    },
+    "examples": [
+     "https://wikidocs.net/475952",
+     "https://ttlab.hopto.org/blog/electronics/2026-08-02-forward-kinematics-explained"
+    ]
+   },
+   "센서 보정": {
+    "total": 2,
+    "by_source": {
+     "robot-sw-engineer-exam": 1,
+     "techrraforming": 1
+    },
+    "examples": [
+     "https://wikidocs.net/475926",
+     "https://www.techrraforming.com/lectures/linear-algebra/matrix-decompositions"
+    ]
+   }
+  },
+  "camera resectioning": {},
+  "ray": {
+   "광선": {
+    "total": 4,
+    "by_source": {
+     "dl-computer-vision": 1,
+     "robotics-tag": 3
+    },
+    "examples": [
+     "https://wikidocs.net/148870",
+     "https://ttlab.hopto.org/blog/ai-papers/2026-06-29-robot-perception-3d-slam"
+    ]
+   }
+  },
+  "skew (of a camera)": {
+   "skew": {
+    "total": 4,
+    "by_source": {
+     "python-ecosystem": 2,
+     "dl-bible-representation-learning": 1,
+     "jinyongjeong-blog": 1
+    },
+    "examples": [
+     "https://wikidocs.net/237267",
+     "https://wikidocs.net/201378"
     ]
    }
   },
@@ -7043,17 +10816,1715 @@
     ]
    },
    "왜곡": {
-    "total": 19,
+    "total": 16,
     "by_source": {
      "python-ecosystem": 2,
      "dl-computer-vision": 2,
-     "robotics-tag": 6,
-     "jinyongjeong-blog": 8,
+     "robotics-tag": 5,
+     "jinyongjeong-blog": 6,
      "techrraforming": 1
     },
     "examples": [
      "https://wikidocs.net/229245",
      "https://wikidocs.net/148633"
+    ]
+   },
+   "Distortion": {
+    "total": 10,
+    "by_source": {
+     "jinyongjeong-blog": 10
+    },
+    "examples": [
+     "https://jinyongjeong.github.io/2020/06/19/SLAM-Opencv-Camera-model-%EC%A0%95%EB%A6%AC/",
+     "https://jinyongjeong.github.io/2020/06/15/Camera_and_distortion_model/"
+    ]
+   },
+   "렌즈의 왜곡": {
+    "total": 2,
+    "by_source": {
+     "jinyongjeong-blog": 2
+    },
+    "examples": [
+     "https://jinyongjeong.github.io/2020/06/19/SLAM-Opencv-Camera-model-%EC%A0%95%EB%A6%AC/",
+     "https://jinyongjeong.github.io/2020/06/15/Camera_and_distortion_model/"
+    ]
+   },
+   "렌즈 왜곡": {
+    "total": 1,
+    "by_source": {
+     "robotics-tag": 1
+    },
+    "examples": [
+     "https://ttlab.hopto.org/blog/ai-papers/2026-06-29-sim-to-real-transfer-robotics"
+    ]
+   }
+  },
+  "radial distortion": {
+   "radial distortion": {
+    "total": 9,
+    "by_source": {
+     "jinyongjeong-blog": 9
+    },
+    "examples": [
+     "https://jinyongjeong.github.io/2020/06/19/SLAM-Opencv-Camera-model-%EC%A0%95%EB%A6%AC/",
+     "https://jinyongjeong.github.io/2020/06/15/Camera_and_distortion_model/"
+    ]
+   },
+   "Radial distortion": {
+    "total": 5,
+    "by_source": {
+     "jinyongjeong-blog": 5
+    },
+    "examples": [
+     "https://jinyongjeong.github.io/2020/06/19/SLAM-Opencv-Camera-model-%EC%A0%95%EB%A6%AC/",
+     "https://jinyongjeong.github.io/2020/06/15/Camera_and_distortion_model/"
+    ]
+   },
+   "Radial Distortion": {
+    "total": 1,
+    "by_source": {
+     "jinyongjeong-blog": 1
+    },
+    "examples": [
+     "https://jinyongjeong.github.io/2020/06/15/Camera_and_distortion_model/"
+    ]
+   }
+  },
+  "tangential distortion": {
+   "tangential distortion": {
+    "total": 5,
+    "by_source": {
+     "jinyongjeong-blog": 5
+    },
+    "examples": [
+     "https://jinyongjeong.github.io/2020/06/19/SLAM-Opencv-Camera-model-%EC%A0%95%EB%A6%AC/",
+     "https://jinyongjeong.github.io/2020/06/15/Camera_and_distortion_model/"
+    ]
+   },
+   "Tangential distortion": {
+    "total": 5,
+    "by_source": {
+     "jinyongjeong-blog": 5
+    },
+    "examples": [
+     "https://jinyongjeong.github.io/2020/06/19/SLAM-Opencv-Camera-model-%EC%A0%95%EB%A6%AC/",
+     "https://jinyongjeong.github.io/2020/06/15/Camera_and_distortion_model/"
+    ]
+   },
+   "Tangential Distortion": {
+    "total": 1,
+    "by_source": {
+     "jinyongjeong-blog": 1
+    },
+    "examples": [
+     "https://jinyongjeong.github.io/2020/06/15/Camera_and_distortion_model/"
+    ]
+   }
+  },
+  "disparity": {
+   "시차": {
+    "total": 10,
+    "by_source": {
+     "robot-sw-engineer-exam": 3,
+     "robotics-tag": 6,
+     "techrraforming": 1
+    },
+    "examples": [
+     "https://wikidocs.net/475954",
+     "https://wikidocs.net/475955"
+    ]
+   },
+   "disparity": {
+    "total": 2,
+    "by_source": {
+     "dl-bible-representation-learning": 1,
+     "robotics-tag": 1
+    },
+    "examples": [
+     "https://wikidocs.net/237894",
+     "https://ttlab.hopto.org/blog/ai-papers/2026-06-29-robot-perception-3d-slam"
+    ]
+   }
+  },
+  "stereo camera": {
+   "스테레오 카메라": {
+    "total": 6,
+    "by_source": {
+     "robot-sw-engineer-exam": 4,
+     "robotics-tag": 2
+    },
+    "examples": [
+     "https://wikidocs.net/475954",
+     "https://wikidocs.net/475955"
+    ]
+   }
+  },
+  "depth": {
+   "깊이": {
+    "total": 88,
+    "by_source": {
+     "robot-sw-engineer-exam": 14,
+     "dl-computer-vision": 1,
+     "python-ecosystem": 12,
+     "dl-bible-representation-learning": 4,
+     "robotics-tag": 54,
+     "jinyongjeong-blog": 1,
+     "techrraforming": 2
+    },
+    "examples": [
+     "https://wikidocs.net/475919",
+     "https://wikidocs.net/475932"
+    ]
+   },
+   "depth": {
+    "total": 47,
+    "by_source": {
+     "python-ecosystem": 4,
+     "dl-computer-vision": 9,
+     "dl-bible-representation-learning": 19,
+     "robotics-tag": 9,
+     "gopigo-series": 1,
+     "jinyongjeong-blog": 5
+    },
+    "examples": [
+     "https://wikidocs.net/226673",
+     "https://wikidocs.net/226638"
+    ]
+   },
+   "Depth": {
+    "total": 42,
+    "by_source": {
+     "robot-sw-engineer-exam": 4,
+     "dl-computer-vision": 29,
+     "dl-bible-representation-learning": 3,
+     "robotics-tag": 4,
+     "jinyongjeong-blog": 1,
+     "techrraforming": 1
+    },
+    "examples": [
+     "https://wikidocs.net/475919",
+     "https://wikidocs.net/475932"
+    ]
+   },
+   "심도": {
+    "total": 1,
+    "by_source": {
+     "python-ecosystem": 1
+    },
+    "examples": [
+     "https://wikidocs.net/227750"
+    ]
+   }
+  },
+  "homography": {},
+  "vanishing point": {
+   "소실점": {
+    "total": 1,
+    "by_source": {
+     "robotics-tag": 1
+    },
+    "examples": [
+     "https://ttlab.hopto.org/blog/ai-papers/2026-06-29-robot-perception-3d-slam"
+    ]
+   }
+  },
+  "Perspective-n-Point": {
+   "PnP": {
+    "total": 5,
+    "by_source": {
+     "robotics-tag": 3,
+     "techrraforming": 2
+    },
+    "examples": [
+     "https://ttlab.hopto.org/blog/ai/2026-03-17-robotics-ai-complete-guide",
+     "https://www.techrraforming.com/lectures/localization-slam/loop-closure"
+    ]
+   },
+   "Perspective-n-Point": {
+    "total": 1,
+    "by_source": {
+     "robotics-tag": 1
+    },
+    "examples": [
+     "https://ttlab.hopto.org/blog/ai/2026-03-17-robotics-ai-complete-guide"
+    ]
+   }
+  },
+  "RANSAC": {
+   "RANSAC": {
+    "total": 9,
+    "by_source": {
+     "robotics-tag": 1,
+     "jinyongjeong-blog": 1,
+     "techrraforming": 7
+    },
+    "examples": [
+     "https://ttlab.hopto.org/blog/ai/2026-03-17-robotics-ai-complete-guide",
+     "https://jinyongjeong.github.io/2019/11/07/IROS2019_SLAM_list/"
+    ]
+   }
+  },
+  "back-projection": {
+   "back-projection": {
+    "total": 1,
+    "by_source": {
+     "dl-bible-representation-learning": 1
+    },
+    "examples": [
+     "https://wikidocs.net/201378"
+    ]
+   },
+   "역투영": {
+    "total": 1,
+    "by_source": {
+     "robotics-tag": 1
+    },
+    "examples": [
+     "https://ttlab.hopto.org/blog/ai-papers/2026-06-29-robot-perception-3d-slam"
+    ]
+   }
+  },
+  "projection": {
+   "projection": {
+    "total": 40,
+    "by_source": {
+     "dl-computer-vision": 6,
+     "python-ecosystem": 2,
+     "dl-bible-representation-learning": 5,
+     "jinyongjeong-blog": 27
+    },
+    "examples": [
+     "https://wikidocs.net/150384",
+     "https://wikidocs.net/229245"
+    ]
+   },
+   "투영": {
+    "total": 39,
+    "by_source": {
+     "robot-sw-engineer-exam": 2,
+     "dl-computer-vision": 2,
+     "python-ecosystem": 6,
+     "dl-bible-representation-learning": 5,
+     "robotics-tag": 7,
+     "techrraforming": 17
+    },
+    "examples": [
+     "https://wikidocs.net/475923",
+     "https://wikidocs.net/475949"
+    ]
+   },
+   "Projection": {
+    "total": 10,
+    "by_source": {
+     "python-ecosystem": 4,
+     "dl-computer-vision": 1,
+     "dl-bible-representation-learning": 2,
+     "jinyongjeong-blog": 3
+    },
+    "examples": [
+     "https://wikidocs.net/229245",
+     "https://wikidocs.net/137253"
+    ]
+   },
+   "사영": {
+    "total": 4,
+    "by_source": {
+     "robotics-tag": 3,
+     "techrraforming": 1
+    },
+    "examples": [
+     "https://ttlab.hopto.org/blog/electronics/2026-08-02-inverse-kinematics-explained",
+     "https://www.techrraforming.com/lectures/linear-algebra/vectors-matrices"
+    ]
+   }
+  },
+  "bounding box": {
+   "bounding box": {
+    "total": 84,
+    "by_source": {
+     "robot-sw-engineer-exam": 1,
+     "dl-computer-vision": 83
+    },
+    "examples": [
+     "https://wikidocs.net/475952",
+     "https://wikidocs.net/147354"
+    ]
+   },
+   "Bounding box": {
+    "total": 35,
+    "by_source": {
+     "dl-computer-vision": 35
+    },
+    "examples": [
+     "https://wikidocs.net/139127",
+     "https://wikidocs.net/136492"
+    ]
+   },
+   "Bounding Box": {
+    "total": 15,
+    "by_source": {
+     "dl-computer-vision": 12,
+     "python-ecosystem": 3
+    },
+    "examples": [
+     "https://wikidocs.net/152376",
+     "https://wikidocs.net/136492"
+    ]
+   },
+   "경계 상자": {
+    "total": 14,
+    "by_source": {
+     "robot-sw-engineer-exam": 4,
+     "dl-computer-vision": 2,
+     "dl-bible-representation-learning": 7,
+     "robotics-tag": 1
+    },
+    "examples": [
+     "https://wikidocs.net/475952",
+     "https://wikidocs.net/147358"
+    ]
+   },
+   "bbox": {
+    "total": 3,
+    "by_source": {
+     "python-ecosystem": 3
+    },
+    "examples": [
+     "https://wikidocs.net/226672",
+     "https://wikidocs.net/227901"
+    ]
+   },
+   "바운딩 박스": {
+    "total": 2,
+    "by_source": {
+     "dl-computer-vision": 1,
+     "robotics-tag": 1
+    },
+    "examples": [
+     "https://wikidocs.net/148872",
+     "https://ttlab.hopto.org/blog/devops/autonomous_driving_robotics_tech_stack"
+    ]
+   },
+   "경계상자": {
+    "total": 1,
+    "by_source": {
+     "dl-computer-vision": 1
+    },
+    "examples": [
+     "https://wikidocs.net/147358"
+    ]
+   }
+  },
+  "IoU": {
+   "IoU": {
+    "total": 59,
+    "by_source": {
+     "robot-sw-engineer-exam": 23,
+     "dl-computer-vision": 35,
+     "robotics-tag": 1
+    },
+    "examples": [
+     "https://wikidocs.net/475947",
+     "https://wikidocs.net/475952"
+    ]
+   },
+   "IOU": {
+    "total": 2,
+    "by_source": {
+     "dl-computer-vision": 2
+    },
+    "examples": [
+     "https://wikidocs.net/145910",
+     "https://wikidocs.net/147358"
+    ]
+   },
+   "Intersection over Union": {
+    "total": 2,
+    "by_source": {
+     "dl-computer-vision": 2
+    },
+    "examples": [
+     "https://wikidocs.net/147358"
+    ]
+   },
+   "intersection over union": {
+    "total": 1,
+    "by_source": {
+     "robot-sw-engineer-exam": 1
+    },
+    "examples": [
+     "https://wikidocs.net/475952"
+    ]
+   }
+  },
+  "non-maximum suppression": {
+   "NMS": {
+    "total": 26,
+    "by_source": {
+     "robot-sw-engineer-exam": 8,
+     "dl-computer-vision": 17,
+     "robotics-tag": 1
+    },
+    "examples": [
+     "https://wikidocs.net/475952",
+     "https://wikidocs.net/152376"
+    ]
+   },
+   "비최대 억제": {
+    "total": 6,
+    "by_source": {
+     "robot-sw-engineer-exam": 6
+    },
+    "examples": [
+     "https://wikidocs.net/475947",
+     "https://wikidocs.net/475952"
+    ]
+   },
+   "Non-Maximum Suppression": {
+    "total": 5,
+    "by_source": {
+     "dl-computer-vision": 5
+    },
+    "examples": [
+     "https://wikidocs.net/142645",
+     "https://wikidocs.net/148633"
+    ]
+   },
+   "Non-maximum suppression": {
+    "total": 2,
+    "by_source": {
+     "dl-computer-vision": 2
+    },
+    "examples": [
+     "https://wikidocs.net/136492",
+     "https://wikidocs.net/142280"
+    ]
+   },
+   "non-max suppression": {
+    "total": 2,
+    "by_source": {
+     "dl-computer-vision": 2
+    },
+    "examples": [
+     "https://wikidocs.net/142645"
+    ]
+   },
+   "non-maximum suppression": {
+    "total": 1,
+    "by_source": {
+     "robot-sw-engineer-exam": 1
+    },
+    "examples": [
+     "https://wikidocs.net/475952"
+    ]
+   },
+   "Non-Max Suppression": {
+    "total": 1,
+    "by_source": {
+     "dl-computer-vision": 1
+    },
+    "examples": [
+     "https://wikidocs.net/142645"
+    ]
+   }
+  },
+  "class (of an object)": {
+   "class": {
+    "total": 392,
+    "by_source": {
+     "dl-computer-vision": 63,
+     "python-ecosystem": 68,
+     "dl-bible-representation-learning": 251,
+     "robotics-tag": 9,
+     "techrraforming": 1
+    },
+    "examples": [
+     "https://wikidocs.net/136686",
+     "https://wikidocs.net/135874"
+    ]
+   },
+   "클래스": {
+    "total": 306,
+    "by_source": {
+     "robot-sw-engineer-exam": 66,
+     "dl-computer-vision": 47,
+     "python-ecosystem": 140,
+     "dl-bible-representation-learning": 49,
+     "robotics-tag": 4
+    },
+    "examples": [
+     "https://wikidocs.net/475916",
+     "https://wikidocs.net/475919"
+    ]
+   },
+   "Class": {
+    "total": 41,
+    "by_source": {
+     "robot-sw-engineer-exam": 1,
+     "dl-computer-vision": 24,
+     "python-ecosystem": 9,
+     "dl-bible-representation-learning": 6,
+     "jinyongjeong-blog": 1
+    },
+    "examples": [
+     "https://wikidocs.net/475952",
+     "https://wikidocs.net/135874"
+    ]
+   },
+   "부류": {
+    "total": 2,
+    "by_source": {
+     "robotics-tag": 2
+    },
+    "examples": [
+     "https://ttlab.hopto.org/blog/electronics/2026-08-02-robot-arm-anatomy-and-joints",
+     "https://ttlab.hopto.org/blog/ai-papers/2026-06-29-sim-to-real-transfer-robotics"
+    ]
+   }
+  },
+  "grid cell": {
+   "셀": {
+    "total": 82,
+    "by_source": {
+     "robot-sw-engineer-exam": 6,
+     "dl-computer-vision": 6,
+     "python-ecosystem": 39,
+     "dl-bible-representation-learning": 9,
+     "robotics-tag": 8,
+     "techrraforming": 14
+    },
+    "examples": [
+     "https://wikidocs.net/475915",
+     "https://wikidocs.net/475925"
+    ]
+   },
+   "칸": {
+    "total": 41,
+    "by_source": {
+     "robot-sw-engineer-exam": 27,
+     "dl-computer-vision": 3,
+     "python-ecosystem": 2,
+     "robotics-tag": 3,
+     "techrraforming": 6
+    },
+    "examples": [
+     "https://wikidocs.net/475912",
+     "https://wikidocs.net/475937"
+    ]
+   },
+   "grid cell": {
+    "total": 16,
+    "by_source": {
+     "dl-computer-vision": 16
+    },
+    "examples": [
+     "https://wikidocs.net/136492",
+     "https://wikidocs.net/148635"
+    ]
+   },
+   "격자 칸": {
+    "total": 3,
+    "by_source": {
+     "robot-sw-engineer-exam": 2,
+     "robotics-tag": 1
+    },
+    "examples": [
+     "https://wikidocs.net/475939",
+     "https://wikidocs.net/475940"
+    ]
+   },
+   "그리드 셀": {
+    "total": 1,
+    "by_source": {
+     "dl-bible-representation-learning": 1
+    },
+    "examples": [
+     "https://wikidocs.net/195337"
+    ]
+   },
+   "격자 셀": {
+    "total": 1,
+    "by_source": {
+     "techrraforming": 1
+    },
+    "examples": [
+     "https://www.techrraforming.com/lectures/path-planning/rrt-sampling"
+    ]
+   }
+  },
+  "precision (of a detector)": {
+   "정밀도": {
+    "total": 148,
+    "by_source": {
+     "robot-sw-engineer-exam": 91,
+     "dl-computer-vision": 18,
+     "python-ecosystem": 11,
+     "robotics-tag": 25,
+     "techrraforming": 3
+    },
+    "examples": [
+     "https://wikidocs.net/475913",
+     "https://wikidocs.net/475916"
+    ]
+   },
+   "precision": {
+    "total": 21,
+    "by_source": {
+     "robot-sw-engineer-exam": 5,
+     "dl-computer-vision": 8,
+     "python-ecosystem": 1,
+     "dl-bible-representation-learning": 4,
+     "robotics-tag": 3
+    },
+    "examples": [
+     "https://wikidocs.net/475947",
+     "https://wikidocs.net/475952"
+    ]
+   },
+   "Precision": {
+    "total": 19,
+    "by_source": {
+     "robot-sw-engineer-exam": 10,
+     "dl-computer-vision": 2,
+     "python-ecosystem": 1,
+     "dl-bible-representation-learning": 3,
+     "robotics-tag": 3
+    },
+    "examples": [
+     "https://wikidocs.net/475913",
+     "https://wikidocs.net/475918"
+    ]
+   }
+  },
+  "recall": {
+   "재현율": {
+    "total": 40,
+    "by_source": {
+     "robot-sw-engineer-exam": 24,
+     "dl-computer-vision": 15,
+     "robotics-tag": 1
+    },
+    "examples": [
+     "https://wikidocs.net/475947",
+     "https://wikidocs.net/475952"
+    ]
+   },
+   "recall": {
+    "total": 27,
+    "by_source": {
+     "robot-sw-engineer-exam": 2,
+     "dl-computer-vision": 10,
+     "dl-bible-representation-learning": 15
+    },
+    "examples": [
+     "https://wikidocs.net/475947",
+     "https://wikidocs.net/475952"
+    ]
+   },
+   "Recall": {
+    "total": 22,
+    "by_source": {
+     "robot-sw-engineer-exam": 5,
+     "dl-computer-vision": 2,
+     "dl-bible-representation-learning": 15
+    },
+    "examples": [
+     "https://wikidocs.net/475952",
+     "https://wikidocs.net/147015"
+    ]
+   },
+   "재현률": {
+    "total": 1,
+    "by_source": {
+     "dl-computer-vision": 1
+    },
+    "examples": [
+     "https://wikidocs.net/147358"
+    ]
+   }
+  },
+  "average precision": {
+   "mAP": {
+    "total": 12,
+    "by_source": {
+     "dl-computer-vision": 11,
+     "robotics-tag": 1
+    },
+    "examples": [
+     "https://wikidocs.net/142280",
+     "https://wikidocs.net/147358"
+    ]
+   },
+   "Average Precision": {
+    "total": 3,
+    "by_source": {
+     "dl-computer-vision": 3
+    },
+    "examples": [
+     "https://wikidocs.net/147358"
+    ]
+   },
+   "average precision": {
+    "total": 1,
+    "by_source": {
+     "dl-computer-vision": 1
+    },
+    "examples": [
+     "https://wikidocs.net/147358"
+    ]
+   },
+   "평균 정밀도": {
+    "total": 1,
+    "by_source": {
+     "robotics-tag": 1
+    },
+    "examples": [
+     "https://ttlab.hopto.org/blog/ai-papers/2026-06-29-robot-perception-3d-slam"
+    ]
+   }
+  },
+  "ground truth": {
+   "ground truth": {
+    "total": 22,
+    "by_source": {
+     "dl-computer-vision": 14,
+     "dl-bible-representation-learning": 7,
+     "jinyongjeong-blog": 1
+    },
+    "examples": [
+     "https://wikidocs.net/148635",
+     "https://wikidocs.net/142280"
+    ]
+   },
+   "ground-truth": {
+    "total": 8,
+    "by_source": {
+     "dl-computer-vision": 1,
+     "dl-bible-representation-learning": 7
+    },
+    "examples": [
+     "https://wikidocs.net/145910",
+     "https://wikidocs.net/201378"
+    ]
+   },
+   "Ground truth": {
+    "total": 7,
+    "by_source": {
+     "dl-computer-vision": 7
+    },
+    "examples": [
+     "https://wikidocs.net/136492",
+     "https://wikidocs.net/142280"
+    ]
+   },
+   "Ground Truth": {
+    "total": 6,
+    "by_source": {
+     "dl-computer-vision": 5,
+     "python-ecosystem": 1
+    },
+    "examples": [
+     "https://wikidocs.net/147358",
+     "https://wikidocs.net/149469"
+    ]
+   },
+   "실측값": {
+    "total": 1,
+    "by_source": {
+     "dl-computer-vision": 1
+    },
+    "examples": [
+     "https://wikidocs.net/151937"
+    ]
+   },
+   "정답 라벨": {
+    "total": 1,
+    "by_source": {
+     "python-ecosystem": 1
+    },
+    "examples": [
+     "https://wikidocs.net/236723"
+    ]
+   },
+   "정답 레이블": {
+    "total": 1,
+    "by_source": {
+     "robotics-tag": 1
+    },
+    "examples": [
+     "https://ttlab.hopto.org/blog/ai-papers/2026-06-29-imitation-vs-reinforcement-learning-robots"
+    ]
+   }
+  },
+  "category (of an object)": {
+   "category": {
+    "total": 33,
+    "by_source": {
+     "python-ecosystem": 6,
+     "dl-bible-representation-learning": 27
+    },
+    "examples": [
+     "https://wikidocs.net/343797",
+     "https://wikidocs.net/235786"
+    ]
+   },
+   "카테고리": {
+    "total": 27,
+    "by_source": {
+     "dl-computer-vision": 13,
+     "python-ecosystem": 6,
+     "dl-bible-representation-learning": 4,
+     "robotics-tag": 4
+    },
+    "examples": [
+     "https://wikidocs.net/147017",
+     "https://wikidocs.net/136667"
+    ]
+   },
+   "categories": {
+    "total": 24,
+    "by_source": {
+     "python-ecosystem": 1,
+     "dl-bible-representation-learning": 23
+    },
+    "examples": [
+     "https://wikidocs.net/226855",
+     "https://wikidocs.net/201378"
+    ]
+   },
+   "범주": {
+    "total": 16,
+    "by_source": {
+     "robot-sw-engineer-exam": 1,
+     "dl-bible-representation-learning": 15
+    },
+    "examples": [
+     "https://wikidocs.net/475927",
+     "https://wikidocs.net/195337"
+    ]
+   },
+   "Category": {
+    "total": 3,
+    "by_source": {
+     "dl-computer-vision": 2,
+     "dl-bible-representation-learning": 1
+    },
+    "examples": [
+     "https://wikidocs.net/136668",
+     "https://wikidocs.net/149482"
+    ]
+   }
+  },
+  "instance (of an object)": {
+   "instance": {
+    "total": 107,
+    "by_source": {
+     "dl-computer-vision": 4,
+     "python-ecosystem": 19,
+     "dl-bible-representation-learning": 82,
+     "robotics-tag": 1,
+     "gopigo-series": 1
+    },
+    "examples": [
+     "https://wikidocs.net/139127",
+     "https://wikidocs.net/145456"
+    ]
+   },
+   "인스턴스": {
+    "total": 50,
+    "by_source": {
+     "robot-sw-engineer-exam": 2,
+     "dl-computer-vision": 2,
+     "python-ecosystem": 36,
+     "dl-bible-representation-learning": 8,
+     "robotics-tag": 1,
+     "techrraforming": 1
+    },
+    "examples": [
+     "https://wikidocs.net/475932",
+     "https://wikidocs.net/136482"
+    ]
+   },
+   "개체": {
+    "total": 18,
+    "by_source": {
+     "dl-computer-vision": 1,
+     "python-ecosystem": 5,
+     "dl-bible-representation-learning": 12
+    },
+    "examples": [
+     "https://wikidocs.net/137250",
+     "https://wikidocs.net/226614"
+    ]
+   },
+   "Instance": {
+    "total": 17,
+    "by_source": {
+     "dl-computer-vision": 3,
+     "python-ecosystem": 4,
+     "dl-bible-representation-learning": 10
+    },
+    "examples": [
+     "https://wikidocs.net/148872",
+     "https://wikidocs.net/227752"
+    ]
+   }
+  },
+  "detector": {
+   "detector": {
+    "total": 13,
+    "by_source": {
+     "dl-computer-vision": 5,
+     "dl-bible-representation-learning": 6,
+     "robotics-tag": 1,
+     "jinyongjeong-blog": 1
+    },
+    "examples": [
+     "https://wikidocs.net/152376",
+     "https://wikidocs.net/142645"
+    ]
+   },
+   "검출기": {
+    "total": 9,
+    "by_source": {
+     "robot-sw-engineer-exam": 7,
+     "techrraforming": 2
+    },
+    "examples": [
+     "https://wikidocs.net/475915",
+     "https://wikidocs.net/475952"
+    ]
+   },
+   "Detector": {
+    "total": 6,
+    "by_source": {
+     "dl-computer-vision": 5,
+     "dl-bible-representation-learning": 1
+    },
+    "examples": [
+     "https://wikidocs.net/142280",
+     "https://wikidocs.net/147360"
+    ]
+   }
+  },
+  "anchor box": {
+   "anchor box": {
+    "total": 31,
+    "by_source": {
+     "dl-computer-vision": 31
+    },
+    "examples": [
+     "https://wikidocs.net/136492",
+     "https://wikidocs.net/142645"
+    ]
+   },
+   "Anchor box": {
+    "total": 11,
+    "by_source": {
+     "dl-computer-vision": 11
+    },
+    "examples": [
+     "https://wikidocs.net/136492",
+     "https://wikidocs.net/142645"
+    ]
+   },
+   "앵커": {
+    "total": 3,
+    "by_source": {
+     "dl-computer-vision": 1,
+     "robotics-tag": 1,
+     "techrraforming": 1
+    },
+    "examples": [
+     "https://wikidocs.net/148635",
+     "https://ttlab.hopto.org/blog/devops/autonomous_driving_robotics_tech_stack"
+    ]
+   }
+  },
+  "head (of a network)": {
+   "헤드": {
+    "total": 7,
+    "by_source": {
+     "robotics-tag": 7
+    },
+    "examples": [
+     "https://ttlab.hopto.org/blog/ai-papers/2026-06-29-robot-foundation-models-generalist",
+     "https://ttlab.hopto.org/blog/ai-papers/2026-06-27-diffusion-policy-and-pi0"
+    ]
+   }
+  },
+  "deep learning": {
+   "딥러닝": {
+    "total": 265,
+    "by_source": {
+     "dl-computer-vision": 47,
+     "python-ecosystem": 146,
+     "dl-bible-representation-learning": 56,
+     "robotics-tag": 13,
+     "techrraforming": 3
+    },
+    "examples": [
+     "https://wikidocs.net/135633",
+     "https://wikidocs.net/152769"
+    ]
+   },
+   "deep learning": {
+    "total": 121,
+    "by_source": {
+     "dl-computer-vision": 4,
+     "dl-bible-representation-learning": 117
+    },
+    "examples": [
+     "https://wikidocs.net/137251",
+     "https://wikidocs.net/149326"
+    ]
+   },
+   "딥 러닝": {
+    "total": 62,
+    "by_source": {
+     "dl-computer-vision": 3,
+     "python-ecosystem": 1,
+     "dl-bible-representation-learning": 58
+    },
+    "examples": [
+     "https://wikidocs.net/150376",
+     "https://wikidocs.net/150384"
+    ]
+   },
+   "Deep Learning": {
+    "total": 31,
+    "by_source": {
+     "robot-sw-engineer-exam": 1,
+     "dl-computer-vision": 11,
+     "python-ecosystem": 1,
+     "dl-bible-representation-learning": 17,
+     "techrraforming": 1
+    },
+    "examples": [
+     "https://wikidocs.net/475915",
+     "https://wikidocs.net/153454"
+    ]
+   },
+   "Deep learning": {
+    "total": 11,
+    "by_source": {
+     "dl-computer-vision": 2,
+     "dl-bible-representation-learning": 9
+    },
+    "examples": [
+     "https://wikidocs.net/137910",
+     "https://wikidocs.net/201378"
+    ]
+   },
+   "심층 학습": {
+    "total": 2,
+    "by_source": {
+     "dl-bible-representation-learning": 2
+    },
+    "examples": [
+     "https://wikidocs.net/195337"
+    ]
+   }
+  },
+  "machine learning": {
+   "머신러닝": {
+    "total": 126,
+    "by_source": {
+     "dl-computer-vision": 10,
+     "python-ecosystem": 98,
+     "dl-bible-representation-learning": 17,
+     "robotics-tag": 1
+    },
+    "examples": [
+     "https://wikidocs.net/152777",
+     "https://wikidocs.net/138094"
+    ]
+   },
+   "기계 학습": {
+    "total": 82,
+    "by_source": {
+     "python-ecosystem": 21,
+     "dl-bible-representation-learning": 61
+    },
+    "examples": [
+     "https://wikidocs.net/228950",
+     "https://wikidocs.net/233742"
+    ]
+   },
+   "machine learning": {
+    "total": 48,
+    "by_source": {
+     "dl-bible-representation-learning": 46,
+     "gopigo-series": 2
+    },
+    "examples": [
+     "https://wikidocs.net/201378",
+     "https://wikidocs.net/201379"
+    ]
+   },
+   "머신 러닝": {
+    "total": 30,
+    "by_source": {
+     "python-ecosystem": 10,
+     "dl-bible-representation-learning": 20
+    },
+    "examples": [
+     "https://wikidocs.net/226620",
+     "https://wikidocs.net/228951"
+    ]
+   },
+   "Machine Learning": {
+    "total": 19,
+    "by_source": {
+     "python-ecosystem": 2,
+     "dl-computer-vision": 1,
+     "dl-bible-representation-learning": 16
+    },
+    "examples": [
+     "https://wikidocs.net/226620",
+     "https://wikidocs.net/150826"
+    ]
+   },
+   "기계학습": {
+    "total": 5,
+    "by_source": {
+     "robot-sw-engineer-exam": 1,
+     "dl-computer-vision": 1,
+     "python-ecosystem": 3
+    },
+    "examples": [
+     "https://wikidocs.net/475915",
+     "https://wikidocs.net/135873"
+    ]
+   },
+   "Machine learning": {
+    "total": 1,
+    "by_source": {
+     "dl-bible-representation-learning": 1
+    },
+    "examples": [
+     "https://wikidocs.net/350800"
+    ]
+   }
+  },
+  "hidden layer": {
+   "hidden layer": {
+    "total": 25,
+    "by_source": {
+     "dl-computer-vision": 6,
+     "dl-bible-representation-learning": 19
+    },
+    "examples": [
+     "https://wikidocs.net/152024",
+     "https://wikidocs.net/201378"
+    ]
+   },
+   "은닉층": {
+    "total": 8,
+    "by_source": {
+     "dl-computer-vision": 5,
+     "dl-bible-representation-learning": 3
+    },
+    "examples": [
+     "https://wikidocs.net/152777",
+     "https://wikidocs.net/152024"
+    ]
+   },
+   "Hidden layer": {
+    "total": 4,
+    "by_source": {
+     "dl-computer-vision": 3,
+     "dl-bible-representation-learning": 1
+    },
+    "examples": [
+     "https://wikidocs.net/152777",
+     "https://wikidocs.net/150384"
+    ]
+   },
+   "Hidden Layer": {
+    "total": 2,
+    "by_source": {
+     "dl-computer-vision": 1,
+     "dl-bible-representation-learning": 1
+    },
+    "examples": [
+     "https://wikidocs.net/153454",
+     "https://wikidocs.net/237894"
+    ]
+   },
+   "히든 레이어": {
+    "total": 2,
+    "by_source": {
+     "dl-computer-vision": 1,
+     "dl-bible-representation-learning": 1
+    },
+    "examples": [
+     "https://wikidocs.net/153454",
+     "https://wikidocs.net/202070"
+    ]
+   },
+   "은닉 계층": {
+    "total": 2,
+    "by_source": {
+     "dl-bible-representation-learning": 2
+    },
+    "examples": [
+     "https://wikidocs.net/195337"
+    ]
+   }
+  },
+  "pose estimation": {
+   "자세 추정": {
+    "total": 25,
+    "by_source": {
+     "robot-sw-engineer-exam": 3,
+     "robotics-tag": 7,
+     "techrraforming": 15
+    },
+    "examples": [
+     "https://wikidocs.net/475928",
+     "https://wikidocs.net/475952"
+    ]
+   },
+   "pose estimation": {
+    "total": 5,
+    "by_source": {
+     "dl-computer-vision": 2,
+     "robotics-tag": 1,
+     "jinyongjeong-blog": 2
+    },
+    "examples": [
+     "https://wikidocs.net/139127",
+     "https://wikidocs.net/152376"
+    ]
+   },
+   "포즈 추정": {
+    "total": 3,
+    "by_source": {
+     "robotics-tag": 3
+    },
+    "examples": [
+     "https://ttlab.hopto.org/blog/ai/2026-03-17-robotics-ai-complete-guide"
+    ]
+   }
+  },
+  "sensor fusion": {
+   "센서 융합": {
+    "total": 20,
+    "by_source": {
+     "dl-bible-representation-learning": 2,
+     "techrraforming": 18
+    },
+    "examples": [
+     "https://wikidocs.net/350802",
+     "https://wikidocs.net/350803"
+    ]
+   },
+   "sensor fusion": {
+    "total": 8,
+    "by_source": {
+     "dl-bible-representation-learning": 7,
+     "robotics-tag": 1
+    },
+    "examples": [
+     "https://wikidocs.net/350801",
+     "https://wikidocs.net/350802"
+    ]
+   },
+   "센서 퓨전": {
+    "total": 8,
+    "by_source": {
+     "robotics-tag": 8
+    },
+    "examples": [
+     "https://ttlab.hopto.org/blog/ai-papers/2026-06-29-robot-perception-3d-slam",
+     "https://ttlab.hopto.org/blog/devops/autonomous_driving_robotics_tech_stack"
+    ]
+   },
+   "Sensor Fusion": {
+    "total": 8,
+    "by_source": {
+     "robotics-tag": 2,
+     "techrraforming": 6
+    },
+    "examples": [
+     "https://ttlab.hopto.org/blog/devops/autonomous_driving_robotics_tech_stack",
+     "https://www.techrraforming.com/lectures/sensor-fusion/kalman-filter"
+    ]
+   },
+   "Sensor fusion": {
+    "total": 1,
+    "by_source": {
+     "dl-bible-representation-learning": 1
+    },
+    "examples": [
+     "https://wikidocs.net/350804"
+    ]
+   },
+   "센서융합": {
+    "total": 1,
+    "by_source": {
+     "techrraforming": 1
+    },
+    "examples": [
+     "https://www.techrraforming.com/lectures/statistics-probability/probability-bayes"
+    ]
+   }
+  },
+  "LiDAR": {
+   "LiDAR": {
+    "total": 96,
+    "by_source": {
+     "robot-sw-engineer-exam": 11,
+     "python-ecosystem": 1,
+     "dl-bible-representation-learning": 16,
+     "robotics-tag": 24,
+     "jinyongjeong-blog": 41,
+     "techrraforming": 3
+    },
+    "examples": [
+     "https://wikidocs.net/475915",
+     "https://wikidocs.net/475916"
+    ]
+   },
+   "라이다": {
+    "total": 42,
+    "by_source": {
+     "robot-sw-engineer-exam": 27,
+     "python-ecosystem": 2,
+     "dl-bible-representation-learning": 1,
+     "techrraforming": 12
+    },
+    "examples": [
+     "https://wikidocs.net/475913",
+     "https://wikidocs.net/475915"
+    ]
+   },
+   "Lidar": {
+    "total": 11,
+    "by_source": {
+     "robot-sw-engineer-exam": 8,
+     "jinyongjeong-blog": 3
+    },
+    "examples": [
+     "https://wikidocs.net/475932",
+     "https://jinyongjeong.github.io/2017/02/21/lec10_Grid_map/"
+    ]
+   },
+   "lidar": {
+    "total": 4,
+    "by_source": {
+     "robot-sw-engineer-exam": 1,
+     "jinyongjeong-blog": 1,
+     "techrraforming": 2
+    },
+    "examples": [
+     "https://wikidocs.net/475920",
+     "https://jinyongjeong.github.io/2019/11/07/IROS2019_SLAM_list/"
+    ]
+   },
+   "LIDAR": {
+    "total": 1,
+    "by_source": {
+     "robot-sw-engineer-exam": 1
+    },
+    "examples": [
+     "https://wikidocs.net/475940"
+    ]
+   }
+  },
+  "satellite navigation": {
+   "GPS": {
+    "total": 20,
+    "by_source": {
+     "python-ecosystem": 2,
+     "robotics-tag": 9,
+     "jinyongjeong-blog": 5,
+     "techrraforming": 4
+    },
+    "examples": [
+     "https://wikidocs.net/229245",
+     "https://wikidocs.net/237264"
+    ]
+   },
+   "GNSS": {
+    "total": 12,
+    "by_source": {
+     "robot-sw-engineer-exam": 1,
+     "dl-bible-representation-learning": 10,
+     "robotics-tag": 1
+    },
+    "examples": [
+     "https://wikidocs.net/475955",
+     "https://wikidocs.net/350802"
+    ]
+   }
+  },
+  "costmap": {
+   "Costmap": {
+    "total": 7,
+    "by_source": {
+     "robotics-tag": 7
+    },
+    "examples": [
+     "https://ttlab.hopto.org/blog/culture/2026-05-16-ros2-robotics-stack-2026-jazzy-kilted-gazebo-moveit-isaac-sim-drake-foxglove-nav2-deep-dive",
+     "https://ttlab.hopto.org/blog/culture/2026-05-15-robotics-development-ros2-2026-nav2-moveit-isaac-sim-mujoco-lerobot-deep-dive"
+    ]
+   },
+   "costmap": {
+    "total": 6,
+    "by_source": {
+     "robotics-tag": 6
+    },
+    "examples": [
+     "https://ttlab.hopto.org/blog/culture/2026-05-15-robotics-development-ros2-2026-nav2-moveit-isaac-sim-mujoco-lerobot-deep-dive"
+    ]
+   },
+   "비용 지도": {
+    "total": 2,
+    "by_source": {
+     "robot-sw-engineer-exam": 1,
+     "robotics-tag": 1
+    },
+    "examples": [
+     "https://wikidocs.net/475928",
+     "https://ttlab.hopto.org/blog/culture/2026-05-15-robotics-development-ros2-2026-nav2-moveit-isaac-sim-mujoco-lerobot-deep-dive"
+    ]
+   }
+  },
+  "voxel": {
+   "복셀": {
+    "total": 11,
+    "by_source": {
+     "python-ecosystem": 1,
+     "robotics-tag": 10
+    },
+    "examples": [
+     "https://wikidocs.net/226742",
+     "https://ttlab.hopto.org/blog/ai-papers/2026-06-29-robot-perception-3d-slam"
+    ]
+   },
+   "voxel": {
+    "total": 4,
+    "by_source": {
+     "robotics-tag": 3,
+     "techrraforming": 1
+    },
+    "examples": [
+     "https://ttlab.hopto.org/blog/culture/2026-05-16-ros2-robotics-stack-2026-jazzy-kilted-gazebo-moveit-isaac-sim-drake-foxglove-nav2-deep-dive",
+     "https://ttlab.hopto.org/blog/ai/2026-03-17-robotics-ai-complete-guide"
+    ]
+   },
+   "Voxel": {
+    "total": 2,
+    "by_source": {
+     "python-ecosystem": 1,
+     "robotics-tag": 1
+    },
+    "examples": [
+     "https://wikidocs.net/226742",
+     "https://ttlab.hopto.org/blog/ai/2026-03-17-robotics-ai-complete-guide"
+    ]
+   }
+  },
+  "digital twin": {
+   "디지털 트윈": {
+    "total": 21,
+    "by_source": {
+     "python-ecosystem": 12,
+     "robotics-tag": 9
+    },
+    "examples": [
+     "https://wikidocs.net/345069",
+     "https://wikidocs.net/345070"
+    ]
+   },
+   "Digital Twin": {
+    "total": 5,
+    "by_source": {
+     "python-ecosystem": 4,
+     "robotics-tag": 1
+    },
+    "examples": [
+     "https://wikidocs.net/345052",
+     "https://wikidocs.net/345048"
+    ]
+   }
+  },
+  "Gray code": {},
+  "absolute encoder": {
+   "절대형 엔코더": {
+    "total": 2,
+    "by_source": {
+     "robot-sw-engineer-exam": 2
+    },
+    "examples": [
+     "https://wikidocs.net/475925",
+     "https://wikidocs.net/475955"
+    ]
+   }
+  },
+  "annotation (of an image)": {
+   "주석": {
+    "total": 25,
+    "by_source": {
+     "dl-computer-vision": 3,
+     "python-ecosystem": 11,
+     "dl-bible-representation-learning": 10,
+     "jinyongjeong-blog": 1
+    },
+    "examples": [
+     "https://wikidocs.net/139127",
+     "https://wikidocs.net/347282"
+    ]
+   },
+   "annotation": {
+    "total": 7,
+    "by_source": {
+     "dl-computer-vision": 3,
+     "dl-bible-representation-learning": 4
+    },
+    "examples": [
+     "https://wikidocs.net/147358",
+     "https://wikidocs.net/149482"
+    ]
+   },
+   "어노테이션": {
+    "total": 3,
+    "by_source": {
+     "robotics-tag": 3
+    },
+    "examples": [
+     "https://ttlab.hopto.org/blog/devops/autonomous_driving_robotics_tech_stack"
+    ]
+   },
+   "Annotation": {
+    "total": 2,
+    "by_source": {
+     "dl-computer-vision": 2
+    },
+    "examples": [
+     "https://wikidocs.net/139127"
+    ]
+   }
+  },
+  "convolutional network": {
+   "CNN": {
+    "total": 329,
+    "by_source": {
+     "dl-computer-vision": 173,
+     "python-ecosystem": 2,
+     "dl-bible-representation-learning": 147,
+     "robotics-tag": 2,
+     "jinyongjeong-blog": 5
+    },
+    "examples": [
+     "https://wikidocs.net/152761",
+     "https://wikidocs.net/152775"
+    ]
+   },
+   "컨볼루션 신경망": {
+    "total": 8,
+    "by_source": {
+     "dl-computer-vision": 2,
+     "dl-bible-representation-learning": 6
+    },
+    "examples": [
+     "https://wikidocs.net/138094",
+     "https://wikidocs.net/147017"
+    ]
+   },
+   "Convolutional Neural Network": {
+    "total": 8,
+    "by_source": {
+     "dl-computer-vision": 3,
+     "dl-bible-representation-learning": 5
+    },
+    "examples": [
+     "https://wikidocs.net/137250",
+     "https://wikidocs.net/146367"
+    ]
+   },
+   "Convolutional Network": {
+    "total": 8,
+    "by_source": {
+     "dl-computer-vision": 6,
+     "dl-bible-representation-learning": 1,
+     "jinyongjeong-blog": 1
+    },
+    "examples": [
+     "https://wikidocs.net/137251",
+     "https://wikidocs.net/147359"
+    ]
+   },
+   "ConvNet": {
+    "total": 7,
+    "by_source": {
+     "dl-computer-vision": 3,
+     "dl-bible-representation-learning": 4
+    },
+    "examples": [
+     "https://wikidocs.net/152775",
+     "https://wikidocs.net/136686"
+    ]
+   },
+   "convolutional neural network": {
+    "total": 7,
+    "by_source": {
+     "dl-computer-vision": 1,
+     "dl-bible-representation-learning": 6
+    },
+    "examples": [
+     "https://wikidocs.net/137252",
+     "https://wikidocs.net/201378"
+    ]
+   },
+   "convolutional network": {
+    "total": 7,
+    "by_source": {
+     "dl-bible-representation-learning": 6,
+     "jinyongjeong-blog": 1
+    },
+    "examples": [
+     "https://wikidocs.net/201379",
+     "https://wikidocs.net/192120"
+    ]
+   },
+   "컨볼루션 네트워크": {
+    "total": 2,
+    "by_source": {
+     "dl-bible-representation-learning": 2
+    },
+    "examples": [
+     "https://wikidocs.net/202069",
+     "https://wikidocs.net/192125"
+    ]
+   },
+   "Convolutional neural network": {
+    "total": 1,
+    "by_source": {
+     "dl-bible-representation-learning": 1
+    },
+    "examples": [
+     "https://wikidocs.net/201378"
+    ]
+   },
+   "Convolutional network": {
+    "total": 1,
+    "by_source": {
+     "dl-bible-representation-learning": 1
+    },
+    "examples": [
+     "https://wikidocs.net/192125"
+    ]
+   },
+   "합성곱 신경망": {
+    "total": 1,
+    "by_source": {
+     "dl-bible-representation-learning": 1
+    },
+    "examples": [
+     "https://wikidocs.net/192158"
     ]
    }
   }

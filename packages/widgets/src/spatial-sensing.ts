@@ -256,7 +256,7 @@ export const sensing = {
     },
   },
   "robot-vision": {
-    title: "깊이에 따라 달라지는 영상 좌표",
+    title: "깊이에 따라 달라지는 이미지 좌표",
     target: "정육면체의 왼쪽 위 꼭짓점",
     control: "카메라에서 잰 깊이",
     unit: "m",
@@ -309,7 +309,7 @@ export const sensing = {
           line("slate", camera, [1, 0, 0.8]),
           line("teal", focus, camera),
         ],
-        result: `영상 좌표 (${u.toFixed(2)}, ${v.toFixed(2)}) px · 영상 중심 (320, 240) px`,
+        result: `이미지 좌표 (${u.toFixed(2)}, ${v.toFixed(2)}) px · 이미지 중심 (320, 240) px`,
       }
     },
   },
@@ -427,7 +427,7 @@ export const sensing = {
   },
   "particle-filter": {
     title: "복도에서 두 거리로 위치 좁히기",
-    target: "파티클 위치의 가중평균",
+    target: "파티클 위치의 가중 평균",
     control: "왼쪽 벽까지 잰 거리",
     unit: "m",
     min: 2,
@@ -456,7 +456,7 @@ export const sensing = {
           line("blue", [5, -1, 0], [5, 1, 0]),
           ...modes.map((e) => line("violet", [e, -0.8, 0], [e, 0.8, 0])),
         ],
-        result: `최대 가중치 ${(100 * peak).toFixed(2)}% (${modes.join(", ")} m) · 가중평균 ${mean.toFixed(2)} m`,
+        result: `최대 가중치 ${(100 * peak).toFixed(2)}% (${modes.join(", ")} m) · 가중 평균 ${mean.toFixed(2)} m`,
       }
     },
   },

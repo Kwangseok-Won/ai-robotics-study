@@ -1,9 +1,9 @@
-import type { Root as HtmlRoot } from "hast"
+import type { Element, Root as HtmlRoot } from "hast"
 import type { Root } from "mdast"
 import { toString } from "mdast-util-to-string"
 import { visit } from "unist-util-visit"
 
-import { createLessonAnchors } from "./lesson-anchors.mjs"
+import { createLessonAnchors, formerFragments } from "./lesson-anchors.mjs"
 
 export interface TocItem {
   depth: 2 | 3
@@ -23,7 +23,10 @@ export function remarkLessonHeadings(options?: { toc: TocItem[] }) {
       const data = (node.data ??= {})
       const properties = (data.hProperties ??= {})
       properties.id = id
-      if (legacy && legacy !== id) properties.dataLegacyId = legacy
+      const old = [legacy, formerFragments.get(id)].filter(
+        (name) => name && name !== id
+      )
+      if (old.length) properties.dataLegacyId = old.join(" ")
       if (depth === 2 || depth === 3) options?.toc.push({ depth, text, id })
     })
   }
@@ -37,16 +40,17 @@ export function rehypeLessonAliases() {
       const legacy = node.properties.dataLegacyId
       if (typeof legacy !== "string" || !/^h[1-6]$/.test(node.tagName)) return
       delete node.properties.dataLegacyId
-      node.children.unshift({
+      const anchors = legacy.split(" ").map((id): Element => ({
         type: "element",
         tagName: "span",
         properties: {
-          id: legacy,
+          id,
           className: ["legacy-anchor"],
           ariaHidden: "true",
         },
         children: [],
-      })
+      }))
+      node.children.unshift(...anchors)
     })
   }
 }

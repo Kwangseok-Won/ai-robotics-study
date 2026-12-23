@@ -317,19 +317,19 @@ function Pictures({
 function Changes({ pixels }: { pixels: Pixel[] }) {
   return (
     <table>
-      <caption>변이 지나갈 때 pixel이 잰 밝기의 차이</caption>
+      <caption>변이 지나갈 때 픽셀이 잰 밝기의 차이</caption>
       <thead>
         <tr>
           <td />
-          <th scope="col">오른쪽 pixel</th>
-          <th scope="col">아래 pixel</th>
+          <th scope="col">오른쪽 픽셀</th>
+          <th scope="col">아래 픽셀</th>
           <th scope="col">다음 사진</th>
         </tr>
       </thead>
       <tbody>
         {pixels.map(({ change }, i) => (
           <tr key={i}>
-            <th scope="row">pixel {i + 1}</th>
+            <th scope="row">픽셀 {i + 1}</th>
             <td>{text(change.ix)}</td>
             <td>{text(change.iy)}</td>
             <td>{text(change.it)}</td>
@@ -388,7 +388,7 @@ export function OpticalFlow() {
     first && second ? motionFromTwo(first.change, second.change) : null
   const answer = crossing ?? normalFlow(first!.change)
   return (
-    <FrictionFigure label="작은 창으로 본 물체의 움직임을 pixel로 계산하는 실습">
+    <FrictionFigure label="작은 창으로 본 물체의 움직임을 픽셀로 계산하는 실습">
       <Choices
         label="보이는 것"
         value={pattern}
@@ -417,8 +417,8 @@ export function OpticalFlow() {
       />
       <Verdict tone={crossing ? "stick" : "neutral"}>
         {crossing
-          ? `두 줄이 한 점에서 만납니다. 움직임은 ${words(answer)} pixel입니다.`
-          : `${second ? "두 줄이 겹쳐" : "줄이 하나라"} 답이 여럿입니다. 가장 짧은 답은 ${words(answer)} pixel입니다.`}
+          ? `두 줄이 한 점에서 만납니다. 움직임은 ${words(answer)} 픽셀입니다.`
+          : `${second ? "두 줄이 겹쳐" : "줄이 하나라"} 답이 여럿입니다. 가장 짧은 답은 ${words(answer)} 픽셀입니다.`}
       </Verdict>
       <div className="layout">
         <div>
@@ -436,14 +436,14 @@ export function OpticalFlow() {
             items={[
               {
                 tone: "cone",
-                label: "pixel 1과 맞는 움직임",
+                label: "픽셀 1과 맞는 움직임",
                 shape: "line",
               },
               ...(second
                 ? [
                     {
                       tone: "tangent" as const,
-                      label: "pixel 2와 맞는 움직임",
+                      label: "픽셀 2와 맞는 움직임",
                       shape: "dash" as const,
                     },
                   ]

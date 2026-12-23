@@ -358,8 +358,8 @@ export default function SpaceView({
           <>
             <Slider axis={depthAxis} current={depth} change={setDepth} />
             <p>
-              검은 핀홀에서 파란 점 P로 향하는 선이 영상면과 만나는 주황색 점은
-              p = ({rounded(x)}, {rounded(y)})입니다.
+              검은 핀홀에서 파란 점 P로 향하는 선이 이미지 평면과 만나는 주황색
+              점은 p = ({rounded(x)}, {rounded(y)})입니다.
             </p>
             <p>
               왼쪽 아래 기준 (열, 행)은 ({rounded(column)}, {rounded(bottomRow)}

@@ -14,7 +14,7 @@
 
 ## 기록하기
 
-저장소의 맨 위 폴더에서 실행합니다. 학습자 PC에서는 WSL의 Ubuntu에서 `cd /mnt/c/opt/hermes/study`로 옮긴 뒤 실행합니다. 처음에는 이미지 1.7 GB를 내려받습니다. 풀린 이미지는 디스크를 6.5 GB 차지합니다. 기록은 4코어 컴퓨터에서 1분쯤 걸렸습니다.
+저장소의 맨 위 폴더에서 실행합니다. 학습자 PC에서는 WSL의 Ubuntu에서 `cd /mnt/c/opt/hermes/study`로 옮긴 뒤 실행합니다. 처음에는 이미지 1.7 GB를 내려받습니다. 풀린 이미지는 디스크를 6.5 GB 차지합니다. WSL은 이미지를 받는 동안 Windows의 메모리를 많이 쓰므로, 쓰지 않는 프로그램을 닫은 뒤에 시작합니다. 기록은 4코어 컴퓨터에서 1분쯤 걸렸습니다.
 
 ```bash
 docker run --rm --network none -v "$PWD/tools/moveit-chomp:/tool:ro" -v "$PWD/packages/widgets/src:/out" moveit/moveit2:lyrical-release python3 /tool/record.py /out/moveit-chomp.json

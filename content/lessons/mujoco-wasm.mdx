@@ -91,11 +91,11 @@ $$
 
 ### 움직임을 만드는 토크
 
-**실습에 쓰인 MJCF 모델 보기**를 열면 로봇의 구조와 구동기(actuator)를 기술한 XML이 나옵니다.
+**실습에 쓰인 MJCF 모델 보기**를 열면 로봇의 구조와 액추에이터(actuator)를 기술한 XML이 나옵니다.
 세 링크의 질량은 차례로 1, 0.8, 0.4 kg입니다. 각 링크는 반지름 0.04 m인 캡슐입니다.
 이 실습에서는 중력과 링크 간 충돌을 끄고 joint마다 회전 관성(`armature`) $0.05\ \mathrm{kg\,m^2}$를 더했습니다.
 
-`position` 구동기는 목표 각도와 현재 각도의 차이, 현재 각속도로 토크(torque)를 정합니다.
+`position` 액추에이터는 목표 각도와 현재 각도의 차이, 현재 각속도로 토크(torque)를 정합니다.
 전달비는 1이고 목표 각도 $\theta_{d,i}$는 한 번 실행하는 동안 고정합니다.
 화면에서 도(°) 단위로 읽은 값에 $\pi/180$을 곱하면 라디안(rad) 단위가 됩니다. 반 바퀴가 $180^\circ=\pi\,\mathrm{rad}$이므로 $30^\circ$는 $\pi/6$ rad입니다.
 
@@ -108,7 +108,7 @@ $$
 - 비례 항의 이득 `kp`는 64입니다. 예제 자세에서 출발 직후 첫 번째 joint에 걸리는 토크는 $64(\pi/6)\approx33.51$ N·m입니다.
 - 미분 항의 이득 `kv`는 16입니다. 움직임이 빨라지면 반대 방향으로 작용하는 토크가 커집니다.
 
-이 방식을 비례 미분 제어(PD control)라고 합니다. [11.4절 첫 영상과 대본](https://modernrobotics.northwestern.edu/nu-gm-book-resource/11-4-motion-control-with-torque-or-force-inputs-part-1-of-3/)은 한 joint에서 두 항이 하는 일을 설명합니다.
+이 방식을 PD 제어(PD control)라고 합니다. P는 비례(proportional), D는 미분(derivative)의 머리글자입니다. [11.4절 첫 영상과 대본](https://modernrobotics.northwestern.edu/nu-gm-book-resource/11-4-motion-control-with-torque-or-force-inputs-part-1-of-3/)은 한 joint에서 두 항이 하는 일을 설명합니다.
 두 이득이 목표를 지나치는 정도를 어떻게 정하는지는 [진동 수업](/lessons/vibration#damping-ratio)에서 감쇠비(damping ratio)라는 수 하나로 읽습니다.
 [교재 432쪽 식 (11.39)](https://hades.mech.northwestern.edu/images/7/7f/MR.pdf#page=450)과 [세 번째 영상과 대본](https://modernrobotics.northwestern.edu/nu-gm-book-resource/11-4-motion-control-with-torque-or-force-inputs-part-3-of-3/)은 여러 joint를 다룹니다.
 토크는 joint마다 따로 정해도 링크가 서로 연결되어 있어 한 joint의 가속도가 다른 joint의 토크에도 영향을 받습니다. 그 크기는 [라그랑주 역학 수업](/lessons/lagrangian-mechanics)에서 구합니다.
@@ -202,9 +202,9 @@ cmake --build build-st --target mujoco_wasm
 ## Python으로 직접 실행하기
 
 **Python 코드**를 펼쳐 **실행**을 누르세요. **편집**을 누르면 값을 바꿔 다시 실행할 수 있습니다.
-첫 번째 joint의 각도 오차를 30°로 둔 채 각속도 `speed_rad_s`를 0에서 1로 바꿔 보세요. 미분 항이 회전을 억제해 구동기 토크가 약 33.51 N·m에서 17.51 N·m로 줄어듭니다.
+첫 번째 joint의 각도 오차를 30°로 둔 채 각속도 `speed_rad_s`를 0에서 1로 바꿔 보세요. 미분 항이 회전을 억제해 액추에이터 토크가 약 33.51 N·m에서 17.51 N·m로 줄어듭니다.
 
-각도 오차가 만드는 토크와 회전을 억제하는 토크를 NumPy의 `np.sum`으로 더해 구동기 토크를 구합니다.
+각도 오차가 만드는 토크와 회전을 억제하는 토크를 NumPy의 `np.sum`으로 더해 액추에이터 토크를 구합니다.
 
 ```python title="content/lessons/code/mujoco-wasm.py"
 # Change the joint speed to see how damping affects actuator torque.
@@ -293,7 +293,7 @@ target (1.4595, 1.3763) m
 <details>
 <summary>답 보기</summary>
 
-`ctrl`에는 구동기에 보내는 목표가 들어갑니다. 각도가 변하는 과정은 `mj_step`을 실행해야 볼 수 있습니다. **예제 자세**를 누른 직후의 목표 각도와 현재 각도를 비교하세요.
+`ctrl`에는 액추에이터에 보내는 목표가 들어갑니다. 각도가 변하는 과정은 `mj_step`을 실행해야 볼 수 있습니다. **예제 자세**를 누른 직후의 목표 각도와 현재 각도를 비교하세요.
 
 </details>
 

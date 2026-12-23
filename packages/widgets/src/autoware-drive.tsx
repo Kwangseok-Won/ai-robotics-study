@@ -68,7 +68,7 @@ function TopView({ step }: { step: number }) {
     <svg
       viewBox="0 0 360 304"
       role="img"
-      aria-label={`위에서 본 오른쪽 모퉁이와 두 차의 자취. ${fmt(step * tick, 1)}초에 pure pursuit는 계획한 길의 ${aside(curves.offset.pursuit[step]!)}, MPC는 ${aside(curves.offset.mpc[step]!)}에 있습니다.`}
+      aria-label={`위에서 본 오른쪽 모퉁이와 두 차의 자취. ${fmt(step * tick, 1)}초에 Pure Pursuit는 계획한 길의 ${aside(curves.offset.pursuit[step]!)}, MPC는 ${aside(curves.offset.mpc[step]!)}에 있습니다.`}
     >
       <polyline className="plan" points={svgPoints(planAt(step).map(at))} />
       <polyline className="mpc" points={svgPoints(mpcTrack)} />
@@ -99,7 +99,7 @@ function TopView({ step }: { step: number }) {
         시속 {fmt(purePursuit.speed[step]! * 3.6, 1)} km
       </text>
       <text className="name" x="128" y="176">
-        전방 주시 거리
+        전방주시거리
       </text>
       <text x="340" y="176" textAnchor="end">
         {fmt(lookahead)} m
@@ -307,7 +307,7 @@ function Plot({
 function Values({ step }: { step: number }) {
   const heads: [string, ReactNode][] = [
     ["mpc", "MPC"],
-    ["pursuit", "pure pursuit"],
+    ["pursuit", "Pure Pursuit"],
     ["lesson", "수업의 식"],
   ]
   return (
@@ -409,7 +409,7 @@ export function AutowareDrive() {
         <div>
           <Plot
             title="오른쪽으로 돌리라는 명령"
-            label="시간에 따른 조향 명령. MPC와 pure pursuit의 기록, 수업의 식으로 계산한 값"
+            label="시간에 따른 조향 명령. MPC와 Pure Pursuit의 기록, 수업의 식으로 계산한 값"
             top={21}
             bottom={-2}
             ticks={[0, 10, 20].map((value) => ({ value, name: `${value}°` }))}
@@ -420,7 +420,7 @@ export function AutowareDrive() {
           />
           <Plot
             title="계획한 길에서 벗어난 거리"
-            label="시간에 따라 계획한 길에서 벗어난 거리. MPC와 pure pursuit의 기록"
+            label="시간에 따라 계획한 길에서 벗어난 거리. MPC와 Pure Pursuit의 기록"
             top={0.3}
             bottom={-0.2}
             ticks={[

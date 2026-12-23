@@ -20,7 +20,7 @@ const modes = [
 ] as const
 const layers = [
   ["map", "경로 지도"],
-  ["image", "CVAT 영상"],
+  ["image", "CVAT 이미지"],
   ["point", "Point Cloud"],
 ] as const
 type Layer = (typeof layers)[number][0]
@@ -45,7 +45,7 @@ function Plan({
   const route = retained ? "#006351" : "#ae301d"
   const title =
     layer === "image"
-      ? "카메라 영상과 두 경계 상자"
+      ? "카메라 이미지와 두 경계 상자"
       : layer === "point"
         ? "바닥 63점과 선반 24점, 카트 4점의 평면도"
         : retained
@@ -227,7 +227,7 @@ export function OpenNavLab({ baseUrl = "/" }: { baseUrl?: string }) {
     layer === "point"
       ? "높이별로 보면 회색 바닥 63점, 파란 선반 24점, 주황 카트 4점입니다."
       : layer === "image"
-        ? "처음 관측한 영상입니다. 카트 중심은 픽셀 (450, 150), 지도에서 (4.5, 5.5) m입니다."
+        ? "처음 관측한 이미지입니다. 카트 중심은 픽셀 (450, 150), 지도에서 (4.5, 5.5) m입니다."
         : retained
           ? "실선 카트는 장애물로 남아 있습니다. 경로가 카트 위쪽을 지납니다."
           : "점선은 지도에서 빠진 실제 카트입니다. 4 m 지점에서 경로가 카트와 겹칩니다."

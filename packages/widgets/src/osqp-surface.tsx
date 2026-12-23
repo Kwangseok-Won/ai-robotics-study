@@ -260,7 +260,7 @@ export function OsqpSurface({
         {frame.projected && (
           <span>
             <i className="projected" />
-            사영한 두 값
+            투영한 두 값
           </span>
         )}
         {frame.solution && (

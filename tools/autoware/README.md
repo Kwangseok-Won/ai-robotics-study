@@ -1,6 +1,6 @@
 # Autoware의 모퉁이 주행 기록하기
 
-[Autoware 수업](https://kwangseok-won.github.io/ai-robotics-study/lessons/autoware/)의 실습 4에 나오는 기록을 만드는 프로그램입니다. Autoware 2.0.0의 계획 시뮬레이션에서 같은 모퉁이를 MPC와 pure pursuit로 달립니다.
+[Autoware 수업](https://kwangseok-won.github.io/ai-robotics-study/lessons/autoware/)의 실습 4에 나오는 기록을 만드는 프로그램입니다. Autoware 2.0.0의 계획 시뮬레이션에서 같은 모퉁이를 MPC와 Pure Pursuit로 달립니다.
 
 | 파일                   | 하는 일                                                                                  |
 | ---------------------- | ---------------------------------------------------------------------------------------- |
@@ -18,7 +18,7 @@ docker compose exec planning-simulator /docker-entrypoint.sh python3 /tmp/record
 docker compose cp planning-simulator:/tmp/drive.json mpc.json
 ```
 
-30초쯤 지나면 달린 시간과 가장 빠른 속력, 가장 큰 조향각이 나옵니다. 같은 수업의 [MPC와 pure pursuit 비교하기](https://kwangseok-won.github.io/ai-robotics-study/lessons/autoware/#controllers)대로 제어기를 바꾼 뒤 위의 명령을 다시 실행합니다. 마지막 줄의 파일 이름은 `pure_pursuit.json`으로 바꿉니다.
+30초쯤 지나면 달린 시간과 가장 빠른 속력, 가장 큰 조향각이 나옵니다. 같은 수업의 [MPC와 Pure Pursuit 비교하기](https://kwangseok-won.github.io/ai-robotics-study/lessons/autoware/#controllers)대로 제어기를 바꾼 뒤 위의 명령을 다시 실행합니다. 마지막 줄의 파일 이름은 `pure_pursuit.json`으로 바꿉니다.
 
 파일에는 다음 값이 들어 있습니다. 각도의 단위는 라디안이고 왼쪽이 양수입니다.
 

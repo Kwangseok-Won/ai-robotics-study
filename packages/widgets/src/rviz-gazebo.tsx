@@ -239,10 +239,10 @@ export function RvizGazebo() {
       <section
         className={`${panel.root} not-prose`}
         data-rviz=""
-        aria-label="Gazebo와 RViz의 LiDAR 비교 실습"
+        aria-label="Gazebo와 RViz의 라이다 비교 실습"
       >
         <div className={styles.row}>
-          <strong>LiDAR 한 번 읽기</strong>
+          <strong>라이다 한 번 읽기</strong>
           <button type="button" onClick={reset}>
             초기화
           </button>

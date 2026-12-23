@@ -147,7 +147,7 @@ export function PinholeCamera() {
   return (
     <figure
       className={`${expStyles.root} ${styles.root}`}
-      aria-label="pinhole camera 투영 실습"
+      aria-label="핀홀 카메라 투영 실습"
     >
       <div className={expStyles.layout}>
         <div className={styles.views}>
@@ -212,7 +212,7 @@ export function PinholeCamera() {
               </text>
             </svg>
             <figcaption>
-              위에서 본 바닥. 파란 영역이 image에 담기는 바닥입니다.
+              위에서 본 바닥. 파란 영역이 이미지에 담기는 바닥입니다.
             </figcaption>
           </figure>
           <figure className={styles.view}>
@@ -220,7 +220,7 @@ export function PinholeCamera() {
               className={styles.image}
               viewBox={`-4 -4 ${IMAGE_W + 8} ${IMAGE_H + 8}`}
               role="img"
-              aria-label={`카메라가 찍은 image. 고른 꼭짓점은 ${visible ? `pixel ${fmtPair(selectedPixel)}에 있습니다` : "image 밖에 있습니다"}.`}
+              aria-label={`카메라가 찍은 이미지. 고른 꼭짓점은 ${visible ? `픽셀 ${fmtPair(selectedPixel)}에 있습니다` : "이미지 밖에 있습니다"}.`}
             >
               <ImageFrame clipId={clipId}>
                 {edges.map((e) => (
@@ -257,7 +257,7 @@ export function PinholeCamera() {
               </ImageFrame>
             </svg>
             <figcaption>
-              image (640 × 480 pixel). 십자는 principal point ({CX}, {CY}
+              이미지 (640 × 480 픽셀). 십자는 주점 ({CX}, {CY}
               )입니다.
             </figcaption>
           </figure>
@@ -268,7 +268,7 @@ export function PinholeCamera() {
             <legend>카메라</legend>
             <SliderRow
               id={`${id}-f`}
-              label="focal length f (pixel)"
+              label="초점거리 f (픽셀)"
               value={f}
               min={200}
               max={1200}
@@ -362,7 +362,7 @@ export function PinholeCamera() {
                 <th scope="row">(u, v)</th>
                 <td>
                   {selected.inFront ? fmtPair(selected.pixel) : "카메라 뒤"}
-                  {selected.inFront && !visible ? " (image 밖)" : ""}
+                  {selected.inFront && !visible ? " (이미지 밖)" : ""}
                 </td>
               </tr>
             </tbody>
@@ -370,7 +370,7 @@ export function PinholeCamera() {
           <p className={expStyles.formula}>
             {selected.inFront
               ? `u = f·x_c/z_c + c_x = ${f} × ${fmt(xn[0], 3)} + ${CX} = ${fmt(selected.pixel[0], 1)}, v = f·y_c/z_c + c_y = ${f} × ${fmt(xn[1], 3)} + ${CY} = ${fmt(selected.pixel[1], 1)}`
-              : "z_c ≤ 0이면 점이 카메라 뒤에 있어 image에 찍히지 않습니다."}
+              : "z_c ≤ 0이면 점이 카메라 뒤에 있어 이미지에 찍히지 않습니다."}
           </p>
           <div className={expStyles.matrices}>
             <MatrixBox

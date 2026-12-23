@@ -359,11 +359,11 @@ SCILAB="C:/Program Files/scilab-2026.1.0/bin/WScilex-cli.exe"
 "$SCILAB" -nb -quit -f content/lessons/code/yolo_arm.sce
 ```
 
-`fk_planar_3r`은 두 프로그램 모두 x = 1.4595, y = 1.3763, φ = 15°를 출력합니다. `matrix_exp`는 예제 3.12의 회전행렬과 예제 3.26의 $T_{sc}$를 출력하고, 범용 함수 `expm`과의 차이가 $10^{-15}$보다 작습니다. 두 결과 모두 수업 본문에 실린 값과 같습니다. `yolo_arm`은 YOLO가 찾은 apple의 box에서 탁자 위의 점 (0.312067, 0.172932, 0.040000)과 역기구학의 두 해를 구하고, 실제 점과의 거리 8.4579 mm를 출력합니다. `robot_vision`과 `yolo_arm`의 출력은 클라우드의 Octave 8.4.0과 Scilab 2024.0.0으로 실행한 값이라서, 이 PC에서 다시 실행해 수업과 같은지 확인합니다(HANDOFF.md 다음 단계).
+`fk_planar_3r`은 두 프로그램 모두 x = 1.4595, y = 1.3763, φ = 15°를 출력합니다. `matrix_exp`는 예제 3.12의 회전행렬과 예제 3.26의 $T_{sc}$를 출력하고, 범용 함수 `expm`과의 차이가 $10^{-15}$보다 작습니다. 두 결과 모두 수업 본문에 실린 값과 같습니다. `yolo_arm`은 YOLO가 찾은 apple의 box에서 탁자 위의 점 (0.312067, 0.172932, 0.040000)과 역기구학의 두 해를 구하고, 실제 점과의 거리 8.4579 mm를 출력합니다. 2026-12-23에 Octave 11.3.0과 Scilab 2026.1.0의 리눅스판으로 예제를 모두 다시 실행해 수업에 실린 출력과 같은 것을 확인했습니다(4.4). `matrix_exp`에서 `expm`과 비교한 줄과 `yolo_arm`의 `fk_error` 두 줄은 반올림 오차라서 컴퓨터에 따라 조금 다릅니다.
 
 그림을 PNG로 저장하는 스크립트는 `octave-cli.exe` 대신 같은 폴더의 `octave.exe`로 실행하고 `--no-gui`를 붙입니다. 2026-12-04 점검에서 `octave-cli.exe`로는 보이지 않는 figure를 저장하지 못했습니다(4.4).
 
-테스트의 기준값을 다시 만들 때는 저장소 루트에서 다음을 실행합니다. `packages/kinematics/fixtures`의 `fk_planar_3r.json`, `matrix_exp.json`, `camera.json`, `yolo_arm.json`, `cspace.json`, `friction.json`, `wrench-hull.json`이 새로 써집니다. 이 PC에서 `make_cspace_fixtures.m`은 2분쯤, `make_friction_fixtures.m`은 30초쯤 걸립니다. 기준값은 이 PC의 Octave 11.3.0으로만 만듭니다. 클라우드에 설치되는 Octave 8.4.0은 일부 값을 잘못 기록합니다(4.4).
+테스트의 기준값을 다시 만들 때는 저장소 루트에서 다음을 실행합니다. `packages/kinematics/fixtures`의 `fk_planar_3r.json`, `matrix_exp.json`, `camera.json`, `yolo_arm.json`, `cspace.json`, `friction.json`, `wrench-hull.json`이 새로 써집니다. 이 PC에서 `make_cspace_fixtures.m`은 2분쯤, `make_friction_fixtures.m`은 30초쯤 걸립니다. 이 스크립트들은 Octave 11.3.0으로 실행합니다. 클라우드에서 apt로 설치하는 Octave 8.4.0은 일부 값을 잘못 기록하므로, 클라우드에서는 4.4절의 방법으로 같은 버전을 씁니다.
 
 ```bash
 "$OCTAVE" --no-gui --quiet packages/kinematics/fixtures/make_fixtures.m
@@ -378,13 +378,13 @@ SCILAB="C:/Program Files/scilab-2026.1.0/bin/WScilex-cli.exe"
 pnpm test
 ```
 
-`make_wrench_hull_fixtures.m`은 수업 7 실습 6의 파지 160가지에서 convex hull의 부피와 외란을 버티는 힘을 `convhulln`과 `glpk`로 구합니다. 숫자를 `%.17g`로 직접 쓰므로 `jsonencode`의 문제를 받지 않습니다. 결과는 `packages/kinematics/fixtures/wrench-hull.json`에 기록합니다. 지금 파일은 클라우드의 Octave 8.4.0으로 만들었습니다. 이 PC에서 다시 만들어 비교합니다(HANDOFF.md 다음 단계 42번).
+`make_wrench_hull_fixtures.m`은 수업 7 실습 6의 파지 160가지에서 convex hull의 부피와 외란을 버티는 힘을 `convhulln`과 `glpk`로 구합니다. 숫자를 `%.17g`로 직접 쓰므로 `jsonencode`의 문제를 받지 않습니다. 결과는 `packages/kinematics/fixtures/wrench-hull.json`에 기록합니다. 지금 파일은 클라우드의 Octave 8.4.0으로 만들었습니다. 2026-12-23에 Octave 11.3.0으로 다시 만들었더니 차이가 10억분의 1보다 작았습니다(4.4).
 
 `make_cart_lqr_fixtures.m`은 Octave의 `control` 패키지로 두 이득을 구합니다. Modern Robotics의 `MatrixExp3`로 막대 끝의 방향도 확인합니다. 결과는 `packages/kinematics/fixtures/cart-lqr.json`에 기록합니다.
 
 `make_lqg_fixtures.m`은 측정값, 센서 표준편차, 입력 가중치를 바꾼 30가지 경우를 최소제곱법으로 풉니다. Modern Robotics의 `EulerStep`으로 다음 각도 오차를 구합니다. 결과는 `packages/kinematics/fixtures/lqg.json`에 기록합니다.
 
-원문의 그림을 계산해서 다시 그린 실습, 자율주행 자동차 수업, 라그랑주 역학부터 CHOMP까지 다섯 수업, 물건을 쥐지 않고 옮기는 수업, 삼각법과 미분방정식을 다루는 여덟 수업의 기준값은 다음 명령으로 만듭니다. 결과는 같은 폴더의 JSON 파일에 기록합니다. 예를 들어 `make_newton_ik_fixtures.m`은 `newton-ik.json`을 씁니다. 숫자를 `%.17g`로 직접 쓰므로 `jsonencode`의 문제를 받지 않습니다. 지금 파일은 클라우드의 Octave 8.4.0으로 만들었습니다. 이 PC에서 다시 만들어 비교합니다(HANDOFF.md 다음 단계 42번).
+원문의 그림을 계산해서 다시 그린 실습, 자율주행 자동차 수업, 라그랑주 역학부터 CHOMP까지 다섯 수업, 물건을 쥐지 않고 옮기는 수업, 삼각법과 미분방정식을 다루는 여덟 수업의 기준값은 다음 명령으로 만듭니다. 결과는 같은 폴더의 JSON 파일에 기록합니다. 예를 들어 `make_newton_ik_fixtures.m`은 `newton-ik.json`을 씁니다. 숫자를 `%.17g`로 직접 쓰므로 `jsonencode`의 문제를 받지 않습니다. 지금 파일은 클라우드의 Octave 8.4.0으로 만들었습니다. 2026-12-23에 Octave 11.3.0으로 모두 다시 만들어 비교했고, 저장소의 파일은 그대로 두었습니다(4.4).
 
 ```bash
 for name in arm_triangles bearing chomp door_corridor flow glued_patches graph_routes graph_search great_circle hamiltonian harmonic_potential heat_and_waves hyperbolic_disks iou_shift lagrangian lqr_figures manipulation newton_ik pole_crossing potential_traps pure_pursuit range_distribution sensor_angles slam_graph small_rotations stereo_triangles triangulation vanishing_point vibration; do
@@ -417,6 +417,13 @@ docker run --rm --network none -v "${PWD}:/src:ro" -w /src ros:lyrical python3 t
 curl -O https://assets.science.nasa.gov/content/dam/science/psd/photojournal/pia/pia24/pia24430/PIA24430.jpg
 uv run --no-project --with numpy --with pillow python tools/fisheye/find_horizon.py PIA24430.jpg > packages/kinematics/src/mars-horizon.json
 "$OCTAVE" --no-gui --quiet packages/kinematics/fixtures/make_fisheye_fixtures.m
+```
+
+기준값과 수업에 실린 출력을 한꺼번에 다시 확인할 때는 다음 두 명령을 씁니다. 첫 명령은 기준값 스크립트 68개를 다시 실행해 저장소의 JSON과 비교하고, 원래 파일을 되돌려 놓습니다. 둘째 명령은 `content/lessons/code`의 예제를 모두 실행해 수업에 실린 출력과 비교합니다. `same`은 같다는 뜻이고, `close`는 차이가 10억분의 1보다 작다는 뜻입니다. 선형계획을 여러 번 풀어 찾는 마찰 계수의 문턱값(`requiredMuLp`)은 여섯 자리쯤까지만 정해지므로 10만분의 1까지 `close`로 봅니다. 다른 판정이 하나라도 나오면 종료 코드가 1입니다. `DIFFERENT`는 값이 다르다는 뜻이고, `FAILED`는 스크립트가 오류로 끝났다는 뜻이고, `NOT WRITTEN`은 스크립트가 파일을 쓰지 않았다는 뜻입니다. `--keep <폴더>`를 붙이면 달라진 JSON을 그 폴더에 남깁니다.
+
+```bash
+python tools/octave/recheck.py fixtures --octave "$OCTAVE"
+python tools/octave/recheck.py examples --octave "$OCTAVE" --scilab "$SCILAB"
 ```
 
 ### 3.1 수업 4의 Python 예제(`apps/yolo-arm`)
@@ -543,21 +550,93 @@ MUJOCO_GL=egl uv run --no-project --python 3.12 --with mujoco==3.17.0 python <�
 
 주의할 점입니다.
 
-- 클라우드에서 기준값을 다시 만들지 않습니다. Octave 8.4.0의 `jsonencode`는 -0.9999999999999999를 0으로 씁니다. 기준값 120건을 다시 만들었더니 2건이 틀어졌습니다.
+- apt의 Octave 8.4.0으로 기준값을 다시 만들지 않습니다. 이 버전의 `jsonencode`는 -0.9999999999999999를 0으로 씁니다. 기준값 120건을 다시 만들었더니 2건이 틀어졌습니다. 클라우드에서 기준값을 만들 때는 아래의 Octave 11.3.0을 씁니다.
 - 프로그램 창(GUI)은 가상 화면(Xvfb)에서 열리고 화면 캡처까지 됩니다. 클라우드 컨테이너에는 휴대폰이 접속할 주소가 없습니다. 그래서 창을 휴대폰에서 직접 조작할 수 없습니다.
 - [휴대폰 브라우저에서 3R 팔 실행하기](https://kwangseok-won.github.io/ai-robotics-study/docusaurus/lessons/mujoco-wasm/)를 열고 **MuJoCo 불러오기**를 누릅니다. 이 실습은 기기에서 직접 계산하므로 원격 연결이 필요 없습니다. 두 사이트의 개발 서버와 정적 빌드는 `packages/widgets/scripts/copy-mujoco.mjs`로 `@mujoco/mujoco` 4.2.0의 단일 스레드용 JS, WASM과 라이선스 고지를 사이트별 `mujoco/` 디렉터리에 복사합니다. 엔진 파일 두 개는 압축 전 약 6.3 MB입니다.
 - 창을 휴대폰에서 직접 조작하는 후보는 이 PC에서 실행하는 MuJoCo 4.1의 웹 뷰어입니다. 이 PC에서는 아직 확인하지 않았습니다. 자세한 내용은 HANDOFF.md에 있습니다.
 
+#### 클라우드에서 이 PC와 같은 버전 쓰기
+
+apt로 설치하는 Octave 8.4.0과 Scilab 2024.0.0은 이 PC의 버전과 다릅니다. PC가 꺼져 있거나 바쁠 때는 공식 배포본으로 같은 버전을 씁니다. Octave 11.3.0은 Docker 이미지이고 1.5 GB를 내려받아 5.7 GB로 풀립니다. Scilab 2026.1.0은 0.6 GB를 내려받아 3.0 GB로 풀립니다.
+
+Docker가 꺼져 있으면 먼저 켭니다.
+
+```bash
+dockerd > /tmp/dockerd.log 2>&1 &
+```
+
+저장소의 맨 위 폴더에서 Octave 컨테이너를 띄우고, 그 안의 Octave를 부르는 짧은 스크립트를 만듭니다.
+
+```bash
+mkdir -p ~/pc-versions/scilab
+docker run -d --name octave11 --network none -v "$PWD:$PWD" -v /tmp:/tmp gnuoctave/octave:11.3.0 sleep infinity
+cat > ~/pc-versions/octave-cli <<'EOF'
+#!/bin/bash
+# docker exec passes no signal on: stop the Octave in the container when this script is stopped.
+pidfile="/tmp/octave-cli-$$.pid"
+trap 'docker exec octave11 sh -c "kill \$(cat $pidfile); rm -f $pidfile"; exit 130' INT TERM
+docker exec -w "$PWD" octave11 sh -c 'echo $$ > "$0"; exec octave-cli "$@"' "$pidfile" "$@" &
+wait $!
+code=$?
+docker exec octave11 rm -f "$pidfile"
+exit $code
+EOF
+chmod +x ~/pc-versions/octave-cli
+```
+
+`make_cart_lqr_fixtures.m`은 `control` 패키지를 씁니다. 이미지에는 이 패키지가 없으므로 Debian이 보관하는 원본으로 설치합니다. 3분쯤 걸립니다. Debian이 판을 올리면 주소의 `4.3.0`도 바뀝니다.
+
+```bash
+curl -fsSL -o /tmp/octave-control.tar.gz https://deb.debian.org/debian/pool/main/o/octave-control/octave-control_4.3.0.orig.tar.gz
+~/pc-versions/octave-cli --eval "pkg install /tmp/octave-control.tar.gz"
+```
+
+Scilab은 압축을 풀면 바로 실행됩니다. 리눅스의 Scilab은 `-quit`를 받고도 짧은 스크립트가 끝난 뒤 계속 기다릴 때가 있습니다. 그럴 때는 `-f <파일>` 대신 `-e "exec('<파일>', -1); exit(0);"`로 실행합니다. `recheck.py`는 이 방법을 쓰고, 예제에 오류가 나도 바로 끝나게 합니다.
+
+```bash
+curl -fsSL https://www.scilab.org/download/2026.1.0/scilab-2026.1.0.bin.x86_64-linux-gnu.tar.xz | tar -xJ --strip-components=1 -C ~/pc-versions/scilab
+```
+
+두 프로그램의 경로를 `recheck.py`에 넘깁니다(3절).
+
+```bash
+python3 tools/octave/recheck.py fixtures --octave ~/pc-versions/octave-cli
+python3 tools/octave/recheck.py examples --octave ~/pc-versions/octave-cli --scilab ~/pc-versions/scilab/bin/scilab-cli
+```
+
+스크립트 하나가 900초를 넘으면 멈춥니다. 느린 컴퓨터에서는 `--timeout 3600`처럼 늘립니다. 실행을 도중에 멈춰도 `recheck.py`가 원래 파일을 되돌려 놓습니다. 강제로 종료했을 때는 `git status packages/kinematics/fixtures`로 확인하고, 달라진 파일이 있으면 `git restore packages/kinematics/fixtures`로 되돌립니다.
+
+2026-12-23에 이 방법으로 기준값 스크립트 67개와 예제 112개를 실행했습니다. 기준값은 모두 `same`이나 `close`입니다. 예제는 `matrix_exp.sce`의 반올림 오차 한 줄이 다르고, 나머지 출력은 수업과 글자까지 같습니다. 같은 날 이 PC의 Windows판으로 기준값 스크립트 68개와 예제 114개도 실행했습니다. 기준값은 모두 `same`이나 `close`입니다. 예제는 `yolo_arm.m`과 `yolo_arm.sce`의 반올림 오차(6e-17 이하)만 다릅니다.
+
 #### 클라우드 세션에서 이 PC에 작업 맡기기
 
-클라우드 세션의 에이전트가 이 PC의 원격 제어 환경에 새 세션을 만들어 작업을 맡길 수 있습니다. PC가 켜져 있고 원격 제어가 실행 중이어야 합니다(4.3).
+방법은 두 가지입니다. 폴더를 직접 연결하면 클라우드 세션이 이 PC에서 명령을 실행하고, 세션을 만들어 맡기면 PC의 Claude Code가 실행합니다. 둘 다 PC가 켜져 있어야 합니다.
+
+**폴더를 직접 연결하기**
+
+2026-12-23에 이 PC의 `C:\opt` 폴더를 처음 연결했습니다.
+
+1. PC에서 Claude 데스크톱 앱을 열어 둡니다.
+2. 클라우드 세션에 PC에서 할 일을 말합니다.
+3. 앱에 뜨는 카드 두 장을 승인합니다. 첫 카드는 세션에 붙은 저장소와 파일을 신뢰하는지 묻고, 둘째 카드는 `opt` 폴더를 연결할지 묻습니다. 세션에 저장소를 더 붙이면 첫 카드를 다시 묻습니다.
+
+연결한 뒤에 지킬 점입니다.
+
+- 작업 폴더는 `C:\opt\hermes\work` 아래에 둡니다. `C:\opt` 안의 경로만 쓰는 Bash 명령은 자동 모드(auto mode)가 카드 없이 승인합니다. `C:\Users`처럼 바깥 경로를 쓰는 명령에는 실행할 때마다 승인 카드가 떴습니다. PowerShell 명령과 컨테이너를 지우는 명령에도 카드가 떴습니다.
+- 명령 하나는 10분까지 실행됩니다. 출력은 30,000바이트에서 잘립니다. 백그라운드 명령은 쓸 수 없습니다.
+- PC가 절전 모드로 들어가면 연결이 끊깁니다. PC가 깨어나면 다시 이어집니다.
+- 클라우드의 저장소와 이 PC의 저장소는 따로 있습니다. 한쪽에서 바꾼 파일은 다른 쪽에 나타나지 않으므로 git으로 주고받습니다.
+
+**PC에 세션을 만들어 맡기기**
+
+클라우드 세션의 에이전트가 이 PC의 원격 제어 환경에 새 세션을 만들어 작업을 맡깁니다. 원격 제어가 실행 중이어야 합니다(4.3).
 
 - 클라우드 세션이 처음 요청하면 신뢰하는 기기의 Claude 앱에 허용 카드가 뜹니다. 학습자가 직접 승인합니다.
 - 승인한 클라우드 세션은 이후 신뢰하는 기기에서만 열립니다. 이 제한은 되돌릴 수 없습니다.
 
 2026-12-04에 이 방법으로 이 PC에 점검 세션을 만들어 세 프로그램을 창 없이 실행했습니다. 6분 26초 걸렸습니다.
 
-2026-12-07에는 이 PC의 원격 제어 환경이 `C:\opt` 폴더였습니다. 이 환경은 Claude 데스크톱 앱 18.35363.2.0이 제공합니다. 이 앱은 Microsoft Store를 거치지 않고 설치 파일로 설치한 MSIX 패키지(Windows 앱 설치 형식)입니다. 클라우드 세션이 이 환경에 점검 세션을 만들었고, 그 세션은 데스크톱 앱에 들어 있는 Claude Code 2.1.335로 실행되어 2분 남짓 만에 끝났습니다. 이 PC의 폴더를 클라우드 세션에 직접 연결하는 방법은 아직 쓸 수 없습니다. 원격 제어 목록의 `opt` 폴더가 클라우드 세션에 제공되지 않기 때문입니다(5절).
+2026-12-07에는 이 PC의 원격 제어 환경이 `C:\opt` 폴더였습니다. 이 환경은 Claude 데스크톱 앱 18.35363.2.0이 제공합니다. 이 앱은 Microsoft Store를 거치지 않고 설치 파일로 설치한 MSIX 패키지(Windows 앱 설치 형식)입니다. 클라우드 세션이 이 환경에 점검 세션을 만들었고, 그 세션은 데스크톱 앱에 들어 있는 Claude Code 2.1.335로 실행되어 2분 남짓 만에 끝났습니다.
 
 | 프로그램          | 확인한 결과                                                                                                                                                                                                                                     |
 | ----------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
@@ -612,18 +691,20 @@ Hermes와 이 PC의 Claude Code는 서로의 대화 기록을 읽을 수 있습�
 
 ## 5. 문제 해결
 
-| 증상                                                                       | 원인과 해결                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                              |
-| -------------------------------------------------------------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| Codex Cloud 환경 준비가 "Environment setup encountered a problem"으로 끝남 | 저장소가 SHA-256 형식이면 Codex Cloud가 준비하지 못합니다. `git rev-parse --show-object-format`의 결과가 `sha1`인지 확인합니다. 이 저장소는 2026-12-04에 SHA-1로 옮겼고, 원래 저장소는 `ai-robotics-study-sha256`으로 보관했습니다.                                                                                                                                                                                                                                                                                                                                                      |
-| 클라우드 세션이 원격 제어 목록의 `opt` 폴더를 쓰지 못함(not_available)     | 이 PC가 그 폴더를 클라우드 세션에 제공하지 않는 상태입니다. 원인은 확실하지 않습니다. `C:\opt`는 숨김 폴더가 아니고 홈 폴더 아래도 아니므로, 남은 원인 후보는 두 가지입니다. Claude 데스크톱 앱을 최신 판으로 업데이트합니다. 앱의 업데이트 확인 기능을 쓰거나, https://claude.ai/download 의 설치 파일로 다시 설치합니다. 그리고 Claude 데스크톱 앱의 Settings, Claude Code, Remote Control 화면에서 `opt` 폴더 항목과, 클라우드 세션이 이 PC에서 명령을 실행하도록 허용되어 있는지 확인합니다. 그동안에는 클라우드 세션이 이 PC의 원격 제어 환경에 세션을 만들어 작업을 맡깁니다(4.4). |
-| 휴대폰에서 이 PC 환경이 오프라인으로 보임                                  | 원격 제어가 꺼져 있습니다. 7절의 `status`로 확인하고 `start`로 다시 켭니다.                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                              |
-| Hermes 예약 작업의 git이 비공개 저장소에서 멈춤                            | Hermes는 자기 안에 든 git을 먼저 씁니다. 이 git은 어떤 자격 증명 도구를 쓸지 묻는 창(`git-credential-helper-selector`)을 띄우고 답을 기다립니다. 스크립트에서 PC에 설치된 `C:/Program Files/Git/cmd/git.exe`를 직접 부르고 `-c credential.helper= -c credential.helper=manager`를 붙입니다.                                                                                                                                                                                                                                                                                              |
-| 휴대폰 사이트에 새 수업이 보이지 않음                                      | 배포가 아직 끝나지 않았거나 실패했습니다. `gh run list --workflow pages.yml`로 상태를 보고, 실패했으면 `gh run view <id> --log-failed`로 원인을 봅니다.                                                                                                                                                                                                                                                                                                                                                                                                                                  |
-| Next.js 빌드가 글꼴을 내려받지 못함                                        | `next/font/google` 대신 `geist` 패키지의 로컬 글꼴을 씁니다.                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                             |
-| 도구가 `/tmp`를 `C:\tmp`로 읽음                                            | `C:/Users/user/AppData/Local/...`처럼 Windows 경로를 넘깁니다.                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                           |
-| Scilab에서 `-nwni` 옵션 오류                                               | 지원이 끝난 옵션입니다. `-nb -quit -f`를 씁니다.                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                         |
-| 개발 모드 콘솔에 "some attributes ... didn't match" 경고가 남              | 위젯이 SVG 속성에 쓴 숫자가 서버(Node.js)와 브라우저에서 마지막 자리만 다를 때 납니다. React는 개발 빌드에서만 속성을 비교합니다. 위젯은 SVG 속성의 숫자를 `packages/widgets/src/svg-number.ts`의 `svgNum`으로 소수 넷째 자리까지 씁니다. 새 위젯도 이 함수를 씁니다. 새 위젯을 두 사이트의 MDX 컴포넌트 목록에 등록하면 `packages/widgets/test/server-render.test.tsx`에도 넣습니다. SVG를 그리는 위젯은 `WIDGETS`에, 그리지 않는 위젯은 `DRAWS_NO_SVG`에 넣고 `pnpm --filter @workspace/widgets test`로 확인합니다. 어느 목록에도 없으면 이 테스트가 실패합니다.                       |
-| `pnpm install`이 빌드 스크립트를 건너뛰었다고 경고함                       | `pnpm-workspace.yaml`의 `allowBuilds`에 패키지별 허용 여부를 적습니다.                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                   |
+| 증상                                                                       | 원인과 해결                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                        |
+| -------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
+| Codex Cloud 환경 준비가 "Environment setup encountered a problem"으로 끝남 | 저장소가 SHA-256 형식이면 Codex Cloud가 준비하지 못합니다. `git rev-parse --show-object-format`의 결과가 `sha1`인지 확인합니다. 이 저장소는 2026-12-04에 SHA-1로 옮겼고, 원래 저장소는 `ai-robotics-study-sha256`으로 보관했습니다.                                                                                                                                                                                                                                                                                                                                |
+| 클라우드 세션이 원격 제어 목록의 `opt` 폴더를 쓰지 못함(not_available)     | PC에서 Claude 데스크톱 앱을 열어 둔 뒤 클라우드 세션에 다시 요청합니다. 2026-12-23에 이렇게 해서 연결됐습니다(4.4). 그 전에 연결되지 않은 원인은 확인하지 못했습니다. 다시 이 상태가 되면 앱의 Settings, Claude Code, Remote Control 화면에 `opt` 폴더가 있는지 봅니다. 그동안에는 이 PC에 세션을 만들어 맡깁니다.                                                                                                                                                                                                                                                 |
+| 클라우드 세션이 이 PC에서 명령을 실행할 때마다 승인 카드가 뜸              | 연결된 폴더 `C:\opt` 바깥의 경로를 쓰는 명령입니다. 작업 폴더를 `C:\opt\hermes\work` 아래로 옮기면 자동 모드가 카드 없이 승인합니다(4.4).                                                                                                                                                                                                                                                                                                                                                                                                                          |
+| WSL에서 Docker 이미지를 받는 동안 이 PC의 메모리가 바닥남                  | WSL은 기본 설정에서 PC 메모리의 절반까지 씁니다([WSL 설정 문서](https://learn.microsoft.com/en-us/windows/wsl/wsl-config)). 이 PC에서는 7.6 GB입니다. 쓰지 않는 프로그램을 닫고 다시 받습니다. 그래도 모자라면 시작 메뉴의 WSL Settings에서 메모리 한도를 4 GB로 낮추고 `wsl --shutdown`으로 WSL을 다시 시작합니다. 이 명령은 실행 중인 컨테이너를 모두 멈춥니다. `--rm`으로 띄운 컨테이너는 지워집니다.                                                                                                                                                           |
+| 휴대폰에서 이 PC 환경이 오프라인으로 보임                                  | 원격 제어가 꺼져 있습니다. 7절의 `status`로 확인하고 `start`로 다시 켭니다.                                                                                                                                                                                                                                                                                                                                                                                                                                                                                        |
+| Hermes 예약 작업의 git이 비공개 저장소에서 멈춤                            | Hermes는 자기 안에 든 git을 먼저 씁니다. 이 git은 어떤 자격 증명 도구를 쓸지 묻는 창(`git-credential-helper-selector`)을 띄우고 답을 기다립니다. 스크립트에서 PC에 설치된 `C:/Program Files/Git/cmd/git.exe`를 직접 부르고 `-c credential.helper= -c credential.helper=manager`를 붙입니다.                                                                                                                                                                                                                                                                        |
+| 휴대폰 사이트에 새 수업이 보이지 않음                                      | 배포가 아직 끝나지 않았거나 실패했습니다. `gh run list --workflow pages.yml`로 상태를 보고, 실패했으면 `gh run view <id> --log-failed`로 원인을 봅니다.                                                                                                                                                                                                                                                                                                                                                                                                            |
+| Next.js 빌드가 글꼴을 내려받지 못함                                        | `next/font/google` 대신 `geist` 패키지의 로컬 글꼴을 씁니다.                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                       |
+| 도구가 `/tmp`를 `C:\tmp`로 읽음                                            | `C:/Users/user/AppData/Local/...`처럼 Windows 경로를 넘깁니다.                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                     |
+| Scilab에서 `-nwni` 옵션 오류                                               | 지원이 끝난 옵션입니다. `-nb -quit -f`를 씁니다.                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                   |
+| 개발 모드 콘솔에 "some attributes ... didn't match" 경고가 남              | 위젯이 SVG 속성에 쓴 숫자가 서버(Node.js)와 브라우저에서 마지막 자리만 다를 때 납니다. React는 개발 빌드에서만 속성을 비교합니다. 위젯은 SVG 속성의 숫자를 `packages/widgets/src/svg-number.ts`의 `svgNum`으로 소수 넷째 자리까지 씁니다. 새 위젯도 이 함수를 씁니다. 새 위젯을 두 사이트의 MDX 컴포넌트 목록에 등록하면 `packages/widgets/test/server-render.test.tsx`에도 넣습니다. SVG를 그리는 위젯은 `WIDGETS`에, 그리지 않는 위젯은 `DRAWS_NO_SVG`에 넣고 `pnpm --filter @workspace/widgets test`로 확인합니다. 어느 목록에도 없으면 이 테스트가 실패합니다. |
+| `pnpm install`이 빌드 스크립트를 건너뛰었다고 경고함                       | `pnpm-workspace.yaml`의 `allowBuilds`에 패키지별 허용 여부를 적습니다.                                                                                                                                                                                                                                                                                                                                                                                                                                                                                             |
 
 ## 6. 이 PC에 있는 다른 도구
 

@@ -32,9 +32,9 @@
       <text x="45" y="290">3</text>
     </g>
     <g font-size="16" fill="#195db2">
-      <text x="80" y="125">hidden layer</text>
-      <text x="80" y="201">hidden layer</text>
-      <text x="80" y="277">hidden layer</text>
+      <text x="80" y="125">은닉층</text>
+      <text x="80" y="201">은닉층</text>
+      <text x="80" y="277">은닉층</text>
     </g>
     <text x="80" y="149">짧은 선</text>
     <text x="80" y="225">모서리와 윤곽</text>
