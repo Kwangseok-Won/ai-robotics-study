@@ -94,8 +94,8 @@ describe("Octave reference: one command", () => {
     "overshoot, peak time and settling time for zeta %f",
     (zeta, over, peak, settle) => {
       expect(overshoot(zeta)).toBeCloseTo(over, 11)
-      // The peak is flat, so a search finds its time only to about 1e-6 s.
-      if (peak > 0) expect(peakTime(zeta, wn)).toBeCloseTo(peak, 5)
+      // -1: from critical damping on the angle never passes the target.
+      if (peak > 0) expect(peakTime(zeta, wn)).toBeCloseTo(peak, 10)
       else expect(peakTime(zeta, wn)).toBe(Infinity)
       expect(settlingTime(zeta, wn)).toBeCloseTo(settle, 9)
     }
@@ -127,7 +127,7 @@ describe("Octave reference: a command in two parts", () => {
       const [angle, time] = highest(parts, zeta!)
       expect(angle / COMMAND).toBeCloseTo(top!, 10)
       // -1: the same height comes back every period, or the arm stands still at the top.
-      if (when! >= 0) expect(time).toBeCloseTo(when!, 5)
+      if (when! >= 0) expect(time).toBeCloseTo(when!, 10)
       const settled = shapedSettlingTime(parts, zeta!, wn)
       if (settle! < 0) expect(settled).toBe(Infinity)
       else expect(settled).toBeCloseTo(settle!, 9)

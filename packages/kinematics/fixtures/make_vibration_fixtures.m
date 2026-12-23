@@ -4,7 +4,8 @@
 %   - the error response of equation (11.8) with the matrix exponential of [0 1; -wn^2 -2 zeta wn]
 %     (the module uses the three closed forms of Modern Robotics p. 411),
 %   - overshoot, peak time and settling time by a search on a fine grid of that solution, refined
-%     with fminbnd and fzero (the module counts the extremes K^k),
+%     with fzero: the rate is zero at the peak, which fixes its time far better than fminbnd on the
+%     angle (the module counts the extremes K^k),
 %   - a command in parts by restarting the matrix exponential at each part; the vibration that is
 %     left from the state right after the last part (the module adds turned arrows); lowest and
 %     highest angle and settling time again by a search on a grid,
@@ -107,14 +108,15 @@ M = [];
 for zeta = [0.05 0.1 0.2 0.5 0.77 0.78 0.79 0.8 0.99 1 1.01 1.5 2]
   S = system_matrix(zeta, wn);
   f = @(t) [1 0] * expm(S * t) * [1; 0];
+  rate = @(t) [0 1] * expm(S * t) * [1; 0];
   over = 0;
   tp = -1;
   if zeta < 1
     t = 0:1e-3:8;
     X = shaped_grid([1 0], zeta, wn, t);
     [~, i] = max(X(1, :));
-    [tp, low] = fminbnd(f, t(i) - 1e-3, t(i) + 1e-3, optimset('TolX', 1e-13));
-    over = -low;
+    tp = fzero(rate, [t(i) - 1e-3, t(i) + 1e-3], optimset('TolX', 1e-14));
+    over = -f(tp);
   end
   M(end + 1, :) = [zeta, over, tp, last_outside([1 0], zeta, wn, band, 25, 1e-3)];
 end
@@ -168,13 +170,17 @@ for p = 1:numel(plans)
   t = linspace(0, stop_at, 6001);
   values = shaped_grid(parts, zeta, wn, t)(1, :);
   [~, i] = max(values);
-  [when, top] = fminbnd(@(s) -angle(s), t(max(i - 1, 1)), t(min(i + 1, end)), optimset('TolX', 1e-13));
   if zeta == 0 || left < 1e-9
-    % The same height comes back every period, or the arm stands still at the top.
+    % The same height comes back every period, or the arm stands still at the top: no single time.
+    [~, top] = fminbnd(@(s) -angle(s), t(max(i - 1, 1)), t(min(i + 1, end)), optimset('TolX', 1e-13));
+    top = -top;
     when = -1;
+  else
+    when = fzero(@(s) [0 1] * shaped(parts, zeta, wn, s), [t(i - 1), t(i + 1)], optimset('TolX', 1e-14));
+    top = angle(when);
   end
   settle = last_outside(parts, zeta, wn, band, 14, 1e-3);
-  M(end + 1, :) = [zeta, shares, delay, left, low, high, -top, when, settle];
+  M(end + 1, :) = [zeta, shares, delay, left, low, high, top, when, settle];
 end
 fprintf(fid, '  "left": %s,\n', rows_json(M));
 
