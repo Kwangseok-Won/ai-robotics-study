@@ -736,7 +736,7 @@ disparity = uv(1) - x2(1)
 depth = 500 * 0.5 / disparity            % z = f b / (u1 - u2)
 ```
 
-Octave 8.4.0의 실행 결과입니다.
+Octave 11.3.0의 실행 결과입니다.
 $T_{ce}$의 $-183.8478$과 $113.1371$은 $-260/\sqrt{2}$와 $160/\sqrt{2}$입니다.
 `F`의 `1.0000e-03`은 $0.001$입니다.
 
@@ -855,7 +855,7 @@ d = uv(1) - x2(1);
 mprintf("disparity = %g, depth = %g\n", d, 500 * 0.5 / d);
 ```
 
-Scilab 2024.0.0의 실행 결과입니다.
+Scilab 2026.1.0의 실행 결과입니다.
 Octave와 같은 값이 나옵니다.
 
 ```text output="scilab"

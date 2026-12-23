@@ -357,11 +357,11 @@ SCILAB="C:/Program Files/scilab-2026.1.0/bin/WScilex-cli.exe"
 "$SCILAB" -nb -quit -f content/lessons/code/yolo_arm.sce
 ```
 
-`fk_planar_3r`은 두 프로그램 모두 x = 1.4595, y = 1.3763, φ = 15°를 출력합니다. `matrix_exp`는 예제 3.12의 회전행렬과 예제 3.26의 $T_{sc}$를 출력하고, 범용 함수 `expm`과의 차이가 $10^{-15}$보다 작습니다. 두 결과 모두 수업 본문에 실린 값과 같습니다. `yolo_arm`은 YOLO가 찾은 apple의 box에서 탁자 위의 점 (0.312067, 0.172932, 0.040000)과 역기구학의 두 해를 구하고, 실제 점과의 거리 8.4579 mm를 출력합니다. `robot_vision`과 `yolo_arm`의 출력은 클라우드의 Octave 8.4.0과 Scilab 2024.0.0으로 실행한 값이라서, 이 PC에서 다시 실행해 수업과 같은지 확인합니다(HANDOFF.md 다음 단계).
+`fk_planar_3r`은 두 프로그램 모두 x = 1.4595, y = 1.3763, φ = 15°를 출력합니다. `matrix_exp`는 예제 3.12의 회전행렬과 예제 3.26의 $T_{sc}$를 출력하고, 범용 함수 `expm`과의 차이가 $10^{-15}$보다 작습니다. 두 결과 모두 수업 본문에 실린 값과 같습니다. `yolo_arm`은 YOLO가 찾은 apple의 box에서 탁자 위의 점 (0.312067, 0.172932, 0.040000)과 역기구학의 두 해를 구하고, 실제 점과의 거리 8.4579 mm를 출력합니다. 2026-12-23에 Octave 11.3.0과 Scilab 2026.1.0의 리눅스판으로 예제를 모두 다시 실행해 수업에 실린 출력과 같은 것을 확인했습니다(4.4). `matrix_exp`와 `yolo_arm`에서 `expm`과 비교한 줄은 반올림 오차라서 컴퓨터에 따라 조금 다릅니다.
 
 그림을 PNG로 저장하는 스크립트는 `octave-cli.exe` 대신 같은 폴더의 `octave.exe`로 실행하고 `--no-gui`를 붙입니다. 2026-12-04 점검에서 `octave-cli.exe`로는 보이지 않는 figure를 저장하지 못했습니다(4.4).
 
-테스트의 기준값을 다시 만들 때는 저장소 루트에서 다음을 실행합니다. `packages/kinematics/fixtures`의 `fk_planar_3r.json`, `matrix_exp.json`, `camera.json`, `yolo_arm.json`, `cspace.json`, `friction.json`, `wrench-hull.json`이 새로 써집니다. 이 PC에서 `make_cspace_fixtures.m`은 2분쯤, `make_friction_fixtures.m`은 30초쯤 걸립니다. 기준값은 이 PC의 Octave 11.3.0으로만 만듭니다. 클라우드에 설치되는 Octave 8.4.0은 일부 값을 잘못 기록합니다(4.4).
+테스트의 기준값을 다시 만들 때는 저장소 루트에서 다음을 실행합니다. `packages/kinematics/fixtures`의 `fk_planar_3r.json`, `matrix_exp.json`, `camera.json`, `yolo_arm.json`, `cspace.json`, `friction.json`, `wrench-hull.json`이 새로 써집니다. 이 PC에서 `make_cspace_fixtures.m`은 2분쯤, `make_friction_fixtures.m`은 30초쯤 걸립니다. 이 스크립트들은 Octave 11.3.0으로 실행합니다. 클라우드에서 apt로 설치하는 Octave 8.4.0은 일부 값을 잘못 기록하므로, 클라우드에서는 4.4절의 방법으로 같은 버전을 씁니다.
 
 ```bash
 "$OCTAVE" --no-gui --quiet packages/kinematics/fixtures/make_fixtures.m
@@ -376,13 +376,13 @@ SCILAB="C:/Program Files/scilab-2026.1.0/bin/WScilex-cli.exe"
 pnpm test
 ```
 
-`make_wrench_hull_fixtures.m`은 수업 7 실습 6의 파지 160가지에서 convex hull의 부피와 외란을 버티는 힘을 `convhulln`과 `glpk`로 구합니다. 숫자를 `%.17g`로 직접 쓰므로 `jsonencode`의 문제를 받지 않습니다. 결과는 `packages/kinematics/fixtures/wrench-hull.json`에 기록합니다. 지금 파일은 클라우드의 Octave 8.4.0으로 만들었습니다. 이 PC에서 다시 만들어 비교합니다(HANDOFF.md 다음 단계 42번).
+`make_wrench_hull_fixtures.m`은 수업 7 실습 6의 파지 160가지에서 convex hull의 부피와 외란을 버티는 힘을 `convhulln`과 `glpk`로 구합니다. 숫자를 `%.17g`로 직접 쓰므로 `jsonencode`의 문제를 받지 않습니다. 결과는 `packages/kinematics/fixtures/wrench-hull.json`에 기록합니다. 지금 파일은 클라우드의 Octave 8.4.0으로 만들었습니다. 2026-12-23에 Octave 11.3.0으로 다시 만들었더니 차이가 10억분의 1보다 작았습니다(4.4).
 
 `make_cart_lqr_fixtures.m`은 Octave의 `control` 패키지로 두 이득을 구합니다. Modern Robotics의 `MatrixExp3`로 막대 끝의 방향도 확인합니다. 결과는 `packages/kinematics/fixtures/cart-lqr.json`에 기록합니다.
 
 `make_lqg_fixtures.m`은 측정값, 센서 표준편차, 입력 가중치를 바꾼 30가지 경우를 최소제곱법으로 풉니다. Modern Robotics의 `EulerStep`으로 다음 각도 오차를 구합니다. 결과는 `packages/kinematics/fixtures/lqg.json`에 기록합니다.
 
-원문의 그림을 계산해서 다시 그린 실습, 자율주행 자동차 수업, 라그랑주 역학부터 CHOMP까지 다섯 수업, 물건을 쥐지 않고 옮기는 수업, 삼각법과 미분방정식을 다루는 여덟 수업의 기준값은 다음 명령으로 만듭니다. 결과는 같은 폴더의 JSON 파일에 기록합니다. 예를 들어 `make_newton_ik_fixtures.m`은 `newton-ik.json`을 씁니다. 숫자를 `%.17g`로 직접 쓰므로 `jsonencode`의 문제를 받지 않습니다. 지금 파일은 클라우드의 Octave 8.4.0으로 만들었습니다. 이 PC에서 다시 만들어 비교합니다(HANDOFF.md 다음 단계 42번).
+원문의 그림을 계산해서 다시 그린 실습, 자율주행 자동차 수업, 라그랑주 역학부터 CHOMP까지 다섯 수업, 물건을 쥐지 않고 옮기는 수업, 삼각법과 미분방정식을 다루는 여덟 수업의 기준값은 다음 명령으로 만듭니다. 결과는 같은 폴더의 JSON 파일에 기록합니다. 예를 들어 `make_newton_ik_fixtures.m`은 `newton-ik.json`을 씁니다. 숫자를 `%.17g`로 직접 쓰므로 `jsonencode`의 문제를 받지 않습니다. 지금 파일은 클라우드의 Octave 8.4.0으로 만들었습니다. 2026-12-23에 Octave 11.3.0으로 모두 다시 만들어 비교했고, 저장소의 파일은 그대로 두었습니다(4.4).
 
 ```bash
 for name in arm_triangles bearing chomp door_corridor flow glued_patches graph_routes graph_search great_circle hamiltonian harmonic_potential heat_and_waves hyperbolic_disks iou_shift lagrangian lqr_figures manipulation newton_ik pole_crossing potential_traps pure_pursuit range_distribution sensor_angles slam_graph small_rotations stereo_triangles triangulation vanishing_point vibration; do
@@ -564,6 +564,13 @@ printf '#!/bin/bash\nexec docker exec -w "$PWD" octave11 octave-cli "$@"\n' > ~/
 chmod +x ~/pc-versions/octave-cli
 ```
 
+`make_cart_lqr_fixtures.m`은 `control` 패키지를 씁니다. 이미지에는 이 패키지가 없으므로 Debian이 보관하는 원본으로 설치합니다. 3분쯤 걸립니다. Debian이 판을 올리면 주소의 `4.3.0`도 바뀝니다.
+
+```bash
+curl -fsSL -o /tmp/octave-control.tar.gz https://deb.debian.org/debian/pool/main/o/octave-control/octave-control_4.3.0.orig.tar.gz
+~/pc-versions/octave-cli --eval "pkg install /tmp/octave-control.tar.gz"
+```
+
 Scilab은 압축을 풀면 바로 실행됩니다. 리눅스의 Scilab은 `-quit`를 받고도 짧은 스크립트가 끝난 뒤 계속 기다릴 때가 있습니다. 그럴 때는 `-f <파일>` 대신 `-e "exec('<파일>', -1); exit(0);"`로 실행합니다. `recheck.py`는 이 방법을 씁니다.
 
 ```bash
@@ -577,7 +584,7 @@ python3 tools/octave/recheck.py fixtures --octave ~/pc-versions/octave-cli
 python3 tools/octave/recheck.py examples --octave ~/pc-versions/octave-cli --scilab ~/pc-versions/scilab/bin/scilab-cli
 ```
 
-2026-12-23에 이 방법으로 기준값 스크립트 67개와 예제 112개를 실행했습니다. 이 이미지에는 `control` 패키지가 없어서 `make_cart_lqr_fixtures.m`은 실행되지 않습니다. 나머지 66개의 결과는 모두 `same`이나 `close`입니다. 예제는 110개의 출력이 수업과 글자까지 같고, `matrix_exp.sce`와 `yolo_arm.sce`는 반올림 오차를 적은 줄만 다릅니다.
+2026-12-23에 이 방법으로 기준값 스크립트 67개와 예제 112개를 실행했습니다. 기준값은 모두 `same`이나 `close`입니다. 예제는 `matrix_exp.sce`의 반올림 오차 한 줄이 다르고, 나머지 출력은 수업과 글자까지 같습니다.
 
 #### 클라우드 세션에서 이 PC에 작업 맡기기
 

@@ -172,7 +172,7 @@
 
 </details>
 
-- 숫자: 여덟 수업의 기준값은 `packages/kinematics/fixtures/`의 `make_arm_triangles_fixtures.m`, `make_triangulation_fixtures.m`, `make_sensor_angles_fixtures.m`, `make_small_rotations_fixtures.m`, `make_great_circle_fixtures.m`, `make_vibration_fixtures.m`, `make_harmonic_potential_fixtures.m`, `make_heat_and_waves_fixtures.m`이 클라우드의 Octave 8.4.0으로 만들었습니다. PC에서 다시 만들어 비교합니다(다음 단계 42번).
+- 숫자: 여덟 수업의 기준값은 `packages/kinematics/fixtures/`의 `make_arm_triangles_fixtures.m`, `make_triangulation_fixtures.m`, `make_sensor_angles_fixtures.m`, `make_small_rotations_fixtures.m`, `make_great_circle_fixtures.m`, `make_vibration_fixtures.m`, `make_harmonic_potential_fixtures.m`, `make_heat_and_waves_fixtures.m`이 클라우드의 Octave 8.4.0으로 만들었습니다. Octave 11.3.0으로 다시 만들어 비교했습니다(93번).
 - 검토: 수업마다 만든 에이전트와 다른 에이전트가 식을 다시 유도하고, 숫자를 따로 계산하고, 휴대폰 폭에서 실습을 따라 했습니다. 그 뒤에 이 세션이 여덟 수업을 끝까지 다시 읽었습니다.
 - 교재에서 찾은 잘못: 223쪽의 둘째 답, 54쪽과 257쪽의 $\tan^{-1}$, 257쪽의 부등호, 부록 B의 식 (B.11)과 (B.13)의 오식입니다. 두 정오표에 없습니다. [자료 명단](content/lessons/sources.md)과 수업에 적었습니다.
 - 지구 전체 보기: 대원 수업의 3D 보기에서 CesiumJS를 고르면 지구 전체에 길이 나타납니다. `packages/widgets/src/globe-view.ts`가 그리고, 다른 수업도 `spatial-types.ts`의 `earth`에 좌표를 넣어 쓸 수 있습니다.
@@ -286,7 +286,7 @@
 
 </details>
 
-- 숫자: 계산 모듈의 기준값은 모듈과 다른 방법으로 GNU Octave에서 구했습니다. 수업 글의 숫자도 테스트합니다. 지금 기준값은 클라우드의 Octave 8.4.0으로 만들었습니다. PC에서 다시 만들어 비교합니다(다음 단계 42번).
+- 숫자: 계산 모듈의 기준값은 모듈과 다른 방법으로 GNU Octave에서 구했습니다. 수업 글의 숫자도 테스트합니다. 지금 기준값은 클라우드의 Octave 8.4.0으로 만들었습니다. Octave 11.3.0으로 다시 만들어 비교했습니다(93번).
 - MoveIt 2: 공식 Docker 이미지 `moveit/moveit2:lyrical-release`(MoveIt 2.15.2)로 Panda 팔의 CHOMP를 클라우드에서 실행했습니다. 실습에는 그때의 기록이 들어 있습니다. 학습자 PC의 WSL에서는 아직 실행하지 않았습니다.
 - 그림: 교재의 그림 8.2만 출처와 함께 실었습니다. 나머지 그림은 원문의 정의와 숫자로 계산해서 그렸습니다.
 - Hermes에게 맡긴 PDF 두 개: Hermes가 PC에서 끝까지 읽고 쓴 노트에서 배울 내용을 골라 실습 두 개를 더했습니다. 라그랑주 역학 수업의 실습 4는 변하지 않는 각운동량(뇌터 정리)을, 해밀턴 역학 수업의 실습 4는 마찰과 일정한 토크가 있는 joint를 다룹니다. 그림은 옮기지 않았고 숫자는 이 저장소의 식으로 계산했습니다. 다른 에이전트가 식과 숫자를 따로 계산하고 두 사이트에서 실습을 따라 했습니다.
@@ -671,10 +671,13 @@ GNU Octave 9.4.0과 Scilab 2024.1.0의 실행 결과가 일치했습니다. 두 
 
 ## 상태
 
-- 93번: 클라우드 세션이 학습자 PC에 세션 세 개를 만들어 맡깁니다. PC 세션은 결과를 대화에 적고 저장소를 바꾸지 않습니다. 클라우드 세션이 결과를 읽고 고칩니다.
-  - 기준값과 출력(42번): [recheck.py](tools/octave/recheck.py)가 기준값 스크립트와 수업의 예제를 모두 다시 실행해 저장소의 값과 비교합니다. 클라우드의 Octave 8.4.0과 Scilab 2024.0.0에서 먼저 시험했습니다. 예제 112개의 출력이 수업과 맞았습니다.
-  - MoveIt 2(46번): CHOMP 수업의 명령을 WSL에서 실행합니다.
-  - 용어(47번): 아직 세지 않은 개념 51개를 [count_terms.py](tools/terms/count_terms.py)의 후보에 더했습니다. PC의 아홉 자료에서 셉니다.
+- 93번: 클라우드 세션이 학습자 PC에 세션 세 개를 만들어 맡겼습니다. PC 세션은 결과를 대화에 적고 저장소를 바꾸지 않습니다. 세 세션이 준비를 하던 2026-12-23 15:50 KST에 PC의 원격 제어 연결이 끊겼습니다(`computer_unreachable`). PC가 꺼졌는지, 네트워크만 끊겼는지는 클라우드에서 알 수 없습니다. 연결되면 세션이 이어서 실행될 수 있습니다.
+  - 기준값과 출력(42번): PC와 같은 버전의 공식 리눅스판(Octave 11.3.0, Scilab 2026.1.0)을 클라우드에서 실행해 모두 확인했습니다. 비교하는 도구는 [recheck.py](tools/octave/recheck.py)입니다. 기준값 스크립트 67개 가운데 21개의 결과는 저장소의 값과 같고, 46개는 차이가 정해 둔 범위보다 작습니다. 예제는 112개의 출력을 수업과 비교했습니다. `matrix_exp.sce`의 반올림 오차 한 줄을 빼면 모두 글자까지 같습니다. 이 버전들을 클라우드에 설치하는 방법은 README.md 4.4절에 적었습니다. PC에 설치된 Windows판으로 실행하는 일은 남았습니다.
+    - 고친 기준값: `vibration.json`에서 흔들림이 남지 않아 최고점의 시각이 정해지지 않는 8건은 시각을 -1로 적습니다. 나머지 최고점의 시각은 속도가 0인 때로 구합니다. Octave의 버전이 바뀌어도 값의 차이는 2.1e-14 이하입니다.
+    - 고친 수업: 로봇 비전, YOLO, 마찰 원뿔, 오일러 경로 수업의 버전 표기를 11.3.0과 2026.1.0으로 바꿨습니다(21번과 24번). 행렬 지수와 YOLO 수업에는 반올림 오차를 적은 줄이 컴퓨터마다 조금 다를 수 있다고 적었습니다.
+    - Scilab: 리눅스에서 `-quit`를 받고도 짧은 스크립트가 끝난 뒤 계속 기다릴 때가 있습니다(2026.1.0은 60번 중 26번). `recheck.py`는 `exit(0)`으로 끝냅니다.
+  - MoveIt 2(46번): PC의 WSL 환경만 확인했습니다. 이미지를 받기 전에 연결이 끊겼습니다.
+  - 용어(47번): 아직 세지 않은 개념 51개를 [count_terms.py](tools/terms/count_terms.py)의 후보에 더했습니다. 세기 전에 연결이 끊겼습니다.
 
 - 92번: 완료했습니다. 85번, 91번과 81번의 남은 실습을 [PR 81](https://github.com/Kwangseok-Won/ai-robotics-study/pull/81)로 2026-12-23 15:05 KST에 `main`에 합쳤고, 15:09 KST에 두 사이트에 배포했습니다. 배포한 92쪽이 빌드와 같은 것을 확인했고, 새 수업의 Python, MuJoCo, Babylon.js, CesiumJS, Rapier 실험을 온라인에서 실행했습니다.
   - 합치기 전 검토: 에이전트 다섯이 공유 코드, 빌드와 용량, 기록, `main`과의 병합, 수업 사이의 이동을 나눠서 검토했습니다. 합치기를 막는 문제는 없었습니다.
@@ -819,7 +822,7 @@ GNU Octave 9.4.0과 Scilab 2024.1.0의 실행 결과가 일치했습니다. 두 
 - 69번은 수업 13개에 실습 22개로 반영했습니다. 목록은 "싣지 못하는 그림을 계산해서 다시 그리기" 절의 표에 있습니다.
   - 찾은 방법: 모든 수업에서 원문의 그림, 표, 그래프를 가리키면서 보여 주지 않는 곳을 찾았습니다. 다시 그릴 곳은 22군데였고 21군데를 그렸습니다. 수업 7의 [실습 6](content/lessons/friction-cone.mdx)은 그보다 먼저 만들었습니다.
   - 그리지 못한 것: [비유클리드 기하](content/lessons/non-euclidean.mdx)의 실습 2 앞에서 소개하는 Cohn 외 논문의 평면 팔 그림입니다(선행판 14쪽, 학술지판 22쪽). 가운데 joint가 한 바퀴 넘게 돌며 장애물을 피합니다. 원문에 링크의 길이와 장애물의 위치가 없어서 계산할 수 없습니다. 값을 추측해 그리지 않았습니다.
-  - 계산: 수치는 `packages/kinematics/src`의 모듈이 구하고, Octave 스크립트 14개가 만든 기준값과 비교해 시험합니다. 기준값은 클라우드의 Octave 8.4.0으로 처음 만들었습니다. PC에서 다시 만드는 일은 다음 단계 42번입니다.
+  - 계산: 수치는 `packages/kinematics/src`의 모듈이 구하고, Octave 스크립트 14개가 만든 기준값과 비교해 시험합니다. 기준값은 클라우드의 Octave 8.4.0으로 처음 만들었습니다. Octave 11.3.0으로 다시 만들어 비교했습니다(93번).
   - 원문에서 새로 찾은 오류: MIT 컴퓨터 비전 교재 40.3.1절의 그림은 두 카메라의 x축을 왼쪽으로 그렸지만 식 (40.1)은 오른쪽일 때 맞습니다. Illinois CS 444 12강 슬라이드 8의 IoU 0.51은 그려진 두 box로 계산하면 0.557입니다. 자세한 내용은 [자료 목록](content/lessons/sources.md)에 있습니다.
   - 고친 시험: 수업 7의 실습 6을 넣은 커밋 dd304ba에서 `textbook-figure.test.tsx`가 실패했습니다. 원문 그림의 번호를 부르면 그 그림이 같은 수업에 있어야 하는데, 이 시험이 다시 그린 그림을 몰랐습니다. 시험의 `rebuilt` 목록에 위젯과 그림 번호를 적도록 고쳤습니다. 다른 자료의 그림 번호를 수업에서 부를 때 이 목록에 더합니다.
   - 규칙: [AGENTS.md](AGENTS.md)의 Learning material 절에 학습자의 말을 인용해 넣었습니다. 별도 커밋(80d4706)이라서 이 규칙만 되돌릴 수 있습니다.
@@ -1321,10 +1324,10 @@ GNU Octave 9.4.0과 Scilab 2024.1.0의 실행 결과가 일치했습니다. 두 
 18. 학습자 PC에서 turbo 2.11.13을 확인합니다(23번). main을 받은 뒤 `pnpm install`을 실행하고, `pnpm exec turbo --version`(2.11.13), `pnpm test`, `pnpm build`를 돌립니다. Windows용 turbo는 Visual C++ 재배포 패키지가 필요합니다. 이전 판이 PC에서 돌았다면 이미 설치되어 있습니다. 같은 때 사용 통계를 끄는 명령 두 개(`pnpm exec turbo telemetry disable`, `pnpm --filter web exec next telemetry disable`)를 한 번 실행합니다(24번). `pnpm exec turbo telemetry status`와 `pnpm --filter web exec next telemetry status`가 모두 `Status: Disabled`를 보여야 합니다. 이미 실행했다면 status만 봅니다.
 19. Codex Cloud 환경의 변수(environment variables)에 `TURBO_TELEMETRY_DISABLED=1`과 `NEXT_TELEMETRY_DISABLED=1`을 넣습니다(24번). Codex는 `.claude/settings.json`을 읽지 않습니다. turbo는 `scripts/install-deps.sh`가 끄지만 Next.js는 변수로만 꺼집니다. 비밀 값이 아니므로 일반 변수로 넣습니다. turbo의 `agentGuidance`(turbo가 AGENTS.md에 판별 문서 안내 블록을 쓰는 기능)는 꺼 둔 채입니다. 켤지는 학습자가 정합니다.
 20. 완료했습니다(2026-12-19). `packages/eslint-config/base.js`에 TypeScript 파서를 연결했습니다. `apps/web`과 `packages/ui`에서 `.ts`, `.tsx`를 포함한 27개 파일을 경고 없이 검사했습니다. `turbo/no-undeclared-env-vars`도 TypeScript 파일에 적용됩니다.
-21. 학습자 PC에서 수업 3의 기준값과 예제를 다시 실행합니다(25번). 클라우드 세션에는 Octave 11.3.0과 Scilab 2026.1.0이 없어서 apt의 Octave 8.4.0과 Scilab 2024.0.0을 썼습니다. main을 받은 뒤 `packages/kinematics` 폴더에서 Octave 11.3.0으로 `fixtures/make_camera_fixtures.m`을 실행해 `fixtures/camera.json`을 다시 만들고, `pnpm --filter @workspace/kinematics test`가 통과하는지 확인합니다. `content/lessons/code/robot_vision.m`과 `robot_vision.sce`도 실행해 수업에 실린 출력과 같은지 보고, 같으면 수업의 버전 표기를 11.3.0과 2026.1.0으로 바꿉니다.
+21. 완료(93번): 수업 3의 기준값(`camera.json`)과 예제(`robot_vision`)를 Octave 11.3.0과 Scilab 2026.1.0에서 다시 실행했습니다. 수업에 실린 출력과 같아서 버전 표기를 바꿨습니다. 두 프로그램의 리눅스판으로 확인했고, PC의 Windows판은 42번에서 함께 봅니다.
 22. 학습자 PC의 브라우저에서 Modern Robotics 영상 Chapter 3.3.1(https://youtu.be/vlb3P7arbkU)의 길이를 확인합니다(25번). 클라우드 세션에서는 YouTube의 영상 페이지가 CAPTCHA로 막혀서, 수업 3은 위키의 영상 목록에 적힌 6분 22초를 적었습니다. 영상 목록의 길이가 YouTube보다 1초 긴 경우가 있으므로, YouTube가 6:21을 보여 주면 수업 3과 명단의 길이를 고칩니다.
 23. 선택: 코드 블록의 배경도 밝기를 따르게 할지 정합니다(25번). 지금은 Next.js 판(Shiki)과 Docusaurus 판(Prism)의 코드 블록이 정해진 배경색을 씁니다. 따르게 하려면 두 하이라이터의 색을 CSS 변수로 바꾸고, 명암비 시험(`packages/display/test/contrast.test.ts`)에 코드 색을 넣습니다.
-24. 학습자 PC에서 수업 4의 기준값과 예제를 다시 실행합니다(26번, 21번과 함께 합니다). `packages/kinematics` 폴더에서 Octave 11.3.0으로 `fixtures/make_yolo_arm_fixtures.m`을 실행해 `fixtures/yolo_arm.json`을 다시 만들고, `pnpm --filter @workspace/kinematics test`가 통과하는지 확인합니다. `content/lessons/code/yolo_arm.m`과 `yolo_arm.sce`도 실행해 수업에 실린 출력과 같은지 보고, 같으면 수업의 버전 표기를 11.3.0과 2026.1.0으로 바꿉니다. 클라우드의 Octave 8.4.0은 `jsonencode`가 -0.9999999999999999를 0으로 씁니다. `make_camera_fixtures.m`과 `make_yolo_arm_fixtures.m`은 숫자를 `%.17g`로 직접 쓰므로 영향이 없습니다. `jsonencode`를 쓰는 `make_fixtures.m`과 `make_exp_fixtures.m`은 PC에서만 다시 만듭니다.
+24. 완료(93번): 수업 4의 기준값(`yolo_arm.json`)과 예제(`yolo_arm`)도 21번과 같은 방법으로 확인했습니다. Scilab의 출력에서 반올림 오차를 적은 두 줄은 2026.1.0의 값으로 바꿨습니다. apt의 Octave 8.4.0은 `jsonencode`가 -0.9999999999999999를 0으로 씁니다. `jsonencode`를 쓰는 `make_fixtures.m`과 `make_exp_fixtures.m`은 Octave 11.3.0으로만 다시 만듭니다.
 25. 학습자 PC(Windows)에서 `apps/yolo-arm`을 실행해 봅니다(26번). 먼저 `uv --directory apps/yolo-arm run yolo-arm --reuse-detections`가 카메라 투영 검사를 통과하고 그림을 저장하는지 봅니다. 그다음 `uv --directory apps/yolo-arm run --group detect yolo-arm`으로 YOLO를 돌려 여섯 물체를 같은 class로 찾는지 봅니다. Windows에서는 MuJoCo가 GLFW로 그리므로 pixel이 조금 달라질 수 있습니다. 결과가 다르면 차이를 이 파일에 적습니다. `--publish`는 위젯의 그림과 숫자를 바꾸므로, 수업의 표와 함께 고칠 때만 씁니다.
 26. 학습자 PC의 브라우저에서 수업 4의 영상 네 편의 길이를 YouTube로 확인합니다(26번, 22번과 같은 방법). 수업에는 위키의 영상 목록에 적힌 4분 3초, 5분 4초, 4분 47초, 1분 35초를 적었습니다.
 27. 수업 4에서 영어로 둔 용어의 한국어 표기를 PC에서 셉니다(9번, 11번, 14번과 함께 합니다). 후보는 bounding box, confidence, threshold, IoU, NMS, back-projection, analytic solution, basin of attraction, pseudoinverse, workspace, configuration, twist입니다.
@@ -1343,12 +1346,12 @@ GNU Octave 9.4.0과 Scilab 2024.1.0의 실행 결과가 일치했습니다. 두 
 40. 완료(76번): Docusaurus 판의 첫 페이지는 meta refresh 하나로 학습 안내에 한 번만 이동합니다. 이 태그는 `<Head>`에 넣지 않습니다. 이유는 76번 상태에 있습니다.
 41. 완료(74번): AGENTS.md의 Docusaurus styled-jsx 설명에 `apps/docs/styled-jsx-container-queries.js`를 더했습니다. 자세한 설명은 README 1.4절에 있습니다.
 
-42. 학습자 PC에서 다시 그린 그림, Autoware 수업, 81번 새 수업 다섯 개, 85번 수업과 91번 수업 여덟 개의 기준값을 다시 만듭니다(42번, 69번, 72번, 81번, 85번, 91번). 클라우드의 Octave 8.4.0과 Scilab 2024.0.0으로 처음 만들었습니다. main을 받은 뒤 README.md 3절의 명령으로 `make_wrench_hull_fixtures.m`, `make_pure_pursuit_fixtures.m`과 69번의 스크립트 14개를 Octave 11.3.0에서 실행하고 `pnpm --filter @workspace/kinematics test`가 통과하는지 봅니다. JSON이 바뀌면 차이를 이 파일에 적습니다. `content/lessons/code/grasp_wrench_hull.m`과 `grasp_wrench_hull.sce`를 Octave 11.3.0과 Scilab 2026.1.0으로 실행해 수업 7의 출력과 비교합니다. `autoware`, `lagrangian-mechanics`, `hamiltonian-mechanics`, `eulerian-path`, `flow-descriptions`, `chomp`, `manipulation`, `arm-triangles`, `triangulation`, `sensor-angles`, `small-rotations`, `great-circle`, `vibration`, `harmonic-potential`, `heat-and-waves`의 `.m`과 `.sce`도 실행해 각 수업에 실린 출력과 비교합니다. 새 그림에 쓴 용어도 9번에서 함께 셉니다. 후보는 파지 품질, positive span, 파지 행렬, 외란, grasp wrench space, grasp wrench hull, least squares, residual, plateau(꼭대기), 대원(great circle), 측지선(geodesic), 위도, 경도, 쌍곡평면, 푸앵카레 원판, 클라인 원판, 전방 주시 거리(look-ahead distance), 조향각, 조향 지연, 회전 중심(center of rotation), 자전거 모델(bicycle model), 차로, 인지(perception), 위치 추정(localization), pure pursuit입니다.
+42. 학습자 PC의 Windows판 Octave 11.3.0과 Scilab 2026.1.0으로 기준값과 예제를 한 번 더 확인합니다. 같은 버전의 리눅스판으로는 2026-12-23에 모두 확인했습니다(93번). README.md 3절의 `recheck.py` 명령 두 개를 실행합니다. 기준값은 모두 `same`이나 `close`로 나와야 합니다. 예제에서는 `matrix_exp`와 `yolo_arm`의 반올림 오차를 적은 줄만 다를 수 있습니다. 이어서 `pnpm --filter @workspace/kinematics test`를 실행합니다. 다른 결과가 나오면 이 파일에 적습니다.
 43. 학습자 PC의 WSL에서 [Autoware 계획 시뮬레이션](content/lessons/autoware.mdx#planning-simulation)을 실행합니다(72번). 수업의 명령은 Ubuntu 24.04 클라우드 컨테이너에서 확인했고 WSL에서는 아직 실행하지 않았습니다. `sudo sysctl -w net.core.rmem_max=2147483647`이 WSL에서 되는지, `xhost`가 설치되어 있는지, RViz2 창이 뜨는지 먼저 봅니다. 창이 뜨지 않으면 `docker compose logs`에서 수신 버퍼 오류를 찾습니다. 이 오류가 나도 컨테이너는 켜진 채로 남습니다. 이미지를 지운 뒤 Windows의 디스크 사용량을 줄이려면 WSL의 가상 디스크를 따로 압축해야 합니다. 이어서 [기록 프로그램](tools/autoware/README.md)으로 MPC와 pure pursuit를 한 번씩 달립니다. 가장 큰 조향각이 각각 16.0°와 19.5° 근처인지 비교합니다. 수업과 다른 명령이나 화면은 수업에 고쳐 적습니다.
 44. 78번: 동기화가 끝난 뒤에 정리합니다. 끝나는 시각은 2027-01-04 09:00 KST이고, PC의 마지막 실행은 그날 09:15입니다. 그 뒤에 PC의 작업이 스스로 멈췄는지 확인하고 이 컨테이너의 훅을 지웁니다. 이 클라우드 세션은 신뢰하는 기기에서만 열려서 예약으로 깨울 수 없습니다(2026-12-22에 확인). 그래서 이 일은 학습자가 세션을 열었을 때 합니다.
 45. 완료(81번): PC의 세션 두 개가 끝났고 결과를 모두 받았습니다. 용어의 횟수는 용어집과 수업에, Hermes가 PDF 두 개를 읽은 노트는 라그랑주 역학과 해밀턴 역학 수업의 실습 4에 반영했습니다.
-46. 81번: 학습자 PC의 WSL에서 [MoveIt 2의 CHOMP](content/lessons/chomp.mdx)를 실행합니다. 수업의 명령은 클라우드의 Docker에서 확인했습니다. RViz2 창이 뜨는지는 PC에서 봅니다.
-47. 91번: 용어집에 "집계하지 않았습니다"라고 적은 용어를 PC의 아홉 자료에서 셉니다. 지금은 기준선(baseline), 완화법(relaxation), 랜덤 워크(random walk), 내비게이션 함수(navigation function), 아이코날 방정식(eikonal equation), 단정밀도와 배정밀도, 각운동량, 뇌터 정리입니다. 2차 수업에서는 줄을 당기는 힘(tension), 소리의 속력, 열이 퍼지는 빠르기(thermal diffusivity), 걸음 크기(Courant number), 막힌 끝(insulated end), mode shape, underdamped, critically damped, overdamped, time constant, Gibbs phenomenon, sine integral, rhumb line, Mercator, pan, tilt를 셉니다. 결과가 다르면 용어집과 수업의 표기를 함께 고칩니다.
+46. 81번: 학습자 PC의 WSL에서 [MoveIt 2의 CHOMP](content/lessons/chomp.mdx)를 실행합니다. 수업의 명령은 클라우드의 Docker에서 확인했습니다. RViz2 창이 뜨는지는 PC에서 봅니다. 2026-12-23에 확인한 WSL은 Ubuntu 26.04.1, Docker Engine 29.10.2, 메모리 7.6 GiB, 디스크 여유 899 GB입니다. X 소켓(`/tmp/.X11-unix/X0`)이 있고 `xhost`는 설치되어 있지 않습니다. 이미지는 1.7 GB를 내려받습니다. `xhost` 없이 창이 뜨는지 먼저 보고, 수업의 명령을 그에 맞게 고칩니다.
+47. 용어집에 "집계하지 않았습니다"라고 적은 용어를 PC의 아홉 자료에서 셉니다(42번, 81번, 91번). 후보는 `tools/terms/count_terms.py`에 모두 넣었습니다. PC에서 `python tools/terms/count_terms.py`를 실행하면 `terms_counts.json`에 개념 53개가 더해집니다. `python tools/terms/context.py --each 3 <표기>`로 문맥을 읽고, 다른 낱말 안의 글자와 뜻이 다른 용례를 뺍니다. 결과가 다르면 용어집과 수업의 표기를 함께 고칩니다.
 48. 92번의 검토에서 나온 개선 후보입니다. 급한 것은 없습니다.
     - Next.js 판의 수업 끝에 이전 수업과 다음 수업으로 가는 링크를 만듭니다. Docusaurus 판에는 있습니다.
     - 수업 하나를 열면 모든 수업의 실습 코드를 함께 받습니다. 92번에서 이 코드가 약 12\~14 % 늘었습니다(Next.js 판은 압축하기 전 2.05 MB에서 2.34 MB). 연 수업의 실습만 받도록 나눕니다.
