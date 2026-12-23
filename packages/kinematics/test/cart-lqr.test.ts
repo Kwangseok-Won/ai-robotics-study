@@ -31,7 +31,9 @@ describe.each(designs)("cart with input weight $r", (design) => {
       const { frames, gain, peak } = cartLqr(design.r, start)
       const tilted = start === "angle"
       const reference = design.cases[tilted ? 0 : 1]!
-      expect(gain).toEqual(design.gain)
+      // The gains are rounded to eleven decimals, and lqr can move the last one by one.
+      expect(gain).toHaveLength(design.gain.length)
+      gain.forEach((k, i) => expect(k).toBeCloseTo(design.gain[i]!, 10))
       expect(frames).toHaveLength(401)
       let expected = tilted ? [0.1, 0, 0.1, 0] : [0.1, 0, 0, 0.1]
       const dot = (a: Row4) =>
