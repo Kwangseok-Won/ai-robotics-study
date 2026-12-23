@@ -333,6 +333,17 @@ CANDIDATES = {
     "hard constraint": ["경성 제약", "하드 제약", "강성 제약", "hard constraint"],
     "soft constraint": ["연성 제약", "소프트 제약", "soft constraint"],
     "reference trajectory": ["기준 궤적", "참조 궤적", "레퍼런스 궤적", "목표 궤적"],
+    "topic (ROS)": ["토픽"],
+    "message": ["메시지", "메세지"],
+    "package": ["패키지"],
+    "namespace": ["네임스페이스", "이름공간", "이름 공간", "namespace"],
+    "remapping": ["리매핑", "리맵핑", "재매핑", "remapping"],
+    "absolute path": ["절대 경로", "절대경로"],
+    "relative path": ["상대 경로", "상대경로"],
+    "slash": ["슬래시", "빗금"],
+    "underscore": ["밑줄", "언더스코어"],
+    "multicast": ["멀티캐스트", "multicast"],
+    "unicast": ["유니캐스트", "unicast"],
     # 작업 공간 may render either task space or workspace (Modern Robotics 2.5). The "task space"
     # row counts it; read that row next to the "workspace" row instead of adding a row that
     # counts the same strings again.

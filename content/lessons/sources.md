@@ -594,6 +594,23 @@ Taylor Howell, Nimrod Gileadi, Saran Tunyasuvunakool, Kevin Zakka, Tom Erez, Yuv
 - MuJoCo의 [rollout.py](https://github.com/google-deepmind/mujoco/blob/main/python/mujoco/rollout.py)와 노트북 [rollout.ipynb](https://github.com/google-deepmind/mujoco/blob/main/python/rollout.ipynb), [Python 문서의 rollout 절](https://mujoco.readthedocs.io/en/stable/python.html#rollout)을 끝까지 읽었습니다. 코드는 Apache-2.0입니다. 노트북은 [Colab](https://colab.research.google.com/github/google-deepmind/mujoco/blob/main/python/rollout.ipynb)(colab.research.google.com)에서 실행할 수 있습니다. 실행 결과는 저장되어 있지 않으므로, 수업의 시간은 PC에서 [직접 쟀습니다](https://github.com/Kwangseok-Won/ai-robotics-study/blob/main/tools/rollout/speed.py).
 - woolimi.github.io: 학습자가 참고 자료로 보낸 [로봇공학 로드맵](https://woolimi.github.io/robotics-roadmap/)입니다. [저장소](https://github.com/woolimi/robotics-roadmap/tree/5dc3c0816296d9c54d680346a69c386b79006c5f)의 경로 추종 수업에 MPC와 MPPI가 있습니다. 코드는 MIT, 글과 그림은 CC BY-NC-SA 4.0입니다. 수업에는 링크만 실었습니다.
 
+### ROS 2의 이름과 통신
+
+학습자가 2026년 12월 22일에 보낸 자료입니다. [ROS 2 이름 수업](/lessons/ros2-names)에 썼습니다. 이름의 규칙은 문서만 믿지 않고 ROS 2 Lyrical에서 실행해 [기록](https://github.com/Kwangseok-Won/ai-robotics-study/blob/main/tools/ros/record_names.py)했습니다. 브라우저 실습은 이 기록과 자동 테스트로 비교합니다.
+
+- design.ros2.org: ROS 2를 만들면서 쓴 설계 문서입니다. [토픽과 서비스의 이름](https://design.ros2.org/articles/topic_and_service_names.html)(William Woodall, 2016년 10월 작성, 2018년 6월 수정), [이름 바꾸기](https://design.ros2.org/articles/static_remapping.html)(Shane Loretz, 2017년 3월 작성, 2020년 3월 수정), [패키지별 설명서](https://design.ros2.org/articles/per_package_documentation.html)(Marya Belanger, 2020년 10월)를 curl로 받아 끝까지 읽었습니다. CC BY 3.0입니다.
+  - Lyrical과 다른 곳: 문서는 `foo__bar`를 잘못된 이름으로 적지만 토픽이 만들어집니다. 이름 바꾸기 규칙에 쓰면 읽지 못합니다. 문서가 설명하는 `*`, `**`, `\1`은 "not implemented" 오류를 냅니다. `foo//bar`는 처음 검사를 통과하고 토픽을 만들기 직전에 거절됩니다. 원본 코드는 [rcl](https://github.com/ros2/rcl/tree/lyrical/rcl/src/rcl)과 [rmw](https://github.com/ros2/rmw/tree/lyrical/rmw/src)의 lyrical 가지에서 읽었습니다. Apache-2.0입니다.
+- reps.openrobotics.org: [REP 144, ROS Package Naming](https://reps.openrobotics.org/rep-0144/)(Vincent Rabaud, 2015년 1월 28일 게시, 2025년 10월 17일 갱신)을 끝까지 읽었습니다. 문서는 퍼블릭 도메인입니다. 학습자가 함께 보낸 같은 문서의 옛 주소 `https://www.ros.org/reps/rep-0144.html`은 PC의 curl에 봇 확인 화면을 돌려주어 쓰지 않았습니다. 이미 쓰는 이름은 이 문서가 안내하는 [ROS Index](https://index.ros.org/packages/)(index.ros.org)에서 찾습니다.
+  - 도구와 다른 곳: ROS 2 Lyrical의 도구는 필수 규칙을 모두 검사하지 않습니다. 규칙을 어긴 `wander__bot`은 말없이 실행되고, 규칙에 맞는 `wander_`는 Python 패키지로 빌드되지 않습니다. 이름 열한 개를 두 종류의 패키지로 만들어 확인했습니다.
+- w3.cs.jmu.edu: 제임스 매디슨 대학교 CS 354 Autonomous Robotics(Nathan Sprague)의 [ROS 2 Packaging 실습](https://w3.cs.jmu.edu/spragunr/CS354_F23/labs/ros_packages/packaging.shtml)입니다. 학습자가 보낸 [2022년 가을 학기판](https://w3.cs.jmu.edu/spragunr/CS354_F22/labs/ros_packages/packaging.shtml)과 2023년 가을 학기판을 비교했습니다. 패키지를 만드는 순서는 같고 스타일 검사와 GitHub 로그인 설명이 다릅니다. 2023년 봄과 2024년 봄 이후의 주소는 HTTP 404입니다. CC BY-NC 4.0입니다.
+- José-Borja Castillo-Sánchez, Eva González-Parada, José-Manuel Cano-García, [Swarm Robot Communications in ROS 2: An Experimental Study](https://doi.org/10.1109/ACCESS.2024.3470254), IEEE Access 12, 2024년, 142930\~142943쪽, CC BY 4.0. 아래 조사 논문의 참고 문헌에서 찾았습니다. IEEE Xplore의 PDF 14쪽을 끝까지 읽었습니다. [말라가 대학교 저장소](https://hdl.handle.net/10630/38979)에도 같은 논문이 있습니다.
+  - 수업에 쓴 곳: 142938쪽의 메시지 조건, 표 4, 5, 6에서 로봇끼리 주고받은 메시지의 지연과 유실, 142941쪽의 전파 횟수, 142942쪽의 권고입니다.
+  - 해석한 곳: 논문은 공유기의 기본 설정을 CCK1이라고만 적고 속도를 밝히지 않았습니다. OFDM54가 54 Mbit/s이므로 CCK1을 1 Mbit/s로 읽었습니다. 정확히는 CCK가 5.5와 11 Mbit/s에 쓰는 방식이고 그보다 느린 속도에는 Barker 부호를 씁니다([위키백과](https://en.wikipedia.org/w/index.php?title=Complementary_code_keying&oldid=1220805514)).
+- Sanghoon Lee, Taehun Kim, Angelo Corsaro, Kyung-Joon Park, [The Three Dimensions of ROS 2 Middleware](https://arxiv.org/abs/2607.01304v1), arXiv:2607.01304v1, 2026년 7월 1일. 31쪽 가운데 참고 문헌 앞의 26쪽을 끝까지 읽었습니다. 그림을 다시 실을 수 있다는 허락이 없어 본문의 내용만 썼습니다.
+  - 수업에 쓴 곳: 3쪽의 연결 조건, 12쪽의 무선랜 multicast, 17쪽의 로봇별 토픽 이름입니다.
+  - 함께 볼 곳: 12쪽은 로봇이 20대 이상이면 무선랜에서 multicast를 전혀 쓸 수 없다고 적었습니다. 위의 실험에서는 공유기의 속도를 바꾸면 20대에서 1.6%만 사라졌습니다. 기본 설정에서는 88.9%가 사라졌습니다.
+- [robot_state_publisher 문서](https://docs.ros.org/en/lyrical/p/robot_state_publisher/)의 `frame_prefix`는 Lyrical에서 실행해 `robot_b/base_link`가 나오는 것을 확인했습니다.
+
 ### OSQP와 이차계획
 
 2026년 12월 21일에 [OSQP 수업](/lessons/osqp)의 식과 실험을 두 판에서 대조했습니다.
@@ -665,7 +682,7 @@ Carnegie Mellon University의 Robotics Institute입니다. 두 보고서를 2026
 ### numfocus.org
 
 - 2026년 12월 19일 [NumFOCUS의 후원 프로젝트 목록](https://numfocus.org/sponsored-projects)에서 NumPy와 GNU Octave를 확인했습니다. [NumPy 소개](https://numfocus.org/project/numpy)에서 2015년부터 후원을 받았다는 기록과 다차원 배열의 계산 기능을 확인했습니다. 두 페이지는 curl로 읽었으며 학기 구분이 없습니다.
-- 33개 수업의 Python 예제는 `import numpy as np`로 NumPy를 불러옵니다. [3R 팔](/lessons/forward-kinematics-3r#python)에서는 `np.cumsum`으로 joint 각도를 차례로 더해 각 링크의 방향을 구합니다. 같은 날 [Pyodide 314.0.8 배포본](https://registry.npmjs.org/pyodide/314.0.8)의 `pyodide-lock.json`에서 NumPy 2.4.6의 버전과 파일 검증값을 확인했습니다. 두 사이트 모두 [브라우저용 NumPy 파일](https://cdn.jsdelivr.net/pyodide/v314.0.8/full/numpy-2.4.6-cp314-cp314-pyemscripten_2026_0_wasm32.whl)을 함께 배포합니다.
+- 34개 수업의 Python 예제는 `import numpy as np`로 NumPy를 불러옵니다. [3R 팔](/lessons/forward-kinematics-3r#python)에서는 `np.cumsum`으로 joint 각도를 차례로 더해 각 링크의 방향을 구합니다. 같은 날 [Pyodide 314.0.8 배포본](https://registry.npmjs.org/pyodide/314.0.8)의 `pyodide-lock.json`에서 NumPy 2.4.6의 버전과 파일 검증값을 확인했습니다. 두 사이트 모두 [브라우저용 NumPy 파일](https://cdn.jsdelivr.net/pyodide/v314.0.8/full/numpy-2.4.6-cp314-cp314-pyemscripten_2026_0_wasm32.whl)을 함께 배포합니다.
 
 ### codemirror.net, code.haverbeke.berlin
 

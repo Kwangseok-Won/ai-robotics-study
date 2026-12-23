@@ -170,6 +170,12 @@ it.each([
     "20: cost 8.83, 13.6 cm inside a pole",
   ],
   [
+    "ros2-names",
+    'rules = {"/cmd_vel": "cmd_vel"}',
+    "/cmd_vel -> /cmd_vel\n~/status -> /robot_b/driver/status",
+    "/cmd_vel -> /robot_b/cmd_vel\n~/status -> /robot_b/driver/status",
+  ],
+  [
     "mppi-rollout",
     "plans = 120",
     "60 plans take 29 ms: 3 ticks late\nThe pole stood for 4 s",

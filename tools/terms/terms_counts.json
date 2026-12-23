@@ -3159,6 +3159,1098 @@
     ]
    }
   },
+  "Lagrangian": {
+   "Lagrangian": {
+    "total": 8,
+    "by_source": {
+     "techrraforming": 8
+    },
+    "examples": [
+     "https://www.techrraforming.com/lectures/dynamics/newton-euler",
+     "https://www.techrraforming.com/lectures/dynamics/lagrangian-dynamics"
+    ]
+   },
+   "라그랑지안": {
+    "total": 3,
+    "by_source": {
+     "techrraforming": 3
+    },
+    "examples": [
+     "https://www.techrraforming.com/lectures/dynamics/lagrangian-dynamics"
+    ]
+   }
+  },
+  "Lagrangian mechanics": {},
+  "Lagrangian formulation": {
+   "라그랑주 방법": {
+    "total": 1,
+    "by_source": {
+     "techrraforming": 1
+    },
+    "examples": [
+     "https://www.techrraforming.com/lectures/dynamics/lagrangian-dynamics"
+    ]
+   }
+  },
+  "Euler-Lagrange equation": {
+   "오일러-라그랑주 방정식": {
+    "total": 3,
+    "by_source": {
+     "techrraforming": 3
+    },
+    "examples": [
+     "https://www.techrraforming.com/lectures/dynamics/lagrangian-dynamics"
+    ]
+   },
+   "오일러-라그랑주": {
+    "total": 2,
+    "by_source": {
+     "techrraforming": 2
+    },
+    "examples": [
+     "https://www.techrraforming.com/lectures/dynamics/lagrangian-dynamics"
+    ]
+   }
+  },
+  "Newton-Euler": {
+   "뉴턴-오일러": {
+    "total": 18,
+    "by_source": {
+     "techrraforming": 18
+    },
+    "examples": [
+     "https://www.techrraforming.com/lectures/dynamics/newton-euler",
+     "https://www.techrraforming.com/lectures/dynamics/lagrangian-dynamics"
+    ]
+   },
+   "Newton-Euler": {
+    "total": 7,
+    "by_source": {
+     "techrraforming": 7
+    },
+    "examples": [
+     "https://www.techrraforming.com/lectures/dynamics/newton-euler",
+     "https://www.techrraforming.com/lectures/dynamics/lagrangian-dynamics"
+    ]
+   }
+  },
+  "Lagrange multiplier": {
+   "Lagrange multiplier": {
+    "total": 1,
+    "by_source": {
+     "deep-campus": 1
+    },
+    "examples": [
+     "https://pasus.tistory.com/m/35"
+    ]
+   }
+  },
+  "generalized coordinates": {},
+  "generalized force": {
+   "일반화 힘": {
+    "total": 2,
+    "by_source": {
+     "techrraforming": 2
+    },
+    "examples": [
+     "https://www.techrraforming.com/lectures/dynamics/lagrangian-dynamics"
+    ]
+   }
+  },
+  "generalized momentum": {},
+  "momentum": {
+   "모멘텀": {
+    "total": 7,
+    "by_source": {
+     "dl-computer-vision": 4,
+     "python-ecosystem": 2,
+     "dl-bible-representation-learning": 1
+    },
+    "examples": [
+     "https://wikidocs.net/152765",
+     "https://wikidocs.net/230308"
+    ]
+   },
+   "운동량": {
+    "total": 2,
+    "by_source": {
+     "robot-sw-engineer-exam": 1,
+     "techrraforming": 1
+    },
+    "examples": [
+     "https://wikidocs.net/475953",
+     "https://www.techrraforming.com/lectures/dynamics/rigid-body-inertia"
+    ]
+   }
+  },
+  "kinetic energy": {
+   "운동에너지": {
+    "total": 5,
+    "by_source": {
+     "techrraforming": 5
+    },
+    "examples": [
+     "https://www.techrraforming.com/lectures/dynamics/lagrangian-dynamics",
+     "https://www.techrraforming.com/lectures/dynamics/rigid-body-inertia"
+    ]
+   }
+  },
+  "potential energy": {
+   "위치에너지": {
+    "total": 2,
+    "by_source": {
+     "techrraforming": 2
+    },
+    "examples": [
+     "https://www.techrraforming.com/lectures/dynamics/lagrangian-dynamics"
+    ]
+   },
+   "위치 에너지": {
+    "total": 1,
+    "by_source": {
+     "techrraforming": 1
+    },
+    "examples": [
+     "https://www.techrraforming.com/lectures/dynamics/lagrangian-dynamics"
+    ]
+   }
+  },
+  "action (mechanics)": {},
+  "principle of least action": {},
+  "calculus of variations": {
+   "변분법": {
+    "total": 2,
+    "by_source": {
+     "robotics-tag": 2
+    },
+    "examples": [
+     "https://ttlab.hopto.org/blog/electronics/2026-08-02-math-you-need-for-robotics"
+    ]
+   }
+  },
+  "variation (any use of 변분)": {
+   "변분": {
+    "total": 6,
+    "by_source": {
+     "python-ecosystem": 4,
+     "robotics-tag": 2
+    },
+    "examples": [
+     "https://wikidocs.net/235876",
+     "https://wikidocs.net/226639"
+    ]
+   }
+  },
+  "functional": {},
+  "constraint": {
+   "제약 조건": {
+    "total": 14,
+    "by_source": {
+     "python-ecosystem": 11,
+     "dl-bible-representation-learning": 3
+    },
+    "examples": [
+     "https://wikidocs.net/236694",
+     "https://wikidocs.net/202070"
+    ]
+   },
+   "제약조건": {
+    "total": 8,
+    "by_source": {
+     "deep-campus": 8
+    },
+    "examples": [
+     "https://pasus.tistory.com/m/35"
+    ]
+   },
+   "구속조건": {
+    "total": 1,
+    "by_source": {
+     "jinyongjeong-blog": 1
+    },
+    "examples": [
+     "https://jinyongjeong.github.io/2017/02/19/lec08_SEIF/"
+    ]
+   }
+  },
+  "holonomic": {
+   "홀로노믹": {
+    "total": 6,
+    "by_source": {
+     "robot-sw-engineer-exam": 1,
+     "techrraforming": 5
+    },
+    "examples": [
+     "https://wikidocs.net/475925",
+     "https://www.techrraforming.com/lectures/path-planning/a-star"
+    ]
+   },
+   "holonomic": {
+    "total": 1,
+    "by_source": {
+     "robot-sw-engineer-exam": 1
+    },
+    "examples": [
+     "https://wikidocs.net/475925"
+    ]
+   }
+  },
+  "nonholonomic": {
+   "비홀로노믹": {
+    "total": 5,
+    "by_source": {
+     "robot-sw-engineer-exam": 1,
+     "techrraforming": 4
+    },
+    "examples": [
+     "https://wikidocs.net/475925",
+     "https://www.techrraforming.com/lectures/path-planning/a-star"
+    ]
+   },
+   "nonholonomic": {
+    "total": 1,
+    "by_source": {
+     "robot-sw-engineer-exam": 1
+    },
+    "examples": [
+     "https://wikidocs.net/475925"
+    ]
+   }
+  },
+  "mass matrix": {
+   "관성행렬": {
+    "total": 8,
+    "by_source": {
+     "robotics-tag": 2,
+     "techrraforming": 6
+    },
+    "examples": [
+     "https://ttlab.hopto.org/blog/electronics/2026-08-02-math-you-need-for-robotics",
+     "https://www.techrraforming.com/lectures/dynamics/newton-euler"
+    ]
+   }
+  },
+  "moment of inertia": {
+   "관성모멘트": {
+    "total": 3,
+    "by_source": {
+     "techrraforming": 3
+    },
+    "examples": [
+     "https://www.techrraforming.com/lectures/dynamics/rigid-body-inertia"
+    ]
+   },
+   "관성 모멘트": {
+    "total": 1,
+    "by_source": {
+     "python-ecosystem": 1
+    },
+    "examples": [
+     "https://wikidocs.net/227903"
+    ]
+   }
+  },
+  "Coriolis": {
+   "코리올리": {
+    "total": 6,
+    "by_source": {
+     "robot-sw-engineer-exam": 1,
+     "robotics-tag": 1,
+     "techrraforming": 4
+    },
+    "examples": [
+     "https://wikidocs.net/475955",
+     "https://ttlab.hopto.org/blog/electronics/2026-08-02-math-you-need-for-robotics"
+    ]
+   }
+  },
+  "centripetal": {
+   "구심": {
+    "total": 1,
+    "by_source": {
+     "dl-bible-representation-learning": 1
+    },
+    "examples": [
+     "https://wikidocs.net/192159"
+    ]
+   }
+  },
+  "centrifugal": {
+   "원심": {
+    "total": 2,
+    "by_source": {
+     "techrraforming": 2
+    },
+    "examples": [
+     "https://www.techrraforming.com/lectures/path-planning/trajectory-smoothing",
+     "https://www.techrraforming.com/lectures/dynamics/newton-euler"
+    ]
+   },
+   "원심력": {
+    "total": 1,
+    "by_source": {
+     "robotics-tag": 1
+    },
+    "examples": [
+     "https://ttlab.hopto.org/blog/electronics/2026-08-02-math-you-need-for-robotics"
+    ]
+   }
+  },
+  "gravity": {
+   "중력": {
+    "total": 55,
+    "by_source": {
+     "robot-sw-engineer-exam": 3,
+     "python-ecosystem": 14,
+     "dl-bible-representation-learning": 2,
+     "robotics-tag": 24,
+     "techrraforming": 12
+    },
+    "examples": [
+     "https://wikidocs.net/475946",
+     "https://wikidocs.net/345069"
+    ]
+   }
+  },
+  "equations of motion": {
+   "운동방정식": {
+    "total": 13,
+    "by_source": {
+     "robotics-tag": 1,
+     "techrraforming": 12
+    },
+    "examples": [
+     "https://ttlab.hopto.org/blog/electronics/2026-08-02-math-you-need-for-robotics",
+     "https://www.techrraforming.com/lectures/control-systems/laplace-transfer-function"
+    ]
+   },
+   "운동 방정식": {
+    "total": 2,
+    "by_source": {
+     "deep-campus": 1,
+     "techrraforming": 1
+    },
+    "examples": [
+     "https://pasus.tistory.com/m/35",
+     "https://www.techrraforming.com/lectures/uav-control/tilt-thrust-feasibility"
+    ]
+   }
+  },
+  "pendulum (any use of 진자)": {
+   "pendulum": {
+    "total": 8,
+    "by_source": {
+     "python-ecosystem": 7,
+     "robotics-tag": 1
+    },
+    "examples": [
+     "https://wikidocs.net/236271",
+     "https://wikidocs.net/233318"
+    ]
+   },
+   "진자": {
+    "total": 6,
+    "by_source": {
+     "robotics-tag": 5,
+     "techrraforming": 1
+    },
+    "examples": [
+     "https://ttlab.hopto.org/blog/electronics/2026-08-02-robot-arm-anatomy-and-joints",
+     "https://ttlab.hopto.org/blog/ai-papers/2026-06-29-humanoid-robot-whole-body-control"
+    ]
+   }
+  },
+  "double pendulum": {},
+  "conservation law": {},
+  "energy conservation": {
+   "에너지 보존": {
+    "total": 1,
+    "by_source": {
+     "robot-sw-engineer-exam": 1
+    },
+    "examples": [
+     "https://wikidocs.net/475943"
+    ]
+   }
+  },
+  "symmetry": {
+   "대칭성": {
+    "total": 2,
+    "by_source": {
+     "techrraforming": 2
+    },
+    "examples": [
+     "https://www.techrraforming.com/lectures/discrete-math/combinatorics-recurrence",
+     "https://www.techrraforming.com/lectures/dynamics/rigid-body-inertia"
+    ]
+   }
+  },
+  "cyclic coordinate": {},
+  "Noether's theorem": {},
+  "Hamiltonian mechanics": {},
+  "Hamilton's equations": {},
+  "phase space": {
+   "상공간": {
+    "total": 15,
+    "by_source": {
+     "robot-sw-engineer-exam": 15
+    },
+    "examples": [
+     "https://wikidocs.net/475934",
+     "https://wikidocs.net/475935"
+    ]
+   }
+  },
+  "phase portrait": {},
+  "Legendre transformation": {},
+  "canonical": {},
+  "symplectic": {},
+  "Liouville's theorem": {},
+  "Poisson bracket": {},
+  "numerical integration": {},
+  "Euler method": {
+   "오일러 방법": {
+    "total": 1,
+    "by_source": {
+     "techrraforming": 1
+    },
+    "examples": [
+     "https://www.techrraforming.com/lectures/dynamics/newton-euler"
+    ]
+   }
+  },
+  "Runge-Kutta": {},
+  "graph theory": {
+   "그래프 이론": {
+    "total": 8,
+    "by_source": {
+     "techrraforming": 8
+    },
+    "examples": [
+     "https://www.techrraforming.com/lectures/discrete-math/sets-relations-functions",
+     "https://www.techrraforming.com/lectures/discrete-math/logic-and-proof"
+    ]
+   }
+  },
+  "vertex (graph)": {
+   "정점": {
+    "total": 25,
+    "by_source": {
+     "robot-sw-engineer-exam": 1,
+     "python-ecosystem": 2,
+     "dl-bible-representation-learning": 1,
+     "techrraforming": 21
+    },
+    "examples": [
+     "https://wikidocs.net/475920",
+     "https://wikidocs.net/345070"
+    ]
+   },
+   "vertex": {
+    "total": 6,
+    "by_source": {
+     "python-ecosystem": 2,
+     "jinyongjeong-blog": 3,
+     "techrraforming": 1
+    },
+    "examples": [
+     "https://wikidocs.net/232638",
+     "https://jinyongjeong.github.io/2019/11/07/IROS2019_SLAM_list/"
+    ]
+   },
+   "꼭짓점": {
+    "total": 1,
+    "by_source": {
+     "robot-sw-engineer-exam": 1
+    },
+    "examples": [
+     "https://wikidocs.net/475922"
+    ]
+   }
+  },
+  "degree (any use of 차수)": {
+   "차수": {
+    "total": 11,
+    "by_source": {
+     "robot-sw-engineer-exam": 2,
+     "techrraforming": 9
+    },
+    "examples": [
+     "https://wikidocs.net/475943",
+     "https://www.techrraforming.com/lectures/path-planning/trajectory-smoothing"
+    ]
+   }
+  },
+  "Eulerian path": {
+   "오일러 경로": {
+    "total": 4,
+    "by_source": {
+     "techrraforming": 4
+    },
+    "examples": [
+     "https://www.techrraforming.com/lectures/discrete-math/graph-theory"
+    ]
+   }
+  },
+  "Eulerian circuit": {
+   "오일러 회로": {
+    "total": 1,
+    "by_source": {
+     "techrraforming": 1
+    },
+    "examples": [
+     "https://www.techrraforming.com/lectures/discrete-math/graph-theory"
+    ]
+   }
+  },
+  "Hamiltonian path": {
+   "해밀턴 경로": {
+    "total": 3,
+    "by_source": {
+     "techrraforming": 3
+    },
+    "examples": [
+     "https://www.techrraforming.com/lectures/discrete-math/graph-theory"
+    ]
+   }
+  },
+  "Hamiltonian cycle": {},
+  "bridges of Königsberg": {
+   "쾨니히스베르크": {
+    "total": 1,
+    "by_source": {
+     "techrraforming": 1
+    },
+    "examples": [
+     "https://www.techrraforming.com/lectures/discrete-math/graph-theory"
+    ]
+   }
+  },
+  "traveling salesman problem": {},
+  "Chinese postman problem": {},
+  "coverage path planning": {
+   "커버리지": {
+    "total": 39,
+    "by_source": {
+     "robot-sw-engineer-exam": 28,
+     "python-ecosystem": 10,
+     "robotics-tag": 1
+    },
+    "examples": [
+     "https://wikidocs.net/475916",
+     "https://wikidocs.net/475921"
+    ]
+   }
+  },
+  "connected graph": {
+   "연결 그래프": {
+    "total": 1,
+    "by_source": {
+     "techrraforming": 1
+    },
+    "examples": [
+     "https://www.techrraforming.com/lectures/discrete-math/graph-theory"
+    ]
+   }
+  },
+  "directed graph": {
+   "directed graph": {
+    "total": 2,
+    "by_source": {
+     "dl-bible-representation-learning": 2
+    },
+    "examples": [
+     "https://wikidocs.net/237894"
+    ]
+   }
+  },
+  "flow field": {
+   "유동": {
+    "total": 2,
+    "by_source": {
+     "python-ecosystem": 2
+    },
+    "examples": [
+     "https://wikidocs.net/236792",
+     "https://wikidocs.net/345005"
+    ]
+   }
+  },
+  "fluid": {
+   "유체": {
+    "total": 8,
+    "by_source": {
+     "python-ecosystem": 7,
+     "robotics-tag": 1
+    },
+    "examples": [
+     "https://wikidocs.net/345051",
+     "https://wikidocs.net/229280"
+    ]
+   }
+  },
+  "fluid mechanics": {
+   "유체 역학": {
+    "total": 6,
+    "by_source": {
+     "python-ecosystem": 6
+    },
+    "examples": [
+     "https://wikidocs.net/345051",
+     "https://wikidocs.net/229280"
+    ]
+   }
+  },
+  "Lagrangian description of a flow": {},
+  "Eulerian description of a flow": {},
+  "material derivative": {},
+  "pathline": {},
+  "streakline": {},
+  "velocity field": {
+   "속도장": {
+    "total": 3,
+    "by_source": {
+     "robotics-tag": 3
+    },
+    "examples": [
+     "https://ttlab.hopto.org/blog/ai-papers/2026-06-27-diffusion-policy-and-pi0"
+    ]
+   },
+   "velocity field": {
+    "total": 1,
+    "by_source": {
+     "robotics-tag": 1
+    },
+    "examples": [
+     "https://ttlab.hopto.org/blog/ai-papers/2026-06-27-diffusion-policy-and-pi0"
+    ]
+   }
+  },
+  "vector field": {
+   "벡터장": {
+    "total": 2,
+    "by_source": {
+     "robotics-tag": 2
+    },
+    "examples": [
+     "https://ttlab.hopto.org/blog/ai-papers/2026-06-27-diffusion-policy-and-pi0"
+    ]
+   }
+  },
+  "trajectory optimization": {
+   "궤적 최적화": {
+    "total": 6,
+    "by_source": {
+     "robot-sw-engineer-exam": 1,
+     "robotics-tag": 5
+    },
+    "examples": [
+     "https://wikidocs.net/475922",
+     "https://ttlab.hopto.org/blog/electronics/2026-08-02-math-you-need-for-robotics"
+    ]
+   }
+  },
+  "CHOMP": {
+   "CHOMP": {
+    "total": 4,
+    "by_source": {
+     "robotics-tag": 4
+    },
+    "examples": [
+     "https://ttlab.hopto.org/blog/culture/2026-05-16-ros2-robotics-stack-2026-jazzy-kilted-gazebo-moveit-isaac-sim-drake-foxglove-nav2-deep-dive",
+     "https://ttlab.hopto.org/blog/culture/2026-05-15-robotics-development-ros2-2026-nav2-moveit-isaac-sim-mujoco-lerobot-deep-dive"
+    ]
+   }
+  },
+  "STOMP": {
+   "STOMP": {
+    "total": 5,
+    "by_source": {
+     "robotics-tag": 5
+    },
+    "examples": [
+     "https://ttlab.hopto.org/blog/culture/2026-05-16-ros2-robotics-stack-2026-jazzy-kilted-gazebo-moveit-isaac-sim-drake-foxglove-nav2-deep-dive",
+     "https://ttlab.hopto.org/blog/culture/2026-05-15-robotics-development-ros2-2026-nav2-moveit-isaac-sim-mujoco-lerobot-deep-dive"
+    ]
+   }
+  },
+  "MoveIt": {
+   "MoveIt": {
+    "total": 46,
+    "by_source": {
+     "robotics-tag": 37,
+     "techrraforming": 9
+    },
+    "examples": [
+     "https://ttlab.hopto.org/blog/culture/2026-05-16-ros2-robotics-stack-2026-jazzy-kilted-gazebo-moveit-isaac-sim-drake-foxglove-nav2-deep-dive",
+     "https://ttlab.hopto.org/blog/culture/2026-05-15-robotics-development-ros2-2026-nav2-moveit-isaac-sim-mujoco-lerobot-deep-dive"
+    ]
+   }
+  },
+  "signed distance field": {
+   "SDF": {
+    "total": 6,
+    "by_source": {
+     "robotics-tag": 4,
+     "jinyongjeong-blog": 2
+    },
+    "examples": [
+     "https://ttlab.hopto.org/blog/culture/2026-05-16-ros2-robotics-stack-2026-jazzy-kilted-gazebo-moveit-isaac-sim-drake-foxglove-nav2-deep-dive",
+     "https://ttlab.hopto.org/blog/culture/2026-05-15-robotics-development-ros2-2026-nav2-moveit-isaac-sim-mujoco-lerobot-deep-dive"
+    ]
+   },
+   "signed distance": {
+    "total": 1,
+    "by_source": {
+     "jinyongjeong-blog": 1
+    },
+    "examples": [
+     "https://jinyongjeong.github.io/2019/11/07/IROS2019_SLAM_list/"
+    ]
+   }
+  },
+  "distance field": {},
+  "smoothness": {
+   "부드러움": {
+    "total": 10,
+    "by_source": {
+     "robot-sw-engineer-exam": 1,
+     "robotics-tag": 8,
+     "techrraforming": 1
+    },
+    "examples": [
+     "https://wikidocs.net/475944",
+     "https://ttlab.hopto.org/blog/ai-papers/2026-06-27-humanoid-vla-groot-helix"
+    ]
+   },
+   "smoothness": {
+    "total": 2,
+    "by_source": {
+     "dl-bible-representation-learning": 2
+    },
+    "examples": [
+     "https://wikidocs.net/201379"
+    ]
+   },
+   "매끄러움": {
+    "total": 2,
+    "by_source": {
+     "robotics-tag": 2
+    },
+    "examples": [
+     "https://ttlab.hopto.org/blog/ai-papers/2026-06-27-humanoid-vla-groot-helix",
+     "https://ttlab.hopto.org/blog/ai-papers/2026-06-27-diffusion-policy-and-pi0"
+    ]
+   },
+   "평활도": {
+    "total": 1,
+    "by_source": {
+     "dl-bible-representation-learning": 1
+    },
+    "examples": [
+     "https://wikidocs.net/195337"
+    ]
+   }
+  },
+  "smooth": {
+   "부드러운": {
+    "total": 27,
+    "by_source": {
+     "dl-computer-vision": 1,
+     "python-ecosystem": 4,
+     "robot-sw-engineer-exam": 1,
+     "dl-bible-representation-learning": 5,
+     "robotics-tag": 15,
+     "techrraforming": 1
+    },
+    "examples": [
+     "https://wikidocs.net/152765",
+     "https://wikidocs.net/345069"
+    ]
+   },
+   "매끄러운": {
+    "total": 14,
+    "by_source": {
+     "dl-computer-vision": 1,
+     "python-ecosystem": 3,
+     "robot-sw-engineer-exam": 1,
+     "dl-bible-representation-learning": 1,
+     "robotics-tag": 6,
+     "techrraforming": 2
+    },
+    "examples": [
+     "https://wikidocs.net/151937",
+     "https://wikidocs.net/227935"
+    ]
+   }
+  },
+  "obstacle cost": {},
+  "objective function": {
+   "objective function": {
+    "total": 40,
+    "by_source": {
+     "dl-computer-vision": 12,
+     "dl-bible-representation-learning": 28
+    },
+    "examples": [
+     "https://wikidocs.net/146217",
+     "https://wikidocs.net/201378"
+    ]
+   },
+   "목적함수": {
+    "total": 14,
+    "by_source": {
+     "dl-computer-vision": 1,
+     "deep-campus": 10,
+     "techrraforming": 3
+    },
+    "examples": [
+     "https://wikidocs.net/152769",
+     "https://pasus.tistory.com/m/35"
+    ]
+   },
+   "목적 함수": {
+    "total": 8,
+    "by_source": {
+     "python-ecosystem": 3,
+     "dl-bible-representation-learning": 5
+    },
+    "examples": [
+     "https://wikidocs.net/233727",
+     "https://wikidocs.net/226631"
+    ]
+   }
+  },
+  "covariant": {
+   "공변": {
+    "total": 1,
+    "by_source": {
+     "python-ecosystem": 1
+    },
+    "examples": [
+     "https://wikidocs.net/234459"
+    ]
+   }
+  },
+  "Riemannian metric": {},
+  "Hamiltonian Monte Carlo": {},
+  "waypoint": {
+   "웨이포인트": {
+    "total": 3,
+    "by_source": {
+     "robotics-tag": 1,
+     "techrraforming": 2
+    },
+    "examples": [
+     "https://ttlab.hopto.org/blog/devops/autonomous_driving_robotics_tech_stack",
+     "https://www.techrraforming.com/lectures/manipulation/pick-and-place"
+    ]
+   },
+   "경유점": {
+    "total": 3,
+    "by_source": {
+     "techrraforming": 3
+    },
+    "examples": [
+     "https://www.techrraforming.com/lectures/path-planning/trajectory-smoothing"
+    ]
+   },
+   "waypoint": {
+    "total": 1,
+    "by_source": {
+     "techrraforming": 1
+    },
+    "examples": [
+     "https://www.techrraforming.com/lectures/path-planning/trajectory-smoothing"
+    ]
+   }
+  },
+  "collision avoidance": {
+   "충돌회피": {
+    "total": 26,
+    "by_source": {
+     "robot-sw-engineer-exam": 26
+    },
+    "examples": [
+     "https://wikidocs.net/475908",
+     "https://wikidocs.net/475934"
+    ]
+   },
+   "충돌 회피": {
+    "total": 10,
+    "by_source": {
+     "robot-sw-engineer-exam": 4,
+     "robotics-tag": 6
+    },
+    "examples": [
+     "https://wikidocs.net/475914",
+     "https://wikidocs.net/475952"
+    ]
+   }
+  },
+  "collision checking": {
+   "충돌 검사": {
+    "total": 10,
+    "by_source": {
+     "robot-sw-engineer-exam": 5,
+     "robotics-tag": 3,
+     "techrraforming": 2
+    },
+    "examples": [
+     "https://wikidocs.net/475935",
+     "https://wikidocs.net/475938"
+    ]
+   },
+   "충돌 감지": {
+    "total": 7,
+    "by_source": {
+     "robot-sw-engineer-exam": 2,
+     "python-ecosystem": 3,
+     "robotics-tag": 1,
+     "techrraforming": 1
+    },
+    "examples": [
+     "https://wikidocs.net/475953",
+     "https://wikidocs.net/475955"
+    ]
+   }
+  },
+  "local minimum": {
+   "국소 최소점": {
+    "total": 3,
+    "by_source": {
+     "robot-sw-engineer-exam": 3
+    },
+    "examples": [
+     "https://wikidocs.net/475935",
+     "https://wikidocs.net/475938"
+    ]
+   },
+   "local minima": {
+    "total": 3,
+    "by_source": {
+     "dl-bible-representation-learning": 3
+    },
+    "examples": [
+     "https://wikidocs.net/237894",
+     "https://wikidocs.net/192159"
+    ]
+   },
+   "지역 최적": {
+    "total": 2,
+    "by_source": {
+     "robotics-tag": 2
+    },
+    "examples": [
+     "https://ttlab.hopto.org/blog/culture/2026-05-15-robotics-development-ros2-2026-nav2-moveit-isaac-sim-mujoco-lerobot-deep-dive",
+     "https://ttlab.hopto.org/blog/ai/2026-03-17-robotics-ai-complete-guide"
+    ]
+   },
+   "local minimum": {
+    "total": 1,
+    "by_source": {
+     "techrraforming": 1
+    },
+    "examples": [
+     "https://www.techrraforming.com/lectures/localization-slam/scan-matching"
+    ]
+   }
+  },
+  "planner": {
+   "플래너": {
+    "total": 14,
+    "by_source": {
+     "robot-sw-engineer-exam": 7,
+     "robotics-tag": 6,
+     "techrraforming": 1
+    },
+    "examples": [
+     "https://wikidocs.net/475932",
+     "https://ttlab.hopto.org/blog/culture/2026-05-16-ros2-robotics-stack-2026-jazzy-kilted-gazebo-moveit-isaac-sim-drake-foxglove-nav2-deep-dive"
+    ]
+   },
+   "계획기": {
+    "total": 12,
+    "by_source": {
+     "robot-sw-engineer-exam": 4,
+     "techrraforming": 8
+    },
+    "examples": [
+     "https://wikidocs.net/475948",
+     "https://wikidocs.net/475950"
+    ]
+   },
+   "planner": {
+    "total": 7,
+    "by_source": {
+     "robotics-tag": 5,
+     "techrraforming": 2
+    },
+    "examples": [
+     "https://ttlab.hopto.org/blog/ai-papers/2026-06-29-robot-perception-3d-slam",
+     "https://ttlab.hopto.org/blog/culture/2026-05-15-robotics-development-ros2-2026-nav2-moveit-isaac-sim-mujoco-lerobot-deep-dive"
+    ]
+   }
+  },
+  "sampling-based planning": {
+   "샘플링 기반": {
+    "total": 18,
+    "by_source": {
+     "robot-sw-engineer-exam": 4,
+     "robotics-tag": 3,
+     "techrraforming": 11
+    },
+    "examples": [
+     "https://wikidocs.net/475934",
+     "https://wikidocs.net/475935"
+    ]
+   },
+   "표본 기반": {
+    "total": 1,
+    "by_source": {
+     "techrraforming": 1
+    },
+    "examples": [
+     "https://www.techrraforming.com/lectures/sensor-fusion/particle-filter"
+    ]
+   }
+  },
+  "initial guess": {
+   "초기값": {
+    "total": 36,
+    "by_source": {
+     "robot-sw-engineer-exam": 1,
+     "robotics-tag": 7,
+     "deep-campus": 2,
+     "techrraforming": 26
+    },
+    "examples": [
+     "https://wikidocs.net/475943",
+     "https://ttlab.hopto.org/blog/electronics/2026-08-02-inverse-kinematics-explained"
+    ]
+   },
+   "초기 추정": {
+    "total": 5,
+    "by_source": {
+     "python-ecosystem": 1,
+     "robotics-tag": 1,
+     "techrraforming": 3
+    },
+    "examples": [
+     "https://wikidocs.net/226631",
+     "https://ttlab.hopto.org/blog/ai-papers/2026-06-29-robot-perception-3d-slam"
+    ]
+   },
+   "초깃값": {
+    "total": 1,
+    "by_source": {
+     "robot-sw-engineer-exam": 1
+    },
+    "examples": [
+     "https://wikidocs.net/475956"
+    ]
+   }
+  },
   "rollout": {
    "롤아웃": {
     "total": 14,
@@ -3477,6 +4569,174 @@
      "https://wikidocs.net/475944"
     ]
    }
-  }
+  },
+  "topic (ROS)": {
+   "토픽": {
+    "total": 101,
+    "by_source": {
+     "robot-sw-engineer-exam": 58,
+     "python-ecosystem": 5,
+     "robotics-tag": 19,
+     "techrraforming": 19
+    },
+    "examples": [
+     "https://wikidocs.net/475909",
+     "https://wikidocs.net/475910"
+    ]
+   }
+  },
+  "message": {
+   "메시지": {
+    "total": 263,
+    "by_source": {
+     "robot-sw-engineer-exam": 95,
+     "python-ecosystem": 120,
+     "dl-bible-representation-learning": 34,
+     "robotics-tag": 10,
+     "techrraforming": 4
+    },
+    "examples": [
+     "https://wikidocs.net/475910",
+     "https://wikidocs.net/475911"
+    ]
+   },
+   "메세지": {
+    "total": 1,
+    "by_source": {
+     "dl-computer-vision": 1
+    },
+    "examples": [
+     "https://wikidocs.net/137253"
+    ]
+   }
+  },
+  "package": {
+   "패키지": {
+    "total": 378,
+    "by_source": {
+     "robot-sw-engineer-exam": 35,
+     "python-ecosystem": 325,
+     "dl-bible-representation-learning": 8,
+     "robotics-tag": 9,
+     "techrraforming": 1
+    },
+    "examples": [
+     "https://wikidocs.net/475913",
+     "https://wikidocs.net/475914"
+    ]
+   }
+  },
+  "namespace": {
+   "네임스페이스": {
+    "total": 7,
+    "by_source": {
+     "python-ecosystem": 5,
+     "robotics-tag": 2
+    },
+    "examples": [
+     "https://wikidocs.net/236800",
+     "https://wikidocs.net/226740"
+    ]
+   },
+   "namespace": {
+    "total": 2,
+    "by_source": {
+     "python-ecosystem": 2
+    },
+    "examples": [
+     "https://wikidocs.net/236900"
+    ]
+   }
+  },
+  "remapping": {
+   "remapping": {
+    "total": 2,
+    "by_source": {
+     "techrraforming": 2
+    },
+    "examples": [
+     "https://www.techrraforming.com/lectures/ros/ros2-launch-system"
+    ]
+   },
+   "재매핑": {
+    "total": 1,
+    "by_source": {
+     "techrraforming": 1
+    },
+    "examples": [
+     "https://www.techrraforming.com/lectures/ros/ros2-launch-system"
+    ]
+   }
+  },
+  "absolute path": {
+   "절대 경로": {
+    "total": 3,
+    "by_source": {
+     "python-ecosystem": 3
+    },
+    "examples": [
+     "https://wikidocs.net/230416",
+     "https://wikidocs.net/236902"
+    ]
+   }
+  },
+  "relative path": {
+   "상대 경로": {
+    "total": 2,
+    "by_source": {
+     "python-ecosystem": 2
+    },
+    "examples": [
+     "https://wikidocs.net/230416",
+     "https://wikidocs.net/236902"
+    ]
+   }
+  },
+  "slash": {
+   "슬래시": {
+    "total": 3,
+    "by_source": {
+     "python-ecosystem": 3
+    },
+    "examples": [
+     "https://wikidocs.net/227604"
+    ]
+   },
+   "빗금": {
+    "total": 1,
+    "by_source": {
+     "robot-sw-engineer-exam": 1
+    },
+    "examples": [
+     "https://wikidocs.net/475920"
+    ]
+   }
+  },
+  "underscore": {
+   "밑줄": {
+    "total": 2,
+    "by_source": {
+     "python-ecosystem": 2
+    },
+    "examples": [
+     "https://wikidocs.net/227588",
+     "https://wikidocs.net/226845"
+    ]
+   }
+  },
+  "multicast": {
+   "멀티캐스트": {
+    "total": 3,
+    "by_source": {
+     "robot-sw-engineer-exam": 2,
+     "robotics-tag": 1
+    },
+    "examples": [
+     "https://wikidocs.net/475914",
+     "https://ttlab.hopto.org/blog/culture/2026-05-16-ros2-robotics-stack-2026-jazzy-kilted-gazebo-moveit-isaac-sim-drake-foxglove-nav2-deep-dive"
+    ]
+   }
+  },
+  "unicast": {}
  }
 }
