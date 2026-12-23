@@ -467,6 +467,8 @@ CANDIDATES = {
     "payload": ["페이로드", "가반하중", "가반 하중", "적재물", "탑재물", "payload"],
     "flexible link": ["유연 링크", "유연 로봇", "유연한 링크", "유연성", "flexible"],
     "serpentine robot": ["뱀 로봇", "뱀로봇", "뱀형 로봇", "snake robot"],
+    "fisheye lens": ["어안 렌즈", "어안렌즈", "fisheye", "fish-eye"],
+    "field of view": ["화각", "시야각", "FOV", "field of view"],
     # Terms of the rebuilt figures and of the lessons on self-driving cars, mechanics, graphs, flows,
     # triangles, vibration and partial differential equations that were not counted at first.
     "least squares": ["최소제곱법", "최소 제곱법", "최소자승법", "최소 자승법", "최소제곱", "최소 제곱", "최소자승", "최소 자승",

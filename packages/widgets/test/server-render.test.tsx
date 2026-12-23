@@ -207,6 +207,9 @@ const WIDGETS: Record<string, () => Promise<ComponentType>> = {
   StickFingers: async () => (await import("../src/stick-fingers")).StickFingers,
   CarriedBlock: async () => (await import("../src/carried-block")).CarriedBlock,
   ArchTray: async () => (await import("../src/arch-tray")).ArchTray,
+  LensCircle: async () => (await import("../src/lens-circle")).LensCircle,
+  RoomViews: async () => (await import("../src/room-views")).RoomViews,
+  MarsHorizon: async () => (await import("../src/mars-horizon")).MarsHorizon,
   HyperbolicDisks: async () =>
     (await import("../src/hyperbolic-disks")).HyperbolicDisks,
   VanishingPoint: async () =>

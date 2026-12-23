@@ -129,6 +129,9 @@ import { TwoRobots } from "@workspace/widgets/two-robots"
 import { NameSteps } from "@workspace/widgets/name-steps"
 import { FleetTraffic } from "@workspace/widgets/fleet-traffic"
 import { PackageNames } from "@workspace/widgets/package-names"
+import { LensCircle } from "@workspace/widgets/lens-circle"
+import { RoomViews } from "@workspace/widgets/room-views"
+import { MarsHorizon } from "@workspace/widgets/mars-horizon"
 import { LqrStateWeights } from "@workspace/widgets/lqr-state-weights"
 import { HyperbolicDisks } from "@workspace/widgets/hyperbolic-disks"
 import { VanishingPoint } from "@workspace/widgets/vanishing-point"
@@ -349,6 +352,9 @@ export default {
   NameSteps,
   FleetTraffic,
   PackageNames,
+  LensCircle,
+  RoomViews,
+  MarsHorizon,
   LqrStateWeights,
   HyperbolicDisks,
   VanishingPoint,

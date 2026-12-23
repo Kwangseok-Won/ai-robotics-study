@@ -34,6 +34,7 @@ description: 수업을 만들 때 참고한 사이트를 도메인별로 모으�
 
 - [Modern Robotics 공개본 첫 쪽](https://hades.mech.northwestern.edu/images/7/7f/MR.pdf#page=1)은 서지 정보를 갖춰 인용하면 저자의 원본 그림을 다시 쓸 수 있다고 밝힙니다. 공개본 전체의 재배포는 제한합니다. 표 2.2의 네 가지 C-Space는 직접 그렸습니다.
 - [Foundations of Computer Vision 저작권 안내](https://visionbook.mit.edu/copyright.html)는 교재 전체에 CC BY-NC-ND 4.0을 적용합니다. 저자가 별도 허락을 받아 실은 자료는 적용 대상에서 제외합니다.
+- [NASA의 이미지 사용 안내](https://www.nasa.gov/nasa-brand-center/images-and-media/)는 교과서와 웹 페이지에 NASA의 이미지를 쓸 수 있고, 출처를 NASA로 밝히라고 적습니다. [어안렌즈 수업](/lessons/fisheye-lens)의 화성 사진은 이 조건으로 실었습니다. 원본 JPEG를 WebP로 바꿨습니다.
 - 영문 위키백과의 핀홀과 epipolar geometry 그림은 각각 [CC0 1.0](https://creativecommons.org/publicdomain/zero/1.0/)과 [CC BY-SA 3.0](https://creativecommons.org/licenses/by-sa/3.0/) 조건으로 사용했습니다. 원본과 같은 조건으로 WebP 파일을 제공합니다.
 - [극좌표 실습](/lessons/polar-coordinates)에서 쓰는 Wikimedia Commons 원본 SVG와 LibreTexts 원본 PNG 두 개는 각각 저작자가 지정한 이용 조건을 따릅니다. 두 PNG는 비영리 이용으로 한정됩니다. 그림 아래에 저자와 출처, 라이선스를 표시했습니다.
 - [원통좌표 실습](/lessons/cylindrical-coordinates)의 PNG 세 개는 원본을 그대로 사용했습니다. WillowW의 [세 좌표면](https://commons.wikimedia.org/wiki/File:Cylindrical_coordinate_surfaces.png)은 [CC BY 3.0](https://creativecommons.org/licenses/by/3.0/), K. Kikkeri의 [세 방향의 단위 벡터](https://eng.libretexts.org/@api/deki/files/16250/m0096_fCylindricalCoordinates.png?revision=1)와 [원의 둘레](https://eng.libretexts.org/@api/deki/files/16252/m0096_Circle.png?revision=1)는 [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/)을 따릅니다.
@@ -329,6 +330,8 @@ description: 수업을 만들 때 참고한 사이트를 도메인별로 모으�
 | [Input shaping](https://en.wikipedia.org/w/index.php?title=Input_shaping&oldid=1326696659)                                                                                     | 1326696659 (2025-12-10) | 진동                            |
 | [Parabolic partial differential equation](https://en.wikipedia.org/w/index.php?title=Parabolic_partial_differential_equation&oldid=1375373907)                                 | 1375373907 (2026-09-17) | 열과 파동                       |
 | [Hyperbolic partial differential equation](https://en.wikipedia.org/w/index.php?title=Hyperbolic_partial_differential_equation&oldid=1386255177)                               | 1386255177 (2026-11-17) | 열과 파동                       |
+| [Fisheye lens](https://en.wikipedia.org/w/index.php?title=Fisheye_lens&oldid=1386674936)                                                                                       | 1386674936 (2026-11-19) | 어안렌즈                        |
+| [Snell's window](https://en.wikipedia.org/w/index.php?title=Snell%27s_window&oldid=1354659429)                                                                                 | 1354659429 (2026-05-17) | 어안렌즈                        |
 
 - [MuJoCo 실습](/lessons/mujoco-wasm)의 _MuJoCo_ 문서는 2026년 12월 18일에 curl로 본문과 참고문헌을 끝까지 확인했습니다. [구조](https://en.wikipedia.org/w/index.php?title=MuJoCo&oldid=1391433616#Architecture)와 [수치 적분](https://en.wikipedia.org/w/index.php?title=MuJoCo&oldid=1391433616#Numerical_integration)을 참고했습니다. 요약 상자의 안정판 3.14.0은 이전 버전입니다. 실습은 공식 npm 배포본 4.2.0을 씁니다.
 - [극좌표 실습](/lessons/polar-coordinates)의 _Polar coordinate system_ 문서는 2026년 12월 18일에 curl로 받아 본문과 TeX 수식을 끝까지 검토했습니다. [변환 절](https://en.wikipedia.org/w/index.php?title=Polar_coordinate_system&oldid=1382008000#Converting_between_polar_and_Cartesian_coordinates)의 첫 문장에서 사인과 코사인의 순서가 바뀌었습니다. 바로 아래 식 $x=r\cos\varphi$, $y=r\sin\varphi$가 맞습니다. 면적 배율은 부호 있는 반지름까지 허용할 경우 $|r|$입니다. 미분기하 절의 $\cos\delta\approx1-\delta^2/2$는 2차 근사입니다. 속도와 반지름 방향의 단위 벡터를 외적하면 두 방향이 직교할 때만 크기가 1입니다.
@@ -729,6 +732,28 @@ Taylor Howell, Nimrod Gileadi, Saran Tunyasuvunakool, Kevin Zakka, Tom Erez, Yuv
   - 함께 볼 곳: 12쪽은 로봇이 20대 이상이면 무선랜에서 multicast를 전혀 쓸 수 없다고 적었습니다. 위의 실험에서는 공유기의 속도를 바꾸면 20대에서 1.6%만 사라졌습니다. 기본 설정에서는 88.9%가 사라졌습니다.
 - [robot_state_publisher 문서](https://docs.ros.org/en/lyrical/p/robot_state_publisher/)의 `frame_prefix`는 Lyrical에서 실행해 `robot_b/base_link`가 나오는 것을 확인했습니다.
 
+### 어안렌즈와 화성의 카메라
+
+학습자가 보낸 영문 위키백과의 [Fisheye lens](https://en.wikipedia.org/wiki/Fisheye_lens)에서 시작해 찾은 자료입니다. [어안렌즈 수업](/lessons/fisheye-lens)에 썼습니다. 2026년 12월 23일에 curl로 받았습니다. PDF의 글은 PDFium과 pdftotext로 뽑았습니다.
+
+- 영문 위키백과의 Fisheye lens와 Snell's window를 끝까지 읽었습니다. 읽은 판은 위의 표에 있습니다. 투영식의 이름, 어안렌즈의 역사, 물속에서 보이는 범위에 썼습니다.
+  - 부정확한 곳: Fisheye lens의 표는 equidistant가 각거리를 지킨다고 적었습니다. 사진의 가운데에서 잰 각도에만 맞습니다. Snell's window는 창의 폭을 첫머리에서 약 96°, 본문에서 97°로 적었습니다. 굴절률 1.333으로 계산하면 97.2°입니다.
+- science.nasa.gov, assets.science.nasa.gov: NASA/JPL-Caltech의 [PIA24430](https://science.nasa.gov/photojournal/perseverances-first-full-color-look-at-mars/)(2021년 2월 19일) 설명과 [원본 JPEG](https://assets.science.nasa.gov/content/dam/science/psd/photojournal/pia/pia24/pia24430/PIA24430.jpg)(1280×960)를 받았습니다. 화성의 반지름은 [Mars: Facts](https://science.nasa.gov/mars/facts/)에서 확인했습니다.
+  - 해석한 곳: 사진의 설명에는 렌즈의 식이 없습니다. 수업의 $r=f\theta$는 사진 속 지평선에 다섯 식을 맞춰 보고 고른 것입니다. 땅은 평평하다고 보았고, 먼 언덕이 솟은 오른쪽은 뺐습니다.
+- J. N. Maki 외, [The Mars 2020 Engineering Cameras and Microphone on the Perseverance Rover](https://doi.org/10.1007/s11214-020-00765-9), Space Science Reviews 216, 137, 2020년, CC BY 4.0. [PDF](https://link.springer.com/content/pdf/10.1007/s11214-020-00765-9.pdf) 48쪽 가운데 착륙용 카메라와 마이크의 부품을 다룬 25\~35쪽과 참고 문헌을 뺀 나머지를 읽었습니다.
+  - 수업에 쓴 곳: 17쪽 표 2의 화각, 픽셀 수, 픽셀 간격, 높이, 설치 각도입니다.
+  - 빠진 곳: 41쪽은 카메라의 캘리브레이션 결과를 CAHVORE 모델로 기록했다고만 적습니다. 렌즈의 식과 계수는 없습니다.
+  - 서로 다른 곳: Hazcam의 대각선 화각은 17쪽 표 2에서 172°, 19쪽 본문에서 173°입니다. 11쪽은 Hazcam의 픽셀 간격을 0.4 mrad 이하로 요구했다고 적었지만 표 2의 값은 0.46 mrad입니다.
+- an.rsl.wustl.edu: 워싱턴 대학교 세인트루이스가 운영하는 Analyst's Notebook의 [MER Hazcam](https://an.rsl.wustl.edu/help/Content/About%20the%20mission/MER/Instruments/MER%20Hazcam.htm) 설명을 끝까지 읽었습니다. Spirit과 Opportunity의 Hazcam이 f-theta 어안렌즈라는 근거입니다.
+  - 틀린 곳: Hazcam과 Navcam의 광학 설계가 똑같다고 적었습니다. 위 논문 3쪽은 전자 장치와 검출기가 같고 렌즈가 다르다고 설명합니다. 7쪽의 화각도 124°와 45°로 다릅니다.
+- Varun Ravi Kumar, Ciarán Eising, Christian Witt, Senthil Yogamani, [Surround-view Fisheye Camera Perception for Automated Driving](https://arxiv.org/abs/2205.13281v2), arXiv:2205.13281v2. 21쪽 가운데 1\~5쪽과 11쪽을 읽었습니다.
+  - 수업에 쓴 곳: 1쪽의 이름 이야기, 4쪽의 핀홀 모델의 한계와 식 (4), (7), (10), 11쪽의 사진 펴기입니다. 5쪽 그림 5는 식으로 새로 그렸습니다.
+  - 틀린 곳: 1쪽은 우드(Wood)가 fisheye라는 말을 1908년에 만들었다고 적었습니다. 위키백과가 인용한 우드의 논문은 1906년 8월호에 실렸습니다. 4쪽 식 (13)의 분자에 있는 $\lVert\mathbf u_d\rVert$는 $\lVert\mathbf u_u\rVert$의 오타입니다. 식 (12)를 거꾸로 풀어 확인했습니다.
+- Vladyslav Usenko, Nikolaus Demmel, Daniel Cremers, [The Double Sphere Camera Model](https://arxiv.org/abs/1807.08957v2), arXiv:1807.08957v2, 2018년 10월 29일. 9쪽을 끝까지 읽었습니다. 4쪽의 식 (26), (27)과 $z$로 먼저 나눌 때의 문제, 8쪽 표 3의 계수를 썼습니다.
+- Cheng Chi 외, [Universal Manipulation Interface](https://arxiv.org/abs/2402.10329v3), arXiv:2402.10329v3. 18쪽 가운데 2\~4쪽과 7\~9쪽에서 카메라를 다룬 부분을 읽었습니다. 어안 사진을 펴지 않는 이유(3, 4쪽)와 20번씩 시험한 결과(7쪽)를 썼습니다. 3쪽 그림 3은 복도의 예로 새로 그렸습니다.
+- 위의 arXiv 논문 세 편은 arXiv에 배포할 권리만 부여합니다. 그림을 다시 싣지 않고 식으로 계산해 그렸습니다.
+- [MuJoCo의 변경 기록](https://mujoco.readthedocs.io/en/stable/changelog.html): 4.1.0(2026년 12월 1일)에 어안 카메라가 들어왔습니다. [camera 요소의 설명](https://mujoco.readthedocs.io/en/stable/XMLreference.html#body-camera)은 계수가 모두 0이면 equidistant라고 적습니다. `camprojection` 센서가 어안 카메라를 받지 않는 것은 4.2.0에서 모델을 불러올 때 나오는 오류로 확인했습니다.
+
 ### OSQP와 이차계획
 
 2026년 12월 21일에 [OSQP 수업](/lessons/osqp)의 식과 실험을 두 판에서 대조했습니다.
@@ -800,7 +825,7 @@ Carnegie Mellon University의 Robotics Institute입니다. 두 보고서를 2026
 ### numfocus.org
 
 - 2026년 12월 19일 [NumFOCUS의 후원 프로젝트 목록](https://numfocus.org/sponsored-projects)에서 NumPy와 GNU Octave를 확인했습니다. [NumPy 소개](https://numfocus.org/project/numpy)에서 2015년부터 후원을 받았다는 기록과 다차원 배열의 계산 기능을 확인했습니다. 두 페이지는 curl로 읽었으며 학기 구분이 없습니다.
-- 43개 수업의 Python 예제는 `import numpy as np`로 NumPy를 불러옵니다. [3R 팔](/lessons/forward-kinematics-3r#python)에서는 `np.cumsum`으로 joint 각도를 차례로 더해 각 링크의 방향을 구합니다. 같은 날 [Pyodide 314.0.8 배포본](https://registry.npmjs.org/pyodide/314.0.8)의 `pyodide-lock.json`에서 NumPy 2.4.6의 버전과 파일 검증값을 확인했습니다. 두 사이트 모두 [브라우저용 NumPy 파일](https://cdn.jsdelivr.net/pyodide/v314.0.8/full/numpy-2.4.6-cp314-cp314-pyemscripten_2026_0_wasm32.whl)을 함께 배포합니다.
+- 44개 수업의 Python 예제는 `import numpy as np`로 NumPy를 불러옵니다. [3R 팔](/lessons/forward-kinematics-3r#python)에서는 `np.cumsum`으로 joint 각도를 차례로 더해 각 링크의 방향을 구합니다. 같은 날 [Pyodide 314.0.8 배포본](https://registry.npmjs.org/pyodide/314.0.8)의 `pyodide-lock.json`에서 NumPy 2.4.6의 버전과 파일 검증값을 확인했습니다. 두 사이트 모두 [브라우저용 NumPy 파일](https://cdn.jsdelivr.net/pyodide/v314.0.8/full/numpy-2.4.6-cp314-cp314-pyemscripten_2026_0_wasm32.whl)을 함께 배포합니다.
 
 ### codemirror.net, code.haverbeke.berlin
 
@@ -1448,6 +1473,7 @@ Jinyong Jeong의 블로그입니다.
     - 틀린 곳: omni 모델은 새 좌표계의 중심을 $C_\epsilon = (0, 0, \epsilon)$으로 적었지만, 바로 아래 식 $P_\epsilon = (x_s, y_s, z_s + \epsilon)$에 맞는 중심은 $(0, 0, -\epsilon)$입니다. 수업 3의 더 읽을거리에도 적었습니다. $\epsilon$을 정하는 $d$를 conic의 foci라고 부르지만, $d$는 두 초점 사이의 거리입니다. normalized image coordinates의 점을 pixel이라고 부릅니다. 수식의 곱셈 기호 몇 개가 위첨자 별표($k_{1}^{*}$)로 보입니다. 오타로 "VIsual", "Catadioptic", "Pincusion"이 있습니다.
     - 부정확한 곳: radial distortion을 렌즈 중앙부와 바깥 영역의 굴절률 차이로 설명합니다. Stanford CS231A 노트 1의 6절과 2025년 3강 슬라이드는 optical axis에서 멀어질수록 배율이 달라지는 현상으로 설명합니다.
   - 왜곡 모델의 꼴: 두 글은 OpenCV처럼 $x_d = x(1 + k_1r^2 + k_2r^4 + k_3r^6)$으로 곱합니다. CMU 16-385 10강과 Stanford CS231A는 $x'' = x'/\lambda$, $\lambda = 1 + k_1r^2 + \cdots$처럼 나눕니다. 같은 $k_1 > 0$이 두 꼴에서 점을 반대 방향으로 옮깁니다. $k_1 = 0.1$, $r = 0.8$이면 곱하는 꼴은 0.8512, 나누는 꼴은 0.7519입니다. 계수를 옮겨 쓸 때는 어느 꼴인지 먼저 확인합니다.
+- 어안렌즈 수업에 쓴 글: 위의 두 글에서 다섯 가지 투영식과, 어안 카메라에 equidistance 모델을 가장 많이 쓴다는 설명을 인용했습니다. Opencv 글처럼 $x/z$와 $y/z$를 먼저 구하면 카메라의 옆이나 뒤에 있는 점은 계산할 수 없습니다. 수업에서는 Usenko 외 4쪽의 설명으로 이 점을 보충했습니다.
 - SLAM 수업에 쓴 글: 2026년 12월 22일에 [Graph-based SLAM with Landmark](https://jinyongjeong.github.io/2017/02/26/lec14_Least_square_SLAM_landmark/)와 바로 앞의 두 글(lec12, lec13)의 본문을 끝까지 읽었습니다. 글 속의 그림은 확인하지 않았습니다. 노드는 로봇과 landmark의 위치이고 엣지는 odometry와 landmark 관측입니다. [SLAM 수업](/lessons/slam)의 `SlamGraph`는 이 정의에 수업의 왕복 실습 값을 넣어 계산합니다.
 - 가져오는 방법: 2026년 12월 4일 클라우드 세션에서 curl로 바로 받았습니다. robots.txt는 모든 경로를 허용합니다. `tools/terms/crawl.py`가 태그 페이지(`/tag/SLAM/`, `/tag/math/`, `/tag/paper/`)에서 글 주소를 모읍니다.
 
