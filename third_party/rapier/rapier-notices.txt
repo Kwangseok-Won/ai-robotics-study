@@ -3,6 +3,7 @@ Rapier and react-three-rapier
 
 The experiments of the lesson "manipulation" contain these packages. The site
 bundles and minifies their JavaScript. The WebAssembly of the engine is unchanged.
+Other 3D views of the site use three.js and React Three Fiber as well.
 
 
 @react-three/rapier 2.2.0
@@ -66,6 +67,53 @@ https://github.com/pmndrs/suspend-react
 MIT License
 
 Copyright (c) 2021 Paul Henschel
+
+Permission is hereby granted, free of charge, to any person obtaining a copy
+of this software and associated documentation files (the "Software"), to deal
+in the Software without restriction, including without limitation the rights
+to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+copies of the Software, and to permit persons to whom the Software is
+furnished to do so, subject to the following conditions:
+
+The above copyright notice and this permission notice shall be included in all
+copies or substantial portions of the Software.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
+SOFTWARE.
+
+
+three.js and React Three Fiber
+------------------------------
+three 0.187.0
+  https://github.com/mrdoob/three.js
+  Copyright (c) 2010-2026 three.js authors
+@react-three/fiber 9.8.2
+  https://github.com/pmndrs/react-three-fiber
+  Copyright (c) 2019-2025 Poimandres
+  It contains the react-reconciler of React:
+  Copyright (c) Meta Platforms, Inc. and affiliates.
+its-fine 2.1.1
+  https://github.com/pmndrs/its-fine
+  Copyright (c) 2022-2025 Poimandres
+react-use-measure 2.1.7
+  https://github.com/pmndrs/react-use-measure
+  Copyright (c) 2019-2025 Poimandres
+zustand 5.1.0
+  https://github.com/pmndrs/zustand
+  Copyright (c) 2019 Paul Henschel
+scheduler 0.28.0
+  https://github.com/facebook/react
+  Copyright (c) Meta Platforms, Inc. and affiliates.
+use-sync-external-store 1.7.0
+  https://github.com/facebook/react
+  Copyright (c) Meta Platforms, Inc. and affiliates.
+
+Each of these packages has the MIT License:
 
 Permission is hereby granted, free of charge, to any person obtaining a copy
 of this software and associated documentation files (the "Software"), to deal

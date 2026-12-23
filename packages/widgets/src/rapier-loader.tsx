@@ -6,6 +6,7 @@
  */
 
 import { Component, useState, type ComponentType, type ReactNode } from "react"
+import { webGLAvailable } from "./webgl"
 
 class SceneBoundary extends Component<{
   children: ReactNode
@@ -38,9 +39,16 @@ export function RapierLoader<Props extends object>({
   /** Folder that the site is served from. */
   baseUrl?: string
 }) {
-  const [state, setState] = useState<"idle" | "busy" | "failed">("idle")
+  const [state, setState] = useState<"idle" | "busy" | "failed" | "no-webgl">(
+    "idle"
+  )
   const [Scene, setScene] = useState<ComponentType<Props> | null>(null)
   function start() {
+    // Without a picture the clock of the experiment stands still, so its controls would do nothing.
+    if (!webGLAvailable()) {
+      setState("no-webgl")
+      return
+    }
     setState("busy")
     // The scene waits for the engine as well. Ask for both here, so that a lost connection shows
     // the button again instead of an empty picture.
@@ -64,6 +72,10 @@ export function RapierLoader<Props extends object>({
           <Scene {...scene} />
           {children}
         </SceneBoundary>
+      ) : state === "no-webgl" ? (
+        <p role="status">
+          이 브라우저에서 WebGL 2를 사용할 수 없어서 실험을 그릴 수 없습니다.
+        </p>
       ) : (
         <div className="start">
           <button type="button" disabled={state === "busy"} onClick={start}>

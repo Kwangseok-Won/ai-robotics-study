@@ -188,9 +188,10 @@ const names = new Map(
     "삼각형에서-무엇을-알고-있는지-먼저-봅니다": "known-parts",
     "mujoco로-두-자세-시험하기": "mujoco-two-postures",
     // triangulation
-    "실습-1-두-자리에서-본-방향으로-거리-구하기": "two-bearings-distance",
+    "실습-1-삼각측량-두-자리에서-본-방향으로-거리-구하기":
+      "two-bearings-distance",
     "삼각형의-세-번째-각으로-나눕니다": "third-angle",
-    "실습-2-랜드마크까지의-거리로-위치-구하기": "ranges-to-landmarks",
+    "실습-2-삼변측량-랜드마크까지의-거리로-위치-구하기": "ranges-to-landmarks",
     "실습-3-거리-하나와-각도-하나로는-답이-둘일-때가-있습니다":
       "range-and-angle-two-answers",
     "실습-4-맞는-식인데-숫자가-틀릴-때": "lost-digits",

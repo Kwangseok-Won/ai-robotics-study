@@ -15,7 +15,7 @@ import {
   type RapierRigidBody,
 } from "@react-three/rapier"
 import type { DirectionalLight, Group } from "three"
-import { webGLAvailable } from "./model-viewport"
+import { webGLAvailable } from "./webgl"
 
 type Vec3 = [number, number, number]
 

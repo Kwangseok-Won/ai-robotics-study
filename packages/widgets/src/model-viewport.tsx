@@ -5,6 +5,7 @@ import { Canvas, extend, useThree } from "@react-three/fiber"
 import { CatmullRomCurve3, Vector3 } from "three"
 import { ParametricGeometry } from "three/addons/geometries/ParametricGeometry.js"
 import type { Vec3 } from "@workspace/kinematics/se3"
+import { webGLAvailable } from "./webgl"
 
 export const SurfaceGeometry = extend(ParametricGeometry)
 export const samples = (f: (t: number) => Vec3) =>
@@ -55,13 +56,6 @@ function ResponsiveModel({ children }: { children: ReactNode }) {
       {children}
     </group>
   )
-}
-
-export function webGLAvailable() {
-  if (typeof document === "undefined") return false
-  const gl = document.createElement("canvas").getContext("webgl2")
-  gl?.getExtension("WEBGL_lose_context")?.loseContext()
-  return !!gl
 }
 
 export function ModelViewport({
