@@ -66,6 +66,9 @@ const ARITHMETIC_SVG = {
   MpcLimits: async () => (await import("../src/mpc-limits")).MpcLimits,
   LqrMpc: async () => (await import("../src/lqr-mpc")).LqrMpc,
   HarmonicMap: async () => (await import("../src/harmonic-map")).HarmonicMap,
+  SameBump: async () => (await import("../src/same-bump")).SameBump,
+  HeatPad: async () => (await import("../src/heat-pad")).HeatPad,
+  StepLimit: async () => (await import("../src/step-limit")).StepLimit,
 }
 
 /** The widgets that draw SVG, by the names the lessons use. */
@@ -159,6 +162,19 @@ const WIDGETS: Record<string, () => Promise<ComponentType>> = {
     (await import("../src/wheel-odometry")).WheelOdometry,
   FadingSlope: async () => (await import("../src/fading-slope")).FadingSlope,
   DistanceMap: async () => (await import("../src/distance-map")).DistanceMap,
+  TiltSensor: async () => (await import("../src/tilt-sensor")).TiltSensor,
+  HeadingFromFixes: async () =>
+    (await import("../src/heading-from-fixes")).HeadingFromFixes,
+  AngleAverage: async () => (await import("../src/angle-average")).AngleAverage,
+  FlightGlobe: async () => (await import("../src/flight-globe")).FlightGlobe,
+  DistanceFormulas: async () =>
+    (await import("../src/distance-formulas")).DistanceFormulas,
+  RotationTriangle: async () =>
+    (await import("../src/rotation-triangle")).RotationTriangle,
+  OvershootLab: async () => (await import("../src/overshoot-lab")).OvershootLab,
+  InputShaper: async () => (await import("../src/input-shaper")).InputShaper,
+  ModeShapes: async () => (await import("../src/mode-shapes")).ModeShapes,
+  WaveCable: async () => (await import("../src/wave-cable")).WaveCable,
   EnergyTorque: async () => (await import("../src/energy-torque")).EnergyTorque,
   ActionLab: async () => (await import("../src/action-lab")).ActionLab,
   ArmTorque: async () => (await import("../src/arm-torque")).ArmTorque,

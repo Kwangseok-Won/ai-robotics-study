@@ -206,6 +206,42 @@ it("indexes lesson prose, glossary tables, citations and example code", () => {
   expect(pages.get("harmonic-potential#hitting-probability")?.text).toContain(
     "랜덤 워크(random walk)"
   )
+  expect(pages.get("sensor-angles#tilt-from-accelerometer")?.text).toContain(
+    "평지에서는 0.57°가 틀리고"
+  )
+  expect(pages.get("sensor-angles#short-arrow")?.text).toContain(
+    "atan2는 받은 두 수의 방향을 정확히 돌려줍니다"
+  )
+  expect(pages.get("sensor-angles#arrow-mean")?.text).toContain(
+    "세로 성분끼리 평균을 내면 화살표 하나가 나옵니다"
+  )
+  expect(pages.get("great-circle#bearing-along-shortest-path")?.text).toContain(
+    "방위각 92.16°를 끝까지 지키는 길은 10402.69 km"
+  )
+  expect(pages.get("great-circle#formulas-that-fail-nearby")?.text).toContain(
+    "6.7 cm보다 짧으면"
+  )
+  expect(pages.get("great-circle#two-rotations-as-one")?.text).toContain(
+    "새 축에 있는 꼭짓점의 각은"
+  )
+  expect(pages.get("vibration#two-part-command")?.text).toContain(
+    "이 방법을 input shaping이라고 합니다"
+  )
+  expect(pages.get("vibration#damping-ratio")?.text).toContain(
+    "감쇠비(damping ratio)"
+  )
+  expect(pages.get("vibration#modes-as-eigenvectors")?.text).toContain(
+    "v는 A의 고유벡터이고"
+  )
+  expect(pages.get("heat-and-waves#same-bump-two-rules")?.text).toContain(
+    "파동은 높이 0.500인 상자 두 개로 갈라져"
+  )
+  expect(pages.get("heat-and-waves#thermal-pad-thickness")?.text).toContain(
+    "두께는 두 배인데 시간은 네 배입니다"
+  )
+  expect(pages.get("heat-and-waves#step-size-limit")?.text).toContain(
+    "한계를 0.01만 넘어도 계산이 터집니다"
+  )
   expect(pages.get("#geolite")?.text).not.toContain("GeoLiteLookup")
   expect(pages.get("robot-digital-twin#views")?.text).toContain("Babylon.js")
   expect(pages.get("rviz-gazebo#laser-scan")?.text).toContain("angle_increment")

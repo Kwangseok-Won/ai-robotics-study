@@ -15,6 +15,10 @@ import { triangles } from "./spatial-triangles"
 import { triangulation } from "./spatial-triangulation"
 import { rotations } from "./spatial-rotations"
 import { harmonic } from "./spatial-harmonic"
+import { tilt } from "./spatial-tilt"
+import { globe } from "./spatial-globe"
+import { modes } from "./spatial-modes"
+import { pulse } from "./spatial-pulse"
 import { sensing } from "./spatial-sensing"
 import type { Diagram, Experiment, Point, Tone } from "./spatial-types"
 import { svgCircle, svgNum, svgPoints } from "./svg-number"
@@ -35,6 +39,10 @@ const experiments = {
   triangulation,
   "small-rotations": rotations,
   "harmonic-potential": harmonic,
+  "sensor-angles": tilt,
+  "great-circle": globe,
+  vibration: modes,
+  "heat-and-waves": pulse,
 }
 export type SpatialLesson = keyof typeof experiments
 

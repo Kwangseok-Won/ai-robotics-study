@@ -80,6 +80,19 @@ import { WheelOdometry } from "@workspace/widgets/wheel-odometry"
 import { HarmonicMap } from "@workspace/widgets/harmonic-map"
 import { FadingSlope } from "@workspace/widgets/fading-slope"
 import { DistanceMap } from "@workspace/widgets/distance-map"
+import { TiltSensor } from "@workspace/widgets/tilt-sensor"
+import { HeadingFromFixes } from "@workspace/widgets/heading-from-fixes"
+import { AngleAverage } from "@workspace/widgets/angle-average"
+import { FlightGlobe } from "@workspace/widgets/flight-globe"
+import { DistanceFormulas } from "@workspace/widgets/distance-formulas"
+import { RotationTriangle } from "@workspace/widgets/rotation-triangle"
+import { OvershootLab } from "@workspace/widgets/overshoot-lab"
+import { InputShaper } from "@workspace/widgets/input-shaper"
+import { ModeShapes } from "@workspace/widgets/mode-shapes"
+import { SameBump } from "@workspace/widgets/same-bump"
+import { HeatPad } from "@workspace/widgets/heat-pad"
+import { WaveCable } from "@workspace/widgets/wave-cable"
+import { StepLimit } from "@workspace/widgets/step-limit"
 import { ArchTray } from "@workspace/widgets/arch-tray"
 import { CarriedBlock } from "@workspace/widgets/carried-block"
 import { StickFingers } from "@workspace/widgets/stick-fingers"
@@ -478,6 +491,71 @@ export const mdxComponents: MDXComponents = {
   DistanceMap: () => (
     <div className="not-prose">
       <DistanceMap />
+    </div>
+  ),
+  TiltSensor: () => (
+    <div className="not-prose">
+      <TiltSensor />
+    </div>
+  ),
+  HeadingFromFixes: () => (
+    <div className="not-prose">
+      <HeadingFromFixes />
+    </div>
+  ),
+  AngleAverage: () => (
+    <div className="not-prose">
+      <AngleAverage />
+    </div>
+  ),
+  FlightGlobe: () => (
+    <div className="not-prose">
+      <FlightGlobe />
+    </div>
+  ),
+  DistanceFormulas: () => (
+    <div className="not-prose">
+      <DistanceFormulas />
+    </div>
+  ),
+  RotationTriangle: () => (
+    <div className="not-prose">
+      <RotationTriangle />
+    </div>
+  ),
+  OvershootLab: () => (
+    <div className="not-prose">
+      <OvershootLab />
+    </div>
+  ),
+  InputShaper: () => (
+    <div className="not-prose">
+      <InputShaper />
+    </div>
+  ),
+  ModeShapes: () => (
+    <div className="not-prose">
+      <ModeShapes />
+    </div>
+  ),
+  SameBump: () => (
+    <div className="not-prose">
+      <SameBump />
+    </div>
+  ),
+  HeatPad: () => (
+    <div className="not-prose">
+      <HeatPad />
+    </div>
+  ),
+  WaveCable: () => (
+    <div className="not-prose">
+      <WaveCable />
+    </div>
+  ),
+  StepLimit: () => (
+    <div className="not-prose">
+      <StepLimit />
     </div>
   ),
   StickFingers: () => (

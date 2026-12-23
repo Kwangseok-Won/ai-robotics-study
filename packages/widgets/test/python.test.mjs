@@ -201,6 +201,37 @@ it.each([
     "Counted at the goal:  1630 of 10000 walkers",
     "Counted at the goal:  0 of 10000 walkers",
   ],
+  // sensor-angles
+  [
+    "sensor-angles",
+    "error = 0.0001",
+    "tilt 90 deg: arcsin is off by 8.1096 deg, atan2 by 0.0000 deg",
+    "tilt 90 deg: arcsin is off by 0.8103 deg, atan2 by 0.0000 deg",
+  ],
+  // great-circle
+  [
+    "great-circle",
+    "real = np.float32",
+    "true      100 m: arccos     100.0 m, haversine     100.0 m",
+    "true      100 m: arccos       0.0 m, haversine     100.2 m\n" +
+      "true     1000 m: arccos       0.0 m, haversine     999.7 m\n" +
+      "true    10000 m: arccos    9837.3 m, haversine   10000.0 m\n" +
+      "true   100000 m: arccos   99984.4 m, haversine  100000.2 m",
+  ],
+  // vibration
+  [
+    "vibration",
+    "n_waves = 50",
+    "highest command: 65.39 deg at 50.0 ms",
+    "highest command: 65.37 deg at 10.0 ms",
+  ],
+  // heat-and-waves
+  [
+    "heat-and-waves",
+    "air_temperature = 40.0",
+    "the sensor reports 2.000 m",
+    "the sensor reports 1.932 m",
+  ],
   [
     "autoware",
     "wheels_react_late = False",

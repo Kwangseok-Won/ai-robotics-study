@@ -2,16 +2,20 @@
 
 마지막 갱신: 2026-12-23 KST. 작업자: Claude Code 클라우드 세션.
 
-## 삼각형과 이웃 평균 지도를 다루는 수업 네 개 (2026-12-23)
+## 삼각법과 미분방정식을 로봇에 쓰는 수업 여덟 개 (2026-12-23)
 
-86번에서 받은 삼각법과 미분방정식 자료로 만든 보충 수업입니다. 여덟 개 가운데 앞의 네 개를 마쳤고, 뒤의 네 개는 만드는 중입니다(아래 86번).
+86번에서 받은 삼각법과 미분방정식 자료로 만든 보충 수업입니다. 주소 26개를 모두 한 번 이상 썼습니다. 표의 순서는 학습 안내의 순서와 같습니다.
 
-| 수업                                                                                 | 실습에서 해 보는 것                                                                                                                                         | 계산                                                                   |
-| ------------------------------------------------------------------------------------ | ----------------------------------------------------------------------------------------------------------------------------------------------------------- | ---------------------------------------------------------------------- |
-| [삼각형으로 로봇 팔의 joint 각도 구하기](content/lessons/arm-triangles.mdx)          | 컵까지의 거리로 팔꿈치의 각도를 구하고, 손이 같은 컵에 닿는 두 자세를 찾기. arcsin이 틀린 각도를 내는 팔을 고치고, MuJoCo의 팔을 기둥 옆에서 움직이기       | [arm-triangles.ts](packages/kinematics/src/arm-triangles.ts)           |
-| [각도 두 개나 거리 세 개로 로봇의 위치 구하기](content/lessons/triangulation.mdx)    | 두 곳에서 본 방향으로 기둥까지의 거리를 구하고, 기둥이 멀어질 때 커지는 오차를 보기. 랜드마크까지의 거리로 위치를 구하고, 단정밀도에서 사라지는 숫자를 찾기 | [triangulation.ts](packages/kinematics/src/triangulation.ts)           |
-| [작은 걸음으로 돌린 벡터는 왜 점점 길어질까요?](content/lessons/small-rotations.mdx) | 화살표를 작은 걸음으로 한 바퀴 돌리며 길이와 각도의 오차를 재기. 덧셈정리를 그림에서 읽고, 길이를 지키는 걸음을 오도메트리와 자이로에 쓰기                  | [small-rotations.ts](packages/kinematics/src/small-rotations.ts)       |
-| [국소 최소점이 없는 지도로 길 찾기](content/lessons/harmonic-potential.mdx)          | 빈칸마다 이웃의 평균을 넣어 로봇이 갇히지 않는 지도를 만들고, 긴 통로에서 로봇이 멈추는 까닭을 찾기. 걸음 수 지도, 거리 지도와 비교하기                     | [harmonic-potential.ts](packages/kinematics/src/harmonic-potential.ts) |
+| 수업                                                                                        | 실습에서 해 보는 것                                                                                                                                         | 계산                                                                   |
+| ------------------------------------------------------------------------------------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------- | ---------------------------------------------------------------------- |
+| [삼각형으로 로봇 팔의 joint 각도 구하기](content/lessons/arm-triangles.mdx)                 | 컵까지의 거리로 팔꿈치의 각도를 구하고, 손이 같은 컵에 닿는 두 자세를 찾기. arcsin이 틀린 각도를 내는 팔을 고치고, MuJoCo의 팔을 기둥 옆에서 움직이기       | [arm-triangles.ts](packages/kinematics/src/arm-triangles.ts)           |
+| [각도 두 개나 거리 세 개로 로봇의 위치 구하기](content/lessons/triangulation.mdx)           | 두 곳에서 본 방향으로 기둥까지의 거리를 구하고, 기둥이 멀어질 때 커지는 오차를 보기. 랜드마크까지의 거리로 위치를 구하고, 단정밀도에서 사라지는 숫자를 찾기 | [triangulation.ts](packages/kinematics/src/triangulation.ts)           |
+| [센서 값이 1 % 틀리면 각도는 몇 도 틀릴까요?](content/lessons/sensor-angles.mdx)            | 가속도계의 값으로 로봇이 기울어진 각도를 구하고, 거의 수직일 때 오차가 커지는 까닭을 찾기. 두 위치로 진행 방향을 구하고, 180° 근처의 각도를 평균하기        | [sensor-angles.ts](packages/kinematics/src/sensor-angles.ts)           |
+| [작은 걸음으로 돌린 벡터는 왜 점점 길어질까요?](content/lessons/small-rotations.mdx)        | 화살표를 작은 걸음으로 한 바퀴 돌리며 길이와 각도의 오차를 재기. 덧셈정리를 그림에서 읽고, 길이를 지키는 걸음을 오도메트리와 자이로에 쓰기                  | [small-rotations.ts](packages/kinematics/src/small-rotations.ts)       |
+| [드론은 서울에서 부산까지 어느 방향으로 출발해야 할까요?](content/lessons/great-circle.mdx) | 지구 위의 가장 짧은 길과 방위각을 보기. 가까운 거리에서 틀리는 식을 찾고, 그리퍼를 두 번 돌린 결과를 한 번의 회전으로 바꾸기                                | [great-circle.ts](packages/kinematics/src/great-circle.ts)             |
+| [팔이 멈춘 뒤에도 왜 끝이 떨릴까요?](content/lessons/vibration.mdx)                         | 감쇠비를 바꾸며 멈추는 모습을 비교하고, 명령을 둘로 나누어 떨림을 지우기. 불규칙한 떨림을 두 진동 모드로 나누기                                             | [vibration.ts](packages/kinematics/src/vibration.ts)                   |
+| [국소 최소점이 없는 지도로 길 찾기](content/lessons/harmonic-potential.mdx)                 | 빈칸마다 이웃의 평균을 넣어 로봇이 갇히지 않는 지도를 만들고, 긴 통로에서 로봇이 멈추는 까닭을 찾기. 걸음 수 지도, 거리 지도와 비교하기                     | [harmonic-potential.ts](packages/kinematics/src/harmonic-potential.ts) |
+| [열은 왜 번지고 파동은 왜 모양을 지킬까요?](content/lessons/heat-and-waves.mdx)             | 이웃 칸의 평균으로 열과 파동을 나란히 계산하기. 방열 패드의 두께와 케이블의 팽팽함을 바꾸고, 시뮬레이션이 터지는 걸음의 크기를 찾기                         | [heat-and-waves.ts](packages/kinematics/src/heat-and-waves.ts)         |
 
 <details>
 <summary>삼각형으로 joint 각도를 구하는 수업의 실습과 파일</summary>
@@ -46,6 +50,21 @@
 </details>
 
 <details>
+<summary>센서 값의 오차와 각도 수업의 실습과 파일</summary>
+
+| 실습                                                               | 바꾸는 것                                    | 볼 것                                                                                               |
+| ------------------------------------------------------------------ | -------------------------------------------- | --------------------------------------------------------------------------------------------------- |
+| [기울어진 로봇](packages/widgets/src/tilt-sensor.tsx)              | 기울어진 각도, 센서의 오차, 각도를 구하는 식 | 같은 0.01 g의 오차가 0°에서 0.57°, 80°에서 4.16°가 됩니다. 82°부터는 arcsin에 답이 없습니다         |
+| [두 위치로 구한 방향](packages/widgets/src/heading-from-fixes.tsx) | 두 위치 사이의 거리, 위치의 오차             | 5 m를 갔을 때 방향의 오차는 40.1°, 50 m를 갔을 때는 3.2°입니다                                      |
+| [각도의 평균](packages/widgets/src/angle-average.tsx)              | 실제 방향, 퍼진 정도                         | 177°, 179°, −179°, −177°의 숫자 평균은 0°, 화살표 평균은 180°입니다                                 |
+| [3D 보기](packages/widgets/src/spatial-tilt.ts)                    | pitch                                        | pitch가 커지면 roll의 오차가 ±0.57°에서 ±34.96°로 커집니다. yaw는 가속도계의 값에 나타나지 않습니다 |
+| [MuJoCo의 수레](packages/widgets/src/mj-tilt.tsx)                  | 판의 각도, 수레의 움직임                     | 1 m/s²로 속도를 올리는 동안 30°가 35.82°로 계산됩니다                                               |
+
+예제의 `error`를 0.01에서 0.0001로 바꾸면 0°에서는 오차가 백 배 줄고 90°에서는 열 배만 줄어듭니다.
+
+</details>
+
+<details>
 <summary>작은 걸음으로 돌리는 수업의 실습과 파일</summary>
 
 | 실습                                                           | 바꾸는 것                              | 볼 것                                                                    |
@@ -60,6 +79,36 @@
 </details>
 
 <details>
+<summary>지구 위의 길과 두 번의 회전 수업의 실습과 파일</summary>
+
+| 실습                                                              | 바꾸는 것                  | 볼 것                                                                                                                |
+| ----------------------------------------------------------------- | -------------------------- | -------------------------------------------------------------------------------------------------------------------- |
+| [지구본 위의 길](packages/widgets/src/flight-globe.tsx)           | 경로, 경로 위의 위치       | 서울에서 부산까지 330.88 km이고 145.38°로 출발합니다. 로스앤젤레스까지는 방위각이 48.79°에서 133.97°로 계속 바뀝니다 |
+| [거리를 구하는 세 식](packages/widgets/src/distance-formulas.tsx) | 드론까지의 거리            | arccos 식은 10 cm를 13.4 cm로 냅니다. haversine 공식은 모두 맞습니다                                                 |
+| [두 번의 회전](packages/widgets/src/rotation-triangle.tsx)        | 두 회전각, 돌리는 순서     | 90°씩 두 번 돌리면 120°짜리 회전 하나와 같습니다. 순서를 바꾸면 축이 달라집니다                                      |
+| [3D 보기](packages/widgets/src/spatial-globe.ts)                  | 출발할 때의 방위각         | 49°로 떠나면 로스앤젤레스에서 23.7 km, 90°로 떠나면 4574.2 km 떨어진 곳에 닿습니다                                   |
+| [MuJoCo의 두 그리퍼](packages/widgets/src/mj-two-turns.tsx)       | 두 각도, 한 번에 도는 방법 | 쿼터니언의 곱으로 구한 회전은 자세가 같고, 두 각을 벡터처럼 더하면 90°에서 62.35° 어긋납니다                         |
+
+예제의 `real`을 `np.float32`로 바꾸면 arccos 식이 100 m와 1 km를 0 m로 냅니다.
+
+</details>
+
+<details>
+<summary>떨림을 지우는 수업의 실습과 파일</summary>
+
+| 실습                                                      | 바꾸는 것                   | 볼 것                                                                                                                      |
+| --------------------------------------------------------- | --------------------------- | -------------------------------------------------------------------------------------------------------------------------- |
+| [감쇠비](packages/widgets/src/overshoot-lab.tsx)          | 감쇠비                      | 감쇠비 0.2에서는 60°를 지나 91.6°까지 가고 4.90초에 멈춥니다. 0.78에서 0.77로 내리면 정착시간이 0.90초에서 1.37초로 뜁니다 |
+| [명령 나누기](packages/widgets/src/input-shaper.tsx)      | 팔과 명령, 둘째 명령의 시각 | 반 주기 뒤에 둘째 명령을 보내면 떨림이 0 %입니다. 감쇠가 있으면 39.3°와 20.7°로 나누어야 합니다                            |
+| [두 진동 모드](packages/widgets/src/mode-shapes.tsx)      | 놓는 모양, 시각             | 불규칙한 떨림은 주기가 1.02초와 0.39초인 두 모드의 합입니다                                                                |
+| [3D 보기](packages/widgets/src/spatial-modes.ts)          | 놓은 뒤의 시간              | 모드 2에는 돌지 않는 점이 하나 있습니다                                                                                    |
+| [MuJoCo의 두 모드](packages/widgets/src/mj-vibration.tsx) | 명령을 나누는 수            | 공구의 범위가 −19.1°\~140.0°, 54.1°\~65.9°, 59.9°\~60.1°로 좁아집니다                                                      |
+
+[vibration-parts.tsx](packages/widgets/src/vibration-parts.tsx)는 실습 1과 2가 함께 쓰는 그림입니다. 예제의 `n_waves`를 10에서 50으로 바꾸어도 명령이 튀는 높이는 65.4°로 남습니다.
+
+</details>
+
+<details>
 <summary>국소 최소점이 없는 지도 수업의 실습과 파일</summary>
 
 | 실습                                                 | 바꾸는 것                           | 볼 것                                                                                    |
@@ -70,13 +119,30 @@
 | [3D 보기](packages/widgets/src/spatial-harmonic.ts)  | 높이에 섞는 로그 눈금               | 첫걸음에 내려가는 높이가 0.026 mm에서 46.8 mm로 커집니다                                 |
 | [MuJoCo의 공](packages/widgets/src/mj-harmonic.tsx)  | 지도, 공의 질량                     | 당김과 밀침에서는 0.85 m를 가서 멈추고, 이웃 평균에서는 15.4초에 도착합니다              |
 
-예제는 무작위로 걷는 로봇 10 000대로 목표에 닿을 확률을 셉니다. 같은 계산을 출발 칸마다 120만 대로 되풀이해서, 이웃 평균으로 구한 확률과 맞는지 2026-12-23에 따로 확인했습니다. 지도를 그리는 [harmonic-map-grid.tsx](packages/widgets/src/harmonic-map-grid.tsx)는 실습 1과 3이 함께 씁니다.
+예제는 무작위로 걷는 로봇 1만 대로 목표에 닿을 확률을 셉니다. 같은 계산을 출발 칸마다 120만 대로 되풀이해서, 이웃 평균으로 구한 확률과 맞는지 2026-12-23에 따로 확인했습니다. 지도를 그리는 [harmonic-map-grid.tsx](packages/widgets/src/harmonic-map-grid.tsx)는 실습 1과 3이 함께 씁니다.
 
 </details>
 
-- 숫자: 네 수업의 기준값은 `packages/kinematics/fixtures/`의 `make_arm_triangles_fixtures.m`, `make_triangulation_fixtures.m`, `make_small_rotations_fixtures.m`, `make_harmonic_potential_fixtures.m`이 클라우드의 Octave 8.4.0으로 만들었습니다. PC에서 다시 만들어 비교합니다(다음 단계 42번).
-- 검토: 수업마다 만든 에이전트와 다른 에이전트가 식을 다시 유도하고, 숫자를 따로 계산하고, 휴대폰 폭에서 실습을 따라 했습니다. 그 뒤에 이 세션이 네 수업을 끝까지 다시 읽었습니다.
-- 교재에서 찾은 잘못: 223쪽의 둘째 답, 54쪽과 257쪽의 $\tan^{-1}$, 257쪽의 부등호입니다. 두 정오표에 없습니다. [자료 명단](content/lessons/sources.md)과 수업에 적었습니다.
+<details>
+<summary>열과 파동 수업의 실습과 파일</summary>
+
+| 실습                                                    | 바꾸는 것                 | 볼 것                                                                                                           |
+| ------------------------------------------------------- | ------------------------- | --------------------------------------------------------------------------------------------------------------- |
+| [같은 봉우리](packages/widgets/src/same-bump.tsx)       | 걸음 수, 파동의 처음 속도 | 열의 봉우리는 40걸음 뒤에 0.424로 낮아지고, 파동은 높이 0.500인 상자 둘로 갈라집니다                            |
+| [방열 패드](packages/widgets/src/heat-pad.tsx)          | 패드의 두께, 하우징 쪽 면 | 두께가 1 mm에서 2 mm가 되면 50 °C가 되는 시각이 3.43초에서 13.73초로 네 배 늦어집니다                           |
+| [당긴 케이블](packages/widgets/src/wave-cable.tsx)      | 줄을 당기는 힘, 오른쪽 끝 | 고정한 끝에서는 뒤집혀 돌아오고, 자유로운 끝에서는 두 배로 솟습니다                                             |
+| [걸음의 크기](packages/widgets/src/step-limit.tsx)      | 규칙, 걸음 크기, 걸음 수  | 열은 r이 0.5를, 파동은 C가 1을 넘으면 값이 터집니다                                                             |
+| [3D 보기](packages/widgets/src/spatial-pulse.ts)        | 걸음                      | 열은 낮아지는 언덕, 파동은 V자로 갈라지는 능선입니다                                                            |
+| [MuJoCo의 구슬 사슬](packages/widgets/src/mj-cable.tsx) | 구슬의 수, 시간 간격      | 구슬이 많아질수록 파동의 속력이 식의 22.36 m/s에 가까워집니다. 시간 간격이 2.5 ms이면 구슬이 41개일 때 터집니다 |
+
+</details>
+
+- 숫자: 여덟 수업의 기준값은 `packages/kinematics/fixtures/`의 `make_arm_triangles_fixtures.m`, `make_triangulation_fixtures.m`, `make_sensor_angles_fixtures.m`, `make_small_rotations_fixtures.m`, `make_great_circle_fixtures.m`, `make_vibration_fixtures.m`, `make_harmonic_potential_fixtures.m`, `make_heat_and_waves_fixtures.m`이 클라우드의 Octave 8.4.0으로 만들었습니다. PC에서 다시 만들어 비교합니다(다음 단계 42번).
+- 검토: 수업마다 만든 에이전트와 다른 에이전트가 식을 다시 유도하고, 숫자를 따로 계산하고, 휴대폰 폭에서 실습을 따라 했습니다. 그 뒤에 이 세션이 여덟 수업을 끝까지 다시 읽었습니다.
+- 교재에서 찾은 잘못: 223쪽의 둘째 답, 54쪽과 257쪽의 $\tan^{-1}$, 257쪽의 부등호, 부록 B의 식 (B.11)과 (B.13)의 오식입니다. 두 정오표에 없습니다. [자료 명단](content/lessons/sources.md)과 수업에 적었습니다.
+- 지구 전체 보기: 대원 수업의 3D 보기에서 CesiumJS를 고르면 지구 전체에 길이 나타납니다. `packages/widgets/src/globe-view.ts`가 그리고, 다른 수업도 `spatial-types.ts`의 `earth`에 좌표를 넣어 쓸 수 있습니다.
+- 휴대폰 화면: 390 px에서 작게 줄어들던 수식을 찾아 여러 줄로 나누었습니다. 표 안의 수식은 줄이지 않고 표를 옆으로 밀어 읽습니다. 3R 팔 수업의 넓은 표 두 개도 화면에 맞게 고쳤습니다.
+- 먼저 만든 수업에 더한 글: `matrix-exponential`에 행렬의 코사인과 사인을, `non-euclidean`에 평면, 구면, 쌍곡면의 코사인 법칙을 비교하는 글을 더했습니다. 먼저 만든 수업 열두 개에서 새 수업으로 가는 링크도 더했습니다.
 
 ## 라그랑주 역학부터 CHOMP까지 수업 다섯 개 (2026-12-23)
 
@@ -560,7 +626,7 @@ GNU Octave 9.4.0과 Scilab 2024.1.0의 실행 결과가 일치했습니다. 두 
 
 ## 상태
 
-- 86번: 주소 26개의 원문을 모두 받아 끝까지 읽고 새 수업 여덟 개를 만들기로 정했습니다. 1차 네 개는 만들고 검토해서 브랜치에 올렸습니다. 내용은 맨 위의 절에 있습니다. 2차 네 개는 설계를 마치고 만드는 중입니다. 완성되고 검토까지 끝난 수업만 저장소에 올립니다.
+- 86번: 주소 26개의 원문을 모두 받아 끝까지 읽고 새 수업 여덟 개를 만들기로 정했습니다. 여덟 개를 모두 만들고 검토해서 브랜치에 올렸습니다. 내용은 맨 위의 절에 있습니다. `main`에 합치려면 학습자의 승인이 필요합니다.
 
   | 순서 | 파일                 | 로봇에게 묻는 질문                                      | 쓰는 자료                                                         |
   | ---- | -------------------- | ------------------------------------------------------- | ----------------------------------------------------------------- |
@@ -573,8 +639,8 @@ GNU Octave 9.4.0과 Scilab 2024.1.0의 실행 결과가 일치했습니다. 두 
   | 2차  | `vibration`          | 팔이 멈춘 뒤에도 끝이 떨리는 까닭은 무엇일까요?         | 삼각적분, 사인 변환과 코사인 변환, 행렬의 삼각함수, 교재 11장     |
   | 2차  | `heat-and-waves`     | 열은 왜 번지고 파동은 왜 모양을 지킬까요?               | 포물형과 쌍곡형 편미분 방정식                                     |
   - 하위 에이전트 여섯 개가 11:05(KST)에 자료를 모두 읽고 노트를 남겼습니다. 처음에는 Opus의 주간 사용 한도에 걸려 멈췄고, Fable로 바꿔서 끝냈습니다. 이 한도는 2026-12-29 03:00 KST에 풀립니다. 그때까지 하위 에이전트는 Fable로 실행합니다.
-  - 새 용어 85개의 횟수를 PC에서 모두 셌습니다. 용어집의 행은 그 용어를 쓰는 수업과 함께 더합니다. 1차 수업의 용어 29개를 더했습니다. 미리 세지 못한 용어는 용어집에 "집계하지 않았습니다"라고 적었고 PC에서 셉니다(다음 단계 47번).
-  - 위키백과 문서 24개는 받은 판(oldid)을 기록해 두었습니다. 명단에는 수업을 올릴 때 적습니다. 1차 수업이 쓴 14개를 적었습니다.
+  - 새 용어 85개의 횟수를 PC에서 모두 셌습니다. 용어집의 행은 그 용어를 쓰는 수업과 함께 더합니다. 1차 수업의 용어 29개와 2차 수업의 용어 25개를 더했습니다. 미리 세지 못한 용어는 용어집에 "집계하지 않았습니다"라고 적었고 PC에서 셉니다(다음 단계 47번).
+  - 위키백과 문서 24개는 받은 판(oldid)을 기록해 두었습니다. 명단에 모두 적었습니다. 진동 수업을 만들며 더 읽은 Input shaping도 적었습니다.
   - 구면삼각형과 쌍곡삼각형은 `non-euclidean`에, 코사인 법칙은 `yolo-robot-arm`에, atan2는 `polar-coordinates`에 이미 나옵니다. 새 수업은 같은 설명을 되풀이하지 않고 그 수업으로 이어 줍니다.
 
 - 85번: Modern Robotics 12.3절을 가르치는 새 수업 [`manipulation`](content/lessons/manipulation.mdx)을 만들었습니다. 로봇이 물건을 쥐지 않고 옮기는 법을 다룹니다. react-three-rapier는 이 수업의 3차원 실험에 씁니다.
@@ -1200,12 +1266,12 @@ GNU Octave 9.4.0과 Scilab 2024.1.0의 실행 결과가 일치했습니다. 두 
 40. 완료(76번): Docusaurus 판의 첫 페이지는 meta refresh 하나로 학습 안내에 한 번만 이동합니다. 이 태그는 `<Head>`에 넣지 않습니다. 이유는 76번 상태에 있습니다.
 41. 완료(74번): AGENTS.md의 Docusaurus styled-jsx 설명에 `apps/docs/styled-jsx-container-queries.js`를 더했습니다. 자세한 설명은 README 1.4절에 있습니다.
 
-42. 학습자 PC에서 다시 그린 그림, Autoware 수업, 81번 새 수업 다섯 개, 85번 수업과 86번 수업 네 개의 기준값을 다시 만듭니다(42번, 69번, 72번, 81번, 85번, 86번). 클라우드의 Octave 8.4.0과 Scilab 2024.0.0으로 처음 만들었습니다. main을 받은 뒤 README.md 3절의 명령으로 `make_wrench_hull_fixtures.m`, `make_pure_pursuit_fixtures.m`과 69번의 스크립트 14개를 Octave 11.3.0에서 실행하고 `pnpm --filter @workspace/kinematics test`가 통과하는지 봅니다. JSON이 바뀌면 차이를 이 파일에 적습니다. `content/lessons/code/grasp_wrench_hull.m`과 `grasp_wrench_hull.sce`를 Octave 11.3.0과 Scilab 2026.1.0으로 실행해 수업 7의 출력과 비교합니다. `autoware`, `lagrangian-mechanics`, `hamiltonian-mechanics`, `eulerian-path`, `flow-descriptions`, `chomp`, `manipulation`, `arm-triangles`, `triangulation`, `small-rotations`, `harmonic-potential`의 `.m`과 `.sce`도 실행해 각 수업에 실린 출력과 비교합니다. 새 그림에 쓴 용어도 9번에서 함께 셉니다. 후보는 파지 품질, positive span, 파지 행렬, 외란, grasp wrench space, grasp wrench hull, least squares, residual, plateau(꼭대기), 대원(great circle), 측지선(geodesic), 위도, 경도, 쌍곡평면, 푸앵카레 원판, 클라인 원판, 전방 주시 거리(look-ahead distance), 조향각, 조향 지연, 회전 중심(center of rotation), 자전거 모델(bicycle model), 차로, 인지(perception), 위치 추정(localization), pure pursuit입니다.
+42. 학습자 PC에서 다시 그린 그림, Autoware 수업, 81번 새 수업 다섯 개, 85번 수업과 86번 수업 여덟 개의 기준값을 다시 만듭니다(42번, 69번, 72번, 81번, 85번, 86번). 클라우드의 Octave 8.4.0과 Scilab 2024.0.0으로 처음 만들었습니다. main을 받은 뒤 README.md 3절의 명령으로 `make_wrench_hull_fixtures.m`, `make_pure_pursuit_fixtures.m`과 69번의 스크립트 14개를 Octave 11.3.0에서 실행하고 `pnpm --filter @workspace/kinematics test`가 통과하는지 봅니다. JSON이 바뀌면 차이를 이 파일에 적습니다. `content/lessons/code/grasp_wrench_hull.m`과 `grasp_wrench_hull.sce`를 Octave 11.3.0과 Scilab 2026.1.0으로 실행해 수업 7의 출력과 비교합니다. `autoware`, `lagrangian-mechanics`, `hamiltonian-mechanics`, `eulerian-path`, `flow-descriptions`, `chomp`, `manipulation`, `arm-triangles`, `triangulation`, `sensor-angles`, `small-rotations`, `great-circle`, `vibration`, `harmonic-potential`, `heat-and-waves`의 `.m`과 `.sce`도 실행해 각 수업에 실린 출력과 비교합니다. 새 그림에 쓴 용어도 9번에서 함께 셉니다. 후보는 파지 품질, positive span, 파지 행렬, 외란, grasp wrench space, grasp wrench hull, least squares, residual, plateau(꼭대기), 대원(great circle), 측지선(geodesic), 위도, 경도, 쌍곡평면, 푸앵카레 원판, 클라인 원판, 전방 주시 거리(look-ahead distance), 조향각, 조향 지연, 회전 중심(center of rotation), 자전거 모델(bicycle model), 차로, 인지(perception), 위치 추정(localization), pure pursuit입니다.
 43. 학습자 PC의 WSL에서 [Autoware 계획 시뮬레이션](content/lessons/autoware.mdx#planning-simulation)을 실행합니다(72번). 수업의 명령은 Ubuntu 24.04 클라우드 컨테이너에서 확인했고 WSL에서는 아직 실행하지 않았습니다. `sudo sysctl -w net.core.rmem_max=2147483647`이 WSL에서 되는지, `xhost`가 설치되어 있는지, RViz2 창이 뜨는지 먼저 봅니다. 창이 뜨지 않으면 `docker compose logs`에서 수신 버퍼 오류를 찾습니다. 이 오류가 나도 컨테이너는 켜진 채로 남습니다. 이미지를 지운 뒤 Windows의 디스크 사용량을 줄이려면 WSL의 가상 디스크를 따로 압축해야 합니다. 이어서 [기록 프로그램](tools/autoware/README.md)으로 MPC와 pure pursuit를 한 번씩 달립니다. 가장 큰 조향각이 각각 16.0°와 19.5° 근처인지 비교합니다. 수업과 다른 명령이나 화면은 수업에 고쳐 적습니다.
 44. 78번: 동기화가 끝난 뒤에 정리합니다. 끝나는 시각은 2027-01-04 09:00 KST이고, PC의 마지막 실행은 그날 09:15입니다. 그 뒤에 PC의 작업이 스스로 멈췄는지 확인하고 이 컨테이너의 훅을 지웁니다. 이 클라우드 세션은 신뢰하는 기기에서만 열려서 예약으로 깨울 수 없습니다(2026-12-22에 확인). 그래서 이 일은 학습자가 세션을 열었을 때 합니다.
 45. 완료(81번): PC의 세션 두 개가 끝났고 결과를 모두 받았습니다. 용어의 횟수는 용어집과 수업에, Hermes가 PDF 두 개를 읽은 노트는 라그랑주 역학과 해밀턴 역학 수업의 실습 4에 반영했습니다.
 46. 81번: 학습자 PC의 WSL에서 [MoveIt 2의 CHOMP](content/lessons/chomp.mdx)를 실행합니다. 수업의 명령은 클라우드의 Docker에서 확인했습니다. RViz2 창이 뜨는지는 PC에서 봅니다.
-47. 86번: 용어집에 "집계하지 않았습니다"라고 적은 용어를 PC의 아홉 자료에서 셉니다. 지금은 기준선(baseline), 완화법(relaxation), 랜덤 워크(random walk), 내비게이션 함수(navigation function), 아이코날 방정식(eikonal equation), 단정밀도와 배정밀도, 각운동량, 뇌터 정리입니다. 결과가 다르면 용어집과 수업의 표기를 함께 고칩니다.
+47. 86번: 용어집에 "집계하지 않았습니다"라고 적은 용어를 PC의 아홉 자료에서 셉니다. 지금은 기준선(baseline), 완화법(relaxation), 랜덤 워크(random walk), 내비게이션 함수(navigation function), 아이코날 방정식(eikonal equation), 단정밀도와 배정밀도, 각운동량, 뇌터 정리입니다. 2차 수업에서는 줄을 당기는 힘(tension), 소리의 속력, 열이 퍼지는 빠르기(thermal diffusivity), 걸음 크기(Courant number), 막힌 끝(insulated end), mode shape, underdamped, critically damped, overdamped, time constant, Gibbs phenomenon, sine integral, rhumb line, Mercator, pan, tilt를 셉니다. 결과가 다르면 용어집과 수업의 표기를 함께 고칩니다.
 
 ## 실행 방법
 
