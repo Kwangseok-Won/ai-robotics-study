@@ -20,6 +20,7 @@ import {
   simulate,
   swingAngle,
   trueMotion,
+  wrapAngle,
   type PhaseState,
   type Run,
 } from "@workspace/kinematics/hamiltonian"
@@ -51,6 +52,7 @@ import {
   WIDTH,
   minus,
   onMap,
+  pieces,
 } from "./phase-map"
 import { PointLegend } from "./point-legend"
 import { svgCircle, svgNum, svgPoints } from "./svg-number"
@@ -84,10 +86,6 @@ const strongest = (degrees: number) =>
   Math.floor(
     10 * Math.sqrt(TOP ** 2 - 2 * hamiltonian({ theta: degrees * DEG, p: 0 }))
   ) / 10
-
-/** The same angle between -180 and 180 degrees. */
-const wrap = (theta: number) =>
-  theta - 2 * Math.PI * Math.floor((theta + Math.PI) / (2 * Math.PI))
 
 function moves(rule: Rule, start: PhaseState): { run: Run; h: number } {
   if (rule !== "motion")
@@ -128,19 +126,6 @@ const corners = (states: PhaseState[]): PhaseState[] =>
     i === 0 ? [state] : [{ theta: states[i - 1]!.theta, p: state.p }, state]
   )
 
-/** Splits a path where it leaves the map on one side and comes back on the other. */
-function pieces(states: PhaseState[]): PhaseState[][] {
-  const result: PhaseState[][] = [[]]
-  states.forEach(({ theta, p }, i) => {
-    const state = { theta: wrap(theta), p }
-    const before = result.at(-1)!.at(-1)
-    if (i > 0 && Math.abs(state.theta - before!.theta) > Math.PI)
-      result.push([])
-    result.at(-1)!.push(state)
-  })
-  return result
-}
-
 function EnergyMap({
   rule,
   run,
@@ -158,7 +143,7 @@ function EnergyMap({
   const first = run.samples[0]!
   const past = run.samples.slice(0, step + 1)
   const sample = run.samples[step]!
-  const now = { theta: wrap(sample.theta), p: sample.p }
+  const now = { theta: wrapAngle(sample.theta), p: sample.p }
   const here = onMap(now)
   const slope = energyGradient(now)
   const motion = rates(now)
@@ -224,7 +209,7 @@ function EnergyMap({
               key={i}
               className={`dot ${rule}`}
               {...svgCircle(
-                onMap({ theta: wrap(state.theta), p: state.p }),
+                onMap({ theta: wrapAngle(state.theta), p: state.p }),
                 2.8
               )}
             />

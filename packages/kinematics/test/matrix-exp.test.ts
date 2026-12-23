@@ -311,3 +311,56 @@ describe("numbers quoted in content/lessons/matrix-exponential.mdx", () => {
     expect(maxAbsDiff(t, Tsc)).toBeLessThan(1e-12)
   })
 })
+
+describe("the cosine and sine of a matrix", () => {
+  it("cos X of the swap matrix is cos 1 on the diagonal, not the cosine of each entry", () => {
+    const X = [
+      [0, 1],
+      [1, 0],
+    ]
+    const times = (a: number[][], b: number[][]) =>
+      a.map((row) =>
+        b[0]!.map((_, j) => row.reduce((sum, x, k) => sum + x * b[k]![j]!, 0))
+      )
+    let term = [
+      [1, 0],
+      [0, 1],
+    ]
+    let sum = term
+    for (let k = 2; k <= 30; k += 2) {
+      term = times(term, times(X, X)).map((row) =>
+        row.map((x) => -x / (k * (k - 1)))
+      )
+      sum = sum.map((row, i) => row.map((x, j) => x + term[i]![j]!))
+    }
+    expect(sum.map((row) => row.map((x) => x.toFixed(4)))).toEqual([
+      ["0.5403", "0.0000"],
+      ["0.0000", "0.5403"],
+    ])
+    expect(Math.cos(0).toFixed(4)).toBe("1.0000")
+    expect(Math.cos(1).toFixed(4)).toBe("0.5403")
+  })
+
+  it("splits Example 3.12 into the even and the odd powers of the series", () => {
+    const axis: Vec3 = [0, Math.cos(degToRad(30)), Math.sin(degToRad(30))]
+    const theta = degToRad(30)
+    const R = rotAxisAngle(axis, theta)
+    const W = vecToSo3(axis.map((v) => v * theta) as Vec3)
+    const minus = W.map((row) => row.map((v) => -v)) as Mat3
+    const [forward, backward] = [expSeries3(W, 20), expSeries3(minus, 20)]
+    const combine = (a: Mat3, b: Mat3, sign: number) =>
+      a.map((row, i) => row.map((v, j) => (v + sign * b[i]![j]!) / 2))
+    // Even powers: cos X = I + (1 - cos theta)[w]^2. Odd powers: i sin X = sin theta [w].
+    const even = combine(forward, backward, 1)
+    const odd = combine(forward, backward, -1)
+    expect(maxAbsDiff(even, combine(R, transpose3(R), 1))).toBeLessThan(1e-15)
+    expect(maxAbsDiff(odd, combine(R, transpose3(R), -1))).toBeLessThan(1e-15)
+    // Reading the angle and the axis back, equations (3.53) and (3.54).
+    const trace = R[0][0] + R[1][1] + R[2][2]
+    expect(trace.toFixed(4)).toBe("2.7321")
+    expect(((trace - 1) / 2).toFixed(4)).toBe("0.8660")
+    expect((Math.acos((trace - 1) / 2) * 180) / Math.PI).toBeCloseTo(30, 10)
+    expect(odd[1]![0]!.toFixed(4)).toBe("0.2500")
+    expect(odd[1]![0]! / Math.sin(theta)).toBeCloseTo(0.5, 12)
+  })
+})

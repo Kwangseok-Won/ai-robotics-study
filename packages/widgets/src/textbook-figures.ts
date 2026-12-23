@@ -39,6 +39,10 @@ import figure1216 from "./modern-robotics/figure-12-16.webp"
 import figure1218 from "./modern-robotics/figure-12-18.webp"
 import figure1219 from "./modern-robotics/figure-12-19.webp"
 import figure1222 from "./modern-robotics/figure-12-22.webp"
+import figure1225 from "./modern-robotics/figure-12-25.webp"
+import figure1226 from "./modern-robotics/figure-12-26.webp"
+import figure1227 from "./modern-robotics/figure-12-27.webp"
+import figure1228 from "./modern-robotics/figure-12-28.webp"
 import ece515101 from "./diagrams/ece515-10-1.svg"
 import mpc22 from "./diagrams/mpc-2-2.svg"
 import purdue7 from "./diagrams/purdue-7.svg"
@@ -349,7 +353,7 @@ export const figures = {
       image: figure1021,
       width: 1072,
       height: 1018,
-      alt: "왼쪽에 작은 원 두 개, 오른쪽 아래에 큰 원 하나가 있습니다. 가운데 더하기 기호가 목표입니다. 퍼텐셜의 높이, 등고선과 힘의 방향을 비교하면 작은 원 두 개 왼쪽에도 주변보다 낮은 곳이 보입니다.",
+      alt: "왼쪽에 작은 원 두 개, 오른쪽 아래에 큰 원 하나가 있습니다. 가운데 더하기 기호가 목표입니다. 포텐셜의 높이, 등고선과 힘의 방향을 비교하면 작은 원 두 개 왼쪽에도 주변보다 낮은 곳이 보입니다.",
     },
   ]),
   "12.14": modernRobotics("그림 12.14", 479, [
@@ -398,6 +402,38 @@ export const figures = {
       width: 1156,
       height: 492,
       alt: "두 손가락으로 정삼각형을 쥡니다. (a)에서는 두 마찰 원뿔이 좁고, (b)에서는 두 접촉점을 잇는 점선이 양쪽 원뿔 안을 지납니다.",
+    },
+  ]),
+  "12.25": modernRobotics("그림 12.25", 497, [
+    {
+      image: figure1225,
+      width: 1419,
+      height: 1070,
+      alt: "(a)에서는 아래 손가락과 오른쪽 위 손가락이 블록에 힘 셋을 냅니다. (b)에서는 무게만 받치는 힘의 선이 − 영역에 들어갑니다. (c)와 (d)에서는 왼쪽으로 가속하는 데 필요한 힘까지 더한 선이 + 영역과 − 영역 사이를 지납니다.",
+    },
+  ]),
+  "12.26": modernRobotics("그림 12.26", 499, [
+    {
+      image: figure1226,
+      width: 1429,
+      height: 1391,
+      alt: "왼쪽 위에서는 두 손가락이 미터자를 받칩니다. 나머지 세 그림은 접촉 상태 RSr, SlR, SlSr에서 두 손가락의 힘이 만드는 + 영역과 − 영역입니다. 위를 향한 힘 mg는 SlR에서만 두 영역 사이를 지납니다.",
+    },
+  ]),
+  "12.27": modernRobotics("그림 12.27", 500, [
+    {
+      image: figure1227,
+      width: 1425,
+      height: 288,
+      alt: "왼쪽은 돌 세 개로 쌓은 아치와 각 돌의 무게입니다. 오른쪽은 돌 1과 돌 2의 접촉점 여덟 곳에 그린 마찰 원뿔의 모서리 열여섯 개입니다.",
+    },
+  ]),
+  "12.28": modernRobotics("그림 12.28", 501, [
+    {
+      image: figure1228,
+      width: 1352,
+      height: 505,
+      alt: "기울어진 막대가 구멍의 양쪽 벽에 한 점씩 닿아 있습니다. 왼쪽은 두 접촉점의 마찰 원뿔이고, 오른쪽은 막대를 미는 두 힘 F1, F2와 두 원뿔이 만드는 회색 − 영역입니다.",
     },
   ]),
   "13.10": modernRobotics("그림 13.10", 525, [
@@ -789,7 +825,7 @@ export const figures = {
         image: slam2,
         width: 480,
         height: 340,
-        alt: "첫 이동 오차가 복귀한 로봇과 표지 B의 위치에 함께 남습니다. A를 다시 보니 예상보다 1 m 가깝습니다. 로봇은 오른쪽으로 0.5 m, A는 왼쪽으로 0.25 m, B는 오른쪽으로 0.25 m 보정됩니다.",
+        alt: "첫 이동 오차가 복귀한 로봇과 랜드마크 B의 위치에 함께 남습니다. A를 다시 보니 예상보다 1 m 가깝습니다. 로봇은 오른쪽으로 0.5 m, A는 왼쪽으로 0.25 m, B는 오른쪽으로 0.25 m 보정됩니다.",
       },
     ],
   },

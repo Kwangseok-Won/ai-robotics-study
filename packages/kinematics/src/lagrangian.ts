@@ -186,6 +186,79 @@ export function steadyTorque(
   return rest[0] + (shared * (tau2 - rest[1])) / own
 }
 
+/* ------------------------- Motor 1 switched off ------------------------- */
+
+/**
+ * Angular momentum of each mass about joint 1 in kg m^2/s: the mass times its distance
+ * times the part of its velocity that goes around the joint. The sum is the derivative of
+ * the kinetic energy with respect to the speed of joint 1.
+ */
+export function angularMomenta(theta: Pair, speed: Pair, arm: Arm): Pair {
+  const at = massPositions(theta, arm)
+  const velocity = massVelocities(theta, speed, arm)
+  const around = (i: 0 | 1) =>
+    arm.masses[i] * torqueAbout([0, 0], at[i], velocity[i])
+  return [around(0), around(1)]
+}
+
+/**
+ * Speed of joint 1 at an elbow angle while the angular momentum keeps its value. The
+ * Lagrangian of a flat arm does not hold theta1, so without a torque of motor 1 it does.
+ */
+export function coastingSpeed(
+  q2: number,
+  elbowSpeed: number,
+  momentum: number,
+  arm: Arm
+): number {
+  const [[all, shared]] = massMatrix(q2, arm)
+  return (momentum - shared * elbowSpeed) / all
+}
+
+export interface FoldSample {
+  t: number
+  theta: Pair
+  speed: Pair
+  /** Angular momentum of each mass about joint 1. */
+  momenta: Pair
+  /** Torque of motor 1. */
+  torque: number
+}
+
+/**
+ * Motor 2 folds the flat arm at a constant speed, from straight (0) to folded (pi).
+ * Motor 1 is off and the arm keeps `momentum`, or motor 1 holds the speed `held`.
+ */
+export function foldArm(
+  motor: { momentum: number } | { held: number },
+  elbowSpeed: number,
+  steps: number,
+  arm: Arm
+): FoldSample[] {
+  const h = Math.PI / elbowSpeed / steps
+  const speedAt = (t: number) =>
+    "held" in motor
+      ? motor.held
+      : coastingSpeed(elbowSpeed * t, elbowSpeed, motor.momentum, arm)
+  let q1 = 0
+  return Array.from({ length: steps + 1 }, (_, i) => {
+    const t = i * h
+    // Simpson's rule over the step before.
+    if (i > 0)
+      q1 += (h / 6) * (speedAt(t - h) + 4 * speedAt(t - h / 2) + speedAt(t))
+    const theta: Pair = [q1, elbowSpeed * t]
+    const speed: Pair = [speedAt(t), elbowSpeed]
+    return {
+      t,
+      theta,
+      speed,
+      momenta: angularMomenta(theta, speed, arm),
+      torque:
+        "held" in motor ? velocityTorque(theta[1], speed, arm).total[0] : 0,
+    }
+  })
+}
+
 /* -------------------------- Forces and their lines -------------------------- */
 
 /** Torque of a force about a point, positive when it turns counterclockwise. */

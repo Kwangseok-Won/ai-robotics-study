@@ -13,6 +13,15 @@ export type Dot = {
   tone: Tone
   kind?: "joint" | "point" | "robot" | "box" | "camera"
 }
+// Longitude and latitude in degrees on the WGS84 ellipsoid.
+export type GeoPoint = readonly [lon: number, lat: number]
+// A route on the real globe. The renderer joins neighbouring points of a path with
+// straight pieces just above the ground, so give a point at least every 5 degrees of arc.
+export interface Earth {
+  lines: { path: GeoPoint[]; tone: Tone; dashed?: boolean }[]
+  // The name stands above its point, or below it when another name is close.
+  places: { at: GeoPoint; name: string; tone: Tone; below?: boolean }[]
+}
 export interface Diagram {
   center: Point
   // Fixed bounding sphere in meters, across the full control range.
@@ -21,6 +30,8 @@ export interface Diagram {
   focus: Point
   strokes: Stroke[]
   dots: Dot[]
+  // Shown on the whole Earth of CesiumJS instead of the mark of the workshop.
+  earth?: Earth
 }
 export interface Snapshot extends Diagram {
   // Concise live values or a one-sentence observation, in Korean.

@@ -53,7 +53,7 @@ function Camera({ mj }: { mj: MainModule }) {
         className="mj-plot"
         viewBox="0 0 340 278"
         role="img"
-        aria-label={`카메라가 본 표지 ${pixel(measured)} pixel. 옆에서 본 깊이 ${depth} m.`}
+        aria-label={`카메라가 본 공의 중심 ${pixel(measured)} pixel. 옆에서 본 깊이 ${depth} m.`}
       >
         <rect width="340" height="278" rx="12" fill="white" />
         <g stroke="#bbd0e4">
@@ -116,7 +116,7 @@ function Camera({ mj }: { mj: MainModule }) {
           깊이 <b>{depth.toFixed(1)} m</b>
           <input
             type="range"
-            aria-label="표지의 깊이"
+            aria-label="공의 깊이"
             aria-valuetext={depth + " m"}
             min={1}
             max={5}
@@ -139,8 +139,8 @@ function Camera({ mj }: { mj: MainModule }) {
         title="깊이에 따라 영상의 가로 좌표 u가 어떻게 달라질까요?"
         description={
           ray
-            ? "카메라에서 표지를 향하는 방향을 고정합니다. 깊이가 달라도 같은 pixel에 찍힙니다."
-            : "표지의 월드 좌표 y와 z를 고정합니다. 깊이가 커질수록 u는 영상 중심에 가까워집니다."
+            ? "카메라에서 공을 향하는 방향을 고정합니다. 깊이가 달라도 같은 pixel에 찍힙니다."
+            : "공의 월드 좌표 y와 z를 고정합니다. 깊이가 커질수록 u는 영상 중심에 가까워집니다."
         }
         columns={cameraColumns}
         rows={sweep.rows}

@@ -39,6 +39,10 @@ apps/docs/static/opennav/
 apps/web/public/mujoco/
 apps/docs/static/mujoco/
 
+# Licence notices of the Rapier physics engine
+apps/web/public/rapier/
+apps/docs/static/rapier/
+
 # Generated robot digital twin engines and data
 apps/web/public/twin/
 apps/docs/static/twin/

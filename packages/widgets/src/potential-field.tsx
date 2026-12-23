@@ -82,7 +82,7 @@ function Profile({ gap, x }: { gap: number; x: number }) {
       viewBox="0 0 408 116"
       width="100%"
       role="img"
-      aria-label={"직선 y가 0인 경로의 퍼텐셜. 현재 높이 " + fmt(value)}
+      aria-label={"직선 y가 0인 경로의 포텐셜. 현재 높이 " + fmt(value)}
     >
       <path
         d="M64 8V90H390 M64 15H348 M64 45H348 M64 75H348"
@@ -185,7 +185,7 @@ export function PotentialField() {
   }
 
   return (
-    <figure className="field" aria-label="점 로봇의 가상 퍼텐셜 필드 실습">
+    <figure className="field" aria-label="점 로봇의 가상 포텐셜 필드 실습">
       <figcaption>통로를 지나 목표까지 갈 수 있을까요?</figcaption>
       <div className="settings">
         {[
@@ -420,7 +420,7 @@ export function PotentialField() {
               <dd>{distance.toFixed(6)}</dd>
             </div>
             <div>
-              <dt>퍼텐셜 P</dt>
+              <dt>포텐셜 P</dt>
               <dd>{fmt(here.potential)}</dd>
             </div>
           </dl>
@@ -450,7 +450,7 @@ export function PotentialField() {
       </div>
       {goalY === 0 && (
         <div className="section">
-          <strong>직선 y = 0을 따라 본 퍼텐셜</strong>
+          <strong>직선 y = 0을 따라 본 포텐셜</strong>
           <Profile gap={gap} x={q[0]} />
         </div>
       )}

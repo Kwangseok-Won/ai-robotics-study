@@ -19,6 +19,14 @@ const sensors = () => import("./mj-sensors")
 // Only load the selected experiment and its dependencies on demand.
 export const experiments = {
   autoware: () => import("./mj-car"),
+  "arm-triangles": () => import("./mj-triangles"),
+  triangulation: () => import("./mj-triangulation"),
+  "small-rotations": () => import("./mj-gyro"),
+  "harmonic-potential": () => import("./mj-harmonic"),
+  "sensor-angles": () => import("./mj-tilt"),
+  "great-circle": () => import("./mj-two-turns"),
+  vibration: () => import("./mj-vibration"),
+  "heat-and-waves": () => import("./mj-cable"),
   "lagrangian-mechanics": () => import("./mj-lagrangian"),
   "hamiltonian-mechanics": () => import("./mj-hamiltonian"),
   "eulerian-path": () => import("./mj-routes"),
@@ -30,6 +38,7 @@ export const experiments = {
   "configuration-space-topology": planning,
   "grid-search-heuristics": planning,
   "friction-cone": () => import("./mj-friction"),
+  manipulation: () => import("./mj-manipulation"),
   "lqr-mpc": hinge,
   "mujoco-mpc": () => import("./mjpc-sampling"),
   "mppi-rollout": () => import("./mj-rollout"),

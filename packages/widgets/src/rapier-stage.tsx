@@ -1,0 +1,178 @@
+"use client"
+
+/**
+ * The picture and the clock of an experiment in the physics engine Rapier. The world moves in
+ * fixed steps, so a run gives the same numbers on every device and in the tests.
+ */
+
+import { useRef, useState, type ReactNode, type RefObject } from "react"
+import { Canvas, useFrame } from "@react-three/fiber"
+import {
+  CuboidCollider,
+  Physics,
+  RigidBody,
+  useRapier,
+  type RapierRigidBody,
+} from "@react-three/rapier"
+import type { DirectionalLight, Group } from "three"
+import { webGLAvailable } from "./webgl"
+
+type Vec3 = [number, number, number]
+
+/** Seconds of the experiment per physics step. */
+export const TIME_STEP = 1 / 240
+
+function Clock({ running, rate }: { running: boolean; rate: number }) {
+  const { step } = useRapier()
+  // After a pause of the browser the first frame is long: do not jump ahead.
+  useFrame((_, delta) => {
+    if (running) step(Math.min(delta, 0.05) * rate)
+  })
+  return null
+}
+
+interface WorldProps {
+  /** A new number starts again from the first state. */
+  run: number
+  running: boolean
+  /** Seconds of the experiment per second on the clock. */
+  rate?: number
+  children: ReactNode
+}
+
+/**
+ * A world that this file steps by hand: `paused` stops the clock of the library. The last two
+ * settings make the contacts stiffer than in a game: a body at rest sinks 0.03 mm, not 1.3 mm.
+ *
+ * Put the carried body before its supports among the children. In 0.19.2 the engine keeps old
+ * contact points on the body that was created later, so a stick that slides slowly over an older
+ * finger would keep its first contact point.
+ */
+export function RapierWorld({ run, running, rate = 1, children }: WorldProps) {
+  return (
+    <Physics
+      key={run}
+      paused
+      timeStep={TIME_STEP}
+      numSolverIterations={8}
+      interpolate={false}
+      allowedLinearError={1e-5}
+      contactNaturalFrequency={120}
+    >
+      <Clock running={running} rate={rate} />
+      {children}
+    </Physics>
+  )
+}
+
+/** The ground at the height `y`, `2 * half` metres wide. */
+export function Floor({
+  y,
+  half = 4,
+  friction,
+}: {
+  y: number
+  half?: number
+  friction: number
+}) {
+  return (
+    <RigidBody type="fixed" colliders={false} position={[0, y - 0.05, 0]}>
+      <CuboidCollider args={[half, 0.05, half]} friction={friction} />
+      <mesh receiveShadow>
+        <boxGeometry args={[2 * half, 0.1, 2 * half]} />
+        <meshStandardMaterial color="#d5e0e9" />
+      </mesh>
+    </RigidBody>
+  )
+}
+
+interface View {
+  camera: Vec3
+  /** The point in the middle of the picture. */
+  target: Vec3
+  /** Position of the lamp and half the width that its shadows cover. */
+  light: { position: Vec3; reach: number }
+  /** Camera and lamp move with this body along x. */
+  follow?: RefObject<RapierRigidBody | null>
+}
+
+/** Comes after the clock in the tree, so it sees the bodies where the last step put them. */
+function Lamp({ camera, light, follow }: View) {
+  const group = useRef<Group>(null)
+  useFrame((state) => {
+    const x = follow?.current?.translation().x ?? 0
+    state.camera.position.x = camera[0] + x
+    if (group.current) group.current.position.x = x
+  })
+  const aim = (lamp: DirectionalLight | null) => {
+    if (lamp && group.current) group.current.add(lamp.target)
+  }
+  return (
+    <group ref={group}>
+      <directionalLight
+        ref={aim}
+        castShadow
+        position={light.position}
+        intensity={2.4}
+        shadow-mapSize={[1024, 1024]}
+        shadow-camera-left={-light.reach}
+        shadow-camera-right={light.reach}
+        shadow-camera-top={light.reach}
+        shadow-camera-bottom={-light.reach}
+      />
+    </group>
+  )
+}
+
+export function RapierStage({
+  label,
+  children,
+  run,
+  running,
+  rate,
+  ...view
+}: WorldProps & View & { /** For screen readers. */ label: string }) {
+  const [available, setAvailable] = useState(webGLAvailable)
+  if (!available)
+    return (
+      <p role="status">
+        이 브라우저에서 WebGL 2를 사용할 수 없어서 실험을 그릴 수 없습니다.
+      </p>
+    )
+  const { camera, target } = view
+  const distance = Math.hypot(...camera.map((v, i) => v - target[i]!))
+  return (
+    <div className="stage" role="img" aria-label={label}>
+      <Canvas
+        shadows
+        frameloop={running ? "always" : "demand"}
+        dpr={[1, 2]}
+        camera={{ position: camera, fov: 35, near: 0.05, far: 20 }}
+        onCreated={({ gl, camera: eye }) => {
+          eye.lookAt(...target)
+          gl.domElement.addEventListener(
+            "webglcontextlost",
+            () => setAvailable(false),
+            { once: true }
+          )
+        }}
+      >
+        <color attach="background" args={["#eef4f8"]} />
+        <fog attach="fog" args={["#eef4f8", 1.3 * distance, 3.2 * distance]} />
+        <hemisphereLight args={["#ffffff", "#b8c7d3", 1.9]} />
+        <RapierWorld run={run} running={running} rate={rate}>
+          {children}
+          <Lamp {...view} />
+        </RapierWorld>
+      </Canvas>
+      <style jsx>{`
+        .stage {
+          height: clamp(13rem, 60cqi, 22rem);
+          overflow: hidden;
+          border: 1px solid var(--fr-border);
+          border-radius: 0.5rem;
+        }
+      `}</style>
+    </div>
+  )
+}

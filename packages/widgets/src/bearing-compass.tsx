@@ -58,7 +58,7 @@ export function BearingCompass() {
           viewBox="0 0 340 340"
           width="100%"
           role="img"
-          aria-label={`나침반 방위각 ${bearing}도는 월드 각도 ${angle}도입니다. 표지는 ${place(target)} m에 있습니다.`}
+          aria-label={`나침반 방위각 ${bearing}도는 월드 각도 ${angle}도입니다. 랜드마크는 ${place(target)} m에 있습니다.`}
         >
           <circle
             className="rim"
@@ -122,7 +122,7 @@ export function BearingCompass() {
                 <td>{minus(`${angle}°`)}</td>
               </tr>
               <tr>
-                <th scope="row">표지의 (x, y)</th>
+                <th scope="row">랜드마크의 (x, y)</th>
                 <td>{place(target)} m</td>
               </tr>
               {raw && (

@@ -1,6 +1,6 @@
 <svg xmlns="http://www.w3.org/2000/svg" role="img" aria-labelledby="title desc" width="480" height="340" viewBox="0 0 480 340">
-  <title id="title">로봇과 표지 B의 위치 오차가 연결되는 이유</title>
-  <desc id="desc">첫 이동 오차가 복귀한 로봇과 표지 B의 위치에 함께 남습니다. A를 다시 보니 예상보다 1 m 가깝습니다. 로봇은 오른쪽으로 0.5 m, A는 왼쪽으로 0.25 m, B는 오른쪽으로 0.25 m 보정됩니다.</desc>
+  <title id="title">로봇과 랜드마크 B의 위치 오차가 연결되는 이유</title>
+  <desc id="desc">첫 이동 오차가 복귀한 로봇과 랜드마크 B의 위치에 함께 남습니다. A를 다시 보니 예상보다 1 m 가깝습니다. 로봇은 오른쪽으로 0.5 m, A는 왼쪽으로 0.25 m, B는 오른쪽으로 0.25 m 보정됩니다.</desc>
   <rect width="480" height="340" fill="#fff"/>
   <g font-family="Noto Sans CJK KR, sans-serif" font-size="17" text-anchor="middle" fill="#172e42">
     <rect x="8" y="8" width="464" height="132" rx="10" fill="#eef5fa"/>
@@ -11,7 +11,7 @@
     <path d="M276 55L345.35 79.97" fill="none" stroke="#ae4b04" stroke-width="2.5"/>
     <path d="M343.28 73.91L351 82L339.9 83.32Z" fill="#ae4b04"/>
     <text x="123" y="101" fill="#195db2" font-size="18" font-weight="700">돌아온 로봇</text>
-    <text x="357" y="101" fill="#00735d" font-size="18" font-weight="700">표지 B</text>
+    <text x="357" y="101" fill="#00735d" font-size="18" font-weight="700">랜드마크 B</text>
     <text x="123" y="126">첫 이동 오차 + 후진 오차</text>
     <text x="357" y="126">첫 이동 오차 + B 측정 오차</text>
     <text x="240" y="171" font-size="18" font-weight="700">A를 다시 보니 예상보다 1 m 가깝습니다.</text>

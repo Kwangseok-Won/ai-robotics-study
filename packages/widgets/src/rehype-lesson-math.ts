@@ -42,6 +42,12 @@ export function withLessonMath(render: Transform): Transform {
         tex: text.value.replace(/\r?\n$/, ""),
         interactive: !ancestors.some(isControl),
       })
+      // MathJax puts a space before the digit, so that atan2(y, x) reads as the
+      // arctangent of 2(y, x). As text, the name stays in one piece.
+      text.value = text.value.replace(
+        /\\operatorname\{([a-z]+\d+)\}/gi,
+        "\\operatorname{\\text{$1}}"
+      )
       return SKIP
     })
 

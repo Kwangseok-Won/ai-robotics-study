@@ -5,7 +5,7 @@ import { slamDefault, slamUpdate } from "@workspace/kinematics"
 import { svgNum } from "./svg-number"
 
 const steps = ["A 발견", "B 발견", "A 재관측"]
-const names = ["로봇", "표지 A", "표지 B"]
+const names = ["로봇", "랜드마크 A", "랜드마크 B"]
 const colors = ["var(--blue)", "var(--amber)", "var(--green)"]
 const sliders = [
   { key: "z", label: "다시 잰 A의 상대 위치 z", min: 2.5, max: 5.5 },
@@ -42,7 +42,7 @@ export function SlamLab() {
   return (
     <section className="slam not-prose" aria-label="SLAM 실습">
       <div className="top">
-        <strong>두 표지가 있는 복도</strong>
+        <strong>두 랜드마크가 있는 복도</strong>
         <button
           className="reset"
           type="button"
@@ -168,7 +168,7 @@ export function SlamLab() {
           return (
             <g key={name}>
               <text x="52" y={y + 5} textAnchor="end">
-                {name}
+                {name.replace("랜드마크 ", "")}
               </text>
               <line x1="64" x2="434" y1={y} y2={y} stroke="var(--rule)" />
               {x === undefined ? (
@@ -225,7 +225,7 @@ export function SlamLab() {
         </div>
       ) : (
         <p>
-          로봇 위치 {fmt(robot)} m에 관측값 {fmt(reading)} m를 더해 표지의
+          로봇 위치 {fmt(robot)} m에 관측값 {fmt(reading)} m를 더해 랜드마크의
           위치를 구합니다.
         </p>
       )}

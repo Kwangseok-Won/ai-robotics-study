@@ -70,6 +70,14 @@ it("keeps TeX on the outer SVG and assigns a unique drawing to each formula", as
   expect(html).toContain("<style>")
 })
 
+it("keeps the digit of atan2 next to its letters and copies the TeX unchanged", async () => {
+  const html = await lesson("$\\operatorname{atan2}(y,x)$")
+  expect(html).toContain('aria-label="\\operatorname{atan2}(y,x)"')
+  // One text node holds the whole name. Separate nodes get a thin space between them.
+  expect(html).toContain('data-mml-node="mtext"')
+  expect(html).not.toContain('data-mml-node="mn"')
+})
+
 it("avoids extra tab stops in inline math and inside interactive elements", async () => {
   const html = await lesson(
     [

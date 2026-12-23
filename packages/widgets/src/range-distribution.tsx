@@ -532,7 +532,7 @@ export function RangeDistribution() {
             sd={sd}
             curve={curve}
             tangent={tangent}
-            label={`가로축은 위치, 세로축은 표지까지의 거리입니다. 위치의 평균은 ${fmt(mean, 1)} m, 표준편차는 ${fmt(sd, 1)} m입니다. 곡선으로 구한 거리의 평균은 ${fmt(curve.mean, 3)} m, 분산은 ${fmt(curve.variance, 3)} m²입니다. 접선으로 구한 거리의 평균은 ${fmt(tangent.mean, 3)} m, 분산은 ${fmt(tangent.variance, 3)} m²입니다.`}
+            label={`가로축은 위치, 세로축은 랜드마크까지의 거리입니다. 위치의 평균은 ${fmt(mean, 1)} m, 표준편차는 ${fmt(sd, 1)} m입니다. 곡선으로 구한 거리의 평균은 ${fmt(curve.mean, 3)} m, 분산은 ${fmt(curve.variance, 3)} m²입니다. 접선으로 구한 거리의 평균은 ${fmt(tangent.mean, 3)} m, 분산은 ${fmt(tangent.variance, 3)} m²입니다.`}
           />
         </div>
         <div className="readout">

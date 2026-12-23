@@ -23,7 +23,7 @@ const colors = [
 ]
 const controls = [
   { key: "u", label: "이동 거리 u", min: 0, max: 2, step: 0.5 },
-  { key: "z", label: "표지까지 잰 거리 z", min: 0, max: 5, step: 0.25 },
+  { key: "z", label: "랜드마크까지 잰 거리 z", min: 0, max: 5, step: 0.25 },
   {
     key: "sigma",
     label: "센서 오차의 표준편차 σ",
@@ -107,7 +107,7 @@ export function ParticleFilter() {
           1. 이동 전후의 위치
         </text>
         <text x="448" y="20" textAnchor="end" className="muted">
-          표지 위치 5 m
+          랜드마크 위치 5 m
         </text>
         {ticks.map((t) => (
           <g key={t}>
@@ -237,7 +237,7 @@ export function ParticleFilter() {
               <tr>
                 <th>번호</th>
                 <th>위치(m)</th>
-                <th>표지 거리(m)</th>
+                <th>랜드마크 거리(m)</th>
                 <th>가중치</th>
                 <th>개수</th>
               </tr>

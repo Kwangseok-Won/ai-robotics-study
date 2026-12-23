@@ -13,6 +13,15 @@ import { chomp } from "./spatial-chomp"
 import { names } from "./spatial-names"
 import { fisheye } from "./spatial-fisheye"
 import { rollout } from "./spatial-rollout"
+import { manipulation } from "./spatial-manipulation"
+import { triangles } from "./spatial-triangles"
+import { triangulation } from "./spatial-triangulation"
+import { rotations } from "./spatial-rotations"
+import { harmonic } from "./spatial-harmonic"
+import { tilt } from "./spatial-tilt"
+import { globe } from "./spatial-globe"
+import { modes } from "./spatial-modes"
+import { pulse } from "./spatial-pulse"
 import { sensing } from "./spatial-sensing"
 import type { Diagram, Experiment, Point, Tone } from "./spatial-types"
 import { svgCircle, svgNum, svgPoints } from "./svg-number"
@@ -30,6 +39,15 @@ const experiments = {
   chomp,
   "mppi-rollout": rollout,
   "ros2-names": names,
+  manipulation,
+  "arm-triangles": triangles,
+  triangulation,
+  "small-rotations": rotations,
+  "harmonic-potential": harmonic,
+  "sensor-angles": tilt,
+  "great-circle": globe,
+  vibration: modes,
+  "heat-and-waves": pulse,
   "fisheye-lens": fisheye,
 }
 export type SpatialLesson = keyof typeof experiments
@@ -173,6 +191,10 @@ function Lesson({
         />
       }
       planNote="북쪽(N)이 위, 동쪽(E)이 오른쪽입니다. 높이는 3D에서 확인하세요."
+      globeNote={
+        frame.earth &&
+        "같은 경로를 실제 지구 위에 그렸습니다. 드래그로 지구를 돌리고, 값을 바꾸면 선이 어디로 가는지 보세요."
+      }
     >
       <label className={styles.controls}>
         <span>{control}</span>
@@ -231,9 +253,18 @@ function Lesson({
       </div>
       <EarthPosition xyz={[x, y, z]} digits={4} />
       <div className={styles.note}>
-        같은 점을 작업장 기준(ENU)과 지구 중심 기준(ECEF)으로 표시합니다.
-        CesiumJS의 <b>지구 전체</b>에서 가상 작업장의 원점(동경 127°, 북위 37°,
-        WGS84 타원체 높이 0 m)을 찾으세요.
+        같은 점을 작업장 기준(ENU)과 지구 중심 기준(ECEF)으로 표시합니다.{" "}
+        {frame.earth ? (
+          <>
+            CesiumJS의 <b>지구 전체</b>에서는 같은 경로가 실제 지구 위에
+            나타납니다.
+          </>
+        ) : (
+          <>
+            CesiumJS의 <b>지구 전체</b>에서 가상 작업장의 원점(동경 127°, 북위
+            37°, WGS84 타원체 높이 0 m)을 찾으세요.
+          </>
+        )}
       </div>
     </TwinPanel>
   )

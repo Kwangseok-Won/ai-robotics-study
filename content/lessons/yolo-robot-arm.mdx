@@ -429,7 +429,7 @@ $L_1 > L_2$이면 닿는 점의 집합(workspace)은 안쪽 반지름 $L_1 - L_2
 <TextbookFigure number="6.1" />
 
 **그림 6.1(b).** 밑동에서 목표점까지 직선을 그으면 두 링크와 함께 삼각형이 생깁니다. 수평인 $+x$축에서 목표점 방향까지 잰 각이 $\gamma$입니다.
-$\beta$는 joint 2에서 두 링크가 이루는 안쪽 각이고, $\alpha$는 joint 1에서 링크 1과 목표점 방향이 이루는 각입니다. 두 링크와 점선이 만든 삼각형에 코사인 법칙을 적용합니다.
+$\beta$는 joint 2에서 두 링크가 이루는 안쪽 각이고, $\alpha$는 joint 1에서 링크 1과 목표점 방향이 이루는 각입니다. 두 링크와 점선이 만든 삼각형에 코사인 법칙을 적용합니다. 식이 어디에서 나오는지는 [삼각형으로 joint 각도 구하기 수업](/lessons/arm-triangles#three-sides)에서 확인합니다.
 여기서 $\sqrt{x^2+y^2}$는 밑동에서 목표점까지의 거리입니다. $\cos^{-1}$은 괄호 속 값이 코사인이 되는 각을 0에서 $\pi$ 사이에서 찾는 함수입니다.
 
 $$
@@ -494,8 +494,8 @@ $L_1 + L_2 = 0.54$ m보다 커서 해가 없습니다.
 ### Newton-Raphson으로 다시 풀기: 6.2절
 
 [6.2절](https://hades.mech.northwestern.edu/images/7/7f/MR.pdf#page=244)(226\~232쪽)은 역기구학 식에 analytic solution이 없을 때 쓰는 반복 수치 방법입니다.
-교재는 analytic solution이 있어도 정확도를 높이려고 수치 방법을 쓰고, 그때 analytic solution을 초기 추정으로 쓴다고 설명합니다(226쪽).
-$x_d = f(\theta)$를 초기 추정 $\theta^0$ 근처에서 1차 근사하고(식 (6.3)), 자코비안(Jacobian)의 pseudoinverse로 $\theta$를 고칩니다([230쪽](https://hades.mech.northwestern.edu/images/7/7f/MR.pdf#page=248)).
+교재는 analytic solution이 있어도 정확도를 높이려고 수치 방법을 쓰고, 그때 analytic solution을 초기값으로 쓴다고 설명합니다(226쪽).
+$x_d = f(\theta)$를 초기값 $\theta^0$ 근처에서 1차 근사하고(식 (6.3)), 자코비안(Jacobian)의 pseudoinverse로 $\theta$를 고칩니다([230쪽](https://hades.mech.northwestern.edu/images/7/7f/MR.pdf#page=248)).
 
 $$
 \Delta\theta = J^{\dagger}(\theta^0)\big(x_d - f(\theta^0)\big) \tag{6.6}
@@ -518,7 +518,7 @@ Modern Robotics 라이브러리의 `IKinSpace`가 이 형식입니다.
 이 팔의 $J_s$는 joint마다 한 열씩 있는 $6\times4$ 행렬입니다. $4\times6$ 행렬 $J_s^\dagger$를 여섯 성분의 오차에 곱하면 네 joint에 더할 값이 하나씩 나옵니다.
 목표 자세 $T_{sd}$에서 아래첨자 $d$는 목표(desired)를 뜻합니다. 이 행렬에 목표점 $p$와 방향 $\phi$를 함께 담습니다.
 apple의 목표 $T_{sd}$를 주고 $\theta^0 = (0, 90^\circ, 0, 0)$에서 시작하면 위의 righty 해에 도착합니다.
-교재는 이 방법이 초기 추정에 가장 가까운 해로 가는 경향이 있고, 해마다 basin of attraction이 있다고 볼 수 있다고 설명합니다(229쪽).
+교재는 이 방법이 초기값에 가장 가까운 해로 가는 경향이 있고, 해마다 basin of attraction이 있다고 볼 수 있다고 설명합니다(229쪽).
 $\theta^0$의 $\theta_2 = 90^\circ$가 righty 쪽에 있습니다.
 강의 사이트의 [대본](https://modernrobotics.northwestern.edu/nu-gm-book-resource/6-2-numerical-inverse-kinematics-part-2-of-2/)에 따르면 [6.2 Part 2 영상](https://youtu.be/24cXvgQl-nk)도 joint 4개인 RRRP 팔로 이 방법을 보여 주고, 4번 반복해서 수렴합니다.
 아래 그림은 이 수업의 팔로 같은 계산을 한 번씩 보여 줍니다. 탁자를 위에서 본 모습이고, 원 안의 숫자는 joint의 번호입니다. 표에서는 한 줄이 반복 한 번의 결과입니다.

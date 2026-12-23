@@ -12,8 +12,8 @@
     "and_chr >= 111"
   ],
   "scripts": {
-    "dev": "node ../../tools/search/build.mjs public && node ../../packages/widgets/scripts/copy-opennav.mjs public && node ../../packages/widgets/scripts/copy-mujoco.mjs public && node ../../packages/widgets/scripts/copy-pyodide.mjs public && node ../../packages/widgets/scripts/build-geolite.mjs public && node ../../packages/widgets/scripts/build-twin.mjs public && next dev",
-    "build": "node ../../tools/search/build.mjs public && node ../../packages/widgets/scripts/copy-opennav.mjs public && node ../../packages/widgets/scripts/copy-mujoco.mjs public && node ../../packages/widgets/scripts/copy-pyodide.mjs public && node ../../packages/widgets/scripts/build-geolite.mjs public && node ../../packages/widgets/scripts/build-twin.mjs public && next build",
+    "dev": "node ../../tools/search/build.mjs public && node ../../packages/widgets/scripts/copy-opennav.mjs public && node ../../packages/widgets/scripts/copy-mujoco.mjs public && node ../../packages/widgets/scripts/copy-rapier.mjs public && node ../../packages/widgets/scripts/copy-pyodide.mjs public && node ../../packages/widgets/scripts/build-geolite.mjs public && node ../../packages/widgets/scripts/build-twin.mjs public && next dev",
+    "build": "node ../../tools/search/build.mjs public && node ../../packages/widgets/scripts/copy-opennav.mjs public && node ../../packages/widgets/scripts/copy-mujoco.mjs public && node ../../packages/widgets/scripts/copy-rapier.mjs public && node ../../packages/widgets/scripts/copy-pyodide.mjs public && node ../../packages/widgets/scripts/build-geolite.mjs public && node ../../packages/widgets/scripts/build-twin.mjs public && next build",
     "start": "next start",
     "lint": "eslint",
     "format": "prettier --write \"**/*.{ts,tsx}\"",

@@ -2,8 +2,10 @@ import { describe, expect, it } from "vitest"
 import reference from "../fixtures/lagrangian.json"
 import {
   GRAVITY,
+  angularMomenta,
   detourAction,
   detourSlope,
+  foldArm,
   gravityTorque,
   handMass,
   jointTorque,
@@ -538,5 +540,108 @@ describe("numbers quoted in the lesson", () => {
           linkMomentum(speed, oneLink)
         ).toFixed(2)
       ).toBe("7.94")
+  })
+})
+
+describe("an arm that folds on the table", () => {
+  const steps = 400
+  const quarters = <T>(samples: readonly T[]) =>
+    [0, 1, 2, 3, 4].map((i) => samples[(i * steps) / 4]!)
+  const sum = ([first, second]: Pair) => first + second
+  const print = (values: readonly number[]) =>
+    values.map((value) => value.toFixed(2).replace("-0.00", "0.00"))
+
+  it.each(reference.folds)(
+    "with $masses kg and $lengths m agrees with ForwardDynamics and InverseDynamics",
+    (row) => {
+      const arm = {
+        masses: row.masses,
+        lengths: row.lengths,
+      } as unknown as Arm
+      const momentum = sum(
+        angularMomenta([0, 0], [row.start, row.elbowSpeed], arm)
+      )
+      const off = foldArm({ momentum }, row.elbowSpeed, steps, arm)
+      quarters(off).forEach((sample, i) => {
+        expect(sample.theta[0]).toBeCloseTo(row.q1[i]!, 8)
+        expect(sample.speed[0]).toBeCloseTo(row.w1[i]!, 9)
+        expect(sample.momenta[0]).toBeCloseTo(row.off[0]![i]!, 9)
+        expect(sample.momenta[1]).toBeCloseTo(row.off[1]![i]!, 9)
+        expect(sum(sample.momenta)).toBeCloseTo(momentum, 12)
+        expect(sample.torque).toBe(0)
+      })
+      const held = foldArm({ held: row.start }, row.elbowSpeed, steps, arm)
+      quarters(held).forEach((sample, i) => {
+        expect(sample.theta[0]).toBeCloseTo(row.start * sample.t, 12)
+        expect(sample.momenta[0]).toBeCloseTo(row.held[0]![i]!, 9)
+        expect(sample.momenta[1]).toBeCloseTo(row.held[1]![i]!, 9)
+        expect(sample.torque).toBeCloseTo(row.torque[i]!, 9)
+      })
+      // The push of motor 1, added up over the time, is the change of the momentum.
+      expect(sum(held.at(-1)!.momenta) - momentum).toBeCloseTo(row.push, 9)
+    }
+  )
+
+  it("holds as sum what the kinetic energy gives as slope over the speed of joint 1", () => {
+    for (const { arm, theta, speed } of arms) {
+      const d = 1e-4
+      const energy = (change: number) =>
+        kineticEnergy(theta, [speed[0] + change, speed[1]], arm)
+      expect(sum(angularMomenta(theta, speed, arm))).toBeCloseTo(
+        (energy(d) - energy(-d)) / (2 * d),
+        7
+      )
+    }
+  })
+
+  it("speeds joint 1 up from 0.40 to 4.00 rad/s when motor 1 is off", () => {
+    const run = foldArm({ momentum: 4 }, 1, 180, unitArm)
+    const [start, middle, end] = [run[0]!, run[90]!, run[180]!]
+    expect(print([start, middle, end].map((s) => s.speed[0]))).toEqual([
+      "0.40",
+      "1.00",
+      "4.00",
+    ])
+    expect(print(start.momenta)).toEqual(["0.40", "3.60"])
+    expect(print(middle.momenta)).toEqual(["1.00", "3.00"])
+    expect(print(end.momenta)).toEqual(["4.00", "0.00"])
+    expect((end.theta[0] / DEG).toFixed(0)).toBe("272")
+    expect(end.theta[0]).toBeCloseTo(
+      -Math.PI / 2 + (4.5 * Math.PI) / Math.sqrt(5),
+      9
+    )
+    // Motor 2 does work, so the energy does not stay.
+    const energy = ({ theta, speed }: typeof start) =>
+      kineticEnergy(theta, speed, unitArm)
+    expect(print([start, middle, end].map(energy))).toEqual([
+      "1.70",
+      "3.00",
+      "8.50",
+    ])
+  })
+
+  it("needs -3.00 N m from motor 1 at 90 degrees to hold 1 rad/s", () => {
+    const run = foldArm({ held: 1 }, 1, 180, unitArm)
+    const [start, middle, end] = [run[0]!, run[90]!, run[180]!]
+    expect(print([start, middle, end].map((s) => sum(s.momenta)))).toEqual([
+      "7.00",
+      "4.00",
+      "1.00",
+    ])
+    expect(run.every((s) => Math.abs(s.momenta[0] - 1) < 1e-12)).toBe(true)
+    expect(middle.torque.toFixed(2)).toBe("-3.00")
+    // The elbow turns 1 rad in 1 s: the slope of the momentum over the angle is the torque.
+    for (let i = 1; i < 180; i++) {
+      const rise = sum(run[i + 1]!.momenta) - sum(run[i - 1]!.momenta)
+      expect(rise / (2 * DEG)).toBeCloseTo(run[i]!.torque, 3)
+    }
+    // The torque of the first exercise of the lesson.
+    expect(jointTorque([0, Math.PI / 2], [1, 1], [0, 0], unitArm, 0)[0]).toBe(
+      velocityTorque(Math.PI / 2, [1, 1], unitArm).total[0]
+    )
+    expect(middle.torque).toBeCloseTo(
+      velocityTorque(Math.PI / 2, [1, 1], unitArm).total[0],
+      12
+    )
   })
 })

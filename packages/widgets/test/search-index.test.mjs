@@ -157,7 +157,7 @@ it("indexes lesson prose, glossary tables, citations and example code", () => {
   expect(pages.get("chomp#two-costs")?.text).toContain(
     "출발점과 목표 사이에 고무줄을 걸고"
   )
-  expect(pages.get("chomp#hill")?.text).toContain("지역 최솟값(local minimum)")
+  expect(pages.get("chomp#hill")?.text).toContain("국소 최소점(local minimum)")
   expect(pages.get("chomp#moveit-parameters")?.text).toContain(
     "No input trajectory specified"
   )
@@ -174,6 +174,87 @@ it("indexes lesson prose, glossary tables, citations and example code", () => {
   expect(pages.get("ros2-names#frame-names")?.text).toContain("frame_prefix")
   expect(pages.get("ros2-names#rep-144")?.text).toContain(
     "wavefront_planner_launch"
+  )
+  expect(pages.get("manipulation#stick-slip")?.text).toContain(
+    "스틱슬립(stick-slip)"
+  )
+  expect(pages.get("manipulation#inertial-force")?.text).toContain(
+    "동적 파지(dynamic grasp)"
+  )
+  expect(pages.get("manipulation#readme-errors")?.text).toContain(
+    "CuboidCollider"
+  )
+  expect(pages.get("arm-triangles#three-sides")?.text).toContain(
+    "컵의 방향은 세 변 어디에도 들어 있지 않습니다"
+  )
+  expect(pages.get("arm-triangles#arcsin-trap")?.text).toContain(
+    "틀린 식이 시험을 통과한 것입니다"
+  )
+  expect(pages.get("arm-triangles#mujoco-two-postures")?.text).toContain(
+    "어느 쪽을 쓸 수 있는지는 주변이 정합니다"
+  )
+  expect(pages.get("triangulation#two-bearings-distance")?.text).toContain(
+    "기둥이 열 배 멀어지면 오차는 약 백 배가 됩니다"
+  )
+  expect(pages.get("triangulation#ranges-to-landmarks")?.text).toContain(
+    "거리 두 개로는 후보가 둘 남습니다"
+  )
+  expect(pages.get("triangulation#lost-digits")?.text).toContain(
+    "거의 같은 두 수를 빼면 앞자리는 지워지고 끝자리만 남습니다"
+  )
+  expect(pages.get("small-rotations#hypotenuse")?.text).toContain(
+    "새 화살표는 이 삼각형의 빗변입니다"
+  )
+  expect(pages.get("small-rotations#one-percent-angles")?.text).toContain(
+    "오차가 1 %를 넘는 각도는 근사마다 다릅니다"
+  )
+  expect(pages.get("small-rotations#chord-for-arc")?.text).toContain(
+    "실제로 이동한 직선 거리는 호의 양 끝을 잇는 현이고 호보다 짧습니다"
+  )
+  expect(pages.get("harmonic-potential#laplace-equation")?.text).toContain(
+    "라플라스 방정식(Laplace's equation)"
+  )
+  expect(pages.get("harmonic-potential#float-limits")?.text).toContain(
+    "반올림 오차(rounding error)"
+  )
+  expect(pages.get("harmonic-potential#hitting-probability")?.text).toContain(
+    "랜덤 워크(random walk)"
+  )
+  expect(pages.get("sensor-angles#tilt-from-accelerometer")?.text).toContain(
+    "평지에서는 0.57°가 틀리고"
+  )
+  expect(pages.get("sensor-angles#short-arrow")?.text).toContain(
+    "atan2는 받은 두 수의 방향을 정확히 돌려줍니다"
+  )
+  expect(pages.get("sensor-angles#arrow-mean")?.text).toContain(
+    "세로 성분끼리 평균을 내면 화살표 하나가 나옵니다"
+  )
+  expect(pages.get("great-circle#bearing-along-shortest-path")?.text).toContain(
+    "방위각 92.16°를 끝까지 지키는 길은 10402.69 km"
+  )
+  expect(pages.get("great-circle#formulas-that-fail-nearby")?.text).toContain(
+    "6.7 cm보다 짧으면"
+  )
+  expect(pages.get("great-circle#two-rotations-as-one")?.text).toContain(
+    "새 축에 있는 꼭짓점의 각은"
+  )
+  expect(pages.get("vibration#two-part-command")?.text).toContain(
+    "이 방법을 input shaping이라고 합니다"
+  )
+  expect(pages.get("vibration#damping-ratio")?.text).toContain(
+    "감쇠비(damping ratio)"
+  )
+  expect(pages.get("vibration#modes-as-eigenvectors")?.text).toContain(
+    "v는 A의 고유벡터이고"
+  )
+  expect(pages.get("heat-and-waves#same-bump-two-rules")?.text).toContain(
+    "파동은 높이 0.500인 상자 두 개로 갈라져"
+  )
+  expect(pages.get("heat-and-waves#thermal-pad-thickness")?.text).toContain(
+    "두께는 두 배인데 시간은 네 배입니다"
+  )
+  expect(pages.get("heat-and-waves#step-size-limit")?.text).toContain(
+    "한계를 0.01만 넘어도 계산이 터집니다"
   )
   expect(pages.get("fisheye-lens#bend-the-light")?.text).toContain(
     "맨 앞의 유리가 비스듬히 온 빛을 가운데 쪽으로 꺾고"

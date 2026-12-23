@@ -1,4 +1,4 @@
-% From packages/kinematics: octave-cli --quiet fixtures/make_chomp_fixtures.m
+% From the root folder: octave-cli --quiet packages/kinematics/fixtures/make_chomp_fixtures.m
 %
 % Reference values for src/chomp.ts, worked out another way:
 %   - all sums over a path as products with difference matrices, the gradient by the chain
@@ -249,7 +249,8 @@ function least = arm_clearance(q, w)
   end
 end
 
-addpath(fullfile(pwd, '../../third_party/modern-robotics/matlab'));
+here = fileparts(mfilename('fullpath'));
+addpath(fullfile(here, '..', '..', '..', 'third_party', 'modern-robotics', 'matlab'));
 
 floor_ = struct('start', [1 0], 'goal', [8.1 0], 'epsilon', 0.5, 'lambda', 0.02);
 two = floor_;
@@ -330,6 +331,6 @@ out{end + 1} = sprintf('"threePoints": [\n    %s\n  ]', strjoin(lines, sprintf('
 assert(check_gradient(paths{4}(1:30, :), arm, @arm_cost) < 1e-7);
 out{end + 1} = sprintf('"arm": {"values": %s, "fifth": %s}', rows_json(table), rows_json(paths{6} * 180 / pi));
 
-file = fopen('fixtures/chomp.json', 'w');
+file = fopen(fullfile(here, 'chomp.json'), 'wb');
 fprintf(file, '{\n  %s\n}\n', strjoin(out, sprintf(',\n  ')));
 fclose(file);

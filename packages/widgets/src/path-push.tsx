@@ -234,7 +234,7 @@ export function PathPush() {
               { tone: "tangent", label: `장애물 비용 ${fmt(now.obstacle)}` },
               {
                 tone: "accent",
-                label: `매끄러움 비용 ${fmt(lambda * now.smooth)}`,
+                label: `부드러움 비용 ${fmt(lambda * now.smooth)}`,
               },
             ]}
           />
