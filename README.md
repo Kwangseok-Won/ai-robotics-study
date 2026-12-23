@@ -1,6 +1,6 @@
 # AI 로보틱스 학습 저장소
 
-Modern Robotics(Northwestern University)와 Deep Learning(deeplearningbook.org)을 따라가는 입문자용 학습 노트입니다. 41개 수업에서 로봇 모형을 움직이고 브라우저에서 Python과 NumPy로 직접 계산할 수 있습니다. 같은 주제의 GNU Octave와 Scilab 예제도 제공합니다.
+Modern Robotics(Northwestern University)와 Deep Learning(deeplearningbook.org)을 따라가는 입문자용 학습 노트입니다. 43개 수업에서 로봇 모형을 움직이고 브라우저에서 Python과 NumPy로 직접 계산할 수 있습니다. 같은 주제의 GNU Octave와 Scilab 예제도 제공합니다.
 
 - GitHub: https://github.com/Kwangseok-Won/ai-robotics-study
 - 휴대폰에서 보기: https://kwangseok-won.github.io/ai-robotics-study/ (1.1절)
@@ -36,7 +36,7 @@ Modern Robotics(Northwestern University)와 Deep Learning(deeplearningbook.org)�
 - YOLO 객체 검출(object detection)과 로봇 팔의 역기구학(inverse kinematics): `content/lessons/yolo-robot-arm.mdx`
 - [행렬식과 그레이디언트](content/lessons/determinant-gradient.mdx)에서는 같은 점에서의 예측과 실제 변화, 2R 팔이 만들 수 있는 속도를 비교합니다.
 - [노름과 확률](content/lessons/norm-softmax.mdx)에서는 거리의 세 기준과 분류 점수의 해석을 살피고 센서 관측을 지도에 반영합니다.
-- 41개 수업의 본문에서 **MuJoCo 불러오기**를 누르면 WebAssembly 엔진이 실행됩니다. [3R 실습](content/lessons/mujoco-wasm.mdx)에서는 세 joint의 목표 각도를 바꿉니다. [YOLO 수업](https://kwangseok-won.github.io/ai-robotics-study/docusaurus/lessons/yolo-robot-arm/#mobile-rrrp-arm)에서는 저장한 검출 결과로 RRRP 팔을 움직입니다. 나머지 실습에서는 회전, 센서 관측, 충돌, 마찰과 제어를 수업의 계산과 비교합니다.
+- 43개 수업의 본문에서 **MuJoCo 불러오기**를 누르면 WebAssembly 엔진이 실행됩니다. [3R 실습](content/lessons/mujoco-wasm.mdx)에서는 세 joint의 목표 각도를 바꿉니다. [YOLO 수업](https://kwangseok-won.github.io/ai-robotics-study/docusaurus/lessons/yolo-robot-arm/#mobile-rrrp-arm)에서는 저장한 검출 결과로 RRRP 팔을 움직입니다. 나머지 실습에서는 회전, 센서 관측, 충돌, 마찰과 제어를 수업의 계산과 비교합니다.
 - [Riccati 방정식 실습](content/lessons/riccati.mdx)은 접선의 기울기에서 출발합니다. Brown 대학교의 예제에서 분모가 처음 0이 될 때 해가 어떻게 변하는지 확인합니다. 종료까지 남은 시간에 따라 제어 이득이 달라지는 이유를 살펴보고, MuJoCo로 회전 joint의 움직임을 확인합니다.
 - [극좌표 실습](content/lessons/polar-coordinates.mdx)에서는 센서가 읽은 거리와 방향을 월드 좌표로 바꾸고, 로봇의 광선이 벽에 닿는 범위를 찾습니다.
 - [원통좌표 실습](content/lessons/cylindrical-coordinates.mdx)에서는 반지름, 각도, 높이를 하나씩 고정해 좌표면을 살펴보고 MuJoCo로 RPP 로봇 팔의 속력을 측정합니다.
@@ -50,6 +50,8 @@ Modern Robotics(Northwestern University)와 Deep Learning(deeplearningbook.org)�
 - [오일러 경로와 해밀턴 경로로 순찰 길 정하기](content/lessons/eulerian-path.mdx)에서는 모든 복도를 지나 출발점으로 돌아오는 가장 짧은 길과 바닥의 모든 칸을 한 번씩 지나는 청소 길을 그립니다.
 - [오일러 관점과 라그랑주 관점으로 흐름 읽기](content/lessons/flow-descriptions.mdx)에서는 고정된 센서와 함께 움직이는 센서가 같은 흐름을 왜 다르게 읽는지 비교합니다.
 - [CHOMP로 장애물에 부딪히는 경로 고치기](content/lessons/chomp.mdx)에서는 처음 경로를 장애물 밖으로 밀어내고, 멈춘 경로를 빼내는 방법을 찾습니다. MoveIt 2의 실제 기록과도 비교합니다.
+- [계획을 많이 비교할수록 막대가 덜 쓰러질까요?](content/lessons/mppi-rollout.mdx)에서는 Gymnasium의 막대를 직접 세워 보고 MPPI가 후보 계획을 섞는 과정을 따라갑니다. 계산이 늦으면 막대가 쓰러지는 까닭과 늦는 만큼 예측하는 방법을 확인합니다. [속도 측정 프로그램](tools/rollout/speed.py)으로 내 PC의 롤아웃 시간을 잴 수 있습니다.
+- [똑같은 로봇을 한 대 더 켜면 왜 둘 다 움직일까요?](content/lessons/ros2-names.mdx)에서는 ROS 2가 토픽의 이름을 완성하는 순서를 따라가며 로봇 두 대를 나눕니다. 좌표계와 패키지의 이름, 로봇이 많아질 때의 통신도 다룹니다. [예제 노드](tools/ros/two_robots.py)를 Docker에서 두 번 켜서 같은 결과를 확인할 수 있습니다.
 - [로봇은 물건을 쥐지 않고도 옮길 수 있을까요?](content/lessons/manipulation.mdx)에서는 손가락에 얹은 막대와 쟁반에 쌓은 돌이 언제 떨어지는지 계산합니다. react-three-rapier로 만든 물리 엔진 실험과 비교합니다.
 - [삼각형으로 로봇 팔의 joint 각도 구하기](content/lessons/arm-triangles.mdx)에서는 컵까지의 거리로 팔꿈치의 각도를 구하고, 손이 같은 컵에 닿는 두 자세를 찾습니다. arcsin으로 구한 각도 때문에 손이 17.5 cm 벗어나는 팔도 고칩니다.
 - [각도 두 개나 거리 세 개로 로봇의 위치 구하기](content/lessons/triangulation.mdx)에서는 두 곳에서 본 방향으로 기둥까지의 거리를 구합니다. 기둥이 멀어질 때 오차가 얼마나 커지는지, 거리 두 개만 알 때 왜 답이 둘인지 확인합니다.
@@ -307,7 +309,7 @@ git config --get core.hooksPath
 
 [구면좌표 실습](https://kwangseok-won.github.io/ai-robotics-study/lessons/spherical-coordinates/#python)에서 **Python 코드 → 실행**을 누릅니다. **편집**으로 `phi_deg`를 30에서 90으로 바꾼 뒤 다시 실행하면 팔 끝의 속력이 1.0472 m/s에서 2.0944 m/s로 바뀝니다. 수정 내용은 페이지를 새로고침하면 사라집니다.
 
-41개 수업의 Python 예제는 모두 `import numpy as np`로 [NumPy](https://numfocus.org/project/numpy)를 불러옵니다. 여기서 `np`는 NumPy의 짧은 이름입니다. 예를 들어 `print(np.linalg.norm([3, 4]))`를 추가하면 길이 `5.0`이 출력됩니다.
+43개 수업의 Python 예제는 모두 `import numpy as np`로 [NumPy](https://numfocus.org/project/numpy)를 불러옵니다. 여기서 `np`는 NumPy의 짧은 이름입니다. 예를 들어 `print(np.linalg.norm([3, 4]))`를 추가하면 길이 `5.0`이 출력됩니다.
 
 처음 실행할 때 같은 사이트에서 [Pyodide](https://pyodide.org/en/stable/) 314.0.8과 실행용 모듈 약 13.5 MB를 받습니다. NumPy를 가져오는 코드에는 NumPy 2.4.6 약 3 MB가 추가됩니다. 합계는 HTTP 압축 전 약 16.5 MB입니다. 3초 넘게 걸리면 지금까지 불러온 양을 보여 줍니다. 망이 느려도 받는 동안에는 기다립니다. 연결이 끊기거나 90초 동안 아무것도 오지 않으면 멈춥니다. 각 실행은 브라우저의 새 Web Worker에서 시작합니다. **중지**를 누르거나 코드를 접으면 실행이 끝납니다. 실행 시간은 10초, 출력 한도는 32 KiB입니다. 대화형 입력과 추가 패키지 설치는 제공하지 않습니다. 신뢰하는 코드만 실행하세요. JavaScript가 꺼져 있으면 코드 원문만 읽을 수 있습니다.
 
@@ -321,9 +323,9 @@ git config --get core.hooksPath
 
 ### 2.9 Babylon.js와 CesiumJS로 작업장과 지구에서 같은 점 찾기
 
-41개 수업에서 **평면도 → Babylon.js → CesiumJS** 순으로 보기를 바꿔 보세요. 주황색으로 표시한 대상의 위치를 세 화면에서 비교할 수 있습니다.
+43개 수업에서 **평면도 → Babylon.js → CesiumJS** 순으로 보기를 바꿔 보세요. 주황색으로 표시한 대상의 위치를 세 화면에서 비교할 수 있습니다.
 
-1. [3R 팔 수업](https://kwangseok-won.github.io/ai-robotics-study/lessons/forward-kinematics-3r/#spatial)을 비롯한 40개 수업의 공간 실습은 `#spatial`에서 열립니다. 3R 팔의 둘째 joint를 45°로 맞추면 주황색 점으로 표시한 End-effector는 원점에서 동쪽으로 1.4595 m, 북쪽으로 1.3763 m 떨어져 있습니다. [Python 실행 결과](https://kwangseok-won.github.io/ai-robotics-study/lessons/forward-kinematics-3r/#python)와 대조해 보세요.
+1. [3R 팔 수업](https://kwangseok-won.github.io/ai-robotics-study/lessons/forward-kinematics-3r/#spatial)을 비롯한 42개 수업의 공간 실습은 `#spatial`에서 열립니다. 3R 팔의 둘째 joint를 45°로 맞추면 주황색 점으로 표시한 End-effector는 원점에서 동쪽으로 1.4595 m, 북쪽으로 1.3763 m 떨어져 있습니다. [Python 실행 결과](https://kwangseok-won.github.io/ai-robotics-study/lessons/forward-kinematics-3r/#python)와 대조해 보세요.
 2. [점검 로봇 실습](https://kwangseok-won.github.io/ai-robotics-study/lessons/robot-digital-twin/#views)은 `#views`에서 열립니다. **10초**를 눌러 보세요. 로봇은 출발점에서 동쪽으로 20 m, 북쪽으로 20 m 이동한 위치에 있고 정면은 북쪽을 향합니다.
 
 모든 실습에서 가상 작업장의 원점은 동경 127°, 북위 37°, WGS84 타원체 높이 0 m입니다. 원점에서 동쪽(E), 북쪽(N), 위쪽(U)을 양의 방향으로 삼고 각 축의 좌표를 미터 단위로 표시합니다. 이를 ENU 좌표계라고 합니다. CesiumJS에서 **지구 전체**를 누르면 작업장의 원점이 표시됩니다. 실제 센서, 위치 권한이나 Cesium ion 토큰은 필요 없습니다.
@@ -386,6 +388,25 @@ pnpm test
 for name in arm_triangles bearing chomp door_corridor flow glued_patches graph_routes graph_search great_circle hamiltonian harmonic_potential heat_and_waves hyperbolic_disks iou_shift lagrangian lqr_figures manipulation newton_ik pole_crossing potential_traps pure_pursuit range_distribution sensor_angles slam_graph small_rotations stereo_triangles triangulation vanishing_point vibration; do
   "$OCTAVE" --no-gui --quiet "packages/kinematics/fixtures/make_${name}_fixtures.m"
 done
+```
+
+MPPI 수업의 기준값은 두 명령으로 만듭니다. 첫 명령은 Octave로 비용, 가중치, 드론의 기울기를 계산합니다. 둘째 명령은 Gymnasium의 막대를 실제로 움직여 기록합니다. 두 파일은 이 PC의 Octave 11.3.0과 MuJoCo 3.17.0으로 만들었습니다.
+
+```bash
+"$OCTAVE" --no-gui --quiet packages/kinematics/fixtures/make_cart_pole_mppi_fixtures.m
+uv run tools/rollout/record_env.py > packages/kinematics/fixtures/inverted-pendulum.json
+```
+
+ROS 2 이름 수업의 기준값도 두 명령으로 만듭니다. 첫 명령은 Octave로 메시지를 보내는 시간과 장애물이 나타나는 두 자리를 계산합니다.
+
+```bash
+"$OCTAVE" --no-gui --quiet packages/kinematics/fixtures/make_ros2_names_fixtures.m
+```
+
+둘째 명령은 Docker의 ROS 2 Lyrical에서 이름을 검사하고, 노드 두 개를 켜고, 패키지를 빌드해 기록합니다. WSL 터미널을 열고 저장소 폴더에서 실행합니다. 2분쯤 걸립니다.
+
+```bash
+docker run --rm --network none -v "${PWD}:/src:ro" -w /src ros:lyrical python3 tools/ros/record_names.py > packages/kinematics/fixtures/ros2-names.json
 ```
 
 ### 3.1 수업 4의 Python 예제(`apps/yolo-arm`)

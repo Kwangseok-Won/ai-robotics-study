@@ -119,6 +119,16 @@ import { ObstacleCost } from "@workspace/widgets/obstacle-cost"
 import { PathPush } from "@workspace/widgets/path-push"
 import { PathSpread } from "@workspace/widgets/path-spread"
 import { ChompStarts } from "@workspace/widgets/chomp-starts"
+import { PoleGym } from "@workspace/widgets/pole-gym"
+import { PlanMix } from "@workspace/widgets/plan-mix"
+import { LatePlans } from "@workspace/widgets/late-plans"
+import { CrashCount } from "@workspace/widgets/crash-count"
+import { ControlRates } from "@workspace/widgets/control-rates"
+import { ConstraintTypes } from "@workspace/widgets/constraint-types"
+import { TwoRobots } from "@workspace/widgets/two-robots"
+import { NameSteps } from "@workspace/widgets/name-steps"
+import { FleetTraffic } from "@workspace/widgets/fleet-traffic"
+import { PackageNames } from "@workspace/widgets/package-names"
 import { LqrStateWeights } from "@workspace/widgets/lqr-state-weights"
 import { HyperbolicDisks } from "@workspace/widgets/hyperbolic-disks"
 import { VanishingPoint } from "@workspace/widgets/vanishing-point"
@@ -329,6 +339,16 @@ export default {
   PathPush,
   PathSpread,
   ChompStarts,
+  PoleGym,
+  PlanMix,
+  LatePlans,
+  CrashCount,
+  ControlRates,
+  ConstraintTypes,
+  TwoRobots,
+  NameSteps,
+  FleetTraffic,
+  PackageNames,
   LqrStateWeights,
   HyperbolicDisks,
   VanishingPoint,

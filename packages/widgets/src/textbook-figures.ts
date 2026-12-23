@@ -13,6 +13,7 @@ import figure1310 from "./modern-robotics/figure-13-10.webp"
 import figure29 from "./modern-robotics/figure-2-9.webp"
 import table22 from "./diagrams/table-2-2.svg"
 import figure213 from "./modern-robotics/figure-2-13.webp"
+import figure31 from "./modern-robotics/figure-3-1.webp"
 import figure311 from "./modern-robotics/figure-3-11.webp"
 import figure312 from "./modern-robotics/figure-3-12.webp"
 import figure316 from "./modern-robotics/figure-3-16.webp"
@@ -193,6 +194,14 @@ export const figures = {
       width: 985,
       height: 696,
       alt: "SCARA의 joint 1, 2, 3 주위에는 회전 화살표가 있고 joint 4의 화살표는 아래를 향합니다. End-effector에는 위치 (x, y, z)와 방향 φ가 표시되어 있습니다.",
+    },
+  ]),
+  "3.1": modernRobotics("그림 3.1", 61, [
+    {
+      image: figure31,
+      width: 1248,
+      height: 860,
+      alt: "점 p 하나를 좌표계 {a}의 원점에서 뻗은 화살표 p_a와, 다른 곳에서 다른 방향을 보는 좌표계 {b}의 원점에서 뻗은 화살표 p_b가 함께 가리킵니다.",
     },
   ]),
   "3.11": modernRobotics("그림 3.11", 83, [
@@ -897,7 +906,7 @@ export const figures = {
         image: mjpcTasks,
         width: 1220,
         height: 970,
-        alt: "왼쪽부터 시간순입니다. 위에서는 누워 있던 휴머노이드가 서고, 가운데에서는 뒤집힌 네발 로봇이 몸을 굴려 일어섭니다. 아래에서는 손이 정육면체를 돌려 목표 방향에 맞춥니다.",
+        alt: "왼쪽부터 시간순입니다. 위에서는 누워 있던 휴머노이드가 서고, 가운데에서는 뒤집힌 사족보행 로봇이 몸을 굴려 일어섭니다. 아래에서는 손이 정육면체를 돌려 목표 방향에 맞춥니다.",
       },
     ],
   },

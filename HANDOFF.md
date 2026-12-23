@@ -2,9 +2,44 @@
 
 마지막 갱신: 2026-12-23 KST. 작업자: Claude Code 클라우드 세션.
 
+## ROS 2의 이름 수업 (2026-12-23)
+
+88번에서 받은 자료로 보충 수업 [똑같은 로봇을 한 대 더 켜면 왜 둘 다 움직일까요?](content/lessons/ros2-names.mdx)를 만들었습니다. 같은 프로그램을 두 번 켜면 두 로봇이 같은 토픽을 들어 함께 움직입니다. 이름이 완성되는 순서를 따라가며 이유를 찾고, 토픽과 좌표계와 패키지의 이름을 나눕니다.
+
+| 실습                                                  | 바꾸는 것                            | 볼 것                                                                      |
+| ----------------------------------------------------- | ------------------------------------ | -------------------------------------------------------------------------- |
+| [로봇 두 대](packages/widgets/src/two-robots.tsx)     | 로봇 B를 켜는 방법, 코드에 적은 이름 | 네임스페이스를 줘도 코드에 `/cmd_vel`이라고 적으면 두 대가 함께 움직입니다 |
+| [이름의 순서](packages/widgets/src/name-steps.tsx)    | 이름, 네임스페이스, 이름 바꾸기 규칙 | 검사, 펼치기, 규칙의 차례와 ROS 2가 내는 오류 문구                         |
+| [겹친 좌표계](packages/widgets/src/spatial-names.ts)  | 로봇 B의 방향                        | 측정값 하나가 두 자리에 나타납니다. 90°에서 4.2 m 떨어집니다               |
+| [MuJoCo의 prefix](packages/widgets/src/mj-names.tsx)  | 두 번째 로봇의 `prefix`              | 같은 `prefix`는 거절되고, 다르게 주면 로봇 하나만 움직입니다               |
+| [메시지의 수](packages/widgets/src/fleet-traffic.tsx) | 로봇 수, 보내는 방법                 | 5대에서 25대로 늘리면 메시지는 20개에서 600개가 됩니다                     |
+| [패키지 이름](packages/widgets/src/package-names.tsx) | 이름 아홉 개, Python과 C++           | 폴더는 모두 만들어지지만 빌드나 실행에서 멈추는 이름이 있습니다            |
+
+- 이름의 규칙은 [ros-names.ts](packages/kinematics/src/ros-names.ts)에 있습니다. ROS 2 Lyrical의 C 코드를 옮겼습니다. [record_names.py](tools/ros/record_names.py)가 진짜 ROS 2에서 기록한 이름 검사, 이름 바꾸기 46가지, 로봇 두 대를 켜는 9가지, 패키지 22개와 자동 테스트로 비교합니다. 공식 이미지 `ros:lyrical`에서 다시 기록해도 같은 파일이 나왔습니다.
+- 메시지를 보내는 시간과 좌표계의 두 자리는 Octave 11.3.0의 값과 비교합니다. 실험의 측정값은 CC BY 4.0 논문의 표에서 옮겼습니다.
+- PC에서 따라 하는 [예제 노드](tools/ros/two_robots.py)는 `ros:lyrical`과 `python-book-ros:lyrical-sys`에서 모두 실행했습니다.
+
+## MPPI와 계산 지연 수업 (2026-12-23)
+
+86번에서 받은 자료로 보충 수업 [계획을 많이 비교할수록 막대가 덜 쓰러질까요?](content/lessons/mppi-rollout.mdx)를 만들었습니다. 수레 위의 막대를 MPPI로 세우면서, 후보를 늘려 계산이 늦어지면 막대가 쓰러지는 까닭을 찾습니다. 늦는 만큼 미리 예측하면 다시 버팁니다.
+
+| 실습                                                        | 바꾸는 것                                | 볼 것                                                                          |
+| ----------------------------------------------------------- | ---------------------------------------- | ------------------------------------------------------------------------------ |
+| [막대 세우기](packages/widgets/src/pole-gym.tsx)            | 한 번에 미는 방향, 두 가지 규칙          | Gymnasium의 `step()`이 돌려주는 다섯 값, `terminated`와 `truncated`의 차이     |
+| [후보 30개 섞기](packages/widgets/src/plan-mix.tsx)         | 온도 λ, 다른 후보                        | 섞은 계획의 비용이 가장 좋은 후보보다 낮아지는 때와 높아지는 때                |
+| [늦은 계획](packages/widgets/src/late-plans.tsx)            | 후보 수, 스레드 수, 계획을 시작하는 상태 | 스레드 5개와 후보 120개는 1.02초에 쓰러지고, 늦는 만큼 예측하면 6초를 버팁니다 |
+| [드론의 추락](packages/widgets/src/crash-count.tsx)         | 지연, 질량, 바람, 비트는 힘              | 추락을 5 m로 센 평균과 추락하지 않은 비행의 평균                               |
+| [온도의 한도](packages/widgets/src/constraint-types.tsx)    | 예측한 가장 높은 온도                    | 하드 제약, 소프트 제약, 한도를 목표값처럼 쓰는 방법의 판정과 벌점              |
+| [드론의 기울기](packages/widgets/src/spatial-rollout.ts)    | 원을 도는 속력                           | 15.7 m/s에서 필요한 추력 37.7 N이 한계 34 N을 넘습니다                         |
+| [사족보행 로봇의 후보](packages/widgets/src/mj-rollout.tsx) | 후보 수, 목표 각도를 뽑는 방법           | 기기에서 잰 계산 시간, 네 점을 곡선으로 이을 때와 칸마다 뽑을 때의 이동 거리   |
+
+- 계산은 [cart-pole-mppi.ts](packages/kinematics/src/cart-pole-mppi.ts), [quadrotor-tracking.ts](packages/kinematics/src/quadrotor-tracking.ts), [output-limits.ts](packages/kinematics/src/output-limits.ts)에 있습니다. 막대는 Gymnasium 1.4.0의 기록과, 나머지는 Octave 11.3.0의 값과 비교합니다. 20번씩 시험한 표도 자동 테스트가 다시 셉니다.
+- 계산 시간은 [speed.py](tools/rollout/speed.py)로 이 PC에서 쟀습니다. 전원을 연결하고 잰 값입니다. 배터리를 쓰거나 다른 작업이 많으면 더 느립니다.
+- 네 가지 계산 간격, 세 가지 제약, 드론의 원 비행은 원문의 그림을 옮기지 않고 본문의 정의와 숫자로 새로 그렸습니다.
+
 ## 삼각법과 미분방정식을 로봇에 쓰는 수업 여덟 개 (2026-12-23)
 
-86번에서 받은 삼각법과 미분방정식 자료로 만든 보충 수업입니다. 주소 26개를 모두 한 번 이상 썼습니다. 표의 순서는 학습 안내의 순서와 같습니다.
+91번에서 받은 삼각법과 미분방정식 자료로 만든 보충 수업입니다. 주소 26개를 모두 한 번 이상 썼습니다. 표의 순서는 학습 안내의 순서와 같습니다.
 
 | 수업                                                                                        | 실습에서 해 보는 것                                                                                                                                         | 계산                                                                   |
 | ------------------------------------------------------------------------------------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------- | ---------------------------------------------------------------------- |
@@ -617,7 +652,15 @@ GNU Octave 9.4.0과 Scilab 2024.1.0의 실행 결과가 일치했습니다. 두 
 83. Codex에게 넘기는 일보다 main에 합치고 GitHub Pages에 배포하는 일을 먼저 합니다. 교실 노트북은 공휴일이 아닌 평일 오전 10시(KST)부터 씁니다. 학습자 원문: "claude.ai에서 pyodide를 사용할 수 없기 때문에 codex 위임을 요청한 건데, 그것 때문에 `main`으로 합치는 작업이 미뤄진다면 codex 위임 순위를 미루고 `main` 합치기를 우선하여 GitHub Pages 배포가 이루어지도록 할 것."
 84. 83번의 배포를 확인하다가 고친 Python 내려받기를 PR로 main에 합치고 배포합니다. 학습자 원문: "pr - `main`으로 merge - 배포".
 85. 학습자가 react-three-rapier의 주소 세 개를 보냈습니다. 덧붙인 말은 없었습니다. react-three-rapier는 React Three Fiber(r3f)로 그린 3차원 장면에 Rapier 물리 엔진을 연결하는 라이브러리입니다. 문서를 읽고 로봇 실습에 씁니다. 주소: [문서](https://pmndrs.github.io/react-three-rapier/), [GitHub](https://github.com/pmndrs/react-three-rapier), [npm](https://www.npmjs.com/package/@react-three/rapier)
-86. 학습자가 삼각법과 미분방정식의 주소 26개를 보냈습니다. 덧붙인 말은 없었습니다. 끝까지 읽고 로봇 실습으로 이어지는 학습자료를 만듭니다.
+86. 학습자가 Gymnasium, MuJoCo의 rollout, 사족보행 로봇의 MPPI 논문(arXiv:2409.10469), 쿼드로터의 NMPC와 DFBC 비교 논문(arXiv:2109.01365), 산업용 MPC 조사 논문(Qin과 Badgwell, 2003)을 보냈습니다. 참고 자료로 [robotics-roadmap](https://woolimi.github.io/robotics-roadmap/)도 보냈습니다. 학습자 원문: "PR 만들어 합치기". 원문을 확인해 수업으로 만들고 PR로 main에 합칩니다. 2026-12-23에는 [Gymnasium의 설치 안내](https://github.com/Farama-Foundation/Gymnasium#installation)를 더 보냈습니다.
+87. 직접 발췌하거나 인용할 수 없는 부분은 다시 만듭니다. 학습자 원문: "직접 발췌 및 인용이 안 되는 부분은 SVG, r3f, Babylon.js PDFium, pdftotext, Ghostscript, PDF.js 등으로 재구성". 원문은 PDFium, pdftotext, Ghostscript, [PDF.js](https://mozilla.github.io/pdf.js/)로 정확히 읽고, 그림은 SVG, r3f, Babylon.js로 그립니다. AGENTS.md의 그림 규칙과 같은 뜻입니다.
+88. 학습자가 ROS의 패키지와 이름 규칙에 관한 주소를 보냈습니다. 덧붙인 말은 없었습니다. 수업으로 만듭니다.
+    - 패키지 이름: [REP 144](https://reps.openrobotics.org/rep-0144/)([이전 주소](https://www.ros.org/reps/rep-0144.html)), [JMU CS354의 패키지 실습](https://w3.cs.jmu.edu/spragunr/CS354_F22/labs/ros_packages/packaging.shtml), [패키지별 문서](https://design.ros2.org/articles/per_package_documentation.html)
+    - 토픽과 서비스 이름: [이름 규칙](https://design.ros2.org/articles/topic_and_service_names.html#ros-2-topic-and-service-name-constraints), [정적 이름 바꾸기](https://design.ros2.org/articles/static_remapping.html#ros-2-remapping-use-cases)
+    - 논문: [arXiv:2607.01304](https://arxiv.org/abs/2607.01304)
+89. 학습자가 [TanStack Query](https://tanstack.com/query/latest)의 주소를 보냈습니다. 덧붙인 말은 없었습니다. 두 사이트에서 쓸 곳이 있는지 확인합니다.
+90. 학습자가 [Fisheye lens](https://en.wikipedia.org/wiki/Fisheye_lens)(영문 위키백과)의 주소를 보냈습니다. 덧붙인 말은 없었습니다. 카메라 수업과 이어지는 수업으로 만듭니다.
+91. 학습자가 삼각법과 미분방정식의 주소 26개를 보냈습니다. 덧붙인 말은 없었습니다. 끝까지 읽고 로봇 실습으로 이어지는 학습자료를 만듭니다.
     - 평면 삼각형: [Dave's Short Trig Course](https://mathcs.clarku.edu/~djoyce/trig/laws.html), [Law of cosines](https://en.wikipedia.org/wiki/Law_of_cosines), [Law of sines](https://en.wikipedia.org/wiki/Law_of_sines), [Law of tangents](https://en.wikipedia.org/wiki/Law_of_tangents), [Law of cotangents](https://en.wikipedia.org/wiki/Law_of_cotangents), [Solution of triangles](https://en.wikipedia.org/wiki/Solution_of_triangles)
     - 구면과 쌍곡면의 삼각형: [Spherical trigonometry](https://en.wikipedia.org/wiki/Spherical_trigonometry), [Spherical law of cosines](https://en.wikipedia.org/wiki/Spherical_law_of_cosines), [Half-side formula](https://en.wikipedia.org/wiki/Half-side_formula), [Hyperbolic triangle](https://en.wikipedia.org/wiki/Hyperbolic_triangle)
     - 삼각함수의 항등식: [Unit circle](https://en.wikipedia.org/wiki/Unit_circle), [Pythagorean trigonometric identity](https://en.wikipedia.org/wiki/Pythagorean_trigonometric_identity), [Tangent half-angle formula](https://en.wikipedia.org/wiki/Tangent_half-angle_formula), [List of trigonometric identities](https://en.wikipedia.org/wiki/List_of_trigonometric_identities), [Proofs of trigonometric identities](https://en.wikipedia.org/wiki/Proofs_of_trigonometric_identities), [Small-angle approximation](https://en.wikipedia.org/wiki/Small-angle_approximation#Angle_sum_and_difference), [OpenStax 9.3절](<https://math.libretexts.org/Bookshelves/Algebra/Algebra_and_Trigonometry_1e_(OpenStax)/09%3A_Trigonometric_Identities_and_Equations/9.03%3A_Double-Angle_Half-Angle_and_Reduction_Formulas>)
@@ -626,7 +669,7 @@ GNU Octave 9.4.0과 Scilab 2024.1.0의 실행 결과가 일치했습니다. 두 
 
 ## 상태
 
-- 86번: 주소 26개의 원문을 모두 받아 끝까지 읽고 새 수업 여덟 개를 만들기로 정했습니다. 여덟 개를 모두 만들고 검토해서 브랜치에 올렸습니다. 내용은 맨 위의 절에 있습니다. `main`에 합치려면 학습자의 승인이 필요합니다.
+- 91번: 주소 26개의 원문을 모두 받아 끝까지 읽고 새 수업 여덟 개를 만들기로 정했습니다. 여덟 개를 모두 만들고 검토해서 브랜치에 올렸습니다. 내용은 "삼각법과 미분방정식을 로봇에 쓰는 수업 여덟 개" 절에 있습니다. `main`에 합치려면 학습자의 승인이 필요합니다.
 
   | 순서 | 파일                 | 로봇에게 묻는 질문                                      | 쓰는 자료                                                         |
   | ---- | -------------------- | ------------------------------------------------------- | ----------------------------------------------------------------- |
@@ -642,6 +685,22 @@ GNU Octave 9.4.0과 Scilab 2024.1.0의 실행 결과가 일치했습니다. 두 
   - 새 용어 85개의 횟수를 PC에서 모두 셌습니다. 용어집의 행은 그 용어를 쓰는 수업과 함께 더합니다. 1차 수업의 용어 29개와 2차 수업의 용어 25개를 더했습니다. 미리 세지 못한 용어는 용어집에 "집계하지 않았습니다"라고 적었고 PC에서 셉니다(다음 단계 47번).
   - 위키백과 문서 24개는 받은 판(oldid)을 기록해 두었습니다. 명단에 모두 적었습니다. 진동 수업을 만들며 더 읽은 Input shaping도 적었습니다.
   - 구면삼각형과 쌍곡삼각형은 `non-euclidean`에, 코사인 법칙은 `yolo-robot-arm`에, atan2는 `polar-coordinates`에 이미 나옵니다. 새 수업은 같은 설명을 되풀이하지 않고 그 수업으로 이어 줍니다.
+  - 번호: 같은 날 다른 세션이 86번부터 90번까지를 먼저 `main`에 적었습니다. 그래서 이 요청을 91번으로 바꿨습니다. 브랜치의 앞선 커밋 메시지에는 86번으로 남아 있습니다.
+
+- 90번: 원문(2026년 11월 19일판)을 끝까지 읽었습니다. 88번 수업 다음에 진행합니다.
+
+- 89번: 문서의 첫 쪽을 받았습니다. 두 사이트가 서버에서 데이터를 가져오는 곳을 찾아 쓸 곳이 있는지 정합니다.
+
+- 88번: 수업을 만들었습니다. 내용은 맨 위의 절에 있습니다. 작업 브랜치 `hermes/ros2-names`에 올렸고, 학습자의 확인을 받아 PR로 main에 합칩니다. 합친 시각과 배포 결과는 GitHub의 PR과 Actions 화면에 남습니다.
+  - 자료: 설계 문서 세 편과 REP 144, JMU 실습, 논문 arXiv:2607.01304의 본문 26쪽을 끝까지 읽었습니다. `www.ros.org`의 REP 144는 사람인지 확인하는 화면을 보여 주므로, 같은 글을 `reps.openrobotics.org`에서 읽었습니다. JMU 실습은 더 최근인 2023년 가을 학기판을 인용했습니다.
+  - 원문과 실제가 다른 곳: 설계 문서가 금지한 `foo__bar`는 토픽으로 만들어지고, 설계 문서가 설명한 `*`는 Lyrical에서 쓸 수 없습니다. 조사 논문은 로봇이 20대 이상이면 한 번에 모두에게 보낼 수 없다고 적었지만, 논문이 함께 인용한 실험에서는 공유기의 속도를 바꾸면 잘 전달됐습니다. 자세한 내용은 [자료 목록](content/lessons/sources.md)에 있습니다.
+
+- 87번: AGENTS.md의 그림 규칙과 같은 뜻이라서 규칙은 고치지 않았습니다. 86번 수업부터 이 순서로 만듭니다. PDF는 pdftotext와 PDFium으로 읽고, 식과 표는 쪽 그림에서 다시 확인합니다.
+
+- 86번: 수업을 만들었습니다. 내용은 "MPPI와 계산 지연 수업" 절에 있습니다. PR #79로 2026-12-23에 합쳤습니다. 배포된 두 사이트에서 휴대폰과 PC 너비, 밝은 화면과 어두운 화면으로 실습을 따라 해 본문의 숫자와 같은 것을 확인했습니다. 완료했습니다.
+  - 원문에서 찾은 차이: 사족보행 로봇 논문의 2쪽 그림 설명은 식 (2)와 다르게 적혀 있습니다. 드론 논문의 표 V는 궤적이 76개라고 적었지만 추락률은 75번일 때만 맞습니다. Gymnasium 문서는 행동의 단위를 N으로 적었지만 모델이 100을 곱합니다. 자세한 내용은 [자료 목록](content/lessons/sources.md)에 있습니다.
+  - 용어: `quadruped robot`은 용어집 규칙에 따라 사족보행 로봇으로 씁니다. MuJoCo MPC 수업의 표기도 함께 바꿨습니다.
+  - 시험: 이 PC에서 전체 시험을 한꺼번에 돌리면 5초 제한에 걸리는 시험이 생깁니다. `--testTimeout=60000`으로는 위젯 시험 1,596개가 모두 통과했습니다. GitHub Actions에서는 기본 제한으로 확인합니다.
 
 - 85번: Modern Robotics 12.3절을 가르치는 새 수업 [`manipulation`](content/lessons/manipulation.mdx)을 만들었습니다. 로봇이 물건을 쥐지 않고 옮기는 법을 다룹니다. react-three-rapier는 이 수업의 3차원 실험에 씁니다.
   - 고른 이유: 12.3절은 접촉, 마찰, 관성력을 함께 다루는데 수업이 없었습니다. Rapier는 접촉과 마찰을 계산하는 물리 엔진이므로, 식으로 예측한 값을 실험으로 확인할 수 있습니다.
@@ -652,7 +711,7 @@ GNU Octave 9.4.0과 Scilab 2024.1.0의 실행 결과가 일치했습니다. 두 
   - 라이선스: 고지 파일은 `third_party/rapier/rapier-notices.txt`입니다. `packages/widgets/scripts/copy-rapier.mjs`가 두 사이트로 복사하고, 실험 아래에 링크가 있습니다.
   - 확인: 본문을 교재 494\~501쪽과 다시 비교했습니다. 두 사이트를 390 px과 1280 px, 밝은 화면과 어두운 화면으로 열었고 Rapier, MuJoCo, CesiumJS, Python 실습을 실행했습니다. 본문의 `pnpm` 명령은 새 폴더에서 적힌 대로 실행했습니다.
   - 독립 검토: 2026-12-23에 다른 에이전트 두 개가 검토했습니다. 하나는 사실과 식을 다시 계산했고, 하나는 휴대폰 폭에서 학습자처럼 실습을 끝까지 따라 했습니다. 찾은 것은 모두 고쳤습니다.
-    - 실습 2의 위젯은 막대가 천천히 넘어가는 동안에 “막대가 두 손가락 위에 남았습니다”라고 먼저 표시했습니다. 이제 막대가 떨어지거나 완전히 멈출 때까지 기다립니다. 손으로 끌 때와 단추를 누를 때를 비교하도록 손가락의 평균 속도와 최고 속도를 함께 보여 줍니다(`packages/widgets/src/stick-run-watch.ts`).
+    - 실습 2의 위젯은 막대가 천천히 넘어가는 동안에 “막대가 두 손가락 위에 남았습니다”라고 먼저 표시했습니다. 이제 막대가 떨어지거나 완전히 멈출 때까지 기다립니다. 손으로 끌 때와 버튼을 누를 때를 비교하도록 손가락의 평균 속도와 최고 속도를 함께 보여 줍니다(`packages/widgets/src/stick-run-watch.ts`).
     - 손가락이 1.5 m/s로 지나갈 때 막대가 얻는 속도를 0.2 m/s에서 0.3 m/s로 고쳤습니다. 손가락이 중심에 다가갈수록 끄는 힘이 커지는 것을 빠뜨렸습니다. 실습 1의 5단계에서 왼쪽 손가락에 막대가 남는 까닭도 다시 적었습니다.
     - 실습 1의 계단 부분을 확대해서 그리고, 마찰력 막대그래프에 설명을 붙였습니다. 3D 보기의 힘 화살표를 컵 위로 길게 뽑아 눈에 띄게 했습니다.
   - 남은 일: 이 수업은 작업 브랜치에만 있고 `main`에는 없습니다. 합치려면 학습자의 승인이 필요합니다.
@@ -669,7 +728,7 @@ GNU Octave 9.4.0과 Scilab 2024.1.0의 실행 결과가 일치했습니다. 두 
 
 - 82번: 83번에 따라 뒤로 미뤘습니다. 지금 Codex에게 넘길 일은 없습니다. 넘기는 방법은 위의 "Codex에게 Python 예제를 넘기는 방법" 절에 남겼습니다.
 
-- 81번: 수업 다섯 개를 만들었습니다. 내용은 맨 위의 절에 있습니다. 자료 18개 가운데 16개는 클라우드에서 끝까지 읽었습니다. 나머지 PDF 두 개는 학습자의 Hermes Agent가 PC에서 끝까지 읽고 노트를 썼습니다. 그 노트에서 고른 내용을 두 수업의 실습 4로 더했습니다.
+- 81번: 수업 다섯 개를 만들었습니다. 내용은 "라그랑주 역학부터 CHOMP까지 수업 다섯 개" 절에 있습니다. 자료 18개 가운데 16개는 클라우드에서 끝까지 읽었습니다. 나머지 PDF 두 개는 학습자의 Hermes Agent가 PC에서 끝까지 읽고 노트를 썼습니다. 그 노트에서 고른 내용을 두 수업의 실습 4로 더했습니다.
   - 브랜치는 `claude/keen-davinci-l8if32`입니다.
   - 용어(2026-12-23): PC에서 아홉 자료로 120개를 셌습니다. [용어집](content/lessons/glossary.md)에 77개 행을 더했고, 고른 표기에 맞춰 수업, 실습 화면, 그림의 글자를 함께 고쳤습니다. 바뀐 표기는 운동에너지, 위치에너지, 관성행렬, 운동방정식, 관성모멘트, 무게중심, 라그랑주 곱수, 목적함수, 플래너, 부드러움, 국소 최소점, 포텐셜, 랜드마크, 시간 간격, 초기값입니다.
   - 횟수를 셀 때 주의할 점: 다른 낱말 안의 글자도 함께 세어집니다. "사인 법칙" 10회는 모두 "코사인 법칙" 안의 글자이고, "상공간" 15회는 모두 "형상공간" 안의 글자입니다. 새 용어를 셀 때도 문맥을 읽고 용어집에 뺀 횟수를 적습니다.
@@ -719,7 +778,7 @@ GNU Octave 9.4.0과 Scilab 2024.1.0의 실행 결과가 일치했습니다. 두 
   - 나머지는 YOLOX와 OSQP가 맡는 일, 앞을 보는 시간이 일정한 속력의 범위, 가상으로 만드는 부분, 확인 문제 5번, 자료 목록의 두 문장, 기록 프로그램의 설명입니다.
   - 이 완료 기록은 합친 뒤에 썼고, 75번에서 main에 합칩니다.
 
-- 72번은 [Autoware 수업](content/lessons/autoware.mdx)에 반영했습니다. 실습 목록은 이 파일 맨 위에 있습니다.
+- 72번은 [Autoware 수업](content/lessons/autoware.mdx)에 반영했습니다. 실습 목록은 "Autoware로 배우는 자동차의 조향" 절에 있습니다.
   - 읽은 자료: Autoware 2.0.0의 문서, 원본 저장소의 README와 기본 설정값, pure pursuit와 MPC의 코드입니다. 조향의 바탕은 교재 13.3.1.3절과 13.3.4절, 카네기멜런 대학교 보고서 두 편에서 확인했습니다.
   - 계산: [pure-pursuit.ts](packages/kinematics/src/pure-pursuit.ts)가 원의 반지름, 두 앞바퀴의 각도, 모퉁이 주행을 구합니다. Octave로 만든 기준값과 비교하고, 수업에 적은 숫자도 모두 시험합니다. MuJoCo의 자동차는 바퀴가 미끄러지지 않을 때 자전거 모델과 0.12 m 안에서 같은 길을 달립니다.
   - 실제 실행: 클라우드 컨테이너의 Docker에서 Autoware 2.0.0의 계획 시뮬레이션을 켰습니다. PC 실습은 설정 파일과 예제 지도만 받는 순서로 줄이고, 빈 홈 폴더에서 그대로 따라 해 확인했습니다. [기록 프로그램](tools/autoware/README.md)으로 MPC와 pure pursuit를 다섯 번씩 달렸습니다. 수업의 식으로 구한 조향각은 실제 pure pursuit의 명령과 평균 0.06° 다릅니다. 같은 계획을 따라간 수업의 자동차는 실제 기록에서 옆으로 0.02 m 안에 있습니다.
@@ -739,7 +798,7 @@ GNU Octave 9.4.0과 Scilab 2024.1.0의 실행 결과가 일치했습니다. 두 
   - 검사: 내보낸 `openapi.json`과 생성한 타입은 바뀌지 않았습니다. API 시험 16개와 색인기 시험 5개가 통과했습니다. OpenSearch를 흉내 낸 HTTPS 서버에 연결해 `fastapi run`, `fastapi dev`, Gunicorn, `opensearch.py serve`로 실행했습니다. 정상 요청과 잘못된 요청 여섯 가지의 응답이 네 방식에서 같았습니다. 실제 OpenSearch 클러스터에는 연결하지 않았습니다.
   - 적용하지 않은 것: FastAPI Cloud 배포와 그 플러그인입니다. 학습자가 정한 `fastapi[standard-no-fastapi-cloud-cli]`를 유지합니다.
 
-- 69번은 수업 13개에 실습 22개로 반영했습니다. 목록은 이 파일 맨 위의 표에 있습니다.
+- 69번은 수업 13개에 실습 22개로 반영했습니다. 목록은 "싣지 못하는 그림을 계산해서 다시 그리기" 절의 표에 있습니다.
   - 찾은 방법: 모든 수업에서 원문의 그림, 표, 그래프를 가리키면서 보여 주지 않는 곳을 찾았습니다. 다시 그릴 곳은 22군데였고 21군데를 그렸습니다. 수업 7의 [실습 6](content/lessons/friction-cone.mdx)은 그보다 먼저 만들었습니다.
   - 그리지 못한 것: [비유클리드 기하](content/lessons/non-euclidean.mdx)의 실습 2 앞에서 소개하는 Cohn 외 논문의 평면 팔 그림입니다(선행판 14쪽, 학술지판 22쪽). 가운데 joint가 한 바퀴 넘게 돌며 장애물을 피합니다. 원문에 링크의 길이와 장애물의 위치가 없어서 계산할 수 없습니다. 값을 추측해 그리지 않았습니다.
   - 계산: 수치는 `packages/kinematics/src`의 모듈이 구하고, Octave 스크립트 14개가 만든 기준값과 비교해 시험합니다. 기준값은 클라우드의 Octave 8.4.0으로 처음 만들었습니다. PC에서 다시 만드는 일은 다음 단계 42번입니다.
@@ -1266,12 +1325,12 @@ GNU Octave 9.4.0과 Scilab 2024.1.0의 실행 결과가 일치했습니다. 두 
 40. 완료(76번): Docusaurus 판의 첫 페이지는 meta refresh 하나로 학습 안내에 한 번만 이동합니다. 이 태그는 `<Head>`에 넣지 않습니다. 이유는 76번 상태에 있습니다.
 41. 완료(74번): AGENTS.md의 Docusaurus styled-jsx 설명에 `apps/docs/styled-jsx-container-queries.js`를 더했습니다. 자세한 설명은 README 1.4절에 있습니다.
 
-42. 학습자 PC에서 다시 그린 그림, Autoware 수업, 81번 새 수업 다섯 개, 85번 수업과 86번 수업 여덟 개의 기준값을 다시 만듭니다(42번, 69번, 72번, 81번, 85번, 86번). 클라우드의 Octave 8.4.0과 Scilab 2024.0.0으로 처음 만들었습니다. main을 받은 뒤 README.md 3절의 명령으로 `make_wrench_hull_fixtures.m`, `make_pure_pursuit_fixtures.m`과 69번의 스크립트 14개를 Octave 11.3.0에서 실행하고 `pnpm --filter @workspace/kinematics test`가 통과하는지 봅니다. JSON이 바뀌면 차이를 이 파일에 적습니다. `content/lessons/code/grasp_wrench_hull.m`과 `grasp_wrench_hull.sce`를 Octave 11.3.0과 Scilab 2026.1.0으로 실행해 수업 7의 출력과 비교합니다. `autoware`, `lagrangian-mechanics`, `hamiltonian-mechanics`, `eulerian-path`, `flow-descriptions`, `chomp`, `manipulation`, `arm-triangles`, `triangulation`, `sensor-angles`, `small-rotations`, `great-circle`, `vibration`, `harmonic-potential`, `heat-and-waves`의 `.m`과 `.sce`도 실행해 각 수업에 실린 출력과 비교합니다. 새 그림에 쓴 용어도 9번에서 함께 셉니다. 후보는 파지 품질, positive span, 파지 행렬, 외란, grasp wrench space, grasp wrench hull, least squares, residual, plateau(꼭대기), 대원(great circle), 측지선(geodesic), 위도, 경도, 쌍곡평면, 푸앵카레 원판, 클라인 원판, 전방 주시 거리(look-ahead distance), 조향각, 조향 지연, 회전 중심(center of rotation), 자전거 모델(bicycle model), 차로, 인지(perception), 위치 추정(localization), pure pursuit입니다.
+42. 학습자 PC에서 다시 그린 그림, Autoware 수업, 81번 새 수업 다섯 개, 85번 수업과 91번 수업 여덟 개의 기준값을 다시 만듭니다(42번, 69번, 72번, 81번, 85번, 91번). 클라우드의 Octave 8.4.0과 Scilab 2024.0.0으로 처음 만들었습니다. main을 받은 뒤 README.md 3절의 명령으로 `make_wrench_hull_fixtures.m`, `make_pure_pursuit_fixtures.m`과 69번의 스크립트 14개를 Octave 11.3.0에서 실행하고 `pnpm --filter @workspace/kinematics test`가 통과하는지 봅니다. JSON이 바뀌면 차이를 이 파일에 적습니다. `content/lessons/code/grasp_wrench_hull.m`과 `grasp_wrench_hull.sce`를 Octave 11.3.0과 Scilab 2026.1.0으로 실행해 수업 7의 출력과 비교합니다. `autoware`, `lagrangian-mechanics`, `hamiltonian-mechanics`, `eulerian-path`, `flow-descriptions`, `chomp`, `manipulation`, `arm-triangles`, `triangulation`, `sensor-angles`, `small-rotations`, `great-circle`, `vibration`, `harmonic-potential`, `heat-and-waves`의 `.m`과 `.sce`도 실행해 각 수업에 실린 출력과 비교합니다. 새 그림에 쓴 용어도 9번에서 함께 셉니다. 후보는 파지 품질, positive span, 파지 행렬, 외란, grasp wrench space, grasp wrench hull, least squares, residual, plateau(꼭대기), 대원(great circle), 측지선(geodesic), 위도, 경도, 쌍곡평면, 푸앵카레 원판, 클라인 원판, 전방 주시 거리(look-ahead distance), 조향각, 조향 지연, 회전 중심(center of rotation), 자전거 모델(bicycle model), 차로, 인지(perception), 위치 추정(localization), pure pursuit입니다.
 43. 학습자 PC의 WSL에서 [Autoware 계획 시뮬레이션](content/lessons/autoware.mdx#planning-simulation)을 실행합니다(72번). 수업의 명령은 Ubuntu 24.04 클라우드 컨테이너에서 확인했고 WSL에서는 아직 실행하지 않았습니다. `sudo sysctl -w net.core.rmem_max=2147483647`이 WSL에서 되는지, `xhost`가 설치되어 있는지, RViz2 창이 뜨는지 먼저 봅니다. 창이 뜨지 않으면 `docker compose logs`에서 수신 버퍼 오류를 찾습니다. 이 오류가 나도 컨테이너는 켜진 채로 남습니다. 이미지를 지운 뒤 Windows의 디스크 사용량을 줄이려면 WSL의 가상 디스크를 따로 압축해야 합니다. 이어서 [기록 프로그램](tools/autoware/README.md)으로 MPC와 pure pursuit를 한 번씩 달립니다. 가장 큰 조향각이 각각 16.0°와 19.5° 근처인지 비교합니다. 수업과 다른 명령이나 화면은 수업에 고쳐 적습니다.
 44. 78번: 동기화가 끝난 뒤에 정리합니다. 끝나는 시각은 2027-01-04 09:00 KST이고, PC의 마지막 실행은 그날 09:15입니다. 그 뒤에 PC의 작업이 스스로 멈췄는지 확인하고 이 컨테이너의 훅을 지웁니다. 이 클라우드 세션은 신뢰하는 기기에서만 열려서 예약으로 깨울 수 없습니다(2026-12-22에 확인). 그래서 이 일은 학습자가 세션을 열었을 때 합니다.
 45. 완료(81번): PC의 세션 두 개가 끝났고 결과를 모두 받았습니다. 용어의 횟수는 용어집과 수업에, Hermes가 PDF 두 개를 읽은 노트는 라그랑주 역학과 해밀턴 역학 수업의 실습 4에 반영했습니다.
 46. 81번: 학습자 PC의 WSL에서 [MoveIt 2의 CHOMP](content/lessons/chomp.mdx)를 실행합니다. 수업의 명령은 클라우드의 Docker에서 확인했습니다. RViz2 창이 뜨는지는 PC에서 봅니다.
-47. 86번: 용어집에 "집계하지 않았습니다"라고 적은 용어를 PC의 아홉 자료에서 셉니다. 지금은 기준선(baseline), 완화법(relaxation), 랜덤 워크(random walk), 내비게이션 함수(navigation function), 아이코날 방정식(eikonal equation), 단정밀도와 배정밀도, 각운동량, 뇌터 정리입니다. 2차 수업에서는 줄을 당기는 힘(tension), 소리의 속력, 열이 퍼지는 빠르기(thermal diffusivity), 걸음 크기(Courant number), 막힌 끝(insulated end), mode shape, underdamped, critically damped, overdamped, time constant, Gibbs phenomenon, sine integral, rhumb line, Mercator, pan, tilt를 셉니다. 결과가 다르면 용어집과 수업의 표기를 함께 고칩니다.
+47. 91번: 용어집에 "집계하지 않았습니다"라고 적은 용어를 PC의 아홉 자료에서 셉니다. 지금은 기준선(baseline), 완화법(relaxation), 랜덤 워크(random walk), 내비게이션 함수(navigation function), 아이코날 방정식(eikonal equation), 단정밀도와 배정밀도, 각운동량, 뇌터 정리입니다. 2차 수업에서는 줄을 당기는 힘(tension), 소리의 속력, 열이 퍼지는 빠르기(thermal diffusivity), 걸음 크기(Courant number), 막힌 끝(insulated end), mode shape, underdamped, critically damped, overdamped, time constant, Gibbs phenomenon, sine integral, rhumb line, Mercator, pan, tilt를 셉니다. 결과가 다르면 용어집과 수업의 표기를 함께 고칩니다.
 
 ## 실행 방법
 

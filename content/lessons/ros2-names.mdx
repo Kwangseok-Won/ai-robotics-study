@@ -1,0 +1,497 @@
+---
+title: 똑같은 로봇을 한 대 더 켜면 왜 둘 다 움직일까요?
+sidebar_position: 35
+description: 같은 프로그램을 두 번 켰더니 로봇 두 대가 함께 움직입니다. ROS 2가 토픽의 이름을 완성하는 순서를 따라가며 이유를 찾고, 네임스페이스와 이름 바꾸기로 나눕니다. 좌표계와 패키지의 이름, 로봇이 많아질 때의 통신도 확인합니다.
+---
+
+# 똑같은 로봇을 한 대 더 켜면 왜 둘 다 움직일까요?
+
+로봇을 움직이는 프로그램을 만들었습니다. 잘 움직여서 똑같은 로봇을 한 대 더 놓고 같은 프로그램을 켰습니다. 앞으로 가라는 명령을 한 번 보냈더니 **두 대가 함께 움직입니다.** 오류는 나오지 않습니다. 무엇이 잘못됐을까요?
+
+ROS 2에서는 프로그램을 **노드**(node)라는 단위로 나눕니다. 노드는 **토픽**(topic)이라는 이름 붙은 통로로 메시지를 주고받습니다. 보내는 노드는 누가 듣는지 모르고, 듣는 노드는 누가 보냈는지 묻지 않습니다. [토픽의 이름과 메시지의 형식이 같으면 연결됩니다](https://arxiv.org/pdf/2607.01304v1#page=3). 통신 설정(QoS)도 서로 맞아야 합니다. 같은 프로그램을 두 번 켜면 이 조건이 모두 같으므로, 두 로봇이 같은 토픽에서 같은 명령을 듣습니다.
+
+그래서 로봇이 두 대가 되는 순간 이름이 중요해집니다. 이 수업에서는 토픽, 좌표계, 패키지의 이름을 차례로 살펴봅니다.
+
+## 실습 1. 로봇 두 대에 명령 보내기
+
+로봇 A는 0 m, 로봇 B는 5 m에서 출발합니다. 두 로봇은 `cmd_vel` 토픽에서 속도 명령을 듣고 `odom` 토픽으로 자기 위치를 알립니다. 명령을 한 번 보내면 1초 동안 움직입니다.
+
+1. **그대로 켜기**가 선택되어 있습니다. **/cmd_vel에 1 m/s 보내기**를 누릅니다. 두 대가 함께 1 m 움직입니다. 맨 아래의 `/odom` 값은 1.0과 6.0을 오갑니다. 위치를 받는 쪽에서는 로봇 한 대가 5 m씩 순간 이동하는 것처럼 보입니다.
+2. **노드 이름 바꾸기**를 고르고 다시 보냅니다. 노드의 이름은 `/driver_b`로 달라졌습니다. 듣는 토픽은 그대로라서 여전히 두 대가 움직입니다.
+3. **cmd_vel만 바꾸기**를 고릅니다. 보내기 버튼이 두 개로 늘고, 로봇을 따로 움직일 수 있습니다. 그래도 `/odom`에는 두 로봇의 위치가 섞여 나옵니다.
+4. **네임스페이스 주기**를 고릅니다. 표의 세 줄이 모두 나뉩니다. 명령도 위치도 로봇마다 따로 오갑니다.
+5. **코드에 적은 이름**을 **/cmd_vel**로 바꾸고 보냅니다. 네임스페이스를 주었는데도 두 대가 다시 함께 움직입니다.
+
+<TwoRobots />
+
+### 슬래시 하나가 만든 차이
+
+네임스페이스(namespace)는 이름 앞에 붙는 묶음의 이름입니다. 로봇 B에 `/robot_b`를 주면 `cmd_vel`은 `/robot_b/cmd_vel`이 됩니다. 이름이 같은 파일을 서로 다른 폴더에 넣어 두는 것과 비슷합니다.
+
+그런데 코드에 `/cmd_vel`이라고 적으면 ROS 2는 이미 완성된 이름으로 보고 아무것도 붙이지 않습니다. 다섯 번째 단계에서 로봇 B의 노드는 `/robot_b/driver`가 되었지만 `/cmd_vel`을 그대로 들었습니다. **첫 질문의 답은 이름에 있습니다. 두 로봇이 듣는 토픽의 전체 이름이 같으면 함께 움직입니다.**
+
+| 로봇 B를 켜는 방법 | 코드에 `cmd_vel`   | 코드에 `/cmd_vel` |
+| ------------------ | ------------------ | ----------------- |
+| 그대로 켜기        | 함께 움직임        | 함께 움직임       |
+| 노드 이름 바꾸기   | 함께 움직임        | 함께 움직임       |
+| `cmd_vel`만 바꾸기 | 따로, 위치는 섞임  | 따로, 위치는 섞임 |
+| 네임스페이스 주기  | 명령도 위치도 따로 | 함께 움직임       |
+
+ROS 2 Lyrical에서 노드 두 개를 실제로 켜고 기록한 결과와 비교했습니다. ROS 2가 알려 준 것은 노드 이름이 같을 때 `ros2 node list`에 나오는 경고뿐이었습니다. 여러 노드가 한 토픽을 함께 쓰는 것은 ROS 2에서 흔한 일이므로 오류로 보지 않습니다.
+
+## 실습 2. 이름이 완성되는 순서 따라가기
+
+코드에 적는 이름은 세 가지로 나뉩니다. 맨 앞 글자를 보면 구별할 수 있습니다.
+
+| 코드에 적은 이름 | 종류                      | 네임스페이스 `/robot_b`, 노드 `laser`에서 |
+| ---------------- | ------------------------- | ----------------------------------------- |
+| `scan`           | 상대 이름(relative name)  | `/robot_b/scan`                           |
+| `/scan`          | 절대 이름(absolute name)  | `/scan`                                   |
+| `~/scan`         | 비공개 이름(private name) | `/robot_b/laser/scan`                     |
+
+LiDAR를 읽는 노드 `laser`를 켜고, 이름 하나가 완성될 때까지 따라가 봅니다.
+
+1. 처음 이름은 `scan`이고 네임스페이스는 `/robot_b`입니다. 네 단계를 지나 `/robot_b/scan`이 됩니다.
+2. `/scan`을 누릅니다. 세 번째 단계에서 적은 그대로 둡니다. `~/scan`을 누르면 노드의 이름까지 붙습니다.
+3. `2d_scan`, `cmd-vel`, `로봇/scan`을 차례로 누릅니다. 두 번째 단계에서 멈추고, 잘못된 글자가 빨갛게 표시됩니다.
+4. `scan`으로 돌아가 규칙 `scan:=head_scan`을 누릅니다. 다른 노드에는 `/robot_b/head_scan`으로 보입니다.
+5. 규칙을 `/scan:=/head_scan`으로 바꿉니다. 이번에는 맞는 규칙이 없습니다. 네임스페이스를 **없음(/)** 쪽으로 바꾸면 규칙이 맞습니다.
+6. 규칙 `__node:=head_laser`를 누르고 이름을 `~/scan`으로 바꿉니다. 노드의 이름이 바뀌면 비공개 이름도 따라 바뀝니다.
+
+<NameSteps />
+
+### 쓸 수 있는 이름
+
+| 규칙                                                      | 잘못된 예              |
+| --------------------------------------------------------- | ---------------------- |
+| 영문자, 숫자, 밑줄만 씁니다                               | `cmd-vel`, `로봇/scan` |
+| 슬래시로 나눈 부분은 숫자로 시작하지 않습니다             | `2d_scan`              |
+| 슬래시로 끝나지 않고, 슬래시를 연달아 쓰지 않습니다       | `scan/`, `front//scan` |
+| 물결표는 맨 앞에만 쓰고, 바로 다음에 슬래시를 씁니다      | `~scan`, `/~`          |
+| 전체 이름은 맨 앞의 슬래시까지 세어 247자를 넘지 않습니다 | 248자인 이름           |
+
+대문자는 써도 됩니다. 다만 `Scan`과 `scan`은 서로 다른 토픽입니다. 한 글자만 달라도 연결되지 않고, 이때도 오류는 나오지 않습니다.
+
+### 규칙은 전체 이름끼리 비교합니다
+
+프로그램을 고치지 않고 이름을 바꾸는 기능을 [이름 바꾸기(remapping)](https://design.ros2.org/articles/static_remapping.html#ros-2-remapping-use-cases)라고 합니다. 노드를 켤 때 `-r 원래이름:=새이름`을 붙입니다. LiDAR 두 개를 단 로봇이라면 같은 프로그램을 두 번 켜고 `/head_scan`과 `/base_scan`으로 나눌 수 있습니다.
+
+- **노드의 이름과 네임스페이스를 먼저 바꿉니다.** 명령에 적은 순서와 상관없습니다. 토픽의 이름은 그다음에 바꿉니다.
+- **양쪽을 모두 전체 이름으로 펼친 뒤 비교합니다.** 네임스페이스가 `/robot_b`이면 `scan:=head_scan`은 `/robot_b/scan`을 `/robot_b/head_scan`으로 바꾸라는 뜻입니다. `/scan:=/head_scan`은 `/scan`만 찾으므로 맞지 않습니다.
+- **처음 맞는 규칙 하나만 씁니다.** `-r scan:=a -r scan:=b`의 결과는 `/a`입니다. `-r scan:=a -r a:=b`도 `/a`입니다. 바꾼 이름을 다시 바꾸지 않습니다.
+
+실습 1의 마지막 문제도 이 기능으로 풉니다. 남이 만든 프로그램에 `/cmd_vel`이 적혀 있다면 `-r __ns:=/robot_b -r /cmd_vel:=cmd_vel`을 붙입니다. 슬래시를 떼어 상대 이름으로 바꾸므로 `/robot_b/cmd_vel`을 듣습니다. 직접 만드는 프로그램에는 처음부터 상대 이름을 적습니다.
+
+:::info[설계 문서와 실제 ROS 2가 다른 곳]
+
+[이름의 규칙](https://design.ros2.org/articles/topic_and_service_names.html#ros-2-topic-and-service-name-constraints)과 [이름 바꾸기](https://design.ros2.org/articles/static_remapping.html)는 ROS 2를 만들면서 쓴 설계 문서입니다. ROS 2 Lyrical에서 실행해 보니 다른 곳이 있었습니다.
+
+- 설계 문서는 `foo__bar`처럼 밑줄을 연달아 쓴 이름을 금지합니다. 실제로는 토픽이 만들어집니다. 그 대신 이름 바꾸기 규칙에 쓰면 읽지 못합니다. 쓰지 않는 편이 안전합니다.
+- 설계 문서는 여러 이름을 한 번에 바꾸는 `*`와 `**`를 설명합니다. 실제로는 `Wildcard '*' is not implemented`라는 오류가 나오고 노드가 켜지지 않습니다. 실습 2에서 `/robot_b/*:=/all`을 눌러 확인합니다.
+- `front//scan`은 처음 검사를 통과하고, 토픽을 만들기 직전의 검사에서 멈춥니다.
+
+:::
+
+## 네임스페이스를 줘도 겹치는 이름
+
+로봇에는 몸통, 바퀴, 센서마다 좌표계가 있습니다. 몸통의 좌표계는 흔히 `base_link`라고 부릅니다. 로봇은 `base_link`가 지도에서 어디에 있는지를 [TF](/lessons/rviz-gazebo)로 계속 알립니다. 로봇 두 대가 모두 `base_link`라는 이름을 쓰면 어떻게 될까요?
+
+네임스페이스를 줘도 해결되지 않습니다. 좌표계의 이름은 메시지 안에 적힌 글자라서 ROS 2가 앞에 아무것도 붙이지 않습니다. 위치를 알리는 토픽도 절대 이름인 `/tf`입니다. 두 로봇이 번갈아 40번 알리는 동안 `base_link`의 위치를 물어보았습니다. x 값이 1.0 m와 6.0 m 사이에서 39번 바뀌었습니다. 로봇 B의 이름을 `robot_b/base_link`로 바꾸자 한 번도 바뀌지 않았습니다.
+
+로봇의 좌표계를 알리는 [robot_state_publisher](https://docs.ros.org/en/lyrical/p/robot_state_publisher/)에는 이름 앞에 글자를 붙이는 설정이 있습니다. `-p frame_prefix:=robot_b/`를 주면 `robot_b/base_link`와 `robot_b/laser`를 알립니다. 끝의 슬래시까지 적어야 합니다.
+
+좌표에는 어느 좌표계에서 쟀는지가 꼭 따라다녀야 합니다. Modern Robotics 61쪽의 그림에서 점 $p$는 하나이지만, $\{a\}$에서 재면 $(1,2)$이고 $\{b\}$에서 재면 $(4,-2)$입니다. 숫자만 보아서는 어디에서 잰 값인지 알 수 없습니다. 좌표계의 이름이 겹치면 숫자의 뜻도 달라집니다.
+
+<TextbookFigure number="3.1" />
+
+## 수식과 기호 읽기
+
+| 기호          | 이 수업에서의 뜻                                                                           |
+| ------------- | ------------------------------------------------------------------------------------------ |
+| `/`           | 이름을 나누는 슬래시입니다. 이름의 맨 앞에 있으면 절대 이름입니다.                         |
+| `~`           | 네임스페이스와 노드의 이름을 합친 것입니다. 노드 `laser`의 `~/scan`은 `/laser/scan`입니다. |
+| `:=`          | 왼쪽 이름을 오른쪽 이름으로 바꾸라는 표시입니다.                                           |
+| $\{a\},\{b\}$ | 좌표계의 이름입니다. 여기서는 $\{a\}$가 지도, $\{b\}$가 `base_link`입니다.                 |
+| $v_a,v_b$     | 같은 점을 $\{a\}$와 $\{b\}$에서 잰 좌표입니다.                                             |
+| $T_{ab}$      | $\{a\}$에서 본 $\{b\}$의 위치와 방향입니다. 평면에서는 3×3 행렬로 씁니다.                  |
+| $n$           | 토픽 하나를 함께 쓰는 로봇의 수입니다. 실습 3에서 씁니다.                                  |
+
+### 측정값은 하나, 자리는 둘
+
+[Modern Robotics 3.3.1절 93쪽](https://hades.mech.northwestern.edu/images/7/7f/MR.pdf#page=111)은 점의 좌표계를 바꾸는 식을 $v_a=T_{ab}v_b$로 씁니다. $\{b\}$에서 잰 점에 $T_{ab}$를 곱하면 첨자 $b$가 지워지고 $\{a\}$의 좌표가 됩니다. [같은 절의 영상](https://modernrobotics.northwestern.edu/nu-gm-book-resource/3-3-1-homogeneous-transformation-matrices/)에서도 볼 수 있습니다.
+
+로봇 A가 2 m 앞의 장애물을 쟀습니다. 측정값 $v_b=(2,0)$은 하나입니다. 그런데 `base_link`가 두 개라서 $T_{ab}$도 두 개입니다. 로봇 A는 $(1,0)$에서 동쪽을 보고, 로봇 B는 $(6,1)$에서 북쪽을 봅니다. 첫 줄은 로봇 A, 둘째 줄은 로봇 B의 $T_{ab}$를 곱한 결과입니다.
+
+$$
+\begin{aligned}
+\begin{bmatrix}1&0&1\\0&1&0\\0&0&1\end{bmatrix}
+\begin{bmatrix}2\\0\\1\end{bmatrix}
+&=\begin{bmatrix}3\\0\\1\end{bmatrix}\\[6pt]
+\begin{bmatrix}0&-1&6\\1&0&1\\0&0&1\end{bmatrix}
+\begin{bmatrix}2\\0\\1\end{bmatrix}
+&=\begin{bmatrix}6\\3\\1\end{bmatrix}
+\end{aligned}
+$$
+
+장애물은 $(3,0)$에 있습니다. 로봇 B의 위치로 계산하면 $(6,3)$이 나옵니다. 계산은 둘 다 맞고, 고른 좌표계가 틀렸습니다.
+
+## Babylon.js와 CesiumJS로 비교하기
+
+앞의 계산을 3D로 봅니다. 파란색이 로봇 A, 빨간색이 로봇 B입니다. 청록색 화살표의 끝이 실제 장애물이고, 3D에서는 상자로 보입니다. 주황색 점은 같은 측정값을 로봇 B의 `base_link`로 잘못 옮긴 자리입니다.
+
+1. 로봇 B가 북쪽(90°)을 볼 때 두 자리는 4.2 m 떨어져 있습니다. 장애물이 없는 곳에 장애물이 표시됩니다.
+2. **Babylon.js**로 바꾸고 **로봇 B의 방향**을 처음부터 끝까지 움직입니다. 장애물은 가만히 있는데 주황색 점은 로봇 B를 따라 돕니다.
+3. **180°** 버튼을 누릅니다. 차이가 1.4 m로 줄지만 여전히 틀린 자리입니다.
+4. **CesiumJS**로 바꿉니다. 지구 위에 놓아도 두 자리의 차이는 같습니다.
+
+<SpatialLab lesson="ros2-names" />
+
+## MuJoCo는 같은 이름을 거절합니다
+
+시뮬레이터에 로봇을 두 대 넣을 때도 이름이 겹칩니다. MuJoCo에서는 로봇 파일 하나를 [`attach`](https://mujoco.readthedocs.io/en/stable/XMLreference.html#body-attach)로 여러 번 불러오고, 이름 앞에 붙일 글자를 `prefix`로 정합니다.
+
+1. **MuJoCo 불러오기**를 누릅니다. 두 로봇의 `prefix`가 모두 `a_`입니다. MuJoCo는 모델을 읽지 않고, `base_link`가 이미 있다고 알려 줍니다.
+2. **다르게 b\_** 쪽을 고릅니다. 몸체와 액추에이터의 이름이 로봇마다 나뉩니다.
+3. **b_cmd_vel에 1 m/s 주기**를 누릅니다. 로봇 b\_만 1 m 움직입니다.
+
+<MujocoExperiment lesson="ros2-names" />
+
+MuJoCo는 계산을 시작하기 전에 모델 전체를 읽으므로 겹치는 이름을 바로 찾습니다. ROS 2에서는 노드가 언제든 켜지고 꺼집니다. 같은 이름이 실수인지 일부러 쓴 것인지 ROS 2는 알 수 없습니다. 그래서 ROS 2에서는 사람이 이름을 확인해야 합니다. `ros2 node list`와 `ros2 topic list`로 볼 수 있습니다.
+
+## 실습 3. 로봇이 많아지면 메시지는 얼마나 늘어날까요
+
+이번에는 일부러 토픽을 함께 써 봅니다. 로봇끼리 부딪히지 않으려면 다른 로봇의 위치를 알아야 합니다. 모든 로봇이 한 토픽에 위치를 알리고 모두가 듣게 하면 간단해 보입니다.
+
+[말라가 대학교 연구진의 실험](https://doi.org/10.1109/ACCESS.2024.3470254)은 Raspberry Pi 3B+를 5대에서 25대까지 무선랜으로 연결했습니다. 저마다 750바이트짜리 메시지를 1초에 20번 보냈습니다. 같은 조건에서 메시지를 세고, 실험에서 잰 값과 비교합니다.
+
+1. 로봇 5대에서 시작합니다. 한 번에 메시지 20개가 나가고, 사라진 메시지는 거의 없습니다.
+2. **로봇 수**를 15대로 올립니다. 메시지는 210개입니다. 1초 치를 보내는 데 0.93초가 걸립니다. 실험에서는 19.0%가 사라졌고, 도착한 메시지도 0.6초쯤 늦었습니다.
+3. 25대로 올립니다. 로봇은 다섯 배인데 메시지는 서른 배인 600개입니다. 95.0%가 사라졌습니다.
+4. **한 번에 모두에게(공유기 기본 설정)** 쪽을 고릅니다. 메시지는 25개로 줄었지만 90.7%가 사라졌습니다. 5대로 줄여도 37.6%가 사라졌습니다.
+5. **한 번에 모두에게(공유기를 빠르게)** 쪽을 고르고 다시 25대로 올립니다. 사라진 메시지가 5.9%로 줄었습니다.
+
+<FleetTraffic />
+
+### 로봇이 다섯 배면 메시지는 서른 배
+
+받는 로봇마다 따로 보내면(unicast) 로봇 $n$대가 저마다 $n-1$개씩 보내므로 모두 $n(n-1)$개입니다. 로봇에서 공유기로 한 번, 공유기에서 다른 로봇으로 한 번, 같은 전파를 두 번 씁니다. 이 실험에서 가장 빠른 속도는 1초에 54메가비트였습니다. 15대일 때 1초 치 메시지를 보내는 시간은 다음과 같습니다.
+
+$$
+\frac{2\times 15\times 14\times 20\times 750\times 8}{54\times 10^{6}}\approx 0.93
+$$
+
+여기에는 메시지의 내용만 들어 있습니다. 실제로는 메시지마다 주소와 확인 신호가 붙고, 기기끼리 차례도 기다립니다. 그래서 1초를 다 채우기 전부터 사라집니다. 이 실험의 15가지 조건에서는 계산한 시간이 0.5초를 넘을 때마다 10%보다 많이 사라졌습니다.
+
+한 번에 모두에게 보내면(multicast) 메시지는 $n$개로 줄어듭니다. 그런데 이 실험의 공유기는 모두에게 보내는 메시지를 느린 속도로 보내도록 설정되어 있었습니다. 멀리 있는 기기도 받을 수 있게 하는 방식입니다. 논문은 이 기본 설정을 CCK1이라고 적었습니다. 이 수업은 끝의 숫자를 속도로 읽어 1초에 1메가비트로 계산했습니다. 공유기의 설정을 54메가비트로 바꾸고 나서야 좋아졌습니다. 연구진은 로봇이 10대보다 적으면 따로 보내는 편이 나을 수 있다고 적었습니다(142942쪽).
+
+이름을 나누면 메시지도 줄일 수 있습니다. 위치 토픽을 `/robot_b/odom`처럼 로봇마다 나누면, 가까운 로봇의 토픽만 골라 들을 수 있습니다. 듣는 로봇이 줄어든 만큼 보낼 메시지도 줄어듭니다. [ROS 2의 통신을 조사한 논문 17쪽](https://arxiv.org/pdf/2607.01304v1#page=17)도 로봇마다 번호를 정하고 토픽 이름에 붙여 통로를 나누는 방법을 소개합니다.
+
+## 실습 4. 패키지 이름은 어디에서 막힐까요
+
+패키지(package)는 프로그램과 설정 파일을 묶은 폴더입니다. 로봇 프로그램을 만들 때 가장 먼저 정하는 이름이기도 합니다. `ros2 run 패키지 실행파일`처럼 명령에도 쓰입니다.
+
+아래 이름은 모두 `ros2 pkg create`로 폴더가 만들어집니다. 그다음에 어떻게 되는지 맞혀 봅니다.
+
+1. **Python** 패키지부터 시작합니다. 네 가지 답 가운데 하나를 고르고 이유를 읽습니다.
+2. **다음 이름**을 눌러 아홉 개를 모두 풉니다.
+3. **C++** 패키지로 바꿔 다시 풉니다. 세 이름은 결과가 달라집니다.
+
+<PackageNames />
+
+<details>
+<summary>아홉 이름의 결과 한꺼번에 보기</summary>
+
+ROS 2 Lyrical에서 이름마다 패키지를 만들고, 빌드하고, 실행한 결과입니다.
+
+| 이름          | Python 패키지  | C++ 패키지     | REP 144에서 어긴 규칙   |
+| ------------- | -------------- | -------------- | ----------------------- |
+| `wander_bot`  | 실행됨         | 실행됨         | 없음                    |
+| `Wander`      | 경고 후 실행됨 | 경고 후 실행됨 | 대문자                  |
+| `wander-bot`  | 빌드에서 멈춤  | 실행됨         | 하이픈                  |
+| `wander bot`  | 실행에서 멈춤  | 빌드에서 멈춤  | 빈칸                    |
+| `2wander`     | 경고 후 실행됨 | 경고 후 실행됨 | 숫자로 시작             |
+| `w`           | 실행에서 멈춤  | 실행에서 멈춤  | 한 글자                 |
+| `wander_`     | 빌드에서 멈춤  | 실행됨         | 없음                    |
+| `wander__bot` | 실행됨         | 실행됨         | 연달아 쓴 밑줄          |
+| `방랑`        | 빌드에서 멈춤  | 빌드에서 멈춤  | 영문 소문자가 아닌 글자 |
+
+</details>
+
+### 도구보다 엄격한 약속
+
+도구가 받아 주는 이름과 좋은 이름은 다릅니다. ROS 개발자들이 정한 약속인 [REP 144](https://reps.openrobotics.org/rep-0144/)에는 꼭 지켜야 하는 규칙이 세 개 있습니다.
+
+| 규칙                                          | 이유                                                                                       |
+| --------------------------------------------- | ------------------------------------------------------------------------------------------ |
+| 소문자, 숫자, 밑줄만 쓰고 소문자로 시작합니다 | 코드와 폴더의 이름으로 그대로 씁니다. 대문자와 소문자를 구별하지 않는 컴퓨터도 있습니다.   |
+| 밑줄을 연달아 쓰지 않습니다                   | 도구가 코드를 만들 때 밑줄 두 개를 씁니다. 다른 패키지의 이름과 겹치지 않도록 비워 둡니다. |
+| 두 글자 이상으로 짓습니다                     | 사람이 알아볼 수 있게 하려는 규칙입니다.                                                   |
+
+이름은 하는 일이 드러나게 짓습니다. `planner`보다 `wavefront_planner`가 낫습니다. `utils`처럼 무엇이든 담을 수 있는 이름과 `ros`가 들어간 이름은 피합니다. 다른 패키지와 구별할 말은 소프트웨어, 하드웨어, 로봇, 만든 곳의 순서로 **앞에** 붙입니다. 그래서 만든 곳이 맨 앞에 옵니다.
+
+| 좁혀 가는 뜻                 | 이름                                         |
+| ---------------------------- | -------------------------------------------- |
+| 경로 플래너를 켜는 파일      | `planner_launch`                             |
+| wavefront 방법을 쓰는 플래너 | `wavefront_planner_launch`                   |
+| PR2 로봇에 맞춘 것           | `pr2_wavefront_planner_launch`               |
+| Willow Garage에서 만든 것    | `willow_garage_pr2_wavefront_planner_launch` |
+
+하는 일은 **뒤에** 붙입니다. 메시지의 형식은 `_msgs`, 로봇의 URDF와 모양 파일은 `_description`, 로봇을 켜는 파일은 `_bringup`으로 끝납니다. 이름만 보고도 무엇이 들어 있는지 알 수 있습니다.
+
+패키지의 이름은 설명서의 주소에도 들어갑니다. [설계 문서](https://design.ros2.org/articles/per_package_documentation.html)에서 `docs.ros.org/<언어>/<배포판>/p/<패키지 이름>/`으로 정했습니다. 거북이 그림으로 연습하는 `turtlesim`의 설명서는 [docs.ros.org/en/lyrical/p/turtlesim](https://docs.ros.org/en/lyrical/p/turtlesim/)에 있습니다. 새 이름을 정하기 전에 [ROS Index](https://index.ros.org/packages/)에서 이미 쓰는 이름인지 찾아봅니다.
+
+## PC의 ROS 2에서 확인하기
+
+실습 1을 진짜 ROS 2 노드로 해 봅니다. WSL의 Docker에서 ROS 2 Lyrical의 공식 이미지 `ros:lyrical`로 확인한 명령입니다. 학습자의 PC에 있는 `python-book-ros:lyrical-sys`로 이미지 이름만 바꿔도 결과가 같습니다.
+
+### 로봇 두 대 켜기
+
+프로그램은 [이 저장소의 `two_robots.py`](https://github.com/Kwangseok-Won/ai-robotics-study/blob/main/tools/ros/two_robots.py)입니다. `cmd_vel`과 `odom`을 상대 이름으로 적었습니다.
+
+```py
+# A robot on a line. It obeys cmd_vel and tells its position on odom.
+import rclpy
+from geometry_msgs.msg import Twist
+from nav_msgs.msg import Odometry
+from rclpy.executors import ExternalShutdownException
+from rclpy.node import Node
+
+
+class Driver(Node):
+    def __init__(self):
+        super().__init__("driver")
+        self.x = self.declare_parameter("start_x", 0.0).value
+        # Relative names: ROS 2 puts the namespace in front of them.
+        commands = self.create_subscription(Twist, "cmd_vel", self.drive, 10)
+        self.odom = self.create_publisher(Odometry, "odom", 10)
+        self.create_timer(0.5, self.tell)
+        self.get_logger().info(
+            f"hears {commands.topic_name}, tells {self.odom.topic_name}"
+        )
+
+    def drive(self, command):
+        self.x += command.linear.x  # One command moves the robot for 1 s.
+        self.get_logger().info(f"now at {self.x} m")
+
+    def tell(self):
+        message = Odometry()
+        message.pose.pose.position.x = self.x
+        self.odom.publish(message)
+
+
+rclpy.init()
+try:
+    rclpy.spin(Driver())
+except (KeyboardInterrupt, ExternalShutdownException):
+    pass
+```
+
+첫 번째 WSL 터미널에서 로봇 A를 켭니다.
+
+```bash
+cd /mnt/c/opt/hermes/study/tools/ros
+docker run -it --rm --name robots --network none -v "${PWD}:/src" -w /src ros:lyrical
+python3 two_robots.py
+```
+
+두 번째 터미널에서 같은 컨테이너에 들어가 로봇 B를 켭니다. 5 m에서 출발하는 것만 다릅니다.
+
+```bash
+docker exec -it robots bash
+source /opt/ros/lyrical/setup.bash
+python3 two_robots.py --ros-args -p start_x:=5.0
+```
+
+세 번째 터미널에서 명령을 한 번 보내고 위치를 읽습니다. `-w 2`는 듣는 노드 두 개가 연결될 때까지 기다리라는 뜻입니다.
+
+```bash
+docker exec -it robots bash
+source /opt/ros/lyrical/setup.bash
+ros2 topic pub --once -w 2 /cmd_vel geometry_msgs/msg/Twist "{linear: {x: 1.0}}"
+ros2 topic echo /odom --field pose.pose.position.x
+```
+
+두 로봇의 위치가 번갈아 나옵니다. `Ctrl+C`로 멈춥니다.
+
+```text
+6.0
+---
+1.0
+---
+6.0
+---
+1.0
+---
+```
+
+### 네임스페이스로 나누기
+
+두 번째 터미널에서 `Ctrl+C`로 로봇 B를 끄고, 네임스페이스를 붙여 다시 켭니다. 끌 때 `RCLError`가 나오기도 합니다. 20번 꺼 보니 7번 나왔고, 다시 켜는 데는 문제가 없었습니다.
+
+```bash
+python3 two_robots.py --ros-args -p start_x:=5.0 -r __ns:=/robot_b
+```
+
+세 번째 터미널에서 로봇 B에만 명령을 보냅니다.
+
+```bash
+ros2 node list
+ros2 topic pub --once /robot_b/cmd_vel geometry_msgs/msg/Twist "{linear: {x: 1.0}}"
+```
+
+로봇 B의 터미널에만 새 위치가 나옵니다. 줄 앞의 시각은 뺐습니다.
+
+```text
+[INFO] [robot_b.driver]: hears /robot_b/cmd_vel, tells /robot_b/odom
+[INFO] [robot_b.driver]: now at 6.0 m
+```
+
+### 패키지 만들어 보기
+
+[제임스 매디슨 대학교의 실습](https://w3.cs.jmu.edu/spragunr/CS354_F23/labs/ros_packages/packaging.shtml)은 돌아다니는 로봇의 패키지 `wander`를 만듭니다. 새 폴더에서 다음을 실행합니다.
+
+```bash
+mkdir -p ~/ws/src && cd ~/ws/src
+ros2 pkg create --build-type ament_python --node-name wander_node wander
+cd ~/ws && colcon build --symlink-install
+source install/setup.bash
+ros2 run wander wander_node
+```
+
+```text
+Hi from wander.
+```
+
+`wander`를 실습 4의 이름으로 바꾸면 어디에서 멈추는지 직접 볼 수 있습니다.
+
+## Python으로 직접 실행하기
+
+**Python 코드**를 펼치고 **실행**을 누릅니다. 앞의 세 줄은 ROS 2가 이름을 완성하는 방법을 짧게 옮긴 결과입니다. 네임스페이스를 주어도 `/cmd_vel`은 그대로입니다. 마지막 두 줄은 측정값 하나를 두 `base_link`로 옮긴 자리입니다.
+
+**편집**을 누르고 `rules = {}`를 `rules = {"/cmd_vel": "cmd_vel"}`로 바꿔 다시 실행합니다. 두 번째 줄도 `/robot_b/cmd_vel`이 됩니다. `namespace`를 `"/"`로 바꾸면 세 이름이 어떻게 되는지도 확인합니다.
+
+```python title="content/lessons/code/ros2-names.py"
+# Find the full name of a topic the way ROS 2 does, then mix up two base_links.
+import numpy as np
+
+namespace = "/robot_b"  # Try "/"
+node = "driver"
+rules = {}  # Try {"/cmd_vel": "cmd_vel"}
+
+
+def full_name(written):
+    if written.startswith("/"):  # Absolute: keep it
+        return written
+    if written.startswith("~"):  # Private: the node comes in front as well
+        written = node + written[1:]
+    return namespace.rstrip("/") + "/" + written
+
+
+def remapped(written):
+    name = full_name(written)
+    for old, new in rules.items():
+        if full_name(old) == name:  # The first rule that fits is the last one
+            return full_name(new)
+    return name
+
+
+for written in ["cmd_vel", "/cmd_vel", "~/status"]:
+    print(f"{written:8} -> {remapped(written)}")
+
+# Robot A stands at (1, 0). Robot B stands at (6, 1) and has turned by 90 degrees.
+base_link = {
+    "A": np.array([[1, 0, 1], [0, 1, 0], [0, 0, 1]]),
+    "B": np.array([[0, -1, 6], [1, 0, 1], [0, 0, 1]]),
+}
+for robot, pose in base_link.items():
+    x, y, _ = pose @ [2, 0, 1]  # 2 m ahead of base_link
+    print(f"base_link of {robot}: obstacle at ({x}, {y})")
+```
+
+## GNU Octave와 Scilab으로 확인하기
+
+실습 3에서 1초 치 메시지를 보내는 시간과, 3D 실습에서 장애물이 나타나는 두 자리를 계산합니다. `each`는 받는 로봇마다 따로 보내기, `slow`와 `fast`는 한 번에 모두에게 보내면서 공유기를 기본 설정으로 둘 때와 빠르게 바꿀 때입니다.
+
+```matlab title="content/lessons/code/ros2_names.m"
+% Messages of robots that share one topic, and one obstacle placed with two poses.
+bits = 20 * 750 * 8;  % 20 messages of 750 bytes in a second
+printf("robots  copies  each(s)  slow(s)  fast(s)\n");
+for n = [5 10 15 20 25]
+    copies = n * (n - 1);
+    % Every message takes the radio twice: to the access point and from there on.
+    each = copies * bits * (1/54e6 + 1/54e6);
+    slow = n * bits * (1/54e6 + 1/1e6);
+    fast = n * bits * (1/54e6 + 1/54e6);
+    printf("%6d %7d %8.2f %8.2f %8.2f\n", n, copies, each, slow, fast);
+end
+
+seen = [2; 0; 1];  % 2 m ahead of base_link
+A = [cosd(0) -sind(0) 1; sind(0) cosd(0) 0; 0 0 1];
+B = [cosd(90) -sind(90) 6; sind(90) cosd(90) 1; 0 0 1];
+a = A * seen;
+b = B * seen;
+printf("with A (%.1f, %.1f), with B (%.1f, %.1f), %.1f m apart\n", ...
+       a(1), a(2), b(1), b(2), norm(a - b));
+```
+
+```text title="content/lessons/code/ros2_names.sce"
+// Messages of robots that share one topic, and one obstacle placed with two poses.
+bits = 20 * 750 * 8;  // 20 messages of 750 bytes in a second
+mprintf("robots  copies  each(s)  slow(s)  fast(s)\n");
+for n = [5 10 15 20 25]
+    copies = n * (n - 1);
+    // Every message takes the radio twice: to the access point and from there on.
+    each = copies * bits * (1/54e6 + 1/54e6);
+    slow = n * bits * (1/54e6 + 1/1e6);
+    fast = n * bits * (1/54e6 + 1/54e6);
+    mprintf("%6d %7d %8.2f %8.2f %8.2f\n", n, copies, each, slow, fast);
+end
+
+seen = [2; 0; 1];  // 2 m ahead of base_link
+A = [cosd(0) -sind(0) 1; sind(0) cosd(0) 0; 0 0 1];
+B = [cosd(90) -sind(90) 6; sind(90) cosd(90) 1; 0 0 1];
+a = A * seen;
+b = B * seen;
+mprintf("with A (%.1f, %.1f), with B (%.1f, %.1f), %.1f m apart\n", ...
+        a(1), a(2), b(1), b(2), norm(a - b));
+```
+
+```text output="both"
+robots  copies  each(s)  slow(s)  fast(s)
+     5      20     0.09     0.61     0.02
+    10      90     0.40     1.22     0.04
+    15     210     0.93     1.83     0.07
+    20     380     1.69     2.44     0.09
+    25     600     2.67     3.06     0.11
+with A (3.0, 0.0), with B (6.0, 3.0), 4.2 m apart
+```
+
+## 확인 문제
+
+1. 노드 `camera`를 네임스페이스 `/drone1`에서 켰습니다. 코드에 적은 `image`, `/image`, `~/image`는 각각 어떤 이름이 될까요?
+2. 네임스페이스가 `/robot_b`인 노드가 `odom`에 위치를 알립니다. `-r /odom:=/odom_b`를 붙이면 이름이 바뀔까요?
+3. 로봇 두 대에 네임스페이스를 따로 주었습니다. 그런데 RViz에서 장애물이 두 자리를 오갑니다. 무엇을 먼저 확인할까요?
+4. 로봇 8대가 한 토픽에서 서로의 위치를 듣습니다. 받는 로봇마다 따로 보내면 한 번에 메시지가 몇 개 나갈까요?
+5. SeSAC에서 만든 로봇 `robo_cleaner`의 URDF와 모양 파일을 담을 패키지입니다. REP 144에 맞게 이름을 지어 봅시다.
+
+<details>
+<summary>답 보기</summary>
+
+1. `/drone1/image`, `/image`, `/drone1/camera/image`입니다. 실습 2의 규칙 칸에 `__ns:=/drone1`을 적고 이름을 바꿔 가며 확인합니다. 실습의 노드는 `laser`이므로 마지막 이름은 `/drone1/laser/image`로 나옵니다.
+2. 바뀌지 않습니다. 이 노드가 쓰는 전체 이름은 `/robot_b/odom`이라서 `/odom`과 맞지 않습니다. `-r odom:=odom_b`라고 적으면 `/robot_b/odom_b`가 됩니다.
+3. 좌표계의 이름입니다. 네임스페이스는 `base_link`나 `laser` 같은 좌표계의 이름에 붙지 않습니다. 로봇마다 `frame_prefix`를 다르게 줍니다.
+4. $8\times7=56$개입니다. 실습 3에서 로봇 수를 8대로 맞춰 확인합니다.
+5. `robo_cleaner_description`입니다. 다른 곳에서 같은 이름을 쓴다면 만든 곳을 앞에 붙여 `sesac_robo_cleaner_description`이라고 합니다.
+
+</details>
+
+## 참고 자료
+
+- [ROS 2 설계 문서: 토픽과 서비스의 이름](https://design.ros2.org/articles/topic_and_service_names.html), William Woodall, 2016년. 이름의 규칙과 세 종류의 이름을 설명합니다.
+- [ROS 2 설계 문서: 이름 바꾸기](https://design.ros2.org/articles/static_remapping.html), Shane Loretz, 2017년. 이름을 바꾸는 쓰임새와 규칙의 순서를 설명합니다.
+- [REP 144, ROS Package Naming](https://reps.openrobotics.org/rep-0144/), Vincent Rabaud, 2015년. 패키지 이름의 규칙입니다.
+- [ROS 2 설계 문서: 패키지별 설명서](https://design.ros2.org/articles/per_package_documentation.html), Marya Belanger, 2020년. 설명서의 주소를 정한 과정입니다.
+- [Castillo-Sánchez 외, Swarm Robot Communications in ROS 2: An Experimental Study](https://doi.org/10.1109/ACCESS.2024.3470254), IEEE Access 12, 2024, 142930\~142943쪽, CC BY 4.0. 실습 3의 측정값은 표 4, 5, 6에서 옮겼습니다.
+- [Lee 외, The Three Dimensions of ROS 2 Middleware](https://arxiv.org/abs/2607.01304v1), arXiv:2607.01304. ROS 2의 통신을 다룬 논문을 모아 비교합니다. 12쪽은 로봇이 20대 이상이면 한 번에 모두에게 보내기를 쓸 수 없었다는 다른 실험을 소개합니다. 실습 3에서도 공유기를 기본 설정으로 두면 20대에서 88.9%가 사라졌습니다.
+- [CS 354 Autonomous Robotics, ROS 2 Packaging](https://w3.cs.jmu.edu/spragunr/CS354_F23/labs/ros_packages/packaging.shtml), Nathan Sprague, 제임스 매디슨 대학교, 2023년 가을 학기. 패키지를 만들고 노드를 더하는 실습입니다.
+- [Modern Robotics 3장](https://hades.mech.northwestern.edu/images/7/7f/MR.pdf#page=77), 2017년 5월 공개본. 좌표계를 구별하는 첨자를 쓰는 방법을 설명합니다. 이 수업은 좌표계의 이름이 겹칠 때 생기는 문제를 더합니다.

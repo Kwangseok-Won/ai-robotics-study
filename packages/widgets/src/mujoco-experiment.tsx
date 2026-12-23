@@ -41,6 +41,8 @@ export const experiments = {
   manipulation: () => import("./mj-manipulation"),
   "lqr-mpc": hinge,
   "mujoco-mpc": () => import("./mjpc-sampling"),
+  "mppi-rollout": () => import("./mj-rollout"),
+  "ros2-names": () => import("./mj-names"),
   osqp: () => import("./mj-osqp"),
   "virtual-potential-fields": planning,
   "particle-filter": observations,

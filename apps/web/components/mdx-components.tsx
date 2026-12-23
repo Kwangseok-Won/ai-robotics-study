@@ -121,6 +121,16 @@ import { ObstacleCost } from "@workspace/widgets/obstacle-cost"
 import { PathPush } from "@workspace/widgets/path-push"
 import { PathSpread } from "@workspace/widgets/path-spread"
 import { ChompStarts } from "@workspace/widgets/chomp-starts"
+import { PoleGym } from "@workspace/widgets/pole-gym"
+import { PlanMix } from "@workspace/widgets/plan-mix"
+import { LatePlans } from "@workspace/widgets/late-plans"
+import { CrashCount } from "@workspace/widgets/crash-count"
+import { ControlRates } from "@workspace/widgets/control-rates"
+import { ConstraintTypes } from "@workspace/widgets/constraint-types"
+import { TwoRobots } from "@workspace/widgets/two-robots"
+import { NameSteps } from "@workspace/widgets/name-steps"
+import { FleetTraffic } from "@workspace/widgets/fleet-traffic"
+import { PackageNames } from "@workspace/widgets/package-names"
 import { LqrStateWeights } from "@workspace/widgets/lqr-state-weights"
 import { HyperbolicDisks } from "@workspace/widgets/hyperbolic-disks"
 import { VanishingPoint } from "@workspace/widgets/vanishing-point"
@@ -696,6 +706,56 @@ export const mdxComponents: MDXComponents = {
   ChompStarts: () => (
     <div className="not-prose">
       <ChompStarts />
+    </div>
+  ),
+  PoleGym: () => (
+    <div className="not-prose">
+      <PoleGym />
+    </div>
+  ),
+  PlanMix: () => (
+    <div className="not-prose">
+      <PlanMix />
+    </div>
+  ),
+  LatePlans: () => (
+    <div className="not-prose">
+      <LatePlans />
+    </div>
+  ),
+  CrashCount: () => (
+    <div className="not-prose">
+      <CrashCount />
+    </div>
+  ),
+  ControlRates: () => (
+    <div className="not-prose">
+      <ControlRates />
+    </div>
+  ),
+  ConstraintTypes: () => (
+    <div className="not-prose">
+      <ConstraintTypes />
+    </div>
+  ),
+  TwoRobots: () => (
+    <div className="not-prose">
+      <TwoRobots />
+    </div>
+  ),
+  NameSteps: () => (
+    <div className="not-prose">
+      <NameSteps />
+    </div>
+  ),
+  FleetTraffic: () => (
+    <div className="not-prose">
+      <FleetTraffic />
+    </div>
+  ),
+  PackageNames: () => (
+    <div className="not-prose">
+      <PackageNames />
     </div>
   ),
   LqrStateWeights: () => (

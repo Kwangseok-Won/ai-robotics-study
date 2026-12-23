@@ -161,6 +161,20 @@ it("indexes lesson prose, glossary tables, citations and example code", () => {
   expect(pages.get("chomp#moveit-parameters")?.text).toContain(
     "No input trajectory specified"
   )
+  expect(pages.get("mppi-rollout#five-values")?.text).toContain("truncated")
+  expect(pages.get("mppi-rollout#late-plans")?.text).toContain(
+    "스레드(thread)는 계산을 나눠 맡는 일꾼"
+  )
+  expect(pages.get("mppi-rollout#install-gymnasium")?.text).toContain(
+    "gymnasium[mujoco]"
+  )
+  expect(pages.get("ros2-names#one-slash")?.text).toContain(
+    "두 로봇이 듣는 토픽의 전체 이름이 같으면"
+  )
+  expect(pages.get("ros2-names#frame-names")?.text).toContain("frame_prefix")
+  expect(pages.get("ros2-names#rep-144")?.text).toContain(
+    "wavefront_planner_launch"
+  )
   expect(pages.get("manipulation#stick-slip")?.text).toContain(
     "스틱슬립(stick-slip)"
   )

@@ -10,6 +10,8 @@ import { hamiltonian } from "./spatial-hamiltonian"
 import { routes } from "./spatial-routes"
 import { flow } from "./spatial-flow"
 import { chomp } from "./spatial-chomp"
+import { names } from "./spatial-names"
+import { rollout } from "./spatial-rollout"
 import { manipulation } from "./spatial-manipulation"
 import { triangles } from "./spatial-triangles"
 import { triangulation } from "./spatial-triangulation"
@@ -34,6 +36,8 @@ const experiments = {
   "eulerian-path": routes,
   "flow-descriptions": flow,
   chomp,
+  "mppi-rollout": rollout,
+  "ros2-names": names,
   manipulation,
   "arm-triangles": triangles,
   triangulation,

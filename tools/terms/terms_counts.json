@@ -4251,6 +4251,493 @@
     ]
    }
   },
+  "rollout": {
+   "롤아웃": {
+    "total": 14,
+    "by_source": {
+     "dl-bible-representation-learning": 2,
+     "robotics-tag": 12
+    },
+    "examples": [
+     "https://wikidocs.net/195337",
+     "https://ttlab.hopto.org/blog/ai-papers/2026-06-29-world-models-for-robotics"
+    ]
+   }
+  },
+  "sample (statistics)": {
+   "샘플": {
+    "total": 271,
+    "by_source": {
+     "robot-sw-engineer-exam": 25,
+     "dl-computer-vision": 12,
+     "python-ecosystem": 32,
+     "dl-bible-representation-learning": 104,
+     "robotics-tag": 29,
+     "techrraforming": 69
+    },
+    "examples": [
+     "https://wikidocs.net/475920",
+     "https://wikidocs.net/475925"
+    ]
+   },
+   "표본": {
+    "total": 78,
+    "by_source": {
+     "robot-sw-engineer-exam": 41,
+     "robotics-tag": 1,
+     "techrraforming": 36
+    },
+    "examples": [
+     "https://wikidocs.net/475909",
+     "https://wikidocs.net/475910"
+    ]
+   }
+  },
+  "thread": {
+   "스레드": {
+    "total": 83,
+    "by_source": {
+     "robot-sw-engineer-exam": 37,
+     "python-ecosystem": 36,
+     "robotics-tag": 9,
+     "techrraforming": 1
+    },
+    "examples": [
+     "https://wikidocs.net/475912",
+     "https://wikidocs.net/475916"
+    ]
+   }
+  },
+  "temperature (softmax)": {
+   "온도": {
+    "total": 50,
+    "by_source": {
+     "robot-sw-engineer-exam": 31,
+     "python-ecosystem": 9,
+     "robotics-tag": 6,
+     "techrraforming": 4
+    },
+    "examples": [
+     "https://wikidocs.net/475911",
+     "https://wikidocs.net/475914"
+    ]
+   },
+   "temperature": {
+    "total": 18,
+    "by_source": {
+     "python-ecosystem": 10,
+     "dl-bible-representation-learning": 5,
+     "robotics-tag": 3
+    },
+    "examples": [
+     "https://wikidocs.net/229295",
+     "https://wikidocs.net/345026"
+    ]
+   }
+  },
+  "prediction horizon": {
+   "horizon": {
+    "total": 16,
+    "by_source": {
+     "python-ecosystem": 2,
+     "dl-bible-representation-learning": 4,
+     "robotics-tag": 8,
+     "jinyongjeong-blog": 2
+    },
+    "examples": [
+     "https://wikidocs.net/345014",
+     "https://wikidocs.net/232066"
+    ]
+   },
+   "예측 지평": {
+    "total": 4,
+    "by_source": {
+     "robotics-tag": 4
+    },
+    "examples": [
+     "https://ttlab.hopto.org/blog/ai-papers/2026-06-29-humanoid-robot-whole-body-control"
+    ]
+   },
+   "예측 구간": {
+    "total": 1,
+    "by_source": {
+     "robot-sw-engineer-exam": 1
+    },
+    "examples": [
+     "https://wikidocs.net/475938"
+    ]
+   }
+  },
+  "weighted mean": {
+   "가중 평균": {
+    "total": 7,
+    "by_source": {
+     "robot-sw-engineer-exam": 4,
+     "robotics-tag": 1,
+     "techrraforming": 2
+    },
+    "examples": [
+     "https://wikidocs.net/475940",
+     "https://wikidocs.net/475941"
+    ]
+   },
+   "가중평균": {
+    "total": 2,
+    "by_source": {
+     "robotics-tag": 1,
+     "techrraforming": 1
+    },
+    "examples": [
+     "https://ttlab.hopto.org/blog/electronics/2026-08-02-math-you-need-for-robotics",
+     "https://www.techrraforming.com/lectures/sensor-fusion/particle-filter"
+    ]
+   }
+  },
+  "episode": {
+   "에피소드": {
+    "total": 13,
+    "by_source": {
+     "robot-sw-engineer-exam": 2,
+     "robotics-tag": 11
+    },
+    "examples": [
+     "https://wikidocs.net/475915",
+     "https://ttlab.hopto.org/blog/ai-papers/2026-06-29-sim-to-real-transfer-robotics"
+    ]
+   }
+  },
+  "reward": {
+   "보상": {
+    "total": 147,
+    "by_source": {
+     "robot-sw-engineer-exam": 26,
+     "dl-bible-representation-learning": 12,
+     "robotics-tag": 102,
+     "techrraforming": 7
+    },
+    "examples": [
+     "https://wikidocs.net/475910",
+     "https://wikidocs.net/475915"
+    ]
+   }
+  },
+  "quadrotor": {
+   "드론": {
+    "total": 13,
+    "by_source": {
+     "python-ecosystem": 3,
+     "dl-bible-representation-learning": 1,
+     "robotics-tag": 2,
+     "techrraforming": 7
+    },
+    "examples": [
+     "https://wikidocs.net/345052",
+     "https://wikidocs.net/237119"
+    ]
+   }
+  },
+  "quadruped": {
+   "사족": {
+    "total": 4,
+    "by_source": {
+     "robotics-tag": 2,
+     "techrraforming": 2
+    },
+    "examples": [
+     "https://ttlab.hopto.org/blog/ai-papers/2026-06-29-sim-to-real-transfer-robotics",
+     "https://ttlab.hopto.org/blog/culture/2026-05-16-ros2-robotics-stack-2026-jazzy-kilted-gazebo-moveit-isaac-sim-drake-foxglove-nav2-deep-dive"
+    ]
+   },
+   "사족보행": {
+    "total": 1,
+    "by_source": {
+     "robotics-tag": 1
+    },
+    "examples": [
+     "https://ttlab.hopto.org/blog/ai-papers/2026-06-29-humanoid-robot-whole-body-control"
+    ]
+   }
+  },
+  "thrust": {
+   "추력": {
+    "total": 29,
+    "by_source": {
+     "techrraforming": 29
+    },
+    "examples": [
+     "https://www.techrraforming.com/lectures/uav-control/tilt-thrust-feasibility"
+    ]
+   }
+  },
+  "control period": {
+   "제어 주기": {
+    "total": 44,
+    "by_source": {
+     "robot-sw-engineer-exam": 22,
+     "robotics-tag": 15,
+     "techrraforming": 7
+    },
+    "examples": [
+     "https://wikidocs.net/475910",
+     "https://wikidocs.net/475911"
+    ]
+   }
+  },
+  "latency": {
+   "지연": {
+    "total": 211,
+    "by_source": {
+     "robot-sw-engineer-exam": 88,
+     "python-ecosystem": 24,
+     "robotics-tag": 58,
+     "techrraforming": 41
+    },
+    "examples": [
+     "https://wikidocs.net/475910",
+     "https://wikidocs.net/475911"
+    ]
+   },
+   "지연 시간": {
+    "total": 14,
+    "by_source": {
+     "robot-sw-engineer-exam": 6,
+     "python-ecosystem": 7,
+     "dl-bible-representation-learning": 1
+    },
+    "examples": [
+     "https://wikidocs.net/475914",
+     "https://wikidocs.net/475918"
+    ]
+   },
+   "지연시간": {
+    "total": 1,
+    "by_source": {
+     "robotics-tag": 1
+    },
+    "examples": [
+     "https://ttlab.hopto.org/blog/ai-papers/2026-06-29-robot-perception-3d-slam"
+    ]
+   },
+   "레이턴시": {
+    "total": 1,
+    "by_source": {
+     "robotics-tag": 1
+    },
+    "examples": [
+     "https://ttlab.hopto.org/blog/culture/2026-04-15-tech-landscape-2026-llm-agents-physical-ai-robotics-bci-quantum-ar-vr-crispr-energy-governance-deep-dive-guide-2025"
+    ]
+   }
+  },
+  "hard constraint": {
+   "hard constraint": {
+    "total": 1,
+    "by_source": {
+     "dl-bible-representation-learning": 1
+    },
+    "examples": [
+     "https://wikidocs.net/201379"
+    ]
+   },
+   "하드 제약": {
+    "total": 1,
+    "by_source": {
+     "techrraforming": 1
+    },
+    "examples": [
+     "https://www.techrraforming.com/lectures/model-predictive-control/infeasibility-and-soft-limits"
+    ]
+   }
+  },
+  "soft constraint": {
+   "소프트 제약": {
+    "total": 3,
+    "by_source": {
+     "techrraforming": 3
+    },
+    "examples": [
+     "https://www.techrraforming.com/lectures/model-predictive-control/infeasibility-and-soft-limits"
+    ]
+   }
+  },
+  "reference trajectory": {
+   "목표 궤적": {
+    "total": 1,
+    "by_source": {
+     "robot-sw-engineer-exam": 1
+    },
+    "examples": [
+     "https://wikidocs.net/475944"
+    ]
+   }
+  },
+  "topic (ROS)": {
+   "토픽": {
+    "total": 101,
+    "by_source": {
+     "robot-sw-engineer-exam": 58,
+     "python-ecosystem": 5,
+     "robotics-tag": 19,
+     "techrraforming": 19
+    },
+    "examples": [
+     "https://wikidocs.net/475909",
+     "https://wikidocs.net/475910"
+    ]
+   }
+  },
+  "message": {
+   "메시지": {
+    "total": 263,
+    "by_source": {
+     "robot-sw-engineer-exam": 95,
+     "python-ecosystem": 120,
+     "dl-bible-representation-learning": 34,
+     "robotics-tag": 10,
+     "techrraforming": 4
+    },
+    "examples": [
+     "https://wikidocs.net/475910",
+     "https://wikidocs.net/475911"
+    ]
+   },
+   "메세지": {
+    "total": 1,
+    "by_source": {
+     "dl-computer-vision": 1
+    },
+    "examples": [
+     "https://wikidocs.net/137253"
+    ]
+   }
+  },
+  "package": {
+   "패키지": {
+    "total": 378,
+    "by_source": {
+     "robot-sw-engineer-exam": 35,
+     "python-ecosystem": 325,
+     "dl-bible-representation-learning": 8,
+     "robotics-tag": 9,
+     "techrraforming": 1
+    },
+    "examples": [
+     "https://wikidocs.net/475913",
+     "https://wikidocs.net/475914"
+    ]
+   }
+  },
+  "namespace": {
+   "네임스페이스": {
+    "total": 7,
+    "by_source": {
+     "python-ecosystem": 5,
+     "robotics-tag": 2
+    },
+    "examples": [
+     "https://wikidocs.net/236800",
+     "https://wikidocs.net/226740"
+    ]
+   },
+   "namespace": {
+    "total": 2,
+    "by_source": {
+     "python-ecosystem": 2
+    },
+    "examples": [
+     "https://wikidocs.net/236900"
+    ]
+   }
+  },
+  "remapping": {
+   "remapping": {
+    "total": 2,
+    "by_source": {
+     "techrraforming": 2
+    },
+    "examples": [
+     "https://www.techrraforming.com/lectures/ros/ros2-launch-system"
+    ]
+   },
+   "재매핑": {
+    "total": 1,
+    "by_source": {
+     "techrraforming": 1
+    },
+    "examples": [
+     "https://www.techrraforming.com/lectures/ros/ros2-launch-system"
+    ]
+   }
+  },
+  "absolute path": {
+   "절대 경로": {
+    "total": 3,
+    "by_source": {
+     "python-ecosystem": 3
+    },
+    "examples": [
+     "https://wikidocs.net/230416",
+     "https://wikidocs.net/236902"
+    ]
+   }
+  },
+  "relative path": {
+   "상대 경로": {
+    "total": 2,
+    "by_source": {
+     "python-ecosystem": 2
+    },
+    "examples": [
+     "https://wikidocs.net/230416",
+     "https://wikidocs.net/236902"
+    ]
+   }
+  },
+  "slash": {
+   "슬래시": {
+    "total": 3,
+    "by_source": {
+     "python-ecosystem": 3
+    },
+    "examples": [
+     "https://wikidocs.net/227604"
+    ]
+   },
+   "빗금": {
+    "total": 1,
+    "by_source": {
+     "robot-sw-engineer-exam": 1
+    },
+    "examples": [
+     "https://wikidocs.net/475920"
+    ]
+   }
+  },
+  "underscore": {
+   "밑줄": {
+    "total": 2,
+    "by_source": {
+     "python-ecosystem": 2
+    },
+    "examples": [
+     "https://wikidocs.net/227588",
+     "https://wikidocs.net/226845"
+    ]
+   }
+  },
+  "multicast": {
+   "멀티캐스트": {
+    "total": 3,
+    "by_source": {
+     "robot-sw-engineer-exam": 2,
+     "robotics-tag": 1
+    },
+    "examples": [
+     "https://wikidocs.net/475914",
+     "https://ttlab.hopto.org/blog/culture/2026-05-16-ros2-robotics-stack-2026-jazzy-kilted-gazebo-moveit-isaac-sim-drake-foxglove-nav2-deep-dive"
+    ]
+   }
+  },
+  "unicast": {},
   "manipulation": {
    "조작": {
     "total": 327,

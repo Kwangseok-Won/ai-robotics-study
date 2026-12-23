@@ -26,6 +26,7 @@ import { SVG_DECIMALS } from "../src/svg-number"
 // These models use none of the Math methods patched below. Importing the
 // whole kinematics package used to count an unrelated Math.tan in friction.ts.
 const ARITHMETIC_SVG = {
+  TwoRobots: async () => (await import("../src/two-robots")).TwoRobots,
   BridgeWalk: async () => (await import("../src/bridge-walk")).BridgeWalk,
   CircuitBuilder: async () =>
     (await import("../src/circuit-builder")).CircuitBuilder,
@@ -65,6 +66,7 @@ const ARITHMETIC_SVG = {
   LqrHorizon: async () => (await import("../src/lqr-horizon")).LqrHorizon,
   MpcLimits: async () => (await import("../src/mpc-limits")).MpcLimits,
   LqrMpc: async () => (await import("../src/lqr-mpc")).LqrMpc,
+  CrashCount: async () => (await import("../src/crash-count")).CrashCount,
   HarmonicMap: async () => (await import("../src/harmonic-map")).HarmonicMap,
   SameBump: async () => (await import("../src/same-bump")).SameBump,
   HeatPad: async () => (await import("../src/heat-pad")).HeatPad,
@@ -195,6 +197,13 @@ const WIDGETS: Record<string, () => Promise<ComponentType>> = {
   ObstacleCost: async () => (await import("../src/obstacle-cost")).ObstacleCost,
   PathPush: async () => (await import("../src/path-push")).PathPush,
   ChompStarts: async () => (await import("../src/chomp-starts")).ChompStarts,
+  PoleGym: async () => (await import("../src/pole-gym")).PoleGym,
+  PlanMix: async () => (await import("../src/plan-mix")).PlanMix,
+  LatePlans: async () => (await import("../src/late-plans")).LatePlans,
+  ConstraintTypes: async () =>
+    (await import("../src/constraint-types")).ConstraintTypes,
+  ControlRates: async () => (await import("../src/control-rates")).ControlRates,
+  FleetTraffic: async () => (await import("../src/fleet-traffic")).FleetTraffic,
   StickFingers: async () => (await import("../src/stick-fingers")).StickFingers,
   CarriedBlock: async () => (await import("../src/carried-block")).CarriedBlock,
   ArchTray: async () => (await import("../src/arch-tray")).ArchTray,
@@ -227,6 +236,14 @@ const WIDGETS: Record<string, () => Promise<ComponentType>> = {
 
 /** The other widgets the lessons use, rendered as the lessons render them. */
 const DRAWS_NO_SVG: Record<string, () => Promise<ReactElement>> = {
+  NameSteps: async () => {
+    const { NameSteps } = await import("../src/name-steps")
+    return <NameSteps />
+  },
+  PackageNames: async () => {
+    const { PackageNames } = await import("../src/package-names")
+    return <PackageNames />
+  },
   OpenNavFiles: async () => {
     const { OpenNavFiles } = await import("../src/opennav-files")
     return <OpenNavFiles />
