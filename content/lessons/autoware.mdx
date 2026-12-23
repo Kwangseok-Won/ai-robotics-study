@@ -280,7 +280,7 @@ $$
 
 [계획 시뮬레이션](https://docs.autoware.org/main/simulation/planning-simulation/)은 위치 추정과 인식의 결과, 차의 움직임을 가상으로 만들고 계획과 제어를 실제 코드로 실행합니다. GPU가 없어도 됩니다. [설치 문서](https://docs.autoware.org/main/installation/)는 CPU 8코어와 메모리 16 GB를 요구합니다. 실습 4의 기록은 CPU가 4코어이고 GPU가 없는 컴퓨터에서 만들었습니다. 화면은 느렸지만 끝까지 달렸고, 메모리는 약 2 GB를 썼습니다.
 
-아래 명령은 2.0.0 버전의 공식 이미지로 Ubuntu 24.04에서 끝까지 실행해 확인했습니다. Windows의 WSL에서는 아직 확인하지 못했습니다. 컨테이너에는 ROS 2 Jazzy가 들어 있어서 PC에 설치한 ROS 2와 버전이 달라도 됩니다.
+아래 명령은 2.0.0 버전의 공식 이미지로 Ubuntu 24.04에서 끝까지 실행해 확인했습니다. Windows의 WSL에서는 컨테이너가 연 창이 PC 화면에 뜨는 것까지 확인했습니다. 이 이미지는 아직 WSL에서 실행하지 못했습니다. 컨테이너에는 ROS 2 Jazzy가 들어 있어서 PC에 설치한 ROS 2와 버전이 달라도 됩니다.
 
 ### 처음 한 번만 준비하기
 
@@ -313,10 +313,15 @@ sudo sysctl -w net.core.rmem_max=2147483647
 
 PC나 WSL을 다시 시작하면 원래 값으로 돌아가므로, 그때는 이 줄부터 다시 실행합니다.
 
-이제 시뮬레이션을 켭니다. 아래 첫 줄은 컨테이너가 이 PC의 화면에 창을 띄우도록 허용합니다. `xhost`가 없다고 나오면 `sudo apt install x11-xserver-utils`로 설치합니다. 마지막 줄을 처음 실행하면 이미지 2.5 GB를 내려받습니다. 풀린 이미지는 디스크를 11.3 GB 차지합니다.
+리눅스 PC에서는 컨테이너가 화면에 창을 띄우도록 먼저 허용합니다. `xhost`가 없다고 나오면 `sudo apt install x11-xserver-utils`로 설치합니다. WSL에서는 이 줄을 건너뜁니다. 허용하지 않아도 창이 뜹니다.
 
 ```bash
 xhost +local:docker
+```
+
+이제 시뮬레이션을 켭니다. 처음 실행하면 이미지 2.5 GB를 내려받습니다. 풀린 이미지는 디스크를 11.3 GB 차지합니다. WSL은 이미지를 받는 동안 Windows의 메모리를 많이 쓰므로, 쓰지 않는 프로그램을 닫은 뒤에 시작하세요.
+
+```bash
 cd ~/autoware-demo
 HOST_UID=$(id -u) HOST_GID=$(id -g) docker compose up -d
 ```
@@ -361,13 +366,18 @@ docker compose down
 sed -i 's/ lateral_controller_mode:=pure_pursuit//' docker-compose.yaml
 ```
 
-실습을 마치면 컨테이너를 지우고 화면 사용 허가를 되돌립니다. 이미지까지 지우면 11.3 GB가 비워집니다. WSL에서는 비워진 자리를 WSL이 다시 쓰지만, 기본 설정에서는 Windows의 디스크 사용량이 저절로 줄어들지 않습니다.
+실습을 마치면 컨테이너를 지웁니다. 이미지까지 지우면 11.3 GB가 비워집니다. WSL에서는 비워진 자리를 WSL이 다시 쓰지만, 기본 설정에서는 Windows의 디스크 사용량이 저절로 줄어들지 않습니다.
 
 ```bash
 cd ~/autoware-demo
 docker compose down
-xhost -local:docker
 docker image rm ghcr.io/autowarefoundation/autoware:universe-jazzy-2.0.0
+```
+
+리눅스 PC에서는 화면 사용 허가도 되돌립니다.
+
+```bash
+xhost -local:docker
 ```
 
 ## Python으로 직접 실행하기

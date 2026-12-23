@@ -89,7 +89,7 @@ export function RapierLoader<Props extends object>({
             {state === "failed"
               ? "실험을 열 수 없습니다. 인터넷 연결을 확인하고 다시 누르세요."
               : state === "busy"
-                ? "물리 엔진과 장면을 준비하고 있습니다."
+                ? "물리 엔진과 Scene을 준비하고 있습니다."
                 : "처음 받을 때 약 1.1 MB입니다. 이 기기에서 계산합니다."}
           </span>
         </div>

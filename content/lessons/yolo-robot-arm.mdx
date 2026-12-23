@@ -1,7 +1,7 @@
 ---
 title: YOLO 객체 검출과 로봇 팔의 역기구학
 sidebar_position: 5
-description: MuJoCo로 그린 탁자 Scene에서 Ultralytics YOLO26이 COCO 클래스의 물체를 찾고, 상자의 중심을 탁자 위의 점으로 되돌린 뒤, RRRP 로봇 팔의 joint 값을 역기구학으로 구합니다.
+description: MuJoCo로 그린 탁자 Scene에서 Ultralytics YOLO26이 COCO 클래스의 물체를 찾고, 경계 상자의 중심을 탁자 위의 점으로 되돌린 뒤, RRRP 로봇 팔의 joint 값을 역기구학으로 구합니다.
 ---
 
 # YOLO 객체 검출과 로봇 팔의 역기구학
@@ -21,7 +21,7 @@ description: MuJoCo로 그린 탁자 Scene에서 Ultralytics YOLO26이 COCO 클�
 이번 수업은 그 반대 방향으로 갑니다.
 카메라 이미지에서 물체를 찾고, 그 물체가 탁자 위 어디에 있는지 구한 다음, 로봇 팔을 그 점으로 보냅니다.
 
-1. Ultralytics의 YOLO26이 이미지에서 COCO 클래스의 물체를 찾습니다. 결과는 경계 상자(bounding box), 클래스, 신뢰도(confidence)입니다.
+1. Ultralytics의 YOLO26이 이미지에서 COCO 클래스(class)의 물체를 찾습니다. 결과는 경계 상자(bounding box), 클래스, 신뢰도(confidence)입니다.
 2. 상자 중심의 픽셀을 탁자 위의 점으로 되돌립니다. 이 계산을 역투영(back-projection)이라고 부릅니다.
 3. 그 점에 End-effector를 보내는 joint 값을 역기구학(inverse kinematics)으로 구합니다.
 4. MuJoCo에서 그 joint 값으로 팔을 움직여 결과를 확인합니다.
@@ -1003,7 +1003,7 @@ Ultralytics의 블로그 글 가운데에는 문서와 다른 곳이 있습니�
 
 - [Object detection](https://en.wikipedia.org/wiki/Object_detection): 검출 방법의 역사와 평가 방법을 개관합니다. Benchmarks 절은 IoU가 가장 큰 예측을 true positive로 친다고 적었지만, CS 444 12강(슬라이드 21\~28)은 신뢰도가 큰 검출부터 차례로 정답 상자와 맞추고 맞춘 정답 상자는 목록에서 지웁니다.
 - [You Only Look Once](https://en.wikipedia.org/wiki/You_Only_Look_Once): YOLO의 버전마다 달라진 점을 정리합니다. YOLOv1 절은 $S^2$개의 조각에 같은 컨볼루션을 따로 적용한다고 적었지만, 논문의 출력은 이미지 전체의 피처 맵을 받는 두 완전연결층에서 나옵니다. 위키백과는 신뢰도를 예측한 IoU로 설명하지만, 논문은 $\Pr(\text{Object}) \cdot \text{IOU}$로 정의해서 물체가 없는 칸에서는 0입니다.
-- [Inverse kinematics](https://en.wikipedia.org/wiki/Inverse_kinematics): 해석해와 자코비안을 쓰는 수치 방법을 소개합니다. Generic solutions 절은 로봇의 자유도가 End-effector의 자유도와 "같거나 크면" 해가 무수히 많고 해석해가 없다고 적었습니다. 이 문단 끝에는 출처 요청 표시(citation needed)가 붙어 있습니다. 같은 문단은 바로 앞에서 6자유도 로봇을 해석해가 있는 예로 들고, 다음 문단은 analytic solver가 주는 해가 유한하다고 씁니다. 해가 무수히 많아지는 대표적인 경우는 로봇의 자유도가 End-effector의 자유도보다 클 때이고, 교재는 이런 로봇 팔을 kinematically redundant하다고 부릅니다(221쪽).
+- [Inverse kinematics](https://en.wikipedia.org/wiki/Inverse_kinematics): 해석해와 자코비안을 쓰는 수치 방법을 소개합니다. Generic solutions 절은 로봇의 자유도가 End-effector의 자유도와 "같거나 크면" 해가 무수히 많고 해석해가 없다고 적었습니다. 이 문단 끝에는 출처 요청 표시(citation needed)가 붙어 있습니다. 같은 문단은 바로 앞에서 6자유도 로봇을 해석해가 있는 예로 들고, 다음 문단은 해석해를 구하는 솔버(analytic solver)가 주는 해가 유한하다고 씁니다. 해가 무수히 많아지는 대표적인 경우는 로봇의 자유도가 End-effector의 자유도보다 클 때이고, 교재는 이런 로봇 팔을 kinematically redundant하다고 부릅니다(221쪽).
 
 ## 출처
 

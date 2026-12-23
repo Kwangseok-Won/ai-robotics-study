@@ -142,9 +142,9 @@ Jinyong Jeong의 [Opencv Camera model 정리](https://jinyongjeong.github.io/202
 
 카메라 앞의 점 $x_c = (x_c, y_c, z_c)$, $z_c > 0$에서 원점으로 가는 직선을 생각합니다.
 등호 왼쪽의 $x_c$는 좌표 세 개를 묶은 벡터이고, 괄호 안의 $x_c$는 첫 번째 값인 가로 좌표입니다. $z_c>0$은 점이 카메라 앞에 있다는 조건입니다.
-실제 카메라에서는 이 직선이 원점 뒤의 평면에 닿아 이미지가 생깁니다.
-이 이미지는 Scene을 180° 돌린 모양입니다.
-같은 거리만큼 원점 앞에 평면을 두면 돌아가지 않은 이미지를 얻습니다.
+실제 카메라에서는 이 직선이 원점 뒤의 평면에 닿아 상이 생깁니다.
+이 상은 Scene을 180° 돌린 모양입니다.
+같은 거리만큼 원점 앞에 평면을 두면 돌아가지 않은 상을 얻습니다.
 이 평면을 가상 이미지 평면(virtual image plane)이라고 합니다.
 원점에서 이미지 평면까지의 거리가 초점거리(focal length) $f$입니다.
 [영문 위키백과의 Pinhole camera model](https://en.wikipedia.org/w/index.php?title=Pinhole_camera_model&oldid=1364592852#Rotated_image_and_the_virtual_image_plane)은 두 평면에서 좌표의 부호가 어떻게 달라지는지 설명합니다.
@@ -223,7 +223,7 @@ $\lambda$는 세 좌표에 공통으로 곱하는 양수입니다. 가로와 깊
 [준비물](https://www.jpl.nasa.gov/edu/resources/project/how-to-make-a-pinhole-camera/#anchor_materials)은 흰색 두꺼운 종이 두 장, 알루미늄 포일, 테이프, 핀입니다.
 핀 대신 종이 클립의 끝이나 뾰족한 연필을 써도 됩니다.
 
-1. [제작 2\~4단계](https://www.jpl.nasa.gov/edu/resources/project/how-to-make-a-pinhole-camera/#anchor_startMakingYourPinholeCamera)에 따라 첫 번째 종이 한가운데에 한 변이 1\~2인치(약 2.5\~5 cm)인 네모난 창을 냅니다. 포일로 창을 덮고 가장자리를 테이프로 고정합니다. 종이를 뒤집어 포일 가운데에 작은 구멍 하나를 냅니다. **포일에 뚫은 작은 구멍이 빛을 통과시키는 pinhole입니다.**
+1. [제작 2\~4단계](https://www.jpl.nasa.gov/edu/resources/project/how-to-make-a-pinhole-camera/#anchor_startMakingYourPinholeCamera)에 따라 첫 번째 종이 한가운데에 한 변이 1\~2인치(약 2.5\~5 cm)인 네모난 창을 냅니다. 포일로 창을 덮고 가장자리를 테이프로 고정합니다. 종이를 뒤집어 포일 가운데에 작은 구멍 하나를 냅니다. **포일에 뚫은 작은 구멍이 빛을 통과시키는 핀홀입니다.**
 2. [관찰 6단계](https://www.jpl.nasa.gov/edu/resources/project/how-to-make-a-pinhole-camera/#anchor_tryItOut)처럼 두 번째 종이를 바닥에 놓습니다. 태양을 등지고 포일 면이 위를 향하도록 첫 번째 종이를 듭니다. 구멍에는 햇빛이 닿게 하고 아래쪽 종이는 그늘에 두면 상이 더 뚜렷합니다.
 3. 두 종이의 기울기는 그대로 두고 위쪽 종이를 천천히 들어 올립니다. 아래쪽 종이에서 밝은 원의 지름이 커지는지 봅니다. 일식 때 달이 태양의 일부를 가리면 종이에도 그 부분이 가려진 모양이 나타납니다.
 4. [응용 7\~8단계](https://www.jpl.nasa.gov/edu/resources/project/how-to-make-a-pinhole-camera/#anchor_getCreative)처럼 포일에 구멍을 더 내거나 작은 구멍이 많은 채반을 써 봅니다. 구멍마다 태양의 상이 하나씩 생깁니다. 서로 겹치는 상이 있으면 두 종이를 가까이 옮겨 봅니다.
@@ -410,7 +410,7 @@ $\alpha_x = f m_x$에서 $f$는 길이로 잰 초점거리이고, $m_x$는 픽�
 ### MuJoCo 실습. 깊이가 달라도 같은 픽셀에 찍힐까요?
 
 실습 1에서 고른 꼭짓점 위치에 작은 공을 놓고 공만 움직입니다. 카메라는 실습 1의 처음 자세에 고정합니다.
-실습 창 위쪽의 파란 점은 MuJoCo의 `camprojection` 센서가 계산한 공의 중심이고 주황색 고리는 투영식으로 구한 위치입니다.
+실습 창 위쪽의 파란 점은 MuJoCo의 `camprojection` 센서가 계산한 공의 중심이고 주황색 고리는 투영(projection) 식으로 구한 위치입니다.
 실습 창 아래쪽은 옆모습입니다. 주황색 점선은 처음에 카메라와 공을 이은 광선입니다.
 
 <MujocoExperiment lesson="robot-vision" />
@@ -476,7 +476,7 @@ $\{e\}$에서 본 카메라의 위치는 식 (3.64)에 따라 $-R^{\mathsf T}T$�
 - 대부분의 방법은 캘리브레이션을 마친 카메라, 곧 $K$를 아는 카메라를 가정합니다.
 - 점의 위치만 쓸 때 가장 적은 경우는 점 3개이고, 이것을 P3P라고 합니다. P3P의 답은 최대 4개입니다. 잡음(noise)이 작으면 넷째 점으로 하나를 고릅니다.
 - 고른 점들이 한 직선 위에 있으면 안 됩니다.
-- 짝을 잘못 지은 이상치(outlier)가 섞이면 결과가 틀어지므로 RANSAC과 함께 쓰는 경우가 많습니다.
+- 짝을 잘못 지은 점, 곧 이상치(outlier)가 섞이면 결과가 틀어지므로 RANSAC과 함께 쓰는 경우가 많습니다.
 
 이미지에서 모서리처럼 찾기 쉬운 점을 찾는 일을 특징 검출(feature detection)이라고 합니다.
 연속한 두 이미지에서 점이 얼마나 움직였는지는 optical flow로 구합니다. [흐름을 읽는 두 관점 수업](/lessons/flow-descriptions)에서 실습합니다.
@@ -611,9 +611,9 @@ $$
 ## Python으로 직접 실행하기
 
 **Python 코드**를 펼쳐 **실행**을 누르세요. **편집**을 누르면 값을 바꿔 다시 실행할 수 있습니다.
-깊이 `depth`를 `2.0`에서 `4.0`으로 바꿔 보세요. 깊이만 늘리면 이미지 좌표가 (288.75, 277.50)으로 바뀌지만 같은 광선을 따라가면 (257.50, 315.00)에 그대로 찍힙니다.
+깊이 `depth`를 `2.0`에서 `4.0`으로 바꿔 보세요. 깊이만 늘리면 픽셀 좌표가 (288.75, 277.50)으로 바뀌지만 같은 광선을 따라가면 (257.50, 315.00)에 그대로 찍힙니다.
 
-NumPy의 `@`로 카메라 내부 행렬과 점의 좌표 벡터를 곱한 뒤 앞의 두 성분을 깊이로 나눠 이미지 좌표를 구합니다.
+NumPy의 `@`로 카메라 내부 행렬과 점의 좌표 벡터를 곱한 뒤 앞의 두 성분을 깊이로 나눠 픽셀 좌표를 구합니다.
 
 ```python title="content/lessons/code/robot-vision.py"
 # Move the point forward and compare it with a point on the original ray.
@@ -976,11 +976,11 @@ Foundations of Computer Vision 40.3.3절은 두 원점을 잇는 직선이 이�
 
 ## 다음 수업
 
-[YOLO 객체 검출과 로봇 팔의 역기구학](/lessons/yolo-robot-arm)은 이 수업의 카메라를 탁자 위에 놓고, 객체 검출(object detection) 모델 YOLO가 찾은 상자의 픽셀에서 탁자 위의 점을 거꾸로 구합니다.
+[YOLO 객체 검출과 로봇 팔의 역기구학](/lessons/yolo-robot-arm)은 이 수업의 카메라를 탁자 위에 놓고, 객체 검출(object detection) 모델 YOLO가 찾은 경계 상자(bounding box)의 픽셀에서 탁자 위의 점을 거꾸로 구합니다.
 확인 문제 3처럼 픽셀 하나는 광선 하나만 정하므로, 물체의 높이를 알려 주어 점 하나를 고릅니다.
 그 점에 로봇 팔의 손끝을 보내는 joint 값은 역기구학(inverse kinematics)으로 구합니다.
 
-[로봇의 눈에는 왜 지평선이 휘어 보일까요?](/lessons/fisheye-lens)에서는 화각이 넓은 어안렌즈(fisheye lens)를 다룹니다.
+[로봇의 눈에는 왜 지평선이 휘어 보일까요?](/lessons/fisheye-lens)에서는 화각(field of view, FOV)이 넓은 어안렌즈(fisheye lens)를 다룹니다.
 화성 탐사 로봇의 사진에서 핀홀 카메라의 식이 맞지 않는 것을 확인하고, 맞는 식을 찾습니다.
 
 ## 더 읽을거리
@@ -989,7 +989,7 @@ MIT의 [Foundations of Computer Vision](https://visionbook.mit.edu/)은 Antonio 
 웹에서 모든 장을 읽을 수 있습니다.
 이 수업과 이어지는 곳은 다음과 같습니다.
 
-- [5.3절](https://visionbook.mit.edu/imaging.html): 핀홀 카메라로 이미지가 생기는 과정과 가상 이미지 평면을 설명합니다.
+- [5.3절](https://visionbook.mit.edu/imaging.html): 핀홀 카메라로 상이 생기는 과정과 가상 이미지 평면을 설명합니다.
 - [38장](https://visionbook.mit.edu/homogeneous_coordinates.html): 동차좌표를 처음부터 설명합니다.
 - [39장](https://visionbook.mit.edu/imaging_geometry.html): 내부 파라미터, 외부 파라미터, 카메라 행렬, 캘리브레이션을 다룹니다. 39.4절의 $T$는 카메라의 위치입니다. 그래서 이 수업의 $p_{cs}$는 그 절의 기호로 $-RT$입니다.
 - [40.3절](https://visionbook.mit.edu/3d_scene_understanding_stereo.html): 시차와 깊이, 본질행렬, 기초행렬, 에피폴, 그리고 두 이미지의 에피폴라 선을 가로줄로 맞추는 방법(image rectification)을 다룹니다. 40.3.4.1절은 $F = K^{-\mathsf T}EK^{\mathsf T}$로 적었습니다. 픽셀 좌표는 $\tilde{x} = K\hat{x}$이므로 $F = K^{-\mathsf T}EK^{-1}$이 맞습니다.
@@ -1023,7 +1023,7 @@ Zhang의 두 조건에서 $h_1,h_2$는 평면 위의 점을 이미지에 대응�
 Eight-point algorithm의 $X_L,X_R$은 같은 점을 왼쪽과 오른쪽 카메라에서 각각 본 좌표입니다. $T$는 왼쪽에서 본 오른쪽 카메라의 위치이고 $[T]_\times$는 $T$와의 외적을 계산하는 행렬입니다. $E$의 부호가 바뀌어도 식의 양변에 $-1$을 곱한 셈이므로 결과는 여전히 0입니다.
 
 Deep Learning 교재는 카메라 기하를 다루지 않습니다.
-이미지에서 점을 찾는 단계는 9장의 컨볼루션 신경망(convolutional network, 웹판 326\~366쪽, 2017년 PDF 330\~372쪽)과 이어집니다.
+이미지에서 점을 찾는 단계는 9장(웹판 326\~366쪽, 2017년 PDF 330\~372쪽)의 컨볼루션 신경망(convolutional network)과 이어집니다.
 9.1절(웹판 328쪽, 2017년 PDF 332쪽)은 컨볼루션(convolution)의 출력을 피처 맵(feature map)이라고 부릅니다.
 
 ## 출처
