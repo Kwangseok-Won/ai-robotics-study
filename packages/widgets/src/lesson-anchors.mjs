@@ -705,6 +705,32 @@ const names = new Map(
   })
 )
 
+// Until 2026-12-19 the Korean fragments were the public addresses. When such a
+// heading is reworded, its old fragment goes here under the public name, so a
+// bookmark saved back then still reaches the paragraph.
+export const formerFragments = new Map(
+  Object.entries({
+    // kalman-filter, particle-filter, slam
+    "nonlinear-landmark-range": "표지까지의-거리로-바꾸면-왜-어려워질까요",
+    "directly-under-landmark": "표지-바로-아래에서-두-필터가-멈추는-이유",
+    "landmark-range": "표지까지의-거리만-쓸-때",
+    "mujoco-opposite-side": "mujoco-실습-표지-반대편에서-출발하기",
+    "data-association": "같은-표지를-알아보기",
+    // robot-vision
+    "paper-pinhole-camera": "종이-두-장으로-만드는-pinhole-camera",
+    "pixel-backprojection": "한-pixel에서-거꾸로-구할-수-있는-것",
+    "camera-calibration": "카메라-보정",
+    "pinhole-lab": "인터랙티브-실습-1-pinhole-camera",
+    "mujoco-depth": "mujoco-실습-깊이가-달라도-같은-pixel에-찍힐까요",
+    "stereo-geometry": "두-카메라와-epipolar-geometry",
+    "epipolar-lab": "인터랙티브-실습-2-epipolar-geometry",
+    // yolo-robot-arm
+    "confidence-threshold-and-nms": "confidence-threshold와-nms",
+    "box-to-table": "box에서-탁자-위의-점으로",
+    "pixel-ray": "pixel-하나가-정하는-ray",
+  })
+)
+
 // An earlier English heading must not claim a published name, either as
 // its own ID or as a legacy span. Reserve the generated namespace as well.
 const reserved = new Set(["lesson-title", ...names.values()])

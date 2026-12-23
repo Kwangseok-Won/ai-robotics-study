@@ -614,7 +614,7 @@ Gilbert Strang과 Edwin Herman의 _Calculus Volume 3_에서 원통좌표와 구�
 - [CesiumJS의 npm 소개 페이지](https://www.npmjs.com/package/cesium)는 확인 화면(HTTP 403)을 돌려주었습니다. [공식 배포 기록](https://registry.npmjs.org/cesium/1.148.1)에서 버전 1.148.1과 Apache 2.0 라이선스를 확인했습니다. [npm 레지스트리](https://registry.npmjs.org/cesium)의 README는 [해당 버전의 원문](https://github.com/CesiumGS/cesium/blob/04544f78de646f72e4c1420523e7d79d7a8888fa/README.md)과 일치했습니다.
 - [Cartesian3.fromDegrees](https://cesium.com/learn/cesiumjs/ref-doc/Cartesian3.html#.fromDegrees)는 경도와 위도를 도 단위로, [WGS84 타원체](https://cesium.com/learn/cesiumjs/ref-doc/Ellipsoid.html#.WGS84) 표면에서 잰 높이를 미터 단위로 받습니다. [eastNorthUpToFixedFrame](https://cesium.com/learn/cesiumjs/ref-doc/Transforms.html#.eastNorthUpToFixedFrame)은 동쪽, 북쪽, 위쪽을 세 축으로 삼은 현장 좌표를 지구 고정 좌표로 바꾸는 행렬을 만듭니다. 위쪽은 타원체 표면에 수직인 방향입니다.
 
-- [3R 팔](/lessons/forward-kinematics-3r#spatial) 등 24개 수업과 [점검 로봇](/lessons/robot-digital-twin#views) 실습에서는 동경 127°, 북위 37°, WGS84 타원체 높이 0 m를 가상 작업장의 원점으로 정했습니다. 주황색으로 표시한 대상의 동쪽(E), 북쪽(N), 위쪽(U) 좌표는 미터 단위입니다. **지구 전체**에서 보이는 점은 작업장의 원점입니다.
+- [3R 팔](/lessons/forward-kinematics-3r#spatial) 등 43개 수업과 [점검 로봇](/lessons/robot-digital-twin#views) 실습에서는 동경 127°, 북위 37°, WGS84 타원체 높이 0 m를 가상 작업장의 원점으로 정했습니다. 주황색으로 표시한 대상의 동쪽(E), 북쪽(N), 위쪽(U) 좌표는 미터 단위입니다. **지구 전체**에서 보이는 점은 작업장의 원점입니다.
 
 ### pmndrs.github.io, rapier.rs, r3f.docs.pmnd.rs
 

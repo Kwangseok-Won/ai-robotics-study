@@ -42,6 +42,22 @@ it("keeps old bookmarks out of the new TOC and heading text", async () => {
   expect(html).not.toContain("data-legacy-id")
 })
 
+it("leads a bookmark from before the rewording to the same heading", async () => {
+  const { default: Content } = await evaluate("## 두 카메라와 에피폴라 기하", {
+    ...runtime,
+    remarkPlugins: [remarkLessonHeadings],
+    rehypePlugins: [rehypeLessonAliases],
+  })
+  const span = (id: string) =>
+    `<span id="${id}" class="legacy-anchor" aria-hidden="true"></span>`
+  expect(renderToStaticMarkup(<Content />)).toBe(
+    '<h2 id="stereo-geometry">' +
+      span("두-카메라와-에피폴라-기하") +
+      span("두-카메라와-epipolar-geometry") +
+      "두 카메라와 에피폴라 기하</h2>"
+  )
+})
+
 it("keeps both examples in the vision lesson addressable", () => {
   const anchorFor = createLessonAnchors()
   expect(anchorFor("계산해 보기", 3)).toEqual({
