@@ -1278,7 +1278,7 @@ Dimitry Gorinevsky의 [Stanford EE392m Control Engineering in Industry, 2005년 
 - F. L. Lewis, UT Arlington, [Linear Quadratic Regulator (LQR) State Feedback Design](https://lewisgroup.uta.edu/Lectures/lqr.pdf). 학기는 표시되지 않았습니다. 1998년 저작물의 2019년 9월 16일 개정본입니다. curl로 받은 PDF 10쪽을 pdftotext로 읽고, 그림은 PyMuPDF로 선과 눈금을 추출해 계산 결과와 대조했습니다. 실습의 수레 그림과 곡선은 직접 그렸습니다. `CartLoop`는 5쪽의 설계 단계와 제어 루프를 6\~7쪽의 수치로 다시 계산합니다(2026년 12월 22일).
 - [2쪽 식 (5)](https://lewisgroup.uta.edu/Lectures/lqr.pdf#page=2)에서 고정한 이득 $K$가 비용 식에 직접 보이지 않아도 $P$는 그 이득에 따라 달라집니다. [3쪽 식 (6), (7)](https://lewisgroup.uta.edu/Lectures/lqr.pdf#page=3)로 최적 이득을 정한 뒤에는 초기 상태에 따라 비용이 달라집니다.
 - [6쪽](https://lewisgroup.uta.edu/Lectures/lqr.pdf#page=6)의 출력 행렬은 $C=[0\;0\;1\;0]$입니다. [8쪽](https://lewisgroup.uta.edu/Lectures/lqr.pdf#page=8)의 `plot(t,y)`는 막대 각도만 그립니다. 수레 위치까지 보려면 `lsim`이 반환한 상태의 첫째 열과 셋째 열을 함께 그려야 합니다. 여기서 `lsim`에 넣은 0은 외부 명령입니다. 상태 피드백은 이미 `Ac`에 들어 있습니다.
-- 7쪽의 초기 상태 $[0.1,0,0.1,0]^{\mathsf T}$와 달리 [8쪽](https://lewisgroup.uta.edu/Lectures/lqr.pdf#page=8)과 [10쪽](https://lewisgroup.uta.edu/Lectures/lqr.pdf#page=10) 그래프에서 각도는 0 근처에서 시작합니다. 초기 상태를 $[0.1,0,0,0.1]^{\mathsf T}$로 놓고 각 곡선의 표본 401개를 대조했습니다. 그림의 세로 눈금에서 읽은 값과 계산값의 차이는 위치에서 0.00052 m, 각도에서 0.00052 rad보다 작았습니다. 원본 그림을 만든 초기 조건은 추정으로 표시했습니다.
+- 7쪽의 초기 상태 $[0.1,0,0.1,0]^{\mathsf T}$와 달리 [8쪽](https://lewisgroup.uta.edu/Lectures/lqr.pdf#page=8)과 [10쪽](https://lewisgroup.uta.edu/Lectures/lqr.pdf#page=10) 그래프에서 각도는 0 근처에서 시작합니다. 초기 상태를 $[0.1,0,0,0.1]^{\mathsf T}$로 놓고 각 곡선의 샘플 401개를 대조했습니다. 그림의 세로 눈금에서 읽은 값과 계산값의 차이는 위치에서 0.00052 m, 각도에서 0.00052 rad보다 작았습니다. 원본 그림을 만든 초기 조건은 추정으로 표시했습니다.
 
 ### cyberlab.engr.uconn.edu
 

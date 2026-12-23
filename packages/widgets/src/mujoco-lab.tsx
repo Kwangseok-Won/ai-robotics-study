@@ -358,7 +358,7 @@ export function MujocoLab({ baseUrl = "/" }: { baseUrl?: string }) {
       {engine && (
         <LessonData
           title="End-effector가 목표점에 가까워지다가 다시 멀어지나요?"
-          description="목표 각도를 고정한 채 0.05초마다 목표점까지의 거리를 구합니다. 재생 위치와 가장 가까운 시각의 표본을 표시합니다."
+          description="목표 각도를 고정한 채 0.05초마다 목표점까지의 거리를 구합니다. 재생 위치와 가장 가까운 시각의 샘플을 표시합니다."
           columns={armColumns}
           rows={samples}
           step={Math.round(frame.step / sampleStride)}
