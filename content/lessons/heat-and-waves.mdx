@@ -207,7 +207,7 @@ $$
 <details>
 <summary>실제 로봇은 모터의 열을 어떻게 계산할까요?</summary>
 
-[Modern Robotics 8.9.1절](https://hades.mech.northwestern.edu/images/7/7f/MR.pdf#page=324)(306쪽)은 권선이 내는 열을 $P_{\text{heat}}=I^2R$로 적고, 연속으로 낼 수 있는 토크의 한계가 모터의 "thermal properties"로 정해진다고 설명합니다. 교재는 그 열이 어떻게 퍼지는지는 다루지 않습니다.
+[Modern Robotics 8.9.1절](https://hades.mech.northwestern.edu/images/7/7f/MR.pdf#page=324)(306쪽)은 모터의 코일(winding)이 내는 열을 $P_{\text{heat}}=I^2R$로 적고, 연속으로 낼 수 있는 토크의 한계가 모터의 "thermal properties"로 정해진다고 설명합니다. 교재는 그 열이 어떻게 퍼지는지는 다루지 않습니다.
 
 [arXiv:2611.22231](https://arxiv.org/abs/2611.22231v1)은 사족보행 로봇 Go2의 모터 하나를 온도가 하나뿐인 덩어리로 보고, 덩어리 13개를 이은 식으로 온도를 예측합니다. 칸을 아주 굵게 나눈 열 규칙입니다. Table II의 값으로 계산하면 25 °C인 엉덩이나 허벅지 모터는 10 N·m에서 $0.494\times10^2=49.4$ W의 열을 내고, 감속기가 하나 더 있는 종아리 모터는 13.4 W를 냅니다. 모터의 열용량 421 J/K로 나누면, 식히지 않을 때 49.4 W는 1분에 7.0 K씩 온도를 올립니다. 토크가 두 배이면 열은 네 배입니다.
 

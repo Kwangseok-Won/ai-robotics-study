@@ -73,7 +73,7 @@ export function MppiCorner() {
             className="course"
             viewBox="0 0 360 266"
             role="img"
-            aria-label={`위에서 본 세 후보 경로입니다. 녹색 띠는 ${labels[turns.indexOf(turn)]} 목표 경로입니다. 노란 화살표는 ${time}초 뒤 예측 위치 ${xy(pose)}입니다.${compare ? ` 분홍색 십자는 위치의 가중평균 ${xy(mean)}입니다.` : ""}`}
+            aria-label={`위에서 본 세 후보 경로입니다. 녹색 띠는 ${labels[turns.indexOf(turn)]} 목표 경로입니다. 노란 화살표는 ${time}초 뒤 예측 위치 ${xy(pose)}입니다.${compare ? ` 분홍색 십자는 위치의 가중 평균 ${xy(mean)}입니다.` : ""}`}
           >
             <g fill="none" strokeLinecap="round" strokeLinejoin="round">
               <path
@@ -204,7 +204,7 @@ export function MppiCorner() {
               checked={compare}
               onChange={(e) => setCompare(e.currentTarget.checked)}
             />
-            위치의 가중평균도 표시
+            위치의 가중 평균도 표시
           </label>
         </div>
       </div>

@@ -134,7 +134,7 @@ CesiumJS에서 **지구 전체**를 누르면 가상 작업장의 원점이 표�
 - [MuJoCo MPC는 왜 목표에서 더 먼 계획을 고를까요?](/lessons/mujoco-mpc) · Predictive Sampling, 보간, 물체가 밀린 뒤의 재계획
 - [자율주행차는 앞바퀴를 얼마나 돌릴까요?](/lessons/autoware) · Autoware, Pure Pursuit, 조향 지연, 마찰
 - [라그랑주 역학으로 로봇 팔의 토크 구하기](/lessons/lagrangian-mechanics) · 운동에너지와 위치에너지, 코리올리 항, 작용
-- [해밀턴 역학으로 시뮬레이션의 에너지 확인하기](/lessons/hamiltonian-mechanics) · 에너지, 운동량, 오일러 적분, RK4
+- [해밀턴 역학으로 시뮬레이션의 에너지 확인하기](/lessons/hamiltonian-mechanics) · 에너지, 운동량, 오일러 방법, RK4
 - [오일러 경로와 해밀턴 경로로 순찰 길 정하기](/lessons/eulerian-path) · 중국인 우체부 문제, 신장 트리, 그레이 코드, 엔코더
 - [오일러 관점과 라그랑주 관점으로 흐름 읽기](/lessons/flow-descriptions) · 떠내려가는 로봇, 물질 도함수, 유선과 유맥선, optical flow
 - [CHOMP로 장애물에 부딪히는 경로 고치기](/lessons/chomp) · 궤적 최적화, 부호 있는 거리, 국소 최소점, MoveIt 2

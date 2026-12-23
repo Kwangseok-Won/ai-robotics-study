@@ -23,7 +23,7 @@ const estimated = { label: "추정 위치", unit: "m" }
 const absoluteError = { label: "절대 오차", unit: "m" }
 const reports = {
   start: {
-    title: "어디서 출발하면 가중평균과 실제 위치가 가장 다를까요?",
+    title: "어디서 출발하면 가중 평균과 실제 위치가 가장 다를까요?",
     description:
       "이동 거리는 1 m입니다. 벽까지의 거리도 함께 쓰면 같은 출발 위치에서 오차가 어떻게 바뀌는지 비교하세요.",
     columns: [
