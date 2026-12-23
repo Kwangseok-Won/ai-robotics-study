@@ -630,7 +630,7 @@ export function AStarSteps() {
 
   return (
     <RebuiltFigure
-      label="A* 탐색을 한 단계씩 따라가는 그림"
+      label="A* 알고리즘을 한 단계씩 따라가는 그림"
       title="A*가 노드를 하나씩 꺼내는 순서"
       source={{
         name: "Modern Robotics 10.2.4절 영상과 대본",

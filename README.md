@@ -409,7 +409,7 @@ ROS 2 이름 수업의 기준값도 두 명령으로 만듭니다. 첫 명령은
 docker run --rm --network none -v "${PWD}:/src:ro" -w /src ros:lyrical python3 tools/ros/record_names.py > packages/kinematics/fixtures/ros2-names.json
 ```
 
-기준값과 수업에 실린 출력을 한꺼번에 다시 확인할 때는 다음 두 명령을 씁니다. 첫 명령은 기준값 스크립트 67개를 다시 실행해 저장소의 JSON과 비교하고, 원래 파일을 되돌려 놓습니다. 둘째 명령은 `content/lessons/code`의 예제를 모두 실행해 수업에 실린 출력과 비교합니다. `same`은 같다는 뜻이고, `close`는 차이가 10억분의 1보다 작다는 뜻입니다. 선형계획을 여러 번 풀어 찾는 마찰계수의 문턱값(`requiredMuLp`)은 여섯 자리쯤까지만 정해지므로 10만분의 1까지 `close`로 봅니다. 다른 판정이 하나라도 나오면 종료 코드가 1입니다. `DIFFERENT`는 값이 다르다는 뜻이고, `FAILED`는 스크립트가 오류로 끝났다는 뜻이고, `NOT WRITTEN`은 스크립트가 파일을 쓰지 않았다는 뜻입니다. `--keep <폴더>`를 붙이면 달라진 JSON을 그 폴더에 남깁니다.
+기준값과 수업에 실린 출력을 한꺼번에 다시 확인할 때는 다음 두 명령을 씁니다. 첫 명령은 기준값 스크립트 67개를 다시 실행해 저장소의 JSON과 비교하고, 원래 파일을 되돌려 놓습니다. 둘째 명령은 `content/lessons/code`의 예제를 모두 실행해 수업에 실린 출력과 비교합니다. `same`은 같다는 뜻이고, `close`는 차이가 10억분의 1보다 작다는 뜻입니다. 선형계획을 여러 번 풀어 찾는 마찰 계수의 문턱값(`requiredMuLp`)은 여섯 자리쯤까지만 정해지므로 10만분의 1까지 `close`로 봅니다. 다른 판정이 하나라도 나오면 종료 코드가 1입니다. `DIFFERENT`는 값이 다르다는 뜻이고, `FAILED`는 스크립트가 오류로 끝났다는 뜻이고, `NOT WRITTEN`은 스크립트가 파일을 쓰지 않았다는 뜻입니다. `--keep <폴더>`를 붙이면 달라진 JSON을 그 폴더에 남깁니다.
 
 ```bash
 python tools/octave/recheck.py fixtures --octave "$OCTAVE"

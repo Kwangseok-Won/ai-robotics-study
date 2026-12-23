@@ -23,7 +23,7 @@ done
 
 ## 선반을 돌아가는 경로
 
-**터미널 1**에서 [plan.launch.py](plan.launch.py)를 실행합니다. [지도 서버](https://docs.nav2.org/lyrical/configuration_and_development/configuration_guide/core_servers/map_server/configuring_map_server/)가 [warehouse.pgm](../data/warehouse.pgm)을 불러와 `/map`에 발행합니다. [수명 주기 관리자](https://docs.nav2.org/lyrical/configuration_and_development/configuration_guide/core_servers/configuring_lifecycle_manager/)가 지도 서버와 경로 계획 서버를 순서대로 활성화합니다. 정지한 로봇의 고정 변환 `map → base_link`는 이동량 (1.5, 4.5, 0) m, 회전 0입니다. 컴퓨터 시계를 사용하므로 Gazebo와 `/clock`이 필요 없습니다.
+**터미널 1**에서 [plan.launch.py](plan.launch.py)를 실행합니다. [지도 서버](https://docs.nav2.org/lyrical/configuration_and_development/configuration_guide/core_servers/map_server/configuring_map_server/)가 [warehouse.pgm](../data/warehouse.pgm)을 불러와 `/map`에 발행합니다. [수명 주기 관리자](https://docs.nav2.org/lyrical/configuration_and_development/configuration_guide/core_servers/configuring_lifecycle_manager/)가 지도 서버와 경로계획 서버를 순서대로 활성화합니다. 정지한 로봇의 고정 변환 `map → base_link`는 이동량 (1.5, 4.5, 0) m, 회전 0입니다. 컴퓨터 시계를 사용하므로 Gazebo와 `/clock`이 필요 없습니다.
 
 ```bash
 ros2 launch "$PWD/plan.launch.py"
@@ -40,7 +40,7 @@ timeout 30s python3 get_path.py
 [Simple Commander](https://docs.nav2.org/lyrical/configuration_and_development/simple_commander_api/simple_commander_api/)에서 기다릴 노드는 `map_server`와 `planner_server`입니다. 기본값인 AMCL과 BT Navigator는 실행하지 않습니다. [`use_start=True`](https://github.com/ros-navigation/navigation2/blob/lyrical/nav2_planner/src/planner_server.cpp#L293-L304)로 요청에 담은 출발점을 씁니다. 이때도 [비용 지도](https://docs.nav2.org/lyrical/configuration_and_development/configuration_guide/core_servers/costmap_2d/)를 활성화하려면 로봇 위치를 알려 주는 TF가 필요합니다. 30초 안에 응답이 없으면 `ros2 run tf2_ros tf2_echo map base_link`로 확인하세요.
 
 - **예상 결과**는 직선거리 7 m보다 긴 경로입니다. `Y range`에서 최댓값이 5 m보다 크면 선반 위쪽을, 최솟값이 2 m보다 작으면 아래쪽을 돌아갑니다.
-- [planner.yaml](planner.yaml)은 [NavFn](https://docs.nav2.org/lyrical/configuration_and_development/configuration_guide/planners_plugins/configuring_navfn/)의 A* 탐색을 선택합니다. 반지름은 0.25 m입니다. [장애물 주변에 비용을 더하는 범위](https://docs.nav2.org/lyrical/configuration_and_development/configuration_guide/core_servers/costmap_2d/costmap_plugins/inflation/)는 0.6 m입니다. 이 값이 최소 통과 간격을 보장하지는 않습니다. 지도는 0.1 m 격자이므로 웹의 1 m 격자와 길이나 경유점 수가 다를 수 있습니다.
+- [planner.yaml](planner.yaml)은 [NavFn](https://docs.nav2.org/lyrical/configuration_and_development/configuration_guide/planners_plugins/configuring_navfn/)의 A* 알고리즘을 선택합니다. 반지름은 0.25 m입니다. [장애물 주변에 비용을 더하는 범위](https://docs.nav2.org/lyrical/configuration_and_development/configuration_guide/core_servers/costmap_2d/costmap_plugins/inflation/)는 0.6 m입니다. 이 값이 최소 통과 간격을 보장하지는 않습니다. 지도는 0.1 m 격자이므로 웹의 1 m 격자와 길이나 경유점 수가 다를 수 있습니다.
 - [정적 레이어](https://docs.nav2.org/lyrical/configuration_and_development/configuration_guide/core_servers/costmap_2d/costmap_plugins/static/)는 선반만 포함합니다. 다음 실습 전 터미널 1을 종료하세요.
 
 ## 카트 관측이 끊긴 뒤 두 레이어 비교하기

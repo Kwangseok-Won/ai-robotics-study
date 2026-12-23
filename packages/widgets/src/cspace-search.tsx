@@ -204,13 +204,13 @@ export function CSpaceAStar() {
   else status = "OPEN이 비었습니다. 목표로 가는 경로가 없습니다."
 
   return (
-    <CSpaceFigure label="2R 로봇 팔의 C-Space 격자에서 A* 탐색 실습">
+    <CSpaceFigure label="2R 로봇 팔의 C-Space 격자에서 A* 알고리즘 실습">
       <div className="layout">
         <div className="panel square">
           <div className="title">C-Space 격자 (토러스를 펼친 정사각형)</div>
           <SquareSvg
             role="img"
-            aria-label={`A* 탐색. 출발 ${nodeLabel(start)}, 목표 ${nodeLabel(goal)}. ${status}`}
+            aria-label={`A* 알고리즘. 출발 ${nodeLabel(start)}, 목표 ${nodeLabel(goal)}. ${status}`}
           >
             <SearchCells states={states} />
             {pathPieces(chain).map((line, i) => (

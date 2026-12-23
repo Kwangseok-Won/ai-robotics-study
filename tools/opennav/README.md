@@ -19,7 +19,7 @@
 
 ## ROS 2 Lyrical
 
-1. [경로 계획과 센서 실습](ros/README.md)을 따라 정적 지도에서 경로를 한 번 요청합니다. 카트 관측, SLAM Toolbox와 robot_localization, OpenNav Coverage는 각각 따로 실행합니다.
+1. [경로계획과 센서 실습](ros/README.md)을 따라 정적 지도에서 경로를 한 번 요청합니다. 카트 관측, SLAM Toolbox와 robot_localization, OpenNav Coverage는 각각 따로 실행합니다.
 2. [C++ 노드](perception/warehouse.cpp)는 PCD와 XML을 읽습니다. [설정](perception/CMakeLists.txt)에 따라 PCL만 사용하거나 Perception Open3D로도 대조합니다. 아래는 이 README가 있는 폴더에서 시작하는 명령입니다.
 
 ```bash
