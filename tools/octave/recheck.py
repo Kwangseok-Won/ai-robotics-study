@@ -68,7 +68,8 @@ def octave(options, script):
 
 
 def scilab(options, script):
-    return run([options.scilab, "-nb", "-quit", "-f", script])
+    """With -quit alone, Scilab sometimes keeps waiting after a short script: exit() always ends it."""
+    return run([options.scilab, "-nb", "-quit", "-e", f"exec('{script.as_posix()}', -1); exit(0);"])
 
 
 def run_example(options, script):
