@@ -667,8 +667,14 @@ GNU Octave 9.4.0과 Scilab 2024.1.0의 실행 결과가 일치했습니다. 두 
     - 역함수, 미분, 행렬, 적분: [Inverse trigonometric functions](https://en.wikipedia.org/wiki/Inverse_trigonometric_functions), [Differentiation of trigonometric functions](https://en.wikipedia.org/wiki/Differentiation_of_trigonometric_functions), [Trigonometric functions of matrices](https://en.wikipedia.org/wiki/Trigonometric_functions_of_matrices), [Trigonometric integral](https://en.wikipedia.org/wiki/Trigonometric_integral)
     - 미분방정식: [Differential equation](https://en.wikipedia.org/wiki/Differential_equation), [Elliptic partial differential equation](https://en.wikipedia.org/wiki/Elliptic_partial_differential_equation), [Parabolic partial differential equation](https://en.wikipedia.org/wiki/Parabolic_partial_differential_equation), [Hyperbolic partial differential equation](https://en.wikipedia.org/wiki/Hyperbolic_partial_differential_equation), [Sine and cosine transforms](https://en.wikipedia.org/wiki/Sine_and_cosine_transforms)
 92. 85번의 수업과 91번의 수업 여덟 개를 PR로 main에 합치고 배포합니다. 81번에서 남은 실습 두 개도 함께 합칩니다. 학습자 원문: "PR 만들어 합치기".
+93. 학습자 PC에서 남은 확인 세 가지를 합니다(다음 단계 42, 46, 47번). 위험한 작업이 아니면 묻지 않고 진행합니다. 학습자 원문: "모든 세션, 모든 권한 확인에 대해서 dangerous를 제외하고 전부 자동 허가".
 
 ## 상태
+
+- 93번: 클라우드 세션이 학습자 PC에 세션 세 개를 만들어 맡깁니다. PC 세션은 결과를 대화에 적고 저장소를 바꾸지 않습니다. 클라우드 세션이 결과를 읽고 고칩니다.
+  - 기준값과 출력(42번): [recheck.py](tools/octave/recheck.py)가 기준값 스크립트와 수업의 예제를 모두 다시 실행해 저장소의 값과 비교합니다. 클라우드의 Octave 8.4.0과 Scilab 2024.0.0에서 먼저 시험했습니다. 예제 112개의 출력이 수업과 맞았습니다.
+  - MoveIt 2(46번): CHOMP 수업의 명령을 WSL에서 실행합니다.
+  - 용어(47번): 아직 세지 않은 개념 51개를 [count_terms.py](tools/terms/count_terms.py)의 후보에 더했습니다. PC의 아홉 자료에서 셉니다.
 
 - 92번: 85번, 91번과 81번의 남은 실습을 PR로 `main`에 합칩니다. 앞의 PR처럼 병합 커밋을 씁니다. 합친 시각과 배포 결과는 GitHub의 PR과 Actions 화면에 남습니다. 교실에서 노트북을 켜는 2026-12-24 10:00 KST 전에 배포합니다.
   - 합치기 전 검토: 에이전트 다섯이 공유 코드, 빌드와 용량, 기록, `main`과의 병합, 수업 사이의 이동을 나눠서 검토했습니다. 합치기를 막는 문제는 없었습니다.

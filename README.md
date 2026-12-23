@@ -409,6 +409,13 @@ ROS 2 이름 수업의 기준값도 두 명령으로 만듭니다. 첫 명령은
 docker run --rm --network none -v "${PWD}:/src:ro" -w /src ros:lyrical python3 tools/ros/record_names.py > packages/kinematics/fixtures/ros2-names.json
 ```
 
+기준값과 수업에 실린 출력을 한꺼번에 다시 확인할 때는 다음 두 명령을 씁니다. 첫 명령은 기준값 스크립트 67개를 다시 실행해 저장소의 JSON과 비교하고, 원래 파일을 되돌려 놓습니다. 둘째 명령은 `content/lessons/code`의 예제를 모두 실행해 수업에 실린 출력과 비교합니다. `same`은 같다는 뜻이고, `close`는 차이가 10억분의 1보다 작다는 뜻입니다. `--keep <폴더>`를 붙이면 달라진 JSON을 그 폴더에 남깁니다.
+
+```bash
+python tools/octave/recheck.py fixtures --octave "$OCTAVE"
+python tools/octave/recheck.py examples --octave "$OCTAVE" --scilab "$SCILAB"
+```
+
 ### 3.1 수업 4의 Python 예제(`apps/yolo-arm`)
 
 MuJoCo로 탁자, 로봇 팔, 물체, 고정 카메라를 그리고, 카메라 image에 COCO로 학습한 Ultralytics YOLO26s를 적용합니다. 찾은 box의 중심을 탁자 위의 점으로 되돌리고, 역기구학으로 joint 값을 구해 팔을 그 점에 보냅니다. 준비물은 uv(https://docs.astral.sh/uv/)입니다. uv가 Python 3.13과 패키지를 프로젝트 폴더의 `.venv`에 설치합니다.
