@@ -151,13 +151,19 @@ export function CarriedBlock() {
   const [mu, setMu] = useState(1)
   const { friction, push, holds } = carriedBlock(acceleration, mu)
   const [least, most] = carryingRange(mu)
+  const toward =
+    Math.abs(friction) < 0.005 ? "" : friction > 0 ? "오른쪽으로 " : "왼쪽으로 "
   return (
     <FrictionFigure label="두 손가락으로 나르는 물체">
       <Drawing acceleration={acceleration} mu={mu} />
       <Legend
         items={[
           { tone: "cone", label: "아래 손가락의 마찰 원뿔" },
-          { tone: "stick", label: "아래 손가락의 힘", shape: "line" },
+          {
+            tone: holds ? "stick" : "slip",
+            label: "아래 손가락의 힘",
+            shape: "line",
+          },
           { tone: "normal", label: "위 손가락이 미는 힘", shape: "line" },
           {
             tone: "circumscribed",
@@ -190,14 +196,11 @@ export function CarriedBlock() {
       <Verdict tone={holds ? "stick" : "slip"}>
         {holds
           ? "물체가 두 손가락 위에 그대로 있습니다."
-          : "물체가 손가락 위에서 움직입니다. 필요한 힘이 마찰 원뿔 밖에 있습니다."}
+          : "물체가 손가락 위에서 움직입니다."}
       </Verdict>
       <Values
         items={[
-          [
-            "아래 손가락에 필요한 마찰력",
-            `무게의 ${fmt(Math.abs(friction))}배`,
-          ],
+          ["필요한 마찰력", `${toward}무게의 ${fmt(Math.abs(friction))}배`],
           ["위 손가락이 미는 힘", `무게의 ${fmt(push)}배`],
           [
             "물체를 나를 수 있는 가속도",

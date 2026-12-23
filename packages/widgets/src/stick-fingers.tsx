@@ -59,25 +59,43 @@ const START: Trace[] = [
   { moved: 0, right: STICK_START.right, center: STICK_START.center },
 ]
 
+/** The part of the first way that the drawing can enlarge: places and way in cm. */
+const ZOOM = { x: 9, width: 20, from: 32, to: 46 }
+
 /** One unit of the drawing is 1 cm. The lower half repeats the places of the upper half. */
-function Drawing({ stick, trace }: { stick: StickState; trace: Trace[] }) {
+function Drawing({
+  stick,
+  trace,
+  magnify,
+}: {
+  stick: StickState
+  trace: Trace[]
+  /** Shows the end of the first way enlarged, where the centre moves in steps. */
+  magnify: boolean
+}) {
   const load = fingerLoads(stick)
   const tail = (stick.center - STICK_LENGTH / 2) * 100
   const end = trace.at(-1)!.moved
   const down = (moved: number) => 18 + (44 * moved) / Math.max(0.48, end)
-  const line = (place: (t: Trace) => number) =>
-    svgPoints(trace.map((t) => [100 * place(t), down(t.moved)]))
+  const line = (place: (t: Trace) => number, y = down) =>
+    svgPoints(trace.map((t) => [100 * place(t), y(t.moved)]))
+  const paths = [
+    { side: "left", place: () => stick.left },
+    { side: "right", place: (t: Trace) => t.right },
+    { side: "middle", place: (t: Trace) => t.center },
+  ]
   return (
     <svg
-      viewBox="-42 -34 146 104"
+      viewBox="-42 -34 151 106"
       role="img"
       aria-label={`막대의 중심은 ${cm(stick.center)}, 오른쪽 손가락은 ${cm(stick.right)}에 있습니다. 왼쪽 손가락이 무게의 ${percent(load.left)}를 받칩니다.`}
     >
       {[0, 20, 40, 60, 80, 100].map((x) => (
         <g key={x}>
           <line className="grid" x1={x} x2={x} y1="14" y2="63" />
-          <text x={x} y="69">
+          <text x={x} y="69.5">
             {x}
+            {x === 100 && " cm"}
           </text>
         </g>
       ))}
@@ -107,9 +125,43 @@ function Drawing({ stick, trace }: { stick: StickState; trace: Trace[] }) {
           </g>
         )
       })}
-      <polyline className="path left" points={line(() => stick.left)} />
-      <polyline className="path right" points={line((t) => t.right)} />
-      <polyline className="path middle" points={line((t) => t.center)} />
+      {paths.map(({ side, place }) => (
+        <polyline key={side} className={`path ${side}`} points={line(place)} />
+      ))}
+      {magnify && (
+        <g className="zoom">
+          <rect
+            className="window"
+            x={ZOOM.x}
+            y={svgNum(down(ZOOM.from / 100))}
+            width={ZOOM.width}
+            height={svgNum(down(ZOOM.to / 100) - down(ZOOM.from / 100))}
+          />
+          <svg
+            x="63"
+            y="17"
+            width="38"
+            height="43"
+            viewBox={`${ZOOM.x} ${ZOOM.from} ${ZOOM.width} ${ZOOM.to - ZOOM.from}`}
+            preserveAspectRatio="none"
+          >
+            <rect
+              className="glass"
+              x={ZOOM.x}
+              y={ZOOM.from}
+              width={ZOOM.width}
+              height={ZOOM.to - ZOOM.from}
+            />
+            {paths.map(({ side, place }) => (
+              <polyline
+                key={side}
+                className={`path near ${side}`}
+                points={line(place, (moved) => 100 * moved)}
+              />
+            ))}
+          </svg>
+        </g>
+      )}
       <style jsx>{`
         svg {
           display: block;
@@ -119,7 +171,7 @@ function Drawing({ stick, trace }: { stick: StickState; trace: Trace[] }) {
         }
         text {
           fill: var(--fr-muted);
-          font-size: 5px;
+          font-size: 5.6px;
           text-anchor: middle;
         }
         .grid {
@@ -159,6 +211,26 @@ function Drawing({ stick, trace }: { stick: StickState; trace: Trace[] }) {
           stroke: currentColor;
           stroke-width: 1.1;
           stroke-linejoin: round;
+        }
+        .near {
+          stroke-width: 2.5px;
+          vector-effect: non-scaling-stroke;
+        }
+        .window,
+        .glass {
+          fill: none;
+          stroke: var(--fr-muted);
+          stroke-width: 1px;
+          vector-effect: non-scaling-stroke;
+        }
+        .glass {
+          fill: var(--fr-gap);
+          stroke-width: 2px;
+        }
+        @container (min-width: 480px) {
+          text {
+            font-size: 3.6px;
+          }
         }
       `}</style>
     </svg>
@@ -270,7 +342,7 @@ export function StickFingers() {
     kinetic[side] * (slips[side] ? 1 : friction.ratio)
   return (
     <FrictionFigure label="두 손가락 위의 막대">
-      <Drawing stick={stick} trace={trace} />
+      <Drawing stick={stick} trace={trace} magnify={surface === "sticky"} />
       <Legend
         items={[
           { tone: "contact1", label: "멈춘 왼쪽 손가락" },
@@ -292,12 +364,13 @@ export function StickFingers() {
         {stick.holds === "both"
           ? "막대가 두 손가락 위에 멈춰 있습니다."
           : stick.holds === "neither"
-            ? "막대가 두 손가락 위에서 함께 미끄러집니다."
+            ? "막대가 두 손가락 위에서 미끄러집니다."
             : stick.holds === "right"
-              ? "막대가 오른쪽 손가락을 따라가고 왼쪽 손가락 위에서 미끄러집니다."
-              : "막대가 왼쪽 손가락 위에 멈춰 있고 오른쪽 손가락이 미끄러집니다."}
+              ? "막대가 오른쪽 손가락을 따라갑니다."
+              : "막대가 왼쪽 손가락 위에 멈춰 있습니다."}
       </Verdict>
-      <div role="group" aria-label="마찰력과 가장 큰 마찰력">
+      <div className="grips" role="group" aria-label="마찰력과 가장 큰 마찰력">
+        <p>마찰력: 칠한 부분은 지금 내는 힘, 테두리는 낼 수 있는 가장 큰 힘</p>
         {(["left", "right"] as const).map((side) => (
           <Grip
             key={side}
@@ -329,6 +402,11 @@ export function StickFingers() {
         처음으로
       </button>
       <style jsx>{`
+        .grips p {
+          margin: 0;
+          font-size: 0.8rem;
+          color: var(--fr-muted);
+        }
         button {
           min-height: 2.5rem;
           margin-top: 0.5rem;

@@ -26,11 +26,35 @@ it("shows the program that rapier-stage.test.tsx runs", () => {
 })
 
 it("gives the numbers of the fast finger", () => {
-  const pull = 0.5 * G * (0.8 - 0.2)
-  const seconds = 0.1 / 1.5
-  expect(pull.toFixed(1)).toBe("2.9")
+  // The stick on a fixed left finger at 10 cm and a right finger that starts at 60 cm.
+  const share = (centre: number, right: number) =>
+    (centre - 0.1) / (right - 0.1)
+  const dt = 1e-6
+  expect((0.5 * G * (0.8 - 0.2)).toFixed(1)).toBe("2.9")
+
+  // 1.5 m/s: the right finger pulls, the left one holds, until the finger passes the centre.
+  let [centre, right, speed, seconds] = [0.5, 0.6, 0, 0]
+  while (right > centre) {
+    speed += 0.5 * G * (2 * share(centre, right) - 1) * dt
+    centre -= speed * dt
+    right -= 1.5 * dt
+    seconds += dt
+  }
   expect(seconds.toFixed(2)).toBe("0.07")
-  expect((pull * seconds).toFixed(1)).toBe("0.2")
+  expect(speed.toFixed(1)).toBe("0.3")
+
+  // 0.6 m/s: the stick catches up and rides along until both fingers carry the same.
+  ;[centre, right, speed] = [0.5, 0.6, 0]
+  while (speed < 0.6) {
+    speed += 0.5 * G * (2 * share(centre, right) - 1) * dt
+    centre -= speed * dt
+    right -= 0.6 * dt
+  }
+  while (share(centre, right) > 0.5) {
+    centre -= 0.6 * dt
+    right -= 0.6 * dt
+  }
+  expect((100 * (centre - 0.1)).toFixed(1)).toBe("4.7")
   // Stopping from 0.6 m/s with all the friction there is.
   expect(((100 * 0.6 ** 2) / (2 * 0.5 * G)).toFixed(1)).toBe("3.7")
   expect(STICK_LENGTH).toBe(1)

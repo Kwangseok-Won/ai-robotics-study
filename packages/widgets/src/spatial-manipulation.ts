@@ -6,6 +6,8 @@ import type { Experiment, Point, Stroke } from "./spatial-types"
 export const CUP: Cup = { height: 0.1, radius: 0.035, mu: 0.5 }
 const TRAY = 1
 const RIM = 0.16
+/** The arrow of the force goes on beyond the centre of mass, so that it shows above the cup. */
+const REACH = 1.9
 
 const ring = (
   x: number,
@@ -85,7 +87,7 @@ export const manipulation: Experiment = {
         {
           tone: slides ? "red" : "violet",
           kind: "arrow",
-          points: [foot, [0, 0, TRAY + height]],
+          points: [foot, [(REACH - 1) * offset, 0, TRAY + REACH * height]],
         },
         ...(acceleration > 0
           ? [

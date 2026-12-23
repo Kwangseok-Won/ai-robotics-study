@@ -23,7 +23,7 @@ const STICK = { height: 0.015, depth: 0.04, mass: 0.2 }
 const FINGER = { radius: 0.015, half: 0.08, z: 0.06 }
 const FLOOR = -0.4
 /** The stick settles on the fingers before the right one starts. */
-const REST_STEPS = 60
+const REST_STEPS = 12
 /** How fast the finger closes in on the hand of the learner, per second, and its limit. */
 const FOLLOW = 25
 const TOP_SPEED = 3
@@ -35,6 +35,8 @@ export interface StickSample {
   /** Speed of the right finger to the left. */
   speed: number
   center: number
+  /** The stick neither slides nor turns. */
+  still: boolean
   fell: "left" | "right" | null
 }
 
@@ -147,6 +149,9 @@ export function StickBodies({
       right: place.current,
       speed: speed.current,
       center: x,
+      still:
+        Math.abs(stick.current.linvel().x) < 1e-3 &&
+        Math.abs(stick.current.angvel().z) < 1e-2,
       fell: fell.current,
     })
   })

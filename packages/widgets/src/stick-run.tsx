@@ -19,6 +19,7 @@ import {
 } from "./friction-shared"
 import { RapierLoader } from "./rapier-loader"
 import type { Drive, StickSample } from "./stick-run-scene"
+import { meanSpeed, newWatch, watchStep } from "./stick-run-watch"
 
 const START = STICK_START.right
 const SPEEDS = [0.1, 0.6, 1.5]
@@ -33,10 +34,12 @@ export function StickRun({ baseUrl }: { baseUrl?: string }) {
   const [running, setRunning] = useState(false)
   const [speed, setSpeed] = useState<number | null>(null)
   const [sample, setSample] = useState<StickSample | null>(null)
-  const [fastest, setFastest] = useState(0)
+  const [pace, setPace] = useState({ mean: 0, fastest: 0 })
   const hand = useRef(START)
   const [place, setPlace] = useState(START)
-  const last = useRef({ drawn: 0, moved: 0, fastest: 0, byHand: true })
+  const watch = useRef(newWatch())
+  /** When the page was drawn last, and whether the learner holds the finger. */
+  const last = useRef({ drawn: 0, byHand: true })
   const drive = useMemo<Drive>(
     () => (speed === null ? { hand } : { speed }),
     [speed]
@@ -48,10 +51,11 @@ export function StickRun({ baseUrl }: { baseUrl?: string }) {
       : Math.max(1, Math.round((SHOWN * speed) / (START - STICK_STOP)))
 
   const reset = (next: number | null) => {
-    last.current = { drawn: 0, moved: 0, fastest: 0, byHand: next === null }
+    watch.current = newWatch()
+    last.current = { drawn: 0, byHand: next === null }
     hand.current = START
     setPlace(START)
-    setFastest(0)
+    setPace({ mean: 0, fastest: 0 })
     setSample(null)
     setSpeed(next)
     setRun((n) => n + 1)
@@ -59,16 +63,17 @@ export function StickRun({ baseUrl }: { baseUrl?: string }) {
   }
   const onStep = useCallback((s: StickSample) => {
     const l = last.current
-    l.fastest = Math.max(l.fastest, s.speed)
-    if (s.speed > 1e-4) l.moved = s.time
-    const over = s.time - l.moved > (s.fell ? 0.5 : 1.2) && s.time > 0
+    const over = watchStep(watch.current, s)
     // The page follows the picture about 20 times per second.
     const now = performance.now()
     if (now - l.drawn > 50 || over) {
       l.drawn = now
       setSample(s)
       if (!l.byHand) setPlace(s.right)
-      setFastest(l.fastest)
+      setPace({
+        mean: meanSpeed(watch.current),
+        fastest: watch.current.fastest,
+      })
     }
     if (over) setRunning(false)
   }, [])
@@ -133,7 +138,10 @@ export function StickRun({ baseUrl }: { baseUrl?: string }) {
         <Values
           items={[
             ["막대의 중심", cm(sample?.center ?? STICK_START.center)],
-            ["손가락의 가장 빠른 속도", `${fmt(fastest)} m/s`],
+            [
+              "손가락의 속도",
+              `평균 ${fmt(pace.mean)}, 최고 ${fmt(pace.fastest)} m/s`,
+            ],
           ]}
         />
         <button type="button" className="reset" onClick={() => reset(null)}>
