@@ -152,7 +152,7 @@ export function CircleReward() {
   const points = pointsFor(rule, radius, turn)
   const direct = DISTANCE + radius
   const robot = spot(radius, turn)
-  const coming = degrees % 360 < 180
+  const part = degrees % 360
   const more = points > direct + 1e-9
   return (
     <RebuiltFigure
@@ -198,11 +198,13 @@ export function CircleReward() {
         <span role="status">
           {more
             ? "목적지에 간 로봇보다 원을 돈 로봇의 점수가 더 높습니다."
-            : degrees === 0
+            : part === 0
               ? "로봇이 목적지에서 가장 먼 곳에 있습니다."
-              : coming
-                ? "로봇이 목적지에 가까워지고 있습니다."
-                : "로봇이 목적지에서 멀어지고 있습니다."}
+              : part === 180
+                ? "로봇이 목적지에서 가장 가까운 곳에 있습니다."
+                : part < 180
+                  ? "로봇이 목적지에 가까워지고 있습니다."
+                  : "로봇이 목적지에서 멀어지고 있습니다."}
         </span>
       </Verdict>
       <div className="layout">
