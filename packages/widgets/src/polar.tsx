@@ -317,7 +317,7 @@ export function PolarLab() {
           <div className="polar-key">
             <span style={{ color: blue }}>➜ 전방</span>
             <span style={{ color: "#73438f" }}>┄ 입력각 θ</span>
-            <span style={{ color: "#a23c05" }}>● 표지</span>
+            <span style={{ color: "#a23c05" }}>● 랜드마크</span>
           </div>
         </div>
         <div>

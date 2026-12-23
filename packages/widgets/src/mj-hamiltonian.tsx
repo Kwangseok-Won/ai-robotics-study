@@ -203,7 +203,7 @@ export default function Hamiltonian({ mj }: { mj: MainModule }) {
             setMethod,
             (name) => name
           )}
-          {row("계산 간격", steps, h, setH, (value) => `${value}초`)}
+          {row("시간 간격", steps, h, setH, (value) => `${value}초`)}
         </>
       ) : (
         row("토크", torques, torque, setTorque, (value) => `${value} N·m`)

@@ -42,3 +42,7 @@ mujoco.readthedocs.io
 phys.libretexts.org
 gymnasium.farama.org
 woolimi.github.io
+pmndrs.github.io
+r3f.docs.pmnd.rs
+rapier.rs
+www.npmjs.com

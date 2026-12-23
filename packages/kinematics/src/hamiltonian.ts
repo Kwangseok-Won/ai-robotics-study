@@ -73,10 +73,16 @@ export function energyGradient({ theta, p }: PhaseState): PhaseState {
   }
 }
 
-/** Hamilton's equations with viscous friction: thetaDot = dH/dp, pDot = -dH/dtheta - b thetaDot. */
-export function rates(state: PhaseState, friction = 0): PhaseState {
+/**
+ * Hamilton's equations with viscous friction and the torque of a motor:
+ * thetaDot = dH/dp, pDot = -dH/dtheta - b thetaDot + tau.
+ */
+export function rates(state: PhaseState, friction = 0, torque = 0): PhaseState {
   const gradient = energyGradient(state)
-  return { theta: gradient.p, p: -gradient.theta - friction * gradient.p }
+  return {
+    theta: gradient.p,
+    p: -gradient.theta - friction * gradient.p + torque,
+  }
 }
 
 /** The energy that a pendulum needs to stand on top: 2 m g l. */
@@ -150,31 +156,32 @@ export function energyContour(energy: number, segments = 72): PhaseState[][] {
 export type Step = (
   state: PhaseState,
   h: number,
-  friction?: number
+  friction?: number,
+  torque?: number
 ) => PhaseState
 
 /** Both lines use the old state (Modern Robotics, page 299). */
-export const explicitEuler: Step = (state, h, friction = 0) => {
-  const now = rates(state, friction)
+export const explicitEuler: Step = (state, h, friction = 0, torque = 0) => {
+  const now = rates(state, friction, torque)
   return { theta: state.theta + h * now.theta, p: state.p + h * now.p }
 }
 
 /** The momentum first, then the angle with the new momentum. */
-export const semiImplicitEuler: Step = (state, h, friction = 0) => {
-  const p = state.p + h * rates(state, friction).p
+export const semiImplicitEuler: Step = (state, h, friction = 0, torque = 0) => {
+  const p = state.p + h * rates(state, friction, torque).p
   return { theta: state.theta + h * rates({ theta: state.theta, p }).theta, p }
 }
 
 /** The classical Runge-Kutta method with four evaluations of the torque per step. */
-export const rungeKutta4: Step = (state, h, friction = 0) => {
+export const rungeKutta4: Step = (state, h, friction = 0, torque = 0) => {
   const move = (by: PhaseState, time: number): PhaseState => ({
     theta: state.theta + time * by.theta,
     p: state.p + time * by.p,
   })
-  const k1 = rates(state, friction)
-  const k2 = rates(move(k1, h / 2), friction)
-  const k3 = rates(move(k2, h / 2), friction)
-  const k4 = rates(move(k3, h), friction)
+  const k1 = rates(state, friction, torque)
+  const k2 = rates(move(k1, h / 2), friction, torque)
+  const k3 = rates(move(k2, h / 2), friction, torque)
+  const k4 = rates(move(k3, h), friction, torque)
   return {
     theta:
       state.theta +
@@ -184,10 +191,10 @@ export const rungeKutta4: Step = (state, h, friction = 0) => {
 }
 
 /** The motion itself: Runge-Kutta steps of at most 10 ms, wrong only far behind the shown digits. */
-export const trueMotion: Step = (state, h, friction = 0) => {
+export const trueMotion: Step = (state, h, friction = 0, torque = 0) => {
   const parts = Math.ceil(h / 0.01 - 1e-9)
   for (let i = 0; i < parts; i++)
-    state = rungeKutta4(state, h / parts, friction)
+    state = rungeKutta4(state, h / parts, friction, torque)
   return state
 }
 
@@ -310,6 +317,114 @@ export function spread(states: PhaseState[]): PhaseState {
 /** One explicit Euler step multiplies the area around a state by 1 + h^2 (g / l) cos theta. */
 export function explicitAreaFactor(theta: number, h: number): number {
   return 1 + (h ** 2 * GRAVITY * Math.cos(theta)) / PENDULUM.length
+}
+
+/* ------------------- A motor that never changes its torque ------------------- */
+
+/** Friction of the joint that such a motor turns, in N m s. */
+export const JOINT_FRICTION = 1
+
+/** m g l: gravity resists the motor with at most this torque. */
+export const LARGEST_PULL = pull(PENDULUM)
+
+/**
+ * The two angles at which gravity is as strong as the motor. A small error dies out at the
+ * lower one and grows at the upper one. Null when the motor is stronger at every angle.
+ */
+export function balanceAngles(
+  torque: number
+): { holds: number; tips: number } | null {
+  if (Math.abs(torque) >= LARGEST_PULL) return null
+  const holds = Math.asin(torque / LARGEST_PULL)
+  return { holds, tips: Math.PI - holds }
+}
+
+export type Fate =
+  | {
+      turns: false
+      /** The angle at which the joint comes to rest, between -pi and pi. */
+      angle: number
+      /** How often it has passed the top before, less the times it came back. */
+      passes: number
+    }
+  | {
+      turns: true
+      /** Time of one full turn, and the momenta between which the joint goes on. */
+      period: number
+      slowest: number
+      fastest: number
+    }
+
+/**
+ * What becomes of the joint in the end: it rests at an angle, or it turns for ever. The
+ * torque must not be negative.
+ */
+export function fateOf(
+  start: PhaseState,
+  torque: number,
+  friction = JOINT_FRICTION
+): Fate {
+  const h = 0.01
+  let state = start
+  for (let i = 0; i < 6000; i++) {
+    const change = rates(state, friction, torque)
+    if (Math.abs(change.theta) < 1e-6 && Math.abs(change.p) < 1e-6) break
+    state = rungeKutta4(state, h, friction, torque)
+  }
+  if (Math.abs(rates(state).theta) < 1e-5) {
+    const angle = wrapAngle(state.theta)
+    const passes = Math.round((state.theta - angle) / (2 * Math.PI))
+    return { turns: false, angle, passes }
+  }
+  // After a minute friction has wiped out the start, and every turn is like the last one.
+  const goal = state.theta + 2 * Math.PI
+  let [slowest, fastest, steps] = [state.p, state.p, 0]
+  while (state.theta < goal && steps < 6000) {
+    state = rungeKutta4(state, h, friction, torque)
+    slowest = Math.min(slowest, state.p)
+    fastest = Math.max(fastest, state.p)
+    steps++
+  }
+  const late = (state.theta - goal) / rates(state).theta
+  return { turns: true, period: steps * h - late, slowest, fastest }
+}
+
+/** The same angle between -pi and pi. */
+export const wrapAngle = (theta: number) =>
+  theta - 2 * Math.PI * Math.floor((theta + Math.PI) / (2 * Math.PI))
+
+/**
+ * The starting states that end at rest at the lower balance angle, as one closed line. It
+ * follows the two paths that lead into the upper balance angle backward in time until the
+ * momentum leaves the range from `low` to `high`; the same region repeats every full turn.
+ * "all" when every start ends at rest, null when no angle balances the torque.
+ */
+export function restRegion(
+  torque: number,
+  friction: number,
+  low: number,
+  high: number
+): PhaseState[] | "all" | null {
+  const balance = balanceAngles(torque)
+  if (!balance) return null
+  // How fast small errors around the upper angle die out along these two paths.
+  const slope = LARGEST_PULL * Math.cos(balance.holds)
+  const rate = -friction / 2 - Math.sqrt(friction ** 2 / 4 + slope)
+  const backward = (side: -1 | 1) => {
+    let state = { theta: balance.tips + side * 1e-4, p: side * 1e-4 * rate }
+    const line = [state]
+    while (state.p > low && state.p < high) {
+      state = rungeKutta4(state, -0.01, friction, torque)
+      const last = line.at(-1)!
+      // Points about 1.5 px apart on a map of 46 px per radian and 14 px per unit.
+      if (Math.hypot(3 * (state.theta - last.theta), state.p - last.p) > 0.1)
+        line.push(state)
+    }
+    return [...line, state]
+  }
+  const left = backward(-1)
+  if (left.at(-1)!.p >= high) return "all"
+  return [...left.reverse(), { theta: balance.tips, p: 0 }, ...backward(1)]
 }
 
 /* ------------------------------ Side examples ------------------------------- */

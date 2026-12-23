@@ -368,7 +368,7 @@ $$
 CS237B의 7쪽판 노트([lecture_5.pdf](https://web.stanford.edu/class/cs237b/pdfs/lecture/lecture_5.pdf) 4쪽, Definition 5.1.1)는 렌치를 힘이 먼저 오는 $w = (f, \tau)$로 씁니다.
 교재의 $\mathcal{F} = (m, f)$와 순서가 반대이므로 두 자료를 함께 읽을 때 주의합니다.
 노트는 토크를 $\tau_i = \lambda(d_i \times f_i)$로 씁니다.
-$d_i$는 물체의 질량 중심에서 접촉점 $i$까지의 벡터이고, $\lambda$는 힘과 토크의 크기를 맞추는 상수입니다.
+$d_i$는 물체의 무게중심에서 접촉점 $i$까지의 벡터이고, $\lambda$는 힘과 토크의 크기를 맞추는 상수입니다.
 같은 장의 16쪽판 노트([cs237b_lecture_7.pdf](https://web.stanford.edu/class/cs237b/pdfs/lecture/cs237b_lecture_7.pdf) 4쪽, 방주 7)는 힘을 최대 크기로 나누어 쓸 때 $d_i$를 물체의 크기로 나누는 값으로 $\lambda$를 고르면 렌치 전체에 단위가 없어진다고 설명합니다.
 7쪽판 노트의 Example 5.1.1(4쪽)은 접촉 하나가 만드는 렌치의 집합을 모서리 렌치들의 convex hull이라고 씁니다.
 힘의 크기에 상한이 없으면 이 집합은 convex hull보다 큰, positive span으로 만든 원뿔입니다.
@@ -669,7 +669,7 @@ $$
 - $\varepsilon$은 원점을 중심으로 $\tilde{\mathcal{W}}$ 안에 들어가는 가장 큰 공의 반지름입니다. 가장 버티기 어려운 방향을 봅니다. 크기가 1인 외란이 그 방향으로 오면 법선력의 합이 적어도 $1/\varepsilon$이어야 버팁니다.
 - $\tilde{\mathcal{W}}$의 부피는 평균적인 경우를 보는 값(average-case metric)입니다. $\varepsilon$이 같은 파지를 비교할 때 씁니다.
 
-정사각형은 한 변이 2이고 질량 중심이 원점에 있습니다.
+정사각형은 한 변이 2이고 무게중심이 원점에 있습니다.
 모멘트는 변의 절반인 1로 나누어 힘과 단위를 맞춥니다(노트 4쪽 방주 7의 $\lambda$).
 접촉 1은 윗변을 아래로 누르고, 접촉 2와 접촉 3은 아랫변을 위로 누릅니다.
 둘째 그림은 노트의 그림처럼 $f_x$를 빼고 $f_y$와 $m_z$만 그립니다. 노트의 토크 $\tau$가 $m_z$입니다.

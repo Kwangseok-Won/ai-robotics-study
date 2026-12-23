@@ -4,7 +4,10 @@ import {
   CIRCLE_MOMENTUM,
   CRANE,
   GRAVITY,
+  JOINT_FRICTION,
+  LARGEST_PULL,
   PENDULUM,
+  balanceAngles,
   beadOnWire,
   borderEnergy,
   borderMomentum,
@@ -14,6 +17,7 @@ import {
   energyGradient,
   explicitAreaFactor,
   explicitEuler,
+  fateOf,
   hamiltonian,
   lagrangian,
   loadEnergy,
@@ -25,6 +29,7 @@ import {
   period,
   potentialEnergy,
   rates,
+  restRegion,
   rungeKutta4,
   semiImplicitEuler,
   simulate,
@@ -448,7 +453,7 @@ describe("numbers of the lesson", () => {
       const { theta: a, p: b } = energyGradient(state)
       const now = rates(state)
       expect(now.theta).toBe(b)
-      expect(now.p).toBe(-a)
+      expect(now.p + a).toBe(0)
       expect(a * now.theta + b * now.p).toBe(0)
     }
   })
@@ -662,5 +667,166 @@ describe("numbers of the lesson", () => {
     const states = movePatch(patch, trueMotion, 0.04, 50).at(-1)!
     const { theta, p } = spread(states)
     expect(enclosedArea(states) / (theta * p)).toBeCloseTo(0.52, 2)
+  })
+})
+
+describe("a motor that never changes its torque", () => {
+  const LOW = -7
+  const HIGH = 13
+  const region = (torque: number) =>
+    restRegion(torque, JOINT_FRICTION, LOW, HIGH)
+
+  /** Does the state lie inside the closed line, or inside a copy one turn further? */
+  function inside(line: readonly PhaseState[], { theta, p }: PhaseState) {
+    let result = false
+    for (let turn = -2; turn <= 2; turn++) {
+      const x = theta + 2 * Math.PI * turn
+      line.forEach((a, i) => {
+        const b = line[(i + 1) % line.length]!
+        if (a.p > p !== b.p > p)
+          if (x < a.theta + ((b.theta - a.theta) * (p - a.p)) / (b.p - a.p))
+            result = !result
+      })
+    }
+    return result
+  }
+
+  /** Where the line of the region crosses p = 0, and its momentum above the bottom. */
+  function crossings(line: readonly PhaseState[]) {
+    const at = (key: "p" | "theta", value: number) =>
+      line.slice(1).flatMap((b, i) => {
+        const a = line[i]!
+        const part = (value - a[key]) / (b[key] - a[key])
+        const other = key === "p" ? "theta" : "p"
+        return part >= 0 && part < 1
+          ? [a[other] + part * (b[other] - a[other])]
+          : []
+      })
+    return {
+      atRest: Math.min(...at("p", 0)),
+      atBottom: Math.max(...at("theta", 0)),
+    }
+  }
+
+  it("adds the torque to the second equation only", () => {
+    const state = { theta: 0.7, p: 3 }
+    const plain = rates(state, 0.5)
+    const driven = rates(state, 0.5, 4.9)
+    expect(driven.theta).toBe(plain.theta)
+    expect(driven.p - plain.p).toBeCloseTo(4.9, 12)
+  })
+
+  it("balances gravity at 30 and 150 degrees with 4.9 N m, and nowhere from 9.81 N m on", () => {
+    const { holds, tips } = balanceAngles(4.9)!
+    expect(degrees(holds)).toBe("30.0")
+    expect(degrees(tips)).toBe("150.0")
+    for (const theta of [holds, tips])
+      expect(rates({ theta, p: 0 }, 1, 4.9).p).toBeCloseTo(0, 12)
+    expect(LARGEST_PULL).toBeCloseTo(9.81, 12)
+    expect(balanceAngles(9.81)).toBeNull()
+    expect(balanceAngles(9.8)).not.toBeNull()
+  })
+
+  it("comes to rest from the bottom where ode45 does", () => {
+    for (const { torque, rest, peak } of reference.fromRest) {
+      const fate = fateOf({ theta: 0, p: 0 }, torque)
+      expect(fate).toMatchObject({ turns: false, passes: 0 })
+      if (!fate.turns) expect(fate.angle).toBeCloseTo(rest, 5)
+      expect(balanceAngles(torque)!.holds).toBeCloseTo(rest, 9)
+      let highest = 0
+      let state: PhaseState = { theta: 0, p: 0 }
+      for (let i = 0; i < 1000; i++) {
+        state = rungeKutta4(state, 0.005, 1, torque)
+        highest = Math.max(highest, state.theta)
+      }
+      expect(highest).toBeCloseTo(peak, 4)
+    }
+  })
+
+  it("goes on turning as the energy over the angle says", () => {
+    for (const { torque, period: time, ...row } of reference.steadyTurn) {
+      const fate = fateOf({ theta: 0, p: 10 }, torque)
+      expect(fate.turns).toBe(true)
+      if (!fate.turns) continue
+      expect(fate.period).toBeCloseTo(time, 4)
+      expect(fate.slowest).toBeCloseTo(row.slowest, 2)
+      expect(fate.fastest).toBeCloseTo(row.fastest, 2)
+      // Per turn friction takes what the motor gives.
+      expect(row.friction).toBeCloseTo(2 * Math.PI * torque, 9)
+    }
+  })
+
+  it("starts to turn for ever at the smallest torques of the reference", () => {
+    const { turning, fromRest } = reference.steady
+    const push = { theta: 0, p: 10 }
+    expect(fateOf(push, turning - 0.001).turns).toBe(false)
+    expect(fateOf(push, turning + 0.001).turns).toBe(true)
+    expect(region(turning - 0.001)).toBe("all")
+    expect(region(turning + 0.001)).not.toBe("all")
+    const rest = { theta: 0, p: 0 }
+    expect(fateOf(rest, fromRest - 0.001).turns).toBe(false)
+    expect(fateOf(rest, fromRest + 0.001).turns).toBe(true)
+  })
+
+  it("draws the border between stopping and turning where it is", () => {
+    for (const row of reference.stopBorder) {
+      const line = region(row.torque) as PhaseState[]
+      const { atRest, atBottom } = crossings(line)
+      expect(atRest).toBeCloseTo(row.atRest, 2)
+      expect(atBottom).toBeCloseTo(row.atBottom, 2)
+      expect(balanceAngles(row.torque)!.tips).toBeCloseTo(row.tips, 9)
+      const right = line.slice(line.findIndex(({ p }) => p === 0))
+      const past = right.findIndex(({ theta }) => theta > row.tips + 1)
+      const [a, b] = [right[past - 1]!, right[past]!]
+      const part = (row.tips + 1 - a.theta) / (b.theta - a.theta)
+      expect(a.p + part * (b.p - a.p)).toBeCloseTo(row.past, 2)
+      // A little on either side of the border the fates differ.
+      for (const [p, turns] of [
+        [row.atBottom - 0.01, false],
+        [row.atBottom + 0.01, true],
+      ] as const)
+        expect(fateOf({ theta: 0, p }, row.torque).turns).toBe(turns)
+    }
+  })
+
+  it.each(reference.fates.runs)(
+    "sorts 54 starts as ode45 does with $torque N m",
+    ({ torque, turns }) => {
+      const line = region(torque)
+      turns.forEach((turning, i) => {
+        const start = {
+          theta: reference.fates.theta[i]!,
+          p: reference.fates.p[i]!,
+        }
+        expect(fateOf(start, torque).turns).toBe(turning === 1)
+        const rests =
+          line === "all" ? true : line === null ? false : inside(line, start)
+        expect(rests).toBe(turning === 0)
+      })
+    }
+  )
+
+  it("shows the numbers of the lesson", () => {
+    const { atRest } = crossings(region(4.9) as PhaseState[])
+    expect(degrees(atRest)).toBe("-109.5")
+    const from = (p: number, torque: number) => fateOf({ theta: 0, p }, torque)
+    expect(from(5.3, 4.9).turns).toBe(false)
+    const steady = from(5.4, 4.9)
+    expect(steady).toMatchObject({ turns: true })
+    if (steady.turns) {
+      expect(steady.period.toFixed(2)).toBe("1.42")
+      expect(steady.slowest.toFixed(1)).toBe("2.6")
+      expect(steady.fastest.toFixed(1)).toBe("6.7")
+    }
+    expect((2 * Math.PI * 4.9).toFixed(2)).toBe("30.79")
+    const rest = reference.fromRest.find((row) => row.torque === 4.9)!
+    expect(degrees(rest.peak)).toBe("48.7")
+    const strong = reference.fromRest.find((row) => row.torque === 8.5)!
+    expect(degrees(strong.peak)).toBe("113.3")
+    expect(degrees(strong.rest)).toBe("60.1")
+    expect(from(10, 3.8).turns).toBe(false)
+    expect(from(10, 3.9).turns).toBe(true)
+    expect(from(0, 8.5).turns).toBe(false)
+    expect(from(0, 8.6).turns).toBe(true)
   })
 })

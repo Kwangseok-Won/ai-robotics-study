@@ -76,10 +76,10 @@ function PotentialView({
     <svg
       viewBox="0 0 340 168"
       role="img"
-      aria-label={`위치 에너지와 각도의 그래프. 각도 ${text(degrees, 0)}도에서 위치 에너지 ${text(energy, 1)} J, 기울기 ${text(slope)} N·m.`}
+      aria-label={`위치에너지와 각도의 그래프. 각도 ${text(degrees, 0)}도에서 위치에너지 ${text(energy, 1)} J, 기울기 ${text(slope)} N·m.`}
     >
       <text className="title" x="130" y="14">
-        위치 에너지 (J)
+        위치에너지 (J)
       </text>
       {[9.81, 0, -9.81].map((value) => (
         <g key={value}>
@@ -222,10 +222,10 @@ function KineticView({
     <svg
       viewBox="0 0 340 168"
       role="img"
-      aria-label={`운동 에너지와 속도의 그래프. 지금 기울기 ${text(now!.momentum)} J·s, 1초 뒤 기울기 ${text(later!.momentum)} J·s, 1초에 변하는 양 ${text(growth)} N·m.`}
+      aria-label={`운동에너지와 속도의 그래프. 지금 기울기 ${text(now!.momentum)} J·s, 1초 뒤 기울기 ${text(later!.momentum)} J·s, 1초에 변하는 양 ${text(growth)} N·m.`}
     >
       <text className="title" x="33" y="14">
-        운동 에너지 (J)
+        운동에너지 (J)
       </text>
       {[0, 2, 4, 6].map((value) => (
         <g key={value}>

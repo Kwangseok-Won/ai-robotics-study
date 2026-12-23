@@ -67,6 +67,10 @@ const ARITHMETIC_SVG = {
   MpcLimits: async () => (await import("../src/mpc-limits")).MpcLimits,
   LqrMpc: async () => (await import("../src/lqr-mpc")).LqrMpc,
   CrashCount: async () => (await import("../src/crash-count")).CrashCount,
+  HarmonicMap: async () => (await import("../src/harmonic-map")).HarmonicMap,
+  SameBump: async () => (await import("../src/same-bump")).SameBump,
+  HeatPad: async () => (await import("../src/heat-pad")).HeatPad,
+  StepLimit: async () => (await import("../src/step-limit")).StepLimit,
 }
 
 /** The widgets that draw SVG, by the names the lessons use. */
@@ -142,16 +146,49 @@ const WIDGETS: Record<string, () => Promise<ComponentType>> = {
   PursuitLab: async () => (await import("../src/pursuit-lab")).PursuitLab,
   AutowareDrive: async () =>
     (await import("../src/autoware-drive")).AutowareDrive,
+  ReachTriangle: async () =>
+    (await import("../src/reach-triangle")).ReachTriangle,
+  ElbowSide: async () => (await import("../src/elbow-side")).ElbowSide,
+  EdgeOfReach: async () => (await import("../src/edge-of-reach")).EdgeOfReach,
+  SameHeight: async () => (await import("../src/same-height")).SameHeight,
+  TwoBearings: async () => (await import("../src/two-bearings")).TwoBearings,
+  TwoRanges: async () => (await import("../src/two-ranges")).TwoRanges,
+  RangeAndAngle: async () =>
+    (await import("../src/range-and-angle")).RangeAndAngle,
+  LostDigits: async () => (await import("../src/lost-digits")).LostDigits,
+  RotationSteps: async () =>
+    (await import("../src/rotation-steps")).RotationSteps,
+  SmallAngle: async () => (await import("../src/small-angle")).SmallAngle,
+  AngleSum: async () => (await import("../src/angle-sum")).AngleSum,
+  WheelOdometry: async () =>
+    (await import("../src/wheel-odometry")).WheelOdometry,
+  FadingSlope: async () => (await import("../src/fading-slope")).FadingSlope,
+  DistanceMap: async () => (await import("../src/distance-map")).DistanceMap,
+  TiltSensor: async () => (await import("../src/tilt-sensor")).TiltSensor,
+  HeadingFromFixes: async () =>
+    (await import("../src/heading-from-fixes")).HeadingFromFixes,
+  AngleAverage: async () => (await import("../src/angle-average")).AngleAverage,
+  FlightGlobe: async () => (await import("../src/flight-globe")).FlightGlobe,
+  DistanceFormulas: async () =>
+    (await import("../src/distance-formulas")).DistanceFormulas,
+  RotationTriangle: async () =>
+    (await import("../src/rotation-triangle")).RotationTriangle,
+  OvershootLab: async () => (await import("../src/overshoot-lab")).OvershootLab,
+  InputShaper: async () => (await import("../src/input-shaper")).InputShaper,
+  ModeShapes: async () => (await import("../src/mode-shapes")).ModeShapes,
+  WaveCable: async () => (await import("../src/wave-cable")).WaveCable,
   EnergyTorque: async () => (await import("../src/energy-torque")).EnergyTorque,
   ActionLab: async () => (await import("../src/action-lab")).ActionLab,
   ArmTorque: async () => (await import("../src/arm-torque")).ArmTorque,
   ElbowEnergy: async () => (await import("../src/elbow-energy")).ElbowEnergy,
+  FreeShoulder: async () => (await import("../src/free-shoulder")).FreeShoulder,
   PhasePortrait: async () =>
     (await import("../src/phase-portrait")).PhasePortrait,
   LegendreLab: async () => (await import("../src/legendre-lab")).LegendreLab,
   IntegratorLab: async () =>
     (await import("../src/integrator-lab")).IntegratorLab,
   PhaseArea: async () => (await import("../src/phase-area")).PhaseArea,
+  StopOrTurn: async () => (await import("../src/stop-or-turn")).StopOrTurn,
   GrayCode: async () => (await import("../src/gray-code")).GrayCode,
   ChannelFlow: async () => (await import("../src/channel-flow")).ChannelFlow,
   FieldDrive: async () => (await import("../src/field-drive")).FieldDrive,
@@ -167,6 +204,9 @@ const WIDGETS: Record<string, () => Promise<ComponentType>> = {
     (await import("../src/constraint-types")).ConstraintTypes,
   ControlRates: async () => (await import("../src/control-rates")).ControlRates,
   FleetTraffic: async () => (await import("../src/fleet-traffic")).FleetTraffic,
+  StickFingers: async () => (await import("../src/stick-fingers")).StickFingers,
+  CarriedBlock: async () => (await import("../src/carried-block")).CarriedBlock,
+  ArchTray: async () => (await import("../src/arch-tray")).ArchTray,
   HyperbolicDisks: async () =>
     (await import("../src/hyperbolic-disks")).HyperbolicDisks,
   VanishingPoint: async () =>
@@ -211,6 +251,10 @@ const DRAWS_NO_SVG: Record<string, () => Promise<ReactElement>> = {
   GeoLiteLookup: async () => {
     const { GeoLiteLookup } = await import("../src/geolite-lookup")
     return <GeoLiteLookup />
+  },
+  StickRun: async () => {
+    const { StickRun } = await import("../src/stick-run")
+    return <StickRun />
   },
   MujocoExperiment: async () => {
     const { MujocoExperiment } = await import("../src/mujoco-experiment")

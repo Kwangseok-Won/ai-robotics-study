@@ -1,8 +1,8 @@
 "use client"
 
-/** The plane of angle and momentum that PhasePortrait and PhaseArea draw on. */
+/** The plane of angle and momentum that PhasePortrait, PhaseArea and StopOrTurn draw on. */
 
-import type { PhaseState } from "@workspace/kinematics/hamiltonian"
+import { wrapAngle, type PhaseState } from "@workspace/kinematics/hamiltonian"
 
 import { svgNum } from "./svg-number"
 
@@ -24,18 +24,41 @@ export const onMap = ({ theta, p }: PhaseState): [number, number] => [
   CENTER[1] - HEIGHT * p,
 ]
 
+/** Splits a path where it leaves the map on one side and comes back on the other. */
+export function pieces(states: readonly PhaseState[]): PhaseState[][] {
+  const result: PhaseState[][] = [[]]
+  states.forEach(({ theta, p }, i) => {
+    const state = { theta: wrapAngle(theta), p }
+    const before = result.at(-1)!.at(-1)
+    if (i > 0 && Math.abs(state.theta - before!.theta) > Math.PI)
+      result.push([])
+    result.at(-1)!.push(state)
+  })
+  return result
+}
+
 /** A number with a real minus sign. */
 export const minus = (text: string) => text.replace("-", "−")
 
 /** The numbers along both axes. */
-export function PhaseAxes() {
+export function PhaseAxes({
+  momenta = [-8, -4, 0, 4, 8],
+  place = onMap,
+  bottom = 272,
+}: {
+  momenta?: readonly number[]
+  /** The map of the widget, when it shows another range of momenta. */
+  place?: typeof onMap
+  /** Baseline of the angles. */
+  bottom?: number
+}) {
   return (
     <g>
-      {[-8, -4, 0, 4, 8].map((p) => (
+      {momenta.map((p) => (
         <text
           key={p}
           x="26"
-          y={svgNum(onMap({ theta: 0, p })[1] + 4)}
+          y={svgNum(place({ theta: 0, p })[1] + 4)}
           textAnchor="end"
         >
           {minus(`${p}`)}
@@ -45,7 +68,7 @@ export function PhaseAxes() {
         <text
           key={angle}
           x={svgNum(CENTER[0] + (WIDTH * Math.PI * angle) / 180)}
-          y="272"
+          y={bottom}
           textAnchor={
             angle === 180 ? "end" : angle === -180 ? "start" : "middle"
           }

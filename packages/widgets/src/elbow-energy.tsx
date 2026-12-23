@@ -69,13 +69,13 @@ function Picture({ degrees, speed }: { degrees: number; speed: number }) {
     <svg
       viewBox="0 0 340 208"
       role="img"
-      aria-label={`위에서 본 팔과 운동 에너지 그래프. 팔꿈치 각도 ${degrees}도, 추 2의 빠르기 ${fmt(quick)} m/s, 운동 에너지 ${fmt(energy)} J, 기울기 ${text(slope)} N·m.`}
+      aria-label={`위에서 본 팔과 운동에너지 그래프. 팔꿈치 각도 ${degrees}도, 추 2의 빠르기 ${fmt(quick)} m/s, 운동에너지 ${fmt(energy)} J, 기울기 ${text(slope)} N·m.`}
     >
       <text className="title" x="8" y="14">
         위에서 본 팔
       </text>
       <text className="title" x="168" y="14">
-        운동 에너지 (J)
+        운동에너지 (J)
       </text>
       <line className="reach" {...svgLine(at([0, 0]), at(hand))} />
       <ArmDrawing points={[at([0, 0]), at(elbow), at(hand)]} />
@@ -191,7 +191,7 @@ export function ElbowEnergy() {
   const [, force] = massForces(theta, [speed, 0], [0, 0], unitArm)
   const byForce = torqueAbout(elbow, hand, force)
   return (
-    <FrictionFigure label="팔꿈치 각도와 운동 에너지 실습">
+    <FrictionFigure label="팔꿈치 각도와 운동에너지 실습">
       <RangeField
         id={`${id}-elbow`}
         label="팔꿈치 각도"
@@ -216,7 +216,7 @@ export function ElbowEnergy() {
       <Ledger
         items={[
           {
-            term: "운동 에너지의 기울기",
+            term: "운동에너지의 기울기",
             value: `${text(slope)} N·m`,
             tone: "tangent",
           },

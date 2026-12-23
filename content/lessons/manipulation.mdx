@@ -1,0 +1,700 @@
+---
+title: 로봇은 물건을 쥐지 않고도 옮길 수 있을까요?
+sidebar_position: 36
+description: 손가락 두 개에 얹은 막대, 손가락으로 받친 물체, 쟁반에 쌓은 돌을 쥐지 않고 옮깁니다. 마찰과 가속도로 언제 떨어지는지 계산하고, react-three-rapier로 만든 물리 엔진 실험과 비교합니다.
+---
+
+# 로봇은 물건을 쥐지 않고도 옮길 수 있을까요?
+
+식당의 서빙 로봇은 쟁반에 놓인 컵을 쥐지 않습니다. 컵은 쟁반에 서 있을 뿐인데 로봇이 출발하면 함께 움직입니다. 쥐지 않은 물건은 언제 따라오고 언제 떨어질까요? 자 하나로 먼저 시험해 봅니다.
+
+30 cm 자를 양손의 집게손가락 위에 가로로 눕힙니다. 왼손은 가만히 두고 오른손만 천천히 왼쪽으로 옮깁니다. **오른손이 자의 한가운데를 지나는 순간 자가 떨어질까요?**
+
+로봇이 물건을 움직이거나 붙들려고 힘을 주는 일을 모두 조작(manipulation)이라고 합니다. [Modern Robotics 495쪽](https://hades.mech.northwestern.edu/images/7/7f/MR.pdf#page=513)은 쥐지 않는 조작의 첫 번째 예로 쟁반에 유리잔을 얹고 나르는 일을 듭니다. 이번 수업은 [마찰 원뿔 수업](/lessons/friction-cone)에 이어서 교재 12.3절의 네 예제를 직접 움직여 봅니다.
+
+## 실습 1. 손가락 하나만 천천히 움직이기
+
+1 m 막대를 두 손가락이 받치고 있습니다. 위쪽 그림의 화살표는 손가락이 막대를 떠받치는 힘입니다. 아래쪽 선은 손가락을 움직이는 동안 두 손가락과 막대의 중심이 지나온 자리이고, 위에서 아래로 이어집니다.
+
+1. 왼쪽 손가락은 10 cm, 오른쪽 손가락은 60 cm에 있고 막대의 중심은 50 cm입니다. 중심에 가까운 오른쪽 손가락이 무게의 80 %를 받칩니다.
+2. **오른쪽 손가락**을 40 cm로 옮깁니다. 막대가 오른쪽 손가락을 따라와서 중심이 30.0 cm가 됩니다. 미끄러진 곳은 왼쪽 손가락입니다.
+3. 30 cm로 더 옮깁니다. 중심이 20.0 cm에 옵니다. 두 손가락의 한가운데이고, 무게를 50 %씩 나누어 받칩니다.
+4. 14 cm까지 옮깁니다. 이제부터 막대는 두 손가락 위에서 함께 미끄러지고, 중심은 늘 한가운데에 있습니다. 12.0 cm에서 멈춥니다.
+5. 거꾸로 60 cm까지 벌립니다. 중심은 12.0 cm에서 움직이지 않습니다. 이번에는 오른쪽 손가락만 미끄러집니다. 벌리기 시작할 때는 두 손가락의 한계가 같아서 어느 쪽이 먼저 미끄러질지 정해져 있지 않습니다. 이 그림은 움직이는 손가락이 먼저 미끄러지는 경우입니다.
+6. **왼쪽이 2배 거침**을 고르고 14 cm까지 옮깁니다. 중심은 한가운데보다 조금 오른쪽인 12.7 cm에 오지만 막대는 떨어지지 않습니다.
+7. **정지 마찰이 1.5배 큼**을 고르고 천천히 14 cm까지 옮깁니다. 오른쪽의 확대한 그림에서 중심의 붉은 선이 계단처럼 꺾입니다. 막대는 오른쪽 손가락을 따라가다가 멈추기를 되풀이합니다. 붉은 선이 똑바로 내려가는 동안 막대는 멈춰 있습니다.
+
+<StickFingers />
+
+### 덜 눌린 손가락이 먼저 미끄러집니다
+
+막대의 중심에 가까운 손가락이 무게를 더 받칩니다. 처음에는 오른쪽 손가락이 80 %, 왼쪽 손가락이 20 %를 받칩니다. 마찰력의 한계는 누르는 힘에 비례하므로 오른쪽 손가락의 한계가 네 배 큽니다.
+
+오른쪽 손가락은 막대를 왼쪽으로 끌고, 왼쪽 손가락은 막대를 붙듭니다. 천천히 움직이는 막대는 거의 가속하지 않습니다. 그래서 두 마찰력은 크기가 같고 방향이 반대입니다. 이 힘이 커지면 한계가 작은 왼쪽 손가락이 먼저 미끄러집니다. 막대는 오른쪽 손가락에 붙어 따라갑니다.
+
+따라간 만큼 중심은 왼쪽 손가락에 가까워지고, 왼쪽 손가락이 무게를 더 받게 됩니다. 두 손가락의 한계가 같아지면 막대는 양쪽에서 미끄러집니다. **그래서 첫 질문의 답은 ‘아니요’입니다.** 손가락이 막대의 한가운데를 지나려고 하면 막대가 그 손가락을 따라갑니다. 천천히 움직이는 한 두 손가락은 언제나 중심 아래에서 만납니다.
+
+두 손가락의 마찰이 같아야만 이렇게 된다고 생각하기 쉽습니다. 6단계에서는 왼쪽이 두 배 거친데도 결과가 같습니다. 두 손가락이 함께 미끄러질 때 중심까지의 거리의 비가 2 : 1이 될 뿐입니다. 손가락 사이가 좁아지면 두 거리가 함께 줄어듭니다.
+
+### 붙었다 미끄러졌다 하는 막대
+
+실제로 자를 옮기면 중심이 가운데에 온 뒤로 자가 조금씩 움찔거립니다. 붙어 있는 곳을 떼어 내는 데 드는 힘이 이미 미끄러지는 곳의 마찰력보다 크기 때문입니다. 앞의 것을 정지 마찰, 뒤의 것을 운동 마찰이라고 합니다. 한쪽이 미끄러지기 시작하면 다른 쪽의 정지 마찰을 이길 때까지 계속 미끄러집니다. 7단계의 계단이 이렇게 생깁니다. [교재 499쪽](https://hades.mech.northwestern.edu/images/7/7f/MR.pdf#page=517)도 같은 이유를 듭니다.
+
+붙기와 미끄러지기가 번갈아 나타나는 현상을 스틱슬립(stick-slip)이라고 합니다. 위키백과의 [Stick–slip phenomenon](https://en.wikipedia.org/w/index.php?title=Stick%E2%80%93slip_phenomenon&oldid=1355833669) 문서는 분필이 칠판에서 내는 소리와 농구화가 바닥에서 내는 소리를 예로 듭니다.
+
+## 실습 2. 손가락을 빠르게 움직이기
+
+이번에는 물리 엔진(physics engine) Rapier가 막대의 움직임을 계산합니다. 물리 엔진은 시간을 짧게 토막 내고, 토막마다 물체가 받는 힘과 속도를 구합니다. 여기에서는 1초를 240토막으로 나눕니다. 막대의 질량은 0.2 kg이고 마찰 계수는 0.5입니다.
+
+1. **Rapier로 실험하기**를 누르고 속도에서 **0.1 m/s**를 고릅니다. 실습 1처럼 막대가 따라오고, 중심은 12.0 cm에서 멈춥니다.
+2. **0.6 m/s**를 누릅니다. 막대가 왼쪽으로 떨어집니다. 실제보다 5배 느리게 보여 줍니다.
+3. **1.5 m/s**를 누릅니다. 이번에는 오른쪽으로 떨어집니다. 실제보다 13배 느리게 보여 줍니다.
+4. **처음으로**를 누르고 **오른쪽 손가락**의 손잡이를 직접 끌어 봅니다. 떨어뜨리지 않고 14 cm까지 옮긴 뒤 **손가락의 속도**를 확인합니다. 점점 빠르게 되풀이합니다. 손으로 끌면 속도가 고르지 않아서 평균과 최고가 다릅니다.
+
+<StickRun />
+
+### 마찰은 막대를 가속하고 멈춥니다
+
+빠르게 움직이면 두 마찰력이 더는 같지 않습니다. 남는 마찰력이 막대를 가속하고, 나중에는 막대를 멈춰 세워야 합니다.
+
+- **1.5 m/s**에서는 막대가 충분히 빨라지기 전에 손가락이 중심을 지나가 버립니다. 처음에 막대를 끄는 힘은 막대를 2.9 m/s²로 가속하고, 손가락이 중심에 다가갈수록 조금씩 커집니다. 그래도 손가락이 중심을 지나기까지 0.07초밖에 걸리지 않아서 막대는 0.3 m/s까지만 빨라집니다. 받쳐 줄 손가락이 없어진 오른쪽으로 막대가 기웁니다.
+- **0.6 m/s**에서는 막대가 따라잡아 함께 갑니다. 막대가 오른쪽 손가락 위에서 미끄러지며 느려지기 시작할 때, 중심은 왼쪽 손가락까지 4.7 cm를 남겨 두고 있습니다. 두 손가락의 마찰력이 모두 막대를 세운다면 3.7 cm 만에 멈춥니다. 그런데 왼쪽 손가락은 막대를 세우고 오른쪽 손가락은 막대를 계속 끕니다. 중심이 두 손가락의 한가운데에 가까우면 두 힘이 거의 비겨서 막대가 잘 느려지지 않습니다. 막대는 다 멈추지 못하고 왼쪽 손가락을 지나쳐 떨어집니다.
+
+[교재 498쪽](https://hades.mech.northwestern.edu/images/7/7f/MR.pdf#page=516)은 오른손을 빠르게 움직이면 막대가 떨어진다고 쓰고, 오른쪽 손가락의 마찰력이 모자라는 첫 번째 까닭을 듭니다. 실험해 보니 느린 쪽에서는 두 번째 까닭으로도 떨어집니다. 일정한 속도로 옮긴 이 실험에서는 0.4 m/s까지 떨어지지 않았습니다. 손으로 끌 때는 빨라지고 느려지는 때에 따라 결과가 달라집니다. 최고 속도가 잠깐 0.6 m/s를 넘어도 막대가 남을 때가 있습니다.
+
+움직임이 느려서 물체의 가속도를 무시해도 되는 경우를 준정적(quasistatic)이라고 합니다. 실습 1의 규칙은 준정적일 때만 맞습니다.
+
+## 실습 3. 두 손가락으로 받쳐서 나르기
+
+로봇 손가락 두 개가 물체를 받치고 왼쪽으로 가속합니다. 아래 손가락은 물체의 밑면에, 위 손가락은 오른쪽 옆면에 닿습니다. 위 손가락은 매끄러워서 옆으로 밀기만 하고, 마찰은 아래 손가락에만 있습니다. 가속도는 중력 가속도 $g$(9.81 m/s²)의 몇 배인지로 적습니다.
+
+1. 처음에는 손이 멈춰 있습니다. 아래 손가락이 오른쪽으로 무게의 1.50배인 마찰력을 내야 합니다. 이 힘의 화살표가 마찰 원뿔 밖에 있어서 붉게 바뀌었습니다. 마찰 계수가 1.00이라서 그만한 힘을 내지 못하고, 물체가 움직입니다.
+2. **왼쪽으로 가속**을 1.0 g로 올립니다. 필요한 마찰력이 1.00배로 줄어서 화살표가 원뿔의 가장자리에 걸칩니다. 물체가 손가락 위에 그대로 있습니다.
+3. 3.0 g로 올립니다. 필요한 마찰력이 0이 되고 화살표가 똑바로 섭니다. **마찰 계수 μ**를 0까지 내려도 물체는 떨어지지 않습니다.
+4. 마찰 계수를 1.00으로 되돌리고 가속도를 5.1 g로 올립니다. 5.0 g를 넘자 필요한 마찰력이 왼쪽으로 1.05배가 되고, 화살표가 반대쪽으로 원뿔을 벗어납니다.
+5. 가속도를 3.0 g로, 마찰 계수를 0.50으로 바꿉니다. 물체를 나를 수 있는 가속도가 2.0 g부터 4.0 g까지로 좁아집니다.
+
+<CarriedBlock />
+
+### 가만히 두면 떨어지고 가속하면 붙어 있습니다
+
+자동차가 출발하면 몸이 등받이에 눌립니다. 몸은 제자리에 있으려 하는데 등받이가 앞으로 밀기 때문입니다. 차와 함께 움직이는 사람에게는 뒤로 당기는 힘이 하나 더 있는 것처럼 느껴집니다. 이 힘을 관성력(inertial force)이라고 합니다. 크기는 질량에 가속도를 곱한 값이고, 방향은 가속도의 반대입니다.
+
+실습 3의 위 손가락이 등받이입니다. 손이 왼쪽으로 가속하면 물체가 위 손가락에 눌리고, 이 힘이 물체를 붙들어 줍니다. **그래서 로봇은 물건을 쥐지 않고도 옮길 수 있습니다.** 알맞은 가속도로 움직이면 됩니다. 교재는 이렇게 관성력으로 물체를 손가락에 눌러 두는 방법을 동적 파지(dynamic grasp)라고 부릅니다.
+
+그림에서 확인하는 방법도 있습니다. 손과 함께 움직이며 보면 물체는 멈춰 있고 세 힘을 받습니다. 아래 손가락의 힘, 위 손가락의 힘, 그리고 무게와 관성력을 더한 힘입니다. 나란하지 않은 세 힘이 평형을 이루려면 힘의 방향으로 그은 세 선이 한 점에서 만나야 합니다. 그림의 점선이 이 세 선입니다. 만나는 점이 아래 손가락의 마찰 원뿔 안에 있으면 물체를 나를 수 있습니다. 가속도를 올리면 이 점이 왼쪽으로 움직여서 원뿔을 가로질러 지나갑니다.
+
+## 실습 4. 쟁반에 쌓은 돌 나르기
+
+쟁반에 여러 개를 쌓으면 물건끼리도 서로 받칩니다. 똑같은 돌 세 개로 만든 아치를 쟁반에 얹고 왼쪽으로 가속합니다. 화살표는 쟁반과 돌, 돌과 돌이 닿는 네 곳에서 주고받는 힘입니다.
+
+1. 마찰 계수 0.50, 가속도 0에서 시작합니다. 네 힘이 모두 마찰 원뿔 안에 있습니다. **Rapier로 실험하기**를 누르고 **실험 시작**을 누릅니다. 아치가 서 있습니다.
+2. **마찰 계수 μ**를 0.30으로 내립니다. 필요한 마찰 계수는 0.309입니다. 네 화살표가 붉게 바뀝니다. 다시 실험하면 돌이 바로 벌어지며 무너집니다.
+3. 마찰 계수를 0.50으로 되돌리고 **쟁반의 가속도**를 0.30 g로 올립니다. 필요한 마찰 계수가 0.467로 커졌지만 아직 0.50보다 작습니다. 실험에서도 무너지지 않습니다.
+4. 가속도를 0.45 g로 올립니다. 필요한 마찰 계수는 0.531입니다. 실험하면 시작하고 0.21초 뒤에 무너집니다.
+5. 마찰 계수를 0.80으로 올리고 가속도를 0.60 g로 바꿉니다. 계산도 실험도 버팁니다.
+
+<ArchTray />
+
+### 힘은 여럿인데 식은 아홉 개입니다
+
+[마찰 원뿔 수업](/lessons/friction-cone#coulomb-friction)에서는 물체가 버틴다고 가정하고, 그때 필요한 마찰력을 구해 한계와 비교했습니다. 아치에서는 이 순서가 첫걸음에서 막힙니다. 필요한 힘이 하나로 정해지지 않기 때문입니다.
+
+돌 하나가 평형을 이루려면 좌우 힘, 위아래 힘, 돌리는 힘이 각각 비겨야 합니다. 돌이 세 개라서 식은 아홉 개입니다. 돌은 네 면에서 닿습니다. 면이 주고받는 힘은 면의 양쪽 끝점에 나누어 적을 수 있어서 접촉점은 여덟 개입니다. 점마다 마찰 원뿔의 두 모서리 방향으로 힘을 낼 수 있으므로 모르는 힘은 열여섯 개입니다. 그림의 화살표는 면마다 두 끝점의 힘을 더한 것입니다. 두 돌이 서로 세게 기대도 되고 살짝 기대도 됩니다. 돌이 멈춰 있고 마찰 계수가 0.50이면, 옆으로 미는 힘은 전체 무게의 0.11배부터 0.25배까지 어느 값이든 될 수 있습니다.
+
+그래서 질문을 바꿉니다. 아홉 개의 식을 모두 만족하면서 열여섯 개가 모두 0 이상인 힘이 하나라도 있을까요? 이런 힘을 찾는 계산이 [선형 계획법](/lessons/friction-cone#force-closure)(linear programming)입니다. 하나라도 있으면 아치는 버틸 수 있습니다. 마찰 계수가 0.309보다 작으면 하나도 없습니다. 위젯은 여러 답 가운데 네 힘이 원뿔의 가장자리에서 되도록 먼 답을 그립니다.
+
+‘버틸 수 있다’는 답은 ‘반드시 버틴다’는 약속이 아닙니다. [교재 496쪽](https://hades.mech.northwestern.edu/images/7/7f/MR.pdf#page=514)은 물체가 단단하다고 놓고 마찰을 계산하면 답이 여럿이거나 하나도 없는 문제가 있다고 알려 줍니다. 실제 돌은 조금씩 눌리고 흔들립니다. 그래서 한계보다 넉넉히 느리게 움직이고, 가까이에서는 실험으로 확인합니다.
+
+## 막대가 구멍에 끼일 때
+
+지금까지는 마찰이 물건을 붙들어 주었습니다. 부품을 구멍에 끼워 넣는 로봇에게는 같은 힘이 방해가 됩니다.
+
+<TextbookFigure number="12.28" />
+
+막대(peg)가 조금 기울면 구멍의 양쪽 벽에 한 점씩 닿습니다. 두 접촉점은 각자의 마찰 원뿔 안에서 힘을 낼 수 있습니다. 로봇이 $\mathcal{F}_1$처럼 아래로 누르면 두 접촉점의 힘이 이 힘과 비길 수 있어서 막대가 멈춰 버리기도 합니다. 이것을 끼임(jamming)이라고 합니다. 더 세게 눌러도 두 접촉점이 그만큼 더 버틸 수 있습니다. $\mathcal{F}_2$처럼 방향을 바꾸면 두 접촉점이 비길 수 없어서 막대가 들어갑니다. 그래서 로봇은 힘의 크기보다 방향을 고칩니다.
+
+마찰이 아주 커서 두 원뿔이 서로의 꼭짓점을 품으면 어느 방향으로 밀어도 빠지지 않을 수 있습니다. [교재 501쪽](https://hades.mech.northwestern.edu/images/7/7f/MR.pdf#page=519)은 이때 막대가 박혔다(wedged)고 합니다. [두 손가락으로 물체를 쥐는 조건](/lessons/friction-cone#two-finger-grasp)과 같습니다. 구멍이 막대를 쥔 셈입니다.
+
+## 수식과 기호 읽기
+
+| 기호                                                    | 이 수업에서의 뜻                                                                                                                                                                     |
+| ------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
+| $m$, $g$                                                | 물체의 질량과 중력 가속도 9.81 m/s²입니다. $mg$는 무게입니다.                                                                                                                        |
+| $\mu$                                                   | 마찰 계수입니다. 닿은 곳이 낼 수 있는 가장 큰 마찰력은 누르는 힘의 $\mu$배입니다.                                                                                                    |
+| $a$, $a_x$                                              | $a$는 왼쪽으로 가속하는 크기입니다. 교재의 $a_x$는 오른쪽이 양수라서 $a_x=-a$입니다.                                                                                                 |
+| $\mathcal{F}$                                           | 렌치입니다. 돌리는 힘과 좌우 힘, 위아래 힘을 $(m_z, f_x, f_y)$ 순서로 묶은 값입니다.                                                                                                 |
+| $k_i$                                                   | 접촉점이 $\mathcal{F}_i$를 얼마나 세게 내는지 나타냅니다. 접촉점은 밀기만 하므로 0 이상입니다.                                                                                       |
+| $\mathcal{F}_\text{ext}$                                | 접촉점 말고 다른 곳에서 받는 렌치입니다. 이 수업에서는 무게입니다.                                                                                                                   |
+| $\mathcal{V}$, $\mathcal{G}$                            | 물체의 트위스트(twist, 회전 속도와 속도를 묶은 값)와 관성행렬(질량과 관성모멘트를 묶은 행렬)입니다.                                                                                  |
+| $\dot{\mathcal{V}}$, $[\mathrm{ad}_{\mathcal{V}}]^\top$ | $\dot{\mathcal{V}}$는 트위스트가 변하는 빠르기입니다. $[\mathrm{ad}_{\mathcal{V}}]^\top\mathcal{G}\mathcal{V}$는 물체가 돌 때 생기는 항입니다. 이 수업의 물체는 돌지 않아서 0입니다. |
+| $\texttt{R}$, $\texttt{S}$, $\texttt{B}$                | 접촉 상태입니다. R은 붙어 있음(rolling), S는 미끄러짐(sliding), B는 떨어짐(breaking)입니다. Sl과 Sr은 미끄러지는 쪽이 왼쪽과 오른쪽입니다.                                           |
+
+### 막대의 무게는 거리로 나뉩니다
+
+왼쪽 손가락, 오른쪽 손가락, 중심의 위치를 $l$, $r$, $c$라고 하면 두 손가락이 받치는 힘은 다음과 같습니다. 중심을 축으로 막대를 돌리는 두 힘이 비긴다는 조건에서 나옵니다.
+
+$$
+N_\text{L}=mg\,\frac{r-c}{r-l},\qquad N_\text{R}=mg\,\frac{c-l}{r-l}
+$$
+
+처음 위치 $l=10$, $r=60$, $c=50$을 넣으면 $N_\text{L}=\frac{10}{50}mg=0.2\,mg$, $N_\text{R}=\frac{40}{50}mg=0.8\,mg$입니다. 실습 1의 20 %와 80 %입니다.
+
+두 손가락의 마찰 계수가 $\mu_\text{L}$, $\mu_\text{R}$이면 두 한계 $\mu_\text{L}N_\text{L}$과 $\mu_\text{R}N_\text{R}$ 가운데 작은 쪽이 미끄러집니다. 두 한계가 같아지는 곳에서는 $(c-l):(r-c)=\mu_\text{L}:\mu_\text{R}$입니다. 왼쪽이 두 배 거칠면 2 : 1이고, 손가락이 10 cm와 14 cm에 있으면 중심은 $10+4\times\frac23=12.7$ cm입니다.
+
+### 네 예제를 묶는 식
+
+교재는 물체 하나의 움직임을 다음 식으로 적습니다.
+
+$$
+\begin{gathered}
+\mathcal{F}_\text{ext}+\sum_i k_i\mathcal{F}_i\\
+{}=\mathcal{G}\dot{\mathcal{V}}-[\mathrm{ad}_{\mathcal{V}}]^\top\mathcal{G}\mathcal{V}\\
+k_i\ge 0,\quad \mathcal{F}_i\in\mathcal{WC}_i
+\end{gathered} \tag{12.31}
+$$
+
+등호 앞은 물체가 받는 렌치를 모두 더한 값입니다. 등호 뒤는 질량에 가속도를 곱한 값이고, 회전까지 넣어 적었습니다. $\mathcal{WC}_i$는 접촉점 $i$의 렌치 원뿔입니다. 아주 느리게 움직이면 등호 뒤가 0이 되고, 실습 1에서 쓴 준정적 조건이 됩니다.
+
+$$
+\begin{gathered}
+\mathcal{F}_\text{ext}+\sum_i k_i\mathcal{F}_i=0\\
+k_i\ge 0,\quad \mathcal{F}_i\in\mathcal{WC}_i
+\end{gathered} \tag{12.32}
+$$
+
+이 식만으로는 어느 접촉점이 미끄러지는지 알 수 없습니다. 교재는 접촉점마다 R, S, B를 하나씩 정해 보고, 식이 풀리는 조합을 찾습니다. 막대가 오른쪽 손가락을 따라갈 때의 접촉 상태는 SlR입니다. 막대는 왼쪽 손가락 위에서 왼쪽으로 미끄러지고 오른쪽 손가락에 붙어 있습니다.
+
+### 물체를 나르는 가속도를 손으로 구하기
+
+실습 3은 교재의 예 12.9입니다. 무게중심을 원점으로 잡으면 아래 손가락은 $(-3,-1)$, 위 손가락은 $(1,1)$에 닿습니다. 길이의 단위는 그림의 한 칸입니다. 마찰 원뿔 대신 아래 손가락의 마찰력 $T$와 위 손가락이 미는 힘 $P$를 바로 씁니다. $T$는 오른쪽이 양수입니다.
+
+1. 위아래로는 가속하지 않으므로 아래 손가락은 무게 $mg$를 그대로 받칩니다.
+2. 좌우로는 $P-T=ma$입니다. 위 손가락은 왼쪽으로 밀고, 아래 손가락의 마찰력은 $T$만큼 오른쪽으로 붙듭니다.
+3. 돌리는 힘은 무게중심을 축으로 $P+T-3mg=0$입니다. 두 수평 힘은 1칸, 아래 손가락이 받치는 힘은 3칸 떨어져 있습니다.
+
+둘째와 셋째 식을 빼면 $T$가, 더하면 $P$가 나옵니다.
+
+$$
+T=\frac{3mg-ma}{2},\qquad P=\frac{3mg+ma}{2}
+$$
+
+$a=0$이면 $T=1.5\,mg$, $a=3g$이면 $T=0$입니다. 실습 3에서 읽은 값입니다. 버티는 조건 $|T|\le\mu\,mg$에 넣으면 $(3-2\mu)g\le a\le(3+2\mu)g$입니다. $\mu=1$이면 $g$부터 $5g$까지이고, 교재의 결과 $-5g\le a_x\le -g$와 같습니다. 질량은 모든 항에 곱해져 있어서 지워집니다.
+
+<details>
+<summary>교재의 식 (12.33)으로 풀기</summary>
+
+<TextbookFigure number="12.25" />
+
+그림의 (a)는 실습 3의 물체입니다. (c)에서 비스듬한 화살표는 왼쪽으로 $2g$로 가속할 때 손가락들이 함께 내야 하는 힘입니다. +와 − 표시는 다음 칸에서 읽습니다.
+
+교재는 아래 손가락의 힘을 마찰 원뿔의 왼쪽 모서리 $\mathcal{F}_1$과 오른쪽 모서리 $\mathcal{F}_2$로 나누고, 위 손가락의 힘을 $\mathcal{F}_3$으로 적습니다.
+
+$$
+\begin{gathered}
+k_1\mathcal{F}_1+k_2\mathcal{F}_2+k_3\mathcal{F}_3\\
+{}+(0,0,-mg)\\
+{}=(0,ma_x,0)
+\end{gathered} \tag{12.33}
+$$
+
+$$
+\begin{aligned}
+\mathcal{F}_1&=\tfrac{1}{\sqrt2}(-4,-1,1)\\
+\mathcal{F}_2&=\tfrac{1}{\sqrt2}(-2,1,1)\\
+\mathcal{F}_3&=(1,-1,0)
+\end{aligned}
+$$
+
+세 줄을 $k_1$, $k_2$, $k_3$에 대해 풀면 다음과 같습니다([498쪽](https://hades.mech.northwestern.edu/images/7/7f/MR.pdf#page=516)).
+
+$$
+\begin{aligned}
+k_1&=-\frac{(a_x+g)m}{2\sqrt2}\\
+k_2&=\frac{(a_x+5g)m}{2\sqrt2}\\
+k_3&=-\frac{(a_x-3g)m}{2}
+\end{aligned}
+$$
+
+셋이 모두 0 이상이어야 하므로 $-5g\le a_x\le -g$입니다. $a_x=-g$에서는 $k_1=0$입니다. 힘이 오른쪽 모서리에만 걸린다는 뜻이고, 실습 3의 2단계에서 본 모습입니다. 아래 Octave 프로그램이 이 세 값을 계산합니다.
+
+</details>
+
+<details>
+<summary>교재 그림의 +와 − 영역 읽기</summary>
+
+<TextbookFigure number="12.26" />
+
+교재는 손가락들이 낼 수 있는 힘을 모두 그리는 대신 평면을 +와 − 영역으로 나눕니다. + 영역의 점을 축으로 잡으면 손가락의 힘은 모두 시계 반대 방향으로 돌립니다. − 영역의 점을 축으로 잡으면 모두 시계 방향으로 돌립니다. 이 표시를 모멘트 라벨(moment label)이라고 합니다.
+
+막대를 받치려면 두 손가락의 힘을 합해 위로 $mg$를 내야 합니다. 이 힘의 선은 무게중심을 지납니다. 위로 향하는 힘은 선의 왼쪽 점을 축으로 잡으면 시계 반대 방향으로 돌리고, 오른쪽 점을 축으로 잡으면 시계 방향으로 돌립니다. 그래서 + 영역이 모두 선의 왼쪽에, − 영역이 모두 오른쪽에 있어야 합니다. 세 그림 가운데 SlR만 그렇습니다. RSr과 SlSr에서는 힘의 선을 위로 늘이면 − 영역으로 들어갑니다.
+
+</details>
+
+<details>
+<summary>아치가 버티는 마찰 계수를 손으로 구하기</summary>
+
+<TextbookFigure number="12.27" />
+
+실습 4의 돌은 옆면이 바닥과 60°를 이루는 사다리꼴입니다. 전체 무게를 $W$라고 하면 쟁반이 아래 돌을 하나씩 $W/2$로 받칩니다. 위 돌이 아래 돌을 바깥쪽으로 미는 힘을 $H$라고 합니다. 쟁반의 마찰이 이 힘을 버텨야 합니다.
+
+- 쟁반에서 미끄러지지 않으려면 $H\le\mu W/2$입니다.
+- 위 돌의 무게는 $W/3$이고, 양쪽 옆면이 $W/6$씩 받칩니다. 옆면에 수직인 방향은 수평에서 30° 기울어 있습니다. 마찰이 있으면 힘은 이 방향에서 $\arctan\mu$만큼 더 일어설 수 있습니다. 그래서 $H\ge\dfrac{W}{6\tan(30°+\arctan\mu)}$입니다.
+
+$\mu=0.5$이면 $0.110\,W$부터 $0.25\,W$까지라서 답이 여럿입니다. $\mu=0.3$이면 $0.157\,W$ 이상이면서 $0.150\,W$ 이하여야 하므로 답이 없습니다. 두 값이 같아지는 곳은 $3\mu^2+\frac{4}{\sqrt3}\mu-1=0$의 해 $\mu=0.309$입니다. 실습 4의 2단계에 나온 값입니다.
+
+교재의 그림 12.27에는 치수가 없습니다. 실습의 돌은 짧은 변 세 개의 길이를 1, 긴 변을 2로 정했습니다.
+
+</details>
+
+## Babylon.js와 CesiumJS로 비교하기
+
+처음의 서빙 로봇으로 돌아갑니다. 무게중심의 높이가 10 cm이고 바닥의 반지름이 3.5 cm인 컵이 쟁반에 서 있습니다. 마찰 계수는 0.5입니다. 청록색 원뿔은 쟁반이 컵을 미는 점에 그린 마찰 원뿔입니다. 원뿔 끝에서 무게중심을 지나 뻗은 보라색 화살표가 미는 힘의 방향이고, 쟁반 위의 주황색 화살표가 쟁반의 가속도입니다. 컵이 넘어가는 조건이 되면 컵을 붉게 그립니다.
+
+1. **Babylon.js**를 누릅니다. **0.2 g**에서는 미는 점이 바닥의 한가운데에서 2.0 cm 뒤로 갔습니다. 컵은 서 있습니다.
+2. **0.4 g**를 누릅니다. 미는 점이 4.0 cm 뒤로 가서 컵의 바닥을 벗어납니다. 보라색 화살표는 아직 원뿔 안에 있는데 컵이 넘어갑니다.
+3. **0.6 g**를 누릅니다. 이제는 화살표도 원뿔 밖으로 나가고 붉게 바뀝니다.
+4. **CesiumJS**로 바꿉니다. 쟁반은 지도의 동쪽으로 가속합니다. 동쪽 E의 −0.0600 m가 미는 점이 뒤로 간 거리입니다.
+
+<SpatialLab lesson="manipulation" />
+
+가속하는 쟁반은 컵을 비스듬히 밉니다. 이 힘의 선은 무게중심을 지나야 하므로, 가속도가 클수록 미는 점이 뒤로 갑니다. 무게중심의 높이를 $h$라고 하면 $h\,a/g$만큼입니다. 쟁반은 컵의 바닥이 닿는 곳에서만 밀 수 있습니다. 미는 점이 바닥을 벗어나면 컵이 넘어갑니다.
+
+- $a/g$가 $\mu$보다 크면 **미끄러집니다**. 이 컵은 0.5 g부터입니다.
+- $a/g$가 바닥의 반지름을 $h$로 나눈 값보다 크면 **넘어집니다**. 이 컵은 0.35 g부터입니다.
+
+둘 가운데 작은 쪽이 먼저 일어납니다. 마찰 계수가 0.35보다 크면 이 컵은 미끄러지기 전에 넘어집니다. 쟁반을 더 거칠게 만들어도 넘어지는 가속도는 그대로입니다. 질량은 두 조건에 들어 있지 않습니다.
+
+[쟁반을 드는 로봇을 만든 연구](https://arxiv.org/abs/2305.17484v2)는 가속하는 쪽으로 쟁반을 기울입니다. 힘의 화살표가 쟁반에 수직이 되면 마찰이 없어도 컵이 미끄러지지 않습니다. 이 로봇은 마찰 계수가 0.26인 병을 쟁반에 얹고 7.9 m/s²까지 가속했습니다. 계산해 보면 쟁반을 수평으로 들었을 때는 2.55 m/s²부터 미끄러집니다.
+
+## MuJoCo로 가속하는 손 위의 물체 보기
+
+실습 3은 물체가 손가락에 붙어 있다고 놓고 힘을 계산했습니다. 버티지 못하면 어떻게 움직일까요? 크기가 20 cm × 12 cm이고 질량이 1 kg인 물체를 MuJoCo로 0.4초 동안 나릅니다. 카메라는 손을 따라갑니다.
+
+1. **MuJoCo 불러오기**를 누릅니다. 가속도는 **2 g**, 마찰 계수는 **1**로 정해져 있습니다. **재생**을 누르면 물체가 손가락 위에 그대로 있습니다. 마지막에 잰 마찰력은 0.49배, 식의 값은 0.50배입니다.
+2. **3 g**와 마찰 계수 **0**을 고르고 재생합니다. 마찰이 없어도 떨어지지 않습니다. 위 손가락이 무게의 3.00배로 밉니다.
+3. **0 g**와 **1**을 고릅니다. 식은 마찰력 1.50배가 필요하다고 하지만 1.00배까지만 낼 수 있습니다. 물체가 오른쪽으로 기울다가 11.8°에서 멈춥니다. 이때 잰 마찰력은 0.88배로 법선력(누르는 힘) 0.82배보다 큽니다. 까닭은 실습 아래에서 설명합니다.
+4. **6 g**를 고릅니다. 이번에는 반대쪽으로 2.1° 기웁니다.
+
+<MujocoExperiment lesson="manipulation" />
+
+3단계에서 물체가 기울면 밑면도 함께 기웁니다. 아래 손가락의 힘은 수직에서 47° 누워 있지만, 기운 밑면에서 재면 35°입니다. 마찰 계수가 1이면 45°까지 버티므로 물체가 그 자세로 걸립니다. 실습 3의 식은 물체가 처음 자세를 지킬 수 있는지만 알려 줍니다. 그 뒤에 떨어질지 다른 자세로 걸릴지는 움직임을 계산해야 알 수 있습니다.
+
+## react-three-rapier로 실험 만들기
+
+실습 2와 실습 4의 실험은 세 가지를 이어서 만들었습니다.
+
+- [Rapier](https://rapier.rs/)는 물리 엔진입니다. Rust로 만들었고 브라우저에서도 돌아갑니다.
+- [React Three Fiber](https://r3f.docs.pmnd.rs/)는 three.js의 3D 장면을 React 컴포넌트로 적게 해 줍니다.
+- [react-three-rapier](https://pmndrs.github.io/react-three-rapier/)는 이 둘을 잇습니다. `<RigidBody>`로 감싼 물체를 엔진이 움직이고, 화면의 물체가 따라 움직입니다.
+
+아래 프로그램은 실습 2의 막대와 손가락입니다. PC에 Node.js와 pnpm이 있으면 새 프로젝트에서 실행할 수 있습니다.
+
+```bash
+pnpm create vite stick --template react-ts --no-interactive
+cd stick
+pnpm add three@0.188 @react-three/fiber@9 @react-three/rapier@2.2
+pnpm add -D @types/three@0.188
+```
+
+`src/App.tsx`의 내용을 아래 코드로 바꾸고 `pnpm dev`를 실행합니다. 터미널에 나온 주소를 브라우저로 엽니다.
+
+<details>
+<summary>src/App.tsx</summary>
+
+```tsx
+import { useRef } from "react"
+import { Canvas } from "@react-three/fiber"
+import {
+  CapsuleCollider,
+  CuboidCollider,
+  Physics,
+  RigidBody,
+  useBeforePhysicsStep,
+  type RapierRigidBody,
+} from "@react-three/rapier"
+
+const SPEED = 0.1 // m/s
+const TIME_STEP = 1 / 240 // s
+const FRICTION = 0.5
+
+function Stick() {
+  return (
+    <RigidBody position={[0.5, 0, 0]} colliders={false} canSleep={false}>
+      <CuboidCollider
+        args={[0.5, 0.0075, 0.02]} // half of 1 m, 1.5 cm and 4 cm
+        mass={0.2}
+        friction={FRICTION}
+      />
+      <mesh>
+        <boxGeometry args={[1, 0.015, 0.04]} />
+        <meshStandardMaterial color="#e8c98f" />
+      </mesh>
+    </RigidBody>
+  )
+}
+
+function Finger({ from, to }: { from: number; to: number }) {
+  const body = useRef<RapierRigidBody>(null)
+  const x = useRef(from)
+  useBeforePhysicsStep(() => {
+    x.current = Math.max(to, x.current - SPEED * TIME_STEP)
+    body.current?.setNextKinematicTranslation({
+      x: x.current,
+      y: -0.0225,
+      z: 0,
+    })
+  })
+  return (
+    <RigidBody
+      ref={body}
+      type="kinematicPosition"
+      position={[from, -0.0225, 0]}
+      rotation={[Math.PI / 2, 0, 0]}
+      colliders={false}
+    >
+      <CapsuleCollider args={[0.05, 0.015]} friction={FRICTION} />
+      <mesh>
+        <capsuleGeometry args={[0.015, 0.1]} />
+        <meshStandardMaterial color="#2563eb" />
+      </mesh>
+    </RigidBody>
+  )
+}
+
+export function StickWorld() {
+  return (
+    <Physics
+      timeStep={TIME_STEP}
+      numSolverIterations={8}
+      allowedLinearError={1e-5}
+      contactNaturalFrequency={120}
+    >
+      <Stick />
+      <Finger from={0.1} to={0.1} />
+      <Finger from={0.6} to={0.14} />
+    </Physics>
+  )
+}
+
+export default function StickOnFingers() {
+  return (
+    <Canvas
+      style={{ height: "60vh" }}
+      camera={{ position: [0.35, 0.3, 1.2], rotation: [-0.25, 0, 0], fov: 40 }}
+    >
+      <hemisphereLight intensity={3} />
+      <StickWorld />
+    </Canvas>
+  )
+}
+```
+
+</details>
+
+1. 막대가 떨어지지 않고 두 손가락이 만나는 것을 확인합니다. 막대는 실습 2의 0.1 m/s처럼 움직입니다.
+2. `SPEED`를 `1.5`로 바꿔 저장하고 브라우저를 새로 고칩니다. 막대가 떨어집니다.
+3. `SPEED`를 되돌리고 `<Stick />`을 두 `<Finger>` 아래로 옮긴 뒤 다시 새로 고칩니다. 막대의 중심이 왼쪽 손가락보다 6 cm나 왼쪽으로 갔는데도 막대가 떨어지지 않습니다. 잘못된 결과입니다.
+
+### 어디에서 닿는지 엔진에 맡길 때
+
+3단계의 막대는 손가락이 없는 곳에서도 받쳐지고 있습니다. Rapier 0.19.2는 두 물체가 천천히 스칠 때 접촉점을 새로 구하지 않고 옛 점을 다시 씁니다. 한 토막에 1 mm보다 적게 움직이면 그렇습니다. 옛 점은 두 물체 가운데 나중에 만든 쪽에 붙어 다닙니다. 막대를 나중에 만들면 접촉점이 막대에 붙어서 손가락을 떠나도 막대를 받칩니다.
+
+막대 위에서는 닿는 곳이 옮겨 가고 손가락 위에서는 그대로입니다. 그래서 막대를 먼저, 손가락을 나중에 적습니다. 오류 메시지가 나오지 않으므로 실습 1처럼 답을 아는 경우로 먼저 확인합니다.
+
+### 게임용 기본값을 바꿉니다
+
+기본값은 빠르게 그리는 데 맞춰져 있습니다. 힘을 비교하는 실험에서는 `<Physics>`의 설정 네 가지를 더 정밀하게 바꿉니다.
+
+- `timeStep`은 시간을 나누는 토막입니다. 기본값 1/60초를 1/240초로 줄입니다.
+- `numSolverIterations`는 토막마다 접촉 힘을 고쳐 계산하는 횟수입니다. 기본값 4를 8로 늘립니다.
+- `contactNaturalFrequency`는 접촉이 얼마나 단단한지 정합니다. 클수록 단단합니다. 기본값 30을 120으로 올립니다.
+- `allowedLinearError`는 물체가 겹쳐도 그냥 두는 깊이입니다. 기본값 1 mm를 0.01 mm로 줄입니다.
+
+10 cm 상자를 바닥에 놓으면 기본값에서는 1.28 mm 파묻히고, 이 수업의 설정에서는 0.03 mm 파묻힙니다.
+
+Rapier의 마찰 계수는 하나입니다. 정지 마찰과 운동 마찰을 나누지 않으므로 실습 1의 7단계 같은 계단은 이 엔진에서 나오지 않습니다.
+
+### 문서를 그대로 따라 하면 막히는 곳
+
+2026년 12월 23일에 react-three-rapier 2.2.0의 안내문을 끝까지 읽고 하나씩 실행했습니다. 콜라이더(collider)는 부딪힘을 계산할 때 쓰는 물체의 모양입니다. 처음 쓸 때 걸리기 쉬운 곳은 다음과 같습니다.
+
+- `interpolation={false}`는 `interpolate={false}`로 적습니다.
+- `<BoxCollider>`는 `<CuboidCollider>`로, `<SphereCollider>`는 `<BallCollider>`로 적습니다. 상자에는 가로, 세로, 높이의 절반을 넣습니다.
+- `<boxBufferGeometry />`는 `<boxGeometry />`로 적습니다.
+- `<RigidBody mass={5}>`의 질량은 쓰이지 않습니다. `<CuboidCollider mass={5}>`처럼 콜라이더에 적습니다.
+- `<RigidBody friction={mu}>`는 처음 값만 읽습니다. 나중에 바꾸려면 콜라이더의 `friction`을 바꿉니다.
+
+## Python으로 직접 실행하기
+
+실습 2의 막대를 물리 엔진 없이 계산합니다. 시간을 0.0001초씩 나누고, 막대가 어느 손가락에 붙어 있는지 매번 다시 판정합니다. 붙어 있는 손가락에는 정지 마찰 계수 0.6을, 미끄러지는 손가락에는 운동 마찰 계수 0.4를 씁니다.
+
+**Python 코드**를 펼치고 **실행**을 누릅니다. 첫 줄은 처음에 두 손가락이 받치는 무게입니다. 실습 1의 7단계처럼 미끄러지는 손가락이 네 번 바뀌고, 중심은 12.0 cm에서 멈춥니다.
+
+**편집**을 누르고 값을 바꿉니다.
+
+1. `kinetic`을 `0.55`로 바꿉니다. 두 마찰 계수가 가까워져서 미끄러지는 손가락이 더 자주 바뀝니다.
+2. `kinetic`을 되돌리고 `finger_speed`를 `0.6`으로 바꿉니다. 중심이 왼쪽 손가락을 지나쳐서 막대가 떨어집니다.
+3. `1.5`로 바꿉니다. 0.07초 만에 손가락이 중심을 앞질러 갑니다.
+
+```python title="content/lessons/code/manipulation.py"
+# Pull one of two fingers in under a stick and watch on which finger it slips.
+import numpy as np
+
+finger_speed = 0.01  # m/s, try 0.6 and 1.5
+static = 0.6  # friction coefficient until the stick slips
+kinetic = 0.4  # friction coefficient while it slips, try 0.55
+gravity = 9.81  # m/s^2
+time_step = 1e-4  # s
+
+left, right, stop = 0.10, 0.60, 0.14  # places of the fingers in m
+center = 0.50  # centre of mass of the stick in m
+stick_speed = 0.0  # m/s, to the left
+grip = "left"  # the finger that holds the stick without slipping
+time = 0.0
+
+# The two loads add up to the weight, and they do not turn the stick about x = 0.
+loads = np.linalg.solve([[1, 1], [left, right]], [1, center])
+print(f"The fingers carry {loads[0]:.0%} and {loads[1]:.0%} of the weight.")
+print("time s   right finger cm   centre cm   the stick slips on")
+
+while left <= center <= right and (right > stop or stick_speed > 0):
+    pull_speed = finger_speed if right > stop else 0.0
+    # The finger nearer to the centre of mass carries more of the weight.
+    right_load = (center - left) / (right - left)
+    left_load = 1 - right_load
+    held = grip
+    if grip == "left" and kinetic * right_load > static * left_load:
+        grip = None
+    if grip == "right" and kinetic * left_load > static * right_load:
+        grip = None
+    if stick_speed > pull_speed:
+        grip = None  # the finger has stopped, the stick has not
+    if grip is None:
+        # The left finger brakes. The right one pulls a stick that is slower than it is.
+        slower = stick_speed <= pull_speed
+        push = right_load if slower else -right_load
+        stick_speed += kinetic * gravity * (push - left_load) * time_step
+        if stick_speed <= 0:
+            grip, stick_speed = "left", 0.0
+        elif slower and stick_speed >= pull_speed:
+            grip, stick_speed = "right", pull_speed
+    if grip and grip != held and right > stop:
+        other = "left" if grip == "right" else "right"
+        print(f"{time:6.2f} {100 * right:14.1f} {100 * center:13.1f}      {other}")
+    center -= stick_speed * time_step
+    right = max(stop, right - pull_speed * time_step)
+    time += time_step
+
+if left <= center <= right:
+    print(f"The centre stops at {100 * center:.1f} cm, between the fingers.")
+else:
+    side = "left" if center < left else "right"
+    print(f"After {time:.2f} s the centre passes the {side} finger: the stick falls.")
+```
+
+## GNU Octave와 Scilab으로 확인하기
+
+두 예제를 행렬로 풉니다. 앞부분은 (12.33)의 세 식을 연립해서 $k_1$, $k_2$, $k_3$을 구합니다. 뒷부분은 아치의 아홉 식을 행렬 `A`와 벡터 `b`에 담고, 아치가 버티는 가장 큰 가속도를 선형 계획법으로 찾습니다. Octave는 `glpk`를, Scilab은 `karmarkar`를 씁니다. 두 프로그램의 출력은 같습니다.
+
+```matlab title="content/lessons/code/manipulation.m"
+% A force f at the point p as a wrench [moment; fx; fy].
+wrench = @(p, f) [p(1) * f(2) - p(2) * f(1); f(1); f(2)];
+
+% Example 12.9. A block on two fingers that accelerate to the left with a (over g).
+F1 = wrench([-3 -1], [-1 1] / sqrt(2));  % edges of the friction cone, mu = 1
+F2 = wrench([-3 -1], [1 1] / sqrt(2));
+F3 = wrench([1 1], [-1 0]);
+printf("a / g     k1     k2     k3\n");
+for a = 0:6
+  k = [F1 F2 F3] \ [0; -a; 1];  % (12.33) with m g = 1
+  k(abs(k) < 1e-9) = 0;  % rounding error
+  answer = "carried";
+  if min(k) < 0
+    answer = "slips";
+  end
+  printf("%5d %6.2f %6.2f %6.2f  %s\n", a, k, answer);
+end
+
+% Example 12.11. Three equal stones with sides 1, 1, 1 and 2 form an arch on a tray.
+h = sqrt(3) / 2;
+stone = [-7/6 7/9*h; 7/6 7/9*h; 0 14/9*h];  % centres of mass
+weight = [1 1 1] / 3;  % of each stone, try [1 1 2] / 4
+% Contact point, normal into the first stone, first and second stone (0 is the tray).
+contact = [-2 0 0 1 1 0; -1 0 0 1 1 0; 1 0 0 1 2 0; 2 0 0 1 2 0
+           -0.5 h -h -0.5 1 3; -1 2*h -h -0.5 1 3
+           0.5 h h -0.5 2 3; 1 2*h h -0.5 2 3];
+printf("\n mu    largest a / g\n");
+for mu = [0.30 0.35 0.40 0.50 0.60 0.80 1.00]
+  A = zeros(9, 17);  % two forces at each contact and the acceleration
+  b = zeros(9, 1);
+  for i = 1:8
+    p = contact(i, 1:2);
+    n = contact(i, 3:4);
+    t = [-n(2) n(1)];
+    w = [wrench(p, n + mu * t) wrench(p, n - mu * t)];
+    first = 3 * contact(i, 5) + (-2:0);
+    A(first, 2 * i + (-1:0)) = w;
+    if contact(i, 6) > 0
+      second = 3 * contact(i, 6) + (-2:0);
+      A(second, 2 * i + (-1:0)) = -w;  % the opposite force
+    end
+  end
+  for i = 1:3
+    row = 3 * i + (-2:0);
+    A(row, 17) = -weight(i) * wrench(stone(i, :), [-1 0]);
+    b(row) = weight(i) * wrench(stone(i, :), [0 1]);
+  end
+  % Linear program: A x = b, all x >= 0, the acceleration x(17) as large as possible.
+  goal = [zeros(16, 1); 1];
+  equal = repmat("S", 1, 9);
+  real = repmat("C", 1, 17);
+  [x, ~, ~, info] = glpk(goal, A, b, [], [], equal, real, -1, struct("msglev", 0));
+  if info.status == 5
+    printf("%.2f   %.3f\n", mu, x(17));
+  else
+    printf("%.2f   falls at rest\n", mu);
+  end
+end
+```
+
+```text title="content/lessons/code/manipulation.sce"
+// A force f at the point p as a wrench [moment; fx; fy].
+function w = wrench(p, f)
+    w = [p(1) * f(2) - p(2) * f(1); f(1); f(2)];
+endfunction
+
+// Example 12.9. A block on two fingers that accelerate to the left with a (over g).
+F1 = wrench([-3 -1], [-1 1] / sqrt(2)); // edges of the friction cone, mu = 1
+F2 = wrench([-3 -1], [1 1] / sqrt(2));
+F3 = wrench([1 1], [-1 0]);
+mprintf("a / g     k1     k2     k3\n");
+for a = 0:6
+    k = [F1 F2 F3] \ [0; -a; 1]; // (12.33) with m g = 1
+    k(abs(k) < 1e-9) = 0; // rounding error
+    answer = "carried";
+    if min(k) < 0 then
+        answer = "slips";
+    end
+    mprintf("%5d %6.2f %6.2f %6.2f  %s\n", a, k', answer);
+end
+
+// Example 12.11. Three equal stones with sides 1, 1, 1 and 2 form an arch on a tray.
+h = sqrt(3) / 2;
+stone = [-7/6 7/9*h; 7/6 7/9*h; 0 14/9*h]; // centres of mass
+weight = [1 1 1] / 3; // of each stone, try [1 1 2] / 4
+// Contact point, normal into the first stone, first and second stone (0 is the tray).
+contact = [-2 0 0 1 1 0; -1 0 0 1 1 0; 1 0 0 1 2 0; 2 0 0 1 2 0
+           -0.5 h -h -0.5 1 3; -1 2*h -h -0.5 1 3
+           0.5 h h -0.5 2 3; 1 2*h h -0.5 2 3];
+mprintf("\n mu    largest a / g\n");
+warning("off"); // karmarkar warns where no solution exists
+for mu = [0.30 0.35 0.40 0.50 0.60 0.80 1.00]
+    A = zeros(9, 17); // two forces at each contact and the acceleration
+    b = zeros(9, 1);
+    for i = 1:8
+        p = contact(i, 1:2);
+        n = contact(i, 3:4);
+        t = [-n(2) n(1)];
+        w = [wrench(p, n + mu * t) wrench(p, n - mu * t)];
+        first = 3 * contact(i, 5) + (-2:0);
+        A(first, 2 * i + (-1:0)) = w;
+        if contact(i, 6) > 0 then
+            second = 3 * contact(i, 6) + (-2:0);
+            A(second, 2 * i + (-1:0)) = -w; // the opposite force
+        end
+    end
+    for i = 1:3
+        row = 3 * i + (-2:0);
+        A(row, 17) = -weight(i) * wrench(stone(i, :), [-1 0]);
+        b(row) = weight(i) * wrench(stone(i, :), [0 1]);
+    end
+    // Linear program: A x = b, all x >= 0, -x(17) as small as possible.
+    cost = [zeros(16, 1); -1];
+    [x, f, flag] = karmarkar(A, b, cost);
+    if flag == 1 then
+        mprintf("%.2f   %.3f\n", mu, x(17));
+    else
+        mprintf("%.2f   falls at rest\n", mu);
+    end
+end
+```
+
+```text output="both"
+a / g     k1     k2     k3
+    0  -0.35   1.77   1.50  slips
+    1   0.00   1.41   2.00  carried
+    2   0.35   1.06   2.50  carried
+    3   0.71   0.71   3.00  carried
+    4   1.06   0.35   3.50  carried
+    5   1.41   0.00   4.00  carried
+    6   1.77  -0.35   4.50  slips
+
+ mu    largest a / g
+0.30   falls at rest
+0.35   0.073
+0.40   0.166
+0.50   0.374
+0.60   0.516
+0.80   0.709
+1.00   0.906
+```
+
+위 표에서 `a / g`가 1일 때 `k1`이, 5일 때 `k2`가 0입니다. 힘이 마찰 원뿔의 한쪽 모서리에만 걸린 경우입니다. 아래 표의 마찰 계수 0.50은 0.374 g까지 버팁니다. 실습 4에서 **마찰 계수 μ**를 0.50으로 놓으면 같은 값이 나옵니다.
+
+## 확인 문제
+
+1. 손가락을 좁히면 막대의 중심이 두 손가락의 한가운데로 왔습니다. 실습 1의 5단계처럼 벌리면 왜 한가운데에 머물지 않을까요?
+
+<details>
+<summary>답 보기</summary>
+
+벌리기 시작할 때는 두 손가락이 무게를 50 %씩 받칩니다. 오른쪽 손가락이 조금이라도 먼저 미끄러지면 중심은 왼쪽 손가락에 더 가까워집니다. 그러면 오른쪽 손가락이 받는 무게가 줄고 마찰력의 한계도 작아져서 끝까지 오른쪽에서만 미끄러집니다. 60 cm까지 벌리면 왼쪽 손가락이 96 %를 받칩니다.
+
+손가락을 좁힐 때는 두 손가락의 차이가 줄어들고, 벌릴 때는 커집니다. 실제 자에서는 왼쪽 손가락이 먼저 미끄러지기도 합니다. 그때는 자가 오른쪽 손가락을 따라갑니다.
+
+</details>
+
+2. 물을 가득 채운 컵은 빈 컵보다 천천히 날라야 미끄러지지 않을까요? 쟁반은 수평이고 마찰 계수는 같습니다.
+
+<details>
+<summary>답 보기</summary>
+
+미끄러지기 시작하는 가속도는 같습니다. 컵이 무거우면 가속하는 데 힘이 더 들지만, 쟁반을 누르는 힘도 같은 비율로 커져서 마찰력의 한계가 함께 커집니다. 넘어지는 가속도는 무게중심의 높이와 바닥의 크기로 정해집니다. 물을 채워 무게중심의 높이가 달라지면 넘어지는 가속도도 달라집니다.
+
+</details>
+
+3. 쟁반을 2 m/s²로 가속합니다. 몇 도 기울이면 마찰이 없어도 컵이 미끄러지지 않을까요? 앞쪽을 올려야 할까요, 내려야 할까요?
+
+<details>
+<summary>답 보기</summary>
+
+$\arctan(2/9.81)=11.5°$입니다. 쟁반은 컵을 위로 $mg$, 앞으로 $ma$만큼 밀어야 합니다. 쟁반이 이 방향과 수직이면 미는 힘만으로 충분합니다. 쟁반의 면이 가는 쪽을 보도록 앞쪽을 내립니다. 멈출 때는 반대로 앞쪽을 올립니다.
+
+</details>
+
+4. 아치의 가운데 돌만 두 배로 무겁게 바꾸면 더 튼튼해질까요?
+
+<details>
+<summary>답 보기</summary>
+
+멈춰 있을 때 필요한 마찰 계수가 0.309에서 0.396으로 커집니다. 가운데 돌이 무거우면 아래 돌을 옆으로 더 세게 벌립니다. 그만큼 쟁반의 마찰이 더 버텨야 합니다. Octave 프로그램에서 `weight`를 `[1 1 2] / 4`로 바꾸면 마찰 계수 0.35에서도 `falls at rest`가 나옵니다.
+
+</details>
+
+5. 마찰 계수가 0.50인 돌 아치는 계산으로 0.374 g까지 버팁니다. 로봇을 0.37 g로 움직여도 될까요?
+
+<details>
+<summary>답 보기</summary>
+
+권할 수 없습니다. 마찰 계수는 표면이 조금만 달라져도 바뀝니다. 0.37 g에서 필요한 마찰 계수는 0.498이라서 0.49만 되어도 무너집니다. 계산은 버티는 힘이 있다는 것만 알려 주고, 쟁반이 흔들릴 때의 충격은 넣지 않았습니다. 실습 4에서 가속도를 0.37 g로 놓고 마찰 계수를 0.49로 내려 확인합니다.
+
+</details>
+
+## 참고 자료
+
+- [Modern Robotics 12.3절](https://hades.mech.northwestern.edu/images/7/7f/MR.pdf#page=512)(494\~501쪽). 실습 1과 2는 예 12.10, 실습 3은 예 12.9, 실습 4는 예 12.11, 구멍에 끼인 막대는 예 12.12입니다. 번호는 2017년 5월 공개본을 따릅니다. 영상 [The Meter-Stick Trick](https://modernrobotics.northwestern.edu/nu-gm-book-resource/12-3-manipulation-and-the-meter-stick-trick/)은 실습 1의 막대가 어느 손가락에서 미끄러지는지 모멘트 라벨로 풀이하고, [Transport of an Assembly](https://modernrobotics.northwestern.edu/nu-gm-book-resource/12-3-transport-of-an-assembly/)는 쌓은 물체를 나르는 문제를 다룹니다. 연습 문제 12.29부터 12.31까지가 이 수업과 이어집니다.
+- [react-three-rapier의 문서](https://pmndrs.github.io/react-three-rapier/), [소스 코드](https://github.com/pmndrs/react-three-rapier), [npm 페이지](https://www.npmjs.com/package/@react-three/rapier). 실습에 쓴 2.2.0판은 Rapier 0.19.2를 씁니다. 엔진의 설정은 [Rapier 안내서](https://rapier.rs/docs/user_guides/javascript/integration_parameters)에 있습니다. 안내서는 더 새로운 판을 설명하므로 기본값이 다릅니다.
+- [Heins, Schoellig, Keep It Upright](https://arxiv.org/abs/2305.17484v2), IEEE Robotics and Automation Letters 8(12), 2023. 식당 종업원처럼 쟁반에 물건을 얹고 움직이는 로봇입니다.
+- [MIT Robotic Manipulation 5장](https://manipulation.csail.mit.edu/clutter.html#section2), Russ Tedrake. 마찰 원뿔과 평형을 더 읽을 때 봅니다.
+- [Exploratorium의 막대 실험](https://www.exploratorium.edu/snacks/center-gravity). 집에서 실습 1을 해 봅니다. 막대에 찰흙을 붙이고 옮겨 가며 되풀이합니다.

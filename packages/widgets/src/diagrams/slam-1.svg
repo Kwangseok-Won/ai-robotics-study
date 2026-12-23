@@ -1,5 +1,5 @@
 <svg xmlns="http://www.w3.org/2000/svg" role="img" aria-labelledby="title desc" width="480" height="318" viewBox="0 0 480 318">
-  <title id="title">로봇이 본 표지의 상대 위치</title>
+  <title id="title">로봇이 본 랜드마크의 상대 위치</title>
   <desc id="desc">출발할 때 2 m에서 오른쪽 4 m에 있는 A를, 전진한 뒤 5 m에서 오른쪽 3 m에 있는 B를 봅니다. 돌아와서 A까지 예상한 거리는 4 m인데 센서가 읽은 값은 3 m입니다.</desc>
   <rect width="480" height="318" fill="#fff"/>
   <g font-family="Noto Sans CJK KR, sans-serif" font-size="17" text-anchor="middle" fill="#172e42">
@@ -10,9 +10,9 @@
     <path d="M34 26l8 5 -8 5Z" fill="#fff"/>
     <text x="87" y="37">로봇</text>
     <path d="M156 22l9 9 -9 9 -9 -9Z" fill="#00735d"/>
-    <text x="205" y="37">표지 A</text>
-    <rect x="265" y="24" width="14" height="14" rx="2" fill="#00735d"/>
-    <text x="320" y="37">표지 B</text>
+    <text x="214" y="37">랜드마크 A</text>
+    <rect x="271" y="24" width="14" height="14" rx="2" fill="#00735d"/>
+    <text x="333" y="37">랜드마크 B</text>
     <text x="426" y="37">위치 (m)</text>
     <path d="M156 76v137" fill="none" stroke="#afc6d9" stroke-width="1.4" stroke-dasharray="4 4"/>
     <text x="156" y="67">2</text>

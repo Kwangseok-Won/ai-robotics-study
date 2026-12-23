@@ -378,13 +378,14 @@ A\*는 $10°$ 간격의 격자점만 검사했습니다. 아래 막대의 한 �
 
 목표에서 BFS로 퍼져 나가며 점수를 매깁니다.
 그러면 목표와 같은 연결 성분의 어느 격자점에서든 점수가 더 낮은 이웃으로 내려가기만 하면 목표에 닿습니다.
-교재 10.6.2절(389쪽)은 이 점수가 지역 최솟값(local minimum)이 없는 퍼텐셜(potential) 함수라고 씁니다.
+교재 10.6.2절(389쪽)은 이 점수가 국소 최소점(local minimum)이 없는 포텐셜(potential) 함수라고 씁니다.
 wavefront의 점수는 자유 격자점만 지나 4방향으로 센 가장 짧은 경로의 길이입니다.
 그래서 A\* 실습의 "정확한 남은 비용"과 같은 값입니다.
 장애물을 돌아가는 비용이 들어가므로 직선 맨해튼 거리보다 클 수 있습니다.
 
 목표까지의 거리와 장애물까지의 거리만으로 높이를 정해도 항상 내려갈 수 있을까요?
-[가상 퍼텐셜 필드 실습](/lessons/virtual-potential-fields)에서 두 원 사이에 길이 있는데도 로봇이 멈추는 지점을 찾아 보십시오.
+[가상 포텐셜 필드 실습](/lessons/virtual-potential-fields)에서 두 원 사이에 길이 있는데도 로봇이 멈추는 지점을 찾아 보십시오.
+걸음 수, 실제 거리, 이웃의 평균을 적은 세 지도에서 로봇이 가는 길은 [거리 지도 실습](/lessons/harmonic-potential#distance-maps)에서 비교합니다.
 
 영문 위키백과의 [Distance transform](https://en.wikipedia.org/w/index.php?title=Distance_transform&oldid=1330308298) 문서는 거리 변환을 image의 pixel마다 가장 가까운 장애물 pixel까지의 거리를 적은 지도라고 정의합니다.
 쓰는 메트릭에 따라 맨해튼, 유클리드, 체비쇼프 거리 변환이라고 부르고, 쓰임으로 로봇의 운동 계획과 경로 찾기를 듭니다.
@@ -968,7 +969,7 @@ B를 꺼내면 A의 비용이 5가 되고, A를 꺼내면 G의 비용이 7이 �
 Illinois ECE 470 [20강](https://publish.illinois.edu/ece470-intro-robotics/files/2026/11/ECE470FA26Lec20.pdf)은 2R 로봇 팔의 C-Space 장애물에서 격자 A*까지 이 수업과 같은 흐름입니다.
 11번 슬라이드는 토러스 격자의 엣지 비용, 13번은 토러스에서 잰 휴리스틱, 14번은 다시 여는 A*입니다.
 18번 슬라이드는 $72 \times 72$ 격자에서 $h = 0$이면 노드 3891개, 목표까지의 각도 차이의 크기를 휴리스틱으로 쓰면 1009개를 확장하고, 두 경우 모두 같은 4.30 rad의 경로를 찾는다고 보여 줍니다.
-[21강](https://publish.illinois.edu/ece470-intro-robotics/files/2026/11/ECE470FA26Lec21.pdf)은 차원이 높아 격자를 쓰기 어려울 때의 표본 기반 계획(sampling methods)과 퍼텐셜 함수를 다룹니다.
+[21강](https://publish.illinois.edu/ece470-intro-robotics/files/2026/11/ECE470FA26Lec21.pdf)은 차원이 높아 격자를 쓰기 어려울 때의 표본 기반 계획(sampling methods)과 포텐셜 함수를 다룹니다.
 
 WPI RBE 550의 [L07 슬라이드](https://users.wpi.edu/~zli11/teaching/rbe550_2018/LectureSlide_PDF/L07-DiscretePlanning.pdf)(2018년 봄) 38쪽과 41\~43쪽은 다익스트라 알고리즘, 휴리스틱만 보는 greedy best-first search, A\*를 차례로 비교합니다.
 44쪽의 허용성 정의에는 틀린 곳이 있어서 이 수업은 인용하지 않습니다. 자세한 내용은 [참고 자료 명단](/lessons/sources)에 있습니다.

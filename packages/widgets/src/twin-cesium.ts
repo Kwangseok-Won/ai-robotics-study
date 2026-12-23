@@ -7,7 +7,15 @@ import type {
 } from "cesium"
 import type { TwinFrame, TwinView } from "./twin-types"
 
-import type { Diagram, Point, SpatialView, Tone } from "./spatial-types"
+import { viewCenter } from "./globe-view"
+import type {
+  Diagram,
+  Earth,
+  GeoPoint,
+  Point,
+  SpatialView,
+  Tone,
+} from "./spatial-types"
 
 declare const Cesium: typeof import("cesium")
 
@@ -79,6 +87,10 @@ function makeLabelStyle(scene: Scene) {
 
 interface Site {
   yard: PrimitiveCollection
+  // The route of a lesson on the real globe, and the point the camera starts above.
+  // Without a route the whole Earth shows the mark of the workshop.
+  earth: PrimitiveCollection
+  home?: GeoPoint
   enu: Matrix4
   scene: Scene
 }
@@ -156,11 +168,75 @@ const palette: Record<Tone, string> = {
   amber: "#ffad13",
 }
 
-function drawLesson(
-  { yard, enu, scene }: Site,
-  { center: [e, n], radius }: Diagram
-) {
+// Straight pieces between neighbouring points would cut through the ground.
+const LIFT = 3e4
+
+function drawRoute({ earth, scene }: Site) {
+  const { Cartesian3: V, Color, Material } = Cesium
+  const lines = earth.add(new Cesium.PolylineCollection())
+  const points = earth.add(new Cesium.PointPrimitiveCollection())
+  const labels = earth.add(new Cesium.LabelCollection())
+  const style = {
+    ...makeLabelStyle(scene),
+    disableDepthTestDistance: Number.POSITIVE_INFINITY,
+  }
+  // The globe would cut a name at its edge in half. Show the whole name while its
+  // point is on the near side, and none of it behind the globe.
+  scene.preRender.addEventListener(() => {
+    if (!earth.show) return
+    const occluder = new Cesium.EllipsoidalOccluder(
+      Cesium.Ellipsoid.WGS84,
+      scene.camera.positionWC
+    )
+    for (let i = 0; i < labels.length; i++) {
+      const label = labels.get(i)
+      label.show = occluder.isPointVisible(label.position)
+    }
+  })
+  return function draw(route: Earth) {
+    lines.removeAll()
+    points.removeAll()
+    labels.removeAll()
+    for (const { path, tone, dashed } of route.lines) {
+      const color = Color.fromCssColorString(palette[tone])
+      lines.add({
+        positions: path.map(([lon, lat]) => V.fromDegrees(lon, lat, LIFT)),
+        width: dashed ? 3 : 6,
+        material: dashed
+          ? Material.fromType("PolylineDash", { color, dashLength: 14 })
+          : Material.fromType("PolylineOutline", {
+              color,
+              outlineWidth: 2,
+              outlineColor: scene.backgroundColor,
+            }),
+      })
+    }
+    for (const { at, name, tone, below } of route.places) {
+      const position = V.fromDegrees(...at, LIFT)
+      points.add({
+        position,
+        pixelSize: 11,
+        color: Color.fromCssColorString(palette[tone]),
+        outlineWidth: 3,
+        outlineColor: scene.backgroundColor,
+      })
+      labels.add({
+        ...style,
+        text: name,
+        position,
+        verticalOrigin: below
+          ? Cesium.VerticalOrigin.TOP
+          : Cesium.VerticalOrigin.BOTTOM,
+        pixelOffset: new Cesium.Cartesian2(0, below ? 11 : -11),
+      })
+    }
+  }
+}
+
+function drawLesson(site: Site, { center: [e, n], radius }: Diagram) {
+  const { yard, earth, enu, scene } = site
   const { Cartesian3: V, Color } = Cesium
+  const showRoute = drawRoute(site)
   const grid = yard.add(new Cesium.PolylineCollection({ modelMatrix: enu }))
   const step = radius / 4
   const span = 4 * radius
@@ -195,7 +271,12 @@ function drawLesson(
   // Several touch events may arrive between frames. Draw only the latest
   // position, deferring work while the globe hides the local experiment.
   let pending: Diagram | undefined
+  let route: Earth | undefined
   scene.preUpdate.addEventListener(() => {
+    if (earth.show && route) {
+      showRoute(route)
+      route = undefined
+    }
     if (!yard.show || !pending) return
     const { strokes, dots, focus } = pending
     pending = undefined
@@ -227,7 +308,9 @@ function drawLesson(
   })
   return function update(diagram: Diagram) {
     pending = diagram
-    if (yard.show) scene.requestRender()
+    route = diagram.earth
+    site.home = route && viewCenter(route)
+    if (yard.show || route) scene.requestRender()
   }
 }
 export function createLessonView(
@@ -279,6 +362,8 @@ function createSite<F>(
       new Matrix4()
     )
     const yard = scene.primitives.add(new Cesium.PrimitiveCollection())
+    const earth = scene.primitives.add(new Cesium.PrimitiveCollection())
+    const site: Site = { yard, earth, enu, scene }
     // In the local frame Cesium orbits freely, even through the ground plane.
     scene.postUpdate.addEventListener(() => {
       if (!yard.show) return
@@ -286,7 +371,7 @@ function createSite<F>(
       const tilt = Math.atan2(Math.hypot(x, y), z)
       if (tilt > 1.05) camera.rotateUp(1.05 - tilt)
     })
-    const update = draw({ yard, enu, scene })
+    const update = draw(site)
     const labelStyle = makeLabelStyle(scene)
     const marker = scene.primitives.add(new Cesium.PointPrimitiveCollection())
     marker.add({
@@ -316,8 +401,10 @@ function createSite<F>(
           })
         )
       }
+      const { home } = site
       yard.show = !show
-      marker.show = coords.show = scene.globe.show = show
+      earth.show = scene.globe.show = show
+      marker.show = coords.show = show && !home
       controls.minimumZoomDistance = show ? 1e6 : radius * 0.4
       controls.maximumZoomDistance = show ? 9e7 : radius * 8
       camera.frustum.near = show ? 1 : Math.min(1, radius / 100)
@@ -327,8 +414,11 @@ function createSite<F>(
       const fit = Math.hypot(1, Math.sqrt(3) * Math.max(ratio, 1 / ratio))
       if (show) {
         camera.lookAtTransform(Matrix4.IDENTITY)
-        const height = (fit * 1.08 - 1) * Cesium.Ellipsoid.WGS84.maximumRadius
-        camera.setView({ destination: V.fromDegrees(127, 37, height) })
+        // The names of places at the edge of the globe need more room beside it.
+        const range = fit * (home ? 1.28 : 1.08)
+        const height = (range - 1) * Cesium.Ellipsoid.WGS84.maximumRadius
+        const [lon, lat] = home ?? [127, 37]
+        camera.setView({ destination: V.fromDegrees(lon, lat, height) })
       } else {
         const range = radius * fit
         camera.lookAtTransform(

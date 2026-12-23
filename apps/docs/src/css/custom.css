@@ -237,6 +237,19 @@ mjx-container:not([display]) > svg {
   height: auto;
 }
 
+/* In a table the column grows to the formula, which would otherwise shrink until it can't be
+   read. A table that gets too wide scrolls inside itself. */
+:is(th, td) mjx-container:not([display]),
+:is(th, td) mjx-container:not([display]) > svg {
+  max-width: none;
+}
+
+@media (max-width: 480px) {
+  .markdown table {
+    --ifm-table-cell-padding: 0.5rem;
+  }
+}
+
 /* Old fragment targets share the heading's sticky-header offset. */
 .legacy-anchor {
   position: absolute;

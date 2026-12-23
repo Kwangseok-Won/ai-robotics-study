@@ -75,7 +75,7 @@ $$
 \mathbf p + R\mathbf q_{\mathrm{ENU}}
 $$
 
-[CesiumJS의 좌표 변환](https://cesium.com/learn/cesiumjs/ref-doc/Transforms.html#.eastNorthUpToFixedFrame)은 회전행렬의 열에 동쪽, 북쪽, 위쪽의 단위벡터를 차례로 놓습니다. 여기서는 $U=0$이므로 처음 두 열만 있으면 됩니다. 아래의 $\mathbf e$와 $\mathbf n$은 각각 동쪽과 북쪽입니다.
+[CesiumJS의 좌표 변환](https://cesium.com/learn/cesiumjs/ref-doc/Transforms.html#.eastNorthUpToFixedFrame)은 회전행렬의 열에 동쪽, 북쪽, 위쪽의 단위 벡터를 차례로 놓습니다. 여기서는 $U=0$이므로 처음 두 열만 있으면 됩니다. 아래의 $\mathbf e$와 $\mathbf n$은 각각 동쪽과 북쪽입니다.
 
 $$
 \mathbf e =
@@ -132,7 +132,7 @@ $$
 
 **Python 코드**를 펼치고 **실행**을 누릅니다. 이어서 **편집**을 누르고 첫 줄 근처의 `t = 10`을 `t = 5`로 바꾸세요. 진행 방향은 45°이고 동쪽으로 14.1421 m, 북쪽으로 5.8579 m 이동합니다. [평면도](#views)에서 시간을 5초에 맞춰 비교해 보세요.
 
-동쪽과 북쪽의 단위벡터를 NumPy 배열로 만들고 각각 이동 거리를 곱해 출발점의 ECEF 좌표에 더합니다.
+동쪽과 북쪽의 단위 벡터를 NumPy 배열로 만들고 각각 이동 거리를 곱해 출발점의 ECEF 좌표에 더합니다.
 
 ```python title="content/lessons/code/robot-digital-twin.py"
 # Change t to compare the robot's local and Earth-fixed positions.
@@ -259,7 +259,7 @@ ECEF = (-3069261.2051, 4073013.9556, 3817409.1331) m
 <details>
 <summary>답 보기</summary>
 
-두 시각 모두 $N=20$ m입니다. 동쪽 단위벡터의 $Z$ 성분이 0이므로 두 시각의 $Z$는 모두 약 3817409.13 m입니다. 화면에서 $X$와 $Y$가 달라지는 것도 확인해 보세요.
+두 시각 모두 $N=20$ m입니다. 동쪽 단위 벡터의 $Z$ 성분이 0이므로 두 시각의 $Z$는 모두 약 3817409.13 m입니다. 화면에서 $X$와 $Y$가 달라지는 것도 확인해 보세요.
 
 </details>
 

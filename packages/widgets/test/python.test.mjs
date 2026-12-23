@@ -182,6 +182,69 @@ it.each([
     "120 plans take 58 ms: 6 ticks late\nThe pole fell after 1.05 s",
   ],
   [
+    "manipulation",
+    "finger_speed = 0.6",
+    "The centre stops at 12.0 cm, between the fingers.",
+    "After 0.78 s the centre passes the left finger: the stick falls.",
+  ],
+  [
+    "arm-triangles",
+    "line_distance = 0.54",
+    " 10 cm along the line: elbow  83.3 deg, opening at   7.7 deg/s",
+    " 10 cm along the line: elbow   6.3 deg, opening at  69.8 deg/s",
+  ],
+  // triangulation
+  [
+    "triangulation",
+    "distance = 20.0",
+    "middle 68 % of the answers: 4.44 m to 5.70 m, half of that 0.625 m",
+    "pairs whose directions never meet: 218 of 10000",
+  ],
+  [
+    "small-rotations",
+    'rule = "half"',
+    "36      71.622 %       3.5900 deg",
+    "36       0.000 %       0.9097 deg",
+  ],
+  // harmonic-potential
+  [
+    "harmonic-potential",
+    "start = (18, 20)",
+    "Counted at the goal:  1630 of 10000 walkers",
+    "Counted at the goal:  0 of 10000 walkers",
+  ],
+  // sensor-angles
+  [
+    "sensor-angles",
+    "error = 0.0001",
+    "tilt 90 deg: arcsin is off by 8.1096 deg, atan2 by 0.0000 deg",
+    "tilt 90 deg: arcsin is off by 0.8103 deg, atan2 by 0.0000 deg",
+  ],
+  // great-circle
+  [
+    "great-circle",
+    "real = np.float32",
+    "true      100 m: arccos     100.0 m, haversine     100.0 m",
+    "true      100 m: arccos       0.0 m, haversine     100.2 m\n" +
+      "true     1000 m: arccos       0.0 m, haversine     999.7 m\n" +
+      "true    10000 m: arccos    9837.3 m, haversine   10000.0 m\n" +
+      "true   100000 m: arccos   99984.4 m, haversine  100000.2 m",
+  ],
+  // vibration
+  [
+    "vibration",
+    "n_waves = 50",
+    "highest command: 65.39 deg at 50.0 ms",
+    "highest command: 65.37 deg at 10.0 ms",
+  ],
+  // heat-and-waves
+  [
+    "heat-and-waves",
+    "air_temperature = 40.0",
+    "the sensor reports 2.000 m",
+    "the sensor reports 1.932 m",
+  ],
+  [
     "autoware",
     "wheels_react_late = False",
     "Look  8.0 m ahead: 0.27 m",

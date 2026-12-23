@@ -293,7 +293,7 @@ export function IntegratorLab() {
       />
       <RangeField
         id={`${id}-h`}
-        label="계산 간격"
+        label="시간 간격"
         value={h}
         min={0.01}
         max={0.04}

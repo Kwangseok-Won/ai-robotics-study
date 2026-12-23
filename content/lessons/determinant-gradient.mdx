@@ -220,7 +220,7 @@ $$
 
 $J$의 두 행은 $x,y$ 순서이고 두 열은 첫째, 둘째 joint 순서입니다. 예를 들어 첫 행 둘째 열 $J_{12}$는 $\partial x/\partial\theta_2$입니다.
 $\theta_1$을 고정하고 $\theta_2$를 바꿀 때 가로 좌표의 변화율을 m/rad로 나타냅니다.
-화면에서 각도는 도(°) 단위입니다. 미분할 때 각도는 라디안으로 쓰므로 joint 속도는 rad/s로 넣습니다.
+화면에서 각도는 도(°) 단위입니다. 미분할 때 각도는 라디안으로 쓰므로 joint 속도는 rad/s로 넣습니다. 라디안이어야 하는 까닭과 이 팔에서 57.3배가 틀리는 예는 [센서 각도 수업](/lessons/sensor-angles#arcsin-slope)의 접힌 글에 있습니다.
 
 <ManipulabilityLab />
 
@@ -429,7 +429,7 @@ deg   det(J)   major   minor
 
 - 「행렬식과 그레이디언트 그리고 다변수 함수」의 1절, 2절부터 6절, 7절부터 9절에서 넓이, 선형 근사, 자코비안과 경사하강법을 순서대로 다룹니다. 수치 예제는 PDF 5쪽과 11\~13쪽에서 확인할 수 있습니다.
 - Kevin M. Lynch, Frank C. Park, _Modern Robotics_ (2017년 5월 공개본) [5.4절 197쪽 식 (5.27)](https://hades.mech.northwestern.edu/images/7/7f/MR.pdf#page=215)과 [조작성 영상](https://modernrobotics.northwestern.edu/nu-gm-book-resource/5-4-manipulability/). 이 수업의 평면에서는 속도 타원의 두 축을 직접 셀 수 있습니다.
-- [가상 퍼텐셜 필드](/lessons/virtual-potential-fields)에서는 비용이 줄어드는 방향으로 힘을 만듭니다. [다음 수업](/lessons/norm-softmax)에서는 방향 벡터의 길이를 재는 방법부터 살펴봅니다.
+- [가상 포텐셜 필드](/lessons/virtual-potential-fields)에서는 비용이 줄어드는 방향으로 힘을 만듭니다. [다음 수업](/lessons/norm-softmax)에서는 방향 벡터의 길이를 재는 방법부터 살펴봅니다.
 
 ## 확인 문제
 

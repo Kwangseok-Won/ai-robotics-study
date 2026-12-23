@@ -81,7 +81,7 @@ export function KalmanFilter() {
           aria-pressed={marker}
           onClick={() => setMarker(true)}
         >
-          높은 표지 · EKF와 UKF
+          높은 랜드마크 · EKF와 UKF
         </button>
       </div>
       <div className="controls">
@@ -132,7 +132,7 @@ export function KalmanFilter() {
         role="img"
         aria-label={
           marker
-            ? "위치에 따른 표지 거리입니다. 예측 위치에서 접선의 기울기는 " +
+            ? "위치에 따른 랜드마크 거리입니다. 예측 위치에서 접선의 기울기는 " +
               fmt(H) +
               "이고 세 점의 거리는 왼쪽부터 " +
               [points[1], points[0], points[2]]
@@ -148,7 +148,7 @@ export function KalmanFilter() {
         viewBox={marker ? "0 0 460 342" : "0 0 460 310"}
       >
         <text x="8" y="19" fontWeight="600">
-          {marker ? "표지까지의 거리 (m)" : "위치의 확률밀도 (1/m)"}
+          {marker ? "랜드마크까지의 거리 (m)" : "위치의 확률밀도 (1/m)"}
         </text>
         <text x="443" y="19" textAnchor="end">
           {marker ? "측정값 " + fmt(z, 2) + " m" : "왼쪽 벽 기준"}
@@ -280,10 +280,10 @@ export function KalmanFilter() {
       <p className="explanation">
         {marker
           ? mu === 5
-            ? "표지 바로 아래에서는 좌우의 예상 거리가 같습니다. 두 방법 모두 위치를 보정하지 못합니다."
-            : "표지 " +
+            ? "랜드마크 바로 아래에서는 좌우의 예상 거리가 같습니다. 두 방법 모두 위치를 보정하지 못합니다."
+            : "랜드마크 " +
               (mu < 5 ? "왼쪽" : "오른쪽") +
-              "에서는 오른쪽으로 갈수록 표지까지 거리가 " +
+              "에서는 오른쪽으로 갈수록 랜드마크까지 거리가 " +
               (mu < 5 ? "줄어듭니다." : "늘어납니다.") +
               " 가로 점선은 측정값 z입니다."
           : "예측 분산 " +

@@ -196,8 +196,8 @@ export const arms = {
     },
   },
   "polar-coordinates": {
-    title: "로봇 방향에 따른 표지의 월드 좌표",
-    target: "표지",
+    title: "로봇 방향에 따른 랜드마크의 월드 좌표",
+    target: "랜드마크",
     control: "로봇 방향",
     unit: "°",
     min: -180,
@@ -224,7 +224,7 @@ export const arms = {
           arc("slate", center, 0.7, angle, 60),
         ],
         dots: [{ at: center, tone: "blue", kind: "robot" }],
-        result: `표지의 월드 좌표 ${xy(focus)}`,
+        result: `랜드마크의 월드 좌표 ${xy(focus)}`,
       }
     },
   },

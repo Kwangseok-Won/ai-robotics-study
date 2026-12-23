@@ -102,6 +102,13 @@
   height: auto;
 }
 
+/* In a table the column grows to the formula, which would otherwise shrink until it can't be
+   read. A table that gets too wide scrolls inside itself. */
+.lesson :is(th, td) mjx-container:not([display]),
+.lesson :is(th, td) mjx-container:not([display]) > svg {
+  max-width: none;
+}
+
 /* Markdown tables (glossary, answers) scroll sideways instead of widening the page on phones. */
 .lesson > table,
 .lesson details > table {

@@ -303,7 +303,7 @@ export function GradientLab() {
               {sample.unit ? (
                 <>
                   <div>이동 거리 h ≈ {fmt(sample.h)}</div>
-                  <div>단위벡터 u ≈ {pair(...sample.unit, 3)}</div>
+                  <div>단위 벡터 u ≈ {pair(...sample.unit, 3)}</div>
                   <div>
                     방향 미분 <b>{fmt(sample.derivative!)}</b>
                   </div>

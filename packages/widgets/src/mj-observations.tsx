@@ -31,7 +31,7 @@ const reports = {
       absoluteError,
       actual,
       { label: "가중평균", unit: "m" },
-      { label: "표지까지", unit: "m" },
+      { label: "랜드마크까지", unit: "m" },
       { label: "최대 가중치", unit: "%", digits: 2 },
     ],
   },
@@ -120,7 +120,7 @@ function Corridor({ reading: r }: { reading: ReturnType<typeof observe> }) {
         strokeWidth="2.5"
         strokeDasharray="4 3"
       />
-      {r.kind === "particles" && <Mark x={5} y={32} name="표지" />}
+      {r.kind === "particles" && <Mark x={5} y={32} name="랜드마크" />}
       {r.kind === "slam" && (
         <>
           <Mark x={6} y={39} name="A" />
@@ -247,7 +247,7 @@ export default function Observations({
         {r.kind === "particles" ? (
           <>
             <div>
-              표지까지 {fmt(r.z)} m · 왼쪽 벽까지 {fmt(r.wall)} m
+              랜드마크까지 {fmt(r.z)} m · 왼쪽 벽까지 {fmt(r.wall)} m
             </div>
             <div>가중평균 {fmt(r.estimate)} m</div>
             <div>

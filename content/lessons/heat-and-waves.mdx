@@ -1,0 +1,455 @@
+---
+title: 열은 왜 번지고 파동은 왜 모양을 지킬까요?
+sidebar_position: 44
+description: 같은 봉우리에 열 규칙과 파동 규칙을 적용해서 한 줄의 차이를 찾습니다. 두 배 두꺼운 열 패드는 네 배 늦게 데워지고 두 배 긴 줄의 흔들림은 두 배 늦게 닿는 까닭, 걸음이 크면 계산이 터지는 까닭을 실습으로 확인하고 열 방정식과 파동 방정식을 읽습니다.
+---
+
+# 열은 왜 번지고 파동은 왜 모양을 지킬까요?
+
+로봇의 joint(관절) 하나를 떠올립니다. 모터가 돌면 뜨거워지고, 모터와 하우징 사이에 끼운 얇은 열 패드가 그 열을 밖으로 옮깁니다. joint를 줄로 당겨서 움직이는 로봇도 있습니다. 팽팽한 줄을 톡 치면 흔들림이 줄을 따라 달려갑니다.
+
+[앞 수업](/lessons/harmonic-potential#laplace-equation)의 지도는 칸마다 이웃의 평균을 적어서 만들었고, 시간이 없었습니다. 이 수업은 같은 이웃 계산에 시간을 넣습니다. 넣는 방법이 두 가지이고, 하나는 열이 되고 다른 하나는 파동이 됩니다.
+
+**열은 번져서 흐려지는데 줄의 흔들림은 왜 모양을 지킨 채 달릴까요? 두 배 먼 곳에는 각각 몇 배 늦게 닿을까요?**
+
+## 실습 1. 같은 봉우리, 다른 규칙
+
+칸 121개를 한 줄로 놓고 0번부터 120번까지 번호를 붙입니다. 가운데 58\~62번 다섯 칸만 1이고 나머지는 0입니다. 위 그림은 이 줄에 열 규칙을, 아래 그림은 파동 규칙을 적용합니다. 양 끝 칸은 늘 0입니다.
+
+1. **10걸음**을 누릅니다. 열 봉우리의 높이는 0.737로 낮아졌습니다. 파동은 높이 0.500인 상자 두 개로 갈라져 48\~52번과 68\~72번에 있습니다.
+2. **20걸음**, **40걸음**을 차례로 누릅니다. 열 봉우리는 0.570, 0.424로 낮아지고 0.01보다 큰 칸은 19칸, 25칸으로 늘어납니다. 파동의 상자는 높이 0.500, 폭 다섯 칸 그대로 18\~22번과 98\~102번까지 갔습니다. 한 걸음에 한 칸씩입니다.
+3. 모든 칸의 합을 봅니다. 두 줄 모두 5.000 그대로입니다. 열은 사라지지 않고 넓게 퍼졌을 뿐입니다.
+4. **처음으로**를 누르고 **한 칸 진행**을 여러 번 누르면서 70번 칸의 값을 봅니다. 파동은 7걸음까지 0.000, 8걸음부터 12걸음까지 0.500, 13걸음부터 다시 0.000입니다. 열은 20걸음에 0.008, 40걸음에 0.044로 천천히 오르기만 합니다.
+5. 파동의 처음 속도를 **오른쪽으로 밀기**로 바꾸고 **재생**을 누릅니다. 상자가 갈라지지 않고 높이 1.000인 채로 오른쪽으로만 갑니다. 40걸음 뒤에는 98\~102번에 있습니다.
+
+<SameBump />
+
+### 한 줄이 다릅니다
+
+두 규칙은 칸마다 같은 수를 먼저 계산합니다. `왼쪽 + 오른쪽 - 2 × 나`입니다. 두 이웃의 평균이 나보다 얼마나 큰지를 두 배 한 값이고, 이 수업에서는 이웃 차이라고 부르겠습니다.
+
+- 열 규칙은 이웃 차이에 0.25를 곱해 **값**에 더합니다. 이웃보다 높은 칸은 내려가고 낮은 칸은 올라갑니다. 봉우리가 깎여 골을 메우므로 모양이 흐려집니다.
+- 파동 규칙은 이웃 차이를 **값의 속도**에 더하고, 그 속도를 값에 더합니다. 이웃보다 높은 칸은 아래로 가속됩니다. 이웃과 같아져도 속도가 남아서 지나치고, 그 움직임이 옆 칸으로 넘어갑니다.
+
+이웃 차이를 값에 더하는지 속도에 더하는지, 프로그램에서는 한 줄 차이입니다. 값에 더하면 확산(diffusion)이고 속도에 더하면 파동입니다.
+
+### 파동에는 처음 속도도 필요합니다
+
+열 규칙은 처음 값만 알면 계산을 시작합니다. 파동 규칙은 처음 값과 처음 속도를 둘 다 알아야 합니다. 5번에서 처음 값은 그대로 두고 속도만 바꿨더니 결과가 달라졌습니다. [UC Santa Barbara의 124A 강의 노트 4.5절](https://web.math.ucsb.edu/~grigoryan/124A.pdf#page=23)(19쪽)도 열에는 처음 온도를, 줄에는 처음 위치와 처음 속도를 준다고 설명합니다. 처음 순간에 주는 이런 정보가 [앞 수업에서 본 초기 조건](/lessons/harmonic-potential#ode-and-pde)입니다.
+
+멈춘 채 놓은 상자가 절반 높이 두 개로 갈라지는 것도 식으로 나옵니다. [Strang의 MIT 18.086 강의 노트 5.3절](https://math.mit.edu/classes/18.086/2006/am53.pdf#page=2) 식 (5)에서 처음 속도를 0으로 두면, 답은 처음 모양을 왼쪽으로 옮긴 것과 오른쪽으로 옮긴 것의 평균입니다.
+
+### 70번 칸이 알려 주는 것
+
+파동은 도착하기 전에도 지나간 뒤에도 정확히 0입니다. 신호가 언제 왔는지 분명합니다. 열은 한 번 닿으면 0으로 돌아가지 않고, 이 실습의 40걸음 동안 천천히 오르기만 합니다. [같은 강의 노트 5.4절](https://math.mit.edu/classes/18.086/2006/am54.pdf) 첫 쪽은 열 방정식(heat equation)에서는 한 점의 처음 값이 곧바로 모든 점에 영향을 주지만 먼 곳의 영향은 아주 작다고 설명합니다. 칸으로 나눈 계산에서는 열도 한 걸음에 한 칸씩만 번집니다.
+
+## 실습 2. 패드가 두 배 두꺼우면
+
+25 °C인 열 패드의 한쪽 면에 80 °C인 모터를 붙입니다. 열이 퍼지는 빠르기 $\alpha$(thermal diffusivity)는 $1.0\times10^{-7}\ \mathrm{m^2/s}$로 두었습니다. 고무에 가까운 크기로 이 수업이 정한 예시 값이고, 실제 패드의 값은 제품마다 다릅니다. 하우징 쪽 면은 먼저 열이 빠져나가지 못하는 막힌 끝(insulated end)으로 둡니다.
+
+1. 처음 화면은 두께 1 mm입니다. **재생**을 누릅니다. 위 그림에서 온도 곡선이 모터 쪽부터 차오르고, 아래 그림에서 하우징 쪽 면이 3.43 s에 50 °C를 지납니다.
+2. **2 mm**를 누릅니다. 50 °C가 되는 시각은 13.73 s이고 1 mm 패드의 4.00배입니다. 두께는 두 배인데 시간은 네 배입니다.
+3. **3 mm**를 누릅니다. 30.90 s, 9.01배입니다. 칸으로 나눈 계산이라 9에서 조금 벗어납니다.
+4. 패드 두께 슬라이더를 0.5 mm로 내립니다. 0.86 s, 0.25배입니다.
+5. 두께를 **1 mm**로 되돌리고 하우징 쪽 면을 **하우징 25 °C**로 바꾼 다음 **다시 재생**을 누릅니다. 온도 곡선이 직선에 다가가고, 끝인 8.00 s에 가운데는 52.5 °C입니다. 80 °C와 25 °C의 평균입니다.
+
+<HeatPad />
+
+### 폭은 시간의 제곱근만큼 자랍니다
+
+실습 1의 열 봉우리로 돌아갑니다. 봉우리의 폭을 칸 번호의 표준편차로 재면 $n$걸음 뒤에 $\sqrt{2+n/2}$칸입니다. 20걸음에 3.46칸, 40걸음에 4.69칸, 80걸음에 6.48칸입니다. 처음 상자의 몫 2를 빼면 폭의 제곱이 걸음 수에 비례합니다. 그래서 두 배 먼 곳까지 번지려면 네 배의 시간이 듭니다.
+
+이 규칙은 [앞 수업의 무작위로 걷는 로봇](/lessons/harmonic-potential#hitting-probability)과 같습니다. 열 규칙은 새 값을 `0.25 × 왼쪽 + 0.5 × 나 + 0.25 × 오른쪽`으로 정합니다. 한 걸음마다 로봇의 4분의 1은 왼쪽으로, 4분의 1은 오른쪽으로 가고 절반은 제자리에 있는 랜덤 워크(random walk)와 같은 식입니다. 무작위로 걷는 무리는 걸음 수의 제곱근만큼만 멀어집니다.
+
+[Gershenfeld의 MIT MAS.864 교재 9장](https://fab.cba.mit.edu/classes/864.23/text/Finite_Differences_PDE.pdf#page=5)도 식 (9.21) 아래에서 확산이 거리 $L$만큼 번지는 시간을 대략 $L^2/D$로 적습니다. $D$가 이 수업의 $\alpha$입니다.
+
+### 끝이 정해지면 직선이 됩니다
+
+5번에서는 양 끝의 온도를 붙잡았습니다. 시간이 지나 온도가 더 변하지 않으면 모든 칸의 이웃 차이가 0입니다. 칸마다 두 이웃의 평균이라는 뜻이고, 한 줄에서는 직선입니다. [앞 수업의 이웃 평균 지도](/lessons/harmonic-potential#laplace-equation)를 한 줄로 줄인 모습입니다. 열 규칙을 오래 돌리면 라플라스 방정식의 답, 곧 조화함수에 다가갑니다.
+
+## 실습 3. 줄을 두 배 세게 당기면
+
+길이 2 m, 1 m에 0.1 kg인 줄을 당겨 놓고 왼쪽 끝을 손으로 한 번 튕깁니다. 높이 10 mm, 길이 0.2 m인 봉우리가 생깁니다. 시간은 봉우리의 꼭대기가 손을 떠나는 순간부터 잽니다.
+
+1. 처음 화면은 줄을 당기는 힘(tension) 50 N입니다. 파동의 속력은 22.4 m/s입니다. **1 m 표시**를 누르면 44.7 ms, **오른쪽 끝**을 누르면 89.4 ms입니다. 두 배 먼 곳에 두 배 늦게 닿습니다.
+2. **처음으로**와 **재생**을 눌러 봉우리가 모양을 지킨 채 가는 것을 봅니다.
+3. **돌아온 1 m**를 누릅니다. 134.2 ms에 1 m 표시의 높이가 10.00 mm 아래입니다. 고정한 끝에서 봉우리가 뒤집혀 돌아왔습니다.
+4. 오른쪽 끝을 **자유**로 바꿉니다. 1 m 표시의 높이는 10.00 mm 위입니다. **오른쪽 끝**을 누르면 끝이 20.00 mm까지 올라갑니다.
+5. **100 N**을 누릅니다. 속력은 31.6 m/s이고 2 m 끝까지 63.2 ms입니다. 힘이 두 배여도 속력은 두 배가 되지 않습니다.
+6. **200 N**을 누릅니다. 44.7 m/s, 44.7 ms입니다. 힘이 네 배일 때 속력이 두 배입니다. 슬라이더를 25 N으로 내리면 15.8 m/s입니다.
+
+<WaveCable />
+
+**열은 이웃과의 차이를 값에 더하므로 봉우리가 깎이며 번집니다. 파동은 같은 차이를 속도에 더하므로 모양이 그대로 옮겨 갑니다. 두 배 먼 곳에 열은 네 배, 줄의 흔들림은 두 배 늦게 닿습니다.**
+
+### 끝에서 돌아오는 모양
+
+고정한 끝은 늘 0이어야 합니다. 벽 너머에서 뒤집힌 봉우리가 마주 달려온다고 생각하면 두 봉우리가 벽에서 만날 때 합이 0이 됩니다. 그 뒤집힌 봉우리가 줄로 들어온 것이 돌아오는 파동입니다. 자유로운 끝은 줄이 끝을 위아래로 당기지 못합니다. 이때는 같은 쪽으로 선 봉우리가 마주 온다고 생각하면 되고, 둘이 끝에서 겹치는 순간 높이가 두 배인 20 mm가 됩니다. 끝에서 정해 주는 이런 약속이 경계 조건입니다.
+
+### 초음파 센서는 이 속력을 믿습니다
+
+[삼각측량 수업](/lessons/triangulation)의 첫머리에 나온 초음파 센서는 소리를 내고 메아리가 돌아올 때까지의 왕복 시간(time of flight)을 잽니다. 소리도 모양을 지키며 일정한 속력으로 가는 파동이라서 거리는 `속력 × 시간 / 2`입니다. [Northwestern 메카트로닉스 위키의 Ultrasonic ranging 문서](https://hades.mech.northwestern.edu/index.php?title=Ultrasonic_ranging&oldid=10779)는 소리의 속력을 $331.5+0.6\,T_{\text{air}}$ m/s로 계산합니다. $T_{\text{air}}$는 공기의 섭씨온도입니다. 20 °C에서 343.5 m/s이고, 1 m 앞의 벽은 5.82 ms 뒤에 메아리로 돌아옵니다. 열이었다면 거리를 이렇게 잴 수 없습니다. 아래 Python 프로그램이 공기 온도를 틀리게 알 때의 오차를 계산합니다.
+
+## 실습 4. 걸음이 너무 크면
+
+실습 1의 줄을 다시 씁니다. 이번에는 한 걸음에 더하는 양을 바꿉니다. 열 규칙은 이웃 차이에 $r$을 곱해 값에 더합니다. 실습 1에서는 0.25였습니다.
+
+1. 처음 화면은 열 규칙, $r=0.55$, 20걸음입니다. 처음 값은 0과 1뿐이었는데 가장 큰 값이 3.41, 가장 작은 값이 −2.56인 톱니가 생겼습니다.
+2. **50걸음**, **100걸음**을 누릅니다. 가장 큰 값은 501, $3.3\times10^{6}$으로 커집니다.
+3. $r$을 **0.5**로 바꾸고 20, 50, 100걸음을 봅니다. 0.497, 0.328, 0.236으로 낮아집니다. 다만 100걸음에서 가장 높은 칸은 0.236인데 바로 오른쪽 칸은 0.158입니다. 사라지지 않는 지그재그가 남습니다.
+4. **0.25**로 바꿉니다. 100걸음에서 0.276과 0.274로 매끈합니다.
+5. **0.51**로 바꿉니다. 20걸음에 0.585, 50걸음에 0.652와 −0.106, 100걸음에 2.16과 −1.77입니다. 한계를 0.01만 넘어도 계산이 터집니다.
+6. 규칙을 **파동**으로 바꿉니다. 걸음 크기 $C$(Courant number)는 파동이 한 걸음에 가는 칸 수이고 처음에는 **1**입니다. 100걸음에서는 가장 작은 값이 −0.500입니다. 상자가 0으로 붙잡힌 양 끝에서 뒤집혀 돌아왔습니다. **20걸음**과 **50걸음**에서는 가장 큰 값 0.500, 가장 작은 값 0.000입니다.
+7. **0.8**과 **50걸음**을 누릅니다. 상자는 같은 자리에 왔지만 0.610과 −0.155 사이의 잔물결이 따라옵니다. 줄에는 없고 계산이 만든 물결입니다.
+8. **1.05**를 누릅니다. 20걸음에 $9.2\times10^{3}$, 50걸음에 $1.0\times10^{12}$입니다.
+
+<StepLimit />
+
+### 평균이 아니게 되는 순간
+
+열 규칙의 새 값은 `r × 왼쪽 + (1 - 2r) × 나 + r × 오른쪽`입니다. 세 가중치의 합은 1입니다. $r$이 0.5 이하이면 가중치가 모두 0 이상이라서 새 값은 세 칸의 평균이고, 평균은 가장 큰 값을 넘지 못합니다. $r=0.55$이면 내 칸의 가중치가 −0.10입니다. 이웃보다 높은 칸이 이웃보다 더 낮은 곳까지 내려가고, 다음 걸음에는 더 높이 올라갑니다. 톱니가 걸음마다 커집니다.
+
+파동 규칙은 한 걸음에 이웃 한 칸까지만 봅니다. $C$가 1보다 크면 진짜 파동은 한 걸음에 한 칸보다 멀리 가므로, 계산이 아직 보지 못한 칸의 정보가 필요합니다. [Strang 5.3절](https://math.mit.edu/classes/18.086/2006/am53.pdf#page=4) 4쪽은 이 조건 $C\le1$을 CFL 조건이라고 부릅니다. 시간 간격(time step)을 이렇게 제한해야 계산이 터지지 않는다는 성질이 수치 안정성(numerical stability)입니다.
+
+실습의 두 규칙은 [해밀턴 역학 수업](/lessons/hamiltonian-mechanics#order-of-two-lines)에서 본 방법입니다. 열 규칙은 지금 값만으로 다음 값을 정하는 명시적 오일러 방법이고, 파동 규칙은 속도를 먼저 고치고 그 속도로 값을 고치는 반암시적 오일러 방법입니다.
+
+## 수식과 기호 읽기
+
+| 기호                 | 이 수업에서의 뜻                                |
+| -------------------- | ----------------------------------------------- |
+| $u(x,t)$             | 위치 $x$, 시간 $t$에서의 온도나 줄의 높이       |
+| $\Delta x, \Delta t$ | 한 칸의 길이와 시간 간격                        |
+| $\alpha$             | 열이 퍼지는 빠르기. 단위 m²/s                   |
+| $r$                  | 열 규칙의 걸음 크기 $\alpha\Delta t/\Delta x^2$ |
+| $T, \mu$             | 줄을 당기는 힘(N)과 줄 1 m의 질량(kg/m)         |
+| $c$                  | 파동의 속력 $\sqrt{T/\mu}$                      |
+| $C$                  | 파동 규칙의 걸음 크기 $c\Delta t/\Delta x$      |
+
+### 열 규칙에서 열 방정식으로
+
+$j$번 칸의 열 규칙을 식으로 씁니다. 위 첨자 $n$은 걸음 번호입니다.
+
+$$
+u_j^{n+1}=u_j^n+r\,(u_{j+1}^n-2u_j^n+u_{j-1}^n)
+$$
+
+$r=\alpha\Delta t/\Delta x^2$을 넣고 양변을 정리합니다.
+
+$$
+\frac{u_j^{n+1}-u_j^n}{\Delta t}
+=\alpha\,\frac{u_{j+1}^n-2u_j^n+u_{j-1}^n}{\Delta x^2}
+$$
+
+왼쪽은 한 칸에 서서 본 시간 변화율이고, 오른쪽 분수는 [앞 수업](/lessons/harmonic-potential#laplace-equation)에서 본 유한차분으로 $x$로 두 번 미분한 값을 어림한 것입니다. 칸과 시간 간격을 한없이 줄이면 열 방정식이 됩니다.
+
+$$
+\frac{\partial u}{\partial t}=\alpha\,\frac{\partial^2u}{\partial x^2}
+$$
+
+실습 2는 $\Delta x=0.05$ mm, $\Delta t=6.25$ ms로 계산했습니다. $r=10^{-7}\times0.00625/(5\times10^{-5})^2=0.25$입니다. [영문 위키백과 Parabolic partial differential equation의 Definition 절](https://en.wikipedia.org/w/index.php?title=Parabolic_partial_differential_equation&oldid=1375373907#Definition)은 이 식을 말로 풉니다. 온도는 그 점의 온도와 둘레 평균 온도의 차이에 비례하는 빠르기로 변한다는 것입니다. 실습 1의 이웃 차이입니다.
+
+막힌 끝이 50 °C가 되는 시각은 이 수업의 계산에서 $0.3434\,L^2/\alpha$입니다. $L$은 두께입니다. 1 mm에서 $0.3434\times10^{-6}/10^{-7}=3.43$ s이고, $L$이 두 배이면 네 배입니다.
+
+### 구슬 하나의 운동에서 파동 방정식으로
+
+줄을 간격 $\Delta x$인 구슬로 나눕니다. 구슬 하나의 질량은 $\mu\Delta x$입니다. 양쪽 줄은 힘 $T$로 당기고, 그 힘의 위아래 성분은 줄의 기울기에 비례합니다. 뉴턴의 운동 법칙을 쓰면 다음과 같습니다.
+
+$$
+\mu\Delta x\,\frac{d^2u_j}{dt^2}
+=T\,\frac{u_{j+1}-2u_j+u_{j-1}}{\Delta x}
+$$
+
+양변을 $\mu\Delta x$로 나누고 구슬 간격을 줄이면 파동 방정식(wave equation)입니다.
+
+$$
+\frac{\partial^2u}{\partial t^2}=c^2\,\frac{\partial^2u}{\partial x^2},
+\qquad c=\sqrt{\frac{T}{\mu}}
+$$
+
+[Gershenfeld 교재 5장](https://fab.cba.mit.edu/classes/864.23/text/Partial_Differential_Equations.pdf)은 용수철로 이은 사슬에서 식 (5.1)\~(5.3)으로, 당겨 놓은 줄의 작은 조각에서 식 (5.5)로 같은 방정식을 얻습니다. 50 N에서는 $c=\sqrt{50/0.1}=\sqrt{500}=22.36$ m/s입니다. 힘이 제곱근 안에 있어서 네 배로 당겨야 두 배 빨라집니다.
+
+어떤 모양 $f$이든 $u=f(x-ct)$는 이 식을 만족합니다. $t$로 두 번 미분하면 $c^2f''$, $x$로 두 번 미분하면 $f''$이기 때문입니다. $f(x-ct)$는 모양 $f$를 오른쪽으로 $ct$만큼 옮긴 것입니다. 모양이 지켜지고 거리가 시간에 비례하는 까닭이 여기에 있습니다.
+
+### 세 가지 편미분 방정식
+
+두 변수의 2차 편미분 방정식은 세 종류로 나눕니다.
+
+- 타원형(elliptic): 라플라스 방정식. 시간이 없고, [가장자리 전체의 값](/lessons/harmonic-potential#elliptic-whole-boundary)이 필요합니다.
+- 포물형(parabolic): 열 방정식. 처음 값 하나와 양 끝의 경계 조건이 필요합니다. 번지고 흐려집니다.
+- 쌍곡형(hyperbolic): 파동 방정식. 처음 값과 처음 속도, 양 끝의 경계 조건이 필요합니다. 유한한 속력으로 전해집니다.
+
+위키백과의 세 문서는 식을 $Au_{xx}+2Bu_{xy}+Cu_{yy}+\cdots=0$으로 쓰고 $B^2-AC$의 부호를 봅니다. 여기의 $C$는 식의 계수이고 걸음 크기 $C$와 다릅니다. 음수이면 타원형, 0이면 포물형, 양수이면 쌍곡형입니다. $y$ 자리에 $t$를 넣어 계산하면 라플라스 방정식은 −1, 열 방정식은 0, 파동 방정식은 $c^2$입니다. [Hyperbolic partial differential equation의 Examples 절](https://en.wikipedia.org/w/index.php?title=Hyperbolic_partial_differential_equation&oldid=1386255177#Examples)과 [Elliptic partial differential equation의 Definition 절](https://en.wikipedia.org/w/index.php?title=Elliptic_partial_differential_equation&oldid=1338226017#Definition)에서 같은 기준을 확인합니다.
+
+:::info[자료를 읽을 때 주의할 곳]
+
+- 가운데 항을 $Bu_{xy}$로 쓰는 책은 $B^2-4AC$를 봅니다. [Gershenfeld 5장](https://fab.cba.mit.edu/classes/864.23/text/Partial_Differential_Equations.pdf#page=3)의 식 (5.8)이 그렇습니다. $u_{xx}+3u_{xy}+3u_{yy}=0$은 이 방식으로 $9-12=-3$, 위키백과 방식으로 $1.5^2-3=-0.75$이고 둘 다 타원형입니다. 두 방식을 섞어 $3^2-3=6$으로 계산하면 쌍곡형이라는 틀린 답이 나옵니다.
+- Parabolic 문서의 Definition 절은 $B^2-AC=0$만 조건으로 적습니다. $u_{xx}+u_x=0$도 이 조건에 맞지만 $x$ 하나만 나오는 상미분방정식입니다. 다른 변수로 한 번 미분한 항이 있어야 열 방정식 같은 식이 됩니다.
+- Hyperbolic 문서의 첫머리는 타원형과 포물형 방정식에서는 변화가 모든 점에 "at once" 느껴진다고 씁니다. 타원형 방정식에는 시간이 없습니다. 거기서는 가장자리의 값을 바꾸면 답 전체가 바뀐다는 뜻으로 읽습니다.
+- Differential equation 문서는 조건의 수가 차수와 같아야 한다고 씁니다. 열 방정식은 2차인데 처음 값은 하나입니다. [앞 수업의 상자](/lessons/harmonic-potential#ode-and-pde)에서 다룬 문장입니다.
+- Gershenfeld 9장은 $r\le1/2$도 Courant 조건이라 부르고 이름을 Levy로 적습니다. 이 수업은 Strang의 노트를 따라 파동의 조건만 CFL(Courant, Friedrichs, Lewy) 조건이라고 부릅니다.
+
+:::
+
+### 걸음 크기의 한계
+
+열 규칙은 $r\le1/2$, 파동 규칙은 $C\le1$이어야 합니다. 앞의 것은 [Strang 5.4절](https://math.mit.edu/classes/18.086/2006/am54.pdf#page=5)의 식 (16)입니다. 시간 간격으로 고쳐 쓰면 차이가 드러납니다.
+
+$$
+\Delta t\le\frac{\Delta x^2}{2\alpha}\ \text{(열)},
+\qquad
+\Delta t\le\frac{\Delta x}{c}\ \text{(파동)}
+$$
+
+실습 2의 칸 0.05 mm에서 열의 한계는 12.5 ms입니다. 칸을 절반으로 줄이면 한계는 4분의 1인 3.125 ms가 됩니다. 파동은 칸을 절반으로 줄이면 한계도 절반입니다. 평면에서 네 이웃을 쓰는 열 규칙의 한계는 $r\le1/4$이고, $r=1/4$이면 새 값이 네 이웃의 평균입니다. 앞 수업에서 지도를 채운 평균 식과 같습니다.
+
+열 규칙을 거꾸로 돌려 처음 모양을 되찾을 수는 없습니다. $r$을 음수로 두는 셈이라 실습 4처럼 터집니다. [Parabolic 문서의 Backward parabolic equation 절](https://en.wikipedia.org/w/index.php?title=Parabolic_partial_differential_equation&oldid=1375373907#Backward_parabolic_equation)과 [124A 강의 노트 11.1절의 표](https://web.math.ucsb.edu/~grigoryan/124A.pdf#page=59)(55쪽)가 이 차이를 정리합니다. 파동은 정보를 옮기고 열은 정보를 조금씩 잃습니다.
+
+<details>
+<summary>실제 로봇은 모터의 열을 어떻게 계산할까요?</summary>
+
+[Modern Robotics 8.9.1절](https://hades.mech.northwestern.edu/images/7/7f/MR.pdf#page=324)(306쪽)은 권선이 내는 열을 $P_{\text{heat}}=I^2R$로 적고, 연속으로 낼 수 있는 토크의 한계가 모터의 "thermal properties"로 정해진다고 설명합니다. 교재는 그 열이 어떻게 퍼지는지는 다루지 않습니다.
+
+[arXiv:2611.22231](https://arxiv.org/abs/2611.22231v1)은 사족보행 로봇 Go2의 모터 하나를 온도가 하나뿐인 덩어리로 보고, 덩어리 13개를 이은 식으로 온도를 예측합니다. 칸을 아주 굵게 나눈 열 규칙입니다. Table II의 값으로 계산하면 25 °C인 엉덩이나 허벅지 모터는 10 N·m에서 $0.494\times10^2=49.4$ W의 열을 내고, 감속기가 하나 더 있는 종아리 모터는 13.4 W를 냅니다. 모터의 열용량 421 J/K로 나누면, 식히지 않을 때 49.4 W는 1분에 7.0 K씩 온도를 올립니다. 토크가 두 배이면 열은 네 배입니다.
+
+</details>
+
+## Babylon.js와 CesiumJS로 비교하기
+
+실습 1의 두 줄을 걸음마다 북쪽으로 0.1 m씩 옮겨 쌓았습니다. 동쪽이 칸 번호, 위쪽이 값입니다. 붉은 선이 열, 파란 선이 파동이고 네 걸음마다 한 줄을 남겼습니다.
+
+1. **Babylon.js**를 누르고 **40 걸음** 상태에서 돌려 봅니다. 열은 낮아지며 넓어지는 언덕 하나입니다. 봉우리의 높이는 0.424입니다.
+2. 파동은 V자로 벌어지는 곧은 능선 두 개입니다. 능선이 곧다는 것은 걸음마다 같은 칸 수를 간다는 뜻입니다. 높이는 0.500 그대로이고 상자의 가운데는 처음 자리에서 40칸 떨어져 있습니다.
+3. **20 걸음**을 누릅니다. 열 봉우리는 0.570, 파동 상자는 20칸 떨어진 곳에 있습니다.
+4. **CesiumJS**를 누르면 같은 그림이 지구 위의 가상 작업장에 놓입니다.
+
+<SpatialLab lesson="heat-and-waves" />
+
+## MuJoCo로 구슬 줄 튕기기
+
+이번에는 규칙을 쓰지 않습니다. 구슬을 줄로 이어 2 m 길이로 놓고 MuJoCo가 뉴턴의 법칙으로 계산하게 합니다. 전체 질량은 실습 3과 같이 1 m에 0.1 kg이고 줄은 50 N으로 당겨져 있습니다. 왼쪽 끝 구슬을 20 ms 동안 10 mm 들었다 놓습니다.
+
+1. **MuJoCo 불러오기**를 누릅니다. 구슬 **41개**, 시간 간격 **0.25 ms**입니다. **재생**을 누르면 봉우리가 달려가 고정한 끝에서 뒤집혀 돌아옵니다. 0.5 m와 1.5 m 표시 사이의 속력은 21.75 m/s입니다.
+2. **13개**를 누릅니다. 속력은 21.04 m/s이고 봉우리의 높이는 0.5 m에서 6.83 mm, 1.5 m에서 5.59 mm로 낮아집니다. 구슬이 성기면 봉우리가 퍼집니다.
+3. **81개**를 누릅니다. 속력은 22.35 m/s로 식의 값 22.36 m/s에 가깝습니다. 돌아온 봉우리는 167.6 ms에 0.5 m에서 −10.09 mm입니다.
+4. **41개**로 되돌리고 시간 간격을 **2.5 ms**로 바꿉니다. 30.0 ms에 구슬이 1 m 넘게 벗어나 계산이 멈춥니다. 한계 $\Delta x/c$는 2.236 ms입니다.
+5. 시간 간격을 그대로 두고 **13개**를 누릅니다. 한계가 7.454 ms라서 계산이 됩니다. 속력은 21.09 m/s입니다.
+
+<MujocoExperiment lesson="heat-and-waves" />
+
+구슬을 늘릴수록 속력이 $\sqrt{T/\mu}$에 다가갑니다. 구슬 하나하나의 상미분방정식이 모여 파동 방정식이 되는 과정을 본 것입니다. 4번은 실습 4의 $C\le1$이 실제 시뮬레이터에도 있다는 것을 보여 줍니다. 케이블이나 천처럼 잘게 나눈 물체를 넣으면 시간 간격도 그만큼 줄여야 합니다.
+
+## Python으로 직접 실행하기
+
+초음파 센서가 2 m 앞의 벽을 잽니다. 프로그램은 공기를 5 mm 칸으로 나누고 실습 4의 $C=1$ 파동 규칙으로 소리를 보냅니다. 센서는 공기가 20 °C라고 믿고 거리를 계산합니다.
+
+**Python 코드**를 펼치고 **실행**을 누릅니다. 메아리는 800걸음, 11.645 ms 뒤에 높이 −1.0으로 돌아오고 센서는 2.000 m라고 답합니다. 프로그램의 값은 공기가 앞뒤로 움직인 거리입니다. 벽에 닿은 공기는 움직이지 못하므로 벽은 고정한 끝이고, 이 값은 뒤집혀서 돌아옵니다.
+
+**편집**을 누르고 `air_temperature`를 `40.0`으로 바꿉니다. 소리가 355.5 m/s로 빨라져 메아리가 11.252 ms에 돌아오고, 센서는 1.932 m라고 답합니다. 6.8 cm 가깝게 잰 것입니다. `0.0`으로 바꾸면 2.072 m로 7.2 cm 멀게 잽니다.
+
+```python title="content/lessons/code/heat-and-waves.py"
+# How far does an ultrasonic sensor think a wall is when the air is warm?
+import numpy as np
+
+air_temperature = 20.0  # degrees Celsius; try 40.0
+
+WALL = 2.0  # true distance from the sensor to the wall, in metres
+CELL = 0.005  # length of one cell of air, in metres
+ASSUMED = 331.5 + 0.6 * 20.0  # speed of sound in the sensor's program
+
+speed = 331.5 + 0.6 * air_temperature  # speed of sound in this air, m/s
+step = CELL / speed  # in one time step the sound crosses one cell
+
+SENSOR = 2  # cell of the sensor; the wall is the last cell, held at 0
+cells = SENSOR + int(round(WALL / CELL)) + 1
+now = np.zeros(cells)
+now[SENSOR - 1:SENSOR + 2] = [0.5, 1.0, 0.5]  # a click at the sensor
+before = np.zeros(cells)
+before[SENSOR - 2:SENSOR + 1] = [0.5, 1.0, 0.5]  # it moves to the right
+
+steps = 0
+while steps == 0 or abs(now[SENSOR]) < 0.999:
+    # The wave rule: new = left + right - value of two steps ago.
+    after = np.zeros(cells)
+    after[1:-1] = now[2:] + now[:-2] - before[1:-1]
+    before, now = now, after
+    steps += 1
+
+echo = steps * step
+reading = ASSUMED * echo / 2
+print(f"speed of sound at {air_temperature:.0f} C: {speed:.1f} m/s")
+print(f"echo after {steps} steps = {echo * 1000:.3f} ms,",
+      f"height {now[SENSOR]:+.1f}")
+print(f"the sensor reports {reading:.3f} m, the wall is at {WALL:.3f} m")
+error = round((reading - WALL) * 100, 1) + 0.0  # + 0.0 turns -0.0 into 0.0
+print(f"error: {error:+.1f} cm")
+```
+
+## GNU Octave와 Scilab으로 확인하기
+
+실습 1과 실습 4의 수를 프로그램으로 다시 계산합니다. `heat` 함수와 `wave` 함수에서 이웃 차이가 들어가는 줄을 비교해 봅니다.
+
+```matlab title="content/lessons/code/heat-and-waves.m"
+% One row of 121 cells. Five cells in the middle start at 1, the others at 0.
+% The same difference of neighbours feeds two rules: heat and wave.
+1;
+
+function d = neighbours(u)
+  % left + right - 2 * me, and 0 in the two end cells
+  d = [0, u(1:end-2) + u(3:end) - 2 * u(2:end-1), 0];
+end
+
+function u = heat(u, r, steps)
+  for n = 1:steps
+    u = u + r * neighbours(u);  % the difference goes to the value
+  end
+end
+
+function u = wave(u, v, steps)
+  for n = 1:steps
+    v = v + neighbours(u);      % the difference goes to the speed
+    u = u + v;                  % and the speed goes to the value
+  end
+end
+
+u0 = zeros(1, 121);
+u0(59:63) = 1;  % cells 58 to 62 when the first cell is number 0
+
+h = heat(u0, 0.25, 40);
+printf('heat, r = 0.25, 40 steps: peak %.3f, sum %.3f\n', max(h), sum(h));
+
+% Let go at rest: the speed after half a step is half of the difference.
+w = wave(u0 + 0.5 * neighbours(u0), 0.5 * neighbours(u0), 39);
+k = find(w > 0.25) - 1;
+printf('wave, 40 steps: peak %.3f in cells %d to %d and %d to %d, sum %.3f\n', ...
+       max(w), k([1 5 6 10]), sum(w));
+
+% Push to the right: the first step moves the box by one cell.
+u1 = [0, u0(1:end-1)];
+w = wave(u1, u1 - u0, 39);
+k = find(w > 0.25) - 1;
+printf('pushed wave, 40 steps: peak %.3f in cells %d to %d\n', max(w), k([1 end]));
+
+% The size of a step. Above r = 0.5 the rule is no mean any more.
+for r = [0.25 0.5 0.51 0.55]
+  h = heat(u0, r, 100);
+  printf('r = %.2f, 100 steps: largest %.3g, smallest %.3g\n', r, max(h), min(h));
+end
+```
+
+```text title="content/lessons/code/heat-and-waves.sce"
+// One row of 121 cells. Five cells in the middle start at 1, the others at 0.
+// The same difference of neighbours feeds two rules: heat and wave.
+
+function d = neighbours(u)
+  // left + right - 2 * me, and 0 in the two end cells
+  d = [0, u(1:$-2) + u(3:$) - 2 * u(2:$-1), 0];
+endfunction
+
+function u = heat(u, r, steps)
+  for n = 1:steps
+    u = u + r * neighbours(u);  // the difference goes to the value
+  end
+endfunction
+
+function u = wave(u, v, steps)
+  for n = 1:steps
+    v = v + neighbours(u);      // the difference goes to the speed
+    u = u + v;                  // and the speed goes to the value
+  end
+endfunction
+
+u0 = zeros(1, 121);
+u0(59:63) = 1;  // cells 58 to 62 when the first cell is number 0
+
+h = heat(u0, 0.25, 40);
+mprintf("heat, r = 0.25, 40 steps: peak %.3f, sum %.3f\n", max(h), sum(h));
+
+// Let go at rest: the speed after half a step is half of the difference.
+w = wave(u0 + 0.5 * neighbours(u0), 0.5 * neighbours(u0), 39);
+k = find(w > 0.25) - 1;
+mprintf("wave, 40 steps: peak %.3f in cells %d to %d and %d to %d, sum %.3f\n", ..
+        max(w), k([1 5 6 10]), sum(w));
+
+// Push to the right: the first step moves the box by one cell.
+u1 = [0, u0(1:$-1)];
+w = wave(u1, u1 - u0, 39);
+k = find(w > 0.25) - 1;
+mprintf("pushed wave, 40 steps: peak %.3f in cells %d to %d\n", max(w), k([1 $]));
+
+// The size of a step. Above r = 0.5 the rule is no mean any more.
+for r = [0.25 0.5 0.51 0.55]
+  h = heat(u0, r, 100);
+  mprintf("r = %.2f, 100 steps: largest %.3g, smallest %.3g\n", r, max(h), min(h));
+end
+```
+
+두 프로그램의 출력은 같습니다.
+
+```text output="both"
+heat, r = 0.25, 40 steps: peak 0.424, sum 5.000
+wave, 40 steps: peak 0.500 in cells 18 to 22 and 98 to 102, sum 5.000
+pushed wave, 40 steps: peak 1.000 in cells 98 to 102
+r = 0.25, 100 steps: largest 0.276, smallest 0
+r = 0.50, 100 steps: largest 0.236, smallest 0
+r = 0.51, 100 steps: largest 2.16, smallest -1.77
+r = 0.55, 100 steps: largest 3.33e+06, smallest -3.32e+06
+```
+
+첫 세 줄이 실습 1의 0.424, 0.500, 1.000이고 나머지 네 줄이 실습 4의 100걸음입니다.
+
+## 확인 문제
+
+1. 같은 재료의 패드를 4 mm로 만들면 막힌 끝이 50 °C가 될 때까지 얼마나 걸립니까?
+
+<details>
+<summary>답 보기</summary>
+
+시간은 두께의 제곱에 비례합니다. 1 mm의 16배이므로 $0.3434\times(0.004)^2/10^{-7}=54.9$ s입니다. 실습 2에서 2 mm가 4.00배, 3 mm가 9.01배인 것을 다시 확인합니다.
+
+</details>
+
+2. 실습 3의 줄을 80 N으로 당기면 봉우리는 2 m 끝에 언제 닿습니까?
+
+<details>
+<summary>답 보기</summary>
+
+$c=\sqrt{80/0.1}=\sqrt{800}=28.3$ m/s이고 $2/28.3=0.0707$ s, 곧 70.7 ms입니다. 실습 3의 슬라이더를 80 N에 놓고 확인합니다.
+
+</details>
+
+3. 20 °C의 공기에서 초음파 센서의 메아리가 10 ms 뒤에 돌아왔습니다. 벽까지의 거리는 얼마입니까?
+
+<details>
+<summary>답 보기</summary>
+
+소리의 속력은 $331.5+0.6\times20=343.5$ m/s입니다. 소리는 갔다가 돌아오므로 $343.5\times0.010/2=1.72$ m입니다.
+
+</details>
+
+4. 열 패드를 0.1 mm 칸으로 나눠 열 규칙으로 계산합니다. $\alpha=1.0\times10^{-7}\ \mathrm{m^2/s}$일 때 시간 간격은 얼마까지 쓸 수 있습니까? $r=0.6$으로 계산하면 어떻게 됩니까?
+
+<details>
+<summary>답 보기</summary>
+
+$\Delta t\le\Delta x^2/(2\alpha)=10^{-8}/(2\times10^{-7})=0.05$ s, 곧 50 ms입니다. $r=0.6$이면 내 칸의 가중치가 $1-2\times0.6=-0.2$로 음수라서 톱니가 걸음마다 커집니다. 실습 4의 $r=0.55$에서 본 모습입니다.
+
+</details>
+
+5. 실습 1에서 파동 줄은 처음 속도를 바꿀 수 있었는데 열 줄은 그런 선택이 없었습니다. 까닭이 무엇입니까?
+
+<details>
+<summary>답 보기</summary>
+
+열 규칙은 이웃 차이를 값에 바로 더하므로 처음 값만 있으면 됩니다. 파동 규칙은 이웃 차이를 속도에 더하므로 처음 값과 처음 속도가 둘 다 필요합니다. 포물형 방정식과 쌍곡형 방정식의 초기 조건이 하나와 둘로 다른 까닭입니다.
+
+</details>
+
+## 참고 자료
+
+- [Modern Robotics 8.9.1절](https://hades.mech.northwestern.edu/images/7/7f/MR.pdf#page=324)(306쪽). 모터의 열 $I^2R$과 연속 토크 한계를 설명합니다. 쪽 번호는 2017년 5월 공개본 기준입니다. 열 방정식과 파동 방정식은 교재에 나오지 않아서 이 수업이 더한 내용입니다.
+- Strang, MIT 18.086 강의 노트 [5.3절](https://math.mit.edu/classes/18.086/2006/am53.pdf)과 [5.4절](https://math.mit.edu/classes/18.086/2006/am54.pdf), 2006. 파동 방정식의 답과 CFL 조건, 열 방정식과 $r\le1/2$를 다룹니다.
+- Gershenfeld, The Nature of Mathematical Modeling 초안, MIT MAS.864. [5장](https://fab.cba.mit.edu/classes/864.23/text/Partial_Differential_Equations.pdf)은 구슬 사슬에서 파동 방정식을 유도하고, [9장](https://fab.cba.mit.edu/classes/864.23/text/Finite_Differences_PDE.pdf)은 유한차분 계산을 다룹니다.
+- [Grigoryan, Math 124A 강의 노트](https://web.math.ucsb.edu/~grigoryan/124A.pdf), UC Santa Barbara. 4.5절이 초기 조건과 경계 조건을, 11.1절이 파동과 열의 차이를 표로 정리합니다.
+- [Northwestern 메카트로닉스 위키, Ultrasonic ranging](https://hades.mech.northwestern.edu/index.php?title=Ultrasonic_ranging&oldid=10779). 초음파 센서와 소리의 속력 식입니다.
+- [Ségas, Opra, Ghafari, Stewart, From Temperature-Limited to Battery-Limited Legged Locomotion](https://arxiv.org/abs/2611.22231v1), arXiv:2611.22231v1. Go2 모터의 열 모델입니다.
+- 영문 위키백과 [Parabolic partial differential equation](https://en.wikipedia.org/w/index.php?title=Parabolic_partial_differential_equation&oldid=1375373907), [Hyperbolic partial differential equation](https://en.wikipedia.org/w/index.php?title=Hyperbolic_partial_differential_equation&oldid=1386255177), [Elliptic partial differential equation](https://en.wikipedia.org/w/index.php?title=Elliptic_partial_differential_equation&oldid=1338226017), [Differential equation](https://en.wikipedia.org/w/index.php?title=Differential_equation&oldid=1392862986#Connection_to_difference_equations). 마지막 문서의 Connection to difference equations 절은 칸으로 나눈 식과 미분방정식의 관계를 설명합니다.
