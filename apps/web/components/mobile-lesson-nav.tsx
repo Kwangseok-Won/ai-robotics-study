@@ -26,12 +26,15 @@ export function MobileLessonNav({
       <summary className="cursor-pointer px-4 py-2.5 text-sm font-medium">
         수업 목록
       </summary>
-      {/* Next.js scrolls to the new lesson before the effect above runs. Close the list at the
-          tap, or the page ends up one list height below the title. */}
+      {/* Next.js scrolls to the new lesson while the open list still pushes it down, and closing
+          the list afterwards leaves the middle of the page on the screen. So close the list at
+          the tap and go to the top, also when the learner taps the lesson that is open. */}
       <div
         className="border-t px-2 py-2"
         onClick={(event) => {
-          if ((event.target as Element).closest("a")) close()
+          if (!(event.target as Element).closest("a")) return
+          close()
+          window.scrollTo({ top: 0, behavior: "instant" })
         }}
       >
         <LessonNav lessons={lessons} heading={false} className="static" />
