@@ -32,6 +32,7 @@ export const experiments = {
   "friction-cone": () => import("./mj-friction"),
   "lqr-mpc": hinge,
   "mujoco-mpc": () => import("./mjpc-sampling"),
+  "mppi-rollout": () => import("./mj-rollout"),
   osqp: () => import("./mj-osqp"),
   "virtual-potential-fields": planning,
   "particle-filter": observations,

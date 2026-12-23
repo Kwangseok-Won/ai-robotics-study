@@ -65,6 +65,7 @@ const ARITHMETIC_SVG = {
   LqrHorizon: async () => (await import("../src/lqr-horizon")).LqrHorizon,
   MpcLimits: async () => (await import("../src/mpc-limits")).MpcLimits,
   LqrMpc: async () => (await import("../src/lqr-mpc")).LqrMpc,
+  CrashCount: async () => (await import("../src/crash-count")).CrashCount,
 }
 
 /** The widgets that draw SVG, by the names the lessons use. */
@@ -158,6 +159,12 @@ const WIDGETS: Record<string, () => Promise<ComponentType>> = {
   ObstacleCost: async () => (await import("../src/obstacle-cost")).ObstacleCost,
   PathPush: async () => (await import("../src/path-push")).PathPush,
   ChompStarts: async () => (await import("../src/chomp-starts")).ChompStarts,
+  PoleGym: async () => (await import("../src/pole-gym")).PoleGym,
+  PlanMix: async () => (await import("../src/plan-mix")).PlanMix,
+  LatePlans: async () => (await import("../src/late-plans")).LatePlans,
+  ConstraintTypes: async () =>
+    (await import("../src/constraint-types")).ConstraintTypes,
+  ControlRates: async () => (await import("../src/control-rates")).ControlRates,
   HyperbolicDisks: async () =>
     (await import("../src/hyperbolic-disks")).HyperbolicDisks,
   VanishingPoint: async () =>

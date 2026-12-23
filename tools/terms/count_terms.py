@@ -317,6 +317,22 @@ CANDIDATES = {
     "planner": ["플래너", "계획기", "planner"],
     "sampling-based planning": ["샘플링 기반", "표본 기반", "sampling-based"],
     "initial guess": ["초기 추정", "초깃값", "초기값", "initial guess"],
+    "rollout": ["롤아웃", "롤 아웃", "rollout", "Rollout"],
+    "sample (statistics)": ["표본", "샘플"],
+    "thread": ["스레드", "쓰레드"],
+    "temperature (softmax)": ["온도 파라미터", "온도 매개변수", "temperature", "온도"],
+    "prediction horizon": ["예측 구간", "예측 지평", "예측 호라이즌", "예측 시계", "호라이즌", "prediction horizon", "horizon"],
+    "weighted mean": ["가중 평균", "가중평균"],
+    "episode": ["에피소드"],
+    "reward": ["보상"],
+    "quadrotor": ["쿼드로터", "쿼드콥터", "quadrotor", "드론"],
+    "quadruped": ["사족 보행", "사족보행", "4족 보행", "4족보행", "네발", "네 발", "사족"],
+    "thrust": ["추력"],
+    "control period": ["제어 주기", "제어주기"],
+    "latency": ["지연 시간", "지연시간", "레이턴시", "지연"],
+    "hard constraint": ["경성 제약", "하드 제약", "강성 제약", "hard constraint"],
+    "soft constraint": ["연성 제약", "소프트 제약", "soft constraint"],
+    "reference trajectory": ["기준 궤적", "참조 궤적", "레퍼런스 궤적", "목표 궤적"],
     # 작업 공간 may render either task space or workspace (Modern Robotics 2.5). The "task space"
     # row counts it; read that row next to the "workspace" row instead of adding a row that
     # counts the same strings again.
