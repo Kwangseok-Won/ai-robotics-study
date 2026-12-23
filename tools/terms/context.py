@@ -13,7 +13,10 @@ from pathlib import Path
 HERE = Path(__file__).parent
 recs, seen = [], set()
 for name in ("corpus.jsonl", "techrraforming.jsonl"):
-    for line in (HERE / name).read_text(encoding="utf-8").splitlines():
+    path = HERE / name
+    if not path.exists():
+        continue
+    for line in path.read_text(encoding="utf-8").splitlines():
         if line.strip():
             r = json.loads(line)
             if r["url"] not in seen:

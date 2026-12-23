@@ -4,7 +4,8 @@
   short variant (for example "자코비") is not counted again inside a longer one ("자코비안").
 - Reads corpus.jsonl (crawl.py) and techrraforming.jsonl (tf_collect.py) next to this file.
   The corpora are not committed. A source that terms_counts.json counts but whose pages are
-  not in the local corpora stops the run, unless --carry-over keeps its saved counts.
+  not in the local corpora stops the run, unless --carry-over keeps its saved counts. That run
+  leaves out a concept without saved counts: a new concept needs every corpus.
 - The result backs content/lessons/glossary.md.
 
 Usage: python count_terms.py [--carry-over]
@@ -468,58 +469,71 @@ CANDIDATES = {
     # triangles, vibration and partial differential equations that were not counted at first.
     "least squares": ["최소제곱법", "최소 제곱법", "최소자승법", "최소 자승법", "최소제곱", "최소 제곱", "최소자승", "최소 자승",
                       "least squares", "least-squares", "Least Squares", "Least squares"],
-    "residual": ["잔차", "잔여 오차", "residual"],
-    "plateau": ["플래토", "고원", "평탄 구간", "plateau"],
-    "geodesic": ["측지선", "지오데식", "geodesic"],
-    "hyperbolic space": ["쌍곡평면", "쌍곡 평면", "쌍곡공간", "쌍곡 공간", "쌍곡 기하", "hyperbolic space", "hyperbolic plane"],
+    "residual": ["잔차", "잔여 오차", "residual", "Residual"],
+    "plateau": ["플래토", "고원", "평탄 구간", "평평한 구간", "정체 구간", "plateau", "Plateau"],
+    "geodesic": ["측지선", "지오데식", "geodesic", "Geodesic"],
+    "hyperbolic space": ["쌍곡평면", "쌍곡 평면", "쌍곡공간", "쌍곡 공간", "쌍곡 기하", "쌍곡기하", "hyperbolic space",
+                         "hyperbolic plane"],
     "Poincaré disk": ["푸앵카레", "푸앙카레", "포앵카레", "Poincar"],
     "Klein disk": ["클라인", "Klein"],
-    "look-ahead distance": ["전방 주시 거리", "전방주시거리", "전방 주시", "전방주시", "룩어헤드", "look-ahead", "lookahead", "Look-ahead", "Lookahead"],
-    "steering angle": ["조향 각도", "조향각", "조향 각", "스티어링 각도", "steering angle"],
-    "steering": ["조향", "스티어링", "steering"],
+    "look-ahead distance": ["전방 주시 거리", "전방주시거리", "전방 주시", "전방주시", "주시 거리", "주시거리", "예견 거리", "룩어헤드",
+                            "look-ahead", "lookahead", "look ahead", "Look-ahead", "Lookahead", "Look ahead"],
+    "steering angle": ["조향 각도", "조향각", "조향 각", "조타각", "스티어링 각도", "steering angle", "Steering angle", "Steering Angle"],
+    "steering": ["조향", "조타", "스티어링", "steering", "Steering"],
     "center of rotation": ["순간 회전 중심", "회전 중심", "회전중심", "선회 중심", "center of rotation", "center of curvature"],
-    "bicycle model": ["자전거 모델", "자전거 모형", "바이시클 모델", "bicycle model"],
-    "lane": ["차로 유지", "차로 변경", "차로 중심", "차선 유지", "차선 변경", "차선 인식", "차선"],
-    "perception": ["환경 인지", "인지 모듈", "인지 시스템", "인지 기술", "환경 인식", "인식 모듈", "인식 시스템", "perception", "Perception"],
+    "bicycle model": ["자전거 모델", "자전거 모형", "바이시클 모델", "bicycle model", "Bicycle model", "Bicycle Model"],
+    # Bare 차로 is also part of 자동차로 and 오차로: compare the compounds, and read the hits of bare 차선.
+    "lane": ["차로 유지", "차로 변경", "차로 이탈", "차로 인식", "차로 중심", "차로 중앙", "차로 가운데", "차로 폭", "차로의 폭", "주행 차로",
+             "차선 유지", "차선 변경", "차선 이탈", "차선 인식", "차선 중심", "차선 중앙", "차선 가운데", "차선 폭", "차선의 폭", "주행 차선",
+             "차선"],
+    "perception": ["환경 인지", "인지 모듈", "인지 시스템", "인지 기술", "인지 단계", "인지 알고리즘", "인지, 판단", "인지·판단",
+                   "환경 인식", "인식 모듈", "인식 시스템", "인식 기술", "인식 단계", "인식 알고리즘", "인식, 판단", "인식·판단",
+                   "perception", "Perception"],
     "pure pursuit": ["순수 추종", "순수 추적", "퓨어 퍼슈트", "퓨어 퍼슛", "pure pursuit", "Pure Pursuit", "Pure pursuit"],
-    "baseline": ["베이스라인", "기준선", "baseline", "Baseline"],
-    "relaxation": ["완화법", "이완법", "완화", "relaxation"],
-    "random walk": ["랜덤 워크", "랜덤워크", "무작위 행보", "무작위 걸음", "확률 보행", "임의 보행", "random walk", "Random Walk",
-                    "Random walk"],
-    "navigation function": ["내비게이션 함수", "네비게이션 함수", "항법 함수", "navigation function"],
+    "baseline": ["베이스라인", "기준선", "기저선", "기선 길이", "baseline", "Baseline"],
+    "relaxation": ["완화법", "완화 방법", "이완법", "이완 방법", "relaxation", "Relaxation"],
+    "random walk": ["랜덤 워크", "랜덤워크", "무작위 보행", "무작위 행보", "무작위 걸음", "확률 보행", "임의 보행", "random walk",
+                    "Random Walk", "Random walk"],
+    "navigation function": ["내비게이션 함수", "네비게이션 함수", "항법 함수", "navigation function", "Navigation function"],
     "eikonal equation": ["아이코날", "아이코널", "eikonal", "Eikonal"],
     "single precision": ["단정밀도", "단일 정밀도", "single precision", "single-precision", "float32", "FP32"],
     "double precision": ["배정밀도", "이중 정밀도", "double precision", "double-precision", "float64", "FP64"],
-    "angular momentum": ["각운동량", "각 운동량", "angular momentum"],
-    "tension": ["장력", "tension"],
+    "angular momentum": ["각운동량", "각 운동량", "angular momentum", "Angular momentum"],
+    "tension": ["장력", "텐션"],  # the English word is also part of "extension"
     "speed of sound": ["음속", "소리의 속력", "소리의 속도", "speed of sound"],
-    "thermal diffusivity": ["열확산율", "열확산도", "열확산 계수", "열확산계수", "확산 계수", "확산계수", "thermal diffusivity"],
+    "thermal diffusivity": ["열확산율", "열 확산율", "열확산도", "열 확산도", "열확산 계수", "열확산계수", "열 확산 계수", "확산 계수",
+                            "확산계수", "diffusivity"],
     "Courant number": ["쿠랑", "쿠란트", "Courant", "CFL"],
     "insulation": ["단열", "insulat"],
-    "underdamped": ["부족 감쇠", "부족감쇠", "과소 감쇠", "과소감쇠", "저감쇠", "underdamped", "Underdamped"],
-    "critically damped": ["임계 감쇠", "임계감쇠", "critically damped", "critical damping", "Critically damped", "Critical damping"],
-    "overdamped": ["과감쇠", "과도 감쇠", "과 감쇠", "overdamped", "Overdamped"],
+    "underdamped": ["부족 감쇠", "부족감쇠", "과소 감쇠", "과소감쇠", "저감쇠", "부족 제동", "부족제동", "underdamped", "Underdamped"],
+    "critically damped": ["임계 감쇠", "임계감쇠", "임계 제동", "임계제동", "critically damped", "critical damping", "Critically damped",
+                          "Critical damping"],
+    # 과 감쇠 is not listed: it is the particle 과 in 질량과 감쇠.
+    "overdamped": ["과감쇠", "과도 감쇠", "과제동", "과도 제동", "overdamped", "Overdamped"],
     "time constant": ["시정수", "시상수", "시간 상수", "시간상수", "time constant", "Time constant", "Time Constant"],
     "Gibbs phenomenon": ["깁스", "기브스", "Gibbs"],
     "sine integral": ["사인 적분", "사인적분", "sine integral"],
     "rhumb line": ["항정선", "등각 항로", "등각항로", "rhumb", "loxodrome"],
     "Mercator projection": ["메르카토르", "메르카토어", "Mercator"],
-    "pan and tilt": ["팬틸트", "팬-틸트", "팬/틸트", "팬 틸트", "패닝", "틸팅", "pan-tilt", "pan/tilt", "Pan-Tilt", "Pan/Tilt"],
-    "line of sight": ["가시선", "시야선", "시선", "line of sight", "line-of-sight"],
-    "internal force": ["내부 힘", "내부힘", "내력", "internal force"],
+    # 패닝 is not listed: it is part of 스패닝 트리.
+    "pan and tilt": ["팬틸트", "팬-틸트", "팬/틸트", "팬 틸트", "팬과 틸트", "틸팅", "pan-tilt", "pan/tilt", "pan and tilt", "Pan-Tilt",
+                     "Pan/Tilt"],
+    "line of sight": ["가시선", "시야선", "시선", "line of sight", "line-of-sight", "Line of sight"],
+    "internal force": ["내부 힘", "내부힘", "내부력", "내력", "internal force"],
     "characteristic length": ["특성 길이", "특성길이", "특징 길이", "대표 길이", "characteristic length"],
     "grasp wrench space": ["파지 렌치 공간", "grasp wrench space", "grasp wrench hull", "GWS"],
-    "stationary point": ["정류점", "정류값", "정상점", "임계점", "stationary", "critical point"],
+    "stationary point": ["정류점", "정류값", "정상점", "정지점", "임계점", "stationary", "Stationary", "critical point", "Critical point"],
     "separatrix": ["분리선", "세퍼러트릭스", "separatrix"],
-    "streamline": ["유선", "스트림라인", "streamline"],
+    "streamline": ["유선", "스트림라인", "streamline", "Streamline"],
     "optical flow": ["광학 흐름", "광학흐름", "광류", "옵티컬 플로우", "옵티컬플로우", "옵티컬 플로", "optical flow", "Optical Flow",
                      "Optical flow"],
-    "spanning tree": ["신장 트리", "신장트리", "스패닝 트리", "스패닝트리", "생성 트리", "신장 나무", "spanning tree", "Spanning Tree"],
-    "saddle point": ["안장점", "안장 점", "새들 포인트", "새들포인트", "saddle"],
+    "spanning tree": ["신장 트리", "신장트리", "스패닝 트리", "스패닝트리", "생성 트리", "신장 나무", "spanning tree", "Spanning Tree",
+                      "Spanning tree"],
+    "saddle point": ["안장점", "안장 점", "새들 포인트", "새들포인트", "saddle", "Saddle"],
     "central angle": ["중심각", "central angle"],
-    "meridian": ["자오선", "경선", "meridian"],
+    "meridian": ["자오선", "경선", "meridian", "Meridian"],
     "consistent heuristic": ["일관적 휴리스틱", "일관된 휴리스틱", "일관적인 휴리스틱", "일관성 있는 휴리스틱", "consistent heuristic"],
-    "circular mean": ["원형 평균", "각도 평균", "평균 방향", "circular mean"],
+    "circular mean": ["화살표 평균", "원형 평균", "원형평균", "각도 평균", "방향 평균", "평균 방향", "circular mean"],
     # 작업 공간 may render either task space or workspace (Modern Robotics 2.5). The "task space"
     # row counts it; read that row next to the "workspace" row instead of adding a row that
     # counts the same strings again.
@@ -589,12 +603,18 @@ def main():
         for d in row.values():
             d["by_source"] = dict(d["by_source"])
         out["concepts"][concept] = dict(sorted(row.items(), key=lambda kv: -kv[1]["total"]))
+    uncounted = []
     if missing:
         carry_over(out, old, missing)
+        uncounted = [concept for concept in out["concepts"] if concept not in old["concepts"]]
+        for concept in uncounted:
+            del out["concepts"][concept]
     COUNTS.write_text(json.dumps(out, ensure_ascii=False, indent=1), encoding="utf-8")
     print("pages:", out["_pages"])
     if missing:
         print("carried over from the previous terms_counts.json:", ", ".join(SOURCE_LABELS.get(s, s) for s in missing))
+    if uncounted:
+        print("left out, because the carried-over sources were never searched for them:", ", ".join(uncounted))
     for concept, row in out["concepts"].items():
         parts = []
         for v, d in row.items():
