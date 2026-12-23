@@ -344,6 +344,13 @@ CANDIDATES = {
     "underscore": ["밑줄", "언더스코어"],
     "multicast": ["멀티캐스트", "multicast"],
     "unicast": ["유니캐스트", "unicast"],
+    "fisheye lens": ["어안 렌즈", "어안렌즈", "fisheye", "fish-eye"],
+    "pinhole camera": ["핀홀", "바늘구멍", "pinhole", "pin-hole", "pin hole"],
+    "field of view": ["화각", "시야각", "FOV", "field of view"],
+    "pixel": ["픽셀", "화소", "pixel"],
+    "focal length": ["초점 거리", "초점거리", "focal length"],
+    "calibration": ["캘리브레이션", "calibration"],
+    "lens distortion": ["왜곡", "distortion"],
     # 작업 공간 may render either task space or workspace (Modern Robotics 2.5). The "task space"
     # row counts it; read that row next to the "workspace" row instead of adding a row that
     # counts the same strings again.

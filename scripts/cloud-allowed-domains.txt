@@ -42,3 +42,9 @@ mujoco.readthedocs.io
 phys.libretexts.org
 gymnasium.farama.org
 woolimi.github.io
+design.ros2.org
+reps.openrobotics.org
+index.ros.org
+w3.cs.jmu.edu
+doi.org
+ieeexplore.ieee.org

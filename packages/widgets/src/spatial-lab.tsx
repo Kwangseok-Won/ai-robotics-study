@@ -11,6 +11,7 @@ import { routes } from "./spatial-routes"
 import { flow } from "./spatial-flow"
 import { chomp } from "./spatial-chomp"
 import { names } from "./spatial-names"
+import { fisheye } from "./spatial-fisheye"
 import { rollout } from "./spatial-rollout"
 import { sensing } from "./spatial-sensing"
 import type { Diagram, Experiment, Point, Tone } from "./spatial-types"
@@ -29,6 +30,7 @@ const experiments = {
   chomp,
   "mppi-rollout": rollout,
   "ros2-names": names,
+  "fisheye-lens": fisheye,
 }
 export type SpatialLesson = keyof typeof experiments
 

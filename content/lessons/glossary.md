@@ -45,7 +45,7 @@ JJ는 용어를 대부분 영어 그대로 씁니다. 예를 들어 Kalman은 69
 아래 표에서 마찰, 접촉, 파지, 렌치에 관한 행이 그 결과입니다.
 파지 품질(grasp quality)과 positive span의 횟수는 같은 날 PC에서 문맥 검색으로 따로 셌습니다. 두 용어는 다음 집계부터 `terms_counts.json`에 들어갑니다.
 2026년 12월 18일에는 같은 방법으로 연속시간 LQR 실습의 용어 10개, LQG 실습의 용어 4개, Brown 대학교 Riccati 예제의 용어 2개를 셌습니다.
-2026년 12월 23일에는 MPPI 수업의 용어 16개를 셌습니다.
+2026년 12월 23일에는 MPPI 수업의 용어 16개, ROS 2 이름 수업의 용어 11개, 어안렌즈 수업의 용어 7개를 셌습니다.
 WikiDocs 책 5942는 아직 더하지 않았습니다.
 
 ## 표기를 고르는 규칙
@@ -174,6 +174,13 @@ WikiDocs 책 5942는 아직 더하지 않았습니다.
 | absolute, relative, private name (ROS) | 절대 이름, 상대 이름, 비공개 이름                        |                       | 0. 파일의 절대 경로 3(Py)과 상대 경로 2(Py)를 따라 쓰고 영어를 함께 적습니다.                                                                             |
 | slash (/)                              | 슬래시                                                   | 빗금                  | 슬래시 3(Py), 빗금 1(기사)                                                                                                                                |
 | multicast, unicast                     | 한 번에 모두에게 보내기(multicast), 따로 보내기(unicast) | 멀티캐스트            | 멀티캐스트 3(기사 2, ttlab 1), 유니캐스트 0. 뜻을 풀어 쓰고 영어를 함께 적습니다.                                                                         |
+| fisheye lens                           | 어안렌즈                                                 |                       | 어안렌즈 1(JJ), Fish-eye 5(JJ). 한국어 표기를 쓰고 처음에 영어를 함께 적습니다.                                                                           |
+| pinhole camera                         | 핀홀 카메라                                              | 바늘구멍 카메라       | 핀홀 10(TF 1, JJ 9), 바늘구멍 1(기사). 로봇 비전 수업에는 pinhole camera도 남아 있습니다.                                                                 |
+| field of view                          | 화각                                                     | FOV                   | 화각 7(JJ), FOV 3(CV 1, ttlab 1, JJ 1). FOV는 영어 약자라서 한국어 표기를 쓰고 처음에 함께 적습니다.                                                      |
+| pixel                                  | 픽셀                                                     | 화소                  | 픽셀 138, pixel 126, 화소 2(기사). 먼저 쓴 수업에는 pixel도 남아 있습니다.                                                                                |
+| focal length                           | 초점거리                                                 |                       | 초점거리 5(기사 2, ttlab 2, JJ 1), focal length 5(JJ)                                                                                                     |
+| camera calibration                     | 캘리브레이션                                             |                       | 캘리브레이션 21(ttlab 13, TF 8), calibration 7                                                                                                            |
+| lens distortion                        | 왜곡                                                     |                       | 왜곡 19(Py 2, CV 2, ttlab 6, JJ 8, TF 1), distortion 57(DLB 3, JJ 54)                                                                                     |
 
 ## 제어
 

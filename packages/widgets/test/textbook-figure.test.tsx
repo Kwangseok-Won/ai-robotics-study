@@ -24,6 +24,7 @@ const licensed = {
   "mjpc-2": ["png", "CC BY 4.0"],
   "mit-lqr-18-1": ["png", "CC BY-NC-SA 4.0"],
   "wiki-pinhole": ["webp", "CC0 1.0"],
+  pia24430: ["webp", "NASA 이미지 사용 안내"],
   "wiki-epipolar": ["webp", "CC BY-SA 3.0"],
   "wiki-mahalanobis": ["png", "CC BY-SA 4.0"],
   "wiki-polar": ["svg", "CC BY-SA 3.0"],

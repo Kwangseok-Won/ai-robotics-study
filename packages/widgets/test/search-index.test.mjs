@@ -175,6 +175,11 @@ it("indexes lesson prose, glossary tables, citations and example code", () => {
   expect(pages.get("ros2-names#rep-144")?.text).toContain(
     "wavefront_planner_launch"
   )
+  expect(pages.get("fisheye-lens#bend-the-light")?.text).toContain(
+    "맨 앞의 유리가 비스듬히 온 빛을 가운데 쪽으로 꺾고"
+  )
+  expect(pages.get("fisheye-lens#mars-horizon")?.text).toContain("Perseverance")
+  expect(pages.get("fisheye-lens#eye-of-a-fish")?.text).toContain("스넬의 창")
   expect(pages.get("#geolite")?.text).not.toContain("GeoLiteLookup")
   expect(pages.get("robot-digital-twin#views")?.text).toContain("Babylon.js")
   expect(pages.get("rviz-gazebo#laser-scan")?.text).toContain("angle_increment")

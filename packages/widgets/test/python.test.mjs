@@ -170,6 +170,12 @@ it.each([
     "20: cost 8.83, 13.6 cm inside a pole",
   ],
   [
+    "fisheye-lens",
+    "pitch = np.radians(0)",
+    "  60 deg  (1052,  271)  ( 583,  150)",
+    "  60 deg  ( 941,    0)  ( 569,    0)",
+  ],
+  [
     "ros2-names",
     'rules = {"/cmd_vel": "cmd_vel"}',
     "/cmd_vel -> /cmd_vel\n~/status -> /robot_b/driver/status",

@@ -34,6 +34,7 @@ export const experiments = {
   "mujoco-mpc": () => import("./mjpc-sampling"),
   "mppi-rollout": () => import("./mj-rollout"),
   "ros2-names": () => import("./mj-names"),
+  "fisheye-lens": () => import("./mj-fisheye"),
   osqp: () => import("./mj-osqp"),
   "virtual-potential-fields": planning,
   "particle-filter": observations,

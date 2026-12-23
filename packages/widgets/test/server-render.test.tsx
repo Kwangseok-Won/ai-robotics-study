@@ -167,6 +167,9 @@ const WIDGETS: Record<string, () => Promise<ComponentType>> = {
     (await import("../src/constraint-types")).ConstraintTypes,
   ControlRates: async () => (await import("../src/control-rates")).ControlRates,
   FleetTraffic: async () => (await import("../src/fleet-traffic")).FleetTraffic,
+  LensCircle: async () => (await import("../src/lens-circle")).LensCircle,
+  RoomViews: async () => (await import("../src/room-views")).RoomViews,
+  MarsHorizon: async () => (await import("../src/mars-horizon")).MarsHorizon,
   HyperbolicDisks: async () =>
     (await import("../src/hyperbolic-disks")).HyperbolicDisks,
   VanishingPoint: async () =>

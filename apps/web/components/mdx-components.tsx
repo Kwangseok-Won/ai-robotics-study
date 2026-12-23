@@ -97,6 +97,9 @@ import { TwoRobots } from "@workspace/widgets/two-robots"
 import { NameSteps } from "@workspace/widgets/name-steps"
 import { FleetTraffic } from "@workspace/widgets/fleet-traffic"
 import { PackageNames } from "@workspace/widgets/package-names"
+import { LensCircle } from "@workspace/widgets/lens-circle"
+import { RoomViews } from "@workspace/widgets/room-views"
+import { MarsHorizon } from "@workspace/widgets/mars-horizon"
 import { LqrStateWeights } from "@workspace/widgets/lqr-state-weights"
 import { HyperbolicDisks } from "@workspace/widgets/hyperbolic-disks"
 import { VanishingPoint } from "@workspace/widgets/vanishing-point"
@@ -552,6 +555,21 @@ export const mdxComponents: MDXComponents = {
   PackageNames: () => (
     <div className="not-prose">
       <PackageNames />
+    </div>
+  ),
+  LensCircle: () => (
+    <div className="not-prose">
+      <LensCircle />
+    </div>
+  ),
+  RoomViews: () => (
+    <div className="not-prose">
+      <RoomViews />
+    </div>
+  ),
+  MarsHorizon: () => (
+    <div className="not-prose">
+      <MarsHorizon />
     </div>
   ),
   LqrStateWeights: () => (
