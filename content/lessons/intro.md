@@ -132,7 +132,7 @@ CesiumJS에서 **지구 전체**를 누르면 가상 작업장의 원점이 표�
 - [카트가 보이지 않으면 지나가도 될까요?](/lessons/opennav) · Open Navigation, CloudCompare, CVAT
 - [OSQP는 두 번째 명령을 왜 바꿀까요?](/lessons/osqp) · 이차계획, ADMM, 이동 한도와 끝 조건
 - [MuJoCo MPC는 왜 목표에서 더 먼 계획을 고를까요?](/lessons/mujoco-mpc) · Predictive Sampling, 보간, 물체가 밀린 뒤의 재계획
-- [자율주행차는 앞바퀴를 얼마나 돌릴까요?](/lessons/autoware) · Autoware, pure pursuit, 조향 지연, 마찰
+- [자율주행차는 앞바퀴를 얼마나 돌릴까요?](/lessons/autoware) · Autoware, Pure Pursuit, 조향 지연, 마찰
 - [라그랑주 역학으로 로봇 팔의 토크 구하기](/lessons/lagrangian-mechanics) · 운동에너지와 위치에너지, 코리올리 항, 작용
 - [해밀턴 역학으로 시뮬레이션의 에너지 확인하기](/lessons/hamiltonian-mechanics) · 에너지, 운동량, 오일러 적분, RK4
 - [오일러 경로와 해밀턴 경로로 순찰 길 정하기](/lessons/eulerian-path) · 중국인 우체부 문제, 신장 트리, 그레이 코드, 엔코더

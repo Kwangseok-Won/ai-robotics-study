@@ -129,7 +129,7 @@ export function SteeringArc() {
             id={`${id}-lookahead`}
             label={
               <>
-                전방 주시 거리 L<sub>d</sub>
+                전방주시거리 L<sub>d</sub>
               </>
             }
             value={lookahead}
@@ -179,7 +179,7 @@ export function SteeringArc() {
       <Legend
         items={[
           { tone: "tangent", label: "차가 따라갈 원호", shape: "line" },
-          { tone: "muted", label: "전방 주시 거리", shape: "dash" },
+          { tone: "muted", label: "전방주시거리", shape: "dash" },
           { tone: "force", label: "옆으로 벗어난 거리 y", shape: "line" },
         ]}
       />

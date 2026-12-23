@@ -492,7 +492,7 @@ export function StereoTriangles() {
             />
             <RangeField
               id={`${id}-baseline`}
-              label="baseline b"
+              label="기준선 b"
               value={baseline}
               {...STEREO_LIMITS.baseline}
               display={`${num(baseline)} m`}

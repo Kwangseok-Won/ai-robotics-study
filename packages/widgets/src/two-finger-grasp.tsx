@@ -65,14 +65,14 @@ const SUB_FONT = svgNum(0.8 * FONT)
 const SUB_SHIFT = svgNum(0.3 * FONT)
 /**
  * Half-sizes of the labels, for placing them: measured in Chromium (a Korean glyph
- * is about 1 em, "line of sight" 5.7 em), with room for wider fonts. An angle name
+ * is about 1 em), with room for wider fonts. An angle name
  * reaches lower than the others because of its lowered subscript.
  */
 const LABEL_HALF_HEIGHT = 0.6 * FONT
 const FINGER_NAME_HALF = 2 * FONT
 const ARC_NAME_HALF = 0.6 * FONT
 const ARC_NAME_HALF_HEIGHT = 0.8 * FONT
-const SIGHT_NAME_HALF = 3.15 * FONT
+const SIGHT_NAME_HALF = 1.65 * FONT
 const FORCE_NAME_HALF = 3.5 * FONT
 const CONE_LENGTH = 0.35
 const NORMAL_LENGTH = 0.22
@@ -425,7 +425,7 @@ function GraspView({
         textAnchor="middle"
         fontSize={FONT}
       >
-        line of sight
+        시야선
       </text>
       {forceName && (
         <text
@@ -905,7 +905,7 @@ export function TwoFingerGrasp() {
   let summary: string
   if (closure) {
     verdict =
-      "force closure입니다. 두 접촉점을 잇는 직선(line of sight)이 두 마찰 원뿔 안에 있습니다. 두 손가락이 서로 마주 누르는 힘이 충분히 크면 어떤 외부 렌치에도 버틸 수 있습니다."
+      "force closure입니다. 두 접촉점을 잇는 시야선(line of sight)이 두 마찰 원뿔 안에 있습니다. 두 손가락이 서로 마주 누르는 힘이 충분히 크면 어떤 외부 렌치에도 버틸 수 있습니다."
     summary = "두 각이 모두 α보다 작아서 force closure입니다."
   } else if (sight.requiredMu === Infinity) {
     verdict =
@@ -944,7 +944,7 @@ export function TwoFingerGrasp() {
             cone)입니다. 원뿔의 반각은 마찰각(friction angle) α = tan⁻¹ μ라서
             마찰 계수(friction coefficient) μ가 클수록 넓어집니다. 짧은 점선은
             법선력(normal force) 방향입니다. 긴 점선은 두 접촉점을 잇는
-            직선(line of sight)이고, β<sub>1</sub>, β<sub>2</sub>는 이 직선과
+            시야선(line of sight)이고, β<sub>1</sub>, β<sub>2</sub>는 이 직선과
             법선력 방향 사이의 각입니다. 두 각이 모두 α보다 작으면 force
             closure이고 긴 점선이 빨간색에서 초록색으로 바뀝니다. 이때 두 마찰
             원뿔로 어떤 렌치(wrench)도 만들 수 있습니다. force closure이면 식

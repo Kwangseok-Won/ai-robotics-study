@@ -101,7 +101,7 @@ function TopView({
   const seen = at([now.seen.x, now.seen.y])
   const readings = [
     ["시각", `${fmt(now.t, 1)}초`],
-    ["전방 주시 거리", `${fmt(now.lookahead)} m`],
+    ["전방주시거리", `${fmt(now.lookahead)} m`],
     ["조향 명령", degrees(now.command)],
     ["실제 앞바퀴", degrees(now.steer)],
     ["경로에서", `${side(now.error)} ${fmt(Math.abs(now.error))} m`],
@@ -241,7 +241,7 @@ function Sweep({
     <svg
       viewBox="0 0 324 160"
       role="img"
-      aria-label={`전방 주시 거리에 따른 가장 큰 벗어남. ${best.lookahead} m일 때 ${fmt(best.worst!)} m로 가장 작습니다.${lost ? ` ${lost.lookahead} m까지는 경로를 잃습니다.` : ""}`}
+      aria-label={`전방주시거리에 따른 가장 큰 벗어남. ${best.lookahead} m일 때 ${fmt(best.worst!)} m로 가장 작습니다.${lost ? ` ${lost.lookahead} m까지는 경로를 잃습니다.` : ""}`}
     >
       <text className="title" x="0" y="12">
         가장 크게 벗어난 거리 (m)
@@ -311,7 +311,7 @@ function Sweep({
         />
       )}
       <text className="tick" x="170" y="155" textAnchor="middle">
-        전방 주시 거리
+        전방주시거리
       </text>
       <style jsx>{`
         svg {
@@ -417,7 +417,7 @@ export function PursuitLab() {
       : `차선을 넘었습니다. ${side(inside - outside)}으로 ${fmt(worst)} m까지 벗어났습니다.`
 
   return (
-    <FrictionFigure label="전방 주시 거리와 경로 추종 실습">
+    <FrictionFigure label="전방주시거리와 경로 추종 실습">
       <RadioChoices
         name={`${id}-speed`}
         label="속력"
@@ -447,7 +447,7 @@ export function PursuitLab() {
       />
       <RangeField
         id={`${id}-lookahead`}
-        label="전방 주시 거리"
+        label="전방주시거리"
         value={rule ? now.lookahead : lookahead}
         min={SHORTEST}
         max={LOOKAHEAD_MAX}

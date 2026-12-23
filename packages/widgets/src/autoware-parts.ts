@@ -123,7 +123,7 @@ export const parts: Record<
     ],
   },
   perception: {
-    name: "인지",
+    name: "인식",
     english: "Perception",
     job: "주변의 차, 사람, 장애물, 신호등을 찾습니다.",
     page: "perception",

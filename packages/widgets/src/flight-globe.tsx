@@ -466,7 +466,7 @@ export function FlightGlobe() {
     },
     {
       key: "map",
-      title: "Mercator 지도: 어디서나 북쪽이 위",
+      title: "메르카토르 지도: 어디서나 북쪽이 위",
       at: onMap,
       height: MAP_HEIGHT,
       spots: route.mapNames,
