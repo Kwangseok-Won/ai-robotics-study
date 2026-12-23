@@ -19,7 +19,8 @@ it("uses lesson metadata and indexes a linked section by decoded slug", () => {
     expect(new URL(key).href).toBe(key)
     expect(entry.description ?? "").not.toMatch(/[|$<>\n]|\]\(/)
   }
-})
+  // Reads every lesson: 2 s alone, but more than the usual 5 s on a busy computer.
+}, 30_000)
 
 function sourceIndex(markdown: string) {
   const directory = mkdtempSync(join(tmpdir(), "preview-index-"))
