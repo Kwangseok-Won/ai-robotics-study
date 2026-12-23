@@ -271,6 +271,15 @@ it("indexes lesson prose, glossary tables, citations and example code", () => {
   )
   expect(pages.get("fisheye-lens#mars-horizon")?.text).toContain("Perseverance")
   expect(pages.get("fisheye-lens#eye-of-a-fish")?.text).toContain("스넬의 창")
+  expect(pages.get("reward-design#boat-race")?.text).toContain(
+    "보트는 다섯 바퀴를 돈 뒤"
+  )
+  expect(pages.get("reward-design#potential-shaping")?.text).toContain(
+    "같은 논문의 정리 1은 더 강한 사실을 증명합니다"
+  )
+  expect(pages.get("reward-design#fooled-camera")?.text).toContain(
+    "손은 허공을 쥐고 올라갑니다"
+  )
   expect(pages.get("#geolite")?.text).not.toContain("GeoLiteLookup")
   expect(pages.get("robot-digital-twin#views")?.text).toContain("Babylon.js")
   expect(pages.get("rviz-gazebo#laser-scan")?.text).toContain("angle_increment")

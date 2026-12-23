@@ -332,6 +332,8 @@ description: 수업을 만들 때 참고한 사이트를 도메인별로 모으�
 | [Hyperbolic partial differential equation](https://en.wikipedia.org/w/index.php?title=Hyperbolic_partial_differential_equation&oldid=1386255177)                               | 1386255177 (2026-11-17) | 열과 파동                       |
 | [Fisheye lens](https://en.wikipedia.org/w/index.php?title=Fisheye_lens&oldid=1386674936)                                                                                       | 1386674936 (2026-11-19) | 어안렌즈                        |
 | [Snell's window](https://en.wikipedia.org/w/index.php?title=Snell%27s_window&oldid=1354659429)                                                                                 | 1354659429 (2026-05-17) | 어안렌즈                        |
+| [Reward hacking](https://en.wikipedia.org/w/index.php?title=Reward_hacking&oldid=1381164044)                                                                                   | 1381164044 (2026-10-20) | 보상                            |
+| [Goodhart's law](https://en.wikipedia.org/w/index.php?title=Goodhart%27s_law&oldid=1391210554)                                                                                 | 1391210554 (2026-12-13) | 보상                            |
 
 - [MuJoCo 실습](/lessons/mujoco-wasm)의 _MuJoCo_ 문서는 2026년 12월 18일에 curl로 본문과 참고문헌을 끝까지 확인했습니다. [구조](https://en.wikipedia.org/w/index.php?title=MuJoCo&oldid=1391433616#Architecture)와 [수치 적분](https://en.wikipedia.org/w/index.php?title=MuJoCo&oldid=1391433616#Numerical_integration)을 참고했습니다. 요약 상자의 안정판 3.14.0은 이전 버전입니다. 실습은 공식 npm 배포본 4.2.0을 씁니다.
 - [극좌표 실습](/lessons/polar-coordinates)의 _Polar coordinate system_ 문서는 2026년 12월 18일에 curl로 받아 본문과 TeX 수식을 끝까지 검토했습니다. [변환 절](https://en.wikipedia.org/w/index.php?title=Polar_coordinate_system&oldid=1382008000#Converting_between_polar_and_Cartesian_coordinates)의 첫 문장에서 사인과 코사인의 순서가 바뀌었습니다. 바로 아래 식 $x=r\cos\varphi$, $y=r\sin\varphi$가 맞습니다. 면적 배율은 부호 있는 반지름까지 허용할 경우 $|r|$입니다. 미분기하 절의 $\cos\delta\approx1-\delta^2/2$는 2차 근사입니다. 속도와 반지름 방향의 단위 벡터를 외적하면 두 방향이 직교할 때만 크기가 1입니다.
@@ -614,7 +616,7 @@ Gilbert Strang과 Edwin Herman의 _Calculus Volume 3_에서 원통좌표와 구�
 - [CesiumJS의 npm 소개 페이지](https://www.npmjs.com/package/cesium)는 확인 화면(HTTP 403)을 돌려주었습니다. [공식 배포 기록](https://registry.npmjs.org/cesium/1.148.1)에서 버전 1.148.1과 Apache 2.0 라이선스를 확인했습니다. [npm 레지스트리](https://registry.npmjs.org/cesium)의 README는 [해당 버전의 원문](https://github.com/CesiumGS/cesium/blob/04544f78de646f72e4c1420523e7d79d7a8888fa/README.md)과 일치했습니다.
 - [Cartesian3.fromDegrees](https://cesium.com/learn/cesiumjs/ref-doc/Cartesian3.html#.fromDegrees)는 경도와 위도를 도 단위로, [WGS84 타원체](https://cesium.com/learn/cesiumjs/ref-doc/Ellipsoid.html#.WGS84) 표면에서 잰 높이를 미터 단위로 받습니다. [eastNorthUpToFixedFrame](https://cesium.com/learn/cesiumjs/ref-doc/Transforms.html#.eastNorthUpToFixedFrame)은 동쪽, 북쪽, 위쪽을 세 축으로 삼은 현장 좌표를 지구 고정 좌표로 바꾸는 행렬을 만듭니다. 위쪽은 타원체 표면에 수직인 방향입니다.
 
-- [3R 팔](/lessons/forward-kinematics-3r#spatial) 등 43개 수업과 [점검 로봇](/lessons/robot-digital-twin#views) 실습에서는 동경 127°, 북위 37°, WGS84 타원체 높이 0 m를 가상 작업장의 원점으로 정했습니다. 주황색으로 표시한 대상의 동쪽(E), 북쪽(N), 위쪽(U) 좌표는 미터 단위입니다. **지구 전체**에서 보이는 점은 작업장의 원점입니다.
+- [3R 팔](/lessons/forward-kinematics-3r#spatial) 등 44개 수업과 [점검 로봇](/lessons/robot-digital-twin#views) 실습에서는 동경 127°, 북위 37°, WGS84 타원체 높이 0 m를 가상 작업장의 원점으로 정했습니다. 주황색으로 표시한 대상의 동쪽(E), 북쪽(N), 위쪽(U) 좌표는 미터 단위입니다. **지구 전체**에서 보이는 점은 작업장의 원점입니다.
 
 ### pmndrs.github.io, rapier.rs, r3f.docs.pmnd.rs
 
@@ -754,6 +756,29 @@ Taylor Howell, Nimrod Gileadi, Saran Tunyasuvunakool, Kevin Zakka, Tom Erez, Yuv
 - 위의 arXiv 논문 세 편은 arXiv에 배포할 권리만 부여합니다. 그림을 다시 싣지 않고 식으로 계산해 그렸습니다.
 - [MuJoCo의 변경 기록](https://mujoco.readthedocs.io/en/stable/changelog.html): 4.1.0(2026년 12월 1일)에 어안 카메라가 들어왔습니다. [camera 요소의 설명](https://mujoco.readthedocs.io/en/stable/XMLreference.html#body-camera)은 계수가 모두 0이면 equidistant라고 적습니다. `camprojection` 센서가 어안 카메라를 받지 않는 것은 4.2.0에서 모델을 불러올 때 나오는 오류로 확인했습니다.
 
+### 보상을 잘못 정한 로봇
+
+학습자가 보낸 OpenAI의 글과 Hacker News의 토론에서 시작해 찾은 자료입니다. [보상 수업](/lessons/reward-design)에 썼습니다. 2026년 12월 23일에 curl로 받았습니다. PDF의 글은 PDFium으로 뽑았습니다.
+
+- openai.com: Jack Clark, Dario Amodei, [Faulty reward functions in the wild](https://openai.com/index/faulty-reward-functions/), 2016년 12월 21일. 끝까지 읽었습니다. 보트가 점수를 모은 방법과 보상을 고치는 세 가지 방향을 썼습니다. 게임의 화면과 영상은 싣지 않았습니다. 물길의 길이와 표적의 자리를 수업에서 정해 점수를 계산했습니다.
+- openai.com: [Learning from human preferences](https://openai.com/index/learning-from-human-preferences/), 2017년 6월 13일. 끝까지 읽었습니다. 카메라와 물건 사이에 손을 둔 로봇의 사례를 썼습니다. 같은 연구의 논문 [arXiv:1706.03741](https://arxiv.org/abs/1706.03741)은 초록만 읽었습니다.
+- news.ycombinator.com: [Faulty Reward Functions in the Wild의 토론](https://news.ycombinator.com/item?id=13233864), 2016년 12월 22일. [댓글을 돌려주는 API](https://hn.algolia.com/api/v1/items/13233864)로 댓글을 모두 읽었습니다. 같은 길로 얻는 점수를 점점 줄이자는 제안(armada651)을 실습 1의 선택지로 만들었습니다. 이 방법의 한계는 수업에서 계산했습니다.
+- Andrew Y. Ng, Daishi Harada, Stuart Russell, [Policy invariance under reward transformations](https://people.eecs.berkeley.edu/~russell/papers/icml99-shaping.pdf), ICML 1999. UC Berkeley의 PDF 10쪽을 부록까지 읽었습니다. Stanford 대학교에 있는 [같은 논문](https://ai.stanford.edu/~ang/papers/shaping-icml99.pdf)은 글꼴에 글자 대응표가 없어 글을 뽑을 수 없습니다.
+  - 수업에 쓴 곳: 2쪽의 자전거와 축구 로봇, 4쪽의 식 (2)와 정리 1, 6쪽의 격자 바닥, 7쪽 각주 4의 학습률과 탐험 비율입니다. 6쪽 그림 1(a)는 같은 설정으로 다시 학습해 그렸습니다.
+  - 수업에서 정한 값: 연습 한 번을 1,000걸음에서 멈춥니다. 논문은 한도를 적지 않았습니다. "가까워질 때만 더하기"의 3점과 학습률 0.2도 수업의 값입니다. 3점은 한 번 오갈 때 잃는 2점보다 크게 골랐습니다. 논문의 학습률 0.02에서는 연습 500번 안에 맴돌기가 드러나지 않습니다.
+  - 서로 다른 곳: 2쪽은 자전거가 아주 작은 원(tiny circles)을 그렸다고 적었습니다. 위키백과가 인용한 원래 논문은 반지름을 20\~50 m로 적었습니다. 수업에는 반지름을 적었습니다.
+- Richard S. Sutton, Andrew G. Barto, [Reinforcement Learning: An Introduction](https://web.archive.org/web/20250106205433if_/https://www.andrew.cmu.edu/course/10-703/textbook/BartoSutton.pdf) 2판, MIT Press, 2018년, CC BY-NC-ND 2.0. 카네기 멜런 대학교 10-703 강의가 공개한 548쪽 PDF입니다. 3.2절(53, 54쪽), 3.3절의 식 (3.8)(55쪽), 17.4절(469\~472쪽)을 읽었습니다. PDF 쪽은 책의 쪽에 22를 더합니다.
+  - 접속: 2026년 12월 23일에 www.andrew.cmu.edu가 학습자 PC에서 연결되지 않았습니다. 웹 보관소(web.archive.org)가 2025년 1월 6일에 저장한 같은 파일을 받았고, 수업의 링크도 보관본을 가리킵니다.
+  - 쓰지 않은 판: Stanford 대학교 PSYCH 209의 [읽기 자료](https://web.stanford.edu/class/psych209/Readings/SuttonBartoIPRLBook2ndEd.pdf)는 2판의 2014, 2015년 초고입니다. 쪽 번호가 다르고 17.4절이 없습니다.
+  - 이름이 다른 곳: 470쪽의 shaping은 쉬운 문제에서 어려운 문제로 보상을 차례로 바꾸는 방법입니다. Ng 외의 reward shaping은 처음부터 끝까지 같은 점수를 더하는 방법입니다.
+- Dario Amodei 외, [Concrete Problems in AI Safety](https://arxiv.org/abs/1606.06565v2), arXiv:1606.06565v2. 29쪽 가운데 2\~4쪽과 4절(7\~11쪽)을 읽었습니다. 7쪽의 청소 로봇과 10쪽의 여러 보상 함께 쓰기를 썼습니다.
+  - 표현의 출처: 8쪽이 굿하트의 법칙으로 인용한 문장은 굿하트가 1975년에 쓴 문장이 아닙니다. 위키백과에 따르면 널리 알려진 표현은 1997년에 Marilyn Strathern이 Keith Hoskin의 글을 인용하며 정리한 문장입니다.
+- Ivaylo Popov 외, [Data-efficient Deep Reinforcement Learning for Dexterous Manipulation](https://arxiv.org/abs/1704.03073v1), arXiv:1704.03073v1. 12쪽 가운데 1, 6, 7쪽을 읽었습니다. 7쪽의 표 1과 보상을 정하다 겪은 실패를 썼습니다.
+- OpenAI 외, [Solving Rubik's Cube with a Robot Hand](https://arxiv.org/abs/1910.07113v1), arXiv:1910.07113v1. LaTeX 원본으로 51쪽을 부록까지 읽었습니다. 이 수업에는 14쪽의 보상 세 가지만 썼습니다.
+- 영문 위키백과의 Reward hacking과 Goodhart's law를 끝까지 읽었습니다. 읽은 판은 위의 표에 있습니다. 자전거가 그린 원의 반지름과 법칙의 이름에 썼습니다.
+- [TT Lab 블로그의 글](https://ttlab.hopto.org/blog/ai-papers/2026-06-29-imitation-vs-reinforcement-learning-robots): 로봇의 모방학습과 강화학습을 다룬 2026년 6월 29일 글을 끝까지 읽었습니다. 희소 보상과 보상 해킹의 한국어 표기, 희소 보상으로 배우기 어려운 까닭에 썼습니다.
+- Modern Robotics에는 강화학습이 나오지 않습니다. 10.7절의 식 (10.7)과 10.8절의 비용 함수를 보상과 이어 설명했습니다. Modern Robotics PDF의 410, 412쪽입니다.
+
 ### OSQP와 이차계획법
 
 2026년 12월 21일에 [OSQP 수업](/lessons/osqp)의 식과 실험을 두 판에서 대조했습니다.
@@ -825,7 +850,7 @@ Carnegie Mellon University의 Robotics Institute입니다. 두 보고서를 2026
 ### numfocus.org
 
 - 2026년 12월 19일 [NumFOCUS의 후원 프로젝트 목록](https://numfocus.org/sponsored-projects)에서 NumPy와 GNU Octave를 확인했습니다. [NumPy 소개](https://numfocus.org/project/numpy)에서 2015년부터 후원을 받았다는 기록과 다차원 배열의 계산 기능을 확인했습니다. 두 페이지는 curl로 읽었으며 학기 구분이 없습니다.
-- 44개 수업의 Python 예제는 `import numpy as np`로 NumPy를 불러옵니다. [3R 팔](/lessons/forward-kinematics-3r#python)에서는 `np.cumsum`으로 joint 각도를 차례로 더해 각 링크의 방향을 구합니다. 같은 날 [Pyodide 314.0.8 배포본](https://registry.npmjs.org/pyodide/314.0.8)의 `pyodide-lock.json`에서 NumPy 2.4.6의 버전과 파일 검증값을 확인했습니다. 두 사이트 모두 [브라우저용 NumPy 파일](https://cdn.jsdelivr.net/pyodide/v314.0.8/full/numpy-2.4.6-cp314-cp314-pyemscripten_2026_0_wasm32.whl)을 함께 배포합니다.
+- 45개 수업의 Python 예제는 `import numpy as np`로 NumPy를 불러옵니다. [3R 팔](/lessons/forward-kinematics-3r#python)에서는 `np.cumsum`으로 joint 각도를 차례로 더해 각 링크의 방향을 구합니다. 같은 날 [Pyodide 314.0.8 배포본](https://registry.npmjs.org/pyodide/314.0.8)의 `pyodide-lock.json`에서 NumPy 2.4.6의 버전과 파일 검증값을 확인했습니다. 두 사이트 모두 [브라우저용 NumPy 파일](https://cdn.jsdelivr.net/pyodide/v314.0.8/full/numpy-2.4.6-cp314-cp314-pyemscripten_2026_0_wasm32.whl)을 함께 배포합니다.
 
 ### codemirror.net, code.haverbeke.berlin
 

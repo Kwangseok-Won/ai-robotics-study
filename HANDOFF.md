@@ -2,6 +2,23 @@
 
 마지막 갱신: 2026-12-23 KST. 작업자: Claude Code 클라우드 세션.
 
+## 보상을 잘못 정한 로봇 수업 (2026-12-23)
+
+96번에서 받은 자료로 보충 수업 [최고 점수를 받은 보트는 왜 결승선에 가지 않았을까요?](content/lessons/reward-design.mdx)를 만들었습니다. 표적에만 점수를 주는 보트 경주에서 보트는 결승선에 가지 않고 맴돕니다. 점수를 직접 고쳐 보고, 목적지에 가까워질 때 주는 점수가 로봇을 맴돌게 하는 까닭을 찾습니다. 사진의 점수에 속아 허공을 쥐는 로봇 손도 고칩니다.
+
+| 실습                                                      | 바꾸는 것                                                   | 볼 것                                                                                           |
+| --------------------------------------------------------- | ----------------------------------------------------------- | ----------------------------------------------------------------------------------------------- |
+| [보트 경주](packages/widgets/src/boat-race.tsx)           | 제한 시간, 결승선 점수, 1초마다 빼는 점수, 같은 표적의 점수 | 맴도는 보트는 120점, 완주한 보트는 100점입니다. 1초에 2.5점보다 많이 빼면 곧장 갑니다           |
+| [원을 도는 로봇](packages/widgets/src/circle-reward.tsx)  | 도움 점수의 규칙, 돈 각도, 원의 반지름                      | 가까워질 때만 더하면 한 바퀴에 2점이 쌓이고, 멀어질 때 빼면 0점입니다                           |
+| [언덕](packages/widgets/src/spatial-reward.ts)            | 돈 각도 120°, 180°, 360°                                    | 한 바퀴를 돌면 올라간 높이와 내려온 높이가 1.00 m로 같습니다                                    |
+| [길 가르치기](packages/widgets/src/reward-learning.tsx)   | 도움 점수, 학습률                                           | 학습률 0.2에서 가까워질 때만 더하면 마지막 20번이 평균 722걸음이고, 멀어질 때 빼면 26걸음입니다 |
+| [사진에 속은 로봇 손](packages/widgets/src/mj-reward.tsx) | 점수를 매기는 카메라의 수                                   | 카메라 한 대로는 40번 가운데 32번 허공을 쥐고, 두 대로는 40번 모두 블록을 들어 올립니다         |
+
+- 계산은 [reward-design.ts](packages/kinematics/src/reward-design.ts)에 있고 Octave 11.3.0의 값과 비교합니다. Octave는 보트를 1초씩 움직이고, 원을 잘게 나눠 걷고, 격자 바닥을 행렬로 풉니다. 학습은 같은 난수로 12번 연습한 결과를 비교합니다.
+- 1999년 논문의 그림 1(a)는 같은 설정으로 브라우저에서 다시 학습해 그립니다. 논문의 학습률 0.02에서는 잘못된 도움 점수의 문제가 연습 500번 안에 드러나지 않습니다. 그래서 0.2를 함께 비교합니다.
+- 게임의 화면과 논문의 그림은 싣지 않았습니다(87번). 물길의 길이와 표적의 자리는 수업에서 정했습니다.
+- Sutton과 Barto의 책은 CMU 서버가 PC에서 연결되지 않아 웹 보관소의 사본을 링크했습니다. 받은 방법과 읽은 쪽은 [참고 자료 명단](content/lessons/sources.md)에 있습니다.
+
 ## 어안렌즈와 화성의 지평선 수업 (2026-12-23)
 
 90번에서 받은 자료로 보충 수업 [로봇의 눈에는 왜 지평선이 휘어 보일까요?](content/lessons/fisheye-lens.mdx)를 만들었습니다. 화성 탐사 로봇 Perseverance가 보낸 사진에서 평평한 땅의 지평선이 활처럼 휘어 있습니다. 렌즈가 빛의 방향을 사진 속 자리로 바꾸는 식을 배우고, 사진 속 지평선으로 어떤 식이 쓰였는지 찾습니다. 그 식으로 로봇의 손이 컵을 찾아가게 합니다.
@@ -684,8 +701,22 @@ GNU Octave 9.4.0과 Scilab 2024.1.0의 실행 결과가 일치했습니다. 두 
     - 미분방정식: [Differential equation](https://en.wikipedia.org/wiki/Differential_equation), [Elliptic partial differential equation](https://en.wikipedia.org/wiki/Elliptic_partial_differential_equation), [Parabolic partial differential equation](https://en.wikipedia.org/wiki/Parabolic_partial_differential_equation), [Hyperbolic partial differential equation](https://en.wikipedia.org/wiki/Hyperbolic_partial_differential_equation), [Sine and cosine transforms](https://en.wikipedia.org/wiki/Sine_and_cosine_transforms)
 92. 85번의 수업과 91번의 수업 여덟 개를 PR로 main에 합치고 배포합니다. 81번에서 남은 실습 두 개도 함께 합칩니다. 학습자 원문: "PR 만들어 합치기".
 93. 학습자 PC에서 남은 확인 세 가지를 합니다(다음 단계 42, 46, 47번). 위험한 작업이 아니면 묻지 않고 진행합니다. 학습자 원문: "모든 세션, 모든 권한 확인에 대해서 dangerous를 제외하고 전부 자동 허가". 이어서 이 작업을 PR로 main에 합치고 배포합니다. 열린 이슈가 없으면 필요 없는 브랜치를 지웁니다. 학습자 원문: "pr - merge - 모든 issue close?d이면 필요 없는 branch는 삭제".
+94. 학습자가 OpenAI의 로봇 손 논문 "Solving Rubik's Cube with a Robot Hand"의 주소 네 개를 보냈습니다. 덧붙인 말은 없었습니다. 시뮬레이션에서 배운 정책을 실제 로봇으로 옮기는 수업으로 만듭니다.
+    - 주소: [arXiv:1910.07113](https://arxiv.org/abs/1910.07113), [OpenAI의 글](https://openai.com/index/solving-rubiks-cube/), [ResearchGate](https://www.researchgate.net/publication/336602546_Solving_Rubik%27s_Cube_with_a_Robot_Hand), [Hugging Face](https://huggingface.co/papers/1910.07113)
+95. 학습자가 `pdfinfo`의 설명서 주소 세 개를 보냈습니다. 덧붙인 말은 없었습니다. PDF 자료를 읽기 전에 쪽수와 링크를 확인하는 도구로 쓸 수 있는지 봅니다.
+    - 주소: [Debian testing](https://manpages.debian.org/testing/poppler-utils/pdfinfo.1.en.html), [Arch Linux](https://man.archlinux.org/man/pdfinfo.1.en), [linux.die.net](https://linux.die.net/man/1/pdfinfo)
+96. 학습자가 보상 함수를 잘못 정한 사례를 다룬 [OpenAI의 글](https://openai.com/index/faulty-reward-functions/)과 그 글을 두고 나눈 [Hacker News의 토론](https://news.ycombinator.com/item?id=13233864)을 보냈습니다. 덧붙인 말은 없었습니다. 로봇의 보상을 정하는 수업으로 만듭니다.
 
 ## 상태
+
+- 96번: 수업을 만들었습니다. 내용은 맨 위의 절에 있습니다. 작업 브랜치는 `hermes/reward-and-randomization`입니다.
+  - 자료: OpenAI의 글과 Hacker News의 댓글 17개를 끝까지 읽었습니다.
+  - 원문에서 찾은 차이: Ng 외의 논문은 자전거가 아주 작은 원을 그렸다고 적었지만, 위키백과가 인용한 원래 논문의 반지름은 20\~50 m입니다. Amodei 외의 논문이 굿하트의 법칙으로 인용한 문장은 1997년에 다른 사람이 정리한 표현입니다. 자세한 내용은 [자료 목록](content/lessons/sources.md)에 있습니다.
+
+- 95번: 설명서 세 편을 끝까지 읽었습니다. Debian과 Arch의 설명서는 같은 내용이고 linux.die.net은 옵션이 적은 옛 판입니다. PC에는 `pdfinfo`가 없고, 클라우드 환경에는 `scripts/cloud-setup.sh`가 pdftotext와 함께 설치합니다. 수업의 PDF 링크가 실제로 있는 쪽을 가리키는지 확인하는 데 쓸지 검토합니다.
+
+- 94번: 96번 다음에 `domain-randomization` 수업으로 만듭니다. 로봇 손의 보상이 두 수업을 잇습니다.
+  - 자료: 논문은 LaTeX 원본으로 51쪽을 부록까지 읽었습니다. OpenAI의 글도 끝까지 읽었습니다. ResearchGate는 403으로 막혔지만 같은 논문이 arXiv에 있습니다. Hugging Face의 쪽은 논문의 초록과 저자를 보여 줍니다.
 
 - 93번: 완료했습니다. 학습자 PC에서 남은 확인 세 가지를 했고 결과를 수업, 용어집, README.md에 반영했습니다. MoveIt 2 이미지로 CHOMP를 실행하는 일만 PC의 메모리가 모자라 남았습니다(46번).
   - PC 연결: 처음에는 PC에 세션 세 개를 만들어 맡겼습니다. 이 연결은 2026-12-23 15:50 KST부터 여러 번 끊겼습니다(`computer_unreachable`). 19:42 KST에는 학습자가 카드 두 장을 승인해서 클라우드 세션이 PC의 `opt` 폴더를 직접 연결했습니다. 18번과 30번에서 되지 않던 방법입니다. PC가 절전 모드로 들어가면 연결이 끊기고, 깨어나면 다시 이어집니다. 사용법과 제한은 README.md 4.4절에 적었습니다. PC의 저장소와 설정은 바꾸지 않았습니다.
@@ -737,10 +768,10 @@ GNU Octave 9.4.0과 Scilab 2024.1.0의 실행 결과가 일치했습니다. 두 
   - 확인(2026-12-23 14:35 KST): `main`의 MPPI 수업과 ROS 2 이름 수업을 브랜치에 받은 뒤 다시 검사했습니다. 수업은 모두 43개입니다. 85번의 `manipulation`과 이 요청의 수업 여덟 개는 그 두 수업 다음에 옵니다. 두 사이트를 GitHub Pages와 같은 설정으로 빌드해 새 수업과 바뀐 수업을 390 px과 1280 px, 밝은 화면과 어두운 화면으로 열었습니다. 가로로 넘치는 쪽, 콘솔 오류, 끊긴 링크가 없습니다. 2차 수업 네 개는 Python, MuJoCo, Babylon.js, CesiumJS도 두 사이트에서 실행했습니다.
   - 번호: 같은 날 다른 세션이 86번부터 90번까지를 먼저 `main`에 적었습니다. 그래서 이 요청을 91번으로 바꿨습니다. 브랜치의 앞선 커밋 메시지에는 86번으로 남아 있습니다.
 
-- 90번: 수업을 만들었습니다. 내용은 맨 위의 절에 있습니다. 작업 브랜치는 `hermes/fisheye`입니다. 학습자가 2026-12-23에 88번처럼 PR로 main에 합치고 배포하라고 골랐습니다. 합친 시각과 배포 결과는 GitHub의 PR과 Actions 화면에 남습니다.
+- 90번: 수업을 만들었습니다. 내용은 "어안렌즈와 화성의 지평선 수업" 절에 있습니다. PR #82로 2026-12-23 16:53 KST에 main에 합쳤고, 배포는 16:59에 끝났습니다. 합치기 전에 두 사이트의 화면을 여덟 가지 조건으로 확인했습니다. 배포된 두 사이트는 휴대폰 너비에서 확인했습니다. 완료했습니다.
   - 원문에서 찾은 차이: 조사 논문은 어안렌즈라는 이름이 1908년에 생겼다고 적었지만 우드의 논문은 1906년에 나왔습니다. 카메라 논문은 Hazcam의 대각선 화각을 172°와 173°로 다르게 적었습니다. 자세한 내용은 [자료 목록](content/lessons/sources.md)에 있습니다.
 
-- 89번: 검토했고 설치하지 않습니다. 두 사이트가 브라우저에서 받는 데이터는 배포할 때 만든 수업 검색 색인 하나이고, 한 번 받아 계속 씁니다. 서버에서 바뀌는 로봇의 상태나 학습 기록을 여러 화면에 보여 줄 때 도입합니다. 이유는 [README](README.md)의 Ky 설명 아래에 적었습니다. 90번과 같은 PR로 합칩니다.
+- 89번: 검토했고 설치하지 않습니다. 두 사이트가 브라우저에서 받는 데이터는 배포할 때 만든 수업 검색 색인 하나이고, 한 번 받아 계속 씁니다. 서버에서 바뀌는 로봇의 상태나 학습 기록을 여러 화면에 보여 줄 때 도입합니다. 이유는 [README](README.md)의 Ky 설명 아래에 적었습니다. 90번과 같은 PR로 합쳤습니다. 완료했습니다.
 
 - 88번: 수업을 만들었습니다. 내용은 "ROS 2의 이름 수업" 절에 있습니다. PR #80으로 2026-12-23 14:18 KST에 main에 합쳤고, 배포는 14:22에 끝났습니다. 배포된 두 사이트에서 휴대폰과 PC 너비, 밝은 화면과 어두운 화면으로 실습을 따라 해 본문의 숫자와 같은 것을 확인했습니다. 완료했습니다.
   - 자료: 설계 문서 세 편과 REP 144, JMU 실습, 논문 arXiv:2607.01304의 본문 26쪽을 끝까지 읽었습니다. `www.ros.org`의 REP 144는 사람인지 확인하는 화면을 보여 주므로, 같은 글을 `reps.openrobotics.org`에서 읽었습니다. JMU 실습은 더 최근인 2023년 가을 학기판을 인용했습니다.
