@@ -683,8 +683,19 @@ GNU Octave 9.4.0과 Scilab 2024.1.0의 실행 결과가 일치했습니다. 두 
     - 역함수, 미분, 행렬, 적분: [Inverse trigonometric functions](https://en.wikipedia.org/wiki/Inverse_trigonometric_functions), [Differentiation of trigonometric functions](https://en.wikipedia.org/wiki/Differentiation_of_trigonometric_functions), [Trigonometric functions of matrices](https://en.wikipedia.org/wiki/Trigonometric_functions_of_matrices), [Trigonometric integral](https://en.wikipedia.org/wiki/Trigonometric_integral)
     - 미분방정식: [Differential equation](https://en.wikipedia.org/wiki/Differential_equation), [Elliptic partial differential equation](https://en.wikipedia.org/wiki/Elliptic_partial_differential_equation), [Parabolic partial differential equation](https://en.wikipedia.org/wiki/Parabolic_partial_differential_equation), [Hyperbolic partial differential equation](https://en.wikipedia.org/wiki/Hyperbolic_partial_differential_equation), [Sine and cosine transforms](https://en.wikipedia.org/wiki/Sine_and_cosine_transforms)
 92. 85번의 수업과 91번의 수업 여덟 개를 PR로 main에 합치고 배포합니다. 81번에서 남은 실습 두 개도 함께 합칩니다. 학습자 원문: "PR 만들어 합치기".
+93. 학습자가 OpenAI의 로봇 손 논문 "Solving Rubik's Cube with a Robot Hand"의 주소 네 개를 보냈습니다. 덧붙인 말은 없었습니다. 시뮬레이션에서 배운 정책을 실제 로봇으로 옮기는 수업으로 만듭니다. 93번은 `claude/keen-davinci-l8if32` 브랜치의 세션이 먼저 썼습니다.
+    - 주소: [arXiv:1910.07113](https://arxiv.org/abs/1910.07113), [OpenAI의 글](https://openai.com/index/solving-rubiks-cube/), [ResearchGate](https://www.researchgate.net/publication/336602546_Solving_Rubik%27s_Cube_with_a_Robot_Hand), [Hugging Face](https://huggingface.co/papers/1910.07113)
+94. 학습자가 `pdfinfo`의 설명서 주소 세 개를 보냈습니다. 덧붙인 말은 없었습니다. PDF 자료를 읽기 전에 쪽수와 링크를 확인하는 도구로 쓸 수 있는지 봅니다.
+    - 주소: [Debian testing](https://manpages.debian.org/testing/poppler-utils/pdfinfo.1.en.html), [Arch Linux](https://man.archlinux.org/man/pdfinfo.1.en), [linux.die.net](https://linux.die.net/man/1/pdfinfo)
+95. 학습자가 보상 함수를 잘못 정한 사례를 다룬 [OpenAI의 글](https://openai.com/index/faulty-reward-functions/)과 그 글을 두고 나눈 [Hacker News의 토론](https://news.ycombinator.com/item?id=13233864)을 보냈습니다. 덧붙인 말은 없었습니다. 로봇의 보상을 정하는 수업으로 만듭니다.
 
 ## 상태
+
+- 94번과 96번: 수업 두 개를 만들고 있습니다. 작업 브랜치는 `hermes/reward-and-randomization`입니다.
+  - 자료: 논문은 LaTeX 원본으로 51쪽을 부록까지 읽었습니다. OpenAI의 글 두 편과 Hacker News의 댓글 17개도 끝까지 읽었습니다. ResearchGate는 403으로 막혔지만 같은 논문이 arXiv에 있습니다. Hugging Face의 쪽은 논문의 초록과 저자를 보여 줍니다.
+  - 순서: 96번의 `reward-design`을 먼저 만들고, 94번의 `domain-randomization`을 이어서 만듭니다. 로봇 손의 보상이 두 수업을 잇습니다.
+
+- 95번: 설명서 세 편을 끝까지 읽었습니다. Debian과 Arch의 설명서는 같은 내용이고, linux.die.net의 설명서는 옛 판이라 옵션이 적습니다. 이 PC에는 `pdfinfo`가 없습니다.
 
 - 92번: 85번, 91번과 81번의 남은 실습을 PR로 `main`에 합칩니다. 앞의 PR처럼 병합 커밋을 씁니다. 합친 시각과 배포 결과는 GitHub의 PR과 Actions 화면에 남습니다. 교실에서 노트북을 켜는 2026-12-24 10:00 KST 전에 배포합니다.
   - 합치기 전 검토: 에이전트 다섯이 공유 코드, 빌드와 용량, 기록, `main`과의 병합, 수업 사이의 이동을 나눠서 검토했습니다. 합치기를 막는 문제는 없었습니다.
