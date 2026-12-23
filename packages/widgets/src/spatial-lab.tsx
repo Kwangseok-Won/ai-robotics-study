@@ -11,6 +11,7 @@ import { routes } from "./spatial-routes"
 import { flow } from "./spatial-flow"
 import { chomp } from "./spatial-chomp"
 import { names } from "./spatial-names"
+import { fisheye } from "./spatial-fisheye"
 import { rollout } from "./spatial-rollout"
 import { manipulation } from "./spatial-manipulation"
 import { triangles } from "./spatial-triangles"
@@ -47,6 +48,7 @@ const experiments = {
   "great-circle": globe,
   vibration: modes,
   "heat-and-waves": pulse,
+  "fisheye-lens": fisheye,
 }
 export type SpatialLesson = keyof typeof experiments
 

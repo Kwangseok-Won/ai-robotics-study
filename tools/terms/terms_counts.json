@@ -6863,6 +6863,199 @@
     ]
    }
   },
-  "serpentine robot": {}
+  "serpentine robot": {},
+  "fisheye lens": {
+   "fish-eye": {
+    "total": 5,
+    "by_source": {
+     "jinyongjeong-blog": 5
+    },
+    "examples": [
+     "https://jinyongjeong.github.io/2020/06/19/SLAM-Opencv-Camera-model-%EC%A0%95%EB%A6%AC/",
+     "https://jinyongjeong.github.io/2020/06/15/Camera_and_distortion_model/"
+    ]
+   },
+   "어안렌즈": {
+    "total": 1,
+    "by_source": {
+     "jinyongjeong-blog": 1
+    },
+    "examples": [
+     "https://jinyongjeong.github.io/2020/06/15/Camera_and_distortion_model/"
+    ]
+   }
+  },
+  "pinhole camera": {
+   "핀홀": {
+    "total": 10,
+    "by_source": {
+     "jinyongjeong-blog": 9,
+     "techrraforming": 1
+    },
+    "examples": [
+     "https://jinyongjeong.github.io/2020/06/19/SLAM-Opencv-Camera-model-%EC%A0%95%EB%A6%AC/",
+     "https://jinyongjeong.github.io/2020/06/15/Camera_and_distortion_model/"
+    ]
+   },
+   "바늘구멍": {
+    "total": 1,
+    "by_source": {
+     "robot-sw-engineer-exam": 1
+    },
+    "examples": [
+     "https://wikidocs.net/475926"
+    ]
+   },
+   "pin-hole": {
+    "total": 1,
+    "by_source": {
+     "jinyongjeong-blog": 1
+    },
+    "examples": [
+     "https://jinyongjeong.github.io/2020/06/15/Camera_and_distortion_model/"
+    ]
+   }
+  },
+  "field of view": {
+   "화각": {
+    "total": 7,
+    "by_source": {
+     "jinyongjeong-blog": 7
+    },
+    "examples": [
+     "https://jinyongjeong.github.io/2020/06/19/SLAM-Opencv-Camera-model-%EC%A0%95%EB%A6%AC/",
+     "https://jinyongjeong.github.io/2020/06/15/Camera_and_distortion_model/"
+    ]
+   },
+   "FOV": {
+    "total": 3,
+    "by_source": {
+     "dl-computer-vision": 1,
+     "robotics-tag": 1,
+     "jinyongjeong-blog": 1
+    },
+    "examples": [
+     "https://wikidocs.net/148875",
+     "https://ttlab.hopto.org/blog/culture/2026-04-15-tech-landscape-2026-llm-agents-physical-ai-robotics-bci-quantum-ar-vr-crispr-energy-governance-deep-dive-guide-2025"
+    ]
+   }
+  },
+  "pixel": {
+   "픽셀": {
+    "total": 138,
+    "by_source": {
+     "robot-sw-engineer-exam": 11,
+     "dl-computer-vision": 39,
+     "python-ecosystem": 26,
+     "dl-bible-representation-learning": 33,
+     "robotics-tag": 22,
+     "jinyongjeong-blog": 6,
+     "techrraforming": 1
+    },
+    "examples": [
+     "https://wikidocs.net/475919",
+     "https://wikidocs.net/475952"
+    ]
+   },
+   "pixel": {
+    "total": 126,
+    "by_source": {
+     "dl-computer-vision": 26,
+     "python-ecosystem": 6,
+     "dl-bible-representation-learning": 73,
+     "jinyongjeong-blog": 21
+    },
+    "examples": [
+     "https://wikidocs.net/135874",
+     "https://wikidocs.net/147359"
+    ]
+   },
+   "화소": {
+    "total": 2,
+    "by_source": {
+     "robot-sw-engineer-exam": 2
+    },
+    "examples": [
+     "https://wikidocs.net/475915"
+    ]
+   }
+  },
+  "focal length": {
+   "초점거리": {
+    "total": 5,
+    "by_source": {
+     "robot-sw-engineer-exam": 2,
+     "robotics-tag": 2,
+     "jinyongjeong-blog": 1
+    },
+    "examples": [
+     "https://wikidocs.net/475926",
+     "https://ttlab.hopto.org/blog/ai-papers/2026-06-29-robot-perception-3d-slam"
+    ]
+   },
+   "focal length": {
+    "total": 5,
+    "by_source": {
+     "jinyongjeong-blog": 5
+    },
+    "examples": [
+     "https://jinyongjeong.github.io/2020/06/19/SLAM-Opencv-Camera-model-%EC%A0%95%EB%A6%AC/",
+     "https://jinyongjeong.github.io/2020/06/15/Camera_and_distortion_model/"
+    ]
+   }
+  },
+  "calibration": {
+   "캘리브레이션": {
+    "total": 21,
+    "by_source": {
+     "robotics-tag": 13,
+     "techrraforming": 8
+    },
+    "examples": [
+     "https://ttlab.hopto.org/blog/ai-papers/2026-06-29-robot-perception-3d-slam",
+     "https://ttlab.hopto.org/blog/culture/2026-05-16-ros2-robotics-stack-2026-jazzy-kilted-gazebo-moveit-isaac-sim-drake-foxglove-nav2-deep-dive"
+    ]
+   },
+   "calibration": {
+    "total": 7,
+    "by_source": {
+     "robot-sw-engineer-exam": 1,
+     "dl-bible-representation-learning": 1,
+     "jinyongjeong-blog": 4,
+     "techrraforming": 1
+    },
+    "examples": [
+     "https://wikidocs.net/475923",
+     "https://wikidocs.net/350806"
+    ]
+   }
+  },
+  "lens distortion": {
+   "distortion": {
+    "total": 57,
+    "by_source": {
+     "dl-bible-representation-learning": 3,
+     "jinyongjeong-blog": 54
+    },
+    "examples": [
+     "https://wikidocs.net/237894",
+     "https://wikidocs.net/350806"
+    ]
+   },
+   "왜곡": {
+    "total": 19,
+    "by_source": {
+     "python-ecosystem": 2,
+     "dl-computer-vision": 2,
+     "robotics-tag": 6,
+     "jinyongjeong-blog": 8,
+     "techrraforming": 1
+    },
+    "examples": [
+     "https://wikidocs.net/229245",
+     "https://wikidocs.net/148633"
+    ]
+   }
+  }
  }
 }

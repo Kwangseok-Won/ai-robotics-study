@@ -464,6 +464,13 @@ CANDIDATES = {
     "payload": ["페이로드", "가반하중", "가반 하중", "적재물", "탑재물", "payload"],
     "flexible link": ["유연 링크", "유연 로봇", "유연한 링크", "유연성", "flexible"],
     "serpentine robot": ["뱀 로봇", "뱀로봇", "뱀형 로봇", "snake robot"],
+    "fisheye lens": ["어안 렌즈", "어안렌즈", "fisheye", "fish-eye"],
+    "pinhole camera": ["핀홀", "바늘구멍", "pinhole", "pin-hole", "pin hole"],
+    "field of view": ["화각", "시야각", "FOV", "field of view"],
+    "pixel": ["픽셀", "화소", "pixel"],
+    "focal length": ["초점 거리", "초점거리", "focal length"],
+    "calibration": ["캘리브레이션", "calibration"],
+    "lens distortion": ["왜곡", "distortion"],
     # 작업 공간 may render either task space or workspace (Modern Robotics 2.5). The "task space"
     # row counts it; read that row next to the "workspace" row instead of adding a row that
     # counts the same strings again.

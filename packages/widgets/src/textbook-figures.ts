@@ -18,6 +18,7 @@ import figure311 from "./modern-robotics/figure-3-11.webp"
 import figure312 from "./modern-robotics/figure-3-12.webp"
 import figure316 from "./modern-robotics/figure-3-16.webp"
 import figure320 from "./modern-robotics/figure-3-20.webp"
+import figure331 from "./modern-robotics/figure-3-31.webp"
 import figure41 from "./modern-robotics/figure-4-1.webp"
 import figure412 from "./modern-robotics/figure-4-12.webp"
 import figure51 from "./modern-robotics/figure-5-1.webp"
@@ -81,6 +82,7 @@ import librePolarNegative from "./reference-figures/libre-polar-negative.png"
 import librePolarConversion from "./reference-figures/libre-polar-conversion.png"
 import wikiMahalanobis from "./reference-figures/wiki-mahalanobis.png"
 import wikiPinhole from "./reference-figures/wiki-pinhole.webp"
+import marsHazcam from "./reference-figures/pia24430.webp"
 import wikiEpipolar from "./reference-figures/wiki-epipolar.webp"
 
 export interface FigureEntry {
@@ -234,6 +236,14 @@ export const figures = {
       width: 1128,
       height: 1028,
       alt: "고정 좌표계 {s}에서 좌표계 {b}가 점 q를 중심으로 θ만큼 회전해 {c}로 옮겨갑니다.",
+    },
+  ]),
+  "3.31": modernRobotics("그림 3.31", 129, [
+    {
+      image: figure331,
+      width: 1222,
+      height: 1246,
+      alt: "로봇의 손에 카메라 좌표계 {c}와 손끝 좌표계 {t}가 붙어 있습니다. 손이 자세 1에서 자세 2로 움직여도 두 좌표계 사이의 변환 X는 그대로입니다.",
     },
   ]),
   "4.1": modernRobotics("그림 4.1", 138, [
@@ -1215,6 +1225,26 @@ export const figures = {
         width: 2603,
         height: 1721,
         alt: "가로축은 기온, 세로축은 강수량입니다. 표본 평균과 공분산으로 그린 보라색 타원은 오른쪽 위로 길게 기울고, 청록색 MCD 타원과 주황색 MVE 타원은 점이 모인 아래쪽에서 오른쪽 아래로 기웁니다. 실선, 파선, 점선은 각각 누적 확률 30%, 60%, 90%에 해당합니다.",
+      },
+    ],
+  },
+  pia24430: {
+    authors: "NASA/JPL-Caltech",
+    title: "Perseverance’s First Full-Color Look at Mars",
+    publication: "PIA24430, 2021",
+    href: "https://science.nasa.gov/photojournal/perseverances-first-full-color-look-at-mars/",
+    label: "앞쪽 Hazcam이 착륙한 뒤 처음 보낸 고해상도 컬러 사진",
+    license: {
+      name: "NASA 이미지 사용 안내",
+      href: "https://www.nasa.gov/nasa-brand-center/images-and-media/",
+    },
+    note: "원본 JPEG를 WebP로 변환했습니다.",
+    panels: [
+      {
+        image: marsHazcam,
+        width: 1280,
+        height: 960,
+        alt: "화성의 돌밭과 로봇의 그림자. 지평선이 가운데가 솟은 활 모양으로 휘어 있고, 왼쪽 아래에 로봇의 바퀴가 보입니다.",
       },
     ],
   },

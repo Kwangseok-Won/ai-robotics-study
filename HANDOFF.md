@@ -1,6 +1,22 @@
 # HANDOFF
 
-마지막 갱신: 2026-12-23 KST. 작업자: Claude Code 클라우드 세션.
+마지막 갱신: 2026-12-23 KST. 작업자: 학습자 PC의 Hermes 세션.
+
+## 어안렌즈와 화성의 지평선 수업 (2026-12-23)
+
+90번에서 받은 자료로 보충 수업 [로봇의 눈에는 왜 지평선이 휘어 보일까요?](content/lessons/fisheye-lens.mdx)를 만들었습니다. 화성 탐사 로봇 Perseverance가 보낸 사진에서 평평한 땅의 지평선이 활처럼 휘어 있습니다. 렌즈가 빛의 방향을 사진 속 자리로 바꾸는 식을 배우고, 사진 속 지평선으로 어떤 식이 쓰였는지 찾습니다. 그 식으로 로봇의 손이 컵을 찾아가게 합니다.
+
+| 실습                                                            | 바꾸는 것                        | 볼 것                                                                           |
+| --------------------------------------------------------------- | -------------------------------- | ------------------------------------------------------------------------------- |
+| [빛 한 줄기](packages/widgets/src/lens-circle.tsx)              | 빛의 방향, 어안렌즈의 식 네 가지 | 80°의 빛은 핀홀 사진에서 5.67 f, 어안 사진에서 1.40 f 떨어진 곳에 찍힙니다      |
+| [같은 복도](packages/widgets/src/room-views.tsx)                | 화각                             | 155°에서 4 m 앞 상자의 너비는 핀홀 사진의 2.8%, 어안 사진의 9.2%입니다          |
+| [숙인 카메라의 지평선](packages/widgets/src/spatial-fisheye.ts) | 카메라를 숙인 각도 0°, 28°, 45°  | 핀홀 사진의 지평선은 곧고, 어안 사진의 지평선은 많이 숙일수록 더 휩니다         |
+| [화성의 지평선](packages/widgets/src/mars-horizon.tsx)          | 렌즈의 식, 숙인 각도, 기운 각도  | $r=f\theta$는 평균 1.0픽셀까지 맞고, 핀홀 식은 13.0픽셀보다 가까워지지 않습니다 |
+| [손에 단 카메라](packages/widgets/src/mj-fisheye.tsx)           | 카메라와 식, 손의 자리           | 어안 사진을 핀홀 식으로 읽으면 컵까지 15.5 cm를 남기고 멈춥니다                 |
+
+- 계산은 [fisheye.ts](packages/kinematics/src/fisheye.ts)에 있고 Octave 11.3.0의 값과 비교합니다. 지평선의 점 94개는 [find_horizon.py](tools/fisheye/find_horizon.py)가 NASA의 사진에서 찾았습니다. 카메라 논문에는 렌즈의 식이 없어서, 논문의 화각과 픽셀 간격으로도 $r=f\theta$를 확인했습니다.
+- 화성 사진은 NASA의 이미지 사용 안내에 따라 출처를 적고 실었습니다. 논문 세 편의 그림은 다시 실을 수 없어서 식으로 계산해 새로 그렸습니다(87번).
+- MuJoCo의 `camprojection` 센서는 4.2.0에서 어안 카메라를 받지 않습니다. 핀홀 사진의 픽셀은 센서로 재고, 어안 사진의 픽셀은 컵의 위치로 계산합니다. 센서가 어안 카메라를 받게 되면 [mj-fisheye.test.ts](packages/widgets/test/mj-fisheye.test.ts)의 시험이 알려 줍니다.
 
 ## ROS 2의 이름 수업 (2026-12-23)
 
@@ -699,11 +715,12 @@ GNU Octave 9.4.0과 Scilab 2024.1.0의 실행 결과가 일치했습니다. 두 
   - 확인(2026-12-23 14:35 KST): `main`의 MPPI 수업과 ROS 2 이름 수업을 브랜치에 받은 뒤 다시 검사했습니다. 수업은 모두 43개입니다. 85번의 `manipulation`과 이 요청의 수업 여덟 개는 그 두 수업 다음에 옵니다. 두 사이트를 GitHub Pages와 같은 설정으로 빌드해 새 수업과 바뀐 수업을 390 px과 1280 px, 밝은 화면과 어두운 화면으로 열었습니다. 가로로 넘치는 쪽, 콘솔 오류, 끊긴 링크가 없습니다. 2차 수업 네 개는 Python, MuJoCo, Babylon.js, CesiumJS도 두 사이트에서 실행했습니다.
   - 번호: 같은 날 다른 세션이 86번부터 90번까지를 먼저 `main`에 적었습니다. 그래서 이 요청을 91번으로 바꿨습니다. 브랜치의 앞선 커밋 메시지에는 86번으로 남아 있습니다.
 
-- 90번: 원문(2026년 11월 19일판)을 끝까지 읽었습니다. 88번 수업 다음에 진행합니다.
+- 90번: 수업을 만들었습니다. 내용은 맨 위의 절에 있습니다. 작업 브랜치는 `hermes/fisheye`입니다. 학습자가 2026-12-23에 88번처럼 PR로 main에 합치고 배포하라고 골랐습니다. 합친 시각과 배포 결과는 GitHub의 PR과 Actions 화면에 남습니다.
+  - 원문에서 찾은 차이: 조사 논문은 어안렌즈라는 이름이 1908년에 생겼다고 적었지만 우드의 논문은 1906년에 나왔습니다. 카메라 논문은 Hazcam의 대각선 화각을 172°와 173°로 다르게 적었습니다. 자세한 내용은 [자료 목록](content/lessons/sources.md)에 있습니다.
 
-- 89번: 문서의 첫 쪽을 받았습니다. 두 사이트가 서버에서 데이터를 가져오는 곳을 찾아 쓸 곳이 있는지 정합니다.
+- 89번: 검토했고 설치하지 않습니다. 두 사이트가 브라우저에서 받는 데이터는 배포할 때 만든 수업 검색 색인 하나이고, 한 번 받아 계속 씁니다. 서버에서 바뀌는 로봇의 상태나 학습 기록을 여러 화면에 보여 줄 때 도입합니다. 이유는 [README](README.md)의 Ky 설명 아래에 적었습니다. 90번과 같은 PR로 합칩니다.
 
-- 88번: 수업을 만들었습니다. 내용은 맨 위의 절에 있습니다. PR #80으로 2026-12-23 14:18 KST에 main에 합쳤고, 배포는 14:22에 끝났습니다.
+- 88번: 수업을 만들었습니다. 내용은 "ROS 2의 이름 수업" 절에 있습니다. PR #80으로 2026-12-23 14:18 KST에 main에 합쳤고, 배포는 14:22에 끝났습니다. 배포된 두 사이트에서 휴대폰과 PC 너비, 밝은 화면과 어두운 화면으로 실습을 따라 해 본문의 숫자와 같은 것을 확인했습니다. 완료했습니다.
   - 자료: 설계 문서 세 편과 REP 144, JMU 실습, 논문 arXiv:2607.01304의 본문 26쪽을 끝까지 읽었습니다. `www.ros.org`의 REP 144는 사람인지 확인하는 화면을 보여 주므로, 같은 글을 `reps.openrobotics.org`에서 읽었습니다. JMU 실습은 더 최근인 2023년 가을 학기판을 인용했습니다.
   - 원문과 실제가 다른 곳: 설계 문서가 금지한 `foo__bar`는 토픽으로 만들어지고, 설계 문서가 설명한 `*`는 Lyrical에서 쓸 수 없습니다. 조사 논문은 로봇이 20대 이상이면 한 번에 모두에게 보낼 수 없다고 적었지만, 논문이 함께 인용한 실험에서는 공유기의 속도를 바꾸면 잘 전달됐습니다. 자세한 내용은 [자료 목록](content/lessons/sources.md)에 있습니다.
 
@@ -1308,7 +1325,7 @@ GNU Octave 9.4.0과 Scilab 2024.1.0의 실행 결과가 일치했습니다. 두 
 11. 20번에서 영어로 둔 용어의 한국어 표기를 PC에서 셉니다(9번과 함께 합니다). 후보는 eigenvalue, eigenvector, characteristic polynomial, dot product, orthonormal set, orthogonal projection, least squares, linear transformation, composition, similar, diagonalizable, right-hand rule, configuration space, workspace, Lagrange multiplier, symmetric, positive definite, inverse dynamics, torque, scale factor입니다. 고른 표기는 용어집에 넣고 수업의 영어 표기를 바꿉니다.
 12. 20번 자료에서 확인하지 않은 오류 후보(ILA의 다른 예제, Erdman 교재의 답, 8.286 노트 5의 13쪽 문장과 식 (5.78) 등)는 그 부분을 수업에 쓸 때 다시 확인합니다.
 13. 완료했습니다. 24번에서 20번부터 24번까지를 PR #3(https://github.com/Kwangseok-Won/ai-robotics-study/pull/3)으로 main에 합쳤습니다. Pages workflow의 결과와 온라인 확인은 24번 상태에 적습니다.
-14. 21번에서 쓴 용어의 한국어 표기를 PC에서 셉니다(9번, 11번과 함께 합니다). "컴퓨터 비전"은 용어 규칙 자료 CV(WikiDocs 책 6651)의 제목에 쓰이지만 횟수는 아직 세지 않았습니다. "로봇 비전"도 셉니다. 영어로 둔 후보는 image, pixel, feature, corresponding points, epipolar line, epipole, fundamental matrix, essential matrix, camera matrix, extrinsic parameters, intrinsic parameters, focal length, pose estimation, rank, singular value, null space, homogeneous coordinates, pooling, fully connected layer, inference, fine-tuning, outlier, invertible, residual입니다. 25번의 수업 3에서 더 생긴 후보는 optical axis, principal point, image plane, virtual image plane, normalized image coordinates, pinhole camera model, camera calibration, camera resectioning, ray, skew, disparity, baseline, epipolar geometry, Perspective-n-Point, RANSAC, camera center, radial distortion, tangential distortion입니다. 수업 3은 깊이(depth), 잡음(noise), 렌즈의 왜곡(lens distortion), 배율(scale factor), 자세 추정(pose estimation)을 한국어로 쓰고 영어를 괄호에 붙였습니다. 이 다섯 표기도 함께 셉니다.
+14. 21번에서 쓴 용어의 한국어 표기를 PC에서 셉니다(9번, 11번과 함께 합니다). "컴퓨터 비전"은 용어 규칙 자료 CV(WikiDocs 책 6651)의 제목에 쓰이지만 횟수는 아직 세지 않았습니다. "로봇 비전"도 셉니다. 영어로 둔 후보는 image, pixel, feature, corresponding points, epipolar line, epipole, fundamental matrix, essential matrix, camera matrix, extrinsic parameters, intrinsic parameters, focal length, pose estimation, rank, singular value, null space, homogeneous coordinates, pooling, fully connected layer, inference, fine-tuning, outlier, invertible, residual입니다. 25번의 수업 3에서 더 생긴 후보는 optical axis, principal point, image plane, virtual image plane, normalized image coordinates, pinhole camera model, camera calibration, camera resectioning, ray, skew, disparity, baseline, epipolar geometry, Perspective-n-Point, RANSAC, camera center, radial distortion, tangential distortion입니다. 수업 3은 깊이(depth), 잡음(noise), 렌즈의 왜곡(lens distortion), 배율(scale factor), 자세 추정(pose estimation)을 한국어로 쓰고 영어를 괄호에 붙였습니다. 이 다섯 표기도 함께 셉니다. 이 가운데 pixel, focal length, camera calibration, pinhole camera, 렌즈의 왜곡은 90번에서 셌습니다. 용어집에 픽셀, 초점거리, 캘리브레이션, 핀홀 카메라, 왜곡으로 넣었고, 수업 3의 표기는 아직 바꾸지 않았습니다.
 15. 로봇 비전 주제를 준비합니다. 핵심 교재에는 카메라 기하가 없습니다. Modern Robotics에서 카메라는 예제 3.19(95쪽)처럼 좌표계 $\{d\}$로만 나오고, $T_{db}$와 $T_{de}$는 카메라 측정으로 구할 수 있다고 가정합니다. 2017년판 PDF에 pinhole, focal length, epipolar라는 말은 없습니다. Deep Learning 교재 12.2절은 전처리(contrast normalization, dataset augmentation)만 다룹니다. 그래서 명단의 도메인(MIT OCW 등)에서 카메라 기하를 끝까지 다룬 .edu 강의를 먼저 찾습니다. Jinyong Jeong 블로그의 "Camera Models and distortion (Perspective, Fisheye, Omni)"와 "Opencv Camera model 정리" 글도 후보입니다. 차례는 pinhole camera model과 camera matrix, feature와 대응하는 점, epipolar geometry($E$, $F$), pose estimation 순서를 제안합니다. 25번에서 수업 3(`content/lessons/robot-vision.mdx`)으로 만들었습니다. feature 검출과 대응점 찾기, triangulation, 렌즈 왜곡의 모델은 다음 수업 후보로 남았습니다.
 16. 선택: 새 클라우드 컨테이너마다 pnpm 도구 캐시의 자리표시 파일 문제(21번)가 생기는지 확인합니다. 생기면 `scripts/install-deps.sh`가 `pnpm install` 뒤에 그 `install.js`를 실행하게 할지 정합니다. 31번, 40번, 76번의 컨테이너에서도 같은 문제가 다시 생겼습니다.
 17. Deep Learning 교재의 1장과 9장 밖은 2017년 PDF 인쇄본(22번)과 지금 웹판의 문장을 아직 대조하지 않았습니다. 그 장을 수업에 쓸 때 같은 방법(문장 단위 대조, 숫자와 고유명사의 차이 확인)으로 웹판이 고친 곳을 찾고, 인용한 쪽을 명단의 쪽 대응표에 더합니다.
