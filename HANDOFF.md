@@ -666,10 +666,13 @@ GNU Octave 9.4.0과 Scilab 2024.1.0의 실행 결과가 일치했습니다. 두 
     - 삼각함수의 항등식: [Unit circle](https://en.wikipedia.org/wiki/Unit_circle), [Pythagorean trigonometric identity](https://en.wikipedia.org/wiki/Pythagorean_trigonometric_identity), [Tangent half-angle formula](https://en.wikipedia.org/wiki/Tangent_half-angle_formula), [List of trigonometric identities](https://en.wikipedia.org/wiki/List_of_trigonometric_identities), [Proofs of trigonometric identities](https://en.wikipedia.org/wiki/Proofs_of_trigonometric_identities), [Small-angle approximation](https://en.wikipedia.org/wiki/Small-angle_approximation#Angle_sum_and_difference), [OpenStax 9.3절](<https://math.libretexts.org/Bookshelves/Algebra/Algebra_and_Trigonometry_1e_(OpenStax)/09%3A_Trigonometric_Identities_and_Equations/9.03%3A_Double-Angle_Half-Angle_and_Reduction_Formulas>)
     - 역함수, 미분, 행렬, 적분: [Inverse trigonometric functions](https://en.wikipedia.org/wiki/Inverse_trigonometric_functions), [Differentiation of trigonometric functions](https://en.wikipedia.org/wiki/Differentiation_of_trigonometric_functions), [Trigonometric functions of matrices](https://en.wikipedia.org/wiki/Trigonometric_functions_of_matrices), [Trigonometric integral](https://en.wikipedia.org/wiki/Trigonometric_integral)
     - 미분방정식: [Differential equation](https://en.wikipedia.org/wiki/Differential_equation), [Elliptic partial differential equation](https://en.wikipedia.org/wiki/Elliptic_partial_differential_equation), [Parabolic partial differential equation](https://en.wikipedia.org/wiki/Parabolic_partial_differential_equation), [Hyperbolic partial differential equation](https://en.wikipedia.org/wiki/Hyperbolic_partial_differential_equation), [Sine and cosine transforms](https://en.wikipedia.org/wiki/Sine_and_cosine_transforms)
+92. 85번의 수업과 91번의 수업 여덟 개를 PR로 main에 합치고 배포합니다. 81번에서 남은 실습 두 개도 함께 합칩니다. 학습자 원문: "PR 만들어 합치기".
 
 ## 상태
 
-- 91번: 주소 26개의 원문을 모두 받아 끝까지 읽고 새 수업 여덟 개를 만들기로 정했습니다. 여덟 개를 모두 만들고 검토해서 브랜치에 올렸습니다. 내용은 "삼각법과 미분방정식을 로봇에 쓰는 수업 여덟 개" 절에 있습니다. `main`에 합치려면 학습자의 승인이 필요합니다.
+- 92번: 85번, 91번과 81번의 남은 실습을 PR로 `main`에 합칩니다. 앞의 PR처럼 병합 커밋을 씁니다. 합친 시각과 배포 결과는 GitHub의 PR과 Actions 화면에 남습니다. 교실에서 노트북을 켜는 2026-12-24 10:00 KST 전에 배포합니다.
+
+- 91번: 주소 26개의 원문을 모두 받아 끝까지 읽고 새 수업 여덟 개를 만들기로 정했습니다. 여덟 개를 모두 만들고 검토해서 브랜치에 올렸습니다. 내용은 "삼각법과 미분방정식을 로봇에 쓰는 수업 여덟 개" 절에 있습니다. `main`에 합치는 일은 92번입니다.
 
   | 순서 | 파일                 | 로봇에게 묻는 질문                                      | 쓰는 자료                                                         |
   | ---- | -------------------- | ------------------------------------------------------- | ----------------------------------------------------------------- |
@@ -715,7 +718,7 @@ GNU Octave 9.4.0과 Scilab 2024.1.0의 실행 결과가 일치했습니다. 두 
     - 실습 2의 위젯은 막대가 천천히 넘어가는 동안에 “막대가 두 손가락 위에 남았습니다”라고 먼저 표시했습니다. 이제 막대가 떨어지거나 완전히 멈출 때까지 기다립니다. 손으로 끌 때와 버튼을 누를 때를 비교하도록 손가락의 평균 속도와 최고 속도를 함께 보여 줍니다(`packages/widgets/src/stick-run-watch.ts`).
     - 손가락이 1.5 m/s로 지나갈 때 막대가 얻는 속도를 0.2 m/s에서 0.3 m/s로 고쳤습니다. 손가락이 중심에 다가갈수록 끄는 힘이 커지는 것을 빠뜨렸습니다. 실습 1의 5단계에서 왼쪽 손가락에 막대가 남는 까닭도 다시 적었습니다.
     - 실습 1의 계단 부분을 확대해서 그리고, 마찰력 막대그래프에 설명을 붙였습니다. 3D 보기의 힘 화살표를 컵 위로 길게 뽑아 눈에 띄게 했습니다.
-  - 남은 일: 이 수업은 작업 브랜치에만 있고 `main`에는 없습니다. 합치려면 학습자의 승인이 필요합니다.
+  - `main`에 합치는 일은 92번입니다.
 
 - 84번: 아래 83번에 적은 Python 내려받기 수정을 [PR](https://github.com/Kwangseok-Won/ai-robotics-study/pull/78)로 2026-12-23 08:59 KST에 main에 합쳤고, 배포는 09:02에 끝났습니다. 온라인의 두 사이트에서 새 파일 세 개(`worker.mjs`, `python-downloads.mjs`, `python-packages.mjs`)가 저장소의 파일과 같은지 확인했습니다. 81번의 수업 다섯 개와 `friction-cone`의 Python 예제는 한 번 누르면 끝까지 실행됩니다.
 
