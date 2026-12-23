@@ -19,6 +19,10 @@ const sensors = () => import("./mj-sensors")
 // Only load the selected experiment and its dependencies on demand.
 export const experiments = {
   autoware: () => import("./mj-car"),
+  "arm-triangles": () => import("./mj-triangles"),
+  triangulation: () => import("./mj-triangulation"),
+  "small-rotations": () => import("./mj-gyro"),
+  "harmonic-potential": () => import("./mj-harmonic"),
   "lagrangian-mechanics": () => import("./mj-lagrangian"),
   "hamiltonian-mechanics": () => import("./mj-hamiltonian"),
   "eulerian-path": () => import("./mj-routes"),

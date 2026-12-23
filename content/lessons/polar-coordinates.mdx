@@ -139,7 +139,7 @@ $x=0$이고 $y>0$인 점에서도 `atan2`는 나눗셈 없이 $90^\circ$를 알�
 
 [평면 3R 로봇 팔 수업](/lessons/forward-kinematics-3r)에서는 링크의 길이와 joint 각도로 팔 끝의 위치를 구했습니다.
 이번에는 목표점 $(x,y)$를 먼저 정합니다. 밑동에서 목표점을 바라보는 방향은 $\gamma=\operatorname{atan2}(y,x)$입니다.
-그림 속 두 링크로 이 점에 닿으려면 첫 번째 joint를 얼마나 돌려야 할까요? 그 각도 $\theta_1$을 구하려면 팔꿈치를 어느 쪽으로 굽히는지도 정해야 합니다.
+그림 속 두 링크로 이 점에 닿으려면 첫 번째 joint를 얼마나 돌려야 할까요? 그 각도 $\theta_1$을 구하려면 팔꿈치를 어느 쪽으로 굽히는지도 정해야 합니다. 두 자세의 각도는 [삼각형으로 joint 각도 구하기 수업](/lessons/arm-triangles#mirror-posture)에서 구합니다.
 [6장 영상과 대본](https://modernrobotics.northwestern.edu/nu-gm-book-resource/inverse-kinematics-of-open-chains/)에서는 같은 목표에 도달하는 두 자세를 보여 줍니다.
 
 ## 지도에 표시하려면 로봇 방향까지 더합니다

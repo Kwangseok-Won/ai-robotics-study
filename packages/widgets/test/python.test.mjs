@@ -176,6 +176,32 @@ it.each([
     "After 0.78 s the centre passes the left finger: the stick falls.",
   ],
   [
+    "arm-triangles",
+    "line_distance = 0.54",
+    " 10 cm along the line: elbow  83.3 deg, opening at   7.7 deg/s",
+    " 10 cm along the line: elbow   6.3 deg, opening at  69.8 deg/s",
+  ],
+  // triangulation
+  [
+    "triangulation",
+    "distance = 20.0",
+    "middle 68 % of the answers: 4.44 m to 5.70 m, half of that 0.625 m",
+    "pairs whose directions never meet: 218 of 10000",
+  ],
+  [
+    "small-rotations",
+    'rule = "half"',
+    "36      71.622 %       3.5900 deg",
+    "36       0.000 %       0.9097 deg",
+  ],
+  // harmonic-potential
+  [
+    "harmonic-potential",
+    "start = (18, 20)",
+    "Counted at the goal:  1630 of 10000 walkers",
+    "Counted at the goal:  0 of 10000 walkers",
+  ],
+  [
     "autoware",
     "wheels_react_late = False",
     "Look  8.0 m ahead: 0.27 m",

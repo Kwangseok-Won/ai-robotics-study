@@ -2,6 +2,82 @@
 
 마지막 갱신: 2026-12-23 KST. 작업자: Claude Code 클라우드 세션.
 
+## 삼각형과 이웃 평균 지도를 다루는 수업 네 개 (2026-12-23)
+
+86번에서 받은 삼각법과 미분방정식 자료로 만든 보충 수업입니다. 여덟 개 가운데 앞의 네 개를 마쳤고, 뒤의 네 개는 만드는 중입니다(아래 86번).
+
+| 수업                                                                                 | 실습에서 해 보는 것                                                                                                                                         | 계산                                                                   |
+| ------------------------------------------------------------------------------------ | ----------------------------------------------------------------------------------------------------------------------------------------------------------- | ---------------------------------------------------------------------- |
+| [삼각형으로 로봇 팔의 joint 각도 구하기](content/lessons/arm-triangles.mdx)          | 컵까지의 거리로 팔꿈치의 각도를 구하고, 손이 같은 컵에 닿는 두 자세를 찾기. arcsin이 틀린 각도를 내는 팔을 고치고, MuJoCo의 팔을 기둥 옆에서 움직이기       | [arm-triangles.ts](packages/kinematics/src/arm-triangles.ts)           |
+| [각도 두 개나 거리 세 개로 로봇의 위치 구하기](content/lessons/triangulation.mdx)    | 두 곳에서 본 방향으로 기둥까지의 거리를 구하고, 기둥이 멀어질 때 커지는 오차를 보기. 랜드마크까지의 거리로 위치를 구하고, 단정밀도에서 사라지는 숫자를 찾기 | [triangulation.ts](packages/kinematics/src/triangulation.ts)           |
+| [작은 걸음으로 돌린 벡터는 왜 점점 길어질까요?](content/lessons/small-rotations.mdx) | 화살표를 작은 걸음으로 한 바퀴 돌리며 길이와 각도의 오차를 재기. 덧셈정리를 그림에서 읽고, 길이를 지키는 걸음을 오도메트리와 자이로에 쓰기                  | [small-rotations.ts](packages/kinematics/src/small-rotations.ts)       |
+| [국소 최소점이 없는 지도로 길 찾기](content/lessons/harmonic-potential.mdx)          | 빈칸마다 이웃의 평균을 넣어 로봇이 갇히지 않는 지도를 만들고, 긴 통로에서 로봇이 멈추는 까닭을 찾기. 걸음 수 지도, 거리 지도와 비교하기                     | [harmonic-potential.ts](packages/kinematics/src/harmonic-potential.ts) |
+
+<details>
+<summary>삼각형으로 joint 각도를 구하는 수업의 실습과 파일</summary>
+
+| 실습                                                              | 바꾸는 것                                   | 볼 것                                                                           |
+| ----------------------------------------------------------------- | ------------------------------------------- | ------------------------------------------------------------------------------- |
+| [컵까지의 거리와 팔꿈치](packages/widgets/src/reach-triangle.tsx) | 컵의 방향, 컵까지의 거리                    | 방향을 바꿔도 θ₂는 87.1°입니다. 0.56 m와 0.04 m에서는 삼각형이 없습니다         |
+| [팔꿈치의 두 자리](packages/widgets/src/elbow-side.tsx)           | 팔꿈치의 쪽, α를 구하는 식, 팔의 길이, 거리 | 위팔이 짧으면 arcsin이 110.5° 대신 69.5°를 내고 손이 17.5 cm 벗어납니다         |
+| [거의 다 편 팔](packages/widgets/src/edge-of-reach.tsx)           | 컵을 1 mm씩 옮기기                          | 1 mm를 옮길 때 0.400 m에서는 0.31°, 0.549 m에서는 6.94°가 돕니다                |
+| [같은 높이의 두 각도](packages/widgets/src/same-height.tsx)       | 그리퍼의 높이, 푸는 방법                    | 0.30 m에서 32.6°와 119.3°입니다. −0.10 m에서 탄젠트 반각 치환은 180°를 잃습니다 |
+| [3D 보기](packages/widgets/src/spatial-triangles.ts)              | 컵의 방향                                   | 밑동만 돌고 어깨 8.5°와 팔꿈치 86.2°는 그대로입니다                             |
+| [MuJoCo의 두 자세](packages/widgets/src/mj-triangles.tsx)         | 팔꿈치의 쪽, 기둥의 쪽                      | 기둥 쪽으로 굽힌 팔은 14.2 cm 모자란 곳에서 멈추고 기둥이 35.9 N으로 밉니다     |
+
+예제의 `line_distance`를 0.40에서 0.54로 바꾸면 팔꿈치의 속도가 초당 7.7°에서 69.8°로 커집니다.
+
+</details>
+
+<details>
+<summary>각도나 거리로 위치를 구하는 수업의 실습과 파일</summary>
+
+| 실습                                                                 | 바꾸는 것                                 | 볼 것                                                                                             |
+| -------------------------------------------------------------------- | ----------------------------------------- | ------------------------------------------------------------------------------------------------- |
+| [두 곳에서 본 방향](packages/widgets/src/two-bearings.tsx)           | 기둥까지의 거리, 기준선, 각도의 오차      | 기둥이 있을 수 있는 구간이 1 m에서 7.4 cm, 10 m에서 7.96 m입니다. 오차가 ±1.5°이면 끝이 열립니다  |
+| [거리로 그린 원](packages/widgets/src/two-ranges.tsx)                | 랜드마크의 수, 거리의 오차, 로봇의 y 좌표 | 두 원은 (1, 2)와 (1, −2)에서 만납니다. y가 0.2 m이면 거리의 5 cm 오차가 위치에서 14.4 cm가 됩니다 |
+| [거리 하나와 각도 하나](packages/widgets/src/range-and-angle.tsx)    | 두 랜드마크 사이의 거리                   | 답이 2.4 m에서 0개, 2.5 m에서 1개, 3 m에서 2개, 5 m에서 1개입니다                                 |
+| [사라지는 숫자](packages/widgets/src/lost-digits.tsx)                | 두 측정 사이의 각도, 잰 거리              | 단정밀도의 코사인 법칙은 0.001°에서 거리 0을 냅니다. 반각으로 고쳐 쓴 식은 끝자리까지 맞습니다    |
+| [3D 보기](packages/widgets/src/spatial-triangulation.ts)             | 두 번째 카메라의 방향 오차                | 두 시선의 틈이 1.9 cm일 때 위치는 11.2 cm 틀립니다                                                |
+| [기둥 사이를 지나는 로봇](packages/widgets/src/mj-triangulation.tsx) | 로봇이 가는 길, 기둥의 수, 거리의 잡음    | 두 기둥을 잇는 선을 넘으면 구한 위치가 거울상이 되어 292.7 cm 틀립니다. 기둥이 셋이면 맞습니다    |
+
+예제의 `distance`를 5.0에서 20.0으로 바꾸면 만 쌍 가운데 218쌍의 시선이 만나지 않습니다.
+
+</details>
+
+<details>
+<summary>작은 걸음으로 돌리는 수업의 실습과 파일</summary>
+
+| 실습                                                           | 바꾸는 것                              | 볼 것                                                                    |
+| -------------------------------------------------------------- | -------------------------------------- | ------------------------------------------------------------------------ |
+| [한 바퀴 돌린 화살표](packages/widgets/src/rotation-steps.tsx) | 한 걸음의 각도, 돌리는 규칙            | 10°, 1°, 0.1°씩 돌리면 길이가 1.7162, 1.0564, 1.0055가 됩니다            |
+| [작은 각 근사](packages/widgets/src/small-angle.tsx)           | 각도 0.1\~50°                          | 네 근사의 오차가 1 %가 되는 각도는 8.07°, 9.91°, 13.99°, 37.93°입니다    |
+| [두 번 돌린 점](packages/widgets/src/angle-sum.tsx)            | 먼저 도는 각도와 이어서 도는 각도      | 30°와 45°에서 가로는 0.6124 − 0.3536 = 0.2588입니다                      |
+| [두 바퀴 로봇의 위치](packages/widgets/src/wheel-odometry.tsx) | 한 번 읽는 동안 도는 각도, 더하는 방법 | 30°씩 읽으면 도착할 때 111.1 mm, 1.6 mm, 0.0 mm 틀립니다                 |
+| [3D 보기](packages/widgets/src/spatial-rotations.ts)           | 한 바퀴를 나눈 걸음 수                 | 세 축의 길이가 1.652, 1.442, 1.442가 되고 상자의 부피가 2.945배가 됩니다 |
+| [MuJoCo의 자이로](packages/widgets/src/mj-gyro.tsx)            | 자이로를 읽는 횟수, 규칙, 바이어스     | 10초 뒤 화살표의 길이는 1.1313이고, 바이어스 0.5 °/s는 5.00°가 됩니다    |
+
+</details>
+
+<details>
+<summary>국소 최소점이 없는 지도 수업의 실습과 파일</summary>
+
+| 실습                                                 | 바꾸는 것                           | 볼 것                                                                                    |
+| ---------------------------------------------------- | ----------------------------------- | ---------------------------------------------------------------------------------------- |
+| [이웃의 평균](packages/widgets/src/harmonic-map.tsx) | 지도, 평균으로 바꾸는 횟수, 출발 칸 | 당김과 밀침의 지도에서는 3걸음 뒤에 갇히고, 이웃 평균 지도에서는 50걸음에 도착합니다     |
+| [긴 통로](packages/widgets/src/fading-slope.tsx)     | 숫자를 저장하는 방식, 통로의 길이   | 단정밀도는 22칸, 배정밀도는 49칸까지 갑니다. 로그로 저장하면 60칸에서도 도착합니다       |
+| [세 지도](packages/widgets/src/distance-map.tsx)     | 칸에 적는 수                        | 거리 지도의 길은 34.4칸이고 벽에 붙습니다. 이웃 평균의 길은 44.6칸이고 벽에서 떨어집니다 |
+| [3D 보기](packages/widgets/src/spatial-harmonic.ts)  | 높이에 섞는 로그 눈금               | 첫걸음에 내려가는 높이가 0.026 mm에서 46.8 mm로 커집니다                                 |
+| [MuJoCo의 공](packages/widgets/src/mj-harmonic.tsx)  | 지도, 공의 질량                     | 당김과 밀침에서는 0.85 m를 가서 멈추고, 이웃 평균에서는 15.4초에 도착합니다              |
+
+예제는 무작위로 걷는 로봇 10 000대로 목표에 닿을 확률을 셉니다. 같은 계산을 출발 칸마다 120만 대로 되풀이해서, 이웃 평균으로 구한 확률과 맞는지 2026-12-23에 따로 확인했습니다. 지도를 그리는 [harmonic-map-grid.tsx](packages/widgets/src/harmonic-map-grid.tsx)는 실습 1과 3이 함께 씁니다.
+
+</details>
+
+- 숫자: 네 수업의 기준값은 `packages/kinematics/fixtures/`의 `make_arm_triangles_fixtures.m`, `make_triangulation_fixtures.m`, `make_small_rotations_fixtures.m`, `make_harmonic_potential_fixtures.m`이 클라우드의 Octave 8.4.0으로 만들었습니다. PC에서 다시 만들어 비교합니다(다음 단계 42번).
+- 검토: 수업마다 만든 에이전트와 다른 에이전트가 식을 다시 유도하고, 숫자를 따로 계산하고, 휴대폰 폭에서 실습을 따라 했습니다. 그 뒤에 이 세션이 네 수업을 끝까지 다시 읽었습니다.
+- 교재에서 찾은 잘못: 223쪽의 둘째 답, 54쪽과 257쪽의 $\tan^{-1}$, 257쪽의 부등호입니다. 두 정오표에 없습니다. [자료 명단](content/lessons/sources.md)과 수업에 적었습니다.
+
 ## 라그랑주 역학부터 CHOMP까지 수업 다섯 개 (2026-12-23)
 
 81번에서 받은 자료로 보충 수업 다섯 개를 만들었습니다. 수업마다 로봇이 겪는 문제 하나로 시작하고, 실습에서 값을 바꿔 답을 찾은 뒤 수식을 읽습니다.
@@ -24,6 +100,7 @@
 | [어느 모터가 토크를 낼까요](packages/widgets/src/arm-torque.tsx)         | 도는 joint, joint 1의 속도, 팔꿈치 각도, 눕힌 팔과 세운 팔 | 도는 joint는 0.00 N·m, 멈춘 joint는 1.00 N·m입니다. 힘의 선이 joint를 지나가면 토크가 0입니다                           |
 | [두 에너지의 기울기](packages/widgets/src/energy-torque.tsx)             | 각도, 속도, 가속도                                         | 위치에너지의 기울기 8.50과 운동에너지 기울기의 변화 1.00을 더하면 9.50 N·m입니다. 속도를 올려도 토크는 같습니다         |
 | [팔꿈치 각도와 운동에너지](packages/widgets/src/elbow-energy.tsx)        | 팔꿈치 각도, joint 1의 속도                                | 90°에서 기울기 −1.00의 부호를 바꾸면 joint 2의 토크 1.00 N·m입니다. 운동에너지가 가장 큰 0°에서는 0입니다               |
+| [모터 1을 끈 팔](packages/widgets/src/free-shoulder.tsx)                 | 모터 1을 끄거나 1 rad/s로 지키기, 팔꿈치 각도              | 모터 1을 끄면 각운동량 4.00이 그대로입니다. 팔을 접는 동안 joint 1이 0.40, 1.00, 4.00 rad/s로 빨라집니다                |
 | [길과 작용](packages/widgets/src/action-lab.tsx)                         | 길의 높이, 에너지의 부호, 던진 상자와 용수철               | 상자가 실제로 가는 1.23 m에서 작용의 기울기가 0입니다. 용수철에 달린 추가 2초 동안 가만히 있는 길은 언덕의 꼭대기입니다 |
 | [수직으로 세운 팔](packages/widgets/src/spatial-lagrangian.ts)           | 팔꿈치 각도 0°, 90°, 180°                                  | joint 1이 버티는 토크가 29.43, 19.62, 9.81 N·m로 줄어듭니다                                                             |
 | [모터의 토크에서 항 하나씩 빼기](packages/widgets/src/mj-lagrangian.tsx) | joint 1의 속도, 모터 2의 토크에서 빼는 항                  | 속도 항을 빼면 1.85초, 중력 항을 빼면 0.57초에 팔꿈치가 펴집니다                                                        |
@@ -37,14 +114,15 @@
 
 모터를 끈 진자가 시뮬레이션에서 저절로 높이 오르는 까닭을 찾습니다. 토크를 계산하는 줄의 순서만 바꿔도 결과가 달라집니다. 에너지를 각도와 운동량으로 적은 Hamiltonian으로 틀린 계산을 찾습니다.
 
-| 실습                                                               | 바꾸는 것                         | 볼 것                                                                                     |
-| ------------------------------------------------------------------ | --------------------------------- | ----------------------------------------------------------------------------------------- |
-| [저절로 높이 오르는 진자](packages/widgets/src/integrator-lab.tsx) | 계산 방법, 시간 간격              | 명시적 오일러는 4.40초에 맨 위를 넘고, 반암시적 오일러는 9.29 J과 10.37 J 사이에 머뭅니다 |
-| [에너지의 지도](packages/widgets/src/phase-portrait.tsx)           | 시작 각도와 운동량, 계산 방법     | 운동량 6.2에서는 되돌아오고 6.3에서는 한 바퀴 돕니다. 상태는 등고선을 따라갑니다          |
-| [시작 상태 한 뭉치](packages/widgets/src/phase-area.tsx)           | 계산 방법, 시각                   | 모양은 바뀌어도 넓이는 그대로입니다. 명시적 오일러에서는 4초 뒤에 2.20배가 됩니다         |
-| [Lagrangian의 접선](packages/widgets/src/legendre-lab.tsx)         | 각속도, 질량                      | 접선의 기울기가 운동량이고 절편이 Hamiltonian의 음수입니다                                |
-| [크레인에 매달린 짐](packages/widgets/src/spatial-hamiltonian.ts)  | 축 둘레의 각운동량                | 0.5 kg·m²/s로 밀면 짐이 축에서 21.8 cm까지만 다가옵니다                                   |
-| [MuJoCo의 에너지](packages/widgets/src/mj-hamiltonian.tsx)         | 적분 방법, 간격, 약한 모터의 토크 | 1 N·m 모터가 19.68 J의 일을 하고 11.45초에 진자를 맨 위로 넘깁니다                        |
+| 실습                                                                          | 바꾸는 것                         | 볼 것                                                                                                  |
+| ----------------------------------------------------------------------------- | --------------------------------- | ------------------------------------------------------------------------------------------------------ |
+| [저절로 높이 오르는 진자](packages/widgets/src/integrator-lab.tsx)            | 계산 방법, 시간 간격              | 명시적 오일러는 4.40초에 맨 위를 넘고, 반암시적 오일러는 9.29 J과 10.37 J 사이에 머뭅니다              |
+| [에너지의 지도](packages/widgets/src/phase-portrait.tsx)                      | 시작 각도와 운동량, 계산 방법     | 운동량 6.2에서는 되돌아오고 6.3에서는 한 바퀴 돕니다. 상태는 등고선을 따라갑니다                       |
+| [시작 상태 한 뭉치](packages/widgets/src/phase-area.tsx)                      | 계산 방법, 시각                   | 모양은 바뀌어도 넓이는 그대로입니다. 명시적 오일러에서는 4초 뒤에 2.20배가 됩니다                      |
+| [같은 토크로 멈추거나 계속 도는 joint](packages/widgets/src/stop-or-turn.tsx) | 토크, 시작 각도와 운동량          | 4.9 N·m에서 놓으면 30.0°에 멈추고 5.4로 밀면 한 바퀴에 1.42초씩 계속 돕니다. 3.8 N·m에서는 늘 멈춥니다 |
+| [Lagrangian의 접선](packages/widgets/src/legendre-lab.tsx)                    | 각속도, 질량                      | 접선의 기울기가 운동량이고 절편이 Hamiltonian의 음수입니다                                             |
+| [크레인에 매달린 짐](packages/widgets/src/spatial-hamiltonian.ts)             | 축 둘레의 각운동량                | 0.5 kg·m²/s로 밀면 짐이 축에서 21.8 cm까지만 다가옵니다                                                |
+| [MuJoCo의 에너지](packages/widgets/src/mj-hamiltonian.tsx)                    | 적분 방법, 간격, 약한 모터의 토크 | 1 N·m 모터가 19.68 J의 일을 하고 11.45초에 진자를 맨 위로 넘깁니다                                     |
 
 계산은 [hamiltonian.ts](packages/kinematics/src/hamiltonian.ts)에 있고, 기준값은 GNU Octave의 [make_hamiltonian_fixtures.m](packages/kinematics/fixtures/make_hamiltonian_fixtures.m)으로 만듭니다. 본문의 숫자는 [hamiltonian.test.ts](packages/kinematics/test/hamiltonian.test.ts), [mj-hamiltonian.test.ts](packages/widgets/test/mj-hamiltonian.test.ts), [spatial-hamiltonian.test.ts](packages/widgets/test/spatial-hamiltonian.test.ts)가 확인합니다. 진자 그림은 [pendulum-shape.tsx](packages/widgets/src/pendulum-shape.tsx), 각도와 운동량의 지도는 [phase-map.tsx](packages/widgets/src/phase-map.tsx), 범례는 [point-legend.tsx](packages/widgets/src/point-legend.tsx)를 함께 씁니다. [GNU Octave](content/lessons/code/hamiltonian-mechanics.m)와 [Scilab](content/lessons/code/hamiltonian-mechanics.sce) 프로그램은 같은 표를 출력합니다.
 
@@ -110,7 +188,7 @@
 - 숫자: 계산 모듈의 기준값은 모듈과 다른 방법으로 GNU Octave에서 구했습니다. 수업 글의 숫자도 테스트합니다. 지금 기준값은 클라우드의 Octave 8.4.0으로 만들었습니다. PC에서 다시 만들어 비교합니다(다음 단계 42번).
 - MoveIt 2: 공식 Docker 이미지 `moveit/moveit2:lyrical-release`(MoveIt 2.15.2)로 Panda 팔의 CHOMP를 클라우드에서 실행했습니다. 실습에는 그때의 기록이 들어 있습니다. 학습자 PC의 WSL에서는 아직 실행하지 않았습니다.
 - 그림: 교재의 그림 8.2만 출처와 함께 실었습니다. 나머지 그림은 원문의 정의와 숫자로 계산해서 그렸습니다.
-- 남은 일: Hermes가 PC에서 읽은 PDF 두 개의 내용을 라그랑주 역학과 해밀턴 역학 수업에 더합니다.
+- Hermes에게 맡긴 PDF 두 개: Hermes가 PC에서 끝까지 읽고 쓴 노트에서 배울 내용을 골라 실습 두 개를 더했습니다. 라그랑주 역학 수업의 실습 4는 변하지 않는 각운동량(뇌터 정리)을, 해밀턴 역학 수업의 실습 4는 마찰과 일정한 토크가 있는 joint를 다룹니다. 그림은 옮기지 않았고 숫자는 이 저장소의 식으로 계산했습니다. 다른 에이전트가 식과 숫자를 따로 계산하고 두 사이트에서 실습을 따라 했습니다.
 
 ## Autoware로 배우는 자동차의 조향 (2026-12-22)
 
@@ -482,7 +560,7 @@ GNU Octave 9.4.0과 Scilab 2024.1.0의 실행 결과가 일치했습니다. 두 
 
 ## 상태
 
-- 86번: 주소 26개의 원문을 모두 받아 끝까지 읽고 새 수업 여덟 개를 만들기로 정했습니다. 앞의 네 개를 만드는 중입니다. 완성되고 검토까지 끝난 수업만 저장소에 올립니다.
+- 86번: 주소 26개의 원문을 모두 받아 끝까지 읽고 새 수업 여덟 개를 만들기로 정했습니다. 1차 네 개는 만들고 검토해서 브랜치에 올렸습니다. 내용은 맨 위의 절에 있습니다. 2차 네 개는 설계를 마치고 만드는 중입니다. 완성되고 검토까지 끝난 수업만 저장소에 올립니다.
 
   | 순서 | 파일                 | 로봇에게 묻는 질문                                      | 쓰는 자료                                                         |
   | ---- | -------------------- | ------------------------------------------------------- | ----------------------------------------------------------------- |
@@ -495,8 +573,8 @@ GNU Octave 9.4.0과 Scilab 2024.1.0의 실행 결과가 일치했습니다. 두 
   | 2차  | `vibration`          | 팔이 멈춘 뒤에도 끝이 떨리는 까닭은 무엇일까요?         | 삼각적분, 사인 변환과 코사인 변환, 행렬의 삼각함수, 교재 11장     |
   | 2차  | `heat-and-waves`     | 열은 왜 번지고 파동은 왜 모양을 지킬까요?               | 포물형과 쌍곡형 편미분 방정식                                     |
   - 하위 에이전트 여섯 개가 11:05(KST)에 자료를 모두 읽고 노트를 남겼습니다. 처음에는 Opus의 주간 사용 한도에 걸려 멈췄고, Fable로 바꿔서 끝냈습니다. 이 한도는 2026-12-29 03:00 KST에 풀립니다. 그때까지 하위 에이전트는 Fable로 실행합니다.
-  - 새 용어 85개의 횟수를 PC에서 모두 셌습니다. 용어집의 행은 그 용어를 쓰는 수업과 함께 더합니다.
-  - 위키백과 문서 24개는 받은 판(oldid)을 기록해 두었습니다. 명단에는 수업을 올릴 때 적습니다.
+  - 새 용어 85개의 횟수를 PC에서 모두 셌습니다. 용어집의 행은 그 용어를 쓰는 수업과 함께 더합니다. 1차 수업의 용어 29개를 더했습니다. 미리 세지 못한 용어는 용어집에 "집계하지 않았습니다"라고 적었고 PC에서 셉니다(다음 단계 47번).
+  - 위키백과 문서 24개는 받은 판(oldid)을 기록해 두었습니다. 명단에는 수업을 올릴 때 적습니다. 1차 수업이 쓴 14개를 적었습니다.
   - 구면삼각형과 쌍곡삼각형은 `non-euclidean`에, 코사인 법칙은 `yolo-robot-arm`에, atan2는 `polar-coordinates`에 이미 나옵니다. 새 수업은 같은 설명을 되풀이하지 않고 그 수업으로 이어 줍니다.
 
 - 85번: Modern Robotics 12.3절을 가르치는 새 수업 [`manipulation`](content/lessons/manipulation.mdx)을 만들었습니다. 로봇이 물건을 쥐지 않고 옮기는 법을 다룹니다. react-three-rapier는 이 수업의 3차원 실험에 씁니다.
@@ -525,7 +603,7 @@ GNU Octave 9.4.0과 Scilab 2024.1.0의 실행 결과가 일치했습니다. 두 
 
 - 82번: 83번에 따라 뒤로 미뤘습니다. 지금 Codex에게 넘길 일은 없습니다. 넘기는 방법은 위의 "Codex에게 Python 예제를 넘기는 방법" 절에 남겼습니다.
 
-- 81번: 수업 다섯 개를 만들었습니다. 내용은 맨 위의 절에 있습니다. 자료 18개 가운데 16개는 클라우드에서 끝까지 읽었습니다. 나머지 PDF 두 개는 학습자의 Hermes Agent가 PC에서 끝까지 읽고 노트를 썼습니다. 그 내용을 두 수업에 더하는 중입니다(다음 단계 45번).
+- 81번: 수업 다섯 개를 만들었습니다. 내용은 맨 위의 절에 있습니다. 자료 18개 가운데 16개는 클라우드에서 끝까지 읽었습니다. 나머지 PDF 두 개는 학습자의 Hermes Agent가 PC에서 끝까지 읽고 노트를 썼습니다. 그 노트에서 고른 내용을 두 수업의 실습 4로 더했습니다.
   - 브랜치는 `claude/keen-davinci-l8if32`입니다.
   - 용어(2026-12-23): PC에서 아홉 자료로 120개를 셌습니다. [용어집](content/lessons/glossary.md)에 77개 행을 더했고, 고른 표기에 맞춰 수업, 실습 화면, 그림의 글자를 함께 고쳤습니다. 바뀐 표기는 운동에너지, 위치에너지, 관성행렬, 운동방정식, 관성모멘트, 무게중심, 라그랑주 곱수, 목적함수, 플래너, 부드러움, 국소 최소점, 포텐셜, 랜드마크, 시간 간격, 초기값입니다.
   - 횟수를 셀 때 주의할 점: 다른 낱말 안의 글자도 함께 세어집니다. "사인 법칙" 10회는 모두 "코사인 법칙" 안의 글자이고, "상공간" 15회는 모두 "형상공간" 안의 글자입니다. 새 용어를 셀 때도 문맥을 읽고 용어집에 뺀 횟수를 적습니다.
@@ -1122,11 +1200,12 @@ GNU Octave 9.4.0과 Scilab 2024.1.0의 실행 결과가 일치했습니다. 두 
 40. 완료(76번): Docusaurus 판의 첫 페이지는 meta refresh 하나로 학습 안내에 한 번만 이동합니다. 이 태그는 `<Head>`에 넣지 않습니다. 이유는 76번 상태에 있습니다.
 41. 완료(74번): AGENTS.md의 Docusaurus styled-jsx 설명에 `apps/docs/styled-jsx-container-queries.js`를 더했습니다. 자세한 설명은 README 1.4절에 있습니다.
 
-42. 학습자 PC에서 다시 그린 그림, Autoware 수업, 81번 새 수업 다섯 개와 85번 수업의 기준값을 다시 만듭니다(42번, 69번, 72번, 81번, 85번). 클라우드의 Octave 8.4.0과 Scilab 2024.0.0으로 처음 만들었습니다. main을 받은 뒤 README.md 3절의 명령으로 `make_wrench_hull_fixtures.m`, `make_pure_pursuit_fixtures.m`과 69번의 스크립트 14개를 Octave 11.3.0에서 실행하고 `pnpm --filter @workspace/kinematics test`가 통과하는지 봅니다. JSON이 바뀌면 차이를 이 파일에 적습니다. `content/lessons/code/grasp_wrench_hull.m`과 `grasp_wrench_hull.sce`를 Octave 11.3.0과 Scilab 2026.1.0으로 실행해 수업 7의 출력과 비교합니다. `autoware`, `lagrangian-mechanics`, `hamiltonian-mechanics`, `eulerian-path`, `flow-descriptions`, `chomp`, `manipulation`의 `.m`과 `.sce`도 실행해 각 수업에 실린 출력과 비교합니다. 새 그림에 쓴 용어도 9번에서 함께 셉니다. 후보는 파지 품질, positive span, 파지 행렬, 외란, grasp wrench space, grasp wrench hull, least squares, residual, plateau(꼭대기), 대원(great circle), 측지선(geodesic), 위도, 경도, 쌍곡평면, 푸앵카레 원판, 클라인 원판, 전방 주시 거리(look-ahead distance), 조향각, 조향 지연, 회전 중심(center of rotation), 자전거 모델(bicycle model), 차로, 인지(perception), 위치 추정(localization), pure pursuit입니다.
+42. 학습자 PC에서 다시 그린 그림, Autoware 수업, 81번 새 수업 다섯 개, 85번 수업과 86번 수업 네 개의 기준값을 다시 만듭니다(42번, 69번, 72번, 81번, 85번, 86번). 클라우드의 Octave 8.4.0과 Scilab 2024.0.0으로 처음 만들었습니다. main을 받은 뒤 README.md 3절의 명령으로 `make_wrench_hull_fixtures.m`, `make_pure_pursuit_fixtures.m`과 69번의 스크립트 14개를 Octave 11.3.0에서 실행하고 `pnpm --filter @workspace/kinematics test`가 통과하는지 봅니다. JSON이 바뀌면 차이를 이 파일에 적습니다. `content/lessons/code/grasp_wrench_hull.m`과 `grasp_wrench_hull.sce`를 Octave 11.3.0과 Scilab 2026.1.0으로 실행해 수업 7의 출력과 비교합니다. `autoware`, `lagrangian-mechanics`, `hamiltonian-mechanics`, `eulerian-path`, `flow-descriptions`, `chomp`, `manipulation`, `arm-triangles`, `triangulation`, `small-rotations`, `harmonic-potential`의 `.m`과 `.sce`도 실행해 각 수업에 실린 출력과 비교합니다. 새 그림에 쓴 용어도 9번에서 함께 셉니다. 후보는 파지 품질, positive span, 파지 행렬, 외란, grasp wrench space, grasp wrench hull, least squares, residual, plateau(꼭대기), 대원(great circle), 측지선(geodesic), 위도, 경도, 쌍곡평면, 푸앵카레 원판, 클라인 원판, 전방 주시 거리(look-ahead distance), 조향각, 조향 지연, 회전 중심(center of rotation), 자전거 모델(bicycle model), 차로, 인지(perception), 위치 추정(localization), pure pursuit입니다.
 43. 학습자 PC의 WSL에서 [Autoware 계획 시뮬레이션](content/lessons/autoware.mdx#planning-simulation)을 실행합니다(72번). 수업의 명령은 Ubuntu 24.04 클라우드 컨테이너에서 확인했고 WSL에서는 아직 실행하지 않았습니다. `sudo sysctl -w net.core.rmem_max=2147483647`이 WSL에서 되는지, `xhost`가 설치되어 있는지, RViz2 창이 뜨는지 먼저 봅니다. 창이 뜨지 않으면 `docker compose logs`에서 수신 버퍼 오류를 찾습니다. 이 오류가 나도 컨테이너는 켜진 채로 남습니다. 이미지를 지운 뒤 Windows의 디스크 사용량을 줄이려면 WSL의 가상 디스크를 따로 압축해야 합니다. 이어서 [기록 프로그램](tools/autoware/README.md)으로 MPC와 pure pursuit를 한 번씩 달립니다. 가장 큰 조향각이 각각 16.0°와 19.5° 근처인지 비교합니다. 수업과 다른 명령이나 화면은 수업에 고쳐 적습니다.
 44. 78번: 동기화가 끝난 뒤에 정리합니다. 끝나는 시각은 2027-01-04 09:00 KST이고, PC의 마지막 실행은 그날 09:15입니다. 그 뒤에 PC의 작업이 스스로 멈췄는지 확인하고 이 컨테이너의 훅을 지웁니다. 이 클라우드 세션은 신뢰하는 기기에서만 열려서 예약으로 깨울 수 없습니다(2026-12-22에 확인). 그래서 이 일은 학습자가 세션을 열었을 때 합니다.
-45. 81번: PC의 세션 두 개가 끝났고 결과를 모두 받았습니다. 용어의 횟수는 용어집과 수업에 반영했습니다. Hermes가 PDF 두 개를 읽은 노트에서 배울 내용을 라그랑주 역학과 해밀턴 역학 수업에 더합니다.
+45. 완료(81번): PC의 세션 두 개가 끝났고 결과를 모두 받았습니다. 용어의 횟수는 용어집과 수업에, Hermes가 PDF 두 개를 읽은 노트는 라그랑주 역학과 해밀턴 역학 수업의 실습 4에 반영했습니다.
 46. 81번: 학습자 PC의 WSL에서 [MoveIt 2의 CHOMP](content/lessons/chomp.mdx)를 실행합니다. 수업의 명령은 클라우드의 Docker에서 확인했습니다. RViz2 창이 뜨는지는 PC에서 봅니다.
+47. 86번: 용어집에 "집계하지 않았습니다"라고 적은 용어를 PC의 아홉 자료에서 셉니다. 지금은 기준선(baseline), 완화법(relaxation), 랜덤 워크(random walk), 내비게이션 함수(navigation function), 아이코날 방정식(eikonal equation), 단정밀도와 배정밀도, 각운동량, 뇌터 정리입니다. 결과가 다르면 용어집과 수업의 표기를 함께 고칩니다.
 
 ## 실행 방법
 

@@ -1,0 +1,442 @@
+---
+title: 각도 두 개나 거리 세 개로 로봇의 위치 구하기
+sidebar_position: 36
+description: 두 자리에서 본 방향으로 기둥까지의 거리를 구하고, 기둥이 멀어질 때 오차가 얼마나 빨리 커지는지 직접 움직여 봅니다. 랜드마크까지의 거리 두세 개로 로봇의 위치를 구하고, 답이 둘이 되거나 없어지는 경우와 계산 도중에 숫자가 사라지는 경우를 확인합니다.
+---
+
+# 각도 두 개나 거리 세 개로 로봇의 위치 구하기
+
+카메라가 하나 달린 로봇이 앞에 선 기둥을 봅니다. 카메라는 기둥이 어느 방향에 있는지만 알려 줍니다. 얼마나 먼지는 알려 주지 않습니다. 로봇이 옆으로 50 cm 움직여서 기둥을 한 번 더 봅니다.
+
+**카메라 하나로 기둥까지의 거리를 알 수 있을까요? 기둥이 열 배 멀어지면 거리의 오차는 몇 배가 될까요?**
+
+두 자리와 기둥을 이으면 삼각형이 됩니다. 로봇은 이 삼각형의 한 변과 그 양 끝의 두 각을 압니다. 변 하나와 양 끝의 각 두 개를 알면 삼각형은 하나로 정해집니다. 이렇게 각도로 위치를 구하는 방법을 삼각측량(triangulation)이라고 합니다. 로봇이 움직인 50 cm처럼 길이를 아는 변은 기준선(baseline)이라고 부릅니다.
+
+각도 대신 거리를 재는 센서도 있습니다. 초음파 센서는 소리가 물체에 닿고 돌아올 때까지의 왕복 시간(time of flight)으로 거리를 잽니다. 위치를 아는 물체 몇 개까지의 거리로 내 위치를 구하는 방법은 삼변측량(trilateration)입니다. 위치를 미리 아는 물체는 [파티클 필터 수업](/lessons/particle-filter#landmark-range)에서처럼 랜드마크(landmark)라고 부릅니다. 이번 수업은 두 방법을 차례로 해 보고, 답이 나빠지는 자리가 어디인지 찾습니다.
+
+## 실습 1. 두 자리에서 본 방향으로 거리 구하기
+
+위에서 내려다본 그림입니다. 아래의 두 네모가 카메라가 기둥을 본 두 자리이고, 둘 사이가 기준선입니다. 카메라가 알려 준 방향은 조금씩 틀립니다. 그래서 방향을 선 하나로 그리지 않고 오차만큼 벌어진 띠로 그렸습니다. 기둥은 두 띠가 겹친 보라색 영역 어딘가에 있습니다.
+
+1. 처음에는 기둥이 **1 m** 앞에 있고 각도의 오차는 ±0.5°입니다. 보라색 영역은 작은 마름모입니다. 기둥은 0.96 m와 1.04 m 사이에 있고, 이 범위의 길이는 7.4 cm입니다.
+2. **10 m**를 누릅니다. 그림의 축척이 바뀌어 기준선이 짧게 보입니다. 영역은 긴 바늘이 됩니다. 기둥은 7.41 m와 15.37 m 사이에 있습니다. 범위의 길이는 7.96 m로, 1단계의 107배입니다.
+3. **기둥에서 두 방향이 만나는 각**을 읽습니다. 1 m에서는 28.1°였고 지금은 2.9°입니다. **기둥까지의 거리**를 천천히 줄이면서 이 각과 범위의 길이가 함께 바뀌는 것을 봅니다.
+4. 다시 **10 m**를 누르고 **기준선의 길이**를 1.0 m로 늘립니다. 범위가 8.51 m에서 12.12 m까지로 줄어듭니다. 길이는 3.61 m로 절반보다 조금 짧습니다.
+5. 기준선을 0.5 m로 되돌리고 **각도의 오차**를 ±1.5°로 키웁니다. 영역의 위쪽이 열립니다. 이제는 기둥이 4.88 m보다 멀다는 것만 압니다.
+
+<TwoBearings />
+
+**거리는 알 수 있습니다. 그런데 기둥이 열 배 멀어지면 오차는 약 백 배가 됩니다.** 두 방향은 기둥에서 만납니다. 기둥이 멀어지면 두 방향이 거의 나란해지고, 나란한 두 선은 조금만 틀어져도 만나는 자리가 크게 움직입니다. 3단계에서 읽은 각이 작을수록 두 방향은 나란합니다. 1 m에서 28.1°이던 각이 10 m에서는 2.9°로 줄었습니다.
+
+### 삼각형의 세 번째 각으로 나눕니다
+
+삼각형의 세 각을 더하면 180°입니다. 기준선의 양 끝에서 잰 두 각을 $\alpha$, $\beta$라고 하면 기둥에 있는 세 번째 각은 $\gamma = 180° - \alpha - \beta$입니다. 사인 법칙(law of sines)은 변의 길이를 마주 보는 각의 사인으로 나눈 값이 세 변에서 모두 같다는 법칙입니다. 기준선 $l$은 $\gamma$를 마주 봅니다. 그래서 다른 변을 구하는 식은 모두 $\sin\gamma$로 나눕니다. $\gamma$가 작으면 아주 작은 수로 나누게 되고, 각도의 작은 오차가 큰 거리 오차로 바뀝니다. 식은 [수식과 기호 읽기](#distance-from-two-angles)에서 풉니다.
+
+기준선을 늘리면 같은 거리에서 $\gamma$가 커집니다. 4단계에서 기준선을 두 배로 늘렸더니 범위가 절반 아래로 줄었습니다. 오차는 대략 거리의 제곱을 기준선으로 나눈 값에 비례합니다.
+
+5단계의 열린 영역은 두 띠의 바깥쪽 경계가 나란해진 경우입니다. 기준선이 0.5 m이고 오차가 ±1.5°이면 9.55 m보다 먼 기둥은 모두 이렇게 됩니다. 이 거리는 실습의 **범위가 닫히는 가장 먼 거리**에 나옵니다. 그보다 먼 물체는 카메라를 더 멀리 옮겨서 다시 봐야 합니다.
+
+[로봇 비전 수업](/lessons/robot-vision#stereo-geometry)의 카메라 두 대도 같은 삼각형을 풉니다. 그 수업에서는 두 카메라 사이의 거리를 $b$로 적었고, 깊이를 $z_c = fb/(u_1-u_2)$로 구했습니다. $f$가 500 pixel이고 $b$가 0.5 m일 때 2 m 앞의 점은 두 image에서 125 pixel 어긋납니다. 이 값을 1 pixel 틀리게 읽으면 깊이는 1.6 cm 틀립니다. 10 m 앞의 점은 25 pixel만 어긋나고, 1 pixel이 42 cm입니다. 여기서도 거리가 다섯 배가 되자 오차는 스물여섯 배가 되었습니다.
+
+## 실습 2. 랜드마크까지의 거리로 위치 구하기
+
+이번에는 로봇이 거리를 잽니다. 랜드마크 1은 (0, 0)에, 랜드마크 2는 (4, 0)에, 랜드마크 3은 (0, 3)에 있습니다. 단위는 m입니다. 로봇은 (1, 2)에 있습니다. 랜드마크까지의 거리가 $d$이면 로봇은 그 랜드마크를 중심으로 하고 반지름이 $d$인 원 위에 있습니다. 아래쪽 그림은 로봇 둘레의 네모 칸을 8배로 키운 것입니다.
+
+1. 처음에는 랜드마크 두 개만 씁니다. 잰 거리는 2.24 m와 3.61 m입니다. 두 원은 (1.00, 2.00)과 (1.00, −2.00) 두 곳에서 만납니다. 두 곳은 랜드마크 1과 2를 잇는 선을 사이에 두고 마주 봅니다.
+2. **랜드마크**에서 **3개**를 고릅니다. 세 번째 원은 (1.00, 2.00)만 지납니다. 다른 후보는 랜드마크 3에서 5.10 m 떨어져 있는데 잰 거리는 1.41 m입니다.
+3. **2개**로 되돌리고 **거리 1의 오차**에서 **+5 cm**를 고릅니다. 첫 번째 거리를 5 cm 길게 잰 경우입니다. 붉은 고리가 구한 위치입니다. (1.03, 2.04)로, 로봇에서 5.0 cm 떨어져 있습니다.
+4. **로봇의 y 좌표**를 0.5 m로, 다시 0.2 m로 줄입니다. 로봇이 두 랜드마크를 잇는 선에 다가갑니다. 같은 5 cm의 오차인데 구한 위치는 8.1 cm, 14.4 cm로 멀어집니다. 확대한 그림에서 두 원이 거의 나란히 지나갑니다.
+5. **−5 cm**를 고릅니다. 두 원이 만나지 않습니다. 위치를 구할 수 없습니다.
+6. **3개**를 고릅니다. 세 원이 한 점에서 만나지는 않지만 구한 위치는 로봇에서 2.1 cm 떨어져 있습니다.
+
+<TwoRanges />
+
+거리 두 개로는 후보가 둘 남습니다. 두 랜드마크를 잇는 선을 거울로 삼으면 두 랜드마크는 제자리에 있고, 선 밖의 점만 반대쪽으로 넘어갑니다. 그래서 거울 양쪽의 두 점은 두 랜드마크까지의 거리가 같습니다. [파티클 필터 수업의 실습](/lessons/particle-filter#distinguishing-particles)에서 랜드마크 하나로 두 후보를 가리지 못한 것과 같은 일입니다. 선 밖에 있는 세 번째 랜드마크가 둘을 가립니다.
+
+4단계에서는 실습 1과 같은 일이 일어납니다. 원의 한 점에서 원은 반지름에 수직으로 지나갑니다. 로봇이 두 랜드마크를 잇는 선 근처에 있으면 두 반지름이 거의 한 직선에 놓이고, 두 원은 거의 나란히 지나갑니다. 실습의 **원 1과 원 2가 엇갈리는 각**이 그 정도를 보여 줍니다. y가 2 m일 때 82.9°이던 각이 0.2 m에서는 15.1°입니다. 거리 하나가 $e$만큼 틀리면 만나는 점은 대략 $e$를 이 각의 사인으로 나눈 만큼 움직입니다. 82.9°에서는 5.0 cm이고, 36.0°인 y = 0.5 m에서는 8.5 cm입니다. 실습의 값 8.1 cm와 가깝습니다.
+
+위성 항법도 거리로 위치를 구합니다. 미국 정부의 [GPS 정확도 안내](https://www.gps.gov/gps-accuracy)는 사용자가 얻는 정확도가 거리 오차와 함께 위성들이 하늘에 놓인 모양에도 달려 있다고 적습니다. 위성이 한쪽에 몰려 있으면 4단계처럼 원들이 나란히 지나가기 때문입니다. [MIT 6.141 강의 12](https://courses.csail.mit.edu/6.141/spring2014/pub/lectures/Lec12-Localization.pdf#page=13)의 13\~15쪽이 이 현상을 그림으로 보여 줍니다. 이 강의는 8\~9쪽에서 거리로 위치를 구하는 일도 "Triangulation from range data"라고 부릅니다. 이 수업은 각도를 쓰면 삼각측량, 거리를 쓰면 삼변측량으로 나누어 적습니다.
+
+## 실습 3. 거리 하나와 각도 하나로는 답이 둘일 때가 있습니다
+
+로봇이 랜드마크 1까지의 거리를 5 m로 쟀습니다. 카메라로 보니 랜드마크 2는 랜드마크 1보다 30° 오른쪽에 있습니다. 랜드마크 2까지의 거리는 재지 못했습니다. 그 대신 지도에 두 랜드마크 사이의 거리가 적혀 있습니다. 값 세 개를 알고 있으니 삼각형이 하나로 정해질 것 같습니다.
+
+그림의 파란 선은 로봇이 랜드마크 2를 본 방향입니다. 랜드마크 2는 이 선 위에 있습니다. 주황색 원은 랜드마크 1에서 지도의 거리만큼 떨어진 점들입니다. 랜드마크 2는 이 원 위에도 있습니다.
+
+1. 처음에는 지도의 거리가 **3 m**입니다. 원이 시선을 두 번 지납니다. 랜드마크 2는 2.67 m 앞에 있을 수도, 5.99 m 앞에 있을 수도 있습니다.
+2. **2.5 m**를 누릅니다. 원이 시선에 한 점에서 닿습니다. 답은 4.33 m 하나입니다.
+3. **2.4 m**를 누릅니다. 원이 시선에 닿지 않습니다. 세 값에 맞는 삼각형이 없습니다.
+4. **2.6 m**를 누릅니다. 답은 3.62 m와 5.04 m입니다. 지도의 거리가 2단계보다 10 cm 늘었는데 두 답은 4.33 m에서 양쪽으로 70 cm 넘게 벌어졌습니다.
+5. **5 m**를 누릅니다. 답은 8.66 m 하나입니다. 원이 시선과 만나는 다른 점은 로봇이 선 자리입니다. **두 랜드마크 사이의 거리**를 6.0 m까지 늘리면 그 점이 로봇의 뒤로 넘어가서 × 표시가 됩니다.
+
+<RangeAndAngle />
+
+삼각형에서 두 변과 그 사이에 끼지 않은 각 하나를 알 때 생기는 일입니다. 랜드마크 1에서 시선까지의 가장 짧은 거리는 $5\sin 30° = 2.5$ m입니다. 지도의 거리가 이보다 짧으면 답이 없고, 같으면 하나, 2.5 m와 5 m 사이이면 둘, 5 m 이상이면 하나입니다.
+
+답이 없는 3단계도 쓸모가 있습니다. 세 값 가운데 적어도 하나가 틀렸다는 뜻이기 때문입니다. 로봇이 랜드마크를 다른 물체와 헷갈렸거나 지도가 낡았을 때 이런 값이 나옵니다. 답이 둘인 경우에는 실습 2처럼 측정을 하나 더하거나, 바로 전에 구한 위치에 가까운 쪽을 고릅니다.
+
+4단계는 답이 하나에서 둘로 갈라지는 자리의 근처입니다. 여기서는 지도나 거리의 작은 오차가 답을 크게 움직입니다. 지도의 거리가 2.51 m이면 두 답은 4.11 m와 4.55 m입니다. 1 cm 차이가 22 cm가 됩니다.
+
+:::info[위키백과에서 놓치기 쉬운 조건]
+
+영문 위키백과의 [Solution of triangles](<https://en.wikipedia.org/w/index.php?title=Solution_of_triangles&oldid=1388675069#Two_sides_and_non-included_angle_given_(SSA)>)는 이 경우를 넷으로 나눕니다. 그 가운데 답이 둘이라는 경우는 아는 각이 90°보다 작을 때의 이야기입니다. 아는 각이 90° 이상이면 그 각을 마주 보는 변이 가장 길어야 하므로 답은 하나이거나 없습니다. 이 조건은 목록의 첫 항목 끝에 따로 적혀 있어서 놓치기 쉽습니다. [Law of sines](https://en.wikipedia.org/w/index.php?title=Law_of_sines&oldid=1391912097#Ambiguous_case_of_triangle_solution)의 Ambiguous case 절은 답이 둘이 되는 조건 네 가지를 한곳에 모아 적었습니다. 같은 글의 Triangulation 절은 끝에서 두 각을 배에서 육지의 표지를 보고 정한다고 적었습니다. 그런데 그 절의 식에 들어가는 두 각은 해안의 두 지점에서 배를 본 각입니다. 실습 1의 두 각과 같은 자리입니다.
+
+:::
+
+## 실습 4. 맞는 식인데 숫자가 틀릴 때
+
+레이저 스캐너는 조금씩 돌면서 거리를 잽니다. 이웃한 두 측정이 10 m와 10.002 m이고 두 측정 사이의 각도가 0.25°입니다. 두 점 사이의 틈이 로봇의 폭보다 넓은지 알고 싶습니다. 두 변과 그 사이의 각을 아니까 코사인 법칙(law of cosines)으로 세 번째 변을 구합니다.
+
+로봇의 작은 컴퓨터와 그래픽 카드는 수를 단정밀도(float32)로 다루는 일이 많습니다. 단정밀도는 수를 유효 숫자 약 일곱 자리로 저장합니다. 약 열여섯 자리인 배정밀도(float64)로 계산한 값을 기준으로 삼고 비교합니다. 굵은 숫자는 기준값과 같은 자리이고, 줄을 그은 숫자는 다른 자리입니다.
+
+1. 처음 각도는 **0.25°** 입니다. 기준값은 43.6834 mm인데 코사인 법칙은 43.8475 mm를 냅니다. 앞의 두 자리만 맞습니다. 아래의 두 식은 끝자리까지 맞습니다.
+2. **0.01°** 를 누릅니다. 코사인 법칙은 3.9063 mm, 기준값은 2.6545 mm입니다. 첫 숫자부터 다릅니다.
+3. **0.001°** 를 누릅니다. 기준값은 2.0075 mm로 줄었는데 코사인 법칙은 그대로 3.9063 mm입니다.
+4. **둘 다 10 m**를 고릅니다. 코사인 법칙이 0을 냅니다. 두 점이 겹쳤다는 답입니다. 기준값은 0.1745 mm입니다.
+
+<LostDigits />
+
+세 식은 종이 위에서는 같은 식입니다. 코사인 법칙은 $a^2+b^2$에서 $2ab\cos\gamma$를 뺍니다. 1단계에서 두 수는 200.040과 200.038쯤입니다. 거의 같은 두 수를 빼면 앞자리는 지워지고 끝자리만 남습니다. 단정밀도는 200 근처의 수를 0.000015 간격으로만 저장합니다. 뺀 값 0.0019에서 믿을 숫자는 두 자리뿐입니다. 2단계에서는 뺀 값이 그 간격 하나와 같아졌습니다. 0.000015의 제곱근이 0.0039063 m입니다. 3단계에서도 같은 값이 나온 까닭입니다.
+
+두 번째 식은 뺄셈을 미리 종이에서 해 둔 것입니다. $\cos\gamma = 1 - 2\sin^2(\gamma/2)$를 코사인 법칙에 넣으면 다음과 같습니다.
+
+$$
+c^2 = (a-b)^2 + 4ab\sin^2\frac{\gamma}{2}
+$$
+
+이 식은 작은 수 두 개를 더하기만 합니다. $a-b$는 가까운 두 수의 뺄셈이지만 새로 생기는 오차가 없습니다. 한 수가 다른 수의 두 배를 넘지 않으면 컴퓨터는 두 수의 차이를 반올림 없이 저장합니다. 첫 식에서는 제곱하고 더하면서 이미 반올림한 수끼리 뺐습니다. 세 번째 식은 탄젠트 법칙(law of tangents)으로 나머지 두 각을 먼저 구하고 사인 법칙으로 변을 구합니다. 실습의 값에서는 이 식도 끝자리까지 맞습니다. [Kahan의 글](https://people.eecs.berkeley.edu/~wkahan/Triangle.pdf#page=6)은 4절에서 이 뺄셈을 설명하고 7절에서 두 번째 식을 권합니다. 바늘처럼 가는 삼각형에서는 식을 고르는 일도 계산의 일부입니다. 실습 1의 삼각형도 기둥이 멀어지면 이런 모양이 됩니다.
+
+## 수식과 기호 읽기
+
+| 기호                       | 이 수업에서의 뜻                                                                                                |
+| -------------------------- | --------------------------------------------------------------------------------------------------------------- |
+| $l$                        | 기준선의 길이입니다. 실습 1에서 카메라가 기둥을 본 두 자리 사이의 거리입니다.                                   |
+| $\alpha$, $\beta$          | 기준선의 양 끝에서 기준선과 기둥 방향 사이를 잰 각입니다.                                                       |
+| $\gamma$                   | 삼각형의 세 번째 각입니다. 실습 1에서는 기둥에서 두 방향이 만나는 각이고, 실습 4에서는 두 측정 사이의 각입니다. |
+| $d$                        | 기준선에서 기둥까지의 거리입니다.                                                                               |
+| $d_1$, $d_2$, $d_3$        | 로봇에서 랜드마크 1, 2, 3까지 잰 거리입니다.                                                                    |
+| $a$                        | 실습 2에서는 랜드마크 1과 2 사이의 거리 4 m입니다. 실습 4에서는 $b$와 함께 스캐너가 잰 두 거리입니다.           |
+| $\sigma$                   | 표준편차입니다. 오차가 흩어진 폭을 나타냅니다.                                                                  |
+| $\Delta\alpha$, $\Delta d$ | 각도의 오차와 그 때문에 생긴 거리의 오차입니다.                                                                 |
+
+### 두 각과 기준선으로 거리 구하기
+
+기둥에서 기준선으로 내린 수선의 길이가 $d$입니다. 수선의 발은 기준선을 두 조각으로 나눕니다. 왼쪽 조각은 $d/\tan\alpha$이고 오른쪽 조각은 $d/\tan\beta$입니다. 둘을 더하면 $l$입니다.
+
+$$
+\begin{aligned}
+l &= \frac{d}{\tan\alpha} + \frac{d}{\tan\beta}
+   = d\,\frac{\sin(\alpha+\beta)}{\sin\alpha\,\sin\beta} \\
+d &= \frac{l\,\sin\alpha\,\sin\beta}{\sin(\alpha+\beta)}
+\end{aligned}
+$$
+
+분모의 $\sin(\alpha+\beta)$는 $\sin\gamma$와 같습니다. $\gamma = 180° - \alpha - \beta$이고 $\sin(180° - x) = \sin x$이기 때문입니다. 영문 위키백과의 [Solution of triangles](https://en.wikipedia.org/w/index.php?title=Solution_of_triangles&oldid=1388675069#Triangulation)가 같은 식을 사인과 탄젠트 두 가지로 적고, [로봇 팔 수업](/lessons/arm-triangles#law-of-sines)이 사인 법칙을 높이 하나로 유도합니다.
+
+실습 1의 처음 상태를 넣어 봅니다. 기준선의 가운데에서 1 m 앞에 있는 기둥은 양 끝에서 $\arctan(1/0.25) = 75.96°$로 보입니다.
+
+$$
+\begin{aligned}
+d &= \frac{0.5 \times \sin^2 75.96°}{\sin 151.93°} \\
+  &= \frac{0.5 \times 0.9412}{0.4706} = 1.000\ \text{m}
+\end{aligned}
+$$
+
+두 각을 모두 0.5° 크게 읽어서 76.46°라고 하면 $d$는 1.038 m가 됩니다. 실습 1의 범위에서 먼 쪽 끝입니다.
+
+### 각도 1°가 거리로는 얼마인지
+
+$\alpha$만 조금 바꾸고 $\beta$는 그대로 둘 때 $d$가 바뀌는 빠르기를 구합니다. 위 식을 $\alpha$로 미분하면 $l\sin^2\beta/\sin^2(\alpha+\beta)$입니다. 기둥이 기준선의 가운데 앞에 있으면 $\alpha=\beta$이고, 이 값은 다음처럼 간단해집니다.
+
+$$
+\frac{\Delta d}{\Delta\alpha} \approx \frac{d^2}{l} + \frac{l}{4}
+$$
+
+단위는 라디안(radian)마다 m입니다. 1°는 0.01745 라디안입니다.
+
+- $d$가 1 m이면 $1/0.5 + 0.125 = 2.125$입니다. 각도 1°가 거리 3.7 cm입니다.
+- $d$가 10 m이면 $100/0.5 + 0.125 = 200.125$입니다. 각도 1°가 거리 3.49 m입니다.
+
+거리가 열 배일 때 94배입니다. 앞의 항 $d^2/l$이 거리의 제곱으로 커지고, 뒤의 항 $l/4$는 그대로입니다. 기준선을 두 배로 늘리면 앞의 항이 절반이 됩니다.
+
+이 식은 오차가 작을 때만 맞습니다. 두 각이 모두 0.5°씩 큰 쪽으로 틀리면 식은 $2 \times 0.5 \times 3.49 = 3.49$ m를 말합니다. 실습 1의 2단계에서 먼 쪽 끝은 15.37 m로, 5.37 m나 멀었습니다. 가까운 쪽 끝은 2.59 m만 가까웠습니다. 기둥이 멀수록 범위는 먼 쪽으로 길게 늘어납니다.
+
+<details>
+<summary>기둥이 가운데 앞에 있지 않을 때</summary>
+
+이 부분은 이 수업에서 직접 유도한 식입니다. 한 자리에서 기둥까지의 거리가 $r_1$이고 각도가 $\sigma$만큼 틀리면, 그 자리에서 그은 선은 기둥 근처에서 옆으로 $r_1\sigma$만큼 밀립니다. 다른 자리의 선은 $r_2\sigma$만큼 밀립니다. 두 선이 각 $\gamma$로 만나고 두 오차가 서로 상관없으면, 만나는 점이 움직이는 거리의 표준편차는 다음과 같습니다.
+
+$$
+\sigma_p \approx \frac{\sigma\sqrt{r_1^2 + r_2^2}}{\sin\gamma}
+$$
+
+실습 1의 10 m에서는 $r_1 = r_2 = 10.003$ m, $\gamma = 2.864°$, $\sigma = 0.5° = 0.008727$ 라디안입니다. $\sigma_p$는 2.47 m입니다. 아래 Python 예제에서 `distance`를 `10.0`으로 바꾸면 앞 절의 식으로 구한 2.470 m가 나옵니다. 오차가 사방으로 고르게 퍼지지 않고 한쪽으로 긴 모양이 되는 것은 [마할라노비스 거리 수업](/lessons/mahalanobis#confidence-ellipse-95)의 타원으로 나타냅니다.
+
+</details>
+
+### 두 원의 식을 서로 뺍니다
+
+로봇의 위치를 $(x, y)$라고 합니다. 랜드마크 1이 원점에, 랜드마크 2가 $(a, 0)$에 있으면 두 원의 식은 다음과 같습니다.
+
+$$
+\begin{aligned}
+x^2 + y^2 &= d_1^2 \\
+(x-a)^2 + y^2 &= d_2^2
+\end{aligned}
+$$
+
+위 식에서 아래 식을 빼면 $x^2$과 $y^2$이 사라지고 $x$만 남습니다.
+
+$$
+\begin{gathered}
+x = \frac{a^2 + d_1^2 - d_2^2}{2a} \\
+y = \pm\sqrt{d_1^2 - x^2}
+\end{gathered}
+$$
+
+실습 2의 값을 넣습니다. $a = 4$, $d_1^2 = 5$, $d_2^2 = 13$입니다.
+
+$$
+\begin{gathered}
+x = \frac{16 + 5 - 13}{8} = 1 \\
+y = \pm\sqrt{5 - 1} = \pm 2
+\end{gathered}
+$$
+
+$\pm$가 실습 2의 두 후보입니다. 제곱근 안이 음수가 되면 두 원이 만나지 않습니다. $x$의 식은 코사인 법칙을 옮겨 적은 것입니다. 랜드마크 1에서 랜드마크 2를 보는 방향과 로봇을 보는 방향 사이의 각을 $\theta$라고 하면 $x = d_1\cos\theta$이고, 코사인 법칙은 $d_2^2 = a^2 + d_1^2 - 2ad_1\cos\theta$입니다. MIT 6.141 강의 12의 [8쪽](https://courses.csail.mit.edu/6.141/spring2014/pub/lectures/Lec12-Localization.pdf#page=8)에 같은 식이 있습니다.
+
+### 랜드마크가 셋이면 일차식 두 개가 됩니다
+
+랜드마크 3의 원 $x^2 + (y-3)^2 = d_3^2$도 첫 번째 원에서 뺍니다. 이번에는 $y$만 남습니다.
+
+$$
+\begin{aligned}
+8x &= 16 + d_1^2 - d_2^2 \\
+6y &= 9 + d_1^2 - d_3^2
+\end{aligned}
+$$
+
+$d_3^2 = 2$이므로 $6y = 9 + 5 - 2 = 12$, $y = 2$입니다. 제곱근이 없어서 부호를 고를 일이 없습니다. 거리가 조금 틀려서 세 원이 한 점에서 만나지 않아도 두 일차식은 답을 하나 냅니다. 실습 2의 6단계가 그 답입니다. 랜드마크가 다른 곳에 있으면 식마다 $x$와 $y$가 함께 들어가므로 연립해서 풉니다. 아래 Octave 프로그램이 그렇게 합니다.
+
+## Babylon.js와 CesiumJS로 비교하기
+
+지금까지는 모두 평면에서 그렸습니다. 평면에서 나란하지 않은 두 선은 반드시 만납니다. 공간에서는 그렇지 않습니다. 높이 1 m에 카메라 두 대를 0.5 m 간격으로 놓고 3 m 앞의 공을 봅니다. 파란 선과 붉은 선이 두 카메라의 시선이고, 청록색 점이 공입니다. 두 번째 카메라가 알려 준 방향을 오른쪽 위로 조금 틀어 봅니다. 두 시선이 가장 가까워지는 곳을 보라색 선분으로 이었고, 그 가운데를 공의 위치로 삼아 주황색으로 표시했습니다.
+
+1. **Babylon.js**를 누릅니다. 방향 오차는 **0.5°** 입니다. 두 시선 사이의 틈은 1.9 cm인데 구한 위치는 공에서 11.2 cm 벗어났습니다.
+2. **0°** 를 누릅니다. 두 시선이 공에서 만나고 틈도 오차도 0입니다.
+3. **2°** 를 누릅니다. 틈은 8.6 cm, 오차는 42.5 cm입니다. 그림을 돌려서 위에서 내려다보면 두 시선이 공보다 먼 곳에서 엇갈립니다.
+4. **0.5°** 로 되돌리고 **CesiumJS**로 바꿉니다. 카메라는 지도의 북쪽을 봅니다. 구한 위치의 북쪽 N은 3.1115 m입니다. 공은 북쪽 3 m에 있습니다.
+
+<SpatialLab lesson="triangulation" />
+
+틈은 두 시선이 얼마나 어긋났는지를 보여 줍니다. 틈이 크면 측정이 틀렸다는 뜻입니다. 그러나 틈이 작다고 위치가 맞는 것은 아닙니다. 방향 오차 가운데 위아래 성분은 틈을 만들고, 좌우 성분은 두 시선이 만나는 깊이를 옮깁니다. 좌우 성분은 틈에 흔적을 남기지 않습니다. 이 실습에서 위치의 오차는 틈의 다섯 배에서 여섯 배입니다.
+
+## MuJoCo로 기둥 사이를 지나가기
+
+실습 2의 로봇을 MuJoCo 안에서 움직입니다. 로봇은 (0.5, 1.5)에서 출발해서 8초 동안 오른쪽으로 갑니다. MuJoCo의 거리 센서가 로봇과 기둥 사이의 거리를 0.1초마다 잽니다. 주황색 점은 그때마다 거리로 구한 위치입니다. 기둥 두 개만 쓸 때 로봇은 두 후보 가운데 위쪽을 고릅니다. 출발한 곳이 두 기둥을 잇는 선의 위쪽이기 때문입니다.
+
+1. **MuJoCo 불러오기**를 누르고 **재생**을 누릅니다. 로봇은 선을 넘지 않는 길로 갑니다. 주황색 점이 파란 길을 따라가고 가장 큰 오차는 0.0 cm입니다.
+2. **선을 넘는 길**을 누르고 재생합니다. 4초가 지나 로봇이 선을 넘으면 주황색 점이 위로 꺾입니다. 마지막 오차는 292.7 cm입니다. 로봇은 선 아래 1.46 m에 있는데 구한 위치는 선 위 1.46 m입니다.
+3. **3개**를 누르고 재생합니다. 주황색 점이 로봇을 끝까지 따라갑니다.
+4. **표준편차 5 cm**를 누르고 재생합니다. 거리마다 잡음이 들어갑니다. 잡음의 순서는 정해 두어서 누를 때마다 같은 결과가 나옵니다. 기둥이 3개일 때 가장 큰 오차는 19.6 cm입니다.
+5. **2개**를 누르고 재생합니다. 선 근처에서 주황색 점이 흩어지고, 위치를 구하지 못한 횟수가 8번입니다.
+
+<MujocoExperiment lesson="triangulation" />
+
+2단계의 오차는 로봇이 선에서 떨어진 거리의 두 배입니다. 구한 위치가 로봇의 거울상이기 때문입니다. 거리 두 개만으로는 로봇이 선을 넘었는지 알 수 없습니다. 5단계에서 위치를 구하지 못한 여덟 번은 모두 로봇이 선에서 0.3 m 안에 있을 때입니다. 실습 2의 5단계처럼 잡음 때문에 두 원이 만나지 않았습니다. [SLAM 수업](/lessons/slam#range-update)은 이런 측정을 한 번에 믿지 않고 이전 위치와 섞어서 씁니다.
+
+## Python으로 직접 실행하기
+
+실습 1의 띠는 오차의 한계를 그린 것입니다. 실제 오차는 한계 없이 흩어집니다. 두 각에 표준편차 0.5°인 잡음을 넣고 거리를 만 번 구해 봅니다. 답을 크기 순서로 늘어놓고 가운데 68 %가 들어가는 범위를 출력합니다. 잡음이 종 모양으로 흩어질 때 표준편차의 앞뒤 한 배 안에 들어가는 비율이 68 %입니다.
+
+**Python 코드**를 펼치고 **실행**을 누릅니다. 기둥이 5 m 앞에 있을 때 가운데 68 %는 4.44 m에서 5.70 m까지입니다. 폭의 절반 0.625 m는 작은 오차의 식이 말하는 0.619 m와 거의 같습니다.
+
+**편집**을 누르고 `distance`를 바꿉니다.
+
+1. `10.0`으로 바꿉니다. 범위는 8.00 m에서 13.22 m까지입니다. 먼 쪽이 더 깁니다. 가장 먼 답은 93.4 m입니다.
+2. `20.0`으로 바꿉니다. 만 번 가운데 218번은 두 방향이 로봇 앞에서 만나지 않습니다. 식은 9.875 m를 말하지만 실제 폭의 절반은 11.617 m이고, 가장 먼 답은 수 km입니다. 이 거리에서는 평균이나 표준편차를 구해도 쓸모가 없습니다.
+
+```python title="content/lessons/code/triangulation.py"
+# Find the distance to a pillar from two noisy angles, ten thousand times.
+import numpy as np
+
+distance = 5.0  # m to the pillar, try 1.0, 10.0 and 20.0
+baseline = 0.5  # m between the two places of the camera
+noise = 0.5  # degrees, standard deviation of each measured angle
+pairs = 10000
+
+# Both places see the pillar under the same angle against the baseline.
+true_angle = np.arctan2(distance, baseline / 2)
+apex = np.degrees(np.pi - 2 * true_angle)
+print(f"pillar {distance:.1f} m away: the directions meet at {apex:.2f} deg")
+
+rng = np.random.default_rng(1)
+alpha = true_angle + np.radians(noise) * rng.standard_normal(pairs)
+beta = true_angle + np.radians(noise) * rng.standard_normal(pairs)
+
+# Two directions meet in front of the robot only if the angles add up to
+# less than 180 degrees.
+meet = alpha + beta < np.pi
+print(f"pairs whose directions never meet: {pairs - meet.sum()} of {pairs}")
+
+# Law of sines: the side opposite the third angle is the baseline.
+found = (baseline * np.sin(alpha[meet]) * np.sin(beta[meet])
+         / np.sin(alpha[meet] + beta[meet]))
+low, high = np.percentile(found, [16, 84])
+print(f"middle 68 % of the answers: {low:.2f} m to {high:.2f} m, "
+      f"half of that {(high - low) / 2:.3f} m")
+
+# Small-error rule: each angle moves the answer by distance^2 / baseline
+# + baseline / 4 per radian, and two independent errors add as squares.
+slope = distance**2 / baseline + baseline / 4
+rule = np.sqrt(2) * np.radians(noise) * slope
+print(f"rule for small errors: {rule:.3f} m")
+print(f"farthest answer: {found.max():.1f} m")
+```
+
+## GNU Octave와 Scilab으로 확인하기
+
+거리 세 개로 위치를 구합니다. 첫 번째 원의 식에서 나머지 두 식을 빼서 일차식 두 개를 만들고 `A \ p = b` 꼴로 풉니다. 구한 위치에서 세 랜드마크까지의 거리를 다시 계산해서 잰 거리와 비교한 값이 `check`입니다. 이어서 첫 번째 거리에 오차를 넣고, 랜드마크 두 개로 구한 위치와 세 개로 구한 위치가 로봇에서 얼마나 벗어나는지 비교합니다. `error`를 `-0.05`로 바꾸면 마지막 줄의 두 번째 칸이 `no crossing`이 됩니다. Scilab에서는 `error`가 함수 이름이라서 변수 이름을 `err`로 적었습니다. 두 프로그램의 출력은 같습니다.
+
+```matlab title="content/lessons/code/triangulation.m"
+% Find a robot from its distances to three landmarks, then make one distance wrong.
+landmarks = [0 0; 4 0; 0 3];  % m, one landmark in each row
+robot = [1 2];  % m, where the robot really is
+error = 0.05;  % m added to the first distance, try -0.05 and 0.01
+
+d = sqrt(sum((landmarks - robot) .^ 2, 2));
+printf("distances  %.4f  %.4f  %.4f m\n", d);
+
+% Subtract the first circle equation from the other two. The squares of x and y
+% cancel, and two linear equations A p = b remain.
+A = 2 * (landmarks(2:3, :) - landmarks(1, :));
+b = d(1)^2 - d(2:3) .^ 2 + sum(landmarks(2:3, :) .^ 2, 2) - sum(landmarks(1, :) .^ 2);
+p = A \ b;
+printf("position   (%.4f, %.4f)\n", p);
+printf("check      %.6f m\n", max(abs(sqrt(sum((landmarks - p') .^ 2, 2)) - d)));
+
+printf("\nerror of the first distance: %+.2f m\n", error);
+printf("robot y   two landmarks   three landmarks\n");
+for y = [2 1 0.5 0.2]
+  d = sqrt(sum((landmarks - [1 y]) .^ 2, 2));
+  d(1) = d(1) + error;
+  % Two circles: x from the difference of the two equations, y from the first circle.
+  x2 = (16 + d(1)^2 - d(2)^2) / 8;
+  square = d(1)^2 - x2^2;
+  b = d(1)^2 - d(2:3) .^ 2 + sum(landmarks(2:3, :) .^ 2, 2);
+  three = 100 * norm(A \ b - [1; y]);
+  if square < 0
+    printf("%7.1f   %13s   %12.1f cm\n", y, "no crossing", three);
+  else
+    printf("%7.1f   %10.1f cm   %12.1f cm\n", y, 100 * norm([x2 sqrt(square)] - [1 y]), three);
+  end
+end
+```
+
+```text title="content/lessons/code/triangulation.sce"
+// Find a robot from its distances to three landmarks, then make one distance wrong.
+landmarks = [0 0; 4 0; 0 3]; // m, one landmark in each row
+robot = [1 2]; // m, where the robot really is
+err = 0.05; // m added to the first distance, try -0.05 and 0.01
+
+d = sqrt(sum((landmarks - ones(3, 1) * robot) .^ 2, "c"));
+mprintf("distances  %.4f  %.4f  %.4f m\n", d(1), d(2), d(3));
+
+// Subtract the first circle equation from the other two. The squares of x and y
+// cancel, and two linear equations A p = b remain.
+A = 2 * (landmarks(2:3, :) - ones(2, 1) * landmarks(1, :));
+b = d(1)^2 - d(2:3) .^ 2 + sum(landmarks(2:3, :) .^ 2, "c") - sum(landmarks(1, :) .^ 2);
+p = A \ b;
+mprintf("position   (%.4f, %.4f)\n", p(1), p(2));
+mprintf("check      %.6f m\n", max(abs(sqrt(sum((landmarks - ones(3, 1) * p') .^ 2, "c")) - d)));
+
+mprintf("\nerror of the first distance: %+.2f m\n", err);
+mprintf("robot y   two landmarks   three landmarks\n");
+for y = [2 1 0.5 0.2]
+    d = sqrt(sum((landmarks - ones(3, 1) * [1 y]) .^ 2, "c"));
+    d(1) = d(1) + err;
+    // Two circles: x from the difference of the two equations, y from the first circle.
+    x2 = (16 + d(1)^2 - d(2)^2) / 8;
+    square = d(1)^2 - x2^2;
+    b = d(1)^2 - d(2:3) .^ 2 + sum(landmarks(2:3, :) .^ 2, "c");
+    three = 100 * norm(A \ b - [1; y]);
+    if square < 0 then
+        mprintf("%7.1f   %13s   %12.1f cm\n", y, "no crossing", three);
+    else
+        mprintf("%7.1f   %10.1f cm   %12.1f cm\n", y, 100 * norm([x2 sqrt(square)] - [1 y]), three);
+    end
+end
+```
+
+```text output="both"
+distances  2.2361  3.6056  1.4142 m
+position   (1.0000, 2.0000)
+check      0.000000 m
+
+error of the first distance: +0.05 m
+robot y   two landmarks   three landmarks
+    2.0          5.0 cm            4.7 cm
+    1.0          5.5 cm            3.0 cm
+    0.5          8.1 cm            2.4 cm
+    0.2         14.4 cm            2.2 cm
+```
+
+표의 숫자는 실습 2에서 **+5 cm**를 고르고 로봇을 옮기면 나오는 값입니다. 랜드마크가 두 개일 때는 로봇이 선에 다가갈수록 오차가 커지고, 세 개일 때는 오히려 줄어듭니다. 두 일차식에는 틀린 거리가 $d_1^2$으로 들어갑니다. $d_1$이 5 cm 틀리면 $d_1^2$은 약 $2d_1 \times 0.05$만큼 틀리므로, 구한 위치의 오차는 $d_1$에 비례합니다. 이 표에서는 로봇이 선에 다가갈수록 랜드마크 1에도 가까워집니다.
+
+## 확인 문제
+
+1. 5 m 앞의 기둥까지 거리를 길이 1 m 안의 범위로 알고 싶습니다. 각도의 오차가 ±0.5°이면 기준선이 얼마나 길어야 할까요?
+
+<details>
+<summary>답 보기</summary>
+
+0.9 m입니다. 실습 1에서 **5 m**를 누르면 기준선 0.5 m에서 범위의 길이가 1.80 m입니다. 기준선을 0.8 m로 늘리면 1.11 m이고, 0.9 m에서 98.7 cm가 됩니다. 오차가 기준선에 거의 반비례하므로 0.5 m의 1.8배쯤이 필요하다는 어림과 맞습니다.
+
+</details>
+
+2. 실습 2에서 랜드마크 3을 (0, 3) 대신 (2, 0)에 놓았습니다. 세 번째 거리가 두 후보를 가려 줄까요?
+
+<details>
+<summary>답 보기</summary>
+
+가려 주지 못합니다. (2, 0)은 랜드마크 1과 2를 잇는 선 위에 있습니다. 이 선을 거울로 삼으면 선 위의 점은 움직이지 않으므로, 두 후보는 세 번째 랜드마크까지의 거리도 같습니다. 식으로 보면 세 번째 원을 빼서 얻는 일차식에도 $x$만 남아서 $y$를 정할 식이 없습니다. Octave 프로그램에서 `landmarks`의 마지막 줄을 `2 0`으로 바꾸면 행렬 `A`의 두 줄이 서로의 배수가 되고, Octave가 행렬이 특이하다(singular)고 경고합니다.
+
+</details>
+
+3. 로봇이 랜드마크 1까지 5 m를 재고, 두 랜드마크를 30° 간격으로 봅니다. 지도의 거리가 얼마일 때 랜드마크 2의 자리가 둘 나올까요?
+
+<details>
+<summary>답 보기</summary>
+
+2.5 m보다 길고 5 m보다 짧을 때입니다. 실습 3의 슬라이더를 2.6 m에서 4.9 m까지 옮기면 계속 **2곳**이라고 나옵니다. 4.9 m에서는 가까운 자리가 로봇 앞 0.12 m까지 다가옵니다. 5.0 m에서는 **1곳**으로 바뀝니다.
+
+</details>
+
+4. 실습 4에서 **둘 다 10 m**를 고르면 0.01°에서도 코사인 법칙이 0을 냅니다. 무엇이 0을 만들었을까요?
+
+<details>
+<summary>답 보기</summary>
+
+$\cos 0.01°$는 0.999999985입니다. 단정밀도는 1 바로 아래의 수를 0.00000006 간격으로 저장하므로 이 값은 1로 반올림됩니다. 그러면 $100 + 100 - 200 \times 1 = 0$입니다. 각도에 관한 정보가 코사인을 구하는 순간에 사라졌습니다. $\sin(\gamma/2)$는 0.000087로 0에서 멀리 떨어져 있어서 자릿수를 잃지 않습니다. 실습 4에서 두 번째 식이 1.7453 mm를 내는 것을 확인합니다.
+
+</details>
+
+5. 실습 2의 세 랜드마크를 기둥이라고 생각합니다. 세 기둥을 이은 삼각형 안에 완전히 들어가는 둥근 로봇 가운데 가장 큰 것의 반지름은 얼마일까요?
+
+<details>
+<summary>답 보기</summary>
+
+1 m입니다. 삼각형의 세 변은 4 m, 3 m, 5 m입니다. 세 변에 모두 닿는 원을 내접원이라고 합니다. 둘레의 절반을 $s$라고 하면 내접원의 반지름은 $\sqrt{(s-a)(s-b)(s-c)/s}$입니다. $s = 6$이므로 $\sqrt{1 \times 2 \times 3 / 6} = 1$ m입니다. 중심은 두 직각변에서 1 m씩 떨어진 (1, 1)입니다. 영문 위키백과의 [Law of cotangents](https://en.wikipedia.org/w/index.php?title=Law_of_cotangents&oldid=1364817618#Statement)가 이 반지름으로 세 각을 구하는 코탄젠트 법칙을 설명합니다. 직각인 꼭짓점에서 확인하면 반각의 코탄젠트가 $(s-5)/1 = 1$이고, 반각은 45°입니다.
+
+</details>
+
+## 참고 자료
+
+- 영문 위키백과 [Solution of triangles](<https://en.wikipedia.org/w/index.php?title=Solution_of_triangles&oldid=1388675069#A_side_and_two_angles_given_(ASA,_AAS)>). 변 하나와 두 각으로 푸는 경우가 실습 1이고, 두 변과 끼지 않은 각으로 푸는 경우가 실습 3입니다. Triangulation 절의 식이 실습 1의 식과 같습니다.
+- 영문 위키백과 [Law of sines](https://en.wikipedia.org/w/index.php?title=Law_of_sines&oldid=1391912097#Ambiguous_case_of_triangle_solution). 답이 둘이 되는 조건을 실습 3과 맞추어 읽었습니다.
+- 영문 위키백과 [Law of cosines](https://en.wikipedia.org/w/index.php?title=Law_of_cosines&oldid=1390144288#Version_suited_to_small_angles). 실습 4의 두 번째 식입니다. 이 절은 각이 작으면 $c$가 $a\gamma$에 가까워진다고 적었는데, 두 변의 길이가 같을 때만 맞습니다.
+- 영문 위키백과 [Law of tangents](https://en.wikipedia.org/w/index.php?title=Law_of_tangents&oldid=1348492199#Application). 두 변과 사이의 각으로 나머지 두 각을 구하는 방법으로, 실습 4의 세 번째 식에 썼습니다.
+- David Joyce, [The Laws of Cosines and Sines](https://mathcs.clarku.edu/~djoyce/trig/laws.html), Clark University. 두 법칙을 수선 하나로 유도하는 과정을 참고했습니다.
+- W. Kahan, [Miscalculating Area and Angles of a Needle-like Triangle](https://people.eecs.berkeley.edu/~wkahan/Triangle.pdf), UC Berkeley, 2014년 9월 4일판. 가는 삼각형에서 식마다 자릿수가 얼마나 남는지 다룹니다. 실습 4의 수는 이 수업에서 직접 계산했습니다.
+- Seth Teller, [MIT 6.141 강의 12 Localization](https://courses.csail.mit.edu/6.141/spring2014/pub/lectures/Lec12-Localization.pdf), 2014년 봄. 거리로 위치를 구하는 식과 랜드마크의 배치에 따라 오차가 커지는 그림을 참고했습니다.
+- [GPS Accuracy](https://www.gps.gov/gps-accuracy), gps.gov. 위성의 배치가 정확도에 들어간다는 설명을 인용했습니다.

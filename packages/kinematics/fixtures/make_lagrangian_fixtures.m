@@ -7,7 +7,9 @@
 %   - the accelerations of the masses as second differences of FKinSpace along the motion,
 %   - the mass felt at the End-effector with the Jacobian of the library,
 %   - the actions by quadrature over the motion and their flat places by a search,
-%   - the elbow that loses parts of its torque with ode45 and ForwardDynamics.
+%   - the elbow that loses parts of its torque with ode45 and ForwardDynamics,
+%   - the arm that folds while motor 1 is off with ode45 and the acceleration of joint 1
+%     from the library, its angular momenta from differences of FKinSpace.
 1;
 
 function out = num(value)
@@ -55,6 +57,26 @@ function dy = elbow(t, y, arm, w, parts, g)
   M = MassMatrix(theta, arm.Mlist, arm.Glist, arm.Slist);
   tau2 = parts(1) * c(2) + parts(2) * hold(2);
   dy = [y(2); (tau2 - c(2) - hold(2)) / M(2, 2)];
+end
+
+% Joint 1 without a torque while motor 2 folds the elbow at the constant speed w2.
+function dy = shoulder(t, y, arm, w2)
+  theta = [y(1); w2 * t];
+  c = VelQuadraticForces(theta, [y(2); w2], arm.Mlist, arm.Glist, arm.Slist);
+  M = MassMatrix(theta, arm.Mlist, arm.Glist, arm.Slist);
+  dy = [y(2); -c(1) / M(1, 1)];
+end
+
+% Angular momentum of mass i about joint 1, its velocity by differences of order 8.
+function out = turning(arm, m, theta, w, i)
+  weight = [1/280, -4/105, 1/5, -4/5, 0, 4/5, -1/5, 4/105, -1/280];
+  h = 0.01;
+  v = [0; 0];
+  for k = -4:4
+    v = v + weight(k + 5) * masspoint(arm, theta + w * k * h, i) / h;
+  end
+  p = masspoint(arm, theta, i);
+  out = m(i) * (p(1) * v(2) - p(2) * v(1));
 end
 
 function [value, isterminal, direction] = straight(t, y)
@@ -180,5 +202,36 @@ for k = 1:rows(cases)
   fprintf(fid, '\n');
 end
 % Without gravity in the way the elbow obeys the pendulum equation: a quarter period.
-fprintf(fid, '  ],\n  "quarterPeriod": %s\n}\n', num(ellipke(0.5)));
+fprintf(fid, '  ],\n  "quarterPeriod": %s,\n  "folds": [\n', num(ellipke(0.5)));
+
+% The elbow bends from straight to folded. Motor 1 is off, or it holds the speed of joint 1.
+cases = {[1 1], [1 1], 1, 0.4; [1 1], [1 1], 1, 1; [2 1], [0.5 0.4], 0.8, -0.3; ...
+  [0.7 2.3], [0.9 0.35], 2.5, 1.7};
+options = odeset('RelTol', 1e-11, 'AbsTol', 1e-12);
+for k = 1:rows(cases)
+  [m, L, w2, start] = cases{k, :};
+  folding = planar(m, L);
+  times = linspace(0, pi / w2, 5);
+  [~, Y] = ode45(@(t, y) shoulder(t, y, folding, w2), times, [0; start], options);
+  held = @(t) InverseDynamics([start * t; w2 * t], [start; w2], [0; 0], [0; 0; 0], zeros(6, 1), ...
+    folding.Mlist, folding.Glist, folding.Slist)(1);
+  off = zeros(5, 2);
+  on = zeros(5, 2);
+  for i = 1:5
+    theta = [Y(i, 1); w2 * times(i)];
+    for j = 1:2
+      off(i, j) = turning(folding, m, theta, [Y(i, 2); w2], j);
+      on(i, j) = turning(folding, m, theta, [start; w2], j);
+    end
+  end
+  push = quadgk(@(t) arrayfun(held, t), 0, pi / w2, tight{:});
+  fprintf(fid, ['    { "masses": [%s], "lengths": [%s], "elbowSpeed": %s, "start": %s,\n' ...
+    '      "q1": [%s], "w1": [%s],\n      "off": [[%s], [%s]],\n      "held": [[%s], [%s]],\n' ...
+    '      "torque": [%s], "push": %s }'], num(m), num(L), num(w2), num(start), num(Y(:, 1)), ...
+    num(Y(:, 2)), num(off(:, 1)), num(off(:, 2)), num(on(:, 1)), num(on(:, 2)), ...
+    num(arrayfun(held, times)), num(push));
+  if k < rows(cases), fprintf(fid, ','); end
+  fprintf(fid, '\n');
+end
+fprintf(fid, '  ]\n}\n');
 assert(fclose(fid) == 0);

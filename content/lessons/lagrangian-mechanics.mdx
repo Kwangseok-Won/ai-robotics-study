@@ -89,7 +89,53 @@ $$
 
 운동에너지 $\mathcal K$에서 위치에너지 $\mathcal P$를 뺀 이 함수를 Lagrangian이라고 합니다. joint의 각도와 속도를 넣으면 숫자 하나가 나옵니다. 단위는 J이지만 어디에 저장된 에너지는 아닙니다. 둘을 더한 전체 에너지는 [해밀턴 역학 수업](/lessons/hamiltonian-mechanics)에서 다룹니다.
 
-## 실습 4. 상자가 실제로 가는 길 찾기
+## 실습 4. 모터 1을 끄면 변하지 않는 값
+
+실습 1에서 두 joint가 함께 돌 때 모터 1은 −3.00 N·m로 버텼습니다. 버티지 않으면 joint 1이 저절로 빨라진다고 했습니다. 모터 1을 꺼서 확인합니다. 팔은 책상에 누워 있고, 모터 2는 팔꿈치를 1 rad/s로 접습니다.
+
+1. **재생**을 누릅니다. joint 1은 0.40 rad/s로 출발합니다. 팔꿈치가 90°일 때 1.00 rad/s, 다 접힌 180°에서는 4.00 rad/s입니다. 모터 1은 꺼져 있습니다.
+2. 재생 위치를 처음, 가운데, 끝으로 옮기며 표를 읽습니다. 추 2의 몫은 3.60, 3.00, 0.00으로 줄고 추 1의 몫은 0.40, 1.00, 4.00으로 늘어납니다. 합은 줄곧 4.00입니다.
+3. **1 rad/s로 지킴**을 고르고 재생합니다. joint 1의 속도는 그대로이고 합이 7.00에서 1.00으로 줄어듭니다.
+4. 재생 위치를 90°로 옮깁니다. 이 순간 합은 1초에 3.00씩 줄어듭니다. 모터 1의 토크 −3.00 N·m와 같은 값이고, 실습 1에서 힘으로 구한 값과도 같습니다.
+
+<FreeShoulder />
+
+### 토크는 각운동량을 바꿉니다
+
+표의 값은 joint 1 둘레의 각운동량(angular momentum)입니다. 추의 질량에 빠르기를 곱하고, 다시 joint 1에서 속도의 선까지 잰 거리를 곱합니다. 토크를 구할 때 힘 대신 질량과 빠르기의 곱을 쓰는 셈입니다. 단위는 kg·m²/s이고 J·s와 같습니다.
+
+추 1은 joint 1에서 늘 1 m 떨어져 있으므로 빨리 돌 때만 값이 커집니다. 추 2는 팔꿈치가 접힐수록 joint 1에 가까워집니다. 다 접히면 joint 1 위에 놓여 몫이 0입니다. 추 2가 내놓은 만큼을 추 1이 받으려면 joint 1이 빨라져야 합니다. 팔을 오므린 스케이트 선수에게 일어나는 일입니다.
+
+합을 바꾸는 것은 바깥에서 joint 1을 돌리는 토크뿐입니다. [교재 276쪽](https://hades.mech.northwestern.edu/images/7/7f/MR.pdf#page=294)은 토크를 각운동량의 변화율로 정의합니다. 모터 1은 책상에 붙은 받침을 딛고 팔을 돌리므로 합을 바꿉니다. 모터 2는 두 링크를 서로 반대쪽으로 밉니다. 두 추의 몫을 옮길 수는 있어도 합은 바꾸지 못합니다.
+
+### 무엇이 변하지 않는지 Lagrangian에서 찾기
+
+이 합은 실습 2에서 본 일반화 운동량입니다. 운동에너지를 joint 1의 속도로 미분한 값이고, 그 값이 1초에 변하는 양이 모터 1의 토크입니다. 그런데 모터 1의 토크에는 $\mathcal L$을 $\theta_1$로 미분한 값도 들어갈 수 있습니다. 눕힌 팔에서는 그 값이 0입니다. 팔 전체를 책상 위에서 어느 쪽으로 돌려 놓아도 두 에너지가 그대로이기 때문입니다.
+
+좌표 하나를 바꿔도 $\mathcal L$이 그대로라고 합시다. 그 좌표를 미는 힘이 없으면 그 좌표의 운동량은 변하지 않습니다. 이렇게 하면 움직임을 계산하지 않고도 변하지 않는 값을 찾을 수 있습니다. 이 생각을 더 넓힌 것이 뇌터 정리(Noether's theorem)입니다. [Schulten의 일리노이 대학교 강의 노트 8\~10쪽](https://www.ks.uiuc.edu/Services/Class/PHYS480/qm_PDF/chp1.pdf#page=8)에서 증명과 예를 볼 수 있습니다.
+
+팔을 세우면 사정이 달라집니다. $\theta_1$을 바꾸면 두 추의 높이가 달라지므로 $\mathcal L$에 $\theta_1$이 들어옵니다. 모터 1을 꺼도 중력이 합을 바꿉니다. 이 운동량은 로봇이 [힘 센서 없이 충돌을 느낄 때](/lessons/hamiltonian-mechanics#hamiltonian-in-robots) 다시 나옵니다.
+
+<details>
+<summary>0.40, 1.00, 4.00 rad/s를 손으로 구하기</summary>
+
+두 추의 질량과 두 링크의 길이가 모두 1이면 각운동량의 합은 다음과 같습니다.
+
+$$
+p_1=(3+2\cos\theta_2)\,\dot\theta_1+(1+\cos\theta_2)\,\dot\theta_2
+$$
+
+팔꿈치가 90°일 때 두 속도가 1 rad/s이므로 $p_1=3+1=4$입니다. 모터 1이 꺼져 있으니 다른 각도에서도 4입니다. $\dot\theta_2=1$을 넣고 $\dot\theta_1$을 구합니다.
+
+$$
+\dot\theta_1=\frac{4-(1+\cos\theta_2)}{3+2\cos\theta_2}=\frac{3-\cos\theta_2}{3+2\cos\theta_2}
+$$
+
+0°에서는 $2/5=0.40$, 90°에서는 $3/3=1.00$, 180°에서는 $4/1=4.00$입니다. joint 1을 1 rad/s로 지키면 $p_1=4+3\cos\theta_2$이고, 1초에 $-3\sin\theta_2$씩 변합니다. 90°에서 −3.00입니다.
+
+</details>
+
+## 실습 5. 상자가 실제로 가는 길 찾기
 
 모터가 없는 물체가 어떤 길로 움직일지도 Lagrangian이 정합니다. Lagrangian은 순간마다 숫자 하나를 줍니다. 출발부터 도착까지 그 숫자에 짧은 시간을 곱해 모두 더하면 길 하나에 숫자 하나가 정해집니다. 이 값을 작용(action)이라고 하고 단위는 J·s입니다. 길을 조금씩 바꾸며 작용을 비교합니다.
 
@@ -133,6 +179,7 @@ $$
 | $\theta_1,\ \theta_2$                          | joint의 각도입니다. $\theta_1$은 수평에서, 팔꿈치 각도 $\theta_2$는 링크 1을 곧게 늘인 선에서 잽니다.                                    |
 | $\dot\theta_1,\ \ddot\theta_1$                 | joint 1의 각속도(rad/s)와 각가속도(rad/s²)입니다. 점 하나는 1초에 변하는 양을 뜻합니다.                                                  |
 | $\tau_1,\ \tau_2$                              | 두 모터가 내는 토크(N·m)입니다.                                                                                                          |
+| $p_1$                                          | joint 1의 일반화 운동량입니다. 두 추가 joint 1 둘레로 가진 각운동량의 합(kg·m²/s)입니다.                                                 |
 | $\mathfrak m_1,\ \mathfrak m_2,\ L_1,\ L_2$    | 추 1과 추 2의 질량, 두 링크의 길이입니다. 실습에서는 1 kg과 1 m입니다.                                                                   |
 | $\mathcal K,\ \mathcal P,\ \mathcal L$         | 운동에너지, 위치에너지, Lagrangian입니다. 단위는 J입니다.                                                                                |
 | $\dfrac{\partial\mathcal L}{\partial\theta}$   | 편미분(partial derivative)입니다. 다른 값은 모두 멈추고 $\theta$만 움직일 때 $\mathcal L$의 기울기입니다.                                |
@@ -565,7 +612,16 @@ $\sin30^\circ\times2^2=2.00$ N·m이고 90°일 때의 4.00 N·m의 절반입니
 <details>
 <summary>답 보기</summary>
 
-식 (8.10)의 첫 줄에 $\tau_1=0$과 $\ddot\theta_2=0$을 넣으면 $0=3\ddot\theta_1-3$입니다. $\ddot\theta_1=1$ rad/s²이므로 joint 1은 1초에 1 rad/s씩 빨라지기 시작합니다. 팔을 오므리는 스케이트 선수와 같습니다. 실습 1에서 **둘 다**를 누르면 모터 1이 버티던 −3.00 N·m가 보입니다.
+식 (8.10)의 첫 줄에 $\tau_1=0$과 $\ddot\theta_2=0$을 넣으면 $0=3\ddot\theta_1-3$입니다. $\ddot\theta_1=1$ rad/s²이므로 joint 1은 1초에 1 rad/s씩 빨라지기 시작합니다. 팔을 오므리는 스케이트 선수와 같습니다. 실습 1에서 **둘 다**를 누르면 모터 1이 버티던 −3.00 N·m가 보입니다. 실습 4의 재생 위치를 90° 앞뒤로 한 칸씩 옮기면 0.07초 사이에 속도가 0.97 rad/s에서 1.04 rad/s로 변합니다.
+
+</details>
+
+7. 실습 4에서 모터 1을 끄면 각운동량은 변하지 않습니다. 운동에너지도 변하지 않나요?
+
+<details>
+<summary>답 보기</summary>
+
+운동에너지는 늘어납니다. 팔꿈치가 0°, 90°, 180°일 때 1.70 J, 3.00 J, 8.50 J입니다. 늘어난 6.80 J은 모터 2가 한 일입니다. joint 1이 도는 동안 추 2는 바깥으로 나가려 하고, 모터 2는 그 추를 안쪽으로 끌어당겨야 합니다. 스케이트 선수도 팔을 오므릴 때 힘을 씁니다. 실습 4의 표에서 **운동에너지**를 읽어 확인하세요.
 
 </details>
 
@@ -574,8 +630,9 @@ $\sin30^\circ\times2^2=2.00$ N·m이고 90°일 때의 4.00 N·m의 절반입니
 - [Modern Robotics 8장의 첫머리와 8.1절](https://hades.mech.northwestern.edu/images/7/7f/MR.pdf#page=289) 271\~282쪽. 두 링크 팔의 에너지에서 식 (8.10)까지 유도하고 구심 항, 코리올리 항, 관성행렬을 설명합니다. 2017년 5월 공개본을 기준으로 쪽수를 적었습니다. 277쪽 식 (8.14)의 왼쪽 $\mathcal K(\theta)$는 [정오표](https://hades.mech.northwestern.edu/index.php/Modern_Robotics_Errata,_First_Edition_Version_1)에서 $\mathcal K(\theta,\dot\theta)$로 고쳤습니다.
 - [Practice Exercises for Modern Robotics](https://hades.mech.northwestern.edu/images/e/ef/MR_practice_exercises.pdf#page=59)의 문제 8.1. 회전 joint와 직동 joint가 하나씩 있는 팔의 토크를 같은 순서로 구합니다. 문제는 55쪽, 풀이는 62쪽에서 시작합니다. 63쪽 풀이 (h)의 끝점 $(0,\theta_2)$는 $(\theta_2,0)$으로 읽어야 합니다.
 - 강의 영상 [8.1절 1부](https://modernrobotics.northwestern.edu/nu-gm-book-resource/chapter-8-1-lagrangian-formulation-of-dynamics-part-1-of-2/)(6분 41초), [2부](https://modernrobotics.northwestern.edu/nu-gm-book-resource/8-1-lagrangian-formulation-of-dynamics-part-2-of-2/)(5분 35초), [8.1.3절](https://modernrobotics.northwestern.edu/nu-gm-book-resource/8-1-3-understanding-the-mass-matrix/)(5분 21초). 1부는 항 하나의 미분을, 2부는 속도 항의 뜻을, 마지막 영상은 관성행렬을 다룹니다.
+- [Schulten의 양자역학 강의 노트 1장](https://www.ks.uiuc.edu/Services/Class/PHYS480/qm_PDF/chp1.pdf#page=8), 일리노이 대학교 PHYS 480, 1999년 가을. 실습 4에서 본 보존 법칙을 8\~10쪽이 뇌터 정리로 증명하고 운동량과 각운동량을 예로 듭니다. 9쪽 식 (1.54)의 괄호 앞에는 $\varepsilon$이 있어야 합니다.
 - 영문 위키백과의 [Lagrangian mechanics](https://en.wikipedia.org/w/index.php?title=Lagrangian_mechanics&oldid=1392759292). 지금은 Introduction, Equations of motion, Pendulum on a movable support만 읽어도 충분합니다. 전자기학과 특수한 Lagrangian을 다루는 뒷부분은 나중에 읽어도 됩니다.
 - [Tatum의 Classical Mechanics 13장](<https://phys.libretexts.org/Bookshelves/Classical_Mechanics/Classical_Mechanics_(Tatum)/13%3A_Lagrangian_Mechanics>). 13.4절에서 뉴턴의 운동 법칙으로부터 같은 방정식을 유도합니다. 운동에너지를 $T$, 위치에너지를 $V$로 쓰고, 화면에 (13.4.16)으로 표시되는 식이 식 (8.3)에서 $f$가 0인 경우입니다. 13.9절은 작용이 최대일 때도 있다고 쓰지만, 작용이 더 큰 길은 언제나 있습니다.
 - [Cherkaev의 유타 대학교 강의 노트](https://www.math.utah.edu/~cherk/teach/5500-19/3-19.pdf). 1쪽에서 작용이 언제나 최소는 아니라고 설명합니다. 같은 쪽은 두 에너지의 차이를 작용이라고 부르고 적분에 $dx$를 적었는데, 작용은 그 차이를 시간 $t$로 적분한 값입니다.
-- [Moriconi, Condition for minimal Harmonic Oscillator Action](https://arxiv.org/abs/2104.07475v1). 실습 4의 용수철에서 작용이 최소인 시간이 반주기까지임을 보입니다.
+- [Moriconi, Condition for minimal Harmonic Oscillator Action](https://arxiv.org/abs/2104.07475v1). 실습 5의 용수철에서 작용이 최소인 시간이 반주기까지임을 보입니다.
 - [MuJoCo 문서의 Computation](https://mujoco.readthedocs.io/en/stable/computation/index.html). `mj_inverse`와 `qfrc_bias`가 계산하는 값을 정의합니다.

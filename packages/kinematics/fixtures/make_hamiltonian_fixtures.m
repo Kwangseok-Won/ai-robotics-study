@@ -10,6 +10,9 @@
 %   - the second height of the crane load from the cubic equation of the two conserved
 %     numbers, its path with ode45 in spherical coordinates,
 %   - the turning angles of a weak motor from the energy alone,
+%   - the joint under a steady torque from its energy as a function of the angle: the border
+%     between stopping and turning, the steady turn and the smallest torques; the fate of a
+%     grid of starts with ode45,
 %   - the energy of a falling arm with two joints from the library.
 1;
 
@@ -126,6 +129,67 @@ end
 function dx = load3(x, J, l)
   dx = [x(3) / l^2; J / (l * sin(x(1)))^2; ...
         J^2 * cos(x(1)) / (l^2 * sin(x(1))^3) - 9.81 * l * sin(x(1))];
+end
+
+% Kinetic energy p^2 / 2 along the angle, without time: dE/dq = tau - g sin q - b p, where
+% the sign of p is that of `way`. The pendulum weighs 1 kg on 1 m, the friction is 1 N m s.
+function [q, E] = along(q, E, torque, way, varargin)
+  slope = @(q, E) torque - 9.81 * sin(q) - way * sqrt(2 * max(E, 0));
+  [q, E] = ode45(slope, q, E, tight('Events', @(q, E) spent(E), varargin{:}));
+end
+
+function [value, isterminal, direction] = spent(E)
+  value = E;
+  isterminal = 1;
+  direction = -1;
+end
+
+% The angle at which gravity balances the torque and errors grow, and the two speeds per
+% radian with which they grow and die out there.
+function [q, grows, dies] = upper(torque)
+  q = pi - asin(torque / 9.81);
+  rates = eig([0, 1; -9.81 * cos(q), -1]);
+  grows = max(rates);
+  dies = min(rates);
+end
+
+% Does the link pass the next upper balance angle? It starts just past the one before.
+function yes = passes(torque)
+  [q, grows] = upper(torque);
+  from = q - 2 * pi + 1e-5;
+  [last, ~] = along([from, q], (grows * 1e-5)^2 / 2, torque, 1);
+  yes = last(end) >= q - 1e-9;
+end
+
+% The same from rest at the bottom.
+function yes = passesFromRest(torque)
+  q = upper(torque);
+  [last, ~] = along([1e-9, q], torque * 1e-9, torque, 1);
+  yes = last(end) >= q - 1e-9;
+end
+
+% Energy at the bottom on the path that ends in the upper balance angle.
+function E = bottom(torque)
+  [q, ~, dies] = upper(torque);
+  [~, E] = along([q - 1e-5, 0], (dies * 1e-5)^2 / 2, torque, 1);
+  E = E(end);
+end
+
+function E = lap(E, torque)
+  [~, E] = along([0, 2 * pi], E, torque, 1);
+  E = E(end);
+end
+
+function torque = smallest(test, low, high)
+  while high - low > 1e-9
+    middle = (low + high) / 2;
+    if test(middle)
+      high = middle;
+    else
+      low = middle;
+    end
+  end
+  torque = high;
 end
 
 here = fileparts(mfilename('fullpath'));
@@ -255,6 +319,65 @@ for torque = [0.5, 1, 2]
                             num(asin(torque / 9.81)), num(turns), num(torque * path));
 end
 parts{end + 1} = sprintf('"motor": [\n    %s\n  ]', strjoin(motors, sprintf(',\n    ')));
+
+% ---- A motor that never changes its torque, friction 1 N m s ----
+parts{end + 1} = sprintf('"steady": {"turning": %s, "fromRest": %s}', ...
+                         num(smallest(@passes, 3, 5)), num(smallest(@passesFromRest, 7, 9.8)));
+
+borders = {};
+for torque = [4.3, 4.9, 8.5]
+  [q, grows, dies] = upper(torque);
+  d = 1e-5;
+  % Into the upper angle from the left with p > 0, and from the right with p < 0.
+  [low, ~] = along([q - d, -2 * pi], (dies * d)^2 / 2, torque, 1);
+  [~, F] = along([q + d, q + 1], (dies * d)^2 / 2, torque, -1);
+  borders{end + 1} = sprintf(['{"torque": %s, "tips": %s, "grows": %s, "dies": %s, ' ...
+                              '"atBottom": %s, "atRest": %s, "past": %s}'], num(torque), num(q), ...
+                             num(grows), num(dies), num(sqrt(2 * bottom(torque))), ...
+                             num(low(end)), num(-sqrt(2 * F(end))));
+end
+parts{end + 1} = sprintf('"stopBorder": [\n    %s\n  ]', strjoin(borders, sprintf(',\n    ')));
+
+% The steady turn repeats itself after 2 pi.
+turns = {};
+for torque = [3.9, 4.9, 8.6, 10.5]
+  least = 0.5;
+  if torque < 9.81
+    least = bottom(torque) + 1e-6;
+  end
+  E = fzero(@(E) lap(E, torque) - E, [least, 100], optimset('TolX', 1e-13));
+  [q, path] = along(linspace(0, 2 * pi, 20001), E, torque, 1);
+  speed = sqrt(2 * path);
+  turns{end + 1} = sprintf('{"torque": %s, "period": %s, "slowest": %s, "fastest": %s, "friction": %s}', ...
+                           num(torque), num(trapz(q, 1 ./ speed)), num(min(speed)), num(max(speed)), ...
+                           num(trapz(q, speed)));
+end
+parts{end + 1} = sprintf('"steadyTurn": [\n    %s\n  ]', strjoin(turns, sprintf(',\n    ')));
+
+% From rest at the bottom: the first turning angle and the angle after a minute.
+rests = {};
+for torque = [2, 3.8, 4.9, 8.5]
+  q = upper(torque);
+  [peak, ~] = along([1e-9, q], torque * 1e-9, torque, 1);
+  [~, X] = ode45(@(t, x) pendulum(x, 1) + [0; torque], [0, 60], [0; 0], tight());
+  rests{end + 1} = sprintf('{"torque": %s, "peak": %s, "rest": %s}', num(torque), num(peak(end)), num(X(end, 1)));
+end
+parts{end + 1} = sprintf('"fromRest": [\n    %s\n  ]', strjoin(rests, sprintf(',\n    ')));
+
+% Starts every 40 degrees and every 3 kg m^2/s: 1 when the joint still turns after 36 s.
+% With a weak motor it almost stands still near the upper angle, so look for 4 s.
+fates = {};
+[P, Q] = meshgrid(-6:3:9, (-160:40:160) * pi / 180);
+n = numel(Q);
+for torque = [0, 3.8, 3.9, 4.9, 7, 8.5, 9.9]
+  push = [zeros(n, 1); torque * ones(n, 1)];
+  [~, X] = ode45(@(t, x) pendulum(x, 1) + push, [0, 36:0.2:40], [Q(:); P(:)], ...
+                 odeset('RelTol', 1e-7, 'AbsTol', 1e-8));
+  moves = max(abs(X(2:end, n+1:end))) > 0.5;
+  fates{end + 1} = sprintf('{"torque": %s, "turns": [%s]}', num(torque), num(moves));
+end
+parts{end + 1} = sprintf('"fates": {"theta": [%s], "p": [%s], "runs": [\n    %s\n  ]}', num(Q), num(P), ...
+                         strjoin(fates, sprintf(',\n    ')));
 
 % ---- Crane: 1 kg, cable 2 m, start 30 degrees ----
 loads = {};

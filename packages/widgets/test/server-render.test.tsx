@@ -65,6 +65,7 @@ const ARITHMETIC_SVG = {
   LqrHorizon: async () => (await import("../src/lqr-horizon")).LqrHorizon,
   MpcLimits: async () => (await import("../src/mpc-limits")).MpcLimits,
   LqrMpc: async () => (await import("../src/lqr-mpc")).LqrMpc,
+  HarmonicMap: async () => (await import("../src/harmonic-map")).HarmonicMap,
 }
 
 /** The widgets that draw SVG, by the names the lessons use. */
@@ -140,16 +141,36 @@ const WIDGETS: Record<string, () => Promise<ComponentType>> = {
   PursuitLab: async () => (await import("../src/pursuit-lab")).PursuitLab,
   AutowareDrive: async () =>
     (await import("../src/autoware-drive")).AutowareDrive,
+  ReachTriangle: async () =>
+    (await import("../src/reach-triangle")).ReachTriangle,
+  ElbowSide: async () => (await import("../src/elbow-side")).ElbowSide,
+  EdgeOfReach: async () => (await import("../src/edge-of-reach")).EdgeOfReach,
+  SameHeight: async () => (await import("../src/same-height")).SameHeight,
+  TwoBearings: async () => (await import("../src/two-bearings")).TwoBearings,
+  TwoRanges: async () => (await import("../src/two-ranges")).TwoRanges,
+  RangeAndAngle: async () =>
+    (await import("../src/range-and-angle")).RangeAndAngle,
+  LostDigits: async () => (await import("../src/lost-digits")).LostDigits,
+  RotationSteps: async () =>
+    (await import("../src/rotation-steps")).RotationSteps,
+  SmallAngle: async () => (await import("../src/small-angle")).SmallAngle,
+  AngleSum: async () => (await import("../src/angle-sum")).AngleSum,
+  WheelOdometry: async () =>
+    (await import("../src/wheel-odometry")).WheelOdometry,
+  FadingSlope: async () => (await import("../src/fading-slope")).FadingSlope,
+  DistanceMap: async () => (await import("../src/distance-map")).DistanceMap,
   EnergyTorque: async () => (await import("../src/energy-torque")).EnergyTorque,
   ActionLab: async () => (await import("../src/action-lab")).ActionLab,
   ArmTorque: async () => (await import("../src/arm-torque")).ArmTorque,
   ElbowEnergy: async () => (await import("../src/elbow-energy")).ElbowEnergy,
+  FreeShoulder: async () => (await import("../src/free-shoulder")).FreeShoulder,
   PhasePortrait: async () =>
     (await import("../src/phase-portrait")).PhasePortrait,
   LegendreLab: async () => (await import("../src/legendre-lab")).LegendreLab,
   IntegratorLab: async () =>
     (await import("../src/integrator-lab")).IntegratorLab,
   PhaseArea: async () => (await import("../src/phase-area")).PhaseArea,
+  StopOrTurn: async () => (await import("../src/stop-or-turn")).StopOrTurn,
   GrayCode: async () => (await import("../src/gray-code")).GrayCode,
   ChannelFlow: async () => (await import("../src/channel-flow")).ChannelFlow,
   FieldDrive: async () => (await import("../src/field-drive")).FieldDrive,

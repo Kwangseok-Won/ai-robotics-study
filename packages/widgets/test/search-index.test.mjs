@@ -170,6 +170,42 @@ it("indexes lesson prose, glossary tables, citations and example code", () => {
   expect(pages.get("manipulation#readme-errors")?.text).toContain(
     "CuboidCollider"
   )
+  expect(pages.get("arm-triangles#three-sides")?.text).toContain(
+    "컵의 방향은 세 변 어디에도 들어 있지 않습니다"
+  )
+  expect(pages.get("arm-triangles#arcsin-trap")?.text).toContain(
+    "틀린 식이 시험을 통과한 것입니다"
+  )
+  expect(pages.get("arm-triangles#mujoco-two-postures")?.text).toContain(
+    "어느 쪽을 쓸 수 있는지는 주변이 정합니다"
+  )
+  expect(pages.get("triangulation#two-bearings-distance")?.text).toContain(
+    "기둥이 열 배 멀어지면 오차는 약 백 배가 됩니다"
+  )
+  expect(pages.get("triangulation#ranges-to-landmarks")?.text).toContain(
+    "거리 두 개로는 후보가 둘 남습니다"
+  )
+  expect(pages.get("triangulation#lost-digits")?.text).toContain(
+    "거의 같은 두 수를 빼면 앞자리는 지워지고 끝자리만 남습니다"
+  )
+  expect(pages.get("small-rotations#hypotenuse")?.text).toContain(
+    "새 화살표는 이 삼각형의 빗변입니다"
+  )
+  expect(pages.get("small-rotations#one-percent-angles")?.text).toContain(
+    "오차가 1 %를 넘는 각도는 근사마다 다릅니다"
+  )
+  expect(pages.get("small-rotations#chord-for-arc")?.text).toContain(
+    "실제로 이동한 직선 거리는 호의 양 끝을 잇는 현이고 호보다 짧습니다"
+  )
+  expect(pages.get("harmonic-potential#laplace-equation")?.text).toContain(
+    "라플라스 방정식(Laplace's equation)"
+  )
+  expect(pages.get("harmonic-potential#float-limits")?.text).toContain(
+    "반올림 오차(rounding error)"
+  )
+  expect(pages.get("harmonic-potential#hitting-probability")?.text).toContain(
+    "랜덤 워크(random walk)"
+  )
   expect(pages.get("#geolite")?.text).not.toContain("GeoLiteLookup")
   expect(pages.get("robot-digital-twin#views")?.text).toContain("Babylon.js")
   expect(pages.get("rviz-gazebo#laser-scan")?.text).toContain("angle_increment")

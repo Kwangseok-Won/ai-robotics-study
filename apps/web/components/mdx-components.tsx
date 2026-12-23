@@ -65,6 +65,21 @@ import { SteeringArc } from "@workspace/widgets/steering-arc"
 import { PursuitLab } from "@workspace/widgets/pursuit-lab"
 import { AutowareDrive } from "@workspace/widgets/autoware-drive"
 import { MoveItChomp } from "@workspace/widgets/moveit-chomp"
+import { ReachTriangle } from "@workspace/widgets/reach-triangle"
+import { ElbowSide } from "@workspace/widgets/elbow-side"
+import { EdgeOfReach } from "@workspace/widgets/edge-of-reach"
+import { SameHeight } from "@workspace/widgets/same-height"
+import { TwoBearings } from "@workspace/widgets/two-bearings"
+import { TwoRanges } from "@workspace/widgets/two-ranges"
+import { RangeAndAngle } from "@workspace/widgets/range-and-angle"
+import { LostDigits } from "@workspace/widgets/lost-digits"
+import { RotationSteps } from "@workspace/widgets/rotation-steps"
+import { SmallAngle } from "@workspace/widgets/small-angle"
+import { AngleSum } from "@workspace/widgets/angle-sum"
+import { WheelOdometry } from "@workspace/widgets/wheel-odometry"
+import { HarmonicMap } from "@workspace/widgets/harmonic-map"
+import { FadingSlope } from "@workspace/widgets/fading-slope"
+import { DistanceMap } from "@workspace/widgets/distance-map"
 import { ArchTray } from "@workspace/widgets/arch-tray"
 import { CarriedBlock } from "@workspace/widgets/carried-block"
 import { StickFingers } from "@workspace/widgets/stick-fingers"
@@ -73,10 +88,12 @@ import { EnergyTorque } from "@workspace/widgets/energy-torque"
 import { ActionLab } from "@workspace/widgets/action-lab"
 import { ArmTorque } from "@workspace/widgets/arm-torque"
 import { ElbowEnergy } from "@workspace/widgets/elbow-energy"
+import { FreeShoulder } from "@workspace/widgets/free-shoulder"
 import { PhasePortrait } from "@workspace/widgets/phase-portrait"
 import { LegendreLab } from "@workspace/widgets/legendre-lab"
 import { IntegratorLab } from "@workspace/widgets/integrator-lab"
 import { PhaseArea } from "@workspace/widgets/phase-area"
+import { StopOrTurn } from "@workspace/widgets/stop-or-turn"
 import { BridgeWalk } from "@workspace/widgets/bridge-walk"
 import { CircuitBuilder } from "@workspace/widgets/circuit-builder"
 import { InspectionRoute } from "@workspace/widgets/inspection-route"
@@ -388,6 +405,81 @@ export const mdxComponents: MDXComponents = {
       <MoveItChomp />
     </div>
   ),
+  ReachTriangle: () => (
+    <div className="not-prose">
+      <ReachTriangle />
+    </div>
+  ),
+  ElbowSide: () => (
+    <div className="not-prose">
+      <ElbowSide />
+    </div>
+  ),
+  EdgeOfReach: () => (
+    <div className="not-prose">
+      <EdgeOfReach />
+    </div>
+  ),
+  SameHeight: () => (
+    <div className="not-prose">
+      <SameHeight />
+    </div>
+  ),
+  TwoBearings: () => (
+    <div className="not-prose">
+      <TwoBearings />
+    </div>
+  ),
+  TwoRanges: () => (
+    <div className="not-prose">
+      <TwoRanges />
+    </div>
+  ),
+  RangeAndAngle: () => (
+    <div className="not-prose">
+      <RangeAndAngle />
+    </div>
+  ),
+  LostDigits: () => (
+    <div className="not-prose">
+      <LostDigits />
+    </div>
+  ),
+  RotationSteps: () => (
+    <div className="not-prose">
+      <RotationSteps />
+    </div>
+  ),
+  SmallAngle: () => (
+    <div className="not-prose">
+      <SmallAngle />
+    </div>
+  ),
+  AngleSum: () => (
+    <div className="not-prose">
+      <AngleSum />
+    </div>
+  ),
+  WheelOdometry: () => (
+    <div className="not-prose">
+      <WheelOdometry />
+    </div>
+  ),
+  HarmonicMap: () => (
+    <div className="not-prose">
+      <HarmonicMap />
+    </div>
+  ),
+  FadingSlope: () => (
+    <div className="not-prose">
+      <FadingSlope />
+    </div>
+  ),
+  DistanceMap: () => (
+    <div className="not-prose">
+      <DistanceMap />
+    </div>
+  ),
   StickFingers: () => (
     <div className="not-prose">
       <StickFingers />
@@ -428,6 +520,11 @@ export const mdxComponents: MDXComponents = {
       <ElbowEnergy />
     </div>
   ),
+  FreeShoulder: () => (
+    <div className="not-prose">
+      <FreeShoulder />
+    </div>
+  ),
   PhasePortrait: () => (
     <div className="not-prose">
       <PhasePortrait />
@@ -446,6 +543,11 @@ export const mdxComponents: MDXComponents = {
   PhaseArea: () => (
     <div className="not-prose">
       <PhaseArea />
+    </div>
+  ),
+  StopOrTurn: () => (
+    <div className="not-prose">
+      <StopOrTurn />
     </div>
   ),
   BridgeWalk: () => (

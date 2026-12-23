@@ -189,6 +189,12 @@ WikiDocs 책 5942는 아직 더하지 않았습니다.
 | potential field                   | 포텐셜 필드            |                       | 기사 12. 퍼텐셜은 아홉 자료에 없습니다.                                                                                                                           |
 | local minimum                     | 국소 최소점            | 지역 최소             | 국소 최소점 3(기사), 지역 최소 2(TF), 로컬 최소값 2(DLB), 극소값 2(JJ). 자료마다 표기가 달라서 가장 잦은 표기를 골랐습니다.                                       |
 | drone                             | 드론                   | UAV                   | 드론 13(Py 3, DLB 1, ttlab 2, TF 7), UAV 4(TF)                                                                                                                    |
+| triangulation                     | 삼각측량               |                       | 5(기사 3, TF 2)                                                                                                                                                   |
+| time of flight                    | 왕복 시간              | 비행 시간, ToF        | 왕복 시간 6(기사 3, ttlab 3), ToF 5(기사 2, ttlab 3), 비행 시간 8(기사). 규칙 3에 따라 한 자료만 쓰는 비행 시간은 고르지 않았습니다.                              |
+| gyroscope (sensor)                | 자이로                 | 자이로스코프          | 자이로 23(기사 11, TF 12), 자이로스코프 3(기사 1, ttlab 1, TF 1). 회전체의 자이로 모멘트를 뜻하는 4회(TF)는 뺐습니다.                                             |
+| bias (of a sensor)                | 바이어스               |                       | 8(기사 3, CV 1, TF 4). TF는 자이로 바이어스라고 씁니다.                                                                                                           |
+| drift                             | 드리프트               |                       | 29(기사 6, ttlab 5, TF 18)                                                                                                                                        |
+| four-bar linkage                  | 4절 링크               |                       | 2(기사)                                                                                                                                                           |
 
 ## 제어
 
@@ -238,47 +244,51 @@ WikiDocs 책 5942는 아직 더하지 않았습니다.
 
 ## 수학
 
-| 영어                       | 이 저장소의 표기  | 다른 표기   | 근거(횟수)                                                                                                                |
-| -------------------------- | ----------------- | ----------- | ------------------------------------------------------------------------------------------------------------------------- |
-| identity matrix            | 단위행렬          |             | TF 2                                                                                                                      |
-| unit vector                | 단위 벡터         | 단위벡터    | 단위 벡터 2, 단위벡터 1(모두 기사)                                                                                        |
-| component (of a vector)    | 성분              |             | 51(일반적인 뜻 포함)                                                                                                      |
-| differential equation      | 미분방정식        | 미분 방정식 | 미분방정식 17, 미분 방정식 6                                                                                              |
-| skew-symmetric matrix      | 반대칭 행렬       |             | TF 2. "반대칭" 4회 중 2회는 이항관계의 성질이라서 행렬 뜻만 셌습니다.                                                     |
-| cross product              | 외적              |             | TF 6                                                                                                                      |
-| determinant                | 행렬식            |             | 10(TF 5, ttlab 4, 기사 1)                                                                                                 |
-| transpose                  | 전치              |             | 15(기사 1, CV 3, Py 1, DLB 4, ttlab 3, TF 3)                                                                              |
-| metric (distance function) | 메트릭            | 거리 함수   | 메트릭 8(기사 1, Py 2, DLB 3, ttlab 2), 거리 함수 10(DLB). 규칙 3을 적용했습니다.                                         |
-| triangle inequality        | 삼각 부등식       |             | TF 1                                                                                                                      |
-| Euclidean distance         | 유클리드 거리     |             | 6(기사 4, TF 2)                                                                                                           |
-| Manhattan distance         | 맨해튼 거리       |             | 맨해튼 거리 1(TF), 맨해튼 4(기사 1, TF 3)                                                                                 |
-| Chebyshev distance         | 체비쇼프 거리     |             | 기사 1                                                                                                                    |
-| octile distance            | 옥타일 거리       |             | 기사 5                                                                                                                    |
-| Cartesian product          | 곱집합            |             | TF 2                                                                                                                      |
-| sphere (surface)           | 구면              |             | Py 1                                                                                                                      |
-| manifold                   | 다양체            | 매니폴드    | 다양체 6(DLB 5, ttlab 1), 매니폴드 2(DLB)                                                                                 |
-| explicit parametrization   | 명시적 매개변수화 |             | 매개변수화 11(DLB 10, TF 1). "명시적"을 붙인 용례는 없습니다.                                                             |
-| cone                       | 원뿔              | 원추        | 원뿔 9(ttlab 1, TF 8). 원추 3회는 모두 "복원추출" 안의 글자입니다.                                                        |
-| convex                     | 볼록              |             | 16(ttlab 6, JJ 1, TF 9)                                                                                                   |
-| linear programming         | 선형 계획법       |             | Py 1                                                                                                                      |
-| zero of a function         | 영점              |             | 함수의 영점 1(ttlab). 영점 41(보정·투영점 포함), 함수의 근 2(모두 근사치)                                                 |
-| Bessel function            | 베셀 함수         |             | Py 1                                                                                                                      |
-| trigonometric function     | 삼각함수          | 삼각 함수   | 삼각함수 9(Py 2, ttlab 4, TF 3), 삼각 함수 1(Py)                                                                          |
-| arctangent, arccosine      | arctan, arccos    |             | arctan 19(기사 5, ttlab 2, JJ 6, TF 6), arccos 5(기사 1, ttlab 2, TF 2). NumPy 함수 arctan2의 9회는 뺐습니다.             |
-| atan2                      | atan2             |             | 27(기사 7, ttlab 16, TF 4)                                                                                                |
-| radian                     | 라디안            |             | 18(기사 7, Py 2, ttlab 9)                                                                                                 |
-| law of cosines             | 코사인 법칙       |             | 10(기사 3, ttlab 7)                                                                                                       |
-| latitude, longitude        | 위도, 경도        |             | 위도 5, 경도 4(모두 Py)                                                                                                   |
-| rounding error             | 반올림 오차       |             | 2(Py 1, ttlab 1)                                                                                                          |
-| partial derivative         | 편미분            |             | 18(기사 1, Py 2, ttlab 10, JJ 5)                                                                                          |
-| derivative                 | 도함수, 미분값    |             | 도함수 15(CV 7, TF 8), 미분값 11(CV 4, JJ 7). 함수를 가리키면 도함수, 한 점에서 구한 숫자를 가리키면 미분값이라고 씁니다. |
-| boundary condition         | 경계 조건         | 경계조건    | 경계 조건 4(Py 2, ttlab 1, TF 1), 경계조건 3(기사 1, pasus 2)                                                             |
-| velocity field             | 속도장            |             | ttlab 3                                                                                                                   |
-| graph theory               | 그래프 이론       |             | TF 8                                                                                                                      |
-| degree (of a node)         | 차수              |             | 11(기사 2, TF 9). 다항식과 모델의 차수도 포함한 횟수입니다.                                                               |
-| Eulerian path              | 오일러 경로       |             | TF 4                                                                                                                      |
-| Eulerian circuit           | 오일러 회로       |             | TF 1                                                                                                                      |
-| Hamiltonian path           | 해밀턴 경로       |             | TF 3                                                                                                                      |
+| 영어                          | 이 저장소의 표기  | 다른 표기   | 근거(횟수)                                                                                                                |
+| ----------------------------- | ----------------- | ----------- | ------------------------------------------------------------------------------------------------------------------------- |
+| identity matrix               | 단위행렬          |             | TF 2                                                                                                                      |
+| unit vector                   | 단위 벡터         | 단위벡터    | 단위 벡터 2, 단위벡터 1(모두 기사)                                                                                        |
+| component (of a vector)       | 성분              |             | 51(일반적인 뜻 포함)                                                                                                      |
+| differential equation         | 미분방정식        | 미분 방정식 | 미분방정식 17, 미분 방정식 6                                                                                              |
+| skew-symmetric matrix         | 반대칭 행렬       |             | TF 2. "반대칭" 4회 중 2회는 이항관계의 성질이라서 행렬 뜻만 셌습니다.                                                     |
+| cross product                 | 외적              |             | TF 6                                                                                                                      |
+| determinant                   | 행렬식            |             | 10(TF 5, ttlab 4, 기사 1)                                                                                                 |
+| transpose                     | 전치              |             | 15(기사 1, CV 3, Py 1, DLB 4, ttlab 3, TF 3)                                                                              |
+| metric (distance function)    | 메트릭            | 거리 함수   | 메트릭 8(기사 1, Py 2, DLB 3, ttlab 2), 거리 함수 10(DLB). 규칙 3을 적용했습니다.                                         |
+| triangle inequality           | 삼각 부등식       |             | TF 1                                                                                                                      |
+| Euclidean distance            | 유클리드 거리     |             | 6(기사 4, TF 2)                                                                                                           |
+| Manhattan distance            | 맨해튼 거리       |             | 맨해튼 거리 1(TF), 맨해튼 4(기사 1, TF 3)                                                                                 |
+| Chebyshev distance            | 체비쇼프 거리     |             | 기사 1                                                                                                                    |
+| octile distance               | 옥타일 거리       |             | 기사 5                                                                                                                    |
+| Cartesian product             | 곱집합            |             | TF 2                                                                                                                      |
+| sphere (surface)              | 구면              |             | Py 1                                                                                                                      |
+| manifold                      | 다양체            | 매니폴드    | 다양체 6(DLB 5, ttlab 1), 매니폴드 2(DLB)                                                                                 |
+| explicit parametrization      | 명시적 매개변수화 |             | 매개변수화 11(DLB 10, TF 1). "명시적"을 붙인 용례는 없습니다.                                                             |
+| cone                          | 원뿔              | 원추        | 원뿔 9(ttlab 1, TF 8). 원추 3회는 모두 "복원추출" 안의 글자입니다.                                                        |
+| convex                        | 볼록              |             | 16(ttlab 6, JJ 1, TF 9)                                                                                                   |
+| linear programming            | 선형 계획법       |             | Py 1                                                                                                                      |
+| zero of a function            | 영점              |             | 함수의 영점 1(ttlab). 영점 41(보정·투영점 포함), 함수의 근 2(모두 근사치)                                                 |
+| Bessel function               | 베셀 함수         |             | Py 1                                                                                                                      |
+| trigonometric function        | 삼각함수          | 삼각 함수   | 삼각함수 9(Py 2, ttlab 4, TF 3), 삼각 함수 1(Py)                                                                          |
+| arctangent, arccosine         | arctan, arccos    |             | arctan 19(기사 5, ttlab 2, JJ 6, TF 6), arccos 5(기사 1, ttlab 2, TF 2). NumPy 함수 arctan2의 9회는 뺐습니다.             |
+| atan2                         | atan2             |             | 27(기사 7, ttlab 16, TF 4)                                                                                                |
+| radian                        | 라디안            |             | 18(기사 7, Py 2, ttlab 9)                                                                                                 |
+| law of cosines                | 코사인 법칙       |             | 10(기사 3, ttlab 7)                                                                                                       |
+| latitude, longitude           | 위도, 경도        |             | 위도 5, 경도 4(모두 Py)                                                                                                   |
+| rounding error                | 반올림 오차       |             | 2(Py 1, ttlab 1)                                                                                                          |
+| partial derivative            | 편미분            |             | 18(기사 1, Py 2, ttlab 10, JJ 5)                                                                                          |
+| derivative                    | 도함수, 미분값    |             | 도함수 15(CV 7, TF 8), 미분값 11(CV 4, JJ 7). 함수를 가리키면 도함수, 한 점에서 구한 숫자를 가리키면 미분값이라고 씁니다. |
+| boundary condition            | 경계 조건         | 경계조건    | 경계 조건 4(Py 2, ttlab 1, TF 1), 경계조건 3(기사 1, pasus 2)                                                             |
+| velocity field                | 속도장            |             | ttlab 3                                                                                                                   |
+| graph theory                  | 그래프 이론       |             | TF 8                                                                                                                      |
+| degree (of a node)            | 차수              |             | 11(기사 2, TF 9). 다항식과 모델의 차수도 포함한 횟수입니다.                                                               |
+| Eulerian path                 | 오일러 경로       |             | TF 4                                                                                                                      |
+| Eulerian circuit              | 오일러 회로       |             | TF 1                                                                                                                      |
+| Hamiltonian path              | 해밀턴 경로       |             | TF 3                                                                                                                      |
+| floating point                | 부동소수점        | 부동 소수점 | 부동소수점 14(기사 4, Py 3, ttlab 5, TF 2), 부동 소수점 1(Py)                                                             |
+| partial differential equation | 편미분 방정식     |             | 3(Py)                                                                                                                     |
+| initial condition             | 초기 조건         |             | 6(ttlab 5, TF 1). 시간에 따라 변하는 식의 출발값을 뜻하는 것은 TF의 1회입니다.                                            |
+| finite difference             | 유한차분          |             | 1(Py)                                                                                                                     |
 
 ## 용례가 부족해서 이 저장소가 정한 표기
 
@@ -346,6 +356,25 @@ WikiDocs 책 5942는 아직 더하지 않았습니다.
 | great circle                                        | 대원                                     | 용례가 없습니다.                                                                                                                                                   |
 | geodesic                                            | 측지선                                   | 집계하지 않았습니다.                                                                                                                                               |
 | saddle point                                        | 안장점                                   | 집계하지 않았습니다.                                                                                                                                               |
+| law of sines, law of tangents, law of cotangents    | 사인 법칙, 탄젠트 법칙, 코탄젠트 법칙    | 용례가 없습니다. "사인 법칙" 10회는 모두 코사인 법칙 안의 글자입니다. 코사인 법칙과 같은 꼴로 씁니다.                                                              |
+| trilateration                                       | 삼변측량                                 | 용례가 없습니다. 삼각측량과 같은 꼴로 씁니다.                                                                                                                      |
+| baseline (between two viewpoints)                   | 기준선                                   | 집계하지 않았습니다. 두 관측 지점을 잇는 선이고 길이를 압니다.                                                                                                     |
+| unit circle                                         | 단위원                                   | 용례가 없습니다.                                                                                                                                                   |
+| trigonometric identity                              | 삼각함수 항등식                          | 용례가 없습니다. 삼각함수와 항등식을 이어 씁니다.                                                                                                                  |
+| angle sum identity                                  | 덧셈정리                                 | 용례가 없습니다.                                                                                                                                                   |
+| double-angle formula, half-angle formula            | 배각 공식, 반각 공식                     | 용례가 없습니다. 원뿔의 반각과는 다른 뜻입니다.                                                                                                                    |
+| tangent half-angle substitution                     | 탄젠트 반각 치환                         | 용례가 없습니다. 반각 공식과 같은 표기를 씁니다.                                                                                                                   |
+| small-angle approximation                           | 작은 각 근사                             | 용례가 없습니다.                                                                                                                                                   |
+| ordinary differential equation                      | 상미분방정식                             | 우리말 용례가 없습니다. ttlab(5)과 Py(1)는 ODE라고 씁니다. 미분방정식과 같은 꼴로 씁니다.                                                                          |
+| Laplace's equation, harmonic function               | 라플라스 방정식, 조화함수                | 용례가 없습니다. 사람 이름은 라플라스 변환(20)과 같은 표기로 씁니다.                                                                                               |
+| elliptic (partial differential equation)            | 타원형                                   | 이 뜻의 용례가 없습니다.                                                                                                                                           |
+| relaxation (of a grid)                              | 완화법                                   | 집계하지 않았습니다. 칸마다 이웃의 평균으로 바꾸는 일을 되풀이한다는 뜻을 수업에서 함께 적습니다.                                                                  |
+| random walk                                         | 랜덤 워크                                | 집계하지 않았습니다.                                                                                                                                               |
+| navigation function                                 | 내비게이션 함수                          | 집계하지 않았습니다.                                                                                                                                               |
+| eikonal equation                                    | 아이코날 방정식                          | 집계하지 않았습니다.                                                                                                                                               |
+| single precision, double precision                  | 단정밀도, 배정밀도                       | 집계하지 않았습니다. NumPy의 `float32`와 `float64`입니다.                                                                                                          |
+| angular momentum                                    | 각운동량                                 | 집계하지 않았습니다. 운동량과 같은 꼴로 씁니다.                                                                                                                    |
+| Noether's theorem                                   | 뇌터 정리                                | 집계하지 않았습니다.                                                                                                                                               |
 
 ## 수식 표기
 

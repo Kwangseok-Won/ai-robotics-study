@@ -11,6 +11,10 @@ import { routes } from "./spatial-routes"
 import { flow } from "./spatial-flow"
 import { chomp } from "./spatial-chomp"
 import { manipulation } from "./spatial-manipulation"
+import { triangles } from "./spatial-triangles"
+import { triangulation } from "./spatial-triangulation"
+import { rotations } from "./spatial-rotations"
+import { harmonic } from "./spatial-harmonic"
 import { sensing } from "./spatial-sensing"
 import type { Diagram, Experiment, Point, Tone } from "./spatial-types"
 import { svgCircle, svgNum, svgPoints } from "./svg-number"
@@ -27,6 +31,10 @@ const experiments = {
   "flow-descriptions": flow,
   chomp,
   manipulation,
+  "arm-triangles": triangles,
+  triangulation,
+  "small-rotations": rotations,
+  "harmonic-potential": harmonic,
 }
 export type SpatialLesson = keyof typeof experiments
 
