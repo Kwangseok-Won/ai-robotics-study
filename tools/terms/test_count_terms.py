@@ -60,6 +60,15 @@ class CountTerms(unittest.TestCase):
         self.assertEqual(self.totals(saved, "LiDAR"), {"라이다": 1})
         self.assertEqual(self.totals(saved, "likelihood"), {"우도": 1})
 
+    def test_the_end_of_one_word_and_the_start_of_the_next_are_no_variant(self):
+        self.corpus(("robotics-tag", "u1", "이것은 카메라이다. 크랭크의 제어기술과 마이크로컨트롤러, 그리고 PI 제어기."),
+                    ("robotics-tag", "u2", "translation invariance와 variance. 의사역행렬과 역행렬. 운영상태와 영상. 정보정리와 보정."))
+        saved, _ = self.run_tool()
+        for concept, counted in {"LiDAR": {}, "rank (of a matrix)": {}, "controller": {"제어기": 1}, "variance": {"variance": 1},
+                                 "inverse matrix": {"역행렬": 1}, "pseudoinverse": {"의사역행렬": 1}, "image": {"영상": 1},
+                                 "calibration": {"보정": 1}}.items():
+            self.assertEqual(self.totals(saved, concept), counted, concept)
+
     def test_a_page_in_both_files_is_counted_once(self):
         self.corpus(("robotics-tag", "u1", "공분산"))
         self.corpus(("robotics-tag", "u1", "공분산"), ("techrraforming", "u2", "공분산"), name="techrraforming.jsonl")

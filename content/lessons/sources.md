@@ -120,7 +120,7 @@ description: 수업을 만들 때 참고한 사이트를 도메인별로 모으�
   ![(a)는 접촉 법선을 축으로 하는 마찰 원뿔입니다. (b)는 옆에서 본 마찰각 α를, (c)는 원뿔 안에 꼭 맞는 사각뿔을 보여 줍니다.](../../packages/widgets/src/modern-robotics/figure-12-18.webp "figure:12.18")
   ![윗줄은 원판과 바닥이 한 점에서 접촉할 때의 마찰 원뿔과 렌치 원뿔입니다. 아랫줄은 두 접촉점의 마찰 원뿔과 네 모서리 렌치가 만드는 합성 렌치 원뿔입니다.](../../packages/widgets/src/modern-robotics/figure-12-19.webp "figure:12.19")
 
-- 틀린 곳(수업 7): 그림 12.22의 설명(2017년판 490쪽, 개정판 492쪽)은 두 손가락으로 정삼각형을 force closure로 쥘 수 있는 조건을 "μ ≥ tan 30° ≈ 0.577"로 씁니다. $\mu = \tan 30°$이면 두 마찰 원뿔의 위쪽 모서리가 정확히 수평이라서 위를 향하는 렌치가 없고, (12.14)에 해가 없습니다. 맞는 조건은 $\mu > \tan 30°$입니다. 같은 쪽 12.2.3.1절의 line of sight도 두 접촉점을 잇는 직선이 두 마찰 원뿔의 안쪽(inside)에 있을 것을 요구합니다. 아래 Stanford CS237B 16쪽판 노트 7쪽의 방주 14도 원점이 grasp wrench space의 경계에 있으면 force closure가 아니라고 씁니다. 2026년 12월 15일에 학습자 PC의 Octave 11.3.0에서 `glpk`로 (12.14)를 풀어 $\mu = \tan 30°$에서는 해가 없고 그보다 조금 크면 해가 있는 것을 확인했습니다(`packages/kinematics/fixtures/friction.json`의 `triangle.boundary`). 클라우드 세션의 Octave 8.4.0도 같은 판정을 냈습니다. 저장소의 TypeScript와 수업의 행렬식 공식도 같은 결과를 줍니다. 두 판의 정오표에 없습니다. 수업 7은 이 내용을 경고 상자에 실었습니다.
+- 틀린 곳(수업 7): 그림 12.22의 설명(2017년판 490쪽, 개정판 492쪽)은 두 손가락으로 정삼각형을 force closure로 쥘 수 있는 조건을 "μ ≥ tan 30° ≈ 0.577"로 씁니다. $\mu = \tan 30°$이면 두 마찰 원뿔의 위쪽 모서리가 정확히 수평이라서 위를 향하는 렌치가 없고, (12.14)에 해가 없습니다. 맞는 조건은 $\mu > \tan 30°$입니다. 같은 쪽 12.2.3.1절의 시야선(line of sight)도 두 접촉점을 잇는 직선이 두 마찰 원뿔의 안쪽(inside)에 있을 것을 요구합니다. 아래 Stanford CS237B 16쪽판 노트 7쪽의 방주 14도 원점이 grasp wrench space의 경계에 있으면 force closure가 아니라고 씁니다. 2026년 12월 15일에 학습자 PC의 Octave 11.3.0에서 `glpk`로 (12.14)를 풀어 $\mu = \tan 30°$에서는 해가 없고 그보다 조금 크면 해가 있는 것을 확인했습니다(`packages/kinematics/fixtures/friction.json`의 `triangle.boundary`). 클라우드 세션의 Octave 8.4.0도 같은 판정을 냈습니다. 저장소의 TypeScript와 수업의 행렬식 공식도 같은 결과를 줍니다. 두 판의 정오표에 없습니다. 수업 7은 이 내용을 경고 상자에 실었습니다.
 
   ![두 손가락으로 정삼각형을 쥡니다. (a)에서는 두 마찰 원뿔이 좁고, (b)에서는 두 접촉점을 잇는 점선이 양쪽 원뿔 안을 지납니다.](../../packages/widgets/src/modern-robotics/figure-12-22.webp "figure:12.22")
 
@@ -1808,7 +1808,7 @@ PickNik Robotics가 관리하는 MoveIt 2의 공식 문서입니다. [CHOMP 수�
 
 ### dataverse.jpl.nasa.gov
 
-- Robert G. Chamberlain, William H. Duquette, [Some Algorithms for Polygons on a Sphere](https://dataverse.jpl.nasa.gov/dataset.xhtml?persistentId=hdl:2014/41271), JPL, 2007. 2026년 12월 23일에 PDF를 받아 끝까지 읽었습니다. [대원 수업](/lessons/great-circle)이 Mercator 지도에서 방위각이 일정한 길이 직선이라는 설명(PDF 2쪽과 8쪽)을 가져왔습니다.
+- Robert G. Chamberlain, William H. Duquette, [Some Algorithms for Polygons on a Sphere](https://dataverse.jpl.nasa.gov/dataset.xhtml?persistentId=hdl:2014/41271), JPL, 2007. 2026년 12월 23일에 PDF를 받아 끝까지 읽었습니다. [대원 수업](/lessons/great-circle)이 메르카토르 지도에서 방위각이 일정한 길이 직선이라는 설명(PDF 2쪽과 8쪽)을 가져왔습니다.
 - 11쪽의 출발 방위각 식은 분모의 첫 항이 $\cos\varphi_i\sin\varphi_{i+1}$이어야 합니다. 인쇄된 식으로 계산하면 서울에서 부산으로 가는 방위각이 145.38° 대신 11.12°가 됩니다. 수업은 방위각의 식을 벡터에서 직접 유도했습니다.
 
 ### nssdc.gsfc.nasa.gov
