@@ -98,7 +98,7 @@ export default function MahalanobisSurface({
     radius / Math.max(extent * Math.hypot(sx, sy), Math.hypot(0.8, 0.8))
   return (
     <ModelViewport
-      name="이변량 정규분포의 상대 밀도"
+      name="이변량 정규 분포의 상대 밀도"
       start={{ yaw: 0, pitch: 0.58 }}
       caption={
         <>

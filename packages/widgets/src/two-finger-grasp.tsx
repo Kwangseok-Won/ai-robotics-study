@@ -1037,7 +1037,7 @@ export function TwoFingerGrasp() {
                 ),
               },
               {
-                term: "rank F",
+                term: "F의 랭크",
                 value: (
                   <>
                     {rank3(wrenches)}

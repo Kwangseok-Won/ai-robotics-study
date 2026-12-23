@@ -44,9 +44,9 @@
     </g>
     <text x="56" y="85">사진을 가로세로 각각</text>
     <text x="56" y="111">448픽셀로 맞춥니다.</text>
-    <text x="56" y="233">한 번에 두 물체의 종류와</text>
+    <text x="56" y="233">한 번에 두 물체의 클래스와</text>
     <text x="56" y="259">여러 후보 상자를 예측합니다.</text>
-    <text x="56" y="381">같은 종류끼리 크게 겹치면</text>
+    <text x="56" y="381">같은 클래스끼리 크게 겹치면</text>
     <text x="56" y="407">점수가 높은 상자를 남깁니다.</text>
     <use xlink:href="#shelf" x="340" y="10"/>
     <g transform="translate(340 158)">

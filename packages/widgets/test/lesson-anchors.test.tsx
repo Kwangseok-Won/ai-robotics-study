@@ -17,7 +17,7 @@ it("keeps old bookmarks out of the new TOC and heading text", async () => {
       "# 한글 제목",
       "## RRRP **로봇** 팔",
       "### A\\* 알고리즘",
-      "## Camera matrix",
+      "## Velocity kinematics",
       "~~~",
       "## ignore me",
       "~~~",
@@ -32,11 +32,13 @@ it("keeps old bookmarks out of the new TOC and heading text", async () => {
   expect(toc).toEqual([
     { depth: 2, text: "RRRP 로봇 팔", id: "rrrp-arm" },
     { depth: 3, text: "A* 알고리즘", id: "a-star" },
-    { depth: 2, text: "Camera matrix", id: "camera-matrix" },
+    { depth: 2, text: "Velocity kinematics", id: "velocity-kinematics" },
   ])
   expect(html).toContain('<h1 id="lesson-title"><span id="한글-제목"')
   expect(html).toContain('<h2 id="rrrp-arm"><span id="rrrp-로봇-팔"')
-  expect(html).toContain('<h2 id="camera-matrix">Camera matrix</h2>')
+  expect(html).toContain(
+    '<h2 id="velocity-kinematics">Velocity kinematics</h2>'
+  )
   expect(html).not.toContain("data-legacy-id")
 })
 

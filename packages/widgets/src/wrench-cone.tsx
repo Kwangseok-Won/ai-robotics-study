@@ -1449,7 +1449,7 @@ export function WrenchCone() {
     tone = "slip"
     summary = `합성 렌치 원뿔은 렌치 공간 전체가 아닙니다.${
       rank < 3
-        ? ` 네 모서리 렌치가 한 평면에 놓여(rank ${rank}) 합성 렌치 원뿔이 부채꼴로 납작해집니다.`
+        ? ` 네 모서리 렌치가 한 평면에 놓여(랭크 ${rank}) 합성 렌치 원뿔이 부채꼴로 납작해집니다.`
         : ""
     }`
     verdict = (
@@ -1458,7 +1458,7 @@ export function WrenchCone() {
         {rank < 3 && (
           <>
             {" "}
-            네 모서리 렌치가 한 평면에 놓여(rank {rank}) 합성 렌치 원뿔이
+            네 모서리 렌치가 한 평면에 놓여(랭크 {rank}) 합성 렌치 원뿔이
             부채꼴로 납작해집니다.
           </>
         )}{" "}
@@ -1594,7 +1594,7 @@ export function WrenchCone() {
       ),
     },
     ...(scene === "two"
-      ? [{ term: "모서리 렌치 네 개의 rank", value: String(rank) }]
+      ? [{ term: "모서리 렌치 네 개의 랭크", value: String(rank) }]
       : []),
   ]
 

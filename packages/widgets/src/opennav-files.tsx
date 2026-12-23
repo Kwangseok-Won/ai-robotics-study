@@ -8,7 +8,7 @@ import styles from "./opennav.module.css"
 const downloads = [
   ["kit", "kit.zip", "PC 실습 전체"],
   ["annotations", "annotations.zip", "CVAT 데이터셋"],
-  ["png", "warehouse.png", "카메라 영상"],
+  ["png", "warehouse.png", "카메라 이미지"],
   ["xml", "annotations.xml", "CVAT 주석"],
   ["ply", "warehouse.ply", "CloudCompare"],
   ["pcd", "warehouse.pcd", "PCL"],
@@ -28,7 +28,7 @@ function verifyBoxes(text: string) {
     frame?.getAttribute("width") !== "1000" ||
     frame.getAttribute("height") !== "700"
   )
-    return "1000 × 700 영상 한 장의 CVAT 주석 XML을 선택하세요."
+    return "1000 × 700 이미지 한 장의 CVAT 주석 XML을 선택하세요."
   const boxes = frame.querySelectorAll("box")
   if (boxes.length !== 2)
     return `상자가 ${boxes.length}개입니다. shelf와 cart를 하나씩 그리세요.`

@@ -1,11 +1,11 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="480" height="298" viewBox="0 0 480 298" lang="ko">
   <title>인공지능의 범위와 각 분야의 예</title>
-  <desc>인공지능 안에 machine learning이, 그 안에 표현 학습이, 표현 학습 안에 deep learning이 있습니다. 깊은 신경망은 여러 단계의 표현을 학습합니다.</desc>
+  <desc>인공지능 안에 머신러닝이, 그 안에 표현 학습이, 표현 학습 안에 딥러닝이 있습니다. 깊은 신경망은 여러 단계의 표현을 학습합니다.</desc>
   <rect width="480" height="298" fill="white"/>
   <g font-family="sans-serif" fill="#172e42" font-size="18">
     <g font-weight="bold">
       <text x="18" y="29">포함 관계</text>
-      <text x="276" y="29">모델과 시스템의 예</text>
+      <text x="262" y="29">모델과 시스템의 예</text>
     </g>
     <g stroke-width="1.8">
       <rect x="12" y="46" width="456" height="240" rx="15" fill="#eef5fa" stroke="#172e42"/>
@@ -15,13 +15,13 @@
     </g>
     <g font-weight="bold">
       <text x="30" y="79">인공지능 (AI)</text>
-      <text x="50" y="133" fill="#195db2">machine learning</text>
+      <text x="50" y="133" fill="#195db2">머신러닝</text>
       <text x="70" y="187" fill="#00735d">표현 학습</text>
-      <text x="90" y="238" fill="#ae4b04">deep learning</text>
+      <text x="90" y="238" fill="#ae4b04">딥러닝</text>
     </g>
-    <text x="276" y="79">규칙 기반 전문가 시스템</text>
-    <text x="276" y="133">로지스틱 회귀</text>
-    <text x="276" y="187">얕은 오토인코더</text>
-    <text x="276" y="238">깊은 신경망</text>
+    <text x="262" y="79">규칙 기반 전문가 시스템</text>
+    <text x="262" y="133">로지스틱 회귀</text>
+    <text x="262" y="187">얕은 오토인코더</text>
+    <text x="262" y="238">깊은 신경망</text>
   </g>
 </svg>

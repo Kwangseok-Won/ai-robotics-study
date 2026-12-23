@@ -135,7 +135,7 @@ function TopView({
         카메라
       </text>
       <text x={svgNum(right[0] + 6)} y={svgNum(right[1] + 4)}>
-        image plane
+        이미지 평면
       </text>
       <style jsx>{`
         .view {
@@ -289,7 +289,7 @@ function ImageView({
         ))}
       </g>
       <text x={9} y={19}>
-        카메라가 찍은 image
+        카메라가 찍은 이미지
       </text>
       <text x={svgNum(center[0] + 5)} y={19}>
         u = {cx}
@@ -472,7 +472,7 @@ export function VanishingPoint() {
   return (
     <RebuiltFigure
       label="평행한 모서리의 연장선과 소실점"
-      title="평행한 모서리는 image의 어디에서 만날까요?"
+      title="평행한 모서리는 이미지의 어디에서 만날까요?"
       source={{
         name: "Illinois CS 445 12강 17쪽과 44쪽",
         href: "https://courses.grainger.illinois.edu/cs445/sp2025/lectures/Lecture%2012%20-%20Pinhole%20Camera%20Model%20-%20Online.pdf#page=44",
@@ -480,7 +480,7 @@ export function VanishingPoint() {
       note={
         <>
           17쪽은 철로 사진으로 보여 주고, 여기서는 실습 1의 카메라와 정육면체로
-          계산했습니다. 위쪽 그림의 image plane은 보기 쉽게 카메라 앞 {PLANE}{" "}
+          계산했습니다. 위쪽 그림의 이미지 평면은 보기 쉽게 카메라 앞 {PLANE}{" "}
           m에 그렸습니다.
         </>
       }
@@ -497,7 +497,7 @@ export function VanishingPoint() {
             camera={camera}
             meet={meet}
             clipId={svgId(id, "image")}
-            label={`카메라가 찍은 image입니다. 정육면체의 평행한 네 모서리를 연장하면 소실점 ${pixelText(meet)}에서 만납니다.`}
+            label={`카메라가 찍은 이미지입니다. 정육면체의 평행한 네 모서리를 연장하면 소실점 ${pixelText(meet)}에서 만납니다.`}
           />
         </div>
         <div className="side">
@@ -527,9 +527,9 @@ export function VanishingPoint() {
           <FarPoints camera={camera} meet={meet} />
         </div>
         <p className="caption">
-          주황색 선은 카메라에서 모서리와 평행하게 그은 선입니다. 이 선이 image
-          plane을 지나는 자리가 소실점입니다. 카메라 앞의 가는 점선은 optical
-          axis이고, 주황색 선과 이루는 각이 카메라를 돌린 각도입니다.
+          주황색 선은 카메라에서 모서리와 평행하게 그은 선입니다. 이 선이 이미지
+          평면을 지나는 자리가 소실점입니다. 카메라 앞의 가는 점선은 광축이고,
+          주황색 선과 이루는 각이 카메라를 돌린 각도입니다.
         </p>
       </div>
       <style jsx>{`

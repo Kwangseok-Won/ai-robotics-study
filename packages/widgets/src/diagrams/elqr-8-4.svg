@@ -1,9 +1,9 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="480" height="294" viewBox="0 0 480 294" role="img" aria-labelledby="title desc" lang="ko">
   <title id="title">전력망 예제에서 비용 차이 0.004의 구성</title>
-  <desc id="desc">지역 간 전력 700 MW, 53번과 54번 사이 선로 고장 조건입니다. 측정 잡음과 이상값을 포함하면 상태 비용이 0.001, 입력 비용이 0.003 증가합니다. 전체 비용은 1.675에서 1.679로 증가합니다.</desc>
+  <desc id="desc">지역 간 전력 700 MW, 53번과 54번 사이 선로 고장 조건입니다. 측정 잡음과 이상치를 포함하면 상태 비용이 0.001, 입력 비용이 0.003 증가합니다. 전체 비용은 1.675에서 1.679로 증가합니다.</desc>
   <rect width="480" height="294" fill="#f7fafc" rx="12"/>
   <g fill="#16354a" font-family="Noto Sans CJK KR, Malgun Gothic, sans-serif" font-size="19">
-    <text x="20" y="33" font-size="22" font-weight="700">측정 잡음과 이상값의 영향</text>
+    <text x="20" y="33" font-size="22" font-weight="700">측정 잡음과 이상치의 영향</text>
     <text x="460" y="33" text-anchor="end">비용 (p.u.)</text>
     <g text-anchor="end">
       <text x="218" y="74" fill="#1d569a">상태</text>

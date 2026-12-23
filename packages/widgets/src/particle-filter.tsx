@@ -86,7 +86,7 @@ export function ParticleFilter() {
       </div>
       <div className="stats" aria-live="polite" aria-atomic="true">
         <span>
-          가중평균<b>{mean.toFixed(2)} m</b>
+          가중 평균<b>{mean.toFixed(2)} m</b>
         </span>
         <span>
           유효 표본 수<b>{ess.toFixed(2)} / 8</b>

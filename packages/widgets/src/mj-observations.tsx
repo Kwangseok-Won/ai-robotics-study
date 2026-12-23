@@ -30,7 +30,7 @@ const reports = {
       { label: "출발", unit: "m", digits: 0 },
       absoluteError,
       actual,
-      { label: "가중평균", unit: "m" },
+      { label: "가중 평균", unit: "m" },
       { label: "랜드마크까지", unit: "m" },
       { label: "최대 가중치", unit: "%", digits: 2 },
     ],
@@ -249,7 +249,7 @@ export default function Observations({
             <div>
               랜드마크까지 {fmt(r.z)} m · 왼쪽 벽까지 {fmt(r.wall)} m
             </div>
-            <div>가중평균 {fmt(r.estimate)} m</div>
+            <div>가중 평균 {fmt(r.estimate)} m</div>
             <div>
               최대 가중치 {fmt(r.peak * 100)}% · {r.best.join(" m, ")} m
             </div>

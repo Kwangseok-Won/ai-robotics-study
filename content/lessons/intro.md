@@ -20,7 +20,7 @@ description: AI 로보틱스 학습 노트의 구성과 읽는 방법을 안내�
 ## 수식 읽기와 복사
 
 각 수업의 목차에서 **수식과 기호 읽기**를 고르면 대표 식에 수를 넣어 계산하는 과정과 기호표를 볼 수 있습니다.
-같은 문자도 수업에 따라 뜻이 달라집니다. 예를 들어 $K$는 [카메라](/lessons/robot-vision#math-guide)에서는 초점 거리 등 카메라의 내부 설정을 담은 행렬(intrinsic matrix)을, [칼만 필터](/lessons/kalman-filter#math-guide)에서는 관측을 얼마나 반영할지 정하는 Kalman gain을 나타냅니다.
+같은 문자도 수업에 따라 뜻이 달라집니다. 예를 들어 $K$는 [카메라](/lessons/robot-vision#math-guide)에서는 초점거리 등 카메라의 내부 설정을 담은 행렬(intrinsic matrix)을, [칼만 필터](/lessons/kalman-filter#math-guide)에서는 관측을 얼마나 반영할지 정하는 Kalman gain을 나타냅니다.
 
 [수업 1](/lessons/forward-kinematics-3r)의 평면 로봇 팔에는 회전하는 joint가 세 개 있습니다.
 그림 4.1에서 링크를 따라가며 각도의 기준을 확인해 보십시오.
@@ -130,7 +130,7 @@ CesiumJS에서 **지구 전체**를 누르면 가상 작업장의 원점이 표�
 - [디지털 트윈으로 점검 로봇의 위치 읽기](/lessons/robot-digital-twin)
 - [Gazebo에서 잰 벽이 RViz에서 어긋나는 이유](/lessons/rviz-gazebo)
 - [카트가 보이지 않으면 지나가도 될까요?](/lessons/opennav) · Open Navigation, CloudCompare, CVAT
-- [OSQP는 두 번째 명령을 왜 바꿀까요?](/lessons/osqp) · 이차계획, ADMM, 이동 한도와 끝 조건
+- [OSQP는 두 번째 명령을 왜 바꿀까요?](/lessons/osqp) · 이차계획법, ADMM, 이동 한도와 끝 조건
 - [MuJoCo MPC는 왜 목표에서 더 먼 계획을 고를까요?](/lessons/mujoco-mpc) · Predictive Sampling, 보간, 물체가 밀린 뒤의 재계획
 - [자율주행차는 앞바퀴를 얼마나 돌릴까요?](/lessons/autoware) · Autoware, Pure Pursuit, 조향 지연, 마찰
 - [라그랑주 역학으로 로봇 팔의 토크 구하기](/lessons/lagrangian-mechanics) · 운동에너지와 위치에너지, 코리올리 항, 작용

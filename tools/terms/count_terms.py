@@ -705,7 +705,7 @@ CANDIDATES = {
                                 "Non-maximum Suppression", "non-max suppression", "Non-max suppression", "Non-Max Suppression"],
     # Detector words that the YOLO lesson still writes in English.
     "class (of an object)": ["클래스", "부류", "class", "Class"],
-    "grid cell": ["그리드 셀", "그리드셀", "격자 셀", "격자셀", "격자 칸", "격자칸", "셀", "grid cell", "Grid cell", "Grid Cell"],
+    "grid cell": ["그리드 셀", "그리드셀", "격자 셀", "격자셀", "격자 칸", "격자칸", "칸", "셀", "grid cell", "Grid cell", "Grid Cell"],
     "precision (of a detector)": ["정밀도", "정밀률", "precision", "Precision"],
     "recall": ["재현율", "재현률", "recall", "Recall"],
     "average precision": ["평균 정밀도", "평균정밀도", "average precision", "Average precision", "Average Precision", "mAP"],
@@ -730,6 +730,12 @@ CANDIDATES = {
     "Gray code": ["그레이 코드", "그레이코드", "Gray code", "Gray Code"],
     "absolute encoder": ["절대 엔코더", "절대형 엔코더", "절대식 엔코더", "절대 위치 엔코더", "절대값 엔코더", "앱솔루트 엔코더",
                          "absolute encoder", "Absolute encoder", "Absolute Encoder"],
+    # 주석 is also the word for a comment in source code: Py and JJ use it that way.
+    "annotation (of an image)": ["주석", "어노테이션", "annotation", "Annotation"],
+    "convolutional network": ["컨볼루션 신경망", "컨볼루션신경망", "컨볼루션 네트워크", "합성곱 신경망", "합성곱신경망", "합성곱 네트워크",
+                              "콘볼루션 신경망", "convolutional network", "Convolutional network", "Convolutional Network",
+                              "convolutional neural network", "Convolutional neural network", "Convolutional Neural Network",
+                              "ConvNet", "CNN"],
     # 작업 공간 may render either task space or workspace (Modern Robotics 2.5). The "task space"
     # row counts it; read that row next to the "workspace" row instead of adding a row that
     # counts the same strings again.
@@ -784,7 +790,9 @@ OTHER_WORDS = {
     "class (of an object)": ["서브클래스", "서브 클래스", "슈퍼클래스", "메타클래스", "데이터클래스", "데이터 클래스", "subclass", "dataclass",
                              "classification", "Classification", "classifier", "Classifier", "classmethod", "classic", "Classic"],
     "grid cell": ["픽셀", "엑셀", "복셀", "보셀", "액셀", "셀프", "셀레늄", "셀레니움", "셀러리", "셀시우스", "셀룰러", "셀렉트", "캡셀",
-                  "브뤼셀", "마르셀", "베스트셀러", "셀카"],
+                  "브뤼셀", "마르셀", "베스트셀러", "셀카", "빈칸", "칸토"],
+    "node (graph)": ["측정점", "고정점"],
+    "vertex (graph)": ["측정점", "고정점"],
     "precision (of a detector)": ["단정밀도", "배정밀도", "고정밀도", "반정밀도", "혼합 정밀도", "혼합정밀도", "초정밀도", "평균 정밀도",
                                   "평균정밀도", "average precision", "Average precision", "Average Precision",
                                   "mixed precision", "Mixed precision", "Mixed Precision", "single precision", "double precision",

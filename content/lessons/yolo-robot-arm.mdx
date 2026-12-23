@@ -1,7 +1,7 @@
 ---
 title: YOLO 객체 검출과 로봇 팔의 역기구학
 sidebar_position: 5
-description: MuJoCo로 그린 탁자 Scene에서 Ultralytics YOLO26이 COCO class의 물체를 찾고, box의 중심을 탁자 위의 점으로 되돌린 뒤, RRRP 로봇 팔의 joint 값을 역기구학으로 구합니다.
+description: MuJoCo로 그린 탁자 Scene에서 Ultralytics YOLO26이 COCO 클래스의 물체를 찾고, 상자의 중심을 탁자 위의 점으로 되돌린 뒤, RRRP 로봇 팔의 joint 값을 역기구학으로 구합니다.
 ---
 
 # YOLO 객체 검출과 로봇 팔의 역기구학
@@ -17,12 +17,12 @@ description: MuJoCo로 그린 탁자 Scene에서 Ultralytics YOLO26이 COCO clas
 
 ## 이번 수업에서 할 일
 
-[로봇 비전 수업](/lessons/robot-vision)에서는 3차원 점이 image의 어느 pixel에 찍히는지 계산했습니다.
+[로봇 비전 수업](/lessons/robot-vision)에서는 3차원 점이 이미지(image)의 어느 픽셀(pixel)에 찍히는지 계산했습니다.
 이번 수업은 그 반대 방향으로 갑니다.
-카메라 image에서 물체를 찾고, 그 물체가 탁자 위 어디에 있는지 구한 다음, 로봇 팔을 그 점으로 보냅니다.
+카메라 이미지에서 물체를 찾고, 그 물체가 탁자 위 어디에 있는지 구한 다음, 로봇 팔을 그 점으로 보냅니다.
 
-1. Ultralytics의 YOLO26이 image에서 COCO class의 물체를 찾습니다. 결과는 bounding box, class, confidence입니다.
-2. box 중심의 pixel을 탁자 위의 점으로 되돌립니다. 이 계산을 back-projection이라고 부릅니다.
+1. Ultralytics의 YOLO26이 이미지에서 COCO 클래스의 물체를 찾습니다. 결과는 경계 상자(bounding box), 클래스, 신뢰도(confidence)입니다.
+2. 상자 중심의 픽셀을 탁자 위의 점으로 되돌립니다. 이 계산을 역투영(back-projection)이라고 부릅니다.
 3. 그 점에 End-effector를 보내는 joint 값을 역기구학(inverse kinematics)으로 구합니다.
 4. MuJoCo에서 그 joint 값으로 팔을 움직여 결과를 확인합니다.
 
@@ -32,7 +32,7 @@ Scene과 검출 결과는 저장소의 `apps/yolo-arm`(Python)에서 만들었�
 
 ## 수식과 기호 읽기
 
-YOLO가 사과를 둘러싼 사각형(box)을 찾았습니다. 로봇 팔의 목표를 구하는 첫 단계는 이 사각형의 중심을 찾는 일입니다.
+YOLO가 사과를 둘러싼 경계 상자를 찾았습니다. 로봇 팔의 목표를 구하는 첫 단계는 이 상자의 중심을 찾는 일입니다.
 
 $$
 u=\frac{x_1+x_2}{2},\qquad v=\frac{y_1+y_2}{2}
@@ -41,15 +41,15 @@ $$
 왼쪽과 오른쪽의 가로 좌표를 더해 2로 나누면 가운데의 가로 좌표가 됩니다.
 사과의 경우 $u=(147.45+217.87)/2=182.66$입니다.
 위와 아래도 같은 방법으로 계산하면 $v=(298.77+373.27)/2=336.02$입니다.
-이제 카메라에서 이 pixel을 지나는 방향을 찾고, 사과의 중심 높이에서 그 방향이 가리키는 점을 구합니다.
+이제 카메라에서 이 픽셀을 지나는 방향을 찾고, 사과의 중심 높이에서 그 방향이 가리키는 점을 구합니다.
 
 | 기호                     | 이 수업에서의 뜻                                                                                                   |
 | ------------------------ | ------------------------------------------------------------------------------------------------------------------ |
-| $(x_1,y_1)$, $(x_2,y_2)$ | box의 왼쪽 위와 오른쪽 아래 꼭짓점입니다. 아래첨자는 꼭짓점 번호입니다.                                            |
-| $(u,v)$                  | 중심의 pixel 좌표입니다. 영상의 왼쪽 위에서 오른쪽으로 $u$, 아래로 $v$가 커집니다.                                 |
+| $(x_1,y_1)$, $(x_2,y_2)$ | 상자의 왼쪽 위와 오른쪽 아래 꼭짓점입니다. 아래첨자는 꼭짓점 번호입니다.                                           |
+| $(u,v)$                  | 중심의 픽셀 좌표입니다. 이미지의 왼쪽 위에서 오른쪽으로 $u$, 아래로 $v$가 커집니다.                                |
 | $\{c\}$, $\{s\}$         | 각각 카메라와 탁자에 고정한 좌표계입니다.                                                                          |
 | $d$, $t$                 | $d$는 탁자에서 본 광선의 방향이고 $t$는 카메라의 앞쪽 축을 따라 잰 깊이(m)입니다.                                  |
-| $h$, $p$                 | $h$는 잡을 점의 높이(m)입니다. $p$는 이 높이와 box 중심을 이용해 추정한 목표점의 세 좌표(m)입니다.                 |
+| $h$, $p$                 | $h$는 잡을 점의 높이(m)입니다. $p$는 이 높이와 상자 중심을 이용해 추정한 목표점의 세 좌표(m)입니다.                |
 | $L_i$, $\theta_i$        | $L_i$는 $i$번 링크의 길이(m)입니다. 실습에서 첫 세 joint의 값은 회전각이고 $\theta_4$는 아래로 내린 거리(m)입니다. |
 | $\phi$                   | 탁자를 위에서 볼 때 $+x$축에서 End-effector 방향까지 잰 각도입니다.                                                |
 
@@ -57,13 +57,13 @@ $$
 
 ### 탁자와 카메라
 
-**로봇 비전 실습 1.** 아래는 [로봇 비전 수업](/lessons/robot-vision)의 pinhole camera 실습입니다.
+**로봇 비전 실습 1.** 아래는 [로봇 비전 수업](/lessons/robot-vision)의 핀홀 카메라(pinhole camera) 실습입니다.
 바닥에서 0.8 m 높이에 놓인 카메라가 한 변이 0.5 m인 정육면체를 수평으로 바라봅니다.
-실습 화면은 바닥을 위에서 본 모습과 카메라가 찍은 image를 함께 보여 줍니다. 두 그림에서 선택한 점은 같은 꼭짓점입니다.
+실습 화면은 바닥을 위에서 본 모습과 카메라가 찍은 이미지를 함께 보여 줍니다. 두 그림에서 선택한 점은 같은 꼭짓점입니다.
 
-1. 처음 선택된 꼭짓점은 카메라에서 왼쪽으로 0.25 m, 아래로 0.3 m, 앞으로 2 m 떨어져 있습니다. **고른 꼭짓점의 투영** 표에서 이 점이 pixel $(257.5, 315)$에 찍히는지 확인하십시오.
-2. **가까운 면까지 x**를 2 m에서 4 m로 바꾸십시오. 정육면체가 작아지면서 꼭짓점이 image 가운데의 십자 $(320, 240)$에 가까워집니다.
-3. **수업 예제로 되돌리기**를 누르고 **아래로 숙이기**를 0°에서 20°로 바꾸십시오. 정육면체는 그대로인데 꼭짓점이 image에서 위로 움직입니다. 카메라의 자세가 달라져도 intrinsic matrix $K$는 그대로입니다.
+1. 처음 선택된 꼭짓점은 카메라에서 왼쪽으로 0.25 m, 아래로 0.3 m, 앞으로 2 m 떨어져 있습니다. **고른 꼭짓점의 투영** 표에서 이 점이 픽셀 $(257.5, 315)$에 찍히는지 확인하십시오.
+2. **가까운 면까지 x**를 2 m에서 4 m로 바꾸십시오. 정육면체가 작아지면서 꼭짓점이 이미지 가운데의 십자 $(320, 240)$에 가까워집니다.
+3. **수업 예제로 되돌리기**를 누르고 **아래로 숙이기**를 0°에서 20°로 바꾸십시오. 정육면체는 그대로인데 꼭짓점이 이미지에서 위로 움직입니다. 카메라의 자세가 달라져도 내부 행렬(intrinsic matrix) $K$는 그대로입니다.
 
 <PinholeCamera />
 
@@ -80,7 +80,7 @@ $$
 앞의 행렬은 숙이기 전의 카메라입니다. 열이 차례로 $\hat{x}_c$, $\hat{y}_c$, $\hat{z}_c$이고, 카메라는 $\hat{x}_s$ 방향을 봅니다.
 $T_{sc}$는 카메라 좌표를 탁자 좌표로 바꾸는 $4\times4$ 행렬입니다. 왼쪽 위 $3\times3$ 부분이 숙인 뒤의 방향 $R_{sc}$이고, 마지막 열 위 세 값이 카메라의 위치 $p_{sc}=(0,0,0.6)$ m입니다.
 $T_{sc}$의 셋째 열 $\hat{z}_c = (0.6428, 0, -0.7660)$이 카메라가 보는 방향입니다.
-두 실습 모두 focal length는 500 pixel이고 principal point는 $(320, 240)$이며 image는 640 × 480 pixel입니다. 이 값으로 정해지는 $K$는 다음과 같습니다.
+두 실습 모두 초점거리(focal length)는 500 픽셀이고 주점(principal point)은 $(320, 240)$이며 이미지는 640 × 480 픽셀입니다. 이 값으로 정해지는 $K$는 다음과 같습니다.
 
 $$
 K = \begin{bmatrix} 500 & 0 & 320 \\ 0 & 500 & 240 \\ 0 & 0 & 1 \end{bmatrix}
@@ -88,24 +88,24 @@ $$
 
 $K$의 첫 두 행을 읽으면 가로와 세로에 각각 500을 곱하고 320과 240을 더합니다. 이때 입력은 카메라 기준 가로와 세로 좌표를 각각 깊이로 나눈 값입니다.
 
-MuJoCo가 그린 image가 이 $K$와 $T_{sc}$를 따르는지 먼저 확인했습니다.
-탁자 위 여섯 곳에 작은 구를 놓고 image에서 구의 중심 pixel을 쟀습니다.
-계산한 pixel과 가장 크게 다른 곳도 0.14 pixel 차이였습니다.
+MuJoCo가 그린 이미지가 이 $K$와 $T_{sc}$를 따르는지 먼저 확인했습니다.
+탁자 위 여섯 곳에 작은 구를 놓고 이미지에서 구의 중심 픽셀을 쟀습니다.
+계산한 픽셀과 가장 크게 다른 곳도 0.14 픽셀 차이였습니다.
 
 ### 물체
 
-탁자에는 COCO의 80개 class에 들어 있는 물체 여섯 개를 놓았습니다.
-잡을 점은 물체 몸통의 중심이고, 로봇은 class마다 그 점의 높이 $h$를 안다고 가정합니다.
-번호는 Ultralytics가 돌려주는 0부터 센 class 번호입니다.
+탁자에는 COCO의 80개 클래스에 들어 있는 물체 여섯 개를 놓았습니다.
+잡을 점은 물체 몸통의 중심이고, 로봇은 클래스마다 그 점의 높이 $h$를 안다고 가정합니다.
+번호는 Ultralytics가 돌려주는 0부터 센 클래스 번호입니다.
 
-| 물체        | class 번호 | 잡을 점 (m)          | 높이 $h$ (m) |
-| ----------- | ---------: | -------------------- | -----------: |
-| apple       |         47 | (0.32, 0.17, 0.04)   |        0.040 |
-| orange      |         49 | (0.46, 0.03, 0.042)  |        0.042 |
-| banana      |         46 | (0.28, -0.16, 0.02)  |        0.020 |
-| cup         |         41 | (0.50, -0.19, 0.045) |        0.045 |
-| sports ball |         32 | (0.24, 0.05, 0.033)  |        0.033 |
-| bottle      |         39 | (0.74, 0.27, 0.07)   |        0.070 |
+| 물체        | 클래스 번호 | 잡을 점 (m)          | 높이 $h$ (m) |
+| ----------- | ----------: | -------------------- | -----------: |
+| apple       |          47 | (0.32, 0.17, 0.04)   |        0.040 |
+| orange      |          49 | (0.46, 0.03, 0.042)  |        0.042 |
+| banana      |          46 | (0.28, -0.16, 0.02)  |        0.020 |
+| cup         |          41 | (0.50, -0.19, 0.045) |        0.045 |
+| sports ball |          32 | (0.24, 0.05, 0.033)  |        0.033 |
+| bottle      |          39 | (0.74, 0.27, 0.07)   |        0.070 |
 
 ### RRRP 로봇 팔
 
@@ -147,7 +147,7 @@ $$
 
 오른쪽 끝의 $M$은 네 joint가 모두 0일 때의 자세입니다. 네 변환을 식에 적힌 순서로 곱하고 $M$을 곱하면 현재 자세 $T(\theta)$가 됩니다. 이 행렬의 마지막 열 위 세 값이 End-effector의 위치입니다.
 
-카메라가 image를 찍는 동안 팔은 $\theta = (180^\circ, 150^\circ, 0^\circ, 0)$으로 뒤로 접어 둡니다.
+카메라가 이미지를 찍는 동안 팔은 $\theta = (180^\circ, 150^\circ, 0^\circ, 0)$으로 뒤로 접어 둡니다.
 그래야 팔이 물체를 가리지 않습니다.
 
 ## 객체 검출과 YOLO
@@ -155,76 +155,76 @@ $$
 ### 검출기가 내놓는 것
 
 COCO 논문은 물체를 검출한다는 것을 두 가지로 설명합니다(Lin et al., 2쪽).
-어떤 class의 물체가 있다고 말하는 것과, 그 물체의 위치를 image에서 찾는 것입니다.
-위치는 보통 bounding box로 나타냅니다.
-일리노이 대학교 CS 444의 [12강](https://slazebni.cs.illinois.edu/spring26/lec12_detection_intro.pdf) 슬라이드 3도 검출기의 출력을 bounding box, class label, confidence score 세 가지로 정리합니다.
+어떤 클래스의 물체가 있다고 말하는 것과, 그 물체의 위치를 이미지에서 찾는 것입니다.
+위치는 보통 경계 상자로 나타냅니다.
+일리노이 대학교 CS 444의 [12강](https://slazebni.cs.illinois.edu/spring26/lec12_detection_intro.pdf) 슬라이드 3도 검출기의 출력을 경계 상자, 클래스 이름, 신뢰도 세 가지로 정리합니다.
 
-이 수업의 box는 $(x_1, y_1, x_2, y_2)$로 씁니다.
+이 수업의 상자는 $(x_1, y_1, x_2, y_2)$로 씁니다.
 $(x_1, y_1)$은 왼쪽 위 꼭짓점, $(x_2, y_2)$는 오른쪽 아래 꼭짓점입니다.
-좌표는 로봇 비전 수업의 pixel 좌표와 같아서, $u$는 오른쪽으로, $v$는 아래로 커집니다.
-Ultralytics의 [Predict 문서](https://docs.ultralytics.com/modes/predict)는 이 값을 `boxes.xyxy`, confidence를 `boxes.conf`, class 번호를 `boxes.cls`로 돌려준다고 설명합니다.
-처음에 구한 box 중심 $(u,v)$는 이 네 좌표에서 가로끼리, 세로끼리 평균을 낸 값입니다.
+좌표는 로봇 비전 수업의 픽셀 좌표와 같아서, $u$는 오른쪽으로, $v$는 아래로 커집니다.
+Ultralytics의 [Predict 문서](https://docs.ultralytics.com/modes/predict)는 이 값을 `boxes.xyxy`, 신뢰도를 `boxes.conf`, 클래스 번호를 `boxes.cls`로 돌려준다고 설명합니다.
+처음에 구한 상자 중심 $(u,v)$는 이 네 좌표에서 가로끼리, 세로끼리 평균을 낸 값입니다.
 
 ### 첫 YOLO의 생각
 
 YOLO는 2015년에 Redmon, Divvala, Girshick, Farhadi가 발표한 검출기입니다([arXiv:1506.02640](https://arxiv.org/abs/1506.02640v5)).
 이름은 "you only look once"에서 왔습니다.
-image를 신경망에 한 번 통과시켜 모든 box와 class를 한꺼번에 예측한다는 뜻입니다.
+이미지를 신경망에 한 번 통과시켜 모든 상자와 클래스를 한꺼번에 예측한다는 뜻입니다.
 논문은 1절에서 빠르고 정확한 객체 검출 알고리즘이 범용이면서 즉각 반응하는 로봇 시스템의 가능성을 열 것이라고 적었습니다.
 
 아래 예에서 병과 화분을 각각 둘러싼 점선과 실선을 비교하십시오.
-한 번의 예측으로도 같은 물체에 여러 box가 생깁니다.
-같은 class의 후보가 많이 겹칠 때 점수가 높은 box를 남기는 과정을 non-maximum suppression(NMS)이라고 합니다.
+한 번의 예측으로도 같은 물체에 여러 상자가 생깁니다.
+같은 클래스의 후보가 많이 겹칠 때 점수가 높은 상자를 남기는 과정을 non-maximum suppression(NMS)이라고 합니다.
 
 <TextbookFigure number="yolo-1" />
 
 논문 2절의 방법은 다음과 같습니다.
 
-1. image를 $S \times S$ grid로 나눕니다. 물체의 중심이 들어간 cell이 그 물체를 맡습니다.
-2. cell마다 box $B$개를 예측합니다. box 하나는 $x, y, w, h$와 confidence의 다섯 값입니다. $(x, y)$는 cell 안에서 잰 box의 중심이고, $w, h$는 image 전체의 폭과 높이에 대한 비율입니다.
-3. confidence는 $\Pr(\text{Object}) \cdot \text{IOU}^{\text{truth}}_{\text{pred}}$로 정의합니다. cell에 물체가 없으면 0이고, 있으면 예측한 box와 정답 box의 IoU가 되도록 학습합니다.
-4. cell마다 class 확률 $\Pr(\text{Class}_i \mid \text{Object})$를 $C$개 예측합니다. box가 몇 개든 class 확률은 cell마다 한 벌입니다.
+1. 이미지를 $S \times S$ 격자(grid)로 나눕니다. 물체의 중심이 들어간 칸(cell)이 그 물체를 맡습니다.
+2. 칸마다 상자 $B$개를 예측합니다. 상자 하나는 $x, y, w, h$와 신뢰도의 다섯 값입니다. $(x, y)$는 칸 안에서 잰 상자의 중심이고, $w, h$는 이미지 전체의 폭과 높이에 대한 비율입니다.
+3. 신뢰도는 $\Pr(\text{Object}) \cdot \text{IOU}^{\text{truth}}_{\text{pred}}$로 정의합니다. 칸에 물체가 없으면 0이고, 있으면 예측한 상자와 정답 상자의 IoU가 되도록 학습합니다.
+4. 칸마다 클래스 확률 $\Pr(\text{Class}_i \mid \text{Object})$를 $C$개 예측합니다. 상자가 몇 개든 클래스 확률은 칸마다 한 벌입니다.
 
-여기서 $S$는 한 변의 칸 수이고 $h$는 box 높이가 영상 높이에서 차지하는 비율입니다. 탁자에서 물체를 잡을 때 쓰는 $h$는 m 단위입니다.
-$\Pr$은 확률을 뜻합니다. 세로줄 $\mid$ 오른쪽에 조건을 씁니다. 4번의 식은 물체가 있을 때 그 물체가 $i$번째 class에 속할 확률입니다.
-$\mathrm{pred}$와 $\mathrm{truth}$는 겹친 정도를 잴 예측 box와 정답 box를 가리킵니다. 가운데 점 $\cdot$은 곱셈입니다.
+여기서 $S$는 한 변의 칸 수이고 $h$는 상자 높이가 이미지 높이에서 차지하는 비율입니다. 탁자에서 물체를 잡을 때 쓰는 $h$는 m 단위입니다.
+$\Pr$은 확률을 뜻합니다. 세로줄 $\mid$ 오른쪽에 조건을 씁니다. 4번의 식은 물체가 있을 때 그 물체가 $i$번째 클래스에 속할 확률입니다.
+$\mathrm{pred}$와 $\mathrm{truth}$는 겹친 정도를 잴 예측 상자와 정답 상자를 가리킵니다. 가운데 점 $\cdot$은 곱셈입니다.
 
-시험할 때는 둘을 곱해 box마다 class별 점수를 얻습니다(논문의 식 (1)).
+시험할 때는 둘을 곱해 상자마다 클래스별 점수를 얻습니다(논문의 식 (1)).
 
 $$
 \Pr(\text{Class}_i \mid \text{Object}) \cdot \Pr(\text{Object}) \cdot \text{IOU}^{\text{truth}}_{\text{pred}} = \Pr(\text{Class}_i) \cdot \text{IOU}^{\text{truth}}_{\text{pred}}
 $$
 
 PASCAL VOC에서는 $S = 7$, $B = 2$, $C = 20$이어서 출력이 $7 \times 7 \times (2 \cdot 5 + 20) = 7 \times 7 \times 30$입니다.
-아래 그림에서 주황색 cell의 값 30개를 보십시오. 파란색 두 묶음에는 box마다 값이 다섯 개씩 있습니다.
-초록색 20개는 두 box가 함께 쓰는 class 확률입니다.
+아래 그림에서 주황색 칸의 값 30개를 보십시오. 파란색 두 묶음에는 상자마다 값이 다섯 개씩 있습니다.
+초록색 20개는 두 상자가 함께 쓰는 클래스 확률입니다.
 
 <TextbookFigure number="yolo-3" />
 
-마지막 두 fully connected layer는 $7 \times 7 \times 1024$ 피처 맵(feature map) 전체를 입력으로 받아 모든 cell의 값을 한꺼번에 만듭니다.
-따라서 한 cell의 예측에도 image 전체의 정보를 쓸 수 있습니다.
-image 한 장에서 box는 $7 \times 7 \times 2 = 98$개가 나옵니다.
-큰 물체나 여러 cell의 경계에 걸친 물체는 여러 cell이 함께 잡을 수 있습니다.
-그래서 NMS로 겹친 box를 지우고, 논문은 NMS가 mAP를 2\~3% 올린다고 적었습니다.
+마지막 두 완전연결층(fully connected layer)은 $7 \times 7 \times 1024$ 피처 맵(feature map) 전체를 입력으로 받아 모든 칸의 값을 한꺼번에 만듭니다.
+따라서 한 칸의 예측에도 이미지 전체의 정보를 쓸 수 있습니다.
+이미지 한 장에서 상자는 $7 \times 7 \times 2 = 98$개가 나옵니다.
+큰 물체나 여러 칸의 경계에 걸친 물체는 여러 칸이 함께 잡을 수 있습니다.
+그래서 NMS로 겹친 상자를 지우고, 논문은 NMS가 mAP를 2\~3% 올린다고 적었습니다.
 2.4절은 한계도 적었습니다.
-cell마다 box 두 개와 class 하나만 예측하므로, 새 떼처럼 모여 있는 작은 물체에 약합니다.
-가장 큰 오차의 원인은 box의 위치가 틀리는 것입니다.
+칸마다 상자 두 개와 클래스 하나만 예측하므로, 새 떼처럼 모여 있는 작은 물체에 약합니다.
+가장 큰 오차의 원인은 상자의 위치가 틀리는 것입니다.
 
 이 설명은 2016년 판의 첫 YOLO에 해당합니다.
 이 수업의 YOLO26은 Ultralytics가 2025년 9월 25일에 발표하고 2026년 1월 14일에 공개한 모델입니다([YOLO26 문서](https://docs.ultralytics.com/models/yolo26), [arXiv:2606.03748](https://arxiv.org/abs/2606.03748v1)).
-YOLO26에는 출력 head가 두 개 있습니다.
-one-to-many head는 640 × 640 입력에서 8400개 위치마다 box 좌표 4개와 class 점수 80개를 냅니다(논문 3.2.1절의 출력 크기 $(N, n_c + 4, 8400)$).
-$N$은 한 번에 넣은 영상 수이고 $n_c$는 class 수입니다. 가운데 차원은 한 위치에서 얻는 값의 개수입니다.
-한 물체에 box가 여러 개 나오므로 NMS로 정리해야 합니다.
-one-to-one head는 정답 물체마다 예측 하나만 맞추도록 학습해서 NMS 없이 쓸 수 있습니다.
+YOLO26에는 출력 헤드(head)가 두 개 있습니다.
+one-to-many 헤드는 640 × 640 입력에서 8400개 위치마다 상자 좌표 4개와 클래스 점수 80개를 냅니다(논문 3.2.1절의 출력 크기 $(N, n_c + 4, 8400)$).
+$N$은 한 번에 넣은 이미지 수이고 $n_c$는 클래스 수입니다. 가운데 차원은 한 위치에서 얻는 값의 개수입니다.
+한 물체에 상자가 여러 개 나오므로 NMS로 정리해야 합니다.
+one-to-one 헤드는 정답 물체마다 예측 하나만 맞추도록 학습해서 NMS 없이 쓸 수 있습니다.
 8400은 stride 8, 16, 32인 피처 맵의 크기 $80^2 + 40^2 + 20^2$입니다. 이 계산은 수업에서 덧붙였습니다.
 예를 들어 stride 8이면 한 변에 $640/8=80$개 위치가 있습니다. 가로와 세로를 곱하면 그 피처 맵에 $80^2$개 위치가 있습니다.
 피처 맵과 컨볼루션(convolution)은 Deep Learning 교재 9장(웹판 326\~366쪽, 2017년 PDF 330\~372쪽)에서 다룹니다.
 
 ### IoU
 
-두 box가 얼마나 겹치는지는 intersection over union(IoU)으로 잽니다.
-$A,B$는 비교할 두 box이고 $\mathrm{area}$는 넓이입니다. $A\cap B$는 양쪽에 모두 들어가는 부분이고 $A\cup B$는 둘 중 한쪽에라도 들어가는 부분입니다.
+두 상자가 얼마나 겹치는지는 intersection over union(IoU)으로 잽니다.
+$A,B$는 비교할 두 상자이고 $\mathrm{area}$는 넓이입니다. $A\cap B$는 양쪽에 모두 들어가는 부분이고 $A\cup B$는 둘 중 한쪽에라도 들어가는 부분입니다.
 넓이끼리 나누므로 IoU에는 단위가 없습니다.
 두 넓이를 더하면 겹친 부분이 두 번 들어가므로 분모에서 한 번 뺍니다.
 
@@ -233,58 +233,58 @@ $$
 $$
 
 IoU는 0과 1 사이의 값입니다.
-겹치지 않으면 0이고 두 box가 같으면 1입니다.
+겹치지 않으면 0이고 두 상자가 같으면 1입니다.
 CS 444 12강(슬라이드 5\~10)은 IoU가 0.5를 넘으면 "decent", 0.7을 넘으면 "pretty good", 0.9를 넘으면 "almost perfect"라고 소개합니다.
-아래 그림에서 예측 box를 조금씩 옮기며 등급이 바뀌는 자리를 찾아보십시오. 두 box는 한 변이 1이고, 세로 점선은 IoU가 0.9, 0.7, 0.5에 닿는 자리입니다.
+아래 그림에서 예측 상자를 조금씩 옮기며 등급이 바뀌는 자리를 찾아보십시오. 두 상자는 한 변이 1이고, 세로 점선은 IoU가 0.9, 0.7, 0.5에 닿는 자리입니다.
 
 <IouGrades />
 
-1. 처음 상태에서는 예측 box가 너비의 10%만큼 오른쪽에 있습니다. 겹친 넓이는 0.9이고 합친 넓이는 1.1이므로 IoU는 0.818입니다. 0.9를 넘지 못합니다.
-2. **오른쪽으로 d**를 0.05로 줄이면 IoU가 0.905가 되어 0.9를 넘습니다. 0.06에서는 0.887이라서 다시 넘지 못합니다. 이 수업의 사과는 정답 box의 너비가 65 pixel입니다. 크기가 같은 box가 옆으로 3.4 pixel만 어긋나도 IoU가 0.9까지 내려갑니다.
+1. 처음 상태에서는 예측 상자가 너비의 10%만큼 오른쪽에 있습니다. 겹친 넓이는 0.9이고 합친 넓이는 1.1이므로 IoU는 0.818입니다. 0.9를 넘지 못합니다.
+2. **오른쪽으로 d**를 0.05로 줄이면 IoU가 0.905가 되어 0.9를 넘습니다. 0.06에서는 0.887이라서 다시 넘지 못합니다. 이 수업의 사과는 정답 상자의 너비가 65 픽셀입니다. 크기가 같은 상자가 옆으로 3.4 픽셀만 어긋나도 IoU가 0.9까지 내려갑니다.
 3. d를 늘리십시오. IoU는 d가 0.176을 지나면 0.7보다, 0.333을 지나면 0.5보다 작아집니다.
 4. d를 0.1로 되돌리고 **아래로 e**도 0.1로 옮기십시오. 가로와 세로가 10%씩 어긋나면 IoU는 0.681이고, 0.7도 넘지 못합니다.
 
-너비 1인 정답 box와 포개 놓은 예측 box를 오른쪽으로 $d$만큼 옮겨 봅시다.
+너비 1인 정답 상자와 포개 놓은 예측 상자를 오른쪽으로 $d$만큼 옮겨 봅시다.
 $d = 0.5$이면 겹친 부분의 너비가 0.5, 합친 부분의 너비가 1.5입니다.
 높이가 같으므로 IoU는 $0.5/1.5 = 1/3$이고 손실 $1-\mathrm{IoU}$는 $2/3$입니다.
 
 <TextbookFigure number="mit-50.18" />
 
-$d \ge 1$이면 두 box가 겹치는 넓이는 0입니다. 이때부터 $1-\mathrm{IoU}$는 1에 머뭅니다.
+$d \ge 1$이면 두 상자가 겹치는 넓이는 0입니다. 이때부터 $1-\mathrm{IoU}$는 1에 머뭅니다.
 한편 왼쪽 위와 오른쪽 아래 꼭짓점의 $x_1, x_2$는 각각 $d$만큼 달라집니다. 좌표 오차의 제곱합은 $d^2+d^2=2d^2$이므로 계속 커집니다.
 
-이 수업은 MuJoCo의 segmentation image로 정답 box를 만듭니다.
-segmentation image는 pixel마다 어느 물체가 찍혔는지 알려 줍니다.
-물체의 pixel을 모두 감싸는 가장 작은 box가 정답 box입니다.
-예를 들어 apple의 YOLO box는 $(147.45, 298.77, 217.87, 373.27)$이고 정답 box는 $(153, 299, 218, 363)$입니다.
+이 수업은 MuJoCo의 분할(segmentation) 이미지로 정답 상자를 만듭니다.
+분할 이미지는 픽셀마다 어느 물체가 찍혔는지 알려 줍니다.
+물체의 픽셀을 모두 감싸는 가장 작은 상자가 정답 상자입니다.
+예를 들어 apple의 YOLO 상자는 $(147.45, 298.77, 217.87, 373.27)$이고 정답 상자는 $(153, 299, 218, 363)$입니다.
 겹친 부분은 $64.87 \times 64 = 4151.68$이고 두 넓이는 $70.42 \times 74.50 = 5246.29$, $65 \times 64 = 4160$입니다.
 분모는 $5246.29 + 4160 - 4151.68 = 5254.61$이므로 IoU는 $4151.68 / 5254.61 = 0.790$입니다.
 
-### confidence threshold와 NMS
+### 신뢰도 임계값과 NMS
 
-검출기는 같은 물체에 box를 여러 개 내고, confidence가 낮은 box도 냅니다.
+검출기는 같은 물체에 상자를 여러 개 내고, 신뢰도가 낮은 상자도 냅니다.
 그래서 두 단계로 걸러 냅니다.
 
-1. confidence가 threshold보다 큰 box만 남깁니다. Ultralytics의 predict는 기본값이 0.25입니다. 설치한 8.4.228의 코드는 `conf > conf_thres`로 비교하므로 threshold와 같은 값은 버립니다.
-2. NMS로 겹친 box를 지웁니다. MIT의 [Foundations of Computer Vision 50.4.1.2절](https://visionbook.mit.edu/object_recognition_v3.html#object-localization)과 CS 444 12강(슬라이드 11\~17)은 같은 순서를 씁니다.
-   1. 남은 box 가운데 confidence가 가장 큰 것을 결과에 넣습니다.
-   2. 그 box와 IoU가 threshold보다 큰 box를 지웁니다.
-   3. box가 남아 있으면 1로 돌아갑니다.
+1. 신뢰도가 임계값(threshold)보다 큰 상자만 남깁니다. Ultralytics의 predict는 기본값이 0.25입니다. 설치한 8.4.228의 코드는 `conf > conf_thres`로 비교하므로 임계값과 같은 값은 버립니다.
+2. NMS로 겹친 상자를 지웁니다. MIT의 [Foundations of Computer Vision 50.4.1.2절](https://visionbook.mit.edu/object_recognition_v3.html#object-localization)과 CS 444 12강(슬라이드 11\~17)은 같은 순서를 씁니다.
+   1. 남은 상자 가운데 신뢰도가 가장 큰 것을 결과에 넣습니다.
+   2. 그 상자와 IoU가 임계값보다 큰 상자를 지웁니다.
+   3. 상자가 남아 있으면 1로 돌아갑니다.
 
-Ultralytics의 predict는 NMS의 IoU threshold가 기본값 0.5이고, class마다 따로 NMS를 합니다(`agnostic_nms=False`).
-[end-to-end 검출 안내](https://docs.ultralytics.com/guides/end2end-detection)와 설치한 8.4.228의 코드에서 predict의 기본값은 one-to-many head와 NMS입니다.
-`nms=False`로 두면 NMS 없이 one-to-one head를 씁니다.
-YOLO26 논문 3.2.1절은 one-to-one head에 "(default)"를 붙였지만, 패키지의 기본값은 이와 다릅니다.
+Ultralytics의 predict는 NMS의 IoU 임계값이 기본값 0.5이고, 클래스마다 따로 NMS를 합니다(`agnostic_nms=False`).
+[end-to-end 검출 안내](https://docs.ultralytics.com/guides/end2end-detection)와 설치한 8.4.228의 코드에서 predict의 기본값은 one-to-many 헤드와 NMS입니다.
+`nms=False`로 두면 NMS 없이 one-to-one 헤드를 씁니다.
+YOLO26 논문 3.2.1절은 one-to-one 헤드에 "(default)"를 붙였지만, 패키지의 기본값은 이와 다릅니다.
 이 수업은 패키지의 기본값으로 실행했습니다.
 
-confidence는 box의 순위를 매기는 점수입니다.
-Ultralytics의 [IoU threshold 글](https://www.ultralytics.com/blog/iou-threshold-nms)은 YOLO26의 confidence를 calibrated probability로 읽으면 안 된다고 적었습니다.
-confidence 0.82가 맞을 확률 82%를 뜻하지는 않습니다.
+신뢰도는 상자의 순위를 매기는 점수입니다.
+Ultralytics의 [IoU 임계값 글](https://www.ultralytics.com/blog/iou-threshold-nms)은 YOLO26의 신뢰도를 실제로 맞을 확률(calibrated probability)로 읽으면 안 된다고 적었습니다.
+신뢰도 0.82가 맞을 확률 82%를 뜻하지는 않습니다.
 
 <details>
 <summary>첫 YOLO와 다른 두 방법으로 병 찾기</summary>
 
-첫 YOLO는 image 전체에서 box와 class 확률을 함께 예측합니다.
+첫 YOLO는 이미지 전체에서 상자와 클래스 확률을 함께 예측합니다.
 MIT의 Foundations of Computer Vision 50.4.1절에 나오는 두 방법은 분류할 영역을 먼저 정합니다.
 
 **창을 옮겨 가며 찾기(알고리즘 50.1).** 아래에서 창 크기를 두 가지로 정하고 두 칸씩 옮기면 검사할 위치가 각각 10곳, 8곳입니다.
@@ -294,9 +294,9 @@ NMS 기준을 0.5로 두면 점수가 더 높은 A만 남습니다.
 
 <TextbookFigure number="mit-50.12" />
 
-**후보를 먼저 제안하기(알고리즘 50.2).** 아래 예에서는 물체가 있을 법한 세 곳만 골라 분류하고 box의 위치를 보정합니다.
+**후보를 먼저 제안하기(알고리즘 50.2).** 아래 예에서는 물체가 있을 법한 세 곳만 골라 분류하고 상자의 위치를 보정합니다.
 공을 둘러싼 C는 병 점수가 0.07이어서 빠집니다. A와 B는 보정한 뒤에도 같은 병을 가리킵니다.
-두 box의 IoU가 약 0.78이므로 앞과 같은 NMS 기준에서 A만 남습니다.
+두 상자의 IoU가 약 0.78이므로 앞과 같은 NMS 기준에서 A만 남습니다.
 
 <TextbookFigure number="mit-50.15" />
 
@@ -305,9 +305,9 @@ NMS 기준을 0.5로 두면 점수가 더 높은 A만 남습니다.
 ### COCO
 
 COCO(Common Objects in Context)는 Microsoft가 2014년에 공개한 데이터셋입니다([arXiv:1405.0312](https://arxiv.org/abs/1405.0312v3)).
-논문은 91개 category, 328,000장의 image, 250만 개의 물체 instance를 적었습니다.
+논문은 카테고리(category) 91개, 이미지 328,000장, 물체 인스턴스(instance) 250만 개를 적었습니다.
 물체 하나가 가운데에 크게 찍힌 사진 대신, 여러 물체가 섞인 일상 Scene을 모았습니다.
-2014년 공개판은 91개 가운데 80개 category에만 segmentation을 붙였고(7쪽), 검출기들이 쓰는 80개 class가 이것입니다.
+2014년 공개판은 카테고리 91개 가운데 80개에만 물체의 영역을 표시했고(7쪽), 검출기들이 쓰는 80개 클래스가 이것입니다.
 
 여기서 80은 물체의 **종류 수**입니다. 논문 그림 5(a)는 종류마다 **물체가 몇 개** 있는지 보여 줍니다.
 원문에서 사람의 막대가 가장 높습니다. 아래 그림은 사람과 자동차의 개수를 원문의 로그 눈금으로 한 구간씩 나누어 표시했습니다.
@@ -316,42 +316,42 @@ COCO의 사람 수는 10만과 100만 사이에, 자동차 수는 1만과 10만 
 <TextbookFigure number="coco-5a" />
 
 논문 그림 6은 물체의 영역에 색을 칠한 예입니다. 아래 탁자에서도 같은 방법으로 물체를 세어 봅시다.
-컵 두 개는 class가 같아도 서로 다른 instance입니다. 따라서 class는 컵과 사과 두 가지이고 영역은 세 개입니다.
+컵 두 개는 클래스가 같아도 서로 다른 인스턴스입니다. 따라서 클래스는 컵과 사과 두 가지이고 영역은 세 개입니다.
 
 <TextbookFigure number="coco-6" />
 
 Ultralytics의 [COCO 문서](https://docs.ultralytics.com/datasets/detect/coco)는 학습용 118,287장과 검증용 5,000장(val2017)을 씁니다.
-COCO의 원래 annotation 파일은 class 번호가 다릅니다. 예를 들어 apple은 53입니다.
+COCO의 원래 주석(annotation) 파일은 클래스 번호가 다릅니다. 예를 들어 apple은 53입니다.
 
-검출기의 성적은 precision과 recall로 잽니다.
-precision은 검출한 box 가운데 맞은 것의 비율이고, recall은 정답 물체 가운데 찾은 것의 비율입니다.
-한 class의 검출을 confidence가 큰 것부터 하나씩 더해 가며 precision-recall 곡선을 그리면, 그 곡선 아래의 넓이가 average precision(AP)입니다.
-class마다 구한 AP의 평균이 mAP입니다(CS 444 12강 슬라이드 20\~30).
-Ultralytics는 YOLO26s의 COCO val2017 성적을 mAP50-95 48.6(one-to-many head와 NMS)과 47.8(one-to-one head)로 적었습니다.
+검출기의 성적은 정밀도(precision)와 재현율(recall)로 잽니다.
+정밀도는 검출한 상자 가운데 맞은 것의 비율이고, 재현율은 정답 물체 가운데 찾은 것의 비율입니다.
+한 클래스의 검출을 신뢰도가 큰 것부터 하나씩 더해 가며 정밀도-재현율 곡선을 그리면, 그 곡선 아래의 넓이가 평균 정밀도(average precision, AP)입니다.
+클래스마다 구한 AP의 평균이 mAP입니다(CS 444 12강 슬라이드 20\~30).
+Ultralytics는 YOLO26s의 COCO val2017 성적을 mAP50-95 48.6(one-to-many 헤드와 NMS)과 47.8(one-to-one 헤드)로 적었습니다.
 mAP50-95는 정답으로 칠 IoU 기준을 0.50부터 0.95까지 0.05씩 바꾼 10가지 기준에서 mAP를 구해 다시 평균한 값입니다(슬라이드 37의 "AP at IoU=.50:.05:.95").
 
 ## 이 Scene에서 YOLO가 찾은 것
 
-YOLO26s(`yolo26s.pt`, Ultralytics 8.4.228, CPU)에 Scene의 image를 넣었습니다.
-confidence threshold는 낮은 box까지 보려고 0.05로 내렸고, IoU threshold는 기본값 0.5, 입력 크기는 640입니다.
+YOLO26s(`yolo26s.pt`, Ultralytics 8.4.228, CPU)에 Scene의 이미지를 넣었습니다.
+신뢰도 임계값은 낮은 상자까지 보려고 0.05로 내렸고, IoU 임계값은 기본값 0.5, 입력 크기는 640입니다.
 
-| class (번호)     | confidence | box $(x_1, y_1, x_2, y_2)$       | 정답 box와의 IoU |
-| ---------------- | ---------: | -------------------------------- | ---------------: |
-| apple (47)       |     0.8219 | (147.45, 298.77, 217.87, 373.27) |            0.790 |
-| sports ball (32) |     0.8100 | (242.30, 364.87, 305.64, 432.86) |            0.759 |
-| banana (46)      |     0.8026 | (356.65, 315.83, 488.03, 476.26) |            0.961 |
-| cup (41)         |     0.5039 | (409.39, 181.92, 482.18, 262.84) |            0.896 |
-| orange (49)      |     0.4435 | (262.70, 215.27, 327.95, 282.53) |            0.759 |
-| bottle (39)      |     0.3038 | (137.80, 37.43, 191.85, 154.30)  |            0.986 |
+| 클래스 (번호)    | 신뢰도 | 상자 $(x_1, y_1, x_2, y_2)$      | 정답 상자와의 IoU |
+| ---------------- | -----: | -------------------------------- | ----------------: |
+| apple (47)       | 0.8219 | (147.45, 298.77, 217.87, 373.27) |             0.790 |
+| sports ball (32) | 0.8100 | (242.30, 364.87, 305.64, 432.86) |             0.759 |
+| banana (46)      | 0.8026 | (356.65, 315.83, 488.03, 476.26) |             0.961 |
+| cup (41)         | 0.5039 | (409.39, 181.92, 482.18, 262.84) |             0.896 |
+| orange (49)      | 0.4435 | (262.70, 215.27, 327.95, 282.53) |             0.759 |
+| bottle (39)      | 0.3038 | (137.80, 37.43, 191.85, 154.30)  |             0.986 |
 
-- threshold를 0.05까지 내려도 box는 여섯 개이고, class가 모두 맞습니다. 물체가 적고 배경이 단순한 Scene이기 때문입니다.
-- 기본값 0.25에서는 여섯 개가 모두 남습니다. 0.45로 올리면 orange와 bottle이 빠집니다. threshold를 올리면 틀린 box는 줄지만, 맞는 box도 잃습니다.
-- apple, sports ball, orange의 box에는 물체 왼쪽 아래의 그림자가 들어가서 정답 box보다 큽니다. 그래서 IoU가 0.76\~0.79에 머뭅니다.
-- banana는 IoU가 0.961로 높지만, 아래에서 보듯이 box의 중심이 바나나 위에 있지 않습니다.
+- 임계값을 0.05까지 내려도 상자는 여섯 개이고, 클래스가 모두 맞습니다. 물체가 적고 배경이 단순한 Scene이기 때문입니다.
+- 기본값 0.25에서는 여섯 개가 모두 남습니다. 0.45로 올리면 orange와 bottle이 빠집니다. 임계값을 올리면 틀린 상자는 줄지만, 맞는 상자도 잃습니다.
+- apple, sports ball, orange의 상자에는 물체 왼쪽 아래의 그림자가 들어가서 정답 상자보다 큽니다. 그래서 IoU가 0.76\~0.79에 머뭅니다.
+- banana는 IoU가 0.961로 높지만, 아래에서 보듯이 상자의 중심이 바나나 위에 있지 않습니다.
 
-## box에서 탁자 위의 점으로
+## 상자에서 탁자 위의 점으로
 
-### pixel 하나가 정하는 ray
+### 픽셀 하나가 정하는 광선
 
 로봇 비전 수업의 투영 식은 $z_c \begin{bmatrix} u & v & 1 \end{bmatrix}^{\mathsf T} = K x_c$입니다.
 이 식에서 $x_c$는 카메라 좌표 세 개를 세로로 쓴 열벡터입니다. 맨 끝 값 $z_c$가 깊이입니다. 위첨자 $\mathsf T$는 가로로 적은 값을 세로로 바꾸는 전치(transpose)를 뜻합니다.
@@ -364,17 +364,17 @@ $$
 x_s = p_{sc} + t\, d, \qquad d = R_{sc} K^{-1} \begin{bmatrix} u \\ v \\ 1 \end{bmatrix}, \qquad t = z_c > 0
 $$
 
-방향 $d$를 구하는 식은 오른쪽부터 읽습니다. $K^{-1}$로 구한 방향을 $R_{sc}$로 돌리면 탁자에서 본 방향 $d$가 됩니다. 영상의 정면에서 벗어나면 $d$의 길이가 1보다 커지므로 광선을 따라 잰 거리는 깊이 $t$보다 깁니다.
-$t$가 0보다 큰 모든 점이 같은 pixel에 찍힙니다.
-카메라의 원점에서 나가는 이 반직선을 ray라고 부릅니다.
+방향 $d$를 구하는 식은 오른쪽부터 읽습니다. $K^{-1}$로 구한 방향을 $R_{sc}$로 돌리면 탁자에서 본 방향 $d$가 됩니다. 이미지의 정면에서 벗어나면 $d$의 길이가 1보다 커지므로 광선을 따라 잰 거리는 깊이 $t$보다 깁니다.
+$t$가 0보다 큰 모든 점이 같은 픽셀에 찍힙니다.
+카메라의 원점에서 나가는 이 반직선을 광선(ray)이라고 부릅니다.
 로봇 비전 실습 1의 수평 카메라를 예로 들어 봅시다. 확인 문제 3은 카메라 좌표가 $(-0.25, 0.3, 2)$ m인 꼭짓점과 그 두 배인 $(-0.5, 0.6, 4)$ m의 점이 각각 어디에 찍히는지 묻습니다.
-두 점 모두 깊이로 나누면 $(x_c/z_c, y_c/z_c) = (-0.125, 0.15)$이므로 같은 pixel $(257.5, 315)$에 찍힙니다.
+두 점 모두 깊이로 나누면 $(x_c/z_c, y_c/z_c) = (-0.125, 0.15)$이므로 같은 픽셀 $(257.5, 315)$에 찍힙니다.
 분자에 쓴 $x_c$와 $y_c$는 각각 카메라 좌표의 첫째 값과 둘째 값입니다.
-그래서 이 수업에서는 물체의 높이를 조건으로 더해 ray 위의 점 하나를 고릅니다.
+그래서 이 수업에서는 물체의 높이를 조건으로 더해 광선 위의 점 하나를 고릅니다.
 
 ### 높이를 알면 점이 정해집니다
 
-로봇이 물체의 높이 $h$를 안다면, ray가 평면 $z_s = h$와 만나는 점이 답입니다.
+로봇이 물체의 높이 $h$를 안다면, 광선이 평면 $z_s = h$와 만나는 점이 답입니다.
 이 절에서 $p_z$는 카메라 위치 $p_{sc}$의 셋째 값이고, $d_z$는 방향 $d$의 셋째 값입니다. 깊이가 $t$만큼 늘어나면 높이가 $t\,d_z$만큼 바뀝니다.
 $p_z + t\, d_z = h$에서 $t$를 구합니다.
 
@@ -382,8 +382,8 @@ $$
 t = \frac{h - p_z}{d_z}, \qquad p = p_{sc} + t\, d
 $$
 
-$p_z = 0.6$이고 image의 모든 ray는 아래를 향하므로($d_z < 0$), $h < 0.6$이면 $t > 0$입니다.
-apple의 box 중심은 $(182.66, 336.02)$입니다.
+$p_z = 0.6$이고 이미지의 모든 광선은 아래를 향하므로($d_z < 0$), $h < 0.6$이면 $t > 0$입니다.
+apple의 상자 중심은 $(182.66, 336.02)$입니다.
 
 $$
 K^{-1} \begin{bmatrix} 182.66 \\ 336.02 \\ 1 \end{bmatrix} = \begin{bmatrix} -0.27468 \\ 0.19204 \\ 1 \end{bmatrix}, \qquad
@@ -396,17 +396,17 @@ $$
 
 정답 $(0.32, 0.17, 0.04)$와는 8.5 mm 다릅니다.
 이 오차는 두 점 사이의 직선거리입니다. 세 축에서 좌표 차이를 각각 제곱해 더하고 제곱근을 구합니다. 계산할 때는 반올림 전의 좌표를 쓰고, m 단위의 결과에 1000을 곱해 mm로 바꿉니다.
-box에 그림자가 들어가서 중심이 image의 왼쪽 아래로 밀렸고, 그만큼 점이 카메라 쪽과 $+\hat{y}_s$ 쪽으로 옮겨졌습니다.
+상자에 그림자가 들어가서 중심이 이미지의 왼쪽 아래로 밀렸고, 그만큼 점이 카메라 쪽과 $+\hat{y}_s$ 쪽으로 옮겨졌습니다.
 다른 물체의 오차는 sports ball 7.6 mm, orange 10.0 mm, cup 2.2 mm입니다.
 
 두 물체는 오차가 큽니다.
 
-- banana는 53.0 mm입니다. 휜 물체의 box 중심은 물체 밖의 탁자에 찍힙니다. Foundations of Computer Vision 50.4.4절은 "Bounding boxes are also an insufficient object description if the task is robot manipulation."이라고 적었습니다. 이어서 로봇이 물체를 다루려면 물체의 자세와 모양을 더 자세히 알아야 한다고 설명합니다.
-- bottle은 49.9 mm입니다. box에 병목까지 들어가서 box의 중심이 잡을 점보다 높은 곳에 찍힙니다. 그 ray를 높이 0.07 m에서 자르면 실제보다 먼 점이 나옵니다.
+- banana는 53.0 mm입니다. 휜 물체의 상자 중심은 물체 밖의 탁자에 찍힙니다. Foundations of Computer Vision 50.4.4절은 "Bounding boxes are also an insufficient object description if the task is robot manipulation."이라고 적었습니다. 이어서 로봇이 물체를 다루려면 물체의 자세와 모양을 더 자세히 알아야 한다고 설명합니다.
+- bottle은 49.9 mm입니다. 상자에 병목까지 들어가서 상자의 중심이 잡을 점보다 높은 곳에 찍힙니다. 그 광선을 높이 0.07 m에서 자르면 실제보다 먼 점이 나옵니다.
 
 높이 $h$를 틀려도 오차가 생깁니다.
 apple을 $h = 0$으로 계산하면 $t = 0.6745$, $p = (0.3344, 0.1853, 0)$입니다.
-점이 ray를 따라 수평으로 25.5 mm 밀려나고, 정답과의 거리는 45.2 mm가 됩니다.
+점이 광선을 따라 수평으로 25.5 mm 밀려나고, 정답과의 거리는 45.2 mm가 됩니다.
 
 ## 로봇 팔의 역기구학
 
@@ -493,9 +493,9 @@ $L_1 + L_2 = 0.54$ m보다 커서 해가 없습니다.
 
 ### Newton-Raphson으로 다시 풀기: 6.2절
 
-[6.2절](https://hades.mech.northwestern.edu/images/7/7f/MR.pdf#page=244)(226\~232쪽)은 역기구학 식에 analytic solution이 없을 때 쓰는 반복 수치 방법입니다.
-교재는 analytic solution이 있어도 정확도를 높이려고 수치 방법을 쓰고, 그때 analytic solution을 초기값으로 쓴다고 설명합니다(226쪽).
-$x_d = f(\theta)$를 초기값 $\theta^0$ 근처에서 1차 근사하고(식 (6.3)), 자코비안(Jacobian)의 pseudoinverse로 $\theta$를 고칩니다([230쪽](https://hades.mech.northwestern.edu/images/7/7f/MR.pdf#page=248)).
+[6.2절](https://hades.mech.northwestern.edu/images/7/7f/MR.pdf#page=244)(226\~232쪽)은 역기구학 식에 해석해(analytic solution)가 없을 때 쓰는 반복 수치 방법입니다.
+교재는 해석해가 있어도 정확도를 높이려고 수치 방법을 쓰고, 그때 해석해를 초기값으로 쓴다고 설명합니다(226쪽).
+$x_d = f(\theta)$를 초기값 $\theta^0$ 근처에서 1차 근사하고(식 (6.3)), 자코비안(Jacobian)의 의사역행렬(pseudoinverse)로 $\theta$를 고칩니다([230쪽](https://hades.mech.northwestern.edu/images/7/7f/MR.pdf#page=248)).
 
 $$
 \Delta\theta = J^{\dagger}(\theta^0)\big(x_d - f(\theta^0)\big) \tag{6.6}
@@ -503,7 +503,7 @@ $$
 
 오른쪽 괄호부터 계산합니다. $x_d$는 목표값이고 $f(\theta^0)$는 처음 짐작한 joint 값에서 정기구학으로 구한 값입니다.
 두 값의 차이가 오차입니다. 자코비안 $J$는 joint 값이 조금 바뀔 때 출력이 얼마나 변하는지 나타냅니다.
-위첨자 $\dagger$는 pseudoinverse를 뜻합니다. $J^\dagger$에 오차를 곱하면 그 오차를 줄이기 위해 joint마다 더할 값 $\Delta\theta$가 나옵니다.
+위첨자 $\dagger$는 의사역행렬을 뜻합니다. $J^\dagger$에 오차를 곱하면 그 오차를 줄이기 위해 joint마다 더할 값 $\Delta\theta$가 나옵니다.
 
 **그림 6.7.** joint가 하나일 때 식 (6.6)의 첫 계산을 그렸습니다. 가로축은 joint 값 $\theta$, 세로축은 남은 오차 $x_d - f(\theta)$입니다. 그림은 반복 횟수를 아래첨자로 적었습니다.
 처음 추정 $\theta_0$에서 곡선에 접선을 긋습니다. 접선이 가로축과 만나는 점이 다음 추정 $\theta_1$입니다. $\theta_1$에서 같은 계산을 되풀이하면 오차가 0인 해 $\theta_d$에 가까워집니다.
@@ -511,14 +511,14 @@ $$
 
 <TextbookFigure number="6.7" />
 
-231쪽은 같은 방법을 공간 좌표계의 자코비안 $J_s$와 twist $\mathcal{V}_s$로도 쓸 수 있다고 적었습니다.
+231쪽은 같은 방법을 공간 좌표계의 자코비안 $J_s$와 트위스트(twist) $\mathcal{V}_s$로도 쓸 수 있다고 적었습니다.
 Modern Robotics 라이브러리의 `IKinSpace`가 이 형식입니다.
-오차 twist $\mathcal{V}_s$로 $\theta^{i+1} = \theta^i + J_s^{\dagger}(\theta^i)\mathcal{V}_s$를 계산하고, 오차가 허용값보다 작아지면 멈춥니다.
+오차 트위스트 $\mathcal{V}_s$로 $\theta^{i+1} = \theta^i + J_s^{\dagger}(\theta^i)\mathcal{V}_s$를 계산하고, 오차가 허용값보다 작아지면 멈춥니다.
 여기서 위첨자 $i$는 반복 횟수이고 아래첨자 $s$는 탁자에 고정한 좌표계입니다. $\mathcal V_s$는 회전과 평행이동 오차를 각각 세 성분으로 나타냅니다.
 이 팔의 $J_s$는 joint마다 한 열씩 있는 $6\times4$ 행렬입니다. $4\times6$ 행렬 $J_s^\dagger$를 여섯 성분의 오차에 곱하면 네 joint에 더할 값이 하나씩 나옵니다.
 목표 자세 $T_{sd}$에서 아래첨자 $d$는 목표(desired)를 뜻합니다. 이 행렬에 목표점 $p$와 방향 $\phi$를 함께 담습니다.
 apple의 목표 $T_{sd}$를 주고 $\theta^0 = (0, 90^\circ, 0, 0)$에서 시작하면 위의 righty 해에 도착합니다.
-교재는 이 방법이 초기값에 가장 가까운 해로 가는 경향이 있고, 해마다 basin of attraction이 있다고 볼 수 있다고 설명합니다(229쪽).
+교재는 이 방법이 초기값에 가장 가까운 해로 가는 경향이 있고, 해마다 그 해로 이어지는 초기값의 범위(basin of attraction)가 있다고 볼 수 있다고 설명합니다(229쪽).
 $\theta^0$의 $\theta_2 = 90^\circ$가 righty 쪽에 있습니다.
 강의 사이트의 [대본](https://modernrobotics.northwestern.edu/nu-gm-book-resource/6-2-numerical-inverse-kinematics-part-2-of-2/)에 따르면 [6.2 Part 2 영상](https://youtu.be/24cXvgQl-nk)도 joint 4개인 RRRP 팔로 이 방법을 보여 주고, 4번 반복해서 수렴합니다.
 아래 그림은 이 수업의 팔로 같은 계산을 한 번씩 보여 줍니다. 탁자를 위에서 본 모습이고, 원 안의 숫자는 joint의 번호입니다. 표에서는 한 줄이 반복 한 번의 결과입니다.
@@ -532,7 +532,7 @@ $\theta^0$의 $\theta_2 = 90^\circ$가 righty 쪽에 있습니다.
 
 ## 인터랙티브 실습
 
-위 그림은 MuJoCo가 그린 카메라 image와 YOLO의 box입니다.
+위 그림은 MuJoCo가 그린 카메라 이미지와 YOLO의 상자입니다.
 아래 그림은 탁자를 위에서 본 모습이고, 계산한 점 $p$와 팔을 보여 줍니다.
 처음 상태는 위의 apple 계산과 같습니다.
 
@@ -541,9 +541,9 @@ $\theta^0$의 $\theta_2 = 90^\circ$가 righty 쪽에 있습니다.
 순서대로 해 보십시오.
 
 1. 표의 중심 $(182.660, 336.020)$, $t = 0.6296$, $p = (0.3121, 0.1729, 0.0400)$, $\theta_1, \theta_2, \theta_3 = (-22.49, 129.47, -77.98)$, $\theta_4 = 0.1300$을 위의 계산과 비교하십시오. 정기구학 검산은 0에 가까운 값입니다.
-2. **conf threshold**를 0.45로 올리십시오. orange와 bottle의 box가 사라지고 4개가 남습니다. 목록에서 orange를 고르면 이 box가 버려진다는 문장이 나오고, 팔은 접은 자세에 머뭅니다. 0.55로 올리면 cup도 사라집니다.
-3. threshold를 0.25로 되돌리고 banana를 고른 뒤 **정답 보기**를 누르십시오. 초록 점선의 정답 box와 YOLO box가 거의 겹쳐서 IoU가 0.961입니다. 그런데 십자로 표시한 box 중심은 바나나 위에 있지 않고, 추정 오차는 53.0 mm입니다.
-4. apple을 고르고 **물체 높이 h**를 0.04에서 0으로 바꾸십시오. 아래 그림에서 $p$가 보라 점선의 ray를 따라 카메라에서 멀어지고, 오차가 45.2 mm로 커집니다.
+2. **신뢰도 임계값**을 0.45로 올리십시오. orange와 bottle의 상자가 사라지고 4개가 남습니다. 목록에서 orange를 고르면 이 상자가 버려진다는 문장이 나오고, 팔은 접은 자세에 머뭅니다. 0.55로 올리면 cup도 사라집니다.
+3. 임계값을 0.25로 되돌리고 banana를 고른 뒤 **정답 보기**를 누르십시오. 초록 점선의 정답 상자와 YOLO 상자가 거의 겹쳐서 IoU가 0.961입니다. 그런데 십자로 표시한 상자 중심은 바나나 위에 있지 않고, 추정 오차는 53.0 mm입니다.
+4. apple을 고르고 **물체 높이 h**를 0.04에서 0으로 바꾸십시오. 아래 그림에서 $p$가 보라 점선의 광선을 따라 카메라에서 멀어지고, 오차가 45.2 mm로 커집니다.
 5. h를 0.04로 되돌리고 **elbow**를 lefty로 바꾸십시오. End-effector는 같은 점에 있고 팔이 반대쪽으로 굽습니다. $\theta_2$는 크기가 같고 부호만 바뀝니다.
 6. righty로 되돌리고 cup을 고르십시오. φ는 $-20.6^\circ$입니다. **End-effector 방향 φ**의 숫자 칸에 0, 30, 65를 차례로 넣으십시오. 점선 고리가 돌아도 cup은 고리 안에 있습니다. 66을 넣으면 cup이 고리 밖으로 나가고, 닿지 않는다는 문장이 나옵니다. **φ = atan2(y, x)** 버튼을 누르면 처음 방향으로 돌아갑니다.
 7. bottle을 고르십시오. $|w| = 0.7175$ m가 $L_1 + L_2 = 0.54$ m보다 커서 닿지 않습니다. φ를 바꿔도 닿지 않는 이유는 확인 문제 5에서 생각해 봅니다.
@@ -551,9 +551,9 @@ $\theta^0$의 $\theta_2 = 90^\circ$가 righty 쪽에 있습니다.
 ## MuJoCo로 확인하기
 
 같은 joint 값을 MuJoCo의 팔에 넣고, 탁자 건너편 오른쪽 위의 $(1.30, -0.90, 0.90)$ m에 둔 다른 카메라로 그렸습니다.
-그림 왼쪽 위에서 천장에 매단 물체가 YOLO에 image를 준 카메라입니다.
+그림 왼쪽 위에서 천장에 매단 물체가 YOLO에 이미지를 준 카메라입니다.
 버튼으로 물체를 고르십시오.
-MuJoCo가 계산한 End-effector 끝의 위치와 back-projection으로 구한 점 $p$는 $10^{-9}$ m 안에서 같습니다.
+MuJoCo가 계산한 End-effector 끝의 위치와 역투영으로 구한 점 $p$는 $10^{-9}$ m 안에서 같습니다.
 `apps/yolo-arm`은 이 차이가 더 크면 멈추도록 만들었습니다.
 
 <YoloArmScenes />
@@ -571,7 +571,7 @@ MuJoCo가 계산한 End-effector 끝의 위치와 back-projection으로 구한 �
 2. 3초에 **추정 위치까지**는 0.0 mm로 표시되지만 **물체 중심까지**는 8.5 mm입니다. 팔이 추정 위치에 도달해도 검출에서 생긴 오차는 남습니다.
 3. **lefty**를 고르고 **3D로 살펴보기**를 연 뒤 다시 재생하세요. 팔이 반대쪽으로 굽어도 같은 지점에 도착합니다.
 4. **목표 θ4**만 100 mm로 바꾸세요. 슬라이더를 움직이면 3초의 자세가 바로 보입니다. 위에서 본 위치는 그대로이고 높이는 70 mm가 됩니다. **다시 재생**으로 움직임을 확인하고 **righty**로 검출 결과를 다시 불러오세요.
-5. **YOLO 물체**에서 banana를 골라 재생하세요. 끝에서 물체 중심까지 53.0 mm가 남는 까닭을 위의 box에서 찾아보세요. bottle을 고르면 목표가 큰 점선 원 밖에 있어서 접은 자세로 기다립니다.
+5. **YOLO 물체**에서 banana를 골라 재생하세요. 끝에서 물체 중심까지 53.0 mm가 남는 까닭을 위의 상자에서 찾아보세요. bottle을 고르면 목표가 큰 점선 원 밖에 있어서 접은 자세로 기다립니다.
 6. apple과 **righty**를 다시 고르고 **표와 그래프로 살펴보기**를 누르세요. **전체 151행 보기**에서 1.50초와 3.00초 행을 번갈아 고르세요. End-effector의 높이가 170 mm에서 40 mm로 낮아집니다. 3초 행에서 **목표 거리**와 **중심 거리**가 다른 까닭을 설명해 보세요.
 
 ### Python으로 Scene과 검출 결과 다시 만들기
@@ -585,13 +585,13 @@ uv --directory apps/yolo-arm run --group detect yolo-arm
 
 - 처음 실행할 때 YOLO26s의 가중치 `yolo26s.pt`(20.4 MB)를 Ultralytics의 GitHub 릴리스 v8.4.0에서 받아 SHA-256을 확인합니다. 가중치는 `apps/yolo-arm/weights/`에 두고 저장소에는 넣지 않습니다.
 - `--group detect`는 Ultralytics와 CPU용 PyTorch를 설치합니다. PyTorch 없이 저장된 검출 결과로 나머지 계산만 하려면 `uv --directory apps/yolo-arm run yolo-arm --reuse-detections`를 실행합니다. 앞서 실행한 결과가 없으면 이 수업의 위젯에 실린 검출 결과를 읽습니다.
-- 결과는 `apps/yolo-arm/out/`에 저장됩니다. 다른 컴퓨터에서 그리면 그림의 pixel 값이 조금 다를 수 있고, 그러면 YOLO의 box와 confidence도 조금 달라집니다.
+- 결과는 `apps/yolo-arm/out/`에 저장됩니다. 다른 컴퓨터에서 그리면 그림의 픽셀 값이 조금 다를 수 있고, 그러면 YOLO의 상자와 신뢰도도 조금 달라집니다.
 - Ultralytics 패키지와 YOLO26의 가중치는 AGPL-3.0으로 배포됩니다([License](https://www.ultralytics.com/license)). 이 저장소도 AGPL-3.0입니다.
 - Ultralytics는 기본 설정에서 익명 사용 통계를 보냅니다([Privacy 문서](https://docs.ultralytics.com/help/privacy)). 이 예제는 `YOLO_OFFLINE=1`을 켜서 Ultralytics가 오프라인으로 판단하게 하므로 통계를 보내지 않습니다. 다른 프로그램에서도 끄려면 `yolo settings sync=False`를 한 번 실행합니다.
 
 ## Babylon.js와 CesiumJS로 비교하기
 
-1. 사과 중심의 높이를 바꿔도 검출 상자 중심을 지나는 청록색 광선은 같습니다. 파란 평면과 광선의 교점이 실제 사과 중심(빨간 원의 중심)에서 얼마나 벗어나는지 확인합니다.
+1. 사과 중심의 높이를 바꿔도 검출한 상자의 중심을 지나는 청록색 광선은 같습니다. 파란 평면과 광선의 교점이 실제 사과 중심(빨간 원의 중심)에서 얼마나 벗어나는지 확인합니다.
 2. **Babylon.js**에서 시점을 돌린 뒤 **CesiumJS**로 바꿔 주황색 점의 위치를 비교하세요.
 
 <SpatialLab lesson="yolo-robot-arm" />
@@ -711,7 +711,7 @@ reach_limit = L(1) + L(2)
 ```
 
 Octave 11.3.0의 실행 결과입니다.
-`uv_check`가 box 중심과 같으므로 $p$는 그 pixel에 찍힙니다.
+`uv_check`가 상자 중심과 같으므로 $p$는 그 픽셀에 찍힙니다.
 `IKinSpace`의 결과 `newton_deg`는 righty 해와 같습니다.
 
 ```text output="octave"
@@ -877,32 +877,32 @@ bottle_wrist_distance = 0.7175, reach_limit = 0.54
 
 ## 확인 문제
 
-**문제 1.** 두 box $A = (0, 0, 2, 2)$와 $B = (1, 1, 3, 3)$의 IoU를 구하십시오.
+**문제 1.** 두 상자 $A = (0, 0, 2, 2)$와 $B = (1, 1, 3, 3)$의 IoU를 구하십시오.
 
 <details>
 <summary>정답 보기</summary>
 
 겹친 부분은 $(1, 1, 2, 2)$이므로 넓이가 1입니다.
-두 box의 넓이는 각각 4입니다.
+두 상자의 넓이는 각각 4입니다.
 $\mathrm{IoU} = 1 / (4 + 4 - 1) = 1/7 \approx 0.143$입니다.
 한 변의 절반씩 어긋났을 뿐인데 IoU는 0.5보다 한참 작습니다.
 
 </details>
 
-**문제 2.** 같은 class의 box 세 개가 있습니다. confidence는 $A$가 0.9, $B$가 0.8, $C$가 0.7입니다. IoU는 $A$와 $B$가 0.6, $A$와 $C$가 0.3, $B$와 $C$가 0.55입니다. IoU threshold 0.5로 NMS를 하면 어느 box가 남습니까?
+**문제 2.** 같은 클래스의 상자 세 개가 있습니다. 신뢰도는 $A$가 0.9, $B$가 0.8, $C$가 0.7입니다. IoU는 $A$와 $B$가 0.6, $A$와 $C$가 0.3, $B$와 $C$가 0.55입니다. IoU 임계값 0.5로 NMS를 하면 어느 상자가 남습니까?
 
 <details>
 <summary>정답 보기</summary>
 
 $A$와 $C$가 남습니다.
-먼저 confidence가 가장 큰 $A$를 결과에 넣습니다.
+먼저 신뢰도가 가장 큰 $A$를 결과에 넣습니다.
 $A$와의 IoU가 0.5보다 큰 $B$를 지우고, 0.3인 $C$는 남깁니다.
 남은 $C$를 결과에 넣고 끝납니다.
 $B$는 이미 지워졌으므로 $B$와 $C$의 IoU 0.55는 쓰이지 않습니다.
 
 </details>
 
-**문제 3.** confidence threshold를 0.45와 0.50으로 두면 이 수업의 box 가운데 각각 무엇이 남습니까? 실습에서 **conf threshold**를 바꿔 확인하십시오.
+**문제 3.** 신뢰도 임계값을 0.45와 0.50으로 두면 이 수업의 상자 가운데 각각 무엇이 남습니까? 실습에서 **신뢰도 임계값**을 바꿔 확인하십시오.
 
 <details>
 <summary>정답 보기</summary>
@@ -910,11 +910,11 @@ $B$는 이미 지워졌으므로 $B$와 $C$의 IoU 0.55는 쓰이지 않습니�
 두 경우 모두 apple, sports ball, banana, cup의 네 개가 남습니다.
 orange(0.4435)와 bottle(0.3038)은 0.45보다 작습니다.
 cup은 0.5039라서 0.50보다 조금 커서 남습니다.
-threshold를 0.55로 올려야 cup이 빠집니다.
+임계값을 0.55로 올려야 cup이 빠집니다.
 
 </details>
 
-**문제 4.** apple의 box 중심을 높이 $h = 0$의 평면으로 되돌리면 $t$와 $p$는 얼마입니까? 실습에서 **물체 높이 h**를 0으로 두어 확인하십시오.
+**문제 4.** apple의 상자 중심을 높이 $h = 0$의 평면으로 되돌리면 $t$와 $p$는 얼마입니까? 실습에서 **물체 높이 h**를 0으로 두어 확인하십시오.
 
 <details>
 <summary>정답 보기</summary>
@@ -922,7 +922,7 @@ threshold를 0.55로 올려야 cup이 빠집니다.
 $d_z = -0.88949$이므로 $t = (0 - 0.6)/(-0.88949) = 0.67454$입니다.
 $p = p_{sc} + t\,d$이고 $p_{sc} = (0, 0, 0.6)$이므로 $p_x = 0.67454 \times 0.49568 = 0.3344$, $p_y = 0.67454 \times 0.27468 = 0.1853$입니다.
 $p_z$는 평면의 높이 0이므로 $p = (0.3344, 0.1853, 0)$입니다.
-$h = 0.04$일 때의 점보다 ray를 따라 더 멀리 있고, 수평 거리로 25.5 mm 밀려났습니다.
+$h = 0.04$일 때의 점보다 광선을 따라 더 멀리 있고, 수평 거리로 25.5 mm 밀려났습니다.
 
 </details>
 
@@ -965,45 +965,45 @@ apple의 계산에서도 $\gamma = \phi = 28.99^\circ$입니다.
 ## 더 읽을거리
 
 일리노이 대학교 [CS 444/ECE 494 Deep Learning for Computer Vision](https://slazebni.cs.illinois.edu/spring26/)은 2026년 봄에 Svetlana Lazebnik이 강의했습니다.
-[12강](https://slazebni.cs.illinois.edu/spring26/lec12_detection_intro.pdf)은 검출기의 출력, IoU, NMS, precision과 recall, AP와 mAP, YOLO를 다룹니다.
-[13강](https://slazebni.cs.illinois.edu/spring26/lec13_detection.pdf)은 anchor box, Faster R-CNN, anchor를 쓰지 않는 검출기를 다룹니다.
+[12강](https://slazebni.cs.illinois.edu/spring26/lec12_detection_intro.pdf)은 검출기의 출력, IoU, NMS, 정밀도와 재현율, AP와 mAP, YOLO를 다룹니다.
+[13강](https://slazebni.cs.illinois.edu/spring26/lec13_detection.pdf)은 앵커 상자(anchor box), Faster R-CNN, 앵커를 쓰지 않는 검출기를 다룹니다.
 12강의 AP 예제는 슬라이드에 0.86으로 적혀 있지만, 정확한 값은 $13/15 \approx 0.867$입니다.
 이 사이트는 가끔 JavaScript로 접속을 확인하는 화면을 보여 줍니다. 그때는 잠시 뒤에 다시 여십시오.
 
-MIT의 [Foundations of Computer Vision](https://visionbook.mit.edu/) [50.4절](https://visionbook.mit.edu/object_recognition_v3.html#object-localization)은 box의 두 표기, NMS, IoU, AP를 차례로 설명합니다.
-50.4.3절의 recall 식은 분모가 검출 결과 가운데 맞은 것의 수여서, threshold를 가장 낮추면 recall이 언제나 1이 됩니다.
-같은 절의 글과 그림 50.19처럼 recall은 정답 물체 가운데 찾은 비율이므로, 분모는 놓친 것까지 포함한 정답 box의 수여야 합니다.
+MIT의 [Foundations of Computer Vision](https://visionbook.mit.edu/) [50.4절](https://visionbook.mit.edu/object_recognition_v3.html#object-localization)은 상자의 두 표기, NMS, IoU, AP를 차례로 설명합니다.
+50.4.3절의 재현율 식은 분모가 검출 결과 가운데 맞은 것의 수여서, 임계값을 가장 낮추면 재현율이 언제나 1이 됩니다.
+같은 절의 글과 그림 50.19처럼 재현율은 정답 물체 가운데 찾은 비율이므로, 분모는 놓친 것까지 포함한 정답 상자의 수여야 합니다.
 
-한 class에 정답이 네 개일 때 검출 결과를 점수가 높은 순서로 하나씩 더해 봅시다.
-첫 검출은 맞고 다음 둘은 틀렸습니다. 세 번째까지 precision은 $1/3$으로 떨어지고 recall은 $1/4$에 머뭅니다.
+한 클래스에 정답이 네 개일 때 검출 결과를 점수가 높은 순서로 하나씩 더해 봅시다.
+첫 검출은 맞고 다음 둘은 틀렸습니다. 세 번째까지 정밀도는 $1/3$으로 떨어지고 재현율은 $1/4$에 머뭅니다.
 
 <TextbookFigure number="mit-50.19" />
 
-네 번째 검출도 맞으므로 마지막 점의 precision은 $2/4 = 0.5$, recall도 $2/4 = 0.5$입니다.
-더 남은 검출이 없으므로 threshold를 낮춰도 정답 두 개는 찾지 못합니다.
-초록색 계단의 높이는 각 recall 이상에서 얻은 가장 높은 precision입니다.
-recall이 0.25까지인 구간의 높이는 1, 그다음 0.5까지는 0.5입니다. 0.5를 넘으면 높이는 0입니다.
+네 번째 검출도 맞으므로 마지막 점의 정밀도는 $2/4 = 0.5$, 재현율도 $2/4 = 0.5$입니다.
+더 남은 검출이 없으므로 임계값을 낮춰도 정답 두 개는 찾지 못합니다.
+초록색 계단의 높이는 각 재현율 이상에서 얻은 가장 높은 정밀도입니다.
+재현율이 0.25까지인 구간의 높이는 1, 그다음 0.5까지는 0.5입니다. 0.5를 넘으면 높이는 0입니다.
 이렇게 보간한 곡선 아래의 넓이는 $\mathrm{AP} = 0.25 \times 1 + 0.25 \times 0.5 = 0.375$입니다.
 
-[24장](https://visionbook.mit.edu/convolutional_neural_nets.html) 24.8절은 convolutional network가 image 전체에 대한 답 하나 대신 위치마다 답을 내도록 만드는 방법을 설명합니다.
+[24장](https://visionbook.mit.edu/convolutional_neural_nets.html) 24.8절은 컨볼루션 신경망(convolutional neural network)이 이미지 전체에 대한 답 하나 대신 위치마다 답을 내도록 만드는 방법을 설명합니다.
 
 Ultralytics 문서는 YOLO26과 사용법을 자세히 설명합니다.
 
 - [YOLO26](https://docs.ultralytics.com/models/yolo26): 모델별 성능 표와 새 구조를 소개합니다.
 - [Predict](https://docs.ultralytics.com/modes/predict): `conf`, `iou`, `imgsz` 같은 인수와 `Results`, `Boxes`의 내용을 설명합니다.
-- [End-to-end detection](https://docs.ultralytics.com/guides/end2end-detection): one-to-many head와 one-to-one head를 비교합니다.
-- [COCO](https://docs.ultralytics.com/datasets/detect/coco): 80개 class의 번호와 데이터셋 구성을 보여 줍니다. "Test2017: 20,288 test-dev images"라는 문장은 test-dev(20,288장)와 test2017 전체(40,670장)를 섞었습니다.
+- [End-to-end detection](https://docs.ultralytics.com/guides/end2end-detection): one-to-many 헤드와 one-to-one 헤드를 비교합니다.
+- [COCO](https://docs.ultralytics.com/datasets/detect/coco): 80개 클래스의 번호와 데이터셋 구성을 보여 줍니다. "Test2017: 20,288 test-dev images"라는 문장은 test-dev(20,288장)와 test2017 전체(40,670장)를 섞었습니다.
 
 Ultralytics의 블로그 글 가운데에는 문서와 다른 곳이 있습니다.
-[YOLO26의 학습을 다룬 글](https://www.ultralytics.com/blog/how-ultralytics-yolo26-trains-smarter-with-progloss-stal-and-musgd)은 추론에 one-to-one head만 쓴다고 적었지만, 문서와 설치한 코드는 기본값에서 one-to-many head와 NMS를 씁니다.
-[IoU threshold를 다룬 글](https://www.ultralytics.com/blog/iou-threshold-nms)은 `max_det`의 기본값을 300이라고 적었지만, predict의 기본값은 1000입니다. 300은 학습과 검증의 기본값입니다.
+[YOLO26의 학습을 다룬 글](https://www.ultralytics.com/blog/how-ultralytics-yolo26-trains-smarter-with-progloss-stal-and-musgd)은 추론에 one-to-one 헤드만 쓴다고 적었지만, 문서와 설치한 코드는 기본값에서 one-to-many 헤드와 NMS를 씁니다.
+[IoU 임계값을 다룬 글](https://www.ultralytics.com/blog/iou-threshold-nms)은 `max_det`의 기본값을 300이라고 적었지만, predict의 기본값은 1000입니다. 300은 학습과 검증의 기본값입니다.
 찾은 차이는 [참고 자료 명단](/lessons/sources)에 모았습니다.
 
 영문 위키백과에서도 이 수업의 내용을 읽을 수 있습니다.
 
-- [Object detection](https://en.wikipedia.org/wiki/Object_detection): 검출 방법의 역사와 평가 방법을 개관합니다. Benchmarks 절은 IoU가 가장 큰 예측을 true positive로 친다고 적었지만, CS 444 12강(슬라이드 21\~28)은 confidence가 큰 검출부터 차례로 정답 box와 맞추고 맞춘 정답 box는 목록에서 지웁니다.
-- [You Only Look Once](https://en.wikipedia.org/wiki/You_Only_Look_Once): YOLO의 버전마다 달라진 점을 정리합니다. YOLOv1 절은 $S^2$개의 조각에 같은 convolution을 따로 적용한다고 적었지만, 논문의 출력은 image 전체의 피처 맵을 받는 두 fully connected layer에서 나옵니다. 위키백과는 confidence를 예측한 IoU로 설명하지만, 논문은 $\Pr(\text{Object}) \cdot \text{IOU}$로 정의해서 물체가 없는 cell에서는 0입니다.
-- [Inverse kinematics](https://en.wikipedia.org/wiki/Inverse_kinematics): analytic solution과 자코비안을 쓰는 수치 방법을 소개합니다. Generic solutions 절은 로봇의 자유도가 End-effector의 자유도와 "같거나 크면" 해가 무수히 많고 analytic solution이 없다고 적었습니다. 이 문단 끝에는 출처 요청 표시(citation needed)가 붙어 있습니다. 같은 문단은 바로 앞에서 6자유도 로봇을 analytic solution이 있는 예로 들고, 다음 문단은 analytic solver가 주는 해가 유한하다고 씁니다. 해가 무수히 많아지는 대표적인 경우는 로봇의 자유도가 End-effector의 자유도보다 클 때이고, 교재는 이런 로봇 팔을 kinematically redundant하다고 부릅니다(221쪽).
+- [Object detection](https://en.wikipedia.org/wiki/Object_detection): 검출 방법의 역사와 평가 방법을 개관합니다. Benchmarks 절은 IoU가 가장 큰 예측을 true positive로 친다고 적었지만, CS 444 12강(슬라이드 21\~28)은 신뢰도가 큰 검출부터 차례로 정답 상자와 맞추고 맞춘 정답 상자는 목록에서 지웁니다.
+- [You Only Look Once](https://en.wikipedia.org/wiki/You_Only_Look_Once): YOLO의 버전마다 달라진 점을 정리합니다. YOLOv1 절은 $S^2$개의 조각에 같은 컨볼루션을 따로 적용한다고 적었지만, 논문의 출력은 이미지 전체의 피처 맵을 받는 두 완전연결층에서 나옵니다. 위키백과는 신뢰도를 예측한 IoU로 설명하지만, 논문은 $\Pr(\text{Object}) \cdot \text{IOU}$로 정의해서 물체가 없는 칸에서는 0입니다.
+- [Inverse kinematics](https://en.wikipedia.org/wiki/Inverse_kinematics): 해석해와 자코비안을 쓰는 수치 방법을 소개합니다. Generic solutions 절은 로봇의 자유도가 End-effector의 자유도와 "같거나 크면" 해가 무수히 많고 해석해가 없다고 적었습니다. 이 문단 끝에는 출처 요청 표시(citation needed)가 붙어 있습니다. 같은 문단은 바로 앞에서 6자유도 로봇을 해석해가 있는 예로 들고, 다음 문단은 analytic solver가 주는 해가 유한하다고 씁니다. 해가 무수히 많아지는 대표적인 경우는 로봇의 자유도가 End-effector의 자유도보다 클 때이고, 교재는 이런 로봇 팔을 kinematically redundant하다고 부릅니다(221쪽).
 
 ## 출처
 

@@ -177,7 +177,7 @@ $$
 
 $SO(3)$은 회전행렬 전체의 집합입니다.
 회전행렬 $R$은 $R^{\mathsf T}R = I$이고 행렬식(determinant)이 $\det R = 1$입니다.
-첫 조건은 세 열이 길이가 1이고 서로 수직이라는 뜻입니다. 둘째 조건은 세 축이 오른손 법칙을 따른다는 뜻입니다.
+첫 조건은 세 열이 길이가 1이고 서로 수직이라는 뜻입니다. 둘째 조건은 세 축이 오른손 법칙(right-hand rule)을 따른다는 뜻입니다.
 소문자 $so(3)$의 원소 $[\hat{\omega}]\theta$에 행렬 지수를 취하면 대문자 $SO(3)$의 원소 $R$을 얻습니다.
 식 (3.51)로 계산한 행렬은 항상 이 두 조건을 만족합니다.
 
@@ -639,9 +639,9 @@ $q = (q_x, q_y, 0)$으로 놓으면 $\omega \times q = (-q_y, q_x, 0)$입니다.
 절마다 화면에서 벡터를 끌어 보는 데모가 있습니다.
 ILA는 회전행렬을 평면의 2×2 행렬까지만 다루고, 외적과 행렬 지수, 미분방정식 $\dot{x} = Ax$는 다루지 않습니다.
 
-- [6.1절](https://textbooks.math.gatech.edu/ila/dot-product.html)과 [6.4절](https://textbooks.math.gatech.edu/ila/orthogonal-sets.html): 6.1절은 두 벡터의 dot product를 $x^{\mathsf T}y$로 씁니다. 6.4절은 서로 수직인 단위 벡터의 집합(orthonormal set)을 다룹니다. $R^{\mathsf T}R$의 $(i, j)$ 성분은 $R$의 $i$열과 $j$열의 dot product입니다. 그래서 $R^{\mathsf T}R = I$(교재 식 (3.19), 69쪽)는 $R$의 세 열이 orthonormal set이라는 뜻입니다.
-- [4.3절](https://textbooks.math.gatech.edu/ila/determinants-volumes.html)의 Remark 4.3.12: 3×3 행렬식의 부호를 right-hand rule로 정합니다. ILA는 행으로 설명하지만 전치해도 행렬식은 같습니다. 교재는 같은 이유로 right-handed 좌표계만 남기는 조건 $\det R = 1$(식 (3.21))을 둡니다.
-- [6.3절](https://textbooks.math.gatech.edu/ila/projections.html)의 예제 6.3.16: 직선 위로의 orthogonal projection을 구합니다. 위의 Rodrigues' rotation formula 문서가 벡터를 축에 평행한 성분과 수직인 성분으로 나누는 단계가 이 계산입니다.
+- [6.1절](https://textbooks.math.gatech.edu/ila/dot-product.html)과 [6.4절](https://textbooks.math.gatech.edu/ila/orthogonal-sets.html): 6.1절은 두 벡터의 내적(dot product)을 $x^{\mathsf T}y$로 씁니다. 6.4절은 서로 수직인 단위 벡터를 모은 정규직교 집합(orthonormal set)을 다룹니다. $R^{\mathsf T}R$의 $(i, j)$ 성분은 $R$의 $i$열과 $j$열의 내적입니다. 그래서 $R^{\mathsf T}R = I$(교재 식 (3.19), 69쪽)는 $R$의 세 열이 정규직교 집합이라는 뜻입니다.
+- [4.3절](https://textbooks.math.gatech.edu/ila/determinants-volumes.html)의 Remark 4.3.12: 3×3 행렬식의 부호를 오른손 법칙으로 정합니다. ILA는 행으로 설명하지만 전치해도 행렬식은 같습니다. 교재는 같은 이유로 right-handed 좌표계만 남기는 조건 $\det R = 1$(식 (3.21))을 둡니다.
+- [6.3절](https://textbooks.math.gatech.edu/ila/projections.html)의 예제 6.3.16: 직선 위로의 정사영(orthogonal projection)을 구합니다. 위의 Rodrigues' rotation formula 문서가 벡터를 축에 평행한 성분과 수직인 성분으로 나누는 단계가 이 계산입니다.
 - [3.4절](https://textbooks.math.gatech.edu/ila/matrix-multiplication.html)의 예제 3.4.13: 두 변환을 이어 하는 순서(composition)를 바꾸면 결과가 달라지는 것을 데모로 봅니다. $AB \ne BA$이면 $e^{A}e^{B}$와 $e^{B}e^{A}$가 보통 다른 것과 같은 이유입니다.
 - [5.3절](https://textbooks.math.gatech.edu/ila/similarity.html)의 Note 5.3.10, 5.3.11과 [5.4절](https://textbooks.math.gatech.edu/ila/diagonalization.html): $A = CBC^{-1}$이면 $A$와 $B$는 좌표계만 다른 같은 작용이라고 설명합니다. 교재 명제 3.10의 (b)(82쪽)는 $A = PDP^{-1}$이면 $e^{At} = Pe^{Dt}P^{-1}$이라고 씁니다. 4.1.3절의 $[\mathcal{B}_i] = M^{-1}[\mathcal{S}_i]M$(식 (4.16) 아래, 149쪽)도 같은 꼴입니다. 5.3절 예제 5.3.3의 식은 틀렸습니다. 적힌 행렬은 $CDC^{-1}$와 다르고 $C^{-1}DC$와 같습니다.
 
@@ -650,13 +650,13 @@ John M. Erdman의 [Exercises and Problems in Linear Algebra](https://web.pdx.edu
 
 - 2.3절 Problem 7: 거듭제곱이 0이 되는 5×5 행렬로 $e^{A}$를 급수로 정의해 봅니다. 이 행렬에서는 급수의 수렴을 따질 필요가 없는 이유도 묻습니다. 식 (3.42)를 직접 계산해 보는 연습입니다.
 - 15.1절의 정리 15.1.1: $A = S\Lambda S^{-1}$($\Lambda$는 대각선 밖의 성분이 모두 0인 행렬)이면 $\dot{u} = Au$의 해는 $u(t) = e^{At}u_0 = Se^{\Lambda t}S^{-1}u_0$입니다. 교재 식 (3.41)과 (3.45)를 합친 결과입니다.
-- 4장: dot product와 외적을 연습합니다.
+- 4장: 내적과 외적을 연습합니다.
 
 식 (3.30)의 반대칭 행렬과 회전행렬은 카메라 두 대로 같은 점을 볼 때의 기하에도 나옵니다.
 두 카메라 좌표계 $\{c_1\}$, $\{c_2\}$의 관계를 교재 기호로 $T_{c_2c_1} = (R, p)$라고 합시다.
 한 점의 두 좌표는 $x_{c_2} = Rx_{c_1} + p$로 이어집니다([식 (3.65)](https://hades.mech.northwestern.edu/images/7/7f/MR.pdf#page=108), 90쪽).
 여기서 $p$는 둘째 카메라 좌표계에서 본 첫째 카메라의 원점입니다.
-$x_{c_2}^{\mathsf T}$처럼 열벡터를 전치해 다른 열벡터에 왼쪽에서 곱하면 두 벡터의 dot product를 얻습니다.
+$x_{c_2}^{\mathsf T}$처럼 열벡터를 전치해 다른 열벡터에 왼쪽에서 곱하면 두 벡터의 내적을 얻습니다.
 그러면 다음 식이 성립합니다.
 
 $$
@@ -664,16 +664,16 @@ x_{c_2}^{\mathsf T}\,[p]R\,x_{c_1} = (Rx_{c_1} + p)^{\mathsf T}\,(p \times Rx_{c
 $$
 
 $p \times Rx_{c_1}$은 $Rx_{c_1}$과 $p$에 모두 수직이기 때문입니다.
-카메라 앞의 점은 깊이 $z > 0$으로 나눠도 식이 그대로이므로, 카메라가 찍은 점의 normalized image coordinates에도 같은 식이 성립합니다.
-행렬 $E = [p]R$을 essential matrix라고 합니다.
-$p \ne 0$이면 $[p]y = p \times y$가 0이 되는 $y$는 $p$와 평행한 벡터뿐이므로 $[p]$의 rank는 2입니다.
-회전행렬을 곱해도 rank는 그대로이므로 $E$의 rank도 2입니다.
-[다음 수업](/lessons/robot-vision)인 로봇 비전(robot vision)에서 이 식을 pixel 좌표로 옮겨 계산하고 실습합니다.
+카메라 앞의 점은 깊이 $z > 0$으로 나눠도 식이 그대로이므로, 카메라가 찍은 점의 정규화 이미지 좌표(normalized image coordinates)에도 같은 식이 성립합니다.
+행렬 $E = [p]R$을 본질행렬(essential matrix)이라고 합니다.
+$p \ne 0$이면 $[p]y = p \times y$가 0이 되는 $y$는 $p$와 평행한 벡터뿐이므로 $[p]$의 랭크(rank)는 2입니다.
+회전행렬을 곱해도 랭크는 그대로이므로 $E$의 랭크도 2입니다.
+[다음 수업](/lessons/robot-vision)인 로봇 비전(robot vision)에서 이 식을 픽셀(pixel) 좌표로 옮겨 계산하고 실습합니다.
 미리 읽으려면 아래 문서를 봅니다.
 아래 식에서 프라임 기호가 붙은 $\mathbf{x}'$와 $K'$는 둘째 카메라의 값입니다. $K'^{-\mathsf T}$는 $K'$의 역행렬을 전치한 것입니다.
 
 - 영문 위키백과의 [Essential matrix](https://en.wikipedia.org/wiki/Essential_matrix): 위의 $E$를 다루고, $[p]$를 $[\mathbf{t}]_\times$로 씁니다. 서로 대응하는 점에서 $E$를 추정한 뒤 두 카메라의 상대적인 회전과 평행이동을 구하는 방법도 있습니다. Derivation and definition 절은 관계식을 $\tilde{\mathbf{x}}' = R(\tilde{\mathbf{x}} - \mathbf{t})$로 두고도 $E = [\mathbf{t}]_\times R$로 정의해서 두 식이 맞지 않습니다. 그 관계식에는 $E = R[\mathbf{t}]_\times$가 맞습니다. 위처럼 $x_{c_2} = Rx_{c_1} + p$로 두면 $E = [p]R$이 맞습니다.
-- 영문 위키백과의 [Fundamental matrix (computer vision)](https://en.wikipedia.org/wiki/Fundamental_matrix_%28computer_vision%29): pixel 좌표로 쓴 대응하는 두 점 $\mathbf{x}$, $\mathbf{x}'$(homogeneous coordinates)은 $\mathbf{x}'^{\mathsf T}F\mathbf{x} = 0$을 만족합니다. $F\mathbf{x}$는 둘째 image에서 $\mathbf{x}'$이 놓이는 직선(epipolar line)입니다. $F$와 $E$는 $E = K'^{\mathsf T}FK$로 이어집니다. $K$, $K'$은 두 카메라의 focal length, pixel size, image 원점 같은 intrinsic parameters를 담은 행렬입니다. 문서는 $F$의 rank가 2라고 씁니다. $F = K'^{-\mathsf T}EK^{-1}$이므로 이 rank는 $[p]$의 rank에서 옵니다.
+- 영문 위키백과의 [Fundamental matrix (computer vision)](https://en.wikipedia.org/wiki/Fundamental_matrix_%28computer_vision%29): 픽셀 좌표로 쓴 대응하는 두 점의 동차좌표(homogeneous coordinates) $\mathbf{x}$, $\mathbf{x}'$은 $\mathbf{x}'^{\mathsf T}F\mathbf{x} = 0$을 만족합니다. $F\mathbf{x}$는 둘째 이미지(image)에서 $\mathbf{x}'$이 놓이는 직선(epipolar line)입니다. $F$와 $E$는 $E = K'^{\mathsf T}FK$로 이어집니다. $K$, $K'$은 두 카메라의 초점거리(focal length), 픽셀의 크기, 이미지의 원점 같은 내부 파라미터(intrinsic parameters)를 담은 행렬입니다. 문서는 $F$의 랭크가 2라고 씁니다. $F = K'^{-\mathsf T}EK^{-1}$이므로 이 랭크는 $[p]$의 랭크에서 옵니다.
 
 ## 출처
 
