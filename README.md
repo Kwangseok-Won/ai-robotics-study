@@ -409,7 +409,7 @@ ROS 2 이름 수업의 기준값도 두 명령으로 만듭니다. 첫 명령은
 docker run --rm --network none -v "${PWD}:/src:ro" -w /src ros:lyrical python3 tools/ros/record_names.py > packages/kinematics/fixtures/ros2-names.json
 ```
 
-기준값과 수업에 실린 출력을 한꺼번에 다시 확인할 때는 다음 두 명령을 씁니다. 첫 명령은 기준값 스크립트 67개를 다시 실행해 저장소의 JSON과 비교하고, 원래 파일을 되돌려 놓습니다. 둘째 명령은 `content/lessons/code`의 예제를 모두 실행해 수업에 실린 출력과 비교합니다. `same`은 같다는 뜻이고, `close`는 차이가 10억분의 1보다 작다는 뜻입니다. `--keep <폴더>`를 붙이면 달라진 JSON을 그 폴더에 남깁니다.
+기준값과 수업에 실린 출력을 한꺼번에 다시 확인할 때는 다음 두 명령을 씁니다. 첫 명령은 기준값 스크립트 67개를 다시 실행해 저장소의 JSON과 비교하고, 원래 파일을 되돌려 놓습니다. 둘째 명령은 `content/lessons/code`의 예제를 모두 실행해 수업에 실린 출력과 비교합니다. `same`은 같다는 뜻이고, `close`는 차이가 10억분의 1보다 작다는 뜻입니다. 선형계획을 여러 번 풀어 찾는 마찰계수의 문턱값(`requiredMuLp`)은 여섯 자리쯤까지만 정해지므로 10만분의 1까지 `close`로 봅니다. `--keep <폴더>`를 붙이면 달라진 JSON을 그 폴더에 남깁니다.
 
 ```bash
 python tools/octave/recheck.py fixtures --octave "$OCTAVE"
@@ -540,10 +540,44 @@ MUJOCO_GL=egl uv run --no-project --python 3.12 --with mujoco==3.17.0 python <�
 
 주의할 점입니다.
 
-- 클라우드에서 기준값을 다시 만들지 않습니다. Octave 8.4.0의 `jsonencode`는 -0.9999999999999999를 0으로 씁니다. 기준값 120건을 다시 만들었더니 2건이 틀어졌습니다.
+- apt의 Octave 8.4.0으로 기준값을 다시 만들지 않습니다. 이 버전의 `jsonencode`는 -0.9999999999999999를 0으로 씁니다. 기준값 120건을 다시 만들었더니 2건이 틀어졌습니다. 클라우드에서 기준값을 만들 때는 아래의 Octave 11.3.0을 씁니다.
 - 프로그램 창(GUI)은 가상 화면(Xvfb)에서 열리고 화면 캡처까지 됩니다. 클라우드 컨테이너에는 휴대폰이 접속할 주소가 없습니다. 그래서 창을 휴대폰에서 직접 조작할 수 없습니다.
 - [휴대폰 브라우저에서 3R 팔 실행하기](https://kwangseok-won.github.io/ai-robotics-study/docusaurus/lessons/mujoco-wasm/)를 열고 **MuJoCo 불러오기**를 누릅니다. 이 실습은 기기에서 직접 계산하므로 원격 연결이 필요 없습니다. 두 사이트의 개발 서버와 정적 빌드는 `packages/widgets/scripts/copy-mujoco.mjs`로 `@mujoco/mujoco` 4.2.0의 단일 스레드용 JS, WASM과 라이선스 고지를 사이트별 `mujoco/` 디렉터리에 복사합니다. 엔진 파일 두 개는 압축 전 약 6.3 MB입니다.
 - 창을 휴대폰에서 직접 조작하는 후보는 이 PC에서 실행하는 MuJoCo 4.1의 웹 뷰어입니다. 이 PC에서는 아직 확인하지 않았습니다. 자세한 내용은 HANDOFF.md에 있습니다.
+
+#### 클라우드에서 이 PC와 같은 버전 쓰기
+
+apt로 설치하는 Octave 8.4.0과 Scilab 2024.0.0은 이 PC의 버전과 다릅니다. PC가 꺼져 있거나 바쁠 때는 공식 배포본으로 같은 버전을 씁니다. Octave 11.3.0은 Docker 이미지이고 1.5 GB를 내려받아 5.7 GB로 풀립니다. Scilab 2026.1.0은 0.6 GB를 내려받아 3.0 GB로 풀립니다.
+
+Docker가 꺼져 있으면 먼저 켭니다.
+
+```bash
+dockerd > /tmp/dockerd.log 2>&1 &
+```
+
+저장소의 맨 위 폴더에서 Octave 컨테이너를 띄우고, 그 안의 Octave를 부르는 짧은 스크립트를 만듭니다.
+
+```bash
+mkdir -p ~/pc-versions/scilab
+docker run -d --name octave11 --network none -v "$PWD:$PWD" -v /tmp:/tmp gnuoctave/octave:11.3.0 sleep infinity
+printf '#!/bin/bash\nexec docker exec -w "$PWD" octave11 octave-cli "$@"\n' > ~/pc-versions/octave-cli
+chmod +x ~/pc-versions/octave-cli
+```
+
+Scilab은 압축을 풀면 바로 실행됩니다. 리눅스의 Scilab은 `-quit`를 받고도 짧은 스크립트가 끝난 뒤 계속 기다릴 때가 있습니다. 그럴 때는 `-f <파일>` 대신 `-e "exec('<파일>', -1); exit(0);"`로 실행합니다. `recheck.py`는 이 방법을 씁니다.
+
+```bash
+curl -fsSL https://www.scilab.org/download/2026.1.0/scilab-2026.1.0.bin.x86_64-linux-gnu.tar.xz | tar -xJ --strip-components=1 -C ~/pc-versions/scilab
+```
+
+두 프로그램의 경로를 `recheck.py`에 넘깁니다(3절).
+
+```bash
+python3 tools/octave/recheck.py fixtures --octave ~/pc-versions/octave-cli
+python3 tools/octave/recheck.py examples --octave ~/pc-versions/octave-cli --scilab ~/pc-versions/scilab/bin/scilab-cli
+```
+
+2026-12-23에 이 방법으로 기준값 스크립트 67개와 예제 112개를 실행했습니다. 이 이미지에는 `control` 패키지가 없어서 `make_cart_lqr_fixtures.m`은 실행되지 않습니다. 나머지 66개의 결과는 모두 `same`이나 `close`입니다. 예제는 110개의 출력이 수업과 글자까지 같고, `matrix_exp.sce`와 `yolo_arm.sce`는 반올림 오차를 적은 줄만 다릅니다.
 
 #### 클라우드 세션에서 이 PC에 작업 맡기기
 
