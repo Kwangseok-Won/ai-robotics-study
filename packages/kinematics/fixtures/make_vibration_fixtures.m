@@ -144,7 +144,7 @@ end
 fprintf(fid, '  "shaped": %s,\n', rows_json(M));
 
 % What is left: [zeta, share 1, share 2, delay, residual, lowest and highest angle after the
-% second part, highest angle of all, its time, settling time (-1: never)].
+% second part, highest angle of all, its time (-1: no single time), settling time (-1: never)].
 M = [];
 for p = 1:numel(plans)
   [zeta, shares, delay] = plans{p}{:};
@@ -169,6 +169,10 @@ for p = 1:numel(plans)
   values = shaped_grid(parts, zeta, wn, t)(1, :);
   [~, i] = max(values);
   [when, top] = fminbnd(@(s) -angle(s), t(max(i - 1, 1)), t(min(i + 1, end)), optimset('TolX', 1e-13));
+  if zeta == 0 || left < 1e-9
+    % The same height comes back every period, or the arm stands still at the top.
+    when = -1;
+  end
   settle = last_outside(parts, zeta, wn, band, 14, 1e-3);
   M(end + 1, :) = [zeta, shares, delay, left, low, high, -top, when, settle];
 end

@@ -126,8 +126,8 @@ describe("Octave reference: a command in two parts", () => {
       expect(range[1]).toBeCloseTo(high!, 10)
       const [angle, time] = highest(parts, zeta!)
       expect(angle / COMMAND).toBeCloseTo(top!, 10)
-      // Without damping the same height comes back every period: compare the height only.
-      if (zeta! > 0 && left! > 1e-9) expect(time).toBeCloseTo(when!, 5)
+      // -1: the same height comes back every period, or the arm stands still at the top.
+      if (when! >= 0) expect(time).toBeCloseTo(when!, 5)
       const settled = shapedSettlingTime(parts, zeta!, wn)
       if (settle! < 0) expect(settled).toBe(Infinity)
       else expect(settled).toBeCloseTo(settle!, 9)
