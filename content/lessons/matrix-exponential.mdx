@@ -209,6 +209,43 @@ $$
 오른쪽 아래 성분은 반올림하지 않고 계산하면 0.8995이고, 교재에는 0.899로 적혀 있습니다.
 이 회전의 지수 좌표는 $\hat{\omega}_1\theta_1 = (0, 0.453, 0.262)$입니다.
 
+<details>
+<summary>행렬에도 코사인과 사인이 있을까요?</summary>
+
+코사인과 사인의 급수에 수 대신 정사각행렬 $X$를 넣으면 행렬의 코사인과 사인이 됩니다.
+
+$$
+\begin{aligned}
+\cos X &= I - \frac{X^2}{2!} + \frac{X^4}{4!} - \cdots \\
+\sin X &= X - \frac{X^3}{3!} + \frac{X^5}{5!} - \cdots
+\end{aligned}
+$$
+
+성분마다 코사인을 구한 값과는 다릅니다.
+$X = \begin{bmatrix} 0 & 1 \\ 1 & 0 \end{bmatrix}$이면 $X^2 = I$이므로 $\cos X = (\cos 1)I$입니다.
+대각선에 0.5403이 놓이고 나머지는 0입니다.
+Python의 `np.cos(X)`는 성분마다 계산하므로 대각선에 1, 나머지에 0.5403을 놓습니다.
+
+수에는 오일러 공식 $e^{ix} = \cos x + i\sin x$가 있습니다. $i$는 제곱하면 $-1$이 되는 허수 단위입니다.
+이 공식은 행렬에서도 성립합니다. $X = -i[\hat{\omega}]\theta$를 넣으면 $iX = [\hat{\omega}]\theta$이고, 식 (3.51)이 두 부분으로 나뉩니다.
+
+$$
+e^{[\hat{\omega}]\theta} = \underbrace{I + (1-\cos\theta)[\hat{\omega}]^2}_{\cos X} + \underbrace{\sin\theta\,[\hat{\omega}]}_{i\sin X}
+$$
+
+코사인 부분은 전치해도 그대로이고, 사인 부분은 전치하면 부호가 바뀝니다.
+그래서 회전행렬 $R$만 받아도 두 부분을 되찾을 수 있습니다.
+코사인 부분은 $(R + R^{\mathsf T})/2$이고 사인 부분은 $(R - R^{\mathsf T})/2$입니다.
+
+예제 3.12의 $R$로 축과 각도를 되찾아 봅시다.
+대각선의 합은 2.7321입니다. 이 합은 언제나 $1 + 2\cos\theta$이므로 $\cos\theta = 0.8660$이고 $\theta = 30^\circ$입니다.
+사인 부분의 2행 1열은 $(r_{21} - r_{12})/2 = 0.2500$입니다. $\sin 30^\circ = 0.5$로 나누면 축의 z 성분 0.5가 나옵니다.
+교재는 [86쪽 식 (3.53)과 (3.54)](https://hades.mech.northwestern.edu/images/7/7f/MR.pdf#page=104)에서 이 계산으로 행렬 로그를 구합니다.
+
+행렬의 코사인과 사인의 정의, 두 함수가 만족하는 공식은 영문 위키백과의 [Trigonometric functions of matrices](https://en.wikipedia.org/w/index.php?title=Trigonometric_functions_of_matrices&oldid=1391236658)에 있습니다.
+
+</details>
+
 ## 인터랙티브 실습 1: 회전의 행렬 지수
 
 아래 실습은 식 (3.51)로 계산한 $R$과 식 (3.42)의 급수를 $N$차 항까지 더한 부분합(partial sum) $R_N$을 함께 보여 줍니다.
@@ -641,6 +678,7 @@ $p \ne 0$이면 $[p]y = p \times y$가 0이 되는 $y$는 $p$와 평행한 벡�
 - [Modern Robotics 라이브러리](https://github.com/NxRLab/ModernRobotics), MIT License
 - 영문 위키백과. [Rodrigues' rotation formula](https://en.wikipedia.org/w/index.php?title=Rodrigues%27_rotation_formula&oldid=1371698922), [Axis-angle representation](https://en.wikipedia.org/w/index.php?title=Axis%E2%80%93angle_representation&oldid=1386424888), [Screw axis](https://en.wikipedia.org/w/index.php?title=Screw_axis&oldid=1379477737). 2026년 12월 4일에 읽은 판입니다.
 - 영문 위키백과. [Essential matrix](https://en.wikipedia.org/w/index.php?title=Essential_matrix&oldid=1388274755), [Fundamental matrix (computer vision)](https://en.wikipedia.org/w/index.php?title=Fundamental_matrix_%28computer_vision%29&oldid=1388299003). 2026년 12월 5일에 읽은 판입니다.
+- 영문 위키백과. [Trigonometric functions of matrices](https://en.wikipedia.org/w/index.php?title=Trigonometric_functions_of_matrices&oldid=1391236658). 2026년 12월 23일에 읽은 판입니다.
 - Dan Margalit, Joseph Rabinoff. [Interactive Linear Algebra](https://textbooks.math.gatech.edu/ila/). Georgia Institute of Technology, PDF판 2019년 6월 3일. 3.4절, 4.3절, 5.3절, 5.4절, 6.1절, 6.3절, 6.4절
 - John M. Erdman. [Exercises and Problems in Linear Algebra](https://web.pdx.edu/~erdman/LINALG/Linalg_licensepage.html). Portland State University, 2014년 7월 13일 판. 2.3절, 4장, 15장
 - 자료를 고른 이유와 읽은 판: [참고 자료 명단](/lessons/sources)

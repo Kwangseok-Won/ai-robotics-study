@@ -218,6 +218,31 @@ $r=\pi/2$일 때 구면에서는 $\cos r=0$이므로 $c=\pi/2$이고 $\alpha=\pi
 </details>
 
 <details>
+<summary>O의 각이 직각이 아니면 AB는 얼마나 길까요?</summary>
+
+실습에서는 O의 각을 $90^\circ$로 고정했습니다.
+O의 각을 $C$, 두 파란 변의 길이를 $a$와 $b$, AB의 길이를 $c$라고 합시다.
+세 공간에 저마다 **코사인 법칙**(law of cosines)이 있습니다.
+
+- 구면: $\cos c=\cos a\cos b+\sin a\sin b\cos C$
+- 평면: $c^2=a^2+b^2-2ab\cos C$
+- 쌍곡평면: $\cosh c=\cosh a\cosh b-\sinh a\sinh b\cos C$
+
+$\sinh x=(e^x-e^{-x})/2$는 쌍곡사인 함수입니다.
+$C=90^\circ$이면 $\cos C=0$이므로 앞에서 쓴 직각삼각형의 식으로 돌아갑니다.
+
+두 변을 모두 1로, O의 각을 $60^\circ$로 두고 비교해 봅시다.
+AB의 길이는 구면에서 0.8685, 평면에서 1, 쌍곡평면에서 1.1163입니다.
+내각 합은 차례로 $205.35^\circ$, $180^\circ$, $156.60^\circ$입니다.
+두 변을 0.1로 줄이면 AB는 0.0999, 0.1000, 0.1001로 거의 같아집니다.
+작은 삼각형에서는 구면과 쌍곡평면도 평면과 비슷하다는 것을 길이로 확인할 수 있습니다.
+
+평면의 식은 [로봇 팔의 팔꿈치 각도를 구할 때](/lessons/arm-triangles#three-sides) 씁니다.
+쌍곡평면의 식은 [영문 위키백과의 General trigonometry 절](https://en.wikipedia.org/w/index.php?title=Hyperbolic_triangle&oldid=1390067861#General_trigonometry)에 있습니다.
+
+</details>
+
+<details>
 <summary>화면에서 휘어 보이는 변도 측지선일까요?</summary>
 
 위의 평면 그림은 각도를 보존하는 방식으로 그린 뒤 두 파란 변의 화면 길이를 맞췄습니다.

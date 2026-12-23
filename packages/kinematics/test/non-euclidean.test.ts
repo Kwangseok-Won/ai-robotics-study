@@ -74,6 +74,65 @@ describe("isosceles geodesic right triangles", () => {
   })
 })
 
+describe("the law of cosines on the three surfaces", () => {
+  type Point = [number, number, number]
+  const RAD = Math.PI / 180
+
+  // O and two points at distance a from it, the directions 60 degrees apart. The sphere and the
+  // hyperboloid sit in space, so that lengths and angles come from products of vectors alone.
+  function measure(curvature: 1 | -1, a: number, corner: number) {
+    const dot = (p: Point, q: Point) =>
+      p[0] * q[0] + p[1] * q[1] + curvature * p[2] * q[2]
+    const [s, c] =
+      curvature === 1
+        ? [Math.sin(a), Math.cos(a)]
+        : [Math.sinh(a), Math.cosh(a)]
+    const O: Point = [0, 0, 1]
+    const A: Point = [s, 0, c]
+    const B: Point = [s * Math.cos(corner), s * Math.sin(corner), c]
+    const side = curvature === 1 ? Math.acos(dot(A, B)) : Math.acosh(-dot(A, B))
+    const direction = (from: Point, to: Point) =>
+      to.map((v, i) => v - curvature * dot(from, to) * from[i]!) as Point
+    const [u, v] = [direction(A, O), direction(A, B)]
+    const base = Math.acos(dot(u, v) / Math.sqrt(dot(u, u) * dot(v, v)))
+    return { side, sum: (corner + 2 * base) / RAD }
+  }
+
+  it("gives the sides and the angle sums of the lesson for two sides of 1 and 60 degrees", () => {
+    const corner = 60 * RAD
+    const sphere = measure(1, 1, corner)
+    const hyperbolic = measure(-1, 1, corner)
+    expect(sphere.side.toFixed(4)).toBe("0.8685")
+    expect(hyperbolic.side.toFixed(4)).toBe("1.1163")
+    expect(sphere.sum.toFixed(2)).toBe("205.35")
+    expect(hyperbolic.sum.toFixed(2)).toBe("156.60")
+    expect(measure(1, 0.1, corner).side.toFixed(4)).toBe("0.0999")
+    expect(measure(-1, 0.1, corner).side.toFixed(4)).toBe("0.1001")
+    for (const a of [0.1, 1]) {
+      expect(Math.cos(measure(1, a, corner).side)).toBeCloseTo(
+        Math.cos(a) ** 2 + Math.sin(a) ** 2 * Math.cos(corner),
+        12
+      )
+      expect(Math.cosh(measure(-1, a, corner).side)).toBeCloseTo(
+        Math.cosh(a) ** 2 - Math.sinh(a) ** 2 * Math.cos(corner),
+        12
+      )
+      expect(Math.sqrt(2 * a * a * (1 - Math.cos(corner)))).toBeCloseTo(a, 12)
+    }
+  })
+
+  it("falls back to the right-angled formulas at 90 degrees", () => {
+    expect(measure(1, 1, 90 * RAD).side).toBeCloseTo(
+      Math.acos(Math.cos(1) ** 2),
+      12
+    )
+    expect(measure(-1, 1, 90 * RAD).side).toBeCloseTo(
+      Math.acosh(Math.cosh(1) ** 2),
+      12
+    )
+  })
+})
+
 it("rejects settings outside the lesson's geometric assumptions", () => {
   for (const goal of [-180, 0, NaN])
     expect(() => jointPaths(goal, true)).toThrow(RangeError)
