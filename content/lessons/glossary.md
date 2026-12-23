@@ -47,7 +47,7 @@ JJ는 용어를 대부분 영어 그대로 씁니다. 예를 들어 Kalman은 69
 2026년 12월 18일에는 같은 방법으로 연속시간 LQR 실습의 용어 10개, LQG 실습의 용어 4개, Brown 대학교 Riccati 예제의 용어 2개를 셌습니다.
 2026년 12월 23일에는 MPPI 수업의 용어 16개와 ROS 2 이름 수업의 용어 11개를 셌습니다.
 같은 날 역학, 그래프, 유체의 흐름, 경로 최적화, 물체 조작에 관한 용어 120개와 삼각법, 센서, 진동, 편미분 방정식에 관한 용어 85개도 셌습니다.
-같은 날 어안렌즈 수업의 용어 7개도 셌습니다.
+같은 날 어안렌즈 수업의 용어 7개와 보상 수업의 용어 7개도 셌습니다.
 삼각법과 역학 등의 용어 205개는 횟수만 보지 않고 문맥도 읽었습니다. 다른 낱말 안에 든 글자와 뜻이 다른 용례는 횟수에서 뺐고, 뺀 것을 표에 적었습니다. `terms_counts.json`에는 빼기 전의 횟수가 있습니다.
 왕복 시간, 바이어스, 평형점, 라그랑지 곱수, 지역 최소, 로컬 최소값, 극소값, 진행방향의 횟수는 처음 고른 후보에 없어서 문맥 검색으로 따로 셌습니다. 이 표기들은 `terms_counts.json`을 다음에 만들 때 들어갑니다.
 WikiDocs 책 5942는 아직 더하지 않았습니다.
@@ -221,6 +221,7 @@ WikiDocs 책 5942는 아직 더하지 않았습니다.
 | focal length                           | 초점거리                                                 |                       | 초점거리 5(기사 2, ttlab 2, JJ 1), focal length 5(JJ)                                                                                                                   |
 | camera calibration                     | 캘리브레이션                                             |                       | 캘리브레이션 21(ttlab 13, TF 8), calibration 7                                                                                                                          |
 | lens distortion                        | 왜곡                                                     |                       | 왜곡 19(Py 2, CV 2, ttlab 6, JJ 8, TF 1), distortion 57(DLB 3, JJ 54)                                                                                                   |
+| line of sight (of a camera)            | 시선                                                     | 광선                  | 시선 11 가운데 두 점을 잇는 방향의 뜻은 2(ttlab), 광선 4 가운데 카메라의 광선은 3(ttlab)입니다. 삼각측량과 보상 수업은 시선, 로봇 비전과 YOLO 수업은 광선으로 씁니다.   |
 
 ## 제어
 
@@ -247,6 +248,11 @@ WikiDocs 책 5942는 아직 더하지 않았습니다.
 | soft constraint            | 소프트 제약          |                     | 3(TF)                                                                                                                                                           |
 | episode                    | 에피소드             |                     | 13(기사 2, ttlab 11)                                                                                                                                            |
 | reward                     | 보상                 |                     | 147(기사 26, DLB 12, ttlab 102, TF 7). 모자란 만큼 채운다는 뜻의 보상(compensation)도 섞여 있습니다.                                                            |
+| sparse reward              | 희소 보상            |                     | 1(ttlab). 처음에 영어를 함께 적습니다.                                                                                                                          |
+| reward shaping             | reward shaping       |                     | reward shaping 1(ttlab). 한국어 표기가 없어서 영어로 씁니다. 보상 수업은 더해 주는 점수를 "도움 점수"로 풀어 씁니다.                                            |
+| reward hacking             | 보상 해킹            |                     | 보상 해킹 4, reward hacking 2(모두 ttlab)                                                                                                                       |
+| discount rate              | 할인율               |                     | 2(기사)                                                                                                                                                         |
+| exploration                | 탐험                 |                     | 강화학습의 용례 7(ttlab). 둘러본다는 뜻의 13회(Py)는 뺐습니다.                                                                                                  |
 | vibration, oscillation     | 진동                 |                     | 67(기사 12, Py 4, ttlab 9, TF 42). 진동수 안의 9회는 뺐습니다.                                                                                                  |
 | damping                    | 감쇠                 |                     | 63(기사 10, ttlab 7, TF 46). 감쇠 최소자승의 17회와 신호가 줄어든다는 뜻의 9회는 뺐습니다.                                                                      |
 | damping ratio              | 감쇠비               |                     | 28(기사 5, ttlab 3, TF 20)                                                                                                                                      |
@@ -266,22 +272,23 @@ WikiDocs 책 5942는 아직 더하지 않았습니다.
 
 ## 딥러닝
 
-| 영어                            | 이 저장소의 표기 | 다른 표기   | 근거(횟수)                                                      |
-| ------------------------------- | ---------------- | ----------- | --------------------------------------------------------------- |
-| convolution                     | 컨볼루션         | 합성곱      | 컨볼루션 57, 합성곱 6                                           |
-| encoder (neural network)        | 인코더           |             | 인코더 290(DLB 263, ttlab 17, CV 9, Py 1)                       |
-| representation learning         | 표현 학습        | 표현학습    | 표현 학습 37, 표현학습 3                                        |
-| backpropagation                 | 역전파           |             | 22                                                              |
-| gradient descent                | 경사하강법       | 경사 하강법 | 경사하강법 6, 경사 하강법 2                                     |
-| loss function                   | 손실 함수        | 손실함수    | 손실 함수 78, 손실함수 8                                        |
-| overfitting                     | 과적합           | 과대적합    | 과적합 24, 과대적합 3(CV)                                       |
-| activation function             | 활성화 함수      | 활성 함수   | 활성화 함수 30, 활성 함수 2                                     |
-| object detection                | 객체 검출        | 객체 탐지   | 객체 검출 17, 객체 탐지 11                                      |
-| feature map                     | 피처 맵          | 특징 맵     | 피처 맵 3, 특징 맵 1                                            |
-| reinforcement learning          | 강화학습         | 강화 학습   | 강화학습 134, 강화 학습 26                                      |
-| imitation learning              | 모방학습         | 모방 학습   | 모방학습 42, 모방 학습 3                                        |
-| simulation                      | 시뮬레이션       |             | 327                                                             |
-| noise (image, generative model) | 노이즈           | 잡음        | 노이즈 96. 전체 133회에서 센서의 잡음을 뜻하는 37회를 뺐습니다. |
+| 영어                            | 이 저장소의 표기 | 다른 표기   | 근거(횟수)                                                                             |
+| ------------------------------- | ---------------- | ----------- | -------------------------------------------------------------------------------------- |
+| convolution                     | 컨볼루션         | 합성곱      | 컨볼루션 57, 합성곱 6                                                                  |
+| encoder (neural network)        | 인코더           |             | 인코더 290(DLB 263, ttlab 17, CV 9, Py 1)                                              |
+| representation learning         | 표현 학습        | 표현학습    | 표현 학습 37, 표현학습 3                                                               |
+| backpropagation                 | 역전파           |             | 22                                                                                     |
+| gradient descent                | 경사하강법       | 경사 하강법 | 경사하강법 6, 경사 하강법 2                                                            |
+| loss function                   | 손실 함수        | 손실함수    | 손실 함수 78, 손실함수 8                                                               |
+| overfitting                     | 과적합           | 과대적합    | 과적합 24, 과대적합 3(CV)                                                              |
+| activation function             | 활성화 함수      | 활성 함수   | 활성화 함수 30, 활성 함수 2                                                            |
+| object detection                | 객체 검출        | 객체 탐지   | 객체 검출 17, 객체 탐지 11                                                             |
+| feature map                     | 피처 맵          | 특징 맵     | 피처 맵 3, 특징 맵 1                                                                   |
+| reinforcement learning          | 강화학습         | 강화 학습   | 강화학습 134, 강화 학습 26                                                             |
+| learning rate                   | 학습률           | 러닝레이트  | 학습률 16(기사 3, CV 4, Py 4, DLB 5), 러닝레이트 1(CV), learning rate 43(CV 5, DLB 38) |
+| imitation learning              | 모방학습         | 모방 학습   | 모방학습 42, 모방 학습 3                                                               |
+| simulation                      | 시뮬레이션       |             | 327                                                                                    |
+| noise (image, generative model) | 노이즈           | 잡음        | 노이즈 96. 전체 133회에서 센서의 잡음을 뜻하는 37회를 뺐습니다.                        |
 
 ## 수학
 
@@ -369,7 +376,7 @@ WikiDocs 책 5942는 아직 더하지 않았습니다.
 | wrench space                                          | 렌치 공간                                | "wrench space"와 "렌치 공간" 모두 아홉 자료에 없습니다.                                                                                                            |
 | positive span                                         | positive span                            | "양의 스팬", "positive span" 모두 아홉 자료에 없어서 교재의 이름을 영어로 씁니다.                                                                                  |
 | convex hull                                           | convex hull                              | "볼록 껍질", "convex hull" 모두 없습니다. TF의 수식에 ConvexHull이 한 번 나옵니다.                                                                                 |
-| line of sight                                         | line of sight                            | 집계하지 않았습니다. 교재의 말을 영어로 씁니다.                                                                                                                    |
+| line of sight                                         | line of sight                            | 시야선 2, line of sight 1(모두 TF). 경유점 사이가 막혔는지 검사한다는 뜻입니다. 두 손가락의 파지에서는 교재의 말을 영어로 씁니다.                                  |
 | internal force                                        | internal force                           | 집계하지 않았습니다. 영어로 쓰고, 수업 7은 "두 손가락이 서로 누르는 힘"으로 풀어 씁니다.                                                                           |
 | characteristic length                                 | characteristic length                    | 집계하지 않았습니다. 영어로 쓰고, 수업 7은 "물체의 크기를 나타내는 길이"로 풀어 씁니다.                                                                            |
 | temperature (softmax)                                 | 온도                                     | 온도 50회와 temperature 18회 가운데 소프트맥스나 확률과 함께 쓴 용례가 없습니다. 수업에서 뜻을 함께 적습니다.                                                      |

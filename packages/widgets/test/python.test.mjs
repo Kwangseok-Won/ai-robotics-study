@@ -170,6 +170,12 @@ it.each([
     "20: cost 8.83, 13.6 cm inside a pole",
   ],
   [
+    "reward-design",
+    "prize = 9",
+    "closer only  2 3 4 3 4 3 4 3 4 3 ...",
+    "closer only  2 3 4 5 arrived",
+  ],
+  [
     "fisheye-lens",
     "pitch = np.radians(0)",
     "  60 deg  (1052,  271)  ( 583,  150)",

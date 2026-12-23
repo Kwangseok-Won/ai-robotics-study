@@ -12,6 +12,7 @@ import { flow } from "./spatial-flow"
 import { chomp } from "./spatial-chomp"
 import { names } from "./spatial-names"
 import { fisheye } from "./spatial-fisheye"
+import { reward } from "./spatial-reward"
 import { rollout } from "./spatial-rollout"
 import { manipulation } from "./spatial-manipulation"
 import { triangles } from "./spatial-triangles"
@@ -49,6 +50,7 @@ const experiments = {
   vibration: modes,
   "heat-and-waves": pulse,
   "fisheye-lens": fisheye,
+  "reward-design": reward,
 }
 export type SpatialLesson = keyof typeof experiments
 

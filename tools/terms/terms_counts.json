@@ -3235,6 +3235,15 @@
    }
   },
   "Lagrange multiplier": {
+   "라그랑지 곱수": {
+    "total": 8,
+    "by_source": {
+     "deep-campus": 8
+    },
+    "examples": [
+     "https://pasus.tistory.com/m/35"
+    ]
+   },
    "Lagrange multiplier": {
     "total": 1,
     "by_source": {
@@ -4136,6 +4145,16 @@
      "https://wikidocs.net/192159"
     ]
    },
+   "로컬 최소값": {
+    "total": 2,
+    "by_source": {
+     "dl-bible-representation-learning": 2
+    },
+    "examples": [
+     "https://wikidocs.net/202069",
+     "https://wikidocs.net/192159"
+    ]
+   },
    "지역 최적": {
     "total": 2,
     "by_source": {
@@ -4144,6 +4163,24 @@
     "examples": [
      "https://ttlab.hopto.org/blog/culture/2026-05-15-robotics-development-ros2-2026-nav2-moveit-isaac-sim-mujoco-lerobot-deep-dive",
      "https://ttlab.hopto.org/blog/ai/2026-03-17-robotics-ai-complete-guide"
+    ]
+   },
+   "극소값": {
+    "total": 2,
+    "by_source": {
+     "jinyongjeong-blog": 2
+    },
+    "examples": [
+     "https://jinyongjeong.github.io/2017/02/26/lec12_Least_square/"
+    ]
+   },
+   "지역 최소": {
+    "total": 1,
+    "by_source": {
+     "techrraforming": 1
+    },
+    "examples": [
+     "https://www.techrraforming.com/lectures/path-planning/rrt-sampling"
     ]
    },
    "local minimum": {
@@ -4833,6 +4870,26 @@
    }
   },
   "static equilibrium": {},
+  "equilibrium point": {
+   "평형점": {
+    "total": 11,
+    "by_source": {
+     "techrraforming": 11
+    },
+    "examples": [
+     "https://www.techrraforming.com/lectures/nonlinear-control/equilibria-linearization-limits"
+    ]
+   },
+   "equilibrium point": {
+    "total": 1,
+    "by_source": {
+     "dl-bible-representation-learning": 1
+    },
+    "examples": [
+     "https://wikidocs.net/202069"
+    ]
+   }
+  },
   "equilibrium (any use of 평형)": {
    "평형": {
     "total": 32,
@@ -5523,6 +5580,17 @@
      "https://wikidocs.net/227745"
     ]
    },
+   "진행방향": {
+    "total": 4,
+    "by_source": {
+     "dl-computer-vision": 1,
+     "jinyongjeong-blog": 3
+    },
+    "examples": [
+     "https://wikidocs.net/152765",
+     "https://jinyongjeong.github.io/2017/02/14/lec02_motion_observation_model/"
+    ]
+   },
    "진행 방향": {
     "total": 3,
     "by_source": {
@@ -5838,6 +5906,33 @@
     "examples": [
      "https://wikidocs.net/350805",
      "https://wikidocs.net/350806"
+    ]
+   }
+  },
+  "bias (of a sensor)": {
+   "bias": {
+    "total": 57,
+    "by_source": {
+     "robot-sw-engineer-exam": 1,
+     "dl-computer-vision": 16,
+     "dl-bible-representation-learning": 36,
+     "techrraforming": 4
+    },
+    "examples": [
+     "https://wikidocs.net/475955",
+     "https://wikidocs.net/152774"
+    ]
+   },
+   "바이어스": {
+    "total": 8,
+    "by_source": {
+     "robot-sw-engineer-exam": 3,
+     "dl-computer-vision": 1,
+     "techrraforming": 4
+    },
+    "examples": [
+     "https://wikidocs.net/475957",
+     "https://wikidocs.net/475926"
     ]
    }
   },
@@ -6768,6 +6863,26 @@
      "https://wikidocs.net/475955",
      "https://wikidocs.net/230336"
     ]
+   },
+   "왕복 시간": {
+    "total": 4,
+    "by_source": {
+     "robot-sw-engineer-exam": 3,
+     "robotics-tag": 1
+    },
+    "examples": [
+     "https://wikidocs.net/475954",
+     "https://wikidocs.net/475926"
+    ]
+   },
+   "왕복시간": {
+    "total": 2,
+    "by_source": {
+     "robotics-tag": 2
+    },
+    "examples": [
+     "https://ttlab.hopto.org/blog/ai-papers/2026-06-29-robot-perception-3d-slam"
+    ]
    }
   },
   "drone": {
@@ -7054,6 +7169,164 @@
     "examples": [
      "https://wikidocs.net/229245",
      "https://wikidocs.net/148633"
+    ]
+   }
+  },
+  "discount rate": {
+   "할인율": {
+    "total": 2,
+    "by_source": {
+     "robot-sw-engineer-exam": 2
+    },
+    "examples": [
+     "https://wikidocs.net/475910",
+     "https://wikidocs.net/475915"
+    ]
+   }
+  },
+  "learning rate": {
+   "learning rate": {
+    "total": 43,
+    "by_source": {
+     "dl-computer-vision": 5,
+     "dl-bible-representation-learning": 38
+    },
+    "examples": [
+     "https://wikidocs.net/137250",
+     "https://wikidocs.net/143446"
+    ]
+   },
+   "학습률": {
+    "total": 16,
+    "by_source": {
+     "robot-sw-engineer-exam": 3,
+     "dl-computer-vision": 4,
+     "python-ecosystem": 4,
+     "dl-bible-representation-learning": 5
+    },
+    "examples": [
+     "https://wikidocs.net/475915",
+     "https://wikidocs.net/152765"
+    ]
+   },
+   "러닝레이트": {
+    "total": 1,
+    "by_source": {
+     "dl-computer-vision": 1
+    },
+    "examples": [
+     "https://wikidocs.net/152765"
+    ]
+   }
+  },
+  "exploration": {
+   "탐험": {
+    "total": 20,
+    "by_source": {
+     "python-ecosystem": 13,
+     "robotics-tag": 7
+    },
+    "examples": [
+     "https://wikidocs.net/226614",
+     "https://wikidocs.net/226618"
+    ]
+   },
+   "exploration": {
+    "total": 10,
+    "by_source": {
+     "dl-bible-representation-learning": 8,
+     "robotics-tag": 2
+    },
+    "examples": [
+     "https://wikidocs.net/237894",
+     "https://wikidocs.net/192116"
+    ]
+   }
+  },
+  "sparse reward": {
+   "희소 보상": {
+    "total": 1,
+    "by_source": {
+     "robotics-tag": 1
+    },
+    "examples": [
+     "https://ttlab.hopto.org/blog/ai-papers/2026-06-29-imitation-vs-reinforcement-learning-robots"
+    ]
+   }
+  },
+  "reward shaping": {
+   "reward shaping": {
+    "total": 1,
+    "by_source": {
+     "robotics-tag": 1
+    },
+    "examples": [
+     "https://ttlab.hopto.org/blog/ai-papers/2026-06-29-imitation-vs-reinforcement-learning-robots"
+    ]
+   }
+  },
+  "reward hacking": {
+   "보상 해킹": {
+    "total": 4,
+    "by_source": {
+     "robotics-tag": 4
+    },
+    "examples": [
+     "https://ttlab.hopto.org/blog/ai-papers/2026-06-29-imitation-vs-reinforcement-learning-robots"
+    ]
+   },
+   "reward hacking": {
+    "total": 2,
+    "by_source": {
+     "robotics-tag": 2
+    },
+    "examples": [
+     "https://ttlab.hopto.org/blog/ai-papers/2026-06-29-humanoid-robot-whole-body-control",
+     "https://ttlab.hopto.org/blog/ai-papers/2026-06-29-imitation-vs-reinforcement-learning-robots"
+    ]
+   }
+  },
+  "camera ray, line of sight": {
+   "시선": {
+    "total": 11,
+    "by_source": {
+     "robot-sw-engineer-exam": 3,
+     "python-ecosystem": 1,
+     "robotics-tag": 6,
+     "techrraforming": 1
+    },
+    "examples": [
+     "https://wikidocs.net/475953",
+     "https://wikidocs.net/227902"
+    ]
+   },
+   "광선": {
+    "total": 4,
+    "by_source": {
+     "dl-computer-vision": 1,
+     "robotics-tag": 3
+    },
+    "examples": [
+     "https://wikidocs.net/148870",
+     "https://ttlab.hopto.org/blog/ai-papers/2026-06-29-robot-perception-3d-slam"
+    ]
+   },
+   "시야선": {
+    "total": 2,
+    "by_source": {
+     "techrraforming": 2
+    },
+    "examples": [
+     "https://www.techrraforming.com/lectures/path-planning/trajectory-smoothing"
+    ]
+   },
+   "line of sight": {
+    "total": 1,
+    "by_source": {
+     "techrraforming": 1
+    },
+    "examples": [
+     "https://www.techrraforming.com/lectures/path-planning/trajectory-smoothing"
     ]
    }
   }

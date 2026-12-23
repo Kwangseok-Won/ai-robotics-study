@@ -471,6 +471,13 @@ CANDIDATES = {
     "focal length": ["초점 거리", "초점거리", "focal length"],
     "calibration": ["캘리브레이션", "calibration"],
     "lens distortion": ["왜곡", "distortion"],
+    "discount rate": ["할인율", "할인 계수", "할인계수", "할인 인자", "할인인자", "감가율", "discount rate", "discount factor"],
+    "learning rate": ["학습률", "학습율", "러닝 레이트", "러닝레이트", "learning rate"],
+    "exploration": ["탐험", "exploration"],
+    "sparse reward": ["희소 보상", "희소한 보상", "sparse reward"],
+    "reward shaping": ["보상 성형", "보상 쉐이핑", "보상 셰이핑", "리워드 쉐이핑", "리워드 셰이핑", "reward shaping"],
+    "reward hacking": ["보상 해킹", "리워드 해킹", "reward hacking"],
+    "camera ray, line of sight": ["시야선", "가시선", "시선", "광선", "line of sight"],
     # 작업 공간 may render either task space or workspace (Modern Robotics 2.5). The "task space"
     # row counts it; read that row next to the "workspace" row instead of adding a row that
     # counts the same strings again.

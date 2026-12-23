@@ -44,6 +44,7 @@ export const experiments = {
   "mppi-rollout": () => import("./mj-rollout"),
   "ros2-names": () => import("./mj-names"),
   "fisheye-lens": () => import("./mj-fisheye"),
+  "reward-design": () => import("./mj-reward"),
   osqp: () => import("./mj-osqp"),
   "virtual-potential-fields": planning,
   "particle-filter": observations,

@@ -134,6 +134,9 @@ import { PackageNames } from "@workspace/widgets/package-names"
 import { LensCircle } from "@workspace/widgets/lens-circle"
 import { RoomViews } from "@workspace/widgets/room-views"
 import { MarsHorizon } from "@workspace/widgets/mars-horizon"
+import { BoatRace } from "@workspace/widgets/boat-race"
+import { CircleReward } from "@workspace/widgets/circle-reward"
+import { RewardLearning } from "@workspace/widgets/reward-learning"
 import { LqrStateWeights } from "@workspace/widgets/lqr-state-weights"
 import { HyperbolicDisks } from "@workspace/widgets/hyperbolic-disks"
 import { VanishingPoint } from "@workspace/widgets/vanishing-point"
@@ -774,6 +777,21 @@ export const mdxComponents: MDXComponents = {
   MarsHorizon: () => (
     <div className="not-prose">
       <MarsHorizon />
+    </div>
+  ),
+  BoatRace: () => (
+    <div className="not-prose">
+      <BoatRace />
+    </div>
+  ),
+  CircleReward: () => (
+    <div className="not-prose">
+      <CircleReward />
+    </div>
+  ),
+  RewardLearning: () => (
+    <div className="not-prose">
+      <RewardLearning />
     </div>
   ),
   LqrStateWeights: () => (
