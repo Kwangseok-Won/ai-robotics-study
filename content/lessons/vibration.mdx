@@ -55,6 +55,8 @@ $\omega_n$은 고유진동수(natural frequency)입니다. 마찰이 없을 때 
 
 [Modern Robotics 11.2.2.2절](https://hades.mech.northwestern.edu/images/7/7f/MR.pdf#page=428)(410\~413쪽)은 $\zeta$로 세 경우를 나눕니다. 1보다 작으면 팔이 떨면서 도착하고, 이 경우를 부족감쇠(underdamped)라고 합니다. 1이면 임계감쇠(critically damped)입니다. 떨지 않고 도착하는 경우 가운데 가장 빠릅니다. 1보다 크면 과감쇠(overdamped)입니다. 떨지 않고 더 느리게 도착합니다. 2단계의 세 값은 교재 413쪽이 적은 73 %, 16 %, 1.5 %와 같습니다. 영상은 [11.2.2.2 Second-Order Error Dynamics](https://youtu.be/4zOGHJWuxlg)입니다.
 
+<ControlSourceFigure id="damping" />
+
 감쇠비가 0보다 크면 어떤 값에서도 팔은 60°에 도착합니다. 감쇠비가 정하는 것은 도착하는 모습입니다.
 
 ### 정착시간이 뛰는 곳
@@ -62,6 +64,8 @@ $\omega_n$은 고유진동수(natural frequency)입니다. 마찰이 없을 때 
 4단계에서 정착시간은 0.90초에서 1.37초로 뛰었습니다. 감쇠비 0.78에서 오버슈트는 1.99 %라서 팔이 띠 안에서 60°를 넘었다가 돌아옵니다. 띠에 처음 들어간 0.90초가 정착시간입니다. 0.77에서는 오버슈트가 2.3 %라서 팔이 띠 위로 나갔다가 1.37초에 다시 들어옵니다. 경계는 오버슈트가 정확히 2 %인 $\zeta=0.7797$입니다.
 
 교재 424쪽은 지나치지 않으면서 빠른 응답을 원할 때 $\zeta=1$을 고르라고 합니다. 2 %의 띠로 재면 0.78의 0.90초가 1의 1.46초보다 짧습니다. 조금 지나치는 것을 허락하면 더 빨리 도착합니다. 0.01 간격의 이 슬라이더에서는 0.78이 가장 짧습니다.
+
+<ControlSourceFigure id="settling" />
 
 감쇠비를 키우려면 $b$를 키워야 합니다. 브레이크처럼 마찰을 더하거나, 속도를 재서 모터가 반대 토크를 내야 합니다. 마찰이 에너지를 줄이는 계산은 [해밀턴 역학 수업](/lessons/hamiltonian-mechanics#motor-and-friction-power)에, 스프링과 댐퍼를 제어기로 다루는 예는 [LQR 수업](/lessons/lqr-mpc#mit-response)에 있습니다. 처음의 질문은 둘 다 쓰지 않는 방법을 묻습니다.
 
@@ -159,6 +163,8 @@ $$
 
 **식 읽기** 각도 오차와 그 변화율이 다음 순간의 각가속도를 결정합니다. 오른쪽이 0이므로 별도로 밀어 주는 항은 없습니다.
 
+<ControlSourceFigure id="spring" />
+
 교재는 이 식을 질량, 스프링, 댐퍼로 유도합니다. [11.4.1.1절](https://hades.mech.northwestern.edu/images/7/7f/MR.pdf#page=441)(423쪽)의 PD 제어에서는 오차의 식이 (11.25)이고, 이것을 (11.26)처럼 식 (11.8)의 모양으로 쓰면 두 숫자는 다음과 같습니다. $M$은 관성입니다.
 
 $$
@@ -177,6 +183,8 @@ $$
 **식 읽기** 같은 관성에서 위치 이득만 올리면 고유진동수는 커지고 감쇠비는 작아집니다.
 
 비례 이득 $K_p$가 스프링이고 미분 이득 $K_d$가 마찰에 더해집니다. $K_d$를 쓰려면 속도를 재야 합니다.
+
+<ControlSourceFigure id="pid" />
 
 ### 세 경우의 풀이
 
@@ -295,6 +303,8 @@ $x_0=(10,0)$을 곱하면 $(-4.41,\ 2.88)$, 실습 3의 1단계입니다. $e^{At
 명령을 부드럽게 만들려고 높은 주파수를 잘라 내면 어떻게 되는지 봅니다. 0°와 60° 사이를 1초마다 오가는 명령을 정현파(sine wave) `n_waves`개로 만들고 가장 높은 값을 출력합니다. **Python 코드**를 펼치고 **실행**을 누릅니다. 정현파 10개에서 명령은 50.0 ms에 65.39°까지 올라가서 60°를 8.99 % 넘습니다.
 
 **편집**을 누르고 `n_waves = 50`으로 바꿉니다. 최고점은 10.0 ms로 당겨지지만 높이는 65.37°, 8.95 %로 거의 그대로입니다. 정현파를 아무리 더해도 약 9 %가 남고, 이것을 Gibbs 현상(Gibbs phenomenon)이라고 합니다. 한계는 $60(\tfrac12+\mathrm{Si}(\pi)/\pi)=65.37^\circ$입니다. $\mathrm{Si}$는 [sine integral](https://en.wikipedia.org/w/index.php?title=Trigonometric_integral&oldid=1389058006#Sine_integral)이고 프로그램은 급수로 $\mathrm{Si}(\pi)=1.8519$를 계산합니다. [DLMF 6.16(i)](https://dlmf.nist.gov/6.16#i)과 [Strang의 교재 4.1절](https://math.mit.edu/~gs/cse/websections/cse41.pdf) 319쪽은 0을 가운데 두고 오르내리는 파형으로 재서 같은 한계를 높이의 1.18배로 적습니다. 0과 1 사이로 옮기면 1.089입니다. 이 오버슈트는 감쇠비와 관계가 없습니다. 마지막 두 줄은 1차 저역통과 필터(low-pass filter)를 지난 명령이 60°를 넘지 않는다는 것을 보입니다.
+
+<ControlSourceFigure id="gibbs" />
 
 ```python title="content/lessons/code/vibration.py"
 # Build a command that jumps from 0 to 60 degrees out of sine waves.

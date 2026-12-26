@@ -71,6 +71,10 @@ $$
 
 [Modern Robotics 3.3.1절의 영상과 대본](https://modernrobotics.northwestern.edu/nu-gm-book-resource/3-3-1-homogeneous-transformation-matrices/)에서 한 점의 좌표를 바꾸는 방법을 적용합니다. [2017년 5월 공개본 89쪽 식 (3.62)](https://hades.mech.northwestern.edu/images/7/7f/MR.pdf#page=107)의 동차변환행렬은 회전 $R$과 평행이동 $\mathbf p$를 묶습니다. [90쪽 식 (3.65)](https://hades.mech.northwestern.edu/images/7/7f/MR.pdf#page=108)를 점에 적용하면 다음 두 단계가 됩니다.
 
+<TextbookFigure number="3.14" />
+
+그림 3.14의 점 $v$는 움직이지 않습니다. 좌표계 $b$에서 읽은 수를 $a$ 기준으로 바꾸려면 먼저 화살표 방향을 $a$의 축으로 나타내고 두 원점 사이의 변위를 더합니다. 작업장 원점을 지구 중심 기준으로 옮길 때도 순서가 같습니다.
+
 1. 로봇이 출발점에서 얼마나 떨어져 있는지 지구의 축으로 바꾸어 적습니다. 이것이 $R\mathbf q_{\mathrm{ENU}}$입니다.
 2. 지구 중심에서 출발점까지의 벡터 $\mathbf p$를 더합니다. 로봇의 진행 **방향**만 바꿔 적을 때는 이 덧셈을 생략합니다.
 

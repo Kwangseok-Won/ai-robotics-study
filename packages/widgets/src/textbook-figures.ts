@@ -1,3 +1,36 @@
+import source2_10 from "./modern-robotics/figure-2-10.webp"
+import source2_12 from "./modern-robotics/figure-2-12.webp"
+import source3_9 from "./modern-robotics/figure-3-9.webp"
+import source3_10 from "./modern-robotics/figure-3-10.webp"
+import source3_13 from "./modern-robotics/figure-3-13.webp"
+import source3_14 from "./modern-robotics/figure-3-14.webp"
+import source3_15 from "./modern-robotics/figure-3-15.webp"
+import source3_19 from "./modern-robotics/figure-3-19.webp"
+import source4_2 from "./modern-robotics/figure-4-2.webp"
+import source5_2 from "./modern-robotics/figure-5-2.webp"
+import source5_6 from "./modern-robotics/figure-5-6.webp"
+import source6_2 from "./modern-robotics/figure-6-2.webp"
+import source6_3 from "./modern-robotics/figure-6-3.webp"
+import source6_4 from "./modern-robotics/figure-6-4.webp"
+import source6_5 from "./modern-robotics/figure-6-5.webp"
+import source6_8 from "./modern-robotics/figure-6-8.webp"
+import source7_5 from "./modern-robotics/figure-7-5.webp"
+import source10_8 from "./modern-robotics/figure-10-8.webp"
+import source11_13 from "./modern-robotics/figure-11-13.webp"
+import source12_17 from "./modern-robotics/figure-12-17.webp"
+import source12_20 from "./modern-robotics/figure-12-20.webp"
+import source12_21 from "./modern-robotics/figure-12-21.webp"
+import source12_23 from "./modern-robotics/figure-12-23.webp"
+import source12_24 from "./modern-robotics/figure-12-24.webp"
+import source13_9 from "./modern-robotics/figure-13-9.webp"
+import pinholeJpl0 from "./reference-figures/pinhole-jpl-0.jpg"
+import pinholeJpl1 from "./reference-figures/pinhole-jpl-1.jpg"
+import pinholeJpl2 from "./reference-figures/pinhole-jpl-2.jpg"
+import pinholeJpl3 from "./reference-figures/pinhole-jpl-3.jpg"
+import pinholeJpl4 from "./reference-figures/pinhole-jpl-4.jpg"
+import pinholeJpl5 from "./reference-figures/pinhole-jpl-5.jpg"
+import pinholeJpl6 from "./reference-figures/pinhole-jpl-6.jpg"
+import pinholeJpl7 from "./reference-figures/pinhole-jpl-7.jpg"
 import riccatiField from "./diagrams/riccati-field.svg"
 import mahalanobisBounds from "./diagrams/mahalanobis-bounds.svg"
 import mahalanobisMean from "./diagrams/mahalanobis-mean.svg"
@@ -186,7 +219,314 @@ const slam = {
   title: "Simultaneous Localization and Mapping, Part I",
   publication: "IEEE Robotics & Automation Magazine, 2006",
 }
+const jplCamera = {
+  authors: "Courtesy NASA/JPL-Caltech",
+  title: "How to Make a Pinhole Camera",
+  publication: "Jet Propulsion Laboratory, 2024",
+  href: "https://www.jpl.nasa.gov/edu/resources/project/how-to-make-a-pinhole-camera/",
+  license: {
+    name: "JPL 이미지 이용 조건",
+    href: "https://www.jpl.nasa.gov/jpl-image-use-policy/",
+  },
+}
 export const figures = {
+  "2.10": modernRobotics("그림 2.10", 29, [
+    {
+      image: source2_10,
+      width: 1044,
+      height: 648,
+      alt: "바닥에 고정한 두 축 사이를 길이 L₁, L₂, L₃인 세 막대가 이어 폐곡선을 만듭니다.",
+    },
+  ]),
+  "2.12": modernRobotics("그림 2.12", 33, [
+    {
+      image: source2_12,
+      width: 1168,
+      height: 1252,
+      alt: "평면 2R 팔 두 종류, 공간 팔과 이동하는 팔의 End-effector가 닿을 수 있는 위치를 비교합니다.",
+    },
+  ]),
+  "3.9": modernRobotics("그림 3.9", 75, [
+    {
+      image: source3_9,
+      width: 1424,
+      height: 1048,
+      alt: "같은 z축 90도 회전을 고정 좌표계에서 곱할 때와 물체 좌표계에서 곱할 때의 세 축 방향을 비교합니다.",
+    },
+  ]),
+  "3.10": modernRobotics("그림 3.10", 76, [
+    {
+      image: source3_10,
+      width: 1424,
+      height: 628,
+      alt: "회전하는 세 축의 짧은 시간 뒤 모습과 각속도 벡터 주위를 도는 단위벡터 끝의 접선을 표시합니다.",
+    },
+  ]),
+  "3.13": modernRobotics("그림 3.13", 88, [
+    {
+      image: source3_13,
+      width: 908,
+      height: 852,
+      alt: "반지름 π인 공 안의 화살표 길이가 회전각이고 방향이 회전축입니다. 표면의 마주 보는 점은 같은 회전을 나타냅니다.",
+    },
+  ]),
+  "3.14": modernRobotics("그림 3.14", 92, [
+    {
+      image: source3_14,
+      width: 1136,
+      height: 492,
+      alt: "세 좌표계 a, b, c의 원점 사이 변위와 좌표를 바꿔 읽을 한 점 v를 표시합니다.",
+    },
+  ]),
+  "3.15": modernRobotics("그림 3.15", 94, [
+    {
+      image: source3_15,
+      width: 1424,
+      height: 696,
+      alt: "고정 축과 물체에 붙은 축 중 어느 쪽에서 회전과 이동을 적용하는지에 따라 달라지는 최종 자세입니다.",
+    },
+  ]),
+  "3.19": modernRobotics("그림 3.19", 103, [
+    {
+      image: source3_19,
+      width: 1160,
+      height: 592,
+      alt: "축 위의 점 q, 단위 방향, 한 라디안당 전진 거리와 축을 따라가는 나사의 운동을 표시합니다.",
+    },
+  ]),
+  "4.2": modernRobotics("그림 4.2", 141, [
+    {
+      image: source4_2,
+      width: 1424,
+      height: 840,
+      alt: "맨 끝 링크부터 밑동 방향으로 각 축의 운동을 적용해 초기 자세 M에서 최종 자세를 얻습니다.",
+    },
+  ]),
+  "5.2": modernRobotics("그림 5.2", 173, [
+    {
+      image: source5_2,
+      width: 1424,
+      height: 616,
+      alt: "두 joint의 속도 제한으로 생긴 정사각형이 자코비안을 거치며 손끝 속도의 평행사변형으로 바뀝니다.",
+    },
+  ]),
+  "5.6": modernRobotics("그림 5.6", 177, [
+    {
+      image: source5_6,
+      width: 1424,
+      height: 1040,
+      alt: "같은 팔 자세에서 속도 타원과 힘 타원을 나란히 놓으면 한쪽의 긴 축이 다른 쪽의 짧은 축 방향입니다.",
+    },
+  ]),
+  "6.2": modernRobotics("그림 6.2", 222, [
+    {
+      image: source6_2,
+      width: 1048,
+      height: 496,
+      alt: "어깨에서 손목 중심까지의 수평 거리와 높이를 두 링크 삼각형의 가로와 세로로 읽습니다.",
+    },
+  ]),
+  "6.3": modernRobotics("그림 6.3", 222, [
+    {
+      image: source6_3,
+      width: 1424,
+      height: 712,
+      alt: "어깨가 옆으로 비켜난 거리 d₁과 손목의 평면 좌표로 밑동의 두 회전각을 구합니다.",
+    },
+  ]),
+  "6.4": modernRobotics("그림 6.4", 223, [
+    {
+      image: source6_4,
+      width: 288,
+      height: 552,
+      alt: "손목 중심이 첫째 회전축 위에 놓여 밑동을 돌려도 손목 중심 위치가 변하지 않습니다.",
+    },
+  ]),
+  "6.5": modernRobotics("그림 6.5", 224, [
+    {
+      image: source6_5,
+      width: 1112,
+      height: 932,
+      alt: "어깨 방향 두 가지와 팔꿈치 방향 두 가지를 짝지은 네 자세가 같은 손목 중심에 닿습니다.",
+    },
+  ]),
+  "6.8": modernRobotics("그림 6.8", 231, [
+    {
+      image: source6_8,
+      width: 1224,
+      height: 476,
+      alt: "두 링크 팔에서 출발 자세, 목표 자세와 뉴턴 방법을 한 번 적용한 자세를 비교합니다.",
+    },
+  ]),
+  "7.5": modernRobotics("그림 7.5", 257, [
+    {
+      image: source7_5,
+      width: 1424,
+      height: 748,
+      alt: "왼쪽의 네 막대를 닫을 수 있는 두 각의 쌍이 오른쪽 평면의 굵은 곡선에만 놓입니다.",
+    },
+  ]),
+  "10.8": modernRobotics("그림 10.8", 364, [
+    {
+      image: source10_8,
+      width: 1424,
+      height: 476,
+      alt: "방향이 있는 가중 그래프와 방향이 없는 가중 그래프, 뿌리가 있는 트리를 비교합니다.",
+    },
+  ]),
+  "11.13": modernRobotics("그림 11.13", 425, [
+    {
+      image: source11_13,
+      width: 1424,
+      height: 624,
+      alt: "PD와 PID의 오차 곡선, 각 제어 항의 기여와 중력을 받는 팔이 멈춘 자세를 비교합니다.",
+    },
+  ]),
+  "12.17": modernRobotics("그림 12.17", 483, [
+    {
+      image: source12_17,
+      width: 1424,
+      height: 740,
+      alt: "세 접촉 렌치의 조합으로 만든 다각형 안에서 원점 중심의 가장 큰 원을 두 가지 배치로 비교합니다.",
+    },
+  ]),
+  "12.20": modernRobotics("그림 12.20", 487, [
+    {
+      image: source12_20,
+      width: 1424,
+      height: 836,
+      alt: "같은 평면 힘을 작용선 위에서 옮기고 두 힘을 공통 교점에 모아 더합니다.",
+    },
+  ]),
+  "12.21": modernRobotics("그림 12.21", 489, [
+    {
+      image: source12_21,
+      width: 1424,
+      height: 596,
+      alt: "힘의 작용선 양쪽에 회전 모멘트 부호를 표시하고 두 힘이 만드는 영역을 비교합니다.",
+    },
+  ]),
+  "12.23": modernRobotics("그림 12.23", 491, [
+    {
+      image: source12_23,
+      width: 1300,
+      height: 632,
+      alt: "세 접촉점을 지나는 평면과 접촉력의 방향을 공간 물체 위에 표시합니다.",
+    },
+  ]),
+  "12.24": modernRobotics("그림 12.24", 492, [
+    {
+      image: source12_24,
+      width: 1424,
+      height: 252,
+      alt: "평면이 마찰 원뿔의 내부를 지나거나 경계에 닿거나 내부를 비켜가는 세 단면입니다.",
+    },
+  ]),
+  "13.9": modernRobotics("그림 13.9", 524, [
+    {
+      image: source13_9,
+      width: 668,
+      height: 528,
+      alt: "좌우 구동 바퀴 두 개와 수동으로 구르는 작은 지지 바퀴가 달린 차동구동 로봇입니다.",
+    },
+  ]),
+  "pinhole-jpl-0": {
+    ...jplCamera,
+    label: "도입",
+    panels: [
+      {
+        image: pinholeJpl0,
+        width: 1024,
+        height: 575,
+        alt: "윗종이의 작은 구멍을 지나 아랫종이에 맺힌 밝은 원입니다.",
+      },
+    ],
+  },
+  "pinhole-jpl-1": {
+    ...jplCamera,
+    label: "준비물",
+    panels: [
+      {
+        image: pinholeJpl1,
+        width: 1024,
+        height: 576,
+        alt: "흰 종이 두 장, 핀과 클립, 테이프, 포일과 가위입니다.",
+      },
+    ],
+  },
+  "pinhole-jpl-2": {
+    ...jplCamera,
+    label: "2단계",
+    panels: [
+      {
+        image: pinholeJpl2,
+        width: 1024,
+        height: 576,
+        alt: "종이를 살짝 접어 가운데에 가위를 넣고 네모난 창을 냅니다.",
+      },
+    ],
+  },
+  "pinhole-jpl-3": {
+    ...jplCamera,
+    label: "3단계",
+    panels: [
+      {
+        image: pinholeJpl3,
+        width: 1024,
+        height: 576,
+        alt: "네모난 창 전체를 덮도록 포일 가장자리에 테이프를 붙입니다.",
+      },
+    ],
+  },
+  "pinhole-jpl-4": {
+    ...jplCamera,
+    label: "4단계",
+    panels: [
+      {
+        image: pinholeJpl4,
+        width: 1024,
+        height: 576,
+        alt: "포일 한가운데에 핀으로 작은 구멍 하나를 냅니다.",
+      },
+    ],
+  },
+  "pinhole-jpl-5": {
+    ...jplCamera,
+    label: "6단계",
+    panels: [
+      {
+        image: pinholeJpl5,
+        width: 1024,
+        height: 576,
+        alt: "태양을 등진 채 구멍을 통과한 빛이 아래쪽 흰 종이에 만든 작은 상을 봅니다.",
+      },
+    ],
+  },
+  "pinhole-jpl-6": {
+    ...jplCamera,
+    label: "7단계",
+    panels: [
+      {
+        image: pinholeJpl6,
+        width: 640,
+        height: 350,
+        alt: "여러 작은 구멍을 통과한 빛이 구멍 수만큼 둥근 상을 만듭니다.",
+      },
+    ],
+  },
+  "pinhole-jpl-7": {
+    ...jplCamera,
+    label: "8단계",
+    panels: [
+      {
+        image: pinholeJpl7,
+        width: 1024,
+        height: 576,
+        alt: "손으로 든 상자형 SunRISE 관찰기로 상을 살펴봅니다.",
+      },
+    ],
+  },
+
   "2.9": modernRobotics("그림 2.9", 24, [
     {
       image: figure29,

@@ -2,6 +2,12 @@
 
 마지막 갱신: 2026-12-27 KST. 작업자: Codex 클라우드 세션.
 
+## 수업별 참고 그림 점검
+
+- [수업별 기록과 주소별 조회표](tools/lessons/figures/README.md)는 변경 전 8c6106b를 기준으로 합니다. 수업 51개에 원문 도판·사진 97곳과 수업용 SVG 63곳을 보완했습니다. 교재의 제삼자 그림은 저자 원본과 이용 조건을 따로 확인합니다. SLAM의 관측 시계열 등 원자료를 얻지 못한 곳에는 수업 예시와 그 조건을 표시했습니다.
+- 두 앱의 MDX 목록에 MathSourceFigure, NavSourceFigure, ControlSourceFigure, RobotSourceFigure를 연결했습니다. 원본은 그림과 설명을 함께 보관하고 각 SVG의 출처와 가정은 RebuiltFigure에 넣습니다. 새로 연결한 모든 SVG를 서버 렌더링 검사에서 비교합니다.
+- 원문을 바꿀 때는 그림 번호가 없는 절과 강의 슬라이드도 확인합니다. 주소별 조회표에서 본문을 얻지 못한 항목은 해당 수업을 손볼 때 다시 확인합니다.
+
 ## 방향 미분 그림과 모바일 수식
 
 - [두 축의 기울기](content/lessons/directional-derivative.mdx#partials)에서 LibreTexts 14.6절 그림 1의 바닥과 곡면을 읽고, 단면 실습으로 동쪽, 북쪽, 대각선의 접선을 비교합니다. 같은 절 그림 2는 예제에, 그림 3은 최대 증가 방향 설명에 넣었습니다. 세 원본의 출처와 이용 조건은 [출처](content/lessons/sources.md)에 적었습니다.

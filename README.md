@@ -83,6 +83,8 @@ Modern Robotics(Northwestern University)와 Deep Learning(deeplearningbook.org)�
 
 ## 1. 수업 보기
 
+그림을 설명하는 문단에 원문 도판과 수업용으로 다시 그린 그림이 있습니다. [수업별 대조 기록](tools/lessons/figures/README.md)에서 어떤 자료를 사용했는지, 원본 대신 새 예시를 쓴 곳에서 무엇을 바꿨는지 확인할 수 있습니다.
+
 ### 1.1 휴대폰이나 다른 기기에서 보기
 
 `main`에 push할 때마다 GitHub Actions가 테스트를 돌리고, 두 사이트를 정적 HTML로 미리 빌드해 GitHub Pages에 올립니다(`.github/workflows/pages.yml`). 휴대폰 브라우저로 바로 열 수 있고, 이 PC가 꺼져 있어도 됩니다.

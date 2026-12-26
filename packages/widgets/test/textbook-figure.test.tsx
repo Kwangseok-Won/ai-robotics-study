@@ -7,6 +7,7 @@ import { renderToStaticMarkup } from "react-dom/server"
 import { expect, it } from "vitest"
 
 import { remarkLessonFigures } from "../src/remark-lesson-figures"
+import { RobotSourceFigure, robotFigureIds } from "../src/robot-source-figure"
 import { TextbookFigure } from "../src/textbook-figure"
 import {
   figures,
@@ -19,6 +20,15 @@ const assets = new URL("../src/", import.meta.url)
 const numbers = Object.keys(figures) as FigureNumber[]
 
 const licensed = {
+  "pinhole-jpl-0": ["jpg", "JPL 이미지 이용 조건"],
+  "pinhole-jpl-1": ["jpg", "JPL 이미지 이용 조건"],
+  "pinhole-jpl-2": ["jpg", "JPL 이미지 이용 조건"],
+  "pinhole-jpl-3": ["jpg", "JPL 이미지 이용 조건"],
+  "pinhole-jpl-4": ["jpg", "JPL 이미지 이용 조건"],
+  "pinhole-jpl-5": ["jpg", "JPL 이미지 이용 조건"],
+  "pinhole-jpl-6": ["jpg", "JPL 이미지 이용 조건"],
+  "pinhole-jpl-7": ["jpg", "JPL 이미지 이용 조건"],
+
   "libre-direction-1": ["jpg", "CC BY-NC-SA 4.0"],
   "libre-direction-2": ["png", "CC BY-NC-SA 4.0"],
   "libre-direction-3": ["jpg", "CC BY-NC-SA 4.0"],
@@ -241,6 +251,13 @@ it("pairs numbered figure citations on each lesson page with local illustrations
       }
     }
     const cited = new Set<string>()
+    for (const id of robotFigureIds) {
+      if (!text.includes(`<RobotSourceFigure id="${id}"`)) continue
+      const html = renderToStaticMarkup(<RobotSourceFigure id={id} />)
+      const caption = html.match(/<figcaption[^>]*>(.*?)<\/figcaption>/s)?.[1]
+      for (const [citation] of caption?.matchAll(/그림 \d+(?:\.\d+)*/g) ?? [])
+        cited.add(citation)
+    }
     const own = rebuilt[file]
     if (own) {
       for (const widget of own.widgets)

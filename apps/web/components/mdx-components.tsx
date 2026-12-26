@@ -196,6 +196,10 @@ import { PinholeScreen } from "@workspace/widgets/pinhole-screen"
 import { PinholeCamera } from "@workspace/widgets/pinhole-camera"
 import { Planar3RArm } from "@workspace/widgets/planar-3r-arm"
 import { RotationExp } from "@workspace/widgets/rotation-exp"
+import { MathSourceFigure } from "@workspace/widgets/math-source-figure"
+import { ControlSourceFigure } from "@workspace/widgets/control-source-figure"
+import { NavSourceFigure } from "@workspace/widgets/nav-source-figure"
+import { RobotSourceFigure } from "@workspace/widgets/robot-source-figure"
 import { TextbookFigure } from "@workspace/widgets/textbook-figure"
 import { VectorReference } from "@workspace/widgets/vector-reference"
 import { ScrewMotion } from "@workspace/widgets/screw-motion"
@@ -411,6 +415,10 @@ export const mdxComponents: MDXComponents = {
   SlamLab,
   KalmanFilter,
   ParticleFilter,
+  MathSourceFigure,
+  ControlSourceFigure,
+  NavSourceFigure,
+  RobotSourceFigure,
   TextbookFigure,
   VectorReference,
   Planar3RArm: (props: React.ComponentProps<typeof Planar3RArm>) => (

@@ -119,6 +119,10 @@ $$
 [교재 432쪽 식 (11.39)](https://hades.mech.northwestern.edu/images/7/7f/MR.pdf#page=450)과 [세 번째 영상과 대본](https://modernrobotics.northwestern.edu/nu-gm-book-resource/11-4-motion-control-with-torque-or-force-inputs-part-3-of-3/)은 여러 joint를 다룹니다.
 토크는 joint마다 따로 정해도 링크가 서로 연결되어 있어 한 joint의 가속도가 다른 joint의 토크에도 영향을 받습니다. 그 크기는 [라그랑주 역학 수업](/lessons/lagrangian-mechanics)에서 구합니다.
 
+<TextbookFigure number="11.13" />
+
+그림 11.13은 중력을 받는 한 joint의 예입니다. 왼쪽은 목표까지 남은 각도, 가운데는 각 제어 항의 기여, 오른쪽은 멈춘 자세입니다. PD에서는 무게를 받칠 토크를 얻으려면 오차가 남습니다. PID에서는 누적한 오차가 그 토크를 냅니다. 이 수업의 실습은 수평면에서 움직이는 팔에 PD를 적용하므로 이 그래프와 조건이 다릅니다.
+
 ## 휴대폰 안에서 실행되는 과정
 
 [Google DeepMind의 공식 JavaScript 바인딩](https://github.com/google-deepmind/mujoco/tree/main/wasm)은 MuJoCo의 계산 함수를 JavaScript에서 부를 수 있게 해 줍니다.
@@ -178,6 +182,8 @@ async function oneSecond(xml) {
 
 [공식 메모리 관리 안내](https://github.com/google-deepmind/mujoco/blob/4.2.0/wasm/README.md#memory-management)에 따라 사용을 마친 객체를 해제합니다.
 `data.qpos` 같은 배열은 엔진의 메모리를 직접 봅니다. 기록을 남기려면 스텝을 더 진행하거나 객체를 해제하기 전에 `Array.from(data.qpos)`로 숫자를 복사하세요.
+
+<RobotSourceFigure id="lifetime" />
 
 </details>
 
