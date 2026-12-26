@@ -191,6 +191,10 @@ export function LessonEquation() {
           margin: 0 auto;
           max-width: none !important;
         }
+        /* ResizeObserver reports zero width for a non-replaced inline. */
+        :global(mjx-container[data-long-math]:not(table *)) {
+          display: inline-block;
+        }
         :global(mjx-container[data-long-math]:has(> svg[data-math-lines])) {
           width: 100%;
           margin-block: 0.5em;
