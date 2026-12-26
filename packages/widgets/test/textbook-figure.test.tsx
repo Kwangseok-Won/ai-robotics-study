@@ -43,6 +43,7 @@ const licensed = {
  * to that source: the OSQP paper and the CS237B notes on grasping.
  */
 const rebuilt: Record<string, { widgets: string[]; figures: string[] }> = {
+  "policy-gradient.mdx": { widgets: ["PpoClip"], figures: ["1"] },
   "orb-slam.mdx": { widgets: ["OrbMap", "OrbDepth"], figures: ["1", "2", "3"] },
   "osqp.mdx": {
     widgets: ["OsqpBenchmarks"],

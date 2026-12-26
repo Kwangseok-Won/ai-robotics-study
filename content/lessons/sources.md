@@ -791,6 +791,16 @@ Taylor Howell, Nimrod Gileadi, Saran Tunyasuvunakool, Kevin Zakka, Tom Erez, Yuv
 - Kevin M. Lynch와 Frank C. Park의 [Modern Robotics 2017년 5월 공개본 414쪽 식 (11.12)](https://hades.mech.northwestern.edu/images/7/7f/MR.pdf#page=432)과 [11.3절 첫 영상 대본](https://modernrobotics.northwestern.edu/nu-gm-book-resource/11-3-motion-control-with-velocity-inputs-part-1-of-3/)에서 속도 명령과 오차의 부호를 확인했습니다. 교재 서버가 HTTP 503을 반환해 보관해 둔 공개본에서 확인했습니다.
 - 영어 위키백과 [Quadratic programming, 2026년 11월 19일 판](https://en.wikipedia.org/w/index.php?title=Quadratic_programming&oldid=1386663066)의 용어를 확인했습니다. 볼록성 조건은 논문 1.1절을 따릅니다. 대칭행렬이 양의 준정부호이면 충분합니다. 예를 들어 첫 변수의 제곱만 있는 비용은 둘째 방향으로 평평해도 볼록합니다.
 
+### D3.js로 보는 정책 경사와 PPO
+
+[정책 경사와 PPO 수업](/lessons/policy-gradient)의 자료입니다. 2026년 12월 26일에 curl로 웹 문서와 PDF를 받았습니다. 영문 위키백과는 본문과 영구 링크의 판 번호를 대조했습니다. PDF는 pdftotext로 읽고, 지수가 헷갈리는 식은 해당 쪽을 확대해 확인했습니다. 학기 구분이 없는 문서와 교재, 논문입니다.
+
+- [D3 공식 저장소](https://github.com/d3/d3), [공식 사이트](https://d3js.org/), 영문 위키백과 [D3.js](https://en.wikipedia.org/w/index.php?title=D3.js&oldid=1388570772#Technical_principles)에서 수치와 도형을 연결하는 원리를 확인했습니다. [선형 눈금](https://d3js.org/d3-scale/linear#scaleLinear)은 값의 범위를 화면 좌표의 범위로 바꿉니다. [선 생성기](https://d3js.org/d3-shape/line#line)는 좌표를 차례로 이어 SVG 경로를 만듭니다.
+- 영문 위키백과 [Model-free](https://en.wikipedia.org/w/index.php?title=Model-free_%28reinforcement_learning%29&oldid=1378653993)와 [Temporal difference learning](https://en.wikipedia.org/w/index.php?title=Temporal_difference_learning&oldid=1388737963#Mathematical_formulation)에서 전이 확률을 몰라도 한 걸음의 보상과 다음 상태의 추정값으로 현재 상태의 가치를 갱신하는 과정을 확인했습니다.
+- [Policy gradient method](https://en.wikipedia.org/w/index.php?title=Policy_gradient_method&oldid=1390804798#Actor-critic_methods)에서 같은 상태의 행동 가치와 상태 가치의 차이를 확인했습니다. [Proximal policy optimization](https://en.wikipedia.org/w/index.php?title=Proximal_policy_optimization&oldid=1390804792#PPO_objective_function)의 History 절은 정책 경사를 잘라 낸다고 설명합니다. 원 논문 식 (7)에서는 확률비를 제한한 항과 원래 항 중 작은 값을 택합니다. 새 행동 확률이 정해진 범위에 머문다는 보장은 없습니다.
+- Sutton과 Barto, _Reinforcement Learning: An Introduction_, MIT Press, 2018년 2판입니다. 카네기 멜런 대학교의 원본 주소가 HTTP 503을 반환해 [보상 수업](/lessons/reward-design)과 같은 웹 보관소의 PDF를 읽었습니다. [120쪽 식 (6.2)와 121쪽 식 (6.5)](https://web.archive.org/web/20250106205433if_/https://www.andrew.cmu.edu/course/10-703/textbook/BartoSutton.pdf#page=142)는 TD(0)와 TD 오차를 설명합니다. [329쪽 식 (13.9)부터 (13.11)과 330쪽의 절차](https://web.archive.org/web/20250106205433if_/https://www.andrew.cmu.edu/course/10-703/textbook/BartoSutton.pdf#page=351)는 행동과 무관한 기준선을 빼도 갱신량의 기댓값이 같은 이유를 보여 줍니다.
+- Schulman 외, [Proximal Policy Optimization Algorithms](https://arxiv.org/abs/1707.06347), arXiv:1707.06347v2, 2017년입니다. [2쪽 식 (1)](https://arxiv.org/pdf/1707.06347v2#page=2)의 정책 경사와 [3쪽 식 (7)과 그림 1](https://arxiv.org/pdf/1707.06347v2#page=3)의 확률비를 갈림길 예로 다시 계산했습니다. [5쪽 알고리즘 1](https://arxiv.org/pdf/1707.06347v2#page=5)은 한 번 모은 자료로 여러 차례 학습한 뒤 기준 정책을 바꿉니다. 같은 쪽 식 (10), (11)에서 마지막 보상과 마지막 TD 오차에 붙은 지수는 $T-t+1$로 인쇄돼 있습니다. $t$부터 $T-1$까지 각 항의 지수를 0부터 세면 마지막은 $T-1-t$입니다.
+
 ### ORB-SLAM의 세대별 차이와 영상 대응
 
 [ORB-SLAM 수업](/lessons/orb-slam)에 쓴 자료입니다. 2026년 12월 26일에 curl로 공개 페이지를 읽고 pdftotext로 PDF 본문을 추출했습니다. 논문의 도판 대신 직접 만든 표식과 시선, 좌표로 실습을 구성했습니다.

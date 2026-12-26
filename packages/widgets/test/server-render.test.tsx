@@ -26,6 +26,8 @@ import { SVG_DECIMALS } from "../src/svg-number"
 // These models use none of the Math methods patched below. Importing the
 // whole kinematics package used to count an unrelated Math.tan in friction.ts.
 const ARITHMETIC_SVG = {
+  TdDelivery: async () => (await import("../src/policy-gradient")).TdDelivery,
+  PpoClip: async () => (await import("../src/policy-gradient")).PpoClip,
   OrbMap: async () => (await import("../src/orb-slam")).OrbMap,
   OrbTrack: async () => (await import("../src/orb-slam")).OrbTrack,
   OrbMatch: async () => (await import("../src/orb-slam")).OrbMatch,
@@ -140,6 +142,8 @@ const WIDGETS: Record<string, () => Promise<ComponentType>> = {
     (await import("../src/mahalanobis")).MahalanobisLab,
   JointRoutes: async () => (await import("../src/non-euclidean")).JointRoutes,
   TriangleLab: async () => (await import("../src/non-euclidean")).TriangleLab,
+  PolicySlope: async () => (await import("../src/policy-gradient")).PolicySlope,
+  PpoEpochs: async () => (await import("../src/policy-gradient")).PpoEpochs,
   OrbFrames: async () => (await import("../src/orb-slam")).OrbFrames,
   OrbLoop: async () => (await import("../src/orb-loop")).OrbLoop,
   SlamLab: async () => (await import("../src/slam")).SlamLab,

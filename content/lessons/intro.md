@@ -151,6 +151,7 @@ CesiumJS에서 **지구 전체**를 누르면 가상 작업장의 원점이 표�
 - [열은 왜 번지고 파동은 왜 모양을 지킬까요?](/lessons/heat-and-waves) · 열 방정식, 파동 방정식, 확산, 수치 안정성, 초음파 센서
 - [로봇의 눈에는 왜 지평선이 휘어 보일까요?](/lessons/fisheye-lens) · 어안렌즈, 화각, 화성 탐사 로봇의 사진, 손에 단 카메라
 - [최고 점수를 받은 보트는 왜 결승선에 가지 않았을까요?](/lessons/reward-design) · 강화학습의 보상, 보상 해킹, 포텐셜로 만든 도움 점수, 사진에 속은 로봇 손
+- [0점을 받은 로봇도 더 좋은 길을 배울까요?](/lessons/policy-gradient) · 모델 프리 강화학습, 시간차 학습, 정책 경사와 PPO, D3.js 그래프
 - [구면좌표로 로봇 팔의 방향과 속력 구하기](/lessons/spherical-coordinates)
 - [마할라노비스 거리로 로봇의 관측 확인하기](/lessons/mahalanobis)
 - [비유클리드 기하와 로봇의 최단 경로](/lessons/non-euclidean)

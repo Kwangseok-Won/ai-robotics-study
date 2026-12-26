@@ -60,6 +60,12 @@ import {
   OrbDepth,
   OrbFrames,
 } from "@workspace/widgets/orb-slam"
+import {
+  TdDelivery,
+  PolicySlope,
+  PpoClip,
+  PpoEpochs,
+} from "@workspace/widgets/policy-gradient"
 import { OrbLoop } from "@workspace/widgets/orb-loop"
 import { SlamLab } from "@workspace/widgets/slam"
 import { KalmanFilter } from "@workspace/widgets/kalman-filter"
@@ -307,6 +313,26 @@ export const mdxComponents: MDXComponents = {
   OrbFrames: () => (
     <div className="not-prose">
       <OrbFrames />
+    </div>
+  ),
+  TdDelivery: () => (
+    <div className="not-prose">
+      <TdDelivery />
+    </div>
+  ),
+  PolicySlope: () => (
+    <div className="not-prose">
+      <PolicySlope />
+    </div>
+  ),
+  PpoClip: () => (
+    <div className="not-prose">
+      <PpoClip />
+    </div>
+  ),
+  PpoEpochs: () => (
+    <div className="not-prose">
+      <PpoEpochs />
     </div>
   ),
   OrbLoop: () => (

@@ -50,6 +50,7 @@ export const experiments = {
   "particle-filter": observations,
   "kalman-filter": observations,
   slam: observations,
+  "policy-gradient": () => import("./mj-policy-gradient"),
   "orb-slam": () => import("./mj-orb-slam"),
   "non-euclidean": hinge,
   mahalanobis: observations,

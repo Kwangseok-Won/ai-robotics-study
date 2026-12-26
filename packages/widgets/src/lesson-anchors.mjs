@@ -6,6 +6,19 @@ import GithubSlugger from "github-slugger"
 // Keep these public names stable even when the Korean wording changes.
 const names = new Map(
   Object.entries({
+    // policy-gradient
+    "실습-1-도착-보상이-출발점까지-전해지는-과정": "td-learning",
+    "한-걸음에서-예상한-점수-고치기": "td-error",
+    "실습-2-0점으로-위-길-확률을-높이기": "policy-gradient",
+    "점수-하나로-두-행동의-확률-정하기": "action-probability",
+    "한-번-선택한-행동에서-기울기-구하기": "score-function",
+    "가치와-정책을-함께-학습하면": "actor-critic",
+    "실습-3-ppo가-제한하는-것은-무엇일까요": "ppo-clip",
+    "같은-배송-기록에-다른-비중-주기": "probability-ratio",
+    "부호에-따라-그래프의-다른-쪽이-평평해지는-이유": "signed-advantage",
+    "d3js로-확률비를-화면-좌표로-옮기기": "d3-scale",
+    "실습-4-같은-기록으로-한-번-더-학습하면": "ppo-epochs",
+    "mujoco에서-위-길을-골라도-늦을-때": "delivery-time",
     // orb-slam
     "실습-1-똑같이-생긴-표식을-제외하는-이유": "match-features",
     "256칸은-무엇을-셀까요": "orb-descriptor",

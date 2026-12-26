@@ -1,0 +1,447 @@
+---
+title: 0점을 받은 로봇도 더 좋은 길을 배울까요?
+sidebar_position: 48
+description: 갈림길에서 받은 보상으로 가치와 행동 확률을 갱신합니다. D3.js 그래프에서 시간차 학습과 정책 경사를 계산하고 PPO가 무엇을 제한하는지 확인합니다.
+---
+
+# 0점을 받은 로봇도 더 좋은 길을 배울까요?
+
+운반 로봇이 위 길과 아래 길을 반반의 확률로 고릅니다. 위 길로 가면 상자를 내려놓고 4점을 받습니다. 아래 길 끝에는 빈칸만 있어 0점을 받습니다. 이번에 로봇은 아래 길로 갔습니다.
+
+**0점을 받은 경험으로도 다음번에 위 길을 고를 확률을 50%에서 약 61%로 높일 수 있습니다.** 비결은 예상했던 점수와 실제로 받은 점수의 차이입니다.
+
+[보상 설계 수업](/lessons/reward-design)에서는 무엇에 점수를 줄지 정했습니다. 이번에는 점수를 그대로 두고 로봇이 무엇을 바꾸는지 살펴봅니다.
+
+| 로봇이 답하려는 질문                      | 바뀌는 값                     |
+| ----------------------------------------- | ----------------------------- |
+| 이 지점에서 출발하면 평균 몇 점을 받을까? | 상태 가치 $V$                 |
+| 다음번에 어느 쪽으로 얼마나 자주 갈까?    | 정책 $\pi$가 정하는 행동 확률 |
+
+## 실습 1. 도착 보상이 출발점까지 전해지는 과정
+
+한 번의 배송은 두 걸음입니다. 맨 처음 출발점 S에서 위 길 U 또는 아래 길 D를 고르는 순간에만 선택이 있습니다. 중간 지점부터는 그대로 직진합니다.
+
+| 첫걸음    | 첫 보상 | 두 번째 걸음     | 마지막 보상 |
+| --------- | ------: | ---------------- | ----------: |
+| S에서 U로 |       0 | U에서 하역장으로 |           4 |
+| S에서 D로 |       0 | D에서 빈칸으로   |           0 |
+
+우리는 표 전체를 볼 수 있습니다. 로봇은 실제로 지나온 한 걸음의 기록만 받습니다. [모델 프리 강화학습](https://en.wikipedia.org/w/index.php?title=Model-free_%28reinforcement_learning%29&oldid=1378653993)(model-free reinforcement learning)에서는 행동에 따른 다음 상태의 확률과 보상 규칙을 따로 계산해 미래를 예측할 필요가 없습니다. 여기서는 관측된 기록으로 가치나 정책을 직접 고칩니다. 뒤에서 MuJoCo가 물리 법칙을 계산하더라도 학습기가 받은 기록으로만 배운다면 같은 구분이 적용됩니다.
+
+### 한 걸음에서 예상한 점수 고치기
+
+[시간차 학습](https://en.wikipedia.org/w/index.php?title=Temporal_difference_learning&oldid=1388737963#Mathematical_formulation)(temporal difference learning, TD)은 한 걸음 뒤에 얻은 새 정보로 직전의 예상을 고칩니다. [Sutton과 Barto 교재 120쪽 식 (6.2)와 121쪽 식 (6.5)](https://web.archive.org/web/20250106205433if_/https://www.andrew.cmu.edu/course/10-703/textbook/BartoSutton.pdf#page=142)를 계산 순서로 나누면 다음과 같습니다.
+
+$$
+\begin{aligned}
+y &= r+\gamma V(s'),\\
+\delta &= y-V(s),\\
+V(s)&\leftarrow V(s)+\alpha\delta.
+\end{aligned}
+$$
+
+- $s$는 떠난 곳이고 $s'$는 도착한 곳입니다. 그 사이에 받은 보상이 $r$입니다. 배송이 끝난 곳에서는 앞으로 받을 보상이 없으므로 $V(s')=0$입니다.
+- $y$는 지금 받은 보상에 다음 지점의 예상 점수를 더한 목표값입니다. 할인율 $\gamma=0.9$를 쓰면 한 걸음 뒤의 4점은 지금의 3.6점에 해당합니다.
+- $\delta$는 새 목표값에서 직전 예상값을 뺀 TD 오차입니다. 학습률 $\alpha=0.5$로 차이의 절반만 반영합니다. 이처럼 바로 직전 상태 하나를 고치는 방법이 TD(0)입니다.
+
+**계속 위 길**을 고른 채 한 단계씩 움직여 보세요. 파란 막대는 이번에 갱신한 지점의 가치입니다. 배송 두 번은 네 단계입니다.
+
+1. **한 단계 진행**을 누릅니다. S에서 U로 갑니다. 보상은 0이고 U의 가치도 아직 0입니다. S는 바뀌지 않습니다.
+2. 한 번 더 누르면 4점을 받습니다. U의 새 가치는 $0+0.5\times4=2$입니다. 이번에는 U를 떠났으므로 S의 가치는 그대로입니다.
+3. 다시 누르면 두 번째 배송이 시작됩니다. 이제 목표값은 $0+0.9\times2=1.8$입니다. S의 가치는 $0+0.5\times1.8=0.9$가 됩니다.
+4. **끝으로**를 누릅니다. 네 번 연속 위 길을 지난 S의 추정값은 2.475입니다. **위아래 교대**로 바꾸면 0.450입니다. 마지막으로 할인율을 **0**으로 바꾸면 첫 보상만 남아 S는 계속 0입니다.
+
+<TdDelivery />
+
+위 기록은 관측 순서의 영향을 보려고 골라 놓은 예입니다. 매번 50%씩 뽑아 얻는 장기 평균과는 차이가 날 수 있습니다. 여기서는 아직 어느 길을 고를 확률도 바꾸지 않았습니다.
+
+## 실습 2. 0점으로 위 길 확률을 높이기
+
+실습 2부터는 할인율을 다시 0.9로 둡니다. 기준선으로 쓸 평균은 두 길의 결과를 아는 사람이 직접 계산합니다. 실습 1에서 로봇이 기록으로 추정한 값은 여기서 쓰지 않습니다.
+
+### 점수 하나로 두 행동의 확률 정하기
+
+상태에 따라 각 행동을 얼마나 자주 고를지 정하는 규칙이 **정책**(policy)입니다. [소프트맥스에서 두 후보만 남겼을 때](/lessons/norm-softmax#binary-softmax)처럼 위 길의 점수를 $\theta$, 아래 길의 점수를 0으로 둡니다. 그리스 문자 $\theta$는 세타라고 읽습니다.
+
+$$
+\begin{aligned}
+p&=\pi_\theta(U\mid S)=\frac{1}{1+e^{-\theta}},\\
+\pi_\theta(D\mid S)&=1-p.
+\end{aligned}
+$$
+
+$\theta=0$이면 두 길의 점수가 같아 $p=0.5$입니다. $\theta$가 커질수록 위 길을 더 자주 고릅니다. 한 번의 배송에서 받은 보상을 출발 시점으로 할인해 더한 값을 $G$라고 쓰겠습니다. 위 길은 $0+0.9\times4=3.6$이고 아래 길은 0입니다.
+
+이제 표 전체를 아는 사람이 비교용 정답을 구해 봅니다. 이 정책으로 배송을 반복할 때 출발점의 평균 할인 보상이 목적함수 $J$입니다.
+
+$$
+\begin{aligned}
+J(\theta)&=3.6p+0(1-p)=3.6p,\\
+J'(\theta)&=3.6p(1-p).
+\end{aligned}
+$$
+
+두 번째 줄은 시그모이드의 기울기 $p(1-p)$를 쓴 결과입니다. $p=0.5$에서 평균은 1.8이고 기울기는 0.9입니다. $J$가 커지도록 정책 매개변수 $\theta$를 바꿀 때 쓰는 기울기를 [정책 경사](https://en.wikipedia.org/w/index.php?title=Policy_gradient_method&oldid=1390804798)(policy gradient)라고 합니다.
+
+### 한 번 선택한 행동에서 기울기 구하기
+
+실제로는 가지 않은 길에서 몇 점을 받을지 모를 수 있습니다. [교재 329쪽 식 (13.9)부터 (13.11)](https://web.archive.org/web/20250106205433if_/https://www.andrew.cmu.edu/course/10-703/textbook/BartoSutton.pdf#page=351)은 선택한 행동의 로그 확률을 미분한 다음, 기준선(baseline)을 뺀 보상과 곱합니다. 이 수업에서 유일한 선택 시각은 $t=0$이라 시간에 따른 가중치 $\gamma^t$는 1입니다.
+
+$$
+\begin{aligned}
+g&=(G-b)\frac{d}{d\theta}\log\pi_\theta(a\mid S),\\
+\theta_{\rm new}&=\theta+\eta g.
+\end{aligned}
+$$
+
+$b$는 같은 출발점에서 기대한 점수입니다. 우선 앞에서 구한 정확한 값 1.8을 씁니다. 여기서 $b$는 고정한 숫자로 취급합니다. $a$는 선택한 행동이고 $\eta=0.5$는 정책 학습률입니다. 로그는 자연로그입니다. 위 길을 고르면 $\log p$를, 아래 길을 고르면 $\log(1-p)$를 미분합니다.
+
+$$
+\begin{aligned}
+\frac{d\log p}{d\theta}&=\frac{p(1-p)}{p}=1-p,\\
+\frac{d\log(1-p)}{d\theta}&=\frac{-p(1-p)}{1-p}=-p.
+\end{aligned}
+$$
+
+| 고른 길 | 예상과의 차이 $G-b$ | 로그 확률의 기울기 | 곱 $g$ |
+| ------- | ------------------: | -----------------: | -----: |
+| 위      |       $3.6-1.8=1.8$ |              $0.5$ |  $0.9$ |
+| 아래    |        $0-1.8=-1.8$ |             $-0.5$ |  $0.9$ |
+
+아래 길에서 받은 0점은 예상보다 1.8점 낮습니다. $\theta$를 높이면 아래 길의 확률은 작아집니다. 두 음수를 곱한 값이 양수여서 이번 경험도 위 길의 확률을 높이는 쪽으로 작용합니다.
+
+1. **아래 길 D**를 고릅니다. 새 점수는 $\theta_{\rm new}=0+0.5\times0.9=0.45$입니다. 시그모이드에 넣으면 $p_{\rm new}\approx0.61064$입니다.
+2. 기준선을 **0점**으로 바꿉니다. 아래 길의 $G-b$가 0이므로 갱신 후에도 확률은 50%입니다. 이제 **위 길 U**를 누르면 $g=1.8$입니다.
+3. 기준선을 `정확한 V(S)`로 돌리고 $\theta$를 1로 옮깁니다. 길을 번갈아 눌러 보세요. 이번에는 두 표본의 추정치가 서로 다릅니다. 점선은 두 길을 선택 확률에 맞게 평균했을 때의 기울기입니다.
+
+<PolicySlope />
+
+기준선을 0으로 둔 경우에도 처음 두 표본의 기울기를 반반씩 평균하면 $(1.8+0)/2=0.9$입니다. 같은 상태에서 두 행동에 공통으로 빼는 값이 평균 기울기를 바꾸지 않는 이유는 $p(1-p)+(1-p)(-p)=0$이기 때문입니다. 이 예에서는 기준선 덕분에 첫 갱신의 들쭉날쭉함이 줄었습니다.
+
+### 가치와 정책을 함께 학습하면
+
+[액터와 크리틱](https://en.wikipedia.org/w/index.php?title=Policy_gradient_method&oldid=1390804798#Actor-critic_methods)(actor-critic)에서 액터는 행동을 고르고 크리틱은 앞으로 받을 점수를 예상합니다. 행동 $a$를 골랐을 때의 기대값 $Q(S,a)$에서 정책의 평균 $V(S)$를 뺀 차이가 이점(advantage) $A$입니다.
+
+$$
+A(S,a)=Q(S,a)-V(S).
+$$
+
+여기서는 길을 고르면 결과가 정해져 있어 $G=Q(S,a)$입니다. 정확한 $V(S)=1.8$을 넣으면 위 길의 이점은 $+1.8$, 아래 길은 $-1.8$입니다. 일반적으로는 이를 추정해야 합니다.
+
+[Schulman 외의 PPO 논문 5쪽 식 (12)](https://arxiv.org/pdf/1707.06347v2#page=5)에 나오는 TD 오차를 예로 들어 봅시다. 크리틱이 $V(U)=4$, $V(S)=1.8$로 예측했다면 첫걸음에서 $0+0.9\times4-1.8=1.8$을 얻습니다. 아직 $V(U)=2$로만 배운 상태라면 같은 계산이 0입니다. 크리틱이 얼마나 잘 배웠는지가 정책의 학습 신호에도 영향을 줍니다. 실제 PPO에서는 여러 걸음의 TD 오차를 가중해 함께 쓰기도 합니다.
+
+## 실습 3. PPO가 제한하는 것은 무엇일까요?
+
+위 길과 아래 길의 확률이 각각 50%일 때 배송을 두 번 했습니다. 마침 한 번씩 서로 다른 길을 골랐습니다. 새 정책에서 위 길의 확률을 80%로 바꾸면, 위 길 기록과 아래 길 기록에 같은 비중을 주어도 될까요?
+
+[근접 정책 최적화](https://en.wikipedia.org/w/index.php?title=Proximal_policy_optimization&oldid=1390804792#PPO_objective_function)(proximal policy optimization, PPO)의 한 방식인 PPO-Clip을 살펴봅니다. [원 논문 2쪽 식 (1)](https://arxiv.org/pdf/1707.06347v2#page=2)은 앞에서 얻은 로그 확률의 기울기와 이점 추정값의 곱을 여러 표본에서 평균합니다. 그런데 같은 기록으로 정책을 여러 번 고치면 기록을 모을 때와 지금의 행동 확률이 달라집니다.
+
+### 같은 배송 기록에 다른 비중 주기
+
+[원 논문 3쪽 식 (6)](https://arxiv.org/pdf/1707.06347v2#page=3)은 선택했던 행동 $a$의 새 확률을 기록을 모을 당시의 확률로 나눕니다. 보상 $r$과 구분하려고 이 **확률비**를 $\rho$로 쓰겠습니다.
+
+$$
+\rho=\frac{\pi_\theta(a\mid S)}{\pi_{\rm old}(a\mid S)}.
+$$
+
+- 위 길 기록의 비중은 $0.8/0.5=1.6$배입니다. 이점 $+1.8$을 곱하면 $2.88$입니다.
+- 아래 길 기록의 비중은 $0.2/0.5=0.4$배입니다. 이점 $-1.8$을 곱하면 $-0.72$입니다.
+
+두 곱의 평균은 $(2.88-0.72)/2=1.08$입니다. 두 길이 한 번씩 나온 이 예에서는 실제 평균 할인 보상의 증가량 $3.6\times(0.8-0.5)$와 같습니다. 더 복잡한 문제에서는 정책이 바뀌면 방문하는 상태의 분포까지 달라집니다. 예전 기록에서 계산한 개선량이 새 정책의 실제 개선량과 달라질 수 있습니다.
+
+### 부호에 따라 그래프의 다른 쪽이 평평해지는 이유
+
+[원 논문 3쪽 식 (7)과 그림 1](https://arxiv.org/pdf/1707.06347v2#page=3)을 두 기록으로 다시 그려 봅니다. 우선 확률비가 $1-\epsilon$보다 작으면 $1-\epsilon$으로 올립니다. $1+\epsilon$보다 크면 $1+\epsilon$으로 내립니다. 이렇게 구한 값을 $c$라고 하겠습니다.
+
+$$
+\begin{aligned}
+c &= \operatorname{clip}(\rho,1-\epsilon,1+\epsilon),\\
+\ell &= \min(\rho\hat A,c\hat A).
+\end{aligned}
+$$
+
+$\hat A$는 기록을 모았을 때 추정해 둔 이점입니다. 여기서는 정확한 이점을 씁니다. **두 곱 중 작은 값**을 택한 다음 표본 전체에서 평균합니다. 정책은 이 평균을 키우는 방향으로 움직입니다.
+
+| 위 길 확률 80%, 폭 0.2  | 위 길 기록 | 아래 길 기록 |
+| ----------------------- | ---------: | -----------: |
+| 원래 확률비 $\rho$      |        1.6 |          0.4 |
+| 구간에 맞춘 값 $c$      |        1.2 |          0.8 |
+| 원래 곱 $\rho\hat A$    |       2.88 |      $-0.72$ |
+| 자른 뒤의 곱 $c\hat A$  |       2.16 |      $-1.44$ |
+| 두 곱 중 작은 값 $\ell$ |       2.16 |      $-1.44$ |
+
+아래 길에서는 **더 작은 수가 음수 쪽으로 더 멀리** 있습니다. $-1.44$를 고르는 이유입니다. 두 표본의 PPO 평균은 $(2.16-1.44)/2=0.36$입니다.
+
+1. `80%`에서 위 길 그래프의 오른쪽과 아래 길 그래프의 왼쪽을 봅니다. 이점이 양수일 때는 그 행동을 더 자주 고르는 쪽, 음수일 때는 더 드물게 고르는 쪽에서 실선이 평평합니다.
+2. `60%`로 옮깁니다. 확률비는 각각 1.2와 0.8이 됩니다. 두 그래프 모두 실선의 모서리에 도달합니다. PPO 평균은 여전히 0.36입니다.
+3. `20%`를 누릅니다. 위 길의 확률비는 0.4이고 아래 길은 1.6입니다. 이번에는 두 표본 모두 원래 곱이 작습니다. 평균이 $-1.08$로 내려갑니다. 불리한 변화의 손해가 그대로 남습니다.
+4. 다시 `80%`를 고르고 폭을 **0.4**로 늘립니다. 평균이 0.72로 바뀝니다. **표와 그래프로 살펴보기**에서 행을 선택해 위쪽 두 그래프의 점을 움직여 보세요.
+
+<PpoClip />
+
+### D3.js로 확률비를 화면 좌표로 옮기기
+
+[D3.js](https://en.wikipedia.org/w/index.php?title=D3.js&oldid=1388570772#Technical_principles)는 수치 자료를 웹의 도형과 연결하는 자바스크립트 라이브러리입니다. [공식 저장소](https://github.com/d3/d3)와 [D3 홈페이지](https://d3js.org/)에서 소개하는 기능 가운데 이 수업은 눈금과 선을 만드는 모듈을 사용합니다.
+
+위 그래프의 가로 좌표는 SVG 내부 기준으로 40부터 300까지입니다. 확률비 0을 40, 2를 300에 놓습니다. [선형 눈금](https://d3js.org/d3-scale/linear#scaleLinear)으로 그 사이를 같은 비율로 나누면 1.2의 위치는 $40+(300-40)\times1.2/2=196$입니다. 화면을 줄여도 점과 선은 같은 비율로 움직입니다.
+
+[선 생성기](https://d3js.org/d3-shape/line#line)에 위 길의 세 점을 차례로 넣으면 꺾인 실선이 됩니다. SVG의 세로 좌표는 아래로 커지므로 점수 0을 137에, 점수 3.6을 29에 놓습니다. 다음은 위 길의 실선만 그리는 최소 예제입니다.
+
+```js
+import { scaleLinear } from "d3-scale"
+import { line } from "d3-shape"
+
+const x = scaleLinear([0, 2], [40, 300])
+const y = scaleLinear([0, 3.6], [137, 29])
+const points = [0, 1.2, 2].map((r) => [x(r), y(1.8 * Math.min(r, 1.2))])
+const d = line()(points)
+```
+
+`d`는 SVG의 `path` 요소에 주는 경로입니다. 왼쪽 아래 $(40,137)$에서 $(196,72.2)$까지 올라가고, 오른쪽 끝 $(300,72.2)$까지는 수평입니다.
+
+## 실습 4. 같은 기록으로 한 번 더 학습하면
+
+[논문 5쪽 알고리즘 1](https://arxiv.org/pdf/1707.06347v2#page=5)에서는 이전 정책으로 자료를 수집하고 그 자료로 여러 번 갱신한 뒤 새 자료를 모읍니다. 여기서는 다시 수집하기 전까지의 과정을 봅니다. 두 표본의 분모는 매번 0.5이고 두 이점도 고정합니다.
+
+이 예에서는 폭이 0.2일 때 위 길 확률 $p$가 0.6에 도달하면 두 항이 동시에 평평해집니다. 두 표본의 점수를 평균하면 이 예에서는 다음 식이 나옵니다.
+
+$$
+L^{\rm CLIP}(p)=\min\{3.6(p-0.5),0.36\}.
+$$
+
+확률 $p$가 0.6보다 작을 때 이 식을 $p$로 미분하면 3.6입니다. 우리가 실제로 갱신하는 수는 $\theta$입니다. 따라서 $p$가 $\theta$에 따라 얼마나 변하는지까지 반영해 $3.6\times(dp/d\theta)=3.6p(1-p)$를 씁니다.
+
+1. 학습률 **0.5**에서 시작합니다. 첫 갱신의 기울기는 0.9라서 $\theta$는 0.45가 되고 확률은 약 61.06%가 됩니다. **한 번의 갱신으로 60%를 넘었습니다.**
+2. **끝으로**를 누릅니다. 실선은 61.06%에 멈춥니다. 점수에 제한이 없는 점선은 계속 올라갑니다.
+3. **처음으로**를 누르고 학습률 **0.1**로 한 단계씩 진행합니다. 다섯 번째 갱신에서 처음 60%를 넘습니다. 학습률을 **2**로 바꾸면 첫 갱신만으로도 약 85.81%까지 갑니다.
+
+<PpoEpochs />
+
+평평한 구간에서는 이 두 표본만으로 얻는 추가 기울기가 0입니다. 모서리에서는 평평한 쪽의 기울기를 택했습니다. PPO가 정한 폭은 **목적함수의 한 항**에 적용합니다. 한 걸음의 크기나 최종 확률을 강제로 제한하지 않습니다. 실제 학습에서는 다른 표본의 기울기와 정책의 다양성을 유도하는 항 등도 영향을 줍니다.
+
+[논문 PDF 6쪽의 MuJoCo 비교 실험](https://arxiv.org/pdf/1707.06347v2#page=6)에서는 7개 환경에서 각각 난수 시드 3개를 썼습니다. 각 실행에서 마지막 100개 에피소드의 총보상을 평균했습니다. 환경마다 무작위 정책의 점수를 0, 가장 좋은 결과를 1로 맞춘 뒤 21개 실행의 점수를 평균했습니다. 표 1에서 폭 0.1, 0.2, 0.3에 해당하는 점수는 각각 0.76, 0.82, 0.70입니다. 이 결과만으로 새 로봇에 가장 적절한 폭까지 정할 수는 없습니다.
+
+## MuJoCo에서 위 길을 골라도 늦을 때
+
+지금까지는 위 길을 고르면 자동으로 4점을 받았습니다. 이번에는 두 번째 구간이 끝난 순간에 운반대 중심과 하역장 중심 $(2,1)$ 사이의 거리가 10 cm 이하여야 4점을 줍니다. 첫 보상은 여전히 0입니다.
+
+1. **MuJoCo 불러오기**를 누르고 **재생**합니다. 0 이상 1 미만에서 균일하게 뽑는 추첨값을 0.55로 고정했습니다. 이 값이 위 길 확률보다 작을 때만 위 길로 갑니다. 위 길 확률이 0.5라서 운반대는 아래 길로 갑니다.
+2. **θ = 0.45**를 누릅니다. 위 길 확률이 약 0.6106이 되어 같은 추첨값으로 위 길을 고릅니다. **첫 구간 끝**에서 U에 가까워진 것을 보고 **도착 판정**을 누르면 하역장까지 약 0.05 cm가 남아 4점을 받습니다.
+3. 정책과 추첨값을 그대로 두고 **0.2초**를 누릅니다. 각 구간에서 움직일 시간이 짧아졌습니다. 0.4초에 하역장까지 약 50.59 cm가 남아 0점입니다. **처음으로**를 누르고 다시 재생해 보세요.
+
+<MujocoExperiment lesson="policy-gradient" />
+
+질량 1 kg인 운반대가 수평으로 움직입니다. MuJoCo는 두 축의 모터가 목표 위치를 따라가며 만든 운동을 계산합니다. 첫 구간이 끝나면 속도를 유지한 채 목표만 바뀝니다. 정책은 출발할 때 한 번 길을 정합니다. 여기서는 정책 두 개를 비교하며 보상을 받아 다시 학습하는 과정은 생략합니다.
+
+## Babylon.js와 CesiumJS로 비교하기
+
+같은 작업장을 북쪽이 위인 지도에 놓습니다. 출발점은 동쪽 3 m, 북쪽 2 m입니다. 로봇의 정면은 북쪽, 왼쪽은 서쪽입니다. 로봇 기준으로 앞쪽 $x$ m, 왼쪽 $y$ m인 점은 월드 좌표계에서 $(3-y,2+x)$ m가 됩니다.
+
+1. 추첨값을 0.55로 고정했습니다. θ가 0일 때 아래 길의 끝 $(2,-1)$은 지도에서 $(4,4)$ m입니다. **0.45**를 누르면 위 길의 끝 $(2,1)$에 해당하는 $(2,4)$ m로 주황색 점이 옮겨갑니다.
+2. θ를 0.20에서 0.21로 움직입니다. 위 길 확률은 0.5498에서 0.5523으로 조금 늘어납니다. 그 사이에 추첨값을 넘어 선택한 길이 바뀝니다.
+3. Babylon.js에서 경로를 돌려 본 뒤 CesiumJS에서 두 도착점을 비교합니다. 굵은 파란 선은 선택한 경로입니다. 여기에는 계획한 위치를 표시합니다.
+
+<SpatialLab lesson="policy-gradient" />
+
+## 수식과 기호 읽기
+
+| 기호                   | 이 수업에서의 뜻과 예                                                                               |
+| ---------------------- | --------------------------------------------------------------------------------------------------- |
+| $s,a,s'$               | 현재 상태, 선택한 행동, 다음 상태입니다. S에서 위 길을 고르면 다음 상태는 U입니다.                  |
+| $r,\gamma,G$           | 한 걸음의 보상, 할인율, 앞으로 받을 보상을 할인한 합입니다. 위 길의 $G$는 $0+0.9\times4=3.6$입니다. |
+| $V(s),y,\delta,\alpha$ | 현재 가치 추정값, TD 목표값, 둘의 차이 $y-V(s)$, 그 차이를 반영하는 비율입니다.                     |
+| $\theta,\pi_\theta,p$  | 정책을 조절할 값, 그 값으로 정한 행동 확률 분포, 위 길을 고를 확률입니다.                           |
+| $e,\log$               | 자연로그의 밑 $e\approx2.718$과 그 밑을 쓰는 로그 함수입니다.                                       |
+| $J,J',g,\eta$          | 평균 할인 보상, 그 값을 $\theta$로 미분한 기울기, 표본으로 추정한 기울기, 정책 학습률입니다.        |
+| $b,Q,A,\hat A$         | 비교 기준, 행동 가치, 평균보다 얼마나 유리한지 나타내는 이점, 이점의 추정값입니다.                  |
+| $\rho,\epsilon,c$      | 새 확률을 이전 확률로 나눈 비율, 1에서 양쪽으로 허용하는 폭, 구간 안으로 맞춘 비율입니다.           |
+| $\ell,L^{\rm CLIP}$    | 한 표본에서 두 곱 중 작은 값과 그 값을 모아 평균한 PPO 목적함수입니다.                              |
+
+## Python으로 직접 실행하기
+
+**Python 코드**를 펼치고 **실행**을 누릅니다. 위쪽 길을 뜻하는 U와 아래쪽 길을 뜻하는 D가 마지막 표에 함께 나옵니다. `rU`, `rD`는 각 행동의 새 확률을 이전 확률로 나눈 값입니다. `LU`, `LD`는 각각의 표본에 PPO의 두 곱 중 작은 값을 적용한 결과입니다. 두 표본을 하나씩 썼으므로 `mean`은 두 값의 산술평균입니다.
+
+1. 기본값에서 위쪽 확률 `p`가 0.6과 0.8인 두 줄을 비교합니다. 확률비가 달라도 두 줄의 평균은 0.36으로 같습니다.
+2. **편집**을 누르고 `epsilon = 0.2`를 `epsilon = 0.4`로 바꿉니다. 확률비를 자르는 구간이 $[0.8,1.2]$에서 $[0.6,1.4]$로 넓어집니다.
+3. 다시 실행합니다. `p`가 0.6일 때의 평균은 0.36으로 그대로이고 0.8일 때는 0.72가 됩니다. 마지막 줄에서 $(2.52-1.08)/2$를 계산해 보세요. 이 값은 두 표본으로 계산한 PPO 목적함수입니다.
+
+```python title="content/lessons/code/policy-gradient.py"
+# Two steps per episode. Only the upper route pays a terminal reward.
+import numpy as np
+
+gamma = 0.9
+alpha = 0.5
+eta = 0.5
+epsilon = 0.2
+reward = 4.0
+
+# Three recorded upper routes. Update S before seeing the reward at U.
+s, u = 0.0, 0.0
+print("episode V(S) V(U)")
+for episode in range(1, 4):
+    s += alpha * (gamma * u - s)
+    u += alpha * (reward - u)
+    print(f"{episode} {s:.2f} {u:.2f}")
+
+# Separate experiment: exact baseline of the old policy.
+theta = 0.0
+p_old = 1 / (1 + np.exp(-theta))
+old = np.array([p_old, 1 - p_old])
+returns = np.array([gamma * reward, 0.0])
+baseline = old @ returns
+adv = returns - baseline
+score = np.array([1 - p_old, -p_old])
+grad = old @ (score * adv)
+theta_new = theta + eta * grad
+p_new = 1 / (1 + np.exp(-theta_new))
+print(f"baseline = {baseline:.2f}, gradient = {grad:.2f}")
+print(f"theta_new = {theta_new:.2f}, p_new = {p_new:.6f}")
+
+# Freeze the old policy and both advantages for every candidate.
+print("p rU rD LU LD mean")
+for p in [0.2, 0.4, 0.5, 0.6, 0.8]:
+    ratio = np.array([p, 1 - p]) / old
+    clipped = np.clip(ratio, 1 - epsilon, 1 + epsilon)
+    values = np.minimum(ratio * adv, clipped * adv)
+    print(f"{p:.1f} {ratio[0]:.2f} {ratio[1]:.2f} "
+          f"{values[0]:.2f} {values[1]:.2f} {values.mean():.2f}")
+```
+
+## GNU Octave와 Scilab으로 확인하기
+
+두 예제에서 `discount`는 Python의 `gamma`와 같습니다. 앞부분은 위쪽으로 세 번 간 기록을 차례로 읽고, 뒷부분은 두 길을 반반씩 고르는 정책의 정확한 기댓값을 따로 계산합니다.
+
+세 번째 주행 뒤 `V(S)`와 `baseline`이 모두 1.80인 것은 우연입니다. 위쪽으로 한 번 더 가면 출발점에서는 세 번째 주행이 끝났을 때의 `V(U)`인 3.50을 사용합니다.
+
+$$
+1.80+0.5(0.9\times3.50-1.80)=2.475.
+$$
+
+이전 정책을 고정했으므로 `baseline`은 여전히 1.80입니다.
+
+```matlab title="content/lessons/code/policy_gradient.m"
+% Two steps per episode. Only the upper route pays a terminal reward.
+discount = 0.9; alpha = 0.5; eta = 0.5;
+epsilon = 0.2;
+reward = 4;
+
+% Three recorded upper routes. Update S before seeing the reward at U.
+s = 0; u = 0;
+printf("episode V(S) V(U)\n");
+for episode = 1:3
+    s = s + alpha * (discount * u - s);
+    u = u + alpha * (reward - u);
+    printf("%d %.2f %.2f\n", episode, s, u);
+end
+
+% Separate experiment: exact baseline of the old policy.
+theta = 0;
+p_old = 1 / (1 + exp(-theta));
+old = [p_old, 1 - p_old];
+returns = [discount * reward, 0];
+baseline = sum(old .* returns);
+adv = returns - baseline;
+score = [1 - p_old, -p_old];
+grad = sum(old .* score .* adv);
+theta_new = theta + eta * grad;
+p_new = 1 / (1 + exp(-theta_new));
+printf("baseline = %.2f, gradient = %.2f\n", baseline, grad);
+printf("theta_new = %.2f, p_new = %.6f\n", theta_new, p_new);
+
+% Freeze the old policy and both advantages for every candidate.
+printf("p rU rD LU LD mean\n");
+for p = [0.2, 0.4, 0.5, 0.6, 0.8]
+    ratio = [p, 1 - p] ./ old;
+    clipped = min(max(ratio, 1 - epsilon), 1 + epsilon);
+    values = min(ratio .* adv, clipped .* adv);
+    printf("%.1f %.2f %.2f %.2f %.2f %.2f\n", ...
+        p, ratio(1), ratio(2), values(1), values(2), mean(values));
+end
+```
+
+```text title="content/lessons/code/policy_gradient.sce"
+// Two steps per episode. Only the upper route pays a terminal reward.
+discount = 0.9; alpha = 0.5; eta = 0.5;
+epsilon = 0.2;
+reward = 4;
+
+// Three recorded upper routes. Update S before seeing the reward at U.
+s = 0; u = 0;
+mprintf("episode V(S) V(U)\n");
+for episode = 1:3
+    s = s + alpha * (discount * u - s);
+    u = u + alpha * (reward - u);
+    mprintf("%d %.2f %.2f\n", episode, s, u);
+end
+
+// Separate experiment: exact baseline of the old policy.
+theta = 0;
+p_old = 1 / (1 + exp(-theta));
+old = [p_old, 1 - p_old];
+returns = [discount * reward, 0];
+baseline = sum(old .* returns);
+adv = returns - baseline;
+score = [1 - p_old, -p_old];
+grad = sum(old .* score .* adv);
+theta_new = theta + eta * grad;
+p_new = 1 / (1 + exp(-theta_new));
+mprintf("baseline = %.2f, gradient = %.2f\n", baseline, grad);
+mprintf("theta_new = %.2f, p_new = %.6f\n", theta_new, p_new);
+
+// Freeze the old policy and both advantages for every candidate.
+mprintf("p rU rD LU LD mean\n");
+for p = [0.2, 0.4, 0.5, 0.6, 0.8]
+    ratio = [p, 1 - p] ./ old;
+    clipped = min(max(ratio, 1 - epsilon), 1 + epsilon);
+    values = min(ratio .* adv, clipped .* adv);
+    mprintf("%.1f %.2f %.2f %.2f %.2f %.2f\n", ..
+        p, ratio(1), ratio(2), values(1), values(2), mean(values));
+end
+```
+
+기본값에서 GNU Octave와 Scilab의 출력이 같습니다.
+
+```text output="both"
+episode V(S) V(U)
+1 0.00 2.00
+2 0.90 3.00
+3 1.80 3.50
+baseline = 1.80, gradient = 0.90
+theta_new = 0.45, p_new = 0.610639
+p rU rD LU LD mean
+0.2 0.40 1.60 0.72 -2.88 -1.08
+0.4 0.80 1.20 1.44 -2.16 -0.36
+0.5 1.00 1.00 1.80 -1.80 0.00
+0.6 1.20 0.80 2.16 -1.44 0.36
+0.8 1.60 0.40 2.16 -1.44 0.36
+```
+
+## 확인 문제
+
+<details>
+<summary>1. 처음 하역장에서 4점을 받았는데 출발점은 왜 여전히 0일까요?</summary>
+
+TD(0)은 한 걸음에서 떠난 곳의 가치를 갱신합니다. 하역장에 도착할 때 떠난 곳은 U입니다. 다음번 S에서 U로 가는 기록이 들어오면 새로 얻은 $V(U)=2$를 사용할 수 있습니다.
+
+</details>
+
+<details>
+<summary>2. 아래 길의 마지막 보상은 0입니다. 기준선이 0일 때와 1.8일 때 무엇이 달라질까요?</summary>
+
+처음 확률이 반반일 때 아래 길의 로그 확률 기울기는 $-0.5$입니다. 기준선이 0이면 기울기 추정치도 0입니다. 기준선이 1.8이면 $(-1.8)(-0.5)=0.9$입니다. 위 길 확률은 두 번째 경우에만 높아집니다.
+
+</details>
+
+<details>
+<summary>3. 위 길 확률을 20%로 낮췄을 때 아래 길의 곱은 왜 잘리지 않을까요?</summary>
+
+아래 길의 새 확률은 80%이고 확률비는 1.6입니다. 이점이 음수이므로 원래 곱 $-2.88$이 폭 0.2로 자른 뒤의 곱 $-2.16$보다 작습니다. 따라서 $-2.88$을 씁니다.
+
+</details>
+
+<details>
+<summary>4. 위 길 확률이 61.06%인데 추첨값이 0.85라면 어느 길로 갈까요?</summary>
+
+추첨값이 위 길 확률보다 작을 때만 위 길로 갑니다. 0.85는 0.6106보다 크므로 아래 길입니다. MuJoCo에서 **θ = 0.45**를 고르고 **0.85**로 바꿔 확인하세요.
+
+</details>
