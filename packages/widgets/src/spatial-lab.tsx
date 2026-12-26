@@ -16,6 +16,10 @@ import { reward } from "./spatial-reward"
 import { rollout } from "./spatial-rollout"
 import { manipulation } from "./spatial-manipulation"
 import { triangles } from "./spatial-triangles"
+import { pointExperiment } from "./spatial-math-basics"
+import { brakingExperiment } from "./spatial-physics-basics"
+import { liftExperiment } from "./spatial-machine-basics"
+import { distanceExperiment } from "./spatial-ml-basics"
 import { fieldOrbit } from "./spatial-fields"
 import { elbowBranches } from "./spatial-jacobian"
 import { probeDirection } from "./spatial-directional"
@@ -35,6 +39,10 @@ import { EarthPosition, TwinPanel, type Mount } from "./twin-panel"
 import styles from "./robot-digital-twin.module.css"
 
 const experiments = {
+  "math-basics": pointExperiment,
+  "physics-basics": brakingExperiment,
+  "machine-basics": liftExperiment,
+  "ml-basics": distanceExperiment,
   ...arms,
   ...control,
   ...sensing,

@@ -26,6 +26,21 @@ import { SVG_DECIMALS } from "../src/svg-number"
 // These models use none of the Math methods patched below. Importing the
 // whole kinematics package used to count an unrelated Math.tan in friction.ts.
 const ARITHMETIC_SVG = {
+  PhysicsBasicsLab: async () =>
+    (await import("../src/physics-basics")).PhysicsBasicsLab,
+  MlBasicsLab: async () => {
+    const { MlBasicsLab } = await import("../src/ml-basics")
+    return function LearningFigures() {
+      return (
+        <>
+          <MlBasicsLab />
+          <MlBasicsLab source="regression" />
+          <MlBasicsLab source="relu" />
+          <MlBasicsLab source="xor" />
+        </>
+      )
+    }
+  },
   TdDelivery: async () => (await import("../src/policy-gradient")).TdDelivery,
   PpoClip: async () => (await import("../src/policy-gradient")).PpoClip,
   OrbMap: async () => (await import("../src/orb-slam")).OrbMap,
@@ -85,6 +100,9 @@ const ARITHMETIC_SVG = {
 
 /** The widgets that draw SVG, by the names the lessons use. */
 const WIDGETS: Record<string, () => Promise<ComponentType>> = {
+  MathBasicsLab: async () => (await import("../src/math-basics")).MathBasicsLab,
+  MachineBasicsLab: async () =>
+    (await import("../src/machine-basics")).MachineBasicsLab,
   ...ARITHMETIC_SVG,
   RobotSourceFigure: async () => {
     const { RobotSourceFigure, robotFigureIds } =

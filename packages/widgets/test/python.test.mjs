@@ -293,6 +293,20 @@ it.each([
     "0.5000   4.250",
   ],
   ["gaussian-vision", "y = 1.0", "Mixed: 0.00000", "Mixed: 0.36788"],
+  [
+    "math-basics",
+    "degrees = 0.0",
+    "Point (m) = -2.00 4.00",
+    "Point (m) = 5.00 5.00",
+  ],
+  [
+    "physics-basics",
+    "velocity = 4.0",
+    "distance = 2.00 m",
+    "distance = 8.00 m",
+  ],
+  ["machine-basics", "mass_kg = 3.0", "Pass: 0 1 0", "Pass: 0 0 0"],
+  ["ml-basics", "steps = 2", "Line loss: 1.0000", "Line loss: 0.8958"],
   ["vector-fields", "scale = 4.0", "Covariance: 0.250", "Covariance: 0.125"],
   [
     "jacobian-lab",

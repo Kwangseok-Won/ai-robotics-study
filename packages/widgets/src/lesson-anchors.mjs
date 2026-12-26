@@ -6,6 +6,41 @@ import GithubSlugger from "github-slugger"
 // Keep these public names stable even when the Korean wording changes.
 const names = new Map(
   Object.entries({
+    // Introductory tutorials
+    "기초-개념부터-시작하기": "basics",
+    "기초-개념-수업의-자료": "basics-references",
+    "거리-하나로는-상자를-찾을-수-없는-이유": "distance-vector",
+    "두-방향을-열로-세우면-행렬이-됩니다": "matrix-columns",
+    "내적으로-앞-성분-되찾기": "dot-projection",
+    "점의-위치에는-왜-원점을-더할까요": "point-offset",
+    "mujoco로-지도-좌표-확인하기": "mujoco-point",
+    "실습-속도-그래프에-색칠하기": "brake-lab",
+    "위치와-속도-가속도를-구별하기": "velocity-acceleration",
+    "두-힘을-더해-알짜힘-구하기": "net-force",
+    "속도-그래프의-넓이가-변위인-이유": "velocity-area",
+    "브레이크가-한-일과-운동에너지": "braking-work",
+    "mujoco로-브레이크가-늦게-작동할-때-확인하기": "mujoco-delay",
+    "이어서-공부하기": "next-physics",
+    "줄이-드럼을-얼마나-세게-돌릴까요": "lever-arm",
+    "모터-네-바퀴가-드럼-한-바퀴가-되는-까닭": "gear-ratio",
+    "속력을-낮추면-토크를-얼마나-얻을까요": "torque-gain",
+    "실습-기어와-드럼-바꿔-보기": "drum-lab",
+    "세-후보를-한-번에-판정하기": "gear-selection",
+    "통과한-기어에서-실제로-드는-동력": "shaft-power",
+    "mujoco에서-토크가-부족한-순간-관찰하기": "mujoco-lift",
+    "1-드럼-반지름만-2-cm로-줄이면-감속비-4로-더-빨리-도착할까요":
+      "smaller-drum",
+    "2-감속비-6으로-정확히-12초가-걸리게-하려면-어떤-반지름을-써야-할까요":
+      "radius-deadline",
+    "어떤-기록을-보고-배울까요": "training-pairs",
+    "직선은-어떻게-한-번-배울까요": "fit-line",
+    "세-번의-오차를-한-수로-모으기": "mean-square-loss",
+    "기울기를-보고-절편-바꾸기": "update-bias",
+    "relu는-어디에서-선을-꺾을까요": "relu-hinge",
+    "훈련과-검증-결과-비교하기": "compare-loss",
+    "검증-손실이-0이면-충분할까요": "zero-validation-loss",
+    "은닉층을-거치면-무엇이-달라질까요": "hidden-layer",
+    "mujoco로-복귀-거리-재기": "mujoco-distance",
     // gaussian-vision, vector-fields
     "줄무늬가-왜-사라질까요": "stripes",
     "정규-분포에서-가중치-세-개-구하기": "normal-kernel",
