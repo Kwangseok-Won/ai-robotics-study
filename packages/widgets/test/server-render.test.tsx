@@ -86,6 +86,55 @@ const ARITHMETIC_SVG = {
 /** The widgets that draw SVG, by the names the lessons use. */
 const WIDGETS: Record<string, () => Promise<ComponentType>> = {
   ...ARITHMETIC_SVG,
+  RobotSourceFigure: async () => {
+    const { RobotSourceFigure, robotFigureIds } =
+      await import("../src/robot-source-figure")
+    return () => (
+      <>
+        {robotFigureIds.map((id) => (
+          <RobotSourceFigure id={id} key={id} />
+        ))}
+      </>
+    )
+  },
+  NavSourceFigure: async () => {
+    const { NavSourceFigure, navFigureIds } =
+      await import("../src/nav-source-figure")
+    return () => (
+      <>
+        {navFigureIds.map((id) => (
+          <NavSourceFigure id={id} key={id} />
+        ))}
+      </>
+    )
+  },
+  MathSourceFigure: async () => {
+    const { MathSourceFigure, mathDrawings } =
+      await import("../src/math-source-figure")
+    return () => (
+      <>
+        {(Object.keys(mathDrawings) as (keyof typeof mathDrawings)[]).map(
+          (id) => (
+            <MathSourceFigure id={id} key={id} />
+          )
+        )}
+      </>
+    )
+  },
+  ControlSourceFigure: async () => {
+    const { ControlSourceFigure } = await import("../src/control-source-figure")
+    const { controlDrawings } = await import("../src/control-source-drawings")
+    return () => (
+      <>
+        {(Object.keys(controlDrawings) as (keyof typeof controlDrawings)[]).map(
+          (id) => (
+            <ControlSourceFigure id={id} key={id} />
+          )
+        )}
+      </>
+    )
+  },
+
   LqrSpring: async () => (await import("../src/lqr-spring")).LqrSpring,
   MppiCorner: async () => (await import("../src/mppi-corner")).MppiCorner,
   OsqpLab: async () => (await import("../src/osqp-lab")).OsqpLab,

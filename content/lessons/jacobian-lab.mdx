@@ -87,6 +87,8 @@ $$
 
 [Monroe Community College 14.7절 그림 4](<https://math.libretexts.org/Courses/Monroe_Community_College/MTH_212_Calculus_III/Chapter_14%3A_Multiple_Integration/14.7%3A_Change_of_Variables_in_Multiple_Integrals_(Jacobians)#Jacobians-2615>)는 작은 직사각형을 다른 좌표로 옮깁니다. 방금 그린 그림의 출발점은 두 각도를 좌표로 쓰는 C-Space입니다. 가로와 세로가 각각 $0.01$ rad인 정사각형을 손끝 위치로 옮깁니다. 실제로는 변이 휘어질 수 있습니다. 그 점의 자코비안으로 근사하면 두 직선이 만드는 평행사변형이 됩니다.
 
+<MathSourceFigure id="jacobian-patch" />
+
 $$
 \Delta A\approx |\det J|\,(0.01)^2\ \mathrm{m^2}
 =|\sin q_2|\ \mathrm{cm^2}.
@@ -109,6 +111,8 @@ $$
 **식 읽기** 극좌표에서 같은 각도만큼 움직여도 반지름이 두 배면 호의 길이도 두 배입니다. 그래서 넓이 변환에 반지름 $r$이 남습니다.
 
 [Monroe 14.7절의 첫 번째 예제](<https://math.libretexts.org/Courses/Monroe_Community_College/MTH_212_Calculus_III/Chapter_14%3A_Multiple_Integration/14.7%3A_Change_of_Variables_in_Multiple_Integrals_(Jacobians)#Planar_Transformations-2615>)처럼 $0\le r\le1$, $0\le\theta\le\pi/2$를 옮기면 단위원의 4분의 1입니다. 넓이는 $\int_0^{\pi/2}\int_0^1 r\,dr\,d\theta=\pi/4$입니다. 원점에서는 어떤 각도를 넣어도 같은 점입니다. 내부에서는 일대일이고 이 경계는 넓이가 0입니다. 로봇 팔도 서로 다른 두 자세의 영역을 함께 적분하면 같은 손끝 영역을 두 번 셀 수 있습니다.
+
+<MathSourceFigure id="jacobian-sector" />
 
 </details>
 
@@ -284,6 +288,8 @@ $$
 
 [세 축의 Gimbal lock](https://en.wikipedia.org/w/index.php?title=Gimbal_lock&oldid=1392926170#In_three_dimensions)입니다. $|\det A|=|\cos\theta|$가 0이 되면 이 장치에서 순간적으로 만들 수 있는 각속도 방향은 두 축이 만드는 평면에 한정됩니다. 앞에서 팔을 곧게 폈을 때 두 joint가 그대로 있어도 End-effector의 순간 속도 방향이 한 줄로 줄었던 것과 비슷합니다. [Modern Robotics 5.3절의 특이점 영상](https://modernrobotics.northwestern.edu/nu-gm-book-resource/5-3-singularities/)도 이렇게 자코비안의 독립인 열이 줄어드는 자세를 다룹니다.
 
+<MathSourceFigure id="gimbal" />
+
 ### 자세를 기록할 때와 모터를 움직일 때
 
 카메라가 자유롭게 떠 있다면 어느 자세에서든 세 방향으로 돌 수 있습니다. 여기서는 자세를 세 각으로 읽는 방법에 한계가 있습니다. 피치가 $90^\circ$이면 요와 롤에 같은 각을 더해도 자세가 같습니다. 이때 회전행렬은 여전히 $R^{\mathsf T}R=I$와 $\det R=1$을 만족합니다. 행렬 $A$의 행렬식과 구분해 보세요.
@@ -303,6 +309,8 @@ $$
 수직면에서 어깨를 오른쪽 수평으로 고정합니다. 팔꿈치 축 $O$에서 두 번째 링크가 돌아갑니다. 마찰이 없고 길이 $L=1$ m, 질량 $m=3$ kg인 균일한 막대라고 둡니다. 오른쪽 수평에서 반시계 방향으로 잰 각도가 $q$입니다. 중력가속도는 $g=9.8$ m/s²입니다.
 
 주황색 점으로 표시할 질량 중심 $G$는 막대의 중간입니다. 중력의 작용선과 팔꿈치 사이의 **가로 거리**가 토크를 결정합니다. 오른쪽을 양수로 정한 가로 위치는 $x_G=(L/2)\cos q$입니다. 수평일 때는 $29.4$ N이 축에서 $0.5$ m 떨어져 아래로 당깁니다. 막대를 수직으로 세우면 이 힘의 작용선이 축을 지납니다.
+
+<MathSourceFigure id="elbow" />
 
 [펜실베이니아주립대 ME 481 PDF 1쪽](https://www.me.psu.edu/sommer/me481/notes_08_11.pdf#page=1)은 질량 중심에 대한 관성 모멘트(moment of inertia) $I_G$를 씁니다. 이 값은 각가속도를 내기가 얼마나 어려운지를 나타냅니다. 가느다란 막대의 중심에서 끝으로 기준 축을 옮기면 평행축 정리로 다음 값을 얻습니다.
 

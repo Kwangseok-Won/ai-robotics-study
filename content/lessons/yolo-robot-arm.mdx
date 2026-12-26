@@ -135,6 +135,10 @@ $\theta$는 네 joint의 값을 순서대로 모은 벡터입니다. 앞의 세 
 
 아래 식에서 $\mathcal S_1,\mathcal S_2,\mathcal S_3$는 [예제 4.2의 평면 3R 팔](https://hades.mech.northwestern.edu/images/7/7f/MR.pdf#page=162)(144쪽)과 같습니다. 세 축 모두 $+\hat{z}_s$를 중심으로 회전합니다. 네 번째 축 $\mathcal S_4$는 회전 성분이 0이고 직선운동 방향이 $-\hat{z}_s$입니다.
 
+<TextbookFigure number="4.1" />
+
+그림 4.1에서 세 회전축을 따라가면 마지막 링크 끝이 탁자 위 어느 위치에 오는지 알 수 있습니다. 이 그림의 평면 팔에 위아래로만 움직이는 네 번째 축을 붙이면 앞의 RRRP 모델과 연결됩니다.
+
 $$
 \begin{aligned}
 M &= \begin{bmatrix} 1 & 0 & 0 & 0.66 \\ 0 & 1 & 0 & 0 \\ 0 & 0 & 1 & 0.17 \\ 0 & 0 & 0 & 1 \end{bmatrix},\\
@@ -235,6 +239,10 @@ one-to-one 헤드는 정답 물체마다 예측 하나만 맞추도록 학습해
 예를 들어 stride 8이면 한 변에 $640/8=80$개 위치가 있습니다. 가로와 세로를 곱하면 그 피처 맵에 $80^2$개 위치가 있습니다.
 피처 맵과 컨볼루션(convolution)은 Deep Learning 교재 9장(웹판 326\~366쪽, 2017년 PDF 330\~372쪽)에서 다룹니다.
 
+<RobotSourceFigure id="heads" />
+
+[논문의 배포 경로 그림](https://arxiv.org/pdf/2606.03748v1#page=10)에서 기본 경로는 오른쪽에 해당합니다. 여러 상자가 겹칠 때 고르는 규칙은 왼쪽 경로에서 필요합니다.
+
 ### IoU
 
 두 상자가 얼마나 겹치는지는 intersection over union(IoU)으로 잽니다.
@@ -286,6 +294,8 @@ $d \ge 1$이면 두 상자가 겹치는 넓이는 0입니다. 이때부터 $1-\m
    1. 남은 상자 가운데 신뢰도가 가장 큰 것을 결과에 넣습니다.
    2. 그 상자와 IoU가 임계값보다 큰 상자를 지웁니다.
    3. 상자가 남아 있으면 1로 돌아갑니다.
+
+<RobotSourceFigure id="nms" />
 
 Ultralytics의 predict는 NMS의 IoU 임계값이 기본값 0.5이고, 클래스마다 따로 NMS를 합니다(`agnostic_nms=False`).
 [end-to-end 검출 안내](https://docs.ultralytics.com/guides/end2end-detection)와 설치한 8.4.228의 코드에서 predict의 기본값은 one-to-many 헤드와 NMS입니다.
@@ -389,6 +399,8 @@ $t$가 0보다 큰 모든 점이 같은 픽셀에 찍힙니다.
 두 점 모두 깊이로 나누면 $(x_c/z_c, y_c/z_c) = (-0.125, 0.15)$이므로 같은 픽셀 $(257.5, 315)$에 찍힙니다.
 분자에 쓴 $x_c$와 $y_c$는 각각 카메라 좌표의 첫째 값과 둘째 값입니다.
 그래서 이 수업에서는 물체의 높이를 조건으로 더해 광선 위의 점 하나를 고릅니다.
+
+<RobotSourceFigure id="ray" />
 
 ### 높이를 알면 점이 정해집니다
 
@@ -550,6 +562,11 @@ Modern Robotics 라이브러리의 `IKinSpace`가 이 형식입니다.
 apple의 목표 $T_{sd}$를 주고 $\theta^0 = (0, 90^\circ, 0, 0)$에서 시작하면 위의 righty 해에 도착합니다.
 교재는 이 방법이 초기값에 가장 가까운 해로 가는 경향이 있고, 해마다 그 해로 이어지는 초기값의 범위(basin of attraction)가 있다고 볼 수 있다고 설명합니다(229쪽).
 $\theta^0$의 $\theta_2 = 90^\circ$가 righty 쪽에 있습니다.
+
+<TextbookFigure number="6.8" />
+
+그림 6.8은 두 링크가 각각 1 m인 교재 예입니다. 초기 각도 $(0°,30°)$에서 한 번 갱신하면 약 $(34.23°,79.18°)$가 됩니다. 점선은 현재 자세를 목표 자세 $(30°,90°)$로 옮기는 스크류 운동입니다. 이 한 걸음 뒤에도 오차가 남으므로 다시 계산합니다.
+
 강의 사이트의 [대본](https://modernrobotics.northwestern.edu/nu-gm-book-resource/6-2-numerical-inverse-kinematics-part-2-of-2/)에 따르면 [6.2 Part 2 영상](https://youtu.be/24cXvgQl-nk)도 joint 4개인 RRRP 팔로 이 방법을 보여 주고, 4번 반복해서 수렴합니다.
 아래 그림은 이 수업의 팔로 같은 계산을 한 번씩 보여 줍니다. 탁자를 위에서 본 모습이고, 원 안의 숫자는 joint의 번호입니다. 표에서는 한 줄이 반복 한 번의 결과입니다.
 

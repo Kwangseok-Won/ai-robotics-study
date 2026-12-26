@@ -225,6 +225,8 @@ $$
 
 $\pm$가 실습 2의 두 후보입니다. 제곱근 안이 음수가 되면 두 원이 만나지 않습니다. $x$의 식은 코사인 법칙을 옮겨 적은 것입니다. 랜드마크 1에서 랜드마크 2를 보는 방향과 로봇을 보는 방향 사이의 각을 $\theta$라고 하면 $x = d_1\cos\theta$이고, 코사인 법칙은 $d_2^2 = a^2 + d_1^2 - 2ad_1\cos\theta$입니다. MIT 6.141 강의 12의 [8쪽](https://courses.csail.mit.edu/6.141/spring2014/pub/lectures/Lec12-Localization.pdf#page=8)에 같은 식이 있습니다.
 
+<RobotSourceFigure id="ranges" />
+
 ### 랜드마크가 셋이면 일차식 두 개가 됩니다
 
 랜드마크 3의 원 $x^2 + (y-3)^2 = d_3^2$도 첫 번째 원에서 뺍니다. 이번에는 $y$만 남습니다.
@@ -449,6 +451,10 @@ $\cos 0.01°$는 0.999999985입니다. 단정밀도는 1 바로 아래의 수를
 <summary>답 보기</summary>
 
 1 m입니다. 삼각형의 세 변은 4 m, 3 m, 5 m입니다. 세 변에 모두 닿는 원을 내접원이라고 합니다. 둘레의 절반을 $s$라고 하면 내접원의 반지름은 $\sqrt{(s-a)(s-b)(s-c)/s}$입니다. $s = 6$이므로 $\sqrt{1 \times 2 \times 3 / 6} = 1$ m입니다. 중심은 두 직각변에서 1 m씩 떨어진 (1, 1)입니다. 영문 위키백과의 [Law of cotangents](https://en.wikipedia.org/w/index.php?title=Law_of_cotangents&oldid=1364817618#Statement)가 이 반지름으로 세 각을 구하는 코탄젠트 법칙을 설명합니다. 직각인 꼭짓점에서 확인하면 반각의 코탄젠트가 $(s-5)/1 = 1$이고, 반각은 45°입니다.
+
+<RobotSourceFigure id="incircle" />
+
+확인 문제의 직각 꼭짓점에서 보면 두 접점까지의 거리가 모두 1입니다. 그림은 같은 삼각형의 오른쪽 꼭짓점으로 옮겨서 각도가 달라지는 경우까지 보여 줍니다.
 
 </details>
 

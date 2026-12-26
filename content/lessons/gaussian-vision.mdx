@@ -30,6 +30,8 @@ $$
 
 $\mu$는 평균입니다. 중심 픽셀에서 잰 가로 거리 $t$를 쓰므로 $\mu=0$으로 둡니다. 표준편차 $\sigma>0$은 곡선의 폭을 정하며 단위는 픽셀(px)입니다. 분산은 $\sigma^2$입니다. $\exp(z)$는 $e^z$입니다. 연속 분포에서는 구간 아래의 넓이가 그 구간에 들어갈 확률입니다.
 
+<MathSourceFigure id="gaussian" />
+
 여기서는 세 위치의 **높이 비율**이 필요합니다. 원래 픽셀의 밝기가 정규 분포를 따른다고 가정할 필요는 없습니다. [Gaussian blur의 Implementation 절](https://en.wikipedia.org/w/index.php?title=Gaussian_blur&oldid=1386076028#Implementation)처럼 각 픽셀 중심에서 높이를 읽고 합이 1이 되도록 나눕니다.
 
 1. 가운데 높이 $p(0)$로 나눕니다. 왼쪽, 가운데, 오른쪽의 상대 높이는 $(a,1,a)$이고 $a=\exp(-1/(2\sigma^2))$입니다.
@@ -76,6 +78,8 @@ $$
 
 [바로 다음 식 (9.6), 웹판 329쪽](https://www.deeplearningbook.org/contents/convnets.html#pf4)(2017년 PDF 333쪽)은 $I(x+m,y+n)$을 씁니다. 이 연산을 cross-correlation이라고 합니다. 위 커널은 180도 돌려도 같아서 두 결과가 같습니다. 한쪽에서 다른 쪽을 빼는 미분 필터는 뒤집으면 부호가 바뀔 수 있습니다.
 
+<MathSourceFigure id="correlation" />
+
 ### 가우시안 피라미드로 축소하기
 
 [가우시안 피라미드(Gaussian pyramid)](<https://en.wikipedia.org/w/index.php?title=Pyramid_(image_processing)&oldid=1387400781#Gaussian_pyramid>)는 **먼저 부드럽게 만들고, 그다음 가로와 세로로 한 칸씩 건너뛰는** 과정을 반복해서 만듭니다. 여기서는 매 단계에서 같은 커널을 씁니다. 행은 항상 짝수 행을 남기고 열은 직접 고릅니다. 그림 크기를 맞추려고 축소한 픽셀도 크게 표시했습니다.
@@ -106,6 +110,8 @@ $$
 ### 가로 단면에서 기울기 읽기
 
 [Guichard 미적분학 14.3절](<https://math.libretexts.org/Bookshelves/Calculus/Calculus_(Guichard)/14%3A_Partial_Differentiation/14.03%3A_Partial_Differentiation>)은 $z=x^2+y^2$인 그릇을 $y=2$에서 자릅니다. 옆에서 보면 단면은 $z=x^2+4$입니다. $x=-1$일 때 높이는 5이고, 오른쪽으로 갈 때의 기울기는 $2x=-2$입니다. 높이와 기울기는 이렇게 다른 정보를 줍니다.
+
+<MathSourceFigure id="bowl-slice" />
 
 [하버드 Math S-21A 9.1절과 9.2절](https://abel.math.harvard.edu/~knill/teaching/summer2024/handouts/lecture09.pdf#page=1)의 방법으로 밝기 봉우리도 잘라 봅시다. $y$를 고정하고 $x$만 움직여 얻는 기울기가 가로 **편미분**(partial derivative)입니다. [편미분의 정의](https://en.wikipedia.org/w/index.php?title=Partial_derivative&oldid=1392368002#Definition)에서 $h$는 가로 이동량입니다.
 

@@ -53,6 +53,10 @@ $$
 
 ## 예제 3.19: 카메라가 재는 자세
 
+<TextbookFigure number="3.14" />
+
+그림 3.14의 검은 점 $v$를 카메라가 보는 물체로 생각합니다. 먼저 $b$에서 본 물체를 $a$ 기준으로 옮기고 이어서 $c$ 기준으로 옮겨도 같은 물체입니다. 아래에서는 각 좌표계에 로봇과 카메라의 이름을 붙입니다.
+
 [교재 그림 3.16](https://hades.mech.northwestern.edu/images/7/7f/MR.pdf#page=113)(95쪽)에는 바퀴 달린 이동 플랫폼 위의 로봇 팔과 천장의 카메라가 있습니다.
 
 <TextbookFigure number="3.16" />
@@ -194,6 +198,8 @@ $$
 [Penn State 14강](https://www.cse.psu.edu/~rtc12/CSE486/lecture14.pdf#page=35) 35\~38쪽은 한 픽셀의 폭을 $s_x$로 두어 $f_x = f/s_x$로 씁니다.
 두 자료의 $s_x$는 서로 역수입니다.
 
+<RobotSourceFigure id="pitch" />
+
 픽셀 축이 기울어진 경우까지 포함해 행렬로 쓰면 다음과 같습니다.
 
 $$
@@ -237,10 +243,24 @@ $\lambda$는 세 좌표에 공통으로 곱하는 양수입니다. 가로와 깊
 [준비물](https://www.jpl.nasa.gov/edu/resources/project/how-to-make-a-pinhole-camera/#anchor_materials)은 흰색 두꺼운 종이 두 장, 알루미늄 포일, 테이프, 핀입니다.
 핀 대신 종이 클립의 끝이나 뾰족한 연필을 써도 됩니다.
 
+<TextbookFigure number="pinhole-jpl-1" />
+
 1. [제작 2\~4단계](https://www.jpl.nasa.gov/edu/resources/project/how-to-make-a-pinhole-camera/#anchor_startMakingYourPinholeCamera)에 따라 첫 번째 종이 한가운데에 한 변이 1\~2인치(약 2.5\~5 cm)인 네모난 창을 냅니다. 포일로 창을 덮고 가장자리를 테이프로 고정합니다. 종이를 뒤집어 포일 가운데에 작은 구멍 하나를 냅니다. **포일에 뚫은 작은 구멍이 빛을 통과시키는 핀홀입니다.**
+
+<TextbookFigure collection="pinhole-jpl-2 pinhole-jpl-3 pinhole-jpl-4" />
+
 2. [관찰 6단계](https://www.jpl.nasa.gov/edu/resources/project/how-to-make-a-pinhole-camera/#anchor_tryItOut)처럼 두 번째 종이를 바닥에 놓습니다. 태양을 등지고 포일 면이 위를 향하도록 첫 번째 종이를 듭니다. 구멍에는 햇빛이 닿게 하고 아래쪽 종이는 그늘에 두면 상이 더 뚜렷합니다.
+
+<TextbookFigure collection="pinhole-jpl-5 pinhole-jpl-0" />
+
 3. 두 종이의 기울기는 그대로 두고 위쪽 종이를 천천히 들어 올립니다. 아래쪽 종이에서 밝은 원의 지름이 커지는지 봅니다. 일식 때 달이 태양의 일부를 가리면 종이에도 그 부분이 가려진 모양이 나타납니다.
 4. [응용 7\~8단계](https://www.jpl.nasa.gov/edu/resources/project/how-to-make-a-pinhole-camera/#anchor_getCreative)처럼 포일에 구멍을 더 내거나 작은 구멍이 많은 채반을 써 봅니다. 구멍마다 태양의 상이 하나씩 생깁니다. 서로 겹치는 상이 있으면 두 종이를 가까이 옮겨 봅니다.
+
+<TextbookFigure number="pinhole-jpl-6" />
+
+**다른 모양의 관찰기**도 살펴보세요. JPL의 8단계에는 종이를 접어 상자형으로 만드는 SunRISE 관찰기도 나옵니다. 구멍과 상이 맺히는 면이 한 상자에 들어 있어 두 면 사이의 거리가 고정됩니다.
+
+<TextbookFigure number="pinhole-jpl-7" />
 
 ### 종이를 멀리 놓으면 왜 상이 커질까요?
 
@@ -400,6 +420,8 @@ $$
 따라서 $0.15d=0.3$에서 $d=2$를 구합니다.
 [YOLO 로봇 팔 수업](/lessons/yolo-robot-arm)에서도 물체의 높이가 이 마지막 조건을 제공합니다.
 
+<RobotSourceFigure id="ray" />
+
 ### 카메라 캘리브레이션
 
 $K$와 렌즈의 왜곡(lens distortion)은 카메라마다 다릅니다.
@@ -419,6 +441,8 @@ $\alpha_x = f m_x$에서 $f$는 길이로 잰 초점거리이고, $m_x$는 픽�
 렌즈의 왜곡은 선형식으로 쓸 수 없어서 $K$에 넣지 못합니다.
 그래서 많은 캘리브레이션 방법은 왜곡을 나타내는 값도 다른 내부 파라미터와 함께 추정합니다.
 문서가 소개하는 Zhang의 방법은 캘리브레이션 무늬를 적어도 세 장 찍어야 하고, 내부 파라미터 가운데 일부를 알면 두 장으로 줄일 수 있습니다.
+
+<RobotSourceFigure id="calibration" />
 
 ## 인터랙티브 실습 1: 핀홀 카메라
 
@@ -531,6 +555,8 @@ $$
 
 **식 읽기** 두 시선과 카메라 사이의 이동 벡터가 한 평면에 있어야 하므로 한 시선과 그 평면의 법선을 내적하면 0이 됩니다.
 
+<RobotSourceFigure id="stereo" />
+
 $E$는 $3\times3$ 행렬입니다. $Ex_{c_1}$은 $p$와 $Rx_{c_1}$에 모두 수직이므로 두 벡터의 합인 $x_{c_2}$에도 수직입니다.
 왼쪽의 $x_{c_2}^{\mathsf T}$를 곱하면 두 벡터에서 같은 자리끼리 곱해 더한 수 하나가 나옵니다. 수직이면 이 값은 0입니다.
 
@@ -548,6 +574,8 @@ $3\times3$ 행렬 $F$를 기초행렬이라고 합니다.
 $K_2^{-\mathsf T}$는 카메라 2의 $K_2$를 역행렬로 바꾼 뒤 전치한 $(K_2^{-1})^{\mathsf T}$입니다. 오른쪽의 $K_1^{-1}$과 함께 두 이미지의 픽셀 좌표를 각각 카메라 기준 방향으로 되돌립니다.
 [Foundations of Computer Vision](https://visionbook.mit.edu/3d_scene_understanding_stereo.html) 40.3.4절의 식 (40.3)\~(40.6)도 $E$를 이 수업과 같은 방향으로 유도합니다.
 CMU 16-385(2020년 봄)의 [12강 슬라이드](https://www.cs.cmu.edu/~16385/lectures/lecture12.pdf) 85쪽도 $F$를 같은 꼴로 유도합니다.
+
+<RobotSourceFigure id="epipolar" />
 
 ### 에피폴라 선
 

@@ -272,6 +272,8 @@ $$
 
 실습 2의 식입니다. 곡선을 각속도 대신 기울기로 다시 쓰는 이 과정을 **르장드르 변환**(Legendre transform)이라고 합니다. [MIT 8.223의 15강 4\~7쪽](https://ocw.mit.edu/courses/8-223-classical-mechanics-ii-january-iap-2017/09ab68ae8e7987debc025892e00c0f1f_MIT8_223IAP17_Lec15.pdf#page=4)이 같은 그림으로 설명합니다. joint가 여러 개인 팔에서는 $ml^2$ 자리에 관성행렬이 들어가 $p=M(\theta)\dot\theta$가 됩니다.
 
+<ControlSourceFigure id="legendre" />
+
 ### 에너지가 변하지 않는 이유
 
 60°를 운동량 2로 지나는 진자를 봅시다. 각도 쪽 변화율은 $\partial\mathcal H/\partial\theta=9.81\sin60^\circ\approx8.50$이고, 운동량 쪽 변화율은 $\partial\mathcal H/\partial p=2$입니다. 해밀턴 방정식에 따르면 $\dot\theta=2$, $\dot p=-8.50$입니다. 에너지가 1초에 변하는 양은 각 방향의 변화율에 그 방향의 속도를 곱해 더한 값입니다.
@@ -323,6 +325,8 @@ $$
 각도에 대해 고르게 평균한 운동량이 4.9입니다. 지도에서 도는 링크의 곡선은 이 높이의 위아래를 오르내립니다. 맨 위 근처에서는 2.62까지 느려지고 아래에서는 6.73까지 빨라집니다.
 
 [Modern Robotics 422쪽](https://hades.mech.northwestern.edu/images/7/7f/MR.pdf#page=440)의 식 (11.21)도 마찰이 있는 joint 하나를 같은 방법으로 적습니다. 교재는 각도를 수평에서 재므로 중력의 항에 $\cos\theta$가 들어 있습니다.
+
+<ControlSourceFigure id="gravity" />
 
 <details>
 <summary>30°에서는 흔들리며 다가가고 150°에서는 떠나는 이유를 식으로 보기</summary>

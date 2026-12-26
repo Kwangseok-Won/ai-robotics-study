@@ -43,6 +43,8 @@ description: 강에 박은 말뚝과 떠내려가는 로봇의 기록을 비교�
 
 흐름은 하나이고 읽는 방법이 둘입니다. 그래서 로봇이 말뚝 옆을 지나는 순간에는 두 값이 같습니다. [영문 위키백과](https://en.wikipedia.org/w/index.php?title=Lagrangian_and_Eulerian_specification_of_the_flow_field&oldid=1392254987)는 두 관점을 강에 띄운 보트와 강둑에 앉은 사람에 빗댑니다. 정의와 실제 바다에서 비교한 이야기는 해양학자 Price가 쓴 [MIT 공개 강의 자료 9\~12쪽](https://ocw.mit.edu/courses/res-12-001-topics-in-fluid-dynamics-fall-2024/mitres_12_001_f24_essay1_pt1.pdf#page=9)에 나옵니다.
 
+<ControlSourceFigure id="tracer" />
+
 두 관점의 이름은 수학자 오일러와 라그랑주에게서 왔습니다. 두 방법을 모두 먼저 쓴 사람은 오일러입니다(위키백과의 History 절). 라그랑주 역학의 Lagrangian이나 그래프의 오일러 경로와는 사람의 이름만 같습니다. 차이는 [라그랑주 역학 수업](/lessons/lagrangian-mechanics#same-names)에 정리했습니다.
 
 ### 바다에서는 두 방법을 모두 씁니다
@@ -50,6 +52,8 @@ description: 강에 박은 말뚝과 떠내려가는 로봇의 기록을 비교�
 해류(ocean current)도 두 방법으로 잽니다. [미국 해양대기청(NOAA)의 설명](https://oceanservice.noaa.gov/education/tutorial_currents/06measure1.html)은 물에 실려 다니는 부표(buoy)로 재는 것을 Lagrangian measurement, 한자리에 묶어 둔 계측기로 재는 것을 Eulerian measurement라고 부릅니다. 이 글은 물이 지나는 길을 라그랑주가 처음 기술했다고 소개하지만, 그 방법도 오일러가 먼저 썼습니다.
 
 2022년 11월에는 떠다니는 부표 약 1300개가 전 세계 바다에서 위치와 수온을 보내고 있었습니다([Price의 글 28\~29쪽](https://ocw.mit.edu/courses/res-12-001-topics-in-fluid-dynamics-fall-2024/mitres_12_001_f24_essay1_pt1.pdf#page=28)). 약 3초짜리 [해류 계산 동영상](https://www2.whoi.edu/staff/jprice/wp-content/uploads/sites/199/2022/06/basinmovie.mp4)은 같은 바다를 두 방법으로 차례로 보여 줍니다. 자리를 지키는 검은 화살표가 먼저 나오고, 떠다니는 초록 점이 이어지고, 마지막에 둘이 겹칩니다.
+
+<ControlSourceFigure id="drifters" />
 
 두 기록은 표의 열부터 다릅니다. [NOAA의 부표 자료 형식](https://www.ndbc.noaa.gov/faq/measdes.shtml)을 보면 묶어 둔 부표의 기록에는 위치가 없습니다. 떠다니는 부표의 기록에는 줄마다 위도(`LAT`)와 경도(`LON`)가 있습니다. 무인 수상정(uncrewed surface vehicle)도 이 형식을 씁니다. 움직이는 로봇의 센서값을 저장할 때도 시각과 위치를 함께 적어야 합니다. 위치가 없으면 값이 시간 때문에 변했는지, 자리가 바뀌어서 변했는지 나중에 구별하지 못합니다.
 
@@ -59,6 +63,8 @@ description: 강에 박은 말뚝과 떠내려가는 로봇의 기록을 비교�
 0 m/s입니다. 로봇과 주위의 물이 같은 속도로 움직이므로, 로봇에서 보면 물이 멈춰 있습니다. 그래서 떠다니는 부표의 속도는 위치가 바뀐 양으로 구합니다.
 
 로봇이 스스로 달릴 때도 조심해야 합니다. 로봇에 단 풍속계(anemometer)는 로봇에서 본 바람의 속도를 잽니다. 그 자리에 부는 바람을 알려면 로봇의 속도를 더해야 합니다. [이동 로봇으로 가스가 새는 곳을 찾는 연구](https://arxiv.org/abs/2611.25067v1)의 10쪽 식 (39)가 이 덧셈입니다.
+
+<ControlSourceFigure id="rover" />
 
 </details>
 
@@ -129,6 +135,8 @@ description: 강에 박은 말뚝과 떠내려가는 로봇의 기록을 비교�
 
 [MIT 항공우주공학과의 강의 노트](https://ocw.mit.edu/courses/16-01-unified-engineering-i-ii-iii-iv-fall-2005-spring-2006/c37f038e7f899163071e1b9914a66f8d_f08_new_fall.pdf) 2쪽도 유적선을 연기 한 덩어리로, 유맥선을 굴뚝 연기로 설명합니다. 이 노트의 첫 문단은 세 줄을 모두 trajectory라고 부르는데, 한 조각이 실제로 지나온 궤적은 유적선 하나입니다.
 
+<ControlSourceFigure id="smoke" />
+
 ### 냄새를 따라가는 로봇
 
 가스가 새는 곳을 찾는 로봇은 냄새를 맡으면 바람을 거슬러 올라가는 방법을 자주 씁니다. 지금 바람을 거슬러 가는 길은 유선입니다. 그런데 로봇이 만난 연기는 유맥선 위에 있고, 굴뚝에서 그 자리까지 유적선을 따라 왔습니다. 바람이 일정하면 이 길들이 같으므로 굴뚝을 찾습니다. 바람의 방향이 변했으면 유선을 거슬러 가다가 굴뚝을 비껴가기 쉽습니다.
@@ -136,6 +144,8 @@ description: 강에 박은 말뚝과 떠내려가는 로봇의 기록을 비교�
 굴뚝을 찾으려면 연기가 온 파란 줄을 거꾸로 따라가야 합니다. 실습의 바람은 모든 자리에서 같으므로, 지난 15초의 바람 기록을 거꾸로 더하면 이 길이 나옵니다. 바람이 자리마다 다르면 한 자리의 기록만으로는 길을 구하지 못합니다.
 
 [가스가 새는 곳을 찾는 로봇의 2026년 논문](https://arxiv.org/abs/2611.25067v1) 2쪽은 장애물과 맴도는 공기 때문에 바람의 반대쪽이 틀린 길이 되는 경우를 듭니다. 실습에서는 장애물이 없는데도 바람의 방향이 변해서 같은 일이 생겼습니다.
+
+<ControlSourceFigure id="winds" />
 
 ## 실습 4. 카메라의 픽셀은 말뚝입니다
 
@@ -263,6 +273,8 @@ $$
 
 [Price의 글 36\~37쪽](https://ocw.mit.edu/courses/res-12-001-topics-in-fluid-dynamics-fall-2024/mitres_12_001_f24_essay1_pt1.pdf#page=36)이 이 식을 유도합니다. [MIT 강의 노트](https://ocw.mit.edu/courses/16-01-unified-engineering-i-ii-iii-iv-fall-2005-spring-2006/4151de0738c5f37b728c261a04fe743c_f10_fall.pdf)는 같은 식을 substantial derivative라고 부르고, 땅에 둔 압력 센서와 비행기에 단 압력 센서의 기록을 비교하며 시작합니다. 그 밖의 이름은 [영문 위키백과의 Material derivative](https://en.wikipedia.org/w/index.php?title=Material_derivative&oldid=1375981221)에 모여 있습니다.
 
+<ControlSourceFigure id="pressure" />
+
 ### 말뚝 옆을 지나는 로봇의 가속도
 
 $\varphi$에 물의 속도 $u$를 넣으면 물질 도함수는 로봇의 가속도입니다. 정상 유동이므로 $\partial u/\partial t=0$입니다. $u=4/(8-x)$를 $x$로 미분하면 $4/(8-x)^2$입니다. $x=2$ m를 넣습니다.
@@ -350,6 +362,8 @@ $$
 
 Modern Robotics는 강체의 움직임을 각속도 $\omega_s$와 속도 $v_s$로 나타내고, 둘을 묶어 공간 트위스트(spatial twist) $\mathcal V_s$라고 부릅니다. $v_s$를 로봇의 속도로 오해하기 쉽지만, $v_s$는 이 말뚝의 값입니다. [99쪽](https://hades.mech.northwestern.edu/images/7/7f/MR.pdf#page=117)의 설명도 같습니다. 움직이는 물체가 한없이 크다고 상상하면, $v_s$는 지금 고정 좌표계의 원점에 있는 그 물체 위의 점이 움직이는 속도입니다. 회전축까지의 거리가 $d$이면 크기는 $|\omega_s|\,d$입니다. 8 m에서는 $0.5\times8=4.0$ m/s입니다. 트위스트(twist)를 처음 배운다면 [3.3.2절의 강의 영상](https://modernrobotics.northwestern.edu/nu-gm-book-resource/3-3-2-twists-part-1-of-2/)을 먼저 보세요.
 
+<ControlSourceFigure id="twist" />
+
 <details>
 <summary>교재의 자동차로 계산하기</summary>
 
@@ -370,6 +384,8 @@ $$
 **식 읽기** 이번에는 축에서 실제 점까지의 벡터를 씁니다. 같은 각속도라도 점의 위치에 따라 속도가 달라집니다.
 
 교재의 물체 트위스트(body twist)에 나오는 $v_b=(2.8,\,4,\,0)$은 이 $\dot p$를 자동차의 축으로 다시 쓴 값입니다. 좌표계를 바꾸는 일과 관점을 바꾸는 일은 다릅니다. 오일러 관점과 라그랑주 관점은 어느 좌표계에서나 씁니다.
+
+<ControlSourceFigure id="car" />
 
 </details>
 

@@ -52,6 +52,8 @@ $$
 
 보상의 빈틈을 이용해 점수만 높이는 일을 보상 해킹(reward hacking)이라고 합니다. 사람이 하는 일에서도 볼 수 있습니다. 평가 점수가 목표가 되면 그 점수로는 더 이상 제대로 평가하기 어렵습니다. 이것을 [굿하트의 법칙(Goodhart's law)](https://en.wikipedia.org/w/index.php?title=Goodhart%27s_law&oldid=1391210554)이라고 합니다.
 
+<ControlSourceFigure id="grasp" />
+
 ## 실습 2. 목적지 옆에서 원을 그리는 로봇
 
 그렇다면 목적지에 도착했을 때만 점수를 주면 될까요? 정직한 보상이지만 배우기 어렵습니다. 우연히 도착할 때까지 로봇은 무엇을 잘했는지 알 수 없습니다. 이런 보상을 [희소 보상(sparse reward)](https://ttlab.hopto.org/blog/ai-papers/2026-06-29-imitation-vs-reinforcement-learning-robots)이라고 합니다. 그래서 목적지에 가까워질 때마다 점수를 조금씩 더 주기도 합니다. 이 방법의 이름은 reward shaping입니다. 이 수업에서는 이렇게 더 주는 점수를 **도움 점수**라고 부르겠습니다.

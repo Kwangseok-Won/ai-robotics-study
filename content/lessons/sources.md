@@ -32,6 +32,8 @@ description: 수업을 만들 때 참고한 사이트를 도메인별로 모으�
 수업에서 인용한 그림은 해당 설명 옆에 있습니다. **수업용으로 다시 그린 그림**에는 원문의 개념을 설명하는 새 예시를 썼습니다. 그림에 쓰인 물체, 색, 좌표와 수치는 원문과 다를 수 있습니다. C-Space, 카메라 투영, 포텐셜 함수는 **3D로 살펴보기**를 눌러 시점을 바꿀 수 있습니다.
 그림 아래의 링크로 원문을 확인할 수 있습니다. 그림을 다른 자료에 다시 실을 때는 다음 조건을 살펴보십시오.
 
+- [오일러 경로 수업](/lessons/eulerian-path)의 [엔코더 사진](https://commons.wikimedia.org/wiki/File:Gray_code_rotary_encoder_13-track_opened.jpg)은 Mike1024가 촬영하고 Dicklyon이 명암을 조정한 퍼블릭 도메인 자료입니다. [쾨니히스베르크의 다리 지도](https://commons.wikimedia.org/wiki/File:Bridges_of_Konigsberg.png)는 Twotwos의 자료이며 [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/)을 따릅니다.
+- [3Blue1Brown의 The determinant 중 Two Dimensions](https://www.3blue1brown.com/lessons/determinant/#two-dimensions)는 단위 정사각형이 어떻게 변하는지 보여 줍니다. [행렬식 수업](/lessons/determinant-gradient)에서는 넓이를 좌표로 다시 계산해 그렸습니다.
 - [Modern Robotics 공개본 첫 쪽](https://hades.mech.northwestern.edu/images/7/7f/MR.pdf#page=1)은 서지 정보를 갖춰 인용하면 저자의 원본 그림을 다시 쓸 수 있다고 밝힙니다. 공개본 전체의 재배포는 제한합니다. 표 2.2의 네 가지 C-Space는 직접 그렸습니다.
 - [Foundations of Computer Vision 저작권 안내](https://visionbook.mit.edu/copyright.html)는 교재 전체에 CC BY-NC-ND 4.0을 적용합니다. 저자가 별도 허락을 받아 실은 자료는 적용 대상에서 제외합니다.
 - [NASA의 이미지 사용 안내](https://www.nasa.gov/nasa-brand-center/images-and-media/)는 교과서와 웹 페이지에 NASA의 이미지를 쓸 수 있고, 출처를 NASA로 밝히라고 적습니다. [어안렌즈 수업](/lessons/fisheye-lens)의 화성 사진은 이 조건으로 실었습니다. 원본 JPEG를 WebP로 바꿨습니다.
@@ -168,7 +170,7 @@ description: 수업을 만들 때 참고한 사이트를 도메인별로 모으�
 - [센서 각도 수업](/lessons/sensor-angles)은 2017년판 6장 머리말의 atan2(219쪽), 회전각을 arccos으로 구하는 [88쪽](https://hades.mech.northwestern.edu/images/7/7f/MR.pdf#page=106)의 식, 172쪽 식 (5.1)의 자코비안을 씁니다. 88쪽의 식은 맞습니다. 단정밀도로 계산하면 0 다음으로 작은 회전각이 0.0198°라는 한계를 수업에서 덧붙였습니다.
 - [대원 수업](/lessons/great-circle)은 2017년판 식 (3.23)(75쪽), 식 (3.53)과 (3.54)(86쪽), 부록 B의 식 (B.9)(581쪽)와 식 (B.15)(582쪽)로 두 번의 회전을 한 번으로 합칩니다. 같은 부록에 오식이 둘 있습니다. 두 판에 모두 있고 두 정오표에는 없습니다. [581쪽](https://hades.mech.northwestern.edu/images/7/7f/MR.pdf#page=599) 식 (B.11)의 "r21 − 212"는 $r_{21}-r_{12}$이고, 582쪽 식 (B.13)에서 $Q$의 오른쪽 위에 있는 "q2 + ip3"는 $q_2+iq_3$입니다.
 - [진동 수업](/lessons/vibration)은 2017년판 [11.2.1절 406쪽](https://hades.mech.northwestern.edu/images/7/7f/MR.pdf#page=424)의 오버슈트와 정착시간, 11.2.2.2절 410\~413쪽의 식 (11.8)과 세 가지 풀이, 11.4.1.1절 423\~424쪽의 식 (11.25)와 (11.26), 453쪽의 연습문제 11.3을 씁니다. 떨림이 둘인 팔과 명령을 나누는 방법은 교재에 없어서 아래 자료로 채웠습니다.
-- [열과 파동 수업](/lessons/heat-and-waves)은 2017년판 [8.9.1절 306쪽](https://hades.mech.northwestern.edu/images/7/7f/MR.pdf#page=324)에서 모터의 권선이 내는 열 $I^2R$과 연속 토크의 한계를 가져왔습니다. 음속 $331.5+0.6T$ m/s는 같은 사이트의 메카트로닉스 위키에 있는 [Ultrasonic ranging](https://hades.mech.northwestern.edu/index.php?title=Ultrasonic_ranging&oldid=10779)의 식입니다. 0\~40 °C에서 제곱근 식과 0.1 % 안에서 같습니다. 2026년 12월 23일에 끝까지 읽었습니다.
+- [열과 파동 수업](/lessons/heat-and-waves)은 2017년판 [8.9.1절 306쪽](https://hades.mech.northwestern.edu/images/7/7f/MR.pdf#page=324)에서 모터의 권선이 내는 열 $I^2R$과 연속 토크의 한계를 가져왔습니다. [309쪽의 모터 작동 영역](https://hades.mech.northwestern.edu/images/7/7f/MR.pdf#page=327)을 발췌했습니다. 원문 설명에서 두 영역의 명암이 뒤바뀌었습니다. [2017년판 정오표](https://hades.mech.northwestern.edu/index.php/Modern_Robotics_Errata,_First_Edition_Version_1)에 따라 연한 회색은 잠시 쓸 수 있는 범위, 가운데 진한 회색은 연속 운전이 가능한 범위로 읽습니다. 음속 $331.5+0.6T$ m/s는 같은 사이트의 메카트로닉스 위키에 있는 [Ultrasonic ranging](https://hades.mech.northwestern.edu/index.php?title=Ultrasonic_ranging&oldid=10779)의 식입니다. 0\~40 °C에서 제곱근 식과 0.1 % 안에서 같습니다. 2026년 12월 23일에 끝까지 읽었습니다.
 
 - 선행지식: 위키의 Prerequisites 절에 교재를 읽는 데 필요한 배경 지식이 있습니다. 위키는 선형대수 복습 부록(Modern Robotics Linear Algebra Review)도 함께 제공합니다.
 - Deep Learning 교재: 쪽수는 deeplearningbook.org 웹판(HTML)에 찍힌 쪽 번호입니다. 2026년 12월 5일에 1장, 9장, 12장을 받아 쪽 번호를 확인했습니다. 9장은 326\~366쪽, 12장은 438\~481쪽이고, 12.2절(Computer Vision)은 447쪽에서 시작합니다. 수업 1의 더 읽을거리에 그림 1.2(6쪽)를 넣었습니다. 9.1절(328쪽)은 아래 위키백과 Feature (computer vision) 문서의 메모에서 인용합니다. 아래 참고만 하는 자료의 설명을 대조할 때도 이 교재를 썼습니다. 같은 곳의 PDF 인쇄본 쪽은 아래 표에 있습니다.
@@ -659,7 +661,7 @@ Gilbert Strang과 Edwin Herman의 _Calculus Volume 3_에서 원통좌표와 구�
 
 ### MuJoCo MPC와 Predictive Sampling
 
-- Taylor Howell, Nimrod Gileadi, Saran Tunyasuvunakool, Kevin Zakka, Tom Erez, Yuval Tassa, [Predictive Sampling: Real-time Behaviour Synthesis with MuJoCo](https://arxiv.org/abs/2212.00541), 2022년. [v2](https://arxiv.org/pdf/2212.00541v2)의 알고리즘 1, 4, 5를 대조했습니다. [보간 그래프](/lessons/mujoco-mpc#interpolation), [Walker 화면](/lessons/mujoco-mpc#mjpc-gui), [세 가지 동작](/lessons/mujoco-mpc#quadruped)은 © 2022 DeepMind, [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/)입니다. 각각 PDF 5쪽, 8쪽, 9쪽에서 해당 부분을 PNG로 발췌했습니다.
+- Taylor Howell, Nimrod Gileadi, Saran Tunyasuvunakool, Kevin Zakka, Tom Erez, Yuval Tassa, [Predictive Sampling: Real-time Behaviour Synthesis with MuJoCo](https://arxiv.org/abs/2212.00541), 2022년. [v2](https://arxiv.org/pdf/2212.00541v2)의 알고리즘 1, 4, 5를 대조했습니다. [위험 민감도 그래프](https://arxiv.org/pdf/2212.00541v2#page=4), [보간 그래프](/lessons/mujoco-mpc#interpolation), [Walker 화면](/lessons/mujoco-mpc#mjpc-gui), [세 가지 동작](/lessons/mujoco-mpc#quadruped)은 © 2022 DeepMind, [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/)입니다. 각각 PDF 4쪽, 5쪽, 8쪽, 9쪽에서 해당 부분을 PNG로 발췌했습니다.
 - [Google DeepMind의 MuJoCo MPC](https://github.com/google-deepmind/mujoco_mpc) 중 [ParticleFixed 설정](https://github.com/google-deepmind/mujoco_mpc/blob/ff572a21e7c2bf9fda62e1862a758da7e9a8719b/mjpc/tasks/particle/task.xml)과 [샘플링 코드](https://github.com/google-deepmind/mujoco_mpc/blob/ff572a21e7c2bf9fda62e1862a758da7e9a8719b/mjpc/planners/sampling/planner.cc)를 참고했습니다. [실습](/lessons/mujoco-mpc#push)은 직선 레일과 고정된 난수열로 새로 계산했습니다. 공식 프로그램과 시간 간격, 비용을 계산하는 시점, 위험 민감도가 다릅니다.
 
 ### MIT Cheetah 3와 접촉 힘
@@ -778,7 +780,7 @@ Taylor Howell, Nimrod Gileadi, Saran Tunyasuvunakool, Kevin Zakka, Tom Erez, Yuv
   - 이름이 다른 곳: 470쪽의 shaping은 쉬운 문제에서 어려운 문제로 보상을 차례로 바꾸는 방법입니다. Ng 외의 reward shaping은 처음부터 끝까지 같은 점수를 더하는 방법입니다.
 - Dario Amodei 외, [Concrete Problems in AI Safety](https://arxiv.org/abs/1606.06565v2), arXiv:1606.06565v2. 29쪽 가운데 2\~4쪽과 4절(7\~11쪽)을 읽었습니다. 7쪽의 청소 로봇과 10쪽의 여러 보상 함께 쓰기를 썼습니다.
   - 표현의 출처: 8쪽이 굿하트의 법칙으로 인용한 문장은 굿하트가 1975년에 쓴 문장이 아닙니다. 위키백과에 따르면 널리 알려진 표현은 1997년에 Marilyn Strathern이 Keith Hoskin의 글을 인용하며 정리한 문장입니다.
-- Ivaylo Popov 외, [Data-efficient Deep Reinforcement Learning for Dexterous Manipulation](https://arxiv.org/abs/1704.03073v1), arXiv:1704.03073v1. 12쪽 가운데 1, 6, 7쪽을 읽었습니다. 7쪽의 표 1과 보상을 정하다 겪은 실패를 썼습니다.
+- Ivaylo Popov 외, [Data-efficient Deep Reinforcement Learning for Dexterous Manipulation](https://arxiv.org/abs/1704.03073v1), arXiv:1704.03073v1. 12쪽 가운데 1, 6, 7쪽을 읽었습니다. 7쪽의 표 1과 보상을 정하다 겪은 실패를 썼습니다. [보상 설계 수업](/lessons/reward-design)에서는 표에서 다가가기, 들어 올리기, 쌓기의 보상을 따로 뽑아 그렸습니다.
 - OpenAI 외, [Solving Rubik's Cube with a Robot Hand](https://arxiv.org/abs/1910.07113v1), arXiv:1910.07113v1. LaTeX 원본으로 51쪽을 부록까지 읽었습니다. 이 수업에는 14쪽의 보상 세 가지와 44쪽 표 14의 할인율 0.998을 썼습니다.
 - 영문 위키백과의 Reward hacking과 Goodhart's law를 끝까지 읽었습니다. 읽은 판은 위의 표에 있습니다. 자전거가 그린 원의 반지름과 법칙의 이름에 썼습니다.
 - [TT Lab 블로그의 글](https://ttlab.hopto.org/blog/ai-papers/2026-06-29-imitation-vs-reinforcement-learning-robots): 로봇의 모방학습과 강화학습을 다룬 2026년 6월 29일 글을 끝까지 읽었습니다. 희소 보상과 보상 해킹의 한국어 표기, 희소 보상으로 배우기 어려운 까닭에 썼습니다.
@@ -859,7 +861,7 @@ Taylor Howell, Nimrod Gileadi, Saran Tunyasuvunakool, Kevin Zakka, Tom Erez, Yuv
 - 영문 위키백과 [Model-free](https://en.wikipedia.org/w/index.php?title=Model-free_%28reinforcement_learning%29&oldid=1378653993)와 [Temporal difference learning](https://en.wikipedia.org/w/index.php?title=Temporal_difference_learning&oldid=1388737963#Mathematical_formulation)에서 전이 확률을 몰라도 한 걸음의 보상과 다음 상태의 추정값으로 현재 상태의 가치를 갱신하는 과정을 확인했습니다.
 - [Policy gradient method](https://en.wikipedia.org/w/index.php?title=Policy_gradient_method&oldid=1390804798#Actor-critic_methods)에서 같은 상태의 행동 가치와 상태 가치의 차이를 확인했습니다. [Proximal policy optimization](https://en.wikipedia.org/w/index.php?title=Proximal_policy_optimization&oldid=1390804792#PPO_objective_function)의 History 절은 정책 경사를 잘라 낸다고 설명합니다. 원 논문 식 (7)에서는 확률비를 제한한 항과 원래 항 중 작은 값을 택합니다. 새 행동 확률이 정해진 범위에 머문다는 보장은 없습니다.
 - Sutton과 Barto, _Reinforcement Learning: An Introduction_, MIT Press, 2018년 2판입니다. 카네기 멜런 대학교의 원본 주소가 HTTP 503을 반환해 [보상 수업](/lessons/reward-design)과 같은 웹 보관소의 PDF를 읽었습니다. [120쪽 식 (6.2)와 121쪽 식 (6.5)](https://web.archive.org/web/20250106205433if_/https://www.andrew.cmu.edu/course/10-703/textbook/BartoSutton.pdf#page=142)는 TD(0)와 TD 오차를 설명합니다. [329쪽 식 (13.9)부터 (13.11)과 330쪽의 절차](https://web.archive.org/web/20250106205433if_/https://www.andrew.cmu.edu/course/10-703/textbook/BartoSutton.pdf#page=351)는 행동과 무관한 기준선을 빼도 갱신량의 기댓값이 같은 이유를 보여 줍니다.
-- Schulman 외, [Proximal Policy Optimization Algorithms](https://arxiv.org/abs/1707.06347), arXiv:1707.06347v2, 2017년입니다. [2쪽 식 (1)](https://arxiv.org/pdf/1707.06347v2#page=2)의 정책 경사와 [3쪽 식 (7)과 그림 1](https://arxiv.org/pdf/1707.06347v2#page=3)의 확률비를 갈림길 예로 다시 계산했습니다. [5쪽 알고리즘 1](https://arxiv.org/pdf/1707.06347v2#page=5)은 한 번 모은 자료로 여러 차례 학습한 뒤 기준 정책을 바꿉니다. 같은 쪽 식 (10), (11)에서 마지막 보상과 마지막 TD 오차에 붙은 지수는 $T-t+1$로 인쇄돼 있습니다. $t$부터 $T-1$까지 각 항의 지수를 0부터 세면 마지막은 $T-1-t$입니다.
+- Schulman 외, [Proximal Policy Optimization Algorithms](https://arxiv.org/abs/1707.06347), arXiv:1707.06347v2, 2017년입니다. [2쪽 식 (1)](https://arxiv.org/pdf/1707.06347v2#page=2)의 정책 경사와 [3쪽 식 (7)과 확률비 그래프](https://arxiv.org/pdf/1707.06347v2#page=3)의 확률비를 갈림길 예로 다시 계산했습니다. [4쪽의 목적함수 비교](https://arxiv.org/pdf/1707.06347v2#page=4)도 같은 두 배송 기록으로 계산했습니다. [6쪽 표 1](https://arxiv.org/pdf/1707.06347v2#page=6)의 첫 네 행은 원래 실험의 평균 점수로 막대그래프를 그렸습니다. [5쪽 알고리즘 1](https://arxiv.org/pdf/1707.06347v2#page=5)은 한 번 모은 자료로 여러 차례 학습한 뒤 기준 정책을 바꿉니다. 같은 쪽 식 (10), (11)에서 마지막 보상과 마지막 TD 오차에 붙은 지수는 $T-t+1$로 인쇄돼 있습니다. $t$부터 $T-1$까지 각 항의 지수를 0부터 세면 마지막은 $T-1-t$입니다.
 
 ### ORB-SLAM의 세대별 차이와 영상 대응
 
@@ -919,7 +921,7 @@ Taylor Howell, Nimrod Gileadi, Saran Tunyasuvunakool, Kevin Zakka, Tom Erez, Yuv
 
 ### www.ri.cmu.edu
 
-Carnegie Mellon University의 Robotics Institute입니다. 두 보고서를 2026년 12월 22일에 curl로 받아 읽었습니다. 라이선스가 적혀 있지 않아 그림은 옮기지 않고 링크만 합니다. PDF의 쪽 번호는 Coulter가 인쇄된 쪽보다 6쪽, Snider가 7쪽 많습니다.
+Carnegie Mellon University의 Robotics Institute입니다. 두 보고서를 2026년 12월 22일에 curl로 받아 읽었습니다. 추종 경로는 수업의 좌표와 길이로 다시 그렸습니다. PDF의 쪽 번호는 Coulter가 인쇄된 쪽보다 6쪽, Snider가 7쪽 많습니다.
 
 - R. Craig Coulter, [Implementation of the Pure Pursuit Path Tracking Algorithm](https://www.ri.cmu.edu/pub_files/pub3/coulter_r_craig_1992_1/coulter_r_craig_1992_1.pdf), CMU-RI-TR-92-01, 1992. 끝까지 읽었습니다. [Autoware 수업](/lessons/autoware)에서 원의 반지름을 구하는 과정(4\~6쪽)과 전방주시거리의 영향(8쪽), 미끄러짐과 조향 지연이라는 두 한계(9쪽)를 썼습니다. 보고서의 좌표는 옆이 $x$, 앞이 $y$입니다.
 - Jarrod M. Snider, [Automatic Steering Methods for Autonomous Automobile Path Tracking](https://www.ri.cmu.edu/pub_files/2009/2/Automatic_Steering_Methods_for_Autonomous_Automobile_Path_Tracking.pdf), CMU-RI-TR-09-08, 2009. 자전거 모델과 Pure Pursuit(8\~13쪽), 다른 방법과의 비교(66쪽)를 읽었습니다. 식 (3)과 식 (4)를 이어 쓰면 수업의 조향각 식이 됩니다.
@@ -988,7 +990,7 @@ MIT OpenCourseWare입니다.
 16.323 Principles of Optimal Control은 [LQR과 MPC 보충 수업](/lessons/lqr-mpc)에 썼습니다.
 
 - Jonathan P. How의 2008년 봄 [16강 Model Predictive Control](https://ocw.mit.edu/courses/16-323-principles-of-optimal-control-spring-2008/resources/lec16/)에서 [강의 노트 PDF](https://ocw.mit.edu/courses/16-323-principles-of-optimal-control-spring-2008/d8ed0f43c8fbb7a6ee462942cd1fc511_lec16.pdf) 13쪽을 curl로 받아 pdftotext로 읽고 식을 원본과 대조했습니다.
-- PDF 3쪽(16-1)은 모델 오차나 외란(disturbance)에 대응하려고 첫 입력을 적용한 뒤 새 상태에서 다시 계획합니다. 11쪽(16-9)은 예측과 실제가 일치하고 끝 상태와 끝 입력이 모두 0인 경우를 다룹니다. 남은 계획 뒤에 입력 0을 하나 붙이면 다음 시점에도 제약을 만족하는 계획이 생깁니다.
+- PDF 3쪽(16-1)은 모델 오차나 외란(disturbance)에 대응하려고 첫 입력을 적용한 뒤 새 상태에서 다시 계획합니다. 이 페이지 아래쪽의 입력과 출력 그래프는 MIT OpenCourseWare가 Bo Wahlberg의 설명을 바탕으로 그렸습니다. 수업에서는 이 그래프를 PNG로 발췌했습니다. [CC BY-NC-SA 4.0](https://creativecommons.org/licenses/by-nc-sa/4.0/)을 적용했습니다. 11쪽(16-9)은 예측과 실제가 일치하고 끝 상태와 끝 입력이 모두 0인 경우를 다룹니다. 남은 계획 뒤에 입력 0을 하나 붙이면 다음 시점에도 제약을 만족하는 계획이 생깁니다.
 - PDF 5\~6쪽은 비용에 $j=N$의 입력까지 넣지만 7\~8쪽의 입력 벡터는 $j=N-1$에서 끝납니다. 수업은 입력을 $N$개 쓰고 끝 비용을 따로 더합니다.
 
 - Alan H. Guth의 MIT 8.286 The Early Universe, 2013년 가을 [10강 Introduction to Non-Euclidean Spaces](https://ocw.mit.edu/courses/8-286-the-early-universe-fall-2013/resources/lecture-10-introduction-to-non-euclidean-spaces/)입니다. 2013년 10월 10일 강의입니다. 2026년 12월 17일(UTC)에 curl로 강의 페이지, [영어 대본](https://ocw.mit.edu/courses/8-286-the-early-universe-fall-2013/a5797d0353558704dd159fea99440aae_YfbXB_MSkSY.pdf) 30쪽, [슬라이드](https://ocw.mit.edu/courses/8-286-the-early-universe-fall-2013/2e8c1c73e91550dada56fff1f3c30e79_MIT8_286F13_lec10.pdf) 8쪽과 [자막](https://ocw.mit.edu/courses/8-286-the-early-universe-fall-2013/c79f1c6944e7520ebeed36be3a862582_YfbXB_MSkSY.vtt)을 받았습니다. pdftotext로 대본을 끝까지 읽고 pdftoppm으로 슬라이드의 그림과 식을 확인했습니다. 아래 번호는 슬라이드 오른쪽 아래의 빨간 번호입니다.
@@ -1010,7 +1012,7 @@ MIT OpenCourseWare입니다.
 
   - 우주 팽창을 설명한 5번(PDF 2쪽)에서 $\sinh$와 $\cosh$를 “hypergeometric functions”라고 적었습니다. 표준 명칭은 쌍곡함수(hyperbolic functions)입니다.
 - 강의: [8.223 Classical Mechanics II](https://ocw.mit.edu/courses/8-223-classical-mechanics-ii-january-iap-2017/), 2017년 1월(IAP). 강사는 Matthew Evans입니다. 수업을 들은 학생들이 강의 노트를 옮겨 적었습니다. [15강 Introduction to Hamiltonian Mechanics](https://ocw.mit.edu/courses/8-223-classical-mechanics-ii-january-iap-2017/09ab68ae8e7987debc025892e00c0f1f_MIT8_223IAP17_Lec15.pdf) PDF 11쪽을 2026년 12월 22일에 모두 읽고 쪽 그림과 대조했습니다. 라이선스는 CC BY-NC-SA 4.0입니다.
-- [해밀턴 역학 수업](/lessons/hamiltonian-mechanics)에서는 4\~7쪽의 르장드르 변환과, Hamiltonian이 에너지와 달라지는 7쪽의 회전 좌표계를 사용합니다.
+- [해밀턴 역학 수업](/lessons/hamiltonian-mechanics)에서는 4\~7쪽의 르장드르 변환과, Hamiltonian이 에너지와 달라지는 7쪽의 회전 좌표계를 사용합니다. 5쪽에서 접선의 절편을 구하는 그림을 PNG로 발췌했습니다.
   - 4쪽은 르장드르 변환이 $x$의 함수라고 적었습니다. 5, 6쪽처럼 기울기 $s$의 함수로 읽어야 합니다. 8쪽의 "The differential on the right is the Hamiltonian"은 바로 위 식의 왼쪽을 가리킵니다.
 - 강의: [18.013A Calculus with Applications](https://ocw.mit.edu/courses/18-013a-calculus-with-applications-spring-2005/), 2005년 봄, Daniel Kleitman. 온라인 교재 [16.3절](https://ocw.mit.edu/ans7870/18/18.013a/textbook/HTML/chapter16/section03.html)과 앞뒤 절을 읽었습니다. 질점의 Hamiltonian을 짧게 정리한 글입니다. 16.2절 스프링 포텐셜의 둘째 식에는 필요 없는 음의 부호가 붙어 있습니다. 첫 식의 $k(x-x_e)^2/2$가 맞습니다. 강의 페이지의 라이선스는 CC BY-NC-SA 4.0입니다.
 - 강의: [6.890 Algorithmic Lower Bounds: Fun with Hardness Proofs](https://ocw.mit.edu/courses/6-890-algorithmic-lower-bounds-fun-with-hardness-proofs-fall-2014/), 2014년 가을. 강사는 Erik Demaine입니다. [8강 필기 노트](https://ocw.mit.edu/courses/6-890-algorithmic-lower-bounds-fun-with-hardness-proofs-fall-2014/55dbe5108d9e5b469c85fac88eb27419_MIT6_890F14_Lec8.pdf) 10쪽을 2026년 12월 22일에 curl로 받아 끝까지 읽었습니다. [순찰 길 수업](/lessons/eulerian-path)의 MuJoCo 실습에서 9쪽의 꺾는 횟수가 가장 적은 길로 깎는 문제(minimum-turn milling)를 소개합니다. 라이선스는 CC BY-NC-SA 4.0입니다. 인용한 쪽에서는 틀린 곳을 찾지 못했습니다.
@@ -1020,10 +1022,10 @@ MIT OpenCourseWare입니다.
 
 - RES.12-001 Topics in Fluid Dynamics, 2024년 가을. James F. Price(Woods Hole Oceanographic Institution)의 [Lagrangian and Eulerian Representations of Fluid Flow, Part 1](https://ocw.mit.edu/courses/res-12-001-topics-in-fluid-dynamics-fall-2024/mitres_12_001_f24_essay1_pt1.pdf)입니다. 2006년 6월에 쓰고 2023년 8월에 고친 글이고, 84쪽을 글과 쪽 그림으로 끝까지 읽었습니다.
   - 쓴 곳: 9\~12쪽의 두 관점, 11쪽 식 (4), 12쪽 각주 9(두 방법을 모두 오일러가 먼저 썼다는 설명), 27\~31쪽의 떠다니는 부표, 28쪽 각주 18(수심 15 m의 drogue), 36\~37쪽의 물질 도함수입니다.
-  - 이용 조건: 17쪽은 CC BY-NC-SA라고 씁니다. 4쪽은 public domain이라는 말을 함께 써서 서로 맞지 않습니다. CC BY-NC-SA로 다루고 그림은 옮기지 않았습니다.
+  - 이용 조건: 17쪽은 CC BY-NC-SA라고 씁니다. 4쪽은 public domain이라는 말을 함께 써서 서로 맞지 않습니다. [MIT OCW 이용 조건](https://ocw.mit.edu/terms/)에 따라 [10쪽의 입자 49개와 고정된 상자](https://ocw.mit.edu/courses/res-12-001-topics-in-fluid-dynamics-fall-2024/mitres_12_001_f24_essay1_pt1.pdf#page=10)와 [31쪽의 북대서양 부표와 평균 해류 지도](https://ocw.mit.edu/courses/res-12-001-topics-in-fluid-dynamics-fall-2024/mitres_12_001_f24_essay1_pt1.pdf#page=31)를 PNG로 발췌하고 [CC BY-NC-SA 4.0](https://creativecommons.org/licenses/by-nc-sa/4.0/)을 적용했습니다. 31쪽은 두 지도를 저자가 직접 그렸다고 밝힙니다.
   - 틀린 곳: 34쪽 식 (26)과 41쪽 식 (48)의 $u=U_o+x(1+2t)^{-1}$은 $U_o=0$일 때만 맞습니다. $U_o$가 있으면 $x$ 자리에 $x-U_ot$를 넣어야 합니다. 65쪽 식 (116), (117)의 $\exp(t)$는 $\exp(-t)$입니다. 53쪽 식 (85)의 열전도 항은 부호가 반대입니다. 52쪽은 물의 동점성계수를 $10^{-4}$ m²/s로 적었는데 73쪽 표의 값으로 계산하면 약 $10^{-6}$ m²/s입니다. 11쪽은 물질 도함수를 3.5절에서 다룬다고 쓰지만 3.2절에 있습니다. 수업에는 이 식들을 쓰지 않았습니다.
 - 16.01 Unified Engineering, 2005년 가을. Mark Drela의 Fluids 강의 노트 [8](https://ocw.mit.edu/courses/16-01-unified-engineering-i-ii-iii-iv-fall-2005-spring-2006/c37f038e7f899163071e1b9914a66f8d_f08_new_fall.pdf)과 [10](https://ocw.mit.edu/courses/16-01-unified-engineering-i-ii-iii-iv-fall-2005-spring-2006/4151de0738c5f37b728c261a04fe743c_f10_fall.pdf)입니다. 각 3쪽이고 그림까지 끝까지 읽었습니다. 이용 조건은 CC BY-NC-SA 4.0입니다.
-  - 쓴 곳: 강의 노트 8의 2쪽은 유적선을 연기 한 덩어리로, 유맥선을 굴뚝 연기로 설명합니다. 강의 노트 10은 움직이는 센서의 기록에서 물질 도함수를 유도합니다.
+  - 쓴 곳: 강의 노트 8의 2쪽은 유적선을 연기 한 덩어리로, 유맥선을 굴뚝 연기로 설명합니다. 강의 노트 10은 움직이는 센서의 기록에서 물질 도함수를 유도합니다. 노트 8의 3쪽에서 굴뚝 연기와 유선을 비교하는 그림을, 노트 10의 1쪽에서 비행기와 지상 압력계의 기록을 비교하는 그림을 PNG로 발췌했습니다.
   - 틀린 곳: 강의 노트 8의 1쪽은 유선, 유적선, 유맥선을 모두 trajectory라고 부릅니다. 한 조각이 지나온 궤적은 유적선뿐입니다. 이 내용은 수업 본문에 적었습니다.
 
 [진동 수업](/lessons/vibration)에 강의 하나를 썼습니다.
@@ -1277,7 +1279,7 @@ University of Illinois Urbana-Champaign의 Svetlana Lazebnik이 강의 자료를
 
 ### www.jpl.nasa.gov
 
-- NASA Jet Propulsion Laboratory, [How to Make a Pinhole Camera](https://www.jpl.nasa.gov/edu/resources/project/how-to-make-a-pinhole-camera/). 2024년 10월 11일에 수정한 학생용 실습입니다. HTML에서 준비물과 1\~9단계를 끝까지 읽었습니다.
+- NASA Jet Propulsion Laboratory, [How to Make a Pinhole Camera](https://www.jpl.nasa.gov/edu/resources/project/how-to-make-a-pinhole-camera/). 2024년 10월 11일에 수정한 학생용 실습입니다. HTML에서 준비물과 1\~9단계를 끝까지 읽었습니다. [JPL 이미지 이용 조건](https://www.jpl.nasa.gov/jpl-image-use-policy/)에 따라 실습 사진 여덟 장에 Courtesy NASA/JPL-Caltech를 표시했습니다.
 - [로봇 비전 수업](/lessons/robot-vision)에서 2\~4단계의 제작법, 5단계의 눈 보호 수칙, 6\~8단계의 거리와 구멍 수에 따른 관찰을 다룹니다. 태양을 등지고 아래쪽 종이에 맺힌 상만 봅니다.
 - 9단계는 작은 구멍을 렌즈에 빗대어 초점을 맞춘다고 설명합니다. 이상적인 pinhole 모형에서는 빛이 구멍에서 굴절하지 않고 그대로 직진합니다. 각지름 0.5°와 구멍 간격 10 mm는 수업에서 계산을 위해 정한 값입니다.
 
@@ -1683,9 +1685,9 @@ Ultralytics의 웹사이트와 문서 사이트입니다.
 - Nare Karapetyan, Kelly Benson, Chris McKinney, Perouz Taslakian, Ioannis Rekleitis, [Efficient Multi-Robot Coverage of a Known Environment](https://arxiv.org/abs/1808.02541), IROS 2017, arXiv:1808.02541, DOI 10.1109/IROS.2017.8206000. 2026년 12월 22일에 curl로 받아 7쪽을 끝까지 읽었습니다. arXiv의 라이선스는 CC BY-NC-SA 4.0입니다. [순찰 길 수업](/lessons/eulerian-path)에서 중국인 우체부 문제를 바닥 훑기에 쓴 예로 소개합니다. 실험에 쓴 로봇의 수가 5쪽에는 1, 4, 8, 16, 20, 32대로, 6쪽 표 II의 설명에는 2, 4, 8, 16, 20, 32대로 다르게 적혀 있습니다. 수업에는 이 숫자를 쓰지 않았습니다.
 - Adam Heins, Angela P. Schoellig, [Keep It Upright: Model Predictive Control for Nonprehensile Object Transportation with Obstacle Avoidance on a Mobile Manipulator](https://arxiv.org/abs/2305.17484v2), arXiv:2305.17484v2, 2023년 10월 16일. IEEE Robotics and Automation Letters 8(12), 7986\~7993쪽, DOI [10.1109/LRA.2023.3324520](https://doi.org/10.1109/LRA.2023.3324520). 2026년 12월 23일에 curl과 pdftotext로 8쪽을 끝까지 읽었습니다. [물건을 쥐지 않고 옮기는 수업](/lessons/manipulation)에서 쟁반을 기울이는 로봇으로 소개합니다. 가장 큰 가속도 7.9 m/s²는 [1쪽](https://arxiv.org/pdf/2305.17484v2#page=1), 쟁반과 병 사이의 마찰 계수 0.26은 [6쪽 표 I](https://arxiv.org/pdf/2305.17484v2#page=6)에 있습니다. 수평으로 든 쟁반에서 병이 미끄러지는 2.55 m/s²는 0.26에 중력 가속도를 곱해 구했습니다.
 - Wanting Jin, Thomas Wiedemann, Han Fan, Achim Lilienthal, Alcherio Martinoli, [Mapping the Wind to Find the Source: Online Physics-Informed Gas Source Localization with Mobile Robots](https://arxiv.org/abs/2611.25067v1), arXiv:2611.25067v1, 2026년 11월 18일. CC BY 4.0입니다. 2026년 12월 22일에 18쪽 가운데 1\~6쪽과, 7\~17쪽에서 측정과 시뮬레이션을 다룬 문단을 읽었습니다.
-- [흐름 읽기 수업](/lessons/flow-descriptions)에 쓴 곳: 2쪽은 장애물과 맴도는 공기 때문에 바람의 반대쪽이 틀린 길이 되는 경우를 듭니다. 10쪽 식 (39)는 로봇에 단 풍속계의 값에 로봇의 속도를 더합니다. 장애물이 없어도 바람의 방향이 변하면 굴뚝을 비껴간다는 계산은 이 논문에 없고 수업이 직접 한 것입니다.
+- [흐름 읽기 수업](/lessons/flow-descriptions)에 쓴 곳: 2쪽은 장애물과 맴도는 공기 때문에 바람의 반대쪽이 틀린 길이 되는 경우를 듭니다. 10쪽 식 (39)는 로봇에 단 풍속계의 값에 로봇의 속도를 더합니다. [11쪽의 네 가지 모의 풍속장](https://arxiv.org/pdf/2611.25067v1#page=11)과 [16쪽의 실험실과 로봇 사진](https://arxiv.org/pdf/2611.25067v1#page=16)을 [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/)에 따라 PNG로 발췌했습니다. 장애물이 없어도 바람의 방향이 변하면 굴뚝을 비껴간다는 계산은 이 논문에 없고 수업이 직접 한 것입니다.
 
-- Peter G. Doyle, J. Laurie Snell, [Random walks and electric networks](https://arxiv.org/abs/math/0001057v1), arXiv:math/0001057v1, 2000년 1월 11일, 3.02판. 2026년 12월 23일에 curl로 받아 120쪽을 끝까지 읽었습니다. 1쪽에 GNU GPL로 배포한다고 적혀 있습니다. 그림 72개는 스캔입니다. 그 가운데 28번, 34번, 53번, 58번 안의 작은 글자는 읽지 못했습니다. [국소 최소점이 없는 지도 수업](/lessons/harmonic-potential)이 1.2.1절의 문제와 1.2.2절의 증명에서 "목표에 먼저 닿을 확률은 이웃의 평균이고 답은 하나"라는 설명을 가져왔습니다.
+- Peter G. Doyle, J. Laurie Snell, [Random walks and electric networks](https://arxiv.org/abs/math/0001057v1), arXiv:math/0001057v1, 2000년 1월 11일, 3.02판. 2026년 12월 23일에 curl로 받아 120쪽을 끝까지 읽었습니다. 1쪽에 GNU GPL로 배포한다고 적혀 있습니다. 그림 72개는 스캔입니다. 그 가운데 28번, 34번, 53번, 58번 안의 작은 글자는 읽지 못했습니다. [국소 최소점이 없는 지도 수업](/lessons/harmonic-potential)이 1.2.1절의 문제와 1.2.2절의 증명에서 "목표에 먼저 닿을 확률은 이웃의 평균이고 답은 하나"라는 설명을 가져왔습니다. 같은 자료의 20쪽 계산에서 0.5769로 표시된 값은 앞 단계의 이웃 평균을 다시 구해 0.5469로 표시했습니다.
   - 수업이 소개하는 1.2.4절에서는 20쪽의 .5769가 .5469여야 합니다.
   - 뜻이 뒤집힌 곳은 97쪽입니다. 3차원의 랜덤 워크를 recurrent라고 적었는데 transient가 맞습니다. 73쪽 그림의 $d<3$은 $d\ge3$, 4쪽의 사건 E는 "ends at home"입니다.
   - 그 밖의 잘못: 15쪽의 $2\sqrt{pq}/n$은 $2\sqrt{pq/n}$, 21쪽 $x_b$의 식에 있는 $x_c$는 $x_e$, 27쪽 극한 행렬의 Q는 0, 81쪽의 r은 $r^d$, 93쪽의 $u^k(1-u)$는 $u^{k-1}(1-u)$, 94쪽의 $1/2^n$은 $1/2^{2n}$, 111쪽의 $j_{xy}=j_{yx}$는 $j_{xy}=-j_{yx}$입니다.
