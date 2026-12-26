@@ -146,6 +146,11 @@ const WIDGETS: Record<string, () => Promise<ComponentType>> = {
     (await import("../src/jacobian-lab")).JacobianPatch,
   DampedVelocity: async () =>
     (await import("../src/jacobian-lab")).DampedVelocity,
+  GaussianBlurLab: async () =>
+    (await import("../src/gaussian-blur")).GaussianBlurLab,
+  SpotLab: async () => (await import("../src/spot-lab")).SpotLab,
+  FlowLab: async () => (await import("../src/flow-lab")).FlowLab,
+  BasisLab: async () => (await import("../src/basis-lab")).BasisLab,
   GimbalLab: async () => (await import("../src/gimbal-lab")).GimbalLab,
   UnitVector: async () =>
     (await import("../src/directional-derivative")).UnitVector,

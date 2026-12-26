@@ -6,6 +6,28 @@ import GithubSlugger from "github-slugger"
 // Keep these public names stable even when the Korean wording changes.
 const names = new Map(
   Object.entries({
+    // gaussian-vision, vector-fields
+    "줄무늬가-왜-사라질까요": "stripes",
+    "정규-분포에서-가중치-세-개-구하기": "normal-kernel",
+    "흰-점-하나를-아홉-칸으로-나누기": "isolated-dot",
+    "가우시안-피라미드로-축소하기": "gaussian-pyramid",
+    "밝은-점에서-한-걸음-움직이면": "spot",
+    "가로-단면에서-기울기-읽기": "partial-derivative",
+    "지수-함수에서-방향-찾기": "gradient",
+    "기울기가-0이면-꼭-평평할까요": "curvature",
+    "헤시안의-네-칸-계산하기": "hessian",
+    "다섯-위치의-밝기로-라플라시안-구하기": "laplacian",
+    "mujoco에서-움직이는-센서로-밝기-읽기": "mujoco-light",
+    "로봇이-퍼지는지-도는지-구별하기": "velocity-field",
+    "나블라-기호-읽기": "nabla",
+    "발산으로-넓이-변화-읽기": "divergence",
+    "회전축과-curl의-방향": "curl",
+    "그레이디언트에서-라플라시안까지": "laplacian",
+    "mujoco에서-회전축과-속도-비교하기": "mujoco-velocity",
+    "같은-이동을-몇-칸으로-셀까요": "vector-space",
+    "온도-차를-계산하는-행": "covector",
+    "위치-오차가-온도에-미치는-영향": "covariance",
+    "공분산-행렬도-텐서일까요": "tensor",
     // jacobian-lab
     "실습-1-같은-손끝-위치를-만드는-두-자세": "two-elbows",
     "각도에서-위치로-가기": "forward-map",

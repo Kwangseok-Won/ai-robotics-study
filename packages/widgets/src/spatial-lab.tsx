@@ -16,6 +16,7 @@ import { reward } from "./spatial-reward"
 import { rollout } from "./spatial-rollout"
 import { manipulation } from "./spatial-manipulation"
 import { triangles } from "./spatial-triangles"
+import { fieldOrbit } from "./spatial-fields"
 import { elbowBranches } from "./spatial-jacobian"
 import { probeDirection } from "./spatial-directional"
 import { policyRoute } from "./spatial-policy-gradient"
@@ -47,6 +48,8 @@ const experiments = {
   manipulation,
   "arm-triangles": triangles,
   triangulation,
+  "gaussian-vision": fieldOrbit(1),
+  "vector-fields": fieldOrbit(0),
   "jacobian-lab": elbowBranches,
   "directional-derivative": probeDirection,
   "policy-gradient": policyRoute,

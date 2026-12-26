@@ -50,6 +50,8 @@ export const experiments = {
   "particle-filter": observations,
   "kalman-filter": observations,
   slam: observations,
+  "gaussian-vision": () => import("./mj-field"),
+  "vector-fields": () => import("./mj-field"),
   "jacobian-lab": () => import("./mj-inverse"),
   "directional-derivative": () => import("./mj-directional"),
   "policy-gradient": () => import("./mj-policy-gradient"),

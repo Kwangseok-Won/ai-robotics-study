@@ -87,8 +87,8 @@ it("counts the surveyed documents per source, not term occurrences", async () =>
 it("subtracts the web page from the printed page and skips ranges", async () => {
   const data = await reference("sources")
   expect(data.kind).toBe("pages")
-  expect(data.rows).toHaveLength(19)
-  expect(data.details).toHaveLength(19)
+  expect(data.rows).toHaveLength(21)
+  expect(data.details).toHaveLength(21)
   expect(data.rows.find(([web]) => web === 60)).toEqual([60, 2, 62])
   expect(data.rows[data.details!.indexOf("식 (9.10)")]).toEqual([347, 9, 356])
   expect(data.rows.filter(([web]) => web === 365)).toEqual([[365, 6, 371]])

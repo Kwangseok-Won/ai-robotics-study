@@ -79,9 +79,9 @@ $$
 
 ### Babylon.js와 CesiumJS
 
-45개 수업에서 **평면도 → Babylon.js → CesiumJS** 순으로 보기를 바꿔 보세요. 평면도에서 오른쪽은 동쪽, 화면 위는 북쪽입니다. Babylon.js에서는 화면을 드래그해 옆에서도 살펴볼 수 있습니다.
+47개 수업에서 **평면도 → Babylon.js → CesiumJS** 순으로 보기를 바꿔 보세요. 평면도에서 오른쪽은 동쪽, 화면 위는 북쪽입니다. Babylon.js에서는 화면을 드래그해 옆에서도 살펴볼 수 있습니다.
 
-1. [3R 팔 수업](/lessons/forward-kinematics-3r#spatial)에서 둘째 joint의 각도를 45°로 맞춥니다. 주황색 점은 End-effector입니다. 보기를 바꿔도 동쪽 좌표는 1.4595 m, 북쪽 좌표는 1.3763 m입니다. 이 수업을 비롯한 44개 수업에는 공간 실습으로 바로 가는 `#spatial` 링크가 있습니다.
+1. [3R 팔 수업](/lessons/forward-kinematics-3r#spatial)에서 둘째 joint의 각도를 45°로 맞춥니다. 주황색 점은 End-effector입니다. 보기를 바꿔도 동쪽 좌표는 1.4595 m, 북쪽 좌표는 1.3763 m입니다. 이 수업을 비롯한 46개 수업에는 공간 실습으로 바로 가는 `#spatial` 링크가 있습니다.
 2. [점검 로봇 수업](/lessons/robot-digital-twin#views)의 공간 실습은 `#views`에서 열립니다. **10초**를 누르면 주황색 로봇이 출발점에서 동쪽으로 20 m, 북쪽으로 20 m 떨어진 곳에 있습니다. 로봇 정면의 화살표는 북쪽을 가리킵니다.
 
 CesiumJS에서 **지구 전체**를 누르면 가상 작업장의 원점이 표시됩니다. 모든 수업에서 원점은 동경 127°, 북위 37°, WGS84 타원체 높이 0 m입니다. 이 점에서 동쪽(E), 북쪽(N), 위쪽(U)을 양의 방향으로 삼고 좌표를 미터 단위로 표시합니다. 세 방향의 첫 글자를 따서 ENU 좌표계라고 부릅니다.
@@ -90,7 +90,7 @@ CesiumJS에서 **지구 전체**를 누르면 가상 작업장의 원점이 표�
 
 휴대폰에서도 **Python 코드**를 펼치고 **실행**을 누르면 바로 계산할 수 있습니다. [구면좌표 수업](/lessons/spherical-coordinates#python)에서 먼저 팔 끝의 속력을 확인하세요. **편집**을 누르고 `phi_deg`를 30에서 90으로 바꾼 뒤 다시 실행하면 속력이 두 배가 됩니다. **원본 복원**으로 처음 값으로 돌아갈 수 있습니다.
 
-45개 수업의 Python 예제는 모두 `import numpy as np`로 [NumPy](https://numfocus.org/project/numpy)를 불러옵니다. `np`는 NumPy를 짧게 부르는 이름입니다. 구면좌표 예제의 `np.deg2rad([theta_deg, phi_deg])`는 두 각도를 도 단위에서 라디안 단위로 한 번에 바꿉니다.
+47개 수업의 Python 예제는 모두 `import numpy as np`로 [NumPy](https://numfocus.org/project/numpy)를 불러옵니다. `np`는 NumPy를 짧게 부르는 이름입니다. 구면좌표 예제의 `np.deg2rad([theta_deg, phi_deg])`는 두 각도를 도 단위에서 라디안 단위로 한 번에 바꿉니다.
 
 예제를 처음 실행할 때 같은 사이트에서 [Pyodide](https://pyodide.org/en/stable/)와 실행용 모듈 약 13.5 MB, NumPy 약 3 MB를 받습니다. 합계는 압축 전 약 16.5 MB입니다. 계산은 브라우저에서 하며 매번 새로 시작합니다. 값을 코드에 직접 적고 `print()`로 출력하세요. `input()`과 추가 패키지 설치는 지원하지 않습니다. 실행 시간이 10초를 넘거나 출력이 32 KiB를 넘으면 중지합니다. 신뢰하는 코드만 실행하세요.
 
@@ -151,7 +151,9 @@ CesiumJS에서 **지구 전체**를 누르면 가상 작업장의 원점이 표�
 - [열은 왜 번지고 파동은 왜 모양을 지킬까요?](/lessons/heat-and-waves) · 열 방정식, 파동 방정식, 확산, 수치 안정성, 초음파 센서
 - [로봇의 눈에는 왜 지평선이 휘어 보일까요?](/lessons/fisheye-lens) · 어안렌즈, 화각, 화성 탐사 로봇의 사진, 손에 단 카메라
 - [최고 점수를 받은 보트는 왜 결승선에 가지 않았을까요?](/lessons/reward-design) · 강화학습의 보상, 보상 해킹, 포텐셜로 만든 도움 점수, 사진에 속은 로봇 손
-- [팔을 펴면 왜 손끝을 오른쪽으로 움직일 수 없을까요?](/lessons/jacobian-lab) · 자코비안, 역함수 정리, 짐벌 잠김, 역동역학
+- [팔을 펴면 왜 손끝을 오른쪽으로 움직일 수 없을까요?](/lessons/jacobian-lab) · 자코비안, 역함수 정리, Gimbal lock, 역동역학
+- [줄무늬를 줄이면 왜 회색이 될까요?](/lessons/gaussian-vision) · 정규 분포, 가우시안 블러, 편미분, 헤시안
+- [네 로봇이 돌면서 서로 멀어질 수 있을까요?](/lessons/vector-fields) · 발산, 회전, 벡터 공간, 공분산, 텐서
 - [로봇이 어느 쪽으로 가면 가장 빨리 더워질까요?](/lessons/directional-derivative) · 변위와 단위벡터, 방향 미분, 거리와 시간에 따른 온도 변화율
 - [0점을 받은 로봇도 더 좋은 길을 배울까요?](/lessons/policy-gradient) · 모델 프리 강화학습, 시간차 학습, 정책 경사와 PPO, D3.js 그래프
 - [구면좌표로 로봇 팔의 방향과 속력 구하기](/lessons/spherical-coordinates)

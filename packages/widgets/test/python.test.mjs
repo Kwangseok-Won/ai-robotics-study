@@ -292,6 +292,8 @@ it.each([
     "0.8000   0.800",
     "0.5000   4.250",
   ],
+  ["gaussian-vision", "y = 1.0", "Mixed: 0.00000", "Mixed: 0.36788"],
+  ["vector-fields", "scale = 4.0", "Covariance: 0.250", "Covariance: 0.125"],
   [
     "jacobian-lab",
     "degrees = 0.0",

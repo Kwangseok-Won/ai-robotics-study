@@ -18,7 +18,11 @@ async function lesson(text: string, render = rehypeMathjax()) {
   return renderToStaticMarkup(runtime.jsx(Content, {}))
 }
 
-it.each(["이 수업에서의 뜻", "이 수업에서의 뜻과 예"])(
+it.each([
+  "이 수업에서의 뜻",
+  "이 수업에서의 뜻과 예",
+  "이 수업에서의 뜻과 단위",
+])(
   "marks only the lesson legend for reuse in the equation dialog (%s)",
   async (header) => {
     const html = await lesson(
