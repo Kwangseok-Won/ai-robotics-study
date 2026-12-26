@@ -50,6 +50,7 @@ export const experiments = {
   "particle-filter": observations,
   "kalman-filter": observations,
   slam: observations,
+  "orb-slam": () => import("./mj-orb-slam"),
   "non-euclidean": hinge,
   mahalanobis: observations,
   "polar-coordinates": sensors,

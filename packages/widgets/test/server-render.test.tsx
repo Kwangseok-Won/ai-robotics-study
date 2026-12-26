@@ -26,6 +26,11 @@ import { SVG_DECIMALS } from "../src/svg-number"
 // These models use none of the Math methods patched below. Importing the
 // whole kinematics package used to count an unrelated Math.tan in friction.ts.
 const ARITHMETIC_SVG = {
+  OrbMap: async () => (await import("../src/orb-slam")).OrbMap,
+  OrbTrack: async () => (await import("../src/orb-slam")).OrbTrack,
+  OrbMatch: async () => (await import("../src/orb-slam")).OrbMatch,
+  OrbStart: async () => (await import("../src/orb-slam")).OrbStart,
+  OrbDepth: async () => (await import("../src/orb-slam")).OrbDepth,
   // The robots start to learn after the first render, so the server draws an empty chart.
   RewardLearning: async () =>
     (await import("../src/reward-learning")).RewardLearning,
@@ -135,6 +140,8 @@ const WIDGETS: Record<string, () => Promise<ComponentType>> = {
     (await import("../src/mahalanobis")).MahalanobisLab,
   JointRoutes: async () => (await import("../src/non-euclidean")).JointRoutes,
   TriangleLab: async () => (await import("../src/non-euclidean")).TriangleLab,
+  OrbFrames: async () => (await import("../src/orb-slam")).OrbFrames,
+  OrbLoop: async () => (await import("../src/orb-loop")).OrbLoop,
   SlamLab: async () => (await import("../src/slam")).SlamLab,
   KalmanFilter: async () => (await import("../src/kalman-filter")).KalmanFilter,
   ParticleFilter: async () =>

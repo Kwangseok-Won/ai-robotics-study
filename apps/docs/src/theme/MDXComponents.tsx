@@ -50,6 +50,15 @@ import { CylindricalLab } from "@workspace/widgets/cylindrical"
 import { SphericalLab } from "@workspace/widgets/spherical"
 import { MahalanobisLab } from "@workspace/widgets/mahalanobis"
 import { JointRoutes, TriangleLab } from "@workspace/widgets/non-euclidean"
+import {
+  OrbMap,
+  OrbTrack,
+  OrbMatch,
+  OrbStart,
+  OrbDepth,
+  OrbFrames,
+} from "@workspace/widgets/orb-slam"
+import { OrbLoop } from "@workspace/widgets/orb-loop"
 import { SlamLab } from "@workspace/widgets/slam"
 import { KalmanFilter } from "@workspace/widgets/kalman-filter"
 import { ParticleFilter } from "@workspace/widgets/particle-filter"
@@ -243,6 +252,13 @@ export default {
   MahalanobisLab,
   JointRoutes,
   TriangleLab,
+  OrbMap,
+  OrbTrack,
+  OrbMatch,
+  OrbStart,
+  OrbDepth,
+  OrbFrames,
+  OrbLoop,
   SlamLab,
   KalmanFilter,
   ParticleFilter,

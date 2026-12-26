@@ -42,10 +42,14 @@ const licensed = {
  * Figures of another source that one widget of the lesson rebuilds. Their numbers belong
  * to that source: the OSQP paper and the CS237B notes on grasping.
  */
-const rebuilt: Record<string, { widget: string; figures: string[] }> = {
-  "osqp.mdx": { widget: "OsqpBenchmarks", figures: ["1", "2", "3", "4", "5"] },
+const rebuilt: Record<string, { widgets: string[]; figures: string[] }> = {
+  "orb-slam.mdx": { widgets: ["OrbMap", "OrbDepth"], figures: ["1", "2", "3"] },
+  "osqp.mdx": {
+    widgets: ["OsqpBenchmarks"],
+    figures: ["1", "2", "3", "4", "5"],
+  },
   "friction-cone.mdx": {
-    widget: "GraspWrenchHull",
+    widgets: ["GraspWrenchHull"],
     figures: ["5.6", "5.10", "5.11", "5.12", "5.13"],
   },
 }
@@ -213,7 +217,8 @@ it("pairs numbered figure citations on each lesson page with local illustrations
     const cited = new Set<string>()
     const own = rebuilt[file]
     if (own) {
-      expect(text, file).toContain(`<${own.widget} />`)
+      for (const widget of own.widgets)
+        expect(text, file).toContain(`<${widget} />`)
       for (const number of own.figures) cited.add(`그림 ${number}`)
     }
     for (const key of keys) {

@@ -271,6 +271,10 @@ it("indexes lesson prose, glossary tables, citations and example code", () => {
   )
   expect(pages.get("fisheye-lens#mars-horizon")?.text).toContain("Perseverance")
   expect(pages.get("fisheye-lens#eye-of-a-fish")?.text).toContain("스넬의 창")
+  expect(pages.get("orb-slam#match-features")?.text).toContain("세로 좌표")
+  expect(pages.get("orb-slam#choose-model")?.text).toContain("0.45")
+  expect(pages.get("orb-slam#loop-candidates")?.text).toContain("축척")
+  expect(pages.get("orb-slam#nav2-checklist")?.text).toContain("OccupancyGrid")
   expect(pages.get("reward-design#boat-race")?.text).toContain(
     "보트는 다섯 바퀴를 돈 뒤"
   )

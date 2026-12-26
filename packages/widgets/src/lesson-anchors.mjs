@@ -6,6 +6,22 @@ import GithubSlugger from "github-slugger"
 // Keep these public names stable even when the Korean wording changes.
 const names = new Map(
   Object.entries({
+    // orb-slam
+    "실습-1-똑같이-생긴-표식을-제외하는-이유": "match-features",
+    "256칸은-무엇을-셀까요": "orb-descriptor",
+    "실습-2-오른쪽-사진에서-한-픽셀을-잘못-짚으면": "stereo-depth",
+    "mujoco에서-카메라-간격을-바꿔-보기": "mujoco-baseline",
+    "카메라-한-대로-지도를-시작하려면": "monocular-start",
+    "실습-3-논문과-코드가-다른-모델을-고를-때": "choose-model",
+    "실습-4-지도의-점을-사진에-다시-찍어-보기": "reprojection",
+    "한-장의-사진이-지도에-남기까지": "local-mapping",
+    "실습-5-닮은-두-출입구에서-루프-후보를-가려내기": "loop-candidates",
+    "버전에-따라-무엇이-달라질까요": "orb-versions",
+    "실습-6-카메라의-점을-nav2-지도에-놓기": "nav2-frames",
+    "카메라와-로봇의-오른쪽": "camera-to-base",
+    "바퀴가-알려-준-위치와-지도에서-찾은-위치": "map-odom",
+    "변환을-곱하는-순서": "transform-order",
+    "nav2로-출발하기-전에-확인할-세-가지": "nav2-checklist",
     // lagrangian-mechanics
     "같은-이름-다른-뜻": "same-names",
     "실습-1-어느-모터가-토크를-낼까요": "which-motor",
