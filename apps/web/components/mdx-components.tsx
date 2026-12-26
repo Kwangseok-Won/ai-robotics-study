@@ -61,6 +61,10 @@ import {
   OrbFrames,
 } from "@workspace/widgets/orb-slam"
 import { JacobianPatch, DampedVelocity } from "@workspace/widgets/jacobian-lab"
+import { GaussianBlurLab } from "@workspace/widgets/gaussian-blur"
+import { SpotLab } from "@workspace/widgets/spot-lab"
+import { FlowLab } from "@workspace/widgets/flow-lab"
+import { BasisLab } from "@workspace/widgets/basis-lab"
 import { GimbalLab } from "@workspace/widgets/gimbal-lab"
 import {
   UnitVector,
@@ -330,6 +334,26 @@ export const mdxComponents: MDXComponents = {
   DampedVelocity: () => (
     <div className="not-prose">
       <DampedVelocity />
+    </div>
+  ),
+  GaussianBlurLab: () => (
+    <div className="not-prose">
+      <GaussianBlurLab />
+    </div>
+  ),
+  SpotLab: () => (
+    <div className="not-prose">
+      <SpotLab />
+    </div>
+  ),
+  FlowLab: () => (
+    <div className="not-prose">
+      <FlowLab />
+    </div>
+  ),
+  BasisLab: () => (
+    <div className="not-prose">
+      <BasisLab />
     </div>
   ),
   GimbalLab: () => (

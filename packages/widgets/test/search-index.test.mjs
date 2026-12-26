@@ -271,13 +271,19 @@ it("indexes lesson prose, glossary tables, citations and example code", () => {
   )
   expect(pages.get("fisheye-lens#mars-horizon")?.text).toContain("Perseverance")
   expect(pages.get("fisheye-lens#eye-of-a-fish")?.text).toContain("스넬의 창")
+  expect(pages.get("gaussian-vision#gaussian-pyramid")?.text).toContain(
+    "짝수 열"
+  )
+  expect(pages.get("gaussian-vision#hessian")?.text).toContain("혼합 편미분")
+  expect(pages.get("vector-fields#curl")?.text).toContain("각속도")
+  expect(pages.get("vector-fields#tensor")?.text).toContain("공분산")
   expect(pages.get("jacobian-lab#inverse-function-theorem")?.text).toContain(
     "국소 역함수"
   )
   expect(pages.get("jacobian-lab#damped-least-squares")?.text).toContain(
     "감쇠 최소제곱법"
   )
-  expect(pages.get("jacobian-lab#gimbal-lock")?.text).toContain("짐벌 잠김")
+  expect(pages.get("jacobian-lab#gimbal-lock")?.text).toContain("Gimbal lock")
   expect(pages.get("jacobian-lab#inverse-dynamics")?.text).toContain("역동역학")
   expect(pages.get("directional-derivative#normalization")?.text).toContain(
     "단위벡터"

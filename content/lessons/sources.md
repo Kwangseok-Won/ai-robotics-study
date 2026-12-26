@@ -185,7 +185,7 @@ description: 수업을 만들 때 참고한 사이트를 도메인별로 모으�
 
 이 명단과 수업이 인용한 Deep Learning 교재의 쪽을 두 판에서 찾은 결과입니다. 2017년 PDF의 쪽은 인쇄된 쪽 번호이고, 뷰어의 쪽은 여기에 15를 더합니다.
 표 아래에서 **표와 그래프로 살펴보기**를 누르세요. 웹판 133쪽과 347쪽의 점을 차례로 고르고 두 판의 쪽 번호 차이를 비교해 보세요.
-점이 가까이 있어 고르기 어려우면 **전체 19행 보기**를 누르세요. **웹판 검색**에 60을 입력하고 해당 행을 누르면 식 (3.14)와 (3.15)를 인용한 쪽이 표시됩니다.
+점이 가까이 있어 고르기 어려우면 **전체 21행 보기**를 누르세요. **웹판 검색**에 60을 입력하고 해당 행을 누르면 식 (3.14)와 (3.15)를 인용한 쪽이 표시됩니다.
 
 | 인용한 곳                      |     웹판 | 2017년 PDF |
 | ------------------------------ | -------: | ---------: |
@@ -193,10 +193,12 @@ description: 수업을 만들 때 참고한 사이트를 도메인별로 모으�
 | 그림 1.4                       |        9 |          9 |
 | 2장 도입(선형대수 자료 권장)   |       29 |         31 |
 | 식 (3.14), (3.15)              |       60 |         62 |
+| 식 (3.21)                      |       61 |         63 |
 | 식 (3.23)                      |       62 |         64 |
+| 식 (4.6)                       |       85 |         87 |
 | 5.6절 첫 쪽                    |      133 |        135 |
 | 9장                            | 326\~366 |   330\~372 |
-| 9.1절의 피처 맵(feature map)   |      328 |        332 |
+| 9.1절의 피처 맵과 식 (9.5)     |      328 |        332 |
 | 식 (9.6)                       |      329 |        333 |
 | 9.3절                          |      335 |        339 |
 | 그림 9.7                       |      336 |        341 |
@@ -791,7 +793,34 @@ Taylor Howell, Nimrod Gileadi, Saran Tunyasuvunakool, Kevin Zakka, Tom Erez, Yuv
 - Kevin M. Lynch와 Frank C. Park의 [Modern Robotics 2017년 5월 공개본 414쪽 식 (11.12)](https://hades.mech.northwestern.edu/images/7/7f/MR.pdf#page=432)과 [11.3절 첫 영상 대본](https://modernrobotics.northwestern.edu/nu-gm-book-resource/11-3-motion-control-with-velocity-inputs-part-1-of-3/)에서 속도 명령과 오차의 부호를 확인했습니다. 교재 서버가 HTTP 503을 반환해 보관해 둔 공개본에서 확인했습니다.
 - 영어 위키백과 [Quadratic programming, 2026년 11월 19일 판](https://en.wikipedia.org/w/index.php?title=Quadratic_programming&oldid=1386663066)의 용어를 확인했습니다. 볼록성 조건은 논문 1.1절을 따릅니다. 대칭행렬이 양의 준정부호이면 충분합니다. 예를 들어 첫 변수의 제곱만 있는 비용은 둘째 방향으로 평평해도 볼록합니다.
 
-### 자코비안과 역기구학, 짐벌 잠김과 역동역학
+### 가우시안 블러와 영상 미분
+
+[카메라 영상 수업](/lessons/gaussian-vision)과 [벡터장 수업](/lessons/vector-fields)의 자료입니다. 2026년 12월 26일에 공개 HTML과 PDF를 읽고 영문 위키백과는 확인한 판의 링크를 기록했습니다.
+
+- Deep Learning의 [3.9.3절 식 (3.21)](https://www.deeplearningbook.org/contents/prob.html#pfb)과 [9.1절 식 (9.5)](https://www.deeplearningbook.org/contents/convnets.html#pf3), [식 (9.6)](https://www.deeplearningbook.org/contents/convnets.html#pf4)을 [2017년 PDF](https://github.com/janishar/mit-deep-learning-book-pdf/tree/c505d561d8e5a359ff2230baf5558ad0e231e825)와 대조했습니다. 웹판 61, 328, 329쪽은 PDF 인쇄면 63, 332, 333쪽이고 뷰어 78, 347, 348쪽입니다. 세 식의 계산은 일치합니다. 커널을 뒤집는 식 (9.5)와 그대로 쓰는 식 (9.6)은 중심 대칭인 이 수업의 커널에서 같은 값을 냅니다.
+- [Normal distribution의 General normal distribution 절](https://en.wikipedia.org/w/index.php?title=Normal_distribution&oldid=1390759372#General_normal_distribution)에서 평균과 표준편차, 밀도를 확인했습니다. 도입부의 중심극한정리 설명은 표준화가 빠져 있습니다. 독립이고 같은 분포를 따르며 분산이 양의 유한한 값이면 표본평균 자체는 모평균에 가까워집니다. 모평균을 빼고 표본평균의 표준편차로 나눈 값이 표준 정규 분포로 수렴합니다.
+- [Gaussian blur의 Mathematics 절](https://en.wikipedia.org/w/index.php?title=Gaussian_blur&oldid=1386076028#Mathematics)과 [Implementation 절](https://en.wikipedia.org/w/index.php?title=Gaussian_blur&oldid=1386076028#Implementation)은 축별 계산과 가중치 정규화를 설명합니다. 원문의 커널 폭 $\lceil 6\sigma\rceil$은 짝수가 될 수 있습니다. 픽셀 하나를 중심으로 양쪽에 각각 $R$칸씩 포함하면 폭은 $2R+1$입니다. 수업에서는 손으로 계산하려고 $R=1$로 고정했습니다. 잡음을 줄이는 모든 필터가 LoG에 해당하지는 않습니다. [Edge detection 절](https://en.wikipedia.org/w/index.php?title=Gaussian_blur&oldid=1386076028#Edge_detection)의 LoG는 가우시안 함수에 라플라스 연산자를 적용한 경우입니다.
+- [Pyramid의 Gaussian pyramid 절](<https://en.wikipedia.org/w/index.php?title=Pyramid_(image_processing)&oldid=1387400781#Gaussian_pyramid>)과 [Pyramid generation kernels 절](<https://en.wikipedia.org/w/index.php?title=Pyramid_(image_processing)&oldid=1387400781#Pyramid_generation_kernels>)에서 축소 순서와 이항 계수로 만든 필터를 확인했습니다. 원문은 한 단계에서 축마다 두 번 이상 적용하는 예를 듭니다. [가우시안 피라미드 실습](/lessons/gaussian-vision#gaussian-pyramid)에서는 이웃 한 칸의 영향을 보려고 한 번씩 적용했습니다.
+- [하버드 여름학기 2024 Math S-21A, Oliver Knill의 9강 PDF](https://abel.math.harvard.edu/~knill/teaching/summer2024/handouts/lecture09.pdf#page=1)는 abel.math.harvard.edu에서 받아 pdftotext로 네 쪽을 확인했습니다. 9.1절부터 9.5절까지의 단면과 혼합 편미분, 9.7절의 라플라시안을 참고했습니다. 9.2절의 혼합 편미분은 연산자와 아래첨자의 적용 순서를 구분해야 합니다. 이 수업은 $B_{xy}=\partial_y(\partial_x B)$로 정의합니다.
+  - [3쪽 9.8절](https://abel.math.harvard.edu/~knill/teaching/summer2024/handouts/lecture09.pdf#page=3)에서 $f=\cos x+\sin y$를 $f_x^2+f_y^2=1$의 해로 제시합니다. 좌변은 $\sin^2x+\cos^2y$입니다. $(0,\pi/2)$에서 0이므로 모든 점에서 성립하지 않습니다. 예를 들어 $f=x$는 모든 점에서 식을 만족합니다.
+- [Guichard의 미적분학 14.3절](<https://math.libretexts.org/Bookshelves/Calculus/Calculus_(Guichard)/14%3A_Partial_Differentiation/14.03%3A_Partial_Differentiation>)은 LibreTexts의 공개 HTML에서 단면과 접평면을 확인했습니다. $x^2+y^2$를 $y=2$에서 자르면 $x=-1$에서 높이 5, 기울기 $-2$입니다. [가로 단면 실습](/lessons/gaussian-vision#partial-derivative)에서는 같은 절차를 가우시안 함수에 적용합니다.
+- [Deep Learning의 헤시안 식 (4.6)](https://www.deeplearningbook.org/contents/numerical.html#pf8)은 웹판 85쪽, 2017년 PDF 인쇄면 87쪽과 뷰어 102쪽에서 대조했습니다. [Hessian matrix의 이계 미분 판정법](https://en.wikipedia.org/w/index.php?title=Hessian_matrix&oldid=1389209328#Second-derivative_test)은 그레이디언트가 0인 점에서 적용했습니다. 대각합의 부호만으로 극값을 판정할 수 없습니다.
+- [Partial derivative의 Higher order partial derivatives 절](https://en.wikipedia.org/w/index.php?title=Partial_derivative&oldid=1392368002#Higher_order_partial_derivatives)과 [Notation for differentiation의 Partial derivatives 절](https://en.wikipedia.org/w/index.php?title=Notation_for_differentiation&oldid=1367632262#Partial_derivatives)에서 미분 순서와 표기법을 확인했습니다. [Table of derivatives의 지수 함수와 로그](https://en.wikipedia.org/w/index.php?title=Table_of_derivatives&oldid=1386307402#Derivatives_of_exponential_and_logarithmic_functions)에서 실수 로그의 밑은 $c>0$, $c\ne1$입니다. 표의 $c>1$보다 넓고 모든 밑에 적용된다는 설명에는 제한이 필요합니다.
+- [Multivariable calculus의 Directional derivative 절](https://en.wikipedia.org/w/index.php?title=Multivariable_calculus&oldid=1372169504#Directional_derivative)에서 식 (10)은 거리를 분모로 사용하므로 양방향 극한에 주의합니다. 직선 $s(t)=(t,0)$과 함수 $f(x,y)=x$를 넣으면 $h/|h|$가 되어 양쪽 극한이 다릅니다. 수업에는 부호가 있는 변수를 분모로 쓰는 식 (14)를 적용했습니다.
+
+### 속도장과 텐서
+
+- [속도장 실습](/lessons/vector-fields)은 [Modern Robotics 10.6절 영상 대본](https://modernrobotics.northwestern.edu/nu-gm-book-resource/10-6-virtual-potential-fields/)에서 목표로 가는 속도를 직접 주는 경우를 다룹니다. HTML로 대본을 다시 읽고, 목표를 향할 때의 음수 부호를 확인했습니다. 원점을 도는 항은 이번 실습에서 더했습니다.
+- 영어 위키백과의 다음 다섯 글은 고정판 HTML을 읽었습니다. [Nabla symbol의 Modern uses 절](https://en.wikipedia.org/w/index.php?title=Nabla_symbol&oldid=1391288216#Modern_uses)과 [Gradient의 Cartesian coordinates 절](https://en.wikipedia.org/w/index.php?title=Gradient&oldid=1390347399#Cartesian_coordinates)을 참고했습니다. 단위 길이인 두 축이 서로 수직일 때 편미분 두 개를 그레이디언트 성분으로 씁니다. [Relationship with total derivative 절](https://en.wikipedia.org/w/index.php?title=Gradient&oldid=1390347399#Relationship_with_total_derivative)은 미분과 그레이디언트가 같은 성분을 가져도 역할이 다름을 설명합니다.
+- [Divergence의 Definition 절](https://en.wikipedia.org/w/index.php?title=Divergence&oldid=1382719366#Definition)은 영역의 부피만 0으로 가면 어떤 수열에서도 같은 극한을 얻는다고 씁니다. 영역도 그 점으로 줄어야 합니다. 가령 $(x^2,0)$의 발산은 $2x$입니다. 가로 구간을 $[-1,2]$로 두고 원점을 중심으로 세로 폭만 줄이면 단위 넓이당 순유출량은 1로 남습니다. 원점의 발산은 0입니다.
+- [Curl 예제 2](<https://en.wikipedia.org/w/index.php?title=Curl_(mathematics)&oldid=1377736611#Example_2>)의 $(y,-x,0)$은 위치에 따라 달라지고 curl이 $(0,0,-2)$로 일정합니다. [Curl geometrically 절](<https://en.wikipedia.org/w/index.php?title=Curl_(mathematics)&oldid=1377736611#Curl_geometrically>)은 $x,y$에만 의존하는 3차원 벡터장의 curl이 수직이라고 설명합니다. $(0,0,x)$의 curl은 $(0,-1,0)$이므로 이 조건만으로는 부족합니다. 실습에서는 속도장의 $z$ 성분을 0으로 두었습니다.
+- [Laplace operator의 Definition 절 식 (1), (2)](https://en.wikipedia.org/w/index.php?title=Laplace_operator&oldid=1388653428#Definition)과 [Sign conventions 절](https://en.wikipedia.org/w/index.php?title=Laplace_operator&oldid=1388653428#Sign_conventions)을 대조했습니다. 여기서는 직교좌표의 이계 편미분 합 앞에 양의 부호를 씁니다.
+- [Vector space](https://en.wikipedia.org/w/index.php?title=Vector_space&oldid=1386235292#Definition_and_basic_properties)의 여덟 공리와 [기저 및 좌표](https://en.wikipedia.org/w/index.php?title=Vector_space&oldid=1386235292#Bases,_vector_coordinates,_and_subspaces)를 평면 변위에 적용했습니다. 공리 표 아래의 짧은 정의는 주어를 vector field로 잘못 적었습니다. 거기서 정의하는 대상은 vector space입니다.
+- [Covariance and contravariance of vectors](https://en.wikipedia.org/w/index.php?title=Covariance_and_contravariance_of_vectors&oldid=1386442413#Definition)의 식 (1)부터 (3)까지와 그 사이의 변환 규칙을 썼습니다. 기저를 오른쪽에서 행렬 $A$로 바꾸면 이동의 열에는 왼쪽에서 $A^{-1}$을, 미분의 행에는 오른쪽에서 $A$를 곱합니다. 가로 한 칸을 2 m로 늘려도 이 둘의 곱은 4 °C입니다.
+- [Tensor의 다차원 배열 정의](https://en.wikipedia.org/w/index.php?title=Tensor&oldid=1392211614#As_multidimensional_arrays)와 [다중선형 함수 정의](https://en.wikipedia.org/w/index.php?title=Tensor&oldid=1392211614#As_multilinear_maps)를 같은 공분산으로 설명했습니다. [머신 러닝 절](https://en.wikipedia.org/w/index.php?title=Tensor&oldid=1392211614#Machine_learning)의 배열은 각 축의 기저를 고정합니다.
+- [Covariance의 이산 확률 변수](https://en.wikipedia.org/w/index.php?title=Covariance&oldid=1386634285#Discrete_random_variables)와 [행렬 변환](https://en.wikipedia.org/w/index.php?title=Covariance&oldid=1386634285#Auto-covariance_matrix_of_real_random_vectors)을 [Deep Learning 3.8절 식 (3.14), (3.15)](https://www.deeplearningbook.org/contents/prob.html#pfa)(웹판 60쪽, 2017년 PDF 62쪽, 뷰어 77쪽)와 대조했습니다. 도입부의 공분산 크기와 의존성에 관한 문장은 단위와 분산의 영향을 함께 봐야 합니다. 가로 눈금만 바꿔도 같은 오차의 공분산 값이 달라집니다.
+
+### 자코비안과 역기구학, Gimbal lock과 역동역학
 
 [로봇 팔 수업](/lessons/jacobian-lab)의 자료입니다. 2026년 12월 26일에 curl로 본문과 PDF를 가져왔습니다. PDF는 pdftotext로 읽고 수식과 그림을 해당 페이지에서 대조했습니다. 위키백과는 영문판의 고정된 판을 연결했습니다.
 

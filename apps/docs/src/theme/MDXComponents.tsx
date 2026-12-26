@@ -59,6 +59,10 @@ import {
   OrbFrames,
 } from "@workspace/widgets/orb-slam"
 import { JacobianPatch, DampedVelocity } from "@workspace/widgets/jacobian-lab"
+import { GaussianBlurLab } from "@workspace/widgets/gaussian-blur"
+import { SpotLab } from "@workspace/widgets/spot-lab"
+import { FlowLab } from "@workspace/widgets/flow-lab"
+import { BasisLab } from "@workspace/widgets/basis-lab"
 import { GimbalLab } from "@workspace/widgets/gimbal-lab"
 import {
   UnitVector,
@@ -273,6 +277,10 @@ export default {
   OrbFrames,
   JacobianPatch,
   DampedVelocity,
+  GaussianBlurLab,
+  SpotLab,
+  FlowLab,
+  BasisLab,
   GimbalLab,
   UnitVector,
   DirectionDial,

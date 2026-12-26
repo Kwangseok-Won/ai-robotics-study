@@ -1,0 +1,22 @@
+a = 0.5;
+b = 1.0;
+time = 0.5;
+J = [a, -b; b, a];
+angle = b * time;
+point = exp(a * time) * [cos(angle); sin(angle)];
+mprintf("Robot: %.5f %.5f\n", point(1), point(2));
+mprintf("Area: %.5f\n", 2 * exp(2 * a * time));
+mprintf("Divergence: %.2f\n", trace(J));
+mprintf("Curl z: %.2f\n", J(2, 1) - J(1, 2));
+
+scale = 2.0;
+basis = diag([scale, 1.0]);
+move = basis \ [2; 1];
+row = [3, -2] * basis;
+errors = [1, -1, 1, -1; 1, -1, 0, 0];
+samples = basis \ errors;
+C = samples * samples' / 4;
+mprintf("Steps: %.2f %.2f\n", move(1), move(2));
+mprintf("Temperature change: %.2f\n", row * move);
+mprintf("Covariance: %.3f\n", C(1, 2));
+mprintf("Temperature variance: %.2f\n", row * C * row');

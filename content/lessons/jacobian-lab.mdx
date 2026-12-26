@@ -1,7 +1,7 @@
 ---
 title: 팔을 펴면 왜 손끝을 오른쪽으로 움직일 수 없을까요?
 sidebar_position: 50
-description: 평면 2R 로봇 팔의 자코비안을 그려 역함수 정리와 특이점을 확인합니다. 감쇠 최소제곱법과 짐벌 잠김을 실험하고 MuJoCo로 역동역학을 검산합니다.
+description: 평면 2R 로봇 팔의 자코비안을 그려 역함수 정리와 특이점을 확인합니다. 감쇠 최소제곱법과 Gimbal lock을 실험하고 MuJoCo로 역동역학을 검산합니다.
 ---
 
 # 팔을 펴면 왜 손끝을 오른쪽으로 움직일 수 없을까요?
@@ -254,7 +254,7 @@ $$
 
 <GimbalLab />
 
-[세 축의 짐벌 잠김(gimbal lock)](https://en.wikipedia.org/w/index.php?title=Gimbal_lock&oldid=1392926170#In_three_dimensions)입니다. $|\det A|=|\cos\theta|$가 0이 되면 이 장치에서 순간적으로 만들 수 있는 각속도 방향은 두 축이 만드는 평면에 한정됩니다. 앞에서 팔을 곧게 폈을 때 두 joint가 그대로 있어도 End-effector의 순간 속도 방향이 한 줄로 줄었던 것과 비슷합니다. [Modern Robotics 5.3절의 특이점 영상](https://modernrobotics.northwestern.edu/nu-gm-book-resource/5-3-singularities/)도 이렇게 자코비안의 독립인 열이 줄어드는 자세를 다룹니다.
+[세 축의 Gimbal lock](https://en.wikipedia.org/w/index.php?title=Gimbal_lock&oldid=1392926170#In_three_dimensions)입니다. $|\det A|=|\cos\theta|$가 0이 되면 이 장치에서 순간적으로 만들 수 있는 각속도 방향은 두 축이 만드는 평면에 한정됩니다. 앞에서 팔을 곧게 폈을 때 두 joint가 그대로 있어도 End-effector의 순간 속도 방향이 한 줄로 줄었던 것과 비슷합니다. [Modern Robotics 5.3절의 특이점 영상](https://modernrobotics.northwestern.edu/nu-gm-book-resource/5-3-singularities/)도 이렇게 자코비안의 독립인 열이 줄어드는 자세를 다룹니다.
 
 ### 자세를 기록할 때와 모터를 움직일 때
 
@@ -500,7 +500,7 @@ Torque: 16.70 N m
 </details>
 
 <details>
-<summary>4. 짐벌이 잠기면 회전행렬의 행렬식이 0이 될까요?</summary>
+<summary>4. Gimbal lock이 생기면 회전행렬의 행렬식이 0이 될까요?</summary>
 
 회전행렬의 행렬식은 1입니다. 피치가 $90^\circ$이면 요와 롤의 축이 한 직선에 놓입니다. 이때 각속도를 계산하는 행렬 $A$의 행렬식이 0입니다.
 

@@ -7,7 +7,7 @@ description: 수업에서 쓰는 한국어 용어와 그 표기를 고른 근거
 # 용어집
 
 수업에서 쓰는 용어를 정리합니다.
-Scene, joint, End-effector, Point Cloud, C-Space(Configuration Space), Kalman gain은 학습자가 지정한 영어 표기를 씁니다. 월드 좌표계도 학습자가 정한 표기입니다. 그 밖의 용어는 아래 자료에서 실제 쓰임을 조사해 정했습니다.
+Scene, joint, End-effector, Point Cloud, C-Space(Configuration Space), Kalman gain, Gimbal lock은 학습자가 지정한 영어 표기를 씁니다. 월드 좌표계도 학습자가 정한 표기입니다. 그 밖의 용어는 아래 자료에서 실제 쓰임을 조사해 정했습니다.
 한국어로 쓰는 용어는 처음 나올 때 영어 용어를 괄호 안에 함께 적습니다.
 
 ## 조사한 자료
@@ -76,6 +76,8 @@ WikiDocs 책 5942는 아직 더하지 않았습니다.
 
 - **Configuration Space**는 로봇이 취할 수 있는 모든 형상(configuration)을 모은 공간입니다. 줄여서 **C-Space**라고 씁니다. 기존의 구성 공간, 형성 공간, 형상공간은 띄어쓰기와 관계없이 C-Space 또는 Configuration Space로 표기합니다.
 - [2R 로봇 팔 실습](/lessons/configuration-space-topology)에서 두 joint 각도로 정한 한 가지 형상은 C-Space의 한 점입니다. 로봇이 장애물과 충돌하는 형상에 해당하는 점들을 모은 영역은 **C-Space 장애물**(C-obstacle)입니다.
+
+2026년 12월 26일에 학습자가 지정한 **Gimbal lock** 표기를 우선합니다. 회전축 두 개가 같은 직선에 놓여 한 방향의 회전을 순간적으로 만들 수 없는 현상입니다. [카메라의 회전축 실습](/lessons/jacobian-lab#gimbal-lock)에서 피치를 90°로 바꿔 확인합니다.
 
 2026년 12월 19일에 학습자가 지정한 **Kalman gain** 표기도 용례 집계보다 우선합니다. 측정값에서 예상값을 뺀 차이에 Kalman gain을 곱하면 추정값을 얼마나 고칠지 알 수 있습니다.
 [칼만 필터 수업](/lessons/kalman-filter#kalman-gain)에서는 Kalman gain을 $K$로 씁니다. [LQG 실습](/lessons/lqr-mpc#lqg-sensor-feedback)에서는 Kalman gain을 $L$로, 제어 이득을 $K$로 씁니다.

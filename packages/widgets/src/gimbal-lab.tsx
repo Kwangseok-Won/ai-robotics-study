@@ -44,7 +44,7 @@ export function GimbalLab() {
   const roll = arrow([0, 0], [tipX, tipY], 11)!
   return (
     <RebuiltFigure
-      label="피치와 짐벌 잠김"
+      label="피치와 Gimbal lock"
       title="파란 축이 세로로 서면 어느 방향으로 돌 수 없을까요?"
       source={{
         name: "Gimbal lock의 In three dimensions 절",
