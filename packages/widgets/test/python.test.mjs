@@ -317,6 +317,12 @@ it.each([
   ["non-euclidean", "progress = 1", "(-1.0000, 0.0000)", "(-0.9848, -0.1736)"],
   ["norm-softmax", "temperature = 0.5", "0.6590   0.8808", "0.8638   0.8808"],
   [
+    "orb-slam",
+    "u_right = [336, 348, 353]",
+    "354  6 8.00 0.80  6.857   3.80 10.00",
+    "353  7 6.86 0.69  6.000   3.69  8.86",
+  ],
+  [
     "opennav",
     "include_cart = True",
     "Blocked cells = 6\nShortest path = 9 m",

@@ -52,6 +52,15 @@ import { CylindricalLab } from "@workspace/widgets/cylindrical"
 import { SphericalLab } from "@workspace/widgets/spherical"
 import { MahalanobisLab } from "@workspace/widgets/mahalanobis"
 import { JointRoutes, TriangleLab } from "@workspace/widgets/non-euclidean"
+import {
+  OrbMap,
+  OrbTrack,
+  OrbMatch,
+  OrbStart,
+  OrbDepth,
+  OrbFrames,
+} from "@workspace/widgets/orb-slam"
+import { OrbLoop } from "@workspace/widgets/orb-loop"
 import { SlamLab } from "@workspace/widgets/slam"
 import { KalmanFilter } from "@workspace/widgets/kalman-filter"
 import { ParticleFilter } from "@workspace/widgets/particle-filter"
@@ -270,6 +279,41 @@ export const mdxComponents: MDXComponents = {
   MahalanobisLab,
   JointRoutes,
   TriangleLab,
+  OrbMap: () => (
+    <div className="not-prose">
+      <OrbMap />
+    </div>
+  ),
+  OrbTrack: () => (
+    <div className="not-prose">
+      <OrbTrack />
+    </div>
+  ),
+  OrbMatch: () => (
+    <div className="not-prose">
+      <OrbMatch />
+    </div>
+  ),
+  OrbStart: () => (
+    <div className="not-prose">
+      <OrbStart />
+    </div>
+  ),
+  OrbDepth: () => (
+    <div className="not-prose">
+      <OrbDepth />
+    </div>
+  ),
+  OrbFrames: () => (
+    <div className="not-prose">
+      <OrbFrames />
+    </div>
+  ),
+  OrbLoop: () => (
+    <div className="not-prose">
+      <OrbLoop />
+    </div>
+  ),
   SlamLab,
   KalmanFilter,
   ParticleFilter,

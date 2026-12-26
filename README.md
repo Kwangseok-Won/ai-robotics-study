@@ -66,6 +66,7 @@ Modern Robotics(Northwestern University)와 Deep Learning(deeplearningbook.org)�
 - [OSQP는 두 번째 명령을 왜 바꿀까요?](content/lessons/osqp.mdx)에서는 두 입력의 비용 곡면과 논문의 성능 그래프를 살펴봅니다. [공식 패키지 검산](tools/osqp/verify.py)과 [그림 수치 추출](tools/osqp/figures.py)도 따라 할 수 있습니다.
 - [마할라노비스 거리 실습](content/lessons/mahalanobis.mdx)에서는 같은 거리에서 발견한 랜드마크 두 개 중 어느 쪽을 지도와 연결할지 오차 타원과 3D 확률밀도로 비교합니다.
 - [비유클리드 기하 실습](content/lessons/non-euclidean.mdx)에서는 회전 joint가 지날 수 있는 경로를 고르고, 구면·평면·쌍곡평면에서 만든 삼각형의 내각 합을 비교합니다.
+- [ORB-SLAM과 Nav2](content/lessons/orb-slam.mdx)에서는 선반 표식을 구별하고 두 시선으로 깊이를 재서 지도 위에 놓습니다. OpenCV로 만든 표식의 기술자는 `uv run tools/orb-slam/describe.py`로 다시 계산할 수 있습니다.
 - [SLAM 실습](content/lessons/slam.mdx)에서는 로봇이 랜드마크 A를 다시 봤을 때 지금 보이지 않는 랜드마크 B의 위치까지 함께 보정하는 과정을 살펴봅니다.
 - [칼만 필터 실습](content/lessons/kalman-filter.mdx)에서는 바퀴와 거리 센서의 오차를 바꿔 가며 KF, EKF, UKF가 로봇의 위치를 어떻게 보정하는지 비교합니다.
 - [파티클 필터 실습](content/lessons/particle-filter.mdx)에서는 복도에서 랜드마크까지의 거리가 같은 두 위치를 왼쪽 벽까지의 거리로 구별합니다.
@@ -388,7 +389,7 @@ pnpm test
 원문의 그림을 계산해서 다시 그린 실습, 자율주행 자동차 수업, 라그랑주 역학부터 CHOMP까지 다섯 수업, 물건을 쥐지 않고 옮기는 수업, 삼각법과 미분방정식을 다루는 여덟 수업의 기준값은 다음 명령으로 만듭니다. 결과는 같은 폴더의 JSON 파일에 기록합니다. 예를 들어 `make_newton_ik_fixtures.m`은 `newton-ik.json`을 씁니다. 숫자를 `%.17g`로 직접 쓰므로 `jsonencode`의 문제를 받지 않습니다. 지금 파일은 클라우드의 Octave 8.4.0으로 만들었습니다. 2026-12-23에 Octave 11.3.0으로 모두 다시 만들어 비교했고, 저장소의 파일은 그대로 두었습니다(4.4).
 
 ```bash
-for name in arm_triangles bearing chomp door_corridor flow glued_patches graph_routes graph_search great_circle hamiltonian harmonic_potential heat_and_waves hyperbolic_disks iou_shift lagrangian lqr_figures manipulation newton_ik pole_crossing potential_traps pure_pursuit range_distribution sensor_angles slam_graph small_rotations stereo_triangles triangulation vanishing_point vibration; do
+for name in arm_triangles orb_slam bearing chomp door_corridor flow glued_patches graph_routes graph_search great_circle hamiltonian harmonic_potential heat_and_waves hyperbolic_disks iou_shift lagrangian lqr_figures manipulation newton_ik pole_crossing potential_traps pure_pursuit range_distribution sensor_angles slam_graph small_rotations stereo_triangles triangulation vanishing_point vibration; do
   "$OCTAVE" --no-gui --quiet "packages/kinematics/fixtures/make_${name}_fixtures.m"
 done
 ```

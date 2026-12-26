@@ -155,6 +155,7 @@ CesiumJS에서 **지구 전체**를 누르면 가상 작업장의 원점이 표�
 - [마할라노비스 거리로 로봇의 관측 확인하기](/lessons/mahalanobis)
 - [비유클리드 기하와 로봇의 최단 경로](/lessons/non-euclidean)
 - [SLAM으로 로봇 위치와 지도 함께 추정하기](/lessons/slam)
+- [ORB-SLAM으로 돌아온 복도를 어떻게 알아볼까요?](/lessons/orb-slam) · 특징점 대응, 시차와 깊이, 재투영, 루프 보정, Nav2 좌표 변환
 - [칼만 필터로 로봇 위치 보정하기](/lessons/kalman-filter)
 - [파티클 필터로 로봇 위치 추정하기](/lessons/particle-filter)
 - [가상 포텐셜 필드로 길 찾기](/lessons/virtual-potential-fields)

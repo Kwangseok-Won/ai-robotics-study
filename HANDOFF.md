@@ -1,6 +1,14 @@
 # HANDOFF
 
-마지막 갱신: 2026-12-23 KST. 작업자: Claude Code 클라우드 세션.
+마지막 갱신: 2026-12-26 KST. 작업자: Codex 클라우드 세션.
+
+## ORB-SLAM과 Nav2 수업 (2026-12-26)
+
+[ORB-SLAM 수업](content/lessons/orb-slam.mdx)은 창고에서 같은 무늬의 표식을 만난 상황으로 시작합니다. 여섯 실습에서 사진 대응과 시차, 단안 초기화, 재투영 오차, 출입구 루프 검사, Nav2 좌표 변환을 다룹니다. 첫 논문의 워싱턴대학교 PDF와 arXiv판은 쪽수가 다릅니다. 본문의 쪽수는 워싱턴대학교 PDF 기준입니다. 초기화에서 평면 변환을 택하는 비율은 논문 0.45, 초판 코드 0.40, ORB-SLAM3 코드 0.50을 각각 넘어야 합니다.
+
+- `uv run tools/orb-slam/describe.py`로 수업용 표식 네 개의 ORB 기술자를 다시 만듭니다. OpenCV에서 위치와 방향을 고정했습니다. 브라우저에서 다른 비트를 세면 A, B, C 순으로 0개, 23개, 124개입니다. A는 사진의 가로줄이 다릅니다.
+- MuJoCo의 `camprojection` 센서 두 개로 12가지 조합을 확인했습니다. GNU Octave의 기준값은 [두 시선의 교점과 좌표 변환](packages/kinematics/fixtures/make_orb_slam_fixtures.m)으로 계산합니다. NumPy와 GNU Octave, Scilab에서 같은 표를 얻었습니다.
+- [공식 구현과 논문](content/lessons/sources.md)을 보고 추적, 지역 지도 작성, 루프 닫기의 관계를 다시 그렸습니다. 출입구 실습은 평면에서 축척과 대응점을 확인합니다. ORB-SLAM 전체를 빌드하거나 ROS 2와 실물 로봇을 구동하지 않았습니다. Nav2에서 필요한 좌표 변환과 장애물 관측은 구분해서 설명합니다.
 
 ## 보상을 잘못 정한 로봇 수업 (2026-12-23)
 
