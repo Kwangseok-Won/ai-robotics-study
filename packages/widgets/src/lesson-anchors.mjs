@@ -6,6 +6,20 @@ import GithubSlugger from "github-slugger"
 // Keep these public names stable even when the Korean wording changes.
 const names = new Map(
   Object.entries({
+    // directional-derivative
+    "실습-1-두-점에서-방향만-꺼내기": "unit-vector",
+    "위치와-변위는-어떻게-다를까요": "displacement",
+    "길이를-1로-맞추면-단위가-사라집니다": "normalization",
+    "축과-이루는-두-각으로-읽기": "direction-cosines",
+    "실습-2-움직일-방향으로-온도-변화율-재기": "directional-derivative",
+    "두-축의-기울기를-먼저-잽니다": "partials",
+    "비스듬히-가면-두-성분이-어떻게-더해질까요": "dot-product",
+    "가장-가파른-방향과-변화율이-0인-방향": "steepest",
+    "실습-3-한-걸음의-평균과-순간-변화율-비교하기": "secant",
+    "두-온도계의-차이를-거리로-나눕니다": "limit",
+    "앞뒤-두-점을-쓰면-왜-정확할까요": "central-difference",
+    "미터당-44와-초당-22가-모두-맞는-이유": "speed",
+    "mujoco에서-속력과-온도-변화율-비교하기": "sensor-speed",
     // policy-gradient
     "실습-1-도착-보상이-출발점까지-전해지는-과정": "td-learning",
     "한-걸음에서-예상한-점수-고치기": "td-error",

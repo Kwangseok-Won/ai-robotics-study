@@ -137,6 +137,23 @@ it("computes a vector norm with the local Pyodide NumPy wheel", () => {
   ).toBe("2.4.6 5.0")
 })
 
+it("keeps a zero rate but skips normalization at zero displacement", () => {
+  const source = readFileSync(
+    new URL(
+      "../../../content/lessons/code/directional-derivative.py",
+      import.meta.url
+    ),
+    "utf8"
+  )
+  const still = source.replace(
+    "d = np.array([3.0, 4.0])",
+    "d = np.array([0.0, 0.0])"
+  )
+  expect(run(still)).toContain(
+    "initial rate = 0.0000 C/s\nZero displacement: no unit direction."
+  )
+})
+
 // Check both the starting observation and the experiment suggested in the text.
 it.each([
   [
@@ -274,6 +291,12 @@ it.each([
     "learning_rate = 0.25",
     "0.8000   0.800",
     "0.5000   4.250",
+  ],
+  [
+    "directional-derivative",
+    "d = np.array([-2.0, 1.0])",
+    "slope = 4.4000 C/m",
+    "slope = 0.0000 C/m",
   ],
   [
     "forward-kinematics-3r",

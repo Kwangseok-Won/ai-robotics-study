@@ -791,6 +791,16 @@ Taylor Howell, Nimrod Gileadi, Saran Tunyasuvunakool, Kevin Zakka, Tom Erez, Yuv
 - Kevin M. Lynch와 Frank C. Park의 [Modern Robotics 2017년 5월 공개본 414쪽 식 (11.12)](https://hades.mech.northwestern.edu/images/7/7f/MR.pdf#page=432)과 [11.3절 첫 영상 대본](https://modernrobotics.northwestern.edu/nu-gm-book-resource/11-3-motion-control-with-velocity-inputs-part-1-of-3/)에서 속도 명령과 오차의 부호를 확인했습니다. 교재 서버가 HTTP 503을 반환해 보관해 둔 공개본에서 확인했습니다.
 - 영어 위키백과 [Quadratic programming, 2026년 11월 19일 판](https://en.wikipedia.org/w/index.php?title=Quadratic_programming&oldid=1386663066)의 용어를 확인했습니다. 볼록성 조건은 논문 1.1절을 따릅니다. 대칭행렬이 양의 준정부호이면 충분합니다. 예를 들어 첫 변수의 제곱만 있는 비용은 둘째 방향으로 평평해도 볼록합니다.
 
+### 단위벡터와 방향 미분
+
+[방향 미분 수업](/lessons/directional-derivative)에 쓴 자료입니다. 2026년 12월 26일에 curl로 본문을 읽고 영문 위키백과 두 문서의 판 번호를 영구 링크와 대조했습니다. 퍼듀대 PDF는 pdftotext로 본문을 추출하고 수식과 손글씨 풀이를 쪽별 이미지로 확인했습니다. 조지아공대 자료에만 학기가 표시돼 있습니다.
+
+- 영문 위키백과 [Vector의 유클리드 기하 절](https://en.wikipedia.org/w/index.php?title=Vector_%28mathematics_and_physics%29&oldid=1387411641#Vectors_in_Euclidean_geometry)과 조지아공대 [Vectors의 위치와 변위 절](https://physicsbook.gatech.edu/Vectors#Position_and_Displacement)(2026년 가을)에서 두 점을 잇는 화살표의 뜻을 확인했습니다. 원점을 옮기면 두 점의 위치가 함께 바뀌므로 도착 위치에서 출발 위치를 뺀 변위는 그대로입니다.
+- 오리건주립대 [Unit Vectors 1.5절의 속도 예제](https://books.physics.oregonstate.edu/GVC/unit.html#VectorC)에서 속도의 동쪽 성분은 시속 3마일, 북쪽 성분은 시속 4마일입니다. 두 성분을 속력인 시속 5마일로 나누면 단위가 사라지고 방향 $(3/5,4/5)$만 남습니다. 오하이오주립대 [Ximera의 단위벡터 정리와 연습 문제](https://ximera.osu.edu/corela/LinearAlgebraInteractiveIntro/VEC-0036/main)는 영벡터를 제외합니다. 길이가 0이면 나눌 수 없습니다.
+- 퍼듀대 정역학 ME 270 [PDF 2쪽](https://www.purdue.edu/freeform/statics/wp-content/uploads/sites/13/2018/10/LectureNotes_Period_2-Posted.pdf#page=2)은 두 점 사이의 변위에서 힘의 방향을 구합니다. [5쪽 (ii)](https://www.purdue.edu/freeform/statics/wp-content/uploads/sites/13/2018/10/LectureNotes_Period_2-Posted.pdf#page=5)의 첫 줄에는 $A_y\mathbf i$로 인쇄돼 있습니다. 3쪽의 식과 5쪽의 다음 줄을 보면 $y$축에 해당하는 항은 $A_y\mathbf j$입니다. [6쪽 예제 1](https://www.purdue.edu/freeform/statics/wp-content/uploads/sites/13/2018/10/LectureNotes_Period_2-Posted.pdf#page=6)에서 변위 $(4,-7,-4)$의 길이는 9피트입니다. 각 성분을 9로 나눈 뒤 힘의 크기 81파운드를 곱하면 힘의 세 성분은 $(36,-63,-36)$파운드입니다.
+- 영문 위키백과 [Directional derivative](https://en.wikipedia.org/w/index.php?title=Directional_derivative&oldid=1390484273#Using_only_direction_of_vector)는 벡터의 크기까지 반영하는 정의와 단위벡터를 쓰는 정의를 구분합니다. 같은 지점에서 같은 방향으로 두 배 빠르게 이동하면 시간당 변화율은 두 배가 되지만 거리당 변화율은 같습니다.
+- LibreTexts [편미분 14장](<https://math.libretexts.org/Bookshelves/Calculus/Map:_Calculus__Early_Transcendentals_(Stewart)/14:_Partial_Derivatives>)의 [14.6절 예제 1과 2](<https://math.libretexts.org/Bookshelves/Calculus/Map:_Calculus__Early_Transcendentals_(Stewart)/14:_Partial_Derivatives/14.06:_Directional_Derivatives_and_the_Gradient_Vector>)에서는 같은 방향 미분을 극한과 내적으로 구하면 모두 8이 됩니다. 정리 1에 적힌 편미분의 존재만으로는 내적 공식을 쓸 수 없어 그 점에서 미분 가능하다는 조건을 붙였습니다. Gradient 절 직전 계산에서 $y$의 계수는 $(5+12\times6)/13=77/13$입니다. 원문에는 $17/13$으로 나옵니다. 맨 끝 Key Equations의 3차원 식은 정리 4에 따라 마지막 항을 $f_z\cos\gamma$로 읽습니다.
+
 ### D3.js로 보는 정책 경사와 PPO
 
 [정책 경사와 PPO 수업](/lessons/policy-gradient)의 자료입니다. 2026년 12월 26일에 curl로 웹 문서와 PDF를 받았습니다. 영문 위키백과는 본문과 영구 링크의 판 번호를 대조했습니다. PDF는 pdftotext로 읽고, 지수가 헷갈리는 식은 해당 쪽을 확대해 확인했습니다. 학기 구분이 없는 문서와 교재, 논문입니다.

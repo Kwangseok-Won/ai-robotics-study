@@ -23,6 +23,7 @@ function prepareTable(table: Table): ReferenceSeries | undefined {
   )
   const header = cells.shift()?.join("|")
   switch (header) {
+    case "기호|이 수업에서의 뜻과 예":
     case "기호|이 수업에서의 뜻": {
       // The equation dialog reuses the rendered legend, including its MathJax glyphs.
       const data = (table.data ??= {})

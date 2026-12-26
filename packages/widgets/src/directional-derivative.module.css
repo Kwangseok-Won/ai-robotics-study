@@ -1,0 +1,25 @@
+.graph {
+  display: block;
+  width: 100%;
+  max-width: 27rem;
+  margin: 0.85rem auto;
+  font-variant-numeric: tabular-nums;
+}
+.key {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: 0.4rem 1rem;
+  font-size: 0.88rem;
+  font-weight: 600;
+}
+.key span::before {
+  content: "";
+  display: inline-block;
+  width: 0.58rem;
+  height: 0.58rem;
+  border-radius: 50%;
+  background-color: currentColor;
+  margin-right: 0.3rem;
+}

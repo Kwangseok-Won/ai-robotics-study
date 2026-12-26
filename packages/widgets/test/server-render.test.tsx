@@ -142,6 +142,12 @@ const WIDGETS: Record<string, () => Promise<ComponentType>> = {
     (await import("../src/mahalanobis")).MahalanobisLab,
   JointRoutes: async () => (await import("../src/non-euclidean")).JointRoutes,
   TriangleLab: async () => (await import("../src/non-euclidean")).TriangleLab,
+  UnitVector: async () =>
+    (await import("../src/directional-derivative")).UnitVector,
+  DirectionDial: async () =>
+    (await import("../src/directional-derivative")).DirectionDial,
+  DirectionLimit: async () =>
+    (await import("../src/directional-derivative")).DirectionLimit,
   PolicySlope: async () => (await import("../src/policy-gradient")).PolicySlope,
   PpoEpochs: async () => (await import("../src/policy-gradient")).PpoEpochs,
   OrbFrames: async () => (await import("../src/orb-slam")).OrbFrames,
