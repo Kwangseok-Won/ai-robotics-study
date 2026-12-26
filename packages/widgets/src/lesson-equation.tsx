@@ -2,7 +2,12 @@
 
 import { useEffect, useRef, useState } from "react"
 
-import { readFormula, readLessonSymbols, type Formula } from "./preview-content"
+import {
+  readFormula,
+  readEquationNote,
+  readLessonSymbols,
+  type Formula,
+} from "./preview-content"
 
 // Reference the original paths and font definitions. Cloning a MathJax SVG
 // would duplicate glyph IDs, and an HTML string would require another parser.
@@ -41,6 +46,7 @@ export function notation(parts: string | (string | Formula)[]) {
 // symbols, which must stay in the reading order without becoming tab stops.
 export function LessonEquation() {
   const [formula, setFormula] = useState<Formula>()
+  const [reading, setReading] = useState<ReturnType<typeof readEquationNote>>()
   const [symbols, setSymbols] = useState<ReturnType<typeof readLessonSymbols>>(
     []
   )
@@ -80,6 +86,7 @@ export function LessonEquation() {
       setScrollable(false)
       setNotice("")
       setFormula(equation)
+      setReading(readEquationNote(target))
       setSymbols(readLessonSymbols(target))
       dialog.current?.showModal()
       dialog.current?.scrollTo(0, 0)
@@ -132,6 +139,7 @@ export function LessonEquation() {
       {scrollable && (
         <p>수식을 좌우로 스크롤하면 나머지 부분을 볼 수 있습니다.</p>
       )}
+      {formula && reading && <div className="reading">{notation(reading)}</div>}
       {formula && symbols.length > 0 && (
         <details>
           <summary>이 수업의 기호</summary>
@@ -157,6 +165,34 @@ export function LessonEquation() {
         /* Keep each symbol readable when the definition wraps on phones. */
         :global(table[data-math-guide] td:first-child) {
           min-width: 7.75rem;
+        }
+        :global(mjx-container[data-symbol-row]) {
+          cursor: help;
+          border-bottom: 1px dotted
+            color-mix(in srgb, currentColor 52%, transparent);
+        }
+        :global(mjx-container[data-symbol-row]:hover) {
+          background: color-mix(in srgb, currentColor 8%, transparent);
+        }
+        .reading,
+        :global(article p[data-equation-reading]) {
+          box-sizing: border-box;
+          margin: 0.5rem 0 1.2rem;
+          padding: 0.4rem 0.8rem;
+          font-size: 0.94em;
+          line-height: 1.75;
+          word-break: keep-all;
+          overflow-wrap: anywhere;
+          overflow-x: auto;
+          border-inline-start: 3px solid var(--ifm-color-primary, #0d9488);
+          background: color-mix(in srgb, currentColor 4%, transparent);
+        }
+        :global(article p[data-equation-reading] > strong:first-child) {
+          margin-inline-end: 0.35em;
+          white-space: nowrap;
+        }
+        .reading {
+          max-width: 38rem;
         }
         :global(mjx-container[role="button"]) {
           cursor: zoom-in;

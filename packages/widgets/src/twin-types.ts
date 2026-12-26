@@ -1,3 +1,5 @@
+import type { CameraAction } from "./camera-key"
+
 export interface TwinFrame {
   time: number
   east: number
@@ -10,7 +12,7 @@ export interface TwinFrame {
 
 export interface View<Frame> {
   update(frame: Frame): void
-  reset(): void
+  command(action: CameraAction): void
   dispose(): void
   onRenderError?(handler: () => void): void
   setGlobe?(value: boolean): void

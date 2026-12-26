@@ -258,7 +258,9 @@ function PreviewCard({ target, preview, dismiss }: Active) {
         id={id}
         role={dismiss ? "dialog" : "tooltip"}
         aria-labelledby={dismiss ? id + "-title" : undefined}
-        data-lesson-preview={image ? "image" : "link"}
+        data-lesson-preview={
+          image ? "image" : preview.symbol ? "symbol" : "link"
+        }
         className="preview"
         style={{
           ...floatingStyles,
@@ -295,7 +297,9 @@ function PreviewCard({ target, preview, dismiss }: Active) {
             ))}
           </div>
         ) : null}
-        <strong id={id + "-title"}>{preview.title}</strong>
+        <strong id={id + "-title"}>
+          {preview.symbol ? notation(preview.symbol) : preview.title}
+        </strong>
         {preview.description && <p>{notation(preview.description)}</p>}
         <style jsx>{`
           .preview {

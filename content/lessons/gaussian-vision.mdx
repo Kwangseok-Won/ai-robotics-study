@@ -26,6 +26,8 @@ p(t)=\frac{1}{\sigma\sqrt{2\pi}}
 \tag{3.21}
 $$
 
+**식 읽기** 평균 $\mu$에서 표준편차 몇 배 떨어졌는지 제곱합니다. 평균에서 같은 거리만큼 떨어진 두 점의 확률밀도는 같습니다.
+
 $\mu$는 평균입니다. 중심 픽셀에서 잰 가로 거리 $t$를 쓰므로 $\mu=0$으로 둡니다. 표준편차 $\sigma>0$은 곡선의 폭을 정하며 단위는 픽셀(px)입니다. 분산은 $\sigma^2$입니다. $\exp(z)$는 $e^z$입니다. 연속 분포에서는 구간 아래의 넓이가 그 구간에 들어갈 확률입니다.
 
 여기서는 세 위치의 **높이 비율**이 필요합니다. 원래 픽셀의 밝기가 정규 분포를 따른다고 가정할 필요는 없습니다. [Gaussian blur의 Implementation 절](https://en.wikipedia.org/w/index.php?title=Gaussian_blur&oldid=1386076028#Implementation)처럼 각 픽셀 중심에서 높이를 읽고 합이 1이 되도록 나눕니다.
@@ -43,6 +45,8 @@ $$
 \end{aligned}
 $$
 
+**식 읽기** 가운데 화소에 두 배의 가중치를 주면 밝은 줄과 어두운 줄에서 시작한 두 평균이 모두 0.5가 됩니다.
+
 이제 어느 열을 남겨도 줄무늬 안쪽의 밝기는 같습니다.
 
 ### 흰 점 하나를 아홉 칸으로 나누기
@@ -57,6 +61,8 @@ K=\frac{1}{4}\begin{bmatrix}1\\2\\1\end{bmatrix}
 =\frac{1}{16}\begin{bmatrix}1&2&1\\2&4&2\\1&2&1\end{bmatrix}.
 $$
 
+**식 읽기** 세로와 가로 가중치를 한 쌍씩 곱했습니다. 가운데 화소의 비중은 16분의 4로 모서리 하나의 네 배입니다.
+
 흰 점의 중심은 $4/16=0.25$로 어두워졌습니다. 반면 아홉 칸이 전부 흰색이면 중심의 밝기는 가중치의 합인 1입니다.
 
 [Deep Learning 9.1절, 웹판 328쪽](https://www.deeplearningbook.org/contents/convnets.html#pf3)(2017년 PDF 332쪽)의 컨볼루션(convolution) 식을 이 영상에 적용해 봅시다. $I(x,y)$는 원래 밝기이고 $S(x,y)$는 처리한 밝기입니다. $m,n$은 가로와 세로로 몇 픽셀 떨어졌는지 나타내며 여기서는 각각 $-1,0,1$입니다.
@@ -65,6 +71,8 @@ $$
 S(x,y)=\sum_m\sum_n I(x-m,y-n)K(m,n).
 \tag{9.5}
 $$
+
+**식 읽기** 각 위치의 화소값에 필터 가중치를 곱한 뒤 두 방향의 모든 항을 더해 출력 화소 하나를 만듭니다.
 
 [바로 다음 식 (9.6), 웹판 329쪽](https://www.deeplearningbook.org/contents/convnets.html#pf4)(2017년 PDF 333쪽)은 $I(x+m,y+n)$을 씁니다. 이 연산을 cross-correlation이라고 합니다. 위 커널은 180도 돌려도 같아서 두 결과가 같습니다. 한쪽에서 다른 쪽을 빼는 미분 필터는 뒤집으면 부호가 바뀔 수 있습니다.
 
@@ -91,6 +99,8 @@ $$
 B(x,y)=\exp\left(-\frac{x^2+y^2}{2}\right).
 $$
 
+**식 읽기** 지수에 들어가는 두 제곱의 합은 중심까지 거리의 제곱입니다. 중심에서는 지수가 0이라 밝기가 1입니다.
+
 가우시안 커널에서는 모든 가중치의 **합**을 1로 맞췄습니다. 지금은 **가장 높은 곳**을 1로 맞췄습니다. $B(0,0)=1$이고 바로 오른쪽은 $B(1,0)=e^{-1/2}\approx0.60653$입니다.
 
 ### 가로 단면에서 기울기 읽기
@@ -104,6 +114,8 @@ B_x(x,y)=\frac{\partial B}{\partial x}
 =\lim_{h\to0}\frac{B(x+h,y)-B(x,y)}{h}.
 $$
 
+**식 읽기** 세로 좌표는 고정합니다. 가로로 움직인 간격을 0에 가깝게 줄이며 가로 한 단위당 밝기 변화율을 구합니다.
+
 [미분 표기법의 Partial derivatives 절](https://en.wikipedia.org/w/index.php?title=Notation_for_differentiation&oldid=1367632262#Partial_derivatives)처럼 $\partial_x B$라고도 씁니다. $y=0$으로 고정한 함수 $g(x)=B(x,0)$에는 $g'(x)$와 $dg/dx$를 씁니다. 센서가 움직여 두 좌표가 모두 시간에 따라 바뀌면 $dB/dt$에는 **두 축의 변화**가 모두 들어갑니다.
 
 ### 지수 함수에서 방향 찾기
@@ -115,12 +127,16 @@ B_x=e^u\frac{\partial u}{\partial x}=-xB,\qquad
 B_y=-yB.
 $$
 
+**식 읽기** 지수함수를 미분할 때 원래 밝기에 지수 부분의 기울기를 곱합니다. 가로 방향이면 그 기울기가 $-x$입니다.
+
 두 편미분을 [직교 좌표계의 그레이디언트(gradient)](https://en.wikipedia.org/w/index.php?title=Gradient&oldid=1390347399#Cartesian_coordinates)로 모읍니다. 기호 $\nabla$는 나블라(nabla)라고 읽습니다.
 
 $$
 \nabla B=\begin{bmatrix}B_x\\B_y\end{bmatrix}
 =-B\begin{bmatrix}x\\y\end{bmatrix}.
 $$
+
+**식 읽기** 양수인 밝기에 위치 벡터의 반대 방향을 곱했습니다. 중심 밖에서는 가장 밝아지는 방향이 중심을 향합니다.
 
 $(1,0)$에서는 $(-0.60653,0)$입니다. 이곳에서는 왼쪽으로 향할 때 가장 빠르게 밝아집니다. [다변수 미적분의 방향 미분 식 (14)](https://en.wikipedia.org/w/index.php?title=Multivariable_calculus&oldid=1372169504#Directional_derivative)처럼 방향을 길이 1인 벡터로 정합니다. 왼쪽 $(-1,0)$과 그레이디언트의 내적은 $+0.60653$입니다. 위쪽 $(0,1)$으로 계산한 값은 0입니다.
 
@@ -143,6 +159,8 @@ B_{yy}&=-B-yB_y=(y^2-1)B.
 \end{aligned}
 $$
 
+**식 읽기** 가로 기울기를 다시 가로로 미분할 때는 두 인자를 각각 미분합니다. 축을 바꿔 미분한 두 항은 서로 같습니다.
+
 여기서는 [혼합 편미분의 아래첨자 순서](https://en.wikipedia.org/w/index.php?title=Partial_derivative&oldid=1392368002#Higher_order_partial_derivatives)에 따라 $B_{xy}$를 $B_x$에서 다시 $y$로 미분한 값으로 씁니다. [하버드 9.3절부터 9.5절까지](https://abel.math.harvard.edu/~knill/teaching/summer2024/handouts/lecture09.pdf#page=1)의 정리처럼 두 혼합 편미분이 주변에서 연속이면 순서를 바꿔도 같습니다. 이 봉우리는 그 조건을 만족합니다.
 
 [Deep Learning 웹판 85쪽](https://www.deeplearningbook.org/contents/numerical.html#pf8)(2017년 PDF 87쪽)의 식 (4.6)은 이 값들을 [헤시안(Hessian matrix)](https://en.wikipedia.org/w/index.php?title=Hessian_matrix&oldid=1389209328#Definitions_and_properties)에 담습니다. $x_1=x$, $x_2=y$이고 $i,j$는 행과 열 번호입니다.
@@ -152,9 +170,13 @@ H(B)_{ij}=\frac{\partial^2 B}{\partial x_i\partial x_j}.
 \tag{4.6}
 $$
 
+**식 읽기** 헤시안의 행과 열은 두 번 미분할 때 어떤 좌표를 택했는지를 기록합니다.
+
 $$
 H(B)=B\begin{bmatrix}x^2-1&xy\\xy&y^2-1\end{bmatrix}.
 $$
+
+**식 읽기** 대각선은 가로와 세로 단면이 각각 휘는 정도이고, 나머지 두 칸은 한 축의 기울기가 다른 축을 따라 변하는 정도입니다.
 
 원점의 대각 성분은 둘 다 $-1$이고 다른 두 칸은 0입니다. 길이 1인 어느 방향 $v$로 잘라도 $v^{\mathsf T}Hv=-1$입니다. 기울기는 0이고 어느 단면이나 아래로 휘므로 이곳은 [국소 최댓값을 갖는 점](https://en.wikipedia.org/w/index.php?title=Hessian_matrix&oldid=1389209328#Second-derivative_test)입니다.
 
@@ -166,6 +188,8 @@ $$
 \Delta B=B_{xx}+B_{yy}=(x^2+y^2-2)B.
 $$
 
+**식 읽기** 두 단면의 휘어짐을 더하면 중심에서 음수이고, 중심까지 거리의 제곱이 2가 되는 원 위에서 0입니다.
+
 실제 카메라는 픽셀의 밝기만 줍니다. 중앙에서 오른쪽과 왼쪽으로 $h$씩 떨어진 두 점을 써서 가로 기울기가 얼마나 변했는지 계산합니다. 세로도 더하면 중앙과 이웃 네 점을 쓰는 근사가 됩니다.
 
 $$
@@ -174,6 +198,8 @@ B_{xx}&\approx\frac{B(x+h,y)-2B(x,y)+B(x-h,y)}{h^2},\\
 \Delta B&\approx\frac{B_{\text{오른쪽}}+B_{\text{왼쪽}}+B_{\text{위}}+B_{\text{아래}}-4B_{\text{중앙}}}{h^2}.
 \end{aligned}
 $$
+
+**식 읽기** 양쪽 이웃의 합에서 중앙값 두 배를 뺍니다. 두 방향을 합치면 가운데 화소를 모두 네 번 빼게 됩니다.
 
 가운데가 이웃 평균보다 밝으면 분자가 음수입니다. 원점에서 $h=1$일 때 이웃 네 값은 모두 $0.60653$ 정도입니다. 따라서 근삿값은 약 $4(0.60653-1)=-1.57388$입니다. 아래에서 간격을 줄이면 정확한 값 $-2$에 가까워집니다. $h<1$에서는 연속 모형에서 중간 밝기를 계산합니다. 한 장의 사진에서 픽셀 사이의 실제 밝기를 바로 알 수는 없습니다.
 
@@ -206,6 +232,8 @@ $$
 \frac{dB}{dt}&=B_x\dot x+B_y\dot y=B\sin q.
 \end{aligned}
 $$
+
+**식 읽기** 각 축의 밝기 기울기에 그 방향의 속도를 곱해 더합니다. 센서의 진행 방향까지 고려한 순간 밝기 변화율입니다.
 
 마지막 줄은 $-B[(1+\cos q)(-\sin q)+\sin q\cos q]$에서 두 항이 지워진 결과입니다. 영상이 그대로여도 센서가 움직이면 읽는 값이 달라집니다.
 

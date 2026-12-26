@@ -194,6 +194,7 @@ import { PinholeCamera } from "@workspace/widgets/pinhole-camera"
 import { Planar3RArm } from "@workspace/widgets/planar-3r-arm"
 import { RotationExp } from "@workspace/widgets/rotation-exp"
 import { TextbookFigure } from "@workspace/widgets/textbook-figure"
+import { VectorReference } from "@workspace/widgets/vector-reference"
 import { ScrewMotion } from "@workspace/widgets/screw-motion"
 
 // Interactive widgets are global MDX components, so lessons need no import lines
@@ -294,6 +295,7 @@ export default {
   KalmanFilter,
   ParticleFilter,
   TextbookFigure,
+  VectorReference,
   Planar3RArm,
   RotationExp,
   ScrewMotion,

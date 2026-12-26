@@ -1174,7 +1174,7 @@ function WrenchView({
     <div className="wrench-view">
       <svg
         className="drawing"
-        viewBox={svgViewBox(box.x0, box.y0, box.x1 - box.x0, box.y1 - box.y0)}
+        viewBox={orbit.viewBox((box.x1 - box.x0) / 2, (box.x0 + box.x1) / 2)}
         role="img"
         tabIndex={0}
         aria-label={label}
@@ -1288,11 +1288,9 @@ function WrenchView({
         길이까지만 그렸습니다.
       </p>
       <p className="hint">
-        그림을 드래그하거나, 그림을 누른 뒤 화살표 키로 보는 방향을 바꿉니다.{" "}
-        <button type="button" className="reset" onClick={orbit.reset}>
-          시점 초기화
-        </button>
+        그림을 드래그하거나, 그림을 누른 뒤 화살표 키로 보는 방향을 바꿉니다.
       </p>
+      {orbit.toolbar}
       <style jsx>{`
         .wrench-view {
           min-width: 0;
@@ -1365,16 +1363,6 @@ function WrenchView({
           margin: 0.4rem 0 0;
           font-size: 0.8rem;
           color: var(--fr-muted);
-        }
-        .reset {
-          margin-left: 0.25rem;
-          padding: 0.15rem 0.5rem;
-          border: 1px solid var(--fr-border);
-          border-radius: 0.375rem;
-          background: transparent;
-          color: inherit;
-          font: inherit;
-          cursor: pointer;
         }
       `}</style>
     </div>

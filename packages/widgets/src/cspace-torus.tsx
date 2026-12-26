@@ -27,7 +27,7 @@ import {
   DEG,
 } from "./cspace-shared"
 import { arrowHead, project, useOrbit, type P2, type View } from "./exp-shared"
-import { svgCircle, svgLine, svgPoints, svgViewBox } from "./svg-number"
+import { svgCircle, svgLine, svgPoints } from "./svg-number"
 
 /* ------------------------------ Folding surface ---------------------------- */
 
@@ -365,7 +365,7 @@ export function CSpaceTorus() {
   ])
   const [glued, setGlued] = useState(true)
   const [t, setT] = useState(0)
-  const orbit = useOrbit(DEFAULT_VIEW)
+  const orbit = useOrbit(DEFAULT_VIEW, "시점 되돌리기")
 
   const idx = gridIndex(deg[0] / 10, deg[1] / 10, K)
   const bits = SCENARIO.grid[idx]!
@@ -527,19 +527,10 @@ export function CSpaceTorus() {
         </div>
 
         <div className="panel surface">
-          <div className="title">
-            접은 모습: {foldName(t)}
-            <button
-              type="button"
-              className="small"
-              onClick={() => orbit.reset()}
-            >
-              시점 되돌리기
-            </button>
-          </div>
+          <div className="title">접은 모습: {foldName(t)}</div>
           <svg
             className="canvas"
-            viewBox={svgViewBox(-half, -half, 2 * half, 2 * half)}
+            viewBox={orbit.viewBox(half)}
             role="img"
             tabIndex={0}
             aria-label={`C-Space를 접은 곡면, ${foldName(t)}. 끌거나 화살표 키로 시점을 돌릴 수 있습니다.`}
@@ -553,6 +544,7 @@ export function CSpaceTorus() {
               view={orbit.view}
             />
           </svg>
+          {orbit.toolbar}
           <p className="hint">끌거나 화살표 키로 시점을 돌릴 수 있습니다.</p>
         </div>
 
@@ -722,17 +714,6 @@ export function CSpaceTorus() {
         }
         .hint {
           text-align: center;
-        }
-        .small {
-          padding: 0.1rem 0.5rem;
-          border: 1px solid var(--cs-border);
-          border-radius: 0.375rem;
-          background: transparent;
-          color: inherit;
-          font: inherit;
-          font-size: 0.8rem;
-          font-weight: 400;
-          cursor: pointer;
         }
       `}</style>
     </CSpaceFigure>

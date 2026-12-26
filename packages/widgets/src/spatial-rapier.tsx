@@ -1,7 +1,7 @@
 "use client"
 
-import { Suspense, useEffect, useRef, useState, type RefObject } from "react"
-import { Canvas, useThree } from "@react-three/fiber"
+import { Suspense, useEffect, useRef, useState } from "react"
+import { Canvas } from "@react-three/fiber"
 import {
   BallCollider,
   Physics,
@@ -10,8 +10,9 @@ import {
   type RapierRigidBody,
 } from "@react-three/rapier"
 import type { Collider } from "@dimforge/rapier3d-compat"
-import { BackSide, Vector3 } from "three"
-import { OrbitControls } from "three/addons/controls/OrbitControls.js"
+import { BackSide } from "three"
+import { OrbitCamera, type OrbitCommand } from "./orbit-camera"
+import { CameraToolbar } from "./camera-toolbar"
 import { formatValue } from "./sample-data"
 import { SpatialGeometry, scenePoint } from "./spatial-geometry"
 import type { Diagram, Point } from "./spatial-types"
@@ -115,70 +116,6 @@ export function Probe({
   )
 }
 
-function Camera({
-  reset,
-  label,
-}: {
-  reset: RefObject<(() => void) | null>
-  label: string
-}) {
-  const { camera, gl, invalidate, size } = useThree()
-  useEffect(() => {
-    const canvas = gl.domElement
-    const orbit = new OrbitControls(camera, canvas)
-    orbit.enablePan = false
-    orbit.minDistance = 0.35
-    orbit.maxDistance = 12
-    const refresh = () => invalidate()
-    orbit.addEventListener("change", refresh)
-    const home = () => {
-      const fit = 3.15 * Math.max(1, size.height / size.width)
-      camera.position.copy(new Vector3(1.15, 2.45, 2).setLength(fit))
-      orbit.update()
-      invalidate()
-    }
-    reset.current = home
-    home()
-    canvas.tabIndex = 0
-    canvas.setAttribute(
-      "aria-label",
-      label + ". 방향키로 회전하고 Home으로 시점을 복원합니다."
-    )
-    const keys = (e: KeyboardEvent) => {
-      if (e.altKey || e.ctrlKey || e.metaKey) return
-      switch (e.key) {
-        case "ArrowLeft":
-          orbit.rotateLeft(0.15)
-          break
-        case "ArrowRight":
-          orbit.rotateLeft(-0.15)
-          break
-        case "ArrowUp":
-          orbit.rotateUp(0.15)
-          break
-        case "ArrowDown":
-          orbit.rotateUp(-0.15)
-          break
-        case "Home":
-          home()
-          break
-        default:
-          return
-      }
-      e.preventDefault()
-      orbit.update()
-    }
-    canvas.addEventListener("keydown", keys)
-    return () => {
-      canvas.removeEventListener("keydown", keys)
-      orbit.removeEventListener("change", refresh)
-      orbit.dispose()
-      reset.current = null
-    }
-  }, [camera, gl, invalidate, label, reset, size.height, size.width])
-  return null
-}
-
 export default function SpatialRapier({
   diagram,
   label,
@@ -193,7 +130,7 @@ export default function SpatialRapier({
   const [available] = useState(webGLAvailable)
   const [origin, setOrigin] = useState<Point | null>(null)
   const [reading, setReading] = useState<Reading | null>(null)
-  const reset = useRef<(() => void) | null>(null)
+  const command = useRef<OrbitCommand | null>(null)
   const host = useRef<HTMLDivElement>(null)
   useEffect(() => {
     const element = host.current
@@ -218,7 +155,13 @@ export default function SpatialRapier({
             <color attach="background" args={["#f1f7fa"]} />
             <hemisphereLight args={["#ffffff", "#aec4d5", 1.85]} />
             <directionalLight position={[3, 6, 4]} intensity={2.25} />
-            <Camera reset={reset} label={label} />
+            <OrbitCamera
+              command={command}
+              label={label}
+              fit
+              position={[1.15, 2.45, 2]}
+              focus={scenePoint(diagram.focus, diagram)}
+            />
             <Suspense fallback={null}>
               <SpatialGeometry diagram={diagram} />
               <Physics
@@ -246,14 +189,10 @@ export default function SpatialRapier({
       </div>
       {ready && (
         <>
-          <div className={styles.tools}>
-            <button
-              type="button"
-              data-camera=""
-              onClick={() => reset.current?.()}
-            >
-              시점 복원
-            </button>
+          <CameraToolbar
+            onAction={(action) => command.current?.(action)}
+            focusLabel="표시점 중심"
+          >
             <button
               type="button"
               data-reference=""
@@ -264,7 +203,7 @@ export default function SpatialRapier({
             >
               {origin ? "기준점 지우기" : "기준점 찍기"}
             </button>
-          </div>
+          </CameraToolbar>
           <div className={styles.probe} aria-live="polite">
             {origin && reading ? (
               <>

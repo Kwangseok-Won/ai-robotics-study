@@ -12,6 +12,7 @@ import { CreateGround } from "@babylonjs/core/Meshes/Builders/groundBuilder.pure
 import { Mesh } from "@babylonjs/core/Meshes/mesh"
 import type { VertexData } from "@babylonjs/core/Meshes/mesh.vertexData"
 import { Scene } from "@babylonjs/core/scene"
+import { cameraKey, type CameraAction } from "./camera-key"
 import { buildCostSurface } from "./osqp-surface-babylon"
 import type { SurfaceFrame } from "./osqp-surface-model"
 import { buildDiagram } from "./spatial-babylon"
@@ -281,6 +282,7 @@ function buildYard(scene: Scene, camera: ArcRotateCamera) {
   return {
     maxBeta: 1.04,
     initialBeta: 0.7,
+    focus: () => new Vector3(rover.position.x, 0.86, rover.position.z),
     update(next: TwinFrame) {
       // Babylon is left-handed here. +X points east, +Z north and +Y up.
       rover.position.set(next.east, 0, next.north)
@@ -335,6 +337,8 @@ export function createCostView(
 interface Subject<T> {
   maxBeta: number
   initialBeta: number
+  minZoom?: number
+  focus(): Vector3
   update(value: T): void
   aim(aspect: number, zoom: number): void
 }
@@ -350,7 +354,7 @@ function mountViewer<T>(
   canvas.tabIndex = 0
   canvas.setAttribute(
     "aria-label",
-    "Babylon.js Scene. 방향키로 회전하고 +와 -로 확대하거나 축소합니다. Home으로 시점을 되돌립니다."
+    "Babylon.js Scene. 방향키로 회전하며 Shift와 방향키로 회전 중심을 옮깁니다. +와 -로 확대하거나 축소합니다. Home으로 시점을 되돌립니다."
   )
   Object.assign(canvas.style, {
     display: "block",
@@ -391,12 +395,16 @@ function mountViewer<T>(
     let latest = initial
     let aspect = 1
     let zoom = 1
+    // Keep the subject's automatic framing until the learner chooses a pivot.
+    // A manual pivot stays in world space across changes of angle, zoom and pose.
+    let pivot: Vector3 | undefined
     let ready = false
     function draw() {
       if (raf || !ready || signal.aborted) return
       raf = requestAnimationFrame(() => {
         raf = 0
         subject.aim(aspect, zoom)
+        if (pivot) camera.target.copyFrom(pivot)
         scene.render()
       })
     }
@@ -420,12 +428,34 @@ function mountViewer<T>(
       camera.alpha = -pi / 2 + 0.37
       camera.beta = subject.initialBeta
       zoom = 1
+      pivot = undefined
       draw()
     }
     function orbit(dx: number, dy: number, scale = 1) {
       camera.alpha -= dx
       camera.beta = Math.max(0.1, Math.min(subject.maxBeta, camera.beta - dy))
-      zoom = Math.max(0.14, Math.min(1.25, zoom * scale))
+      zoom = Math.max(subject.minZoom ?? 0.14, Math.min(1.25, zoom * scale))
+      draw()
+    }
+    function command(action: CameraAction) {
+      if (action === "reset") return reset()
+      if (action === "in" || action === "out")
+        return orbit(0, 0, action === "in" ? 0.8 : 1.25)
+      if (action === "focus") {
+        pivot = subject.focus()
+      } else {
+        // Use the camera's screen axes, so "right" still means screen right after a turn.
+        subject.aim(aspect, zoom)
+        pivot ??= camera.target.clone()
+        const horizontal = action === "left" || action === "right"
+        const sign = action === "left" || action === "down" ? -1 : 1
+        const step =
+          0.24 * camera.radius * Math.tan(camera.fov / 2) * Math.min(1, aspect)
+        const axis = camera.getDirection(
+          horizontal ? Vector3.Right() : Vector3.Up()
+        )
+        pivot.addInPlace(axis.scale(sign * step))
+      }
       draw()
     }
     // Explicit input events keep the viewer idle when playback is paused.
@@ -485,10 +515,13 @@ function mountViewer<T>(
       "keydown",
       (e) => {
         if (e.altKey || e.metaKey || e.ctrlKey) return
+        const action = cameraKey(e)
+        if (action) {
+          command(action)
+          e.preventDefault()
+          return
+        }
         switch (e.key) {
-          case "Home":
-            reset()
-            break
           case "ArrowLeft":
             orbit(-0.15, 0)
             break
@@ -500,13 +533,6 @@ function mountViewer<T>(
             break
           case "ArrowDown":
             orbit(0, -0.1)
-            break
-          case "=":
-          case "+":
-            orbit(0, 0, 0.8)
-            break
-          case "-":
-            orbit(0, 0, 1.25)
             break
           default:
             return
@@ -537,7 +563,7 @@ function mountViewer<T>(
       prepare()
     })
     prepare()
-    return { update, reset, dispose }
+    return { update, command, dispose }
   } catch (error) {
     dispose()
     throw error

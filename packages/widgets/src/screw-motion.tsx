@@ -31,7 +31,7 @@ import {
   type View,
 } from "./exp-shared"
 import styles from "./exp-widgets.module.css"
-import { svgCircle, svgLine, svgNum, svgPoints, svgViewBox } from "./svg-number"
+import { svgCircle, svgLine, svgNum, svgPoints } from "./svg-number"
 
 const DEG = Math.PI / 180
 
@@ -340,7 +340,7 @@ export function ScrewMotion() {
         <div className={styles.stage}>
           <svg
             className={styles.canvas}
-            viewBox={svgViewBox(-radius, -radius, 2 * radius, 2 * radius)}
+            viewBox={orbit.viewBox(radius)}
             role="img"
             tabIndex={0}
             aria-label={`움직이는 좌표계의 원점 ${fmtVec(origin)}. 화살표 키로 시점을 돌릴 수 있습니다.`}
@@ -437,16 +437,8 @@ export function ScrewMotion() {
               labelDistance={2.6}
             />
           </svg>
-          <p className={styles.hint}>
-            그림을 드래그하면 보는 방향이 바뀝니다.{" "}
-            <button
-              type="button"
-              className={styles.smallButton}
-              onClick={() => orbit.set(preset.view)}
-            >
-              시점 초기화
-            </button>
-          </p>
+          <p className={styles.hint}>그림을 드래그하면 보는 방향이 바뀝니다.</p>
+          {orbit.toolbar}
         </div>
 
         <div className={styles.panel}>

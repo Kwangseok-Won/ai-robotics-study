@@ -237,6 +237,7 @@ export function buildDiagram(scene: Scene, camera: ArcRotateCamera) {
   return {
     maxBeta: 1.46,
     initialBeta: 0.86,
+    focus: () => focus.clone(),
     update(diagram: Diagram) {
       center = enu(diagram.center)
       focus = enu(diagram.focus)

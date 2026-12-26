@@ -30,7 +30,7 @@ import {
   type P2,
 } from "./exp-shared"
 import styles from "./exp-widgets.module.css"
-import { svgLine, svgNum, svgPoints, svgViewBox } from "./svg-number"
+import { svgLine, svgNum, svgPoints } from "./svg-number"
 
 /** Axis direction from an azimuth about z and an elevation above the x-y plane (degrees). */
 function axisFromAngles(azDeg: number, elDeg: number): Vec3 {
@@ -157,7 +157,7 @@ export function RotationExp() {
         <div className={styles.stage}>
           <svg
             className={styles.canvas}
-            viewBox={svgViewBox(-H, -H, 2 * H, 2 * H)}
+            viewBox={orbit.viewBox(H)}
             role="img"
             tabIndex={0}
             aria-label={`회전축 ${fmtVec(w)} 둘레로 ${thetaDeg}도 회전한 좌표계. 화살표 키로 시점을 돌릴 수 있습니다.`}
@@ -243,16 +243,8 @@ export function RotationExp() {
               )
             })}
           </svg>
-          <p className={styles.hint}>
-            그림을 드래그하면 보는 방향이 바뀝니다.{" "}
-            <button
-              type="button"
-              className={styles.smallButton}
-              onClick={orbit.reset}
-            >
-              시점 초기화
-            </button>
-          </p>
+          <p className={styles.hint}>그림을 드래그하면 보는 방향이 바뀝니다.</p>
+          {orbit.toolbar}
         </div>
 
         <div className={styles.panel}>
