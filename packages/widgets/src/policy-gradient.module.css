@@ -1,0 +1,83 @@
+.graph {
+  display: block;
+  margin: 0.65rem auto;
+  width: 100%;
+  max-width: 29rem;
+  color: inherit;
+  font-variant-numeric: tabular-nums;
+}
+.pair {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 0.5rem;
+  margin: 0.6rem 0;
+}
+@container (min-width: 610px) {
+  .pair {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+.sample {
+  border: 1px solid var(--fr-border);
+  padding: 0.55rem;
+  border-radius: 0.65rem;
+  font-variant-numeric: tabular-nums;
+}
+.caption {
+  font-weight: 600;
+  margin-bottom: 0.6rem;
+  font-size: 1rem;
+}
+.buttons {
+  display: flex;
+  gap: 0.4rem;
+  justify-content: center;
+  flex-wrap: wrap;
+  margin: 0.65rem 0;
+}
+.buttons button {
+  border: 1px solid var(--fr-border);
+  border-radius: 0.5rem;
+  padding: 0.48rem 0.68rem;
+  font: inherit;
+  background: var(--fr-gap);
+  cursor: pointer;
+  color: inherit;
+  min-height: 2.75rem;
+  font-variant-numeric: tabular-nums;
+}
+.buttons button:disabled {
+  opacity: 0.5;
+  cursor: default;
+}
+.buttons button[aria-pressed="true"],
+.buttons button.primary {
+  border-color: var(--fr-accent);
+  background: color-mix(in srgb, var(--fr-accent) 10%, var(--fr-gap));
+  box-shadow: inset 0 0 0 1px var(--fr-accent);
+  font-weight: 600;
+}
+.key {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 0.35rem 0.9rem;
+  font-size: 0.86rem;
+}
+.key span::before {
+  content: "";
+  display: inline-block;
+  width: 1.5rem;
+  border-top: 3px solid var(--fr-accent);
+  vertical-align: middle;
+  margin-right: 0.3rem;
+}
+.key span:first-child::before {
+  border-top: 2px dashed var(--fr-force);
+}
+.reading {
+  font-variant-numeric: tabular-nums;
+  font-size: 0.9rem;
+  line-height: 1.65;
+}

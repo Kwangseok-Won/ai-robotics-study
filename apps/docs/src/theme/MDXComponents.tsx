@@ -58,6 +58,12 @@ import {
   OrbDepth,
   OrbFrames,
 } from "@workspace/widgets/orb-slam"
+import {
+  TdDelivery,
+  PolicySlope,
+  PpoClip,
+  PpoEpochs,
+} from "@workspace/widgets/policy-gradient"
 import { OrbLoop } from "@workspace/widgets/orb-loop"
 import { SlamLab } from "@workspace/widgets/slam"
 import { KalmanFilter } from "@workspace/widgets/kalman-filter"
@@ -258,6 +264,10 @@ export default {
   OrbStart,
   OrbDepth,
   OrbFrames,
+  TdDelivery,
+  PolicySlope,
+  PpoClip,
+  PpoEpochs,
   OrbLoop,
   SlamLab,
   KalmanFilter,
