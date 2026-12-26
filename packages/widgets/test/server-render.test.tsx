@@ -152,6 +152,17 @@ const WIDGETS: Record<string, () => Promise<ComponentType>> = {
   FlowLab: async () => (await import("../src/flow-lab")).FlowLab,
   BasisLab: async () => (await import("../src/basis-lab")).BasisLab,
   GimbalLab: async () => (await import("../src/gimbal-lab")).GimbalLab,
+  VectorReference: async () => {
+    const { VectorReference } = await import("../src/vector-reference")
+    return function VectorReferences() {
+      return (
+        <>
+          <VectorReference example="displacement" />
+          <VectorReference example="components" />
+        </>
+      )
+    }
+  },
   UnitVector: async () =>
     (await import("../src/directional-derivative")).UnitVector,
   DirectionDial: async () =>

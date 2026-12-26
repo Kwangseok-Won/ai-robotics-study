@@ -8,6 +8,7 @@ import {
   useEffect,
   type ReactNode,
 } from "react"
+import { CameraToolbar } from "./camera-toolbar"
 import { loadTwin } from "./twin-loader.mjs"
 import { formatValue } from "./sample-data"
 import { SceneBoundary } from "./rapier-loader"
@@ -228,7 +229,24 @@ export function TwinPanel<F extends Diagram | TwinFrame>({
         </div>
       )}
       {mode !== "plan" && mode !== "rapier" && status === "ready" && (
-        <div className={styles.tools}>
+        <CameraToolbar
+          focusLabel={
+            kind === "twin"
+              ? globe
+                ? "작업장 중심"
+                : "로봇 중심"
+              : globe
+                ? "도착점 중심"
+                : "표시점 중심"
+          }
+          onAction={(action) => {
+            if (action === "reset") {
+              pause?.()
+              setGlobe(false)
+            }
+            view.current?.command(action)
+          }}
+        >
           {mode === "cesium" && (
             <button
               type="button"
@@ -242,18 +260,7 @@ export function TwinPanel<F extends Diagram | TwinFrame>({
               {globe ? "작업장 보기" : "지구 전체"}
             </button>
           )}
-          <button
-            type="button"
-            data-camera=""
-            onClick={() => {
-              pause?.()
-              view.current?.reset()
-              setGlobe(false)
-            }}
-          >
-            시점 복원
-          </button>
-        </div>
+        </CameraToolbar>
       )}
       {children}
       <div className={styles.note}>

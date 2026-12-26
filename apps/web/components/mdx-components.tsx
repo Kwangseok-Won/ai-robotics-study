@@ -196,6 +196,7 @@ import { PinholeCamera } from "@workspace/widgets/pinhole-camera"
 import { Planar3RArm } from "@workspace/widgets/planar-3r-arm"
 import { RotationExp } from "@workspace/widgets/rotation-exp"
 import { TextbookFigure } from "@workspace/widgets/textbook-figure"
+import { VectorReference } from "@workspace/widgets/vector-reference"
 import { ScrewMotion } from "@workspace/widgets/screw-motion"
 
 function heading(Tag: "h2" | "h3" | "h4" | "h5" | "h6") {
@@ -405,6 +406,7 @@ export const mdxComponents: MDXComponents = {
   KalmanFilter,
   ParticleFilter,
   TextbookFigure,
+  VectorReference,
   Planar3RArm: (props: React.ComponentProps<typeof Planar3RArm>) => (
     <div className="not-prose">
       <Planar3RArm {...props} />

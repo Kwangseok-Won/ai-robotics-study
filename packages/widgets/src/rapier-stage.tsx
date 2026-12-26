@@ -15,6 +15,8 @@ import {
   type RapierRigidBody,
 } from "@react-three/rapier"
 import type { DirectionalLight, Group } from "three"
+import { OrbitCamera, type OrbitCommand } from "./orbit-camera"
+import { CameraToolbar } from "./camera-toolbar"
 import { webGLAvailable } from "./webgl"
 
 type Vec3 = [number, number, number]
@@ -97,11 +99,10 @@ interface View {
 }
 
 /** Comes after the clock in the tree, so it sees the bodies where the last step put them. */
-function Lamp({ camera, light, follow }: View) {
+function Lamp({ light, follow }: View) {
   const group = useRef<Group>(null)
-  useFrame((state) => {
+  useFrame(() => {
     const x = follow?.current?.translation().x ?? 0
-    state.camera.position.x = camera[0] + x
     if (group.current) group.current.position.x = x
   })
   const aim = (lamp: DirectionalLight | null) => {
@@ -133,6 +134,7 @@ export function RapierStage({
   ...view
 }: WorldProps & View & { /** For screen readers. */ label: string }) {
   const [available, setAvailable] = useState(webGLAvailable)
+  const command = useRef<OrbitCommand | null>(null)
   if (!available)
     return (
       <p role="status">
@@ -142,29 +144,44 @@ export function RapierStage({
   const { camera, target } = view
   const distance = Math.hypot(...camera.map((v, i) => v - target[i]!))
   return (
-    <div className="stage" role="img" aria-label={label}>
-      <Canvas
-        shadows
-        frameloop={running ? "always" : "demand"}
-        dpr={[1, 2]}
-        camera={{ position: camera, fov: 35, near: 0.05, far: 20 }}
-        onCreated={({ gl, camera: eye }) => {
-          eye.lookAt(...target)
-          gl.domElement.addEventListener(
-            "webglcontextlost",
-            () => setAvailable(false),
-            { once: true }
-          )
-        }}
-      >
-        <color attach="background" args={["#eef4f8"]} />
-        <fog attach="fog" args={["#eef4f8", 1.3 * distance, 3.2 * distance]} />
-        <hemisphereLight args={["#ffffff", "#b8c7d3", 1.9]} />
-        <RapierWorld run={run} running={running} rate={rate}>
-          {children}
-          <Lamp {...view} />
-        </RapierWorld>
-      </Canvas>
+    <>
+      <div className="stage" role="group" aria-label={label}>
+        <Canvas
+          shadows
+          frameloop={running ? "always" : "demand"}
+          dpr={[1, 2]}
+          camera={{ position: camera, fov: 35, near: 0.05, far: 20 }}
+          onCreated={({ gl, camera: eye }) => {
+            eye.lookAt(...target)
+            gl.domElement.addEventListener(
+              "webglcontextlost",
+              () => setAvailable(false),
+              { once: true }
+            )
+          }}
+        >
+          <color attach="background" args={["#eef4f8"]} />
+          <fog attach="fog" args={["#eef4f8", 3 * distance, 5 * distance]} />
+          <hemisphereLight args={["#ffffff", "#b8c7d3", 1.9]} />
+          <RapierWorld run={run} running={running} rate={rate}>
+            {children}
+            <Lamp {...view} />
+          </RapierWorld>
+          <OrbitCamera
+            command={command}
+            label={label}
+            position={camera}
+            target={target}
+            followX={
+              view.follow
+                ? () => view.follow?.current?.translation().x ?? 0
+                : undefined
+            }
+            maxPolarAngle={Math.PI / 2}
+          />
+        </Canvas>
+      </div>
+      <CameraToolbar onAction={(action) => command.current?.(action)} />
       <style jsx>{`
         .stage {
           height: clamp(13rem, 60cqi, 22rem);
@@ -173,6 +190,6 @@ export function RapierStage({
           border-radius: 0.5rem;
         }
       `}</style>
-    </div>
+    </>
   )
 }

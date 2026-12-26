@@ -1,10 +1,12 @@
 "use client"
 
 import { useRef, useState, type ReactNode } from "react"
-import { Canvas, extend, useThree } from "@react-three/fiber"
+import { Canvas, extend } from "@react-three/fiber"
 import { CatmullRomCurve3, Vector3 } from "three"
 import { ParametricGeometry } from "three/addons/geometries/ParametricGeometry.js"
 import type { Vec3 } from "@workspace/kinematics/se3"
+import { OrbitCamera, type OrbitCommand } from "./orbit-camera"
+import { CameraToolbar } from "./camera-toolbar"
 import { webGLAvailable } from "./webgl"
 
 export const SurfaceGeometry = extend(ParametricGeometry)
@@ -49,15 +51,6 @@ export function Grid({
   )
 }
 
-function ResponsiveModel({ children }: { children: ReactNode }) {
-  const viewport = useThree((state) => state.viewport)
-  return (
-    <group scale={Math.min(viewport.width, viewport.height) / 6.15}>
-      {children}
-    </group>
-  )
-}
-
 export function ModelViewport({
   name,
   start,
@@ -75,19 +68,7 @@ export function ModelViewport({
   caption: ReactNode
 }) {
   const [available, setAvailable] = useState(webGLAvailable)
-  // Follow the model's framing until the learner starts dragging or rotating.
-  const [manualView, setManualView] = useState<typeof start | null>(null)
-  const view = manualView ?? start
-  const pointer = useRef<{ x: number; y: number; id: number } | null>(null)
-  function rotate(dx: number, dy: number) {
-    setManualView((current) => {
-      const { yaw, pitch } = current ?? start
-      return {
-        yaw: yaw + dx,
-        pitch: Math.max(-1.55, Math.min(1.55, pitch + dy)),
-      }
-    })
-  }
+  const command = useRef<OrbitCommand | null>(null)
   if (!available)
     return (
       <p role="status">
@@ -98,35 +79,7 @@ export function ModelViewport({
   return (
     <section className="explorer" aria-label={name + " 3D 모형"}>
       {header && <div className="choices">{header}</div>}
-      <div
-        className="viewport"
-        role="group"
-        aria-label={name + " 회전"}
-        tabIndex={0}
-        onPointerDown={(e) => {
-          e.currentTarget.setPointerCapture(e.pointerId)
-          pointer.current = { x: e.clientX, y: e.clientY, id: e.pointerId }
-        }}
-        onLostPointerCapture={() => {
-          pointer.current = null
-        }}
-        onPointerMove={(e) => {
-          const p = pointer.current
-          if (p?.id !== e.pointerId) return
-          rotate((e.clientX - p.x) * 0.015, (p.y - e.clientY) * 0.015)
-          p.x = e.clientX
-          p.y = e.clientY
-        }}
-        onKeyDown={(e) => {
-          const dx =
-            Number(e.key === "ArrowRight") - Number(e.key === "ArrowLeft")
-          const dy = Number(e.key === "ArrowUp") - Number(e.key === "ArrowDown")
-          if (dx || dy) {
-            e.preventDefault()
-            rotate(dx * 0.18, dy * 0.18)
-          }
-        }}
-      >
+      <div className="viewport">
         <Canvas
           orthographic
           frameloop="demand"
@@ -143,11 +96,19 @@ export function ModelViewport({
           <ambientLight intensity={1.2} />
           <directionalLight position={[4, 7, 5]} intensity={2.2} />
           <directionalLight position={[-5, 1, -2]} intensity={1.1} />
-          <ResponsiveModel>
-            <group rotation={[view.pitch, view.yaw, 0]}>{children}</group>
-          </ResponsiveModel>
+          <OrbitCamera
+            command={command}
+            label={name}
+            position={[0, 0, 12]}
+            start={start}
+          />
+          {children}
         </Canvas>
       </div>
+      <CameraToolbar
+        onAction={(action) => command.current?.(action)}
+        resetLabel="시점 초기화"
+      />
       <div className="tools">
         드래그하거나 방향키로 돌려 보세요.
         <span className="views">
@@ -155,14 +116,11 @@ export function ModelViewport({
             <button
               key={label}
               type="button"
-              onClick={() => setManualView({ yaw, pitch })}
+              onClick={() => command.current?.({ yaw, pitch })}
             >
               {label}
             </button>
           ))}
-          <button type="button" onClick={() => setManualView(null)}>
-            시점 초기화
-          </button>
         </span>
       </div>
       {caption}
@@ -187,8 +145,9 @@ export function ModelViewport({
         .viewport:active {
           cursor: grabbing;
         }
-        .viewport:focus-visible {
+        .viewport:focus-within {
           outline: 3px solid #195db2;
+          outline-offset: -3px;
         }
         .tools,
         .choices > :global(label) {

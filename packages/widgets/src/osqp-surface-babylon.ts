@@ -52,6 +52,8 @@ export function buildCostSurface(
   camera.minZ = 0.01
   return {
     initialBeta: beta,
+    minZoom: 0.55,
+    focus: () => new Vector3(...vertex(state.current, 1)),
     maxBeta: 1.32,
     update(frame: SurfaceFrame) {
       if (!state || state.limit !== frame.limit || state.hard !== frame.hard) {
@@ -61,7 +63,8 @@ export function buildCostSurface(
       state = frame
     },
     aim(aspect: number, zoom: number) {
-      camera.radius = distance(aspect) * Math.max(0.55, zoom)
+      camera.target.set(0, 0, 0)
+      camera.radius = distance(aspect) * zoom
     },
   }
 }

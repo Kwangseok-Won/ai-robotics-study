@@ -11,7 +11,9 @@ import {
 import type { Vec3 } from "@workspace/kinematics"
 
 import styles from "./exp-widgets.module.css"
-import { svgPoints } from "./svg-number"
+import { svgPoints, svgViewBox } from "./svg-number"
+import { CameraToolbar, type CameraAction } from "./camera-toolbar"
+import { cameraKey } from "./camera-key"
 
 /* ----------------------------- Number display ----------------------------- */
 
@@ -99,9 +101,74 @@ export function labelAt(from: P2, to: P2, gap: number): P2 {
 
 const EL_LIMIT = 85 * DEG
 
+// Store the pivot in world axes, in fractions of the diagram width.
+// A two-dimensional translation after projection would drift when rotated.
+export function panPivot(
+  pivot: Vec3,
+  view: View,
+  right: number,
+  up: number
+): Vec3 {
+  const ca = Math.cos(view.az),
+    sa = Math.sin(view.az)
+  const ce = Math.cos(view.el),
+    se = Math.sin(view.el)
+  const next: Vec3 = [
+    pivot[0] - sa * right - se * ca * up,
+    pivot[1] + ca * right - se * sa * up,
+    pivot[2] + ce * up,
+  ]
+  const norm = Math.hypot(...next)
+  return norm > 0.5
+    ? [(next[0] * 0.5) / norm, (next[1] * 0.5) / norm, (next[2] * 0.5) / norm]
+    : next
+}
+
 /** Drag or use the arrow keys to turn the camera around the scene. */
-export function useOrbit(initial: View = DEFAULT_VIEW) {
+export function useOrbit(
+  initial: View = DEFAULT_VIEW,
+  resetLabel = "시점 초기화"
+) {
   const [view, setView] = useState<View>(initial)
+  const [pivot, setPivot] = useState<Vec3>([0, 0, 0])
+  const [zoom, setZoom] = useState(1)
+  function set(next: View) {
+    setView(next)
+    setPivot([0, 0, 0])
+    setZoom(1)
+  }
+  function action(name: CameraAction) {
+    switch (name) {
+      case "in":
+        setZoom((z) => Math.min(5, z * 1.25))
+        break
+      case "out":
+        setZoom((z) => Math.max(0.5, z * 0.8))
+        break
+      case "reset":
+        set(initial)
+        break
+      case "left":
+      case "right":
+      case "up":
+      case "down": {
+        const step = 0.1 / zoom
+        const right = name === "left" ? -step : name === "right" ? step : 0
+        const up = name === "down" ? -step : name === "up" ? step : 0
+        setPivot((p) => panPivot(p, view, right, up))
+      }
+    }
+  }
+  function viewBox(half: number, centerX = 0) {
+    const [x, y] = project(pivot, view)
+    const r = half / zoom
+    return svgViewBox(
+      centerX + 2 * half * x - r,
+      2 * half * y - r,
+      2 * r,
+      2 * r
+    )
+  }
   const drag = useRef<{ x: number; y: number; view: View } | null>(null)
   const clampEl = (el: number) => Math.max(-EL_LIMIT, Math.min(EL_LIMIT, el))
 
@@ -126,6 +193,13 @@ export function useOrbit(initial: View = DEFAULT_VIEW) {
       drag.current = null
     },
     onKeyDown(e: KeyboardEvent<SVGSVGElement>) {
+      if (e.ctrlKey || e.altKey || e.metaKey) return
+      const request = cameraKey(e.nativeEvent)
+      if (request) {
+        e.preventDefault()
+        action(request)
+        return
+      }
       const step = 5 * DEG
       if (e.key === "ArrowLeft") setView((v) => ({ ...v, az: v.az + step }))
       else if (e.key === "ArrowRight")
@@ -139,7 +213,13 @@ export function useOrbit(initial: View = DEFAULT_VIEW) {
     },
   }
 
-  return { view, handlers, set: setView, reset: () => setView(initial) }
+  return {
+    view,
+    handlers,
+    set,
+    viewBox,
+    toolbar: <CameraToolbar resetLabel={resetLabel} onAction={action} />,
+  }
 }
 
 /* -------------------------------- Controls -------------------------------- */

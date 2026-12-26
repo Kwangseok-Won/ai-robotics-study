@@ -10,6 +10,7 @@ import {
   type ReactNode,
 } from "react"
 import { jointCost } from "@workspace/kinematics/osqp"
+import { CameraToolbar, type CameraAction } from "./camera-toolbar"
 import { loadTwin } from "./twin-loader.mjs"
 import type { View } from "./twin-types"
 import type { SurfaceFrame } from "./osqp-surface-model"
@@ -45,7 +46,7 @@ function Renderer({
   const labels = useRef<HTMLDivElement>(null)
   const host = useRef<HTMLDivElement>(null)
   const view = useRef<View<SurfaceFrame> | null>(null)
-  const reset = useRef<(() => void) | null>(null)
+  const command = useRef<((action: CameraAction) => void) | null>(null)
   const latest = useRef(frame)
   const [failed, setFailed] = useState(false)
   const [pending, setPending] = useState(engine === "babylon")
@@ -68,7 +69,7 @@ function Renderer({
           if (!active) return
           if (!createCostView) return fail()
           view.current = createCostView(element, latest.current, overlay)
-          reset.current = view.current.reset
+          command.current = view.current.command
           setPending(false)
         })
         .catch(fail)
@@ -88,7 +89,7 @@ function Renderer({
         <div className="host" ref={host}>
           {engine === "r3f" && (
             <Suspense fallback={<span role="status">3D 준비 중…</span>}>
-              <ThreeSurface frame={frame} labels={labels} reset={reset} />
+              <ThreeSurface frame={frame} labels={labels} command={command} />
             </Suspense>
           )}
         </div>
@@ -110,12 +111,11 @@ function Renderer({
           )}
         </div>
       </div>
-      <div className="tools">
-        <span>드래그하거나 방향키로 돌려 보세요.</span>
-        <button type="button" onClick={() => reset.current?.()}>
-          시점 복원
-        </button>
-      </div>
+      <span>드래그하거나 방향키로 돌려 보세요.</span>
+      <CameraToolbar
+        focusLabel="후보점 중심"
+        onAction={(action) => command.current?.(action)}
+      />
       <style jsx>{`
         .plot {
           height: clamp(280px, 84vw, 400px);
@@ -196,19 +196,6 @@ function Renderer({
         .overlay i.single {
           outline: 2px solid #006e5e;
           outline-offset: 2px;
-        }
-        .tools {
-          display: flex;
-          flex-wrap: wrap;
-          align-items: center;
-          justify-content: space-between;
-          gap: 0.35rem;
-          font-size: 0.85rem;
-        }
-        .tools button {
-          min-height: 44px;
-          cursor: pointer;
-          font-size: 0.88rem;
         }
       `}</style>
     </>

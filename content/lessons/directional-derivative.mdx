@@ -17,19 +17,56 @@ description: 이동 벡터에서 단위벡터를 구합니다. 온도 지도를 
 
 ### 위치와 변위는 어떻게 다를까요?
 
-동쪽을 $+x$, 북쪽을 $+y$로 놓습니다. 출발점 $P=(1,1)$과 목적지 $Q=(4,5)$의 좌표는 m 단위입니다. [조지아공대의 위치와 변위 설명](https://physicsbook.gatech.edu/Vectors#Position_and_Displacement)처럼 도착 위치에서 출발 위치를 뺍니다. 이 차이가 **변위**(displacement)입니다.
+동쪽을 $+x$, 북쪽을 $+y$로 놓습니다. 출발점 $P=(1,1)$과 목적지 $Q=(4,5)$의 좌표는 m 단위입니다. 바닥 모서리에서 잰 두 좌표를 로봇의 출발점에서 다시 재면, 로봇이 갈 방향도 바뀔까요?
+
+> “displacement is independent of the choice of origin”
+>
+> 변위는 원점을 어디로 정하든 같습니다. [조지아공대 Physics Book, *Vectors*의 Position and Displacement 절](https://physicsbook.gatech.edu/Vectors#Position_and_Displacement)에서 발췌해 옮긴 말입니다.
+
+원문에서 **위치** $\vec r_1$과 $\vec r_2$는 같은 원점에서 각각 첫째 점과 둘째 점으로 향하는 화살표입니다. **변위**(displacement)는 첫째 점에서 둘째 점으로 향합니다. 원문의 3차원 식에서 두 점의 높이를 모두 0으로 놓고 바닥의 두 성분만 써 봅시다.
 
 $$
-\mathbf d=Q-P=(4-1,5-1)=(3,4)\ \mathrm{m}.
+\begin{aligned}
+\Delta\vec r&=\vec r_2-\vec r_1,\\
+\mathbf d&=Q-P=(4-1,5-1)=(3,4)\ \mathrm{m}.
+\end{aligned}
 $$
 
-[벡터의 기하학적 의미](https://en.wikipedia.org/w/index.php?title=Vector_%28mathematics_and_physics%29&oldid=1387411641#Vectors_in_Euclidean_geometry)를 화살표로 그려 보세요. 꼬리를 $P$에, 머리를 $Q$에 둡니다. 좌표축의 방향은 그대로 두고 원점만 $P$로 옮기면 두 점은 $(0,0)$과 $(3,4)$가 됩니다. 두 좌표의 차이는 그대로입니다.
+**식 읽기** $\Delta$는 변화량을 뜻합니다. 두 번째 줄의 $\mathbf d$는 도착 위치에서 출발 위치를 성분별로 뺀 변위입니다.
+
+1. **바닥 모서리**를 원점으로 놓고 두 점의 좌표를 읽어 보세요. 점선은 동쪽 3 m와 북쪽 4 m를 나타냅니다.
+2. **출발점 P**를 눌러 원점을 옮깁니다. 두 좌표에서 똑같이 $(1,1)$을 빼므로 $P=(0,0)$, $Q=(3,4)$가 됩니다. 두 위치에서 공통으로 뺀 값은 변위를 구할 때 서로 지워집니다.
+
+<VectorReference example="displacement" />
+
+[영문 위키백과의 유클리드 벡터 설명](https://en.wikipedia.org/w/index.php?title=Vector_%28mathematics_and_physics%29&oldid=1387411641#Vectors_in_Euclidean_geometry)처럼 화살표의 길이와 방향을 읽어 보세요. 파란 화살표는 두 경우 모두 $P$에서 시작해 $Q$에서 끝납니다.
 
 가로 3 m와 세로 4 m는 직각삼각형의 두 변입니다. 직선으로 가면 $\sqrt{3^2+4^2}=5$ m입니다. 가로로 먼저 가고 세로로 가면 경로 길이는 7 m입니다. 두 경로의 변위는 같습니다. [노름 실습](/lessons/norm-softmax#vector-norms)에서 비교한 길이 가운데 여기서는 직선 길이인 유클리드 노름을 씁니다.
 
 ### 길이를 1로 맞추면 단위가 사라집니다
 
-[오리건주립대 1.5절 그림 1.5.1](https://books.physics.oregonstate.edu/GVC/unit.html#VectorC)에서는 속도의 동쪽 성분이 시속 3마일이고 북쪽 성분이 시속 4마일입니다. 속력은 시속 5마일입니다. 각 성분을 속력으로 나누면 같은 단위끼리 약분됩니다. 로봇의 변위를 그 크기로 나누어도 같은 **단위벡터**(unit vector)를 얻습니다.
+[오리건주립대 Manogue와 Dray의 _The Geometry of Vector Calculus_ 1.5절](https://books.physics.oregonstate.edu/GVC/unit.html#VectorC)은 속도를 속력으로 나눈 뒤 무엇을 알 수 있는지 묻습니다.
+
+> “What information is left? The direction you are going.”
+>
+> 어떤 정보가 남을까요? 지금 가는 방향입니다.
+
+**그림 1.5.1**에는 가로 성분이 3, 세로 성분이 4인 화살표 $\vec u$가 그려져 있습니다. 그림 바로 뒤에서는 이 화살표를 **속도**로 해석합니다. 동쪽으로 시속 3마일, 북쪽으로 시속 4마일의 성분을 갖는 속도입니다. 그 크기인 속력은 $\sqrt{3^2+4^2}=5$ mph입니다. mph는 시간당 마일을 뜻합니다.
+
+1. **속도**에서 두 성분과 빗변에 붙은 단위를 확인합니다.
+2. **속력으로 나눈 방향**을 누릅니다. 같은 비율로 줄인 삼각형을 화면에 맞춰 확대했습니다. 빗변의 길이와 각 성분을 비교하세요.
+
+<VectorReference example="components" />
+
+원문에서는 동쪽으로 길이 1인 화살표를 $\hat x$, 북쪽으로 길이 1인 화살표를 $\hat y$로 씁니다. 문자 위의 모자는 **단위벡터**(unit vector)라는 표시입니다.
+
+$$
+\frac{\vec u}{|\vec u|}=\frac{3}{5}\hat x+\frac{4}{5}\hat y.
+$$
+
+**식 읽기** 분모 $|\vec u|$는 속력입니다. 동쪽 성분 3 mph를 5 mph로 나누면 단위가 약분되어 $3/5$만 남습니다.
+
+로봇의 변위도 3 m와 4 m로 비율이 같습니다. 이 수업에서는 다음과 같이 **나눈 뒤의 방향**을 굵은 글자 $\mathbf u$로 표시합니다.
 
 $$
 \begin{aligned}
@@ -38,10 +75,12 @@ $$
 \end{aligned}
 $$
 
+**식 읽기** $\|\mathbf d\|$는 변위의 길이 5 m입니다. 두 번째 줄에서 새 화살표의 길이가 정확히 1인지 확인합니다.
+
 이렇게 길이를 1로 맞추는 연산을 정규화(normalization)라고 합니다. 이 방향으로 1 m 가면 동쪽으로 0.6 m, 북쪽으로 0.8 m 이동합니다. 출발점 좌표를 더하면 $(1.6,1.8)$입니다.
 
 1. `(3, 4)`와 `(6, 8)`을 번갈아 누릅니다. 왼쪽 눈금 한 칸은 1 m에서 2 m로 바뀝니다. 오른쪽 화살표의 끝은 계속 $(0.6,0.8)$입니다.
-2. [Ximera 첫 연습 문제](https://ximera.osu.edu/corela/LinearAlgebraInteractiveIntro/VEC-0036/main)의 `(-3, 4)`를 고릅니다. 크기는 5이고 가로 성분만 음수입니다. 오른쪽 끝이 $(-0.6,0.8)$로 옮겨갑니다.
+2. [오하이오주립대 Ximera 첫 연습 문제](https://ximera.osu.edu/corela/LinearAlgebraInteractiveIntro/VEC-0036/main)는 $\mathbf v=(-3,4)$와 같은 방향의 단위벡터를 구하라고 합니다. `(-3, 4)`를 고릅니다. $(-3)/5=-0.6$이고 $4/5=0.8$이므로 오른쪽 끝이 $(-0.6,0.8)$로 옮겨갑니다.
 3. `(-3, -4)`를 고릅니다. 처음의 `(3, 4)`와 비교하면 두 성분의 부호가 모두 달라 반대 방향을 가리킵니다.
 4. `(0, 0)`을 고릅니다. 영벡터(zero vector)는 크기가 0입니다. 0으로 나눌 수 없으므로 같은 방향의 단위벡터를 정할 수 없습니다.
 
@@ -49,7 +88,16 @@ $$
 
 ### 축과 이루는 두 각으로 읽기
 
-[퍼듀대 정역학 강의 PDF 4쪽](https://www.purdue.edu/freeform/statics/wp-content/uploads/sites/13/2018/10/LectureNotes_Period_2-Posted.pdf#page=4)에서는 각 양의 축과 벡터가 이루는 각을 따로 잽니다. 각의 코사인이 단위벡터의 성분입니다. 이를 방향 코사인(direction cosine)이라고 합니다.
+[퍼듀대 정역학 ME 270 강의 PDF 4쪽, Direction Cosines](https://www.purdue.edu/freeform/statics/wp-content/uploads/sites/13/2018/10/LectureNotes_Period_2-Posted.pdf#page=4)는 벡터 $\mathbf A$가 각 양의 축과 이루는 각을 $\theta_x,\theta_y,\theta_z$로 구분합니다. 이 각들의 코사인을 방향 코사인(direction cosine)이라고 합니다.
+
+$$
+\cos\theta_x=\frac{A_x}{|\mathbf A|}=u_x,\qquad
+\cos\theta_y=\frac{A_y}{|\mathbf A|}=u_y.
+$$
+
+**식 읽기** $A_x$는 동쪽 성분입니다. 양의 $x$축에서 잰 각의 코사인은 이 성분을 빗변의 길이로 나눈 값입니다.
+
+원문의 세 번째 식은 $\cos\theta_z=A_z/|\mathbf A|$입니다. 바닥을 따라가는 로봇은 높이 변화가 없어 이 값이 0입니다. 남은 두 성분에서 거꾸로 각을 구해 봅시다.
 
 | 기준 축   |    코사인 |                   축과 이루는 각 |
 | --------- | --------: | -------------------------------: |
@@ -61,7 +109,9 @@ $$
 <details>
 <summary>3차원에서 케이블이 당기는 힘은 어떻게 구할까요?</summary>
 
-[퍼듀대 PDF 2쪽의 정의](https://www.purdue.edu/freeform/statics/wp-content/uploads/sites/13/2018/10/LectureNotes_Period_2-Posted.pdf#page=2)를 [6쪽 예제 1](https://www.purdue.edu/freeform/statics/wp-content/uploads/sites/13/2018/10/LectureNotes_Period_2-Posted.pdf#page=6)에 적용합니다. 케이블이 점 $C=(0,0,4)$를 $B=(4,-7,0)$ 쪽으로 81 lbf만큼 당깁니다. 좌표 단위는 피트이고 lbf는 힘의 단위인 파운드힘입니다.
+[퍼듀대 PDF 2쪽](https://www.purdue.edu/freeform/statics/wp-content/uploads/sites/13/2018/10/LectureNotes_Period_2-Posted.pdf#page=2)에서는 두 점을 잇는 위치 차이에 단위벡터와 힘을 연결합니다. 먼저 $\mathbf r_{AB}=B-A$를 그 길이로 나누어 방향 $\mathbf u_{AB}$를 구합니다. 그 방향에 힘의 크기 $F_{AB}$를 곱하면 힘 벡터 $\mathbf F_{AB}$가 됩니다.
+
+[6쪽 예제 1의 (a)](https://www.purdue.edu/freeform/statics/wp-content/uploads/sites/13/2018/10/LectureNotes_Period_2-Posted.pdf#page=6)에서는 케이블이 점 $C=(0,0,4)$를 $B=(4,-7,0)$ 쪽으로 81 lbf만큼 당깁니다. 좌표 단위는 피트이고 lbf는 힘의 단위인 파운드힘입니다. 방금 본 식에서 시작점을 $C$, 끝점을 $B$로 놓습니다.
 
 1. $B-C=(4,-7,-4)$이고 크기는 $\sqrt{16+49+16}=9$피트입니다.
 2. 단위벡터는 $\mathbf u_{CB}=(4,-7,-4)/9$입니다.
@@ -79,7 +129,9 @@ $$
 T(x,y)=20+x^2+2y^2,\qquad T(1,1)=23.
 $$
 
-[LibreTexts 편미분 14장](<https://math.libretexts.org/Bookshelves/Calculus/Map:_Calculus__Early_Transcendentals_(Stewart)/14:_Partial_Derivatives>)에서 다루는 편미분(partial derivative)은 한 좌표만 바꿀 때의 순간 변화율입니다. 동쪽 기울기를 구할 때는 $y=1$을 고정합니다. 북쪽 기울기는 $x=1$을 고정해 구합니다.
+**식 읽기** $T(1,1)$은 두 좌표에 각각 1을 넣어 읽은 값으로, 기준 온도 20 °C에 1 °C와 2 °C가 더해집니다.
+
+[LibreTexts 14.6절 도입부](<https://math.libretexts.org/Bookshelves/Calculus/Map:_Calculus__Early_Transcendentals_(Stewart)/14:_Partial_Derivatives/14.06:_Directional_Derivatives_and_the_Gradient_Vector>)는 곡면 $z=f(x,y)$에서 출발합니다. 한 좌표를 고정하면 곡면 위에 곡선이 남습니다. 그 곡선의 한 점에 그은 접선의 기울기가 **편미분**(partial derivative)입니다. 높이 $z$를 온도 $T$로 읽고 출발점을 지나는 곡선을 두 개 그려 봅시다.
 
 | 움직이는 방향 | 한 변수만 남긴 식 | 출발점 기울기 |
 | ------------- | ----------------- | ------------: |
@@ -93,6 +145,8 @@ $$
 =(2x,4y),\qquad \nabla T(P)=(2,4).
 $$
 
+**식 읽기** $\partial T/\partial x$는 $y$를 고정한 채 동쪽으로 움직일 때의 순간 변화율입니다. 출발점에서 동쪽은 2 °C/m, 북쪽은 4 °C/m입니다.
+
 ### 비스듬히 가면 두 성분이 어떻게 더해질까요?
 
 단위벡터 $\mathbf u$ 방향으로 아주 짧은 거리 $h$만큼 가면 가로 변화는 $hu_x$, 세로 변화는 $hu_y$입니다. 각각에 축의 기울기를 곱해 더하면 온도 변화의 1차 근사 $2hu_x+4hu_y$를 얻습니다. 거리 $h$로 나누면 무엇이 남을까요?
@@ -105,7 +159,9 @@ D_{\mathbf u}T(P)&=\nabla T(P)\cdot\mathbf u\\
 \end{aligned}
 $$
 
-$D_{\mathbf u}T(P)$는 출발점에서 정한 방향의 단위 거리당 순간 변화율입니다. 이를 **방향 미분**(directional derivative)이라고 합니다. 가운데 점 $\cdot$은 같은 자리의 성분을 곱해 더하는 내적(dot product)입니다. 이 공식은 함수가 그 점에서 미분 가능할 때 성립합니다.
+**식 읽기** $D_{\mathbf u}T(P)$에서 아래첨자 $\mathbf u$는 진행 방향입니다. 내적 $\cdot$은 동쪽끼리, 북쪽끼리 곱한 뒤 두 결과를 더하라는 뜻입니다.
+
+이처럼 출발점에서 정한 방향의 단위 거리당 순간 변화율을 **방향 미분**(directional derivative)이라고 합니다. 이 내적(dot product) 공식은 함수가 그 점에서 미분 가능할 때 성립합니다.
 
 1. `+x`와 `+y`를 누릅니다. 방향 미분이 각각 2와 4가 됩니다. 편미분을 방향 미분으로 다시 얻었습니다.
 2. `(3, 4)`를 누릅니다. 가로 기여 1.2와 세로 기여 3.2를 더합니다.
@@ -116,11 +172,13 @@ $D_{\mathbf u}T(P)$는 출발점에서 정한 방향의 단위 거리당 순간 
 
 ### 가장 가파른 방향과 변화율이 0인 방향
 
-[LibreTexts 14.6절의 그레이디언트 정리](<https://math.libretexts.org/Bookshelves/Calculus/Map:_Calculus__Early_Transcendentals_(Stewart)/14:_Partial_Derivatives/14.06:_Directional_Derivatives_and_the_Gradient_Vector#Gradient>)는 내적을 두 방향 사이의 각 $\alpha$로 읽습니다. 단위벡터의 크기가 1이므로 식이 짧아집니다.
+[LibreTexts 14.6절의 정리 2, Properties of the Gradient](<https://math.libretexts.org/Bookshelves/Calculus/Map:_Calculus__Early_Transcendentals_(Stewart)/14:_Partial_Derivatives/14.06:_Directional_Derivatives_and_the_Gradient_Vector#Gradient>)에 따르면 그레이디언트가 0이 아닐 때 그 방향에서 방향 미분이 최대이고, 정반대 방향에서 최소입니다. 최댓값은 그레이디언트의 길이입니다. 왜 그럴까요? 내적은 두 벡터의 길이와 그 사이 각 $\alpha$의 코사인을 모두 곱한 값입니다. 이동 방향의 단위벡터는 길이가 1입니다.
 
 $$
 D_{\mathbf u}T(P)=\|\nabla T(P)\|\cos\alpha=\sqrt{20}\cos\alpha.
 $$
+
+**식 읽기** $\sqrt{20}$은 두 기울기 2와 4로 구한 길이 $\sqrt{2^2+4^2}$입니다. 여기에 곱하는 $\cos\alpha$는 $-1$부터 1 사이의 값만 가집니다.
 
 원 안의 초록색 점은 그레이디언트의 끝에서 이동 방향을 지나는 직선으로 수선을 내린 발입니다. 중심에서 그 점까지의 길이를 읽습니다. 점이 이동 방향 쪽이면 양수, 반대쪽이면 음수입니다. 이 값이 방향 미분입니다.
 
@@ -141,7 +199,17 @@ $$
 
 ### 두 온도계의 차이를 거리로 나눕니다
 
-[LibreTexts 14.6절 그림 1](<https://math.libretexts.org/Bookshelves/Calculus/Map:_Calculus__Early_Transcendentals_(Stewart)/14:_Partial_Derivatives/14.06:_Directional_Derivatives_and_the_Gradient_Vector#Directional_Derivatives>)에서 바닥의 점을 한 방향으로 옮기면 그 위의 높이도 달라집니다. 여기서는 높이를 온도로 읽습니다. 두 점을 잇는 직선인 할선(secant line)의 기울기는 온도 차이를 이동 거리로 나눈 값입니다.
+[LibreTexts 14.6절 그림 1](<https://math.libretexts.org/Bookshelves/Calculus/Map:_Calculus__Early_Transcendentals_(Stewart)/14:_Partial_Derivatives/14.06:_Directional_Derivatives_and_the_Gradient_Vector#Directional_Derivatives>)에는 바닥의 이동 방향과 그 위의 곡면 $z=f(x,y)$이 함께 나옵니다. 원그림의 파란 화살표의 기울기는 **그 방향으로 그은 접선의 기울기**를 나타냅니다. 아래 3D 실습에서는 이 접선을 붉은색으로 표시합니다.
+
+원문처럼 바닥의 점 $(a,b)$에서 동쪽을 기준으로 반시계 방향으로 잰 각 $\theta$를 정합니다. 그 방향으로 $h$만큼 가면 가로로 $h\cos\theta$, 세로로 $h\sin\theta$만큼 움직입니다. 두 위치에서 곡면 위의 점을 찾아 잇는 직선, 즉 할선(secant line)의 기울기를 먼저 구합니다.
+
+$$
+m_{\mathrm{sec}}=\frac{f(a+h\cos\theta,b+h\sin\theta)-f(a,b)}{h}.
+$$
+
+**식 읽기** 분자는 두 높이의 차이입니다. 분모 $h$는 이동 구간을 바닥에 수직으로 내려 그린 선분의 길이입니다.
+
+로봇의 출발점은 $(a,b)=(1,1)$이고 방향은 $(\cos\theta,\sin\theta)=(0.6,0.8)$입니다. 1 m 앞의 점 $(1.6,1.8)$에서 높이 대신 온도를 읽으면 29.04 °C입니다. 출발 온도 23 °C를 빼고 1 m로 나누면 6.04 °C/m입니다. 이 할선이 접선에 가까워지는 과정을 한 번에 계산해 봅시다.
 
 출발점 양쪽을 모두 살펴보도록 앞쪽 거리는 양수, 뒤쪽 거리는 음수로 표시합니다. 거리를 나타내는 변수 $s$가 0일 때가 출발점입니다. 이동 방향 $\mathbf u=(0.6,0.8)$을 고정하면 온도 지도를 한 줄로 잘라서 읽을 수 있습니다.
 
@@ -153,7 +221,9 @@ F(s)&=T(P+s\mathbf u)\\
 \end{aligned}
 $$
 
-왜 $1.64$가 붙을까요? 두 제곱에서 나온 $0.6^2+2(0.8^2)$입니다. $h$만큼 떨어진 두 온도계의 차이를 $h$로 나누면 한 걸음의 평균 변화율입니다. $h$를 0으로 보내는 극한(limit)이 방향 미분의 정의입니다.
+**식 읽기** $F(s)$는 이동선을 따라 $s$ 지점에서 읽은 온도입니다. $s^2$ 앞의 1.64는 두 제곱에서 나온 $0.6^2+2(0.8^2)$입니다.
+
+$h$만큼 떨어진 두 온도계의 차이를 $h$로 나누면 한 걸음의 평균 변화율입니다. $h$를 0으로 보내는 극한(limit)이 방향 미분의 정의입니다.
 
 $$
 \begin{aligned}
@@ -161,6 +231,8 @@ $$
 D_{\mathbf u}T(P)&=\lim_{h\to0}\frac{T(P+h\mathbf u)-T(P)}{h}=4.4.
 \end{aligned}
 $$
+
+**식 읽기** $\lim_{h\to0}$은 간격을 0에 한없이 가깝게 좁힌다는 뜻입니다. 첫 줄에서 $1.64h$가 0에 가까워지므로 4.4만 남습니다.
 
 | 앞쪽 거리 |    도착 온도 | 앞쪽 기울기 | 방향 미분과의 차이 |
 | --------: | -----------: | ----------: | -----------------: |
@@ -183,6 +255,8 @@ $$
 $$
 \frac{F(h)-F(-h)}{2h}=\frac{8.8h}{2h}=4.4.
 $$
+
+**식 읽기** 두 측정점 사이의 거리는 뒤쪽 $h$와 앞쪽 $h$를 더한 $2h$입니다. 앞뒤에서 부호가 바뀐 일차항은 뺄셈으로 두 배가 됩니다.
 
 이 예에서는 온도 식이 이차식이라 어느 간격에서든 정확히 맞습니다. 세제곱항이 있으면 일반적으로 오차가 남습니다. 실제 센서에서는 측정 잡음도 영향을 줍니다.
 
@@ -211,6 +285,8 @@ $$
 &=4.4\times5=22\ {}^\circ\mathrm{C/s}.
 \end{aligned}
 $$
+
+**식 읽기** 세로선 아래 $t=0$은 출발 순간을 가리킵니다. 미터당 변화율에 초당 이동 거리 $ds/dt$를 곱하면 m가 약분되어 °C/s가 됩니다.
 
 속도를 그대로 내적해도 $(2,4)\cdot(3,4)=22$입니다. 같은 순간에 속력을 절반으로 줄이면 초당 변화율은 11 °C/s로 줄어듭니다. 진행 방향이 같으므로 거리당 변화율은 여전히 4.4 °C/m입니다. 온도 지도가 시간에 따라 변한다면 제자리에 있어도 생기는 온도 변화까지 더해야 합니다.
 
@@ -301,6 +377,8 @@ else:
 $$
 \frac{T(P+h\mathbf u)-T(P-h\mathbf u)}{2h}.
 $$
+
+**식 읽기** $P+h\mathbf u$는 앞쪽 측정점, $P-h\mathbf u$는 뒤쪽 측정점입니다. $h=1$이면 두 온도계 사이가 2 m입니다.
 
 기본 방향에서는 앞쪽 1 m 지점의 온도가 29.04 °C이고 뒤쪽 1 m 지점의 온도가 20.24 °C입니다. 두 온도의 차이는 8.80 °C입니다. 이를 2 m로 나누면 4.40 °C/m입니다. 이 온도 함수는 이차식이어서 앞뒤 값에 똑같이 들어간 $h^2$ 항이 뺄셈에서 사라집니다. 그래서 이 예에서는 `h`가 커도 `central`이 방향 미분과 일치합니다.
 

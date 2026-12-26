@@ -7,6 +7,7 @@ import type {
 } from "cesium"
 import type { TwinFrame, TwinView } from "./twin-types"
 
+import { cameraKey, type CameraAction } from "./camera-key"
 import { viewCenter } from "./globe-view"
 import type {
   Diagram,
@@ -328,7 +329,7 @@ export function createLessonView(
   )
 }
 
-function createSite<F>(
+function createSite<F extends Diagram | TwinFrame>(
   host: HTMLDivElement,
   frame: F,
   assetBase: string,
@@ -356,11 +357,14 @@ function createSite<F>(
     scene.backgroundColor = Color.fromCssColorString("#0c1a2d")
     const origin = V.fromDegrees(127, 37, 0)
     const enu = Cesium.Transforms.eastNorthUpToFixedFrame(origin)
-    const center = Matrix4.multiplyByTranslation(
-      enu,
-      new V(...focus),
-      new Matrix4()
-    )
+    let pivot = new V(...focus)
+    function aim(point: Cartesian3, offset: Cartesian3) {
+      pivot = point
+      camera.lookAtTransform(
+        Matrix4.multiplyByTranslation(enu, pivot, new Matrix4()),
+        offset
+      )
+    }
     const yard = scene.primitives.add(new Cesium.PrimitiveCollection())
     const earth = scene.primitives.add(new Cesium.PrimitiveCollection())
     const site: Site = { yard, earth, enu, scene }
@@ -371,7 +375,12 @@ function createSite<F>(
       const tilt = Math.atan2(Math.hypot(x, y), z)
       if (tilt > 1.05) camera.rotateUp(1.05 - tilt)
     })
-    const update = draw(site)
+    const render = draw(site)
+    let latest = frame
+    function update(next: F) {
+      latest = next
+      render(next)
+    }
     const labelStyle = makeLabelStyle(scene)
     const marker = scene.primitives.add(new Cesium.PointPrimitiveCollection())
     marker.add({
@@ -421,26 +430,89 @@ function createSite<F>(
         camera.setView({ destination: V.fromDegrees(lon, lat, height) })
       } else {
         const range = radius * fit
-        camera.lookAtTransform(
-          center,
-          new V(0, -range / 2, range * Math.sqrt(0.75))
-        )
+        aim(new V(...focus), new V(0, -range / 2, range * Math.sqrt(0.75)))
       }
       scene.requestRender()
     }
     update(frame)
-    const reset = () => setGlobe(false)
-    reset()
+    setGlobe(false)
+    function command(action: CameraAction) {
+      if (action === "reset") return setGlobe(false)
+      const globe = scene.globe.show
+      const height = camera.positionCartographic.height
+      const range = globe ? height : V.magnitude(camera.position)
+      if (action === "in" || action === "out") {
+        const next = Cesium.Math.clamp(
+          range * (action === "in" ? 0.8 : 1.25),
+          controls.minimumZoomDistance,
+          controls.maximumZoomDistance
+        )
+        camera.zoomIn(range - next)
+      } else if (action === "focus") {
+        if (globe) {
+          const place =
+            "earth" in latest
+              ? latest.earth?.places.find((p) => p.tone === "amber")
+              : undefined
+          const [lon, lat] = place?.at ?? [127, 37]
+          camera.setView({ destination: V.fromDegrees(lon, lat, height) })
+        } else {
+          const point =
+            "focus" in latest
+              ? new V(...latest.focus)
+              : new V(latest.east, latest.north, 0.86)
+          aim(point, V.clone(camera.position))
+        }
+      } else {
+        const horizontal = action === "left" || action === "right"
+        const sign = action === "left" || action === "down" ? -1 : 1
+        if (globe) {
+          // Rotate about the globe instead of translating the eye off Earth.
+          const angle =
+            sign *
+            Math.min(
+              0.24,
+              (0.14 * height) / Cesium.Ellipsoid.WGS84.maximumRadius
+            )
+          camera.rotate(
+            horizontal ? camera.up : camera.right,
+            horizontal ? -angle : angle
+          )
+        } else {
+          // In workshop mode all four vectors are in the same local ENU axes.
+          const axis = horizontal ? camera.right : camera.up
+          const shift = V.multiplyByScalar(axis, sign * range * 0.1, new V())
+          aim(V.add(pivot, shift, new V()), V.clone(camera.position))
+        }
+      }
+      scene.requestRender()
+    }
+    const canvas = scene.canvas
+    canvas.tabIndex = 0
+    canvas.setAttribute(
+      "aria-label",
+      "CesiumJS. Shift와 방향키로 중심을 옮기고 +와 -로 확대하거나 축소합니다. Home으로 시점을 복원합니다."
+    )
+    function keydown(event: KeyboardEvent) {
+      const action = cameraKey(event)
+      if (!action) return
+      event.preventDefault()
+      // The keyboard shortcut restores the current view without changing the mode selector.
+      if (action === "reset") setGlobe(scene.globe.show)
+      else command(action)
+    }
+    canvas.addEventListener("keydown", keydown)
     const observer = new ResizeObserver(() => setGlobe(scene.globe.show))
     observer.observe(host)
     return {
       update,
-      reset,
+      command,
       setGlobe,
       onRenderError(handler: () => void) {
         scene.renderError.addEventListener(handler)
       },
       dispose() {
+        canvas.removeEventListener("keydown", keydown)
         observer.disconnect()
         widget.destroy()
       },

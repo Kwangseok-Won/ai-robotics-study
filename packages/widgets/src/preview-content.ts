@@ -1,6 +1,6 @@
 import type { PreviewIndex } from "./preview-index"
 
-export type Trigger = HTMLAnchorElement | HTMLImageElement
+export type Trigger = HTMLElement
 
 export interface Formula {
   id: string
@@ -37,6 +37,7 @@ export interface Preview {
   description?: Description
   detail?: string
   images?: string[]
+  symbol?: Description
 }
 
 export function previewTarget(node: EventTarget | null): Trigger | null {
@@ -51,6 +52,8 @@ export function previewTarget(node: EventTarget | null): Trigger | null {
   if (image?.alt.trim() && image.closest("main, article")) return image
 
   const link = node.closest("a[href]")
+  if (!link && !node.closest("button,summary,[role=button]"))
+    return node.closest<HTMLElement>("mjx-container[data-symbol-row]")
   if (!(link instanceof HTMLAnchorElement) || !/^https?:$/.test(link.protocol))
     return null
   const raw = link.getAttribute("href")?.trim()
@@ -108,20 +111,29 @@ function withFormulas(
   return parts
 }
 
-// Unlike link previews, definitions must include every sentence and symbol.
-export function readLessonSymbols(target: Element) {
-  function cell(node: Element) {
-    const formulas: Formula[] = []
-    return withFormulas(prose(node, formulas), formulas)
-  }
-  const table = target
+// Unlike link previews, readings and definitions include every sentence and symbol.
+function definition(node: Element) {
+  const formulas: Formula[] = []
+  return withFormulas(prose(node, formulas), formulas)
+}
+
+export function readEquationNote(target: Element) {
+  const next = target.nextElementSibling
+  if (next?.hasAttribute("data-equation-reading")) return definition(next)
+}
+
+function symbolRows(target: Element) {
+  return target
     .closest("article")
-    ?.querySelector<HTMLTableElement>("table[data-math-guide]")
+    ?.querySelectorAll<HTMLTableRowElement>("table[data-math-guide] tbody tr")
+}
+
+export function readLessonSymbols(target: Element) {
   const rows = []
-  for (const row of Array.from(table?.tBodies[0]?.rows ?? [])) {
+  for (const row of Array.from(symbolRows(target) ?? [])) {
     const [symbol, meaning] = Array.from(row.cells)
     if (symbol && meaning)
-      rows.push({ symbol: cell(symbol), meaning: cell(meaning) })
+      rows.push({ symbol: definition(symbol), meaning: definition(meaning) })
   }
   return rows
 }
@@ -272,6 +284,16 @@ export function readPreview(trigger: Trigger, index: PreviewIndex): Preview {
       title: (caption && concise(prose(caption))) || trigger.alt,
       description: caption ? trigger.alt : undefined,
       images: [trigger.currentSrc || trigger.src],
+    }
+  }
+  if (!(trigger instanceof HTMLAnchorElement)) {
+    const cells =
+      symbolRows(trigger)?.[Number(trigger.dataset.symbolRow)]?.cells
+    return {
+      label: "수식과 기호 읽기",
+      title: "이 수업에서의 뜻",
+      symbol: definition(cells?.[0] ?? trigger),
+      description: cells?.[1] && definition(cells[1]),
     }
   }
   const url = new URL(trigger.href)
