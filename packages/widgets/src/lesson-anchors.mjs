@@ -478,6 +478,8 @@ const names = new Map(
     "작업장과-지구를-잇는-좌표-변환": "enu-to-ecef",
     "출발점의-지구-중심-좌표는-어떻게-구할까요": "wgs84-origin",
     "실습-2-mujoco로-속도-확인하기": "mujoco-speed",
+    "작업장과-지구에서-3d로-살펴보기": "digital-twins",
+    "babylonjs와-react-three-rapier로-비교하기": "spatial",
     "babylonjs와-cesiumjs": "digital-twins",
     "geolite로-ip-주소-조회하기": "geolite",
     "babylonjs와-cesiumjs로-비교하기": "spatial",

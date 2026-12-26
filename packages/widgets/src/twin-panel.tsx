@@ -1,14 +1,68 @@
 "use client"
 
-import { useRef, useState, useEffect, type ReactNode } from "react"
+import {
+  lazy,
+  Suspense,
+  useRef,
+  useState,
+  useEffect,
+  type ReactNode,
+} from "react"
 import { loadTwin } from "./twin-loader.mjs"
 import { formatValue } from "./sample-data"
-import type { View } from "./twin-types"
-import type { Point } from "./spatial-types"
+import { SceneBoundary } from "./rapier-loader"
+import type { TwinFrame, View } from "./twin-types"
+import type { Diagram, Point } from "./spatial-types"
 import styles from "./robot-digital-twin.module.css"
 
-const modes = { plan: "평면도", babylon: "Babylon.js", cesium: "CesiumJS" }
+const modes = {
+  plan: "평면도",
+  rapier: "Rapier",
+  babylon: "Babylon.js",
+  cesium: "CesiumJS",
+}
 type Mode = keyof typeof modes
+function workshop(frame: Diagram | TwinFrame) {
+  return "focus" in frame && !frame.earth ? frame : null
+}
+const workshopModes = ["plan", "babylon", "rapier"] as const
+const earthModes = ["plan", "babylon", "cesium"] as const
+export type ViewStatus = "loading" | "ready" | "error"
+
+// A failed chunk request is cached by React.lazy. A retry mounts a fresh loader.
+function LocalView({
+  diagram,
+  label,
+  status,
+  onStatus,
+}: {
+  diagram: Diagram
+  label: string
+  status: ViewStatus
+  onStatus: (status: ViewStatus) => void
+}) {
+  const [Scene] = useState(() => lazy(() => import("./spatial-rapier")))
+  return (
+    <SceneBoundary onError={() => onStatus("error")}>
+      <Suspense
+        fallback={
+          <div className={styles.viewport}>
+            <div role="status" className={styles.message}>
+              Rapier 불러오는 중…
+            </div>
+          </div>
+        }
+      >
+        <Scene
+          diagram={diagram}
+          label={label}
+          ready={status === "ready"}
+          onStatus={onStatus}
+        />
+      </Suspense>
+    </SceneBoundary>
+  )
+}
 
 type Renderer = Awaited<ReturnType<typeof loadTwin>>
 export type Mount<F> = (
@@ -41,7 +95,7 @@ export function EarthPosition({
 
 // A shared viewport keeps the current lesson state while the chosen engine
 // downloads. Switching modes always releases the old WebGL context first.
-export function TwinPanel<F>({
+export function TwinPanel<F extends Diagram | TwinFrame>({
   label,
   baseUrl,
   frame,
@@ -65,13 +119,14 @@ export function TwinPanel<F>({
   children: ReactNode
 }) {
   const [mode, setMode] = useState<Mode>("plan")
-  const [status, setStatus] = useState<"loading" | "ready" | "error">("ready")
+  const [status, setStatus] = useState<ViewStatus>("ready")
   const [globe, setGlobe] = useState(false)
   const [attempt, setAttempt] = useState(0)
   const host = useRef<HTMLDivElement>(null)
   const view = useRef<View<F> | null>(null)
   const assets = baseUrl + "twin/"
   const latest = useRef(frame)
+  const local = workshop(frame)
   const failed = status === "error"
 
   useEffect(() => {
@@ -81,7 +136,7 @@ export function TwinPanel<F>({
 
   useEffect(() => {
     const element = host.current
-    if (!element || mode === "plan" || failed) return
+    if (!element || mode === "plan" || mode === "rapier" || failed) return
     let disposed = false
     function fail() {
       if (disposed) return
@@ -127,7 +182,7 @@ export function TwinPanel<F>({
     >
       {kind === "spatial" && <strong className={styles.guide}>{label}</strong>}
       <div className={styles.modes} role="group" aria-label="보기 선택">
-        {(Object.keys(modes) as Mode[]).map((name) => (
+        {(local ? workshopModes : earthModes).map((name) => (
           <button
             key={name}
             type="button"
@@ -142,27 +197,37 @@ export function TwinPanel<F>({
       {mode === "cesium" && (
         <link rel="stylesheet" href={assets + "cesium/Widgets/widgets.css"} />
       )}
-      <div className={styles.viewport}>
-        {mode === "plan" ? plan : <div ref={host} className={styles.host} />}
-        {status !== "ready" && (
-          <div role="status" className={styles.message}>
-            {status === "loading" ? (
-              modes[mode] + " 불러오는 중…"
-            ) : (
-              <>
-                <span>
-                  3D 보기를 열 수 없습니다. 네트워크와 WebGL 설정을 확인하세요.
-                  평면도에서도 계속 실습할 수 있습니다.
-                </span>
-                <button type="button" onClick={() => switchTo(mode)}>
-                  다시 시도
-                </button>
-              </>
-            )}
-          </div>
-        )}
-      </div>
-      {mode !== "plan" && status === "ready" && (
+      {mode === "rapier" && local && !failed ? (
+        <LocalView
+          key={attempt}
+          diagram={local}
+          label={label}
+          status={status}
+          onStatus={setStatus}
+        />
+      ) : (
+        <div className={styles.viewport}>
+          {mode === "plan" ? plan : <div ref={host} className={styles.host} />}
+          {status !== "ready" && (
+            <div role="status" className={styles.message}>
+              {status === "loading" ? (
+                modes[mode] + " 불러오는 중…"
+              ) : (
+                <>
+                  <span>
+                    3D 보기를 열 수 없습니다. 네트워크와 WebGL 설정을
+                    확인하세요. 평면도에서도 계속 실습할 수 있습니다.
+                  </span>
+                  <button type="button" onClick={() => switchTo(mode)}>
+                    다시 시도
+                  </button>
+                </>
+              )}
+            </div>
+          )}
+        </div>
+      )}
+      {mode !== "plan" && mode !== "rapier" && status === "ready" && (
         <div className={styles.tools}>
           {mode === "cesium" && (
             <button
@@ -197,7 +262,17 @@ export function TwinPanel<F>({
           : globe
             ? globeNote
             : "드래그로 시점을 바꾸고 두 손가락이나 휠로 확대합니다."}{" "}
-        <a href={assets + "notices.txt"}>3D 라이선스</a>
+        {mode === "rapier" ? (
+          <a
+            href={baseUrl + "rapier/rapier-notices.txt"}
+            target="_blank"
+            rel="noreferrer"
+          >
+            Rapier의 라이선스 및 고지
+          </a>
+        ) : (
+          <a href={assets + "notices.txt"}>3D 라이선스</a>
+        )}
       </div>
     </section>
   )

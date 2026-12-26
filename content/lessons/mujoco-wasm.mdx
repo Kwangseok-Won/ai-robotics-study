@@ -192,10 +192,10 @@ cmake --build build-st --target mujoco_wasm
 
 결과 파일은 `wasm/dist`에 생깁니다. 이 수업은 npm 배포본으로 실행을 확인했습니다.
 
-## Babylon.js와 CesiumJS로 비교하기
+## Babylon.js와 React Three Rapier로 비교하기
 
 1. 회색 선은 세 joint 각도가 모두 0°인 출발 자세입니다. 둘째와 셋째 joint의 목표를 45°, −60°로 고정합니다. 첫째 joint의 목표를 바꾸며 파란 팔의 자세와 정지 상태에서의 초기 토크를 확인하세요.
-2. **Babylon.js**에서 시점을 돌린 뒤 **CesiumJS**로 바꿔 주황색 점의 위치를 비교하세요.
+2. **Babylon.js**에서 `0°`를 누릅니다. 첫째 joint의 초기 토크는 0인데 주황색 목표점은 회색 선에서 벗어나 있습니다. **Rapier**에서 `-30°`와 `30°`를 번갈아 누르고 토크의 부호와 팔이 돌아가는 방향을 비교하세요.
 
 <SpatialLab lesson="mujoco-wasm" />
 

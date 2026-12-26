@@ -589,10 +589,10 @@ uv --directory apps/yolo-arm run --group detect yolo-arm
 - Ultralytics 패키지와 YOLO26의 가중치는 AGPL-3.0으로 배포됩니다([License](https://www.ultralytics.com/license)). 이 저장소도 AGPL-3.0입니다.
 - Ultralytics는 기본 설정에서 익명 사용 통계를 보냅니다([Privacy 문서](https://docs.ultralytics.com/help/privacy)). 이 예제는 `YOLO_OFFLINE=1`을 켜서 Ultralytics가 오프라인으로 판단하게 하므로 통계를 보내지 않습니다. 다른 프로그램에서도 끄려면 `yolo settings sync=False`를 한 번 실행합니다.
 
-## Babylon.js와 CesiumJS로 비교하기
+## Babylon.js와 React Three Rapier로 비교하기
 
 1. 사과 중심의 높이를 바꿔도 검출한 상자의 중심을 지나는 청록색 광선은 같습니다. 파란 평면과 광선의 교점이 실제 사과 중심(빨간 원의 중심)에서 얼마나 벗어나는지 확인합니다.
-2. **Babylon.js**에서 시점을 돌린 뒤 **CesiumJS**로 바꿔 주황색 점의 위치를 비교하세요.
+2. **Babylon.js**에서 `0.04 m`를 누르고 주황색 추정점이 빨간 원의 중심과 얼마나 가까운지 보세요. **Rapier**에서 옆으로 돌려 `0.2 m`를 누르세요. 파란 평면을 올리면 추정점이 광선을 따라 카메라 쪽으로 이동합니다.
 
 <SpatialLab lesson="yolo-robot-arm" />
 

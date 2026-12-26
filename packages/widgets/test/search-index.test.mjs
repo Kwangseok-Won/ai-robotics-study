@@ -55,7 +55,9 @@ it("offers a spatial view and NumPy in every practical lesson", () => {
         item.slug === slug && item.anchor === (rover ? "views" : "spatial")
     )
     expect(sections, slug).toHaveLength(1)
-    expect(sections[0].text, slug).toContain("CesiumJS")
+    const earth = rover || slug === "great-circle"
+    expect(sections[0].text, slug).toContain(earth ? "CesiumJS" : "Rapier")
+    if (!earth) expect(source, slug).not.toMatch(/CesiumJS|ECEF|지구 전체/)
     expect(
       source.match(/<(SpatialLab|RobotDigitalTwin)\b[^>]*>/g),
       slug

@@ -187,7 +187,7 @@ function Lesson({
     experiment
   const [value, setValue] = useState(initial)
   const frame = useMemo(() => experiment.at(value), [experiment, value])
-  const { x, y, z } = enuToEcef(...frame.focus)
+  const earth = frame.earth && enuToEcef(...frame.focus)
   const label = (v: number) =>
     v + (!unit || /^[°%회]$/.test(unit) ? "" : " ") + unit
   return (
@@ -264,21 +264,16 @@ function Lesson({
           </span>
         ))}
       </div>
-      <EarthPosition xyz={[x, y, z]} digits={4} />
-      <div className={styles.note}>
-        같은 점을 작업장 기준(ENU)과 지구 중심 기준(ECEF)으로 표시합니다.{" "}
-        {frame.earth ? (
-          <>
-            CesiumJS의 <b>지구 전체</b>에서는 같은 경로가 실제 지구 위에
-            나타납니다.
-          </>
-        ) : (
-          <>
-            CesiumJS의 <b>지구 전체</b>에서 가상 작업장의 원점(동경 127°, 북위
-            37°, WGS84 타원체 높이 0 m)을 찾으세요.
-          </>
-        )}
-      </div>
+      {earth && (
+        <>
+          <EarthPosition xyz={[earth.x, earth.y, earth.z]} digits={4} />
+          <div className={styles.note}>
+            작업장 모형 위의 같은 점을 동쪽, 북쪽, 위쪽(ENU)과 지구 중심
+            좌표(ECEF)로 표시합니다. CesiumJS의 <b>지구 전체</b>에서는 같은
+            경로가 실제 지구 위에 나타납니다.
+          </div>
+        </>
+      )}
     </TwinPanel>
   )
 }

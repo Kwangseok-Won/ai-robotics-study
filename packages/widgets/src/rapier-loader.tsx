@@ -8,7 +8,7 @@
 import { Component, useState, type ComponentType, type ReactNode } from "react"
 import { webGLAvailable } from "./webgl"
 
-class SceneBoundary extends Component<{
+export class SceneBoundary extends Component<{
   children: ReactNode
   onError: () => void
 }> {

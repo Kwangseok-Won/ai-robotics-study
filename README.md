@@ -1,6 +1,6 @@
 # AI 로보틱스 학습 저장소
 
-Modern Robotics(Northwestern University)와 Deep Learning(deeplearningbook.org)을 따라가는 입문자용 학습 노트입니다. 47개 수업에서 로봇 모형을 움직이고 브라우저에서 Python과 NumPy로 직접 계산할 수 있습니다. 같은 주제의 GNU Octave와 Scilab 예제도 제공합니다.
+Modern Robotics(Northwestern University)와 Deep Learning(deeplearningbook.org)을 따라가는 입문자용 학습 노트입니다. 51개 수업에서 로봇 모형을 움직이고 브라우저에서 Python과 NumPy로 직접 계산할 수 있습니다. 같은 주제의 GNU Octave와 Scilab 예제도 제공합니다.
 
 - GitHub: https://github.com/Kwangseok-Won/ai-robotics-study
 - 휴대폰에서 보기: https://kwangseok-won.github.io/ai-robotics-study/ (1.1절)
@@ -36,7 +36,7 @@ Modern Robotics(Northwestern University)와 Deep Learning(deeplearningbook.org)�
 - YOLO 객체 검출(object detection)과 로봇 팔의 역기구학(inverse kinematics): `content/lessons/yolo-robot-arm.mdx`
 - [행렬식과 그레이디언트](content/lessons/determinant-gradient.mdx)에서는 같은 점에서의 예측과 실제 변화, 2R 팔이 만들 수 있는 속도를 비교합니다.
 - [노름과 확률](content/lessons/norm-softmax.mdx)에서는 거리의 세 기준과 분류 점수의 해석을 살피고 센서 관측을 지도에 반영합니다.
-- 47개 수업의 본문에서 **MuJoCo 불러오기**를 누르면 WebAssembly 엔진이 실행됩니다. [3R 실습](content/lessons/mujoco-wasm.mdx)에서는 세 joint의 목표 각도를 바꿉니다. [YOLO 수업](https://kwangseok-won.github.io/ai-robotics-study/docusaurus/lessons/yolo-robot-arm/#mobile-rrrp-arm)에서는 저장한 검출 결과로 RRRP 팔을 움직입니다. 나머지 실습에서는 회전, 센서 관측, 충돌, 마찰과 제어를 수업의 계산과 비교합니다.
+- 51개 수업의 본문에서 **MuJoCo 불러오기**를 누르면 WebAssembly 엔진이 실행됩니다. [3R 실습](content/lessons/mujoco-wasm.mdx)에서는 세 joint의 목표 각도를 바꿉니다. [YOLO 수업](https://kwangseok-won.github.io/ai-robotics-study/docusaurus/lessons/yolo-robot-arm/#mobile-rrrp-arm)에서는 저장한 검출 결과로 RRRP 팔을 움직입니다. 나머지 실습에서는 회전, 센서 관측, 충돌, 마찰과 제어를 수업의 계산과 비교합니다.
 - [Riccati 방정식 실습](content/lessons/riccati.mdx)은 접선의 기울기에서 출발합니다. Brown 대학교의 예제에서 분모가 처음 0이 될 때 해가 어떻게 변하는지 확인합니다. 종료까지 남은 시간에 따라 제어 이득이 달라지는 이유를 살펴보고, MuJoCo로 회전 joint의 움직임을 확인합니다.
 - [극좌표 실습](content/lessons/polar-coordinates.mdx)에서는 센서가 읽은 거리와 방향을 월드 좌표로 바꾸고, 로봇의 광선이 벽에 닿는 범위를 찾습니다.
 - [원통좌표 실습](content/lessons/cylindrical-coordinates.mdx)에서는 반지름, 각도, 높이를 하나씩 고정해 좌표면을 살펴보고 MuJoCo로 RPP 로봇 팔의 속력을 측정합니다.
@@ -318,7 +318,7 @@ git config --get core.hooksPath
 
 [구면좌표 실습](https://kwangseok-won.github.io/ai-robotics-study/lessons/spherical-coordinates/#python)에서 **Python 코드 → 실행**을 누릅니다. **편집**으로 `phi_deg`를 30에서 90으로 바꾼 뒤 다시 실행하면 팔 끝의 속력이 1.0472 m/s에서 2.0944 m/s로 바뀝니다. 수정 내용은 페이지를 새로고침하면 사라집니다.
 
-47개 수업의 Python 예제는 모두 `import numpy as np`로 [NumPy](https://numfocus.org/project/numpy)를 불러옵니다. 여기서 `np`는 NumPy의 짧은 이름입니다. 예를 들어 `print(np.linalg.norm([3, 4]))`를 추가하면 길이 `5.0`이 출력됩니다.
+51개 수업의 Python 예제는 모두 `import numpy as np`로 [NumPy](https://numfocus.org/project/numpy)를 불러옵니다. 여기서 `np`는 NumPy의 짧은 이름입니다. 예를 들어 `print(np.linalg.norm([3, 4]))`를 추가하면 길이 `5.0`이 출력됩니다.
 
 처음 실행할 때 같은 사이트에서 [Pyodide](https://pyodide.org/en/stable/) 314.0.8과 실행용 모듈 약 13.5 MB를 받습니다. NumPy를 가져오는 코드에는 NumPy 2.4.6 약 3 MB가 추가됩니다. 합계는 HTTP 압축 전 약 16.5 MB입니다. 3초 넘게 걸리면 지금까지 불러온 양을 보여 줍니다. 망이 느려도 받는 동안에는 기다립니다. 연결이 끊기거나 90초 동안 아무것도 오지 않으면 멈춥니다. 각 실행은 브라우저의 새 Web Worker에서 시작합니다. **중지**를 누르거나 코드를 접으면 실행이 끝납니다. 실행 시간은 10초, 출력 한도는 32 KiB입니다. 대화형 입력과 추가 패키지 설치는 제공하지 않습니다. 신뢰하는 코드만 실행하세요. JavaScript가 꺼져 있으면 코드 원문만 읽을 수 있습니다.
 
@@ -330,16 +330,22 @@ git config --get core.hooksPath
 
 두 사이트는 빌드할 때 [공식 테스트 파일](third_party/maxmind-test)과 판독기를 하나의 [Web Worker](packages/widgets/scripts/build-geolite.mjs)로 묶습니다. 조회마다 실행하고 15초가 지나면 중지합니다. 방문자 IP 수집, 외부 조회 API, 위치 권한, 라이선스 키가 필요 없습니다. 실제 DB와 접속 기록은 저장소에 넣지 마세요.
 
-### 2.9 Babylon.js와 CesiumJS로 작업장과 지구에서 같은 점 찾기
+### 2.9 작업장과 지구에서 3D로 살펴보기
 
-47개 수업에서 **평면도 → Babylon.js → CesiumJS** 순으로 보기를 바꿔 보세요. 주황색으로 표시한 대상의 위치를 세 화면에서 비교할 수 있습니다.
+작업장의 물체를 다루는 49개 수업에서는 **평면도**, **Babylon.js**, **Rapier**로 같은 위치를 볼 수 있습니다. 처음에는 평면도만 엽니다. 오른쪽이 동쪽(E), 화면 위가 북쪽(N)입니다. 3D에서 옆으로 돌리면 높이(U)도 보입니다. 보기를 바꿔도 슬라이더 값은 유지됩니다.
 
-1. [3R 팔 수업](https://kwangseok-won.github.io/ai-robotics-study/lessons/forward-kinematics-3r/#spatial)을 비롯한 46개 수업의 공간 실습은 `#spatial`에서 열립니다. 3R 팔의 둘째 joint를 45°로 맞추면 주황색 점으로 표시한 End-effector는 원점에서 동쪽으로 1.4595 m, 북쪽으로 1.3763 m 떨어져 있습니다. [Python 실행 결과](https://kwangseok-won.github.io/ai-robotics-study/lessons/forward-kinematics-3r/#python)와 대조해 보세요.
-2. [점검 로봇 실습](https://kwangseok-won.github.io/ai-robotics-study/lessons/robot-digital-twin/#views)은 `#views`에서 열립니다. **10초**를 눌러 보세요. 로봇은 출발점에서 동쪽으로 20 m, 북쪽으로 20 m 이동한 위치에 있고 정면은 북쪽을 향합니다.
+1. [회전하는 센서](https://kwangseok-won.github.io/ai-robotics-study/lessons/vector-fields/#spatial)에서 **Rapier**를 선택합니다. `90°`에서 **기준점 찍기**를 누르면 주황색 점을 중심으로 그물 모양의 구가 생깁니다. 반지름은 격자 한 칸인 0.37 m입니다.
+2. `180°`로 바꿉니다. 센서가 북쪽 1 m에서 서쪽 1 m로 옮겨 갑니다. 시작점과 끝점의 직선거리는 한 변이 1 m인 정사각형의 대각선 길이인 약 1.4142 m입니다. 구 밖에 있는지 확인하세요. **기준점 지우기**를 누르면 다른 위치에서 시작할 수 있습니다.
+3. [3R 팔](https://kwangseok-won.github.io/ai-robotics-study/lessons/forward-kinematics-3r/#spatial)에서는 둘째 joint를 45°로 맞춥니다. End-effector가 동쪽 1.4595 m, 북쪽 1.3763 m에 있습니다. **Babylon.js**와 **Rapier**에서 같은 점을 찾아보세요.
 
-모든 실습에서 가상 작업장의 원점은 동경 127°, 북위 37°, WGS84 타원체 높이 0 m입니다. 원점에서 동쪽(E), 북쪽(N), 위쪽(U)을 양의 방향으로 삼고 각 축의 좌표를 미터 단위로 표시합니다. 이를 ENU 좌표계라고 합니다. CesiumJS에서 **지구 전체**를 누르면 작업장의 원점이 표시됩니다. 실제 센서, 위치 권한이나 Cesium ion 토큰은 필요 없습니다.
+[React Three Rapier](https://pmndrs.github.io/react-three-rapier/)에서는 수업 식으로 위치가 정해지는 물체를 운동학적 강체(kinematic rigid body)로 표시합니다. Rapier는 그 중심이 구 안에 있는지 검사합니다. 구는 움직임을 막지 않습니다. 다른 보기로 전환하면 기준점은 지워집니다.
 
-두 사이트는 [빌드 스크립트](packages/widgets/scripts/build-twin.mjs)로 `twin/`에 엔진과 라이선스 고지문을 준비합니다. 첫 화면은 SVG입니다. 3D를 선택할 때 [Babylon.js](https://github.com/BabylonJS/Babylon.js) 모듈 또는 [CesiumJS](https://www.npmjs.com/package/cesium) 모듈을 따로 불러옵니다. 지구 보기에는 CesiumJS에 포함된 Natural Earth II 지도를 사용합니다. [주행 계산](packages/kinematics/src/robot-digital-twin.ts)의 기준값은 GNU Octave에서 [Modern Robotics 예제 생성기](packages/kinematics/fixtures/make_robot_digital_twin_fixtures.m)로 다시 만들 수 있습니다.
+**CesiumJS**는 지구 위의 위치를 확인하는 두 수업에서 열 수 있습니다.
+
+- [대원 경로](https://kwangseok-won.github.io/ai-robotics-study/lessons/great-circle/#spatial)에서 **지구 전체**를 눌러 인천에서 출발한 두 경로가 얼마나 벌어지는지 봅니다.
+- [점검 로봇](https://kwangseok-won.github.io/ai-robotics-study/lessons/robot-digital-twin/#views)에서는 **10초**를 눌러 작업장 기준 좌표(ENU)와 지구 중심 좌표(ECEF)를 비교합니다. **지구 전체**는 가상 작업장의 원점인 동경 127°, 북위 37°를 보여 줍니다.
+
+두 사이트는 [빌드 스크립트](packages/widgets/scripts/build-twin.mjs)로 `twin/`에 엔진과 라이선스 고지문을 준비합니다. 첫 화면은 SVG입니다. Rapier를 선택하면 [@react-three/rapier](https://github.com/pmndrs/react-three-rapier)와 물리 엔진을 불러옵니다. 다른 3D 보기도 선택할 때 [Babylon.js](https://github.com/BabylonJS/Babylon.js) 모듈 또는 [CesiumJS](https://www.npmjs.com/package/cesium) 모듈을 따로 불러옵니다. 지구 보기에는 CesiumJS에 포함된 Natural Earth II 지도를 사용합니다. [주행 계산](packages/kinematics/src/robot-digital-twin.ts)의 기준값은 GNU Octave에서 [Modern Robotics 예제 생성기](packages/kinematics/fixtures/make_robot_digital_twin_fixtures.m)로 다시 만들 수 있습니다.
 
 ## 3. Octave와 Scilab 예제 실행
 

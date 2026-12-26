@@ -2,6 +2,11 @@
 
 마지막 갱신: 2026-12-26 KST. 작업자: Codex 클라우드 세션.
 
+## 작업장과 지구의 3D 보기
+
+- 49개 작업장 실습에서 평면도와 Babylon.js를 유지하고 React Three Rapier를 사용합니다. 3D 엔진은 보기를 누를 때 불러옵니다. 수업 식으로 구한 위치를 Rapier에 전달합니다. **기준점 찍기**로 만든 구는 점의 중심이 감지 구역 안에 있는지 검사합니다. [센서 실습](content/lessons/vector-fields.mdx)의 직선거리를 GNU Octave에서 Modern Robotics의 `MatrixExp3`로 확인했습니다.
+- 지구의 위치가 필요한 [대원 경로](content/lessons/great-circle.mdx)와 [점검 로봇](content/lessons/robot-digital-twin.mdx)에 CesiumJS를 유지합니다.
+
 ## 영상과 벡터장의 미분 수업 (2026-12-26)
 
 [카메라 실습](content/lessons/gaussian-vision.mdx)은 줄무늬가 단색으로 바뀌는 예에서 출발해 가우시안 블러와 영상 피라미드, 단면의 편미분과 헤시안을 연결합니다. [속도장 실습](content/lessons/vector-fields.mdx)에서는 네 대의 속도, 발산과 curl을 비교하고, 눈금을 바꿀 때 같은 이동과 센서 오차가 어떻게 표현되는지 계산합니다.
