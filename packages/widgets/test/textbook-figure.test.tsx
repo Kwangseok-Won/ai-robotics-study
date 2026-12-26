@@ -19,6 +19,9 @@ const assets = new URL("../src/", import.meta.url)
 const numbers = Object.keys(figures) as FigureNumber[]
 
 const licensed = {
+  "libre-direction-1": ["jpg", "CC BY-NC-SA 4.0"],
+  "libre-direction-2": ["png", "CC BY-NC-SA 4.0"],
+  "libre-direction-3": ["jpg", "CC BY-NC-SA 4.0"],
   "mjpc-4": ["png", "CC BY 4.0"],
   "mjpc-3": ["png", "CC BY 4.0"],
   "mjpc-2": ["png", "CC BY 4.0"],
@@ -45,8 +48,8 @@ const licensed = {
 const rebuilt: Record<string, { widgets: string[]; figures: string[] }> = {
   "jacobian-lab.mdx": { widgets: ["JacobianPatch"], figures: ["4"] },
   "directional-derivative.mdx": {
-    widgets: ["UnitVector", "DirectionLimit"],
-    figures: ["1.5.1", "1"],
+    widgets: ["UnitVector", "DirectionSections", "DirectionLimit"],
+    figures: ["1.5.1"],
   },
   "policy-gradient.mdx": { widgets: ["PpoClip"], figures: ["1"] },
   "orb-slam.mdx": { widgets: ["OrbMap", "OrbDepth"], figures: ["1", "2", "3"] },
@@ -80,6 +83,23 @@ it("renders local panels with the edition, printed page and source link before h
   expect(html).toContain("2017년 5월 공개본 35쪽, 그림 2.13")
   expect(html).toContain("MR.pdf#page=53")
   expect(html).toContain("<cite>Modern Robotics</cite>")
+})
+
+it("keeps the original LibreTexts figures beside the passages they explain", () => {
+  const text = readFileSync(
+    new URL("directional-derivative.mdx", lessons),
+    "utf8"
+  )
+  for (const [index, heading] of [
+    "### 두 축의 기울기를 먼저 잽니다",
+    "<summary>LibreTexts 예제 1과 2",
+    "### 가장 가파른 방향과 변화율이 0인 방향",
+  ].entries()) {
+    const section = text.split(heading)[1]?.split(/\n(?:##|<\/details>)/)[0]
+    expect(section).toContain(
+      `<TextbookFigure number="libre-direction-${index + 1}" />`
+    )
+  }
 })
 
 it("keeps the catalog in sync with local drawings and licensed images", () => {

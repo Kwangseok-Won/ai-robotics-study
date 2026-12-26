@@ -73,7 +73,7 @@
   }
 }
 
-/* MathJax SVG output: keep wide display equations scrollable on small screens.
+/* MathJax SVG output: leave scrolling as a fallback for indivisible expressions.
    Tailwind preflight makes every svg a block, which would put inline math on its own line. */
 .lesson mjx-container[display="true"] {
   display: block;

@@ -136,10 +136,12 @@ $\theta$는 네 joint의 값을 순서대로 모은 벡터입니다. 앞의 세 
 아래 식에서 $\mathcal S_1,\mathcal S_2,\mathcal S_3$는 [예제 4.2의 평면 3R 팔](https://hades.mech.northwestern.edu/images/7/7f/MR.pdf#page=162)(144쪽)과 같습니다. 세 축 모두 $+\hat{z}_s$를 중심으로 회전합니다. 네 번째 축 $\mathcal S_4$는 회전 성분이 0이고 직선운동 방향이 $-\hat{z}_s$입니다.
 
 $$
-M = \begin{bmatrix} 1 & 0 & 0 & 0.66 \\ 0 & 1 & 0 & 0 \\ 0 & 0 & 1 & 0.17 \\ 0 & 0 & 0 & 1 \end{bmatrix}, \qquad
 \begin{aligned}
-\mathcal{S}_1 &= (0, 0, 1, 0, 0, 0), & \mathcal{S}_2 &= (0, 0, 1, 0, -L_1, 0), \\
-\mathcal{S}_3 &= (0, 0, 1, 0, -(L_1+L_2), 0), & \mathcal{S}_4 &= (0, 0, 0, 0, 0, -1)
+M &= \begin{bmatrix} 1 & 0 & 0 & 0.66 \\ 0 & 1 & 0 & 0 \\ 0 & 0 & 1 & 0.17 \\ 0 & 0 & 0 & 1 \end{bmatrix},\\
+\mathcal{S}_1 &= (0, 0, 1, 0, 0, 0),\\
+\mathcal{S}_2 &= (0, 0, 1, 0, -L_1, 0),\\
+\mathcal{S}_3 &= (0, 0, 1, 0, -(L_1+L_2), 0),\\
+\mathcal{S}_4 &= (0, 0, 0, 0, 0, -1)
 \end{aligned}
 $$
 

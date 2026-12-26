@@ -99,10 +99,8 @@ $$
 
 원문의 세 번째 식은 $\cos\theta_z=A_z/|\mathbf A|$입니다. 바닥을 따라가는 로봇은 높이 변화가 없어 이 값이 0입니다. 남은 두 성분에서 거꾸로 각을 구해 봅시다.
 
-| 기준 축   |    코사인 |                   축과 이루는 각 |
-| --------- | --------: | -------------------------------: |
-| 동쪽 $+x$ | $u_x=3/5$ | $\arccos(0.6)\approx53.13^\circ$ |
-| 북쪽 $+y$ | $u_y=4/5$ | $\arccos(0.8)\approx36.87^\circ$ |
+- **동쪽** $+x$축과 이루는 각을 구합니다. $u_x=3/5$이므로 $\arccos(0.6)\approx53.13^\circ$입니다.
+- **북쪽** $+y$축과 이루는 각도 구합니다. $u_y=4/5$이므로 $\arccos(0.8)\approx36.87^\circ$입니다. 두 각을 더하면 직각이 됩니다.
 
 `(-3, 4)`에서는 $+x$축과 이루는 각이 약 126.87°입니다. 가로 성분이 음수인 이유를 그림으로 확인할 수 있습니다. 각 축과 이루는 각은 0°부터 180°까지입니다. 다음 실습에서는 평면을 한 바퀴 돌 수 있도록 동쪽에서 반시계로 잰 각을 씁니다.
 
@@ -131,14 +129,29 @@ $$
 
 **식 읽기** $T(1,1)$은 두 좌표에 각각 1을 넣어 읽은 값으로, 기준 온도 20 °C에 1 °C와 2 °C가 더해집니다.
 
-[LibreTexts 14.6절 도입부](<https://math.libretexts.org/Bookshelves/Calculus/Map:_Calculus__Early_Transcendentals_(Stewart)/14:_Partial_Derivatives/14.06:_Directional_Derivatives_and_the_Gradient_Vector>)는 곡면 $z=f(x,y)$에서 출발합니다. 한 좌표를 고정하면 곡면 위에 곡선이 남습니다. 그 곡선의 한 점에 그은 접선의 기울기가 **편미분**(partial derivative)입니다. 높이 $z$를 온도 $T$로 읽고 출발점을 지나는 곡선을 두 개 그려 봅시다.
+[LibreTexts 14.6절 도입부](<https://math.libretexts.org/Bookshelves/Calculus/Map:_Calculus__Early_Transcendentals_(Stewart)/14:_Partial_Derivatives/14.06:_Directional_Derivatives_and_the_Gradient_Vector>)에서는 두 좌표축을 따라갈 때의 기울기부터 봅니다. **두 축 사이로 비스듬히 가면 기울기를 어떻게 잴까요?** 그림 1에서 바닥과 곡면을 차례로 봅시다.
 
-| 움직이는 방향 | 한 변수만 남긴 식 | 출발점 기울기 |
-| ------------- | ----------------- | ------------: |
-| 동쪽          | $T(x,1)=22+x^2$   |   $2x=2$ °C/m |
-| 북쪽          | $T(1,y)=21+2y^2$  |   $4y=4$ °C/m |
+<TextbookFigure number="libre-direction-1" />
 
-이 둘을 순서대로 모은 벡터가 그레이디언트(gradient)입니다. 기호 $\nabla$는 나블라라고 읽습니다.
+> “The slope of the blue arrow on the graph indicates the value of the directional derivative at that point.”
+>
+> 곡면 위에 그린 파란 화살표의 기울기가 그 점에서의 방향 미분값입니다. 위 그림 1의 설명을 옮겼습니다.
+
+1. **바닥에서 방향을 고릅니다.** $(a,b)$에서 왼쪽 아래로 향하는 화살표가 $+x$ 방향입니다. 거기서 오른쪽 아래의 진행 방향까지 바닥 위에서 반시계로 잰 각이 $\theta$입니다. 그 방향의 단위벡터는 $\mathbf u=(\cos\theta,\sin\theta)$입니다.
+2. **같은 위치에서 높이를 읽습니다.** $(a,b)$의 바로 위에 있는 파란 점은 $(a,b,f(a,b))$입니다. 수업의 온도 지도에서는 $(1,1)$에서 23 °C를 읽은 셈입니다.
+3. **진행 방향을 따라 곡면을 수직으로 자릅니다.** 자른 자리에 곡선이 남습니다. 파란 점에서 그 곡선에 그은 접선이 곡면 쪽의 파란 화살표입니다. 비스듬히 그린 그림에서 보이는 각도만으로는 기울기를 잴 수 없습니다. 바닥에서 나아간 거리에 비해 높이가 얼마나 변하는지 봅니다.
+
+바닥에서 한 좌표를 고정하면 움직일 수 있는 방향이 정해집니다. 나머지 좌표 하나만 바꾸며 잰 접선의 기울기를 **편미분**(partial derivative)이라고 합니다.
+
+- **동쪽 단면**은 $y=1$로 고정합니다. 온도 식은 $T(x,1)=22+x^2$입니다. 상수 22는 변하지 않고 $x^2$을 미분하면 $2x$가 됩니다. 출발점에서 $x=1$이므로 기울기는 **2 °C/m**입니다.
+- **북쪽 단면**은 $x=1$로 고정합니다. 온도 식은 $T(1,y)=21+2y^2$입니다. $2y^2$을 미분하면 $2\times2y=4y$입니다. 출발점에서 $y=1$이므로 기울기는 **4 °C/m**입니다.
+
+1. **동쪽**과 **북쪽**을 번갈아 누릅니다. 출발점은 늘 23 °C입니다. 아래 그래프의 눈금은 그대로 두었으니 두 점선 중 어느 쪽이 더 가파른지 비교하세요.
+2. **대각선**을 누릅니다. 앞에서 구한 $(0.6,0.8)$ 방향입니다. 바닥의 화살표와 단면의 접선이 함께 바뀝니다. 기울기 4.4가 어디서 나오는지 다음 두 식에서 확인합니다.
+
+<DirectionSections />
+
+동쪽과 북쪽의 두 편미분을 순서대로 모은 벡터가 그레이디언트(gradient)입니다. 기호 $\nabla$는 나블라라고 읽습니다.
 
 $$
 \nabla T(x,y)=\left(\frac{\partial T}{\partial x},\frac{\partial T}{\partial y}\right)
@@ -172,6 +185,10 @@ $$
 
 ### 가장 가파른 방향과 변화율이 0인 방향
 
+<TextbookFigure number="libre-direction-3" />
+
+그림 3의 검은 점 두 개는 같은 바닥 위치를 가리킵니다. 아래쪽 주황색 화살표 $\nabla f$를 따라가면 위쪽 곡면에서 가장 가파르게 올라갑니다. 파란색은 가장 급한 내리막입니다. 청록색은 높이가 같은 점들을 이은 곡선의 접선 방향입니다. 이 방향으로 출발하면 순간 변화율이 0입니다.
+
 [LibreTexts 14.6절의 정리 2, Properties of the Gradient](<https://math.libretexts.org/Bookshelves/Calculus/Map:_Calculus__Early_Transcendentals_(Stewart)/14:_Partial_Derivatives/14.06:_Directional_Derivatives_and_the_Gradient_Vector#Gradient>)에 따르면 그레이디언트가 0이 아닐 때 그 방향에서 방향 미분이 최대이고, 정반대 방향에서 최소입니다. 최댓값은 그레이디언트의 길이입니다. 왜 그럴까요? 내적은 두 벡터의 길이와 그 사이 각 $\alpha$의 코사인을 모두 곱한 값입니다. 이동 방향의 단위벡터는 길이가 1입니다.
 
 $$
@@ -199,7 +216,7 @@ $$
 
 ### 두 온도계의 차이를 거리로 나눕니다
 
-[LibreTexts 14.6절 그림 1](<https://math.libretexts.org/Bookshelves/Calculus/Map:_Calculus__Early_Transcendentals_(Stewart)/14:_Partial_Derivatives/14.06:_Directional_Derivatives_and_the_Gradient_Vector#Directional_Derivatives>)에는 바닥의 이동 방향과 그 위의 곡면 $z=f(x,y)$이 함께 나옵니다. 원그림의 파란 화살표의 기울기는 **그 방향으로 그은 접선의 기울기**를 나타냅니다. 아래 3D 실습에서는 이 접선을 붉은색으로 표시합니다.
+[실습 2의 그림 1](#partials)에서 곡면 위의 파란 화살표는 접선을 나타냈습니다. 이번에는 바닥에서 이동할 거리도 정하고 두 지점의 높이를 비교합니다. 아래 3D 실습에서는 접선을 붉은색으로 표시합니다.
 
 원문처럼 바닥의 점 $(a,b)$에서 동쪽을 기준으로 반시계 방향으로 잰 각 $\theta$를 정합니다. 그 방향으로 $h$만큼 가면 가로로 $h\cos\theta$, 세로로 $h\sin\theta$만큼 움직입니다. 두 위치에서 곡면 위의 점을 찾아 잇는 직선, 즉 할선(secant line)의 기울기를 먼저 구합니다.
 
@@ -265,6 +282,10 @@ $$
 
 [14.6절의 두 예제](<https://math.libretexts.org/Bookshelves/Calculus/Map:_Calculus__Early_Transcendentals_(Stewart)/14:_Partial_Derivatives/14.06:_Directional_Derivatives_and_the_Gradient_Vector>)는 $f(x,y)=x^2-xy+3y^2$를 점 $A=(-1,2)$에서 봅니다. 방향은 방금 쓴 $\mathbf u=(3/5,4/5)$와 같습니다.
 
+<TextbookFigure number="libre-direction-2" />
+
+그림 2에서 주황색 곡면과 푸른 접평면(tangent plane)이 닿는 검은 점의 높이는 $1+2+12=15$입니다. 예제 1에서는 이 점에서 지정한 방향으로 조금 움직이며 곡면의 높이 변화를 잽니다. 예제 2에서는 같은 점에 닿는 평면의 기울기를 사용합니다.
+
 - 극한으로 구하면 $f(A+h\mathbf u)=15+8h+9h^2/5$입니다. 15를 빼고 $h$로 나누면 $8+9h/5$가 남습니다. $h$가 0에 가까워지면 8에 가까워집니다.
 - 내적으로 구하면 $\nabla f=(2x-y,-x+6y)$이므로 $\nabla f(A)=(-4,13)$입니다. 방향 미분은 $-4(3/5)+13(4/5)=8$입니다.
 
@@ -318,6 +339,7 @@ $$
 | $P,Q,\mathbf d$                    | 출발점, 목적지, 두 점의 위치 차이입니다. $\mathbf d=Q-P$입니다.                         |
 | $\|\mathbf d\|,\mathbf u$          | 변위의 크기와 진행 방향입니다. $\mathbf d$가 영벡터이면 $\mathbf u$를 구할 수 없습니다. |
 | $u_x,u_y$                          | 단위벡터의 가로와 세로 성분입니다. $u_x^2+u_y^2=1$입니다.                               |
+| $a,b,\theta$                       | 그림 1의 출발 좌표 두 개와 양의 $x$축부터 반시계로 잰 진행 각도입니다.                  |
 | $T,\partial T/\partial x,\nabla T$ | 온도, 동쪽으로 잰 온도의 기울기, 각 축의 기울기를 모은 벡터입니다.                      |
 | $D_{\mathbf u}T(P),\alpha$         | 출발점의 방향 미분과, 그레이디언트가 0이 아닐 때 이동 방향과 이루는 각입니다.           |
 | $\cdot,\cos,\arccos$               | 내적, 코사인, 코사인 값에서 0°부터 180° 사이의 각을 구하는 함수입니다.                  |

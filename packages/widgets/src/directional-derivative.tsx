@@ -402,16 +402,109 @@ export function DirectionDial() {
 const libre =
   "https://math.libretexts.org/Bookshelves/Calculus/Map:_Calculus__Early_Transcendentals_(Stewart)/14:_Partial_Derivatives/14.06:_Directional_Derivatives_and_the_Gradient_Vector#Directional_Derivatives"
 const startT = temperature(START)
-function SectionPlot({ u, h }: { u: Vec2; h: number }) {
-  const result = sampleStep(u, h)
-  const { derivative, forward, after, before } = result
+
+const sections = [
+  { value: "east", label: "동쪽" },
+  { value: "north", label: "북쪽" },
+  { value: "example", label: "대각선" },
+] as const
+type Section = (typeof sections)[number]["value"]
+
+export function DirectionSections({
+  initial = "east",
+}: { initial?: Section } = {}) {
+  const [heading, set] = useState<Section>(initial)
+  const u = bearings[heading]
+  const angle = fmt(bearingOf(u), heading === "example" ? 2 : 0)
+  const rate = fmt(slope(u), 1)
+  const constraint = {
+    east: "y = 1 고정",
+    north: "x = 1 고정",
+    example: "x와 y 함께 변화",
+  }[heading]
+  return (
+    <RebuiltFigure
+      label="동쪽과 북쪽, 대각선의 온도 단면"
+      title="같은 점을 어느 방향으로 자를까요?"
+      source={{ name: "LibreTexts 14.6절 그림 1", href: libre }}
+      note="수업의 온도 지도를 위에서 본 방향과 옆에서 본 단면입니다. 거리가 음수인 곳은 출발점 뒤쪽입니다."
+    >
+      <Choices<Section>
+        label="단면"
+        value={heading}
+        options={sections}
+        onChange={set}
+      />
+      <svg
+        {...graph}
+        viewBox="0 0 320 126"
+        fontSize="15"
+        aria-label={`바닥의 진행 방향, ${angle}도, ${constraint}`}
+      >
+        <g transform="translate(46 103)">
+          <path
+            d="M0 -88 V0 H93"
+            fill="none"
+            stroke="currentColor"
+            opacity=".55"
+          />
+          <text x="-5" y="-70" textAnchor="end">
+            +y
+          </text>
+          <text x="96" y="5">
+            +x
+          </text>
+          <text x="-7" y="12" textAnchor="end">
+            P
+          </text>
+          {heading !== "east" && (
+            <path
+              d={`M32 0 A32 32 0 0 0 ${n(32 * u[0])} ${n(-32 * u[1])}`}
+              fill="none"
+              stroke={red}
+              strokeWidth="2.5"
+            />
+          )}
+          <Arrow v={[84 * u[0], 84 * u[1]]} color={blue} />
+          <circle r="3" fill="currentColor" />
+        </g>
+        <text x="172" y="25" fontWeight="600">
+          위에서 본 바닥
+        </text>
+        <text x="172" y="54" fill={red}>
+          θ = {angle}°
+        </text>
+        <text x="172" y="83" fill={blue}>
+          u = {coords(u, 1)}
+        </text>
+        <text x="172" y="112">
+          {constraint}
+        </text>
+      </svg>
+      <div className={styles.key}>
+        <span style={{ color: blue }}>온도 곡선</span>
+        <span style={{ color: red }}>접선 (점선)</span>
+      </div>
+      <SectionPlot u={u} />
+      <div aria-live="polite">
+        출발점 온도 {startT} °C · 접선 기울기 <strong>{rate} °C/m</strong>
+      </div>
+    </RebuiltFigure>
+  )
+}
+
+function SectionPlot({ u, h }: { u: Vec2; h?: number }) {
+  const derivative = slope(u)
+  const sample = h === undefined ? null : sampleStep(u, h)
   const data = Array.from({ length: 101 }, (_, i) => (i - 50) / 50)
   const x = scaleLinear([-1, 1], [40, 300])
   const actual = (s: number) => temperature(advance(START, u, s))
   const tangent = (s: number) => startT + s * derivative
   const low = Math.floor(Math.min(...data.map(actual), ...[-1, 1].map(tangent)))
   const high = Math.ceil(Math.max(actual(-1), actual(1)))
-  const y = scaleLinear([low, high], [180, 34])
+  // Keep both axes fixed to compare slopes. Fit the data more closely in
+  // the later experiment where we study the gap between two lines.
+  const y = scaleLinear(sample ? [low, high] : [18, 30], [180, 34])
   const draw = (fn: (s: number) => number, points: number[]) =>
     line<number>()
       .x(x)
@@ -421,18 +514,16 @@ function SectionPlot({ u, h }: { u: Vec2; h: number }) {
       {...graph}
       viewBox="0 0 320 222"
       aria-label={
-        "온도 단면, 앞쪽 " +
-        fmt(after, 6) +
-        " °C, 뒤쪽 " +
-        fmt(before, 6) +
-        " °C"
+        sample
+          ? `온도 단면, 앞쪽 ${fmt(sample.after, 6)} °C, 뒤쪽 ${fmt(sample.before, 6)} °C`
+          : `온도 단면, 출발점의 접선 기울기 ${fmt(derivative, 1)} °C/m`
       }
     >
       <text x="40" y="18">
         온도 (°C)
       </text>
       <text x="300" y="18" textAnchor="end">
-        h = {fmt(h)} m
+        {h === undefined ? "옆에서 본 단면" : `h = ${fmt(h)} m`}
       </text>
       {y.ticks(4).map((t) => (
         <g key={t}>
@@ -464,30 +555,34 @@ function SectionPlot({ u, h }: { u: Vec2; h: number }) {
         strokeDasharray="6 3"
         strokeWidth="2.5"
       />
-      <path
-        d={draw((s) => startT + s * forward, [0, h])}
-        stroke={teal}
-        strokeWidth="3"
-      />
-      {[-h, h].map((t) => (
-        <path
-          key={t}
-          d={"M" + n(x(t)) + " 180V" + n(y(actual(t)))}
-          stroke="currentColor"
-          strokeDasharray="2 3"
-          opacity=".5"
-        />
-      ))}
-      <circle
-        cx={n(x(-h))}
-        cy={n(y(before))}
-        r="4"
-        fill="var(--fr-gap)"
-        stroke={blue}
-        strokeWidth="2"
-      />
+      {sample && h !== undefined && (
+        <>
+          <path
+            d={draw((s) => startT + s * sample.forward, [0, h])}
+            stroke={teal}
+            strokeWidth="3"
+          />
+          {[-h, h].map((t) => (
+            <path
+              key={t}
+              d={"M" + n(x(t)) + " 180V" + n(y(actual(t)))}
+              stroke="currentColor"
+              strokeDasharray="2 3"
+              opacity=".5"
+            />
+          ))}
+          <circle
+            cx={n(x(-h))}
+            cy={n(y(sample.before))}
+            r="4"
+            fill="var(--fr-gap)"
+            stroke={blue}
+            strokeWidth="2"
+          />
+          <circle cx={n(x(h))} cy={n(y(sample.after))} r="4" fill={teal} />
+        </>
+      )}
       <circle cx={x(0)} cy={n(y(startT))} r="4" fill="currentColor" />
-      <circle cx={n(x(h))} cy={n(y(after))} r="4" fill={teal} />
     </svg>
   )
 }

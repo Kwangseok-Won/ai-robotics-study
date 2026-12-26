@@ -71,6 +71,9 @@ import mjpcSpline from "./reference-figures/mjpc-2.png"
 import autorally9 from "./diagrams/autorally-9.svg"
 import cheetah2 from "./diagrams/cheetah-2.svg"
 import mitLqr from "./reference-figures/mit-lqr-18-1.png"
+import libreDirection1 from "./reference-figures/libre-direction-1.jpg"
+import libreDirection2 from "./reference-figures/libre-direction-2.png"
+import libreDirection3 from "./reference-figures/libre-direction-3.jpg"
 import wikiPolar from "./reference-figures/wiki-polar.svg"
 import wikiCylindrical from "./reference-figures/wiki-cylindrical.png"
 import ellingsonCylindrical from "./reference-figures/ellingson-cylindrical.png"
@@ -111,6 +114,19 @@ const mjpcPaper = {
     name: "CC BY 4.0",
     href: "https://creativecommons.org/licenses/by/4.0/",
   },
+}
+
+// The Stewart map reuses the images from this licensed OpenStax section.
+const libreDirection = {
+  authors: "Gilbert Strang, Edwin “Jed” Herman",
+  title: "Directional Derivatives and the Gradient",
+  publication: "OpenStax, Mathematics LibreTexts, 2025",
+  href: "https://math.libretexts.org/Bookshelves/Calculus/Calculus_(OpenStax)/14:_Differentiation_of_Functions_of_Several_Variables/14.06:_Directional_Derivatives_and_the_Gradient",
+  license: {
+    name: "CC BY-NC-SA 4.0",
+    href: "https://creativecommons.org/licenses/by-nc-sa/4.0/",
+  },
+  note: "LibreTexts에 실린 원본 그대로입니다.",
 }
 
 // Only the May 2017 edition has this page offset.
@@ -983,6 +999,42 @@ export const figures = {
         width: 480,
         height: 250,
         alt: "오른쪽에서 왼쪽으로 달리며 코너를 도는 차입니다. 이동 방향은 궤적의 접선을 따릅니다. 차의 앞부분은 그보다 코너 안쪽을 향합니다.",
+      },
+    ],
+  },
+  "libre-direction-1": {
+    ...libreDirection,
+    label: "14.6절 그림 1",
+    panels: [
+      {
+        image: libreDirection1,
+        width: 553,
+        height: 472,
+        alt: "바닥의 (a, b)에서 양의 x축과 각 θ를 이루는 방향으로 나아갑니다. 그 위의 점 (a, b, f(a, b))에서 같은 방향의 단면에 그은 파란 화살표가 접선을 나타냅니다.",
+      },
+    ],
+  },
+  "libre-direction-2": {
+    ...libreDirection,
+    label: "14.6절 그림 2",
+    panels: [
+      {
+        image: libreDirection2,
+        width: 618,
+        height: 433,
+        alt: "곡면과 접평면이 점 (−1, 2, 15)에서 만납니다. 바닥에서 (3/5, 4/5) 방향으로 갈 때의 접선 기울기를 구하는 예제입니다.",
+      },
+    ],
+  },
+  "libre-direction-3": {
+    ...libreDirection,
+    label: "14.6절 그림 3",
+    panels: [
+      {
+        image: libreDirection3,
+        width: 607,
+        height: 588,
+        alt: "바닥의 그레이디언트 방향은 곡면의 가장 가파른 오르막, 반대 방향은 가장 가파른 내리막입니다. 이 두 방향과 직각인 방향의 기울기는 0입니다.",
       },
     ],
   },

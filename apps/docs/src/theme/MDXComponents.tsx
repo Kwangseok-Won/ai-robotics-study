@@ -66,6 +66,7 @@ import { BasisLab } from "@workspace/widgets/basis-lab"
 import { GimbalLab } from "@workspace/widgets/gimbal-lab"
 import {
   UnitVector,
+  DirectionSections,
   DirectionDial,
   DirectionLimit,
 } from "@workspace/widgets/directional-derivative"
@@ -284,6 +285,7 @@ export default {
   BasisLab,
   GimbalLab,
   UnitVector,
+  DirectionSections,
   DirectionDial,
   DirectionLimit,
   TdDelivery,

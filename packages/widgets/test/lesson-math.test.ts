@@ -8,7 +8,33 @@ import remarkMath from "remark-math"
 import { expect, it } from "vitest"
 
 import { withLessonMath } from "../src/rehype-lesson-math"
+import { lineRanges } from "../src/math-lines"
 import { remarkLessonData } from "../src/remark-lesson-data"
+
+// Use one unit per typeset atom so each test puts the right edge at a
+// predictable position, independent of the platform's fonts.
+function lines(input: string, width: number) {
+  const tokens = Array.from(input, (operator, i) => ({
+    operator,
+    left: i,
+    right: i + 1,
+  }))
+  return lineRanges(tokens, width).map(([start, end]) =>
+    input.slice(start, end)
+  )
+}
+
+it("keeps a short equation on one line and prefers relations over sums", () => {
+  expect(lines("a=b+c=d", 7)).toEqual(["a=b+c=d"])
+  expect(lines("a=b+c=d", 6)).toEqual(["a=b+c", "=d"])
+  expect(lines("a+b+c+d", 4)).toEqual(["a+b", "+c+d"])
+})
+
+it("breaks between expressions, keeping tuples and unary minus together", () => {
+  expect(lines("a=(x,y),b=−2", 8)).toEqual(["a=(x,y),", "b=−2"])
+  expect(lines("a=−(x+y)", 4)).toEqual(["a", "=−(x+y)"])
+  expect(lines("[A,B]", 2)).toEqual(["[A,B]"])
+})
 
 it("keeps a reading next to every display equation, including worked answers", () => {
   const directory = new URL("../../../content/lessons/", import.meta.url)
@@ -65,6 +91,14 @@ it.each([
     expect(html).toContain('aria-label="k"')
   }
 )
+
+it("only marks long inline math in prose for responsive layout", async () => {
+  const long = "$T(1,1)=20+1+2=23$"
+  const html = await lesson(
+    ["$x$", long, "[" + long + "](https://example.org)"].join(" ")
+  )
+  expect(html.match(/data-long-math/g)).toHaveLength(1)
+})
 
 it("keeps TeX on the outer SVG and assigns a unique drawing to each formula", async () => {
   const html = await lesson(

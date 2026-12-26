@@ -512,7 +512,12 @@ $k_i$를 구할 때는 $F$에서 $i$번째 열을 뺀 뒤 남은 세 열로 $3\t
 $\det$는 이 행렬의 행렬식(determinant)을 구하라는 뜻입니다. 네 결과에 차례로 $+,-,+,-$ 부호를 붙입니다.
 
 $$
-k = \bigl(\det[\mathcal{F}_2\ \mathcal{F}_3\ \mathcal{F}_4],\ -\det[\mathcal{F}_1\ \mathcal{F}_3\ \mathcal{F}_4],\ \det[\mathcal{F}_1\ \mathcal{F}_2\ \mathcal{F}_4],\ -\det[\mathcal{F}_1\ \mathcal{F}_2\ \mathcal{F}_3]\bigr)
+k = \begin{bmatrix}
+ \det[\mathcal{F}_2\ \mathcal{F}_3\ \mathcal{F}_4] \\
+-\det[\mathcal{F}_1\ \mathcal{F}_3\ \mathcal{F}_4] \\
+ \det[\mathcal{F}_1\ \mathcal{F}_2\ \mathcal{F}_4] \\
+-\det[\mathcal{F}_1\ \mathcal{F}_2\ \mathcal{F}_3]
+\end{bmatrix}
 $$
 
 **식 읽기** 첫째 가중치를 만들 때는 첫 열을 제외한 세 열로 행렬식을 구합니다. 같은 방식으로 매번 한 열씩 빼고 부호를 번갈아 붙입니다.

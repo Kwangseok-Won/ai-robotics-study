@@ -68,6 +68,7 @@ import { BasisLab } from "@workspace/widgets/basis-lab"
 import { GimbalLab } from "@workspace/widgets/gimbal-lab"
 import {
   UnitVector,
+  DirectionSections,
   DirectionDial,
   DirectionLimit,
 } from "@workspace/widgets/directional-derivative"
@@ -365,6 +366,11 @@ export const mdxComponents: MDXComponents = {
   UnitVector: () => (
     <div className="not-prose">
       <UnitVector />
+    </div>
+  ),
+  DirectionSections: () => (
+    <div className="not-prose">
+      <DirectionSections />
     </div>
   ),
   DirectionDial: () => (

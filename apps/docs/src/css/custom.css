@@ -210,7 +210,7 @@
   content: "\2060#";
 }
 
-/* MathJax SVG output: keep wide display equations scrollable on small screens. */
+/* Leave scrolling as a fallback for indivisible expressions and before hydration. */
 mjx-container[display="true"] {
   display: block;
   overflow-x: auto;
