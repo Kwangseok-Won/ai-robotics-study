@@ -1,6 +1,11 @@
 # HANDOFF
 
-마지막 갱신: 2026-12-26 KST. 작업자: Codex 클라우드 세션.
+마지막 갱신: 2026-12-27 KST. 작업자: Codex 클라우드 세션.
+
+## 방향 미분 그림과 모바일 수식
+
+- [두 축의 기울기](content/lessons/directional-derivative.mdx#partials)에서 LibreTexts 14.6절 그림 1의 바닥과 곡면을 읽고, 단면 실습으로 동쪽, 북쪽, 대각선의 접선을 비교합니다. 같은 절 그림 2는 예제에, 그림 3은 최대 증가 방향 설명에 넣었습니다. 세 원본의 출처와 이용 조건은 [출처](content/lessons/sources.md)에 적었습니다.
+- 두 사이트가 `packages/widgets/src/math-lines.ts`를 공유합니다. MathJax가 그린 수식을 본문과 확대창 너비에 맞춰 나눕니다. 수식을 추가할 때는 작은 화면에서 분수와 행렬이 한눈에 들어오는지 확인합니다. 특히 긴 행렬 원소는 앞에서 정의한 기호로 정리합니다.
 
 ## 수식 옆 풀이와 3D 시점 조작
 

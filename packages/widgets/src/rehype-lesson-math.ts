@@ -153,6 +153,11 @@ export function withLessonMath(render: Transform): Transform {
       } else if (interactive && !guide) {
         const row = symbols.get(symbolKey(tex))
         if (row) container.properties.dataSymbolRow = rows.get(row)
+        // Observe only long expressions in prose. A short symbol needs no
+        // alternate layout, and a table cell has its own column sizing.
+        const width = String(svg.properties.width)
+        if (width.endsWith("ex") && parseFloat(width) >= 20)
+          container.properties.dataLongMath = ""
       }
     }
   }

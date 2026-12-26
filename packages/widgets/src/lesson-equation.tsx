@@ -1,6 +1,7 @@
 "use client"
 
 import { useEffect, useRef, useState } from "react"
+import { fitDialog, watchEquations } from "./math-lines"
 
 import {
   readFormula,
@@ -55,15 +56,24 @@ export function LessonEquation() {
   const dialog = useRef<HTMLDialogElement>(null)
   const drawing = useRef<HTMLDivElement>(null)
 
+  useEffect(watchEquations, [])
+
   useEffect(() => {
     const region = drawing.current
     if (!region || !formula) return
     region.scrollLeft = 0
     const observer = new ResizeObserver(() => {
-      setScrollable(region.scrollWidth > region.clientWidth)
+      requestAnimationFrame(() => {
+        if (!region.isConnected || !region.clientWidth) return
+        fitDialog(region)
+        setScrollable(region.scrollWidth > region.clientWidth)
+      })
     })
     observer.observe(region)
-    return () => observer.disconnect()
+    return () => {
+      observer.disconnect()
+      region.querySelector("svg[data-math-lines]")?.remove()
+    }
   }, [formula])
 
   useEffect(() => {
@@ -129,6 +139,7 @@ export function LessonEquation() {
       </div>
       <div
         className="equation"
+        data-equation-viewer=""
         ref={drawing}
         tabIndex={scrollable ? 0 : undefined}
         role="region"
@@ -162,6 +173,35 @@ export function LessonEquation() {
       <div role="status">{notice}</div>
       <pre dir="ltr">{formula?.source}</pre>
       <style jsx>{`
+        /* Keep the source and its glyph definitions available to assistive
+           technology, copying and enlargement. Only the layout changes. */
+        :global(mjx-container:has(> svg[data-math-lines]) > svg:first-child),
+        :global(
+          [data-equation-viewer]:has(> svg[data-math-lines]) > svg:first-child
+        ) {
+          position: absolute;
+          min-width: 0 !important;
+          min-height: 0 !important;
+          width: 0 !important;
+          height: 0 !important;
+          overflow: hidden !important;
+        }
+        :global(svg[data-math-lines]) {
+          display: block !important;
+          margin: 0 auto;
+          max-width: none !important;
+        }
+        /* ResizeObserver reports zero width for a non-replaced inline. */
+        :global(mjx-container[data-long-math]:not(table *)) {
+          display: inline-block;
+        }
+        :global(mjx-container[data-long-math]:has(> svg[data-math-lines])) {
+          width: 100%;
+          margin-block: 0.5em;
+        }
+        :global(mjx-container[data-long-math] > svg[data-math-lines]) {
+          max-width: 100% !important;
+        }
         /* Keep each symbol readable when the definition wraps on phones. */
         :global(table[data-math-guide] td:first-child) {
           min-width: 7.75rem;

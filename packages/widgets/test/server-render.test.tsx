@@ -165,6 +165,8 @@ const WIDGETS: Record<string, () => Promise<ComponentType>> = {
   },
   UnitVector: async () =>
     (await import("../src/directional-derivative")).UnitVector,
+  DirectionSections: async () =>
+    (await import("../src/directional-derivative")).DirectionSections,
   DirectionDial: async () =>
     (await import("../src/directional-derivative")).DirectionDial,
   DirectionLimit: async () =>
