@@ -16,6 +16,7 @@ import { reward } from "./spatial-reward"
 import { rollout } from "./spatial-rollout"
 import { manipulation } from "./spatial-manipulation"
 import { triangles } from "./spatial-triangles"
+import { probeDirection } from "./spatial-directional"
 import { policyRoute } from "./spatial-policy-gradient"
 import { orbStereo } from "./spatial-orb-slam"
 import { triangulation } from "./spatial-triangulation"
@@ -45,6 +46,7 @@ const experiments = {
   manipulation,
   "arm-triangles": triangles,
   triangulation,
+  "directional-derivative": probeDirection,
   "policy-gradient": policyRoute,
   "orb-slam": orbStereo,
   "small-rotations": rotations,

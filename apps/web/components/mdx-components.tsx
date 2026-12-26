@@ -61,6 +61,11 @@ import {
   OrbFrames,
 } from "@workspace/widgets/orb-slam"
 import {
+  UnitVector,
+  DirectionDial,
+  DirectionLimit,
+} from "@workspace/widgets/directional-derivative"
+import {
   TdDelivery,
   PolicySlope,
   PpoClip,
@@ -313,6 +318,21 @@ export const mdxComponents: MDXComponents = {
   OrbFrames: () => (
     <div className="not-prose">
       <OrbFrames />
+    </div>
+  ),
+  UnitVector: () => (
+    <div className="not-prose">
+      <UnitVector />
+    </div>
+  ),
+  DirectionDial: () => (
+    <div className="not-prose">
+      <DirectionDial />
+    </div>
+  ),
+  DirectionLimit: () => (
+    <div className="not-prose">
+      <DirectionLimit />
     </div>
   ),
   TdDelivery: () => (

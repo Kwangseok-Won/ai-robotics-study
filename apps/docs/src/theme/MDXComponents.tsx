@@ -59,6 +59,11 @@ import {
   OrbFrames,
 } from "@workspace/widgets/orb-slam"
 import {
+  UnitVector,
+  DirectionDial,
+  DirectionLimit,
+} from "@workspace/widgets/directional-derivative"
+import {
   TdDelivery,
   PolicySlope,
   PpoClip,
@@ -264,6 +269,9 @@ export default {
   OrbStart,
   OrbDepth,
   OrbFrames,
+  UnitVector,
+  DirectionDial,
+  DirectionLimit,
   TdDelivery,
   PolicySlope,
   PpoClip,
