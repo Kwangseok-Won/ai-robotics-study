@@ -234,13 +234,13 @@ $$
 
 확장 칼만 필터는 두 정보를 합쳐 1초에 50번 차의 위치와 방향을 구합니다. [칼만 필터 수업](/lessons/kalman-filter)에서 센서 두 개를 합치는 계산과 같은 원리입니다. NDT는 건물처럼 모양이 뚜렷한 곳에서 잘 맞고, 시골길이나 터널처럼 구조물이 적은 곳에서는 불안정합니다. 바퀴로 잰 속도는 미끄러운 길에서 틀립니다. 서로 다른 때에 틀리는 두 정보를 함께 쓰면 한쪽이 나빠진 동안 다른 쪽으로 버틸 수 있습니다.
 
-## Babylon.js와 CesiumJS로 비교하기
+## Babylon.js와 React Three Rapier로 비교하기
 
 [Autoware의 좌표계 문서](https://docs.autoware.org/main/contributing/coding-guidelines/ros-nodes/coordinate-system/)에서 `map`은 지도에 고정한 좌표계입니다. x축은 동쪽, y축은 북쪽을 향합니다. `base_link`는 차에 고정한 좌표계입니다. [원점은 뒷바퀴 축의 가운데를 바닥에 내린 점](https://docs.autoware.org/main/design/autoware-architecture-v1/interfaces/components/vehicle-dimensions/)이고 x축은 앞쪽, y축은 왼쪽입니다. 여기서는 목표점을 지도의 $(8,0)$ m에 고정하고 차의 방향만 바꿉니다.
 
 1. **Babylon.js**에서 **-30°** 버튼을 누릅니다. 차가 시계 방향으로 30° 돌아섭니다. 지도에서 움직이지 않은 목표점이 차에서는 앞 6.93 m, 왼쪽 4.00 m에 있습니다. 앞바퀴는 왼쪽으로 19.2° 돌립니다.
 2. **30°** 버튼을 누릅니다. 앞쪽 거리는 같고 목표점과 앞바퀴의 방향만 오른쪽으로 바뀝니다.
-3. **CesiumJS**로 바꿉니다. 바닥의 동쪽과 북쪽 좌표는 그대로입니다.
+3. **Rapier**에서 `-30°`와 `30°`를 번갈아 누릅니다. 주황색 목표점은 지도에서 줄곧 $(8,0)$ m에 있습니다. 차가 돌아서면 목표점이 운전석의 어느 쪽에 보일까요?
 
 <SpatialLab lesson="autoware" />
 

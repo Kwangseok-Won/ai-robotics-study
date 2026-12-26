@@ -201,3 +201,16 @@
 .note + .note {
   margin-top: 0.5rem;
 }
+.probe {
+  border-left: 3px solid var(--accent-text);
+  background: var(--panel-bg);
+  border-radius: 0.4rem;
+  padding: 0.55rem 0.75rem;
+  word-break: keep-all;
+  font-size: 0.88rem;
+}
+.probe b {
+  display: block;
+  color: var(--accent-text);
+  margin-bottom: 0.2rem;
+}

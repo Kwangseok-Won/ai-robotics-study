@@ -269,10 +269,10 @@ $M$ 자리에 $g_{st}(0)$을, 스크류 축 $\mathcal{S}_i$ 자리에 트위스�
 
 정기구학에는 매 순간의 각도를 넣습니다. 목표가 같아도 움직이는 동안에는 각도가 달라집니다. [MuJoCo 수업](/lessons/mujoco-wasm)에서 각도가 바뀌는 과정과 토크를 살펴봅니다.
 
-## Babylon.js와 CesiumJS로 비교하기
+## Babylon.js와 React Three Rapier로 비교하기
 
 1. 수평면에서 첫째 joint는 30°, 셋째 joint는 −60°로 고정합니다. 둘째 joint만 돌려 파란 팔의 끝이 청록색 원을 따라가는지 확인하세요.
-2. **Babylon.js**에서 시점을 돌린 뒤 **CesiumJS**로 바꿔 주황색 점의 위치를 비교하세요.
+2. **Babylon.js**에서 `45°`를 누르고 주황색 End-effector를 찾으세요. **Rapier**에서 `120°`를 누르면 마지막 링크가 북쪽을 향합니다. 두 자세에서 청록색 원의 중심이 되는 joint를 찾아보세요.
 
 <SpatialLab lesson="forward-kinematics-3r" />
 

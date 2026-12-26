@@ -77,20 +77,26 @@ $$
 - [격자 탐색 수업](/lessons/grid-search-heuristics)에서는 양 끝이 안전해도 중간에 팔이 장애물에 닿는 경로를 확인할 수 있습니다.
 - [칼만 필터 수업](/lessons/kalman-filter)에서는 로봇의 실제 위치와 센서값으로 추정한 위치를 나란히 확인합니다.
 
-### Babylon.js와 CesiumJS
+### 작업장과 지구에서 3D로 살펴보기
 
-47개 수업에서 **평면도 → Babylon.js → CesiumJS** 순으로 보기를 바꿔 보세요. 평면도에서 오른쪽은 동쪽, 화면 위는 북쪽입니다. Babylon.js에서는 화면을 드래그해 옆에서도 살펴볼 수 있습니다.
+작업장의 물체를 다루는 49개 수업에서는 **평면도**, **Babylon.js**, **Rapier**로 같은 위치를 볼 수 있습니다. 처음에는 평면도만 엽니다. 오른쪽이 동쪽(E), 화면 위가 북쪽(N)입니다. 3D에서 옆으로 돌리면 높이(U)도 보입니다. 보기를 바꿔도 슬라이더 값은 유지됩니다.
 
-1. [3R 팔 수업](/lessons/forward-kinematics-3r#spatial)에서 둘째 joint의 각도를 45°로 맞춥니다. 주황색 점은 End-effector입니다. 보기를 바꿔도 동쪽 좌표는 1.4595 m, 북쪽 좌표는 1.3763 m입니다. 이 수업을 비롯한 46개 수업에는 공간 실습으로 바로 가는 `#spatial` 링크가 있습니다.
-2. [점검 로봇 수업](/lessons/robot-digital-twin#views)의 공간 실습은 `#views`에서 열립니다. **10초**를 누르면 주황색 로봇이 출발점에서 동쪽으로 20 m, 북쪽으로 20 m 떨어진 곳에 있습니다. 로봇 정면의 화살표는 북쪽을 가리킵니다.
+1. [회전하는 센서](/lessons/vector-fields#spatial)에서 **Rapier**를 선택합니다. `90°`에서 **기준점 찍기**를 누르면 주황색 점을 중심으로 그물 모양의 구가 생깁니다. 반지름은 격자 한 칸인 0.37 m입니다.
+2. `180°`로 바꿉니다. 센서가 북쪽 1 m에서 서쪽 1 m로 옮겨 갑니다. 시작점과 끝점의 직선거리는 한 변이 1 m인 정사각형의 대각선 길이인 약 1.4142 m입니다. 구 밖에 있는지 확인하세요. **기준점 지우기**를 누르면 다른 위치에서 시작할 수 있습니다.
+3. [3R 팔](/lessons/forward-kinematics-3r#spatial)에서는 둘째 joint를 45°로 맞춥니다. End-effector가 동쪽 1.4595 m, 북쪽 1.3763 m에 있습니다. **Babylon.js**와 **Rapier**에서 같은 점을 찾아보세요.
 
-CesiumJS에서 **지구 전체**를 누르면 가상 작업장의 원점이 표시됩니다. 모든 수업에서 원점은 동경 127°, 북위 37°, WGS84 타원체 높이 0 m입니다. 이 점에서 동쪽(E), 북쪽(N), 위쪽(U)을 양의 방향으로 삼고 좌표를 미터 단위로 표시합니다. 세 방향의 첫 글자를 따서 ENU 좌표계라고 부릅니다.
+[React Three Rapier](https://pmndrs.github.io/react-three-rapier/)에서는 수업 식으로 위치가 정해지는 물체를 운동학적 강체(kinematic rigid body)로 표시합니다. Rapier는 그 중심이 구 안에 있는지 검사합니다. 구는 움직임을 막지 않습니다. 다른 보기로 전환하면 기준점은 지워집니다.
+
+**CesiumJS**는 지구 위의 위치를 확인하는 두 수업에서 열 수 있습니다.
+
+- [대원 경로](/lessons/great-circle#spatial)에서 **지구 전체**를 눌러 인천에서 출발한 두 경로가 얼마나 벌어지는지 봅니다.
+- [점검 로봇](/lessons/robot-digital-twin#views)에서는 **10초**를 눌러 작업장 기준 좌표(ENU)와 지구 중심 좌표(ECEF)를 비교합니다. **지구 전체**는 가상 작업장의 원점인 동경 127°, 북위 37°를 보여 줍니다.
 
 ### Python과 NumPy
 
 휴대폰에서도 **Python 코드**를 펼치고 **실행**을 누르면 바로 계산할 수 있습니다. [구면좌표 수업](/lessons/spherical-coordinates#python)에서 먼저 팔 끝의 속력을 확인하세요. **편집**을 누르고 `phi_deg`를 30에서 90으로 바꾼 뒤 다시 실행하면 속력이 두 배가 됩니다. **원본 복원**으로 처음 값으로 돌아갈 수 있습니다.
 
-47개 수업의 Python 예제는 모두 `import numpy as np`로 [NumPy](https://numfocus.org/project/numpy)를 불러옵니다. `np`는 NumPy를 짧게 부르는 이름입니다. 구면좌표 예제의 `np.deg2rad([theta_deg, phi_deg])`는 두 각도를 도 단위에서 라디안 단위로 한 번에 바꿉니다.
+51개 수업의 Python 예제는 모두 `import numpy as np`로 [NumPy](https://numfocus.org/project/numpy)를 불러옵니다. `np`는 NumPy를 짧게 부르는 이름입니다. 구면좌표 예제의 `np.deg2rad([theta_deg, phi_deg])`는 두 각도를 도 단위에서 라디안 단위로 한 번에 바꿉니다.
 
 예제를 처음 실행할 때 같은 사이트에서 [Pyodide](https://pyodide.org/en/stable/)와 실행용 모듈 약 13.5 MB, NumPy 약 3 MB를 받습니다. 합계는 압축 전 약 16.5 MB입니다. 계산은 브라우저에서 하며 매번 새로 시작합니다. 값을 코드에 직접 적고 `print()`로 출력하세요. `input()`과 추가 패키지 설치는 지원하지 않습니다. 실행 시간이 10초를 넘거나 출력이 32 KiB를 넘으면 중지합니다. 신뢰하는 코드만 실행하세요.
 
