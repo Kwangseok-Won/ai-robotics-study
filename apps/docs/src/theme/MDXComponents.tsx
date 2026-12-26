@@ -58,6 +58,8 @@ import {
   OrbDepth,
   OrbFrames,
 } from "@workspace/widgets/orb-slam"
+import { JacobianPatch, DampedVelocity } from "@workspace/widgets/jacobian-lab"
+import { GimbalLab } from "@workspace/widgets/gimbal-lab"
 import {
   UnitVector,
   DirectionDial,
@@ -269,6 +271,9 @@ export default {
   OrbStart,
   OrbDepth,
   OrbFrames,
+  JacobianPatch,
+  DampedVelocity,
+  GimbalLab,
   UnitVector,
   DirectionDial,
   DirectionLimit,

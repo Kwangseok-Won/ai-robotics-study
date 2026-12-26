@@ -293,6 +293,12 @@ it.each([
     "0.5000   4.250",
   ],
   [
+    "jacobian-lab",
+    "degrees = 0.0",
+    "Exact: 1.14301 -2.29038 rad/s",
+    "Exact: horizontal motion unavailable",
+  ],
+  [
     "directional-derivative",
     "d = np.array([-2.0, 1.0])",
     "slope = 4.4000 C/m",

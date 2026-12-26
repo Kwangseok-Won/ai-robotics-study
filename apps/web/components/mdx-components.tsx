@@ -60,6 +60,8 @@ import {
   OrbDepth,
   OrbFrames,
 } from "@workspace/widgets/orb-slam"
+import { JacobianPatch, DampedVelocity } from "@workspace/widgets/jacobian-lab"
+import { GimbalLab } from "@workspace/widgets/gimbal-lab"
 import {
   UnitVector,
   DirectionDial,
@@ -318,6 +320,21 @@ export const mdxComponents: MDXComponents = {
   OrbFrames: () => (
     <div className="not-prose">
       <OrbFrames />
+    </div>
+  ),
+  JacobianPatch: () => (
+    <div className="not-prose">
+      <JacobianPatch />
+    </div>
+  ),
+  DampedVelocity: () => (
+    <div className="not-prose">
+      <DampedVelocity />
+    </div>
+  ),
+  GimbalLab: () => (
+    <div className="not-prose">
+      <GimbalLab />
     </div>
   ),
   UnitVector: () => (

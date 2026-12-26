@@ -6,6 +6,23 @@ import GithubSlugger from "github-slugger"
 // Keep these public names stable even when the Korean wording changes.
 const names = new Map(
   Object.entries({
+    // jacobian-lab
+    "실습-1-같은-손끝-위치를-만드는-두-자세": "two-elbows",
+    "각도에서-위치로-가기": "forward-map",
+    "두-joint를-조금씩-돌려-보기": "jacobian-columns",
+    "넓이를-구할-때는-왜-절댓값을-쓸까요": "area-factor",
+    "역함수-정리가-보장하는-범위": "inverse-function-theorem",
+    "실습-2-같은-손끝-속도에-필요한-모터-속도": "joint-velocity",
+    "다-편-팔로-손을-당길-때": "straight-arm",
+    "수평-속도를-정확히-맞추려면": "exact-rates",
+    "감쇠를-넣으면-무엇이-달라질까요": "damped-least-squares",
+    "카메라의-회전축-두-개가-겹치면-어떻게-될까요": "camera-axes",
+    "평면-로봇-팔과-자유롭게-움직이는-카메라": "chain-mobility",
+    "피치가-90도에-가까워질-때": "gimbal-lock",
+    "자세를-기록할-때와-모터를-움직일-때": "rotation-charts",
+    "자세를-알면-모터-토크도-바로-알-수-있을까요": "inverse-dynamics",
+    "팔꿈치에서-막대를-돌리는-데-필요한-토크": "elbow-torque",
+    "mujoco로-역동역학과-정동역학-대조하기": "mujoco-inverse",
     // directional-derivative
     "실습-1-두-점에서-방향만-꺼내기": "unit-vector",
     "위치와-변위는-어떻게-다를까요": "displacement",

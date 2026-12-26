@@ -1,0 +1,514 @@
+---
+title: 팔을 펴면 왜 손끝을 오른쪽으로 움직일 수 없을까요?
+sidebar_position: 50
+description: 평면 2R 로봇 팔의 자코비안을 그려 역함수 정리와 특이점을 확인합니다. 감쇠 최소제곱법과 짐벌 잠김을 실험하고 MuJoCo로 역동역학을 검산합니다.
+---
+
+# 팔을 펴면 왜 손끝을 오른쪽으로 움직일 수 없을까요?
+
+오른손을 앞으로 뻗고 팔꿈치를 조금 굽혀 보세요. 팔꿈치를 펴면 손이 더 멀리 갑니다. 다 편 순간에는 어떻게 될까요? 멀어지는 쪽은 이미 한계입니다. 그런데 손을 **당기는 쪽으로도** 그 순간에는 속도를 낼 수 없습니다. 팔을 굽히면 분명히 손이 돌아오는데 왜 그럴까요?
+
+이 수업에서는 어깨에서 오른쪽을 향해 뻗은 로봇 팔로 세 가지를 묻습니다.
+
+- 손끝인 End-effector의 **위치**를 주면 두 joint(회전 연결부)의 각도를 하나로 정할 수 있을까요?
+- 손끝을 오른쪽으로 **0.1 m/s** 움직이려면 두 모터는 얼마나 빨리 돌아야 할까요?
+- 팔을 일자로 편 채 멈춰 있을 때도 모터에 **토크**가 필요할까요?
+
+## 실습 1. 같은 손끝 위치를 만드는 두 자세
+
+### 각도에서 위치로 가기
+
+길이가 각각 1 m인 두 막대(링크)를 어깨와 팔꿈치에서 돌립니다. 이런 팔을 평면 2R 로봇 팔이라고 부릅니다. R은 회전 joint(revolute joint)입니다. 어깨는 원점에 둡니다. 오른쪽은 $+x$, 위쪽은 $+y$이고 반시계 방향이 양수입니다.
+
+어깨 각도 $q_1$은 오른쪽 수평선에서 잽니다. 팔꿈치 각도 $q_2$는 첫째 링크를 연장한 선에서 잽니다. 따라서 둘째 링크가 수평선과 이루는 각도는 $q_1+q_2$입니다. [두 번 돌린 점의 좌표](/lessons/small-rotations#angle-sum)를 떠올리며 두 링크의 가로 성분끼리, 세로 성분끼리 더합니다. 길이의 단위를 m로 두면 순기구학(forward kinematics) 함수 $F$를 얻습니다.
+
+$$
+\begin{aligned}
+x&=\cos q_1+\cos(q_1+q_2),\\
+y&=\sin q_1+\sin(q_1+q_2),\\
+F(q_1,q_2)&=(x,y).
+\end{aligned}
+$$
+
+목표를 $(1,1)$ m로 잡습니다. 그 위치에서 각도를 거꾸로 구하는 일이 역기구학(inverse kinematics)입니다.
+
+- $(0^\circ,90^\circ)$에서는 오른쪽으로 1 m, 위로 1 m 갑니다. 팔꿈치는 $(1,0)$에 있습니다.
+- $(90^\circ,-90^\circ)$에서는 위로 1 m, 오른쪽으로 1 m 갑니다. 팔꿈치는 $(0,1)$에 있습니다.
+
+[컵을 잡는 두 자세](/lessons/arm-triangles#elbow-side)와 같습니다. 첫 번째 자세에서 손끝을 약간 움직이면 두 번째 자세로 갑자기 바꿀 필요가 있을까요?
+
+### 두 joint를 조금씩 돌려 보기
+
+[Wiggins의 부록 A 식 (A.2)부터 (A.5)까지](<https://math.libretexts.org/Bookshelves/Differential_Equations/Ordinary_Differential_Equations_(Wiggins)/11%3A_Appendices/11.01%3A_A-_Jacobians_Inverses_of_Matrices_and_Eigenvalues>)에서는 출력값이 두 개인 함수를 한 줄씩 미분합니다. 여기서 두 출력은 $x,y$입니다. 각 출력을 어깨 각도와 팔꿈치 각도로 편미분해서 두 행에 적으면 **자코비안(Jacobian)** $J$가 됩니다.
+
+$$
+J(q)=
+\begin{bmatrix}
+\partial x/\partial q_1 & \partial x/\partial q_2\\
+\partial y/\partial q_1 & \partial y/\partial q_2
+\end{bmatrix}.
+$$
+
+첫째 열은 어깨만 돌릴 때의 변화율, 둘째 열은 팔꿈치만 돌릴 때의 변화율입니다. 예를 들어 $q_1$을 바꾸면 두 링크가 모두 돌아갑니다. 그래서 $\partial x/\partial q_1=-\sin q_1-\sin(q_1+q_2)$입니다. $q_2$만 바꾸면 둘째 링크만 돌아가므로 $\partial x/\partial q_2=-\sin(q_1+q_2)$입니다.
+
+미분한 다음 **어깨가 수평인 순간** $q_1=0$을 대입해 봅시다. $s=\sin q_2$, $c=\cos q_2$라고 줄여 씁니다. 어깨가 이 순간에 수평이어도 어깨 모터를 돌릴 수 있습니다.
+
+$$
+J(0,q_2)=\begin{bmatrix}-s&-s\\1+c&c\end{bmatrix},
+\qquad \det J=(-s)c-(-s)(1+c)=s.
+$$
+
+각도가 조금 변할 때 손끝의 위치 변화는 $\Delta p\approx J\Delta q$입니다. 미분할 때 각도 단위는 라디안(rad)입니다. $q_2=90^\circ$이면 $s=1$, $c=0$입니다. 이제 열마다 $0.01$ rad를 곱합니다.
+
+$$
+\begin{aligned}
+J\begin{bmatrix}0.01\\0\end{bmatrix}&=\begin{bmatrix}-0.01\\0.01\end{bmatrix}\mathrm{m},\\
+J\begin{bmatrix}0\\0.01\end{bmatrix}&=\begin{bmatrix}-0.01\\0\end{bmatrix}\mathrm{m}.
+\end{aligned}
+$$
+
+어깨만 돌리면 왼쪽 1 cm와 위쪽 1 cm, 팔꿈치만 돌리면 왼쪽 1 cm로 예상합니다. 두 변을 더하면 왼쪽 2 cm와 위쪽 1 cm입니다.
+
+1. `90°`에서 두 자세의 끝점이 같은지 봅니다. 넓이 그림에서는 파란 변과 붉은 변의 끝을 방금 계산한 위치에서 찾습니다.
+2. `30°`와 `-30°`를 번갈아 누릅니다. 행렬식은 $0.5$와 $-0.5$입니다. 두 변을 따라 도는 방향이 바뀌어도 넓이는 같습니다.
+3. `0°`를 누릅니다. 한 변은 위쪽 2 cm, 다른 변은 위쪽 1 cm입니다. 두 값이 모두 0보다 큰데 넓이가 0이 된 이유를 설명해 보세요.
+
+<JacobianPatch />
+
+### 넓이를 구할 때는 왜 절댓값을 쓸까요?
+
+[Monroe Community College 14.7절 그림 4](<https://math.libretexts.org/Courses/Monroe_Community_College/MTH_212_Calculus_III/Chapter_14%3A_Multiple_Integration/14.7%3A_Change_of_Variables_in_Multiple_Integrals_(Jacobians)#Jacobians-2615>)는 작은 직사각형을 다른 좌표로 옮깁니다. 방금 그린 그림의 출발점은 두 각도를 좌표로 쓰는 C-Space입니다. 가로와 세로가 각각 $0.01$ rad인 정사각형을 손끝 위치로 옮깁니다. 실제로는 변이 휘어질 수 있습니다. 그 점의 자코비안으로 근사하면 두 직선이 만드는 평행사변형이 됩니다.
+
+$$
+\Delta A\approx |\det J|\,(0.01)^2\ \mathrm{m^2}
+=|\sin q_2|\ \mathrm{cm^2}.
+$$
+
+넓이는 양수이거나 0이므로 절댓값을 씁니다. 직선으로 다 편 자세에서는 **1차 근사에서** 넓이가 사라집니다. [행렬식 실습](/lessons/determinant-gradient#arm-singularity)의 두 화살표가 한 줄에 놓이는 경우입니다.
+
+<details>
+<summary>극좌표로 적분할 때 앞에 붙는 r도 같은 이유인가요?</summary>
+
+[LibreTexts 3.8절 예제 1](<https://math.libretexts.org/Bookshelves/Calculus/Supplemental_Modules_(Calculus)/Vector_Calculus/3%3A_Multiple_Integrals/3.8%3A_Jacobians>)에서는 $x=r\cos\theta$, $y=r\sin\theta$입니다. 반지름을 바꿀 때와 각도를 바꿀 때의 두 열은 수직이고 길이가 각각 1과 $r$입니다.
+
+$$
+\det\begin{bmatrix}\cos\theta&-r\sin\theta\\ \sin\theta&r\cos\theta\end{bmatrix}
+=r(\cos^2\theta+\sin^2\theta)=r.
+$$
+
+[Monroe 14.7절의 첫 번째 예제](<https://math.libretexts.org/Courses/Monroe_Community_College/MTH_212_Calculus_III/Chapter_14%3A_Multiple_Integration/14.7%3A_Change_of_Variables_in_Multiple_Integrals_(Jacobians)#Planar_Transformations-2615>)처럼 $0\le r\le1$, $0\le\theta\le\pi/2$를 옮기면 단위원의 4분의 1입니다. 넓이는 $\int_0^{\pi/2}\int_0^1 r\,dr\,d\theta=\pi/4$입니다. 원점에서는 어떤 각도를 넣어도 같은 점입니다. 내부에서는 일대일이고 이 경계는 넓이가 0입니다. 로봇 팔도 서로 다른 두 자세의 영역을 함께 적분하면 같은 손끝 영역을 두 번 셀 수 있습니다.
+
+</details>
+
+### 역함수 정리가 보장하는 범위
+
+[역함수 정리(inverse function theorem)의 다변수 조건](https://en.wikipedia.org/w/index.php?title=Inverse_function_theorem&oldid=1393275948#Several_variables)을 이 팔에 적용합니다. 두 각도를 모두 조금씩 바꿀 수 있는 열린 영역을 택합니다. $F$는 사인과 코사인의 합이라 편미분이 연속입니다. 기준 자세 $q_*$에서 $\det J(q_*)\ne0$이면 다음 두 가지가 성립합니다.
+
+1. $F(q_*)$에 충분히 가까운 손끝 위치마다 **기준 자세 근처에** 역기구학 해가 꼭 하나 있습니다.
+2. 그 해를 주는 국소 역함수 $G$도 연속적으로 미분할 수 있습니다. $G(F(q))=q$를 미분하면 $DG(F(q))J(q)=I$입니다. 따라서 $DG(F(q))=J(q)^{-1}$입니다.
+
+처음의 두 자세에서 행렬식은 각각 $1$과 $-1$입니다. 각 자세 주변에서는 해가 하나씩입니다. 전체에서 같은 목표에 해가 두 개인 것과 양립합니다. [위키백과의 주기 함수 예제](https://en.wikipedia.org/w/index.php?title=Inverse_function_theorem&oldid=1393275948#Example)도 $e^u(\cos v,\sin v)$의 행렬식이 항상 양수인 $e^{2u}$인데 $v$에 $2\pi$를 더하면 같은 점으로 돌아옵니다.
+
+반대로 $\det J=0$이면 앞의 곱이 단위행렬 $I$가 될 수 없습니다. 미분 가능한 국소 역함수를 만들 수 없다는 뜻입니다. 특정 목표에 해가 있는지는 따로 봅니다. 두 링크를 쭉 편 $(2,0)$에는 해가 있습니다.
+
+## Babylon.js와 CesiumJS로 비교하기
+
+이 보기에서는 로봇 팔을 수평 탁자 위에 놓습니다. 월드 좌표계의 동쪽과 북쪽이 그림의 오른쪽과 위쪽입니다. 높이는 모두 0 m입니다.
+
+1. `90°`에서 두 팔꿈치와 주황색 끝점이 정사각형의 꼭짓점에 놓입니다. **Babylon.js**에서 비스듬히 돌려 보세요.
+2. `0°`에서 팔꿈치까지 겹칩니다. **CesiumJS**에서 동쪽 2 m, 북쪽 0 m인지 봅니다.
+3. `-90°`에서 두 해가 다시 갈라집니다. 파란 팔과 붉은 팔의 행렬식 부호를 비교합니다.
+
+<SpatialLab lesson="jacobian-lab" />
+
+## 실습 2. 같은 손끝 속도에 필요한 모터 속도
+
+### 다 편 팔로 손을 당길 때
+
+[Modern Robotics 5.3절 영상](https://modernrobotics.northwestern.edu/nu-gm-book-resource/5-3-singularities/)에서는 로봇 팔을 펴기 전후에 만들 수 있는 손끝 속도를 비교합니다. [Buss의 보고서 4쪽 식 (2)와 (4)](https://mathweb.ucsd.edu/~sbuss/ResearchWeb/ikmethods/iksurvey.pdf#page=4)를 보면 위치 변화에는 근삿값을 쓰지만 **순간 속도**는 정확히 다음과 같습니다. 점 하나는 시간으로 한 번 미분한다는 뜻입니다.
+
+$$
+v=\begin{bmatrix}\dot x\\ \dot y\end{bmatrix}
+=J(q)\dot q,\qquad
+\dot q=\begin{bmatrix}\dot q_1\\ \dot q_2\end{bmatrix}.
+$$
+
+팔을 다 펴면 $q_1=q_2=0$입니다. 이때 $J$의 첫째 행을 보세요.
+
+$$
+\begin{bmatrix}\dot x\\ \dot y\end{bmatrix}
+=\begin{bmatrix}0&0\\2&1\end{bmatrix}
+\begin{bmatrix}\dot q_1\\ \dot q_2\end{bmatrix}
+=\begin{bmatrix}0\\2\dot q_1+\dot q_2\end{bmatrix}.
+$$
+
+두 모터가 유한한 속도로 어떻게 돌아도 $\dot x=0$입니다. 위아래 방향만 남습니다. 독립인 열의 개수인 랭크(rank)가 이 팔에서 가능한 최댓값 2에서 1로 줄었습니다. 이런 자세를 **특이점**(singularity)이라고 합니다. 반면 위쪽 속도 $0.1$ m/s는 $(0,0.1)$ rad/s로도, $(0.05,0)$ rad/s로도 만들 수 있습니다.
+
+첫 질문으로 돌아갑니다. 손을 수평으로 당기려고 어깨를 $a$만큼, 팔꿈치를 $-2a$만큼 돌립니다. 두 링크는 수평선과 각각 $a,-a$의 각을 이룹니다.
+
+$$
+x=2\cos a,\qquad y=0,\qquad \dot x=-2\sin a\,\dot a.
+$$
+
+$a=0$인 순간에는 $\dot x=0$입니다. 그런데 $a=0.1$ rad까지 돌리고 나면 $x\approx1.9900$ m입니다. 약 1 cm 돌아왔습니다. 팔이 조금이라도 굽혀지면 자코비안이 바뀌므로 그다음 순간에는 수평 속도가 생깁니다.
+
+### 수평 속도를 정확히 맞추려면
+
+이제 조금 굽힌 팔로 **오른쪽** 속도 $v_*=(0.1,0)$ m/s를 만들어 봅시다. [Wiggins의 식 (A.7)](<https://math.libretexts.org/Bookshelves/Differential_Equations/Ordinary_Differential_Equations_(Wiggins)/11%3A_Appendices/11.01%3A_A-_Jacobians_Inverses_of_Matrices_and_Eigenvalues>)에서 2행 2열 행렬의 역행렬은 대각선 두 값을 맞바꾸고 나머지 두 값의 부호를 바꾼 다음 행렬식으로 나눕니다. $s=\sin q_2\ne0$일 때만 이렇게 나눌 수 있습니다.
+
+$$
+\begin{aligned}
+J^{-1}&=\frac{1}{s}\begin{bmatrix}c&s\\-(1+c)&-s\end{bmatrix},\\
+\dot q&=J^{-1}v_*=\frac{0.1}{s}\begin{bmatrix}c\\-(1+c)\end{bmatrix}.
+\end{aligned}
+$$
+
+$90^\circ$에서는 어깨를 멈추고 팔꿈치만 초당 $-0.1$ rad 돌립니다. $5^\circ$에서는 분모가 약 0.08716으로 작아져 두 값이 약 $1.143$과 $-2.290$ rad/s가 됩니다. [팔을 거의 다 폈을 때](/lessons/arm-triangles#edge-of-reach) 작은 위치 변화에 각도가 민감해지는 현상을 속도로 읽었습니다.
+
+<details>
+<summary>위치를 맞추는 문제에서도 속도 식을 쓸 수 있을까요?</summary>
+
+[Modern Robotics 6.2절 영상](https://modernrobotics.northwestern.edu/nu-gm-book-resource/6-2-numerical-inverse-kinematics-part-1-of-2/)은 목표와 현재 위치의 차이 $e$로부터 $J\Delta q\approx e$를 풉니다. 현재 각도에 보정량 $\Delta q$를 더한 후 위치와 자코비안을 다시 계산합니다.
+
+$(0^\circ,90^\circ)$에서 목표가 $(1.1,1)$ m라면 $e=(0.1,0)$ m입니다. 첫 보정은 $(0,-0.1)$ **rad**입니다. 팔꿈치 각도가 $\pi/2-0.1$ rad가 되므로 손끝은 $(1+\sin0.1,\cos0.1)\approx(1.09983,0.99500)$ m입니다. 아직 약 5 mm 아래에 있어서 다음 보정이 필요합니다. 이처럼 속도와 보정량은 단위부터 다릅니다.
+
+</details>
+
+### 감쇠를 넣으면 무엇이 달라질까요?
+
+[Buss 8쪽 식 (6)](https://mathweb.ucsd.edu/~sbuss/ResearchWeb/ikmethods/iksurvey.pdf#page=8)의 의사역행렬(pseudoinverse) $J^\dagger$는 손끝 속도 오차를 가장 작게 만드는 해 중 joint 속도 벡터가 가장 짧은 해를 고릅니다. 그런데 거의 펴진 팔에서는 큰 모터 속도로 오차를 정확히 0으로 만들 수 있습니다. 이때 오차만 먼저 줄이려 하면 모터 속도가 크게 올라갑니다.
+
+[같은 보고서 10쪽 식 (10)](https://mathweb.ucsd.edu/~sbuss/ResearchWeb/ikmethods/iksurvey.pdf#page=10)의 감쇠 최소제곱법(damped least squares, DLS)은 두 비용을 더합니다. 보고서의 각도 보정량과 위치 오차 자리에 여기서는 각속도와 목표 속도를 넣습니다. 후보 각속도를 $w$라 하고, 두 항의 단위를 맞추는 감쇠 계수 $\lambda$는 양수로 둡니다.
+
+$$
+C(w)=\underbrace{\|Jw-v_*\|^2}_{\text{손끝 속도 오차}}
++\lambda^2\underbrace{\|w\|^2}_{\text{joint 속도 크기}}.
+$$
+
+[그레이디언트](/lessons/directional-derivative#partials)가 0인 곳을 찾습니다. $J^{\mathsf T}$는 $J$의 행과 열을 맞바꾼 전치행렬입니다.
+
+$$
+\begin{aligned}
+0&=2J^{\mathsf T}(Jw-v_*)+2\lambda^2w,\\
+(J^{\mathsf T}J+\lambda^2 I)w&=J^{\mathsf T}v_*.
+\end{aligned}
+$$
+
+왼쪽 행렬은 $\lambda>0$이면 항상 역행렬이 있습니다. 0이 아닌 벡터 $z$를 양쪽에 곱해 보면 $z^{\mathsf T}(J^{\mathsf T}J+\lambda^2 I)z=\|Jz\|^2+\lambda^2\|z\|^2>0$입니다. 오른쪽이 0이면 해는 $w=0$입니다.
+
+실습에서 손끝 속도 오차를 읽을 때는 두 성분을 모두 봅니다. 예를 들어 $q_2=5^\circ$, $\lambda=0.1$일 때 실제 속도와 목표 속도의 차이는 약 $(-0.08655,-0.00453)$ m/s입니다. 이 벡터의 길이인 노름(norm)은 다음과 같습니다.
+
+$$
+\sqrt{(-0.08655)^2+(-0.00453)^2}
+\approx0.08667\ \mathrm{m/s}.
+$$
+
+1. `5°`와 `0.10`에서 정확한 해와 DLS를 비교합니다. 팔꿈치 속도가 약 $-2.290$에서 $-0.303$ rad/s로 줄어듭니다. 손끝 속도는 $(0.01345,-0.00453)$ m/s입니다. 오른쪽으로 덜 가고 아래로도 조금 움직입니다.
+2. `0.01`로 줄여 보세요. 속도 오차는 약 0.08667에서 0.00616 m/s로 줄어듭니다. 첫 그래프에서 두 모터의 각속도 벡터가 얼마나 길어졌는지 봅니다.
+3. 팔꿈치만 `0°`로 바꿉니다. $J^{\mathsf T}v_*=0$이어서 최선의 해는 정지입니다. 감쇠를 바꿔도 오차가 0.1 m/s로 남습니다.
+4. **표와 그래프로 살펴보기**에서 한 행을 고릅니다. **전체 91행 보기**에서 다른 각도도 눌러 보세요. 표에서는 감쇠를 고정하고 팔꿈치 각도를 바꿉니다.
+
+<DampedVelocity />
+
+<details>
+<summary>자코비안의 전치만 쓰는 방법과 어떻게 다를까요?</summary>
+
+[Buss 7쪽의 전치 방법](https://mathweb.ucsd.edu/~sbuss/ResearchWeb/ikmethods/iksurvey.pdf#page=7)은 위치 보정 방향으로 $J^{\mathsf T}e$를 씁니다. $90^\circ$에서 $e=(0.1,0)$이면 $J^{\mathsf T}e=(-0.1,-0.1)$입니다. 두 축을 모두 돌리므로 앞에서 구한 $(0,-0.1)$과 방향부터 다릅니다. 보정 폭을 정하고 여러 번 갱신해야 합니다.
+
+[12쪽 식 (14)](https://mathweb.ucsd.edu/~sbuss/ResearchWeb/ikmethods/iksurvey.pdf#page=12)는 한 방향의 확대율인 특이값(singular value) $\sigma$로 DLS를 설명합니다. 예를 들어 한 방향에서 $J$가 입력을 0.01배로 줄이면 역으로는 100배가 필요합니다. DLS는 그 방향에 $\sigma/(\sigma^2+\lambda^2)$를 곱합니다. $\sigma=0.01$, $\lambda=0.1$이면 약 0.9901배입니다. 확대율이 아주 작은 방향에 큰 명령을 내리는 일을 피합니다.
+
+</details>
+
+## 카메라의 회전축 두 개가 겹치면 어떻게 될까요?
+
+### 평면 로봇 팔과 자유롭게 움직이는 카메라
+
+두 링크를 차례로 이어 만든 팔은 [운동 사슬(kinematic chain)](https://en.wikipedia.org/w/index.php?title=Kinematic_chain&oldid=1362648205#Mobility_formula)의 한 예입니다. 평면에서 링크 하나를 자유롭게 놓으려면 위치 두 값과 각도 한 값이 필요합니다. 링크 두 개면 모두 여섯 값입니다. 첫 번째 회전 joint는 첫 링크의 한 점을 바닥의 고정점에 맞춥니다. 두 번째 joint는 두 링크의 끝을 한 점에 맞춥니다. 두 경우 모두 두 점의 가로와 세로 좌표가 각각 같아야 하므로 조건이 두 개씩 생깁니다. 남는 자유도(degrees of freedom)는 $6-2-2=2$입니다.
+
+이제 팔 끝에서 떼어 낸 카메라를 공중에서 자유롭게 움직여 봅시다. [공간 강체의 6자유도](https://en.wikipedia.org/w/index.php?title=Six_degrees_of_freedom&oldid=1392583979#Robotics) 가운데 세 개는 위치를 정합니다. 나머지 세 개는 카메라가 향하는 방향과 그 방향을 축으로 얼마나 돌아갔는지를 정합니다. 카메라의 중심을 고정하고 회전만 살펴봅시다.
+
+### 피치가 90도에 가까워질 때
+
+렌즈는 처음에 월드 $+x$ 방향을 향합니다. $+z$는 위쪽입니다. 먼저 $z$축 주위로 요(yaw) $\psi$만큼 돌립니다. 이어서 함께 움직인 $y$축 주위로 피치(pitch) $\theta$만큼, 마지막으로 렌즈 방향인 새 $x$축 주위로 롤(roll) $\phi$만큼 돌립니다. 각 축의 양의 방향은 오른손 법칙으로 정합니다. 이렇게 만든 자세의 회전행렬(rotation matrix)은 $R=R_z(\psi)R_y(\theta)R_x(\phi)$입니다. 아래첨자는 회전축입니다.
+
+실습에서는 요와 롤이 모두 $0$인 순간을 봅니다. 피치를 올리면 렌즈가 아래로 향합니다. 이때 요 축은 $(0,0,1)$, 피치 축은 $(0,1,0)$, 롤 축은 $(\cos\theta,0,-\sin\theta)$입니다. 각 축에 그 축을 도는 속도를 곱해 더하면 월드 좌표계에서 본 각속도(angular velocity) $\boldsymbol\omega$가 됩니다. 세 축을 열로 놓은 행렬 $A$가 이 계산을 합니다.
+
+$$
+\boldsymbol\omega =
+\underbrace{\begin{bmatrix}
+0&0&\cos\theta\\
+0&1&0\\
+1&0&-\sin\theta
+\end{bmatrix}}_{A}
+\begin{bmatrix}
+\dot\psi\\ \dot\theta\\ \dot\phi
+\end{bmatrix}.
+$$
+
+월드 $x$축 주위로 초당 1 rad만큼 돌리려면 $\boldsymbol\omega=(1,0,0)$이 필요합니다. 첫째 줄에서 $\cos\theta\,\dot\phi=1$입니다. 둘째 줄에서 $\dot\theta=0$입니다. 셋째 줄에서 롤이 만든 아래쪽 성분을 요로 상쇄해야 하므로 $\dot\psi=\sin\theta\,\dot\phi$입니다.
+
+1. `60°`에서 롤 축의 $x$ 성분은 $1/2$입니다. 따라서 롤은 초당 2 rad, 요는 초당 $\sqrt3$ rad가 필요합니다.
+2. `89°`를 누릅니다. 롤 축의 $x$ 성분이 약 0.0175로 줄어듭니다. 같은 각속도를 내려면 롤이 초당 약 57.299 rad로 빨라져야 합니다.
+3. `90°`를 누릅니다. 빨간 축과 파란 축이 한 직선 위에서 반대쪽을 가리킵니다. 첫째 줄은 $0=1$이 되어 해가 없습니다. **3D로 살펴보기**에서 카메라를 여러 방향에서 관찰해 보세요.
+4. `0°`로 돌아갑니다. 이제 렌즈가 월드 $+x$를 향하므로 롤만 초당 1 rad로 돌리면 됩니다.
+
+<GimbalLab />
+
+[세 축의 짐벌 잠김(gimbal lock)](https://en.wikipedia.org/w/index.php?title=Gimbal_lock&oldid=1392926170#In_three_dimensions)입니다. $|\det A|=|\cos\theta|$가 0이 되면 이 장치에서 순간적으로 만들 수 있는 각속도 방향은 두 축이 만드는 평면에 한정됩니다. 앞에서 팔을 곧게 폈을 때 두 joint가 그대로 있어도 End-effector의 순간 속도 방향이 한 줄로 줄었던 것과 비슷합니다. [Modern Robotics 5.3절의 특이점 영상](https://modernrobotics.northwestern.edu/nu-gm-book-resource/5-3-singularities/)도 이렇게 자코비안의 독립인 열이 줄어드는 자세를 다룹니다.
+
+### 자세를 기록할 때와 모터를 움직일 때
+
+카메라가 자유롭게 떠 있다면 어느 자세에서든 세 방향으로 돌 수 있습니다. 여기서는 자세를 세 각으로 읽는 방법에 한계가 있습니다. 피치가 $90^\circ$이면 요와 롤에 같은 각을 더해도 자세가 같습니다. 이때 회전행렬은 여전히 $R^{\mathsf T}R=I$와 $\det R=1$을 만족합니다. 행렬 $A$의 행렬식과 구분해 보세요.
+
+이런 회전행렬 전체를 $SO(3)$라고 합니다. [국소 좌표계(chart)](https://en.wikipedia.org/w/index.php?title=Charts_on_SO%283%29&oldid=1334498739#Problems_of_the_parametrizations)는 그중 한 자세 근처에 좌표를 붙이는 방법입니다. 지구의 북극에서 경도를 하나로 정할 수 없는 경우를 떠올려 보세요. 회전행렬 자체를 저장하면 같은 자세를 나타내는 여러 각 중 하나를 고를 필요가 없습니다. 실제로 세 회전 joint를 조립한 장치라면 두 축이 겹칠 때 모터가 만들 수 있는 각속도에도 제한이 생깁니다. 이때는 저장 방식을 바꿔도 축의 배치가 그대로입니다.
+
+## 자세를 알면 모터 토크도 바로 알 수 있을까요?
+
+로봇 팔을 수평으로 멈춰 놓습니다. 이제 같은 자세에서 위로 가속합니다. 두 순간 모두 각속도는 0일 수 있지만 두 번째 순간에는 팔을 들어 올릴 토크가 더 필요합니다. 이처럼 운동, 질량과 관성, 외부에서 받는 힘을 알 때 필요한 joint 토크를 구하는 계산이 [역동역학(inverse dynamics)](https://en.wikipedia.org/w/index.php?title=Inverse_dynamics&oldid=1381498680#Applications)입니다.
+
+[Modern Robotics 8.3절 영상과 대본](https://modernrobotics.northwestern.edu/nu-gm-book-resource/8-3-newton-euler-inverse-dynamics/)에서는 로봇 팔을 두 번 따라갑니다. 어깨에서 손끝까지 가며 각 링크의 속도와 가속도를 구합니다. 손끝에서 어깨로 돌아오며 힘과 토크를 구합니다. 팔꿈치 모터를 돌리면 두 번째 링크에 토크가 걸리고 첫 번째 링크에는 반대 토크가 걸리기 때문입니다.
+
+### 팔꿈치에서 막대를 돌리는 데 필요한 토크
+
+[일리노이대 ECE 470 강의 15 PDF 5쪽](https://publish.illinois.edu/ece470-intro-robotics/files/2026/11/ECE470FA26Lec15_new.pdf#page=5)은 두 번째 링크만 떼어서 봅니다. 링크가 정지해 있고 손끝에 하중이 없을 때 모터가 중력을 상쇄하려면 $\tau_2=m_2gr_2\cos(\theta_1+\theta_2)$가 필요합니다. $r_2$는 팔꿈치부터 두 번째 링크의 질량 중심까지 잰 거리입니다. 두 각을 더하는 이유는 중력이 월드 좌표계에서 늘 아래로 작용하기 때문입니다.
+
+수직면에서 어깨를 오른쪽 수평으로 고정합니다. 팔꿈치 축 $O$에서 두 번째 링크가 돌아갑니다. 마찰이 없고 길이 $L=1$ m, 질량 $m=3$ kg인 균일한 막대라고 둡니다. 오른쪽 수평에서 반시계 방향으로 잰 각도가 $q$입니다. 중력가속도는 $g=9.8$ m/s²입니다.
+
+주황색 점으로 표시할 질량 중심 $G$는 막대의 중간입니다. 중력의 작용선과 팔꿈치 사이의 **가로 거리**가 토크를 결정합니다. 오른쪽을 양수로 정한 가로 위치는 $x_G=(L/2)\cos q$입니다. 수평일 때는 $29.4$ N이 축에서 $0.5$ m 떨어져 아래로 당깁니다. 막대를 수직으로 세우면 이 힘의 작용선이 축을 지납니다.
+
+[펜실베이니아주립대 ME 481 PDF 1쪽](https://www.me.psu.edu/sommer/me481/notes_08_11.pdf#page=1)은 질량 중심에 대한 관성 모멘트(moment of inertia) $I_G$를 씁니다. 이 값은 각가속도를 내기가 얼마나 어려운지를 나타냅니다. 가느다란 막대의 중심에서 끝으로 기준 축을 옮기면 평행축 정리로 다음 값을 얻습니다.
+
+$$
+\begin{aligned}
+I_G&=mL^2/12=0.25\ \mathrm{kg\,m^2},\\
+I_O&=I_G+m(L/2)^2\\
+&=0.25+3(0.5)^2=1\ \mathrm{kg\,m^2}.
+\end{aligned}
+$$
+
+[같은 강의 6쪽의 회전 joint](https://www.me.psu.edu/sommer/me481/notes_08_11.pdf#page=6)는 축에서 막대를 지지합니다. 축을 지나는 지지력의 토크는 0입니다. [8쪽의 각도 구동기](https://www.me.psu.edu/sommer/me481/notes_08_11.pdf#page=8)가 두 링크 사이에 크기가 같고 방향이 반대인 토크를 가합니다.
+
+[Whittlesey와 Robertson의 111쪽 식 (5.1)](https://people.umass.edu/~gc/protected/Robertson_InverseDynamics2D.pdf#page=9)에서 평면 회전에 대한 식을 씁니다. 고정된 축에 대한 토크의 합이 $I_O\alpha$입니다. $\alpha=\ddot q$는 각가속도입니다. 모터 토크를 $\tau$라고 쓰고 반시계 방향을 양수로 둡니다.
+
+$$
+\begin{aligned}
+\tau-mgx_G&=I_O\alpha,\\
+\tau&=I_O\alpha+mgx_G\\
+&=1\cdot\alpha+14.7\cos q.
+\end{aligned}
+$$
+
+마지막 줄에서 각가속도는 rad/s², 토크는 N·m 단위로 읽습니다. [일리노이대 PDF 23쪽의 중력 보상](https://publish.illinois.edu/ece470-intro-robotics/files/2026/11/ECE470FA26Lec15_new.pdf#page=23)은 $\alpha=0$이고 각속도도 0일 때 오른쪽에 남는 항입니다. 자세마다 이 토크를 주면 정지한 막대가 아래로 떨어지지 않습니다.
+
+<details>
+<summary>사람의 팔처럼 질량 중심이 여러 개 주어지면 어떻게 할까요?</summary>
+
+[Whittlesey와 Robertson의 113쪽 예제 5.6](https://people.umass.edu/~gc/protected/Robertson_InverseDynamics2D.pdf#page=11)에서는 위팔, 아래팔, 손의 질량이 각각 4, 3, 1 kg입니다. 수평으로 편 팔에서 각 부분의 질량 중심은 어깨로부터 0.10, 0.30, 0.42 m 떨어져 있습니다. 이번에는 어깨를 기준으로 세 중력의 토크를 더합니다. 같은 $g=9.8$ m/s²를 쓰면 이 팔을 받치는 토크는 다음과 같습니다.
+
+$$
+\begin{aligned}
+\tau&=9.8(4\cdot0.10+3\cdot0.30+1\cdot0.42)\\
+&=16.856\ \mathrm{N\,m}.
+\end{aligned}
+$$
+
+이 값은 어깨에서 팔을 받치는 순토크입니다. 여러 근육이 각각 얼마의 힘을 내는지는 [116쪽의 한계 설명](https://people.umass.edu/~gc/protected/Robertson_InverseDynamics2D.pdf#page=14)처럼 이 값만으로 정할 수 없습니다.
+
+</details>
+
+### MuJoCo로 역동역학과 정동역학 대조하기
+
+[일리노이대 PDF 8쪽](https://publish.illinois.edu/ece470-intro-robotics/files/2026/11/ECE470FA26Lec15_new.pdf#page=8)에서 두 계산의 입력과 출력을 비교합니다. 실습에서는 `mj_inverse`에 원하는 각가속도를 넣어 토크를 얻습니다. 그 토크를 `mj_forward`에 넣어 각가속도를 다시 구합니다. 이 두 번째 계산이 정동역학(forward dynamics)입니다. 각 설정은 각속도가 0인 한 순간을 나타냅니다.
+
+1. **MuJoCo 불러오기**를 누릅니다. `0°`와 `0 rad/s²`에서는 14.70 N·m가 필요합니다. 원래 두 링크를 일직선으로 펼친 자세에서도 토크를 계산할 수 있습니다.
+2. `2 rad/s²`를 누릅니다. 모터 토크는 $14.70+2=16.70$ N·m입니다. 다시 구한 각가속도가 2.00 rad/s²인지 확인합니다.
+3. `90°`를 누릅니다. 중력 보상은 0이고 각가속도를 내는 데 2.00 N·m가 필요합니다.
+4. `0 rad/s²`로 돌아와 `60°`와 `120°`를 번갈아 누릅니다. 가로 위치가 $0.25$ m에서 $-0.25$ m로 바뀌면 모터 토크도 $7.35$ N·m에서 $-7.35$ N·m로 바뀝니다.
+5. **표와 그래프로 살펴보기**를 열고 각도를 고릅니다. 각가속도를 바꿨을 때 토크 그래프가 위아래로 이동하는 이유를 식에서 찾아보세요.
+
+<MujocoExperiment lesson="jacobian-lab" />
+
+## 수식과 기호 읽기
+
+| 기호                             | 이 수업에서의 뜻과 예                                                                                                |
+| -------------------------------- | -------------------------------------------------------------------------------------------------------------------- |
+| $q=(q_1,q_2)$                    | 두 joint의 각도입니다. 막대 하나만 계산할 때는 $q$ 한 개로 각도를 적습니다.                                          |
+| $F,p,G$                          | $F$는 각도에서 위치 $p=(x,y)$로 가는 함수입니다. $G$는 한 자세 주변에서 거꾸로 가는 함수입니다.                      |
+| $\Delta,\partial$                | $\Delta q$는 각도 변화량입니다. $\partial x/\partial q_1$은 다른 각도를 고정하고 어깨만 돌릴 때의 가로 변화율입니다. |
+| $J, \det J$                      | $J$의 각 열은 해당 joint가 만드는 속도 방향과 크기를 담습니다. 행렬식의 절댓값은 작은 넓이의 배율입니다.             |
+| $s,c$                            | 각각 $\sin q_2$, $\cos q_2$입니다.                                                                                   |
+| $v,v_*,e$                        | 손끝 속도와 목표 속도는 m/s, 위치 오차 $e$는 m 단위입니다.                                                           |
+| $\dot q,\ddot q$                 | 시간당 각도 변화는 각속도, 각속도의 시간당 변화는 각가속도입니다.                                                    |
+| $J^{-1},J^\dagger,J^{\mathsf T}$ | 역행렬, 의사역행렬, 전치행렬입니다. $J$가 가역이면 앞의 두 행렬이 같습니다.                                          |
+| $C(w),\lambda,\lVert w\rVert$    | 후보 각속도 $w$의 비용, 감쇠 계수(m/rad), 각속도 벡터의 길이(rad/s)입니다.                                           |
+| $\sigma,I$                       | 특이값은 특정 방향의 확대율입니다. 단위행렬 $I$를 곱해도 벡터는 그대로입니다.                                        |
+| $\psi,\theta,\phi$               | 카메라의 요, 피치, 롤입니다. 이 순서로 회전합니다.                                                                   |
+| $R,SO(3),A,\boldsymbol\omega$    | $R$은 3차원 회전행렬, $SO(3)$는 그 집합입니다. $A$는 세 각의 변화율을 각속도 $\boldsymbol\omega$로 바꿉니다.         |
+| $m,L,g,x_G$                      | 막대의 질량과 길이, 중력가속도의 크기, 회전축에서 질량 중심까지의 부호 있는 가로 거리입니다.                         |
+| $I_G,I_O,\alpha,\tau$            | 질량 중심과 팔꿈치를 지나는 축에 대한 관성 모멘트, 각가속도, 모터 토크입니다.                                        |
+
+## Python으로 직접 실행하기
+
+먼저 `Exact`와 `DLS` 두 줄을 읽습니다. 첫째 수는 어깨, 둘째 수는 팔꿈치의 각속도입니다. `Tip`은 감쇠 최소제곱으로 구한 두 각속도를 자코비안에 다시 곱해 얻은 End-effector의 속도입니다. `Error`는 이 속도와 목표 속도 $(0.1,0)$ m/s의 차이를 벡터로 구한 뒤 그 길이를 잰 값입니다.
+
+1. **Python 코드**를 펼치고 **실행**을 누릅니다. 팔꿈치 각도 `degrees = 5.0`에서 `Exact`의 두 각속도는 약 1.143과 $-2.290$ rad/s입니다. `DLS`에서는 약 0.149와 $-0.303$ rad/s로 줄어듭니다. 이때 `Tip`의 가로 속도는 약 0.01345 m/s입니다.
+2. **편집**을 누르고 `damping = 0.01`로 줄여 실행합니다. `Error`가 약 0.08667에서 0.00616 m/s로 줄어듭니다. 대신 팔꿈치를 얼마나 빨리 돌려야 할까요?
+3. **원본 복원**을 누르고 `degrees = 0.0`으로 바꿉니다. 두 링크가 일직선입니다. `DLS`의 두 값은 모두 0이고 오차는 0.1 m/s입니다. 지금 이 자세에서 두 joint 중 어느 쪽을 돌려도 끝점의 순간 속도에는 가로 성분이 없습니다.
+4. `ZYX` 세 줄에는 피치각에 따른 각속도 자코비안의 행렬식 절댓값이 나옵니다. 피치각이 $89^\circ$일 때 약 0.01745입니다. $90^\circ$에서 0이 됩니다.
+5. `rod_degrees = 90.0`으로 바꿉니다. 이 줄은 팔꿈치를 고정된 회전축으로 쓰는 막대 실험에만 적용됩니다. 막대를 세우면 중력에 의한 토크가 0이 되어 `Torque`가 16.70에서 2.00 N·m로 줄어듭니다.
+
+```python title="content/lessons/code/jacobian-lab.py"
+import numpy as np
+
+degrees = 5.0
+damping = 0.1
+s, c = np.sin(np.deg2rad(degrees)), np.cos(np.deg2rad(degrees))
+jac = np.array([[-s, -s], [1 + c, c]])
+target = np.array([0.1, 0.0])
+print(f"det(J) = {np.linalg.det(jac):.5f}")
+if abs(s) < 1e-12:
+    print("Exact: horizontal motion unavailable")
+else:
+    exact = np.linalg.solve(jac, target)
+    print(f"Exact: {exact[0]:.5f} {exact[1]:.5f} rad/s")
+
+system = jac.T @ jac + damping**2 * np.eye(2)
+rates = np.linalg.solve(system, jac.T @ target)
+actual = jac @ rates
+print(f"DLS: {rates[0]:.5f} {rates[1]:.5f} rad/s")
+print(f"Tip: {actual[0]:.5f} {actual[1]:.5f} m/s")
+print(f"Error: {np.linalg.norm(actual - target):.5f} m/s")
+
+for pitch in [60, 89, 90]:
+    volume = abs(np.cos(np.deg2rad(pitch)))
+    print(f"ZYX {pitch} deg: {volume:.5f}")
+
+rod_degrees = 0.0
+alpha = 2.0
+torque = 1.0 * alpha + 14.7 * np.cos(np.deg2rad(rod_degrees))
+print(f"Torque: {torque:.2f} N m")
+```
+
+## GNU Octave와 Scilab으로 확인하기
+
+두 프로그램에서 `J'`는 실수 행렬 $J$의 전치행렬입니다. `A \ b`는 $A\mathbf x=\mathbf b$를 만족하는 $\mathbf x$를 구합니다. `damping`은 양수로 둡니다. 이 값을 제곱해 $J^{\mathsf T}J$의 대각 성분에 더하면 팔꿈치를 곧게 폈을 때도 `rates`를 하나로 정할 수 있습니다.
+
+```matlab title="content/lessons/code/jacobian_lab.m"
+degrees = 5.0;
+damping = 0.1;
+s = sind(degrees);
+c = cosd(degrees);
+J = [-s, -s; 1 + c, c];
+target = [0.1; 0];
+printf("det(J) = %.5f\n", det(J));
+if abs(s) < 1e-12
+    printf("Exact: horizontal motion unavailable\n");
+else
+    exact = J \ target;
+    printf("Exact: %.5f %.5f rad/s\n", exact(1), exact(2));
+end
+
+system_matrix = J' * J + damping^2 * eye(2);
+rates = system_matrix \ (J' * target);
+actual = J * rates;
+printf("DLS: %.5f %.5f rad/s\n", rates(1), rates(2));
+printf("Tip: %.5f %.5f m/s\n", actual(1), actual(2));
+printf("Error: %.5f m/s\n", norm(actual - target));
+
+for pitch = [60, 89, 90]
+    printf("ZYX %d deg: %.5f\n", pitch, abs(cosd(pitch)));
+end
+
+rod_degrees = 0.0;
+alpha = 2.0;
+torque = 1.0 * alpha + 14.7 * cosd(rod_degrees);
+printf("Torque: %.2f N m\n", torque);
+```
+
+```text title="content/lessons/code/jacobian_lab.sce"
+degrees = 5.0;
+damping = 0.1;
+s = sind(degrees);
+c = cosd(degrees);
+J = [-s, -s; 1 + c, c];
+target = [0.1; 0];
+mprintf("det(J) = %.5f\n", det(J));
+if abs(s) < 1e-12 then
+    mprintf("Exact: horizontal motion unavailable\n");
+else
+    exact = J \ target;
+    mprintf("Exact: %.5f %.5f rad/s\n", exact(1), exact(2));
+end
+
+system_matrix = J' * J + damping^2 * eye(2, 2);
+rates = system_matrix \ (J' * target);
+actual = J * rates;
+mprintf("DLS: %.5f %.5f rad/s\n", rates(1), rates(2));
+mprintf("Tip: %.5f %.5f m/s\n", actual(1), actual(2));
+mprintf("Error: %.5f m/s\n", norm(actual - target));
+
+for pitch = [60, 89, 90]
+    mprintf("ZYX %d deg: %.5f\n", pitch, abs(cosd(pitch)));
+end
+
+rod_degrees = 0.0;
+alpha = 2.0;
+torque = 1.0 * alpha + 14.7 * cosd(rod_degrees);
+mprintf("Torque: %.2f N m\n", torque);
+```
+
+기본값에서 GNU Octave와 Scilab의 출력이 같습니다.
+
+```text output="both"
+det(J) = 0.08716
+Exact: 1.14301 -2.29038 rad/s
+DLS: 0.14917 -0.30346 rad/s
+Tip: 0.01345 -0.00453 m/s
+Error: 0.08667 m/s
+ZYX 60 deg: 0.50000
+ZYX 89 deg: 0.01745
+ZYX 90 deg: 0.00000
+Torque: 16.70 N m
+```
+
+## 이어서 읽기
+
+- [MuJoCo로 자코비안의 두 열 재기](/lessons/determinant-gradient#mujoco-jacobian)에서 joint를 하나씩 움직여 미분으로 구한 값을 확인합니다.
+- [두 링크의 에너지](/lessons/lagrangian-mechanics#arm-energies)에서 어깨도 함께 회전할 때 토크 계산에 어떤 항이 더 들어가는지 봅니다.
+
+## 확인 문제
+
+<details>
+<summary>1. 목표가 (1, 1) m일 때 두 자세가 가능하면 역함수 정리와 모순일까요?</summary>
+
+두 자세는 서로 다른 곳에 있습니다. 한 자세 근처로 범위를 좁히면 가까운 목표마다 해가 하나씩 있습니다. 실습 1에서 `90°`를 눌러 두 팔꿈치의 위치를 확인합니다.
+
+</details>
+
+<details>
+<summary>2. 팔을 일자로 편 순간의 가로 속도가 0이면 손을 몸 쪽으로 당길 수 없을까요?</summary>
+
+어깨를 $a$, 팔꿈치를 $-2a$로 두면 손끝의 가로 좌표는 $2\cos a$입니다. $a=0$에서 기울기는 0이지만 $a$가 조금 커지면 가로 좌표는 2보다 작아집니다. 시작 순간의 속도와 한 구간의 평균 속도를 구분합니다.
+
+</details>
+
+<details>
+<summary>3. 팔꿈치가 5도일 때 감쇠를 줄이면 무엇이 커질까요?</summary>
+
+`0.10`에서 `0.01`로 줄이면 손끝 속도 오차는 줄어들고 팔꿈치 각속도의 크기는 약 0.303에서 2.149 rad/s로 커집니다. 실습 2의 두 그래프에서 세로 점선이 지나는 점을 읽습니다.
+
+</details>
+
+<details>
+<summary>4. 짐벌이 잠기면 회전행렬의 행렬식이 0이 될까요?</summary>
+
+회전행렬의 행렬식은 1입니다. 피치가 $90^\circ$이면 요와 롤의 축이 한 직선에 놓입니다. 이때 각속도를 계산하는 행렬 $A$의 행렬식이 0입니다.
+
+</details>
+
+<details>
+<summary>5. 팔을 펴서 위치 자코비안의 행렬식이 0이면 팔을 받치는 토크도 0일까요?</summary>
+
+오른쪽으로 수평인 막대의 질량 중심에 중력이 작용합니다. 팔꿈치에서 중력의 작용선까지 0.5 m이므로 받치는 토크는 $3\times9.8\times0.5=14.7$ N·m입니다. MuJoCo에서 `0°`와 `0 rad/s²`를 선택해 봅니다.
+
+</details>

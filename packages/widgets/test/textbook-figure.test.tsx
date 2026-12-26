@@ -43,6 +43,7 @@ const licensed = {
  * to that source: the OSQP paper and the CS237B notes on grasping.
  */
 const rebuilt: Record<string, { widgets: string[]; figures: string[] }> = {
+  "jacobian-lab.mdx": { widgets: ["JacobianPatch"], figures: ["4"] },
   "directional-derivative.mdx": {
     widgets: ["UnitVector", "DirectionLimit"],
     figures: ["1.5.1", "1"],

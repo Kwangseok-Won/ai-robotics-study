@@ -16,6 +16,7 @@ import { reward } from "./spatial-reward"
 import { rollout } from "./spatial-rollout"
 import { manipulation } from "./spatial-manipulation"
 import { triangles } from "./spatial-triangles"
+import { elbowBranches } from "./spatial-jacobian"
 import { probeDirection } from "./spatial-directional"
 import { policyRoute } from "./spatial-policy-gradient"
 import { orbStereo } from "./spatial-orb-slam"
@@ -46,6 +47,7 @@ const experiments = {
   manipulation,
   "arm-triangles": triangles,
   triangulation,
+  "jacobian-lab": elbowBranches,
   "directional-derivative": probeDirection,
   "policy-gradient": policyRoute,
   "orb-slam": orbStereo,

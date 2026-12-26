@@ -1,0 +1,22 @@
+.pair {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 16rem), 1fr));
+  gap: 1rem;
+  margin: 0.75rem 0;
+}
+.panel {
+  text-align: center;
+  min-width: 0;
+  font-variant-numeric: tabular-nums;
+}
+.panel svg {
+  display: block;
+  width: 100%;
+  max-width: 23rem;
+  margin: 0.4rem auto;
+  fill: currentColor;
+}
+.panel small {
+  display: block;
+  font-size: 0.875rem;
+}
