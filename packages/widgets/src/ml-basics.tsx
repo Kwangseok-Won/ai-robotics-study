@@ -3,6 +3,7 @@
 import { useId, useState } from "react"
 import {
   type DistanceModel,
+  backpropStep,
   bestSlope,
   regressionSample,
   regressionLoss,
@@ -595,11 +596,111 @@ function XorNetwork() {
   )
 }
 
+function BackpropLab() {
+  const [stage, select] = useState<"forward" | "backward" | "update" | "test">(
+    "forward"
+  )
+  const { initial, gradients, updated, before, after, opposite } =
+    backpropStep()
+  const test = stage === "test"
+  const backward = stage === "backward"
+  const learned = stage === "update" || test
+  const weights = learned ? updated : initial
+  const frame = test ? opposite : learned ? after : before
+  const values = [frame.first, frame.second, frame.prediction]
+  return (
+    <FrictionFigure label="은닉층 두 개의 순전파와 역전파">
+      <Choices
+        label="계산 단계"
+        options={[
+          { value: "forward", label: "1. 순전파" },
+          { value: "backward", label: "2. 역전파" },
+          { value: "update", label: "3. 갱신" },
+          { value: "test", label: "4. 반대편" },
+        ]}
+        value={stage}
+        onChange={select}
+      />
+      <svg
+        viewBox="0 0 320 235"
+        style={chart}
+        role="img"
+        aria-label={`입력 ${test ? -2 : 2}, 첫 은닉층 ${frame.first}, 둘째 은닉층 ${frame.second}, 예측 ${frame.prediction}. ${backward ? "출력층부터 구한 가중치의 기울기는 -2, -2, -4입니다." : ""}`}
+      >
+        <g fontSize="14" textAnchor="middle" fill="currentColor">
+          <text x="154" y="18">
+            입력 {test ? -2 : 2} m
+          </text>
+          {["첫 은닉층", "둘째 은닉층", "출력층"].map((name, i) => {
+            const y = 57 + i * 68
+            return (
+              <g key={name}>
+                <path
+                  d={`M154 ${y - 33}v14m-5 -5l5 5 5 -5`}
+                  fill="none"
+                  stroke="currentColor"
+                  strokeWidth="1.5"
+                />
+                <text x="45" y={y + 4}>
+                  {name}
+                </text>
+                <rect
+                  x="98"
+                  y={y - 15}
+                  width="112"
+                  height="30"
+                  rx="7"
+                  fill="var(--fr-accent)"
+                  fillOpacity=".09"
+                  stroke="var(--fr-accent)"
+                />
+                <text x="154" y={y + 5}>
+                  {values[i]}
+                </text>
+                <text x="259" y={y - 4}>
+                  {["u", "v", "w"][i]} = {weights[i]}
+                </text>
+                {backward && (
+                  <text x="259" y={y + 14} fill="var(--fr-force)">
+                    기울기 {gradients[i]}
+                  </text>
+                )}
+              </g>
+            )
+          })}
+          {backward && (
+            <path
+              d="M306 208V40m-5 6 5 -6 5 6"
+              stroke="var(--fr-force)"
+              fill="none"
+              strokeWidth="2"
+            />
+          )}
+        </g>
+      </svg>
+      <div aria-live="polite">
+        <Verdict tone="neutral">
+          정답 2 m · 예측 {frame.prediction.toFixed(4)} m · 손실{" "}
+          {frame.loss.toFixed(4)}
+        </Verdict>
+        {test
+          ? "왼쪽에서는 첫 ReLU가 0을 내보냅니다. 오른쪽에서만 배운 이 경로로는 반대편 거리를 맞히지 못합니다."
+          : learned
+            ? "가중치 세 개를 함께 바꾼 뒤 같은 입력을 위에서 아래로 다시 계산했습니다."
+            : backward
+              ? "오른쪽 화살표를 따라 아래에서 위로 기울기를 구합니다. 아직 가중치는 그대로입니다."
+              : "위에서 아래로 따라가세요. 은닉층에서는 가중치를 곱한 뒤 음수만 0으로 바꿉니다."}
+      </div>
+    </FrictionFigure>
+  )
+}
+
 export function MlBasicsLab({
   source,
 }: {
-  source?: "regression" | "relu" | "xor"
+  source?: "backprop" | "regression" | "relu" | "xor"
 }) {
+  if (source === "backprop") return <BackpropLab />
   if (source === "regression") return <RegressionFigure />
   if (source === "relu") return <ReluFigure />
   if (source === "xor") return <XorNetwork />

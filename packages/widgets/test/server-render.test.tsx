@@ -37,6 +37,7 @@ const ARITHMETIC_SVG = {
           <MlBasicsLab source="regression" />
           <MlBasicsLab source="relu" />
           <MlBasicsLab source="xor" />
+          <MlBasicsLab source="backprop" />
         </>
       )
     }

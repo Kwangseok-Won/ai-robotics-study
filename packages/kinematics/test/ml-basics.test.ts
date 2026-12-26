@@ -1,6 +1,7 @@
 import { readFileSync } from "node:fs"
 import { expect, it } from "vitest"
 import {
+  backpropStep,
   bestSlope,
   regressionLoss,
   regressionSample,
@@ -86,4 +87,30 @@ it("recomputes the slope and loss from the ten estimated marker centres", () => 
     expect(regressionLoss(i / 20)).toBeGreaterThanOrEqual(
       regressionLoss(bestSlope)
     )
+})
+
+it("matches all three backward derivatives to centered differences and separates the test case", () => {
+  const ref = readFileSync(
+    new URL("../fixtures/ml-backprop.csv", import.meta.url),
+    "utf8"
+  )
+    .trim()
+    .split(",")
+    .map(Number)
+  const { gradients, updated, before, after, opposite } = backpropStep()
+  expect([
+    ...gradients,
+    ...updated,
+    before.loss,
+    after.prediction,
+    after.loss,
+    opposite.prediction,
+  ]).toEqual(ref)
+  expect(before).toEqual({ first: 1, second: 1, prediction: 1, loss: 1 })
+  expect(after).toMatchObject({
+    first: 1.5,
+    second: 1.6875,
+    prediction: 1.8984375,
+  })
+  expect(opposite).toEqual({ first: 0, second: 0, prediction: 0, loss: 4 })
 })

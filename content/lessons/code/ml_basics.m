@@ -23,3 +23,13 @@ for model = 1:2
     printf("%s weights: %.4f %.4f\n", label, weights(1), weights(2));
     printf("%s loss: %.4f\n", label, loss);
 end
+
+weights = [0.5, 1, 1];
+r1 = max(0, weights(1) * 2);
+r2 = max(0, weights(2) * r1);
+g = 2 * (weights(3) * r2 - 2);
+grad = g * [weights(3) * weights(2) * 2, weights(3) * r1, r2];
+weights = weights - grad / 16;
+new_output = weights(3) * max(0, weights(2) * max(0, weights(1) * 2));
+printf("Grad: %.1f %.1f %.1f\n", grad(1), grad(2), grad(3));
+printf("Updated output: %.4f\n", new_output);

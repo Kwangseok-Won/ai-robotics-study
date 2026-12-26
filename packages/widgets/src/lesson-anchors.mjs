@@ -39,6 +39,7 @@ const names = new Map(
     "relu는-어디에서-선을-꺾을까요": "relu-hinge",
     "훈련과-검증-결과-비교하기": "compare-loss",
     "검증-손실이-0이면-충분할까요": "zero-validation-loss",
+    "역전파는-첫-층까지-어떻게-닿을까요": "backpropagation",
     "은닉층을-거치면-무엇이-달라질까요": "hidden-layer",
     "mujoco로-복귀-거리-재기": "mujoco-distance",
     // gaussian-vision, vector-fields

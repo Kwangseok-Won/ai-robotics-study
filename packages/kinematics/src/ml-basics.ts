@@ -101,3 +101,36 @@ export function regressionLoss(slope: number) {
 export const bestSlope =
   regressionSample.reduce((sum, [x, y]) => sum + x * y, 0) /
   regressionSample.reduce((sum, [x]) => sum + x * x, 0)
+
+type Weights = readonly [number, number, number]
+
+function forward(x: number, [u, v, w]: Weights) {
+  const first = Math.max(0, u * x)
+  const second = Math.max(0, v * first)
+  const prediction = w * second
+  return { first, second, prediction, loss: (prediction - Math.abs(x)) ** 2 }
+}
+
+/** One update using the right-hand sample only. Test positions never affect it. */
+export function backpropStep() {
+  const x = 2
+  const initial: Weights = [0.5, 1, 1]
+  const [u, v, w] = initial
+  const before = forward(x, initial)
+  const outputGrad = 2 * (before.prediction - x)
+  const secondGrad = before.second > 0 ? outputGrad * w : 0
+  const firstGrad = before.first > 0 ? secondGrad * v : 0
+  const du = firstGrad * x
+  const dv = secondGrad * before.first
+  const dw = outputGrad * before.second
+  const rate = 1 / 16
+  const updated: Weights = [u - rate * du, v - rate * dv, w - rate * dw]
+  return {
+    initial,
+    gradients: [du, dv, dw],
+    updated,
+    before,
+    after: forward(x, updated),
+    opposite: forward(-x, updated),
+  }
+}

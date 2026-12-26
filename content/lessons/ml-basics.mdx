@@ -77,7 +77,7 @@ $$
 
 직선의 기울기 $a$를 1 늘리면 각 예측값은 그 위치 $x_i$만큼 바뀝니다. 따라서 $a$에 대한 손실의 기울기는 $2e_i x_i$의 평균입니다. 왼쪽은 8, 가운데는 0, 오른쪽은 $-8$이어서 평균은 0입니다. 두 변화율을 모은 것이 [그레이디언트(gradient)](/lessons/determinant-gradient)입니다.
 
-경사 하강법(gradient descent)은 그레이디언트와 반대 방향으로 모델의 수를 바꿉니다. 한 걸음의 크기를 조절하는 학습률(learning rate) $\eta$를 이번에는 $3/8$로 정합니다.
+경사하강법(gradient descent)은 그레이디언트와 반대 방향으로 모델의 수를 바꿉니다. 한 걸음의 크기를 조절하는 학습률(learning rate) $\eta$를 이번에는 $3/8$로 정합니다.
 
 $$
 b_{\rm new}=b-\eta\frac{\partial L}{\partial b}
@@ -178,6 +178,43 @@ $$
 
 [딥러닝(deep learning, DL)](https://en.wikipedia.org/w/index.php?title=Deep_learning&oldid=1392845319#Overview)은 여러 층을 거쳐 표현을 학습하는 머신러닝 방법입니다. 예를 들어 카메라 영상에서 가까운 픽셀의 밝기 차이를 찾고, 그 결과를 조합해 모서리나 바퀴 같은 모양을 찾고, 다시 조합해 로봇을 구별할 수 있습니다. 어떤 특징을 만들지 결정하는 앞쪽 층의 가중치도 데이터로 조절합니다. 이 수업의 은닉층 하나짜리 예제는 그중 중간 표현의 역할을 보여 줍니다.
 
+## 역전파는 첫 층까지 어떻게 닿을까요?
+
+[《Deep Learning》 6.5.4절 208쪽 알고리즘 6.3](https://www.deeplearningbook.org/contents/mlp.html#pf2d)은 입력에서 출발해 층마다 가중치를 곱하고 편향을 더한 뒤 활성화 함수를 적용합니다. 마지막 예측을 정답과 비교해 손실을 구하는 데까지가 **순전파**입니다. [209쪽 알고리즘 6.4](https://www.deeplearningbook.org/contents/mlp.html#pf2e)는 이때 저장한 중간값과 뒤쪽에서 넘어오는 기울기를 곱해 각 층의 가중치가 손실에 미친 영향을 거꾸로 구합니다. 이 계산이 **역전파**(backpropagation)입니다.
+
+이번에는 앞의 V자 모델을 잠시 내려놓고 **은닉층 두 개를 직렬로** 둡니다. 한 층에 수 하나만 통과시키고 편향과 정규화 항은 생략합니다. 오른쪽 기록 한 개 $x=2$, $y=2$로 학습합니다. 세 가중치 $u,v,w$의 초깃값은 각각 $0.5,1,1$입니다. 다음 숫자는 이 수업에서 정했습니다.
+
+<MlBasicsLab source="backprop" />
+
+**1. 순전파**에서 각 층을 지나가는 값을 적어 봅니다.
+
+$$
+\begin{aligned}
+r_1 &= \operatorname{ReLU}(ux)=1,\\
+r_2 &= \operatorname{ReLU}(vr_1)=1,\\
+\hat y &= wr_2=1,\\
+L &= (\hat y-2)^2=1.
+\end{aligned}
+$$
+
+**식 읽기** $r_1$은 첫 은닉층, $r_2$는 둘째 은닉층이 보낸 수입니다. 마지막에는 $w$만 곱합니다. 정답보다 1 m 짧게 예측했으므로 오차는 $-1$, 그 제곱은 1입니다.
+
+**2. 역전파**를 누릅니다. 맨 끝에서 손실을 예측값으로 미분하면 $2(\hat y-2)=-2$입니다. 앞 층으로 거슬러 갈 때는 지나는 연산의 기울기를 곱합니다. 두 ReLU 모두 양수를 받았으므로 이 구간의 기울기는 1입니다.
+
+$$
+\begin{aligned}
+\frac{\partial L}{\partial w}&=-2r_2=-2,\\
+\frac{\partial L}{\partial v}&=-2w r_1=-2,\\
+\frac{\partial L}{\partial u}&=-2w v x=-4.
+\end{aligned}
+$$
+
+**식 읽기** 첫 가중치 $u$가 조금 달라지면 입력 $x=2$가 그 변화를 두 배로 키웁니다. 이어서 $v$와 $w$를 곱하고 맨 끝의 $-2$까지 곱하므로 첫 층의 기울기가 $-4$입니다. 세 기울기는 모두 **바꾸기 전** 가중치로 구합니다.
+
+**3. 갱신**에서는 각 가중치에서 그 기울기의 $1/16$을 뺍니다. 예를 들어 $u=0.5-(-4)/16=0.75$입니다. $v$와 $w$는 모두 1.125가 됩니다. 세 수를 함께 바꾸고 다시 계산하면 예측은 약 1.8984 m, 손실은 약 0.0103입니다. 기울기를 계산하는 역전파와 가중치를 바꾸는 경사하강법을 이렇게 나누어 볼 수 있습니다.
+
+**4. 반대편**에서 같은 거리의 $x=-2$를 넣습니다. 첫 ReLU부터 출력이 0입니다. 앞에서 양쪽을 구분하는 ReLU를 두 개 놓은 이유가 여기 있습니다. 층을 깊게 쌓아도 첫 층에서 버린 위치 정보를 뒤에서 저절로 되찾을 수는 없습니다. 이어지는 MuJoCo 실습에서는 다시 양쪽을 구별하는 원래 모델을 씁니다.
+
 ## MuJoCo로 복귀 거리 재기
 
 훈련할 때는 충전대가 원점에 있었습니다. 이제 충전대를 오른쪽으로 0.5 m 옮겨 봅시다. **새 충전대에 도착했을 때도 신경망은 0을 내놓을까요?**
@@ -226,6 +263,8 @@ $$
 | $z,h_L,h_R$                  | ReLU에 넣는 값과 복도 양쪽을 구분한 두 출력입니다.                    |
 | $w_L,w_R$                    | 두 출력을 거리로 바꿀 때 곱하는 가중치입니다.                         |
 | $x_1,x_2,s,h_1,h_2$          | XOR에서 스위치 두 값, 그 합, 은닉층의 두 출력입니다.                  |
+| $u,v,w$                      | 두 은닉층과 출력층에서 차례로 곱하는 가중치입니다.                    |
+| $r_1,r_2$                    | 첫째와 둘째 은닉층이 ReLU를 거쳐 내보내는 값입니다.                   |
 | $d,x_{\rm rel}$              | 충전대의 위치와 충전대에서 본 로봇의 상대 위치입니다. 단위는 m입니다. |
 
 ## Python으로 직접 실행하기
@@ -235,6 +274,8 @@ NumPy의 `column_stack`은 열 두 개를 나란히 놓습니다. 직선은 위�
 1. **Python 코드**를 펼쳐 **실행**을 누릅니다. `Line weights`의 두 값은 기울기와 절편입니다. `ReLU weights`는 왼쪽과 오른쪽의 출력 가중치입니다.
 2. **편집**에서 `steps = 2`로 고치고 실행합니다. `Line loss`가 1.0000에서 0.8958로 바뀝니다. 신경망의 손실은 그대로 0입니다.
 3. **원본 복원** 뒤 `rate = 3 / 16`으로 바꿉니다. 두 모델이 한 번 이동한 양을 앞의 실습과 비교합니다.
+
+마지막의 `Grad`와 `Updated output`은 위의 두 모델과 따로 계산합니다. 은닉층 두 개에 오른쪽 기록 한 개를 넣어 두 ReLU 입력이 모두 양수인 경우만 다룹니다. `steps`를 바꿔도 이 부분은 한 번만 갱신합니다.
 
 ```python title="content/lessons/code/ml-basics.py"
 import numpy as np
@@ -255,6 +296,17 @@ for name, features in [("Line", line), ("ReLU", hidden)]:
     loss = np.mean((features @ weights - y) ** 2)
     print(f"{name} weights: {weights[0]:.4f} {weights[1]:.4f}")
     print(f"{name} loss: {loss:.4f}")
+
+# One backward pass at x = 2. Both ReLU inputs are positive.
+u, v, w = 0.5, 1.0, 1.0
+r1 = max(0, u * 2)
+r2 = max(0, v * r1)
+g = 2 * (w * r2 - 2)
+grad = g * np.array([w * v * 2, w * r1, r2])
+u, v, w = np.array([u, v, w]) - grad / 16
+new_output = w * max(0, v * max(0, u * 2))
+print("Grad: %.1f %.1f %.1f" % tuple(grad))
+print(f"Updated output: {new_output:.4f}")
 ```
 
 ## GNU Octave와 Scilab으로 확인하기
@@ -287,6 +339,16 @@ for model = 1:2
     printf("%s weights: %.4f %.4f\n", label, weights(1), weights(2));
     printf("%s loss: %.4f\n", label, loss);
 end
+
+weights = [0.5, 1, 1];
+r1 = max(0, weights(1) * 2);
+r2 = max(0, weights(2) * r1);
+g = 2 * (weights(3) * r2 - 2);
+grad = g * [weights(3) * weights(2) * 2, weights(3) * r1, r2];
+weights = weights - grad / 16;
+new_output = weights(3) * max(0, weights(2) * max(0, weights(1) * 2));
+printf("Grad: %.1f %.1f %.1f\n", grad(1), grad(2), grad(3));
+printf("Updated output: %.4f\n", new_output);
 ```
 
 ```text title="content/lessons/code/ml_basics.sce"
@@ -315,6 +377,16 @@ for model = 1:2
     mprintf("%s weights: %.4f %.4f\n", label, weights(1), weights(2));
     mprintf("%s loss: %.4f\n", label, loss);
 end
+
+weights = [0.5, 1, 1];
+r1 = max(0, weights(1) * 2);
+r2 = max(0, weights(2) * r1);
+g = 2 * (weights(3) * r2 - 2);
+grad = g * [weights(3) * weights(2) * 2, weights(3) * r1, r2];
+weights = weights - grad / 16;
+new_output = weights(3) * max(0, weights(2) * max(0, weights(1) * 2));
+mprintf("Grad: %.1f %.1f %.1f\n", grad(1), grad(2), grad(3));
+mprintf("Updated output: %.4f\n", new_output);
 ```
 
 <details>
@@ -325,6 +397,8 @@ Line weights: 0.0000 1.0000
 Line loss: 1.0000
 ReLU weights: 1.0000 1.0000
 ReLU loss: 0.0000
+Grad: -4.0 -2.0 -2.0
+Updated output: 1.8984
 ```
 
 </details>
@@ -362,5 +436,12 @@ ReLU loss: 0.0000
 <summary>4. XOR에서 두 입력이 모두 1이면 어디에서 출력이 다시 0이 될까요?</summary>
 
 은닉층은 $(2,1)$을 내놓습니다. 그다음 출력층이 두 번째 값의 두 배를 첫 번째 값에서 빼므로 $2-2=0$이 됩니다.
+
+</details>
+
+<details>
+<summary>5. 역전파 단추를 눌렀을 때 손실이 1로 그대로인 까닭은 무엇일까요?</summary>
+
+기울기 세 개를 구하는 동안 예측을 만드는 가중치는 유지됩니다. 갱신 단계에서 가중치를 바꾸고 같은 위치에서 다시 예측해야 손실이 약 0.0103으로 내려갑니다.
 
 </details>
