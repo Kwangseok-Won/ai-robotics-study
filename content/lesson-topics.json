@@ -1,0 +1,118 @@
+[
+  {
+    "label": "",
+    "lessons": { "intro": "수업 목록 · 수식과 실습 사용법" }
+  },
+  {
+    "label": "기초 개념",
+    "lessons": {
+      "math-basics": "수학 · 벡터와 내적 · 행렬 곱",
+      "physics-basics": "물리 · 가속도 · 힘과 에너지",
+      "machine-basics": "기계 · 지레팔 · 감속비와 효율",
+      "ml-basics": "ML/DL · 지도 학습 · ReLU · 역전파"
+    }
+  },
+  {
+    "label": "벡터와 미적분",
+    "lessons": {
+      "norm-softmax": "벡터 길이 · 로짓 · 확률 변환",
+      "directional-derivative": "단위 벡터 · 편미분 · 방향 미분",
+      "determinant-gradient": "면적 배율 · 기울기 · 경사하강법",
+      "vector-fields": "발산과 curl · 텐서 · 공분산",
+      "heat-and-waves": "열 방정식 · 파동 방정식"
+    }
+  },
+  {
+    "label": "좌표계와 회전",
+    "lessons": {
+      "polar-coordinates": "거리와 방위각 · 좌표 변환",
+      "cylindrical-coordinates": "반지름 · 높이 · 접선 속력",
+      "spherical-coordinates": "방위각과 극각 · 속도 성분",
+      "sensor-angles": "역삼각함수 · 기울기 오차",
+      "small-rotations": "자이로 · 작은 각도 근사 · 오차",
+      "matrix-exponential": "회전축 · 지수 좌표 · 강체 변환",
+      "non-euclidean": "곡률 · 측지선 · 평행선",
+      "great-circle": "위도와 경도 · 대권 거리 · 방위각"
+    }
+  },
+  {
+    "label": "로봇 팔과 기구학",
+    "lessons": {
+      "forward-kinematics-3r": "링크 길이 · 누적 각도 · 손끝 위치",
+      "arm-triangles": "코사인 법칙 · 역기구학의 두 해",
+      "configuration-space-topology": "자유도 · 원과 토러스 · 연결성",
+      "jacobian-lab": "자코비안 · 특이점 · 역함수",
+      "friction-cone": "쿨롱 마찰 · 마찰각 · 두 손가락 파지",
+      "manipulation": "밀기 · 접촉 모드 · 미끄러짐"
+    }
+  },
+  {
+    "label": "운동과 역학",
+    "lessons": {
+      "lagrangian-mechanics": "운동에너지 · 위치에너지 · 토크",
+      "hamiltonian-mechanics": "운동량 · 에너지 보존 · 수치 적분",
+      "vibration": "고유진동수 · 진동 모드",
+      "flow-descriptions": "속도장 · 물질 도함수 · 온도 변화"
+    }
+  },
+  {
+    "label": "제어와 최적화",
+    "lessons": {
+      "lqr-mpc": "최적 제어 · 예측 구간 · 입력 제약",
+      "riccati": "미분방정식 · 제어 이득 · 안정화 해",
+      "osqp": "이차 계획법 · 제약 조건 · 잔차",
+      "mujoco-mpc": "비용 함수 · 후보 궤적 · 재계획",
+      "mppi-rollout": "역진자 · 표본 추출 · 가중 평균"
+    }
+  },
+  {
+    "label": "로봇 비전과 학습",
+    "lessons": {
+      "robot-vision": "핀홀 카메라 · 투영 · 카메라 행렬",
+      "fisheye-lens": "시야각 · 어안 투영 · 왜곡",
+      "gaussian-vision": "정규 분포 · 흐림 필터 · 피라미드",
+      "yolo-robot-arm": "경계 상자 · 깊이 · RRRP 로봇 팔",
+      "reward-design": "강화학습 · 보상 설계 · 목표",
+      "policy-gradient": "정책 경사 · 시간차 학습 · PPO"
+    }
+  },
+  {
+    "label": "위치 추정과 지도",
+    "lessons": {
+      "triangulation": "삼각측량 · 거리 측정 · 교점",
+      "mahalanobis": "공분산 · 오차 타원 · 관측 판정",
+      "kalman-filter": "예측과 보정 · Kalman gain",
+      "particle-filter": "가중치 · 파티클 다시 뽑기",
+      "slam": "랜드마크 · 위치와 지도의 상관",
+      "orb-slam": "특징점 · 스테레오 · 루프 보정"
+    }
+  },
+  {
+    "label": "경로계획과 주행",
+    "lessons": {
+      "eulerian-path": "그래프 · 변과 꼭짓점 · 순찰",
+      "grid-search-heuristics": "격자 거리 · A* 알고리즘 · 비용",
+      "virtual-potential-fields": "인력과 척력 · 국소 최소점",
+      "harmonic-potential": "라플라스 방정식 · 경계 조건",
+      "chomp": "궤적 최적화 · 부드러움 · 충돌",
+      "autoware": "자율주행 · 경로 추종 · 조향각",
+      "opennav": "Nav2 · CVAT · Point Cloud"
+    }
+  },
+  {
+    "label": "시뮬레이션과 ROS 2",
+    "lessons": {
+      "mujoco-wasm": "WebAssembly · PD 제어 · 궤적",
+      "robot-digital-twin": "현장 좌표 · 지구 좌표 · 디지털 트윈",
+      "ros2-names": "토픽 · 네임스페이스 · 이름 변경",
+      "rviz-gazebo": "센서 시뮬레이션 · 좌표계 · TF"
+    }
+  },
+  {
+    "label": "찾아보기",
+    "lessons": {
+      "glossary": "한영 용어 · 기호와 뜻",
+      "sources": "교재 · 강의 · 논문과 이용 조건"
+    }
+  }
+]

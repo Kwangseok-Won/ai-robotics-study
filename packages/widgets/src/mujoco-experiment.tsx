@@ -18,6 +18,10 @@ const sensors = () => import("./mj-sensors")
 
 // Only load the selected experiment and its dependencies on demand.
 export const experiments = {
+  "math-basics": () => import("./mj-math-basics"),
+  "physics-basics": () => import("./mj-physics-basics"),
+  "machine-basics": () => import("./mj-machine-basics"),
+  "ml-basics": () => import("./mj-ml-basics"),
   autoware: () => import("./mj-car"),
   "arm-triangles": () => import("./mj-triangles"),
   triangulation: () => import("./mj-triangulation"),

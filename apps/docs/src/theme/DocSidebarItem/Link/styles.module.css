@@ -1,0 +1,14 @@
+.entry {
+  word-break: keep-all;
+  overflow-wrap: anywhere;
+  font-size: 0.93rem;
+  line-height: 1.4;
+}
+
+.topics {
+  display: block;
+  margin-top: 0.15rem;
+  color: var(--ifm-color-content-secondary);
+  font-size: 0.81rem;
+  font-weight: 400;
+}

@@ -1,0 +1,11 @@
+degrees = 90;
+a = degrees * pi / 180;
+front = [cos(a); sin(a)];
+left = [-sin(a); cos(a)];
+R = [front, left];
+delta = R * [3; 4];
+point = [2; 1] + delta;
+printf("Offset (m) = %.2f %.2f\n", delta(1), delta(2));
+printf("Point (m) = %.2f %.2f\n", point(1), point(2));
+printf("Length (m) = %.2f\n", norm(delta));
+printf("Forward (m) = %.2f\n", front' * delta);

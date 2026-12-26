@@ -1,11 +1,13 @@
 # AI 로보틱스 학습 저장소
 
-Modern Robotics(Northwestern University)와 Deep Learning(deeplearningbook.org)을 따라가는 입문자용 학습 노트입니다. 51개 수업에서 로봇 모형을 움직이고 브라우저에서 Python과 NumPy로 직접 계산할 수 있습니다. 같은 주제의 GNU Octave와 Scilab 예제도 제공합니다.
+Modern Robotics(Northwestern University)와 Deep Learning(deeplearningbook.org)을 따라가는 입문자용 학습 노트입니다. 55개 수업에서 로봇 모형을 움직이고 브라우저에서 Python과 NumPy로 직접 계산할 수 있습니다. 같은 주제의 GNU Octave와 Scilab 예제도 제공합니다.
 
 - GitHub: https://github.com/Kwangseok-Won/ai-robotics-study
 - 휴대폰에서 보기: https://kwangseok-won.github.io/ai-robotics-study/ (1.1절)
 - 진행 상황과 다음 할 일: [HANDOFF.md](HANDOFF.md)
 - 에이전트가 따르는 작업 규칙: [AGENTS.md](AGENTS.md)
+
+두 사이트의 수업 목록은 [분야와 부제](content/lesson-topics.json)를 공유합니다. 새 수업을 만들 때 해당 분야에 파일 이름에서 확장자를 뺀 값과 본문에서 다루는 핵심 주제를 적습니다. [기초 개념](content/lessons/intro.md#기초-개념부터-시작하기)에서 수학, 물리, 기계, 머신러닝과 딥러닝을 따로 공부할 수 있습니다.
 
 ## 구성
 
@@ -36,7 +38,7 @@ Modern Robotics(Northwestern University)와 Deep Learning(deeplearningbook.org)�
 - YOLO 객체 검출(object detection)과 로봇 팔의 역기구학(inverse kinematics): `content/lessons/yolo-robot-arm.mdx`
 - [행렬식과 그레이디언트](content/lessons/determinant-gradient.mdx)에서는 같은 점에서의 예측과 실제 변화, 2R 팔이 만들 수 있는 속도를 비교합니다.
 - [노름과 확률](content/lessons/norm-softmax.mdx)에서는 거리의 세 기준과 분류 점수의 해석을 살피고 센서 관측을 지도에 반영합니다.
-- 51개 수업의 본문에서 **MuJoCo 불러오기**를 누르면 WebAssembly 엔진이 실행됩니다. [3R 실습](content/lessons/mujoco-wasm.mdx)에서는 세 joint의 목표 각도를 바꿉니다. [YOLO 수업](https://kwangseok-won.github.io/ai-robotics-study/docusaurus/lessons/yolo-robot-arm/#mobile-rrrp-arm)에서는 저장한 검출 결과로 RRRP 팔을 움직입니다. 나머지 실습에서는 회전, 센서 관측, 충돌, 마찰과 제어를 수업의 계산과 비교합니다.
+- 55개 수업의 본문에서 **MuJoCo 불러오기**를 누르면 WebAssembly 엔진이 실행됩니다. [3R 실습](content/lessons/mujoco-wasm.mdx)에서는 세 joint의 목표 각도를 바꿉니다. [YOLO 수업](https://kwangseok-won.github.io/ai-robotics-study/docusaurus/lessons/yolo-robot-arm/#mobile-rrrp-arm)에서는 저장한 검출 결과로 RRRP 팔을 움직입니다. 나머지 실습에서는 회전, 센서 관측, 충돌, 마찰과 제어를 수업의 계산과 비교합니다.
 - [Riccati 방정식 실습](content/lessons/riccati.mdx)은 접선의 기울기에서 출발합니다. Brown 대학교의 예제에서 분모가 처음 0이 될 때 해가 어떻게 변하는지 확인합니다. 종료까지 남은 시간에 따라 제어 이득이 달라지는 이유를 살펴보고, MuJoCo로 회전 joint의 움직임을 확인합니다.
 - [극좌표 실습](content/lessons/polar-coordinates.mdx)에서는 센서가 읽은 거리와 방향을 월드 좌표로 바꾸고, 로봇의 광선이 벽에 닿는 범위를 찾습니다.
 - [원통좌표 실습](content/lessons/cylindrical-coordinates.mdx)에서는 반지름, 각도, 높이를 하나씩 고정해 좌표면을 살펴보고 MuJoCo로 RPP 로봇 팔의 속력을 측정합니다.
@@ -324,7 +326,7 @@ git config --get core.hooksPath
 
 [구면좌표 실습](https://kwangseok-won.github.io/ai-robotics-study/lessons/spherical-coordinates/#python)에서 **Python 코드 → 실행**을 누릅니다. **편집**으로 `phi_deg`를 30에서 90으로 바꾼 뒤 다시 실행하면 팔 끝의 속력이 1.0472 m/s에서 2.0944 m/s로 바뀝니다. 수정 내용은 페이지를 새로고침하면 사라집니다.
 
-51개 수업의 Python 예제는 모두 `import numpy as np`로 [NumPy](https://numfocus.org/project/numpy)를 불러옵니다. 여기서 `np`는 NumPy의 짧은 이름입니다. 예를 들어 `print(np.linalg.norm([3, 4]))`를 추가하면 길이 `5.0`이 출력됩니다.
+55개 수업의 Python 예제는 모두 `import numpy as np`로 [NumPy](https://numfocus.org/project/numpy)를 불러옵니다. 여기서 `np`는 NumPy의 짧은 이름입니다. 예를 들어 `print(np.linalg.norm([3, 4]))`를 추가하면 길이 `5.0`이 출력됩니다.
 
 처음 실행할 때 같은 사이트에서 [Pyodide](https://pyodide.org/en/stable/) 314.0.8과 실행용 모듈 약 13.5 MB를 받습니다. NumPy를 가져오는 코드에는 NumPy 2.4.6 약 3 MB가 추가됩니다. 합계는 HTTP 압축 전 약 16.5 MB입니다. 3초 넘게 걸리면 지금까지 불러온 양을 보여 줍니다. 망이 느려도 받는 동안에는 기다립니다. 연결이 끊기거나 90초 동안 아무것도 오지 않으면 멈춥니다. 각 실행은 브라우저의 새 Web Worker에서 시작합니다. **중지**를 누르거나 코드를 접으면 실행이 끝납니다. 실행 시간은 10초, 출력 한도는 32 KiB입니다. 대화형 입력과 추가 패키지 설치는 제공하지 않습니다. 신뢰하는 코드만 실행하세요. JavaScript가 꺼져 있으면 코드 원문만 읽을 수 있습니다.
 
@@ -338,7 +340,7 @@ git config --get core.hooksPath
 
 ### 2.9 작업장과 지구에서 3D로 살펴보기
 
-작업장의 물체를 다루는 49개 수업에서는 **평면도**, **Babylon.js**, **Rapier**로 같은 위치를 볼 수 있습니다. 처음에는 평면도만 엽니다. 오른쪽이 동쪽(E), 화면 위가 북쪽(N)입니다. 3D에서 옆으로 돌리면 높이(U)도 보입니다. 보기를 바꿔도 슬라이더 값은 유지됩니다.
+작업장의 물체를 다루는 53개 수업에서는 **평면도**, **Babylon.js**, **Rapier**로 같은 위치를 볼 수 있습니다. 처음에는 평면도만 엽니다. 오른쪽이 동쪽(E), 화면 위가 북쪽(N)입니다. 3D에서 옆으로 돌리면 높이(U)도 보입니다. 보기를 바꿔도 슬라이더 값은 유지됩니다.
 
 **확대**와 **축소**로 크기를 맞춥니다. **회전 중심 이동**의 화살표로 살펴볼 부분을 화면 가운데에 놓고 그림을 드래그해 그 주위를 돌려 보세요. Rapier에서 **표시점 중심**을 누르면 현재 주황색 점을 중심으로 돌릴 수 있습니다. **시점 복원**을 누르면 수업의 설정값을 유지한 채 처음 시점으로 돌아갑니다.
 

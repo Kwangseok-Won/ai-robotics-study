@@ -11,6 +11,16 @@ description: 수업을 만들 때 참고한 사이트를 도메인별로 모으�
 새 도메인을 수업에 쓰면 이 명단에 추가합니다.
 어떤 사이트를 쓸 수 있는지는 저장소의 `AGENTS.md`에 있는 Sources 절이 정합니다.
 
+## 기초 개념 수업의 자료
+
+- [수학 기초](/lessons/math-basics)에서는 [Modern Robotics 3.3.1절 식 (3.65)와 그림 3.14](https://hades.mech.northwestern.edu/images/7/7f/MR.pdf#page=108)의 좌표 변환을 평면에 적용했습니다. 센서와 상자의 위치는 실습용으로 정했습니다. 아래의 세 좌표계에서 같은 점을 읽을 때 축의 방향과 원점의 위치가 모두 달라집니다.
+
+  ![세 좌표계 a, b, c의 원점 사이 변위와 좌표를 바꿔 읽을 한 점 v를 표시합니다.](../../packages/widgets/src/modern-robotics/figure-3-14.webp "figure:3.14")
+
+- [물리 기초](/lessons/physics-basics)에서는 [같은 책 8.1절 식 (8.4)와 (8.5)](https://hades.mech.northwestern.edu/images/7/7f/MR.pdf#page=291)의 질점을 수평으로 달리는 카트로 바꾸었습니다.
+- [기계 기초](/lessons/machine-basics)에서는 [같은 책 8.9.1절](https://hades.mech.northwestern.edu/images/7/7f/MR.pdf#page=326)과 영문 위키백과 [Mechanical advantage](https://en.wikipedia.org/w/index.php?title=Mechanical_advantage&oldid=1380910401)를 참고해 드럼과 기어의 힘과 속력을 계산했습니다.
+- [머신러닝과 딥러닝 기초](/lessons/ml-basics)에서는 Goodfellow, Bengio, Courville의 Deep Learning(MIT Press, 2016) [5장](https://www.deeplearningbook.org/contents/ml.html)과 [6장](https://www.deeplearningbook.org/contents/mlp.html)에서 회귀와 신경망을 공부합니다. 복귀 거리 기록은 이 수업의 예시입니다. 영문 위키백과의 [Machine learning](https://en.wikipedia.org/w/index.php?title=Machine_learning&oldid=1392544201)과 [Deep learning](https://en.wikipedia.org/w/index.php?title=Deep_learning&oldid=1392845319)도 함께 확인했습니다.
+
 ## 수학 보충 수업의 자료
 
 학습자가 제공한 두 보고서의 Markdown과 PDF를 대조했습니다. 실습에서 사용하는 그림과 계산 예제는 수업 안에 넣었습니다.
@@ -626,7 +636,7 @@ Gilbert Strang과 Edwin Herman의 _Calculus Volume 3_에서 원통좌표와 구�
 ### pmndrs.github.io, rapier.rs, r3f.docs.pmnd.rs
 
 - [react-three-rapier](https://pmndrs.github.io/react-three-rapier/)는 물리 엔진 Rapier를 React Three Fiber에서 쓰게 해 주는 라이브러리입니다. 학습자가 2026년 12월 23일에 [문서](https://pmndrs.github.io/react-three-rapier/), [저장소](https://github.com/pmndrs/react-three-rapier), [npm 소개 페이지](https://www.npmjs.com/package/@react-three/rapier)를 추가했습니다. [물건을 쥐지 않고 옮기는 수업](/lessons/manipulation)의 막대와 아치 실험에 2.2.0판(2025년 11월 3일)을 씁니다.
-- [회전하는 센서](/lessons/vector-fields#spatial)와 [3R 팔](/lessons/forward-kinematics-3r#spatial) 등 작업장 실습 49개에서는 같은 판의 `RigidBody`로 수업에서 계산한 점을 옮깁니다. **기준점 찍기**를 누르면 `BallCollider`로 구 모양의 감지 구역을 만듭니다. 강체의 중심이 안에 있는지는 Rapier의 `containsPoint`로 검사합니다. 반지름을 격자 한 칸으로 정한 것은 이 실습에서 선택한 기준입니다.
+- [회전하는 센서](/lessons/vector-fields#spatial)와 [3R 팔](/lessons/forward-kinematics-3r#spatial) 등 작업장 실습 53개에서는 같은 판의 `RigidBody`로 수업에서 계산한 점을 옮깁니다. **기준점 찍기**를 누르면 `BallCollider`로 구 모양의 감지 구역을 만듭니다. 강체의 중심이 안에 있는지는 Rapier의 `containsPoint`로 검사합니다. 반지름을 격자 한 칸으로 정한 것은 이 실습에서 선택한 기준입니다.
 - 읽은 방법: 저장소를 커밋 `ae5c3fe`로 받아 안내문과 소스 코드를 끝까지 읽고, 안내문의 코드를 하나씩 실행했습니다. 문서 사이트의 첫 쪽은 안내문과 같습니다. npm 소개 페이지는 curl에 HTTP 403을 돌려주어, 버전과 날짜는 [배포 기록](https://registry.npmjs.org/@react-three%2Frapier/2.2.0)에서 확인했습니다.
 - 틀린 곳: `interpolation={false}`는 `interpolate`, `<BoxCollider>`와 `<SphereCollider>`는 `<CuboidCollider>`와 `<BallCollider>`, `<boxBufferGeometry />`는 `<boxGeometry />`입니다. `maxForceDirection`과 `maxForceMagnitude`의 설명은 서로 바뀌었습니다. 직접 시간을 보내는 예제에는 `paused`가 빠져 있고, 한 번에 0.5초까지만 계산한다는 제한도 적혀 있지 않습니다. `<RigidBody>`에 적은 `mass`는 적용되지 않고, `friction`은 처음 값만 읽습니다.
 - [Rapier 안내서](https://rapier.rs/docs/user_guides/javascript/getting_started_js)는 2026년 12월 22일에 curl로 열두 쪽을 받아 읽었습니다. 판과 날짜가 없습니다. 0.19.2와 비교하면 안내서의 기본값 가운데 허용 오차와 예측 거리가 다르고, 안내서가 설명하는 마찰의 결합 규칙 두 가지는 0.19.2에 없습니다. 수업의 표에는 react-three-rapier 2.2.0의 기본값을 적었습니다.

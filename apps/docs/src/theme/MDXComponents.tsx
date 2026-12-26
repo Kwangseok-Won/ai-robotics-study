@@ -59,6 +59,10 @@ import {
   OrbFrames,
 } from "@workspace/widgets/orb-slam"
 import { JacobianPatch, DampedVelocity } from "@workspace/widgets/jacobian-lab"
+import { MathBasicsLab } from "@workspace/widgets/math-basics"
+import { PhysicsBasicsLab } from "@workspace/widgets/physics-basics"
+import { MachineBasicsLab } from "@workspace/widgets/machine-basics"
+import { MlBasicsLab } from "@workspace/widgets/ml-basics"
 import { GaussianBlurLab } from "@workspace/widgets/gaussian-blur"
 import { SpotLab } from "@workspace/widgets/spot-lab"
 import { FlowLab } from "@workspace/widgets/flow-lab"
@@ -283,6 +287,10 @@ export default {
   OrbFrames,
   JacobianPatch,
   DampedVelocity,
+  MathBasicsLab,
+  PhysicsBasicsLab,
+  MachineBasicsLab,
+  MlBasicsLab,
   GaussianBlurLab,
   SpotLab,
   FlowLab,

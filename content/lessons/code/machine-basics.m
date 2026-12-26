@@ -1,0 +1,12 @@
+mass_kg = 2.0;
+radius_m = 0.04;
+efficiency = 0.80;
+ratio = [40, 80, 120] / 20;
+torque = mass_kg * 9.81 * radius_m;
+capacity = 0.30 * efficiency * ratio;
+speed = radius_m * 12 ./ ratio;
+meets = (capacity >= torque) & (speed >= 1.20 / 12);
+printf("Load torque (Nm): %.4f\n", torque);
+printf("Limit (Nm): %.2f %.2f %.2f\n", capacity);
+printf("Speed at 12 rad/s (m/s): %.2f %.2f %.2f\n", speed);
+printf("Pass: %d %d %d\n", meets);
