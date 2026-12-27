@@ -118,7 +118,7 @@
 
 /* Docusaurus-style admonitions rendered by lib/remark-callouts.ts. */
 .lesson .callout {
-  --callout: #64748b;
+  --callout: var(--study-muted);
   margin: 1.5rem 0;
   padding: 0.75rem 1rem;
   border-left: 4px solid var(--callout);
@@ -127,20 +127,20 @@
 }
 
 .lesson .callout-info {
-  --callout: #3b82f6;
+  --callout: var(--study-blue);
 }
 
 .lesson .callout-tip {
-  --callout: #16a34a;
+  --callout: var(--study-green);
 }
 
 .lesson .callout-warning,
 .lesson .callout-caution {
-  --callout: #d97706;
+  --callout: var(--study-orange);
 }
 
 .lesson .callout-danger {
-  --callout: #dc2626;
+  --callout: var(--study-red);
 }
 
 .lesson .callout > :first-child {
@@ -166,16 +166,6 @@
 .lesson summary {
   cursor: pointer;
   font-weight: 600;
-}
-
-/* Shiki dual themes: switch token colors with the dark class from next-themes. */
-.dark .lesson .shiki,
-.dark .lesson .shiki span {
-  color: var(--shiki-dark) !important;
-  background-color: var(--shiki-dark-bg) !important;
-  font-style: var(--shiki-dark-font-style) !important;
-  font-weight: var(--shiki-dark-font-weight) !important;
-  text-decoration: var(--shiki-dark-text-decoration) !important;
 }
 
 .lesson pre.shiki {
