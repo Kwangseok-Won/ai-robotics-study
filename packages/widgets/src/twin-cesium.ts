@@ -29,10 +29,9 @@ declare const Cesium: typeof import("cesium")
 // Keep the Natural Earth hues. At 100% use the same night-time intensity
 // as the lesson's photos, then allow the full range of the brightness slider.
 export function globeBrightness({ bg, brightness }: ScenePalette) {
-  const [red, green, blue] = [1, 3, 5].map((i) =>
-    Number.parseInt(bg.slice(i, i + 2), 16)
-  )
-  const dark = 0.2126 * red + 0.7152 * green + 0.0722 * blue < 128
+  const channel = (i: number) => Number.parseInt(bg.slice(i, i + 2), 16)
+  const dark =
+    0.2126 * channel(1) + 0.7152 * channel(3) + 0.0722 * channel(5) < 128
   return brightness * (dark ? 0.8 : 1)
 }
 
