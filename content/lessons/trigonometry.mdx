@@ -1,7 +1,7 @@
 ---
 title: 삼각함수 입문, 로봇 팔 끝은 어디에 있을까요?
 sidebar_position: 66
-description: 로봇 팔을 돌려 단위원과 직각삼각형에서 사인과 코사인을 읽습니다. 각도를 복원하고 회전을 더합니다. 삼각형과 원으로 거리를 재고 속도 그래프에서 높이 변화를 구합니다.
+description: 로봇 팔을 돌려 단위원과 직각삼각형에서 사인과 코사인을 읽습니다. 합차공식, 배각공식, 반각공식을 유도하고 예제로 확인합니다. 삼각형과 원으로 거리를 재고 속도 그래프에서 높이 변화를 구합니다.
 ---
 
 # 삼각함수 입문, 로봇 팔 끝은 어디에 있을까요?
@@ -9,6 +9,8 @@ description: 로봇 팔을 돌려 단위원과 직각삼각형에서 사인과 �
 길이 2 m인 로봇 팔이 바닥과 평행한 상태에서 위로 30° 돌았습니다. 팔 끝은 회전축보다 1 m 높습니다. 그런데 팔을 150° 위치까지 돌려도 마지막 높이는 똑같습니다. **높이 센서만 읽고 팔이 어느 쪽에 있는지 알 수 있을까요?**
 
 두 가지 방법을 실험합니다. [가로 좌표를 함께 읽으면](#atan2) 지금 방향을 알 수 있습니다. 센서가 높이만 알려 줘도 일정하게 회전 중이라면 [높이가 변하는 속도](#trig-derivatives)가 단서가 됩니다. 거리를 재는 문제는 [삼각형을 푸는 순서](#choosing-a-law)부터 살펴보세요. [수학 기초에서 본 창고](/lessons/math-basics#math-fields)처럼 한 문제에 여러 도구를 쓸 수 있습니다.
+
+공식을 찾을 때는 [삼각함수 공식표와 인쇄용 PDF](#trig-cheatsheet)를 펼쳐 보세요. 유도 과정은 [두 회전의 합과 차](#angle-sum), [두 배 회전](#double-angle), [회전의 절반](#half-angle) 순서로 이어집니다.
 
 ## 직각삼각형의 세 변과 삼각비
 
@@ -219,18 +221,232 @@ $$
 \end{aligned}
 $$
 
-**식 읽기** 위 두 줄은 가로, 아래 두 줄은 세로입니다. 75°의 세로 성분은 $(\sqrt2/2)(\sqrt3/2)+(\sqrt2/2)(1/2)$입니다. 묶어 쓰면 $(\sqrt6+\sqrt2)/4$로, 그림에서 본 0.966의 정확한 값입니다. $\beta$를 음수로 바꾸면 사인의 부호만 바뀌어 각의 차도 구할 수 있습니다.
+**식 읽기** 위 두 줄은 가로, 아래 두 줄은 세로입니다. 왼쪽을 향하는 단위벡터의 가로 성분은 $-\sin\alpha$입니다. 그 방향으로 $\sin\beta$만큼 움직이므로 가로 식에는 $-\sin\alpha\sin\beta$가 들어갑니다. 그림의 0.966은 아래 예제에서 정확한 값으로 구합니다.
 
-같은 각 $u$만큼 두 번 돌리면 **두 배 각 공식**이 나옵니다. 코사인 식에서 $\sin^2u=1-\cos^2u$를 대입합니다.
+### 합차공식으로 합과 차의 부호 정하기
+
+몸체가 왼쪽으로 $45^\circ$ 돌았을 때 카메라를 오른쪽으로 $30^\circ$ 돌리면 $45^\circ-30^\circ=15^\circ$입니다. **합차공식**(angle sum and difference identities)은 이렇게 두 각을 더하거나 뺀 뒤의 삼각비를 각 회전의 삼각비만으로 계산하는 식입니다.
+
+[단위원](#unit-circle)에서 $-\beta$는 $\beta$의 점을 가로축에 대해 뒤집은 위치입니다. 따라서 $\cos(-\beta)=\cos\beta$이고 $\sin(-\beta)=-\sin\beta$입니다. 위의 두 식에 $\beta$ 대신 $-\beta$를 넣어 보세요.
 
 $$
 \begin{aligned}
-\sin(2u)&=2\sin u\cos u,\\
-\cos(2u)&=2\cos^2 u-1.
+\sin(\alpha-\beta)
+ &=\sin\alpha\cos\beta\\
+ &\quad-\cos\alpha\sin\beta,\\
+\cos(\alpha-\beta)
+ &=\cos\alpha\cos\beta\\
+ &\quad+\sin\alpha\sin\beta.
 \end{aligned}
 $$
 
-**식 읽기** 첫 식은 같은 항 두 개를 더합니다. 둘째 식에서 1을 왼쪽으로 넘기면 $1+\cos(2u)=2\cos^2 u$입니다. 다음 절에서 두 식을 나눕니다.
+**식 읽기** $\sin\beta$를 곱한 항만 부호가 바뀝니다. 코사인의 합 공식에 있던 빼기가 차 공식에서 더하기로 바뀌는 이유는 음수를 한 번 더 빼기 때문입니다.
+
+탄젠트는 세로 좌표를 가로 좌표로 나눈 값입니다. 합 공식의 사인을 코사인으로 나누고, 분자와 분모의 모든 항을 $\cos\alpha\cos\beta$로 나눕니다. 예를 들어 $\sin\alpha\cos\beta$를 이 값으로 나누면 $\tan\alpha$가 됩니다.
+
+$$
+\begin{aligned}
+\tan(\alpha+\beta)
+ &=\frac{\sin(\alpha+\beta)}{\cos(\alpha+\beta)}\\
+ &=\frac{\tan\alpha+\tan\beta}
+ {1-\tan\alpha\tan\beta},\\
+\tan(\alpha-\beta)
+ &=\frac{\tan\alpha-\tan\beta}
+ {1+\tan\alpha\tan\beta}.
+\end{aligned}
+$$
+
+**식 읽기** 분자는 사인에서, 분모는 코사인에서 왔으므로 서로 반대 부호를 씁니다. 차 공식은 $\tan(-\beta)=-\tan\beta$를 대입해 얻습니다. 두 각의 탄젠트가 모두 정의되고 최종 분모도 0이 아닐 때 이 분수들을 쓸 수 있습니다.
+
+**예제 1.** 계산기 없이 $\sin75^\circ$, $\cos15^\circ$, $\tan15^\circ$를 구하세요.
+
+**풀이** [특수각 표](#exact-values)의 $45^\circ$와 $30^\circ$를 더하면 $75^\circ$, 빼면 $15^\circ$입니다. 곱의 순서를 눈으로 비교해 보세요.
+
+$$
+\begin{aligned}
+\sin75^\circ
+ &=\frac{\sqrt2}{2}\frac{\sqrt3}{2}
+  +\frac{\sqrt2}{2}\frac12\\
+ &=\frac{\sqrt6+\sqrt2}{4},\\
+\cos15^\circ
+ &=\frac{\sqrt2}{2}\frac{\sqrt3}{2}
+  +\frac{\sqrt2}{2}\frac12\\
+ &=\frac{\sqrt6+\sqrt2}{4}.
+\end{aligned}
+$$
+
+**식 읽기** 첫 줄에서 첫 $\sqrt2/2$는 $\sin45^\circ$이고, 셋째 줄에서는 $\cos45^\circ$입니다. 두 결과가 같은 이유는 두 각의 합이 $90^\circ$라서 한 각의 높이가 다른 각의 가로 길이와 같기 때문입니다.
+
+$$
+\begin{aligned}
+\tan15^\circ
+ &=\frac{1-1/\sqrt3}{1+1/\sqrt3}\\
+ &=\frac{\sqrt3-1}{\sqrt3+1}\\
+ &=\frac{(\sqrt3-1)^2}{3-1}\\
+ &=2-\sqrt3\approx0.268.
+\end{aligned}
+$$
+
+**식 읽기** 분자와 분모에 먼저 $\sqrt3$을 곱하고, 이어서 $\sqrt3-1$을 곱해 분모의 제곱근을 없앴습니다. [두 회전 실습](#angle-sum)에서 <strong>-30°</strong>를 눌러 보세요. 끝점의 세로 좌표를 가로 좌표로 나눈 값과 비교합니다.
+
+**분모가 0이면 어떻게 할까요?** $45^\circ+45^\circ$에서는 $1-1\cdot1=0$입니다. 실제로 $\cos90^\circ=0$이라서 $\tan90^\circ$는 정의되지 않습니다. 한편 $90^\circ-45^\circ$에서는 $\tan90^\circ$를 쓸 수 없어도 차 자체는 $45^\circ$입니다. 먼저 각을 빼면 답은 1입니다.
+
+## 배각공식으로 두 번 돌린 방향 구하기
+
+같은 각 $u$만큼 두 번 회전하면 $\alpha=\beta=u$입니다. 합차공식에서 두 각을 같게 둔 것이 [배각공식](https://en.wikipedia.org/w/index.php?title=List_of_trigonometric_identities&oldid=1390079999#Double-angle_formulae)(double-angle formulas)입니다.
+
+$$
+\begin{aligned}
+\sin(2u)&=\sin u\cos u\\
+        &\quad+\cos u\sin u\\
+        &=2\sin u\cos u,\\
+\cos(2u)&=\cos^2u-\sin^2u.
+\end{aligned}
+$$
+
+**식 읽기** 사인에서는 같은 곱 두 개를 더합니다. 코사인에서는 서로 다른 제곱을 뺍니다. $\cos^2u$는 $(\cos u)^2$입니다. 각을 두 배로 만든 $\cos(2u)$와 구분하세요.
+
+**그림으로 한 번 더 증명하기** 두 변의 길이가 1이고 끼인각이 $2u$인 이등변삼각형을 만듭니다. 아래는 [원문의 넓이 증명](https://en.wikipedia.org/w/index.php?title=List_of_trigonometric_identities&oldid=1390079999#Multiple-angle_formulae)처럼 같은 삼각형의 밑변을 바꿔 본 그림입니다. 여기서는 $0^\circ<u<45^\circ$라서 두 높이가 모두 삼각형 안에 있습니다.
+
+<TrigIdentityLab mode="area" />
+
+1. 첫 그림에서 꼭짓점과 밑변의 중점을 이으면 꼭지각도 반으로 나뉩니다. 빗변이 1인 직각삼각형의 밑변은 $\sin u$, 높이는 $\cos u$입니다.
+2. 둘째 그림에서는 길이 1인 변을 바닥에 놓습니다. 다른 길이 1인 변의 세로 성분은 $\sin(2u)$입니다.
+
+$$
+\begin{aligned}
+S&=\tfrac12(2\sin u)\cos u\\
+ &=\tfrac12\cdot1\cdot\sin(2u).
+\end{aligned}
+$$
+
+**식 읽기** $S$는 두 그림에서 같은 넓이입니다. 두 식에 2를 곱하면 $\sin(2u)=2\sin u\cos u$입니다. 그림에서는 예각을 골랐습니다. 앞의 합차공식으로 한 증명은 모든 실수 각에 적용됩니다.
+
+**코사인 식이 세 가지인 이유** 단위원에서 $\cos^2u+\sin^2u=1$입니다. 코사인만 알 때는 $\sin^2u$를 없애고, 사인만 알 때는 $\cos^2u$를 없애 보세요.
+
+$$
+\begin{aligned}
+\cos(2u)
+ &=\cos^2u-(1-\cos^2u)\\
+ &=2\cos^2u-1,\\[3pt]
+\cos(2u)
+ &=(1-\sin^2u)-\sin^2u\\
+ &=1-2\sin^2u.
+\end{aligned}
+$$
+
+**식 읽기** 첫째 계산과 둘째 계산은 출발점이 같습니다. 마지막 두 형태를 각 제곱에 대해 풀면 바로 다음 절의 반각공식이 됩니다. [속도 제곱의 평균](#mean-square-speed)을 구할 때도 이 변형을 씁니다.
+
+탄젠트의 합 공식에 $u$를 두 번 넣으면 다음 식이 나옵니다.
+
+$$
+\begin{aligned}
+\tan(2u)&=\frac{\tan u+\tan u}
+ {1-\tan u\tan u}\\
+ &=\frac{2\tan u}{1-\tan^2u}.
+\end{aligned}
+$$
+
+**식 읽기** $\tan u$가 정의되고 $\tan u\ne\pm1$이어야 이 분수를 쓸 수 있습니다. 가로와 세로 성분을 이미 알면 $\sin(2u)$를 $\cos(2u)$로 나누어도 됩니다. 이때도 분모가 0인지 확인하세요.
+
+**예제 2.** 로봇 팔이 한 번 돌았을 때 단위원 위 끝점이 $(4/5,3/5)$였습니다. 같은 각만큼 한 번 더 돌리면 끝점과 기울기는 얼마일까요?
+
+**풀이** 가로가 $\cos u=4/5$, 세로가 $\sin u=3/5$입니다. 각도를 먼저 구할 필요가 없습니다.
+
+$$
+\begin{aligned}
+\cos(2u)&=\frac{16-9}{25}=\frac7{25},\\
+\sin(2u)&=\frac{2\cdot3\cdot4}{25}
+ =\frac{24}{25},\\
+\tan(2u)&=\frac{24/25}{7/25}=\frac{24}7.
+\end{aligned}
+$$
+
+**식 읽기** 새 끝점은 $(7/25,24/25)$입니다. $7^2+24^2=25^2$이므로 여전히 단위원 위에 있습니다. 팔 길이가 2 m이면 두 좌표에 2를 곱해 $(0.56,1.92)$ m를 얻습니다. 기울기는 두 성분에 공통으로 곱한 2가 약분되어 그대로입니다.
+
+## 반각공식에서 부호 고르기
+
+팔이 $300^\circ$ 회전하는 동작을 절반까지 실행했습니다. 끝점은 어디일까요? $300^\circ$에서 끝나는 동작과 $-60^\circ$에서 끝나는 동작의 **최종 방향**은 같습니다. 하지만 절반까지 가면 각각 $150^\circ$, $-30^\circ$로 정반대입니다.
+
+[반각공식](https://en.wikipedia.org/w/index.php?title=List_of_trigonometric_identities&oldid=1390079999#Half-angle_formulas)(half-angle formulas)은 배각공식을 거꾸로 풀어서 얻습니다. 원래 각을 $\theta$, 반으로 나눈 각을 $u=\theta/2$라고 두세요. $\cos(2u)=\cos\theta$입니다.
+
+$$
+\begin{aligned}
+\cos\theta&=1-2\sin^2u,\\
+\sin^2u&=\frac{1-\cos\theta}{2},\\[4pt]
+\cos\theta&=2\cos^2u-1,\\
+\cos^2u&=\frac{1+\cos\theta}{2}.
+\end{aligned}
+$$
+
+**식 읽기** 위 두 줄은 사인의 제곱을, 아래 두 줄은 코사인의 제곱을 남깁니다. 양변에 제곱근을 씌우면 $\sqrt{x^2}=|x|$이므로 크기만 알 수 있습니다. 예를 들어 $1/2$과 $-1/2$의 제곱은 모두 $1/4$입니다.
+
+$$
+\begin{aligned}
+\sin u&=\pm\sqrt{\frac{1-\cos\theta}{2}},\\
+\cos u&=\pm\sqrt{\frac{1+\cos\theta}{2}}.
+\end{aligned}
+$$
+
+**식 읽기** 여기의 두 $\pm$는 **각각** 정합니다. $u$에 해당하는 단위원 위의 점이 오른쪽이면 코사인이 양수이고 위쪽이면 사인이 양수입니다. 축 위에서 한 좌표가 0이면 그 값은 그대로 0입니다.
+
+<TrigIdentityLab mode="signs" />
+
+1. <strong>60°</strong>를 누르면 반각은 30°입니다. 오른쪽 위이므로 가로와 세로가
+   모두 양수입니다.
+2. <strong>300°</strong>로 바꿉니다. 원래 각의 코사인은 여전히 $1/2$이지만
+   반각이 150°입니다. 세로는 그대로이고 가로의 부호가 바뀝니다.
+3. <strong>420°</strong>를 누르세요. 왼쪽 점은 60° 때로 돌아갑니다. 오른쪽은
+   210°여서 두 좌표가 모두 음수입니다. **한 바퀴를 먼저 빼면 반각에서 반 바퀴가
+   사라집니다.**
+4. <strong>180°</strong>를 고릅니다. 반각은 90°이고 가로가 0이므로 탄젠트가
+   정의되지 않습니다. <strong>45°</strong>에서는 두 배 각에 같은 일이
+   일어납니다.
+
+**예제 3.** $\cos300^\circ=1/2$에서 출발해 $150^\circ$의 세 삼각비를 구하세요.
+
+**풀이** $150^\circ$는 제2사분면입니다. 사인에는 양수, 코사인에는 음수를 선택합니다.
+
+$$
+\begin{aligned}
+\sin150^\circ
+ &=+\sqrt{\frac{1-1/2}{2}}=\frac12,\\
+\cos150^\circ
+ &=-\sqrt{\frac{1+1/2}{2}}\\
+ &=-\frac{\sqrt3}{2},\\
+\tan150^\circ
+ &=\frac{1/2}{-\sqrt3/2}
+ =-\frac1{\sqrt3}.
+\end{aligned}
+$$
+
+**식 읽기** 세로는 $1/2$이고 가로는 음수입니다. 처음의 길이 2 m인 로봇 팔이라면 끝점은 $(-\sqrt3,1)$ m입니다. $30^\circ$에서의 끝점 $(\sqrt3,1)$ m와 높이가 같아도 가로 위치로 두 자세를 구분할 수 있습니다.
+
+**탄젠트에 쓰는 세 가지 형태** 위에서 구한 두 제곱을 나누고 제곱근을 취하면 다음 식이 됩니다.
+
+$$
+\begin{aligned}
+\tan^2u&=\frac{1-\cos\theta}{1+\cos\theta},\\
+\tan u&=\pm\sqrt{\frac{1-\cos\theta}{1+\cos\theta}}.
+\end{aligned}
+$$
+
+**식 읽기** $\cos u\ne0$일 때 쓸 수 있습니다. 반각의 두 좌표가 같은 부호면 양수, 반대 부호면 음수입니다. 세로가 0이면 탄젠트도 0입니다.
+
+원래 각의 사인까지 알면 제곱근을 쓰지 않아도 됩니다. 배각공식의 $\sin\theta=2\sin u\cos u$를 써 보세요.
+
+$$
+\begin{aligned}
+\frac{\sin\theta}{1+\cos\theta}
+ &=\frac{2\sin u\cos u}{2\cos^2u}\\
+ &=\tan u,\\[3pt]
+\frac{1-\cos\theta}{\sin\theta}
+ &=\frac{2\sin^2u}{2\sin u\cos u}\\
+ &=\tan u.
+\end{aligned}
+$$
+
+**식 읽기** 첫째 분수는 $1+\cos\theta\ne0$일 때, 둘째는 $\sin\theta\ne0$일 때 씁니다. $\theta=0^\circ$에서는 첫째가 $0/2=0$, 둘째는 $0/0$입니다. 약분하기 **전**의 분모를 확인하세요.
 
 ## 기울기로 읽는 탄젠트 반각 공식
 
@@ -241,7 +457,7 @@ $$
 1. **0.5**에서 $P$는 $(0.6,0.8)$입니다. $L$에서 $P$까지 오른쪽으로 1.6, 위로 0.8만큼 움직이므로 기울기는 $0.8/1.6=0.5$입니다.
 2. **-0.5**를 누르면 높이만 음수가 됩니다. **왼쪽 끝**을 고르면 $L$과 $P$가 겹칩니다. 이때는 두 점으로 직선을 정할 수 없습니다.
 
-$P$를 향하는 중심각을 $\theta$라고 하고 앞 절에서 $u=\theta/2$로 정합니다. $P\ne L$이면 다음과 같이 약분할 수 있습니다.
+$P$를 향하는 중심각을 $\theta$라고 하고 앞 절처럼 $u=\theta/2$로 둡니다. $P\ne L$이면 다음과 같이 약분할 수 있습니다.
 
 $$
 \begin{aligned}
@@ -265,6 +481,87 @@ y&=\frac{2t}{1+t^2}.
 $$
 
 **식 읽기** 첫 줄에서 $x$가 든 항을 모으면 둘째 줄이 됩니다. 이 값을 직선의 식에 넣으면 셋째 줄입니다. $t=1/2$이면 $x=3/5$, $y=4/5$이고 $\theta=2\arctan(1/2)\approx53.13^\circ$입니다. $1+x=0$인 왼쪽 끝은 약분에서 빠졌습니다. [로봇 팔의 반각 치환](/lessons/arm-triangles#half-angle-substitution)에서도 180°를 따로 원식에 넣어 보는 이유입니다.
+
+## 삼각함수 공식표
+
+[한 장으로 인쇄하는 A4 공식표 PDF](https://kwangseok-won.github.io/ai-robotics-study/handouts/trig-formulas.pdf)에는 세 공식의 예제 풀이와 반각의 부호 그림이 있습니다. 인쇄본의 배각 응용 문제는 예제 2의 가로와 세로를 서로 바꿨습니다. 두 배 각의 사인은 그대로인데 코사인만 음수가 되는 이유를 찾아보세요.
+
+아래에서는 필요한 각의 모양부터 고르세요. 도 단위와 라디안 단위 중 하나를 정하고 한 계산 안에서는 같은 단위를 씁니다.
+
+**두 각을 더하거나 빼나요?** [합차공식의 유도와 풀이](#sum-difference)에서처럼 $\pm$와 $\mp$의 **위쪽 부호끼리** 읽으면 합, **아래쪽 부호끼리** 읽으면 차입니다.
+
+$$
+\begin{aligned}
+\sin(A\pm B)
+ &=\sin A\cos B\\
+ &\quad\pm\cos A\sin B,\\
+\cos(A\pm B)
+ &=\cos A\cos B\\
+ &\quad\mp\sin A\sin B,\\
+\tan(A\pm B)
+ &=\frac{\tan A\pm\tan B}
+ {1\mp\tan A\tan B}.
+\end{aligned}
+$$
+
+**식 읽기** $A$와 $B$는 두 회전각입니다. $A+B$를 구할 때 사인의 두 항은 더하고, 코사인의 두 항은 뺍니다. 탄젠트의 분모도 뺄셈입니다.
+
+**같은 각만큼 두 번 도나요?** [배각공식](#double-angle)에서 코사인은 알고 있는 값에 맞춰 세 형태 중 하나를 고릅니다.
+
+$$
+\begin{aligned}
+\sin(2u)&=2\sin u\cos u,\\
+\cos(2u)&=\cos^2u-\sin^2u\\
+ &=2\cos^2u-1\\
+ &=1-2\sin^2u,\\
+\tan(2u)&=\frac{2\tan u}{1-\tan^2u}.
+\end{aligned}
+$$
+
+**식 읽기** $u$는 한 번 돌린 각입니다. 사인만 주어졌다면 $1-2\sin^2u$, 코사인만 주어졌다면 $2\cos^2u-1$을 고릅니다.
+
+**절반만 돌면 어디일까요?** [반각공식](#half-angle)의 $u$는 $\theta/2$입니다. 이때의 $\pm$는 **반각의 사분면**을 보고 각 줄에서 따로 고릅니다.
+
+$$
+\begin{aligned}
+\sin u&=\pm\sqrt{\frac{1-\cos\theta}{2}},\\
+\cos u&=\pm\sqrt{\frac{1+\cos\theta}{2}},\\
+\tan u&=\pm\sqrt{\frac{1-\cos\theta}{1+\cos\theta}}.
+\end{aligned}
+$$
+
+**식 읽기** 반각이 제2사분면에 있으면 세로는 양수이고 가로는 음수입니다. 사인에는 $+$, 코사인과 탄젠트에는 $-$를 붙입니다.
+
+$\sin\theta$도 알고 있다면 [반각의 기울기](#tangent-half-angle)를 다음 두 식 중 한 가지로 바로 구할 수 있습니다.
+
+$$
+\begin{aligned}
+\tan u&=\frac{\sin\theta}{1+\cos\theta},\\
+\tan u&=\frac{1-\cos\theta}{\sin\theta}.
+\end{aligned}
+$$
+
+**식 읽기** 첫째 식에서는 $1+\cos\theta$, 둘째 식에서는 $\sin\theta$로 나눕니다. 선택한 식에 나오는 탄젠트가 모두 정의되고 모든 분모가 0이 아닐 때만 그 식을 씁니다. 각을 반으로 나눌 때는 먼저 반으로 나눈 뒤에 온전한 회전 수를 덜어 내세요.
+
+<details>
+<summary>합차공식과 헷갈리기 쉬운 사인·코사인의 합과 차</summary>
+
+$\sin(A+B)$는 두 각을 먼저 더합니다. $\sin A+\sin B$는 각 방향의 **높이 두 개**를 더합니다. 예를 들어 $A=B=30^\circ$이면 앞은 $\sqrt3/2$, 뒤는 1입니다.
+
+[합을 곱으로 바꾸는 공식](https://en.wikipedia.org/w/index.php?title=List_of_trigonometric_identities&oldid=1390079999#Sum-to-product_identities)에서는 $M=(A+B)/2$, $D=(A-B)/2$를 씁니다. $A=M+D$, $B=M-D$를 합차공식에 넣고 같은 항끼리 더하거나 빼면 됩니다.
+
+$$
+\begin{aligned}
+\sin A+\sin B&=2\sin M\cos D,\\
+\sin A-\sin B&=2\cos M\sin D,\\
+\cos A+\cos B&=2\cos M\cos D,\\
+\cos A-\cos B&=-2\sin M\sin D.
+\end{aligned}
+$$
+
+**식 읽기** 마지막 줄에서는 $\cos M\cos D$끼리 빼서 0이 되고, $-\sin M\sin D$에서 $+\sin M\sin D$를 빼서 음수 부호가 남습니다. $A=75^\circ$, $B=15^\circ$이면 $M=45^\circ$, $D=30^\circ$입니다. 첫 줄로 구하면 $\sin75^\circ+\sin15^\circ=\sqrt6/2$입니다. [탄젠트 법칙 유도](#half-angles)에서는 처음 두 줄을 나눕니다.
+
+</details>
 
 ## 높이로 유도하는 사인 법칙
 
@@ -802,6 +1099,9 @@ $$
 | $r$                         | 탄젠트 법칙에서는 두 변의 길이 차를 합으로 나눈 $(a-b)/(a+b)$입니다.                          |
 | $p$                         | 두 곳에서 볼 때 대상이 다른 방향에 보이는 시차입니다. 별의 경우 연주시차입니다.               |
 | $\alpha,\beta$              | 덧셈정리에서 몸체를 돌린 첫 각과 몸체 기준으로 카메라를 돌린 각입니다.                        |
+| $u,2u$                      | 배각공식에서 한 번 회전한 각과 두 번 회전한 각입니다. 반각공식에서는 $u=\theta/2$입니다.      |
+| $\pm,\mp$                   | 합차공식의 위쪽 부호는 합, 아래쪽은 차입니다. 반각에서는 각 좌표의 부호를 고릅니다.           |
+| $S$                         | 넓이 증명에서는 삼각형의 넓이입니다. 구면삼각형에서는 세 각의 합의 절반입니다.                |
 | $L,P,t$                     | 반각 공식에서 원의 왼쪽 끝과 단위원 위의 점, 두 점을 이은 직선의 기울기입니다.                |
 | $I,r,s,K$                   | 내접원의 중심과 반지름, 삼각형 둘레의 절반과 넓이입니다.                                      |
 | $\cot(A/2)$                 | 반으로 나눈 각의 코탄젠트입니다. 내접원 그림에서는 접점까지의 거리를 반지름으로 나눕니다.     |
@@ -1025,7 +1325,166 @@ Mean square = 2.000 m^2/s^2
 
 </details>
 
+**합차공식, 배각공식, 반각공식 검산하기**
+
+`rad`는 1°를 라디안으로 바꾼 값입니다. `a`와 `b`는 각각 45°와 30°를 라디안으로 나타낸 값입니다. 먼저 두 각의 삼각비를 조합해서 $\sin75^\circ$, $\cos15^\circ$, $\tan15^\circ$를 구합니다.
+
+`s`, `c`, `t`는 차례로 $\sin u$, $\cos u$, $\tan u$입니다. 두 배 각의 삼각비를 구한 뒤 GNU Octave의 `atan2(s,c)`와 Scilab의 `atan(s,c)`로 구한 $u$를 두 배로 해서 검산합니다.
+
+`theta`는 원래 각 $\theta$를 도 단위로 나타낸 값입니다. **먼저 각을 반으로 나눈 뒤** 360°로 나눈 나머지를 `h`에 넣습니다. $x=\cos\theta$로 구한 두 제곱근은 모두 0 이상이므로 `h`의 사분면을 보고 부호를 정합니다. 반각이 90° 또는 270°이면 코사인이 0이므로 나눗셈을 건너뜁니다.
+
+```matlab title="content/lessons/code/trig_formulas.m"
+rad = pi / 180;
+a = 45*rad; b = 30*rad;
+sin75 = sin(a)*cos(b) + cos(a)*sin(b);
+cos15 = cos(a)*cos(b) + sin(a)*sin(b);
+tan15 = (tan(a)-tan(b))/(1+tan(a)*tan(b));
+printf("sin(75 deg) = %.6f\n", sin75);
+printf("cos(15 deg) = %.6f\n", cos15);
+printf("tan(15 deg) = %.6f\n", tan15);
+errors = [sin75-sin(a+b), cos15-cos(a-b), tan15-tan(a-b)];
+
+s = 3/5; c = 4/5; t = s/c;
+u = atan2(s,c);
+s2 = 2*s*c; c2 = c^2-s^2; t2 = 2*t/(1-t^2);
+printf("sin(2u) = %.6f, cos(2u) = %.6f\n", s2, c2);
+printf("tan(2u) = %.6f\n", t2);
+errors = [errors, s2-sin(2*u), c2-cos(2*u), t2-tan(2*u)];
+
+for theta = [60, 300, 420, 180]
+    h = mod(theta/2, 360);
+    x = cos(theta*rad);
+    sh = sqrt((1-x)/2);
+    ch = sqrt((1+x)/2);
+    if h > 180
+        sh = -sh;
+    end
+    if h > 90 && h < 270
+        ch = -ch;
+    end
+    errors = [errors, sh-sin(h*rad), ch-cos(h*rad)];
+    printf("Half of %d deg = %d deg\n", theta, h);
+    printf("  sin = %.6f, cos = %.6f\n", sh, ch);
+    if h == 90 || h == 270
+        printf("  tan = undefined\n");
+    else
+        printf("  tan = %.6f\n", sh/ch);
+        errors = [errors, sh/ch-tan(h*rad)];
+    end
+end
+if max(abs(errors)) >= 1e-12
+    error("Identity check failed");
+end
+printf("All absolute errors < 1e-12\n");
+```
+
+```scilab title="content/lessons/code/trig_formulas.sce"
+rad = %pi / 180;
+a = 45*rad; b = 30*rad;
+sin75 = sin(a)*cos(b) + cos(a)*sin(b);
+cos15 = cos(a)*cos(b) + sin(a)*sin(b);
+tan15 = (tan(a)-tan(b))/(1+tan(a)*tan(b));
+mprintf("sin(75 deg) = %.6f\n", sin75);
+mprintf("cos(15 deg) = %.6f\n", cos15);
+mprintf("tan(15 deg) = %.6f\n", tan15);
+errors = [sin75-sin(a+b), cos15-cos(a-b), tan15-tan(a-b)];
+
+s = 3/5; c = 4/5; t = s/c;
+u = atan(s,c);
+s2 = 2*s*c; c2 = c^2-s^2; t2 = 2*t/(1-t^2);
+mprintf("sin(2u) = %.6f, cos(2u) = %.6f\n", s2, c2);
+mprintf("tan(2u) = %.6f\n", t2);
+errors = [errors, s2-sin(2*u), c2-cos(2*u), t2-tan(2*u)];
+
+for theta = [60, 300, 420, 180]
+    h = pmodulo(theta/2, 360);
+    x = cos(theta*rad);
+    sh = sqrt((1-x)/2);
+    ch = sqrt((1+x)/2);
+    if h > 180 then
+        sh = -sh;
+    end
+    if h > 90 & h < 270 then
+        ch = -ch;
+    end
+    errors = [errors, sh-sin(h*rad), ch-cos(h*rad)];
+    mprintf("Half of %d deg = %d deg\n", theta, h);
+    mprintf("  sin = %.6f, cos = %.6f\n", sh, ch);
+    if h == 90 | h == 270 then
+        mprintf("  tan = undefined\n");
+    else
+        mprintf("  tan = %.6f\n", sh/ch);
+        errors = [errors, sh/ch-tan(h*rad)];
+    end
+end
+if max(abs(errors)) >= 1e-12 then
+    error("Identity check failed");
+end
+mprintf("All absolute errors < 1e-12\n");
+```
+
+<details>
+<summary>합차공식, 배각공식, 반각공식의 GNU Octave 및 Scilab 실행 결과</summary>
+
+```text output="both"
+sin(75 deg) = 0.965926
+cos(15 deg) = 0.965926
+tan(15 deg) = 0.267949
+sin(2u) = 0.960000, cos(2u) = 0.280000
+tan(2u) = 3.428571
+Half of 60 deg = 30 deg
+  sin = 0.500000, cos = 0.866025
+  tan = 0.577350
+Half of 300 deg = 150 deg
+  sin = 0.500000, cos = -0.866025
+  tan = -0.577350
+Half of 420 deg = 210 deg
+  sin = -0.500000, cos = -0.866025
+  tan = 0.577350
+Half of 180 deg = 90 deg
+  sin = 1.000000, cos = 0.000000
+  tan = undefined
+All absolute errors < 1e-12
+```
+
+1. $\sin75^\circ$와 $\cos15^\circ$가 같습니다. 두 각의 합이 90°이기 때문입니다. $\tan15^\circ=2-\sqrt3$도 소수로 바꾸면 약 0.267949입니다.
+2. $\sin(2u)=24/25$이고 $\cos(2u)=7/25$입니다. 두 값을 나누면 $\tan(2u)=24/7$을 얻습니다.
+3. 60°와 420°는 단위원 위의 같은 점을 가리킵니다. 반으로 나누면 30°와 210°가 되어 두 점이 원점의 반대편에 놓입니다. 사인과 코사인의 부호가 모두 바뀌므로 두 값의 비인 탄젠트는 같습니다. 300°의 절반인 150°에서는 코사인만 음수이므로 탄젠트도 음수입니다.
+
+마지막 줄은 공식으로 구한 값과 각을 직접 넣어 구한 값의 차이가 모두 절댓값으로 $10^{-12}$보다 작다는 뜻입니다. `undefined`로 표시한 탄젠트는 비교에서 제외했습니다.
+
+</details>
+
 ## 확인 문제
+
+**공식표를 덮고 확인하기** 로봇의 카메라가 $45^\circ$에서 $30^\circ$ 더 돌았습니다. 가로 좌표는 얼마일까요? 단위원에서 계산하세요.
+
+<details>
+<summary>합차공식과 좌표로 풀기</summary>
+
+$\cos75^\circ$에서 두 각을 더하므로 코사인 식은 빼기입니다.
+
+$$
+\begin{aligned}
+\cos75^\circ
+ &=\frac{\sqrt2}{2}\frac{\sqrt3}{2}
+  -\frac{\sqrt2}{2}\frac12\\
+ &=\frac{\sqrt6-\sqrt2}{4}\approx0.259.
+\end{aligned}
+$$
+
+**식 읽기** 처음 회전 그림에서 왼쪽으로 꺾은 성분이 가로 이동을 줄였습니다. [예제 1](#sum-difference)의 세로 좌표 약 0.966과 구분하세요.
+
+</details>
+
+**배각과 반각을 함께 쓰기** 팔이 $420^\circ$ 회전할 때 절반 지점의 단위원 좌표를 구하세요. 그 각을 두 배로 돌려서 원래 방향이 나오는지 확인하세요.
+
+<details>
+<summary>반 바퀴 차이와 부호 확인하기</summary>
+
+절반은 $210^\circ$입니다. 제3사분면에서 두 성분이 모두 음수이므로 $(x,y)=(-\sqrt3/2,-1/2)$입니다. 가로 성분은 $x^2-y^2=3/4-1/4=1/2$, 세로 성분은 $2xy=\sqrt3/2$가 됩니다. 이 두 값은 $420^\circ$와 같은 방향인 $60^\circ$의 좌표입니다.
+
+</details>
 
 길이 2 m인 팔의 끝이 회전축보다 1 m 위에 있습니다. 0°부터 180°까지 움직일 수 있다면 어떤 측정이 더 필요할까요?
 

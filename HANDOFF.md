@@ -2,6 +2,11 @@
 
 마지막 갱신: 2026-12-27 KST. 작업자: Codex 클라우드 세션.
 
+## 삼각함수 공식과 증명
+
+- [삼각함수 입문](content/lessons/trigonometry.mdx)에 합차공식, 배각공식, 반각공식의 유도와 예제를 넣었습니다. 단위원 두 개에서 같은 방향으로 끝나는 60°와 420°의 반각을 비교합니다. 같은 삼각형을 두 방향으로 놓아 사인 배각공식도 증명합니다.
+- [한 장짜리 공식표](apps/web/public/handouts/trig-formulas.pdf)의 QR과 수업 링크는 두 사이트에서 공유하는 `#trig-cheatsheet` 절의 Docusaurus 주소로 연결됩니다. GNU Octave와 Scilab 예제 출력 18줄이 일치합니다. 실습의 일곱 각은 GNU Octave의 회전행렬 기준값과 비교합니다.
+
 ## 삼각함수 용어 정리
 
 - [삼각함수 입문](content/lessons/trigonometry.mdx)의 절 제목과 기존 주소를 유지했습니다. 본문과 실습에서 두 점을 잇는 직선은 secant로, 역삼각함수는 arcsin, arccos, arctan으로 표기합니다. [용어집](content/lessons/glossary.md)과 공통 지침에도 반영했습니다.

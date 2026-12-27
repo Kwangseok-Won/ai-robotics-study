@@ -1,6 +1,7 @@
 import { readFileSync } from "node:fs"
 import { expect, it } from "vitest"
 import {
+  angleSigns,
   baseLengths,
   halfAnglePoint,
   sumRotation,
@@ -78,4 +79,42 @@ it("keeps the SSA answers under changes of scale and rejects degenerate inputs",
   for (const angle of [0, 180, -1, NaN]) {
     expect(baseLengths(3, 4, angle)).toEqual([])
   }
+})
+
+it("checks all half, original and double angles against Modern Robotics", () => {
+  const rows = fixture("trig-signs")
+  expect(rows.map(([angle]) => angle)).toEqual([45, 60, 90, 180, 300, 420, 540])
+  for (const [theta, ...expected] of rows) {
+    const { half, original, double } = angleSigns(theta!)
+    const values = [half, original, double].flatMap(
+      ({ degrees, cos, sin, tan }) => [degrees, cos, sin, tan]
+    )
+    expect(values).toEqual(
+      expected.map((n) => (Number.isNaN(n) ? null : near(n)))
+    )
+    expect(half.cos ** 2).toBeCloseTo((1 + original.cos) / 2, 12)
+    expect(half.sin ** 2).toBeCloseTo((1 - original.cos) / 2, 12)
+    expect(double.sin).toBeCloseTo(2 * original.sin * original.cos, 12)
+    expect(double.cos).toBeCloseTo(original.cos ** 2 - original.sin ** 2, 12)
+  }
+})
+
+it("retains the extra turn when choosing signs and detects vertical radii", () => {
+  const { half } = angleSigns(60)
+  expect(angleSigns(420).half).toMatchObject({
+    degrees: 210,
+    cos: near(-half.cos),
+    sin: near(-half.sin),
+    tan: near(half.tan!),
+  })
+  expect(angleSigns(300).half).toMatchObject({
+    degrees: 150,
+    cos: near(-half.cos),
+    sin: near(half.sin),
+    tan: near(-half.tan!),
+  })
+  expect(angleSigns(45).double.tan).toBeNull()
+  expect(angleSigns(90).original.tan).toBeNull()
+  expect(angleSigns(180).half.tan).toBeNull()
+  expect(angleSigns(540).half).toMatchObject({ sin: -1, cos: 0, tan: null })
 })
