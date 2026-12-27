@@ -6,11 +6,13 @@ import type { MainModule } from "@mujoco/mujoco"
 import { LessonData } from "./lesson-data"
 import {
   inverseSweep,
+  rodMotion,
+  type RodDrive,
   rodXml,
   torqueRow,
   type RodSample,
 } from "./mj-inverse-model"
-import { useMjModel } from "./mj-shared"
+import { useMjModel, usePlayback } from "./mj-shared"
 import { RebuiltFigure } from "./rebuilt-figure"
 import { formatValue } from "./sample-data"
 import { svgCircle, svgLine, svgNum, svgPoints } from "./svg-number"
@@ -143,6 +145,106 @@ function Rod({ sample }: { sample: RodSample }) {
   )
 }
 
+const drives = {
+  free: "모터 끄기",
+  hold: "첫 토크 유지",
+  update: "매번 다시 계산",
+} as const
+const tip = (q: number): [number, number] => [
+  150 + 105 * Math.cos(q),
+  130 - 105 * Math.sin(q),
+]
+
+function RodMotion({ mj, start }: { mj: MainModule; start: RodSample }) {
+  const [drive, setDrive] = useState<RodDrive>("free")
+  const sim = useMjModel(mj, rodXml)
+  const frames = useMemo(
+    () => sim && rodMotion(mj, sim, start, drive),
+    [mj, sim, start, drive]
+  )
+  const { step, controls, reset } = usePlayback((frames?.length ?? 1) - 1, 0.04)
+  if (!frames) return null
+  const frame = frames[step]!
+  const position = tip(frame.q)
+  const angle = (q: number) => text((q * 180) / Math.PI, 1) + "°"
+  return (
+    <section aria-label="시간에 따른 막대의 움직임">
+      <strong>같은 토크로 계속 밀어도 될까요?</strong>
+      <div className="mj-row">
+        {(Object.keys(drives) as RodDrive[]).map((mode) => (
+          <button
+            type="button"
+            key={mode}
+            aria-pressed={drive === mode}
+            onClick={() => {
+              reset()
+              setDrive(mode)
+            }}
+          >
+            {drives[mode]}
+          </button>
+        ))}
+      </div>
+      {controls}
+      <svg
+        className="mj-plot"
+        viewBox="0 0 300 262"
+        role="img"
+        aria-label={`막대 각도 ${angle(frame.q)}, 목표 ${angle(frame.goal)}`}
+        fill="#183956"
+        fontSize="14"
+      >
+        <text x={12} y={20}>
+          {text(frame.time)} s
+        </text>
+        <text x={288} y={20} textAnchor="end" fill="#9b4513">
+          점선 · 목표
+        </text>
+        <circle cx={150} cy={130} r={105} stroke="#a4b9cb" fill="none" />
+        <path d="M30 130H270M150 24V236" stroke="#d3dfed" />
+        <polyline
+          points={svgPoints(frames.slice(0, step + 1).map((f) => tip(f.q)))}
+          stroke="#1465bd"
+          strokeWidth={3}
+          fill="none"
+        />
+        <line
+          {...svgLine([150, 130], position)}
+          stroke="#1456a0"
+          strokeWidth={9}
+          strokeLinecap="round"
+        />
+        <line
+          {...svgLine([150, 130], tip(frame.goal))}
+          stroke="#a34712"
+          strokeWidth={3}
+          strokeDasharray="6 4"
+        />
+        <circle cx={150} cy={130} r={7} />
+        <circle {...svgCircle(position, 6)} fill="#1456a0" />
+        <circle
+          {...svgCircle(tip(frame.goal), 9)}
+          fill="none"
+          stroke="#a34712"
+          strokeWidth={2}
+        />
+      </svg>
+      <div className="mj-readout">
+        <b>
+          실제 {angle(frame.q)} · 목표 {angle(frame.goal)}
+        </b>
+        <div>
+          각속도 {text(frame.omega)} rad/s · 토크 {text(frame.torque)} N·m
+        </div>
+      </div>
+      <small>
+        위에서 고른 각도에서 정지한 채 출발합니다. 실제 0.8초를 4배 느리게
+        재생합니다.
+      </small>
+    </section>
+  )
+}
+
 export default function InverseDynamics({ mj }: { mj: MainModule }) {
   const [degrees, setDegrees] = useState(0)
   const [alpha, setAlpha] = useState(0)
@@ -205,6 +307,7 @@ export default function InverseDynamics({ mj }: { mj: MainModule }) {
         </strong>
         <div>다시 구한 각가속도 {text(sample.recovered)} rad/s²</div>
       </div>
+      <RodMotion key={degrees + ":" + alpha} mj={mj} start={sample} />
       <LessonData
         title="각도에 따라 토크가 어떻게 바뀔까요?"
         description="각도마다 각속도가 0인 순간을 따로 계산합니다. 표의 행을 선택하면 그림의 자세가 바뀝니다."

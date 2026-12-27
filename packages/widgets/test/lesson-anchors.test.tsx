@@ -104,3 +104,25 @@ it("reserves mapped names even when an English heading comes first", async () =>
     expect(new Set(ids).size).toBe(ids.length)
   }
 })
+
+it.each(["MujocoLab", "MujocoExperiment"])(
+  "jumps to the current instructions for %s",
+  async (name) => {
+    const { default: Content } = await evaluate(
+      [
+        "# 수업",
+        "## 읽어 보기",
+        "### RRRP 로봇 팔",
+        `<${name} />`,
+        "## 다음 단원",
+      ].join("\n\n"),
+      { ...runtime, remarkPlugins: [remarkLessonHeadings] }
+    )
+    const html = renderToStaticMarkup(
+      <Content components={{ [name]: () => null }} />
+    )
+    expect(html).toContain(
+      '<p class="mj-shortcut"><a href="#rrrp-arm">MuJoCo 실습으로 이동</a></p>'
+    )
+  }
+)

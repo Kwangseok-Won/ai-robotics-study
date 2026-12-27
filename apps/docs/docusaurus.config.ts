@@ -246,9 +246,6 @@ const config: Config = {
           label: "GitHub",
           position: "right",
         },
-        // Brightness of the theme in use, next to the colour-mode button
-        // (src/theme/NavbarItem/ComponentTypes.tsx).
-        { type: "custom-brightness", position: "right" },
       ],
     },
     footer: {

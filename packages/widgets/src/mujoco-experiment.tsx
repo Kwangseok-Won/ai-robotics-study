@@ -3,6 +3,7 @@
 import {
   Component,
   useEffect,
+  useId,
   useState,
   type ComponentType,
   type ReactNode,
@@ -119,6 +120,109 @@ class LabBoundary extends Component<{
   }
 }
 
+// A separate on-demand trial complements lessons whose first experiment
+// samples independent poses or sensor readings. Keep the original lab mounted.
+const coast = () => import("./mj-coast")
+const sensorsInMotion = () => import("./mj-sensor-motion")
+const movingArm = () => import("./mj-arm-motion")
+const path = () => import("./mj-path-motion")
+
+export const motionTrials: Partial<
+  Record<ExperimentLesson, () => Promise<{ default: Instance["Lab"] }>>
+> = {
+  "math-basics": coast,
+  "linear-basics": coast,
+  "linear-algebra": coast,
+  "vector-fields": coast,
+  "gaussian-vision": coast,
+  "robot-digital-twin": coast,
+  "homogeneous-transforms": coast,
+  "denavit-hartenberg": coast,
+  "robot-vision": sensorsInMotion,
+  "polar-coordinates": sensorsInMotion,
+  "norm-softmax": sensorsInMotion,
+  "orb-slam": sensorsInMotion,
+  "rviz-gazebo": sensorsInMotion,
+  "hand-eye-calibration": sensorsInMotion,
+  "tf-frames": sensorsInMotion,
+  "modern-robotics-course": movingArm,
+  "determinant-gradient": movingArm,
+  adjoint: movingArm,
+  "great-circle": movingArm,
+  "projective-transforms": movingArm,
+  "configuration-space-topology": path,
+  "grid-search-heuristics": path,
+  opennav: path,
+}
+
+function MotionTrial({
+  lesson,
+  mj,
+}: {
+  lesson: ExperimentLesson
+  mj: MainModule
+}) {
+  const load = motionTrials[lesson]
+  const [open, setOpen] = useState(false)
+  const [failed, setFailed] = useState(false)
+  const [Trial, setTrial] = useState<Instance["Lab"] | null>(null)
+  const id = useId()
+
+  useEffect(() => {
+    if (!load || !open || Trial) return
+    let closed = false
+    load()
+      .then(({ default: Lab }) => {
+        if (!closed) setTrial(() => Lab)
+      })
+      .catch(() => {
+        if (!closed) {
+          setOpen(false)
+          setFailed(true)
+        }
+      })
+    return () => {
+      closed = true
+    }
+  }, [open, load, Trial])
+  if (!load) return null
+
+  return (
+    <div className="mj-motion">
+      <button
+        type="button"
+        aria-expanded={open}
+        aria-controls={id}
+        onClick={() => {
+          setOpen(!open)
+          setFailed(false)
+        }}
+      >
+        {open ? "시간에 따른 운동 접기" : "시간에 따른 운동 보기"}
+      </button>
+      {failed && (
+        <p role="status">운동을 불러오지 못했습니다. 다시 열어 주세요.</p>
+      )}
+      <div id={id} hidden={!open}>
+        {open &&
+          (Trial ? (
+            <LabBoundary
+              onError={() => {
+                setFailed(true)
+                setOpen(false)
+                setTrial(null)
+              }}
+            >
+              <Trial lesson={lesson} mj={mj} />
+            </LabBoundary>
+          ) : (
+            <p role="status">운동을 준비하고 있습니다.</p>
+          ))}
+      </div>
+    </div>
+  )
+}
+
 export function MujocoExperiment({
   lesson,
   baseUrl = "/",
@@ -161,6 +265,11 @@ export function MujocoExperiment({
           }}
         >
           <instance.Lab key={lesson} lesson={lesson} mj={instance.mj} />
+          <MotionTrial
+            key={"motion-" + lesson}
+            lesson={lesson}
+            mj={instance.mj}
+          />
         </LabBoundary>
       ) : (
         <div className="mj-row">

@@ -1,8 +1,10 @@
 "use client"
 
 import type { MainModule } from "@mujoco/mujoco"
-import { useMemo } from "react"
+import { useMemo, useState } from "react"
 import { LessonData } from "./lesson-data"
+import { ElbowMotion } from "./mj-elbow-motion"
+import { TruckMotion } from "./mj-truck-motion"
 import { useMjModel, usePlayback, type Sim } from "./mj-shared"
 import { svgNum } from "./svg-number"
 
@@ -157,8 +159,28 @@ function Sweep({ mj, arm }: { mj: MainModule; arm: boolean }) {
   )
 }
 export function TruckSweep({ mj }: { mj: MainModule }) {
-  return <Sweep mj={mj} arm={false} />
+  const [show, setShow] = useState(false)
+  return (
+    <>
+      <Sweep mj={mj} arm={false} />
+      <div className="mj-row">
+        <button
+          type="button"
+          aria-expanded={show}
+          onClick={() => setShow(!show)}
+        >
+          {show ? "탁자 운동 접기" : "탁자가 넘어지는 과정 보기"}
+        </button>
+      </div>
+      {show && <TruckMotion mj={mj} />}
+    </>
+  )
 }
 export function ElbowSweep({ mj }: { mj: MainModule }) {
-  return <Sweep mj={mj} arm />
+  return (
+    <>
+      <Sweep mj={mj} arm />
+      <ElbowMotion mj={mj} xml={elbowXml} />
+    </>
+  )
 }

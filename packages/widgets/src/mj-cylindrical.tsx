@@ -5,6 +5,7 @@ import type { Vec2, Vec3 } from "@workspace/kinematics"
 import { useMemo, useState } from "react"
 import { LessonData } from "./lesson-data"
 import { radiusSweep, xml, type Reading } from "./mj-cylindrical-model"
+import { SlideRelease } from "./mj-slide-release"
 import { useMjModel } from "./mj-shared"
 import { formatValue } from "./sample-data"
 import { svgCircle, svgLine, svgNum } from "./svg-number"
@@ -231,6 +232,7 @@ export default function Cylindrical({ mj }: { mj: MainModule }) {
         step={step}
         onSeek={setStep}
       />
+      <SlideRelease mj={mj} rail="horizontal" />
     </>
   )
 }

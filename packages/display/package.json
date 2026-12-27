@@ -5,6 +5,8 @@
   "private": true,
   "exports": {
     ".": "./src/index.ts",
+    "./controls": "./src/controls.tsx",
+    "./controls.css": "./src/controls.css",
     "./react": "./src/react.ts",
     "./color": "./src/color.ts"
   },

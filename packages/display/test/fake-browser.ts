@@ -85,7 +85,7 @@ export function installFakeBrowser(): FakeBrowser {
   const window = Object.assign(new EventTarget(), { localStorage: storage })
   const style = new FakeStyle()
   vi.stubGlobal("window", window)
-  vi.stubGlobal("document", { documentElement: { style } })
+  vi.stubGlobal("document", { documentElement: { style, dataset: {} } })
   return {
     window,
     storage,

@@ -43,7 +43,7 @@ Modern Robotics(Northwestern University)와 Deep Learning(deeplearningbook.org)�
 - [동차변환행렬 입문](content/lessons/homogeneous-transforms.mdx)에서는 회전과 이동을 따로 계산한 다음, 행렬 한 개로 손목과 도구의 위치를 구합니다. 점과 변위, 왼쪽 곱과 오른쪽 곱을 그림에서 비교합니다.
 - [Modern Robotics 실습](content/lessons/modern-robotics-course.mdx)은 Madi Babaiasl 교수의 강의 위키와 함께 보는 PincherX-100 실습입니다. 영 자세에서 출발해 손끝 속도와 카메라 기준의 목표 위치를 계산합니다.
 - [삼각함수 입문](content/lessons/trigonometry.mdx)에서 팔의 각도와 시차를 읽고 [선형대수학 입문](content/lessons/linear-algebra.mdx)에서 이동 명령을 조합합니다. [미분방정식 입문](content/lessons/differential-equations.mdx)에서 시간에 따른 변화를 계산합니다.
-- 75개 수업의 본문에서 **MuJoCo 불러오기**를 누르면 WebAssembly 엔진이 실행됩니다. [3R 실습](content/lessons/mujoco-wasm.mdx)에서는 세 joint의 목표 각도를 바꿉니다. [YOLO 수업](https://kwangseok-won.github.io/ai-robotics-study/docusaurus/lessons/yolo-robot-arm/#mobile-rrrp-arm)에서는 저장한 검출 결과로 RRRP 팔을 움직입니다. 나머지 실습에서는 회전, 센서 관측, 충돌, 마찰과 제어를 수업의 계산과 비교합니다.
+- [수업별 MuJoCo 실습 목록](tools/lessons/mujoco.md)에서 각 모델의 운동과 측정 항목을 확인합니다. 수업 제목 아래의 **MuJoCo 실습으로 이동**을 누르면 설명과 조작 방법으로 바로 이동합니다. 75개 수업의 본문에서 **MuJoCo 불러오기**를 누르면 WebAssembly 엔진이 실행됩니다. [3R 실습](content/lessons/mujoco-wasm.mdx)에서는 세 joint의 목표 각도를 바꿉니다. [YOLO 수업](https://kwangseok-won.github.io/ai-robotics-study/docusaurus/lessons/yolo-robot-arm/#mobile-rrrp-arm)에서는 저장한 검출 결과로 RRRP 팔을 움직입니다. 나머지 실습에서는 회전, 센서 관측, 충돌, 마찰과 제어를 수업의 계산과 비교합니다.
 - [Riccati 방정식 실습](content/lessons/riccati.mdx)은 접선의 기울기에서 출발합니다. Brown 대학교의 예제에서 분모가 처음 0이 될 때 해가 어떻게 변하는지 확인합니다. 종료까지 남은 시간에 따라 제어 이득이 달라지는 이유를 살펴보고, MuJoCo로 회전 joint의 움직임을 확인합니다.
 - [극좌표 실습](content/lessons/polar-coordinates.mdx)에서는 센서가 읽은 거리와 방향을 월드 좌표로 바꾸고, 로봇의 광선이 벽에 닿는 범위를 찾습니다.
 - [원통좌표 실습](content/lessons/cylindrical-coordinates.mdx)에서는 반지름, 각도, 높이를 하나씩 고정해 좌표면을 살펴보고 MuJoCo로 RPP 로봇 팔의 속력을 측정합니다.
@@ -144,15 +144,13 @@ pnpm --filter docs exec docusaurus start --port 3001
 
 서버는 터미널에서 Ctrl+C를 눌러 끕니다.
 
-### 1.3 다크 테마와 밝기
+### 1.3 테마와 밝기
 
-두 사이트 모두 라이트, 다크, 시스템(기기 설정을 따름) 테마 중 하나를 고릅니다. 밝기는 테마마다 따로 조절합니다.
+두 사이트 모두 머리글 오른쪽의 **화면 설정 및 밝기** 버튼을 누릅니다. Docusaurus에서는 휴대폰에서도 검색 버튼 옆에 해 모양 버튼이 보입니다.
 
-- Next.js 판: 머리글 오른쪽의 **화면 설정** 버튼을 누르면 테마 선택과 밝기 슬라이더가 열립니다. 입력창 밖에서 `d` 키를 누르면 라이트와 다크가 바뀝니다.
-- Docusaurus 판: 머리글의 테마 버튼을 누를 때마다 라이트, 다크, 시스템 테마가 차례로 바뀝니다. 그 옆의 **밝기** 버튼이 슬라이더를 엽니다.
-- Docusaurus 판을 좁은 화면에서 볼 때는 왼쪽 위 메뉴 버튼을 누릅니다. 수업 페이지에서는 메뉴 위쪽의 **← 메인 메뉴로 돌아가기**를 한 번 더 누르면 밝기 슬라이더가 보입니다.
+**시스템**은 기기의 라이트·다크 설정을 따릅니다. **다크**는 짙은 회색, **블랙**은 검은색 바탕입니다. **카푸친**은 Catppuccin Mocha의 남색 바탕과 보라색 강조를 씁니다. **라이트**는 흰색 바탕입니다. Next.js 판에서 입력창 밖에서 `d` 키를 누르면 라이트와 다크가 바뀝니다.
 
-밝기는 라이트 테마에서 70%에서 100%까지, 다크 테마에서 60%에서 140%까지 바꿉니다. 기본값은 둘 다 100%이고, **기본값** 버튼으로 되돌립니다. 슬라이더를 선택한 뒤 화살표 키를 누르면 1%씩, Page Up과 Page Down 키를 누르면 10%씩 움직입니다.
+밝기는 라이트에서 70%부터 100%까지, 다크·블랙·카푸친에서 60%부터 140%까지 바꿉니다. 테마마다 밝기를 따로 저장합니다. 시스템은 현재 기기에 적용된 테마의 밝기를 씁니다. **기본값**을 누르면 100%로 돌아갑니다. 슬라이더를 선택한 뒤 화살표 키를 누르면 1%씩, Page Up과 Page Down 키를 누르면 10%씩 움직입니다.
 
 설정은 브라우저 저장소(localStorage)에 남습니다. 두 사이트는 같은 주소(kwangseok-won.github.io)를 쓰므로 한쪽에서 바꾼 설정이 다른 쪽에도 적용됩니다. 열려 있는 다른 탭도 바로 바뀝니다. 페이지를 처음 그릴 때부터 저장된 설정을 쓰므로 화면이 깜박이지 않습니다.
 

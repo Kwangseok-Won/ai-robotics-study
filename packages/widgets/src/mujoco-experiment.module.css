@@ -108,3 +108,19 @@
   text-decoration: underline;
   text-underline-offset: 0.15em;
 }
+
+.root :global(.mj-motion) {
+  padding-top: 0.75rem;
+  border-top: 1px solid #acc0d4;
+}
+.root :global(.mj-motion) > button {
+  color: #fff;
+  background-color: #175dac;
+  border-color: #175dac;
+}
+.root :global(.mj-motion) > div:not([hidden]) {
+  margin-top: 0.75rem;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 0.65rem;
+}

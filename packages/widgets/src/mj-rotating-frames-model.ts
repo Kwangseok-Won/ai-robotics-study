@@ -36,3 +36,31 @@ export function railSweep(mj: MainModule, { model, data }: Sim) {
     return { speed, vx: d[0]!, vy: d[1]!, ax: d[3]!, ay: d[4]! }
   })
 }
+
+// At constant angular speed compare a motor holding the radial speed with
+// a freely sliding mass. The two generalized mass axes are orthogonal.
+export function railRun(mj: MainModule, { model, data }: Sim, driven: boolean) {
+  mj.mj_resetData(model, data)
+  data.qvel.set([1, 1])
+  const frames = []
+  const steps = Math.round(0.5 / model.opt.timestep)
+  for (let k = 0; k <= steps; k++) {
+    mj.mj_forward(model, data)
+    data.qfrc_applied[0] = data.qfrc_bias[0]!
+    data.qfrc_applied[1] = driven ? data.qfrc_bias[1]! : 0
+    if (k % 5 === 0) {
+      const x = data.site_xpos[0]!,
+        y = data.site_xpos[1]!
+      frames.push({
+        time: data.time,
+        railEnd: [2.8 * data.xmat[9]!, 2.8 * data.xmat[12]!] as const,
+        tip: [x, y] as const,
+        radius: Math.hypot(x, y),
+        speed: data.qvel[1]!,
+        force: data.qfrc_applied[1]!,
+      })
+    }
+    if (k < steps) mj.mj_step(model, data)
+  }
+  return frames
+}

@@ -22,7 +22,7 @@ function run(
   const style = new FakeStyle()
   const context = createContext({
     window: { localStorage: storage },
-    document: { documentElement: { style } },
+    document: { documentElement: { style, dataset: {} } },
   })
   new Script(displayInlineScript(options)).runInContext(context)
   return style
@@ -116,6 +116,8 @@ describe("displayInlineScript", () => {
     it.each([
       // shared choice, Docusaurus key before, shared after, Docusaurus key after
       ["dark", null, "dark", "dark"],
+      ["black", "light", "black", "dark"],
+      ["cappuccin", null, "cappuccin", "dark"],
       ["light", "dark", "light", "light"],
       ["system", "dark", "system", null],
       ["system", null, "system", null],

@@ -138,6 +138,44 @@
   --sidebar-ring: oklch(0.556 0 0);
 }
 
+/* The native colour mode stays dark for both additional palettes. */
+:root[data-palette="black"] {
+  color-scheme: dark;
+  --brightness: var(--brightness-black, 1);
+  --background: #000;
+  --sidebar: #000;
+  --card: oklch(calc(0.152 * var(--surface-scale)) 0 0);
+  --popover: var(--card);
+  --accent: oklch(calc(0.24 * var(--surface-scale)) 0 0);
+  --muted: var(--accent);
+}
+:root[data-palette="cappuccin"] {
+  color-scheme: dark;
+  --brightness: var(--brightness-cappuccin, 1);
+  --text-shift: calc(0.08 * var(--brightness) - 0.08);
+  --surface-scale: calc(0.5 + 0.5 * var(--brightness));
+  --background: oklch(calc(0.243 * var(--surface-scale)) 0.031 284);
+  --foreground: oklch(calc(0.878 + var(--text-shift)) 0.037 271);
+  --primary: oklch(calc(0.786 + var(--text-shift)) 0.11 304);
+  --primary-foreground: oklch(0.2 0.024 284);
+  --ring: var(--primary);
+  --muted-foreground: oklch(calc(0.77 + var(--text-shift)) 0.035 271);
+  --card: oklch(calc(0.216 * var(--surface-scale)) 0.025 284);
+  --popover: var(--card);
+  --sidebar: var(--card);
+  --accent: oklch(calc(0.326 * var(--surface-scale)) 0.035 282);
+  --muted: var(--accent);
+  --secondary: var(--accent);
+  --sidebar-accent: var(--accent);
+  --card-foreground: var(--foreground);
+  --popover-foreground: var(--foreground);
+  --accent-foreground: var(--foreground);
+  --secondary-foreground: var(--foreground);
+  --sidebar-foreground: var(--foreground);
+  --sidebar-accent-foreground: var(--foreground);
+  --sidebar-primary: var(--primary);
+}
+
 @layer base {
   * {
     @apply border-border outline-ring/50;

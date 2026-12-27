@@ -13,15 +13,15 @@
 | [ROS 2 TF 트리에서 센서의 위치와 시각 읽기](../../../content/lessons/tf-frames.mdx)                                          |                  25 |                      29 |           44 |
 | [트위스트와 렌치, 기준이 바뀌면 속도와 힘은 어떻게 될까요?](../../../content/lessons/adjoint.mdx)                            |                  33 |                      35 |           57 |
 | [호모그래피와 닮음 변환, 사진 속 길이는 왜 달라질까요?](../../../content/lessons/projective-transforms.mdx)                  |                  11 |                      13 |           21 |
-| [기계공학과 동역학 입문, 탁자를 실은 트럭은 얼마나 빨리 출발해도 될까요?](../../../content/lessons/engineering-dynamics.mdx) |                  34 |                      45 |           62 |
-| [회전하는 레일에서 속도와 가속도 구하기](../../../content/lessons/rotating-frames.mdx)                                       |                   9 |                      11 |           18 |
-| [뉴턴-오일러 방법으로 로봇 팔의 두 모터 토크 구하기](../../../content/lessons/newton-euler.mdx)                              |                  13 |                      19 |           24 |
+| [기계공학과 동역학 입문, 탁자를 실은 트럭은 얼마나 빨리 출발해도 될까요?](../../../content/lessons/engineering-dynamics.mdx) |                  34 |                      45 |           63 |
+| [회전하는 레일에서 속도와 가속도 구하기](../../../content/lessons/rotating-frames.mdx)                                       |                   9 |                      11 |           19 |
+| [뉴턴-오일러 방법으로 로봇 팔의 두 모터 토크 구하기](../../../content/lessons/newton-euler.mdx)                              |                  13 |                      19 |           25 |
 
 ## 학습 안내
 
-| 페이지                                     | 확인한 내용                                                              | 연결 수 | 연결한 문단                                                                                                                                                                                                                                                                                   |
-| ------------------------------------------ | ------------------------------------------------------------------------ | ------: | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| [intro](../../../content/lessons/intro.md) | 카메라의 위치 오차, 팔의 동작과 운반 문제에 따라 읽는 순서를 안내합니다. |       9 | `denavit-hartenberg#dh-parameters` · `rotating-frames#relative-motion` · `newton-euler#inward` · `projective-transforms#perspective-lab` · `hand-eye-calibration#mount-offset` · `tf-frames#tf-time` · `engineering-dynamics#free-body` · `adjoint#wrench` · `engineering-dynamics#truck-lab` |
+| 페이지                                     | 확인한 내용                                                              | 연결 수 | 연결한 문단                                                                                                                                                                                                                                                                                                                                                                                       |
+| ------------------------------------------ | ------------------------------------------------------------------------ | ------: | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| [intro](../../../content/lessons/intro.md) | 카메라의 위치 오차, 팔의 동작과 운반 문제에 따라 읽는 순서를 안내합니다. |      12 | `denavit-hartenberg#dh-parameters` · `rotating-frames#relative-motion` · `newton-euler#inward` · `projective-transforms#perspective-lab` · `hand-eye-calibration#mount-offset` · `tf-frames#tf-time` · `engineering-dynamics#free-body` · `adjoint#wrench` · `engineering-dynamics#truck-lab` · `engineering-dynamics#truck-check` · `newton-euler#torque-check` · `rotating-frames#rail-sensors` |
 
 ## 기초 개념
 

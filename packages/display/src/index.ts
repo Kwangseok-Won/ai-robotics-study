@@ -6,32 +6,42 @@
  * Both sites live on https://kwangseok-won.github.io, an origin that every GitHub
  * Pages project of the owner shares, so every key starts with the repository name.
  *
- * Brightness reaches CSS as two custom properties on <html>, --brightness-light and
- * --brightness-dark (1 = 100 %). Each site's stylesheet picks the one of the active
- * theme, so the inline script that sets them before the first paint never needs to
- * know the theme.
+ * Brightness is stored separately for each palette. System mode follows the
+ * light or dark preference of the device.
  */
 
 export const STORAGE_NAMESPACE = "ai-robotics-study"
-
-/**
- * The theme choice of both sites: "light", "dark" or "system" (a missing key also
- * means "system"). next-themes in apps/web uses it as its storage key; apps/docs
- * copies it to and from Docusaurus's own key (displayInlineScript and
- * bridgeThemeChoice).
- */
 export const THEME_STORAGE_KEY = `${STORAGE_NAMESPACE}:theme`
 
-export type ThemeName = "light" | "dark"
+// Keep both apps' native dark-mode selectors and syntax highlighting intact.
+export const THEME_MODES = {
+  light: "light",
+  dark: "dark",
+  black: "dark",
+  cappuccin: "dark",
+} as const
+export type ThemeName = keyof typeof THEME_MODES
 export type ThemeChoice = ThemeName | "system"
-
-export const THEME_NAMES: readonly ThemeName[] = ["light", "dark"]
+export const THEME_NAMES = Object.keys(THEME_MODES) as ThemeName[]
+export const THEME_CHOICES = [
+  "system",
+  "dark",
+  "black",
+  "cappuccin",
+  "light",
+] as const
 
 /** Korean labels of the display controls on both sites. */
 export const DISPLAY_TEXT = {
-  settings: "화면 설정",
+  settings: "화면 설정 및 밝기",
   theme: "테마",
-  choices: { light: "라이트", dark: "다크", system: "시스템" },
+  choices: {
+    light: "라이트",
+    dark: "다크",
+    black: "블랙",
+    cappuccin: "카푸친",
+    system: "시스템",
+  },
   brightness: "밝기",
   reset: "기본값",
   perTheme: "테마마다 밝기를 따로 저장합니다.",
@@ -65,6 +75,20 @@ export const BRIGHTNESS: Readonly<Record<ThemeName, BrightnessRange>> = {
     max: 100,
     default: 100,
   },
+  black: {
+    storageKey: `${STORAGE_NAMESPACE}:brightness:black`,
+    cssVariable: "--brightness-black",
+    min: 60,
+    max: 140,
+    default: 100,
+  },
+  cappuccin: {
+    storageKey: `${STORAGE_NAMESPACE}:brightness:cappuccin`,
+    cssVariable: "--brightness-cappuccin",
+    min: 60,
+    max: 140,
+    default: 100,
+  },
   dark: {
     storageKey: `${STORAGE_NAMESPACE}:brightness:dark`,
     cssVariable: "--brightness-dark",
@@ -82,7 +106,7 @@ export const BRIGHTNESS_LARGE_STEP = 10
 export const BRIGHTNESS_EVENT = `${STORAGE_NAMESPACE}:brightness-change`
 
 export function isThemeName(value: unknown): value is ThemeName {
-  return value === "light" || value === "dark"
+  return typeof value === "string" && Object.hasOwn(THEME_MODES, value)
 }
 
 export function isThemeChoice(value: unknown): value is ThemeChoice {
@@ -198,8 +222,20 @@ export function readThemeChoice(): ThemeChoice | null {
   }
 }
 
-/** Store the shared theme choice. Writing an unchanged value fires no event. */
+export const PALETTE_EVENT = `${STORAGE_NAMESPACE}:palette-change`
+
+/** Additional colour tokens on top of the built-in light and dark modes. */
+export function applyPalette(choice: ThemeChoice | null): void {
+  const root = document.documentElement
+  if (choice === "black" || choice === "cappuccin")
+    root.dataset.palette = choice
+  else delete root.dataset.palette
+  window.dispatchEvent(new CustomEvent(PALETTE_EVENT))
+}
+
+/** Docusaurus also has a local colour-mode slot. Keep our full choice separately. */
 export function writeThemeChoice(choice: ThemeChoice): void {
+  applyPalette(choice)
   try {
     browserStorage()?.setItem(THEME_STORAGE_KEY, choice)
   } catch {
@@ -230,13 +266,19 @@ export interface ThemeStorageSlot {
 export function bridgeThemeChoice(slot: ThemeStorageSlot): () => void {
   const stopSlot = slot.listen(() => {
     const value = slot.get()
-    writeThemeChoice(isThemeName(value) ? value : "system")
+    const shared = readThemeChoice()
+    // Both accent palettes share the native dark slot. A native notification
+    // must never replace the explicit palette with plain dark.
+    if (value === "dark" && (shared === "black" || shared === "cappuccin"))
+      return
+    writeThemeChoice(value === "light" || value === "dark" ? value : "system")
   })
   const onStorage = (event: StorageEvent) => {
     // key is null when another tab clears the whole storage.
     if (event.key !== null && event.key !== THEME_STORAGE_KEY) return
     const choice = readThemeChoice()
-    if (isThemeName(choice)) slot.set(choice)
+    applyPalette(choice)
+    if (isThemeName(choice)) slot.set(THEME_MODES[choice])
     else slot.del()
   }
   window.addEventListener("storage", onStorage)
@@ -269,8 +311,8 @@ export function displayInlineScript(options: InlineScriptOptions = {}): string {
     return `[${json(r.storageKey)},${json(r.cssVariable)},${r.min},${r.max},${r.default}]`
   }).join(",")
   const docusaurus = options.docusaurusThemeKey
-    ? `var shared=s.getItem(${json(THEME_STORAGE_KEY)}),own=${json(options.docusaurusThemeKey)};` +
-      `if(shared==="light"||shared==="dark")s.setItem(own,shared);` +
+    ? `var own=${json(options.docusaurusThemeKey)};` +
+      `if(custom)s.setItem(own,"dark");else if(shared==="light"||shared==="dark")s.setItem(own,shared);` +
       `else if(shared==="system")s.removeItem(own);` +
       `else{var mine=s.getItem(own);if(mine==="light"||mine==="dark")s.setItem(${json(THEME_STORAGE_KEY)},mine);}`
     : ""
@@ -280,6 +322,8 @@ export function displayInlineScript(options: InlineScriptOptions = {}): string {
     `if(raw===null||String(raw).replace(/\\s+/g,"")==="")continue;` +
     `var n=Number(raw);n=isFinite(n)?Math.min(r[i][3],Math.max(r[i][2],Math.round(n))):r[i][4];` +
     `if(n!==r[i][4])d.style.setProperty(r[i][1],String(n/100));}` +
+    `var shared=s.getItem(${json(THEME_STORAGE_KEY)}),custom=shared==="black"||shared==="cappuccin";` +
+    `if(custom)d.dataset.palette=shared;` +
     docusaurus +
     `}catch(e){}})();`
   )
