@@ -1,17 +1,10 @@
 "use client"
 
-import {
-  lazy,
-  Suspense,
-  useRef,
-  useState,
-  useEffect,
-  type ReactNode,
-} from "react"
+import { useRef, useState, useEffect, type ReactNode } from "react"
 import { CameraToolbar } from "./camera-toolbar"
 import { loadTwin } from "./twin-loader.mjs"
 import { formatValue } from "./sample-data"
-import { SceneBoundary } from "./rapier-loader"
+import { RapierView } from "./rapier-loader"
 import type { TwinFrame, View } from "./twin-types"
 import type { Diagram, Point } from "./spatial-types"
 import styles from "./robot-digital-twin.module.css"
@@ -28,42 +21,9 @@ function workshop(frame: Diagram | TwinFrame) {
 }
 const workshopModes = ["plan", "babylon", "rapier"] as const
 const earthModes = ["plan", "babylon", "cesium"] as const
-export type ViewStatus = "loading" | "ready" | "error"
+type ViewStatus = "loading" | "ready" | "error"
 
-// A failed chunk request is cached by React.lazy. A retry mounts a fresh loader.
-function LocalView({
-  diagram,
-  label,
-  status,
-  onStatus,
-}: {
-  diagram: Diagram
-  label: string
-  status: ViewStatus
-  onStatus: (status: ViewStatus) => void
-}) {
-  const [Scene] = useState(() => lazy(() => import("./spatial-rapier")))
-  return (
-    <SceneBoundary onError={() => onStatus("error")}>
-      <Suspense
-        fallback={
-          <div className={styles.viewport}>
-            <div role="status" className={styles.message}>
-              Rapier 불러오는 중…
-            </div>
-          </div>
-        }
-      >
-        <Scene
-          diagram={diagram}
-          label={label}
-          ready={status === "ready"}
-          onStatus={onStatus}
-        />
-      </Suspense>
-    </SceneBoundary>
-  )
-}
+const loadSpatial = () => import("./spatial-rapier")
 
 type Renderer = Awaited<ReturnType<typeof loadTwin>>
 export type Mount<F> = (
@@ -198,14 +158,35 @@ export function TwinPanel<F extends Diagram | TwinFrame>({
       {mode === "cesium" && (
         <link rel="stylesheet" href={assets + "cesium/Widgets/widgets.css"} />
       )}
-      {mode === "rapier" && local && !failed ? (
-        <LocalView
+      {mode === "rapier" && local ? (
+        <RapierView
           key={attempt}
-          diagram={local}
-          label={label}
-          status={status}
+          load={loadSpatial}
           onStatus={setStatus}
-        />
+          message={(text, error) => (
+            <div className={styles.viewport}>
+              <div role="status" className={styles.message}>
+                <span>
+                  {text} {error && "평면도에서도 계속 실습할 수 있습니다."}
+                </span>
+                {error && (
+                  <button type="button" onClick={() => switchTo(mode)}>
+                    다시 시도
+                  </button>
+                )}
+              </div>
+            </div>
+          )}
+        >
+          {(Scene, ready, onReady) => (
+            <Scene
+              diagram={local}
+              label={label}
+              ready={ready}
+              onReady={onReady}
+            />
+          )}
+        </RapierView>
       ) : (
         <div className={styles.viewport}>
           {mode === "plan" ? plan : <div ref={host} className={styles.host} />}

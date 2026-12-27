@@ -6,7 +6,7 @@
  */
 
 import { useScenePalette } from "./use-scene-palette"
-import { useRef, useState, type ReactNode, type RefObject } from "react"
+import { useEffect, useRef, type ReactNode, type RefObject } from "react"
 import { Canvas, useFrame } from "@react-three/fiber"
 import {
   CuboidCollider,
@@ -18,15 +18,25 @@ import {
 import type { DirectionalLight, Group } from "three"
 import { OrbitCamera, type OrbitCommand } from "./orbit-camera"
 import { CameraToolbar } from "./camera-toolbar"
-import { webGLAvailable } from "./webgl"
 
 type Vec3 = [number, number, number]
 
 /** Seconds of the experiment per physics step. */
 export const TIME_STEP = 1 / 240
 
-function Clock({ running, rate }: { running: boolean; rate: number }) {
+function Clock({
+  running,
+  rate,
+  onReady,
+}: {
+  running: boolean
+  rate: number
+  onReady?: () => void
+}) {
   const { step } = useRapier()
+  useEffect(() => {
+    onReady?.()
+  }, [onReady])
   // After a pause of the browser the first frame is long: do not jump ahead.
   useFrame((_, delta) => {
     if (running) step(Math.min(delta, 0.05) * rate)
@@ -35,6 +45,7 @@ function Clock({ running, rate }: { running: boolean; rate: number }) {
 }
 
 interface WorldProps {
+  onReady?: () => void
   /** A new number starts again from the first state. */
   run: number
   running: boolean
@@ -51,7 +62,13 @@ interface WorldProps {
  * contact points on the body that was created later, so a stick that slides slowly over an older
  * finger would keep its first contact point.
  */
-export function RapierWorld({ run, running, rate = 1, children }: WorldProps) {
+export function RapierWorld({
+  onReady,
+  run,
+  running,
+  rate = 1,
+  children,
+}: WorldProps) {
   return (
     <Physics
       key={run}
@@ -62,7 +79,7 @@ export function RapierWorld({ run, running, rate = 1, children }: WorldProps) {
       allowedLinearError={1e-5}
       contactNaturalFrequency={120}
     >
-      <Clock running={running} rate={rate} />
+      <Clock onReady={onReady} running={running} rate={rate} />
       {children}
     </Physics>
   )
@@ -129,6 +146,7 @@ function Lamp({ light, follow }: View) {
 }
 
 export function RapierStage({
+  onReady,
   label,
   children,
   run,
@@ -137,14 +155,7 @@ export function RapierStage({
   ...view
 }: WorldProps & View & { /** For screen readers. */ label: string }) {
   const palette = useScenePalette()
-  const [available, setAvailable] = useState(webGLAvailable)
   const command = useRef<OrbitCommand | null>(null)
-  if (!available)
-    return (
-      <p role="status">
-        이 브라우저에서 WebGL 2를 사용할 수 없어서 실험을 그릴 수 없습니다.
-      </p>
-    )
   const { camera, target } = view
   const distance = Math.hypot(...camera.map((v, i) => v - target[i]!))
   return (
@@ -155,14 +166,7 @@ export function RapierStage({
           frameloop={running ? "always" : "demand"}
           dpr={[1, 2]}
           camera={{ position: camera, fov: 35, near: 0.05, far: 20 }}
-          onCreated={({ gl, camera: eye }) => {
-            eye.lookAt(...target)
-            gl.domElement.addEventListener(
-              "webglcontextlost",
-              () => setAvailable(false),
-              { once: true }
-            )
-          }}
+          onCreated={({ camera: eye }) => eye.lookAt(...target)}
         >
           <color attach="background" args={[palette.bg]} />
           <fog attach="fog" args={[palette.bg, 3 * distance, 5 * distance]} />
@@ -171,7 +175,12 @@ export function RapierStage({
             groundColor={palette.grid}
             intensity={1.9 * palette.brightness}
           />
-          <RapierWorld run={run} running={running} rate={rate}>
+          <RapierWorld
+            onReady={onReady}
+            run={run}
+            running={running}
+            rate={rate}
+          >
             {children}
             <Lamp {...view} />
           </RapierWorld>

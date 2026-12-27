@@ -83,6 +83,7 @@ export function StickRun({ baseUrl }: { baseUrl?: string }) {
   return (
     <FrictionFigure label="손가락 속도를 바꾸는 막대 실험">
       <RapierLoader
+        reset={() => reset(null)}
         baseUrl={baseUrl}
         load={load}
         scene={{

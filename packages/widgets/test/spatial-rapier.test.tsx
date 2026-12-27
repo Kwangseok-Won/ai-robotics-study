@@ -32,7 +32,7 @@ it("keeps Earth tools on the two Earth views and defers the selected renderer", 
 })
 
 it("moves a kinematic centre through a spherical sensor without displacing it", async () => {
-  const onStatus = vi.fn()
+  const onReady = vi.fn()
   const report = vi.fn()
   const orbit = fieldOrbit(0)
   const origin = orbit.at(90).focus
@@ -42,7 +42,7 @@ it("moves a kinematic centre through a spherical sensor without displacing it", 
         diagram={diagram}
         origin={reference}
         report={report}
-        onStatus={onStatus}
+        onReady={onReady}
       />
     </Physics>
   )
@@ -54,7 +54,7 @@ it("moves a kinematic centre through a spherical sensor without displacing it", 
         await act(async () => {
           await new Promise((resolve) => setTimeout(resolve, 10))
         })
-        expect(onStatus).toHaveBeenCalledWith("ready")
+        expect(onReady).toHaveBeenCalled()
       },
       { timeout: 8000 }
     )
@@ -66,7 +66,7 @@ it("moves a kinematic centre through a spherical sensor without displacing it", 
       store.serverPalette().orange
     )
     // Repaint the marker in place, without moving the probe or taking a physics step.
-    onStatus.mockClear()
+    onReady.mockClear()
     const dimmed = {
       brightness: 0.6,
       orange: "#da9c76",
@@ -74,7 +74,7 @@ it("moves a kinematic centre through a spherical sensor without displacing it", 
     await changePalette(dimmed)
     expect("#" + marker?.color.getHexString()).toBe(dimmed.orange)
     expect("#" + marker?.emissive.getHexString()).toBe(dimmed.orange)
-    expect(onStatus).not.toHaveBeenCalled()
+    expect(onReady).not.toHaveBeenCalled()
     expect(report).not.toHaveBeenCalled()
     for (const degrees of [90, 95, 110, 115, 180, 270, 90]) {
       const frame = orbit.at(degrees)

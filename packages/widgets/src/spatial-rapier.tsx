@@ -17,15 +17,12 @@ import { CameraToolbar } from "./camera-toolbar"
 import { formatValue } from "./sample-data"
 import { SpatialGeometry, scenePoint } from "./spatial-geometry"
 import type { Diagram, Point } from "./spatial-types"
-import type { ViewStatus } from "./twin-panel"
-import { webGLAvailable } from "./webgl"
 import styles from "./robot-digital-twin.module.css"
 
 // One grid interval in the normalized view. The marker has no physical extent.
 const range = 0.25
 const tick = 1 / 60
 type Reading = { distance: number; zone: "안" | "경계" | "밖" }
-type Status = (value: ViewStatus) => void
 
 /** Step only when a control changes. There is no elapsed simulation time between
  * samples: the prescribed position comes from the lesson, not an integrated velocity. */
@@ -33,12 +30,12 @@ export function Probe({
   diagram,
   origin,
   report,
-  onStatus,
+  onReady,
 }: {
   diagram: Diagram
   origin: Point | null
   report: (reading: Reading) => void
-  onStatus: Status
+  onReady: () => void
 }) {
   const palette = useScenePalette()
   const body = useRef<RapierRigidBody>(null)
@@ -71,8 +68,8 @@ export function Probe({
               : "밖",
       })
     }
-    onStatus("ready")
-  }, [step, diagram, origin, report, onStatus])
+    onReady()
+  }, [step, diagram, origin, report, onReady])
 
   return (
     <>
@@ -122,75 +119,61 @@ export default function SpatialRapier({
   diagram,
   label,
   ready,
-  onStatus,
+  onReady,
 }: {
   diagram: Diagram
   label: string
   ready: boolean
-  onStatus: Status
+  onReady: () => void
 }) {
   const palette = useScenePalette()
-  const [available] = useState(webGLAvailable)
   const [origin, setOrigin] = useState<Point | null>(null)
   const [reading, setReading] = useState<Reading | null>(null)
   const command = useRef<OrbitCommand | null>(null)
-  const host = useRef<HTMLDivElement>(null)
-  useEffect(() => {
-    const element = host.current
-    if (!available || !element) {
-      onStatus("error")
-      return
-    }
-    const lost = () => onStatus("error")
-    element.addEventListener("webglcontextlost", lost, true)
-    return () => element.removeEventListener("webglcontextlost", lost, true)
-  }, [available, onStatus])
 
   return (
     <>
-      <div ref={host} className={styles.viewport}>
-        {available && (
-          <Canvas
-            frameloop="demand"
-            dpr={[1, 1.75]}
-            camera={{ fov: 43, near: 0.01, far: 40 }}
-          >
-            <color attach="background" args={[palette.bg]} />
-            <hemisphereLight
-              color="white"
-              groundColor={palette.grid}
-              intensity={1.85 * palette.brightness}
-            />
-            <directionalLight
-              position={[3, 6, 4]}
-              intensity={2.25 * palette.brightness}
-            />
-            <OrbitCamera
-              command={command}
-              label={label}
-              fit
-              position={[1.15, 2.45, 2]}
-              focus={scenePoint(diagram.focus, diagram)}
-            />
-            <Suspense fallback={null}>
-              <SpatialGeometry diagram={diagram} />
-              <Physics
-                paused
-                colliders={false}
-                gravity={[0, 0, 0]}
-                timeStep={tick}
-                interpolate={false}
-              >
-                <Probe
-                  diagram={diagram}
-                  origin={origin}
-                  report={setReading}
-                  onStatus={onStatus}
-                />
-              </Physics>
-            </Suspense>
-          </Canvas>
-        )}
+      <div className={styles.viewport}>
+        <Canvas
+          frameloop="demand"
+          dpr={[1, 1.75]}
+          camera={{ fov: 43, near: 0.01, far: 40 }}
+        >
+          <color attach="background" args={[palette.bg]} />
+          <hemisphereLight
+            color="white"
+            groundColor={palette.grid}
+            intensity={1.85 * palette.brightness}
+          />
+          <directionalLight
+            position={[3, 6, 4]}
+            intensity={2.25 * palette.brightness}
+          />
+          <OrbitCamera
+            command={command}
+            label={label}
+            fit
+            position={[1.15, 2.45, 2]}
+            focus={scenePoint(diagram.focus, diagram)}
+          />
+          <Suspense fallback={null}>
+            <SpatialGeometry diagram={diagram} />
+            <Physics
+              paused
+              colliders={false}
+              gravity={[0, 0, 0]}
+              timeStep={tick}
+              interpolate={false}
+            >
+              <Probe
+                diagram={diagram}
+                origin={origin}
+                report={setReading}
+                onReady={onReady}
+              />
+            </Physics>
+          </Suspense>
+        </Canvas>
         {!ready && (
           <div role="status" className={styles.message}>
             Rapier를 준비하고 있습니다.
