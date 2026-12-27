@@ -2,6 +2,11 @@
 
 마지막 갱신: 2026-12-27 KST. 작업자: Codex 클라우드 세션.
 
+## Modern Robotics 강의와 PincherX-100
+
+- [새 수업](content/lessons/modern-robotics-course.mdx)에 Madi Babaiasl 교수의 강의 위키 29개 문서를 여섯 질문에 맞춰 연결했습니다. Lab 5·6과 Lab 9에서 자세를 읽고, 프로젝트 1의 공간 twist를 손끝 속도로 바꾸고, 프로젝트 2의 카메라 좌표에서 허리 각도를 구합니다.
+- [출처](content/lessons/sources.md)에 위키와 제조사 판본을 고정했습니다. Modern Robotics로 구한 21개 자세와 MuJoCo 센서 19개 표본을 대조합니다. 계산 예제는 GNU Octave, Scilab과 NumPy를 사용합니다. 브라우저에서 실물 제어 명령을 내리지 않습니다.
+
 ## 삼각함수 공식과 증명
 
 - [삼각함수 입문](content/lessons/trigonometry.mdx)에 합차공식, 배각공식, 반각공식의 유도와 예제를 넣었습니다. 단위원 두 개에서 같은 방향으로 끝나는 60°와 420°의 반각을 비교합니다. 같은 삼각형을 두 방향으로 놓아 사인 배각공식도 증명합니다.

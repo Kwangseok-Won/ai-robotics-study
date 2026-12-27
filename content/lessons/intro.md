@@ -23,6 +23,7 @@ description: AI 로보틱스 학습 노트의 구성과 읽는 방법을 안내�
 
 - [수학 기초](/lessons/math-basics)에서 **센서가 본 앞과 왼쪽을 지도에 어떻게 옮길까요?** 두 화살표를 더하고 내적과 행렬 곱으로 같은 답을 확인합니다.
 - [삼각함수 입문](/lessons/trigonometry#right-triangle)에서 팔 끝의 좌표를 읽고 사인, 코사인, 탄젠트 법칙으로 삼각형을 풉니다. 같은 길이와 각도에서 답이 두 개 나오는 경우도 확인합니다.
+- [Modern Robotics 강의와 실습 순서](/lessons/modern-robotics-course#course-map)를 따라가며 PincherX-100의 네 joint를 조작합니다. 손끝의 위치, 방향과 속도를 구한 뒤 반대로 물체를 향해 얼마나 돌아야 하는지 계산합니다.
 - [선형대수학 입문](/lessons/linear-algebra#linear-combination)에서 두 방향으로 얼마씩 움직일지 바꾸고, 세 번째 명령을 추가하면 갈 수 있는 곳이 늘어나는지 확인합니다.
 - [선형대수 기초](/lessons/linear-basics#linear-system)에서 **센서가 두 개인데도 왜 위치를 모를까요?** 축을 돌려 두 측정값에서 어느 좌표를 복원할 수 있는지 확인합니다.
 - [미적분 기초](/lessons/calculus-basics#derivative)에서 **방향을 바꾸는 순간의 속도는 얼마일까요?** 위치의 변화율을 구하고 속도 그래프에서 변위를 되찾습니다.

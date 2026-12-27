@@ -32,6 +32,7 @@ export const experiments = {
   "machine-basics": () => import("./mj-machine-basics"),
   "ml-basics": () => import("./mj-ml-basics"),
   autoware: () => import("./mj-car"),
+  "modern-robotics-course": () => import("./mj-px100"),
   trigonometry: () => import("./mj-triangles"),
   "arm-triangles": () => import("./mj-triangles"),
   triangulation: () => import("./mj-triangulation"),
