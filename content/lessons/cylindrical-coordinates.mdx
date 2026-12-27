@@ -29,7 +29,7 @@ description: 회전축에서 2 m 떨어진 팔 끝을 1.5 m 올리면 반지름�
 | $\Delta\theta$, $\dot\theta$, $\mathbf v$ | 델타 세타는 회전한 각도입니다. 세타 위의 점은 초당 각도의 변화율을 뜻합니다. 굵은 $\mathbf v$는 방향을 포함한 속도 벡터입니다. |
 
 $d=\sqrt{r^2+z^2}$는 “반지름의 제곱에 높이의 제곱을 더한 뒤 제곱근을 구한다”라고 읽습니다.
-수평으로 간 길이 $r$과 수직으로 간 길이 $|z|$가 직각삼각형의 두 변이므로 빗변이 $d$입니다.
+수평으로 간 길이 $r$과 수직으로 간 길이 $|z|$가 [직각삼각형](/lessons/math-basics#distance-vector)의 두 변이므로 빗변이 $d$입니다.
 
 $$
 d=\sqrt{2^2+1.5^2}=\sqrt{6.25}=2.5\ \mathrm{m}.
@@ -51,7 +51,7 @@ $$
 3. **z축 위**를 누르고 각도를 움직이세요. 반지름이 0이어서 점은 움직이지 않습니다. 이때의 높이는 여전히 1.5 m입니다.
 
 [영문 위키백과의 정의](https://en.wikipedia.org/w/index.php?title=Cylindrical_coordinate_system&oldid=1370094845#Definition)처럼 여기서는 $r$을 점과 $z$축 사이의 최단거리로 정합니다.
-따라서 $r\ge 0$입니다. 극좌표 수업에서 다룬 음의 반지름은 이 실습에서 쓰지 않습니다.
+따라서 $r\ge 0$입니다. [극좌표](/lessons/polar-coordinates#sensor-coordinates) 수업에서 다룬 음의 반지름은 이 실습에서 쓰지 않습니다.
 위에서 내려다볼 때 $+x$축에서 $+y$축 쪽으로 도는 반시계 방향이 양의 각도입니다.
 
 ### 직교좌표로 바꾸기
@@ -71,7 +71,7 @@ $$
 
 <MathSourceFigure id="cylinder-components" />
 
-기본값에서는 $60^\circ=\pi/3$ 라디안입니다. 코사인은 $1/2$이고 사인은 $\sqrt{3}/2$입니다.
+기본값에서는 $60^\circ=\pi/3$ [라디안](/lessons/math-basics#trig)입니다. 코사인은 $1/2$이고 사인은 $\sqrt{3}/2$입니다.
 
 $$
 \begin{aligned}
@@ -145,7 +145,7 @@ $$
 **식 읽기** 두 좌표의 제곱합에서 축까지의 거리를 얻습니다. 각도 계산에는 세로 좌표를 먼저 넣어 사분면을 구별합니다.
 
 $r=\sqrt{(-1)^2+1^2}=\sqrt2$입니다. $x$가 음수이고 $y$가 양수이므로 뒤쪽 왼편입니다.
-비율 $y/x=-1$에 역탄젠트를 취하면 $-45^\circ$가 나와 반대편을 가리킵니다.
+비율 $y/x=-1$에 [역탄젠트](/lessons/polar-coordinates#cartesian-to-polar)를 취하면 $-45^\circ$가 나와 반대편을 가리킵니다.
 두 부호를 따로 읽는 $\operatorname{atan2}(1,-1)$은 $135^\circ$를 줍니다. **$y$가 먼저**입니다.
 
 <CylindricalLab inverse />
@@ -176,7 +176,7 @@ $$
 ## 실습 3. 같은 각도로 돌 때 팔 끝의 속력 비교하기
 
 회전하는 수평 레일에 작은 운반대가 달려 있습니다. 운반대는 레일 위에서 안팎으로 움직이고, 운반대에 달린 집게는 위아래로 움직입니다.
-두 부품을 연결해 상대운동을 허용하는 부분이 **joint**이고, 팔 끝에서 물체를 다루는 집게가 **End-effector**입니다.
+두 부품을 연결해 상대운동을 허용하는 부분이 [**joint**](/lessons/machine-basics#joints)이고, 팔 끝에서 물체를 다루는 집게가 **End-effector**입니다.
 
 이 로봇의 joint를 밑동에서부터 읽으면 **RPP**입니다.
 
@@ -219,7 +219,7 @@ $r=2$일 때 현은 약 1.0353 m입니다. 출발점과 도착점만 직선으�
 ### 속도 화살표는 어느 방향일까요?
 
 [Ellingson 4.3절 그림 4.3.1](<https://phys.libretexts.org/Bookshelves/Electricity_and_Magnetism/Electromagnetics_I_(Ellingson)/04%3A_Vector_Analysis/4.03%3A_Cylindrical_Coordinates>)의 검은 점에서 뻗은 세 화살표를 보세요.
-글자 위의 모자는 길이가 1인 단위 벡터(unit vector)를 뜻합니다.
+글자 위의 모자는 길이가 1인 [단위 벡터](/lessons/directional-derivative#normalization)(unit vector)를 뜻합니다.
 
 <TextbookFigure number="ellingson-cylindrical" />
 
@@ -228,7 +228,7 @@ $r=2$일 때 현은 약 1.0353 m입니다. 출발점과 도착점만 직선으�
 - $\hat{\mathbf z}$는 높이가 증가하는 방향입니다. $\mathbf e_z$로 씁니다.
 
 [영문 위키백과의 운동학 식](https://en.wikipedia.org/w/index.php?title=Cylindrical_coordinate_system&oldid=1370094845#Kinematics)을 이 세 방향으로 읽어 봅니다.
-글자 위의 점은 시간에 따른 변화율을 나타냅니다. 예를 들어 $\dot r$은 반지름이 변하는 순간 속도입니다.
+글자 위의 점은 시간에 따른 [변화율](/lessons/calculus-basics#derivative)을 나타냅니다. 예를 들어 $\dot r$은 반지름이 변하는 순간 속도입니다.
 
 $$
 \mathbf v=\dot r\,\mathbf e_r+
@@ -236,7 +236,7 @@ r\dot\theta\,\mathbf e_\theta+
 \dot z\,\mathbf e_z.
 $$
 
-**식 읽기** 속도를 바깥쪽, 회전 접선, 높이 방향으로 나눕니다. 각속도에 반지름을 곱해야 접선 속력이 됩니다.
+**식 읽기** [속도](/lessons/physics-basics#velocity-acceleration)를 바깥쪽, 회전 접선, 높이 방향으로 나눕니다. [각속도](/lessons/physics-basics#rotation)에 반지름을 곱해야 접선 속력이 됩니다.
 
 세 항은 각각 레일을 따라가는 속도, 회전으로 생기는 속도, 위아래 속도입니다.
 회전만 시키면 $\dot r=\dot z=0$입니다. 이때 속력은 $r|\dot\theta|$입니다. 절댓값을 쓰므로 시계 방향으로 돌아도 속력은 양수이거나 0입니다.
@@ -270,7 +270,7 @@ $$
 
 ### 축 위에서 잃는 움직임
 
-[Modern Robotics 5장 영상](https://modernrobotics.northwestern.edu/nu-gm-book-resource/velocity-kinematics-and-statics/)에서는 joint의 속도와 팔 끝의 속도를 연결하는 행렬을 자코비안(Jacobian)이라고 부릅니다.
+[Modern Robotics 5장 영상](https://modernrobotics.northwestern.edu/nu-gm-book-resource/velocity-kinematics-and-statics/)에서는 joint의 속도와 팔 끝의 속도를 연결하는 [행렬](/lessons/math-basics#matrix-columns)을 자코비안(Jacobian)이라고 부릅니다.
 [교재 5.3절 191쪽](https://hades.mech.northwestern.edu/images/7/7f/MR.pdf#page=209)과 [특이점 영상](https://modernrobotics.northwestern.edu/nu-gm-book-resource/5-3-singularities/)에서는 팔이 순간적으로 움직일 수 있는 방향이 줄어드는 경우를 설명합니다.
 
 이 RPP 팔에서는 **팔 끝의 위치만** 살펴봅니다.
@@ -282,7 +282,7 @@ $$
 <summary>행렬식으로도 확인하기</summary>
 
 [행렬식 수업](/lessons/determinant-gradient)처럼 joint 하나씩을 움직여 얻은 속도를 열로 놓습니다.
-입력 순서가 $(\theta,r,z)$이고 출력 순서가 $(x,y,z)$일 때 위치 자코비안 $J$는 다음과 같습니다.
+입력 순서가 $(\theta,r,z)$이고 출력 순서가 $(x,y,z)$일 때 위치 [자코비안](/lessons/jacobian-lab#jacobian-columns) $J$는 다음과 같습니다.
 
 $$
 J=
@@ -296,7 +296,7 @@ $$
 **식 읽기** 첫 열은 각도, 둘째 열은 반지름, 셋째 열은 높이를 조금 바꿀 때 위치가 변하는 방향과 비율입니다.
 
 첫째 열은 회전, 둘째 열은 수평 이동, 셋째 열은 수직 이동에 해당합니다.
-행렬식은 $\det J=-r(\sin^2\theta+\cos^2\theta)=-r$입니다. $r=0$이면 첫째 열의 세 성분이 모두 0이 됩니다.
+[행렬식](/lessons/linear-basics#inverse)은 $\det J=-r(\sin^2\theta+\cos^2\theta)=-r$입니다. $r=0$이면 첫째 열의 세 성분이 모두 0이 됩니다.
 원통좌표 순서로 첫 두 열을 바꾸면 행렬식의 부호가 바뀌지만 0이 되는 위치는 같습니다.
 
 </details>

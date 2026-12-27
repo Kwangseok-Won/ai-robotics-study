@@ -12,7 +12,7 @@ description: Autoware에서 센서 데이터가 앞바퀴 각도가 되기까지
 
 ## 실습 1. 데이터가 지나가는 길 따라가기
 
-1. 처음에는 **제어**가 선택되어 있습니다. 받는 데이터가 네 줄입니다. 따라갈 점들은 계획이, 차의 위치와 가속도는 위치 추정이, 지금 앞바퀴의 각도는 차량 인터페이스가 보냅니다.
+1. 처음에는 **제어**가 선택되어 있습니다. 받는 데이터가 네 줄입니다. 따라갈 점들은 계획이, 차의 위치와 [가속도](/lessons/physics-basics#velocity-acceleration)는 위치 추정이, 지금 앞바퀴의 각도는 차량 인터페이스가 보냅니다.
 2. 받는 데이터에서 **계획**을 누릅니다. 이어서 **인식**과 **센서 처리**를 차례로 누르며 거슬러 올라갑니다. 앞바퀴 각도의 출발점은 카메라 이미지(image)와 라이다(LiDAR)의 Point Cloud입니다.
 3. 그림에서 **위치 추정**을 고르고 **끄기**를 누릅니다. 인식, 계획, 제어, 차량 인터페이스로 가던 입력이 끊깁니다.
 4. **다시 켜기**를 누른 뒤 **제어**를 골라 끕니다. 이번에는 차량 인터페이스만 입력이 끊깁니다. 앞 단계가 멈출수록 영향이 넓게 퍼집니다.
@@ -39,7 +39,7 @@ description: Autoware에서 센서 데이터가 앞바퀴 각도가 되기까지
 
 ## 실습 2. 앞쪽의 한 점을 지나는 원 그리기
 
-Autoware에서는 조향 방법으로 MPC(model predictive control)와 Pure Pursuit 중 하나를 고릅니다. 기본값인 MPC는 앞으로 몇 초 동안의 움직임을 모델로 예측해 명령을 고릅니다. 이 수업에서는 식 하나로 각도를 구하는 Pure Pursuit를 계산합니다. 경로 위에서 조금 앞에 있는 점을 목표점으로 정하고 차가 그 점을 쫓아가게 하는 방법입니다.
+Autoware에서는 조향 방법으로 [MPC](/lessons/lqr-mpc#prediction-horizon)(model predictive control)와 Pure Pursuit 중 하나를 고릅니다. 기본값인 MPC는 앞으로 몇 초 동안의 움직임을 모델로 예측해 명령을 고릅니다. 이 수업에서는 식 하나로 각도를 구하는 Pure Pursuit를 계산합니다. 경로 위에서 조금 앞에 있는 점을 목표점으로 정하고 차가 그 점을 쫓아가게 하는 방법입니다.
 
 차의 기준점은 뒷바퀴 축의 가운데입니다. 여기에서 목표점까지의 직선거리를 **전방주시거리**(look-ahead distance)라고 합니다. 지금 차가 향한 방향으로 출발해 목표점을 지나는 원은 하나로 정해집니다. 그 원을 따라가도록 앞바퀴를 돌립니다. 차가 움직이면 목표점도 앞으로 옮겨 가므로 원을 계속 다시 그립니다.
 
@@ -58,7 +58,7 @@ Autoware에서는 조향 방법으로 MPC(model predictive control)와 Pure Purs
 
 [Modern Robotics 2017년 5월 공개본 524쪽 13.3.1.3절](https://hades.mech.northwestern.edu/images/7/7f/MR.pdf#page=542)은 두 앞바퀴의 가운데에 바퀴가 하나 있다고 보고, 그 바퀴의 각도를 조향각 $\psi$로 정합니다. Autoware가 보내는 [조향 명령](https://github.com/autowarefoundation/autoware_msgs/blob/1.13.0/autoware_control_msgs/msg/Lateral.msg)도 이 가상 바퀴의 각도입니다. 앞과 뒤에 바퀴가 하나씩 있다고 보는 이 모형을 자전거 모델(bicycle model)이라고 합니다. 같은 절의 [강의 영상](https://modernrobotics.northwestern.edu/nu-gm-book-resource/13-3-1-modeling-of-nonholonomic-wheeled-mobile-robots/)에서도 설명합니다.
 
-[영문 위키백과의 Ackermann steering geometry](https://en.wikipedia.org/w/index.php?title=Ackermann_steering_geometry&oldid=1392660812)에 따르면 요즘 차는 달릴 때 생기는 힘과 부품의 변형도 고려하므로 이 각도를 그대로 쓰지는 않습니다. 느리게 돌 때는 이 원리가 잘 맞습니다.
+[영문 위키백과의 Ackermann steering geometry](https://en.wikipedia.org/w/index.php?title=Ackermann_steering_geometry&oldid=1392660812)에 따르면 요즘 차는 달릴 때 생기는 [힘](/lessons/physics-basics#net-force)과 부품의 변형도 고려하므로 이 각도를 그대로 쓰지는 않습니다. 느리게 돌 때는 이 원리가 잘 맞습니다.
 
 아래 로봇도 왼쪽으로 돌 수 있습니다. 이때는 왼쪽 바퀴를 오른쪽보다 천천히 굴립니다. 그림 13.9의 회색 바퀴는 차체를 받치며 자유롭게 구릅니다. 이 로봇에 속도 명령을 내릴 때와 자동차에 조향각을 보낼 때 어떤 바퀴를 제어하는지 비교해 보세요.
 
@@ -156,7 +156,7 @@ $$
 
 ### 기본값인 MPC는 지연을 보상합니다
 
-실습의 **보상**은 이미 보낸 명령대로 0.24초 움직인 뒤의 위치를 먼저 계산합니다. 그 위치에서 목표점을 고릅니다. Autoware의 Pure Pursuit에는 이 계산이 없습니다. 기본 제어기인 [MPC](https://autowarefoundation.github.io/autoware_universe/main/control/autoware_mpc_lateral_controller/)에는 들어 있습니다. MPC는 앞으로 벗어날 거리와 앞바퀴를 돌리는 양까지 함께 비교해 명령을 고릅니다. 그 과정은 [LQR과 MPC 수업](/lessons/lqr-mpc)에서 한 단계씩 계산합니다.
+실습의 **보상**은 이미 보낸 명령대로 0.24초 움직인 뒤의 위치를 먼저 계산합니다. 그 위치에서 목표점을 고릅니다. Autoware의 Pure Pursuit에는 이 계산이 없습니다. 기본 [제어기](/lessons/control-basics#feedback)인 [MPC](https://autowarefoundation.github.io/autoware_universe/main/control/autoware_mpc_lateral_controller/)에는 들어 있습니다. MPC는 앞으로 벗어날 거리와 앞바퀴를 돌리는 양까지 함께 비교해 명령을 고릅니다. 그 과정은 [LQR과 MPC 수업](/lessons/lqr-mpc)에서 한 단계씩 계산합니다.
 
 ## 실습 4. 실제 Autoware의 두 제어기 비교하기
 
@@ -170,7 +170,7 @@ $$
 
 <AutowareDrive />
 
-동그라미와 실제 명령의 차이는 평균 0.06°입니다. 실습 2의 원과 [거리를 정하는 규칙](#look-ahead-rule)만으로 Autoware의 명령을 다시 구했습니다. 벗어난 거리도 비슷합니다. 실습 3에서 **3 m/s**와 **Autoware의 규칙**을 고르면 모퉁이 안쪽으로 0.20 m, 기록에서는 0.26 m 벗어납니다.
+동그라미와 실제 명령의 차이는 [평균](/lessons/probability-basics#variance) 0.06°입니다. 실습 2의 원과 [거리를 정하는 규칙](#look-ahead-rule)만으로 Autoware의 명령을 다시 구했습니다. 벗어난 거리도 비슷합니다. 실습 3에서 **3 m/s**와 **Autoware의 규칙**을 고르면 모퉁이 안쪽으로 0.20 m, 기록에서는 0.26 m 벗어납니다.
 
 9초 무렵에는 두 차가 함께 바깥쪽으로 0.1 m 가까이 벗어난 것으로 나옵니다. 계획이 1초에 10번 새로 만들어지면서 길이 조금 옮겨졌기 때문입니다. 1초 전에 받은 계획에서 재면 Pure Pursuit의 차는 0.01 m만 벗어나 있습니다. 벗어난 거리를 읽을 때는 어느 계획에서 쟀는지도 확인해야 합니다.
 
@@ -210,7 +210,7 @@ $$
 
 [Coulter의 보고서 4\~6쪽](https://www.ri.cmu.edu/pub_files/pub3/coulter_r_craig_1992_1/coulter_r_craig_1992_1.pdf#page=10)에 같은 유도가 있습니다. 보고서는 옆 방향을 $x$로 쓰므로 식이 $2x/l^2$로 보입니다. 거리의 제곱으로 나누기 때문에 목표점이 두 배 멀면 곡률은 4분의 1이 됩니다.
 
-목표점을 앞으로 4 m, 왼쪽으로 2 m 떨어진 곳에 두면 $R=(4^2+2^2)/(2\times2)=5$ m입니다. 아래에서 회전 중심과 목표점을 잇는 선을 찾으세요. 가로 4 m, 세로 $5-2=3$ m인 직각삼각형의 빗변입니다.
+목표점을 앞으로 4 m, 왼쪽으로 2 m 떨어진 곳에 두면 $R=(4^2+2^2)/(2\times2)=5$ m입니다. 아래에서 회전 중심과 목표점을 잇는 선을 찾으세요. 가로 4 m, 세로 $5-2=3$ m인 [직각삼각형](/lessons/math-basics#distance-vector)의 빗변입니다.
 
 <NavSourceFigure id="pursuit" />
 
@@ -232,9 +232,9 @@ $$
 \tan\psi=\ell\kappa,\qquad \psi=\tan^{-1}(\ell\kappa)
 $$
 
-**식 읽기** 원하는 곡률에 축간거리를 곱한 뒤 역탄젠트로 앞바퀴 각도를 구합니다.
+**식 읽기** 원하는 곡률에 축간거리를 곱한 뒤 [역탄젠트](/lessons/polar-coordinates#cartesian-to-polar)로 앞바퀴 각도를 구합니다.
 
-Snider의 기호로는 축간거리가 $L$, 조향각이 $\delta$입니다. 두 바퀴와 회전 중심을 이으면 회전 중심 쪽 각도의 탄젠트는 $L/R$입니다. 이 각도는 앞바퀴를 돌린 각도 $\delta$와 같습니다. 두 각을 이루는 선이 각각 서로 직각이기 때문입니다.
+Snider의 기호로는 축간거리가 $L$, 조향각이 $\delta$입니다. 두 바퀴와 회전 중심을 이으면 회전 중심 쪽 각도의 [탄젠트](/lessons/math-basics#trig)는 $L/R$입니다. 이 각도는 앞바퀴를 돌린 각도 $\delta$와 같습니다. 두 각을 이루는 선이 각각 서로 직각이기 때문입니다.
 
 <NavSourceFigure id="bicycle" />
 
@@ -258,13 +258,13 @@ $$
 경로는 지도 위에 있습니다. 차에서 본 목표점의 좌표를 구하려면 지도에서 차의 위치와 방향을 먼저 알아야 합니다. [Autoware의 위치 추정](https://docs.autoware.org/main/design/autoware-architecture-v1/components/localization/)은 기본으로 두 정보를 합칩니다.
 
 - NDT(normal distributions transform)는 라이다로 지금 잰 점들이 Point Cloud 지도와 가장 잘 맞는 위치와 방향을 찾습니다.
-- 바퀴로 잰 속도와 IMU로 잰 각속도를 쓰면 짧은 시간 동안 얼마나 움직였는지 알 수 있습니다.
+- 바퀴로 잰 속도와 IMU로 잰 [각속도](/lessons/physics-basics#rotation)를 쓰면 짧은 시간 동안 얼마나 움직였는지 알 수 있습니다.
 
-확장 칼만 필터는 두 정보를 합쳐 1초에 50번 차의 위치와 방향을 구합니다. [칼만 필터 수업](/lessons/kalman-filter)에서 센서 두 개를 합치는 계산과 같은 원리입니다. NDT는 건물처럼 모양이 뚜렷한 곳에서 잘 맞고, 시골길이나 터널처럼 구조물이 적은 곳에서는 불안정합니다. 바퀴로 잰 속도는 미끄러운 길에서 틀립니다. 서로 다른 때에 틀리는 두 정보를 함께 쓰면 한쪽이 나빠진 동안 다른 쪽으로 버틸 수 있습니다.
+[확장 칼만 필터](/lessons/kalman-filter#ekf-tangent)는 두 정보를 합쳐 1초에 50번 차의 위치와 방향을 구합니다. [칼만 필터 수업](/lessons/kalman-filter)에서 센서 두 개를 합치는 계산과 같은 원리입니다. NDT는 건물처럼 모양이 뚜렷한 곳에서 잘 맞고, 시골길이나 터널처럼 구조물이 적은 곳에서는 불안정합니다. 바퀴로 잰 속도는 미끄러운 길에서 틀립니다. 서로 다른 때에 틀리는 두 정보를 함께 쓰면 한쪽이 나빠진 동안 다른 쪽으로 버틸 수 있습니다.
 
 ## Babylon.js와 React Three Rapier로 비교하기
 
-[Autoware의 좌표계 문서](https://docs.autoware.org/main/contributing/coding-guidelines/ros-nodes/coordinate-system/)에서 `map`은 지도에 고정한 좌표계입니다. x축은 동쪽, y축은 북쪽을 향합니다. `base_link`는 차에 고정한 좌표계입니다. [원점은 뒷바퀴 축의 가운데를 바닥에 내린 점](https://docs.autoware.org/main/design/autoware-architecture-v1/interfaces/components/vehicle-dimensions/)이고 x축은 앞쪽, y축은 왼쪽입니다. 여기서는 목표점을 지도의 $(8,0)$ m에 고정하고 차의 방향만 바꿉니다.
+[Autoware의 좌표계 문서](https://docs.autoware.org/main/contributing/coding-guidelines/ros-nodes/coordinate-system/)에서 `map`은 지도에 고정한 [좌표계](/lessons/math-basics#point-offset)입니다. x축은 동쪽, y축은 북쪽을 향합니다. `base_link`는 차에 고정한 좌표계입니다. [원점은 뒷바퀴 축의 가운데를 바닥에 내린 점](https://docs.autoware.org/main/design/autoware-architecture-v1/interfaces/components/vehicle-dimensions/)이고 x축은 앞쪽, y축은 왼쪽입니다. 여기서는 목표점을 지도의 $(8,0)$ m에 고정하고 차의 방향만 바꿉니다.
 
 1. **Babylon.js**에서 **-30°** 버튼을 누릅니다. 차가 시계 방향으로 30° 돌아섭니다. 지도에서 움직이지 않은 목표점이 차에서는 앞 6.93 m, 왼쪽 4.00 m에 있습니다. 앞바퀴는 왼쪽으로 19.2° 돌립니다.
 2. **30°** 버튼을 누릅니다. 앞쪽 거리는 같고 목표점과 앞바퀴의 방향만 오른쪽으로 바뀝니다.
@@ -289,7 +289,7 @@ $\phi=-30^\circ$, $\Delta x=8$ m, $\Delta y=0$ m를 넣으면 $x=8\cos30^\circ\a
 
 자전거 모델은 바퀴가 옆으로 미끄러지지 않는다고 가정합니다. MuJoCo의 차는 바닥의 마찰로만 방향을 바꿉니다. 전방주시거리는 8 m로 두고 실습 3의 모퉁이를 돕니다.
 
-1. **MuJoCo 불러오기**를 누릅니다. 속력 **5 m/s**, 마찰 계수 **0.8**에서 파란 길과 주황색 점선이 거의 겹칩니다. MuJoCo의 차는 0.27 m 벗어납니다.
+1. **MuJoCo 불러오기**를 누릅니다. 속력 **5 m/s**, [마찰 계수](/lessons/friction-cone#coulomb-friction) **0.8**에서 파란 길과 주황색 점선이 거의 겹칩니다. MuJoCo의 차는 0.27 m 벗어납니다.
 2. 마찰 계수를 **0.2**로 바꿉니다. **필요한 μ**는 0.25인데 바닥의 μ가 그보다 작습니다. 앞바퀴를 더 돌려도 차는 바깥으로 밀려나고 7.6초에 경로를 잃습니다.
 3. 마찰 계수를 그대로 두고 속력을 **3 m/s**로 낮춥니다. 필요한 μ가 0.09로 줄어 끝까지 따라갑니다.
 4. 마찰 계수 **0.2**와 속력 **5 m/s**에서 **표와 그래프로 살펴보기**를 누릅니다. 식 (13.16)과 MuJoCo의 회전 속도가 가장 크게 다른 순간을 찾아 고르면 차가 그 시각으로 옮겨 갑니다.
@@ -302,7 +302,7 @@ $$
 \mu\ge\frac{v^2}{gR}
 $$
 
-**식 읽기** 미끄러지지 않으려면 옆 가속도를 중력 가속도로 나눈 값만큼의 마찰계수가 필요합니다.
+**식 읽기** 미끄러지지 않으려면 옆 가속도를 [중력 가속도](/lessons/physics-basics#momentum)로 나눈 값만큼의 마찰계수가 필요합니다.
 
 5 m/s와 10 m를 넣으면 $25/(9.81\times10)\approx0.25$입니다. 질량은 지워집니다. Autoware가 낮춘 3.16 m/s에서는 약 0.10이면 됩니다. 힘의 방향까지 그려 보려면 [마찰 원뿔 수업](/lessons/friction-cone)으로 이어 가세요.
 

@@ -61,6 +61,10 @@ import {
   OrbFrames,
 } from "@workspace/widgets/orb-slam"
 import { JacobianPatch, DampedVelocity } from "@workspace/widgets/jacobian-lab"
+import { LinearBasicsLab } from "@workspace/widgets/linear-basics"
+import { CalculusBasicsLab } from "@workspace/widgets/calculus-basics"
+import { ProbabilityBasicsLab } from "@workspace/widgets/probability-basics"
+import { ControlBasicsLab } from "@workspace/widgets/control-basics"
 import { MathBasicsLab } from "@workspace/widgets/math-basics"
 import { PhysicsBasicsLab } from "@workspace/widgets/physics-basics"
 import { MachineBasicsLab } from "@workspace/widgets/machine-basics"
@@ -344,6 +348,28 @@ export const mdxComponents: MDXComponents = {
   DampedVelocity: () => (
     <div className="not-prose">
       <DampedVelocity />
+    </div>
+  ),
+  LinearBasicsLab: () => (
+    <div className="not-prose">
+      <LinearBasicsLab />
+    </div>
+  ),
+  CalculusBasicsLab: (props: ComponentProps<typeof CalculusBasicsLab>) => (
+    <div className="not-prose">
+      <CalculusBasicsLab {...props} />
+    </div>
+  ),
+  ProbabilityBasicsLab: (
+    props: ComponentProps<typeof ProbabilityBasicsLab>
+  ) => (
+    <div className="not-prose">
+      <ProbabilityBasicsLab {...props} />
+    </div>
+  ),
+  ControlBasicsLab: (props: ComponentProps<typeof ControlBasicsLab>) => (
+    <div className="not-prose">
+      <ControlBasicsLab {...props} />
     </div>
   ),
   MathBasicsLab: () => (

@@ -6,7 +6,7 @@ description: 회전 joint가 170°에서 −170°로 갈 때 20°만 돌아도 �
 
 # 비유클리드 기하와 로봇의 최단 경로
 
-로봇 팔의 회전 joint가 $170^\circ$를 가리킵니다. 목표는 $-170^\circ$입니다.
+로봇 팔의 [회전 joint](/lessons/machine-basics#joints)가 $170^\circ$를 가리킵니다. 목표는 $-170^\circ$입니다.
 제어기에 두 수의 차이인 $-340^\circ$를 그대로 보내면 팔은 시계 방향으로 거의 한 바퀴를 돕니다.
 그런데 시계 반대 방향으로 20°만 돌아도 같은 곳에 닿습니다.
 
@@ -85,21 +85,21 @@ $$
 ### MuJoCo에서 두 경로의 끝점 비교하기
 
 회전축에서 1 m 떨어진 끝점을 위에서 봅니다. 파란 점은 현재 위치, 초록색 선은 지나온 경로, 주황색 고리는 1초 뒤의 위치입니다.
-[MuJoCo](/lessons/mujoco-wasm)에서 회전 한도와 장애물을 없애고, 두 경로를 각각 1초 동안 일정한 각속도로 돌게 했습니다. 긴 경로에서 더 빠르게 돕니다.
+[MuJoCo](/lessons/mujoco-wasm)에서 회전 한도와 장애물을 없애고, 두 경로를 각각 1초 동안 일정한 [각속도](/lessons/physics-basics#rotation)로 돌게 했습니다. 긴 경로에서 더 빠르게 돕니다.
 
 <MujocoExperiment lesson="non-euclidean" />
 
 1. **+20° 회전**에서 재생 막대를 가운데로 옮겨 보세요. 0.5초에 각도는 $180^\circ$입니다. **−340° 회전**을 고른 뒤 같은 시각에 끝점이 어느 쪽에 있는지 비교하세요.
-2. 두 경로를 각각 끝까지 재생하세요. joint 각도는 $190^\circ$와 $-170^\circ$로 다르게 기록됩니다. 끝점의 월드 좌표도 다를까요?
+2. 두 경로를 각각 끝까지 재생하세요. joint 각도는 $190^\circ$와 $-170^\circ$로 다르게 기록됩니다. 끝점의 [월드 좌표](/lessons/math-basics#point-offset)도 다를까요?
 3. **표와 그래프로 살펴보기**에서 0.50초를 고릅니다. 짧은 경로에서 끝점의 $x$ 좌표는 $-1$ m입니다. 긴 경로의 같은 시각에는 $+1$ m입니다. 두 경로의 끝점은 같아도 중간에는 원의 반대편에 있습니다.
 
 ## 원의 일부를 펼쳐서 경로 잇기
 
-길이를 재는 규칙을 **메트릭**(metric)이라고 합니다. 단위 원에서는 회전량의 절댓값을 라디안으로 나타내면 호의 길이입니다.
+길이를 재는 규칙을 **메트릭**(metric)이라고 합니다. 단위 원에서는 회전량의 절댓값을 [라디안](/lessons/math-basics#trig)으로 나타내면 호의 길이입니다.
 도 단위의 수에 $\pi/180$을 곱하면 라디안 단위의 수가 됩니다. 따라서 $20^\circ$만큼 도는 경로의 길이는 $20\pi/180=\pi/9$입니다.
 
 **측지선**(geodesic)을 따라가면 충분히 짧은 구간마다 두 끝점 사이의 최단 경로가 됩니다.
-원에서 일정한 속력으로 $340^\circ$를 도는 경로도 조금씩 잘라 보면 그렇습니다.
+원에서 일정한 [속력](/lessons/physics-basics#velocity-acceleration)으로 $340^\circ$를 도는 경로도 조금씩 잘라 보면 그렇습니다.
 전체를 놓고 보면 반대편의 $20^\circ$가 더 짧습니다. [Cohn 등의 학술지판 3쪽 식 (3), (4)](https://groups.csail.mit.edu/robotics-center/public_papers/Cohn24a.pdf#page=3)는
 특정 경로를 따라 잰 **길이**와 두 점 사이에서 가능한 길이의 하한인 **거리**를 구분합니다.
 
@@ -143,7 +143,7 @@ $[x+\epsilon,x+\pi/3-\epsilon]$입니다. 대괄호는 양 끝을 포함한다�
 
 ### 로봇 팔의 joint가 두 개 이상이면
 
-회전이 자유로운 두 joint의 C-Space는 원 두 개의 곱인 토러스 $S^1\times S^1$입니다.
+회전이 자유로운 두 joint의 [C-Space](/lessons/configuration-space-topology#c-space-and-dof)는 원 두 개의 곱인 토러스 $S^1\times S^1$입니다.
 각도를 라디안으로 쓰고 두 joint의 각도 변화에 같은 가중치를 주면 작은 구간의 길이는
 $ds^2=d\theta_1^2+d\theta_2^2$로 정해집니다.
 여기서 아래첨자 1과 2는 joint 번호입니다. $\times$는 두 원에서 각도를 하나씩 골라 짝짓는다는 뜻입니다.
@@ -178,7 +178,7 @@ $d\theta_1$과 $d\theta_2$는 각 joint의 아주 작은 각도 변화이고 $ds
 평면에서는 자로 그은 선분을 따라가면 됩니다. 구면 위에서만 움직이는 로봇은 구의 안쪽을 가로질러 갈 수 없습니다.
 구의 중심을 지나는 평면으로 구를 자르면 생기는 원을 **대원**(great circle)이라고 합니다.
 구면 위에서 정반대에 있지 않은 서로 다른 두 점 사이의 최단 경로는 대원의 짧은 호입니다.
-이 호의 길이와 출발 방위각을 위도와 경도로 구하는 방법은 [대원 수업](/lessons/great-circle#bearing-along-shortest-path)에 있습니다.
+이 호의 길이와 출발 [방위각](/lessons/polar-coordinates#compass-bearing)을 위도와 경도로 구하는 방법은 [대원 수업](/lessons/great-circle#bearing-along-shortest-path)에 있습니다.
 
 [MIT 8.286 10강](https://ocw.mit.edu/courses/8-286-the-early-universe-fall-2013/resources/lecture-10-introduction-to-non-euclidean-spaces/)의 39분 33초부터 41분 25초까지,
 [대본 17쪽과 18쪽](https://ocw.mit.edu/courses/8-286-the-early-universe-fall-2013/a5797d0353558704dd159fea99440aae_YfbXB_MSkSY.pdf#page=17)의 예를 직접 만들어 봅시다.
@@ -221,7 +221,7 @@ $\alpha$는 알파라고 읽습니다. 두 밑각이 같아서 $\alpha$를 두 �
 $\sin$, $\cos$, $\tan$은 각각 사인, 코사인, 탄젠트입니다. $\cos^2 r$는 $\cos r$의 값을 제곱하라는 뜻입니다.
 
 - 구면에서는 [직각 구면삼각형 공식 (R1), (R8)](https://en.wikipedia.org/w/index.php?title=Spherical_trigonometry&oldid=1388600249#Napier%27s_rules_for_right_spherical_triangles)에 따라 $\cos c=\cos^2 r$이고 $\cos\alpha=\sin\alpha\cos r$입니다. 따라서 $c=\arccos(\cos^2 r)$이고 $\alpha=\operatorname{atan2}(1,\cos r)$입니다. [단위 구면에서의 넓이](https://en.wikipedia.org/w/index.php?title=Spherical_trigonometry&oldid=1388600249#Area_and_spherical_excess)는 $S-\pi$입니다.
-- 평면에서는 피타고라스 정리에 따라 $c=\sqrt{2}r$입니다. 두 밑각은 각각 $\pi/4$이고 넓이는 $r^2/2$입니다.
+- 평면에서는 [피타고라스 정리](/lessons/math-basics#distance-vector)에 따라 $c=\sqrt{2}r$입니다. 두 밑각은 각각 $\pi/4$이고 넓이는 $r^2/2$입니다.
 - 쌍곡평면에서는 [직각삼각형 공식](https://en.wikipedia.org/w/index.php?title=Hyperbolic_triangle&oldid=1390067861#Trigonometry_of_right_triangles)에 따라 $\cosh c=\cosh^2 r$이고 $\tan\alpha=1/\cosh r$입니다. 쌍곡코사인 함수 $\cosh x=(e^x+e^{-x})/2$의 역함수를 써서 $c=\operatorname{arcosh}(\cosh^2 r)$를 얻습니다. [곡률이 $-1$일 때의 넓이](https://en.wikipedia.org/w/index.php?title=Hyperbolic_triangle&oldid=1390067861#Area)는 $\pi-S$입니다.
 
 $\arccos$는 주어진 코사인 값에서 $0$부터 $\pi$ 사이의 각을 구합니다. $\operatorname{atan2}(y,x)$는 가로축의 양의 방향에서 점 $(x,y)$ 쪽으로 잰 각을 구합니다.
@@ -237,7 +237,7 @@ $r=\pi/2$일 때 구면에서는 $\cos r=0$이므로 $c=\pi/2$이고 $\alpha=\pi
 
 실습에서는 O의 각을 $90^\circ$로 고정했습니다.
 O의 각을 $C$, 두 파란 변의 길이를 $a$와 $b$, AB의 길이를 $c$라고 합시다.
-세 공간에 저마다 **코사인 법칙**(law of cosines)이 있습니다.
+세 공간에 저마다 [**코사인 법칙**](/lessons/arm-triangles#law-of-cosines-derivation)(law of cosines)이 있습니다.
 
 - 구면: $\cos c=\cos a\cos b+\sin a\sin b\cos C$
 - 평면: $c^2=a^2+b^2-2ab\cos C$

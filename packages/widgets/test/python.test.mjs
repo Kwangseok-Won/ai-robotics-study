@@ -306,6 +306,30 @@ it.each([
     "distance = 8.00 m",
   ],
   ["machine-basics", "mass_kg = 3.0", "Pass: 0 1 0", "Pass: 0 0 0"],
+  [
+    "linear-basics",
+    "degrees = 0.0",
+    "Estimate = 2.000 1.200",
+    "Estimate = 2.000 0.000",
+  ],
+  [
+    "probability-basics",
+    "prior = 0.5",
+    "Posterior: 0.5000",
+    "Posterior: 0.9000",
+  ],
+  [
+    "calculus-basics",
+    "steps = 8",
+    "Euler x(2) = 0.00 m",
+    "Euler x(2) = 0.50 m",
+  ],
+  [
+    "control-basics",
+    "gain = 4.0",
+    "Position = 0.7500 m",
+    "Position = 1.0000 m",
+  ],
   ["ml-basics", "steps = 2", "Line loss: 1.0000", "Line loss: 0.8958"],
   ["vector-fields", "scale = 4.0", "Covariance: 0.250", "Covariance: 0.125"],
   [

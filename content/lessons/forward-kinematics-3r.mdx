@@ -14,16 +14,16 @@ description: Modern Robotics 4장 도입부의 평면 3R 로봇 팔을 삼각함
 
 :::
 
-각 링크가 향하는 방향과 길이를 화살표로 그려 차례로 이으면 손끝에 닿습니다. [수학 기초에서 두 화살표의 합](/lessons/math-basics#distance-vector)을 먼저 실험해 볼 수 있습니다.
+각 [링크](/lessons/machine-basics#joints)가 향하는 방향과 길이를 화살표로 그려 차례로 이으면 손끝에 닿습니다. [수학 기초에서 두 화살표의 합](/lessons/math-basics#distance-vector)을 먼저 실험해 볼 수 있습니다.
 
 ## 정기구학이란
 
 기구학(kinematics)은 물체의 움직임을 기하학적으로 기술하는 분야입니다.
-움직임을 일으키는 힘은 따지지 않습니다.
+움직임을 일으키는 [힘](/lessons/physics-basics#net-force)은 따지지 않습니다.
 힘이 움직임에 주는 영향은 [동역학(dynamics)](/lessons/lagrangian-mechanics)에서 다룹니다.
 영문 위키백과의 [Kinematics](https://en.wikipedia.org/wiki/Kinematics) 문서는 로봇 팔처럼 여러 부품이 joint로 이어진 시스템의 움직임을 기술하는 데도 기구학을 쓴다고 설명합니다.
 
-정기구학(forward kinematics)은 joint 변수(joint variable) 값으로 End-effector 좌표계의 위치와 방향을 구하는 계산입니다.
+정기구학(forward kinematics)은 joint 변수(joint variable) 값으로 End-effector [좌표계](/lessons/math-basics#point-offset)의 위치와 방향을 구하는 계산입니다.
 순기구학이라고도 부릅니다.
 위키백과의 [Forward kinematics](https://en.wikipedia.org/wiki/Forward_kinematics) 문서는 joint 변수 값으로 End-effector의 위치를 구하는 계산이라고 정의합니다.
 End-effector는 로봇 팔 끝에 달린 그리퍼나 공구입니다.
@@ -46,7 +46,7 @@ joint와 링크가 한 줄로 이어진 직렬 로봇(serial robot)입니다.
 첫 번째 joint를 돌리면 두 번째 링크도 함께 돕니다. 그래서 괄호 안에서 두 각도를 먼저 더합니다.
 
 실습의 **예제 자세**에서는 $30^\circ+45^\circ=75^\circ$입니다.
-두 번째 링크의 길이 $0.8\,\mathrm{m}$에 이 각도의 사인을 곱하면 $0.8\sin 75^\circ\approx 0.7727$입니다.
+두 번째 링크의 길이 $0.8\,\mathrm{m}$에 이 각도의 [사인](/lessons/math-basics#trig)을 곱하면 $0.8\sin 75^\circ\approx 0.7727$입니다.
 즉 세 번째 joint가 두 번째 joint보다 약 $0.7727\,\mathrm{m}$ 높습니다. 기호 $\approx$는 두 값이 거의 같다는 뜻입니다.
 
 | 기호                     | 이 수업에서의 뜻                                                                                                   |
@@ -150,7 +150,7 @@ $$
 $T_{ab}$는 좌표계 $\{a\}$에서 본 $\{b\}$의 위치와 방향입니다.
 점의 좌표를 바꿀 때는 아래 첨자를 오른쪽부터 읽습니다.
 예를 들어 $T_{23}T_{34}$에서 먼저 $T_{34}$로 $\{4\}$의 좌표를 $\{3\}$의 좌표로 바꿉니다.
-이어서 $T_{23}$으로 $\{2\}$의 좌표로 바꾸므로 두 행렬의 곱은 $T_{24}$입니다.
+이어서 $T_{23}$으로 $\{2\}$의 좌표로 바꾸므로 두 [행렬](/lessons/math-basics#matrix-columns)의 곱은 $T_{24}$입니다.
 
 각 행렬은 4행 4열입니다. 왼쪽 위 $3\times 3$ 부분의 세 열은 차례로 $\{b\}$의 세 축 방향을 나타냅니다.
 마지막 열의 위 세 수는 $\{b\}$ 원점의 좌표입니다. 점의 세 좌표 아래에 1을 붙여 열로 세우고 이 행렬을 곱하면 마지막 열의 위치도 더해집니다.
@@ -167,7 +167,7 @@ T_{23} = \begin{bmatrix} \cos\theta_3 & -\sin\theta_3 & 0 & L_2 \\ \sin\theta_3 
 T_{34} = \begin{bmatrix} 1 & 0 & 0 & L_3 \\ 0 & 1 & 0 & 0 \\ 0 & 0 & 1 & 0 \\ 0 & 0 & 0 & 1 \end{bmatrix} \tag{4.5}
 $$
 
-**식 읽기** 세 번째 회전은 왼쪽 행렬의 사인과 코사인에 들어갑니다. 오른쪽 행렬의 왼쪽 위가 단위행렬이므로 끝에 이르러 더 돌아가는 각도는 없습니다.
+**식 읽기** 세 번째 회전은 왼쪽 행렬의 사인과 코사인에 들어갑니다. 오른쪽 행렬의 왼쪽 위가 [단위행렬](/lessons/linear-basics#inverse)이므로 끝에 이르러 더 돌아가는 각도는 없습니다.
 
 $T_{34}$는 마지막 링크를 따라 $L_3$만큼 이동하는 상수 행렬입니다.
 나머지 $T_{i-1,i}$는 직전 좌표계 $\{i-1\}$에서 본 $\{i\}$의 자세이고, joint 변수 $\theta_i$ 하나에만 의존합니다.
@@ -211,7 +211,7 @@ $$
 피치는 축을 중심으로 1 rad 돌 때 축 방향으로 나아가는 거리입니다.
 회전 joint는 돌기만 하고 축 방향으로 나아가지 않으므로 피치가 0입니다.
 홈 자세에서 $\{0\}$ 기준으로 표현한 세 축은 다음과 같습니다.
-각 벡터는 각속도 부분 $\omega_i$를 먼저, 선속도 부분 $v_i$를 나중에 씁니다.
+각 벡터는 [각속도](/lessons/physics-basics#rotation) 부분 $\omega_i$를 먼저, [선속도](/lessons/physics-basics#velocity-acceleration) 부분 $v_i$를 나중에 씁니다.
 따라서 $\mathcal{S}_i=(\omega_i,v_i)$의 여섯 수 중 처음 세 수가 회전축의 방향입니다.
 이 팔은 세 축 모두 $\hat{z}$ 방향이므로 세 벡터가 모두 $(0,0,1)$로 시작합니다.
 
@@ -224,11 +224,11 @@ $$
 **식 읽기** 각 묶음의 다섯째 수에 주목하세요. 홈 자세에서 회전축이 원점에서 오른쪽으로 멀어질수록 그 수는 더 큰 음수가 됩니다.
 
 joint $i$의 축 위의 한 점을 $q_i$라고 하면 $v_i = -\omega_i \times q_i$입니다.
-$q_i$는 베이스 원점에서 그 점까지의 벡터입니다. $\times$는 두 벡터의 외적(cross product)이고 앞의 빼기 부호는 결과의 방향을 뒤집습니다.
+$q_i$는 베이스 원점에서 그 점까지의 벡터입니다. $\times$는 두 벡터의 [외적](/lessons/friction-cone#forces-and-wrenches)(cross product)이고 앞의 빼기 부호는 결과의 방향을 뒤집습니다.
 이 팔처럼 $\omega_i=(0,0,1)$이면 $q_i$의 앞 두 성분을 서로 바꾸고, 둘째 성분에 마이너스 부호를 붙인 뒤 셋째 성분을 0으로 두면 $v_i$가 됩니다.
 예를 들어 joint 3의 축은 $q_3 = (L_1+L_2, 0, 0)$을 지나므로 $v_3 = (0, -(L_1+L_2), 0)$입니다.
 
-이 축으로 정기구학을 행렬 지수(matrix exponential)의 곱으로 씁니다.
+이 축으로 정기구학을 [행렬 지수](/lessons/matrix-exponential#exponential-ode)(matrix exponential)의 곱으로 씁니다.
 이것이 지수 곱(product of exponentials, PoE) 공식입니다.
 
 $$
@@ -267,7 +267,7 @@ $$
 위키백과의 [Product of exponentials formula](https://en.wikipedia.org/wiki/Product_of_exponentials_formula) 문서는 이 방법을 Roger W. Brockett이 1984년에 도입했다고 적습니다.
 장점으로는 좌표계를 베이스와 End-effector 두 개만 정한다는 점과 회전 joint와 직동 joint를 같은 방식으로 다룬다는 점을 듭니다.
 이 문서는 교재와 기호가 다릅니다.
-$M$ 자리에 $g_{st}(0)$을, 스크류 축 $\mathcal{S}_i$ 자리에 트위스트(twist) $\xi_i$를 씁니다.
+$M$ 자리에 $g_{st}(0)$을, 스크류 축 $\mathcal{S}_i$ 자리에 [트위스트](/lessons/matrix-exponential#screw-axis)(twist) $\xi_i$를 씁니다.
 
 행렬 지수의 계산 방법은 교재 3장과 [다음 수업](/lessons/matrix-exponential)에서 다룹니다.
 이 수업에서는 결과가 방법 1과 같은지 확인합니다.
@@ -299,7 +299,7 @@ $M$ 자리에 $g_{st}(0)$을, 스크류 축 $\mathcal{S}_i$ 자리에 트위스�
 2. **1초 진행**을 네 번 더 누르세요. 현재 위치가 위 표의 목표 위치 $(1.4595, 1.3763)$ m에 얼마나 가까워졌는지 **남은 거리**를 읽어 보세요.
 3. **표와 그래프로 살펴보기**에서 **전체 101행 보기**를 누르세요. 1.00초 행을 고르면 팔이 그때의 자세로 돌아갑니다. 이때 End-effector의 위치 $(1.2947, 1.5308)$ m와 목표 위치를 비교하세요. 표를 옆으로 밀어 세 joint의 각도도 확인하세요.
 
-정기구학에는 매 순간의 각도를 넣습니다. 목표가 같아도 움직이는 동안에는 각도가 달라집니다. [MuJoCo 수업](/lessons/mujoco-wasm)에서 각도가 바뀌는 과정과 토크를 살펴봅니다.
+정기구학에는 매 순간의 각도를 넣습니다. 목표가 같아도 움직이는 동안에는 각도가 달라집니다. [MuJoCo 수업](/lessons/mujoco-wasm)에서 각도가 바뀌는 과정과 [토크](/lessons/machine-basics#lever-arm)를 살펴봅니다.
 
 ## Babylon.js와 React Three Rapier로 비교하기
 

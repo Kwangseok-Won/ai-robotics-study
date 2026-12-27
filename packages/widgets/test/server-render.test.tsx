@@ -26,6 +26,41 @@ import { SVG_DECIMALS } from "../src/svg-number"
 // These models use none of the Math methods patched below. Importing the
 // whole kinematics package used to count an unrelated Math.tan in friction.ts.
 const ARITHMETIC_SVG = {
+  CalculusBasicsLab: async () => {
+    const { CalculusBasicsLab } = await import("../src/calculus-basics")
+    return function Examples() {
+      return (
+        <>
+          <CalculusBasicsLab />
+          <CalculusBasicsLab mode="area" />
+          <CalculusBasicsLab mode="loss" />
+        </>
+      )
+    }
+  },
+  ProbabilityBasicsLab: async () => {
+    const { ProbabilityBasicsLab } = await import("../src/probability-basics")
+    return function Examples() {
+      return (
+        <>
+          <ProbabilityBasicsLab />
+          <ProbabilityBasicsLab mode="alarm" />
+        </>
+      )
+    }
+  },
+  ControlBasicsLab: async () => {
+    const { ControlBasicsLab } = await import("../src/control-basics")
+    return function Examples() {
+      return (
+        <>
+          <ControlBasicsLab />
+          <ControlBasicsLab mode="force" />
+          <ControlBasicsLab mode="saturation" />
+        </>
+      )
+    }
+  },
   PhysicsBasicsLab: async () =>
     (await import("../src/physics-basics")).PhysicsBasicsLab,
   MlBasicsLab: async () => {
@@ -101,6 +136,8 @@ const ARITHMETIC_SVG = {
 
 /** The widgets that draw SVG, by the names the lessons use. */
 const WIDGETS: Record<string, () => Promise<ComponentType>> = {
+  LinearBasicsLab: async () =>
+    (await import("../src/linear-basics")).LinearBasicsLab,
   MathBasicsLab: async () => (await import("../src/math-basics")).MathBasicsLab,
   MachineBasicsLab: async () =>
     (await import("../src/machine-basics")).MachineBasicsLab,

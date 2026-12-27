@@ -25,8 +25,8 @@ description: 예측에서 똑같이 45 cm 떨어진 두 점 중 하나만 후보
 
 ## 수식과 기호 읽기
 
-먼저 실습에서 두 축의 상관계수(correlation coefficient)를 $\rho=0$으로 맞춘 경우를 봅시다.
-각 축에서 어긋난 양을 그 축의 표준편차(standard deviation)로 나눕니다. 두 값을 각각 제곱해 더하면 마할라노비스 거리(Mahalanobis distance)의 제곱이 됩니다.
+먼저 실습에서 두 축의 [상관계수](/lessons/probability-basics#covariance)(correlation coefficient)를 $\rho=0$으로 맞춘 경우를 봅시다.
+각 축에서 어긋난 양을 그 축의 [표준편차](/lessons/probability-basics#variance)(standard deviation)로 나눕니다. 두 값을 각각 제곱해 더하면 마할라노비스 거리(Mahalanobis distance)의 제곱이 됩니다.
 
 $$
 d^2=\left(\frac{x}{\sigma_x}\right)^2
@@ -71,9 +71,9 @@ $$
 d=\sqrt{r^{\mathsf T}S^{-1}r}.
 $$
 
-**식 읽기** 벡터 $r$이 같은 길이라도 공분산 $S$가 나타내는 분포가 좁은 방향이면 거리가 더 크게 나옵니다.
+**식 읽기** [벡터](/lessons/math-basics#distance-vector) $r$이 같은 길이라도 공분산 $S$가 나타내는 분포가 좁은 방향이면 거리가 더 크게 나옵니다.
 
-$r$은 $x,y$를 위아래로 쓴 열벡터(column vector)입니다. 위첨자 $\mathsf T$는 행과 열을 바꾸는 전치(transpose)이고 $S^{-1}$은 $S$의 역행렬(inverse matrix)입니다.
+$r$은 $x,y$를 위아래로 쓴 열벡터(column vector)입니다. 위첨자 $\mathsf T$는 행과 열을 바꾸는 [전치](/lessons/linear-basics#quadratic-form)(transpose)이고 $S^{-1}$은 $S$의 [역행렬](/lessons/linear-basics#inverse)(inverse matrix)입니다.
 먼저 $S^{-1}r$을 구하고, 그 두 성분에 각각 $x,y$를 곱해 더하면 $d^2$입니다. 이 값의 제곱근을 취하면 $d$입니다.
 
 여기서는 $S$가 대칭이고 모든 방향에서 분산이 양수라고 가정합니다. 이 조건을 **양의 정부호**(positive definite)라고 합니다.
@@ -111,7 +111,7 @@ $$
 
 **식 읽기** 윗줄로 $u$를 먼저 구합니다. 아랫줄에서는 세로 차이에서 $u$로 설명한 몫을 뺀 뒤 0.12로 나눠 $v$를 구합니다.
 
-왼쪽 행렬 $L$의 각 행을 $u,v$와 차례로 곱해 더합니다. 첫째 줄은 $0.4u+0v=x$입니다.
+왼쪽 [행렬](/lessons/math-basics#matrix-columns) $L$의 각 행을 $u,v$와 차례로 곱해 더합니다. 첫째 줄은 $0.4u+0v=x$입니다.
 두 관측 모두 첫째 줄에서 $u=0.4/0.4=1$입니다. 둘째 줄은 $0.16u+0.12v=y$입니다.
 즉, $x$에서 예상한 0.16 m를 $y$에서 빼고 남은 차이를 0.12 m 단위로 잽니다.
 
@@ -144,8 +144,8 @@ A에서는 $d^2=1+1/9\approx1.1111$이고, B에서는 $d^2=1+9=10$입니다.
 ## 95% 타원의 크기는 어떻게 정할까요?
 
 [노트 2쪽 식 (12), (13)](https://vkorotkine.github.io/assets/pdf/notes/mahalanobis_doc.pdf#page=2)의 전제부터 확인합니다.
-올바른 관측 차이가 평균 0, 공분산 $S$인 정규 분포를 따르고 $S$를 정확히 안다고 합시다.
-백색화한 $u,v$는 서로 독립인 표준정규변수입니다. 둘의 제곱을 더한 **제곱 거리** $d^2$는 자유도 2인 카이제곱 분포(chi-square distribution)를 따릅니다.
+올바른 관측 차이가 평균 0, 공분산 $S$인 [정규 분포](/lessons/gaussian-vision#normal-kernel)를 따르고 $S$를 정확히 안다고 합시다.
+백색화한 $u,v$는 서로 독립인 표준정규변수입니다. 둘의 제곱을 더한 **제곱 거리** $d^2$는 [자유도 2인 카이제곱 분포](/lessons/probability-basics#chi-square)(chi-square distribution)를 따릅니다.
 
 [2차원의 누적 확률](https://en.wikipedia.org/w/index.php?title=Mahalanobis_distance&oldid=1366599290#Normal_distributions)은 $t\ge 0$에서 다음과 같습니다.
 
@@ -153,10 +153,10 @@ $$
 \Pr(d^2\le t)=1-\exp(-t/2).
 $$
 
-**식 읽기** 두 차원의 정규 분포에서 경계 밖에 남는 확률은 지수항입니다. 이를 1에서 빼면 타원 안에 드는 확률을 얻습니다.
+**식 읽기** 두 차원의 정규 분포에서 경계 밖에 남는 [확률](/lessons/probability-basics#distribution)은 지수항입니다. 이를 1에서 빼면 타원 안에 드는 확률을 얻습니다.
 
 $t$는 제곱 거리의 상한입니다. 왼쪽은 “제곱 거리가 $t$ 이하일 확률”로 읽습니다.
-$\exp(-t/2)$는 자연상수 $e$를 밑으로 하는 지수 함수 $e^{-t/2}$입니다. 그 값을 다시 지수로 되돌리는 함수가 자연로그 $\ln$입니다.
+$\exp(-t/2)$는 자연상수 $e$를 밑으로 하는 [지수 함수](/lessons/math-basics#exp-log) $e^{-t/2}$입니다. 그 값을 다시 지수로 되돌리는 함수가 자연로그 $\ln$입니다.
 오른쪽이 0.95가 되려면 $t=-2\ln(0.05)\approx5.9915$입니다.
 실습은 $d^2\le 5.9915$인 관측을 후보로 남깁니다. 백색화한 원의 반지름은 $\sqrt{t}\approx2.4477$입니다.
 이렇게 범위를 정해 후보를 거르는 절차를 **게이팅**(gating)이라고 합니다.
@@ -187,7 +187,7 @@ $$
 $P^-$는 보정 전 상태 오차의 공분산입니다. $H$로 상태가 관측에 미치는 영향을 계산하고 센서 잡음의 공분산 $R$을 더합니다.
 $H$의 행 수는 관측 성분 수이고 열 수는 상태 성분 수입니다. $HP^-H^{\mathsf T}$는 상태의 불확실성 때문에 생기는 관측 예측 오차의 공분산입니다.
 따라서 거리 하나만 측정할 때는 상태가 여러 성분이어도 $S$는 분산 한 개입니다.
-확장 칼만 필터에서는 해당 위치에서 관측 함수를 선형으로 근사해 $H$를 구합니다.
+[확장 칼만 필터](/lessons/kalman-filter#ekf-tangent)에서는 해당 위치에서 관측 함수를 선형으로 근사해 $H$를 구합니다.
 이때 $S$로 구한 관측 차이의 제곱 거리를 **NIS**(normalized innovation squared)라고 합니다.
 
 - [칼만 필터의 왼쪽 벽](/lessons/kalman-filter)에서 4 m를 예상하고 3 m를 읽습니다. $S=1+0.25=1.25$ m²이므로 $d^2=(-1)^2/1.25=0.8$입니다.
@@ -200,7 +200,7 @@ $H$의 행 수는 관측 성분 수이고 열 수는 상태 성분 수입니다.
 <details>
 <summary>거리 관측을 반복하면 랜드마크 A의 표준편차가 0이 될까요?</summary>
 
-로봇이 멈춰서 같은 A까지의 거리를 잽니다. SLAM 수업처럼 오른쪽을 양수로 정해 A의 위치에서 로봇의 위치를 뺀 값에 센서 잡음이 더해진다고 봅니다.
+로봇이 멈춰서 같은 A까지의 거리를 잽니다. [SLAM](/lessons/slam#mapping-and-localization) 수업처럼 오른쪽을 양수로 정해 A의 위치에서 로봇의 위치를 뺀 값에 센서 잡음이 더해진다고 봅니다.
 로봇과 A의 처음 위치 오차는 서로 독립인 정규 분포를 따르고 분산은 각각 0.5, 0.25 m²입니다. 센서 잡음은 두 위치 오차와 독립이고 측정할 때마다 서로 독립입니다. 매번 평균이 0이고 분산이 0.25 m²인 정규 분포를 따릅니다. 거리 측정값 $n$개의 평균을 쓰면 잡음의 분산만 $0.25/n$으로 줄어듭니다.
 
 $$
@@ -258,7 +258,7 @@ MuJoCo에서 로봇은 2 m 지점에서 출발해 1초간 직진합니다. 실�
 
 <MujocoExperiment lesson="mahalanobis" />
 
-1. 전진 속력이 1 m/s이면 실제 위치는 3 m입니다. **벽 거리 측정값에 더할 오차**를 1 m로 옮기면 센서는 예측대로 4 m를 보고합니다. NIS는 0이지만 위치 오차가 1 m여서 NEES는 5입니다.
+1. 전진 [속력](/lessons/physics-basics#velocity-acceleration)이 1 m/s이면 실제 위치는 3 m입니다. **벽 거리 측정값에 더할 오차**를 1 m로 옮기면 센서는 예측대로 4 m를 보고합니다. NIS는 0이지만 위치 오차가 1 m여서 NEES는 5입니다.
 2. **예제 값**을 누르고 **전진 속력**을 2 m/s로 바꾸세요. 센서값은 다시 4 m입니다. 이번에는 실제 위치도 4 m이므로 두 값이 모두 0입니다. 두 번의 NIS만 보고 두 경우를 구별할 수 있을까요?
 3. **예제 값**을 누른 뒤 **표와 그래프로 살펴보기**를 여세요. **전체 9행 보기**를 누르고 NIS와 NEES를 번갈아 오름차순으로 정렬하세요. 측정값에 1 m를 더할 때 NIS가 가장 작고, 0.25 m를 뺄 때 NEES가 가장 작습니다.
 
@@ -310,7 +310,7 @@ $k=2$, $N=200$이면 자유도 400인 분포의 2.5%와 97.5% 분위수를 각�
 **Python 코드**를 펼쳐 **실행**을 누르세요. **편집**을 누르면 값을 바꿔 다시 실행할 수 있습니다.
 상관계수 `rho`를 `0.8`에서 `-0.8`로 바꿔 보세요. A와 B의 제곱 거리가 서로 바뀌면서 95% 타원 안에 남는 후보도 A에서 B로 바뀝니다.
 
-NumPy의 `np.linalg.solve`로 연립방정식을 풀고 오차 벡터와 해의 내적 `delta @ scaled`로 거리의 제곱을 구합니다.
+NumPy의 `np.linalg.solve`로 [연립방정식](/lessons/linear-basics#linear-system)을 풀고 오차 벡터와 해의 내적 `delta @ scaled`로 거리의 제곱을 구합니다.
 
 ```python title="content/lessons/code/mahalanobis.py"
 # Change the correlation to see which observation passes the 95% gate.

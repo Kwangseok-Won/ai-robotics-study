@@ -1,0 +1,11 @@
+degrees = 30;
+a = degrees * %pi / 180;
+c = cos(a);
+s = sin(a);
+A = [c, s; c, -s];
+b = A * [2; 1] + [0.1; -0.1];
+point = pinv(A) * b;
+weights = diag(A' * A);
+mprintf("Readings = %.3f %.3f\n", b(1), b(2));
+mprintf("Estimate = %.3f %.3f\n", point(1), point(2));
+mprintf("Weights = %.3f %.3f\n", weights(1), weights(2));

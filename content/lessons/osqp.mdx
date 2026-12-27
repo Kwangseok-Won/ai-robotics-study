@@ -6,7 +6,7 @@ description: 로봇 팔이 한 번에 1.5°만 움직일 수 있습니다. 두 �
 
 # OSQP는 두 번째 명령을 왜 바꿀까요?
 
-로봇 팔의 회전 joint가 목표보다 4° 더 돌아가 있습니다. [LQR과 MPC 수업](/lessons/lqr-mpc#matched-terminal-cost)에서 세운 계획은 첫 1초에 $-2°$, 다음 1초에 $-1°$만큼 움직이는 것입니다. 그런데 모터가 1초에 **1.5°까지만** 움직일 수 있습니다.
+로봇 팔의 [회전 joint](/lessons/machine-basics#joints)가 목표보다 4° 더 돌아가 있습니다. [LQR과 MPC 수업](/lessons/lqr-mpc#matched-terminal-cost)에서 세운 계획은 첫 1초에 $-2°$, 다음 1초에 $-1°$만큼 움직이는 것입니다. 그런데 모터가 1초에 **1.5°까지만** 움직일 수 있습니다.
 
 첫 명령을 $-1.5°$로 줄였습니다. **두 번째 명령은 이미 한도 안에 있으니 그대로 써도 될까요?** 움직일 수는 있습니다. 다만 첫 1초 뒤에 예상보다 0.5°가 더 남습니다. 두 번째 명령을 $-1.25°$로 바꾸면 이 중 절반을 더 만회할 수 있습니다. 왜 절반인지 그림과 식으로 확인해 봅시다.
 
@@ -23,7 +23,7 @@ description: 로봇 팔이 한 번에 1.5°만 움직일 수 있습니다. 두 �
 
 ## 두 번째 명령을 다시 계산하기
 
-목표 각도는 일정합니다. [Modern Robotics 414쪽 식 (11.12)](https://hades.mech.northwestern.edu/images/7/7f/MR.pdf#page=432)는 목표에서 현재 각도를 뺀 $\theta_e$에 비례해 각속도를 정합니다. 현재 각도가 목표보다 4° 크면 $\theta_e=-4°$이므로 음의 방향으로 움직입니다. 여기서는 **현재 각도에서 목표를 뺀** $e=-\theta_e$를 기록합니다. [공식 영상](https://modernrobotics.northwestern.edu/nu-gm-book-resource/11-3-motion-control-with-velocity-inputs-part-1-of-3/)처럼 우선 모터가 속도 명령을 즉시 따른다고 가정합니다.
+목표 각도는 일정합니다. [Modern Robotics 414쪽 식 (11.12)](https://hades.mech.northwestern.edu/images/7/7f/MR.pdf#page=432)는 목표에서 현재 각도를 뺀 $\theta_e$에 비례해 [각속도](/lessons/physics-basics#rotation)를 정합니다. 현재 각도가 목표보다 4° 크면 $\theta_e=-4°$이므로 음의 방향으로 움직입니다. 여기서는 **현재 각도에서 목표를 뺀** $e=-\theta_e$를 기록합니다. [공식 영상](https://modernrobotics.northwestern.edu/nu-gm-book-resource/11-3-motion-control-with-velocity-inputs-part-1-of-3/)처럼 우선 모터가 [속도](/lessons/physics-basics#velocity-acceleration) 명령을 즉시 따른다고 가정합니다.
 
 <ControlSourceFigure id="decay" />
 
@@ -107,14 +107,14 @@ P=\begin{bmatrix}10&4\\4&8\end{bmatrix},
 \qquad q=\begin{bmatrix}24\\16\end{bmatrix}.
 $$
 
-**식 읽기** 행렬 $P$의 대각선 밖 두 칸은 두 명령이 함께 들어가는 항을 만듭니다. 벡터 $q$는 명령에 한 번씩만 곱합니다.
+**식 읽기** [행렬](/lessons/math-basics#matrix-columns) $P$의 대각선 밖 두 칸은 두 명령이 함께 들어가는 항을 만듭니다. [벡터](/lessons/math-basics#distance-vector) $q$는 명령에 한 번씩만 곱합니다.
 
-왜 첫 칸이 5의 두 배일까요? 비용 앞의 $\tfrac12$로 나뉘기 때문입니다. 반면 $4ab$는 대칭인 두 칸에서 한 번씩 나오므로 각 칸에 4를 넣습니다. $P$의 첫 대각 원소가 10이고 행렬식이 $80-16=64$로 둘 다 양수입니다. 이 대칭행렬은 **양의 정부호**입니다. 그릇이 모든 방향으로 위로 휘어 있어 허용되는 계획이 있으면 그 안에서 최적점은 하나입니다.
+왜 첫 칸이 5의 두 배일까요? 비용 앞의 $\tfrac12$로 나뉘기 때문입니다. 반면 $4ab$는 대칭인 두 칸에서 한 번씩 나오므로 각 칸에 4를 넣습니다. $P$의 첫 대각 원소가 10이고 [행렬식](/lessons/linear-basics#inverse)이 $80-16=64$로 둘 다 양수입니다. 이 [대칭행렬](/lessons/linear-basics#quadratic-form)은 **양의 정부호**입니다. 그릇이 모든 방향으로 위로 휘어 있어 허용되는 계획이 있으면 그 안에서 최적점은 하나입니다.
 
 - **끝 오차에 비용**을 고르면 $A=I$입니다. $Ax$의 두 행은 각각 $a,b$입니다. 두 값 모두 하한 $-U$와 상한 $U$ 사이에 둡니다.
 - **끝 오차 0° 필수**를 고르면 $A$에 행 $[1\;\;1]$을 추가합니다. 이 행의 하한과 상한을 모두 $-4$로 정하면 $a+b=-4$가 됩니다. 평면도의 붉은 점선입니다.
 
-[논문 부록 A.3의 식 (36)](https://web.stanford.edu/~boyd/papers/pdf/osqp.pdf#page=29)은 여러 시각의 상태와 입력을 함께 구합니다. 이 수업에서는 다음 상태에 $4+a$와 $4+a+b$를 미리 대입해 변수 두 개만 남겼습니다. 가중치도 직접 계산하기 쉽게 정했습니다. 논문 실험에서는 마지막 상태의 가중치를 [Riccati 방정식](/lessons/riccati)으로 구합니다.
+[논문 부록 A.3의 식 (36)](https://web.stanford.edu/~boyd/papers/pdf/osqp.pdf#page=29)은 여러 시각의 [상태와 입력](/lessons/control-basics#state)을 함께 구합니다. 이 수업에서는 다음 상태에 $4+a$와 $4+a+b$를 미리 대입해 변수 두 개만 남겼습니다. 가중치도 직접 계산하기 쉽게 정했습니다. 논문 실험에서는 마지막 상태의 가중치를 [Riccati 방정식](/lessons/riccati)으로 구합니다.
 
 ## 한 단계씩 따라가는 ADMM
 
@@ -122,7 +122,7 @@ OSQP는 **ADMM**(Alternating Direction Method of Multipliers)으로 비용과 �
 
 아래는 [최종본 645쪽 알고리즘 1](https://web.stanford.edu/~boyd/papers/pdf/osqp.pdf#page=9)과 [arXiv판 8쪽](https://arxiv.org/pdf/1711.08013v4#page=8)을 두 입력에 적용한 과정입니다. 브라우저에서는 내부 계산을 볼 수 있도록 $\alpha=1$, $\sigma=1$, $\rho=4$로 고정해 직접 구현했습니다. 처음에는 $x,z,y$를 모두 0으로 둡니다. 위첨자 $+$는 이번 단계에서 새로 얻은 값입니다.
 
-**① 후보를 구합니다.** [식 (24) 아래의 소거 과정](https://web.stanford.edu/~boyd/papers/pdf/osqp.pdf#page=8)을 따라 왼쪽의 행렬을 $K$라고 부릅니다. 아래 연립방정식을 풀면 두 입력을 한꺼번에 얻습니다.
+**① 후보를 구합니다.** [식 (24) 아래의 소거 과정](https://web.stanford.edu/~boyd/papers/pdf/osqp.pdf#page=8)을 따라 왼쪽의 행렬을 $K$라고 부릅니다. 아래 [연립방정식](/lessons/linear-basics#linear-system)을 풀면 두 입력을 한꺼번에 얻습니다.
 
 $$
 \begin{aligned}
@@ -158,7 +158,7 @@ $$
 
 ### 두 잔차를 함께 보는 이유
 
-[641쪽 식 (7), (8)](https://web.stanford.edu/~boyd/papers/pdf/osqp.pdf#page=5)은 두 가지 차이를 잽니다. 실습에는 각각 절댓값이 가장 큰 성분의 크기인 무한대 노름을 표시합니다.
+[641쪽 식 (7), (8)](https://web.stanford.edu/~boyd/papers/pdf/osqp.pdf#page=5)은 두 가지 차이를 잽니다. 실습에는 각각 절댓값이 가장 큰 성분의 크기인 무한대 [노름](/lessons/norm-softmax#vector-norms)을 표시합니다.
 
 - **원시 잔차(primal residual)** $\lVert Ax-z\rVert_\infty$는 후보에서 계산한 값과 제약에 맞춘 값의 차이입니다. 1회에는 0이지만 2회에는 약 0.299입니다.
 - **쌍대 잔차(dual residual)** $\lVert Px+q+A^\top y\rVert_\infty$는 비용의 기울기와 한도에서 받는 보정이 얼마나 균형을 이루는지 알려 줍니다. 1회에 약 6.93이므로 원시 잔차만 보고 멈추면 너무 이릅니다.
@@ -223,11 +223,11 @@ $$
 - **반복을 어디서 시작할까요?** 직전 해를 출발점으로 쓰는 방법을 **warm start**라고 합니다. 다음 해가 가까이 있으면 반복 횟수가 줄어들 수 있습니다.
 - **계산을 어디까지 다시 준비할까요?** 앞의 예제에서 오차만 바꾸면 연립방정식의 우변이 바뀌어도 왼쪽 행렬 $K$는 그대로입니다. $K$를 풀기 쉬운 꼴로 분해한 결과를 다시 쓸 수 있습니다. 그러면 반복 횟수가 비슷해도 준비 시간이 줄어듭니다.
 
-**반복 횟수가 거의 같아도 세 배쯤 빠를 수 있을까요?** [논문 8.4절의 MPC 실험](https://web.stanford.edu/~boyd/papers/pdf/osqp.pdf#page=25)은 매번 10구간을 내다보고 첫 입력만 적용하는 과정을 100번 반복했습니다. 아래 그림은 [663쪽 표 7](https://web.stanford.edu/~boyd/papers/pdf/osqp.pdf#page=27)의 MPC 네 행을 새로 그린 것입니다. ‘재사용’은 위 두 방법을 함께 썼다는 뜻입니다. 시간은 초에서 밀리초로 바꿨습니다. 앞의 두 구간 실습을 실행한 시간과 구분하세요.
+**반복 횟수가 거의 같아도 세 배쯤 빠를 수 있을까요?** [논문 8.4절의 MPC 실험](https://web.stanford.edu/~boyd/papers/pdf/osqp.pdf#page=25)은 매번 10구간을 내다보고 첫 입력만 적용하는 과정을 100번 반복했습니다. 아래 그림은 [663쪽 표 7](https://web.stanford.edu/~boyd/papers/pdf/osqp.pdf#page=27)의 [MPC](/lessons/lqr-mpc#prediction-horizon) 네 행을 새로 그린 것입니다. ‘재사용’은 위 두 방법을 함께 썼다는 뜻입니다. 시간은 초에서 밀리초로 바꿨습니다. 앞의 두 구간 실습을 실행한 시간과 구분하세요.
 
 <OsqpReuse />
 
-1. **80개**에서 두 막대의 길이를 비교하세요. 반복은 평균 32.00회에서 31.75회로 0.25회만 줄었습니다. 계산 시간은 67 ms에서 22 ms로 줄었습니다. 논문이 보고한 시간 개선 배수는 3.079배입니다. [653쪽 7절](https://web.stanford.edu/~boyd/papers/pdf/osqp.pdf#page=17)에 따르면 행렬 분해를 다시 쓰는 호출에서는 준비 시간을 또 들이지 않습니다.
+1. **80개**에서 두 막대의 길이를 비교하세요. 반복은 [평균](/lessons/probability-basics#variance) 32.00회에서 31.75회로 0.25회만 줄었습니다. 계산 시간은 67 ms에서 22 ms로 줄었습니다. 논문이 보고한 시간 개선 배수는 3.079배입니다. [653쪽 7절](https://web.stanford.edu/~boyd/papers/pdf/osqp.pdf#page=17)에 따르면 행렬 분해를 다시 쓰는 호출에서는 준비 시간을 또 들이지 않습니다.
 2. **20개**로 바꿔 보세요. 이번에는 반복도 89.50회에서 32.75회로 크게 줄었습니다. 표시된 시간을 나누면 $7/2=3.5$인데, 왜 그림에는 4.021배라고 나올까요? 표에 실린 시간은 소수 셋째 자리까지 초 단위로 반올림한 값입니다. 반올림한 두 수만으로는 원래의 비율을 정확히 복원할 수 없습니다. 그래서 배수는 표의 별도 열에서 읽었습니다.
 
 <details>
@@ -246,7 +246,7 @@ $$
 
 [Stellato 외의 논문](https://arxiv.org/abs/1711.08013)에 실린 다섯 그림은 여러 솔버(solver)의 성능을 비교합니다. 아래 SVG는 [arXiv v4 PDF](https://arxiv.org/pdf/1711.08013v4#page=29)의 점과 선에서 읽은 **근삿값**으로 새로 그렸습니다. 그림 1, 2는 문제 크기별로 점을 모아 중앙값을 계산했고, 그림 3, 4, 5는 일곱 배수에서 곡선의 높이를 읽었습니다. [그림 수치 추출 코드](https://github.com/Kwangseok-Won/ai-robotics-study/blob/main/tools/osqp/figures.py)에서 계산을 확인할 수 있습니다.
 
-제어기가 10 ms마다 명령을 바꾼다면, 한 주기 안에 최적화도 끝낼 수 있을까요? **계산 시간**에서 제어 문제를 고르고 두 행렬 $P$와 $A$에서 0이 아닌 원소 수를 합한 $N$을 바꿔 보세요. 각 구간의 중앙값은 시간을 작은 순서로 놓았을 때 가운데에 있는 값입니다. 10 ms보다 작아도 일부 문제는 더 오래 걸릴 수 있습니다.
+[제어기](/lessons/control-basics#feedback)가 10 ms마다 명령을 바꾼다면, 한 주기 안에 최적화도 끝낼 수 있을까요? **계산 시간**에서 제어 문제를 고르고 두 행렬 $P$와 $A$에서 0이 아닌 원소 수를 합한 $N$을 바꿔 보세요. 각 구간의 중앙값은 시간을 작은 순서로 놓았을 때 가운데에 있는 값입니다. 10 ms보다 작아도 일부 문제는 더 오래 걸릴 수 있습니다.
 
 <OsqpBenchmarks />
 
