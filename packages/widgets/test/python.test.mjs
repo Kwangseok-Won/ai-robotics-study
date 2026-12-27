@@ -342,6 +342,32 @@ it.each([
     "Newton = 53.130 deg",
     "Choose a closer initial angle",
   ],
+  ["tf-frames", "delay = 0.5", "Displayed x = 5.00 m", "Displayed x = 4.50 m"],
+  [
+    "hand-eye-calibration",
+    "candidate = pose(I, [1, 0, 0])",
+    "Gap = 0.0000\nGap = 1.4142",
+    "Gap = 0.0000\nGap = 0.0000",
+  ],
+  [
+    "denavit-hartenberg",
+    "phi_deg = 0",
+    "Marker = 2.0000 -1.0000 1.0000",
+    "Marker = 3.0000 -1.0000 0.0000",
+  ],
+  ["adjoint", "rate = 1.0", "Power = 4.0 4.0 W", "Power = 2.0 2.0 W"],
+  [
+    "projective-transforms",
+    "scale = 2.0",
+    "Depth = 6.4 m\nPixel = 210.0 240.0",
+    "Depth = 12.8 m\nPixel = 210.0 240.0",
+  ],
+  [
+    "projective-transforms",
+    "sine = 0.0",
+    "Far width = 100.0 px",
+    "Far width = 160.0 px",
+  ],
   [
     "homogeneous-transforms",
     "p_sb = np.array([0, 0, 0])",

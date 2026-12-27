@@ -83,7 +83,7 @@ $$
 
 **식 읽기** 가로는 100화소가 1 m입니다. 세로는 영상 아래로 갈수록 화소 번호가 커지므로 700에서 빼서 위쪽을 양수로 바꿉니다.
 
-카트 중심은 두 모서리의 [평균](/lessons/probability-basics#variance)인 $(450,150)$ px입니다. 지도에서는 $(4.5,5.5)$ m입니다. 이 식을 비스듬히 촬영한 실제 사진에 그대로 쓰면 위치가 어긋납니다. [로봇 비전](/lessons/robot-vision)에서처럼 카메라의 위치와 방향, 물체가 놓인 평면을 알아야 합니다.
+카트 중심은 두 모서리의 [평균](/lessons/probability-basics#variance)인 $(450,150)$ px입니다. 지도에서는 $(4.5,5.5)$ m입니다. 이 식을 비스듬히 촬영한 실제 사진에 그대로 쓰면 위치가 어긋납니다. [로봇 비전](/lessons/robot-vision)에서처럼 카메라의 위치와 방향, 물체가 놓인 평면을 알아야 합니다. [평면을 사진에 옮기는 변환](/lessons/projective-transforms#homography)에는 깊이에 따른 확대와 축소도 들어갑니다.
 
 [원점](/lessons/math-basics#point-offset)이 $(0,0)$이고 회전이 없는 지도에서 칸의 중심은 다음과 같습니다.
 
@@ -119,7 +119,7 @@ $$
 
 <TextbookFigure number="10.11" />
 
-로봇이 동쪽을 보는 출발점에서 카트는 앞으로 3 m, 왼쪽으로 1 m 떨어져 있습니다. 이 위치를 모의 레이더 메시지에 담을 때는 [극좌표](/lessons/polar-coordinates)를 씁니다. 먼저 [직각삼각형](/lessons/math-basics#distance-vector)의 빗변을 구하면 카트까지의 직선거리가 나옵니다.
+카트를 [지도에서 로봇 기준으로 역변환](/lessons/homogeneous-transforms#inverse)합니다. 로봇이 동쪽을 보므로 축은 그대로입니다. 카트의 $(4.5,5.5)$에서 출발점 $(1.5,4.5)$를 빼면 앞으로 3 m, 왼쪽으로 1 m입니다. 이 위치를 모의 레이더 메시지에 담을 때는 [극좌표](/lessons/polar-coordinates)를 씁니다. 먼저 [직각삼각형](/lessons/math-basics#distance-vector)의 빗변을 구하면 카트까지의 직선거리가 나옵니다.
 
 $$
 D=\sqrt{3^2+1^2}\approx3.162\ \mathrm m.
@@ -200,7 +200,7 @@ export ROS_DOMAIN_ID=73 ROS_AUTOMATIC_DISCOVERY_RANGE=LOCALHOST
 cd /mnt/c/opt/hermes/study/tools/opennav/ros
 ```
 
-**첫 터미널**에서 가상 지도를 불러옵니다. 고정 변환 `map → base_link`로 로봇을 (1.5, 4.5) m에 놓습니다. 컴퓨터 시계를 사용하며 Gazebo와 `/clock`은 필요 없습니다.
+**첫 터미널**에서 가상 지도를 불러옵니다. [고정 변환](/lessons/tf-frames#tf-static) `map → base_link`로 로봇을 (1.5, 4.5) m에 놓습니다. [동차변환행렬의 마지막 열](/lessons/homogeneous-transforms#extra-row)에 이 위치를 넣으면 로봇 앞 3 m, 왼쪽 1 m인 점이 지도에서 카트 중심 $(4.5,5.5)$로 돌아옵니다. 컴퓨터 시계를 사용하며 Gazebo와 `/clock`은 필요 없습니다.
 
 ```bash
 ros2 launch "$PWD/plan.launch.py"
@@ -265,13 +265,13 @@ ros2 param set /warehouse_perception shelf_only false
 
 - **점**. PCL로 `warehouse.pcd`에서 높이가 0.2 m를 넘는 점을 고르고 Perception PCL의 `pcl_conversions`로 `PointCloud2`에 담습니다. 한 줄에 모든 점을 넣어 `width`가 점 수입니다. 처음에는 28이고 `shelf_only`를 켜서 1 m를 넘는 점만 남기면 24입니다. 카트의 네 점이 빠집니다.
 - **상자**. `vision_msgs`의 `Detection2DArray`에는 `annotations.xml`에서 읽은 수동 표시를 담습니다. 카트 상자의 중심은 (450, 150) 픽셀입니다. `score`의 1은 수동 표시에 부여한 값입니다. 이 예제에서는 3차원 자세를 추정하지 않습니다.
-- **모의 레이더**. 카트 중심은 지도에서 (4.5, 5.5) m입니다. 정지한 로봇에서 앞쪽으로 3 m, 왼쪽으로 1 m이므로 `radar_msgs`의 `RadarScan`에는 거리 약 3.162 m와 방위각 약 0.322 rad가 들어갑니다. 두 물체가 정지한 평면 예시라서 고도각과 도플러 속도가 0입니다. 신호 세기에도 임시로 0을 넣습니다. 선반만 남기면 상자가 하나로 줄고 레이더의 카트 반사점 목록은 비게 됩니다.
+- **모의 레이더**. 카트 중심은 지도에서 (4.5, 5.5) m입니다. [정지한 로봇 기준으로 읽으면](/lessons/homogeneous-transforms#inverse) 앞쪽으로 3 m, 왼쪽으로 1 m이므로 `radar_msgs`의 `RadarScan`에는 거리 약 3.162 m와 방위각 약 0.322 rad가 들어갑니다. 두 물체가 정지한 평면 예시라서 고도각과 도플러 속도가 0입니다. 신호 세기에도 임시로 0을 넣습니다. 선반만 남기면 상자가 하나로 줄고 레이더의 카트 반사점 목록은 비게 됩니다.
 
 Perception Open3D의 `open3d_conversions`까지 별도로 빌드해 환경에 등록했다면 위 `colcon build` 명령 끝에 `--cmake-args -DWITH_OPEN3D=ON`을 붙입니다. 시작할 때 같은 `PointCloud2`를 Open3D로 변환해 점 28개와 최대 높이 1.50 m를 대조할 수 있습니다.
 
 ### 이동 기록이 없을 때 지도 만들기
 
-경로계획 서버와 관측 노드를 먼저 종료하세요. 두 예제가 동시에 로봇 위치를 보내면 기준 좌표가 서로 충돌합니다. [가상 센서 실행 순서](https://github.com/Kwangseok-Won/ai-robotics-study/tree/main/tools/opennav/ros)에 따라 컴퓨터 시계를 사용해 EKF와 SLAM Toolbox를 켠 다음 `ros` 폴더에서 `python3 synthetic.py`를 실행합니다.
+경로계획 서버와 관측 노드를 먼저 종료하세요. 두 예제가 동시에 로봇 위치를 보내면 기준 좌표가 서로 충돌합니다. 움직이는 로봇이 잰 점은 [측정한 시각의 자세](/lessons/tf-frames#tf-time)로 지도에 옮겨야 합니다. [가상 센서 실행 순서](https://github.com/Kwangseok-Won/ai-robotics-study/tree/main/tools/opennav/ros)에 따라 컴퓨터 시계를 사용해 EKF와 SLAM Toolbox를 켠 다음 `ros` 폴더에서 `python3 synthetic.py`를 실행합니다.
 
 가상 로봇은 4초간 정지한 뒤 10초 동안 매초 0.15 m씩 직진해 총 1.5 m를 이동합니다. 카트를 뺀 창고에서 정면의 선반까지 잰 거리는 2.5 m에서 1 m로 줄어듭니다. [확장 칼만 필터(EKF)](/lessons/kalman-filter)는 바퀴의 전진 속도와 관성 센서의 [회전 속도](/lessons/physics-basics#rotation)를 결합합니다. [SLAM Toolbox](/lessons/slam)는 이 이동 기록과 여러 시점의 레이저 스캔을 맞춰 지도를 만듭니다. 이때 시작점을 기준으로 추정한 좌표는 제공한 정적 지도의 절대 좌표와 다를 수 있습니다.
 

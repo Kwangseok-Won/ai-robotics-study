@@ -1,0 +1,19 @@
+% Reconstruct the hand motion, then estimate the offset with R_X fixed at I.
+I = eye(3);
+Ry = [0 0 1; 0 1 0; -1 0 0];
+Rz = [0 -1 0; 1 0 0; 0 0 1];
+A1 = [Ry [0; 1; 0]; 0 0 0 1];
+A2 = [Rz [0; 0; 0]; 0 0 0 1];
+X = [I [1; 0; 0]; 0 0 0 1];
+B1 = inv(X) * A1 * X;
+B2 = [Rz [-1; 1; 0]; 0 0 0 1];
+printf("B1 offset = %g %g %g\n", B1(1:3,4)');
+candidate = [I [1; 1; 0]; 0 0 0 1];
+printf("Gap = %.4f\n", norm(A1*candidate - candidate*B1, "fro"));
+printf("Gap = %.4f\n", norm(A2*candidate - candidate*B2, "fro"));
+C = [Ry-I; Rz-I];
+rhs = [B1(1:3,4)-A1(1:3,4); B2(1:3,4)-A2(1:3,4)];
+p = C \ rhs;
+p(abs(p)<1e-10) = 0;
+printf("Ranks = %d %d\n", rank(Ry-I), rank(C));
+printf("Fit = %.4f %.4f %.4f\n", p');

@@ -79,6 +79,11 @@ import {
 } from "@workspace/widgets/ode-conditions"
 import { FirstOrderOdeLab } from "@workspace/widgets/first-order-ode"
 import { OdeSystemsLab } from "@workspace/widgets/ode-systems"
+import { AdjointLab } from "@workspace/widgets/adjoint-lab"
+import { DhLab } from "@workspace/widgets/dh-lab"
+import { HandEyeLab } from "@workspace/widgets/hand-eye-lab"
+import { ProjectiveLab } from "@workspace/widgets/projective-lab"
+import { TfLab } from "@workspace/widgets/tf-lab"
 import { HomogeneousLab } from "@workspace/widgets/homogeneous-lab"
 import { PivotSquare } from "@workspace/widgets/pivot-square"
 import { FrameChain } from "@workspace/widgets/frame-chain"
@@ -444,6 +449,31 @@ export const mdxComponents: MDXComponents = {
   OdeSystemsLab: () => (
     <div className="not-prose">
       <OdeSystemsLab />
+    </div>
+  ),
+  AdjointLab: () => (
+    <div className="not-prose">
+      <AdjointLab />
+    </div>
+  ),
+  DhLab: () => (
+    <div className="not-prose">
+      <DhLab />
+    </div>
+  ),
+  HandEyeLab: () => (
+    <div className="not-prose">
+      <HandEyeLab />
+    </div>
+  ),
+  ProjectiveLab: () => (
+    <div className="not-prose">
+      <ProjectiveLab />
+    </div>
+  ),
+  TfLab: (props: { tree?: boolean }) => (
+    <div className="not-prose">
+      <TfLab {...props} />
     </div>
   ),
   HomogeneousLab: () => (

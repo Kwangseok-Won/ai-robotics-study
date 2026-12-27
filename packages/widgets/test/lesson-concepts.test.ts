@@ -17,13 +17,19 @@ const primers = Object.keys(
 // search-index.test checks that every fragment exists. Here the links must be
 // useful in context. A list of related readings, a symbol table or a code
 // example alone must not count as an explanation in the body of the lesson.
-function inlineConcepts(file: string) {
+function readLinks(file: string) {
   const { content } = matter(readFileSync(new URL(file, lessons), "utf8"))
-  const tree = parser.parse(
-    content.split(/^## (?:이어서 |참고 자료|관련 수업|확인 문제)/m)[0]!
+  const tree = parser.parse(content)
+  const articleEnd = content.search(
+    /^## (?:이어서 |참고 자료|관련 수업|확인 문제)/m
   )
+  const urls: string[] = []
+  visit(tree, "link", ({ url }) => {
+    urls.push(url)
+  })
   const links = new Set<string>()
   visit(tree, "paragraph", (p) => {
+    if (articleEnd >= 0 && (p.position?.start.offset ?? 0) >= articleEnd) return
     visit(p, "link", (link) => {
       const match = /^\/lessons\/([a-z0-9-]+)#([a-z0-9-]+)$/.exec(link.url)
       if (!match || !primers.includes(match[1]!) || file === match[1] + ".mdx")
@@ -35,11 +41,12 @@ function inlineConcepts(file: string) {
       links.add(match[1] + "#" + match[2])
     })
   })
-  return links
+  return { file, links, urls }
 }
-const pages = readdirSync(lessons)
-  .filter((file) => file.endsWith(".mdx"))
-  .map((file) => ({ file, links: inlineConcepts(file) }))
+const allPages = readdirSync(lessons)
+  .filter((file) => /\.mdx?$/.test(file))
+  .map(readLinks)
+const pages = allPages.filter(({ file }) => file.endsWith(".mdx"))
 it.each(pages)("explains prerequisites inline in $file", ({ links }) => {
   expect(links.size).toBeGreaterThan(0)
 })
@@ -75,4 +82,51 @@ it("keeps the audited differential-equation explanations in lesson prose", () =>
     }
   }
   expect(reviewed).toEqual(new Set(pages.map(({ file }) => file.slice(0, -4))))
+})
+
+// A page can discuss a transform without naming it (for example the origin of
+// a laser scan). Preserve the links chosen during the manual review and make
+// additions to the curriculum visible in the same checklist.
+it("keeps the homogeneous transform audit aligned with every lesson and guide", () => {
+  const audit = readFileSync(
+    new URL("../../tools/lessons/concepts/homogeneous-transforms.md", lessons),
+    "utf8"
+  )
+  const reviewed = new Set<string>()
+  const primer = "/lessons/homogeneous-transforms"
+  const applications = new Set<string>()
+  const fromPrimer = new Set<string>()
+  for (const line of audit.split("\n")) {
+    const file = line.match(
+      /^\|\s*\[[\w-]+\]\(\.\.\/\.\.\/\.\.\/content\/lessons\/([\w-]+\.mdx?)\)/
+    )?.[1]
+    if (!file) continue
+    expect(reviewed.has(file), file).toBe(false)
+    reviewed.add(file)
+    const columns = line.split("|").map((column) => column.trim())
+    if (columns[2] === "추가") applications.add(file)
+    const page = allPages.find((candidate) => candidate.file === file)
+    expect(page, file).toBeDefined()
+    const actual: string[] = []
+    for (const url of page!.urls) {
+      if (file === "homogeneous-transforms.mdx") {
+        const target = url.match(/^\/lessons\/([\w-]+)#[\w-]+$/)?.[1]
+        if (target) fromPrimer.add(target + ".mdx")
+      }
+      if (url === primer || url.startsWith(primer + "#")) {
+        const anchor = url.slice(primer.length)
+        expect(anchor, file).toMatch(/^#[a-z0-9-]+$/)
+        actual.push(anchor)
+      }
+    }
+    expect(actual.length, file).toBe(Number(columns[4]))
+    expect(new Set(actual), file).toEqual(
+      new Set(columns[5]?.match(/#[a-z0-9-]+/g) ?? [])
+    )
+    if (["본문", "추가", "안내"].includes(columns[2]!)) {
+      expect(actual.length, file).toBeGreaterThan(0)
+    }
+  }
+  expect(reviewed).toEqual(new Set(allPages.map(({ file }) => file)))
+  for (const file of applications) expect(fromPrimer).toContain(file)
 })

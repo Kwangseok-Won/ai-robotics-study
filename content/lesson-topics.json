@@ -41,6 +41,7 @@
       "sensor-angles": "역삼각함수 · 기울기 오차",
       "small-rotations": "자이로 · 작은 각도 근사 · 오차",
       "matrix-exponential": "회전축 · 지수 좌표 · 강체 변환",
+      "adjoint": "트위스트 · 렌치 · 수반 표현 · 일률",
       "non-euclidean": "곡률 · 측지선 · 평행선",
       "great-circle": "위도와 경도 · 대권 거리 · 방위각"
     }
@@ -50,6 +51,7 @@
     "lessons": {
       "modern-robotics-course": "PX100 · 자유도 · 자세 · 정기구학 · 속도 · 역기구학",
       "homogeneous-transforms": "점과 변위 · 회전과 이동 순서 · 합성 · 역변환",
+      "denavit-hartenberg": "DH 파라미터 · 링크의 네 값 · 축의 순서",
       "forward-kinematics-3r": "링크 길이 · 누적 각도 · 손끝 위치",
       "arm-triangles": "코사인 법칙 · 역기구학의 두 해",
       "configuration-space-topology": "자유도 · 원과 토러스 · 연결성",
@@ -81,6 +83,8 @@
     "label": "로봇 비전과 학습",
     "lessons": {
       "robot-vision": "핀홀 카메라 · 투영 · 카메라 행렬",
+      "hand-eye-calibration": "손과 카메라 · 장착 자세 · AX = XB",
+      "projective-transforms": "평면 호모그래피 · 원근 투영 · 닮음 변환",
       "fisheye-lens": "시야각 · 어안 투영 · 왜곡",
       "gaussian-vision": "정규 분포 · 흐림 필터 · 피라미드",
       "yolo-robot-arm": "경계 상자 · 깊이 · RRRP 로봇 팔",
@@ -117,7 +121,8 @@
       "mujoco-wasm": "WebAssembly · PD 제어 · 궤적",
       "robot-digital-twin": "현장 좌표 · 지구 좌표 · 디지털 트윈",
       "ros2-names": "토픽 · 네임스페이스 · 이름 변경",
-      "rviz-gazebo": "센서 시뮬레이션 · 좌표계 · TF"
+      "rviz-gazebo": "센서 시뮬레이션 · 좌표계 · TF",
+      "tf-frames": "TF 트리 · 측정 시각 · 쿼터니언"
     }
   },
   {

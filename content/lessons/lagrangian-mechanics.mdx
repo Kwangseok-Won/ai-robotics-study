@@ -236,6 +236,8 @@ $$
 
 ### 두 링크의 에너지
 
+[두 링크의 변환을 차례로 적용](/lessons/homogeneous-transforms#compose)하면 추 2의 위치는 팔꿈치 위치에 둘째 링크의 변위를 더한 값입니다. 이 합을 시간으로 미분하면 각 링크가 더하는 속도를 따로 볼 수 있습니다.
+
 추 1의 빠르기는 $L_1\dot\theta_1$입니다. 추 2의 속도는 화살표 두 개를 더해 구합니다. 하나는 팔꿈치가 움직이는 $L_1\dot\theta_1$이고, 다른 하나는 팔꿈치를 중심으로 링크 2가 도는 $L_2(\dot\theta_1+\dot\theta_2)$입니다. 두 화살표 사이의 각은 $\theta_2$입니다. 화살표를 이어 붙인 삼각형에서는 안쪽 각이 $180^\circ-\theta_2$이므로 [코사인 법칙](/lessons/arm-triangles#law-of-cosines-derivation)의 셋째 항에 $+$가 붙습니다.
 
 $$

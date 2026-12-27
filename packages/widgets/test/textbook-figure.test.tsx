@@ -63,6 +63,11 @@ const licensed = {
  * to that source: the OSQP paper and the CS237B notes on grasping.
  */
 const rebuilt: Record<string, { widgets: string[]; figures: string[] }> = {
+  "adjoint.mdx": { widgets: ["AdjointLab"], figures: ["3.18"] },
+  "projective-transforms.mdx": {
+    widgets: ["ProjectiveLab"],
+    figures: ["41.6"],
+  },
   "homogeneous-transforms.mdx": {
     widgets: ["PivotSquare", "FrameChain"],
     figures: ["1", "7"],

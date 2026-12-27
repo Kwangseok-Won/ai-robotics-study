@@ -61,14 +61,14 @@ description: 화성 탐사 로봇이 보낸 사진에서 평평한 땅이 활처
 
 ## 수식과 기호 읽기
 
-| 기호          | 이 수업에서의 뜻                                                                                |
-| ------------- | ----------------------------------------------------------------------------------------------- |
-| $\theta$      | 빛이 정면에서 벗어난 각도입니다. $r=f\theta$에는 라디안으로 넣습니다. 180°가 $\pi$입니다.       |
-| $f$           | 초점거리(focal length)입니다. 핀홀 카메라에서는 구멍과 사진 사이의 거리입니다. 픽셀로도 잽니다. |
-| $r$           | 사진의 가운데에서 점이 찍힌 자리까지의 거리입니다.                                              |
-| $x,y,z$       | 카메라에서 잰 점의 위치입니다. $x$는 오른쪽, $y$는 아래쪽, $z$는 정면입니다.                    |
-| $u,v$         | 사진 속의 자리입니다. 가운데에서 오른쪽과 아래쪽으로 잽니다.                                    |
-| $\{c\},\{t\}$ | 카메라와 손끝의 좌표계입니다.                                                                   |
+| 기호          | 이 수업에서의 뜻                                                                                          |
+| ------------- | --------------------------------------------------------------------------------------------------------- |
+| $\theta$      | 빛이 정면에서 벗어난 각도입니다. $r=f\theta$에는 라디안으로 넣습니다. 180°가 $\pi$입니다.                 |
+| $f$           | 초점거리(focal length)입니다. 핀홀 카메라에서는 구멍과 사진 사이의 거리입니다. 픽셀로도 잽니다.           |
+| $r$           | 사진의 가운데에서 점이 찍힌 자리까지의 거리입니다.                                                        |
+| $x,y,z$       | 카메라에서 잰 점의 위치입니다. $x$는 오른쪽, $y$는 아래쪽, $z$는 정면입니다.                              |
+| $u,v$         | 사진 속의 자리입니다. 가운데에서 오른쪽과 아래쪽으로 잽니다.                                              |
+| $\{c\},\{t\}$ | 카메라와 손끝의 좌표계입니다. 두 좌표계를 [동차변환행렬](/lessons/homogeneous-transforms#se3)로 잇습니다. |
 
 ### 점의 위치에서 사진의 자리까지
 
@@ -186,9 +186,11 @@ $$
 
 핀홀 식은 $\tan\theta=r/f$로 읽습니다. $30\times174.4/177.4\approx29.5$ cm가 나옵니다. 사진이 좋아도 식이 틀리면 로봇은 엉뚱한 곳으로 갑니다.
 
-사진에서 찾은 방향은 카메라 [좌표계](/lessons/math-basics#point-offset) $\{c\}$에서 잰 값입니다. 손끝 $\{t\}$를 컵으로 보내려면 두 좌표계 사이의 변환이 필요합니다. [Modern Robotics 127쪽의 연습문제 3.25](https://hades.mech.northwestern.edu/images/7/7f/MR.pdf#page=145)는 이 변환을 $X$라고 적습니다. 카메라가 손에 고정되어 있으므로 손이 자세 1에서 자세 2로 움직여도 $X$는 그대로입니다. 좌표계를 바꾸는 방법은 [3.3.1절 영상](https://modernrobotics.northwestern.edu/nu-gm-book-resource/3-3-1-homogeneous-transformation-matrices/)에서 볼 수 있습니다. 이 실습에서는 계산을 줄이려고 카메라와 손끝을 같은 자리에 두었습니다.
+사진에서 찾은 방향은 카메라 [좌표계](/lessons/math-basics#point-offset) $\{c\}$에서 잰 값입니다. 손끝 $\{t\}$를 컵으로 보내려면 두 좌표계를 연결해야 합니다. [방향과 위치](/lessons/homogeneous-transforms#point-vector)를 구별하세요. 시선은 축에 맞춰 돌리고 컵의 위치에는 카메라가 손끝에서 떨어진 거리와 방향까지 반영합니다. [Modern Robotics 127쪽의 연습문제 3.25](https://hades.mech.northwestern.edu/images/7/7f/MR.pdf#page=145)는 이 변환을 $X$라고 적습니다. 카메라가 손에 고정되어 있으므로 손이 자세 1에서 자세 2로 움직여도 $X$는 그대로입니다. 좌표계를 바꾸는 방법은 [3.3.1절 영상](https://modernrobotics.northwestern.edu/nu-gm-book-resource/3-3-1-homogeneous-transformation-matrices/)에서 볼 수 있습니다. 이 실습에서는 계산을 줄이려고 카메라와 손끝을 같은 자리에 두었습니다.
 
 <TextbookFigure number="3.31" />
+
+그림의 $X=T_{ct}$는 카메라에서 본 손끝의 자세입니다. 카메라가 잰 컵의 위치를 손끝 기준으로 읽으려면 [역변환](/lessons/homogeneous-transforms#inverse) $X^{-1}$을 곱합니다. [손과 카메라의 장착 자세](/lessons/hand-eye-calibration#ax-xb)에서 그림의 두 경로를 따라 $AX=XB$를 유도하고, 서로 다른 두 축으로 돌려 $X$를 구합니다.
 
 :::info[MuJoCo의 어안 카메라]
 
@@ -361,4 +363,4 @@ r = f theta: 45.0 cm, pinhole formula: 29.5 cm
 - [Usenko 외, The Double Sphere Camera Model](https://arxiv.org/abs/1807.08957v2), arXiv:1807.08957. 어안렌즈를 나타내는 여러 모델을 비교하고 실제 렌즈를 캘리브레이션합니다.
 - [Chi 외, Universal Manipulation Interface](https://arxiv.org/abs/2402.10329v3), arXiv:2402.10329. 손에 단 어안 카메라로 로봇 팔을 가르치는 연구입니다.
 - 정진용 님의 블로그 글 [카메라 모델과 왜곡](https://jinyongjeong.github.io/2020/06/15/Camera_and_distortion_model/), [OpenCV의 카메라 모델](https://jinyongjeong.github.io/2020/06/19/SLAM-Opencv-Camera-model-%EC%A0%95%EB%A6%AC/), 2020년. 핀홀 모델과 어안 모델의 식을 한국어로 설명합니다.
-- [Modern Robotics 3장](https://hades.mech.northwestern.edu/images/7/7f/MR.pdf#page=77), 2017년 5월 공개본. 카메라와 손끝처럼 서로 다른 좌표계 사이의 변환을 다룹니다. 카메라가 빛을 사진으로 옮기는 식은 나오지 않으므로 이 수업에서 더했습니다.
+- [Modern Robotics 3장](https://hades.mech.northwestern.edu/images/7/7f/MR.pdf#page=77), 2017년 5월 공개본. 카메라와 손끝처럼 [서로 다른 좌표계 사이의 변환](/lessons/homogeneous-transforms#compose)을 다룹니다. 카메라가 빛을 사진으로 옮기는 식은 나오지 않으므로 이 수업에서 더했습니다.

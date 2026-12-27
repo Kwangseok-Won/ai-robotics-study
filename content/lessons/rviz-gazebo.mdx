@@ -16,7 +16,7 @@ description: 로봇의 라이다(LiDAR)로 같은 벽을 다섯 방향에서 봅
 
 1. **정상**에서 **0°** 버튼과 **30°** 버튼을 번갈아 누르세요. 굵은 광선이 길어져도 원으로 표시한 점은 같은 벽에 있습니다.
 2. **0°** 버튼을 고르고 **장착값 오류**를 누릅니다. 거리는 2.750 m로 그대로인데 다섯 점이 모두 점선보다 25 cm 왼쪽에 찍힙니다.
-3. **TF 누락**을 누르세요. 좌표계 사이의 위치와 방향을 알려 주는 변환 정보(TF)가 빠졌습니다. 점이 사라지면 **laser**로 바꿔 보세요.
+3. **TF 누락**을 누르세요. 좌표계 사이의 위치와 방향을 알려 주는 [변환 정보(TF)](/lessons/tf-frames#tf-tree)가 빠졌습니다. 점이 사라지면 **laser**로 바꿔 보세요.
 4. **브리지 중단**을 누릅니다. 센서의 측정값을 ROS 2로 보내는 길이 끊겼습니다. **world**와 **laser** 중 어느 쪽에서 점이 보이는지 확인하세요.
 
 <RvizGazebo />
@@ -32,12 +32,12 @@ description: 로봇의 라이다(LiDAR)로 같은 벽을 다섯 방향에서 봅
 | 항목                           | 이 실습에서 읽는 법                                                                                         |
 | ------------------------------ | ----------------------------------------------------------------------------------------------------------- |
 | `header.frame_id`              | `laser`입니다. 각도와 거리를 센서 기준으로 쟀습니다.                                                        |
-| `header.stamp`                 | 첫 광선을 측정한 시각입니다. 로봇이 움직이면 그 시각의 위치가 필요합니다.                                   |
+| `header.stamp`                 | 첫 광선을 측정한 시각입니다. 로봇이 움직이면 [그 시각의 자세](/lessons/tf-frames#tf-time)가 필요합니다.     |
 | `angle_min`, `angle_increment` | 첫 방향은 약 −0.524 rad이고 다음 방향까지 약 0.262 rad씩 더합니다. 화면에서는 −30°로 시작해 15°씩 커집니다. |
 | `ranges`                       | 오른쪽부터 왼쪽까지 약 3.175, 2.847, 2.750, 2.847, 3.175 m입니다. 세 번째가 정면입니다.                     |
 | `range_min`, `range_max`       | 유효한 범위는 0.1 m부터 6 m까지입니다. 범위 밖의 측정값은 버립니다.                                         |
 
-**3. RViz가 점을 놓습니다.** [RViz 사용 안내서의 Fixed Frame](https://docs.ros.org/en/lyrical/Developer-Tools/Visualization/RViz/RViz-User-Guide/RViz-User-Guide.html#the-fixed-frame)을 `world`로 설정하면 센서에서 본 점을 월드 좌표로 바꿔야 합니다. `world → base_link → laser` 순서로 부모와 자식 좌표계가 연결됩니다. 점의 좌표를 계산할 때는 센서에서 로봇으로, 다시 로봇에서 월드로 옮깁니다.
+**3. RViz가 점을 놓습니다.** [RViz 사용 안내서의 Fixed Frame](https://docs.ros.org/en/lyrical/Developer-Tools/Visualization/RViz/RViz-User-Guide/RViz-User-Guide.html#the-fixed-frame)을 `world`로 설정하면 센서에서 본 점을 월드 좌표로 바꿔야 합니다. `world → base_link → laser` 순서로 부모와 자식 좌표계가 연결됩니다. 점은 [센서에서 로봇으로, 다시 로봇에서 월드로](/lessons/homogeneous-transforms#compose) 옮겨 읽습니다. 정면의 2.75 m에 센서의 장착 거리 0.25 m를 더하면 몸통에서 3 m, 몸통 위치 1 m를 더하면 월드에서 4 m입니다.
 
 | 조건        | ROS 2에 `/scan` 도착 | `laser`에서 정면 점의 x | `world`에서 정면 점의 x |
 | ----------- | -------------------- | ----------------------- | ----------------------- |
@@ -50,15 +50,15 @@ description: 로봇의 라이다(LiDAR)로 같은 벽을 다섯 방향에서 봅
 
 ## 수식과 기호 읽기
 
-| 기호                      | 이 수업에서의 뜻                                                                                           |
-| ------------------------- | ---------------------------------------------------------------------------------------------------------- |
-| $x_b$                     | 로봇의 기준점 `base_link`가 있는 월드 x 좌표입니다. 처음에는 1 m입니다.                                    |
-| $d,\hat d$                | 센서를 실제로 앞에 단 거리와 TF에 입력한 거리입니다. 모자 표시가 붙은 $\hat d$는 RViz가 사용하는 값입니다. |
-| $x_s,x_w$                 | 센서와 벽 앞면의 월드 x 좌표입니다. $x_s=x_b+d$이고 $x_w=4$ m입니다.                                       |
-| $\theta,r$                | 정면에서 잰 각도와 광선 길이(m)입니다. 라디안(rad)으로 바꾸면 $30^\circ=\pi/6$ rad입니다.                  |
-| $\cos\theta,\sin\theta$   | 길이가 1인 광선의 x 성분과 y 성분입니다.                                                                   |
-| $\mathbf q_L,\mathbf q_W$ | 벽의 같은 점을 센서와 월드 좌표계에서 각각 나타낸 세 좌표입니다. 아래첨자 L은 laser, W는 world입니다.      |
-| $T,R,\mathbf p$           | $T$는 좌표계를 바꾸는 동차변환행렬, $R$은 세 축의 회전행렬, $\mathbf p$는 원점을 옮기는 벡터입니다.        |
+| 기호                      | 이 수업에서의 뜻                                                                                                                           |
+| ------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------ |
+| $x_b$                     | 로봇의 기준점 `base_link`가 있는 월드 x 좌표입니다. 처음에는 1 m입니다.                                                                    |
+| $d,\hat d$                | 센서를 실제로 앞에 단 거리와 TF에 입력한 거리입니다. 모자 표시가 붙은 $\hat d$는 RViz가 사용하는 값입니다.                                 |
+| $x_s,x_w$                 | 센서와 벽 앞면의 월드 x 좌표입니다. $x_s=x_b+d$이고 $x_w=4$ m입니다.                                                                       |
+| $\theta,r$                | 정면에서 잰 각도와 광선 길이(m)입니다. 라디안(rad)으로 바꾸면 $30^\circ=\pi/6$ rad입니다.                                                  |
+| $\cos\theta,\sin\theta$   | 길이가 1인 광선의 x 성분과 y 성분입니다.                                                                                                   |
+| $\mathbf q_L,\mathbf q_W$ | 벽의 같은 점을 센서와 월드 좌표계에서 각각 나타낸 세 좌표입니다. 아래첨자 L은 laser, W는 world입니다.                                      |
+| $T,R,\mathbf p$           | $T$는 좌표계를 바꾸는 [동차변환행렬](/lessons/homogeneous-transforms#se3), $R$은 세 축의 회전행렬, $\mathbf p$는 원점을 옮기는 벡터입니다. |
 
 ### 비스듬히 쏘면 거리가 얼마나 늘어날까요?
 
@@ -83,22 +83,22 @@ $$
 
 ### 점들이 왜 25 cm씩 어긋날까요?
 
-[Modern Robotics 3.3.1절 영상과 대본](https://modernrobotics.northwestern.edu/nu-gm-book-resource/3-3-1-homogeneous-transformation-matrices/)과 [2017년 5월 공개본 89쪽 식 (3.62)](https://hades.mech.northwestern.edu/images/7/7f/MR.pdf#page=107)에서 회전과 평행이동을 한 행렬에 담습니다. 점의 세 좌표 아래에 1을 덧붙이면 행렬을 곱할 때 마지막 열의 이동량이 더해집니다.
+[Modern Robotics 3.3.1절 영상과 대본](https://modernrobotics.northwestern.edu/nu-gm-book-resource/3-3-1-homogeneous-transformation-matrices/)과 [2017년 5월 공개본 89쪽 식 (3.62)](https://hades.mech.northwestern.edu/images/7/7f/MR.pdf#page=107)에서 회전과 평행이동을 한 행렬에 담습니다. [마지막 열과 행](/lessons/homogeneous-transforms#extra-row)을 직접 만들어 보면 센서 위치를 어디에 적을지 알 수 있습니다.
 
 $$
 T=\begin{bmatrix}R&\mathbf p\\0&1\end{bmatrix}.
 \tag{3.62}
 $$
 
-**식 읽기** 회전과 이동을 한꺼번에 적용하는 행렬입니다. 점의 좌표 끝에 1을 붙이면 마지막 열의 이동량까지 더해집니다.
+**식 읽기** 벽의 [점에는 1을 붙이고 광선의 방향에는 0을 붙입니다](/lessons/homogeneous-transforms#point-vector). 점을 옮길 때만 마지막 열의 센서 위치가 더해집니다.
 
 센서 앞 방향을 [사인과 코사인](/lessons/math-basics#trig)으로 나누면 가로와 세로 성분을 얻습니다. 위쪽 세 행을 계산하면 $\mathbf q_W=R\mathbf q_L+\mathbf p$입니다. 아래쪽 행의 0은 0이 세 개 나란히 있는 [행벡터](/lessons/linear-basics#quadratic-form)입니다.
 
-아래에서 $\{a\}$를 월드, $\{b\}$를 로봇, $\{c\}$를 센서에 대응시켜 보세요. $p_{ab}$는 로봇까지, $p_{bc}$는 로봇에서 센서까지의 변위입니다. 두 변위를 더하려면 먼저 성분을 같은 좌표계로 표현해야 합니다.
+[그림 3.14의 세 좌표계](/lessons/homogeneous-transforms#three-frames)에서 $\{a\}$를 월드, $\{b\}$를 로봇, $\{c\}$를 센서에 대응시켜 보세요. $p_{ab}$는 로봇까지, $p_{bc}$는 로봇에서 센서까지의 변위입니다. 두 변위를 더하려면 먼저 성분을 같은 좌표계로 표현해야 합니다.
 
 <TextbookFigure number="3.14" />
 
-이 실습에서는 세 좌표계의 축 방향이 같아 회전해도 성분이 그대로입니다. 센서의 월드 위치 $\mathbf p$만 더합니다. 로봇 기준점은 $(1,1,0)$ m, 센서를 단 위치는 로봇 기준 $(0.25,0,0.40)$ m입니다. 두 위치를 합쳐 30° 광선의 끝점에 더해 봅니다.
+그림과 달리 이 실습에서는 세 좌표계의 축 방향이 같아서 회전 부분이 단위행렬입니다. 센서의 월드 위치 $\mathbf p$만 더합니다. 로봇 기준점은 $(1,1,0)$ m, 센서를 단 위치는 로봇 기준 $(0.25,0,0.40)$ m입니다. 두 위치를 합쳐 30° 광선의 끝점에 더해 봅니다.
 
 $$
 \mathbf q_W\approx
@@ -109,7 +109,7 @@ $$
 
 **식 읽기** 여기서는 두 좌표계의 축이 평행합니다. 센서의 설치 위치를 더하면 벽의 가로 좌표 4 m와 측정 높이 0.40 m를 얻습니다.
 
-**장착값 오류**에서는 실제 거리 $d=0.25$ m를 유지한 채 TF에 $\hat d=0$ m를 넣습니다. 점의 x 좌표는 $2.75+1+0=3.75$ m가 됩니다. 어느 광선을 선택하든 표시 오차는 $\hat d-d=-0.25$ m입니다. [SLAM](/lessons/slam)으로 지도를 만들 때도 벽이 밀려 보이면 먼저 센서 장착 위치와 측정 시각을 확인하세요.
+**장착값 오류**에서는 실제 거리 $d=0.25$ m를 유지한 채 TF에 $\hat d=0$ m를 넣습니다. 점의 x 좌표는 $2.75+1+0=3.75$ m가 됩니다. 어느 광선을 선택하든 표시 오차는 $\hat d-d=-0.25$ m입니다. [SLAM](/lessons/slam)으로 지도를 만들 때도 벽이 밀려 보이면 먼저 센서 장착 위치와 [측정 시각](/lessons/tf-frames#tf-lab)을 확인하세요.
 
 ## Babylon.js와 React Three Rapier로 비교하기
 
@@ -162,7 +162,7 @@ ros2 run tf2_ros static_transform_publisher \
   --x 1 --y 1 --z 0 --frame-id world --child-frame-id base_link
 ```
 
-**4번**에서 로봇에 고정한 센서의 위치를 보냅니다. 두 명령이 함께 실행되어야 `world → base_link → laser`가 이어집니다.
+**4번**에서 로봇에 고정한 센서의 위치를 보냅니다. 3번과 4번의 [고정 변환](/lessons/tf-frames#tf-static)을 합치면 `world → base_link → laser`가 이어집니다.
 
 ```bash
 ros2 run tf2_ros static_transform_publisher \
@@ -185,7 +185,7 @@ ros2 run tf2_ros tf2_echo world laser
 
 - `/clock`에는 시뮬레이션 시각이 나옵니다. 이 브리지는 `scan_time`에 0을 씁니다. 10 Hz 주기를 확인하려면 두 번째 명령에서 `--once`를 빼고 실행하세요. 메시지를 빠짐없이 받으면 연속된 두 측정의 `header.stamp` 차이는 약 0.1초입니다.
 - `/scan`의 `header.frame_id`는 `laser`입니다. `ranges`의 예상값은 약 `[3.175, 2.847, 2.750, 2.847, 3.175]` m입니다. RViz2에서 주황색 점 다섯 개가 일렬로 보입니다.
-- `tf2_echo`의 `Translation`은 `[1.250, 1.000, 0.400]` m입니다. **Ctrl+C**로 이 출력만 멈춥니다.
+- `tf2_echo`의 `Translation`은 `[1.250, 1.000, 0.400]` m입니다. [두 행렬을 곱해 얻은 마지막 열](/lessons/homogeneous-transforms#product)의 위 세 수입니다. **Ctrl+C**로 이 출력만 멈춥니다.
 
 **PC에서도 장착값 오류를 재현해 보세요.** 1번부터 3번까지는 그대로 둡니다. 5번과 4번을 차례로 종료합니다. 4번에서 `--x 0.25`만 `--x 0`으로 바꿔 실행한 뒤 5번에서 RViz2를 다시 엽니다. 6번에서 확인하면 정면 거리는 약 2.75 m로 같고 센서의 월드 x 좌표는 1.00 m가 됩니다. 점은 $1.00+2.75=3.75$ m 근처에 표시됩니다. GPU로 계산한 거리는 기하학적 예상값과 조금 다를 수 있습니다.
 
@@ -197,7 +197,7 @@ ros2 run tf2_ros tf2_echo world laser
 
 **편집**을 누르고 `tf_x_m = 0.25`를 `tf_x_m = 0.0`으로 바꿔 다시 실행해 보세요. 실제 센서 위치 `laser_x_m`은 그대로이므로 각 방향에서 측정한 거리는 바꾸기 전과 같습니다. 표시된 점의 `x`만 3.7500 m로 바뀝니다.
 
-세 좌표계의 축 방향이 같으므로 NumPy에서 `base + mount_tf + point`로 세 벡터를 더하면 월드 좌표를 구할 수 있습니다.
+[회전과 이동을 따로 계산](/lessons/homogeneous-transforms#separate)합니다. 세 좌표계의 축 방향이 같으므로 NumPy에서 `base + mount_tf + point`로 세 벡터를 더하면 월드 좌표를 구할 수 있습니다.
 
 ```python title="content/lessons/code/rviz-gazebo.py"
 # Change only the TF offset and compare the wall points in metres.
@@ -223,7 +223,7 @@ for deg in [-30, -15, 0, 15, 30]:
 
 ## GNU Octave와 Scilab으로 확인하기
 
-아래는 두 프로그램에서 `tf_x_m`을 0.25 m로 두고 실행한 결과입니다. `deg`는 레이저의 각도(°)이고, 거리와 좌표의 단위는 m입니다.
+아래는 두 프로그램에서 `tf_x_m`을 0.25 m로 두고 실행한 결과입니다. `deg`는 레이저의 각도(°)이고, 거리와 좌표의 단위는 m입니다. `direction`은 [방향](/lessons/homogeneous-transforms#point-vector)입니다. 센서의 위치는 벽에 닿는 점 `hit`을 구할 때 더합니다.
 
 ```matlab title="content/lessons/code/rviz-gazebo.m"
 % Change only the TF offset and compare the wall points in metres.

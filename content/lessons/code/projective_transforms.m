@@ -1,0 +1,10 @@
+tilt = 0.6;
+scale = 1;
+c = sqrt(1-tilt^2);
+K = [160 0 160;0 160 160;0 0 1];
+H = K*[1 0 0;0 c 0;0 tilt 4*scale];
+q = H*[2*scale;4*scale;1];
+pixel = q(1:2)/q(3);
+printf("Depth = %.1f m\n", q(3));
+printf("Pixel = %.1f %.1f\n", pixel(1), pixel(2));
+printf("Far width = %.1f px\n", 2*(pixel(1)-160));

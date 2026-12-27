@@ -1,0 +1,13 @@
+rate = 2;
+R = diag([-1 1 -1]);
+p = [4;0.4;0];
+px = [0 -p(3) p(2);p(3) 0 -p(1);-p(2) p(1) 0];
+A = [R zeros(3,3);px*R R];
+wb = [0;0;-rate];
+Vb = [wb;cross([2;-1.4;0],wb)];
+Vs = A*Vb;
+Fb = [0;0;0;0;1;0];
+Fs = A'\Fb;
+mprintf("Spatial velocity = %.1f %.1f\n", Vs(4), Vs(5));
+mprintf("Moment = %.1f Nm\n", Fs(3));
+mprintf("Power = %.1f %.1f W\n", Vb'*Fb, Vs'*Fs);

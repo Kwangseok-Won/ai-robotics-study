@@ -83,8 +83,8 @@ $$
 
 **식 읽기** 회전 부분은 카메라가 아래로 기울어진 방향을 나타냅니다. 마지막 열은 카메라 중심이 높이 0.6 m에 있음을 알려 줍니다.
 
-앞의 행렬은 숙이기 전의 카메라입니다. 열이 차례로 $\hat{x}_c$, $\hat{y}_c$, $\hat{z}_c$이고, 카메라는 $\hat{x}_s$ 방향을 봅니다.
-$T_{sc}$는 카메라 좌표를 탁자 좌표로 바꾸는 $4\times4$ 행렬입니다. 왼쪽 위 $3\times3$ 부분이 숙인 뒤의 방향 $R_{sc}$이고, 마지막 열 위 세 값이 카메라의 위치 $p_{sc}=(0,0,0.6)$ m입니다.
+곱의 왼쪽 행렬은 숙이기 전의 카메라 방향입니다. 자기 축으로 돌리므로 [오른쪽에 회전행렬을 곱합니다](/lessons/homogeneous-transforms#left-right). 열이 차례로 $\hat{x}_c$, $\hat{y}_c$, $\hat{z}_c$이고, 카메라는 $\hat{x}_s$ 방향을 봅니다.
+$T_{sc}$는 카메라 좌표를 탁자 좌표로 바꾸는 $4\times4$ [동차변환행렬](/lessons/homogeneous-transforms#se3)입니다. 왼쪽 위 $3\times3$ 부분이 숙인 뒤의 방향 $R_{sc}$이고, 마지막 열 위 세 값이 카메라의 위치 $p_{sc}=(0,0,0.6)$ m입니다.
 $T_{sc}$의 셋째 열 $\hat{z}_c = (0.6428, 0, -0.7660)$이 카메라가 보는 방향입니다.
 두 실습 모두 초점거리(focal length)는 500 픽셀이고 [주점](/lessons/robot-vision#camera-matrix)(principal point)은 $(320, 240)$이며 이미지는 640 × 480 픽셀입니다. 이 값으로 정해지는 $K$는 다음과 같습니다.
 
@@ -127,7 +127,7 @@ MuJoCo가 그린 이미지가 이 $K$와 $T_{sc}$를 따르는지 먼저 확인�
 
 <TextbookFigure number="4.12" />
 
-1. 그림의 홈 자세에서 $\{0\}$에 대한 $\{b\}$의 자세를 행렬 $M$으로 쓰십시오.
+1. 그림의 홈 자세에서 $\{0\}$에 대한 $\{b\}$의 자세를 [세 축과 원점을 담은 행렬](/lessons/homogeneous-transforms#se3) $M$으로 쓰십시오.
 2. 각 joint의 스크류 축을 $\{0\}$에서 본 $\mathcal S_i$와 $\{b\}$에서 본 $\mathcal B_i$로 각각 구하십시오.
 3. $\ell_0=\ell_1=\ell_2=1$, $\theta=(0,\pi/2,-\pi/2,1)$을 넣어 `FKinSpace`와 `FKinBody`로 최종 자세 $T$를 각각 계산하십시오. 같은 팔의 같은 자세를 계산했으므로 두 결과가 일치해야 합니다.
 
@@ -161,7 +161,7 @@ $$
 T(\theta) = e^{[\mathcal{S}_1]\theta_1}\, e^{[\mathcal{S}_2]\theta_2}\, e^{[\mathcal{S}_3]\theta_3}\, e^{[\mathcal{S}_4]\theta_4}\, M \tag{4.14}
 $$
 
-**식 읽기** 기본 자세에 네 joint의 운동을 순서에 맞게 합성합니다. 모든 입력이 0이면 각 지수항이 [단위행렬](/lessons/linear-basics#inverse)이 됩니다.
+**식 읽기** 기본 자세에 네 joint의 운동을 [동차변환행렬의 곱](/lessons/homogeneous-transforms#product)으로 합성합니다. 모든 입력이 0이면 각 지수항이 [단위행렬](/lessons/linear-basics#inverse)이 됩니다.
 
 오른쪽 끝의 $M$은 네 joint가 모두 0일 때의 자세입니다. 네 변환을 식에 적힌 순서로 곱하고 $M$을 곱하면 현재 자세 $T(\theta)$가 됩니다. 이 행렬의 마지막 열 위 세 값이 End-effector의 위치입니다.
 
@@ -398,6 +398,8 @@ $$
 
 **식 읽기** 내부 설정을 되돌린 시선을 월드 좌표계로 돌립니다. 카메라 중심에서 그 방향으로 나아가며 깊이 $t$를 찾습니다.
 
+방향과 위치에 붙이는 [네 번째 성분](/lessons/homogeneous-transforms#point-vector)을 구별하세요. 광선 방향에는 0을 붙여 회전만 적용합니다. 광선 위의 점에는 1을 붙여 카메라 위치 $p_{sc}$도 더합니다.
+
 방향 $d$를 구하는 식은 오른쪽부터 읽습니다. $K^{-1}$로 구한 방향을 $R_{sc}$로 돌리면 탁자에서 본 방향 $d$가 됩니다. 이미지의 정면에서 벗어나면 $d$의 길이가 1보다 커지므로 광선을 따라 잰 거리는 깊이 $t$보다 깁니다.
 $t$가 0보다 큰 모든 점이 같은 픽셀에 찍힙니다.
 카메라의 원점에서 나가는 이 반직선을 광선(ray)이라고 부릅니다.
@@ -434,7 +436,7 @@ $$
 t = \frac{0.04 - 0.6}{-0.88949} = 0.6296, \qquad p = (0.3121,\ 0.1729,\ 0.04)
 $$
 
-**식 읽기** 높이 차와 시선의 수직 성분이 모두 음수여서 깊이는 양수입니다. 교점의 높이는 지정한 0.04 m가 됩니다.
+**식 읽기** 높이 차와 시선의 수직 성분이 모두 음수여서 깊이는 양수입니다. 카메라 원점에 [방향을 따라간 변위](/lessons/homogeneous-transforms#point-vector)를 더하니 교점의 높이는 지정한 0.04 m가 됩니다.
 
 정답 $(0.32, 0.17, 0.04)$와는 8.5 mm 다릅니다.
 이 오차는 두 점 사이의 직선거리입니다. 세 축에서 좌표 차이를 각각 제곱해 더하고 제곱근을 구합니다. 계산할 때는 반올림 전의 좌표를 쓰고, m 단위의 결과에 1000을 곱해 mm로 바꿉니다.
@@ -456,7 +458,7 @@ apple을 $h = 0$으로 계산하면 $t = 0.6745$, $p = (0.3344, 0.1853, 0)$입�
 
 [교재 6장 도입부](https://hades.mech.northwestern.edu/images/7/7f/MR.pdf#page=237)(219쪽)는 [역기구학](/lessons/arm-triangles#reach-triangle)을 "주어진 $X \in SE(3)$에 대해 $T(\theta) = X$인 $\theta$를 찾는 문제"로 정의하고, 링크 두 개인 평면 로봇 팔로 시작합니다.
 여기서는 End-effector의 목표 위치 $(x,y)$를 줍니다. 그 점에 닿으면 어느 방향을 향해도 됩니다.
-$SE(3)$은 3차원에서 위치와 방향을 나타내는 [동차변환행렬](/lessons/forward-kinematics-3r#homogeneous-transforms)의 집합입니다. $\in$은 집합에 속한다는 뜻입니다. $X$는 원하는 자세이고 $T(\theta)$는 주어진 joint 값에서 계산한 자세입니다.
+$SE(3)$은 3차원에서 위치와 방향을 나타내는 [동차변환행렬](/lessons/homogeneous-transforms#se3)의 집합입니다. $\in$은 집합에 속한다는 뜻입니다. $X$는 원하는 자세이고 $T(\theta)$는 주어진 joint 값에서 계산한 자세입니다.
 
 $$
 \begin{bmatrix} x \\ y \end{bmatrix} = \begin{bmatrix} L_1\cos\theta_1 + L_2\cos(\theta_1+\theta_2) \\ L_1\sin\theta_1 + L_2\sin(\theta_1+\theta_2) \end{bmatrix} \tag{6.1}
@@ -564,7 +566,7 @@ Modern Robotics 라이브러리의 `IKinSpace`가 이 형식입니다.
 오차 트위스트 $\mathcal{V}_s$로 $\theta^{i+1} = \theta^i + J_s^{\dagger}(\theta^i)\mathcal{V}_s$를 계산하고, 오차가 허용값보다 작아지면 멈춥니다.
 여기서 위첨자 $i$는 반복 횟수이고 아래첨자 $s$는 탁자에 고정한 좌표계입니다. $\mathcal V_s$는 회전과 평행이동 오차를 각각 세 성분으로 나타냅니다.
 이 팔의 $J_s$는 joint마다 한 열씩 있는 $6\times4$ 행렬입니다. $4\times6$ 행렬 $J_s^\dagger$를 여섯 성분의 오차에 곱하면 네 joint에 더할 값이 하나씩 나옵니다.
-목표 자세 $T_{sd}$에서 아래첨자 $d$는 목표(desired)를 뜻합니다. 이 행렬에 목표점 $p$와 방향 $\phi$를 함께 담습니다.
+목표 자세 $T_{sd}$에서 아래첨자 $d$는 목표(desired)를 뜻합니다. [처음 세 열](/lessons/homogeneous-transforms#se3)에 $\phi$에 따른 축 방향을, 마지막 열에 목표점 $p$를 담습니다.
 apple의 목표 $T_{sd}$를 주고 $\theta^0 = (0, 90^\circ, 0, 0)$에서 시작하면 위의 righty 해에 도착합니다.
 교재는 이 방법이 초기값에 가장 가까운 해로 가는 경향이 있고, 해마다 그 해로 이어지는 초기값의 범위(basin of attraction)가 있다고 볼 수 있다고 설명합니다(229쪽).
 $\theta^0$의 $\theta_2 = 90^\circ$가 righty 쪽에 있습니다.
@@ -656,7 +658,7 @@ uv --directory apps/yolo-arm run --group detect yolo-arm
 **Python 코드**를 펼쳐 **실행**을 누르세요. **편집**을 누르면 값을 바꿔 다시 실행할 수 있습니다.
 저장된 사과 검출 결과로 위치를 구할 때 높이 `height`를 `0.04`에서 `0.0`으로 바꿔 보세요. 사과 중심이 탁자 표면에 있다고 가정하면 위치 오차가 8.5 mm에서 45.2 mm로 커집니다.
 
-NumPy의 `@`로 광선 방향을 탁자 좌표계로 바꾸고 `np.linalg.norm`으로 추정점과 실제 사과 중심 사이의 거리를 구합니다.
+NumPy의 `@`로 [광선 방향만 회전](/lessons/homogeneous-transforms#point-vector)해 탁자 좌표계로 바꾸고 `np.linalg.norm`으로 추정점과 실제 사과 중심 사이의 거리를 구합니다.
 
 ```python title="content/lessons/code/yolo-robot-arm.py"
 # Change the assumed height of the apple centre above the table.
@@ -689,7 +691,7 @@ print(f"Error = {1000 * error:.1f} mm")
 
 ## Octave와 Scilab으로 확인하기
 
-Modern Robotics 라이브러리의 `MatrixExp3`, `RpToTrans`, `TransInv`, `FKinSpace`, `IKinSpace`로 apple의 계산을 다시 합니다.
+Modern Robotics 라이브러리의 `MatrixExp3`, `RpToTrans`, `TransInv`, `FKinSpace`, `IKinSpace`로 apple의 계산을 다시 합니다. `RpToTrans`로 만든 `Tsc`는 카메라에서 탁자로 가는 행렬입니다. `uv_check`로 검산할 때는 [역변환](/lessons/homogeneous-transforms#inverse) `TransInv(Tsc)`로 측정한 점을 다시 카메라 기준으로 읽습니다.
 저장소 루트에서 아래 파일을 실행하십시오.
 
 ```matlab title="content/lessons/code/yolo_arm.m"
@@ -821,7 +823,7 @@ reach_limit = 0.5400
 ```
 
 Scilab에는 Modern Robotics 라이브러리가 없습니다.
-[행렬 지수](/lessons/matrix-exponential#exponential-ode)는 Scilab의 `expm`으로 계산하고, 식 (4.14)를 함수로 직접 씁니다.
+[행렬 지수](/lessons/matrix-exponential#exponential-ode)는 Scilab의 `expm`으로 계산하고, [변환을 잇는](/lessons/homogeneous-transforms#product) 식 (4.14)를 함수로 직접 씁니다.
 
 ```text title="content/lessons/code/yolo_arm.sce"
 // YOLO on a robot arm: from the apple's detection box to the joint values of an RRRP arm.
@@ -976,7 +978,7 @@ cup은 0.5039라서 0.50보다 조금 커서 남습니다.
 
 $d_z = -0.88949$이므로 $t = (0 - 0.6)/(-0.88949) = 0.67454$입니다.
 $p = p_{sc} + t\,d$이고 $p_{sc} = (0, 0, 0.6)$이므로 $p_x = 0.67454 \times 0.49568 = 0.3344$, $p_y = 0.67454 \times 0.27468 = 0.1853$입니다.
-$p_z$는 평면의 높이 0이므로 $p = (0.3344, 0.1853, 0)$입니다.
+$p_z$는 평면의 높이 0이므로 $p = (0.3344, 0.1853, 0)$입니다. 이때 $t d$는 [카메라에서 출발한 변위](/lessons/homogeneous-transforms#point-vector)입니다.
 $h = 0.04$일 때의 점보다 광선을 따라 더 멀리 있고, 수평 거리로 25.5 mm 밀려났습니다.
 
 </details>
