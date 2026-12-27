@@ -201,7 +201,7 @@ MuJoCo에서 로봇은 직선 방향으로만 움직일 수 있는 [직선 joint
 
 <MujocoExperiment lesson="probability-basics" />
 
-움직일 때 실제 거리는 100, 90, 80, 70 cm입니다. 측정값은 98, 90, 80, 72 cm입니다. 누적 평균을 계산해 봅니다.
+벽까지의 거리 $d$를 cm, 시간 $t$를 초로 재면 [초기값](/lessons/differential-equations#initial-value)은 $d(0)=100$입니다. 벽으로 초당 10 cm씩 다가갈 때는 $\dot d=-10$입니다. 이 미분방정식의 해 $d(t)=100-10t$에 0, 1, 2, 3초를 넣으면 실제 거리는 100, 90, 80, 70 cm입니다. 측정값은 98, 90, 80, 72 cm입니다. 누적 평균을 계산해 봅니다.
 
 $$
 \frac{98+90+80+72}{4}=85\ \mathrm{cm}

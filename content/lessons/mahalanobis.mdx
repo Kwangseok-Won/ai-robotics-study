@@ -254,7 +254,7 @@ NIS는 센서가 들어올 때 예측과 비교합니다. NEES는 추정한 상�
 벽까지 잰 거리 $z$로 보정한 위치는 $\hat x=4+0.8(z-4)$이고 보정 후 분산은 0.2 m²입니다.
 따라서 $\mathrm{NIS}=(z-4)^2/1.25$이고 $\mathrm{NEES}=(\hat x-x_{\mathrm{true}})^2/0.2$입니다.
 
-MuJoCo에서 로봇은 2 m 지점에서 출발해 1초간 직진합니다. 실험마다 측정 오차를 직접 정합니다. 파란 로봇과 주황색 추정 위치를 비교하세요.
+MuJoCo에서 로봇은 2 m 지점에서 출발해 1초간 직진합니다. 실제 위치를 구하는 [초기값 문제](/lessons/differential-equations#initial-value)는 $\dot x=v$, $x(0)=2$입니다. 속도 $v$가 일정하므로 $x(t)=2+vt$입니다. 실험마다 이 위치에서 벽까지 잰 거리에 더할 오차를 직접 정합니다. 파란 로봇과 주황색 추정 위치를 비교하세요.
 
 <MujocoExperiment lesson="mahalanobis" />
 

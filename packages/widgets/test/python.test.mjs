@@ -318,6 +318,16 @@ it.each([
     "Posterior: 0.5000",
     "Posterior: 0.9000",
   ],
+  [
+    "trigonometry",
+    "degrees = 150.0",
+    "Tip = 1.732 1.000",
+    "Tip = -1.732 1.000",
+  ],
+  ["linear-algebra", "c = 1", "Point = 5 10 4", "Point = 3 7 3"],
+  ["ode-systems", "v0 = -1.0", "0.5, 0.690887", "0.5, -0.150584"],
+  ["first-order-ode", "initial = 25.0", "27.030029", "25.567668"],
+  ["boundary-values", "c = 1.0", "y(pi/4) = -1.000", "y(pi/4) = 1.000"],
   ["differential-equations", "v0 = 4.0", "v(1) = 1.264241", "v(1) = 2.735759"],
   [
     "calculus-basics",

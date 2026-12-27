@@ -34,7 +34,7 @@ theta = theta + h*speed
 speed = speed + h*torque/(m*l*l)
 ```
 
-첫 줄은 중력이 [joint](/lessons/machine-basics#joints)를 돌리는 토크입니다. 토크를 $ml^2$으로 나누면 각속도가 1초에 변하는 양이 됩니다. **반암시적 오일러 방법**(semi-implicit Euler method)은 마지막 두 줄의 순서만 바꿉니다.
+첫 줄은 중력이 [joint](/lessons/machine-basics#joints)를 돌리는 토크입니다. 토크를 $ml^2$으로 나누면 각속도가 1초에 변하는 양이 됩니다. [**반암시적 오일러 방법**](/lessons/differential-equations#numerical-methods)(semi-implicit Euler method)은 마지막 두 줄의 순서만 바꿉니다.
 
 ```text
 torque = -m*g*l*sin(theta)
@@ -52,7 +52,7 @@ theta = theta + h*speed
 
 [명시적 오일러](/lessons/differential-equations#euler)의 진자는 조금도 내려오지 않은 채 각속도부터 얻었습니다. 높이를 잃지 않았는데 운동에너지가 생겼으니 합이 늘어납니다. 진자가 흔들리는 동안에는 어느 자세에서 계산해도 한 걸음마다 에너지가 늘어나고, 이 오차가 계속 쌓입니다. 같은 걸음으로 화살표를 돌리면 화살표가 길어지는 것을 [작은 걸음 수업](/lessons/small-rotations#hypotenuse)에서 [직각삼각형](/lessons/math-basics#distance-vector)으로 확인합니다. 반암시적 오일러도 걸음마다 틀리지만, 한 번 흔들리는 동안 늘어난 만큼 거의 그대로 다시 줄어듭니다. 걸음이 너무 크면 반암시적 오일러의 값도 터집니다. [열과 파동 수업](/lessons/heat-and-waves#step-size-limit)에서 그 한계를 찾습니다.
 
-[Modern Robotics 8.5절 299쪽](https://hades.mech.northwestern.edu/images/7/7f/MR.pdf#page=317)의 로봇 팔 [적분](/lessons/calculus-basics#integral) 알고리즘과 이 책의 `EulerStep` 함수는 명시적 오일러입니다. 300쪽은 RK4 같은 고차 방법을 쓰면 더 적은 계산으로 더 가까운 값을 얻을 수 있다고 덧붙입니다. 이 절의 [강의 영상](https://modernrobotics.northwestern.edu/nu-gm-book-resource/8-5-forward-dynamics-of-open-chains/)도 모터와 마찰을 뺀 팔을 떨어뜨려 놓고, 에너지가 거의 일정한지 보며 시뮬레이터를 검사합니다. 적분 오차 때문에 에너지가 천천히 변하므로 간격을 줄이거나 더 정교한 방법을 쓰라고 권합니다.
+[Modern Robotics 8.5절 299쪽](https://hades.mech.northwestern.edu/images/7/7f/MR.pdf#page=317)의 로봇 팔 [적분](/lessons/calculus-basics#integral) 알고리즘과 이 책의 `EulerStep` 함수는 명시적 오일러입니다. 300쪽은 [RK4](/lessons/differential-equations#mujoco-cart) 같은 고차 방법을 쓰면 더 적은 계산으로 더 가까운 값을 얻을 수 있다고 덧붙입니다. 이 절의 [강의 영상](https://modernrobotics.northwestern.edu/nu-gm-book-resource/8-5-forward-dynamics-of-open-chains/)도 모터와 마찰을 뺀 팔을 떨어뜨려 놓고, 에너지가 거의 일정한지 보며 시뮬레이터를 검사합니다. 적분 오차 때문에 에너지가 천천히 변하므로 간격을 줄이거나 더 정교한 방법을 쓰라고 권합니다.
 
 <details>
 <summary>토크를 따로 저장하지 않으면 어떻게 될까요?</summary>
@@ -110,7 +110,7 @@ $$
 
 앞 항은 운동에너지입니다. 뒤 항은 위치에너지이고, $l(1-\cos\theta)$가 가장 낮은 점에서 잰 높이입니다. 이 진자는 $ml^2=1$ kg·m²이므로 운동량과 각속도의 숫자가 같습니다.
 
-아래 지도에서 가로는 각도, 세로는 운동량입니다. 진자의 상태 하나가 점 하나입니다. 점마다 에너지가 정해지므로 산의 높이처럼 등고선을 그렸습니다. 안쪽이 낮고 바깥쪽이 높습니다. 이렇게 위치와 운동량을 축으로 삼은 공간을 **위상 공간**(phase space)이라고 합니다. [C-Space의 모양](/lessons/configuration-space-topology)을 말하는 위상(topology)과는 다른 말입니다.
+아래 지도에서 가로는 각도, 세로는 운동량입니다. 진자의 상태 하나가 점 하나입니다. [위상 평면](/lessons/ode-systems#phase-plane)에서 위치와 속도를 함께 그렸듯이, 여기서는 각도와 운동량을 한 쌍으로 그립니다. 점마다 에너지가 정해지므로 산의 높이처럼 등고선을 그렸습니다. 안쪽이 낮고 바깥쪽이 높습니다. 이렇게 위치와 운동량을 축으로 삼은 공간을 **위상 공간**(phase space)이라고 합니다. [C-Space의 모양](/lessons/configuration-space-topology)을 말하는 위상(topology)과는 다른 말입니다.
 
 1. 진자는 90°에서 멈춰 있습니다. **재생**을 누르면 점이 9.81 J의 파란 선을 따라 돌아 2.37초 뒤 제자리로 옵니다. 에너지는 계속 9.81 J입니다.
 2. **아래에서 6.2로 밀기**를 누르고 재생합니다. 맨 아래에서 운동량 6.2로 출발한 진자가 163.6°까지 올라갔다가 되돌아옵니다. **아래에서 6.3으로 밀기**를 누르면 맨 위를 넘어 계속 돕니다. 두 에너지 19.22 J과 19.84 J 사이에 굵은 선 19.62 J이 있습니다.
@@ -145,7 +145,7 @@ $$
 
 **식 읽기** 양의 작은 각도에서 추를 놓으면 처음에는 운동량이 0이라 각도도 순간적으로 멈춰 있습니다. 그때도 오른쪽 식은 운동량이 음의 방향으로 변하기 시작한다고 알려 줍니다.
 
-첫 식은 운동량에서 각속도를 구합니다. 둘째 식의 오른쪽은 중력이 만드는 토크입니다. 토크가 운동량을 바꾸고, 운동량이 각도를 바꿉니다. 실습 1에서 순서를 바꾼 두 줄이 바로 이 두 식입니다.
+첫 식은 운동량에서 각속도를 구합니다. 둘째 식의 오른쪽은 중력이 만드는 토크입니다. 토크가 운동량을 바꾸고, 운동량이 각도를 바꿉니다. 구하려는 두 함수 $\theta(t)$와 $p(t)$가 서로의 변화율을 정하므로 [연립 미분방정식](/lessons/differential-equations#systems)이 됩니다. 실습 1에서 순서를 바꾼 두 줄이 바로 이 두 식입니다.
 
 [가상 포텐셜 필드 수업](/lessons/virtual-potential-fields)의 로봇은 높이가 가장 빨리 낮아지는 쪽으로 움직였습니다. 여기서는 같은 높이를 지키며 옆으로 움직입니다. 그래서 진자는 가장 낮은 곳에서 멈추지 않고 계속 흔들립니다.
 
@@ -169,7 +169,7 @@ $$
 
 마찰이 없는 운동은 상태 뭉치의 모양을 바꾸지만 넓이는 바꾸지 않습니다. 이것이 [리우빌 정리](https://en.wikipedia.org/w/index.php?title=Liouville%27s_theorem_%28Hamiltonian%29&oldid=1384972708)(Liouville's theorem)입니다. 그래서 가만히 기다리기만 해서는 각도의 폭과 운동량의 폭을 둘 다 처음의 직사각형보다 줄일 수 없습니다.
 
-넓이를 줄이려면 [속도](/lessons/physics-basics#velocity-acceleration)에 따라 달라지는 힘이 있어야 합니다. 이 실습의 마찰은 속도에 비례해 움직임을 거스릅니다. [PD 제어](/lessons/mujoco-wasm#control-torque)(proportional-derivative control)의 미분 항도 같은 일을 합니다. 비례 항은 목표 각도와의 차이만 보고 스프링처럼 당기므로 넓이를 그대로 둡니다. 센서로 다시 재서 뭉치를 줄일 수도 있습니다. [칼만 필터](/lessons/kalman-filter)가 그 정보를 합칩니다.
+넓이를 줄이려면 [속도](/lessons/physics-basics#velocity-acceleration)에 따라 달라지는 힘이 있어야 합니다. 이 실습의 마찰은 [카트의 점성 저항](/lessons/differential-equations#cart)처럼 속도에 비례해 움직임을 거스릅니다. [PD 제어](/lessons/mujoco-wasm#control-torque)(proportional-derivative control)의 미분 항도 같은 일을 합니다. 비례 항은 목표 각도와의 차이만 보고 스프링처럼 당기므로 넓이를 그대로 둡니다. 센서로 다시 재서 뭉치를 줄일 수도 있습니다. [칼만 필터](/lessons/kalman-filter)가 그 정보를 합칩니다.
 
 명시적 오일러는 실제보다 두 배 넘게 넓은 뭉치를 내놓습니다. 로봇이 이 계산을 믿으면 자기 상태를 실제보다 더 모른다고 판단합니다.
 
@@ -331,13 +331,13 @@ $$
 <details>
 <summary>30°에서는 흔들리며 다가가고 150°에서는 떠나는 이유를 식으로 보기</summary>
 
-평형점 $\theta^*$에서 조금 벗어난 각도를 $\varepsilon$이라고 합시다. $\varepsilon$이 작으면 중력의 토크는 $mgl\cos\theta^*\,\varepsilon$만큼 변합니다([미분으로 가까운 값을 어림하는 방법](/lessons/determinant-gradient#linear-approximation)). $ml^2=1$과 $b=1$을 넣으면 다음 식이 남습니다.
+[평형점의 안정성](/lessons/differential-equations#stability)을 살펴봅시다. 평형점 $\theta^*$에서 조금 벗어난 각도를 $\varepsilon$이라고 합시다. $\varepsilon$이 작으면 중력의 토크는 $mgl\cos\theta^*\,\varepsilon$만큼 변합니다([미분으로 가까운 값을 어림하는 방법](/lessons/determinant-gradient#linear-approximation)). $ml^2=1$과 $b=1$을 넣으면 다음 식이 남습니다.
 
 $$
 \ddot\varepsilon+\dot\varepsilon+9.81\cos\theta^*\,\varepsilon=0
 $$
 
-**식 읽기** 평형각에서 조금 벗어난 양이 $\varepsilon$입니다. 그 앞의 코사인이 양수이면 벗어난 각도를 줄이는 쪽으로 복원 토크가 작용합니다.
+**식 읽기** 평형각에서 조금 벗어난 양이 $\varepsilon$입니다. $\ddot\varepsilon$까지 들어간 [2계](/lessons/differential-equations#order) 식입니다. 코사인 안의 각도 $\theta^*$는 상수라서 $\varepsilon$에 대해서는 [선형](/lessons/differential-equations#linear)입니다. 코사인이 양수이면 벗어난 각도를 줄이는 쪽으로 복원 토크가 작용합니다.
 
 $\varepsilon=e^{\lambda t}$을 넣으면 $\lambda^2+\lambda+9.81\cos\theta^*=0$입니다.
 

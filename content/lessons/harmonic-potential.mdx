@@ -163,10 +163,10 @@ $$
 
 앞선 수업의 [joint](/lessons/machine-basics#joints) 각도는 시간 $t$ 하나에만 달려 있었습니다. 그런 식은 [상미분방정식](/lessons/differential-equations#ode-pde)(ordinary differential equation)입니다. $u$는 $x$와 $y$ 두 변수에 달려 있고 식에 편미분이 들어 있습니다. 이런 식이 편미분 방정식(partial differential equation)입니다. [영문 위키백과 Differential equation의 Types 절](https://en.wikipedia.org/w/index.php?title=Differential_equation&oldid=1392862986#Types)이 두 종류를 이렇게 나눕니다.
 
-풀 때 필요한 정보도 다릅니다. 시간에 관한 식은 출발 순간의 값인 초기 조건(initial condition)을 주고 한 걸음씩 앞으로 계산합니다. 라플라스 방정식에는 시간이 없습니다. 방의 가장자리 전체에서 값을 주어야 하고, 이것을 경계 조건(boundary condition)이라고 합니다. 벽은 1, 목표는 0이라는 약속이 이 수업의 경계 조건입니다.
+풀 때 필요한 정보도 다릅니다. 앞서 joint가 움직이는 예에서는 출발 순간의 값인 [초기 조건](/lessons/differential-equations#initial-value)(initial condition)을 주고 앞으로 계산했습니다. 이 지도의 라플라스 방정식에는 시간이 없습니다. 대신 경계 전체에서 함수의 값을 지정합니다. 이를 [경계 조건](/lessons/differential-equations#boundary)(boundary condition)이라고 합니다. 벽은 1, 목표는 0이라는 약속이 이 수업의 경계 조건입니다.
 
 :::info[위키백과 문서에서 주의할 문장]
-같은 문서의 [Initial conditions and boundary conditions 절](https://en.wikipedia.org/w/index.php?title=Differential_equation&oldid=1392862986#Initial_conditions_and_boundary_conditions)은 조건의 개수가 방정식의 차수와 같아야 한다고 씁니다. 이 말은 상미분방정식에만 맞습니다. 라플라스 방정식은 2차이지만 조건은 두 개로 끝나지 않고, 경계의 모든 칸에서 값이 하나씩 필요합니다.
+같은 문서의 [Initial conditions and boundary conditions 절](https://en.wikipedia.org/w/index.php?title=Differential_equation&oldid=1392862986#Initial_conditions_and_boundary_conditions)은 조건의 개수가 방정식의 차수와 같아야 한다고 씁니다. 예를 들어 [2계 상미분방정식](/lessons/differential-equations#order) $\ddot x=-x$는 처음 위치와 처음 속도를 주면 해가 정해집니다. 라플라스 방정식도 2계이지만 조건은 두 개로 끝나지 않고, 경계의 모든 칸에서 값이 하나씩 필요합니다.
 :::
 
 ### 방 전체가 한 칸을 정합니다
@@ -223,7 +223,7 @@ $r+1/r=4-\sqrt2\approx2.586$이고, 1보다 작은 해는 $r\approx0.4734$입니
 
 ## MuJoCo로 공 굴리기
 
-칸에서 칸으로 옮겨 가는 로봇에는 [질량](/lessons/physics-basics#net-force)이 없었습니다. 이번에는 같은 방에서 공을 굴립니다. 공은 힘을 받아야 움직이고, 움직이는 동안에는 속도에 비례하는 감쇠력 2 N·s/m을 받습니다. 힘은 지도의 내리막 방향으로 줍니다.
+칸에서 칸으로 옮겨 가는 로봇에는 [질량](/lessons/physics-basics#net-force)이 없었습니다. 이번에는 같은 방에서 공을 굴립니다. 지도의 내리막 쪽으로 힘을 줍니다. 공이 움직이면 속도에 비례하는 저항이 운동을 거스릅니다. 감쇠 계수는 2 N·s/m입니다. [카트의 운동방정식](/lessons/differential-equations#cart)에서처럼 두 힘을 더한 뒤 질량으로 나누면 가속도가 나옵니다.
 
 1. **MuJoCo 불러오기**를 누릅니다. 지도는 **당김과 밀침**, 공의 질량은 **1 kg**입니다. **재생**을 누릅니다. 공은 0.85 m를 굴러가 U자 벽 안에서 멈춥니다. 목표까지 3.24 m가 남았고 주황 화살표의 힘은 0 N입니다.
 2. **이웃 평균**을 누르고 다시 재생합니다. 공은 벽을 돌아 15.4초에 도착합니다. 굴러간 길이는 12.44 m이고, 가는 동안 속력은 1.00 m/s입니다. 힘 2 N과 감쇠력이 비기는 속력입니다.

@@ -1,0 +1,629 @@
+---
+title: 삼각함수 입문, 로봇 팔 끝은 어디에 있을까요?
+sidebar_position: 66
+description: 로봇 팔을 돌려 단위원과 직각삼각형에서 사인과 코사인을 읽습니다. 가로와 세로 좌표로 각도를 되찾고 삼각형의 변과 각을 계산합니다.
+---
+
+# 삼각함수 입문, 로봇 팔 끝은 어디에 있을까요?
+
+길이 2 m인 로봇 팔이 바닥과 평행한 상태에서 위로 30° 돌았습니다. 팔 끝은 회전축보다 1 m 높습니다. 그런데 팔을 150° 위치까지 돌려도 마지막 높이는 똑같습니다. **높이 센서만 읽고 팔이 어느 쪽에 있는지 알 수 있을까요?**
+
+## 직각삼각형의 세 변과 삼각비
+
+회전축을 원점에 두고 오른쪽으로 뻗은 팔의 각도를 0°로 정합니다. 오른쪽이 $+x$축, 위쪽이 $+y$축입니다. 지금은 팔이 오른쪽 위를 향하는 경우만 살펴봅니다. 팔 끝에서 $x$축으로 수직선을 내리면 직각삼각형이 생깁니다.
+
+[영문 위키백과의 삼각비 그림](https://en.wikipedia.org/w/index.php?title=Trigonometry&oldid=1385398260#Trigonometric_ratios)에서 기준각 $A$를 팔의 회전각 $\theta$로 바꾸어 읽습니다. 아래 실습에서 같은 삼각형을 색으로 구분합니다.
+
+| 원문의 변 | 로봇 팔에서 찾는 법                                              |
+| --------- | ---------------------------------------------------------------- |
+| 빗변 $h$  | 직각 맞은편의 가장 긴 변입니다. 검은 팔의 길이 $r$입니다.        |
+| 밑변 $b$  | 기준각의 꼭짓점과 직각의 꼭짓점을 잇습니다. 가로 길이 $x$입니다. |
+| 높이 $a$  | 기준각 맞은편에 있습니다. 세로 길이 $y$입니다.                   |
+
+팔을 같은 방향으로 두 배 늘리면 가로와 세로 길이도 두 배가 됩니다. 두 직각삼각형의 각이 각각 같아 서로 닮은꼴이므로 변의 길이를 서로 나눈 **삼각비**는 그대로입니다.
+
+$$
+\begin{aligned}
+\sin\theta&=\frac{y}{r},\\
+\cos\theta&=\frac{x}{r},\\
+\tan\theta&=\frac{y}{x}.
+\end{aligned}
+$$
+
+**식 읽기** 사인은 팔 길이에 비해 얼마나 높이 올랐는지, 코사인은 얼마나 오른쪽으로 뻗었는지 알려 줍니다. 탄젠트는 가로로 1만큼 갈 때 세로로 얼마나 올라가는지 나타내는 기울기입니다.
+
+[위키버시티의 삼각함수 입문](https://en.wikiversity.org/w/index.php?title=Trigonometry&oldid=2714105)은 경사계로 나무 높이를 재는 쓰임새를 소개합니다. 계산할 수 있게 수치를 정해 봅시다. 평지에서 나무까지 수평 거리가 10 m이고 눈높이가 1.5 m입니다. 꼭대기를 올려다본 각도가 30°이면 눈보다 높은 부분은 $10\tan30^\circ\approx5.77$ m입니다. 나무 전체 높이는 약 7.27 m입니다.
+
+## 호의 길이와 라디안
+
+[위키책의 라디안 설명](https://en.wikibooks.org/w/index.php?title=Trigonometry/Radians&oldid=4648605)은 원형 트랙을 달리는 사람의 이동 거리를 묻습니다. 로봇에서는 팔 끝이 트랙을 따라갑니다. 같은 각도로 돌아도 팔이 길면 팔 끝이 더 멀리 갑니다.
+
+팔 길이 $r$이 0보다 클 때 반시계 방향으로 돌면서 팔 끝이 지나간 호의 길이를 $s$라고 합시다.
+
+$$
+\begin{aligned}
+\theta&=\frac{s}{r}\quad\text{(rad)},\\
+s&=r\theta.
+\end{aligned}
+$$
+
+**식 읽기** 호가 반지름과 똑같이 길면 1 라디안입니다. 한 바퀴는 원둘레 $2\pi r$를 반지름으로 나눈 $2\pi$ 라디안, 즉 360°입니다. 두 번째 줄에 각도를 넣을 때는 라디안 값이 필요합니다.
+
+30°는 한 바퀴의 $1/12$이므로 $\theta=\pi/6\approx0.524$ rad입니다. 팔이 2 m이면 팔 끝의 이동 거리는 $2\cdot\pi/6\approx1.047$ m입니다. **세로로 오른 높이 1 m**와 **구부러진 길을 따라간 거리 1.047 m**를 구분하세요.
+
+## 단위원에서 사인과 코사인 읽기
+
+[OpenStax Algebra and Trigonometry 2e 7.3절 그림 2와 3](https://openstax.org/books/algebra-and-trigonometry-2e/pages/7-3-unit-circle)은 반지름 1인 원에서 중심각의 라디안 값과 호의 길이를 나란히 보여 줍니다. 반지름이 1이면 길이에 곱하는 수가 1이기 때문입니다. 아래에서 팔 길이를 1 m로 맞춰 확인하세요.
+
+[위키책의 단위원](https://en.wikibooks.org/w/index.php?title=Trigonometry/The_Unit_Circle&oldid=3839659)은 원점을 중심으로 하는 반지름 1인 원입니다. 각도를 재는 출발선은 $+x$축입니다. 반시계 방향을 양수로, 시계 방향을 음수로 셉니다. [OpenStax 《Precalculus 2e》 5.2절 그림 2, 3](https://openstax.org/books/precalculus-2e/pages/5-2-unit-circle-sine-and-cosine-functions#Figure_05_02_002)의 호와 좌표를 함께 그렸습니다. 원문에서 $t$는 라디안으로 잰 각도이고 여기서는 $\theta$로 씁니다.
+
+<TrigCircleLab />
+
+1. <strong>30°</strong>에서 **팔 길이 r**을 2 m에서 1 m로 줄이세요. 초록 고리가
+   보라 점에 겹칩니다. 반지름이 1이 되니 $\cos\theta=x/1=x$,
+   $\sin\theta=y/1=y$입니다. 보라색 호의 길이도 각도의 라디안 값과 수치가
+   같습니다.
+2. 길이 1 m를 유지하세요. 보라 점을 $x$축 아래로 뒤집은 점까지 점선을 따라가 봅니다. **30°** 버튼과 **330°** 버튼을 번갈아 누르면 보라 점이 위아래로 이동합니다.
+3. **회전각 θ**를 45°로 맞춥니다. 가로와 세로가 모두 약 0.707입니다. 팔 길이를 2 m로 되돌리면 두 좌표가 모두 약 1.414로 바뀝니다. 단위원의 두 수는 그대로입니다.
+
+**왜 30°에서 높이가 정확히 절반일까요?** [같은 절 그림 11, 12](https://openstax.org/books/precalculus-2e/pages/5-2-unit-circle-sine-and-cosine-functions#Figure_05_02_011)처럼 단위원에서 30°와 $-30^\circ$의 두 반지름을 그립니다. 두 변의 길이는 모두 1이고 끼인각은 60°입니다. 나머지 두 각도 똑같이 60°라서 정삼각형이 됩니다. 위아래 두 점을 잇는 세로변의 길이도 1입니다. 그 절반이 위쪽 점의 높이 $1/2$입니다.
+
+나머지 좌표는 피타고라스 정리로 구합니다. 원점에서 점까지 길이가 1이므로 다음 식을 얻습니다.
+
+$$
+\begin{aligned}
+\cos^2\theta+\sin^2\theta&=1,\\
+\cos^2 30^\circ&=1-(1/2)^2,\\
+\cos30^\circ&=\frac{\sqrt3}{2}.
+\end{aligned}
+$$
+
+**식 읽기** $\cos^2\theta$는 코사인 값을 제곱한 $(\cos\theta)^2$입니다. 30°의 점은 오른쪽에 있으므로 제곱근 중 양수를 고릅니다. 첫째 줄은 원의 어느 점에서나 맞는 **삼각함수 항등식**입니다.
+
+팔 길이가 $r$이면 단위원의 좌표에 $r$을 곱합니다. 각도가 둔각이거나 음수여도 이 규칙을 씁니다.
+
+$$
+\begin{aligned}
+x&=r\cos\theta,\\
+y&=r\sin\theta.
+\end{aligned}
+$$
+
+**식 읽기** 2 m에 30°를 넣으면 $x=2\cdot\sqrt3/2=\sqrt3$ m이고 $y=2\cdot1/2=1$ m입니다. 좌표의 부호가 어느 쪽으로 갔는지 알려 줍니다. [로봇 팔의 순기구학](/lessons/forward-kinematics-3r)에서는 이런 이동량을 링크마다 더합니다.
+
+## 사분면과 탄젠트의 부호
+
+[단위원 실습](/lessons/trigonometry#unit-circle)에서 팔 길이를 2 m로 맞추고 아래 순서대로 각도를 고르세요. 네 점 모두 가까운 가로축 방향과 이루는 각이 30°입니다. 가로와 세로 이동량의 크기는 같고 부호만 달라집니다.
+
+| 각도 | 사분면 | 가로 $x$ (m) | 세로 $y$ (m) | 탄젠트의 부호 |
+| ---- | ------ | ------------ | ------------ | ------------- |
+| 30°  | Ⅰ      | $\sqrt3$     | $1$          | 양수          |
+| 150° | Ⅱ      | $-\sqrt3$    | $1$          | 음수          |
+| 210° | Ⅲ      | $-\sqrt3$    | $-1$         | 양수          |
+| 330° | Ⅳ      | $\sqrt3$     | $-1$         | 음수          |
+
+30°와 210°는 서로 정반대 방향입니다. 그런데 두 경우 모두 탄젠트는 $1/\sqrt3$입니다. 분자와 분모에서 부호가 함께 바뀌면 몫이 같기 때문입니다.
+
+이번에는 <strong>90°</strong>를 누르세요. 세로로 곧게 선 팔에는 가로 이동량이 없습니다.
+
+$$
+\tan\theta=\frac{\sin\theta}{\cos\theta}
+\quad(\cos\theta\ne0).
+$$
+
+**식 읽기** 90°와 270°에서는 코사인이 0이라 나눌 수 없습니다. 이 두 각의 탄젠트는 정의되지 않습니다. 단위원에서 사인과 코사인은 한 바퀴마다, 탄젠트는 정의되는 각에서 반 바퀴마다 같은 값을 되풀이합니다.
+
+## 역삼각함수와 atan2
+
+사인이 $1/2$인 각은 30°와 150° 외에도 한 바퀴씩 더 돌려 만들 수 있습니다. 계산기가 답 하나를 내놓으려면 돌려줄 각도의 범위를 정해야 합니다. [OpenStax 6.3절의 역삼각함수 정의](https://openstax.org/books/precalculus-2e/pages/6-3-inverse-trigonometric-functions)를 도 단위로 바꿔 비교합니다.
+
+| 역삼각함수 | 넣을 수 있는 값    | 돌려주는 각도                            |
+| ---------- | ------------------ | ---------------------------------------- |
+| $\arcsin$  | $-1$ 이상 $1$ 이하 | $-90^\circ$부터 $90^\circ$까지           |
+| $\arccos$  | $-1$ 이상 $1$ 이하 | $0^\circ$부터 $180^\circ$까지            |
+| $\arctan$  | 모든 실수          | $-90^\circ$보다 크고 $90^\circ$보다 작음 |
+
+$\sin^{-1}(1/2)$가 이 문맥에서 뜻하는 것은 $\arcsin(1/2)=30^\circ$입니다. 사인 값의 역수를 구할 때는 $1/\sin\theta$라고 적습니다.
+
+처음 질문으로 돌아갑시다. 높이가 1 m라는 정보만으로는 오른쪽과 왼쪽을 구분할 수 없습니다. 두 좌표를 모두 쓰는 **atan2**에 세로 $y$를 먼저, 가로 $x$를 나중에 넣어 보세요.
+
+$$
+\begin{aligned}
+\operatorname{atan2}(1,\sqrt3)&=30^\circ,\\
+\operatorname{atan2}(1,-\sqrt3)&=150^\circ.
+\end{aligned}
+$$
+
+**식 읽기** 두 번째 줄에서 단순히 $\arctan(y/x)$를 계산하면 $-30^\circ$가 나옵니다. atan2는 가로가 음수이고 세로가 양수라는 두 정보를 이용해 제2사분면을 찾아냅니다. 두 [센서 값에서 각도를 복원](/lessons/sensor-angles)할 때도 중요합니다.
+
+1. 실습에서 <strong>150°</strong>를 누르세요. 사인에서 복원한 각은 30°이고 두 좌표에서 복원한 각은 150°입니다.
+2. <strong>330°</strong>를 누릅니다. 이 실습의 atan2는 $-180^\circ$보다 크고
+   $180^\circ$ 이하인 각을 선택해 $-30^\circ$로 표시합니다. [극좌표에서 방향을
+   읽을 때](/lessons/polar-coordinates#cartesian-to-polar)와 같습니다.
+3. 팔 길이를 **0 m**로 줄입니다. 어느 방향을 택해도 끝점은 $(0,0)$입니다. 프로그램이 숫자를 돌려주더라도 원점만으로는 방향이 정해지지 않으므로 실습은 **방향 없음**으로 표시합니다.
+
+## 높이로 유도하는 사인 법칙
+
+천장에 고정한 두 점 $A,B$에서 줄을 내려 조명 $C$를 매답니다. 천장에 있는 두 고리의 간격은 22 ft이고, 줄이 천장과 이루는 각은 각각 48°와 61°입니다. **A에 매단 줄은 얼마나 길까요?** [Cosumnes River College 13.1절의 첫 예제와 그림](https://math.libretexts.org/Courses/Cosumnes_River_College/Math_375%3A_Pre-Calculus/13%3A_Non-Right_Triangle_Trigonometry/13.01%3A_The_Law_of_Sines)에서 옮긴 문제입니다. ft는 피트 단위입니다.
+
+꼭짓점의 대문자를 그곳의 안쪽 각에도 씁니다. 소문자는 **마주 보는 변의 길이**입니다. $a$는 $BC$, $b$는 $CA$, $c$는 $AB$의 길이입니다. 그러므로 $A$에 매단 줄은 $B$를 마주 보는 파란 변 $b$이고, 주어진 22 ft는 조명과 마주 보는 $c$입니다.
+
+<TriangleLawLab />
+
+**무대 조명**을 고르고 조명에서 천장까지 초록 점선을 따라가세요. 천장과 직각으로 만나는 점이 수선의 발 $H$입니다. [OpenStax 8.1절 그림 5](https://openstax.org/books/precalculus-2e/pages/8-1-non-right-triangles-law-of-sines)와 [Corral 2.1절 첫 그림 및 식 (2.4), (2.5)](<https://math.libretexts.org/Bookshelves/Precalculus/Elementary_Trigonometry_(Corral)/02%3A_General_Triangles/2.01%3A_The_Law_of_Sines>)처럼 양쪽 직각삼각형에서 같은 높이 $h$를 두 번 구합니다.
+
+$$
+\begin{aligned}
+\sin A&=h/b, & h&=b\sin A,\\
+\sin B&=h/a, & h&=a\sin B.
+\end{aligned}
+$$
+
+**식 읽기** $A$에서 보면 빗변은 파란 줄, $B$에서 보면 갈색 줄입니다. 두 각의 맞은편 직각삼각형 변은 같은 점선입니다. 그래서 $b\sin A=a\sin B$입니다.
+
+양변을 $\sin A\sin B$로 나누면 $a/\sin A=b/\sin B$입니다. [사인 법칙의 높이 증명](https://en.wikipedia.org/w/index.php?title=Law_of_sines&oldid=1391912097#Proof)처럼 이번에는 $BC$를 밑변으로 잡습니다. $A$에서 내린 높이는 $c\sin B=b\sin C$입니다. 두 결과를 합치면 **사인 법칙**(law of sines)이 됩니다.
+
+$$
+\frac{a}{\sin A}
+=\frac{b}{\sin B}
+=\frac{c}{\sin C}.
+\tag{2.1}
+$$
+
+**식 읽기** Corral의 식 (2.1)입니다. 각 변의 길이를 그 맞은편 각의 **사인값**으로 나누면 세 비가 같습니다. 각도 두 개와 길이 하나를 알 때 특히 편리합니다.
+
+조명 쪽 각은 $C=180^\circ-48^\circ-61^\circ=71^\circ$입니다. 이제 길이와 각을 모두 아는 $c,C$를 기준으로 삼습니다.
+
+$$
+\begin{aligned}
+ b&=c\frac{\sin B}{\sin C}\\
+ &=22\frac{\sin61^\circ}{\sin71^\circ}\\
+ &\approx20.4\ \mathrm{ft}.
+\end{aligned}
+$$
+
+**식 읽기** 천장 길이 22 ft에 두 사인의 비를 곱하면 파란 줄의 길이가 나옵니다. 그림은 반올림하기 전의 길이로 계산합니다. 양쪽에서 구한 높이는 모두 약 15.12 ft입니다.
+
+**B가 둔각**을 누르세요. 같은 강의의 두 번째 예제에서 $A=29^\circ$, $B=112^\circ$, $b=20$입니다. 수선의 발이 $B$ 오른쪽으로 나갑니다. 점선이 만든 작은 직각삼각형의 각은 $180^\circ-112^\circ=68^\circ$입니다. $\sin68^\circ=\sin112^\circ$이므로 높이는 여전히 $a\sin B$입니다. 이때 $C=39^\circ$이고 $c=20\sin39^\circ/\sin112^\circ\approx13.57$입니다.
+
+## 세 번째 꼭짓점은 몇 곳일까요
+
+이번에는 고리 하나의 자리를 모릅니다. $A$를 고정하고 오른쪽으로 반직선을 긋습니다. $A$에서 30° 방향으로 12만큼 가서 $C$를 찍습니다. $C$에서 길이가 $a$인 줄을 팽팽하게 당길 때 **어디에 고리 B를 달 수 있을까요?**
+
+[Corral 2.1절 예제 3과 그림 3](<https://math.libretexts.org/Bookshelves/Precalculus/Elementary_Trigonometry_(Corral)/02%3A_General_Triangles/2.01%3A_The_Law_of_Sines>)과 [OpenStax 8.1절 그림 9](https://openstax.org/books/precalculus-2e/pages/8-1-non-right-triangles-law-of-sines)는 두 변 $a,b$와 그 사이에 끼지 않은 각 $A$를 주는 경우(SSA, side-side-angle)를 다룹니다. 줄 끝이 그리는 원의 중심은 $C$입니다. 반직선과 원의 교점 중 $A$보다 오른쪽에 있는 점만 셉니다.
+
+<TriangleLawLab mode="ssa" />
+
+높이는 $h=12\sin30^\circ=6$입니다. 입력을 차례로 바꾸며 원이 초록 점선 끝에 닿는지 보세요.
+
+1. **5**는 원문의 예제입니다. 반지름이 높이보다 짧아 교점이 없습니다. 식으로도 $\sin B=6/5=1.2$라서 불가능합니다.
+2. **6**이면 원이 직선에 한 번 닿습니다. 수선의 발이 바로 $B$이고 $B=90^\circ$입니다.
+3. **8**이면 원이 두 곳에서 만납니다. 가까운 고리와 먼 고리에서 $B$가 어떻게 달라지는지 보세요.
+4. **12**이면 한 교점이 $A$와 겹쳐 밑변 길이가 0이 됩니다. **14**이면 그 점이 $A$ 왼쪽으로 갑니다. 두 설정 모두 쓸 수 있는 점은 하나입니다.
+
+왜 **8**에서는 계산기의 역삼각함수가 답을 하나만 줄까요? [사인 법칙에서 두 해가 생기는 경우](https://en.wikipedia.org/w/index.php?title=Law_of_sines&oldid=1391912097#Ambiguous_case_of_triangle_solution)를 각도로 풀어 봅니다.
+
+$$
+\begin{aligned}
+\sin B&=h/a=6/8,\\
+B_2&=\arcsin(6/8)\approx48.6^\circ,\\
+B_1&=180^\circ-B_2\approx131.4^\circ.
+\end{aligned}
+$$
+
+**식 읽기** 역함수 $\arcsin$은 $-1$부터 $1$까지의 입력에 대해 $-90^\circ$부터 $90^\circ$까지의 대표 각 하나를 냅니다. 양수인 $6/8$에 대해서는 먼 점 $B_2$의 예각이 나옵니다. 두 각의 합이 180°인 보각(supplementary angle)도 사인값이 같으므로 가까운 점 $B_1$의 둔각도 검사합니다. 둘 다 $A=30^\circ$와 더해 180°보다 작습니다.
+
+가로로 $A$부터 수선의 발까지는 $12\cos30^\circ\approx10.39$입니다. 발에서 양쪽 교점까지는 피타고라스 정리로 $\sqrt{8^2-6^2}=\sqrt{28}$입니다. 그래서 두 밑변은 약 $5.10$과 $15.68$입니다. **서로 다른 두 길이**가 나옵니다. 좌우로 뒤집은 같은 삼각형을 두 번 센 경우와 구별하세요.
+
+## 투영으로 유도하는 코사인 법칙
+
+두 막대 $AB, AC$와 그 사이의 각 $A$를 안다고 합시다. 남은 거리 $BC$를 구하려면 어떻게 할까요? [OpenStax 8.2절 그림 2](https://openstax.org/books/precalculus-2e/pages/8-2-non-right-triangles-law-of-cosines)처럼 $A=(0,0)$, $B=(c,0)$으로 두고 막대 끝 $C$를 가로축에 투영합니다.
+
+$$
+\begin{aligned}
+C&=(d,h),\\
+d&=b\cos A,\qquad h=b\sin A.
+\end{aligned}
+$$
+
+**식 읽기** $d$는 수선의 발 $H$의 가로 좌표입니다. $A$가 둔각이면 $H$가 원점 왼쪽에 와서 $d$가 음수입니다. 높이 $h$는 양수입니다.
+
+<TriangleLawLab mode="cosines" />
+
+$B$와 $C$의 가로 좌표 차이는 $c-d$, 세로 좌표 차이의 크기는 $h$입니다. [피타고라스 정리를 이용한 증명](https://en.wikipedia.org/w/index.php?title=Law_of_cosines&oldid=1390144288#Using_the_Pythagorean_theorem)처럼 두 차이의 제곱을 더하면 **코사인 법칙**(law of cosines)이 나옵니다.
+
+$$
+\begin{aligned}
+a^2&=(c-d)^2+h^2\\
+&=c^2-2cd+(d^2+h^2)\\
+&=b^2+c^2-2bc\cos A.
+\end{aligned}
+$$
+
+**식 읽기** $d^2+h^2=b^2$입니다. $A$가 90°이면 $d=0$이므로 피타고라스 정리만 남습니다. 둔각이면 $-2cd$가 양수가 됩니다. 같은 두 막대를 직각보다 더 벌리면 두 끝이 더 멀어집니다.
+
+거꾸로 세 변을 알면 **역코사인**(arccos)을 이용합니다. [OpenStax 8.2절 예제 2와 그림 5](https://openstax.org/books/precalculus-2e/pages/8-2-non-right-triangles-law-of-cosines)는 $a=20$, $b=25$, $c=18$에서 $A$를 묻습니다.
+
+$$
+\begin{aligned}
+\cos A&=\frac{b^2+c^2-a^2}{2bc}\\
+&=\frac{625+324-400}{900}=0.61,\\
+A&=\arccos(0.61)\approx52.4^\circ.
+\end{aligned}
+$$
+
+**식 읽기** 입력이 $-1$에서 $1$ 사이일 때 $\arccos$가 주는 각은 0°에서 180° 사이입니다. 이 구간에서 코사인은 계속 작아지므로 각이 하나로 정해집니다. 먼저 $|b-c|<a<b+c$인지 확인하세요. 등호에서는 세 점이 일직선이 됩니다. $b=14$, $c=8$인데 $a=23$이라면 두 길이의 합 22를 넘고 식에서도 $\cos A\approx-1.20$이 됩니다. 이 값은 실수 각도로 바꿀 수 없습니다.
+
+- [K12 LibreTexts 4.1.8절 예제 1과 2](https://k12.libretexts.org/Bookshelves/Mathematics/Trigonometry/04%3A_Non-Right_Triangle_Trigonometry/4.01%3A_Law_of_Sines_and_Law_of_Cosines/4.1.08%3A_Determination_of_Unknown_Angles_Using_Law_of_Cosines)의 세 변을 그림에서 고르세요. **5, 3, 4**에서는 $H=A$이고 $A=90^\circ$입니다. **19, 14, 8**에서는 $\cos A=-101/224$이고 $A\approx116.8^\circ$입니다. $H$가 왼쪽에 있습니다.
+- [K12 LibreTexts 4.8절 예제 1](https://k12.libretexts.org/Bookshelves/Mathematics/Precalculus/04:_Basic_Triangle_Trigonometry/4.08:_Applications_of_Basic_Triangle_Trigonometry)의 세 변은 3, 12, 14입니다. 원문에서 $C$인 각을 그림에서는 $A$로 놓았습니다. **14, 3, 12**를 고르면 $\cos A=-43/72$이므로 $A\approx126.7^\circ$입니다. 같은 사인값에서 $\arcsin$이 주는 53.3°는 보각입니다. 가로 성분 $d$가 음수라는 사실만으로도 53.3°를 제외할 수 있습니다.
+
+[로봇 팔의 두 링크와 컵](/lessons/arm-triangles#reach-triangle)도 같은 문제입니다. 팔꿈치 안쪽 각이 $A$, 링크 길이가 $b,c$이고 어깨에서 컵까지가 $a$입니다. 팔을 폈을 때 0°로 정한 joint 각도와 삼각형의 안쪽 각은 서로 보각입니다.
+
+## 탄젠트 법칙으로 두 각 나누기
+
+[Michael Corral의 교재 2.3절 예제 2.10](<https://math.libretexts.org/Bookshelves/Precalculus/Elementary_Trigonometry_(Corral)/02:_General_Triangles/2.03:_The_Law_of_Tangents>)에서 두 변의 길이는 $a=5$, $b=3$이고, 두 변 사이의 각은 $C=96^\circ$입니다. 나머지 두 각에 돌아갈 몫은 $180^\circ-96^\circ=84^\circ$입니다. 똑같이 나누면 각각 $42^\circ$인데, 긴 변 $a$의 맞은각 $A$가 더 커야 합니다. $B$에서 몇 도를 떼어 $A$에 보태면 될까요?
+
+[영어 위키백과의 그림 1](https://en.wikipedia.org/w/index.php?title=Law_of_tangents&oldid=1348492199)에서 변 $BC$와 마주 보는 각은 $\alpha$, 변 $CA$와 마주 보는 각은 $\beta$, 변 $AB$와 마주 보는 각은 $\gamma$입니다. 아래 그림은 같은 짝을 $a$와 $A$, $b$와 $B$, $c$와 $C$로 적고 같은 색으로 표시합니다. 아래쪽 막대의 전체 길이는 $A+B$입니다. 가운데 점선은 반으로 나눈 자리이고 화살표는 그 자리에서 경계가 이동한 방향과 크기를 보여 줍니다.
+
+<TangentLawLab />
+
+### 사인 법칙에서 반합과 반차 얻기
+
+두 각의 합을 반으로 나눈 값 **반합**을 $M$, 두 각의 차를 반으로 나눈 값 **반차**를 $D$라고 합시다. 두 각의 값을 복원하는 식까지 나란히 써 보겠습니다.
+
+$$
+\begin{aligned}
+M&=\frac{A+B}{2}=\frac{180^\circ-C}{2}\\
+D&=\frac{A-B}{2}\\
+A&=M+D\\
+B&=M-D
+\end{aligned}
+$$
+
+**식 읽기** 한쪽에 $D$를 더하고 다른 쪽에서 $D$를 빼면 두 각의 합은 그대로이고 차는 $2D$가 됩니다. 막대의 화살표가 가리키는 이동량이 바로 $D$입니다.
+
+[Wikibooks 증명의 첫 연습](https://en.wikibooks.org/w/index.php?title=Trigonometry/Law_of_Tangents&oldid=3353884#Proof)은 사인 법칙의 공통값을 $k$로 놓고 길이를 각으로 바꾸는 일입니다. [영어 위키백과의 증명](https://en.wikipedia.org/w/index.php?title=Law_of_tangents&oldid=1348492199#Proof)에서는 이 값을 세 꼭짓점을 모두 지나는 원의 지름 $d$로 씁니다. 같은 길이 단위를 쓴 두 변의 차를 그 합으로 나눈 비를 $r$로 놓습니다.
+
+$$
+\begin{aligned}
+a&=k\sin A\\
+b&=k\sin B\\
+r&=\frac{a-b}{a+b}\\
+&=\frac{\sin A-\sin B}{\sin A+\sin B}
+\end{aligned}
+$$
+
+**식 읽기** 분자와 분모에 모두 곱해진 $k$가 약분됩니다. 같은 모양을 두 배로 키워도 $r$이 바뀌지 않는 이유입니다.
+
+둘째 연습에서는 $A=M+D$, $B=M-D$를 사인 덧셈 공식에 넣습니다. 두 줄에서 부호가 달라지는 항을 찾아보세요.
+
+$$
+\begin{aligned}
+\sin A&=\sin M\cos D\\
+&\quad+\cos M\sin D\\
+\sin B&=\sin M\cos D\\
+&\quad-\cos M\sin D
+\end{aligned}
+$$
+
+**식 읽기** 두 식을 빼면 공통인 첫 항이 지워져 $2\cos M\sin D$가 남습니다. 더하면 부호가 다른 항이 지워져 $2\sin M\cos D$가 남습니다.
+
+셋째 연습에서는 이 차와 합을 나누고, 같은 각의 사인을 코사인으로 나눈 부분을 탄젠트로 바꿉니다. Corral의 식 (2.17)이 이렇게 나옵니다.
+
+$$
+\begin{aligned}
+\frac{a-b}{a+b}
+&=\frac{2\cos M\sin D}{2\sin M\cos D}\\
+&=\frac{\tan D}{\tan M}
+\end{aligned}
+\tag{2.17}
+$$
+
+**식 읽기** $\sin D/\cos D$는 $\tan D$이고 $\cos M/\sin M$은 $1/\tan M$입니다. 삼각형의 세 각이 모두 양수이면 $0^\circ\lt M\lt90^\circ$이고 $-M\lt D\lt M$입니다. 따라서 두 탄젠트가 모두 정의되고 분모도 0이 되지 않습니다.
+
+이제 예제의 수를 넣습니다. 계산기에서 각도 단위를 도로 정하고, $\tan D$의 값에서 $D$를 찾을 때 역탄젠트 $\arctan$을 씁니다.
+
+$$
+\begin{aligned}
+r&=\frac{5-3}{5+3}=0.25\\
+\tan D&=0.25\tan 42^\circ\\
+&\approx 0.2251\\
+D&=\arctan(0.25\tan 42^\circ)\\
+&\approx 12.69^\circ
+\end{aligned}
+$$
+
+**식 읽기** $0.2251$은 탄젠트의 값입니다. 이에 해당하는 각 중 $-90^\circ$와 $90^\circ$ 사이의 값이 반차입니다. $42^\circ$에서 약 $12.69^\circ$씩 더하고 빼면 $A\approx54.69^\circ$, $B\approx29.31^\circ$입니다. 교재처럼 소수 첫째 자리까지 반올림하면 각각 $54.7^\circ$와 $29.3^\circ$가 됩니다.
+
+[위키백과의 응용 예](https://en.wikipedia.org/w/index.php?title=Law_of_tangents&oldid=1348492199#Application)에서는 두 각의 차 전체를 $\Delta$로 씁니다. 여기서는 $\Delta=2D$입니다. 각 $A$를 구했으니 마지막 변은 사인 법칙으로 얻습니다.
+
+$$
+c=\frac{5\sin 96^\circ}{\sin A}\approx6.09
+$$
+
+**식 읽기** 알고 있는 한 쌍 $5$와 $A$로 공통값 $k$를 구한 다음, 찾는 변의 맞은각 $96^\circ$의 사인을 곱했습니다.
+
+### 두 변의 순서와 같은 길이
+
+1. **예제 복원**을 누르고 **두 변 바꾸기**를 누르세요. $a-b$가 $2$에서 $-2$로 바뀝니다. $D$도 약 $-12.69^\circ$가 되어 이번에는 $B$가 더 큽니다. Corral의 식 (2.20)처럼 $b-a$ 순서로 쓰려면 각의 차도 $B-A$ 순서로 써야 합니다. $\tan(-D)=-\tan D$이기 때문입니다.
+2. **같은 길이**를 누르면 $a=b=4$입니다. $r=0$이므로 $\tan D=0$, 즉 $D=0^\circ$입니다. $A=B=42^\circ$라는 사실을 이등변삼각형의 성질로도 바로 알 수 있습니다. 이때 식 (2.17)의 양변은 모두 0입니다. 식을 뒤집어 $a-b$로 나누면 0으로 나누게 됩니다.
+3. 두 변을 그대로 두고 **끼인각 C**를 $60^\circ$까지 줄이세요. 막대의 경계는 여전히 한가운데입니다. 세 각과 세 변의 길이가 각각 어떻게 되는지 확인해 보세요.
+
+<details>
+<summary>정답과 다른 검산법 보기</summary>
+
+세 각이 모두 $60^\circ$이고 세 변의 길이가 모두 4입니다. $A+B$는 $120^\circ$가 되어도 $D$는 여전히 0입니다.
+
+[미시간공대 Ching-Kuang Shene의 증명](https://pages.mtu.edu/~shene/VIDEOS/GEOMETRY/GEO-HTML/Tri-Proofs/Law-of-Tangents.html)은 Corral의 식 (2.21), (2.22)에 해당하는 Mollweide 공식 두 개에서 출발합니다. 원문의 $\alpha,\beta,\gamma$를 각각 $A,B,C$로 옮기면 다음과 같습니다.
+
+$$
+\begin{aligned}
+\frac{a-b}{c}&=\frac{\sin D}{\cos(C/2)}\\
+\frac{a+b}{c}&=\frac{\cos D}{\sin(C/2)}
+\end{aligned}
+$$
+
+**식 읽기** 첫 식은 변의 차, 둘째 식은 변의 합을 나머지 한 변 $c$와 비교합니다. 정삼각형에서는 첫 식의 양변이 0이고, 둘째 식의 양변이 $8/4=1/\sin 30^\circ=2$입니다. 처음 예제로 돌아가면 첫 식의 양변은 중간에 반올림하지 않았을 때 약 $0.3282$입니다.
+
+첫 식을 둘째 식으로 나누면 $c$가 약분되어 $r=\tan D\tan(C/2)$가 됩니다. $C/2=90^\circ-M$이므로 $\tan(C/2)=1/\tan M$입니다. 앞서 구한 탄젠트 법칙과 일치합니다.
+
+</details>
+
+## 삼각형을 풀 때 어떤 식을 쓸까요
+
+창고에서 바닥의 두 표지를 잇는 선을 기준으로 물체의 위치를 찾습니다. 먼저 종이에 삼각형을 그리고 **길이나 각도를 아는 곳만** 표시하세요. 세 각만 알면 모양은 정해져도 실제 크기는 정해지지 않습니다. 길이를 적어도 하나는 재야 합니다.
+
+| 주어진 값                      | 첫 계산                                                                | 확인할 점                                            |
+| ------------------------------ | ---------------------------------------------------------------------- | ---------------------------------------------------- |
+| 직각과 한 각, 한 변            | 사인, 코사인, 탄젠트 중 두 변을 잇는 비                                | 빗변은 직각의 맞은편입니다.                          |
+| 두 각과 한 변                  | 나머지 각을 구한 뒤 사인 법칙                                          | 두 각의 합이 180°보다 작아야 합니다.                 |
+| 두 변과 그 사이의 각           | 코사인 법칙으로 나머지 변을 구하거나 탄젠트 법칙으로 두 각을 구합니다. | 각이 두 변 사이에 있는지 확인합니다.                 |
+| 두 변과 그중 한 변의 맞은편 각 | 사인 법칙으로 다른 각의 후보를 구합니다.                               | 보각도 확인합니다. 답이 0개, 1개, 2개일 수 있습니다. |
+| 세 변                          | 가장 긴 변의 맞은편 각부터 코사인 법칙                                 | 가장 긴 변이 다른 두 변의 합보다 짧아야 합니다.      |
+
+## 강 건너 나무와 가까운 별까지의 거리
+
+[OpenStax Astronomy 2e 19.2절 그림 19.4](https://openstax.org/books/astronomy-2e/pages/19-2-surveying-the-stars)는 강을 건너지 않고 나무까지의 거리를 재는 방법을 보여 줍니다. 같은 강둑의 두 자리 $A,B$에서 나무 $C$를 봅니다. 관측 위치를 옮길 때 물체가 보이는 방향의 차이를 **시차**(parallax)라고 합니다.
+
+원문에서 두 자리를 잇는 **기준선**(baseline)의 길이와 양 끝의 각을 알면 [사인 법칙](#law-of-sines)으로 나머지 변을 구할 수 있습니다. 여기서는 나무가 기준선의 중점 $M$ 바로 앞에 있다고 합시다. $M$에서 나무로 그은 선이 삼각형을 반으로 가릅니다.
+
+<ParallaxLab />
+
+1. **강 건너 나무**를 선택합니다. 두 자리 사이가 2 m이고 두 시선이 나무에서 60°로 만납니다. 주황색 각 $p$는 30°입니다.
+2. $p$를 10°로 줄입니다. 중점에서 나무까지의 거리는 1.73 m에서 5.67 m로 늘어납니다. 같은 크기 화면에 맞추느라 그림 속 기준선이 짧아지지만 실제 기준선은 2 m 그대로입니다.
+
+$$
+\begin{aligned}
+\tan p&=\frac{AM}{MC},\\
+MC&=\frac{1\ \mathrm{m}}{\tan p}.
+\end{aligned}
+$$
+
+**식 읽기** 나무에서 각 $p$를 볼 때 맞은편은 기준선의 절반 $AM$입니다. $MC$는 강둑에서 수직으로 잰 거리입니다. 카메라 두 대를 쓰는 [삼각측량](/lessons/triangulation#third-angle)에서도 시선이 거의 평행하면 각도 오차가 큰 거리 오차로 이어집니다.
+
+이번에는 **가까운 별**을 누릅니다. [같은 절 그림 19.6](https://openstax.org/books/astronomy-2e/pages/19-2-surveying-the-stars)의 관측자는 반년 간격으로 지구 궤도의 반대쪽에서 같은 별을 봅니다. 배경의 먼 별에 비해 가까운 별이 옮겨 보입니다. 이때 **연주시차**(annual parallax) $p$는 전체 각 변화의 **절반**입니다. 그림에서는 관측 방향이 지구의 궤도면에 수직이고 궤도가 원이라고 놓았습니다.
+
+1. 0.1″를 선택합니다. 1″(각초)는 1°의 3600분의 1입니다. 두 시선이 이루는 각은 0.2″입니다. 실제로는 눈으로 구별하기 어려워 그림에서는 크게 벌려 그렸습니다.
+2. 1.0″로 올립니다. 태양에서 별까지 거리는 약 10 pc에서 1 pc로 줄어듭니다.
+
+$$
+\begin{aligned}
+d&=\frac{1\ \mathrm{AU}}{\tan p},\\
+d_{\mathrm{pc}}&\approx\frac{1}{p_{\mathrm{arcsec}}}.
+\end{aligned}
+$$
+
+**식 읽기** 첫 줄은 반지름이 1 천문단위(AU)인 지구 궤도에 앞의 식을 적용한 것입니다. 1 파섹(pc)은 약 206265 AU입니다. 둘째 줄은 작은 각에서 탄젠트가 [라디안](#radians)으로 잰 각과 거의 같다는 점을 썼습니다. $p_{\mathrm{arcsec}}$는 각초로 잰 수치입니다. 나무를 볼 때처럼 각이 크다면 첫 줄의 탄젠트를 그대로 사용하세요.
+
+## MuJoCo에서 팔꿈치 각도 확인하기
+
+길이가 각각 0.30 m, 0.25 m인 두 링크로 어깨에서 0.40 m 떨어진 컵을 향합니다. 어깨, 팔꿈치, 컵 사이의 세 거리를 아니까 코사인 법칙을 씁니다. 펴진 팔의 joint 각도를 0°로 정하면 팔꿈치의 안쪽 각 $\beta$와 굽힌 각의 크기 $|\theta_2|$는 서로 보각입니다.
+
+$$
+\begin{aligned}
+\cos\beta&=
+\frac{0.30^2+0.25^2-0.40^2}
+{2(0.30)(0.25)}\\
+&=-0.05,\\
+\beta&\approx92.9^\circ,\\
+|\theta_2|&=180^\circ-\beta\\
+&\approx87.1^\circ.
+\end{aligned}
+$$
+
+**식 읽기** 세 길이를 모두 m로 넣었습니다. $\beta$의 맞은편은 어깨에서 컵까지입니다. 팔꿈치를 어느 쪽으로 접느냐에 따라 joint 각도의 부호가 달라집니다.
+
+1. **MuJoCo 불러오기**를 누르고 **재생**합니다. 오른쪽 자세에서 팔꿈치 각도가 87.1°에 가까워지는지 보세요.
+2. **왼쪽 (lefty)** 자세로 바꾸고 다시 재생합니다. 손이 컵에 못 미칩니다. 기둥을 **오른쪽에** 두고 다시 시도하세요.
+
+<MujocoExperiment lesson="trigonometry" />
+
+삼각형으로 계산한 두 자세는 모두 같은 컵을 향합니다. [모터의 힘과 접촉력으로 위치를 계산](/lessons/differential-equations#order)하면 기둥에 막힌 쪽은 그 자세까지 갈 수 없습니다. 두 자세의 각도와 충돌 시점은 [로봇 팔 실습](/lessons/arm-triangles#mujoco-two-postures)에서 비교할 수 있습니다.
+
+## Babylon.js와 React Three Rapier로 비교하기
+
+이제 팔이 수직면에서 움직이고 밑동이 회전합니다. 컵은 어깨보다 0.20 m 아래에 있고, 탁자 위에서 밑동까지 수평 거리가 0.35 m입니다. 위에서 본 회전과 옆에서 본 팔의 굽힘을 구분하세요.
+
+1. **Babylon.js**에서 30°와 120°를 번갈아 누릅니다. 어깨에서 컵까지의 직선거리는 $\sqrt{0.35^2+0.20^2}$ m로 같습니다. 팔꿈치 각도도 86.2°로 같습니다.
+2. **Rapier**에서 30°로 돌아갑니다. 컵의 가로 좌표는 $0.35\cos30^\circ$로 약 0.3031 m, 세로 좌표는 $0.35\sin30^\circ$로 0.1750 m입니다. 위에서 내려다보고 [단위원](#unit-circle)의 좌표와 비교하세요.
+
+<SpatialLab lesson="trigonometry" />
+
+## 수식과 기호 읽기
+
+서로 다른 자료에서 같은 글자를 다른 뜻으로 씁니다. 특히 로봇 팔의 $r$은 길이이고, 탄젠트 법칙에서의 $r$은 길이끼리 나눈 비율입니다.
+
+| 기호                        | 이 수업에서의 뜻                                                                              |
+| --------------------------- | --------------------------------------------------------------------------------------------- |
+| $\theta$                    | 양의 가로축에서 반시계 방향으로 잰 회전각입니다.                                              |
+| $x,y$                       | 팔 끝의 가로 좌표와 세로 좌표입니다.                                                          |
+| $r,s$                       | 원에서 반지름과 호의 길이입니다.                                                              |
+| $\pi,\ \mathrm{rad}$        | 원주율과 각도의 단위인 라디안입니다. 반 바퀴가 $\pi$ rad입니다.                               |
+| $\cos\theta,\sin\theta$     | 단위원에서 읽은 가로와 세로 좌표입니다.                                                       |
+| $\tan\theta$                | 코사인이 0이 아닐 때 사인을 코사인으로 나눈 값입니다.                                         |
+| $\arcsin,\arccos,\arctan$   | 삼각비 하나에서 미리 정한 범위의 각도를 돌려주는 역삼각함수입니다.                            |
+| $\operatorname{atan2}(y,x)$ | 원점에서 점으로 향하는 각을 세로와 가로 좌표로 구합니다.                                      |
+| $A,B,C$                     | 일반 삼각형의 세 각입니다.                                                                    |
+| $a,b,c$                     | 각각 각 $A,B,C$의 맞은편 변의 길이입니다. 처음 직각삼각형에서는 가로가 $b$, 세로가 $a$입니다. |
+| $H,d$                       | 코사인 법칙에서 수선의 발과 그 점의 가로 좌표입니다. 시차 식에서 $d$는 별까지의 거리입니다.   |
+| $\beta,\theta_2$            | 팔꿈치의 안쪽 각과 굽힘을 나타내는 joint 각도입니다.                                          |
+| $h$                         | 처음 직각삼각형 자료에서는 빗변이고, 일반 삼각형에서 수선을 내릴 때는 높이입니다.             |
+| $k$                         | 세 꼭짓점을 지나는 외접원의 지름입니다.                                                       |
+| $M,D$                       | 두 각의 평균 $M=(A+B)/2$와 각도 차의 절반 $D=(A-B)/2$입니다.                                  |
+| $r$                         | 탄젠트 법칙에서는 두 변의 길이 차를 합으로 나눈 $(a-b)/(a+b)$입니다.                          |
+| $p$                         | 두 곳에서 볼 때 대상이 다른 방향에 보이는 시차입니다. 별의 경우 연주시차입니다.               |
+| AU                          | 지구와 태양 사이의 평균 거리에 가까운 길이 단위인 천문단위입니다.                             |
+| pc                          | 별의 연주시차가 1″일 때의 거리에 해당하는 단위인 파섹입니다.                                  |
+| ″                           | 각도 1°를 3,600등분한 단위인 각초를 표시합니다.                                               |
+
+## Python으로 직접 실행하기
+
+**실행**을 누르면 길이 2 m인 팔을 30° 돌린 결과가 나옵니다. NumPy의 삼각함수에는 라디안으로 바꾼 각도를 넣습니다. `Tip`은 끝점, `Arc`는 팔 끝이 지나간 호의 길이입니다.
+
+1. **편집**에서 `degrees = 150.0`으로 바꿉니다. 끝점의 가로 좌표만 음수로 바뀝니다. `asin`은 여전히 30°이고 `atan2`는 150°입니다.
+2. `r = 0.0`으로 바꿔 봅니다. 끝점이 원점이면 `y / r`도 구할 수 없으므로 두 각도 계산을 모두 건너뜁니다.
+
+```python title="content/lessons/code/trigonometry.py"
+import numpy as np
+
+degrees = 30.0
+r = 2.0
+theta = np.deg2rad(degrees)
+x = r * np.cos(theta)
+y = r * np.sin(theta)
+print("Tip = %.3f %.3f" % (x, y))
+print("Arc = %.3f m" % (r * theta))
+if r > 0:
+    print("asin = %.1f deg" % np.rad2deg(np.arcsin(y / r)))
+    print("atan2 = %.1f deg" % np.rad2deg(np.arctan2(y, x)))
+else:
+    print("No direction from the origin")
+```
+
+## GNU Octave와 Scilab으로 확인하기
+
+GNU Octave의 `atan2(y, x)`에 해당하는 Scilab 함수는 두 인수를 받는 `atan(y, x)`입니다. 두 언어 모두 라디안 결과에 $180/\pi$를 곱해 도 단위로 표시합니다.
+
+```matlab title="content/lessons/code/trigonometry.m"
+degrees = 30;
+r = 2;
+theta = degrees * pi / 180;
+x = r * cos(theta);
+y = r * sin(theta);
+printf("Tip = %.3f %.3f\n", x, y);
+printf("Arc = %.3f m\n", r * theta);
+if r > 0
+    printf("asin = %.1f deg\n", asin(y / r) * 180 / pi);
+    printf("atan2 = %.1f deg\n", atan2(y, x) * 180 / pi);
+else
+    printf("No direction from the origin\n");
+end
+```
+
+```scilab title="content/lessons/code/trigonometry.sce"
+degrees = 30;
+r = 2;
+theta = degrees * %pi / 180;
+x = r * cos(theta);
+y = r * sin(theta);
+mprintf("Tip = %.3f %.3f\n", x, y);
+mprintf("Arc = %.3f m\n", r * theta);
+if r > 0 then
+    mprintf("asin = %.1f deg\n", asin(y / r) * 180 / %pi);
+    mprintf("atan2 = %.1f deg\n", atan(y, x) * 180 / %pi);
+else
+    mprintf("No direction from the origin\n");
+end
+```
+
+<details>
+<summary>GNU Octave와 Scilab의 기본 실행 결과</summary>
+
+```text output="both"
+Tip = 1.732 1.000
+Arc = 1.047 m
+asin = 30.0 deg
+atan2 = 30.0 deg
+```
+
+</details>
+
+다음 코드로 탄젠트 법칙의 두 각과 코사인 법칙의 변을 구합니다. `Side`와 `check`가 같은지 보세요. `check`는 사인 법칙으로 같은 변을 구한 값입니다. 이어서 두 관측 거리와 팔꿈치의 각도를 검산합니다.
+
+```matlab title="content/lessons/code/triangle_laws.m"
+rad = pi / 180;
+a = 5; b = 3; C = 96 * rad;
+M = (pi - C) / 2;
+D = atan((a - b) / (a + b) * tan(M));
+A = M + D;
+B = M - D;
+c = sqrt(a^2 + b^2 - 2*a*b*cos(C));
+printf("Angles = %.2f %.2f deg\n", A/rad, B/rad);
+printf("Side = %.3f, check = %.3f\n", c, a*sin(C)/sin(A));
+p = 30 * rad;
+printf("Tree = %.3f m\n", 1/tan(p));
+p = 0.1 * rad / 3600;
+printf("Star = %.2f pc\n", pi/(648000*tan(p)));
+beta = acos((0.30^2 + 0.25^2 - 0.40^2)/(2*0.30*0.25));
+printf("Inside = %.1f deg, joint = %.1f deg\n", beta/rad, 180 - beta/rad);
+```
+
+```scilab title="content/lessons/code/triangle_laws.sce"
+rad = %pi / 180;
+a = 5; b = 3; C = 96 * rad;
+M = (%pi - C) / 2;
+D = atan((a - b) / (a + b) * tan(M));
+A = M + D;
+B = M - D;
+c = sqrt(a^2 + b^2 - 2*a*b*cos(C));
+mprintf("Angles = %.2f %.2f deg\n", A/rad, B/rad);
+mprintf("Side = %.3f, check = %.3f\n", c, a*sin(C)/sin(A));
+p = 30 * rad;
+mprintf("Tree = %.3f m\n", 1/tan(p));
+p = 0.1 * rad / 3600;
+mprintf("Star = %.2f pc\n", %pi/(648000*tan(p)));
+beta = acos((0.30^2 + 0.25^2 - 0.40^2)/(2*0.30*0.25));
+mprintf("Inside = %.1f deg, joint = %.1f deg\n", beta/rad, 180 - beta/rad);
+```
+
+<details>
+<summary>삼각형과 시차의 GNU Octave 및 Scilab 실행 결과</summary>
+
+```text output="both"
+Angles = 54.69 29.31 deg
+Side = 6.094, check = 6.094
+Tree = 1.732 m
+Star = 10.00 pc
+Inside = 92.9 deg, joint = 87.1 deg
+```
+
+</details>
+
+## 확인 문제
+
+길이 2 m인 팔의 끝이 회전축보다 1 m 위에 있습니다. 0°부터 180°까지 움직일 수 있다면 어떤 측정이 더 필요할까요?
+
+<details>
+<summary>단위원에서 확인하기</summary>
+
+30°와 150°가 모두 가능합니다. 가로 좌표의 부호를 확인하면 오른쪽은 30°, 왼쪽은 150°입니다. 단위원 실습에서 두 각을 번갈아 누르면 세로 좌표는 그대로이고 가로 좌표의 부호만 바뀝니다.
+
+</details>
+
+각 $A=30^\circ$, 변 $b=12$일 때 $a$가 5, 6, 8로 바뀌면 삼각형은 각각 몇 개입니까?
+
+<details>
+<summary>수선의 길이로 확인하기</summary>
+
+높이는 $12\sin30^\circ=6$입니다. 반지름 5인 원은 반직선에 닿지 않고, 6이면 한 점에서 접합니다. 8이면 두 점에서 만납니다. 8이 12보다 작아서 두 교점 모두 출발점 앞에 있습니다.
+
+</details>
+
+반년 간격으로 관측한 별의 방향 차이가 0.4″이면 거리는 몇 pc일까요?
+
+<details>
+<summary>시차의 정의로 확인하기</summary>
+
+연주시차는 0.2″입니다. $1/0.2=5$이므로 약 5 pc입니다. 시차 실습의 **가까운 별**에서 0.2″로 맞춰 보세요.
+
+</details>

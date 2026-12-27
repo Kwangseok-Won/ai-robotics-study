@@ -5,6 +5,7 @@ import {
   cartEuler,
   cartSolution,
 } from "@workspace/kinematics/differential-equations"
+import { cartRk4 } from "@workspace/kinematics/ode-conditions"
 import { Choices, Playback, RangeField, Values, fmt } from "./friction-shared"
 import { RebuiltFigure } from "./rebuilt-figure"
 import { svgCircle, svgLine, svgNum, svgPoints } from "./svg-number"
@@ -259,6 +260,8 @@ export function DifferentialEulerLab() {
   const samples = Array.from({ length: count + 1 }, (_, k) => cartEuler(k, h).v)
   const nodes = samples.map((v, k) => point(k * h, v))
   const estimate = samples[step]!
+  let rk4 = 0
+  for (let i = 0; i < step; i++) rk4 = cartRk4(rk4, h).v
   const exact = cartSolution(t).v
   const error = Math.abs(estimate - exact)
   const previous = samples[step - 1]
@@ -373,11 +376,13 @@ export function DifferentialEulerLab() {
           items={[
             ["주황 네모 · 오일러", fmt(estimate, 4) + " m/s"],
             ["파란 점 · 정확한 해", fmt(exact, 4) + " m/s"],
-            ["절대 오차", fmt(error, 4) + " m/s"],
+            ["오일러 절대 오차", fmt(error, 4) + " m/s"],
+            ["룽게쿠타(RK4)", fmt(rk4, 4) + " m/s"],
+            ["RK4 절대 오차", fmt(Math.abs(rk4 - exact), 6) + " m/s"],
           ]}
         />
         {previous === undefined
-          ? "처음에는 둘 다 정지해 있습니다. 다음을 눌러 첫걸음의 오차를 확인하세요."
+          ? "처음에는 속도가 모두 0입니다. 다음을 눌러 첫걸음의 오차를 확인하세요."
           : `직전 속도 ${fmt(previous, 4)} m/s에서 구한 가속도 ${fmt(cartSolution(0, previous).a, 4)} m/s²를 ${h}초 동안 그대로 썼습니다.`}
       </div>
     </RebuiltFigure>

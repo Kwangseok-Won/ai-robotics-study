@@ -1,0 +1,256 @@
+---
+title: 연립 미분방정식, 위치가 같아도 왜 다르게 움직일까요?
+sidebar_position: 62
+description: 스프링에 연결된 물체의 위치와 속도를 함께 구합니다. 하나의 2계 식을 두 개의 1계 식으로 나누고, 같은 순간을 시간 그래프와 위상 평면에서 찾습니다.
+---
+
+# 연립 미분방정식, 위치가 같아도 왜 다르게 움직일까요?
+
+로봇의 집게가 0.5 m 지점을 지났습니다. 잠시 뒤 집게는 어디에 있을까요? 한 장의 사진에는 오른쪽으로 가는 순간과 왼쪽으로 돌아오는 순간이 똑같이 찍힙니다. 위치에 **속도**를 더하면 이 두 순간을 구별할 수 있습니다.
+
+## 2계 식을 두 줄로 나누기
+
+[Modern Robotics 8.5절 299쪽](https://hades.mech.northwestern.edu/images/7/7f/MR.pdf#page=317)은 로봇의 [joint](/lessons/machine-basics#joints) 위치와 속도를 $q_1,q_2$에 따로 담습니다. 위치의 변화율은 $q_2$입니다. 속도의 변화율은 현재 위치와 속도, 모터의 힘과 바깥에서 받는 힘으로 구한 가속도입니다. [같은 절의 영상](https://modernrobotics.northwestern.edu/nu-gm-book-resource/8-5-forward-dynamics-of-open-chains/)에서는 모터 토크가 0인 6R 로봇 팔이 중력 때문에 움직입니다. 그 계산을 직선 joint 하나로 연습합니다.
+
+[Matthew Charnley의 교재 139쪽](https://sites.math.rutgers.edu/~mpc163/Files/EngODE_Book_current.pdf#page=139)은 벽과 물체를 스프링으로 잇습니다. 오른쪽을 양의 방향으로 잡고, 스프링이 늘어나지도 줄어들지도 않은 위치를 0으로 잡습니다. 위치 $x$만큼 오른쪽으로 가면 스프링은 $kx$만큼 왼쪽으로 당깁니다. [알짜힘](/lessons/physics-basics#net-force)으로 운동을 적습니다.
+
+$$
+m\ddot x=F(t)-c\dot x-kx.
+$$
+
+**식 읽기** $m$은 질량, $F(t)$는 외력입니다. $-c\dot x$는 속도에 비례하는 저항이고 $-kx$는 원래 위치로 되돌리려는 힘입니다. 위치를 시간에 대해 두 번 미분한 가속도 $\ddot x$가 나오므로 [2계 미분방정식](/lessons/differential-equations#order)입니다.
+
+이제 [같은 교재 142쪽 예제 2.4.1](https://sites.math.rutgers.edu/~mpc163/Files/EngODE_Book_current.pdf#page=142)을 풀어 봅시다. 트럭이 갑자기 멈추면서 스프링의 한쪽 끝도 멈춥니다. 반대쪽 끝의 물체는 그 순간에도 앞으로 갑니다. 질량은 2 kg, 스프링 상수는 8 N/m입니다. 외력과 저항은 0입니다. 시각은 초, 위치는 m, 속도는 m/s로 재고 수치만 쓰겠습니다.
+
+$$
+\begin{aligned}
+2\ddot x+8x&=0,\\
+\dot x&=v,\\
+\dot v&=-4x.
+\end{aligned}
+$$
+
+**식 읽기** 속도에 $v$라는 이름을 붙였습니다. $\dot v$는 $\ddot x$이므로 첫 식을 2로 나누면 마지막 식이 나옵니다. 위치가 속도의 변화율을 정하고, 속도가 위치의 변화율을 정합니다. 이렇게 여러 미지 함수를 함께 구하는 식을 [연립 미분방정식](/lessons/differential-equations#systems)(system of differential equations)이라고 합니다.
+
+두 줄로 나눠도 정보가 그대로인지 확인해 봅시다. $\dot x=v$를 한 번 더 미분하면 $\ddot x=\dot v$입니다. 여기에 $\dot v=-4x$를 넣고 양쪽에 2를 곱하면 출발한 식이 나옵니다.
+
+## 두 초기값으로 운동 정하기
+
+트럭이 멈춘 순간 물체의 위치는 0.5 m, 속도는 1 m/s입니다. 이 두 수가 [초기값](/lessons/differential-equations#initial-value)입니다. 출발 직후의 기울기를 계산해 봅시다.
+
+| 처음 위치 | 처음 속도 | 처음 가속도 | 바로 다음 순간                |
+| --------: | --------: | ----------: | ----------------------------- |
+|     0.5 m |     1 m/s |     −2 m/s² | 오른쪽으로 가며 느려집니다.   |
+|     0.5 m |     0 m/s |     −2 m/s² | 왼쪽으로 움직이기 시작합니다. |
+|     0.5 m |    −1 m/s |     −2 m/s² | 왼쪽으로 가며 빨라집니다.     |
+
+첫 행은 교재의 출발 조건이고 나머지 두 행은 속도를 바꾼 경우입니다. 세 경우 모두 스프링이 같은 길이로 늘어나 힘이 $-8\times0.5=-4$ N입니다. 가속도만으로는 어느 쪽으로 가는지 알 수 없습니다.
+
+얼마나 멀리 갈지 구해 봅시다. [사인과 코사인](/lessons/math-basics#trig)에 $2t$를 넣고 두 번 미분하면 각 함수에 $-4$를 곱한 결과가 나옵니다. 따라서 두 함수에 서로 다른 상수를 곱해 더해도 $\ddot x=-4x$를 만족합니다.
+
+$$
+\begin{aligned}
+x(t)&=A\cos(2t)+B\sin(2t),\\
+v(t)&=-2A\sin(2t)\\
+&\quad+2B\cos(2t).
+\end{aligned}
+$$
+
+**식 읽기** 첫 줄을 미분할 때 괄호 안의 $2t$도 미분하므로 2가 곱해집니다. 출발 시각에 $\cos 0=1$, $\sin 0=0$이므로 $x(0)=A$, $v(0)=2B$입니다. 원문의 두 조건은 $A=0.5$, $B=1/2$로 정해집니다.
+
+[예제 2.4.1의 그림 2.4](https://sites.math.rutgers.edu/~mpc163/Files/EngODE_Book_current.pdf#page=142)는 이 해를 10초까지 그립니다. 한 바퀴 $2\pi$ 라디안을 초당 2 라디안으로 돌므로 주기는 $\pi$초입니다. 1초에 $1/\pi\approx0.318$번 왕복합니다. 속도가 처음 0이 되는 시각은 $\sin(2t)=\cos(2t)$인 $t=\pi/8$초입니다. 이때 두 삼각함수 값이 모두 $1/\sqrt{2}$이므로 물체는 오른쪽으로 약 0.707 m까지 갑니다.
+
+## 행렬로 두 식을 한 번에 읽기
+
+위치와 속도를 한 열에 적은 $\mathbf z$를 [상태 벡터](/lessons/control-basics#state)(state vector)라고 하겠습니다. 두 미지 함수에 곱한 수를 [행렬](/lessons/math-basics#matrix-columns)에 모읍니다.
+
+$$
+\begin{aligned}
+\mathbf z&=\begin{bmatrix}x\\v\end{bmatrix},\\
+\dot{\mathbf z}&=
+\begin{bmatrix}0&1\\-4&0\end{bmatrix}
+\mathbf z.
+\end{aligned}
+$$
+
+**식 읽기** 첫 행은 $0x+1v$로 위치의 변화율을 만듭니다. 둘째 행은 $-4x+0v$로 속도의 변화율을 만듭니다. $\mathbf z(0)$에 0.5와 1을 넣으면 $\dot{\mathbf z}(0)$의 두 성분이 1과 −2입니다. 왼쪽의 점은 각 성분을 시간으로 미분하라는 표시입니다.
+
+로봇 제어에서는 같은 글자 $A$를 행렬 이름으로도 씁니다. 여기서 계수 행렬을 $A$라고 부르면 [선형](/lessons/differential-equations#linear) 연립 미분방정식 $\dot{\mathbf z}=A\mathbf z$입니다. [행렬 지수](/lessons/matrix-exponential#exponential-ode)를 쓰면 한 번에 $\mathbf z(t)=e^{At}\mathbf z(0)$을 구할 수 있습니다. 앞으로 한 걸음씩 가려면 [오일러 방법](/lessons/differential-equations#euler)으로 두 변화율 모두 **갱신 전 상태**에서 구합니다.
+
+## 모터가 계속 밀면
+
+실습에서는 원문의 물체에 일정한 힘 $F$를 더할 수 있습니다. 2 kg으로 나누면 속도의 변화율에 $F/2$가 더해집니다.
+
+$$
+\begin{aligned}
+\dot v&=-4x+F/2,\\
+x_*&=F/8,\\
+\ddot q&=-4q,\qquad q=x-x_*.
+\end{aligned}
+$$
+
+**식 읽기** $x_*$는 스프링이 모터의 힘을 상쇄하는 위치입니다. 일정한 $x_*$를 빼도 가속도는 같으므로 새 중심에서 잰 거리 $q$는 앞에서 풀었던 식을 따릅니다. 모터가 4 N을 주면 $x_*=0.5$ m입니다. 이곳에서 정지한 채 출발하면 계속 그 자리에 있습니다. 속도가 있다면 중심을 통과합니다.
+
+앞서 구한 사인과 코사인의 식에서 $A=x(0)-x_*$와 $B=v(0)/2$를 쓰고 계산한 $q$에 $x_*$를 더하면 위치를 얻습니다. 시간에 따라 힘이 바뀌는 경우도 살펴봅시다.
+
+[Gabriel Nagy의 5.1.3절 정리 5.1.4와 예제 5.1.8, 235쪽](https://users.math.msu.edu/users/gnagy/teaching/ode.pdf#page=243)은 $y''+2y'+2y=\sin(at)$를 다룹니다. 이 예에서 $a$는 입력이 진동하는 빠르기를 정하는 상수입니다. 원문의 기호대로 $x_1=y$, $x_2=y'$로 둡니다.
+
+$$
+\begin{aligned}
+x_1'&=x_2,\\
+x_2'&=-2x_1-2x_2+\sin(at).
+\end{aligned}
+$$
+
+**식 읽기** 외력이 시간에 따라 달라도 첫 식은 그대로입니다. 둘째 식의 $-2x_2$가 속도에 비례하는 저항을 나타냅니다. $x_2=y'$이므로 $y''$와 같은 값은 $x_2'$입니다. 원문 정방향 증명에서 화살표 뒤에 붙은 두 번째 미분 표시는 오타입니다. 정리의 식 (5.1.5)와 예제대로 한 번만 미분합니다.
+
+## 시간 그래프와 위상 평면
+
+첫 그래프에서는 가로축이 시간입니다. 두 번째 그래프에서는 가로축이 위치이고 세로축이 속도입니다. 이처럼 두 상태를 좌표로 삼은 평면을 **위상 평면**(phase plane)이라고 합니다. 두 그림의 주황 점은 같은 순간을 가리킵니다. 초록 점선은 평형 위치, 초록색 원은 그 위치에서 정지한 상태입니다.
+
+<OdeSystemsLab />
+
+1. **처음 설정으로**를 누릅니다. 0.5초에 위치는 0.6909 m, 속도는 −0.3012 m/s입니다. 시간 그래프에서 꼭대기를 막 지났고, 위상 평면에서는 점이 가로축 아래로 내려왔습니다.
+2. **0초**로 돌아가 **−1 m/s**와 **1 m/s**를 번갈아 누릅니다. 위 그래프의 출발 위치는 같습니다. 아래 그래프의 출발점은 위아래로 갈립니다. 각각 **0.5초**를 눌러 위치가 −0.1506 m와 0.6909 m로 달라지는지 확인합니다.
+3. **4 N**과 **0 m/s**를 고릅니다. 주황 점과 초록 원의 중심이 겹칩니다. 시간을 바꿔도 물체가 멈춰 있습니다.
+4. **0 N**과 **0초**를 고르고 출발 속도는 0 m/s로 둡니다. **위치와 속도**에서 주황 화살표가 아래를 향합니다. **Wikibooks**를 누르면 같은 점에서 위를 향합니다. 아래에서 그 이유를 확인합니다.
+
+[Wikibooks의 Linear Systems 중 Complex Eigenvalues](https://en.wikibooks.org/w/index.php?title=Ordinary_Differential_Equations/Linear_Systems&oldid=4669133#Complex_Eigenvalues)에 나오는 식을 대문자로 옮기면 다음과 같습니다.
+
+$$
+\frac{dX}{ds}=-Y,\qquad
+\frac{dY}{ds}=X.
+$$
+
+**식 읽기** $(1,0)$에 대입하면 변화율은 $(0,1)$입니다. 오른쪽 끝에서 위로 움직이므로 **반시계 방향**입니다. 원문의 설명에는 방향이 반대로 적혀 있어 식으로 확인했습니다. 어느 점에서나 반지름의 제곱 $X^2+Y^2$의 변화율이 $2X(-Y)+2YX=0$이므로 원점을 제외한 궤적은 원입니다.
+
+우리 실습은 SI 단위로 잰 수치에 $X=x-x_*$, $Y=-v/2$, $s=2t$를 적용합니다. $s$가 1 증가할 때 $t$는 0.5 증가합니다. 따라서 $dX/ds=v/2=-Y$이고 $dY/ds=-\dot v/4=X$입니다. 같은 운동이어도 **세로축의 양의 방향**을 바꾸면 회전 방향이 바뀝니다.
+
+## MuJoCo로 스프링 힘 검산하기
+
+<MujocoExperiment lesson="ode-systems" />
+
+1. **MuJoCo 불러오기**를 누릅니다. 모형에는 질량 2 kg, 강성 8 N/m인 직선 joint와 모터가 있습니다. 0.025초 간격으로 [4차 룽게쿠타 방법](/lessons/differential-equations#numerical-methods)(RK4)을 써서 위치와 속도를 갱신합니다.
+2. 기본 설정에서 **0.5초**를 누릅니다. 위치가 약 0.6909 m이므로 스프링 힘은 약 −5.527 N입니다. 2 kg으로 나누면 화면의 가속도와 일치합니다. 표에서 같은 시각의 정확한 위치와 MuJoCo가 구한 위치를 비교해 보세요.
+3. **4 N**과 **0 m/s**를 누릅니다. **재생**을 누르면 스프링 힘 −4 N과 모터 힘 4 N이 계속 상쇄됩니다. 출발 속도를 **1 m/s**로 바꾸고 재생하면 평형 위치를 지나는 모습을 볼 수 있습니다.
+
+## Babylon.js와 React Three Rapier로 비교하기
+
+<SpatialLab lesson="ode-systems" />
+
+1. **평면도**에서 북쪽 물체는 1 m/s, 남쪽 물체는 −1 m/s로 출발합니다. 두 물체의 동쪽 좌표는 모두 0.5 m입니다. 화살표 길이는 속력에 0.25초를 곱한 값입니다.
+2. **Babylon.js**에서 0.5초로 옮깁니다. 북쪽 물체의 좌표는 0.691 m, 남쪽은 −0.151 m입니다. 양쪽 모두 모터가 꺼져 있습니다.
+3. **Rapier**에서 0초로 돌아가 **기준점 찍기**를 누릅니다. 북쪽 물체가 출발점에서 0.5초 뒤에는 약 0.191 m, 2초 뒤에는 약 1.205 m 떨어집니다. 두 보기의 위치는 사인과 코사인으로 계산했습니다. Rapier는 기준점으로부터의 거리와 반지름 0.5 m 구역의 안팎을 판정합니다.
+
+## 수식과 기호 읽기
+
+| 기호                        | 이 수업에서의 뜻과 단위                                                          |
+| --------------------------- | -------------------------------------------------------------------------------- |
+| $t,x,v$                     | 시각(s), 위치(m), 속도(m/s)입니다.                                               |
+| $\dot x,\ddot x$            | 위치를 시간으로 한 번, 두 번 미분한 속도와 가속도입니다.                         |
+| $m,k,c$                     | 질량(kg), 스프링 상수(N/m), 저항 계수(N·s/m)입니다.                              |
+| $F,x_*,q$                   | 모터 힘(N), 평형 위치(m), 평형 위치에서 잰 변위(m)입니다.                        |
+| $\mathbf z,\dot{\mathbf z}$ | 위치와 속도를 묶은 상태와 두 성분의 변화율입니다.                                |
+| $X,Y,s$                     | Wikibooks의 식과 비교하기 위해 위치, 속도, 시각의 수치를 바꾼 좌표와 시간입니다. |
+
+## Python으로 직접 실행하기
+
+1. **실행**을 누르고 0.5초에 위치가 0.690887 m인지 확인합니다. `c`와 `s`는 각각 코사인과 사인의 계산 결과입니다.
+2. **편집**에서 `v0 = -1.0`으로 바꿔 실행하면 같은 시각의 위치가 −0.150584 m입니다.
+
+```python title="content/lessons/code/ode-systems.py"
+import numpy as np
+
+v0 = 1.0
+force = 0.0
+center = force / 8
+offset = 0.5 - center
+
+print("t, x, v, a")
+for t in [0, 0.5, 1, 2]:
+    c, s = np.cos(2 * t), np.sin(2 * t)
+    x = center + offset * c + (v0 / 2) * s
+    v = -2 * offset * s + v0 * c
+    a = force / 2 - 4 * x
+    print(f"{t:.1f}, {x:.6f}, {v:.6f}, {a:.6f}")
+```
+
+## GNU Octave와 Scilab으로 확인하기
+
+`center`는 평형 위치이고 `offset`은 처음 위치에서 평형 위치를 뺀 값입니다. `force`를 4로 바꾸고 `v0`를 0으로 두면 모든 행의 위치가 0.5 m입니다.
+
+```matlab title="content/lessons/code/ode_systems.m"
+v0 = 1;
+force = 0;
+center = force / 8;
+offset = 0.5 - center;
+
+printf("t, x, v, a\n");
+for t = [0, 0.5, 1, 2]
+    c = cos(2*t);
+    s = sin(2*t);
+    x = center + offset*c + (v0/2)*s;
+    v = -2*offset*s + v0*c;
+    a = force/2 - 4*x;
+    printf("%.1f, %.6f, %.6f, %.6f\n", t, x, v, a);
+end
+```
+
+```scilab title="content/lessons/code/ode_systems.sce"
+v0 = 1;
+force = 0;
+center = force / 8;
+offset = 0.5 - center;
+
+mprintf("t, x, v, a\n");
+for t = [0, 0.5, 1, 2]
+    c = cos(2*t);
+    s = sin(2*t);
+    x = center + offset*c + (v0/2)*s;
+    v = -2*offset*s + v0*c;
+    a = force/2 - 4*x;
+    mprintf("%.1f, %.6f, %.6f, %.6f\n", t, x, v, a);
+end
+```
+
+<details>
+<summary>GNU Octave와 Scilab의 기본 실행 결과</summary>
+
+```text output="both"
+t, x, v, a
+0.0, 0.500000, 1.000000, -2.000000
+0.5, 0.690887, -0.301169, -2.763547
+1.0, 0.246575, -1.325444, -0.986301
+2.0, -0.705223, 0.103159, 2.820892
+```
+
+</details>
+
+## 확인 문제
+
+**속도가 0이면 언제나 멈춰 있을까요?**
+
+<details>
+<summary>위상 평면에서 화살표를 찾습니다.</summary>
+
+모터를 끄고 처음 위치를 0.5 m로 두면 속도가 0이어도 가속도는 −2 m/s²입니다. 물체는 왼쪽으로 움직이기 시작합니다. 평형 위치에서 속도까지 0일 때 계속 정지합니다.
+
+</details>
+
+**모터를 끄고 1 m/s로 출발한 물체는 언제 다시 위치 0.5 m를 지날까요?**
+
+<details>
+<summary>반대 방향으로 통과하는 순간을 계산합니다.</summary>
+
+$t=\pi/4$이면 $\cos(2t)=0$, $\sin(2t)=1$입니다. 위치는 출발점과 같고 속도는 −1 m/s입니다. 실습에서 시각을 0.79초 근처로 옮겨 두 값을 확인해 보세요.
+
+</details>
+
+**로봇 팔의 각도를 위치 대신 쓰면 무엇이 더 필요할까요?**
+
+<details>
+<summary>직선 운동의 두 상태를 회전 운동으로 바꿉니다.</summary>
+
+각도와 [각속도](/lessons/physics-basics#rotation)가 필요합니다. 각도의 변화율은 각속도이고, 각속도의 변화율은 각가속도입니다. [진동 실습](/lessons/vibration#overshoot-lab)에서 각도가 목표를 지나치는 순간의 각속도를 살펴보세요.
+
+</details>

@@ -1,0 +1,15 @@
+rad = pi / 180;
+a = 5; b = 3; C = 96 * rad;
+M = (pi - C) / 2;
+D = atan((a - b) / (a + b) * tan(M));
+A = M + D;
+B = M - D;
+c = sqrt(a^2 + b^2 - 2*a*b*cos(C));
+printf("Angles = %.2f %.2f deg\n", A/rad, B/rad);
+printf("Side = %.3f, check = %.3f\n", c, a*sin(C)/sin(A));
+p = 30 * rad;
+printf("Tree = %.3f m\n", 1/tan(p));
+p = 0.1 * rad / 3600;
+printf("Star = %.2f pc\n", pi/(648000*tan(p)));
+beta = acos((0.30^2 + 0.25^2 - 0.40^2)/(2*0.30*0.25));
+printf("Inside = %.1f deg, joint = %.1f deg\n", beta/rad, 180 - beta/rad);

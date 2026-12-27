@@ -212,7 +212,7 @@ $$
 
 이 모델은 회전 관성이 $1\,\mathrm{kg\,m^2}$이고 속도 서보의 이득이 $4\,\mathrm{N\,m\,s/rad}$입니다.
 속도 명령을 $u$, 현재 각속도를 $v$, 각가속도를 $\dot v$라고 쓰면 $\dot v=4(u-v)$입니다.
-속도 차이가 클수록 더 빠르게 가속합니다. MuJoCo는 이 운동을 0.01초 간격으로 계산합니다.
+속도 차이가 클수록 더 빠르게 가속합니다. 한 명령을 유지하는 동안에는 $v-u$의 크기가 지수 함수에 따라 줄어듭니다. 이 [1계 선형 미분방정식](/lessons/differential-equations#linear)의 [시정수](/lessons/differential-equations#time-constant)는 $1/4$초입니다. 한 구간이 시작할 때를 $t=0$으로 놓고 [적분인자](/lessons/first-order-ode#integrating-factor) $e^{4t}$를 양변에 곱하면 $e^{4t}(v-u)$가 일정하다는 것을 알 수 있습니다. 명령이 바뀌면 직전 각속도가 다음 구간의 초기값이 됩니다. MuJoCo는 이 운동을 0.01초 간격으로 계산합니다.
 
 ## 1초 뒤 다시 풀 때 쓸 수 있는 정보
 

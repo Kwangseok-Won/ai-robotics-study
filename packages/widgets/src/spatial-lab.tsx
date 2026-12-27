@@ -17,6 +17,7 @@ import { rollout } from "./spatial-rollout"
 import { manipulation } from "./spatial-manipulation"
 import { triangles } from "./spatial-triangles"
 import { linearExperiment } from "./spatial-linear-basics"
+import { odeSystemsExperiment } from "./spatial-ode-systems"
 import { differentialEquationsExperiment } from "./spatial-differential-equations"
 import { calculusExperiment } from "./spatial-calculus-basics"
 import { probabilityExperiment } from "./spatial-probability-basics"
@@ -44,7 +45,11 @@ import { EarthPosition, TwinPanel, type Mount } from "./twin-panel"
 import styles from "./robot-digital-twin.module.css"
 
 const experiments = {
+  "linear-algebra": linearExperiment,
   "linear-basics": linearExperiment,
+  "ode-systems": odeSystemsExperiment,
+  "first-order-ode": differentialEquationsExperiment,
+  "boundary-values": pulse,
   "differential-equations": differentialEquationsExperiment,
   "calculus-basics": calculusExperiment,
   "probability-basics": probabilityExperiment,
@@ -64,6 +69,7 @@ const experiments = {
   "mppi-rollout": rollout,
   "ros2-names": names,
   manipulation,
+  trigonometry: triangles,
   "arm-triangles": triangles,
   triangulation,
   "gaussian-vision": fieldOrbit(1),

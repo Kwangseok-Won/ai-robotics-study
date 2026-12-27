@@ -55,7 +55,7 @@ MuJoCo 실습처럼 $p(0)=(1,0,0)\,\mathrm{m}$로 놓으면 $R$의 세 열에 �
 ## 지수 함수와 미분방정식
 
 스칼라 $x(t)$에 대한 다음 선형 [미분방정식](/lessons/differential-equations#exponential)(linear differential equation)부터 봅니다.
-$a$는 상수이고 초기값은 $x(0) = x_0$입니다.
+$a$는 상수이고 [초기값](/lessons/differential-equations#initial-value)은 $x(0) = x_0$입니다.
 
 $$
 \dot{x}(t) = a\,x(t) \tag{3.39}
@@ -87,7 +87,7 @@ $$
 \dot{x}(t) = A\,x(t) \tag{3.40}
 $$
 
-**식 읽기** 변화율 벡터의 첫 성분은 행렬 $A$의 첫 행과 현재 [상태 벡터](/lessons/control-basics#state)를 내적한 값입니다. 여러 상태가 한 성분의 변화에 영향을 줄 수 있습니다.
+**식 읽기** 변화율 벡터의 첫 성분은 행렬 $A$의 첫 행과 현재 [상태 벡터](/lessons/control-basics#state)를 내적한 값입니다. 여러 상태가 한 성분의 변화에 영향을 줄 수 있습니다. 행마다 한 줄씩 쓰면 $n$개의 [연립 미분방정식](/lessons/differential-equations#systems)이 됩니다. [두 줄짜리 예](/lessons/ode-systems#state-space)에서는 위치와 속도가 어떻게 섞이는지 볼 수 있습니다.
 
 스칼라의 경우처럼 해를 $x(t) = e^{At}x_0$로 놓습니다.
 행렬 지수 $e^{At}$는 지수 함수의 급수에서 $a$를 $A$로, $1$을 [단위행렬](/lessons/linear-basics#inverse)(identity matrix) $I$로 바꿔서 정의합니다.
@@ -143,7 +143,7 @@ $$
 $\lVert p\rVert$는 벡터의 길이입니다. 여기에 $\sin\phi$를 곱하면 회전축에서 벡터 끝까지의 수직 거리가 됩니다.
 $p$의 끝은 반지름이 $\lVert p\rVert\sin\phi$인 원을 그립니다.
 속도 $\dot{p}$는 이 원의 접선 방향이고 크기는 $\lVert p\rVert\sin\phi$입니다.
-식 (3.49)의 외적(cross product)이 바로 이 방향과 크기를 줍니다.
+식 (3.49)의 외적(cross product)이 바로 이 방향과 크기를 줍니다. 같은 축을 돌아도 출발점 $p(0)$이 달라지면 원이 달라질 수 있습니다. 출발점을 정하면 속도 벡터를 따라갈 [해곡선](/lessons/differential-equations#direction-field)이 정해집니다.
 
 외적은 행렬과 벡터의 곱으로 바꿔 쓸 수 있습니다.
 3차원 벡터 $x = (x_1, x_2, x_3)$에 대해 다음 행렬을 정의합니다.
@@ -276,7 +276,7 @@ $$
 사인 부분의 2행 1열은 $(r_{21} - r_{12})/2 = 0.2500$입니다. $\sin 30^\circ = 0.5$로 나누면 축의 z 성분 0.5가 나옵니다.
 교재는 [86쪽 식 (3.53)과 (3.54)](https://hades.mech.northwestern.edu/images/7/7f/MR.pdf#page=104)에서 이 계산으로 행렬 로그를 구합니다.
 
-행렬의 코사인은 스프링으로 버티는 joint가 떨릴 때도 나옵니다. $e^{At}$가 $\dot{x} = Ax$를 풀듯이, 정지한 자세에서 놓은 팔의 움직임 $\cos(\sqrt{A}\,t)\,x(0)$은 $\ddot{x} = -Ax$를 풉니다. [진동 수업](/lessons/vibration#matrix-cosine)에서 두 회전체의 떨림을 이 식으로 구합니다.
+행렬의 코사인은 스프링으로 버티는 joint가 떨릴 때도 나옵니다. $e^{At}$가 $\dot{x} = Ax$를 풀듯이, 정지한 자세에서 놓은 팔의 움직임 $\cos(\sqrt{A}\,t)\,x(0)$은 [2계 미분방정식](/lessons/differential-equations#order) $\ddot{x} = -Ax$를 풉니다. 정지했다는 조건이 $\dot{x}(0)=0$입니다. [진동 수업](/lessons/vibration#matrix-cosine)에서 두 회전체의 떨림을 이 식으로 구합니다.
 
 행렬의 코사인과 사인의 정의, 두 함수가 만족하는 공식은 영문 위키백과의 [Trigonometric functions of matrices](https://en.wikipedia.org/w/index.php?title=Trigonometric_functions_of_matrices&oldid=1391236658)에 있습니다.
 
@@ -730,7 +730,7 @@ $$
 $p \times Rx_{c_1}$은 $Rx_{c_1}$과 $p$에 모두 수직이기 때문입니다.
 카메라 앞의 점은 깊이 $z > 0$으로 나눠도 식이 그대로이므로, 카메라가 찍은 점의 정규화 이미지 좌표(normalized image coordinates)에도 같은 식이 성립합니다.
 행렬 $E = [p]R$을 본질행렬(essential matrix)이라고 합니다.
-$p \ne 0$이면 $[p]y = p \times y$가 0이 되는 $y$는 $p$와 평행한 벡터뿐이므로 $[p]$의 랭크(rank)는 2입니다.
+$p \ne 0$이면 $[p]y = p \times y$가 0이 되는 $y$는 $p$와 평행한 벡터뿐입니다. [영공간](/lessons/linear-algebra#null-space)이 한 방향을 차지하므로 $[p]$의 [랭크](/lessons/linear-algebra#rank)(rank)는 2입니다.
 회전행렬을 곱해도 랭크는 그대로이므로 $E$의 랭크도 2입니다.
 [다음 수업](/lessons/robot-vision)인 로봇 비전(robot vision)에서 이 식을 픽셀(pixel) 좌표로 옮겨 계산하고 실습합니다.
 미리 읽으려면 아래 문서를 봅니다.

@@ -71,6 +71,20 @@ import {
   TangentExample,
   UniquenessExample,
 } from "@workspace/widgets/ode-figures"
+import {
+  SolutionFamilyLab,
+  StabilityLab,
+  BoundaryLab,
+  HeatBoundaryLab,
+} from "@workspace/widgets/ode-conditions"
+import { FirstOrderOdeLab } from "@workspace/widgets/first-order-ode"
+import { OdeSystemsLab } from "@workspace/widgets/ode-systems"
+import { TrigCircleLab } from "@workspace/widgets/trig-circle"
+import { TangentLawLab } from "@workspace/widgets/tangent-law"
+import { ParallaxLab } from "@workspace/widgets/parallax"
+import { TriangleLawLab } from "@workspace/widgets/triangle-law"
+import { LinearAlgebraLab, RankLab } from "@workspace/widgets/linear-algebra"
+import { ProjectionLab } from "@workspace/widgets/projection-lab"
 import { CalculusBasicsLab } from "@workspace/widgets/calculus-basics"
 import { ProbabilityBasicsLab } from "@workspace/widgets/probability-basics"
 import { ControlBasicsLab } from "@workspace/widgets/control-basics"
@@ -387,6 +401,71 @@ export const mdxComponents: MDXComponents = {
   UniquenessExample: () => (
     <div className="not-prose">
       <UniquenessExample />
+    </div>
+  ),
+  SolutionFamilyLab: () => (
+    <div className="not-prose">
+      <SolutionFamilyLab />
+    </div>
+  ),
+  StabilityLab: () => (
+    <div className="not-prose">
+      <StabilityLab />
+    </div>
+  ),
+  BoundaryLab: () => (
+    <div className="not-prose">
+      <BoundaryLab />
+    </div>
+  ),
+  HeatBoundaryLab: () => (
+    <div className="not-prose">
+      <HeatBoundaryLab />
+    </div>
+  ),
+  FirstOrderOdeLab: () => (
+    <div className="not-prose">
+      <FirstOrderOdeLab />
+    </div>
+  ),
+  OdeSystemsLab: () => (
+    <div className="not-prose">
+      <OdeSystemsLab />
+    </div>
+  ),
+  TrigCircleLab: () => (
+    <div className="not-prose">
+      <TrigCircleLab />
+    </div>
+  ),
+  TangentLawLab: () => (
+    <div className="not-prose">
+      <TangentLawLab />
+    </div>
+  ),
+  ParallaxLab: () => (
+    <div className="not-prose">
+      <ParallaxLab />
+    </div>
+  ),
+  TriangleLawLab: ({ mode }: ComponentProps<typeof TriangleLawLab>) => (
+    <div className="not-prose">
+      <TriangleLawLab mode={mode} />
+    </div>
+  ),
+  LinearAlgebraLab: () => (
+    <div className="not-prose">
+      <LinearAlgebraLab />
+    </div>
+  ),
+  RankLab: () => (
+    <div className="not-prose">
+      <RankLab />
+    </div>
+  ),
+  ProjectionLab: () => (
+    <div className="not-prose">
+      <ProjectionLab />
     </div>
   ),
   CalculusBasicsLab: (props: ComponentProps<typeof CalculusBasicsLab>) => (

@@ -2,6 +2,14 @@
 
 마지막 갱신: 2026-12-27 KST. 작업자: Codex 클라우드 세션.
 
+## 삼각함수와 선형대수학 입문, 미분방정식 확장
+
+- [삼각함수 입문](content/lessons/trigonometry.mdx)에서는 단위원, 삼각형을 푸는 세 법칙, 강 건너 나무와 별까지의 거리, 로봇 팔의 두 자세를 함께 공부합니다.
+- [선형대수학 입문](content/lessons/linear-algebra.mdx)은 이동 명령을 조합해 평면을 만들고, 열공간이 직선으로 줄어드는 순간과 영공간을 보여 줍니다. [센서 수업](content/lessons/linear-basics.mdx)에 가우스 소거와 잔차의 직교성을 추가했습니다.
+- [미분방정식 입문](content/lessons/differential-equations.mdx)에서 해곡선, 평형, 수치해를 비교합니다. 변수분리와 적분인자, 연립 미분방정식, 경계값 문제는 각각 별도 수업으로 만들었습니다.
+- [미분방정식 점검표](tools/lessons/concepts/differential-equations.md)에 기존 수업 60편과 새 수업 5편의 판정 근거를 적었습니다. 새 수업을 추가하면 이 표에도 해당 문단이나 제외 사유를 적습니다. 본문 문단의 연결과 실제 앵커는 별도 테스트에서 검사합니다.
+- [기초 개념 점검표](tools/lessons/concepts/README.md)에는 수업 65편의 본문에서 기초 수업 14편으로 가는 링크를 집계했습니다.
+
 ## 미분방정식 입문
 
 - 미적분과 제어 사이에 [미분방정식 입문](content/lessons/differential-equations.mdx)을 추가했습니다. 두 사이트에서 방향장, 초기값, 오일러 방법을 같은 카트의 조건으로 비교합니다.
