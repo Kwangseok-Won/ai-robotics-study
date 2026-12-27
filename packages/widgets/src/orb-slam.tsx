@@ -42,8 +42,8 @@ function Patch({ png, name }: { png: string; name: string }) {
         cx="20.5"
         cy="20.5"
         r="2"
-        fill="#dc2626"
-        stroke="white"
+        fill="var(--study-red)"
+        stroke="var(--study-bg)"
         strokeWidth="0.8"
       />
     </svg>

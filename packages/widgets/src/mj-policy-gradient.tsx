@@ -22,13 +22,13 @@ function Floor({ trial, step }: { trial: Trial; step: number }) {
       className="mj-plot"
       role="img"
       aria-label={`${time}초. 운반대의 중심 ${position}`}
-      fill="#173350"
+      fill="var(--study-ink)"
       fontSize="14"
     >
       <path
         d="M50 32H230V212H50Z M50 122H230 M140 32V212"
         fill="none"
-        stroke="#e1e9f2"
+        stroke="var(--study-grid)"
       />
       <text x="14" y="127">
         S
@@ -41,11 +41,11 @@ function Floor({ trial, step }: { trial: Trial; step: number }) {
             <path
               d={`M50 122L140 ${row}H230`}
               fill="none"
-              stroke={selected ? "#7291b7" : "#c8d4df"}
+              stroke={selected ? "var(--study-line)" : "var(--study-grid)"}
               strokeWidth="3"
               strokeDasharray="5 5"
             />
-            <circle cx="140" cy={row} r="4" fill="#536d88" />
+            <circle cx="140" cy={row} r="4" fill="var(--study-muted)" />
             <text textAnchor="middle" x="140" y={upper ? 20 : 234}>
               {upper ? "U" : "D"}
             </text>
@@ -53,8 +53,8 @@ function Floor({ trial, step }: { trial: Trial; step: number }) {
               cx="230"
               cy={row}
               r={svgNum(scale * RADIUS)}
-              fill={upper ? "#c3f1e7" : "#e2eaf2"}
-              stroke={upper ? "#03775b" : "#53718f"}
+              fill={upper ? "var(--study-green-soft)" : "var(--study-soft)"}
+              stroke={upper ? "var(--study-green)" : "var(--study-muted)"}
               strokeWidth="2"
             />
             <text x="248" y={row + 5}>
@@ -65,7 +65,7 @@ function Floor({ trial, step }: { trial: Trial; step: number }) {
       })}
       <polyline
         points={svgPoints(trial.frames.slice(0, step + 1).map(project))}
-        stroke="#1556b2"
+        stroke="var(--study-blue)"
         strokeWidth="3"
         fill="none"
       />
@@ -76,11 +76,11 @@ function Floor({ trial, step }: { trial: Trial; step: number }) {
           width="12"
           height="12"
           rx="2"
-          stroke="#673d11"
+          stroke="var(--study-ink)"
           strokeWidth="1.5"
-          fill="#ffbd46"
+          fill="var(--study-orange)"
         />
-        <circle cx="0" cy="0" r="2" fill="#5a3005" />
+        <circle cx="0" cy="0" r="2" fill="var(--study-ink)" />
       </g>
       <text x="230" y="110" textAnchor="middle" fontWeight="bold">
         {time}초

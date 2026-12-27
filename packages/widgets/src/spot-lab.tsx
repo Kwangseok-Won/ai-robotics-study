@@ -100,13 +100,20 @@ export function SpotLab() {
               <stop
                 key={i}
                 offset={n(i / 60)}
-                stopColor="#ffecaa"
+                stopColor="var(--study-yellow)"
                 stopOpacity={n(brightness((((236 * 0.71) / 47) * i) / 60, 0))}
               />
             ))}
           </radialGradient>
         </defs>
-        <rect x="41" y="10" width="236" height="236" fill="#112348" rx="8" />
+        <rect
+          x="41"
+          y="10"
+          width="236"
+          height="236"
+          fill="var(--study-bg)"
+          rx="8"
+        />
         <rect
           x="41"
           y="10"
@@ -119,7 +126,7 @@ export function SpotLab() {
           <g key={t}>
             <path
               d={`M${px(t)} 10v236M41 ${py(t)}h236`}
-              stroke="#90bbdc"
+              stroke="var(--study-blue)"
               opacity={0.43}
             />
             <text x={px(t)} y="262" textAnchor="middle">
@@ -141,11 +148,11 @@ export function SpotLab() {
           x2="277"
           y1={py(y)}
           y2={py(y)}
-          stroke="#5edcfa"
+          stroke="var(--study-cyan)"
           strokeWidth="2.5"
         />
         {gradient && (
-          <g fill="#d91b64" stroke="#d91b64">
+          <g fill="var(--study-pink)" stroke="var(--study-pink)">
             <line {...gradient.line} strokeWidth="4" />
             <polygon points={gradient.head} />
           </g>
@@ -154,9 +161,9 @@ export function SpotLab() {
           cx={px(x)}
           cy={py(y)}
           r="5"
-          stroke="white"
+          stroke="var(--study-bg)"
           strokeWidth="2"
-          fill="#171e35"
+          fill="var(--study-panel)"
         />
         <text x="32" y="286" textAnchor="end">
           1

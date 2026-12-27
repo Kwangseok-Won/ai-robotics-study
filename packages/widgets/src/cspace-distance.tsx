@@ -360,7 +360,7 @@ export function CSpaceDistanceMaps() {
       </div>
       <style jsx>{`
         .layout {
-          --cs-unreach: color-mix(in srgb, #f43f5e 22%, transparent);
+          --cs-unreach: color-mix(in srgb, var(--study-red) 22%, transparent);
           display: grid;
           gap: 1rem;
           grid-template-columns: minmax(0, 1fr);

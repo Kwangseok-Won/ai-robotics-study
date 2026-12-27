@@ -27,9 +27,9 @@ export default function Lab({ mj }: { mj: MainModule }) {
   if (!f) return null
   const front = svgNum(295 - 2.5 * f.distance)
   const series = [
-    ["distance", "실제 거리", "#ffa79a"],
-    ["measured", "측정값", "#93c5fd"],
-    ["mean", "누적 평균", "#4debd6"],
+    ["distance", "실제 거리", "var(--study-red)"],
+    ["measured", "측정값", "var(--study-blue)"],
+    ["mean", "누적 평균", "var(--study-cyan)"],
   ] as const
   return (
     <>
@@ -54,31 +54,31 @@ export default function Lab({ mj }: { mj: MainModule }) {
         role="img"
         aria-label={`${step + 1}번째 측정. 실제 거리 ${cm(f.distance)}, 측정값 ${cm(f.measured)}, 누적 평균 ${cm(f.mean)}.`}
       >
-        <rect width="326" height="280" rx="10" fill="#101d35" />
-        <g fill="#ecf3ff" fontSize="13">
+        <rect width="326" height="280" rx="10" fill="var(--study-bg)" />
+        <g fill="var(--study-ink)" fontSize="13">
           <text x="15" y="21">
             {step + 1}회차 · {fmt(f.time, 0)} s
           </text>
           <text x="301" y="21" textAnchor="end">
             벽까지 {cm(f.distance)}
           </text>
-          <path d="M295 30v33h8v-33z" fill="#ffa79a" />
+          <path d="M295 30v33h8v-33z" fill="var(--study-red)" />
           <rect
             x={front - 26}
             y="35"
             width="26"
             height="19"
             rx="3"
-            fill="#ffba55"
+            fill="var(--study-orange)"
           />
-          <circle cx={front - 20} cy="55" r="4" fill="#b7c8e2" />
-          <circle cx={front - 6} cy="55" r="4" fill="#b7c8e2" />
+          <circle cx={front - 20} cy="55" r="4" fill="var(--study-muted)" />
+          <circle cx={front - 6} cy="55" r="4" fill="var(--study-muted)" />
           <line
             x1={front}
             x2="295"
             y1="44"
             y2="44"
-            stroke="#ffa79a"
+            stroke="var(--study-red)"
             strokeDasharray="6 3"
             strokeWidth="2"
           />
@@ -87,7 +87,7 @@ export default function Lab({ mj }: { mj: MainModule }) {
               <text x="36" y="5" textAnchor="end">
                 {d}
               </text>
-              <path d="M45 0H299" stroke="#47627e" />
+              <path d="M45 0H299" stroke="var(--study-grid)" />
             </g>
           ))}
           <text x="17" y="80">
@@ -120,7 +120,7 @@ export default function Lab({ mj }: { mj: MainModule }) {
                   cx={instant(i)}
                   cy={height(r[key])}
                   r={7 - 2 * index}
-                  fill={index === 2 ? tone : "#101d35"}
+                  fill={index === 2 ? tone : "var(--study-bg)"}
                   stroke={tone}
                   strokeWidth="2"
                 />

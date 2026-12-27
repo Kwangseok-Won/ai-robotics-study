@@ -6,9 +6,9 @@ import { Choices, Playback, RangeField, Values, fmt } from "./friction-shared"
 import { RebuiltFigure } from "./rebuilt-figure"
 import { svgCircle, svgLine, svgPoints } from "./svg-number"
 
-const roomColor = "#a43b01"
-const readingColor = "#124da3"
-const tangentColor = "#047460"
+const roomColor = "var(--study-orange)"
+const readingColor = "var(--study-blue)"
+const tangentColor = "var(--study-green)"
 
 function point(t: number, temp: number) {
   return [36 + 82 * t, 220 - 6 * (temp - 10)] as const
@@ -82,8 +82,8 @@ export function FirstOrderOdeLab() {
           explanation
         }
       >
-        <rect width="312" height="254" fill="#f6f9fc" rx="10" />
-        <g fontSize="14" fill="#253f59">
+        <rect width="312" height="254" fill="var(--study-panel)" rx="10" />
+        <g fontSize="14" fill="var(--study-ink)">
           <text x="12" y="20">
             온도 (°C)
           </text>
@@ -94,7 +94,7 @@ export function FirstOrderOdeLab() {
             <g key={time}>
               <line
                 {...svgLine(point(time, 10), point(time, 40))}
-                stroke="#d1dce8"
+                stroke="var(--study-grid)"
               />
               <text x={point(time, 10)[0]} y="243" textAnchor="middle">
                 {time}
@@ -105,7 +105,7 @@ export function FirstOrderOdeLab() {
             <g key={temp}>
               <line
                 {...svgLine(point(0, temp), point(3, temp))}
-                stroke="#d1dce8"
+                stroke="var(--study-grid)"
               />
               <text x="28" y={point(0, temp)[1] + 5} textAnchor="end">
                 {temp}
@@ -115,7 +115,7 @@ export function FirstOrderOdeLab() {
         </g>
         <line
           {...svgLine(point(t, 10), point(t, 40))}
-          stroke="#63778d"
+          stroke="var(--study-line)"
           strokeDasharray="3 3"
         />
         <polyline
@@ -138,7 +138,7 @@ export function FirstOrderOdeLab() {
         <circle {...svgCircle(point(t, temperature), 4)} fill={readingColor} />
         <circle
           {...svgCircle(point(t + 0.5, euler), 4)}
-          fill="white"
+          fill="var(--study-bg)"
           stroke={tangentColor}
           strokeWidth="2.5"
         />

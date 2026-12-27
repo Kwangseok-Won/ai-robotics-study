@@ -47,9 +47,16 @@ export function LqrBellman({ baseUrl }: { baseUrl?: string }) {
         viewBox="0 0 344 209"
         className={styles.chart}
       >
-        <rect width="344" height="209" rx="10" fill="#f3f7fb" />
-        <g fontSize={13} fill="#193854">
-          <rect x="13" y="14" width="13" height="13" rx="2" fill="#175999" />
+        <rect width="344" height="209" rx="10" fill="var(--study-panel)" />
+        <g fontSize={13} fill="var(--study-ink)">
+          <rect
+            x="13"
+            y="14"
+            width="13"
+            height="13"
+            rx="2"
+            fill="var(--study-blue)"
+          />
           <text x="32" y="25">
             이번 비용
           </text>
@@ -61,7 +68,7 @@ export function LqrBellman({ baseUrl }: { baseUrl?: string }) {
                 width="13"
                 height="13"
                 rx="2"
-                fill="#007063"
+                fill="var(--study-green)"
               />
               <text x="130" y="25">
                 다음부터의 최소 비용
@@ -79,18 +86,24 @@ export function LqrBellman({ baseUrl }: { baseUrl?: string }) {
                     width="336"
                     height="36"
                     rx="6"
-                    fill="#e1ebfa"
-                    stroke="#355e86"
+                    fill="var(--study-blue-soft)"
+                    stroke="var(--study-muted)"
                   />
                 )}
                 <text x="37" y="23" textAnchor="end" fontWeight="bold">
                   {angle(c.a)}
                 </text>
-                <rect x="46" y="6" width={width} height="24" fill="#175999" />
+                <rect
+                  x="46"
+                  y="6"
+                  width={width}
+                  height="24"
+                  fill="var(--study-blue)"
+                />
                 <text
                   x={46 + width / 2}
                   y="23"
-                  fill="white"
+                  fill="var(--study-bg)"
                   textAnchor="middle"
                 >
                   {c.immediate}
@@ -102,13 +115,13 @@ export function LqrBellman({ baseUrl }: { baseUrl?: string }) {
                       y="6"
                       width={c.remaining * 5}
                       height="24"
-                      fill="#007063"
+                      fill="var(--study-green)"
                     />
                     {c.remaining >= 6 && (
                       <text
                         x={46 + width + c.remaining * 2.5}
                         y="23"
-                        fill="white"
+                        fill="var(--study-bg)"
                         textAnchor="middle"
                       >
                         {c.remaining}
@@ -120,7 +133,7 @@ export function LqrBellman({ baseUrl }: { baseUrl?: string }) {
                   x={53 + c[score] * 5}
                   y="23"
                   fontWeight="bold"
-                  fill={c === best ? "#006055" : "#193854"}
+                  fill={c === best ? "var(--study-cyan)" : "var(--study-ink)"}
                 >
                   {future ? c.total : ""}
                   {c === best ? " 최소" : ""}

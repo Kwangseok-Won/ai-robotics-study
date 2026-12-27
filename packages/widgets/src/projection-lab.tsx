@@ -17,14 +17,14 @@ const paper = {
   display: "block",
   width: "100%",
   maxWidth: 390,
-  background: "#f6f9fc",
+  background: "var(--study-panel)",
   borderRadius: 10,
   margin: "0.7rem auto",
 }
-const blue = "#134eac"
-const rust = "#aa3b0b"
-const green = "#00716a"
-const ink = "#182638"
+const blue = "var(--study-blue)"
+const rust = "var(--study-orange)"
+const green = "var(--study-cyan)"
+const ink = "var(--study-ink)"
 const book = "https://web.stanford.edu/~boyd/vmls/vmls.pdf#page="
 
 function Grid({
@@ -45,7 +45,7 @@ function Grid({
           <g key={t}>
             <path
               d={"M" + x + " 30 V270 M38 " + y + " H278"}
-              stroke="#c5d2de"
+              stroke="var(--study-blue)"
             />
             <text x={x} y={286} textAnchor="middle">
               {t + labels.offset}

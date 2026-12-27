@@ -7,9 +7,9 @@ import { inspectRoute, radius, warehouseXml } from "./mj-opennav-model"
 import { useMjModel, usePlayback } from "./mj-shared"
 import { svgCircle, svgPoints } from "./svg-number"
 
-const blue = "#175dac"
-const red = "#b7331e"
-const ink = "#193951"
+const blue = "var(--study-blue)"
+const red = "var(--study-red)"
+const ink = "var(--study-ink)"
 const modes = { clear: "카트 없음", blocked: "카트 추가", detour: "우회 경로" }
 const columns = [
   ...["경로 거리", "간격", "중심 x", "중심 y"].map((label) => ({
@@ -62,11 +62,17 @@ export default function Warehouse({ mj }: { mj: MainModule }) {
         role="img"
         aria-label={`${modes[mode]} · ${length} m 경로. 로봇 중심 ${position}, ${status}.`}
       >
-        <rect x="28" y="12" width="300" height="210" fill="#f4f8fc" />
+        <rect
+          x="28"
+          y="12"
+          width="300"
+          height="210"
+          fill="var(--study-panel)"
+        />
         <g fill={ink} fontSize="13" textAnchor="middle">
           {Array.from({ length: 11 }, (_, i) => (
             <g key={i}>
-              <path d={`M${28 + 30 * i} 12v210`} stroke="#c7daeb" />
+              <path d={`M${28 + 30 * i} 12v210`} stroke="var(--study-grid)" />
               <text x={28 + 30 * i} y="240">
                 {i}
               </text>
@@ -74,7 +80,7 @@ export default function Warehouse({ mj }: { mj: MainModule }) {
           ))}
           {Array.from({ length: 8 }, (_, i) => (
             <g key={i}>
-              <path d={`M28 ${222 - 30 * i}h300`} stroke="#c7daeb" />
+              <path d={`M28 ${222 - 30 * i}h300`} stroke="var(--study-grid)" />
               <text x="14" y={226 - 30 * i}>
                 {i}
               </text>
@@ -85,7 +91,7 @@ export default function Warehouse({ mj }: { mj: MainModule }) {
             y="72"
             width="60"
             height="90"
-            fill="#c4dbf4"
+            fill="var(--study-blue-soft)"
             stroke={blue}
           />
           <text x="178" y="122" fontSize="15">
@@ -97,8 +103,8 @@ export default function Warehouse({ mj }: { mj: MainModule }) {
               y="42"
               width="30"
               height="30"
-              fill="#ffc25f"
-              stroke="#944a00"
+              fill="color-mix(in srgb, var(--study-orange) 47%, var(--study-bg))"
+              stroke="var(--study-orange)"
             />
           )}
           <text x="73" y="111">
@@ -111,7 +117,7 @@ export default function Warehouse({ mj }: { mj: MainModule }) {
         <polyline
           points={svgPoints(path.map(project))}
           fill="none"
-          stroke="#007770"
+          stroke="var(--study-green)"
           strokeWidth="3"
           strokeLinejoin="round"
         />
@@ -130,7 +136,7 @@ export default function Warehouse({ mj }: { mj: MainModule }) {
             key={i}
             {...svgCircle(project(point), 2.5)}
             stroke={ink}
-            fill="white"
+            fill="var(--study-bg)"
           />
         ))}
         <circle
@@ -138,7 +144,7 @@ export default function Warehouse({ mj }: { mj: MainModule }) {
           fill={contact ? red : blue}
           stroke={ink}
         />
-        <circle {...svgCircle(project([x, y]), 2)} fill="white" />
+        <circle {...svgCircle(project([x, y]), 2)} fill="var(--study-bg)" />
       </svg>
       <div>
         한 칸은 1 m입니다. {mode !== "clear" && "주황색 칸이 카트입니다. "}

@@ -4,8 +4,8 @@ import { useMemo } from "react"
 import type { ServoRow } from "./servo-data"
 import { svgCircle, svgLine, svgPoints } from "./svg-number"
 
-const blue = "#1159a9"
-const orange = "#b14e09"
+const blue = "var(--study-blue)"
+const orange = "var(--study-orange)"
 
 function point(time: number, angle: number) {
   return [34 + 134 * time, 186 - 36 * angle] as const
@@ -28,7 +28,7 @@ export function ServoPlot({ rows, step }: { rows: ServoRow[]; step: number }) {
       role="img"
       aria-label="2초 동안의 joint 오차입니다. 파란 실선은 MuJoCo, 주황색 점선은 이상적인 속도 제어입니다."
     >
-      <g fill="#445464" fontSize="14">
+      <g fill="var(--study-muted)" fontSize="14">
         <text x="10" y="22">
           오차 (°)
         </text>
@@ -50,14 +50,20 @@ export function ServoPlot({ rows, step }: { rows: ServoRow[]; step: number }) {
             <text x="12" y={191 - 36 * n}>
               {n}
             </text>
-            <line {...svgLine(point(0, n), point(2, n))} stroke="#d1dce6" />
+            <line
+              {...svgLine(point(0, n), point(2, n))}
+              stroke="var(--study-grid)"
+            />
             <text x={34 + 67 * n} y="206" textAnchor="middle">
               {n / 2}초
             </text>
           </g>
         ))}
       </g>
-      <line {...svgLine(point(time, 0), point(time, 4))} stroke="#698097" />
+      <line
+        {...svgLine(point(time, 0), point(time, 4))}
+        stroke="var(--study-muted)"
+      />
       <polyline
         points={plot.ideal}
         stroke={orange}
@@ -74,7 +80,7 @@ export function ServoPlot({ rows, step }: { rows: ServoRow[]; step: number }) {
       <circle
         {...svgCircle(point(time, ideal), 6)}
         stroke={orange}
-        fill="white"
+        fill="var(--study-bg)"
         strokeWidth="2"
       />
       <circle {...svgCircle(point(time, angle), 4)} fill={blue} />

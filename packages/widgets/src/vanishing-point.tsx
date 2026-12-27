@@ -534,16 +534,12 @@ export function VanishingPoint() {
       </div>
       <style jsx>{`
         .vanish {
-          --vp-edge: #2563eb;
-          --vp-point: #ea580c;
+          --vp-edge: var(--study-blue);
+          --vp-point: var(--study-orange);
           display: grid;
           grid-template-columns: minmax(0, 1fr);
           grid-template-areas: "drawing" "side" "caption";
           gap: 0.75rem 1.25rem;
-        }
-        :global(.dark) .vanish,
-        :global([data-theme="dark"]) .vanish {
-          --vp-edge: #3b82f6;
         }
         @container (min-width: 640px) {
           .vanish {

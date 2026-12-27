@@ -19,10 +19,10 @@ import { useMjModel, usePlayback } from "./mj-shared"
 import { formatValue } from "./sample-data"
 import { svgLine, svgNum, svgPoints } from "./svg-number"
 
-const blue = "#155ecc"
-const orange = "#b55309"
-const ink = "#183956"
-const grey = "#445464"
+const blue = "var(--study-blue)"
+const orange = "var(--study-orange)"
+const ink = "var(--study-ink)"
+const grey = "var(--study-muted)"
 const rules: { value: Rule; label: string }[] = [
   { value: "computed", label: "쿼터니언 곱으로 구한 축과 각" },
   { value: "sum", label: "두 각을 벡터처럼 더한 축과 각" },
@@ -268,11 +268,11 @@ export default function TwoTurns({ mj }: { mj: MainModule }) {
           font-size: 0.88rem;
         }
         .two {
-          color: #155ecc;
+          color: var(--study-blue);
           font-weight: 600;
         }
         .one {
-          color: #b55309;
+          color: var(--study-orange);
           font-weight: 600;
         }
         dl {

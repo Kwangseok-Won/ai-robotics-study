@@ -1,10 +1,10 @@
 .root {
-  --lab-surface: #f8fbfc;
-  --button-bg: #ffffff;
-  --active-bg: #c7f0e5;
-  --panel-bg: #e5eef3;
-  --panel-border: #7796a2;
-  --accent-text: #00594c;
+  --lab-surface: var(--study-panel);
+  --button-bg: var(--study-bg);
+  --active-bg: var(--study-green-soft);
+  --panel-bg: var(--study-bg);
+  --panel-border: var(--study-border);
+  --accent-text: var(--study-accent);
   margin: 1.25rem 0;
   border: 1px solid var(--panel-border);
   border-radius: 1rem;
@@ -14,15 +14,6 @@
   font-variant-numeric: tabular-nums;
   overflow-wrap: anywhere;
   padding: clamp(0.6rem, 2vw, 1rem);
-}
-:global(.dark) .root,
-:global([data-theme="dark"]) .root {
-  --lab-surface: #152737;
-  --button-bg: #0d1a27;
-  --active-bg: #164740;
-  --panel-bg: #0d1d2b;
-  --panel-border: #80a2ae;
-  --accent-text: #87ebd9;
 }
 .root button {
   min-height: 44px;
@@ -83,7 +74,7 @@
   inset: 0;
 }
 .viewport > svg {
-  background-color: #edf4f5;
+  background-color: var(--study-panel);
 }
 .message {
   display: flex;

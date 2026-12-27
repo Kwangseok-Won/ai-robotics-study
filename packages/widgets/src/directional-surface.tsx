@@ -1,5 +1,6 @@
 "use client"
 
+import { useScenePalette } from "./use-scene-palette"
 import { memo } from "react"
 import { DoubleSide, type Vector3 } from "three"
 import {
@@ -34,6 +35,7 @@ function surfacePoint(r: number, t: number): Vec3 {
 }
 
 const Field = memo(function Field() {
+  const palette = useScenePalette()
   const grid: number[] = []
   for (let i = -4; i <= 4; i++) {
     const a = i / 2,
@@ -42,7 +44,7 @@ const Field = memo(function Field() {
   }
   return (
     <>
-      <Grid segments={grid} color="#9fb1be" />
+      <Grid segments={grid} color={palette.grid} />
       <mesh>
         <SurfaceGeometry
           args={[
@@ -53,7 +55,7 @@ const Field = memo(function Field() {
           ]}
         />
         <meshStandardMaterial
-          color="#74c6bd"
+          color={palette["cyan-soft"]}
           side={DoubleSide}
           transparent
           opacity={0.48}
@@ -64,7 +66,7 @@ const Field = memo(function Field() {
         <Curve
           key={r}
           points={samples((t) => surfacePoint(r, t))}
-          color="#398c86"
+          color={palette.cyan}
           radius={0.009}
         />
       ))}
@@ -73,6 +75,7 @@ const Field = memo(function Field() {
 })
 
 export default function DirectionalSurface({ u, h }: { u: Vec2; h: number }) {
+  const palette = useScenePalette()
   const at = (s: number) => advance(START, u, s)
   const curve = (s: number) => project(at(s), temperature(at(s)))
   return (
@@ -94,23 +97,23 @@ export default function DirectionalSurface({ u, h }: { u: Vec2; h: number }) {
       <Field />
       <Curve
         points={samples((t) => curve(2 * t - 1))}
-        color="#155cbd"
+        color={palette.blue}
         radius={0.026}
       />
       <Curve
         points={samples((t) =>
           project(at(2 * t - 1), base + (2 * t - 1) * slope(u))
         )}
-        color="#bc1856"
+        color={palette.pink}
         radius={0.022}
       />
       <mesh position={curve(0)}>
         <sphereGeometry args={[0.066, 20, 16]} />
-        <meshBasicMaterial color="#15243c" />
+        <meshBasicMaterial color={palette.ink} />
       </mesh>
       <mesh position={curve(h)}>
         <sphereGeometry args={[0.072, 20, 16]} />
-        <meshBasicMaterial color="#ed7608" />
+        <meshBasicMaterial color={palette.orange} />
       </mesh>
     </ModelViewport>
   )

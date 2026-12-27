@@ -10,6 +10,7 @@ import {
   RowApiModule,
   RowSelectionModule,
   enableDevValidations,
+  themeQuartz,
   type ColDef,
   type GetRowIdParams,
   type GridApi,
@@ -34,6 +35,20 @@ const modules = [
   RowApiModule,
   RowSelectionModule,
 ]
+// A stable theme preserves the grid's current filter, selection and scroll
+// position when the reader changes the palette or its brightness.
+const gridTheme = themeQuartz.withParams({
+  browserColorScheme: "inherit",
+  backgroundColor: "var(--study-bg)",
+  foregroundColor: "var(--study-ink)",
+  subtleTextColor: "var(--study-muted)",
+  accentColor: "var(--study-accent)",
+  chromeBackgroundColor: "var(--study-panel)",
+  borderColor: "var(--study-border)",
+  selectedRowBackgroundColor: "var(--study-soft)",
+  selectedRowTextColor: "var(--study-ink)",
+})
+
 const rowSelection: RowSelectionOptions<Sample> = {
   mode: "singleRow",
   checkboxes: false,
@@ -128,6 +143,7 @@ export default function SampleGrid({
       <div className="grid-area">
         <AgGridProvider modules={modules}>
           <AgGridReact<Sample>
+            theme={gridTheme}
             onGridReady={({ api }) =>
               api.setGridAriaProperty(
                 "label",
@@ -169,14 +185,18 @@ export default function SampleGrid({
           margin-bottom: 0.5rem;
         }
         input {
-          border: 1px solid #8baecc;
+          border: 1px solid var(--study-line);
           border-radius: 0.5rem;
-          background: white;
+          background: var(--study-bg);
           padding: 0.45rem;
-          color: #173350;
+          color: var(--study-ink);
           width: 8rem;
           max-width: 100%;
           font-size: 1rem;
+        }
+        input::placeholder {
+          color: var(--study-muted);
+          opacity: 1;
         }
       `}</style>
     </div>

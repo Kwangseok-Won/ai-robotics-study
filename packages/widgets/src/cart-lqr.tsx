@@ -267,8 +267,8 @@ export function CartLqr() {
       </div>
       <style jsx>{`
         .cart {
-          --active: #076960;
-          --accent: #a44317;
+          --active: var(--study-cyan);
+          --accent: var(--study-orange);
           --line: color-mix(in srgb, currentColor 22%, transparent);
           margin: 1.25rem 0;
           padding: clamp(10px, 2vw, 20px);
@@ -277,11 +277,6 @@ export function CartLqr() {
           font-size: 0.94rem;
           font-variant-numeric: tabular-nums;
           line-height: 1.5;
-        }
-        :global(.dark) .cart,
-        :global([data-theme="dark"]) .cart {
-          --active: #60ddcb;
-          --accent: #ffb783;
         }
         figcaption {
           font-size: 1.06rem;

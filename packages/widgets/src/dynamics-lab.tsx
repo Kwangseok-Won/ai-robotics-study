@@ -9,9 +9,9 @@ import { Choices } from "./friction-shared"
 import { svgNum } from "./svg-number"
 
 const frame = { display: "block", width: "100%", maxWidth: 440, margin: "auto" }
-const blue = "#3378db",
-  pink = "#d33870",
-  teal = "#129884"
+const blue = "var(--study-blue)",
+  pink = "var(--study-red)",
+  teal = "var(--study-cyan)"
 const options = (values: number[]) =>
   values.map((n) => ({ value: String(n), label: String(n) }))
 function Head({ id }: { id: string }) {

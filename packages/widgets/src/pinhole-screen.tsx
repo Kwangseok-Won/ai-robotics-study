@@ -83,7 +83,7 @@ export function PinholeScreen() {
           <g key={x}>
             <path
               d={`M${svgNum(x - incoming)} 12L${x} ${foilY}L${svgNum(x + incoming)} 12Z M${x} ${foilY}L${svgNum(x - radius)} ${screenY}H${svgNum(x + radius)}Z`}
-              fill="#fbbf24"
+              fill="var(--study-yellow)"
               opacity=".28"
             />
             <line
@@ -104,7 +104,7 @@ export function PinholeScreen() {
               cx={x}
               cy={foilY}
               r="3.3"
-              fill="#fff5cd"
+              fill="var(--study-yellow-soft)"
               stroke="currentColor"
             />
             <line
@@ -112,7 +112,7 @@ export function PinholeScreen() {
               x2={svgNum(x + radius)}
               y1={screenY}
               y2={screenY}
-              stroke="#fbbf24"
+              stroke="var(--study-yellow)"
               strokeWidth="5"
             />
           </g>
@@ -123,20 +123,27 @@ export function PinholeScreen() {
         <text x="340" y="196" textAnchor="end">
           눈금 단위 mm
         </text>
-        <rect x="2" y="206" width="340" height="143" rx="10" fill="#102d3b" />
+        <rect
+          x="2"
+          y="206"
+          width="340"
+          height="143"
+          rx="10"
+          fill="var(--study-panel)"
+        />
         {centers.map((x) => (
           <circle
             key={x}
             cx={x}
             cy="261"
             r={radius}
-            fill="#ffbd41"
+            fill="var(--study-yellow)"
             fillOpacity=".77"
-            stroke="#ffe7a0"
+            stroke="var(--study-orange)"
             strokeWidth="1.5"
           />
         ))}
-        <path d="M42 315H302" stroke="#9bbbc6" />
+        <path d="M42 315H302" stroke="var(--study-border)" />
         {Array.from({ length: 41 }, (_, i) => (
           <line
             key={i}
@@ -144,7 +151,7 @@ export function PinholeScreen() {
             x2={42 + i * pxPerMm}
             y1={315}
             y2={i % 5 === 0 ? 324 : 319}
-            stroke="#9bbbc6"
+            stroke="var(--study-border)"
           />
         ))}
         {[0, 10, 20, 30, 40].map((mm) => (
@@ -153,7 +160,7 @@ export function PinholeScreen() {
             x={42 + mm * pxPerMm}
             y={340}
             textAnchor="middle"
-            fill="white"
+            fill="var(--study-ink)"
           >
             {mm}
           </text>
@@ -174,8 +181,8 @@ export function PinholeScreen() {
       </button>
       <style jsx>{`
         .projection {
-          --accent: #086956;
-          --light: #a95504;
+          --accent: var(--study-cyan);
+          --light: var(--study-orange);
           --border-color: color-mix(in srgb, currentColor 20%, transparent);
           border: 1px solid var(--border-color);
           padding: clamp(12px, 2vw, 20px);
@@ -185,11 +192,6 @@ export function PinholeScreen() {
           font-size: 0.94rem;
           line-height: 1.55;
           font-variant-numeric: tabular-nums;
-        }
-        :global(.dark) .projection,
-        :global([data-theme="dark"]) .projection {
-          --accent: #6fe3c8;
-          --light: #ffbf52;
         }
         figcaption {
           font-weight: 700;

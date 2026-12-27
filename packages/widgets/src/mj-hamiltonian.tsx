@@ -21,10 +21,10 @@ import { PendulumShape } from "./pendulum-shape"
 import { formatValue } from "./sample-data"
 import { svgCircle, svgLine, svgNum, svgPoints } from "./svg-number"
 
-const blue = "#155ecc"
-const orange = "#b55309"
-const ink = "#183956"
-const grey = "#445464"
+const blue = "var(--study-blue)"
+const orange = "var(--study-orange)"
+const ink = "var(--study-ink)"
+const grey = "var(--study-muted)"
 /** Energy in J that lifts the bob from the bottom to the top: 2 m g l. */
 const TOP = 19.62
 const JOINT = [92, 98] as const
@@ -95,7 +95,7 @@ function Plot({
         <g key={value}>
           <line
             {...svgLine([x(0), y(value)], [x(last), y(value)])}
-            stroke={value === TOP ? grey : "#d1dce6"}
+            stroke={value === TOP ? grey : "var(--study-grid)"}
             strokeDasharray={value === TOP ? "6 4" : undefined}
             strokeWidth="1.5"
           />
@@ -122,7 +122,7 @@ function Plot({
       <circle
         {...svgCircle([x(now.t), y(now.energy)], 5)}
         fill={blue}
-        stroke="white"
+        stroke="var(--study-bg)"
         strokeWidth="2"
       />
     </g>
@@ -219,7 +219,7 @@ export default function Hamiltonian({ mj }: { mj: MainModule }) {
         <circle
           {...svgCircle(JOINT, 74)}
           fill="none"
-          stroke="#d1dce6"
+          stroke="var(--study-grid)"
           strokeWidth="1.5"
         />
         <text x={JOINT[0]} y="12" textAnchor="middle" fill={grey}>
@@ -229,7 +229,7 @@ export default function Hamiltonian({ mj }: { mj: MainModule }) {
           style={
             {
               "--fr-weight": grey,
-              "--fr-gap": "white",
+              "--fr-gap": "var(--study-bg)",
               "--fr-tangent": orange,
             } as CSSProperties
           }

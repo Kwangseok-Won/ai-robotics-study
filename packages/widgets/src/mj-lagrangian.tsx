@@ -19,10 +19,10 @@ import { useMjModel, usePlayback } from "./mj-shared"
 import { formatValue } from "./sample-data"
 import { svgCircle, svgLine, svgNum, svgPoints } from "./svg-number"
 
-const blue = "#155ecc"
-const orange = "#b55309"
-const ink = "#183956"
-const grey = "#445464"
+const blue = "var(--study-blue)"
+const orange = "var(--study-orange)"
+const ink = "var(--study-ink)"
+const grey = "var(--study-muted)"
 const speeds = [1, 2]
 /** What motor 2 gives of the torque in equation (8.10). */
 const torques: readonly (Parts & { label: string })[] = [
@@ -71,7 +71,11 @@ function Picture({
       <text x="8" y="18" fontWeight="600">
         옆에서 본 팔
       </text>
-      <circle {...svgCircle(at([0, 0]), 98)} fill="#f3f7fb" stroke="#d1dce6" />
+      <circle
+        {...svgCircle(at([0, 0]), 98)}
+        fill="var(--study-panel)"
+        stroke="var(--study-grid)"
+      />
       <polyline
         points={svgPoints(
           seen.map(({ theta }) => at(massPositions(theta, unitArm)[1]))
@@ -83,7 +87,9 @@ function Picture({
       />
       <g
         color={ink}
-        style={{ "--fr-weight": ink, "--fr-gap": "white" } as CSSProperties}
+        style={
+          { "--fr-weight": ink, "--fr-gap": "var(--study-bg)" } as CSSProperties
+        }
       >
         <ArmDrawing points={[at([0, 0]), at(elbow), at(hand)]} />
       </g>
@@ -115,7 +121,7 @@ function Picture({
               [plotX(0), plotY(degrees)],
               [plotX(DURATION), plotY(degrees)]
             )}
-            stroke="#d1dce6"
+            stroke="var(--study-grid)"
           />
           <text
             x="34"
@@ -162,7 +168,7 @@ function Picture({
       <circle
         {...svgCircle([plotX(now.t), plotY(elbowDegrees(now))], 5)}
         fill={blue}
-        stroke="white"
+        stroke="var(--study-bg)"
         strokeWidth="2"
       />
     </svg>

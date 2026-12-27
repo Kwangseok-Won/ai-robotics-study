@@ -1,5 +1,6 @@
 "use client"
 
+import { useScenePalette } from "./use-scene-palette"
 import { Suspense, useEffect, useRef, useState } from "react"
 import { Canvas } from "@react-three/fiber"
 import {
@@ -39,6 +40,7 @@ export function Probe({
   report: (reading: Reading) => void
   onStatus: Status
 }) {
+  const palette = useScenePalette()
   const body = useRef<RapierRigidBody>(null)
   const sensor = useRef<Collider>(null)
   const { step } = useRapier()
@@ -83,14 +85,14 @@ export function Probe({
         <mesh>
           <sphereGeometry args={[0.065, 24, 16]} />
           <meshStandardMaterial
-            color="#ffb126"
+            color={palette.orange}
             emissive="#ba4a00"
             emissiveIntensity={0.3}
           />
         </mesh>
         <mesh>
           <sphereGeometry args={[0.076, 24, 16]} />
-          <meshBasicMaterial color="#743000" side={BackSide} />
+          <meshBasicMaterial color={palette.bg} side={BackSide} />
         </mesh>
       </RigidBody>
       {origin && (
@@ -103,7 +105,7 @@ export function Probe({
           <mesh>
             <sphereGeometry args={[range, 16, 10]} />
             <meshBasicMaterial
-              color="#006280"
+              color={palette.cyan}
               transparent
               opacity={0.32}
               wireframe
@@ -127,6 +129,7 @@ export default function SpatialRapier({
   ready: boolean
   onStatus: Status
 }) {
+  const palette = useScenePalette()
   const [available] = useState(webGLAvailable)
   const [origin, setOrigin] = useState<Point | null>(null)
   const [reading, setReading] = useState<Reading | null>(null)
@@ -152,7 +155,7 @@ export default function SpatialRapier({
             dpr={[1, 1.75]}
             camera={{ fov: 43, near: 0.01, far: 40 }}
           >
-            <color attach="background" args={["#f1f7fa"]} />
+            <color attach="background" args={[palette.bg]} />
             <hemisphereLight args={["#ffffff", "#aec4d5", 1.85]} />
             <directionalLight position={[3, 6, 4]} intensity={2.25} />
             <OrbitCamera

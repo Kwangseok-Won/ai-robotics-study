@@ -80,7 +80,7 @@ export default function Friction({ mj }: { mj: MainModule }) {
         role="img"
         aria-label={`당기는 힘 ${pull} N, 마찰 한계 ${law.limit.toFixed(1)} N. 블록 중심의 이동 거리 ${distance.toFixed(4)} m`}
         fontSize="14"
-        fill="#183956"
+        fill="var(--study-ink)"
       >
         <text x="8" y="21">
           당기는 힘
@@ -94,7 +94,7 @@ export default function Friction({ mj }: { mj: MainModule }) {
           width={pull * 25}
           height="12"
           rx="3"
-          fill="#155ecc"
+          fill="var(--study-blue)"
         />
         <rect
           x="80"
@@ -102,7 +102,7 @@ export default function Friction({ mj }: { mj: MainModule }) {
           width={svgNum(law.limit * 25)}
           height="12"
           rx="3"
-          fill="#b55309"
+          fill="var(--study-orange)"
         />
         <text x="330" y="21" textAnchor="end">
           {pull} N
@@ -110,10 +110,10 @@ export default function Friction({ mj }: { mj: MainModule }) {
         <text x="330" y="46" textAnchor="end">
           {law.limit.toFixed(1)} N
         </text>
-        <path d="M 6 102 H 334" stroke="#45647a" strokeWidth="2" />
+        <path d="M 6 102 H 334" stroke="var(--study-muted)" strokeWidth="2" />
         {[0, 0.5, 1, 1.5, 2].map((v) => (
           <g key={v} transform={`translate(${26 + 120 * v} 102)`}>
-            <path d="M0 0v8" stroke="#45647a" />
+            <path d="M0 0v8" stroke="var(--study-muted)" />
             <text y="27" textAnchor="middle">
               {v}
             </text>
@@ -129,21 +129,22 @@ export default function Friction({ mj }: { mj: MainModule }) {
             width="36"
             height="24"
             rx="3"
-            stroke="#164877"
+            stroke="var(--study-ink)"
             strokeWidth="2"
-            fill="#8cbdeb"
+            fill="color-mix(in srgb, var(--study-blue) 45%, var(--study-bg))"
           />
-          <circle r="3" fill="#143459" />
+          <circle r="3" fill="var(--study-ink)" />
           <path
             d={`M19 0h${pull * 6}l-6 -4m6 4l-6 4`}
             fill="none"
-            stroke="#155ecc"
+            stroke="var(--study-blue)"
             strokeWidth="3"
           />
         </g>
-        <path d={`M${predicted} 76l-6 -11h12Z`} fill="#b55309" />
+        <path d={`M${predicted} 76l-6 -11h12Z`} fill="var(--study-orange)" />
         <text x="170" y="152" textAnchor="middle">
-          ● MuJoCo 블록 중심　<tspan fill="#a84908">▼ 이론 위치</tspan>
+          ● MuJoCo 블록 중심　
+          <tspan fill="var(--study-orange)">▼ 이론 위치</tspan>
         </text>
       </svg>
       {controls}

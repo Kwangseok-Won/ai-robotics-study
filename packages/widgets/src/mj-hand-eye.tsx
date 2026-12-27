@@ -31,16 +31,16 @@ export default function HandEyeMotion({ mj }: { mj: MainModule }) {
         viewBox="0 0 300 218"
         role="img"
         aria-label={status}
-        fill="#183956"
+        fill="var(--study-ink)"
         fontSize="13"
         textAnchor="middle"
       >
         <path
           d="M39 187H187V39 M39 113H187 M113 39V187"
-          stroke="#d2e0ef"
+          stroke="var(--study-grid)"
           fill="none"
         />
-        <path d="M39 203V39H206" stroke="#8195ac" fill="none" />
+        <path d="M39 203V39H206" stroke="var(--study-line)" fill="none" />
         <text x="39" y="21">
           0
         </text>
@@ -62,10 +62,10 @@ export default function HandEyeMotion({ mj }: { mj: MainModule }) {
         <text x="39" y="214">
           z
         </text>
-        <text x="248" y="95" fill="#175dac">
+        <text x="248" y="95" fill="var(--study-blue)">
           카메라
         </text>
-        <text x="248" y="119" fill="#ae4313">
+        <text x="248" y="119" fill="var(--study-orange)">
           손끝
         </text>
         <text x="248" y="165">
@@ -73,18 +73,18 @@ export default function HandEyeMotion({ mj }: { mj: MainModule }) {
         </text>
         <polyline
           points={svgPoints(frames.map((f) => screen(f.tip)))}
-          stroke="#ae4313"
+          stroke="var(--study-orange)"
           strokeWidth={2}
           strokeDasharray="4 3"
           fill="none"
         />
         <line
           {...svgLine(screen(camera), screen(tip))}
-          stroke="#52667c"
+          stroke="var(--study-muted)"
           strokeWidth={5}
         />
-        <circle {...svgCircle(screen(camera), 7)} fill="#175dac" />
-        <circle {...svgCircle(screen(tip), 7)} fill="#ae4313" />
+        <circle {...svgCircle(screen(camera), 7)} fill="var(--study-blue)" />
+        <circle {...svgCircle(screen(tip), 7)} fill="var(--study-orange)" />
       </svg>
       <div className="mj-readout" role="status">
         {status}

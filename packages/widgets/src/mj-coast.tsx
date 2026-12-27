@@ -59,7 +59,7 @@ export default function Coasting({
         viewBox="0 0 300 263"
         role="img"
         aria-label={selected}
-        fill="#173350"
+        fill="var(--study-ink)"
         fontSize="14"
       >
         <text x="10" y="20">
@@ -68,8 +68,14 @@ export default function Coasting({
         <text x="290" y="20" textAnchor="end">
           {fmt((f.angle * 180) / Math.PI, 1)}°
         </text>
-        <path d="M20 133H280M150 28V239" stroke="#c2ccd9" />
-        <circle cx="150" cy="133" r="104" fill="none" stroke="#a3bacf" />
+        <path d="M20 133H280M150 28V239" stroke="var(--study-grid)" />
+        <circle
+          cx="150"
+          cy="133"
+          r="104"
+          fill="none"
+          stroke="var(--study-grid)"
+        />
         <text x="286" y="138" textAnchor="middle">
           {config.plane === "동·북" ? "동" : "x"}
         </text>
@@ -80,7 +86,7 @@ export default function Coasting({
           points={svgPoints(
             frames.slice(0, step + 1).map((row) => screen(row.end))
           )}
-          stroke="#125cb1"
+          stroke="var(--study-blue)"
           strokeWidth="3"
           fill="none"
         />
@@ -88,19 +94,19 @@ export default function Coasting({
           <>
             <line
               {...svgLine(center, second)}
-              stroke="#a34512"
+              stroke="var(--study-orange)"
               strokeWidth="5"
               strokeDasharray="6 4"
             />
-            <circle {...svgCircle(second, 7)} fill="#a34512" />
+            <circle {...svgCircle(second, 7)} fill="var(--study-orange)" />
           </>
         )}
         <line
           {...svgLine(link && second ? second : center, end)}
-          stroke="#125cb1"
+          stroke="var(--study-blue)"
           strokeWidth="4"
         />
-        <circle {...svgCircle(end, 5)} fill="#125cb1" />
+        <circle {...svgCircle(end, 5)} fill="var(--study-blue)" />
         <circle {...svgCircle(center, 4)} />
       </svg>
       <div className="mj-readout">

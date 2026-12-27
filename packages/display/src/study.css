@@ -1,0 +1,179 @@
+/* One semantic palette for DOM, SVG, editors, grids, canvas and WebGL.
+   The two site shells resolve system mode and set --brightness on the root.
+   Surfaces and foregrounds have separate curves to retain readable contrast. */
+:root {
+  /* Photographic plates keep their original colours and light/dark order. */
+  --study-paper: calc(0.4 + 0.6 * var(--brightness));
+  --study-bg: oklch(calc(0.6 + 0.4 * var(--brightness)) 0 0);
+  --study-panel: oklch(calc(0.57 + 0.395 * var(--brightness)) 0.009 247);
+  --study-dim: calc((1 - var(--brightness)) * 70%);
+  --study-lift: 0%;
+  --study-accent: var(--study-blue);
+  --study-on-accent: var(--study-bg);
+  --study-soft: color-mix(in srgb, var(--study-accent) 12%, var(--study-panel));
+  --study-grid: color-mix(in srgb, var(--study-line) 34%, var(--study-bg));
+  --study-border: color-mix(in srgb, var(--study-line) 48%, var(--study-bg));
+  --study-heat-0: var(--study-bg);
+  --study-heat-1: color-mix(in srgb, var(--study-green) 28%, var(--study-bg));
+  --study-heat-2: color-mix(in srgb, var(--study-cyan) 52%, var(--study-bg));
+  --study-heat-3: color-mix(in srgb, var(--study-blue) 77%, var(--study-bg));
+  --study-heat-4: color-mix(in srgb, var(--study-blue) 52%, var(--study-ink));
+  --study-ink: color-mix(
+    in srgb,
+    color-mix(in srgb, var(--swatch-ink), black var(--study-dim)),
+    white var(--study-lift)
+  );
+  --study-muted: color-mix(
+    in srgb,
+    color-mix(in srgb, var(--swatch-muted), black var(--study-dim)),
+    white var(--study-lift)
+  );
+  --study-line: color-mix(
+    in srgb,
+    color-mix(in srgb, var(--swatch-line), black var(--study-dim)),
+    white var(--study-lift)
+  );
+  --study-blue: color-mix(
+    in srgb,
+    color-mix(in srgb, var(--swatch-blue), black var(--study-dim)),
+    white var(--study-lift)
+  );
+  --study-blue-soft: color-mix(in srgb, var(--study-blue) 12%, var(--study-bg));
+  --study-cyan: color-mix(
+    in srgb,
+    color-mix(in srgb, var(--swatch-cyan), black var(--study-dim)),
+    white var(--study-lift)
+  );
+  --study-cyan-soft: color-mix(in srgb, var(--study-cyan) 12%, var(--study-bg));
+  --study-green: color-mix(
+    in srgb,
+    color-mix(in srgb, var(--swatch-green), black var(--study-dim)),
+    white var(--study-lift)
+  );
+  --study-green-soft: color-mix(
+    in srgb,
+    var(--study-green) 12%,
+    var(--study-bg)
+  );
+  --study-orange: color-mix(
+    in srgb,
+    color-mix(in srgb, var(--swatch-orange), black var(--study-dim)),
+    white var(--study-lift)
+  );
+  --study-orange-soft: color-mix(
+    in srgb,
+    var(--study-orange) 12%,
+    var(--study-bg)
+  );
+  --study-red: color-mix(
+    in srgb,
+    color-mix(in srgb, var(--swatch-red), black var(--study-dim)),
+    white var(--study-lift)
+  );
+  --study-red-soft: color-mix(in srgb, var(--study-red) 12%, var(--study-bg));
+  --study-pink: color-mix(
+    in srgb,
+    color-mix(in srgb, var(--swatch-pink), black var(--study-dim)),
+    white var(--study-lift)
+  );
+  --study-pink-soft: color-mix(in srgb, var(--study-pink) 12%, var(--study-bg));
+  --study-violet: color-mix(
+    in srgb,
+    color-mix(in srgb, var(--swatch-violet), black var(--study-dim)),
+    white var(--study-lift)
+  );
+  --study-violet-soft: color-mix(
+    in srgb,
+    var(--study-violet) 12%,
+    var(--study-bg)
+  );
+  --study-yellow: color-mix(
+    in srgb,
+    color-mix(in srgb, var(--swatch-yellow), black var(--study-dim)),
+    white var(--study-lift)
+  );
+  --study-yellow-soft: color-mix(
+    in srgb,
+    var(--study-yellow) 12%,
+    var(--study-bg)
+  );
+
+  --swatch-ink: #172a43;
+  --swatch-muted: #475b70;
+  --swatch-line: #637586;
+  --swatch-blue: #134f9d;
+  --swatch-cyan: #006263;
+  --swatch-green: #12603d;
+  --swatch-orange: #994008;
+  --swatch-red: #ac2633;
+  --swatch-pink: #9f2464;
+  --swatch-violet: #6936a6;
+  --swatch-yellow: #795406;
+}
+:root.dark,
+:root[data-theme="dark"] {
+  --study-paper: calc(0.4 + 0.4 * var(--brightness));
+  --study-dim: max(0%, calc((1 - var(--brightness)) * 32%));
+  --study-lift: max(0%, calc((var(--brightness) - 1) * 27%));
+  --study-bg: oklch(calc(0.2 * var(--brightness)) 0.012 258);
+  --study-panel: oklch(calc(0.25 * var(--brightness)) 0.017 258);
+  --swatch-ink: #e9f1fb;
+  --swatch-muted: #b8c8dc;
+  --swatch-line: #96abc2;
+  --swatch-blue: #8dc1ff;
+  --swatch-cyan: #5ed6d6;
+  --swatch-green: #75dcad;
+  --swatch-orange: #ffb479;
+  --swatch-red: #ff9698;
+  --swatch-pink: #fba5d5;
+  --swatch-violet: #d1adff;
+  --swatch-yellow: #f6d061;
+}
+:root[data-palette="black"] {
+  --study-bg: #000;
+  --study-panel: oklch(calc(0.16 * var(--brightness)) 0 0);
+  --swatch-ink: #f5f5f5;
+  --swatch-muted: #c2c6ce;
+  --swatch-line: #989da4;
+  --swatch-blue: #80baff;
+  --swatch-cyan: #61e1eb;
+  --swatch-green: #71e6ad;
+  --swatch-orange: #ffb565;
+  --swatch-red: #ff9b97;
+  --swatch-pink: #ff9dda;
+  --swatch-violet: #cea4ff;
+  --swatch-yellow: #ffda71;
+}
+:root[data-palette="cappuccin"] {
+  --study-bg: oklch(calc(0.1215 + 0.1215 * var(--brightness)) 0.031 284);
+  --study-panel: oklch(calc(0.146 + 0.146 * var(--brightness)) 0.034 280);
+  --study-accent: var(--study-violet);
+  --swatch-ink: #cdd6f4;
+  --swatch-muted: #bac2de;
+  --swatch-line: #9399b2;
+  --swatch-blue: #89b4fa;
+  --swatch-cyan: #89dceb;
+  --swatch-green: #a6e3a1;
+  --swatch-orange: #fab387;
+  --swatch-red: #fa9bb0;
+  --swatch-pink: #f5c2e7;
+  --swatch-violet: #cba6f7;
+  --swatch-yellow: #f9e2af;
+}
+
+/* Markdown tables and answer keys outside the grid components. */
+:is(.lesson, .markdown) table:not(.not-prose *) {
+  background: var(--study-bg);
+  color: var(--study-ink);
+  border-color: var(--study-border);
+}
+:is(.lesson, .markdown) table:not(.not-prose *) :is(th, td, tr, thead, tbody) {
+  border-color: var(--study-border);
+  color: inherit;
+}
+:is(.lesson, .markdown) table:not(.not-prose *) thead tr {
+  background: var(--study-soft);
+}
+:is(.lesson, .markdown) table:not(.not-prose *) tbody tr:nth-child(even) {
+  background: var(--study-panel);
+}

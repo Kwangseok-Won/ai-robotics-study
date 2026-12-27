@@ -8,8 +8,8 @@ import { svgCircle, svgLine, svgPoints } from "./svg-number"
 
 const Scene = lazy(() => import("./polar-scene"))
 const step = 26
-const blue = "#185caf"
-const orange = "#c34a08"
+const blue = "var(--study-blue)"
+const orange = "var(--study-orange)"
 type Point = readonly [number, number]
 
 function project(x: number, y: number): Point {
@@ -29,15 +29,15 @@ function Plane({ label, children }: { label: string; children: ReactNode }) {
       aria-label={label}
       viewBox="0 0 400 382"
     >
-      <g stroke="#dae4ef">
+      <g stroke="var(--study-grid)">
         {Array.from({ length: 13 }, (_, i) => (
-          <g key={i} stroke={i === 6 ? "#73859a" : undefined}>
+          <g key={i} stroke={i === 6 ? "var(--study-line)" : undefined}>
             <line x1={48 + step * i} y1="30" x2={48 + step * i} y2="342" />
             <line y1={30 + step * i} x1="48" y2={30 + step * i} x2="360" />
           </g>
         ))}
       </g>
-      <g fontSize="16" fill="#405570">
+      <g fontSize="16" fill="var(--study-muted)">
         {[-6, -3, 0, 3, 6].map((i) => (
           <g key={i}>
             <text textAnchor="middle" x={204 + step * i} y="364">
@@ -66,10 +66,9 @@ function Lab({ title, children }: { title: string; children: ReactNode }) {
       {children}
       <style jsx>{`
         .polar {
-          background: #f1f6fb;
-          color: #18334e;
-          color-scheme: light;
-          border: 1px solid #cedcec;
+          background: var(--study-panel);
+          color: var(--study-ink);
+          border: 1px solid var(--study-border);
           border-radius: 1rem;
           padding: clamp(0.5rem, 2vw, 1rem);
           margin: 1rem 0;
@@ -88,7 +87,7 @@ function Lab({ title, children }: { title: string; children: ReactNode }) {
           align-items: center;
         }
         .polar :global(.polar-plot) {
-          background: white;
+          background: var(--study-bg);
           display: block;
           width: 100%;
           max-width: 26rem;
@@ -106,22 +105,22 @@ function Lab({ title, children }: { title: string; children: ReactNode }) {
           font-weight: 600;
           cursor: pointer;
           border-radius: 0.5rem;
-          border: 1px solid #a8bfd6;
-          background: white;
-          color: #194e88;
+          border: 1px solid var(--study-border);
+          background: var(--study-bg);
+          color: var(--study-blue);
           padding: 0.48rem 0.6rem;
           min-width: 2.9rem;
         }
         .polar :global(.polar-buttons button:hover) {
-          background: #e5efff;
+          background: var(--study-blue-soft);
         }
         .polar :global(.polar-buttons button[aria-pressed="true"]) {
-          background: #185caf;
-          color: white;
-          border-color: #185caf;
+          background: var(--study-blue);
+          color: var(--study-on-accent);
+          border-color: var(--study-blue);
         }
         .polar :global(.polar-buttons button:disabled) {
-          color: #66717c;
+          color: var(--study-muted);
           cursor: default;
         }
         .polar :global(label) {
@@ -131,13 +130,13 @@ function Lab({ title, children }: { title: string; children: ReactNode }) {
         }
         .polar :global(label b) {
           float: right;
-          color: #185caf;
+          color: var(--study-blue);
         }
         .polar :global(input) {
           display: block;
           width: 100%;
           min-height: 2rem;
-          accent-color: #185caf;
+          accent-color: var(--study-blue);
           cursor: pointer;
           margin: 0;
         }
@@ -150,14 +149,14 @@ function Lab({ title, children }: { title: string; children: ReactNode }) {
           margin-top: 0.4rem;
         }
         .polar :global(.polar-result) {
-          background: white;
+          background: var(--study-bg);
           border-radius: 0.625rem;
           padding: 0.65rem;
           margin-top: 0.6rem;
         }
         .polar :global(.polar-result strong) {
           display: block;
-          color: #9b3a03;
+          color: var(--study-orange);
         }
       `}</style>
     </section>
@@ -264,27 +263,29 @@ export function PolarLab() {
                 key={i}
                 {...svgCircle(base, i * step)}
                 fill="none"
-                stroke="#bed2e7"
+                stroke="var(--study-border)"
               />
             ))}
             <polyline
               points={svgPoints([project(0, 0), corner, target])}
-              stroke="#00836f"
+              stroke="var(--study-cyan)"
               strokeWidth="2.5"
               strokeDasharray="5 4"
               fill="none"
             />
-            {world && <circle cx="204" cy="186" r="4" fill="#14293d" />}
+            {world && (
+              <circle cx="204" cy="186" r="4" fill="var(--study-ink)" />
+            )}
             <line
               {...svgLine(base, along(base, heading + theta, 5 * step))}
-              stroke="#8153a6"
+              stroke="var(--study-violet)"
               strokeWidth="2.5"
               strokeDasharray="4 4"
             />
             <polyline
               points={svgPoints(arc)}
               fill="none"
-              stroke="#8153a6"
+              stroke="var(--study-violet)"
               strokeWidth="3"
             />
             <line {...svgLine(base, front)} stroke={blue} strokeWidth="5" />
@@ -303,21 +304,21 @@ export function PolarLab() {
             />
             <circle
               {...svgCircle(base, 6)}
-              fill="#11385b"
-              stroke="white"
+              fill="var(--study-ink)"
+              stroke="var(--study-bg)"
               strokeWidth="2"
             />
             <circle
               {...svgCircle(target, 8)}
               fill={r === 0 ? "none" : orange}
-              stroke={r === 0 ? orange : "white"}
+              stroke={r === 0 ? orange : "var(--study-bg)"}
               strokeWidth="2.5"
             />
           </Plane>
           <div className="polar-key">
             <span style={{ color: blue }}>➜ 전방</span>
-            <span style={{ color: "#73438f" }}>┄ 입력각 θ</span>
-            <span style={{ color: "#a23c05" }}>● 랜드마크</span>
+            <span style={{ color: "var(--study-violet)" }}>┄ 입력각 θ</span>
+            <span style={{ color: "var(--study-orange)" }}>● 랜드마크</span>
           </div>
         </div>
         <div>
@@ -394,7 +395,7 @@ export function PolarWall() {
           >
             <circle
               {...svgCircle(origin, 6 * step)}
-              fill="#2573bf"
+              fill="var(--study-blue)"
               fillOpacity="0.07"
               stroke={blue}
               strokeWidth="2"
@@ -402,14 +403,14 @@ export function PolarWall() {
             />
             <line
               {...svgLine(project(3, -6), project(3, 6))}
-              stroke="#394b61"
+              stroke="var(--study-muted)"
               strokeWidth="7"
             />
             <text
               x="282"
               y="20"
               textAnchor="middle"
-              fill="#33445b"
+              fill="var(--study-ink)"
               fontSize="17"
             >
               벽 x = 3
@@ -417,7 +418,7 @@ export function PolarWall() {
             {hit && (
               <polyline
                 points={svgPoints([origin, project(3, 0), end])}
-                stroke="#00836f"
+                stroke="var(--study-cyan)"
                 strokeWidth="3"
                 strokeDasharray="5 4"
                 fill="none"
@@ -426,20 +427,22 @@ export function PolarWall() {
             <line {...svgLine(origin, end)} stroke={orange} strokeWidth="4" />
             <circle
               {...svgCircle(origin, 6)}
-              stroke="white"
+              stroke="var(--study-bg)"
               strokeWidth="2"
-              fill="#18334e"
+              fill="var(--study-ink)"
             />
             <circle
               {...svgCircle(end, 7)}
-              fill={hit ? orange : "white"}
+              fill={hit ? orange : "var(--study-bg)"}
               stroke={orange}
               strokeWidth="3"
             />
           </Plane>
           <div className="polar-key">
             <span style={{ color: blue }}>┄ 6 m 한계</span>
-            <span style={{ color: "#a23c05" }}>● 검출　○ 미검출</span>
+            <span style={{ color: "var(--study-orange)" }}>
+              ● 검출　○ 미검출
+            </span>
           </div>
         </div>
         <div>

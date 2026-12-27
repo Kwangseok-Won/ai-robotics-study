@@ -543,7 +543,8 @@ export function CSpaceAStar() {
           font: inherit;
         }
         select option {
-          color: initial;
+          color: var(--study-ink);
+          background: var(--study-bg);
         }
         .check {
           display: flex;

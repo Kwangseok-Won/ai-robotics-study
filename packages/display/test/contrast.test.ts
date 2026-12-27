@@ -21,6 +21,7 @@ import { describe, expect, it } from "vitest"
 import {
   composite,
   contrastRatio,
+  relativeLuminance,
   quantize,
   toHex,
   type Rgba,
@@ -64,6 +65,15 @@ function proseNeutral(): Record<string, string> {
     neutral: { css: Record<string, string> }
   }
   return styles.neutral.css
+}
+
+const study = parseRules(read("packages/display/src/study.css"))
+function studyTokens(theme: ThemeName, dark: string) {
+  return cascade(
+    declarationsFor(study, ":root"),
+    theme === "light" ? NONE : declarationsFor(study, dark),
+    declarationsFor(study, `:root[data-palette="${theme}"]`)
+  )
 }
 
 const globals = parseRules(read("packages/ui/src/styles/globals.css"))
@@ -128,6 +138,7 @@ function webPage(
       declarationsFor(globals, ":root"),
       dark ? declarationsFor(globals, ".dark") : NONE,
       declarationsFor(globals, `:root[data-palette="${theme}"]`),
+      studyTokens(theme, ":root.dark"),
       inlineStyle(theme, percent, other)
     )
   )
@@ -158,6 +169,7 @@ function docsPage(
       declarationsFor(custom, ":root"),
       dark ? declarationsFor(custom, '[data-theme="dark"]') : NONE,
       declarationsFor(custom, `:root[data-palette="${theme}"]`),
+      studyTokens(theme, ':root[data-theme="dark"]'),
       inlineStyle(theme, percent, other)
     )
   )
@@ -447,6 +459,16 @@ function widgetPairs(page: Page, issues: Issues): Pair[] {
         return undefined
       }
     }
+    if (file === "mujoco-experiment.module.css") {
+      const field = (end: string) =>
+        relativeLuminance(
+          colorOf(page, scope, "--mj-field-" + end + "-bg", issues)
+        )
+      if (field("peak") <= field("floor"))
+        issues.push(
+          where(page) + ": the Gaussian peak must be brighter than its floor"
+        )
+    }
     const rootFill = color(declared.get("background") ?? "transparent")
     if (!rootFill) throw new Error(`${file}: .root background is not a colour`)
     const surface = composite(rootFill.rgba, background)
@@ -526,7 +548,40 @@ function allPairs(page: Page, issues: Issues): Pair[] {
           ...pairsOf(page, DOCS_TEXT, issues),
           ...admonitionCodePairs(page, issues),
         ]
-  return [...text, ...widgetPairs(page, issues)]
+  const pairs = [...text, ...widgetPairs(page, issues)]
+  const paint = (role: string) =>
+    colorOf(page, page.root, "--study-" + role, issues)
+  const surfaces = ["bg", "panel", "soft"].map(paint)
+  const roles = [
+    "ink",
+    "muted",
+    "accent",
+    "line",
+    "blue",
+    "green",
+    "cyan",
+    "violet",
+    "pink",
+    "orange",
+    "yellow",
+    "red",
+  ]
+  for (const role of roles) {
+    const ink = paint(role)
+    const fills = [...surfaces]
+    if (roles.indexOf(role) >= 4) fills.push(paint(role + "-soft"))
+    pairs.push({
+      name: "study " + role,
+      ratio: Math.min(...fills.map((fill) => contrastRatio(ink, fill))),
+      min: role === "line" ? GRAPHIC : TEXT,
+    })
+  }
+  pairs.push({
+    name: "study selected control",
+    ratio: contrastRatio(paint("on-accent"), paint("accent")),
+    min: TEXT,
+  })
+  return pairs
 }
 
 /* --------------------------------- Tests ---------------------------------- */

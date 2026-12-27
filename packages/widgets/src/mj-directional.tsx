@@ -36,7 +36,7 @@ function Trace({ frames, step }: { frames: Trial["frames"]; step: number }) {
       role="img"
       aria-label={`${fmt(time, 2)}초. 센서 온도 ${fmt(current.reading)} °C, 선형 예측 ${fmt(current.estimate)} °C`}
       fontSize="13"
-      fill="#173350"
+      fill="var(--study-ink)"
     >
       <text x="12" y="19">
         온도 (°C)
@@ -48,7 +48,7 @@ function Trace({ frames, step }: { frames: Trial["frames"]; step: number }) {
         <g key={value}>
           <line
             {...svgLine(point(0, value), point(1, value))}
-            stroke="#c0d2e6"
+            stroke="var(--study-grid)"
           />
           <text x="27" y={point(0, value)[1] + 4} textAnchor="end">
             {value}
@@ -57,7 +57,10 @@ function Trace({ frames, step }: { frames: Trial["frames"]; step: number }) {
       ))}
       {[0, 0.2, 0.5, 1].map((t) => (
         <g key={t}>
-          <line {...svgLine(point(t, 23), point(t, 30))} stroke="#dce7f0" />
+          <line
+            {...svgLine(point(t, 23), point(t, 30))}
+            stroke="var(--study-grid)"
+          />
           <text x={point(t, 23)[0]} y="192" textAnchor="middle">
             {t}
           </text>
@@ -71,7 +74,7 @@ function Trace({ frames, step }: { frames: Trial["frames"]; step: number }) {
           point(first.seconds, first.estimate),
           point(last.seconds, last.estimate)
         )}
-        stroke="#aa4814"
+        stroke="color-mix(in srgb, var(--study-orange) 77%, var(--study-ink))"
         strokeWidth="2.5"
         strokeDasharray="5 4"
       />
@@ -80,23 +83,23 @@ function Trace({ frames, step }: { frames: Trial["frames"]; step: number }) {
           frames.slice(0, step + 1).map((f) => point(f.seconds, f.reading))
         )}
         fill="none"
-        stroke="#1454ac"
+        stroke="var(--study-blue)"
         strokeWidth="3"
       />
       <line
         {...svgLine(point(time, 23), point(time, current.reading))}
-        stroke="#526a83"
+        stroke="var(--study-muted)"
         strokeDasharray="2 3"
       />
       <circle
         {...svgCircle(point(time, current.estimate), 6)}
-        fill="white"
-        stroke="#aa4814"
+        fill="var(--study-bg)"
+        stroke="color-mix(in srgb, var(--study-orange) 77%, var(--study-ink))"
         strokeWidth="2"
       />
       <circle
         {...svgCircle(point(time, current.reading), 4.5)}
-        fill="#1454ac"
+        fill="var(--study-blue)"
       />
     </svg>
   )

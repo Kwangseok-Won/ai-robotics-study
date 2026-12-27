@@ -49,9 +49,16 @@ export default function Lab({ mj }: { mj: MainModule }) {
         role="img"
         aria-label={label}
         fontSize="13"
-        fill="#edf5ff"
+        fill="var(--study-ink)"
       >
-        <rect x="2" y="2" width="316" height="208" rx="9" fill="#101d35" />
+        <rect
+          x="2"
+          y="2"
+          width="316"
+          height="208"
+          rx="9"
+          fill="var(--study-bg)"
+        />
         <text x="18" y="25">
           상승 거리 (mm)
         </text>
@@ -63,7 +70,11 @@ export default function Lab({ mj }: { mj: MainModule }) {
             <text x="28" y="4" textAnchor="end">
               {mm}
             </text>
-            <path d="M36 0H126" stroke="#8b9db4" strokeDasharray="3 3" />
+            <path
+              d="M36 0H126"
+              stroke="var(--study-grid)"
+              strokeDasharray="3 3"
+            />
           </g>
         ))}
         <line
@@ -71,15 +82,22 @@ export default function Lab({ mj }: { mj: MainModule }) {
           y1="33"
           x2="84"
           y2={svgNum(y - 15)}
-          stroke="#4debd6"
+          stroke="var(--study-cyan)"
           strokeWidth="2"
         />
         <g transform={`translate(84 ${y})`}>
-          <rect x="-27" y="-15" width="54" height="30" rx="3" fill="#ffba55" />
-          <text x="0" y="5" textAnchor="middle" fill="#101d35">
+          <rect
+            x="-27"
+            y="-15"
+            width="54"
+            height="30"
+            rx="3"
+            fill="var(--study-orange)"
+          />
+          <text x="0" y="5" textAnchor="middle" fill="var(--study-bg)">
             2 kg
           </text>
-          <path d="M-27 -4l-18 4 18 4Z" fill="#ffba55" />
+          <path d="M-27 -4l-18 4 18 4Z" fill="var(--study-orange)" />
         </g>
         <text x="152" y="60">
           ↑ 장력 {fmt(frame.force, 2)} N
@@ -90,7 +108,7 @@ export default function Lab({ mj }: { mj: MainModule }) {
           width={svgNum(7 * frame.force)}
           height="12"
           rx="3"
-          fill="#4debd6"
+          fill="var(--study-cyan)"
         />
         <text x="152" y="114">
           ↓ 무게 19.62 N
@@ -101,7 +119,7 @@ export default function Lab({ mj }: { mj: MainModule }) {
           width="137.34"
           height="12"
           rx="3"
-          fill="#ffa0ae"
+          fill="var(--study-red)"
         />
         <text x="152" y="168">
           {frame.acceleration < -0.001

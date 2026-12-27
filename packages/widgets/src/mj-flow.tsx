@@ -24,10 +24,10 @@ import { useMjModel, usePlayback } from "./mj-shared"
 import { formatValue } from "./sample-data"
 import { svgCircle, svgLine, svgNum, svgPoints } from "./svg-number"
 
-const blue = "#155ecc"
-const orange = "#b55309"
-const ink = "#183956"
-const grey = "#445464"
+const blue = "var(--study-blue)"
+const orange = "var(--study-orange)"
+const ink = "var(--study-ink)"
+const grey = "var(--study-muted)"
 const masses = [5, 10, 20]
 const starts = [
   { withAir: true, label: "공기와 같은 속도" },
@@ -120,7 +120,7 @@ export default function BallInTheWind({ mj }: { mj: MainModule }) {
       >
         <polygon
           points={svgPoints([...bank(1), ...bank(-1).reverse()])}
-          fill="#e4f0fb"
+          fill="var(--study-blue-soft)"
         />
         <g stroke={ink} strokeWidth="2">
           {([1, -1] as const).map((side) => {
@@ -160,7 +160,7 @@ export default function BallInTheWind({ mj }: { mj: MainModule }) {
         <circle
           {...svgCircle([X(now.x), Y(now.y)], UNIT * RADIUS)}
           fill={blue}
-          stroke="white"
+          stroke="var(--study-bg)"
         />
         <text x="352" y="20" textAnchor="end" fontWeight="600">
           {formatValue(now.t, 1)}초
@@ -173,7 +173,7 @@ export default function BallInTheWind({ mj }: { mj: MainModule }) {
           <g key={speed}>
             <line
               {...svgLine([40, V(speed)], [340, V(speed)])}
-              stroke="#d1dce6"
+              stroke="var(--study-grid)"
             />
             <text x="32" y={svgNum(V(speed) + 5)} textAnchor="end" fill={grey}>
               {formatValue(speed, 1)}
@@ -209,7 +209,7 @@ export default function BallInTheWind({ mj }: { mj: MainModule }) {
           />
           <polyline
             points={svgPoints(curve)}
-            stroke="#a9c5ec"
+            stroke="var(--study-grid)"
             strokeWidth="2.5"
           />
           <polyline
@@ -221,7 +221,7 @@ export default function BallInTheWind({ mj }: { mj: MainModule }) {
         <circle
           {...svgCircle(curve[step]!, 5)}
           fill={blue}
-          stroke="white"
+          stroke="var(--study-bg)"
           strokeWidth="1.5"
         />
         <g fill="none" strokeWidth="3">

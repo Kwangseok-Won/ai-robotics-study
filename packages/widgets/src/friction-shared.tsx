@@ -163,10 +163,7 @@ export function svgPointer(
 /* ------------------------------- Root figure ------------------------------- */
 
 /**
- * Root of every friction widget. Colours are custom properties: the light values
- * first, the dark values for both sites' dark themes (Next.js class="dark",
- * Docusaurus data-theme="dark") after them. Text and guide lines mix currentColor.
- * Descendants use them as var(--fr-...) in their own style blocks.
+ * Root of each friction widget. Keep a common palette for the figure and legend.
  */
 export function FrictionFigure({
   label,
@@ -183,26 +180,27 @@ export function FrictionFigure({
           --fr-border: color-mix(in srgb, currentColor 18%, transparent);
           --fr-muted: color-mix(in srgb, currentColor 74%, transparent);
           --fr-faint: color-mix(in srgb, currentColor 30%, transparent);
-          --fr-surface: color-mix(in srgb, currentColor 4%, transparent);
+          --fr-surface: var(--study-panel);
+          color: var(--study-ink);
           --fr-body: color-mix(in srgb, currentColor 10%, transparent);
-          --fr-gap: #ffffff;
-          --fr-accent: #2563eb;
-          --fr-cone: #0d9488;
-          --fr-inscribed: #2563eb;
-          --fr-circumscribed: #b45309;
-          --fr-force: #be185d;
-          --fr-normal: #0369a1;
-          --fr-tangent: #ea580c;
-          --fr-weight: #475569;
-          --fr-contact1: #2563eb;
-          --fr-contact2: #c026d3;
-          --fr-stick: #15803d;
-          --fr-slip: #dc2626;
-          --fr-heat-0: #f7fcf0;
-          --fr-heat-1: #bae4bc;
-          --fr-heat-2: #7bccc4;
-          --fr-heat-3: #2b8cbe;
-          --fr-heat-4: #084081;
+          --fr-gap: var(--study-bg);
+          --fr-accent: var(--study-accent);
+          --fr-cone: var(--study-cyan);
+          --fr-inscribed: var(--study-blue);
+          --fr-circumscribed: var(--study-orange);
+          --fr-force: var(--study-pink);
+          --fr-normal: var(--study-blue);
+          --fr-tangent: var(--study-orange);
+          --fr-weight: var(--study-muted);
+          --fr-contact1: var(--study-blue);
+          --fr-contact2: var(--study-violet);
+          --fr-stick: var(--study-green);
+          --fr-slip: var(--study-red);
+          --fr-heat-0: var(--study-heat-0);
+          --fr-heat-1: var(--study-heat-1);
+          --fr-heat-2: var(--study-heat-2);
+          --fr-heat-3: var(--study-heat-3);
+          --fr-heat-4: var(--study-heat-4);
           container-type: inline-size;
           margin: 1.5rem 0;
           padding: 1rem;
@@ -212,27 +210,6 @@ export function FrictionFigure({
           font-size: 0.9rem;
           word-break: keep-all;
           overflow-wrap: anywhere;
-        }
-        :global(.dark) .fr-root,
-        :global([data-theme="dark"]) .fr-root {
-          --fr-gap: #18181b;
-          --fr-accent: #60a5fa;
-          --fr-cone: #2dd4bf;
-          --fr-inscribed: #60a5fa;
-          --fr-circumscribed: #fbbf24;
-          --fr-force: #f472b6;
-          --fr-normal: #38bdf8;
-          --fr-tangent: #fb923c;
-          --fr-weight: #94a3b8;
-          --fr-contact1: #60a5fa;
-          --fr-contact2: #e879f9;
-          --fr-stick: #4ade80;
-          --fr-slip: #f87171;
-          --fr-heat-0: #0b1f33;
-          --fr-heat-1: #0c4a6e;
-          --fr-heat-2: #0e7490;
-          --fr-heat-3: #22d3ee;
-          --fr-heat-4: #a5f3fc;
         }
       `}</style>
     </figure>

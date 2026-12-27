@@ -1,5 +1,6 @@
 "use client"
 
+import { useScenePalette } from "./use-scene-palette"
 import { formation, velocity } from "./flow-math"
 import { Grid, ModelViewport } from "./model-viewport"
 
@@ -46,6 +47,7 @@ export default function FlowModel({
   b: number
   t: number
 }) {
+  const palette = useScenePalette()
   const { points, curl } = formation(a, b, t)
   return (
     <ModelViewport
@@ -75,23 +77,23 @@ export default function FlowModel({
               position={[x, y, 0]}
               rotation={[0, 0, Math.atan2(-vx, vy)]}
             >
-              <Vector length={0.42 * Math.hypot(vx, vy)} color="#2563eb" />
+              <Vector length={0.42 * Math.hypot(vx, vy)} color={palette.blue} />
             </group>
           )
         })
       )}
       <Grid
-        color="#0d9488"
+        color={palette.cyan}
         segments={points.flatMap(([x, y]) => [x, y, 0, -y, x, 0])}
       />
       {points.map(([x, y], i) => (
         <mesh position={[x, y, 0]} key={i}>
           <sphereGeometry args={[0.115, 20, 14]} />
-          <meshStandardMaterial color={i === 0 ? "#be185d" : "#0d9488"} />
+          <meshStandardMaterial color={i === 0 ? palette.pink : palette.cyan} />
         </mesh>
       ))}
       <group rotation={[(Math.sign(curl) * Math.PI) / 2, 0, 0]}>
-        <Vector length={Math.abs(curl)} color="#db2777" />
+        <Vector length={Math.abs(curl)} color={palette.pink} />
       </group>
     </ModelViewport>
   )

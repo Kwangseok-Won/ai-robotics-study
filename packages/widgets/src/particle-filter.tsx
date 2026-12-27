@@ -12,14 +12,14 @@ import { svgNum } from "./svg-number"
 const px = (x: number) => 28 + 40 * x
 const ticks = Array.from({ length: 11 }, (_, i) => i)
 const colors = [
-  "#64748b",
-  "#087f84",
-  "#1d61bf",
-  "#884da7",
-  "#ba504b",
-  "#b25c09",
-  "#427733",
-  "#635abb",
+  "var(--study-muted)",
+  "var(--study-cyan)",
+  "var(--study-blue)",
+  "var(--study-violet)",
+  "var(--study-red)",
+  "var(--study-orange)",
+  "var(--study-green)",
+  "var(--study-pink)",
 ]
 const controls = [
   { key: "u", label: "이동 거리 u", min: 0, max: 2, step: 0.5 },
@@ -217,7 +217,12 @@ export function ParticleFilter() {
         {draws.map(({ threshold, index }, j) => (
           <g key={j} transform={`translate(${svgNum(px(10 * threshold))},0)`}>
             <line y1="292" y2="303" stroke="currentColor" />
-            <circle cy="284" r="4" fill="white" stroke="#1e293b" />
+            <circle
+              cy="284"
+              r="4"
+              fill="var(--study-bg)"
+              stroke="var(--study-ink)"
+            />
             <circle cy="315" r="12" fill={colors[index]} />
             <text y="320" textAnchor="middle" className="id">
               {index + 1}
@@ -262,31 +267,21 @@ export function ParticleFilter() {
       </details>
       <style jsx>{`
         .particle {
-          --accent: #0b6865;
-          --muted: #546375;
-          --line: #c7d2e0;
-          --marker: #804100;
-          --paper: #fff;
-          --tint: #edf7f6;
+          --accent: var(--study-cyan);
+          --muted: var(--study-muted);
+          --line: var(--study-border);
+          --marker: var(--study-orange);
+          --paper: var(--study-bg);
+          --tint: var(--study-panel);
           container-type: inline-size;
           margin: 1.5rem 0;
           padding: clamp(10px, 2vw, 20px);
           background: var(--paper);
-          color: #15293e;
+          color: var(--study-ink);
           border: 1px solid var(--line);
           border-radius: 14px;
           font-size: 0.94rem;
           font-variant-numeric: tabular-nums;
-        }
-        :global(.dark) .particle,
-        :global([data-theme="dark"]) .particle {
-          --paper: #111c2a;
-          --accent: #73ded0;
-          --muted: #b3c3d7;
-          --tint: #152f39;
-          --line: #455871;
-          --marker: #ffc681;
-          color: #e7efff;
         }
         .top,
         .controls span {
@@ -383,7 +378,7 @@ export function ParticleFilter() {
           fill: var(--muted);
         }
         text.id {
-          fill: white;
+          fill: var(--study-bg);
           font-weight: 600;
         }
         .guide {

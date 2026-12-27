@@ -1,10 +1,10 @@
 "use client"
 
+import { useScenePalette } from "./use-scene-palette"
 import { memo } from "react"
 import { polarPoint, sensorOrigin } from "@workspace/kinematics/polar"
 import { Grid, ModelViewport } from "./model-viewport"
 
-const orange = "#db5500"
 const height = 0.78
 const quarterTurn = Math.PI / 2
 
@@ -36,6 +36,7 @@ function Arrow({
 
 // The ground is centred on the sensor. World (x,y) maps to Three.js (x,0,-y).
 const Ground = memo(function Ground({ radius }: { radius: number }) {
+  const palette = useScenePalette()
   const { x, y } = sensorOrigin
   const grid: number[] = []
   for (let i = -Math.floor(radius); i <= radius; i++) {
@@ -47,44 +48,45 @@ const Ground = memo(function Ground({ radius }: { radius: number }) {
   const spanY = Math.sqrt(radius * radius - x * x)
   return (
     <>
-      <Grid segments={grid} color="#c2d3e0" />
+      <Grid segments={grid} color={palette.grid} />
       <group position={[-spanX, 0, y]}>
-        <Arrow length={2 * spanX} color="#c44952" width={0.034} />
+        <Arrow length={2 * spanX} color={palette.red} width={0.034} />
       </group>
       <group position={[-x, 0, spanY]} rotation-y={quarterTurn}>
-        <Arrow length={2 * spanY} color="#038168" width={0.034} />
+        <Arrow length={2 * spanY} color={palette.green} width={0.034} />
       </group>
       <mesh position={[-x, 0, y]}>
         <sphereGeometry args={[0.115, 16, 12]} />
-        <meshBasicMaterial color="#142334" />
+        <meshBasicMaterial color={palette.ink} />
       </mesh>
     </>
   )
 })
 
 const Robot = memo(function Robot() {
+  const palette = useScenePalette()
   return (
     <>
       <mesh position-y={0.3}>
         <boxGeometry args={[0.88, 0.31, 0.6]} />
-        <meshStandardMaterial color="#a8d9fd" />
+        <meshStandardMaterial color={palette["blue-soft"]} />
       </mesh>
       {[-0.39, 0.39].map((z) => (
         <mesh key={z} position={[0, 0.23, z]} rotation-x={quarterTurn}>
           <cylinderGeometry args={[0.23, 0.23, 0.18, 24]} />
-          <meshStandardMaterial color="#1c3248" />
+          <meshStandardMaterial color={palette.ink} />
         </mesh>
       ))}
       <mesh position-y={0.57}>
         <cylinderGeometry args={[0.17, 0.17, 0.25, 24]} />
-        <meshStandardMaterial color="#33516c" />
+        <meshStandardMaterial color={palette.muted} />
       </mesh>
       <mesh position-y={height}>
         <cylinderGeometry args={[0.2, 0.2, 0.18, 24]} />
-        <meshStandardMaterial color="#f6f8fb" />
+        <meshStandardMaterial color={palette.panel} />
       </mesh>
       <group position={[0.2, 0.47, 0]}>
-        <Arrow length={1.02} color="#195db2" width={0.065} />
+        <Arrow length={1.02} color={palette.blue} width={0.065} />
       </group>
     </>
   )
@@ -99,6 +101,7 @@ export default function PolarScene({
   thetaDeg: number
   yawDeg: number
 }) {
+  const palette = useScenePalette()
   const { worldX, worldY, range } = polarPoint(r, thetaDeg, yawDeg)
   const dx = worldX - sensorOrigin.x
   const dy = worldY - sensorOrigin.y
@@ -144,7 +147,7 @@ export default function PolarScene({
                 scale-y={range}
               >
                 <cylinderGeometry args={[0.048, 0.048, 1, 12]} />
-                <meshBasicMaterial color={orange} />
+                <meshBasicMaterial color={palette.orange} />
               </mesh>
             </group>
           )}
@@ -152,12 +155,12 @@ export default function PolarScene({
             {range > 0 && (
               <mesh position-y={height / 2}>
                 <cylinderGeometry args={[0.023, 0.023, height, 8]} />
-                <meshBasicMaterial color="#b8662d" />
+                <meshBasicMaterial color={palette.orange} />
               </mesh>
             )}
             <mesh position-y={height}>
               <sphereGeometry args={[0.155, 20, 16]} />
-              <meshBasicMaterial color={orange} />
+              <meshBasicMaterial color={palette.orange} />
             </mesh>
           </group>
         </group>

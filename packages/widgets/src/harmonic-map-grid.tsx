@@ -15,6 +15,7 @@ import {
   type GridMap,
 } from "@workspace/kinematics/harmonic-potential"
 
+import { useScenePalette } from "./use-scene-palette"
 import { svgNum, svgPoints } from "./svg-number"
 
 /** SVG units along one cell. The whole picture is 320 units wide. */
@@ -27,27 +28,6 @@ const line = (map: GridMap, path: readonly number[]) =>
   svgPoints(path.map((i) => middle(map, cellAt(map, i))))
 
 type Rgb = [number, number, number]
-
-function parseColour(text: string): Rgb {
-  const hex = text.trim().replace("#", "")
-  if (/^[0-9a-f]{6}$/i.test(hex))
-    return [0, 2, 4].map((k) => parseInt(hex.slice(k, k + 2), 16)) as Rgb
-  const parts = text.match(/[\d.]+/g)?.map(Number) ?? [128, 128, 128]
-  return [parts[0] ?? 128, parts[1] ?? 128, parts[2] ?? 128]
-}
-
-/** Counts up whenever one of the two sites changes its theme. */
-function useThemeChange(): number {
-  const [count, setCount] = useState(0)
-  useEffect(() => {
-    const observer = new MutationObserver(() => setCount((n) => n + 1))
-    const watch = { attributes: true, attributeFilter: ["class", "data-theme"] }
-    observer.observe(document.documentElement, watch)
-    observer.observe(document.body, watch)
-    return () => observer.disconnect()
-  }, [])
-  return count
-}
 
 export interface GridPath {
   path: readonly number[]
@@ -80,7 +60,7 @@ export function GridPicture({
 }) {
   const frame = useRef<HTMLDivElement>(null)
   const canvas = useRef<HTMLCanvasElement>(null)
-  const theme = useThemeChange()
+  const palette = useScenePalette()
   const [width, setWidth] = useState(0)
   const { size } = map
 
@@ -106,9 +86,10 @@ export function GridPicture({
     }
     const style = getComputedStyle(element)
     // The lowest cells get the strongest colour of the scale.
-    const stops = [4, 3, 2, 1, 0].map((n) =>
-      parseColour(style.getPropertyValue(`--fr-heat-${n}`))
-    )
+    const stops = ([4, 3, 2, 1, 0] as const).map((n) => {
+      const hex = palette[`heat-${n}`]
+      return [1, 3, 5].map((i) => parseInt(hex.slice(i, i + 2), 16)) as Rgb
+    })
     // The text colour may be written as oklch(); the canvas reads it as it is.
     const ink = style.color
     const edge = (n: number) => Math.round((n * pixels) / size)
@@ -149,7 +130,7 @@ export function GridPicture({
       )
     }
     context.globalAlpha = 1
-  }, [map, level, flat, width, theme, size])
+  }, [map, level, flat, width, palette, size])
 
   const choose = (clientX: number, clientY: number) => {
     const box = frame.current?.getBoundingClientRect()

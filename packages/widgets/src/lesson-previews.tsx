@@ -347,8 +347,8 @@ function PreviewCard({ target, preview, dismiss }: Active) {
             border: 1px solid color-mix(in srgb, currentColor 22%, transparent);
           }
           .actions button:first-child:not(:last-child) {
-            color: white;
-            background: #175dac;
+            color: var(--study-on-accent);
+            background: var(--study-blue);
           }
           .meta {
             display: flex;
@@ -361,12 +361,9 @@ function PreviewCard({ target, preview, dismiss }: Active) {
             font-size: 0.78rem;
             font-weight: 650;
             padding: 2px 7px;
-            color: var(--ifm-color-primary, #155e75);
+            color: var(--ifm-color-primary, var(--study-cyan));
             background: color-mix(in srgb, currentColor 9%, transparent);
             border-radius: 5px;
-          }
-          :global(.dark) .meta span {
-            color: #88dcfa;
           }
           small {
             font-size: 0.8rem;

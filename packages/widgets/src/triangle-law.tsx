@@ -13,13 +13,13 @@ import { svgLine, svgNum, svgPoints } from "./svg-number"
 type Point = readonly [number, number]
 type Mode = "sines" | "ssa" | "cosines"
 type Triangle = typeof sineExamples.stage
-const ink = "#203345",
-  blue = "#144aa4",
-  green = "#067161",
-  rust = "#a0300a"
+const ink = "var(--study-ink)",
+  blue = "var(--study-blue)",
+  green = "var(--study-green)",
+  rust = "var(--study-orange)"
 const halo = {
   paintOrder: "stroke",
-  stroke: "#f6f9fc",
+  stroke: "var(--study-panel)",
   strokeWidth: 3,
 } as const
 const paper = {
@@ -27,7 +27,7 @@ const paper = {
   width: "100%",
   maxWidth: 410,
   margin: "0.6rem auto",
-  background: "#f6f9fc",
+  background: "var(--study-panel)",
   borderRadius: 10,
 }
 
@@ -102,7 +102,7 @@ function Projection({
           [xB, baseY],
           [xH, topY],
         ])}
-        fill="#dceaf8"
+        fill="var(--study-blue-soft)"
       />
       {!right && (
         <polyline
@@ -314,7 +314,7 @@ function Ambiguous() {
           cx={cx}
           cy={cy}
           r={scale * a}
-          stroke="#8595aa"
+          stroke="var(--study-line)"
           strokeWidth={2}
           fill="none"
         />
@@ -323,7 +323,7 @@ function Ambiguous() {
           y1={base}
           x2={xA}
           y2={base}
-          stroke="#78889c"
+          stroke="var(--study-line)"
           strokeWidth={1.5}
           strokeDasharray="4 4"
         />

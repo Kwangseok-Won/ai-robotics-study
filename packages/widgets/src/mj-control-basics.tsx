@@ -29,10 +29,10 @@ export default function Lab({ mj }: { mj: MainModule }) {
   if (!current) return null
   const { x, p, i, d, speed, force } = current
   const terms = [
-    ["P", p, "#93c5fd"],
-    ["I", i, "#4debd6"],
-    ["D", d, "#e5b8ff"],
-    ["모터", force, "#ffce7c"],
+    ["P", p, "var(--study-blue)"],
+    ["I", i, "var(--study-cyan)"],
+    ["D", d, "var(--study-violet)"],
+    ["모터", force, "var(--study-orange)"],
   ] as const
 
   return (
@@ -62,16 +62,23 @@ export default function Lab({ mj }: { mj: MainModule }) {
         role="img"
         aria-label={`목표 1 m, 위치 ${formatValue(x, 4)} m. ${terms.map(([name, value]) => name + " " + formatValue(value, 3) + " N").join(", ")}`}
       >
-        <rect x="3" y="3" width="314" height="230" rx="10" fill="#101d35" />
-        <g fontSize={13} textAnchor="middle" fill="#edf5ff">
+        <rect
+          x="3"
+          y="3"
+          width="314"
+          height="230"
+          rx="10"
+          fill="var(--study-bg)"
+        />
+        <g fontSize={13} textAnchor="middle" fill="var(--study-ink)">
           <text x={18} y={25} textAnchor="start">
             위치 {formatValue(x, 4)} m
           </text>
-          <text x={233} y={25} fill="#ffa79a">
+          <text x={233} y={25} fill="var(--study-red)">
             목표 1 m
           </text>
-          <path d="M26 58H296" stroke="#8097b6" strokeWidth={3} />
-          <path d="M234 32V67" stroke="#ffa79a" strokeWidth={3} />
+          <path d="M26 58H296" stroke="var(--study-line)" strokeWidth={3} />
+          <path d="M234 32V67" stroke="var(--study-red)" strokeWidth={3} />
           {[0, 0.5, 1, 1.25].map((v) => (
             <text key={v} x={26 + 208 * v} y={83}>
               {v}
@@ -83,9 +90,9 @@ export default function Lab({ mj }: { mj: MainModule }) {
             width={20}
             height={13}
             rx={3}
-            fill="#ffba55"
+            fill="var(--study-orange)"
           />
-          <path d="M16 96H304 M140 102V223" stroke="#647e99" />
+          <path d="M16 96H304 M140 102V223" stroke="var(--study-muted)" />
           {terms.map(([name, value, tone], index) => (
             <g key={name} transform={`translate(0 ${116 + index * 31})`}>
               <text x={17} y={4} textAnchor="start">

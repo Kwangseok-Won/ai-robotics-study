@@ -78,25 +78,27 @@ export function MppiCorner() {
             <g fill="none" strokeLinecap="round" strokeLinejoin="round">
               <path
                 d="M39 44H321 M39 91H321 M39 138H321 M39 185H321 M39 232H321 M39 44V232 M86 44V232 M133 44V232 M180 44V232 M227 44V232 M274 44V232 M321 44V232"
-                stroke="#294859"
+                stroke="var(--study-grid)"
               />
               <polyline
                 points={targetPoints}
-                stroke="#176356"
+                stroke="var(--study-green-soft)"
                 strokeWidth="26"
               />
               {candidates.map((c) => (
                 <polyline
                   key={c.rate}
                   points={svgPoints(c.path.map(screen))}
-                  stroke={turn === c.rate ? "#a0ffdf" : "#b5cad8"}
+                  stroke={
+                    turn === c.rate ? "var(--study-green)" : "var(--study-line)"
+                  }
                   strokeWidth="2.5"
                   strokeDasharray="5 6"
                 />
               ))}
               <polyline
                 points={svgPoints(path.map(screen))}
-                stroke="#ffcf52"
+                stroke="var(--study-yellow)"
                 strokeWidth="4"
               />
               {frames.map((f) => (
@@ -104,32 +106,46 @@ export function MppiCorner() {
                   key={f.time}
                   transform={translate(f.pose)}
                   r="3.5"
-                  fill="#ffcf52"
-                  stroke="#142735"
+                  fill="var(--study-yellow)"
+                  stroke="var(--study-bg)"
                   strokeWidth="1.5"
                 />
               ))}
-              <circle cx="180" cy="232" r="5" fill="#ffffff" stroke="#142735" />
+              <circle
+                cx="180"
+                cy="232"
+                r="5"
+                fill="var(--study-bg)"
+                stroke="var(--study-bg)"
+              />
               <path
                 d="M22 226V234 M22 230H69 M69 226V234"
-                stroke="#b5cad8"
+                stroke="var(--study-line)"
                 strokeWidth="2"
               />
               <path
                 d="M0 -13 L9 10 L0 6 L-9 10 Z"
                 transform={`${translate(pose)} rotate(${svgNum((-pose.angle * 180) / Math.PI)})`}
-                fill="#ffcf52"
-                stroke="#102334"
+                fill="var(--study-yellow)"
+                stroke="var(--study-bg)"
                 strokeWidth="2"
               />
               {compare && (
                 <g transform={translate(mean)}>
-                  <path d="M-7 0H7 M0 -7V7" stroke="#102334" strokeWidth="6" />
-                  <path d="M-7 0H7 M0 -7V7" stroke="#ff9fda" strokeWidth="3" />
+                  <path
+                    d="M-7 0H7 M0 -7V7"
+                    stroke="var(--study-bg)"
+                    strokeWidth="6"
+                  />
+                  <path
+                    d="M-7 0H7 M0 -7V7"
+                    stroke="var(--study-pink)"
+                    strokeWidth="3"
+                  />
                 </g>
               )}
             </g>
-            <g textAnchor="middle" fill="#eef8fc" fontSize="15">
+            <g textAnchor="middle" fill="var(--study-ink)" fontSize="15">
               <text x="45" y="180">
                 왼쪽
               </text>
@@ -264,7 +280,7 @@ export function MppiCorner() {
           display: block;
           width: 100%;
           border-radius: 0.7rem;
-          background: #102334;
+          background: var(--study-bg);
         }
         .caption {
           margin-top: 0.4rem;

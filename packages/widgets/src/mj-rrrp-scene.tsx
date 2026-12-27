@@ -1,12 +1,13 @@
 "use client"
 
+import { useScenePalette } from "./use-scene-palette"
 import { memo } from "react"
 import type { RrrpJoints, Vec3 } from "@workspace/kinematics"
 import { ModelViewport } from "./model-viewport"
 import { ARM, scene } from "./yolo-arm-data"
 
 const [l1, l2, l3] = ARM.lengths
-const steel = "#334d64"
+// Keep the actual detection colours distinct from the annotation palette.
 const colors: Record<string, string> = {
   apple: "#d94b46",
   orange: "#ff9e18",
@@ -20,15 +21,16 @@ const colors: Record<string, string> = {
 const position = ([x, y, z]: Vec3): Vec3 => [-y, z, -x]
 
 const Table = memo(function Table() {
+  const palette = useScenePalette()
   return (
     <>
       <mesh position={[0, -0.02, -0.4]}>
         <boxGeometry args={[0.8, 0.04, 0.9]} />
-        <meshStandardMaterial color="#edcfac" />
+        <meshStandardMaterial color={palette["orange-soft"]} />
       </mesh>
       <mesh position-y={0.075}>
         <cylinderGeometry args={[0.06, 0.06, 0.15, 24]} />
-        <meshStandardMaterial color={steel} />
+        <meshStandardMaterial color={palette.ink} />
       </mesh>
       {scene.objects.map(({ name, graspPoint }) => (
         <mesh
@@ -53,15 +55,16 @@ const Table = memo(function Table() {
 })
 
 const Link = memo(function Link({ length }: { length: number }) {
+  const palette = useScenePalette()
   return (
     <>
       <mesh position-z={-length / 2}>
         <boxGeometry args={[0.046, 0.04, length]} />
-        <meshStandardMaterial color="#78afd1" />
+        <meshStandardMaterial color={palette.blue} />
       </mesh>
       <mesh>
         <cylinderGeometry args={[0.038, 0.038, 0.064, 20]} />
-        <meshStandardMaterial color={steel} />
+        <meshStandardMaterial color={palette.ink} />
       </mesh>
     </>
   )
@@ -74,6 +77,7 @@ export default function RrrpScene({
   joints: RrrpJoints
   goal: Vec3
 }) {
+  const palette = useScenePalette()
   return (
     <ModelViewport
       name="RRRP 로봇 팔"
@@ -96,21 +100,21 @@ export default function RrrpScene({
               <group position={[0, ARM.toolHeight - 0.22 - d, -l3]}>
                 <mesh position-y={0.158}>
                   <cylinderGeometry args={[0.009, 0.009, 0.184, 16]} />
-                  <meshStandardMaterial color={steel} />
+                  <meshStandardMaterial color={palette.ink} />
                 </mesh>
                 <mesh position-y={0.066}>
                   <boxGeometry args={[0.136, 0.012, 0.024]} />
-                  <meshStandardMaterial color={steel} />
+                  <meshStandardMaterial color={palette.ink} />
                 </mesh>
                 {[-0.062, 0.062].map((x) => (
                   <mesh key={x} position={[x, 0.032, 0]}>
                     <boxGeometry args={[0.008, 0.064, 0.016]} />
-                    <meshStandardMaterial color={steel} />
+                    <meshStandardMaterial color={palette.ink} />
                   </mesh>
                 ))}
                 <mesh renderOrder={2}>
                   <sphereGeometry args={[0.018, 20, 12]} />
-                  <meshBasicMaterial color="#155ecc" depthTest={false} />
+                  <meshBasicMaterial color={palette.blue} depthTest={false} />
                 </mesh>
               </group>
             </group>
@@ -122,7 +126,7 @@ export default function RrrpScene({
           renderOrder={1}
         >
           <torusGeometry args={[0.055, 0.008, 8, 36]} />
-          <meshBasicMaterial color="#df5c00" depthTest={false} />
+          <meshBasicMaterial color={palette.orange} depthTest={false} />
         </mesh>
       </group>
     </ModelViewport>

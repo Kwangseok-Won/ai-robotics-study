@@ -42,7 +42,7 @@ function Plan({
   const { retained, path } = warehousePlan(mode)
   const project = ([x, y]: [number, number]) => [x * 32, (7 - y) * 32] as const
   const [x, y] = project(path[step]!)
-  const route = retained ? "#006351" : "#ae301d"
+  const route = retained ? "var(--study-cyan)" : "var(--study-red)"
   const title =
     layer === "image"
       ? "카메라 이미지와 두 경계 상자"
@@ -58,13 +58,18 @@ function Plan({
       viewBox="0 0 366 266"
       className={styles.map}
     >
-      <rect width="366" height="266" rx="10" fill="#edf4f6" />
+      <rect width="366" height="266" rx="10" fill="var(--study-panel)" />
       <g transform="translate(28 14)">
-        <rect width="320" height="224" fill="#fcfdfd" stroke="#91a9b8" />
-        <g fill="#344d62" fontSize="12" textAnchor="middle">
+        <rect
+          width="320"
+          height="224"
+          fill="var(--study-bg)"
+          stroke="var(--study-border)"
+        />
+        <g fill="var(--study-muted)" fontSize="12" textAnchor="middle">
           {Array.from({ length: 11 }, (_, i) => (
             <g key={i}>
-              <path d={`M${32 * i} 0v224`} stroke="#bbd0d6" />
+              <path d={`M${32 * i} 0v224`} stroke="var(--study-border)" />
               <text x={i * 32} y="240">
                 {i}
               </text>
@@ -72,7 +77,7 @@ function Plan({
           ))}
           {Array.from({ length: 8 }, (_, i) => (
             <g key={i}>
-              <path d={`M0 ${32 * i}h320`} stroke="#bbd0d6" />
+              <path d={`M0 ${32 * i}h320`} stroke="var(--study-border)" />
               <text x="-13" y={i * 32 + 4}>
                 {7 - i}
               </text>
@@ -92,7 +97,7 @@ function Plan({
               width="64"
               height="96"
               fill="none"
-              stroke="#112944"
+              stroke="var(--study-ink)"
               strokeWidth="2"
             />
             <rect
@@ -101,14 +106,14 @@ function Plan({
               width="32"
               height="32"
               fill="none"
-              stroke="#9c2600"
+              stroke="var(--study-red)"
               strokeWidth="2"
             />
             <g fontSize="13" fontWeight="700">
-              <text x="166" y="52" fill="#972507">
+              <text x="166" y="52" fill="var(--study-red)">
                 cart
               </text>
-              <text x="198" y="114" fill="#14385d">
+              <text x="198" y="114" fill="var(--study-ink)">
                 shelf
               </text>
             </g>
@@ -120,17 +125,30 @@ function Plan({
               cx={32 * px}
               cy={32 * (7 - py)}
               r={z ? 5 : 2.5}
-              fill={z === 0 ? "#647e86" : z === 0.75 ? "#be450b" : "#1c6090"}
+              fill={
+                z === 0
+                  ? "var(--study-line)"
+                  : z === 0.75
+                    ? "var(--study-orange)"
+                    : "var(--study-blue)"
+              }
             />
           ))
         ) : (
           <>
-            <rect x="128" y="64" width="64" height="96" rx="3" fill="#264d6b" />
+            <rect
+              x="128"
+              y="64"
+              width="64"
+              height="96"
+              rx="3"
+              fill="var(--study-ink)"
+            />
             <text
               x="160"
               y="117"
               textAnchor="middle"
-              fill="#fff"
+              fill="var(--study-bg)"
               fontSize="14"
               fontWeight="700"
             >
@@ -142,17 +160,19 @@ function Plan({
               width="32"
               height="32"
               rx="3"
-              stroke="#b33d07"
+              stroke="var(--study-orange)"
               strokeWidth="2"
-              fill={retained ? "#fbb670" : "#ffece3"}
+              fill={
+                retained ? "var(--study-orange)" : "var(--study-orange-soft)"
+              }
               strokeDasharray={retained ? "none" : "4 3"}
             />
-            <path d="M124 48H94" stroke="#87360a" />
+            <path d="M124 48H94" stroke="var(--study-orange)" />
             <text
               x="90"
               y="52"
               textAnchor="end"
-              fill="#87360a"
+              fill="var(--study-orange)"
               fontSize="13"
               fontWeight="700"
             >
@@ -176,7 +196,7 @@ function Plan({
             ))}
             <g
               textAnchor="middle"
-              fill="#173e57"
+              fill="var(--study-ink)"
               fontWeight="700"
               fontSize="14"
             >
@@ -191,15 +211,21 @@ function Plan({
               cx={x}
               cy={y}
               r="8"
-              stroke="#fff"
+              stroke="var(--study-bg)"
               strokeWidth="2"
-              fill="#111d34"
+              fill="var(--study-ink)"
             />
-            <circle cx={x} cy={y} r="10" stroke="#111d34" fill="none" />
+            <circle
+              cx={x}
+              cy={y}
+              r="10"
+              stroke="var(--study-ink)"
+              fill="none"
+            />
             {!retained && (
               <path
                 d="M137 41l14 14m0 -14l-14 14"
-                stroke="#ae301d"
+                stroke="var(--study-red)"
                 strokeWidth="3"
               />
             )}
@@ -388,7 +414,7 @@ export function CoverageRows() {
         role="img"
         aria-label={`폭 3 m인 구역을 세로 ${lines.length}줄로 나눈 그림`}
       >
-        <rect width="360" height="210" rx="10" fill="#edf4f6" />
+        <rect width="360" height="210" rx="10" fill="var(--study-panel)" />
         <g transform="translate(48 21)">
           {lines.map((x, i) => (
             <g key={x}>
@@ -396,32 +422,45 @@ export function CoverageRows() {
                 x={(x - 0.5 - width / 2) * 28}
                 width={width * 28}
                 height="168"
-                fill={i % 2 ? "#9bcbd2" : "#c7e8d7"}
+                fill={i % 2 ? "var(--study-cyan)" : "var(--study-green-soft)"}
               />
               <line
                 x1={(x - 0.5) * 28}
                 x2={(x - 0.5) * 28}
                 y2="168"
-                stroke="#00555c"
+                stroke="var(--study-cyan)"
                 strokeWidth="2"
                 strokeDasharray="5 3"
               />
             </g>
           ))}
-          <rect width="84" height="168" stroke="#185356" fill="none" />
-          <rect x="98" y="42" width="56" height="84" fill="#264d6b" rx="4" />
+          <rect width="84" height="168" stroke="var(--study-ink)" fill="none" />
+          <rect
+            x="98"
+            y="42"
+            width="56"
+            height="84"
+            fill="var(--study-ink)"
+            rx="4"
+          />
           <rect
             x="98"
             y="14"
             width="28"
             height="28"
-            fill="#ffbc74"
-            stroke="#883a04"
+            fill="var(--study-orange)"
+            stroke="var(--study-orange)"
           />
-          <text x="126" y="89" fill="white" textAnchor="middle" fontSize="14">
+          <text
+            x="126"
+            y="89"
+            fill="var(--study-bg)"
+            textAnchor="middle"
+            fontSize="14"
+          >
             선반
           </text>
-          <g fontSize="13" textAnchor="middle" fill="#203e55">
+          <g fontSize="13" textAnchor="middle" fill="var(--study-ink)">
             <text x="42" y="-6">
               3 m
             </text>
@@ -429,10 +468,16 @@ export function CoverageRows() {
               6 m
             </text>
           </g>
-          <text x="178" y="74" fontSize="14" fill="#203e55">
+          <text x="178" y="74" fontSize="14" fill="var(--study-ink)">
             작업 폭 {width} m
           </text>
-          <text x="178" y="104" fontWeight="bold" fontSize="18" fill="#00555c">
+          <text
+            x="178"
+            y="104"
+            fontWeight="bold"
+            fontSize="18"
+            fill="var(--study-cyan)"
+          >
             {lines.length}줄 · {6 * lines.length} m
           </text>
         </g>

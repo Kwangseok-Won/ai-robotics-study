@@ -73,3 +73,31 @@ it.each(["line", "points"] as const)(
     expect(html).not.toMatch(/aria-current=|NaN|Infinity/)
   }
 )
+
+it.each(["line", "points", "bars"] as const)(
+  "retains live palette references in the %s marks, axes and table",
+  (chart) => {
+    const labels = chart === "bars" ? ["A", "B"] : undefined
+    const samples = prepareSamples(
+      [
+        [0, 1],
+        [1, 2],
+      ],
+      labels
+    )
+    const html = renderToStaticMarkup(
+      <SampleReport
+        {...options}
+        samples={samples}
+        chart={chart}
+        labels={labels}
+      />
+    )
+    const svg = html.match(/<svg\b[\s\S]*?<\/svg>/)?.[0]
+    expect(svg).toContain("var(--study-blue)")
+    expect(svg).toContain("var(--study-muted)")
+    if (chart !== "bars") expect(svg).toContain("var(--study-grid)")
+    expect(html).toContain("--ts-chart-tooltip-background: var(--study-panel)")
+    expect(html).toContain("var(--study-on-accent)")
+  }
+)

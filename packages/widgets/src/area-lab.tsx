@@ -12,7 +12,7 @@ export function AreaLab() {
   const left = 158 + 5 * shear
   const top = 112 - 5 * height
   const orientation = h > 0 ? "반시계 방향" : h < 0 ? "시계 방향" : "선분"
-  const fill = h < 0 ? "#bf4a1d" : "#087968"
+  const fill = h < 0 ? "var(--study-orange)" : "var(--study-cyan)"
   return (
     <div className={styles.root + " not-prose"}>
       <svg
@@ -21,7 +21,7 @@ export function AreaLab() {
         role="img"
         aria-label={`넓이가 1인 정사각형이 넓이 ${Math.abs(2 * h)}인 도형으로 바뀝니다. 꼭짓점 순서는 ${orientation}입니다.`}
       >
-        <g fontSize="13" fill="#143653" textAnchor="middle">
+        <g fontSize="13" fill="var(--study-ink)" textAnchor="middle">
           <text x="45" y="28">
             변환 전
           </text>
@@ -29,7 +29,7 @@ export function AreaLab() {
             변환 후
           </text>
           <path
-            stroke="#aec3da"
+            stroke="var(--study-border)"
             d="M8 112H85 M20 47V177 M94 112H340 M158 42V182"
           />
           <rect
@@ -37,8 +37,8 @@ export function AreaLab() {
             y="62"
             width="50"
             height="50"
-            fill="#dbeafe"
-            stroke="#2457aa"
+            fill="var(--study-blue-soft)"
+            stroke="var(--study-blue)"
             strokeWidth="2"
           />
           <polygon
@@ -50,15 +50,15 @@ export function AreaLab() {
           />
           <path
             d="M91 94h26l-6 -5m6 5l-6 5"
-            stroke="#143653"
+            stroke="var(--study-ink)"
             strokeWidth="2"
             fill="none"
           />
-          <g fill="#2457aa">
+          <g fill="var(--study-blue)">
             <circle cx="20" cy="112" r="4" />
             <circle cx="158" cy="112" r="4" />
           </g>
-          <g fill="#1c4775" fontWeight="bold">
+          <g fill="var(--study-blue)" fontWeight="bold">
             <text x="20" y="130">
               O
             </text>

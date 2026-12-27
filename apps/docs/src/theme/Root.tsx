@@ -1,3 +1,4 @@
+import "@workspace/display/study.css"
 import { useState, type ReactNode } from "react"
 import { usePluginData } from "@docusaurus/useGlobalData"
 import { LessonPreviews } from "@workspace/widgets/lesson-previews"

@@ -14,9 +14,9 @@ import {
 } from "./mj-sensors-model"
 import { svgCircle, svgLine } from "./svg-number"
 
-const blue = "#135dbc"
-const orange = "#b94805"
-const ink = "#214263"
+const blue = "var(--study-blue)"
+const orange = "var(--study-orange)"
+const ink = "var(--study-ink)"
 const pixel = ([u, v]: Vec2) => `(${u.toFixed(2)}, ${v.toFixed(2)})`
 
 const cameraColumns = [
@@ -55,9 +55,16 @@ function Camera({ mj }: { mj: MainModule }) {
         role="img"
         aria-label={`카메라가 본 공의 중심 ${pixel(measured)} 픽셀. 옆에서 본 깊이 ${depth} m.`}
       >
-        <rect width="340" height="278" rx="12" fill="white" />
-        <g stroke="#bbd0e4">
-          <rect x="66" y="12" width="208" height="156" rx="2" fill="#f4f9ff" />
+        <rect width="340" height="278" rx="12" fill="var(--study-bg)" />
+        <g stroke="var(--study-grid)">
+          <rect
+            x="66"
+            y="12"
+            width="208"
+            height="156"
+            rx="2"
+            fill="var(--study-panel)"
+          />
           <path d="M66 90 H274 M170 12 V168 M32 254 H302" />
           {[0, 1, 2, 3, 4, 5].map((i) => (
             <line key={i} {...svgLine(side(i, 0), side(i, 0.88))} />
@@ -177,17 +184,23 @@ function Scanner({ mj }: { mj: MainModule }) {
         role="img"
         aria-label={`위에서 본 거리 센서. ${angle}° 방향으로 ${result}.`}
       >
-        <rect width="340" height="262" rx="12" fill="white" />
+        <rect width="340" height="262" rx="12" fill="var(--study-bg)" />
         <circle
           cx="170"
           cy="135"
           r="108"
-          fill="#f4f9ff"
+          fill="var(--study-panel)"
           stroke={blue}
           strokeDasharray="4 4"
         />
-        <circle cx="170" cy="135" r="54" fill="none" stroke="#bbd0e4" />
-        <path d="M62 135 H278 M170 27 V243" stroke="#bbd0e4" />
+        <circle
+          cx="170"
+          cy="135"
+          r="54"
+          fill="none"
+          stroke="var(--study-grid)"
+        />
+        <path d="M62 135 H278 M170 27 V243" stroke="var(--study-grid)" />
         <path d="M224 25 V245" stroke={ink} strokeWidth="4" />
         <g fill={ink} fontSize="14">
           <text x="252" y="22" textAnchor="middle">
@@ -205,7 +218,7 @@ function Scanner({ mj }: { mj: MainModule }) {
         <circle cx="170" cy="135" r="5" fill={ink} />
         <circle
           {...svgCircle(end, 5)}
-          fill={hit ? blue : "white"}
+          fill={hit ? blue : "var(--study-bg)"}
           stroke={blue}
           strokeWidth="2"
         />

@@ -56,51 +56,58 @@ export default function DifferentialEquationsMuJoCo({
         role="img"
         aria-label={`${fmt(t, 2)}초에 위치 ${fmt(x, 4)} m, 추진력 ${drive} N, 저항력 ${fmt(drag)} N, 알짜힘 ${fmt(net)} N`}
       >
-        <rect width="320" height="212" rx="10" fill="#101d35" />
-        <g fontSize="14" fill="#ecf4ff">
+        <rect width="320" height="212" rx="10" fill="var(--study-bg)" />
+        <g fontSize="14" fill="var(--study-ink)">
           <text x="19" y="24">
             위치 (m)
           </text>
           <text x="301" y="24" textAnchor="end">
             {fmt(x, 4)} m
           </text>
-          <path d="M19 60H301" stroke="#94a9c4" strokeWidth="2" />
+          <path d="M19 60H301" stroke="var(--study-muted)" strokeWidth="2" />
           {[0, 1, 2, 3, 4, 5, 6].map((tick) => (
             <g key={tick} transform={`translate(${19 + 47 * tick} 60)`}>
-              <path d="M0 0v6" stroke="#94a9c4" />
+              <path d="M0 0v6" stroke="var(--study-muted)" />
               <text y="22" textAnchor="middle">
                 {tick}
               </text>
             </g>
           ))}
           <g transform={`translate(${svgNum(19 + 47 * x)} 0)`}>
-            <rect x="-14" y="36" width="28" height="16" rx="4" fill="#9ad5ff" />
-            <path d="M0 36V59" stroke="#1d5795" strokeWidth="2" />
+            <rect
+              x="-14"
+              y="36"
+              width="28"
+              height="16"
+              rx="4"
+              fill="var(--study-blue)"
+            />
+            <path d="M0 36V59" stroke="var(--study-bg)" strokeWidth="2" />
             {[-8, 8].map((cx) => (
-              <circle key={cx} cx={cx} cy="54" r="5" fill="#e3f2ff" />
+              <circle key={cx} cx={cx} cy="54" r="5" fill="var(--study-ink)" />
             ))}
           </g>
-          <path d="M18 97H302" stroke="#476483" />
-          <text x="19" y="120" fill="#ffbe89">
+          <path d="M18 97H302" stroke="var(--study-grid)" />
+          <text x="19" y="120" fill="var(--study-orange)">
             저항력 {fmt(drag)} N
           </text>
-          <text x="301" y="120" textAnchor="end" fill="#67efcd">
+          <text x="301" y="120" textAnchor="end" fill="var(--study-cyan)">
             추진력 {fmt(drive, 0)} N
           </text>
-          <path d="M160 129v36" stroke="#ecf4ff" strokeWidth="2" />
+          <path d="M160 129v36" stroke="var(--study-ink)" strokeWidth="2" />
           <rect
             x={svgNum(160 + 17 * drag)}
             y="139"
             width={svgNum(-17 * drag)}
             height="15"
-            fill="#ffbe89"
+            fill="var(--study-orange)"
           />
           <rect
             x="160"
             y="139"
             width={svgNum(17 * drive)}
             height="15"
-            fill="#67efcd"
+            fill="var(--study-cyan)"
           />
           <text x="19" y="190">
             알짜힘 {fmt(net)} N

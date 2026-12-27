@@ -159,11 +159,11 @@ export function MarsHorizon() {
           display: block;
         }
         circle {
-          fill: #fbbf24;
+          fill: var(--study-yellow);
         }
         polyline {
           fill: none;
-          stroke: #38bdf8;
+          stroke: var(--study-blue);
           stroke-width: 2.5px;
           vector-effect: non-scaling-stroke;
         }
@@ -204,11 +204,11 @@ export function MarsHorizon() {
         }
         .found {
           border-radius: 50%;
-          background: #fbbf24;
+          background: var(--study-yellow);
         }
         .computed {
           height: 0.25rem;
-          background: #38bdf8;
+          background: var(--study-blue);
         }
         .apart {
           width: 0.3rem;

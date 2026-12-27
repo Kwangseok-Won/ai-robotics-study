@@ -20,8 +20,8 @@ import { svgCircle, svgLine, svgPoints } from "./svg-number"
 
 type Frame = ReturnType<typeof hingeRun>[number]
 type Point = [number, number]
-const blue = "#1159a9"
-const orange = "#b14e09"
+const blue = "var(--study-blue)"
+const orange = "var(--study-orange)"
 
 function AnglePlot({
   frames,
@@ -50,10 +50,10 @@ function AnglePlot({
         rx="96"
         ry={tilted ? 48 : 96}
         fill="none"
-        stroke="#bbcdde"
+        stroke="var(--study-grid)"
       />
-      <path d="M45 116H275 M160 6V226" stroke="#a4b4c1" />
-      <g fill="#445464" fontSize="14">
+      <path d="M45 116H275 M160 6V226" stroke="var(--study-line)" />
+      <g fill="var(--study-muted)" fontSize="14">
         <text x="280" y="120">
           +x
         </text>
@@ -63,19 +63,19 @@ function AnglePlot({
       </g>
       <polyline
         points={svgPoints(points)}
-        stroke="#58798e"
+        stroke="var(--study-muted)"
         strokeWidth="3"
         strokeDasharray="4 4"
         fill="none"
       />
       <polyline
         points={svgPoints(points.slice(0, step + 1))}
-        stroke="#008060"
+        stroke="var(--study-green)"
         strokeWidth="4"
         fill="none"
       />
       <line {...svgLine([160, 116], tip)} stroke={blue} strokeWidth="6" />
-      <circle cx="160" cy="116" r="8" fill="#203956" />
+      <circle cx="160" cy="116" r="8" fill="var(--study-ink)" />
       <circle {...svgCircle(tip, 6)} fill={blue} />
       <circle
         {...svgCircle(points[last]!, 10)}
@@ -107,7 +107,7 @@ function ControlPlot({
       role="img"
       aria-label="시간에 따른 joint 오차. 주황색 점선은 이상적인 속도 제어, 파란 실선은 MuJoCo입니다."
     >
-      <g fill="#445464" fontSize="14">
+      <g fill="var(--study-muted)" fontSize="14">
         <text x="40" y="20">
           오차 (°)
         </text>
@@ -121,7 +121,7 @@ function ControlPlot({
               x2="290"
               y1={174 - 35 * n}
               y2={174 - 35 * n}
-              stroke="#d1dce6"
+              stroke="var(--study-grid)"
             />
           </g>
         ))}

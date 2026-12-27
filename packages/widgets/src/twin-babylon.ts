@@ -15,6 +15,11 @@ import { Scene } from "@babylonjs/core/scene"
 import { cameraKey, type CameraAction } from "./camera-key"
 import { buildCostSurface } from "./osqp-surface-babylon"
 import type { SurfaceFrame } from "./osqp-surface-model"
+import {
+  scenePalette,
+  subscribeScenePalette,
+  type ScenePalette,
+} from "./scene-palette"
 import { buildDiagram } from "./spatial-babylon"
 import type { Diagram, SpatialView } from "./spatial-types"
 import type { TwinFrame, TwinView } from "./twin-types"
@@ -29,7 +34,7 @@ const white = "#f9fdff"
 
 // Bake the markings and stationary shadows into a single mipmapped ground
 // texture. The plan is in metres, with north at the top and the circle at (0, 0).
-function paintYard(scene: Scene) {
+function makeYardTexture(scene: Scene) {
   const span = 90
   const size = Math.min(scene.getEngine().getCaps().maxTextureSize, 2048)
   const texture = new DynamicTexture("Concrete", size, scene, true)
@@ -42,14 +47,21 @@ function paintYard(scene: Scene) {
   ground.material = floor
   c.translate(size / 2, size / 2)
   c.scale(size / span, size / span)
-  c.fillStyle = "#dce5e9"
+  return { c, texture }
+}
+
+function paintYard(c: CanvasRenderingContext2D, palette: ScenePalette) {
+  const span = 90
+  const { ink, cyan: teal } = palette
+  c.save()
+  c.fillStyle = palette.panel
   c.fillRect(-45, -45, span, span)
-  c.fillStyle = "#b8c9d1"
+  c.fillStyle = palette.grid
   for (let i = -45; i <= 45; i += 5) {
     c.fillRect(i, -45, 0.065, span)
     c.fillRect(-45, i, span, 0.065)
   }
-  c.fillStyle = "#9aaebb"
+  c.fillStyle = palette.line
   c.fillRect(-45, 29, span, 9)
   c.fillStyle = white
   for (let i = -45; i < 45; i += 5) c.fillRect(i, 33.4, 2.6, 0.2)
@@ -75,16 +87,16 @@ function paintYard(scene: Scene) {
     c.strokeStyle = color
     c.stroke()
   }
-  ring(radius, 6.6, "#acbdc6")
-  ring(radius, 6, "#687e91")
+  ring(radius, 6.6, palette.muted)
+  ring(radius, 6, palette.grid)
   ring(radius - 2.65, 0.15, white)
   ring(radius + 2.65, 0.15, white)
-  ring(radius, 0.88, "#b9f4ed")
+  ring(radius, 0.88, palette.bg)
   ring(radius, 0.59, teal)
-  ring(10, 0.1, "#a5b8c4")
+  ring(10, 0.1, palette.grid)
   c.save()
   for (let i = 0; i < 40; i++) {
-    c.fillStyle = i % 5 === 0 ? ink : "#7f96a7"
+    c.fillStyle = i % 5 === 0 ? ink : palette.muted
     c.fillRect(-0.075, -10, 0.15, i % 5 === 0 ? 1.2 : 0.55)
     if (i % 5 === 0) {
       c.beginPath()
@@ -109,7 +121,7 @@ function paintYard(scene: Scene) {
   c.fillText("W", -7, 0)
   c.fillStyle = teal
   c.fillText("N", 0, -7)
-  for (const color of [teal, "#95aab8"]) {
+  for (const color of [teal, palette.line]) {
     c.beginPath()
     c.moveTo(0, -5)
     c.lineTo(1.5, 0)
@@ -119,13 +131,14 @@ function paintYard(scene: Scene) {
     c.rotate(pi)
   }
   ring(0.58, 0.32, white)
-  return { c, texture }
+  c.restore()
 }
 
 function buildYard(scene: Scene, camera: ArcRotateCamera) {
   camera.minZ = 0.2
   camera.maxZ = 230
-  const { c, texture } = paintYard(scene)
+  const { c, texture } = makeYardTexture(scene)
+  const shadows = new Path2D()
   // Vertex colours let the yard, the chassis and each moving axle render
   // in one draw call apiece, even with the small details and tyre treads.
   const paint = new StandardMaterial("Paint", scene)
@@ -174,15 +187,13 @@ function buildYard(scene: Scene, camera: ArcRotateCamera) {
     const top = radius - z - d / 2
     const dx = h * 0.55,
       dy = -h * 0.4
-    c.fillStyle = "rgba(45,67,89,0.24)"
-    c.beginPath()
-    c.moveTo(left, top + d)
-    c.lineTo(left, top)
-    c.lineTo(left + dx, top + dy)
-    c.lineTo(left + w + dx, top + dy)
-    c.lineTo(left + w + dx, top + d + dy)
-    c.lineTo(left + w, top + d)
-    c.fill()
+    shadows.moveTo(left, top + d)
+    shadows.lineTo(left, top)
+    shadows.lineTo(left + dx, top + dy)
+    shadows.lineTo(left + w + dx, top + dy)
+    shadows.lineTo(left + w + dx, top + d + dy)
+    shadows.lineTo(left + w, top + d)
+    shadows.closePath()
   }
   // Keep the building outside the closest orbit's sightline to the rover.
   const dock = 50.5
@@ -219,7 +230,6 @@ function buildYard(scene: Scene, camera: ArcRotateCamera) {
       }
     }
   }
-  texture.update()
   assemble("Loading docks").freezeWorldMatrix()
 
   box(ink, 0, 0.55, 0, 3.15, 0.55, 1.66)
@@ -283,6 +293,14 @@ function buildYard(scene: Scene, camera: ArcRotateCamera) {
     maxBeta: 1.04,
     initialBeta: 0.7,
     focus: () => new Vector3(rover.position.x, 0.86, rover.position.z),
+    setPalette(palette: ScenePalette) {
+      paintYard(c, palette)
+      c.fillStyle = "rgba(0,0,0,0.19)"
+      c.fill(shadows)
+      texture.update()
+      // Physical pigments (tyres, crates, painted robot) stay recognizable.
+      paint.diffuseColor = Color3.White().scale(palette.brightness)
+    },
     update(next: TwinFrame) {
       // Babylon is left-handed here. +X points east, +Z north and +Y up.
       rover.position.set(next.east, 0, next.north)
@@ -338,6 +356,7 @@ interface Subject<T> {
   maxBeta: number
   initialBeta: number
   minZoom?: number
+  setPalette(palette: ScenePalette): void
   focus(): Vector3
   update(value: T): void
   aim(aspect: number, zoom: number): void
@@ -384,7 +403,6 @@ function mountViewer<T>(
     // The pointer handlers below also handle pinch. Disable duplicate mesh picking.
     scene.detachControl()
     const camera = new ArcRotateCamera("Orbit", 0, 1, 50, Vector3.Zero(), scene)
-    scene.clearColor = new Color4(0.85, 0.9, 0.93, 1)
     const sky = new HemisphericLight("Sky", Vector3.Up(), scene)
     sky.intensity = 0.69
     sky.groundColor = new Color3(0.53, 0.59, 0.69)
@@ -545,7 +563,16 @@ function mountViewer<T>(
     observer.observe(host)
     resize()
     reset()
-    update(initial)
+    // Repaint an idle scene without reconstructing its camera or engine.
+    function repaint() {
+      const palette = scenePalette()
+      scene.clearColor = Color4.FromHexString(palette.bg + "ff")
+      subject.setPalette(palette)
+      update(latest)
+    }
+    const unsubscribe = subscribeScenePalette(repaint)
+    signal.addEventListener("abort", unsubscribe, { once: true })
+    repaint()
     function prepare() {
       scene.executeWhenReady(() => {
         ready = true

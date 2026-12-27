@@ -38,7 +38,7 @@ function Chart({
       role="img"
       aria-label={title + " · " + summary}
       fontSize="14"
-      fill="#19354b"
+      fill="var(--study-ink)"
     >
       <title>{title}</title>
       {ticks.map((label, i) => {
@@ -50,7 +50,7 @@ function Chart({
               x2={svgNum(x)}
               y1="25"
               y2={rows.length * 51 + 19}
-              stroke="#c6d6de"
+              stroke="var(--study-grid)"
             />
             <text x={svgNum(x)} y="17" textAnchor="middle" fontSize="12">
               {label}
@@ -66,10 +66,10 @@ function Chart({
                 24 +
                   288 * (isProfile ? value / 100 : (1 + Math.log10(value)) / 7)
               )
-        const color = i === 0 ? "#006959" : "#415a85"
+        const color = i === 0 ? "var(--study-cyan)" : "var(--study-blue)"
         return (
           <g key={solvers[i]} transform={`translate(0 ${i * 51 + 26})`}>
-            <rect width="336" height="23" fill="#f4f8fa" />
+            <rect width="336" height="23" fill="var(--study-panel)" />
             <text x="15" y="17" fontWeight="700" fill={color}>
               {solvers[i]}
             </text>
@@ -80,7 +80,7 @@ function Chart({
               <>
                 <path
                   d="M24 35H312"
-                  stroke="#d6e3ea"
+                  stroke="var(--study-grid)"
                   strokeWidth={isProfile ? 10 : 2}
                 />
                 {isProfile ? (
@@ -301,7 +301,7 @@ export function OsqpBenchmarks() {
           margin: auto;
           width: 100%;
           max-width: 30rem;
-          background: #f4f8fa;
+          background: var(--study-panel);
           border-radius: 0.7rem;
         }
       `}</style>

@@ -122,29 +122,29 @@ function View({ eye, x }: { eye: Camera; x: number }) {
           margin: 0 auto;
           border: 1px solid var(--fr-faint);
           border-radius: 0.25rem;
-          background: #475569;
+          background: var(--study-line);
         }
         .table {
-          fill: #f5f5f4;
+          fill: var(--study-bg);
         }
         polyline {
           fill: none;
-          stroke: #a8a29e;
+          stroke: var(--study-grid);
           stroke-width: 2px;
         }
         .wall {
-          fill: #c2410c;
-          stroke: #c2410c;
+          fill: var(--study-orange);
+          stroke: var(--study-orange);
           stroke-width: 1px;
         }
         .rim {
-          fill: #fb923c;
-          stroke: #7c2d12;
+          fill: color-mix(in srgb, var(--study-orange) 60%, var(--study-bg));
+          stroke: var(--study-ink);
           stroke-width: 3px;
         }
         path {
           fill: none;
-          stroke: #1d4ed8;
+          stroke: var(--study-blue);
           stroke-width: 4px;
         }
       `}</style>

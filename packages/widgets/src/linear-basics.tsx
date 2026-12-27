@@ -24,14 +24,14 @@ export function AxisPlot({ q }: { q: ReturnType<typeof observeAxes> }) {
       viewBox="0 0 314 364"
       style={{ width: "100%", maxWidth: 380, display: "block", margin: "auto" }}
     >
-      <rect width="314" height="364" rx="10" fill="#f6f9fc" />
+      <rect width="314" height="364" rx="10" fill="var(--study-panel)" />
       {[-2, -1, 0, 1, 2, 3].map((i) => (
-        <g key={i} stroke={i === 0 ? "#667897" : "#d6e2eb"}>
+        <g key={i} stroke={i === 0 ? "var(--study-line)" : "var(--study-grid)"}>
           <line {...svgLine(xy(-0.5, i), xy(4.5, i))} />
           {i >= 0 && <line {...svgLine(xy(i, -2.6), xy(i, 3.6))} />}
         </g>
       ))}
-      <g fontSize="14" fill="#344960" textAnchor="middle">
+      <g fontSize="14" fill="var(--study-muted)" textAnchor="middle">
         <text x="21" y="22">
           북
         </text>
@@ -52,7 +52,10 @@ export function AxisPlot({ q }: { q: ReturnType<typeof observeAxes> }) {
         const reading = sign === 1 ? q.first : q.second
         const projection = xy(q.c * reading, sign * q.s * reading)
         return (
-          <g key={sign} color={sign === 1 ? "#185ca8" : "#bf5000"}>
+          <g
+            key={sign}
+            color={sign === 1 ? "var(--study-blue)" : "var(--study-orange)"}
+          >
             <line {...direction.line} strokeWidth="2.5" stroke="currentColor" />
             <polygon points={direction.head} fill="currentColor" />
             <line
@@ -65,12 +68,12 @@ export function AxisPlot({ q }: { q: ReturnType<typeof observeAxes> }) {
           </g>
         )
       })}
-      <circle {...svgCircle(target, 4)} fill="#101926" />
+      <circle {...svgCircle(target, 4)} fill="var(--study-ink)" />
       <circle
         {...svgCircle(estimate, 7)}
         fill="none"
         strokeWidth="2.5"
-        stroke="#00816a"
+        stroke="var(--study-cyan)"
       />
     </svg>
   )

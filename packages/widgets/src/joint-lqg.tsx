@@ -152,9 +152,9 @@ export function JointLqg() {
       </button>
       <style jsx>{`
         figure {
-          --sensor: #b04c14;
-          --estimate: #2455aa;
-          --motion: #08715f;
+          --sensor: var(--study-orange);
+          --estimate: var(--study-blue);
+          --motion: var(--study-cyan);
           --rule: color-mix(in srgb, currentColor 22%, transparent);
           margin: 1.25rem auto;
           max-width: 34rem;
@@ -163,12 +163,6 @@ export function JointLqg() {
           border-radius: 1rem;
           font-size: 0.9375rem;
           font-variant-numeric: tabular-nums;
-        }
-        :global(.dark) figure,
-        :global([data-theme="dark"]) figure {
-          --sensor: #ffb684;
-          --estimate: #99c1ff;
-          --motion: #69e0c0;
         }
         figcaption {
           font-size: 1rem;

@@ -22,11 +22,11 @@ import { useMjModel, usePlayback } from "./mj-shared"
 import { formatValue } from "./sample-data"
 import { svgNum, svgPoints } from "./svg-number"
 
-const blue = "#155ecc"
-const orange = "#b55309"
-const green = "#0b7a53"
-const ink = "#183956"
-const wall = "#445464"
+const blue = "var(--study-blue)"
+const orange = "var(--study-orange)"
+const green = "var(--study-green)"
+const ink = "var(--study-ink)"
+const wall = "var(--study-muted)"
 const kinds: { value: MapKind; label: string }[] = [
   { value: "pull", label: "당김과 밀침" },
   { value: "mean", label: "이웃 평균" },
@@ -125,7 +125,7 @@ function Picture({
         cy={svgNum(here[1])}
         r={svgNum(Math.max(5, BALL * SCALE))}
         fill={blue}
-        stroke="#fff"
+        stroke="var(--study-bg)"
         strokeWidth="1.5"
       />
       {force && (

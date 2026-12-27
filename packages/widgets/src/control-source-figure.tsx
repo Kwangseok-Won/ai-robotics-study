@@ -85,6 +85,7 @@ export function ControlSourceFigure({ id }: { id: ControlFigureId }) {
           height: auto;
           margin: 0;
           background: white;
+          filter: brightness(var(--study-paper));
         }
         figcaption {
           margin-top: 0.65rem;

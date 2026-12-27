@@ -17,9 +17,9 @@ import { useMjModel, usePlayback } from "./mj-shared"
 import { formatValue } from "./sample-data"
 import { svgNum, svgPoints } from "./svg-number"
 
-const blue = "#155ecc"
-const orange = "#b55309"
-const ink = "#183956"
+const blue = "var(--study-blue)"
+const orange = "var(--study-orange)"
+const ink = "var(--study-ink)"
 const speeds = [3, 5, 8]
 const frictions = [0.8, 0.3, 0.2, 0.1]
 const columns = [
@@ -102,15 +102,19 @@ export default function Car({ mj }: { mj: MainModule }) {
         <g fill="none">
           <polyline
             points={lane}
-            stroke="#8fa9bf"
+            stroke="var(--study-line)"
             strokeWidth={svgNum(SCALE * LANE + 2.5)}
           />
           <polyline
             points={lane}
-            stroke="#eef3f8"
+            stroke="var(--study-panel)"
             strokeWidth={svgNum(SCALE * LANE)}
           />
-          <polyline points={lane} stroke="#8fa9bf" strokeDasharray="4 5" />
+          <polyline
+            points={lane}
+            stroke="var(--study-line)"
+            strokeDasharray="4 5"
+          />
           <polyline
             points={svgPoints(ideal.map(at))}
             stroke={orange}
@@ -125,7 +129,12 @@ export default function Car({ mj }: { mj: MainModule }) {
         </g>
         <g
           color={ink}
-          style={{ "--fr-accent": blue, "--fr-gap": "white" } as CSSProperties}
+          style={
+            {
+              "--fr-accent": blue,
+              "--fr-gap": "var(--study-bg)",
+            } as CSSProperties
+          }
         >
           <CarTop
             at={at(now)}

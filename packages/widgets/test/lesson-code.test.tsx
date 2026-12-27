@@ -193,3 +193,16 @@ it("does not turn commands, pseudocode or unrelated text into results", () => {
   remarkLessonCode()(tree)
   expect(tree.children.every((node) => node.type === "code")).toBe(true)
 })
+
+it("paints the source and result from the page palette before CodeMirror loads", () => {
+  for (const html of [
+    renderToStaticMarkup(
+      <LessonCode language="octave" path="demo.m" source="disp(4)" />
+    ),
+    renderToStaticMarkup(<LessonCode output="octave" source="4" />),
+  ]) {
+    expect(html).toContain("var(--study-panel)")
+    expect(html).toContain("var(--study-ink)")
+    expect(html).not.toContain("cm-editor")
+  }
+})

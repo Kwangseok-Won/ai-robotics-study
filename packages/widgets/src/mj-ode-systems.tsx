@@ -69,8 +69,8 @@ export default function OdeSystemsMuJoCo({ mj }: { mj: MainModule }) {
         role="img"
         aria-label={`${fmt(t, 3)}초에 위치 ${fmt(x, 6)} m, 스프링 힘 ${fmt(spring)} N, 모터 힘 ${drive} N`}
       >
-        <rect width="320" height="220" rx="10" fill="#101d35" />
-        <g fontSize="14" fill="#ecf4ff">
+        <rect width="320" height="220" rx="10" fill="var(--study-bg)" />
+        <g fontSize="14" fill="var(--study-ink)">
           <text x="15" y="20">
             위치 (m)
           </text>
@@ -84,7 +84,7 @@ export default function OdeSystemsMuJoCo({ mj }: { mj: MainModule }) {
                 x2="290"
                 y1={89 - 58 * x}
                 y2={89 - 58 * x}
-                stroke="#526883"
+                stroke="var(--study-grid)"
               />
               <text x="26" y={94 - 58 * x} textAnchor="end">
                 {x}
@@ -99,18 +99,18 @@ export default function OdeSystemsMuJoCo({ mj }: { mj: MainModule }) {
           <polyline
             points={svgPoints(frames.map(position))}
             fill="none"
-            stroke="#9ad5ff"
+            stroke="var(--study-blue)"
             strokeWidth="2.5"
           />
           <circle
             {...svgCircle(position(frame), 5)}
-            fill="#ffb670"
-            stroke="white"
+            fill="var(--study-orange)"
+            stroke="var(--study-bg)"
           />
-          <text x="16" y="201" fill="#ffbe89">
+          <text x="16" y="201" fill="var(--study-orange)">
             스프링 {fmt(spring)} N
           </text>
-          <text x="304" y="201" fill="#67efcd" textAnchor="end">
+          <text x="304" y="201" fill="var(--study-cyan)" textAnchor="end">
             모터 {drive} N
           </text>
         </g>

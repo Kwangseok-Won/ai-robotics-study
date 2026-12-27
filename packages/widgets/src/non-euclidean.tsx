@@ -12,10 +12,10 @@ import { svgNum } from "./svg-number"
 const Globe = lazy(async () => ({
   default: (await import("./spherical-triangle")).SphericalTriangle,
 }))
-const blue = "#195db2",
-  green = "#00735d",
-  ink = "#172e42",
-  amber = "#ae4b04"
+const blue = "var(--study-blue)",
+  green = "var(--study-green)",
+  ink = "var(--study-ink)",
+  amber = "var(--study-orange)"
 
 function Lab({
   title,
@@ -38,8 +38,8 @@ function Lab({
       <style jsx>{`
         .geometry-lab {
           border-radius: 1rem;
-          color: #172e42;
-          background: #eef5fa;
+          color: var(--study-ink);
+          background: var(--study-panel);
           padding: clamp(0.75rem, 3vw, 1.25rem);
           margin: 1.25rem 0;
           max-width: 42rem;
@@ -59,18 +59,18 @@ function Lab({
         }
         .heading button {
           padding: 0.4rem 0.65rem;
-          border: 1px solid #97adbe;
+          border: 1px solid var(--study-border);
           font: inherit;
           font-size: 0.9rem;
           color: inherit;
-          background: white;
+          background: var(--study-bg);
           white-space: nowrap;
           border-radius: 0.5rem;
           cursor: pointer;
         }
         .geometry-lab :global(.drawing) {
           display: block;
-          background: white;
+          background: var(--study-bg);
           border-radius: 0.75rem;
           width: 100%;
           height: auto;
@@ -90,7 +90,7 @@ function Lab({
           font-weight: 600;
         }
         .geometry-lab :global(input) {
-          accent-color: #195db2;
+          accent-color: var(--study-blue);
           cursor: pointer;
           min-height: 1.75rem;
         }
@@ -106,7 +106,7 @@ function Lab({
         }
         .geometry-lab :global(button:focus-visible),
         .geometry-lab :global(input:focus-visible) {
-          outline: 3px solid #195db2;
+          outline: 3px solid var(--study-blue);
           outline-offset: 2px;
         }
       `}</style>
@@ -182,14 +182,14 @@ export function JointRoutes() {
         <g fill={ink} fontSize="18" textAnchor="middle">
           <path
             d="M103 134H337M220 24V244"
-            stroke="#c4d5e0"
+            stroke="var(--study-border)"
             strokeDasharray="5 5"
           />
           {Array.from({ length: 36 }, (_, i) => (
             <path
               key={i}
               d={`M ${point(i * 10, 105)} L ${point(i * 10, 110)}`}
-              stroke="#728ca4"
+              stroke="var(--study-line)"
               strokeWidth={i % 9 === 0 ? 2 : 1}
             />
           ))}
@@ -210,14 +210,14 @@ export function JointRoutes() {
           {blocked && (
             <path
               d={arc(175, 10, 98)}
-              stroke="#b32826"
+              stroke="var(--study-red)"
               strokeWidth="19"
               fill="none"
             />
           )}
           <path
             d={`M220 134 L${sx} ${sy} M220 134 L${gx} ${gy}`}
-            stroke="#a6b5c2"
+            stroke="var(--study-border)"
             strokeWidth="1.5"
             strokeDasharray="4 3"
           />
@@ -233,14 +233,14 @@ export function JointRoutes() {
             cy={y}
             r="7"
             fill={amber}
-            stroke="white"
+            stroke="var(--study-bg)"
             strokeWidth="2"
           />
           <circle
             cx={sx}
             cy={sy}
             r="6"
-            fill="white"
+            fill="var(--study-bg)"
             stroke={ink}
             strokeWidth="3"
           />
@@ -249,7 +249,7 @@ export function JointRoutes() {
             cy={gy}
             r="7"
             fill={ink}
-            stroke="white"
+            stroke="var(--study-bg)"
             strokeWidth="2"
           />
           <text x="220" y="19">
@@ -261,7 +261,7 @@ export function JointRoutes() {
           <text x="365" y="140">
             0°
           </text>
-          <text x="56" y="140" fill={blocked ? "#b32826" : ink}>
+          <text x="56" y="140" fill={blocked ? "var(--study-red)" : ink}>
             {blocked ? "금지" : "±180°"}
           </text>
           <text x="61" y="91">
@@ -309,13 +309,13 @@ export function JointRoutes() {
           gap: 0.4rem 1.3rem;
         }
         .options span {
-          color: #00735d;
+          color: var(--study-green);
         }
         .options span + span {
-          color: #195db2;
+          color: var(--study-blue);
         }
         .result {
-          border-left: 4px solid #ae4b04;
+          border-left: 4px solid var(--study-orange);
           padding-left: 0.8rem;
           margin-top: 0.65rem;
         }
@@ -386,7 +386,7 @@ export function TriangleLab() {
         role="img"
         aria-label={`${geometries[kind]}에서 O는 직각이고 A와 B는 각각 ${format(angle)}°입니다. 내각 합은 ${format(sum)}°입니다.`}
       >
-        <path d={edge + " L220 222Z"} fill="#dff2f3" />
+        <path d={edge + " L220 222Z"} fill="var(--study-cyan-soft)" />
         <path
           d="M92 94L220 222 348 94"
           stroke={blue}
@@ -468,24 +468,24 @@ export function TriangleLab() {
         }
         .choices button {
           flex: 1;
-          border: 1px solid #97adbe;
+          border: 1px solid var(--study-border);
           border-radius: 0.5rem;
           padding: 0.55rem 0.1rem;
-          color: #172e42;
-          background: white;
+          color: var(--study-ink);
+          background: var(--study-bg);
           cursor: pointer;
           font: inherit;
           font-weight: 600;
         }
         .choices button[aria-pressed="true"] {
-          background: #195db2;
-          color: white;
-          border-color: #195db2;
+          background: var(--study-blue);
+          color: var(--study-on-accent);
+          border-color: var(--study-blue);
         }
         .results {
           font-size: clamp(0.8rem, 3.5vw, 0.97rem);
           margin-top: 0.85rem;
-          background: white;
+          background: var(--study-bg);
           border-radius: 0.5rem;
           overflow: hidden;
         }
@@ -501,8 +501,8 @@ export function TriangleLab() {
           text-align: left;
         }
         .active {
-          background: #d8e8f7;
-          color: #144884;
+          background: var(--study-blue-soft);
+          color: var(--study-blue);
           font-weight: bold;
         }
       `}</style>

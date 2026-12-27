@@ -14,6 +14,16 @@ import {
   type SampleView,
 } from "./sample-data"
 
+// Keep paint in CSS so neither the layout nor the focused point changes.
+// Tick labels already use the palette's muted text, so keep them opaque.
+const theme = { foreground: "var(--study-ink)", muted: "var(--study-muted)" }
+const tickLabels = { opacity: 1 }
+const numericAxis = (label: string) => ({
+  label,
+  ticks: { count: 4 },
+  tickLabels,
+})
+
 export default function SampleChart({
   samples,
   step,
@@ -34,20 +44,24 @@ export default function SampleChart({
     }
     if (chart === "bars") {
       return defineChart({
+        theme,
         marks: [
           barX(samples, {
             x: "y",
             y: (s) => s.label!,
             key: "step",
-            fill: "#1d4ed8",
+            fill: "var(--study-blue)",
           }),
         ],
         scales: {
           x: {
             scale: scaleLinear,
-            axis: { label: heading(y), ticks: { count: 4 } },
+            axis: numericAxis(heading(y)),
           },
-          y: { scale: () => scaleBand<string>().padding(0.2) },
+          y: {
+            scale: () => scaleBand<string>().padding(0.2),
+            axis: { tickLabels },
+          },
         },
         focus: "nearest-y",
         tooltip: hint,
@@ -61,29 +75,35 @@ export default function SampleChart({
     const pad = Math.max(Math.abs(high) * 0.05, 10 ** -(y.digits ?? 3))
     const constant = high - low < 10 ** -(y.digits ?? 3) * 0.5
     return defineChart({
+      theme,
       marks: [
         ...(servo
-          ? [ruleY([0], { stroke: "#64748b", strokeDasharray: "5 4" })]
+          ? [
+              ruleY([0], {
+                stroke: "var(--study-muted)",
+                strokeDasharray: "5 4",
+              }),
+            ]
           : []),
         chart === "points"
-          ? dot(samples, { ...coords, r: 4, fill: "#1d4ed8" })
+          ? dot(samples, { ...coords, r: 4, fill: "var(--study-blue)" })
           : lineY(samples, {
               ...coords,
-              stroke: "#1d4ed8",
+              stroke: "var(--study-blue)",
               points: samples.length <= 25,
             }),
       ],
       scales: {
         x: {
           scale: scaleLinear,
-          axis: { label: heading(x), ticks: { count: 4 } },
+          axis: numericAxis(heading(x)),
         },
         y: {
           scale: scaleLinear,
           ...(constant ? { domain: [low - pad, high + pad] } : {}),
           nice: 4,
-          grid: true,
-          axis: { label: heading(y), ticks: { count: 4 } },
+          grid: { stroke: "var(--study-grid)", strokeOpacity: 1 },
+          axis: numericAxis(heading(y)),
         },
       },
       focus: chart === "points" ? undefined : "nearest-x",
@@ -121,13 +141,15 @@ export default function SampleChart({
         .plot {
           position: relative;
           min-width: 0;
-          color: #173350;
-          color-scheme: light;
-          background: white;
+          --ts-chart-tooltip-background: var(--study-panel);
+          --ts-chart-tooltip-color: var(--study-ink);
+          --ts-chart-tooltip-border: 1px solid var(--study-line);
+          color: var(--study-ink);
+          background: var(--study-bg);
           border-radius: 0.75rem;
         }
         .plot :global(svg:focus-visible) {
-          outline: 3px solid #9f4e00;
+          outline: 3px solid var(--study-accent);
           outline-offset: 2px;
         }
         span {
@@ -138,8 +160,8 @@ export default function SampleChart({
           width: 12px;
           height: 12px;
           border-radius: 50%;
-          background: #c2410c;
-          border: 2px solid white;
+          background: var(--study-orange);
+          border: 2px solid var(--study-bg);
         }
       `}</style>
     </div>

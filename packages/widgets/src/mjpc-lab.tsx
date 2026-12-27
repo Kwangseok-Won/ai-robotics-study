@@ -11,7 +11,12 @@ import {
 import { svgNum, svgPoints } from "./svg-number"
 import styles from "./mjpc-lab.module.css"
 
-const inks = ["#536783", "#007368", "#2854c5", "#b34816"]
+const inks = [
+  "var(--study-muted)",
+  "var(--study-green)",
+  "var(--study-blue)",
+  "var(--study-orange)",
+]
 const maxWeight = 0.2
 // A common fixed scale keeps an unchanged cost bar still as the weight moves.
 const ceiling = Math.max(
@@ -37,14 +42,14 @@ function Predictions({ selected }: { selected: number }) {
       role="img"
       aria-label={`시간에 따른 네 후보의 위치. 강조한 후보는 ${planLabels[selected]}입니다. 목표는 ${goal} m입니다.`}
     >
-      <rect width="344" height="249" fill="#fff" />
-      <g fill="#425675" fontSize="13" textAnchor="end">
+      <rect width="344" height="249" fill="var(--study-bg)" />
+      <g fill="var(--study-muted)" fontSize="13" textAnchor="end">
         <text x="12" y="19" textAnchor="start" fontWeight="600">
           위치 (m)
         </text>
         {[0, 0.15, 0.3, 0.45, 0.6].map((value) => (
           <g key={value} transform={`translate(0,${py(value)})`}>
-            <line x1="44" x2="296" stroke="#dce5ef" />
+            <line x1="44" x2="296" stroke="var(--study-grid)" />
             <text x="36" y="4">
               {value === 0 ? 0 : value.toFixed(2)}
             </text>
@@ -52,7 +57,7 @@ function Predictions({ selected }: { selected: number }) {
         ))}
         {times.map((t) => (
           <g key={t} transform={`translate(${px(t)},0)`}>
-            <line y1="35" y2="203" stroke="#dce5ef" />
+            <line y1="35" y2="203" stroke="var(--study-grid)" />
             <text y="224" textAnchor="middle">
               {t === 0 ? 0 : t.toFixed(1)}
             </text>
@@ -66,15 +71,22 @@ function Predictions({ selected }: { selected: number }) {
         <line
           x1="44"
           x2="296"
-          stroke="#8b2766"
+          stroke="var(--study-pink)"
           strokeDasharray="5 4"
           strokeWidth="1.75"
         />
-        <rect x="51" y="-11" width="84" height="22" rx="5" fill="#fbeaf5" />
+        <rect
+          x="51"
+          y="-11"
+          width="84"
+          height="22"
+          rx="5"
+          fill="var(--study-pink-soft)"
+        />
         <text
           x="93"
           y="5"
-          fill="#812159"
+          fill="var(--study-pink)"
           fontSize="13"
           fontWeight="600"
           textAnchor="middle"
@@ -109,8 +121,8 @@ function Predictions({ selected }: { selected: number }) {
                   cx={x}
                   cy={y}
                   r={active ? 4 : 2.5}
-                  fill={active ? "currentColor" : "#fff"}
-                  stroke={active ? "#fff" : "currentColor"}
+                  fill={active ? "currentColor" : "var(--study-bg)"}
+                  stroke={active ? "var(--study-bg)" : "currentColor"}
                   strokeWidth="1.5"
                 />
               ))}

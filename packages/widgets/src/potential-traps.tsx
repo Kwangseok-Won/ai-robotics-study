@@ -125,8 +125,8 @@ function FieldMap({
           height="8"
           patternUnits="userSpaceOnUse"
         >
-          <rect width="8" height="8" fill="#513a30" />
-          <path d="M0 8L8 0" stroke="#805540" strokeWidth="1.8" />
+          <rect width="8" height="8" fill="var(--study-orange-soft)" />
+          <path d="M0 8L8 0" stroke="var(--study-orange)" strokeWidth="1.8" />
         </pattern>
         <clipPath id={svgId(id, "clip")}>
           <rect width={width} height={height} />
@@ -154,7 +154,7 @@ function FieldMap({
             cy={y(center[1])}
             r={svgNum(UNIT * radius)}
             fill={`url(#${svgId(id, "stripes")})`}
-            stroke="#ffb573"
+            stroke="var(--study-orange)"
             strokeWidth="2"
           />
         ))}
@@ -163,16 +163,16 @@ function FieldMap({
       <style jsx>{`
         svg {
           display: block;
-          background: #122337;
+          background: var(--study-bg);
           border-radius: 0.7rem;
         }
         .grid {
           fill: none;
-          stroke: #2c435a;
+          stroke: var(--study-panel);
           stroke-width: 1.4;
         }
         .ticks {
-          fill: #c0d6e4;
+          fill: var(--study-muted);
           font-size: 14px;
         }
       `}</style>
@@ -198,7 +198,7 @@ function MapLabel({
       y={at[1]}
       textAnchor={anchor}
       fill={color}
-      stroke="#122337"
+      stroke="var(--study-bg)"
       strokeWidth="5"
       paintOrder="stroke"
       fontSize="15"
@@ -212,8 +212,8 @@ function MapLabel({
 function GoalMark({ at }: { at: readonly [number, number] }) {
   const [x, y] = at
   return (
-    <g stroke="#ffdc76" strokeWidth="2.5">
-      <circle cx={x} cy={y} r="10" fill="#1b354d" />
+    <g stroke="var(--study-yellow)" strokeWidth="2.5">
+      <circle cx={x} cy={y} r="10" fill="var(--study-panel)" />
       <path d={`M${svgNum(x - 5)} ${y}h10M${x} ${svgNum(y - 5)}v10`} />
     </g>
   )
@@ -358,7 +358,7 @@ function PushArrow({
     <path
       d={`M${at(10, 0)}L${at(40, 0)}M${at(30, -7)}L${at(42, 0)}L${at(30, 7)}`}
       fill="none"
-      stroke="#ffb0d9"
+      stroke="var(--study-pink)"
       strokeWidth="3.5"
       strokeLinecap="round"
       strokeLinejoin="round"
@@ -484,20 +484,20 @@ export function PotentialTraps() {
               cx={map.x(trapStart[0])}
               cy={map.y(trapStart[1])}
               r="5"
-              fill="#122337"
-              stroke="#9ffeed"
+              fill="var(--study-bg)"
+              stroke="var(--study-cyan)"
               strokeWidth="2.5"
             />
             <GoalMark at={[map.x(trapGoal[0]), map.y(trapGoal[1])]} />
             <MapLabel
               at={[map.x(trapStart[0]), map.y(trapStart[1] + 0.35)]}
-              color="#c4fff6"
+              color="var(--study-cyan)"
             >
               출발
             </MapLabel>
             <MapLabel
               at={[map.x(trapGoal[0]), map.y(trapGoal[1] + 0.45)]}
-              color="#ffdf84"
+              color="var(--study-yellow)"
             >
               목표
             </MapLabel>
@@ -505,8 +505,8 @@ export function PotentialTraps() {
               cx={map.x(q[0])}
               cy={map.y(q[1])}
               r="6.5"
-              fill="#63f0d6"
-              stroke="#122337"
+              fill="var(--study-cyan)"
+              stroke="var(--study-bg)"
               strokeWidth="2"
             />
           </FieldMap>
@@ -613,13 +613,13 @@ export function PotentialTraps() {
         }
         .path {
           fill: none;
-          stroke: #63f0d6;
+          stroke: var(--study-cyan);
           stroke-width: 4;
           stroke-linecap: round;
           stroke-linejoin: round;
         }
         .pushed {
-          stroke: #ffb0d9;
+          stroke: var(--study-pink);
           stroke-dasharray: 5 7;
         }
         .timeline {
@@ -711,7 +711,7 @@ function EndMark({
   return trapped ? (
     <path
       d={`M${svgNum(x - 7)} ${svgNum(y - 7)}l14 14m0 -14l-14 14`}
-      stroke="#ff9d9d"
+      stroke="var(--study-red)"
       strokeWidth="4"
       strokeLinecap="round"
     />
@@ -721,7 +721,7 @@ function EndMark({
       cy={y}
       r="7"
       fill="none"
-      stroke="#63f0d6"
+      stroke="var(--study-cyan)"
       strokeWidth="3.5"
     />
   )
@@ -803,7 +803,7 @@ export function PotentialStarts() {
             <GoalMark at={pixel(startGoal)} />
             <MapLabel
               at={[map.x(0) + 17, map.y(0) + 6]}
-              color="#ffdf84"
+              color="var(--study-yellow)"
               anchor="start"
             >
               목표
@@ -811,7 +811,10 @@ export function PotentialStarts() {
             <EndMark at={pixel(lowest)} trapped={false} />
             {end && trapped && <EndMark at={pixel(end)} trapped />}
             {region && (
-              <MapLabel at={[map.x(-4.05), map.y(-0.75)]} color="#ffd0e8">
+              <MapLabel
+                at={[map.x(-4.05), map.y(-0.75)]}
+                color="var(--study-pink-soft)"
+              >
                 함정
               </MapLabel>
             )}
@@ -819,8 +822,8 @@ export function PotentialStarts() {
               cx={map.x(startX)}
               cy={map.y(startY)}
               r="7"
-              fill="#63f0d6"
-              stroke="#122337"
+              fill="var(--study-cyan)"
+              stroke="var(--study-bg)"
               strokeWidth="2"
             />
             <MapLabel
@@ -828,7 +831,7 @@ export function PotentialStarts() {
                 map.x(Math.max(-4.45, Math.min(4.45, startX))),
                 map.y(startY) + (startY > 4.3 ? 26 : -13),
               ]}
-              color="#c4fff6"
+              color="var(--study-cyan)"
             >
               출발
             </MapLabel>
@@ -941,17 +944,17 @@ export function PotentialStarts() {
         }
         .contour {
           fill: none;
-          stroke: #6f9dc0;
+          stroke: var(--study-line);
           stroke-width: 1.3;
           opacity: 0.75;
         }
         .region {
-          fill: #ff9ecb;
+          fill: var(--study-pink);
           opacity: 0.32;
         }
         .path {
           fill: none;
-          stroke: #63f0d6;
+          stroke: var(--study-cyan);
           stroke-width: 4;
           stroke-linecap: round;
           stroke-linejoin: round;
@@ -961,8 +964,8 @@ export function PotentialStarts() {
           stroke-dasharray: 2 7;
         }
         .start {
-          fill: #122337;
-          stroke: #9ffeed;
+          fill: var(--study-bg);
+          stroke: var(--study-cyan);
           stroke-width: 2.5;
         }
         .check {

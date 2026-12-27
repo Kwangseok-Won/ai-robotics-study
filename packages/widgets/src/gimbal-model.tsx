@@ -1,5 +1,6 @@
 "use client"
 
+import { useScenePalette } from "./use-scene-palette"
 import { ModelViewport } from "./model-viewport"
 
 // The arrow is a positive rotation axis. The ring is a circle
@@ -24,6 +25,7 @@ function Axis({ radius, color }: { radius: number; color: string }) {
 }
 
 export default function GimbalModel({ pitch }: { pitch: number }) {
+  const palette = useScenePalette()
   const quarter = Math.PI / 2
   return (
     <ModelViewport
@@ -40,24 +42,24 @@ export default function GimbalModel({ pitch }: { pitch: number }) {
       {/* Map the lesson's +z to the viewport's +y, and +y into the screen. */}
       <group rotation={[-quarter, 0, 0]}>
         <group rotation={[quarter, 0, 0]}>
-          <Axis color="#be185d" radius={2.35} />
+          <Axis color={palette.pink} radius={2.35} />
         </group>
-        <Axis color="#0d9488" radius={1.99} />
+        <Axis color={palette.cyan} radius={1.99} />
         <group rotation={[0, pitch, 0]}>
           <group rotation={[0, 0, -quarter]}>
-            <Axis color="#2563eb" radius={1.63} />
+            <Axis color={palette.blue} radius={1.63} />
             <mesh position={[0, 0.45, 0]}>
               <cylinderGeometry args={[0.315, 0.315, 0.44, 32]} />
-              <meshStandardMaterial color="#65798d" />
+              <meshStandardMaterial color={palette.line} />
             </mesh>
             <mesh position={[0, 0.68, 0]}>
               <cylinderGeometry args={[0.247, 0.247, 0.02, 32]} />
-              <meshStandardMaterial color="#123057" />
+              <meshStandardMaterial color={palette.muted} />
             </mesh>
           </group>
           <mesh>
             <boxGeometry args={[0.55, 1.12, 0.85]} />
-            <meshStandardMaterial color="#24344a" />
+            <meshStandardMaterial color={palette.ink} />
           </mesh>
         </group>
       </group>

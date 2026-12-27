@@ -1,5 +1,6 @@
 "use client"
 
+import { useScenePalette } from "./use-scene-palette"
 import { useRef, useState, type ReactNode } from "react"
 import { Canvas, extend } from "@react-three/fiber"
 import { CatmullRomCurve3, Vector3 } from "three"
@@ -33,11 +34,12 @@ export function Curve({
 
 export function Grid({
   segments,
-  color = "#59819a",
+  color,
 }: {
   segments: number[]
   color?: string
 }) {
+  const palette = useScenePalette()
   return (
     <lineSegments>
       <bufferGeometry>
@@ -46,7 +48,7 @@ export function Grid({
           args={[new Float32Array(segments), 3]}
         />
       </bufferGeometry>
-      <lineBasicMaterial color={color} />
+      <lineBasicMaterial color={color ?? palette.line} toneMapped={false} />
     </lineSegments>
   )
 }
@@ -67,6 +69,7 @@ export function ModelViewport({
   children: ReactNode
   caption: ReactNode
 }) {
+  const palette = useScenePalette()
   const [available, setAvailable] = useState(webGLAvailable)
   const command = useRef<OrbitCommand | null>(null)
   if (!available)
@@ -93,9 +96,15 @@ export function ModelViewport({
             )
           }
         >
-          <ambientLight intensity={1.2} />
-          <directionalLight position={[4, 7, 5]} intensity={2.2} />
-          <directionalLight position={[-5, 1, -2]} intensity={1.1} />
+          <ambientLight intensity={1.2 * palette.brightness} />
+          <directionalLight
+            position={[4, 7, 5]}
+            intensity={2.2 * palette.brightness}
+          />
+          <directionalLight
+            position={[-5, 1, -2]}
+            intensity={1.1 * palette.brightness}
+          />
           <OrbitCamera
             command={command}
             label={name}
@@ -126,8 +135,8 @@ export function ModelViewport({
       {caption}
       <style jsx>{`
         .explorer {
-          background: #eef5fa;
-          color: #172e42;
+          background: var(--study-panel);
+          color: var(--study-ink);
           padding: 0.875rem;
           border-radius: 0.75rem;
           font-size: 0.95rem;
@@ -137,7 +146,7 @@ export function ModelViewport({
           height: clamp(14rem, 56vw, 20rem);
           touch-action: none;
           cursor: grab;
-          background: linear-gradient(#fff, #f4f9fc);
+          background: var(--study-bg);
           border-radius: 0.5rem;
           margin: 0.625rem 0;
           overflow: hidden;
@@ -146,7 +155,7 @@ export function ModelViewport({
           cursor: grabbing;
         }
         .viewport:focus-within {
-          outline: 3px solid #195db2;
+          outline: 3px solid var(--study-accent);
           outline-offset: -3px;
         }
         .tools,
@@ -171,8 +180,8 @@ export function ModelViewport({
           font: inherit;
           padding: 0.4rem 0.6rem;
           border-radius: 0.4rem;
-          border: 1px solid #879db1;
-          background: white;
+          border: 1px solid var(--study-line);
+          background: var(--study-bg);
           color: inherit;
           cursor: pointer;
           max-width: 100%;

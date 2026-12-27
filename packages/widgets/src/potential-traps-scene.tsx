@@ -5,6 +5,7 @@
  * the potential, cut off at CUT because it grows without limit at the disks. Only the
  * upper side is drawn, so the near rim of the bowl never hides the paths.
  */
+import { useScenePalette } from "./use-scene-palette"
 import { memo, useMemo } from "react"
 import {
   BufferAttribute,
@@ -38,6 +39,7 @@ const onSurface = (q: FieldPoint, lift = 0): Vector3Tuple => [
 ]
 
 const Landscape = memo(function Landscape() {
+  const palette = useScenePalette()
   const geometry = useMemo(() => {
     const n = 160
     const positions: number[] = []
@@ -98,7 +100,7 @@ const Landscape = memo(function Landscape() {
           polygonOffsetUnits={1}
         />
       </mesh>
-      <Grid segments={contours} color="#24485e" />
+      <Grid segments={contours} color={palette.ink} />
       {startDisks.map(({ center, radius }, i) => (
         <mesh
           key={i}
@@ -106,7 +108,7 @@ const Landscape = memo(function Landscape() {
           rotation={[-Math.PI / 2, 0, 0]}
         >
           <circleGeometry args={[SIDE * radius, 64]} />
-          <meshStandardMaterial color="#e08a45" roughness={0.85} />
+          <meshStandardMaterial color={palette.orange} roughness={0.85} />
         </mesh>
       ))}
     </>
@@ -152,6 +154,7 @@ export default function PotentialStartsScene({
   path: readonly FieldPoint[] | null
   compared: readonly FieldPoint[]
 }) {
+  const palette = useScenePalette()
   return (
     <ModelViewport
       name="세 장애물의 높이 지도"
@@ -172,10 +175,10 @@ export default function PotentialStartsScene({
       <Landscape />
       <mesh position={onSurface(startGoal, 0.28)}>
         <cylinderGeometry args={[0.025, 0.025, 0.56, 12]} />
-        <meshBasicMaterial color="#e0a800" />
+        <meshBasicMaterial color={palette.yellow} />
       </mesh>
-      <Path points={compared} color="#0b7a55" />
-      {path && <Path points={path} color="#d01c7a" />}
+      <Path points={compared} color={palette.green} />
+      {path && <Path points={path} color={palette.pink} />}
     </ModelViewport>
   )
 }

@@ -53,7 +53,14 @@ export default function FieldScan({
         role="img"
         aria-label={`회전각 ${f.degrees}°. 위치 (${fmt(f.x)}, ${fmt(f.y)}) m. 속도 (${fmt(f.vx)}, ${fmt(f.vy)}) m/s`}
       >
-        <rect x="4" y="6" width="312" height="266" rx="9" fill="#101d35" />
+        <rect
+          x="4"
+          y="6"
+          width="312"
+          height="266"
+          rx="9"
+          fill={camera ? "var(--mj-field-floor-bg)" : "var(--study-bg)"}
+        />
         {camera && (
           <>
             <defs>
@@ -68,7 +75,7 @@ export default function FieldScan({
                   <stop
                     key={i}
                     offset={i / 40}
-                    stopColor="#ffc266"
+                    stopColor="var(--mj-field-peak-bg)"
                     stopOpacity={n(0.9 * Math.exp(-((0.08 * i) ** 2) / 2))}
                   />
                 ))}
@@ -84,7 +91,14 @@ export default function FieldScan({
             />
           </>
         )}
-        <g fill="#edf5ff" fontSize="13">
+        <g
+          fill="var(--study-ink)"
+          fontSize="13"
+          paintOrder="stroke"
+          stroke="var(--study-bg)"
+          strokeWidth="3"
+          strokeLinejoin="round"
+        >
           <text x="16" y="29">
             {f.degrees}°
           </text>
@@ -100,19 +114,26 @@ export default function FieldScan({
           cy={cy}
           r={r}
           fill="none"
-          stroke="#9fb2c7"
+          stroke="var(--study-line)"
           strokeDasharray="3 4"
         />
-        <line x1={cx} y1={cy} x2={x} y2={y} stroke="#81b6ff" strokeWidth={5} />
-        <circle cx={cx} cy={cy} r={6} fill="white" />
-        <line {...dir.line} stroke="#4debd6" strokeWidth="4" />
-        <polygon points={dir.head} fill="#4debd6" />
+        <line
+          x1={cx}
+          y1={cy}
+          x2={x}
+          y2={y}
+          stroke="var(--study-blue)"
+          strokeWidth={5}
+        />
+        <circle cx={cx} cy={cy} r={6} fill="var(--study-ink)" />
+        <line {...dir.line} stroke="var(--study-cyan)" strokeWidth="4" />
+        <polygon points={dir.head} fill="var(--study-cyan)" />
         <circle
           cx={x}
           cy={y}
           r="7"
-          fill="#ffba55"
-          stroke="#152640"
+          fill="var(--study-orange)"
+          stroke="var(--study-bg)"
           strokeWidth="2"
         />
       </svg>

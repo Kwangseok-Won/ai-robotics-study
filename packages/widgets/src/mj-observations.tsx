@@ -15,8 +15,8 @@ import { svgNum } from "./svg-number"
 
 const px = (x: number) => svgNum(16 + 28 * x)
 const fmt = (x: number) => x.toFixed(2)
-const teal = "#08766b"
-const orange = "#ac4909"
+const teal = "var(--study-green)"
+const orange = "var(--study-orange)"
 
 const actual = { label: "실제 위치", unit: "m" }
 const estimated = { label: "추정 위치", unit: "m" }
@@ -94,14 +94,14 @@ function Corridor({ reading: r }: { reading: ReturnType<typeof observe> }) {
       viewBox="0 0 324 170"
       role="img"
       textAnchor="middle"
-      fill="#274b68"
+      fill="var(--study-ink)"
       fontSize="14"
       aria-label={`1초 뒤 로봇의 실제 위치 ${fmt(r.x)} m, 추정 위치 ${fmt(r.estimate)} m`}
     >
-      <rect width="324" height="170" rx="12" fill="white" />
+      <rect width="324" height="170" rx="12" fill="var(--study-bg)" />
       {Array.from({ length: 11 }, (_, i) => (
         <g key={i}>
-          <path d={`M${px(i)} 30V140`} stroke="#dce6ef" />
+          <path d={`M${px(i)} 30V140`} stroke="var(--study-grid)" />
           <text x={px(i)} y="158">
             {i}
           </text>
@@ -113,7 +113,11 @@ function Corridor({ reading: r }: { reading: ReturnType<typeof observe> }) {
       <text x="10" y="19" textAnchor="start">
         실제 위치
       </text>
-      <path d="M16 24V52 M16 52H296" stroke="#7890a5" strokeWidth="2" />
+      <path
+        d="M16 24V52 M16 52H296"
+        stroke="var(--study-line)"
+        strokeWidth="2"
+      />
       <path
         d={`M${px(source)} 39H${px(r.x)}`}
         stroke={teal}
@@ -130,22 +134,33 @@ function Corridor({ reading: r }: { reading: ReturnType<typeof observe> }) {
       {r.kind === "particles" && r.useWall && (
         <path
           d={`M16 46H${px(r.x)}`}
-          stroke="#1b55a0"
+          stroke="var(--study-blue)"
           strokeWidth="2"
           strokeDasharray="3 2"
         />
       )}
       <g transform={`translate(${px(r.x)} 42)`}>
-        <path d="M0 10V16M0 41V94" stroke="#2767c4" strokeDasharray="4 3" />
+        <path
+          d="M0 10V16M0 41V94"
+          stroke="var(--study-blue)"
+          strokeDasharray="4 3"
+        />
         <circle cx="-7" cy="6" r="4" />
         <circle cx="7" cy="6" r="4" />
-        <rect x="-12" y="-10" width="24" height="15" rx="4" fill="#2767c4" />
-        <circle cy="-3" r="3" fill="white" />
+        <rect
+          x="-12"
+          y="-10"
+          width="24"
+          height="15"
+          rx="4"
+          fill="var(--study-blue)"
+        />
+        <circle cy="-3" r="3" fill="var(--study-bg)" />
       </g>
       <text x="10" y="76" textAnchor="start" fill={orange}>
         {r.kind === "particles" ? "가중치와 평균" : "보정한 위치"}
       </text>
-      <path d="M16 136H296" stroke="#7890a5" />
+      <path d="M16 136H296" stroke="var(--study-line)" />
       {r.kind === "particles" &&
         r.result.weights.map((w, i) => {
           const h = svgNum(w * 50)
@@ -172,7 +187,7 @@ function Corridor({ reading: r }: { reading: ReturnType<typeof observe> }) {
           <text
             x={px(r.kf.predicted)}
             y="97"
-            stroke="white"
+            stroke="var(--study-bg)"
             strokeWidth="3"
             paintOrder="stroke"
           >
@@ -180,7 +195,7 @@ function Corridor({ reading: r }: { reading: ReturnType<typeof observe> }) {
           </text>
           <path
             d={`M${px(r.kf.predicted)} 102V136`}
-            stroke="#415a71"
+            stroke="var(--study-muted)"
             strokeWidth="3"
           />
         </g>
@@ -191,7 +206,7 @@ function Corridor({ reading: r }: { reading: ReturnType<typeof observe> }) {
         r="7"
         stroke={orange}
         strokeWidth="3"
-        fill="white"
+        fill="var(--study-bg)"
       />
     </svg>
   )

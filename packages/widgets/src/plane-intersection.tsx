@@ -10,10 +10,10 @@ type Case = "point" | "line" | "none"
 type Diagram = "oblique" | "slice"
 
 const colors = {
-  x: "#047266",
-  y: "#813eb0",
-  third: "#b5450f",
-  common: "#1654c3",
+  x: "var(--study-green)",
+  y: "var(--study-violet)",
+  third: "var(--study-orange)",
+  common: "var(--study-blue)",
 }
 const cases = [
   { value: "point", label: "한 점" },
@@ -97,7 +97,7 @@ function Oblique({ trace }: { trace: Segment | null }) {
       </g>
       <line
         {...svgLine(project(common, -1), project(common, 3))}
-        stroke="#fff"
+        stroke="var(--study-bg)"
         strokeWidth="7"
       />
       <line
@@ -119,8 +119,8 @@ function Slice({ trace, match }: { trace: Segment | null; match: boolean }) {
     <>
       <polygon
         points={svgPoints(box.map(top))}
-        stroke="#96a5b4"
-        fill={!trace && match ? colors.third : "#fff"}
+        stroke="var(--study-border)"
+        fill={!trace && match ? colors.third : "var(--study-bg)"}
         fillOpacity=".15"
       />
       {[0, 1, 2, 3, 4].map((i) => (
@@ -133,7 +133,7 @@ function Slice({ trace, match }: { trace: Segment | null; match: boolean }) {
               svgPoints([top([0, i + 1]), top([4, i + 1])])
             }
             fill="none"
-            stroke="#aab8c6"
+            stroke="var(--study-border)"
             strokeDasharray="3 3"
           />
           <text x={svgNum(top([i, 1])[0])} y="254">
@@ -222,7 +222,7 @@ export function PlaneIntersectionLab() {
           width: "100%",
           maxWidth: 435,
           margin: "0.7rem auto",
-          background: "#f4f8fd",
+          background: "var(--study-panel)",
           borderRadius: 10,
         }}
         role="img"
@@ -235,7 +235,7 @@ export function PlaneIntersectionLab() {
         }
         textAnchor="middle"
         fontSize={15}
-        fill="#17324c"
+        fill="var(--study-ink)"
       >
         <g fontWeight="600" fontSize="17">
           <text x="50" y="24" fill={colors.x}>
@@ -255,9 +255,9 @@ export function PlaneIntersectionLab() {
         )}
         <circle
           {...svgCircle(point, 8)}
-          stroke="#fff"
+          stroke="var(--study-bg)"
           strokeWidth="2"
-          fill={match ? "#12334e" : "#b32927"}
+          fill={match ? "var(--study-ink)" : "var(--study-red)"}
         />
         {!match && (
           <path
@@ -273,7 +273,7 @@ export function PlaneIntersectionLab() {
                 [point[0] + 3, point[1] - 3],
               ])
             }
-            stroke="#fff"
+            stroke="var(--study-bg)"
             strokeWidth="2"
           />
         )}

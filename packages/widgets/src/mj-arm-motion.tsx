@@ -39,7 +39,7 @@ const views: Record<
   },
   adjoint: {
     title: "회전이 멈췄다 반대로 돌면 두 속도는 어떻게 될까요?",
-    note: "위에서 본 강체입니다. 검은 점을 중심으로 반시계 방향 30°를 목표로 돕니다. 두 점의 위쪽 속도를 양수로 읽습니다.",
+    note: "위에서 본 강체입니다. 움직이지 않는 꼭짓점을 중심으로 반시계 방향 30°를 목표로 돕니다. 두 점의 위쪽 속도를 양수로 읽습니다.",
     columns: [
       { label: "S의 y 속도", unit: "m/s" },
       { label: "B의 y 속도", unit: "m/s" },
@@ -67,10 +67,10 @@ const views: Record<
   },
 }
 
-const blue = "#175dac",
-  orange = "#b73f08",
-  ink = "#1d3855",
-  green = "#007265"
+const blue = "var(--study-blue)",
+  orange = "var(--study-orange)",
+  ink = "var(--study-ink)",
+  green = "var(--study-green)"
 
 // Project the columns of the two grippers' rotation matrices onto the
 // same orthonormal viewing plane. The ends of the axes move with the body.
@@ -138,7 +138,7 @@ function Pose({
       <>
         <polygon
           points={svgPoints([[70, 188], left, right, [230, 188]])}
-          fill="#d8e9fa"
+          fill="var(--study-blue-soft)"
           stroke={blue}
           strokeWidth="2"
         />
@@ -171,13 +171,13 @@ function Pose({
         <path
           d="M150 157L42 103L258 81.4Z"
           fill="none"
-          stroke="#7189a2"
+          stroke="var(--study-line)"
           strokeDasharray="4 3"
         />
         <polygon
           points={svgPoints([[150, 157], a, b])}
           stroke={blue}
-          fill="#e1edf9"
+          fill="var(--study-blue-soft)"
           fillOpacity=".6"
           strokeWidth="2"
         />
@@ -209,7 +209,7 @@ function Pose({
     <>
       <line
         {...svgLine(pivot, goal)}
-        stroke="#7189a2"
+        stroke="var(--study-line)"
         strokeWidth="2"
         strokeDasharray="4 3"
       />

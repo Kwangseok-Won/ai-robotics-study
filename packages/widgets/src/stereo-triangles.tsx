@@ -524,16 +524,12 @@ export function StereoTriangles() {
       </div>
       <style jsx>{`
         .stereo {
-          --cam1: #2563eb;
-          --cam2: #ea580c;
-          --tri: #0d9488;
+          --cam1: var(--study-blue);
+          --cam2: var(--study-orange);
+          --tri: var(--study-cyan);
           display: grid;
           grid-template-columns: minmax(0, 1fr);
           gap: 0.75rem 1.25rem;
-        }
-        :global(.dark) .stereo,
-        :global([data-theme="dark"]) .stereo {
-          --cam1: #3b82f6;
         }
         @container (min-width: 640px) {
           .stereo {

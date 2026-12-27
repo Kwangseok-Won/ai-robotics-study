@@ -18,13 +18,13 @@ const paper = {
   maxWidth: 420,
   display: "block",
   margin: "0.6rem auto",
-  background: "#f5f9fd",
+  background: "var(--study-panel)",
   borderRadius: 10,
 }
-const ink = "#213750"
-const blue = "#1053ad"
-const rust = "#ab3900"
-const green = "#087266"
+const ink = "var(--study-ink)"
+const blue = "var(--study-blue)"
+const rust = "var(--study-orange)"
+const green = "var(--study-cyan)"
 const wiki =
   "https://en.wikibooks.org/w/index.php?title=Ordinary_Differential_Equations/Linear_Systems&oldid=4669133#Complex_Eigenvalues"
 type Spring = ReturnType<typeof springState>
@@ -68,7 +68,12 @@ function TimePlot({ state, at, time }: Model & { time: number }) {
           rx="5"
           fill={blue}
         />
-        <text x={svgNum(rail(state.x))} y="31" fill="white" fontSize="12">
+        <text
+          x={svgNum(rail(state.x))}
+          y="31"
+          fill="var(--study-bg)"
+          fontSize="12"
+        >
           2 kg
         </text>
         <line
@@ -90,7 +95,10 @@ function TimePlot({ state, at, time }: Model & { time: number }) {
         </text>
         {[-1, 0, 1].map((x) => (
           <g key={x}>
-            <line {...svgLine(point(0, x), point(10, x))} stroke="#b6c8db" />
+            <line
+              {...svgLine(point(0, x), point(10, x))}
+              stroke="var(--study-border)"
+            />
             <text x="15" y={point(0, x)[1] + 5}>
               {x}
             </text>
@@ -98,7 +106,10 @@ function TimePlot({ state, at, time }: Model & { time: number }) {
         ))}
         {[0, 2.5, 5, 7.5, 10].map((t) => (
           <g key={t}>
-            <line {...svgLine(point(t, -1), point(t, 1))} stroke="#d2dfea" />
+            <line
+              {...svgLine(point(t, -1), point(t, 1))}
+              stroke="var(--study-grid)"
+            />
             <text x={point(t, 0)[0]} y="243">
               {t}
             </text>
@@ -127,7 +138,7 @@ function TimePlot({ state, at, time }: Model & { time: number }) {
         <circle
           {...svgCircle(point(time, state.x), 5)}
           fill={rust}
-          stroke="white"
+          stroke="var(--study-bg)"
         />
       </g>
     </svg>
@@ -197,7 +208,11 @@ function PhasePlot({
       }
     >
       <g fontSize="14" fill={ink} textAnchor="middle">
-        <path d="M160 18V266 M42 142H278" stroke="#a0b4c9" fill="none" />
+        <path
+          d="M160 18V266 M42 142H278"
+          stroke="var(--study-border)"
+          fill="none"
+        />
         <text x="160" y="15">
           {normalized ? "Y" : "v (m/s)"}
         </text>
@@ -214,17 +229,17 @@ function PhasePlot({
             </text>
             <line
               {...svgLine(point(x, -1.5), point(x, 1.5))}
-              stroke="#cfdeeb"
+              stroke="var(--study-border)"
               strokeDasharray="2 4"
             />
             <line
               {...svgLine(point(-1.5, x), point(1.5, x))}
-              stroke="#cfdeeb"
+              stroke="var(--study-border)"
               strokeDasharray="2 4"
             />
           </g>
         ))}
-        <g color="#64788d">
+        <g color="var(--study-line)">
           {ticks.map((x) => (
             <g key={x}>
               {ticks.map((y) => {
@@ -250,7 +265,11 @@ function PhasePlot({
         <g color={rust}>
           <Direction x={px} y={py} dx={dx} dy={dy} length={26} />
         </g>
-        <circle {...svgCircle([px, py], 4.5)} fill={rust} stroke="white" />
+        <circle
+          {...svgCircle([px, py], 4.5)}
+          fill={rust}
+          stroke="var(--study-bg)"
+        />
       </g>
     </svg>
   )

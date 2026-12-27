@@ -27,10 +27,10 @@ export default function PxVelocity({ mj }: { mj: MainModule }) {
         viewBox="0 0 292 242"
         role="img"
         aria-label={`위에서 본 손끝의 궤적과 접선 방향 속도. ${status}`}
-        fill="#183956"
+        fill="var(--study-ink)"
         fontSize="13"
       >
-        <path d="M80 30V205H250" fill="none" stroke="#8195ac" />
+        <path d="M80 30V205H250" fill="none" stroke="var(--study-line)" />
         <text x="73" y="22">
           y
         </text>
@@ -43,24 +43,24 @@ export default function PxVelocity({ mj }: { mj: MainModule }) {
         <polyline
           points={svgPoints(frames.map(point))}
           fill="none"
-          stroke="#587992"
+          stroke="var(--study-muted)"
           strokeDasharray="4 3"
           strokeWidth="2"
         />
         <path
           d={`M80 205L${svgNum(x)} ${svgNum(y)}`}
-          stroke="#3268b7"
+          stroke="var(--study-blue)"
           strokeWidth="4"
         />
         <circle cx="80" cy="205" r="5" />
         <g
           transform={`translate(${svgNum(x)},${svgNum(y)}) rotate(${svgNum((Math.atan2(q.vx, q.vy) * 180) / Math.PI)})`}
-          fill="#b04319"
+          fill="var(--study-orange)"
         >
           <path d="M-2 0V-38H-7L0 -52L7 -38H2V0Z" />
           <circle r="5" />
         </g>
-        <text x="199" y="26" fill="#b04319">
+        <text x="199" y="26" fill="var(--study-orange)">
           손끝 속도
         </text>
       </svg>

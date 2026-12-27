@@ -181,9 +181,7 @@ export function polylineAttr(points: readonly Vec2[]): string {
 /* ------------------------------- Root figure ------------------------------- */
 
 /**
- * Root of every C-space widget. Colours are custom properties: the light values
- * first, the dark values for both sites' dark themes (Next.js class="dark",
- * Docusaurus data-theme="dark") after them. Text and guide lines mix currentColor.
+ * Root of each C-space widget. Keep a common palette for the figure and legend.
  */
 export function CSpaceFigure({
   label,
@@ -200,32 +198,33 @@ export function CSpaceFigure({
           --cs-border: color-mix(in srgb, currentColor 18%, transparent);
           --cs-muted: color-mix(in srgb, currentColor 72%, transparent);
           --cs-faint: color-mix(in srgb, currentColor 30%, transparent);
-          --cs-surface: color-mix(in srgb, currentColor 4%, transparent);
+          --cs-surface: var(--study-panel);
+          color: var(--study-ink);
           --cs-free: color-mix(in srgb, currentColor 7%, transparent);
           --cs-wall: color-mix(in srgb, currentColor 52%, transparent);
-          --cs-gap: #ffffff;
-          --cs-accent: #2563eb;
-          --cs-hit: #dc2626;
-          --cs-obst-0: #ea580c;
-          --cs-obst-1: #2563eb;
-          --cs-obst-2: #7c3aed;
-          --cs-comp-0: #a7f3d0;
-          --cs-comp-1: #fde68a;
-          --cs-comp-2: #fbcfe8;
-          --cs-comp-3: #bae6fd;
-          --cs-comp-4: #d9f99d;
-          --cs-seam-1: #be123c;
-          --cs-seam-2: #0f766e;
-          --cs-closed: #fcd34d;
-          --cs-open: #7dd3fc;
-          --cs-path: #be185d;
-          --cs-start: #15803d;
-          --cs-goal: #b91c1c;
-          --cs-heat-0: #f7fcf0;
-          --cs-heat-1: #bae4bc;
-          --cs-heat-2: #7bccc4;
-          --cs-heat-3: #2b8cbe;
-          --cs-heat-4: #084081;
+          --cs-gap: var(--study-bg);
+          --cs-accent: var(--study-accent);
+          --cs-hit: var(--study-red);
+          --cs-obst-0: var(--study-orange);
+          --cs-obst-1: var(--study-blue);
+          --cs-obst-2: var(--study-violet);
+          --cs-comp-0: var(--study-green-soft);
+          --cs-comp-1: var(--study-yellow-soft);
+          --cs-comp-2: var(--study-pink-soft);
+          --cs-comp-3: var(--study-blue-soft);
+          --cs-comp-4: var(--study-violet-soft);
+          --cs-seam-1: var(--study-red);
+          --cs-seam-2: var(--study-cyan);
+          --cs-closed: var(--study-yellow-soft);
+          --cs-open: var(--study-blue-soft);
+          --cs-path: var(--study-pink);
+          --cs-start: var(--study-green);
+          --cs-goal: var(--study-red);
+          --cs-heat-0: var(--study-heat-0);
+          --cs-heat-1: var(--study-heat-1);
+          --cs-heat-2: var(--study-heat-2);
+          --cs-heat-3: var(--study-heat-3);
+          --cs-heat-4: var(--study-heat-4);
           container-type: inline-size;
           margin: 1.5rem 0;
           padding: 1rem;
@@ -235,32 +234,6 @@ export function CSpaceFigure({
           font-size: 0.9rem;
           word-break: keep-all;
           overflow-wrap: anywhere;
-        }
-        :global(.dark) .cs-root,
-        :global([data-theme="dark"]) .cs-root {
-          --cs-gap: #18181b;
-          --cs-accent: #60a5fa;
-          --cs-hit: #f87171;
-          --cs-obst-0: #fb923c;
-          --cs-obst-1: #60a5fa;
-          --cs-obst-2: #a78bfa;
-          --cs-comp-0: #065f46;
-          --cs-comp-1: #92400e;
-          --cs-comp-2: #9d174d;
-          --cs-comp-3: #075985;
-          --cs-comp-4: #3f6212;
-          --cs-seam-1: #fb7185;
-          --cs-seam-2: #2dd4bf;
-          --cs-closed: #b45309;
-          --cs-open: #0369a1;
-          --cs-path: #f472b6;
-          --cs-start: #4ade80;
-          --cs-goal: #f87171;
-          --cs-heat-0: #0b1f33;
-          --cs-heat-1: #0c4a6e;
-          --cs-heat-2: #0e7490;
-          --cs-heat-3: #22d3ee;
-          --cs-heat-4: #a5f3fc;
         }
       `}</style>
     </figure>

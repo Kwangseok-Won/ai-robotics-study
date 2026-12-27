@@ -21,7 +21,7 @@ import { useMjModel, usePlayback } from "./mj-shared"
 import { formatValue } from "./sample-data"
 import { svgNum, svgPoints } from "./svg-number"
 
-const ink = "#183956"
+const ink = "var(--study-ink)"
 const speeds = [0.25, 0.5, 1]
 const FASTER = 5
 const SCALE = 96
@@ -35,8 +35,8 @@ const columns = [
   { label: "18번 길에서 꺾은", unit: "번", digits: 0 },
 ]
 const lanes = [
-  { name: "few", color: "#155ecc", top: 8 },
-  { name: "many", color: "#b55309", top: 16 + HEIGHT },
+  { name: "few", color: "var(--study-blue)", top: 8 },
+  { name: "many", color: "var(--study-orange)", top: 16 + HEIGHT },
 ] as const
 const seconds = (value: number) => `${formatValue(value, 1)}초`
 
@@ -68,8 +68,8 @@ function Floor({
         y={up}
         width={svgNum(2 * ROOM.x * SCALE)}
         height={svgNum(HEIGHT)}
-        fill="#f6f9fc"
-        stroke="#7f95aa"
+        fill="var(--study-panel)"
+        stroke="var(--study-line)"
         strokeWidth="3"
       />
       <path
@@ -81,14 +81,14 @@ function Floor({
             )
           )
           .join("")}
-        stroke="#d1dce6"
+        stroke="var(--study-grid)"
       />
       <rect
         x={svgNum(blockX)}
         y={svgNum(blockY)}
         width={svgNum(big)}
         height={svgNum(big)}
-        fill="#9aabbb"
+        fill="var(--study-line)"
       />
       <polygon
         points={svgPoints(spots.map(([a, b]) => at(a, b)))}
@@ -116,10 +116,10 @@ function Floor({
           height={2 * HALF * SCALE}
           rx="3"
           fill={color}
-          stroke="white"
+          stroke="var(--study-bg)"
           strokeWidth="2"
         />
-        <path d="M-3 -4L4 0L-3 4Z" fill="white" />
+        <path d="M-3 -4L4 0L-3 4Z" fill="var(--study-bg)" />
       </g>
       <text x="252" y={top + 20} fontWeight="700" fill={color}>
         {spots.length}번 꺾는 길

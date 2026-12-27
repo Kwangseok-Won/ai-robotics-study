@@ -1,13 +1,13 @@
 .root {
-  --panel-bg: #fff;
-  --selected-bg: #e6f1ff;
-  --accent-text: #134b8b;
-  --frame-border: #a0b6ce;
-  --root-bg: #f1f6fb;
-  --exact-bg: #ccefe7;
-  --exact-text: #006356;
-  --extra-bg: #ffefd8;
-  --extra-text: #914204;
+  --panel-bg: var(--study-bg);
+  --selected-bg: var(--study-soft);
+  --accent-text: var(--study-accent);
+  --frame-border: var(--study-border);
+  --root-bg: var(--study-panel);
+  --exact-bg: var(--study-green-soft);
+  --exact-text: var(--study-cyan);
+  --extra-bg: var(--study-orange-soft);
+  --extra-text: var(--study-orange);
   container-type: inline-size;
   margin: 1.25rem 0;
   padding: clamp(0.65rem, 2vw, 1rem);
@@ -18,18 +18,6 @@
   line-height: 1.5;
   font-variant-numeric: tabular-nums;
   word-break: keep-all;
-}
-:global(.dark) .root,
-:global([data-theme="dark"]) .root {
-  --panel-bg: #132436;
-  --selected-bg: #1b3551;
-  --accent-text: #95ccff;
-  --frame-border: #536882;
-  --root-bg: #101e30;
-  --exact-bg: #16403a;
-  --exact-text: #77ebd1;
-  --extra-bg: #462f1d;
-  --extra-text: #ffb781;
 }
 .root strong {
   text-wrap: balance;

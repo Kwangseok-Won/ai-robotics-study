@@ -17,10 +17,10 @@ import { useMjModel, usePlayback } from "./mj-shared"
 import { formatValue } from "./sample-data"
 import { svgCircle, svgLine, svgPoints } from "./svg-number"
 
-const blue = "#155ecc"
-const orange = "#b55309"
-const ink = "#183956"
-const grid = "#8aa3b8"
+const blue = "var(--study-blue)"
+const orange = "var(--study-orange)"
+const ink = "var(--study-ink)"
+const grid = "var(--study-line)"
 const DEG = Math.PI / 180
 const rates = [100, 1000] as const
 const rules: { value: StepRule; label: string }[] = [
@@ -79,7 +79,7 @@ function Picture({
       />
       <circle
         {...svgCircle(MID, 0.55 * UNIT)}
-        fill="#dbe7f1"
+        fill="var(--study-soft)"
         stroke={ink}
         strokeWidth="1.5"
       />
@@ -203,11 +203,11 @@ export default function GyroArrow({ mj }: { mj: MainModule }) {
           font-size: 0.88rem;
         }
         .real {
-          color: #b55309;
+          color: var(--study-orange);
           font-weight: 600;
         }
         .kept {
-          color: #155ecc;
+          color: var(--study-blue);
           font-weight: 600;
         }
         dl {

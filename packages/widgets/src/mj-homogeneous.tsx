@@ -9,8 +9,8 @@ import { svgCircle, svgLine, svgNum, svgPoints } from "./svg-number"
 
 const screen = (x: number, y: number) => [32 + x * 39, 186 - y * 39] as const
 const wrist = screen(3, 1)
-const blue = "#175dac"
-const orange = "#ae4313"
+const blue = "var(--study-blue)"
+const orange = "var(--study-orange)"
 
 export default function WristFrames({ mj }: { mj: MainModule }) {
   const sim = useMjModel(mj, wristXml)
@@ -33,13 +33,16 @@ export default function WristFrames({ mj }: { mj: MainModule }) {
         viewBox="0 0 300 216"
         role="img"
         aria-label={`월드 좌표계에서 손목을 중심으로 도는 도구의 원점 P와 표식 Q. ${status}`}
-        fill="#183956"
+        fill="var(--study-ink)"
         fontSize="13"
         textAnchor="middle"
       >
         {[0, 1, 2, 3, 4, 5, 6].map((n) => (
           <g key={n}>
-            <line {...svgLine(screen(n, 0), screen(n, 4))} stroke="#d2e0ef" />
+            <line
+              {...svgLine(screen(n, 0), screen(n, 4))}
+              stroke="var(--study-grid)"
+            />
             <text x={screen(n, 0)[0]} y="209">
               {n}
             </text>
@@ -47,7 +50,7 @@ export default function WristFrames({ mj }: { mj: MainModule }) {
               <>
                 <line
                   {...svgLine(screen(0, n), screen(6, n))}
-                  stroke="#d2e0ef"
+                  stroke="var(--study-grid)"
                 />
                 <text x="17" y={screen(0, n)[1] + 4}>
                   {n}
@@ -56,7 +59,7 @@ export default function WristFrames({ mj }: { mj: MainModule }) {
             )}
           </g>
         ))}
-        <path d="M32 22V186H276" fill="none" stroke="#8195ac" />
+        <path d="M32 22V186H276" fill="none" stroke="var(--study-line)" />
         <text x="32" y="15">
           y
         </text>
@@ -88,12 +91,12 @@ export default function WristFrames({ mj }: { mj: MainModule }) {
         <text x="113" y="151">
           손목 B
         </text>
-        <circle {...svgCircle(p, 10)} fill={blue} stroke="white" />
-        <circle {...svgCircle(q, 10)} fill={orange} stroke="white" />
-        <text x={svgNum(p[0])} y={svgNum(p[1] + 4)} fill="white">
+        <circle {...svgCircle(p, 10)} fill={blue} stroke="var(--study-bg)" />
+        <circle {...svgCircle(q, 10)} fill={orange} stroke="var(--study-bg)" />
+        <text x={svgNum(p[0])} y={svgNum(p[1] + 4)} fill="var(--study-bg)">
           P
         </text>
-        <text x={svgNum(q[0])} y={svgNum(q[1] + 4)} fill="white">
+        <text x={svgNum(q[0])} y={svgNum(q[1] + 4)} fill="var(--study-bg)">
           Q
         </text>
       </svg>

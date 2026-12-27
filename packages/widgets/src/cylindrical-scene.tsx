@@ -1,5 +1,6 @@
 "use client"
 
+import { useScenePalette } from "./use-scene-palette"
 import { memo, useMemo } from "react"
 import { DoubleSide, SRGBColorSpace } from "three"
 import { Grid, ModelViewport } from "./model-viewport"
@@ -12,9 +13,6 @@ type Coordinates = {
 }
 
 const turn = Math.PI / 2
-const teal = "#007e75"
-const violet = "#7540c9"
-const blue = "#1765c7"
 
 function Axis({
   label,
@@ -25,12 +23,13 @@ function Axis({
   color: string
   span: number
 }) {
+  const palette = useScenePalette()
   // Keep the axis letters facing the reader when the plot rotates.
   const image = useMemo(() => {
     const canvas = document.createElement("canvas")
     canvas.width = canvas.height = 96
     const ctx = canvas.getContext("2d")!
-    ctx.fillStyle = "#ffffff"
+    ctx.fillStyle = palette.bg
     ctx.beginPath()
     ctx.arc(48, 48, 47, 0, 2 * Math.PI)
     ctx.fill()
@@ -39,7 +38,7 @@ function Axis({
     ctx.font = "bold 78px sans-serif"
     ctx.fillText(label, 48, 65)
     return canvas
-  }, [color, label])
+  }, [color, label, palette.bg])
   return (
     <>
       <mesh>
@@ -64,6 +63,7 @@ function Axis({
 }
 
 const Frame = memo(function Frame() {
+  const palette = useScenePalette()
   const grid: number[] = []
   for (let i = -4; i <= 4; i++) {
     if (i === 0) continue
@@ -72,23 +72,24 @@ const Frame = memo(function Frame() {
   }
   return (
     <>
-      <Grid segments={grid} color="#b8cddd" />
+      <Grid segments={grid} color={palette.grid} />
       <group rotation-z={-turn}>
-        <Axis label="x" span={4.18} color="#b7414e" />
+        <Axis label="x" span={4.18} color={palette.red} />
       </group>
-      <Axis label="y" span={4.18} color="#287249" />
+      <Axis label="y" span={4.18} color={palette.green} />
       <group rotation-x={turn}>
-        <Axis label="z" span={3.4} color="#38588d" />
+        <Axis label="z" span={3.4} color={palette.blue} />
       </group>
       <mesh>
         <sphereGeometry args={[0.117, 16, 12]} />
-        <meshBasicMaterial color="#1c3349" />
+        <meshBasicMaterial color={palette.ink} />
       </mesh>
     </>
   )
 })
 
 function Surface({ surface, r, theta, z }: Coordinates) {
+  const palette = useScenePalette()
   if (surface === "none") return null
   if (surface === "theta") {
     // Only positive radii lie in this direction. The opposite half belongs to θ + π.
@@ -97,7 +98,7 @@ function Surface({ surface, r, theta, z }: Coordinates) {
         <mesh position-x={2} rotation-x={turn}>
           <planeGeometry args={[4, 6]} />
           <meshBasicMaterial
-            color={violet}
+            color={palette.violet}
             side={DoubleSide}
             transparent
             opacity={0.17}
@@ -105,7 +106,7 @@ function Surface({ surface, r, theta, z }: Coordinates) {
           />
         </mesh>
         <Grid
-          color={violet}
+          color={palette.violet}
           segments={[0, 0, 3, 4, 0, 3, 4, 0, 3, 4, 0, -3, 4, 0, -3, 0, 0, -3]}
         />
       </group>
@@ -117,7 +118,7 @@ function Surface({ surface, r, theta, z }: Coordinates) {
         <mesh>
           <circleGeometry args={[4, 96]} />
           <meshBasicMaterial
-            color={blue}
+            color={palette.blue}
             side={DoubleSide}
             transparent
             opacity={0.15}
@@ -126,7 +127,7 @@ function Surface({ surface, r, theta, z }: Coordinates) {
         </mesh>
         <mesh>
           <torusGeometry args={[4, 0.025, 8, 96]} />
-          <meshBasicMaterial color={blue} />
+          <meshBasicMaterial color={palette.blue} />
         </mesh>
       </group>
     )
@@ -136,7 +137,7 @@ function Surface({ surface, r, theta, z }: Coordinates) {
     return (
       <mesh rotation-x={turn}>
         <cylinderGeometry args={[0.055, 0.055, 6, 12]} />
-        <meshBasicMaterial color={teal} />
+        <meshBasicMaterial color={palette.cyan} />
       </mesh>
     )
   }
@@ -159,7 +160,7 @@ function Surface({ surface, r, theta, z }: Coordinates) {
       <mesh rotation-x={turn}>
         <cylinderGeometry args={[r, r, 6, 96, 1, true]} />
         <meshStandardMaterial
-          color="#3bbbaa"
+          color={palette.cyan}
           side={DoubleSide}
           transparent
           opacity={0.21}
@@ -169,15 +170,16 @@ function Surface({ surface, r, theta, z }: Coordinates) {
       {[-3, 3].map((height) => (
         <mesh key={height} position-z={height}>
           <torusGeometry args={[r, 0.022, 8, 96]} />
-          <meshBasicMaterial color={teal} />
+          <meshBasicMaterial color={palette.cyan} />
         </mesh>
       ))}
-      <Grid color="#6ab4ae" segments={generators} />
+      <Grid color={palette.cyan} segments={generators} />
     </>
   )
 }
 
 function Position({ r, theta, z }: Coordinates) {
+  const palette = useScenePalette()
   const arc = Math.min(r * 0.7, 1.35)
   const direction = Math.sign(theta)
   const dashes: number[] = []
@@ -195,43 +197,43 @@ function Position({ r, theta, z }: Coordinates) {
         <>
           <mesh rotation-z={Math.min(0, theta)}>
             <torusGeometry args={[arc, 0.049, 8, 80, Math.abs(theta)]} />
-            <meshBasicMaterial color={violet} />
+            <meshBasicMaterial color={palette.violet} />
           </mesh>
           {arc * Math.abs(theta) > 0.45 && (
             <group rotation-z={theta - (direction * 0.16) / arc}>
               <mesh position-x={arc} rotation-z={theta < 0 ? Math.PI : 0}>
                 <coneGeometry args={[0.13, 0.32, 12]} />
-                <meshBasicMaterial color={violet} />
+                <meshBasicMaterial color={palette.violet} />
               </mesh>
             </group>
           )}
         </>
       )}
       <group rotation-z={theta}>
-        {dashes.length > 0 && <Grid segments={dashes} color="#2c4056" />}
+        {dashes.length > 0 && <Grid segments={dashes} color={palette.muted} />}
         {r > 0 && (
           <mesh position-x={r / 2} rotation-z={-turn} scale-y={r}>
             <cylinderGeometry args={[0.07, 0.07, 1, 12]} />
-            <meshBasicMaterial color={teal} />
+            <meshBasicMaterial color={palette.cyan} />
           </mesh>
         )}
         <group position-x={r}>
           {r > 0 && z !== 0 && (
             <mesh>
               <sphereGeometry args={[0.14, 16, 12]} />
-              <meshBasicMaterial color={teal} />
+              <meshBasicMaterial color={palette.cyan} />
             </mesh>
           )}
           {z !== 0 && (
             <mesh position-z={z / 2} rotation-x={turn} scale-y={Math.abs(z)}>
               <cylinderGeometry args={[0.073, 0.073, 1, 12]} />
-              <meshBasicMaterial color={blue} />
+              <meshBasicMaterial color={palette.blue} />
             </mesh>
           )}
           <mesh position-z={z} renderOrder={2}>
             <sphereGeometry args={[0.235, 28, 20]} />
             <meshStandardMaterial
-              color="#ff6812"
+              color={palette.orange}
               emissive="#a52a00"
               emissiveIntensity={0.35}
               transparent

@@ -110,8 +110,8 @@ export function LqrSplit() {
       </div>
       <style jsx>{`
         .split {
-          --ink: #076960;
-          --line: #a94317;
+          --ink: var(--study-ink);
+          --line: var(--study-border);
           --stroke: color-mix(in srgb, currentColor 18%, transparent);
           border: 1px solid var(--stroke);
           border-radius: 14px;
@@ -120,11 +120,6 @@ export function LqrSplit() {
           line-height: 1.55;
           font-size: 0.94rem;
           font-variant-numeric: tabular-nums;
-        }
-        :global(.dark) .split,
-        :global([data-theme="dark"]) .split {
-          --ink: #60ddcb;
-          --line: #ffb187;
         }
         figcaption {
           font-size: 1.06rem;

@@ -348,13 +348,13 @@ export function KalmanFilter() {
       )}
       <style jsx>{`
         .kalman {
-          --paper: #fff;
-          --ink: #182d42;
-          --blue: #2056a9;
-          --green: #007464;
-          --amber: #a54a05;
-          --border: #c5d3df;
-          --tint: #f1f6fa;
+          --paper: var(--study-bg);
+          --ink: var(--study-ink);
+          --blue: var(--study-blue);
+          --green: var(--study-green);
+          --amber: var(--study-orange);
+          --border: var(--study-border);
+          --tint: var(--study-panel);
           container-type: inline-size;
           color: var(--ink);
           background: var(--paper);
@@ -365,16 +365,6 @@ export function KalmanFilter() {
           font-size: 0.94rem;
           line-height: 1.5;
           font-variant-numeric: tabular-nums;
-        }
-        :global(.dark) .kalman,
-        :global([data-theme="dark"]) .kalman {
-          --paper: #121e2e;
-          --ink: #e1eaf4;
-          --green: #66dfc7;
-          --amber: #ffb870;
-          --blue: #8dbfff;
-          --tint: #1c3045;
-          --border: #455a72;
         }
         .top,
         .controls span {

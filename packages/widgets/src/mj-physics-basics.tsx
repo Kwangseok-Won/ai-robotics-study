@@ -29,8 +29,13 @@ export default function Lab({ mj }: { mj: MainModule }) {
   if (!f) return null
   const gap = f.delayedX - f.x
   const lanes = [
-    { label: "바로 제동", x: f.x, v: f.v, color: "#53e4cd" },
-    { label: "0.5초 뒤 제동", x: f.delayedX, v: f.delayedV, color: "#ffbe60" },
+    { label: "바로 제동", x: f.x, v: f.v, color: "var(--study-cyan)" },
+    {
+      label: "0.5초 뒤 제동",
+      x: f.delayedX,
+      v: f.delayedV,
+      color: "var(--study-orange)",
+    },
   ]
   return (
     <>
@@ -65,15 +70,20 @@ export default function Lab({ mj }: { mj: MainModule }) {
         role="img"
         aria-label={`${fmt(f.time)}초에 바로 제동한 카트는 ${fmt(f.x)} m, 0.5초 뒤 제동한 카트는 ${fmt(f.delayedX)} m 이동했습니다.`}
       >
-        <rect width="328" height="200" rx="10" fill="#101d35" />
+        <rect width="328" height="200" rx="10" fill="var(--study-bg)" />
         {[0, 2, 4, 6, 8, 10].map((x) => (
           <g key={x} transform={`translate(${along(x)} 0)`}>
             <path
               d="M0 38V80 M0 117V159"
-              stroke="#7089ab"
+              stroke="var(--study-grid)"
               strokeDasharray="3 3"
             />
-            <text y="183" fill="#d8e8f9" fontSize="13" textAnchor="middle">
+            <text
+              y="183"
+              fill="var(--study-muted)"
+              fontSize="13"
+              textAnchor="middle"
+            >
               {x} m
             </text>
           </g>
@@ -86,7 +96,7 @@ export default function Lab({ mj }: { mj: MainModule }) {
             <text x="314" y="25" textAnchor="end" fontSize="13">
               {fmt(x, 2)} m · {fmt(v, 2)} m/s
             </text>
-            <path d="M24 68H304" stroke="#aebed3" />
+            <path d="M24 68H304" stroke="var(--study-muted)" />
             <line
               x1="24"
               y1="68"
@@ -97,7 +107,7 @@ export default function Lab({ mj }: { mj: MainModule }) {
             />
             <g transform={`translate(${along(x)} 68)`}>
               <rect x="-13" y="-21" width="26" height="16" rx="3" />
-              <path d="M0 -19V-7" stroke="#101d35" strokeWidth="2" />
+              <path d="M0 -19V-7" stroke="var(--study-bg)" strokeWidth="2" />
               <circle cx="-8" cy="-4" r="4" />
               <circle cx="8" cy="-4" r="4" />
             </g>

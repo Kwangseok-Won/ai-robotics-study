@@ -1,5 +1,6 @@
 "use client"
 
+import { useScenePalette } from "./use-scene-palette"
 import { memo } from "react"
 import { DoubleSide, type Vector3 } from "three"
 import { gate95, innovationDistance } from "@workspace/kinematics/mahalanobis"
@@ -15,7 +16,6 @@ import {
 const peak = 2.35
 const extent = 3.5
 const radius = 2.7
-const orange = "#ce5100"
 
 // Keep the mesh and the metre grid stable while the residual moves.
 const Bell = memo(function Bell({
@@ -29,6 +29,7 @@ const Bell = memo(function Bell({
   rho: number
   zoom: number
 }) {
+  const palette = useScenePalette()
   const complement = Math.sqrt((1 - rho) * (1 + rho))
   function point(d: number, turn: number): Vec3 {
     // Map whitened circles through L. Three.js is Y-up, so +y goes into the screen.
@@ -50,7 +51,7 @@ const Bell = memo(function Bell({
 
   return (
     <>
-      <Grid segments={grid} color="#c4d5e2" />
+      <Grid segments={grid} color={palette.grid} />
       <Grid
         segments={[-radius, 0, 0, radius, 0, 0, 0, 0, -radius, 0, 0, radius]}
       />
@@ -64,7 +65,7 @@ const Bell = memo(function Bell({
           ]}
         />
         <meshStandardMaterial
-          color="#51bcb4"
+          color={palette["cyan-soft"]}
           side={DoubleSide}
           transparent
           opacity={0.58}
@@ -73,7 +74,7 @@ const Bell = memo(function Bell({
       </mesh>
       <Curve
         points={samples((t) => point(Math.sqrt(gate95), t))}
-        color="#195db2"
+        color={palette.blue}
       />
     </>
   )
@@ -90,6 +91,7 @@ export default function MahalanobisSurface({
   rho: number
   scale: number
 }) {
+  const palette = useScenePalette()
   const { sx, sy, squared } = innovationDistance(x, y, rho, scale)
   const density = Math.exp(-squared / 2)
   const height = density * peak
@@ -122,11 +124,19 @@ export default function MahalanobisSurface({
         <group position={[x * zoom, 0, -y * zoom]}>
           <mesh position={[0, height / 2, 0]} scale-y={height} renderOrder={1}>
             <cylinderGeometry args={[0.032, 0.032, 1, 12]} />
-            <meshBasicMaterial color={orange} transparent depthTest={false} />
+            <meshBasicMaterial
+              color={palette.orange}
+              transparent
+              depthTest={false}
+            />
           </mesh>
           <mesh position={[0, height, 0]} renderOrder={2}>
             <sphereGeometry args={[0.115, 20, 16]} />
-            <meshBasicMaterial color={orange} transparent depthTest={false} />
+            <meshBasicMaterial
+              color={palette.orange}
+              transparent
+              depthTest={false}
+            />
           </mesh>
         </group>
       </group>

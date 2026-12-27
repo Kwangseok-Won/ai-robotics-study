@@ -148,8 +148,8 @@ export function JointGainLab() {
       )}
       <style jsx>{`
         section {
-          --gain-blue: #2971cc;
-          --gain-amber: #bf601b;
+          --gain-blue: var(--study-blue);
+          --gain-amber: var(--study-orange);
           padding: 1rem;
           border: 1px solid color-mix(in srgb, currentColor 24%, transparent);
           border-radius: 1rem;
@@ -177,8 +177,8 @@ export function JointGainLab() {
           cursor: pointer;
         }
         button[aria-pressed="true"] {
-          color: white;
-          background: #15579c;
+          color: var(--study-on-accent);
+          background: var(--study-blue);
           font-weight: 700;
         }
         button:disabled {

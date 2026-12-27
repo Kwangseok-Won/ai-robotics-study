@@ -18,11 +18,11 @@ import { useMjModel, usePlayback } from "./mj-shared"
 import { formatValue } from "./sample-data"
 import { svgCircle, svgLine, svgNum, svgPoints } from "./svg-number"
 
-const blue = "#155ecc"
-const orange = "#b55309"
-const ink = "#183956"
-const soft = "#445464"
-const grid = "#d1dce6"
+const blue = "var(--study-blue)"
+const orange = "var(--study-orange)"
+const ink = "var(--study-ink)"
+const soft = "var(--study-muted)"
+const grid = "var(--study-grid)"
 const SCALE = 66
 const columns = [
   { label: "시간", unit: "초", digits: 1 },

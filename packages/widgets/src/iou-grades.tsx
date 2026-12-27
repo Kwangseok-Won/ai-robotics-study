@@ -325,17 +325,13 @@ export function IouGrades() {
       </div>
       <style jsx>{`
         .iou {
-          --iou-truth: #2563eb;
-          --iou-predicted: #ea580c;
-          --iou-both: #0d9488;
+          --iou-truth: var(--study-blue);
+          --iou-predicted: var(--study-orange);
+          --iou-both: var(--study-cyan);
           display: grid;
           grid-template-columns: minmax(0, 1fr);
           grid-template-areas: "drawing" "side" "caption";
           gap: 0.75rem 1.25rem;
-        }
-        :global(.dark) .iou,
-        :global([data-theme="dark"]) .iou {
-          --iou-truth: #3b82f6;
         }
         @container (min-width: 640px) {
           .iou {

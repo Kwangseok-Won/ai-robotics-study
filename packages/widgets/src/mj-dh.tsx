@@ -31,14 +31,14 @@ export default function DhSensors({ mj }: { mj: MainModule }) {
         viewBox="0 0 300 182"
         role="img"
         aria-label={`x와 z로 읽는 표식의 반원 궤적. ${status}`}
-        fill="#183956"
+        fill="var(--study-ink)"
         fontSize="14"
         textAnchor="middle"
       >
         <path
           d="M28 25V132H276M28 40H261M150 40V132"
           fill="none"
-          stroke="#acc0db"
+          stroke="var(--study-grid)"
         />
         <text x="26" y="17">
           z
@@ -63,17 +63,17 @@ export default function DhSensors({ mj }: { mj: MainModule }) {
         <polyline
           points={svgPoints(frames.map((f) => screen(f.x, f.z)))}
           fill="none"
-          stroke="#3868a4"
+          stroke="var(--study-blue)"
           strokeWidth="2"
           strokeDasharray="5 3"
         />
-        <line {...svgLine(o, m)} stroke="#175dac" strokeWidth="4" />
-        <circle {...svgCircle(o, 11)} fill="#175dac" />
-        <text x={o[0]} y={o[1] + 5} fill="white">
+        <line {...svgLine(o, m)} stroke="var(--study-blue)" strokeWidth="4" />
+        <circle {...svgCircle(o, 11)} fill="var(--study-blue)" />
+        <text x={o[0]} y={o[1] + 5} fill="var(--study-bg)">
           O
         </text>
-        <circle {...svgCircle(m, 11)} fill="#ae4313" />
-        <text x={m[0]} y={m[1] + 5} fill="white">
+        <circle {...svgCircle(m, 11)} fill="var(--study-orange)" />
+        <text x={m[0]} y={m[1] + 5} fill="var(--study-bg)">
           M
         </text>
       </svg>
