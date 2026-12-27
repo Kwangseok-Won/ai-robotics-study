@@ -44,6 +44,8 @@ description: 손가락 두 개에 얹은 막대, 손가락으로 받친 물체, 
 
 붙기와 미끄러지기가 번갈아 나타나는 현상을 스틱슬립(stick-slip)이라고 합니다. 위키백과의 [Stick–slip phenomenon](https://en.wikipedia.org/w/index.php?title=Stick%E2%80%93slip_phenomenon&oldid=1355833669) 문서는 분필이 칠판에서 내는 소리와 농구화가 바닥에서 내는 소리를 예로 듭니다.
 
+<RobotSourceFigure id="slip" />
+
 ## 실습 2. 손가락을 빠르게 움직이기
 
 이번에는 물리 엔진(physics engine) Rapier가 막대의 움직임을 계산합니다. 물리 엔진은 시간을 짧게 토막 내고, 토막마다 물체가 받는 힘과 [속도](/lessons/physics-basics#velocity-acceleration)를 구합니다. 여기에서는 1초를 240토막으로 나눕니다. 막대의 질량은 0.2 kg이고 마찰 계수는 0.5입니다.

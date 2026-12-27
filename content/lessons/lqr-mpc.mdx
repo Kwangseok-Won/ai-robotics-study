@@ -1105,6 +1105,8 @@ $x=4$이면 $a=-2.4$, $b=-1.6$입니다. 두 입력 모두 3° 한도 안에 있
 예를 들어 한 번에 2°까지 움직일 수 있어도 명령을 한 번에 1°까지만 바꿀 수 있다면, 0°에서 바로 $-2°$를 명령할 수 없습니다.
 거꾸로 변화량을 정했다면 직전 명령부터 차례로 더하면 됩니다. 식 (28)의 두 번째 줄을 한 입력에 대해 쓰면 $u_{k+1}=u_{k-1}+\Delta u_k+\Delta u_{k+1}$입니다. 식 (31)은 이렇게 복원한 모든 명령을 검사하고 식 (32)는 첫 명령만 검사합니다.
 
+<ControlSourceFigure id="predict" />
+
 <RobotSourceFigure id="increment" />
 
 [같은 강의 자료 22쪽 예제 1](https://engineering.purdue.edu/~zak/Second_ed/MPC_handout.pdf#page=22)에서는 출력 $y$를 0에서 1로 올려 유지하려고 합니다. 입력을 바꿔도 출력은 서서히 따라옵니다. 식 (38)의 두 상태를 $s_1,s_2$로 쓰면 그 이유를 볼 수 있습니다.
@@ -2318,6 +2320,8 @@ $$
 MIT Cheetah 3의 제어기는 어느 발이 언제 땅에 닿을지 미리 정한 뒤, **땅에 닿는 동안 각 발이 받을 힘**을 계획합니다. 공중에 있는 발은 다음 착지점으로 옮깁니다. [Di Carlo 외, 저자 공개본 2쪽 그림 2](https://www.researchgate.net/profile/Patrick-Wensing/publication/330591547_Dynamic_Locomotion_in_the_MIT_Cheetah_3_Through_Convex_Model-Predictive_Control/links/5e422789458515072d91a9c8/Dynamic-Locomotion-in-the-MIT-Cheetah-3-Through-Convex-Model-Predictive-Control.pdf#page=2)에서 두 경로를 볼 수 있습니다.
 
 <TextbookFigure number="cheetah-2" />
+
+<ControlSourceFigure id="bodyAxes" />
 
 **먼저 실험해 보세요.** 수직 속도가 0인 상태에서 출발합니다. 40 ms 뒤와 80 ms 뒤의 수직 속도를 모두 0에 가깝게 만드는 것이 목표입니다. 위쪽이 양의 방향입니다. 두 발을 고르면 왼쪽 앞발과 오른쪽 뒷발이 힘을 똑같이 나눕니다.
 

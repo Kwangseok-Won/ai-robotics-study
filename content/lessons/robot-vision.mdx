@@ -350,6 +350,8 @@ $$
 따라서 $C=p_{sc}$이고 $p_{cs}=-R_{cs}C$입니다.
 영문 위키백과의 [Camera resectioning](https://en.wikipedia.org/w/index.php?title=Camera_resectioning&oldid=1370686483) 문서는 $p_{cs}$에 해당하는 $T$를 카메라의 위치로 잘못 아는 경우가 많다고 적습니다.
 
+<RobotSourceFigure id="extrinsic" />
+
 $P$에 0이 아닌 수를 곱해도 같은 픽셀이 나옵니다.
 그래서 영문 위키백과의 [Camera matrix](https://en.wikipedia.org/w/index.php?title=Camera_matrix&oldid=1308050758) 문서는 성분이 12개인 $P$의 자유도(degrees of freedom)를 11로 셉니다.
 $K$의 다섯 값($f_x$, $f_y$, $s$, $c_x$, $c_y$)과 자세의 여섯 값을 더한 수와 같습니다.
@@ -642,6 +644,8 @@ z_c = \frac{f b}{u_1 - u_2} = \frac{500 \times 0.5}{125} = 2\ \text{m}
 $$
 
 **식 읽기** 초점거리와 두 카메라 사이 거리를 곱하고 좌우 영상의 화소 차로 나눕니다. 화소 단위가 약분되어 m가 남습니다.
+
+<RobotSourceFigure id="matches" />
 
 아래 그림은 두 카메라를 위에서 본 모습이고 점 X는 앞 절의 꼭짓점입니다.
 카메라 2의 광선을 카메라 1로 평행하게 옮기면 카메라 1과 이미지 평면 사이에 진한 삼각형이 생깁니다.
@@ -1101,6 +1105,10 @@ Eight-point algorithm의 $X_L,X_R$은 같은 점을 왼쪽과 오른쪽 카메�
 Deep Learning 교재는 카메라 기하를 다루지 않습니다.
 이미지에서 점을 찾는 단계는 9장(웹판 326\~366쪽, 2017년 PDF 330\~372쪽)의 컨볼루션 신경망(convolutional network)과 이어집니다.
 9.1절(웹판 328쪽, 2017년 PDF 332쪽)은 컨볼루션(convolution)의 출력을 피처 맵(feature map)이라고 부릅니다.
+
+가로로 나란한 다섯 칸에서 밝기 차이를 찾는 예로 보겠습니다. 아래 첫 계산에서 옆 칸 값에서 현재 칸 값을 빼면 $2,-1,-2,4$가 됩니다. 이 네 값을 위치에 맞게 늘어놓은 줄이 피처 맵입니다.
+
+<TextbookFigure number="dl-9.7" />
 
 ## 출처
 

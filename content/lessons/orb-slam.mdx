@@ -101,6 +101,12 @@ $$
 
 모델 선택은 첫 단계입니다. 계산한 점들이 두 카메라 앞에 있는지, [두 시선의 각도](/lessons/triangulation#two-bearings-distance)가 충분한지, 다시 사진에 찍어 보았을 때 잘 맞는지 검사합니다. 여러 자세가 비슷하게 맞으면 다음 사진을 기다립니다. 위 비율은 초기화의 성공 [확률](/lessons/probability-basics#distribution)을 뜻하지 않습니다.
 
+논문 그림 3의 NewCollege 예에서 PTAM과 LSD-SLAM은 처음 선택한 사진으로 점들이 한 평면에 잘못 모인 지도를 만들었습니다. ORB-SLAM은 시차가 더 벌어지기를 기다렸다가 $F$로 시작했습니다. PTAM도 첫 사진 쌍을 다르게 고르면 성공할 수 있었다고 저자들은 덧붙입니다.
+
+아래에서는 초점거리 400픽셀인 카메라를 오른쪽으로만 움직입니다. 앞의 시차 식에서 $b$에 이동량을 넣습니다. 1 cm 이동하면 깊이 2 m인 표식은 $400\times0.01/2=2$픽셀, 4 m인 표식은 1픽셀 밀립니다. 1픽셀만 잘못 짚어도 같은 깊이로 보일 수 있습니다. **12 cm 이동**으로 바꾸면 그 차이가 얼마나 벌어지나요?
+
+<NavSourceFigure id="parallax" />
+
 ## 실습 4. 지도의 점을 사진에 다시 찍어 보기
 
 첫 지도가 생긴 뒤에는 새 사진이 올 때마다 카메라 자세(pose)를 구합니다. 자세는 위치와 방향을 합친 말입니다. [첫 논문 부록 식 (5)부터 (7)](https://courses.cs.washington.edu/courses/csep576/21au/resources/ORB-SLAM_A_Versatile_and_Accurate_Monocular_SLAM_System.pdf#page=15)에서는 지도에 저장한 점이 지금 사진의 어디에 보여야 하는지 계산합니다. 이 작업을 **재투영**(reprojection)이라고 합니다.
@@ -134,6 +140,10 @@ $$
 
 <NavSourceFigure id="threads" />
 
+[ORB-SLAM2의 그림 2](https://arxiv.org/pdf/1610.06475#page=4)에서는 추적을 시작할 때 입력을 먼저 정리합니다. **RGB-D**를 누르세요. 깊이 영상이 있다면 시차 식으로 오른쪽 영상에서 보일 가로 위치를 계산할 수 있습니다. 루프를 닫으면 모든 키프레임과 지도점을 함께 다듬는 전체 번들 조정을 별도 작업으로 돌릴 수 있습니다.
+
+<NavSourceFigure id="adjustment" />
+
 어떤 두 키프레임이 같은 지도점을 많이 봤다면 서로 이웃으로 묶기 좋습니다. 이런 관계를 선으로 그리면 공동 관측 그래프(covisibility graph)가 됩니다. 바로 전 사진보다 **지난 바퀴에 같은 쪽에서 선반을 찍은 사진**이 더 많은 점을 공유할 수도 있습니다. [지역 지도 작성 VI-D절](https://courses.cs.washington.edu/courses/csep576/21au/resources/ORB-SLAM_A_Versatile_and_Accurate_Monocular_SLAM_System.pdf#page=8)에서는 이렇게 찾은 이웃의 카메라 자세와 점의 위치를 함께 조정합니다. 여러 사진의 재투영 오차를 함께 줄이는 계산을 번들 조정(bundle adjustment, BA)이라고 합니다.
 
 [첫 논문 III-D절](https://courses.cs.washington.edu/courses/csep576/21au/resources/ORB-SLAM_A_Versatile_and_Accurate_Monocular_SLAM_System.pdf#page=5)은 같은 지도점을 15개 이상 본 키프레임끼리 선으로 잇습니다. 아래 그림에서는 공유한 점이 많을수록 선이 굵습니다.
@@ -162,6 +172,10 @@ $$
 [첫 논문 III-D절](https://courses.cs.washington.edu/courses/csep576/21au/resources/ORB-SLAM_A_Versatile_and_Accurate_Monocular_SLAM_System.pdf#page=5)의 Essential Graph는 키프레임을 모두 잇는 신장 트리(spanning tree)에 강한 공동 관측 관계와 루프 연결을 더합니다. 강한 관계를 고르는 기준은 공유점 100개입니다. 아래에서 **공동 관측**을 누른 뒤 **루프 보정**으로 바꾸세요. B와 D는 17개를 공유하지만 트리에 속하지 않아 연결이 빠집니다. A와 C는 120개를 공유하므로 남습니다.
 
 <NavSourceFigure id="essential" />
+
+논문 그림 5에서 같은 장소를 두 번 지난 궤적이 보정 뒤에 이어집니다. 그러면 현재 위치를 추적할 때 루프 양쪽에서 본 지도점을 함께 쓸 수 있습니다. 아래 **보정 전**에서는 출발점과 복귀점이 두 곳으로 벌어져 있습니다. **보정 후**를 누르고 점선에서 실선으로 옮겨 가는 화살표를 따라가 보세요. 돌아온 점에 가까울수록 더 많이 옮깁니다.
+
+<NavSourceFigure id="closeLoop" />
 
 ### 버전에 따라 무엇이 달라질까요?
 

@@ -169,6 +169,10 @@ $$
 
 여기서는 [혼합 편미분의 아래첨자 순서](https://en.wikipedia.org/w/index.php?title=Partial_derivative&oldid=1392368002#Higher_order_partial_derivatives)에 따라 $B_{xy}$를 $B_x$에서 다시 $y$로 미분한 값으로 씁니다. [하버드 9.3절부터 9.5절까지](https://abel.math.harvard.edu/~knill/teaching/summer2024/handouts/lecture09.pdf#page=1)의 정리처럼 두 혼합 편미분이 주변에서 연속이면 순서를 바꿔도 같습니다. 이 봉우리는 그 조건을 만족합니다.
 
+한 칸 간격으로 잰 값 네 개에서 이 관계를 확인해 봅니다. 가로 차를 먼저 구하면 위쪽은 $8-3=5$이고 아래쪽은 $2-1=1$입니다. 위쪽에서 아래쪽을 빼면 4입니다. 이번에는 주황 화살표를 따라 세로 차를 먼저 구하고 오른쪽에서 왼쪽을 빼 보세요.
+
+<MathSourceFigure id="mixed-difference" />
+
 [Deep Learning 웹판 85쪽](https://www.deeplearningbook.org/contents/numerical.html#pf8)(2017년 PDF 87쪽)의 식 (4.6)은 이 값들을 [헤시안(Hessian matrix)](https://en.wikipedia.org/w/index.php?title=Hessian_matrix&oldid=1389209328#Definitions_and_properties)에 담습니다. $x_1=x$, $x_2=y$이고 $i,j$는 행과 열 번호입니다.
 
 $$

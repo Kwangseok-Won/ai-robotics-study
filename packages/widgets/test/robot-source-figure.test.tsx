@@ -40,3 +40,24 @@ it("compares all five projected radii at 60 degrees and the half-angle intercept
   expect(half).toContain("0.577")
   expect(half).toContain('type="range"')
 })
+it("plots gyro drift, alternating accelerometer readings and the recursive 3:1 blend", () => {
+  const html = renderToStaticMarkup(<RobotSourceFigure id="drift" />)
+  const series = Array.from(
+    html.matchAll(/<path d="M35 122 L([^"]+)"/g),
+    (match) =>
+      match[1]!.split(" L").map((pair) => {
+        // Invert the displayed axis scales (21 units/second and 14 units/degree).
+        const [x, y] = pair.split(" ").map(Number)
+        return [(x! - 35) / 21, (122 - y!) / 14]
+      })
+  )
+  expect(series).toHaveLength(3)
+  let angle = 0
+  for (let t = 1; t <= 12; t++) {
+    const reading = t % 2 ? 2 : -2
+    angle = (3 * (angle + 0.5) + reading) / 4
+    expect(series[0]![t - 1]).toEqual([t, t * 0.5])
+    expect(series[1]![t - 1]).toEqual([t, reading])
+    expect(series[2]![t - 1]![1]).toBeCloseTo(angle, 5)
+  }
+})

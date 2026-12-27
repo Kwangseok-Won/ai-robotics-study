@@ -53,6 +53,8 @@ description: 강에 박은 말뚝과 떠내려가는 로봇의 기록을 비교�
 
 2022년 11월에는 떠다니는 부표 약 1300개가 전 세계 바다에서 위치와 수온을 보내고 있었습니다([Price의 글 28\~29쪽](https://ocw.mit.edu/courses/res-12-001-topics-in-fluid-dynamics-fall-2024/mitres_12_001_f24_essay1_pt1.pdf#page=28)). 약 3초짜리 [해류 계산 동영상](https://www2.whoi.edu/staff/jprice/wp-content/uploads/sites/199/2022/06/basinmovie.mp4)은 같은 바다를 두 방법으로 차례로 보여 줍니다. 자리를 지키는 검은 화살표가 먼저 나오고, 떠다니는 초록 점이 이어지고, 마지막에 둘이 겹칩니다.
 
+<ControlSourceFigure id="drifter" />
+
 <ControlSourceFigure id="drifters" />
 
 두 기록은 표의 열부터 다릅니다. [NOAA의 부표 자료 형식](https://www.ndbc.noaa.gov/faq/measdes.shtml)을 보면 묶어 둔 부표의 기록에는 위치가 없습니다. 떠다니는 부표의 기록에는 줄마다 위도(`LAT`)와 경도(`LON`)가 있습니다. 무인 수상정(uncrewed surface vehicle)도 이 형식을 씁니다. 움직이는 로봇의 센서값을 저장할 때도 시각과 위치를 함께 적어야 합니다. 위치가 없으면 값이 시간 때문에 변했는지, 자리가 바뀌어서 변했는지 나중에 구별하지 못합니다.

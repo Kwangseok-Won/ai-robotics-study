@@ -17,19 +17,31 @@ import {
   warpRadius,
 } from "../src/nav-source-geometry"
 
+import { fits, visits, covarianceFrames } from "../src/nav-comparisons"
+
 const examples = {
-  autoware: ["pursuit", "bicycle"],
-  chomp: ["projection"],
-  "eulerian-path": ["bridges", "cells", "encoder", "cube"],
-  "grid-search-heuristics": ["route"],
-  "harmonic-potential": ["world", "walk"],
+  "reward-design": ["quarterTurn"],
+  "ml-basics": ["capacity"],
+  "probability-basics": ["normal"],
+  autoware: ["planning", "pursuit", "bicycle"],
+  chomp: ["signed", "projection"],
+  "eulerian-path": ["tiles", "bridges", "cells", "encoder", "cube"],
+  "grid-search-heuristics": ["lowerBound", "route"],
+  "harmonic-potential": ["circuit", "world", "walk"],
   "kalman-filter": ["chain", "slope"],
   opennav: ["voxels"],
-  "orb-slam": ["depth", "threads", "essential"],
-  "particle-filter": ["corridor"],
+  "orb-slam": [
+    "adjustment",
+    "parallax",
+    "closeLoop",
+    "depth",
+    "threads",
+    "essential",
+  ],
+  "particle-filter": ["wheel", "corridor"],
   "ros2-names": ["endpoints"],
-  slam: ["again"],
-  "virtual-potential-fields": ["balance"],
+  slam: ["matrix", "again"],
+  "virtual-potential-fields": ["escape", "balance"],
 }
 
 it("keeps each navigation example next to its lesson and server-renders the source", () => {
@@ -156,5 +168,33 @@ it("retains the strict stereo threshold and propagates uncertainty to both hidde
   ])
   expect(secondLook(0.25).map((r) => r.after)).toEqual([
     0.25, 0.1875, 0.4375, 0.4375,
+  ])
+})
+
+it("checks how much each interpolant misses between identical training samples", () => {
+  expect(fits[0]!.training).toBeCloseTo(2 / 9)
+  expect(fits.slice(1).map((m) => m.training)).toEqual([0, 0])
+  expect(fits[0]!.check).toBeCloseTo((2 / 3 - 0.25) ** 2)
+  expect(fits[1]!.check).toBe(0)
+  expect(fits[2]!.check).toBe(0.375 ** 2)
+  expect(fits[2]!.predict(0.5)).toBe(0.625)
+})
+
+it("walks only between adjacent subcells after excluding the entire corner tile", () => {
+  expect(new Set(visits.map(String)).size).toBe(12)
+  visits.forEach(([x, y], i) => {
+    const [u, v] = visits[(i + 1) % visits.length]!
+    expect(Math.abs(x - u) + Math.abs(y - v)).toBe(1)
+    expect(x < 2 || y >= 2).toBe(true)
+  })
+})
+
+it("propagates one observation into both unobserved covariance entries", () => {
+  const [before, after] = covarianceFrames
+  expect(before![2]).toEqual([0.25, 0, 0.5])
+  expect(after).toEqual([
+    [0.25, 0.125, 0.125],
+    [0.125, 0.1875, 0.0625],
+    [0.125, 0.0625, 0.4375],
   ])
 })

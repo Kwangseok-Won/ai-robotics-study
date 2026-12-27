@@ -37,6 +37,10 @@ description: Autoware에서 센서 데이터가 앞바퀴 각도가 되기까지
 
 2.0.0에는 [신경망이 궤적을 만드는 구조](https://docs.autoware.org/main/design/autoware-architecture-v2/)도 들어 있습니다. 기본 설정은 표의 방법으로 계획합니다.
 
+2.0.0에서는 실행할 때 궤적을 만드는 방법을 하나 고릅니다. **확산 모델**을 누르세요. 신경망이 여러 후보를 내도 첫 후보만 검증 단계로 들어갑니다. [선택기 설계안](https://docs.autoware.org/main/design/autoware-architecture-v2/#the-generator-selector-architecture)은 여러 생성기가 낸 후보 중 안전 조건에 맞는 것끼리 순위를 매깁니다. 2.0.0에서는 이 선택기를 아직 실행하지 않습니다.
+
+<NavSourceFigure id="planning" />
+
 ## 실습 2. 앞쪽의 한 점을 지나는 원 그리기
 
 Autoware에서는 조향 방법으로 [MPC](/lessons/lqr-mpc#prediction-horizon)(model predictive control)와 Pure Pursuit 중 하나를 고릅니다. 기본값인 MPC는 앞으로 몇 초 동안의 움직임을 모델로 예측해 명령을 고릅니다. 이 수업에서는 식 하나로 각도를 구하는 Pure Pursuit를 계산합니다. 경로 위에서 조금 앞에 있는 점을 목표점으로 정하고 차가 그 점을 쫓아가게 하는 방법입니다.
