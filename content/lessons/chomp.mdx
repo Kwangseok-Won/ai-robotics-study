@@ -381,7 +381,7 @@ $$
 
 ## MuJoCo로 고친 경로 따라가기
 
-지금까지는 로봇이 경로의 점을 정확히 지난다고 계산했습니다. 실제 팔은 모터의 힘으로 경로를 뒤쫓습니다. 길이 1 m인 링크 두 개로 된 팔이 팔뚝을 접으면서 기둥 옆을 지나게 합니다. CHOMP가 고친 경로를 명령으로 보내고 MuJoCo에서 팔과 기둥 사이를 다시 잽니다.
+지금까지는 로봇이 경로의 점을 정확히 지난다고 계산했습니다. 실제 팔은 모터의 힘으로 경로를 뒤쫓습니다. 길이 1 m인 링크 두 개로 된 팔이 팔뚝을 접으면서 기둥 옆을 지나게 합니다. CHOMP가 고친 경로를 명령으로 보내고 MuJoCo에서 팔과 기둥 사이를 다시 잽니다. 손끝 위치를 구할 때는 [두 링크의 변환을 이어서](/lessons/homogeneous-transforms#compose) 팔꿈치와 손끝을 기둥과 같은 기준으로 읽습니다.
 
 1. **MuJoCo 불러오기**를 누르고 **재생**을 누릅니다. 다섯 번 고친 경로를 1초에 지나갑니다. 계획한 여유는 1.4 cm인데 팔은 0.80초에 기둥을 스칩니다.
 2. **움직이는 시간**을 **4초**로 바꿉니다. 경로는 그대로인데 이번에는 닿지 않습니다. 잰 여유는 0.9 cm입니다.
@@ -436,6 +436,8 @@ RViz2 창에 Panda 팔이 나타납니다. 창 왼쪽 아래의 **MotionPlanning
 ```bash
 docker exec panda /ros_entrypoint.sh ros2 topic pub --once /collision_object moveit_msgs/msg/CollisionObject "{header: {frame_id: panda_link0}, id: pole, operation: 0, primitives: [{type: 3, dimensions: [1.2, 0.04]}], primitive_poses: [{position: {x: 0.30, y: 0.0, z: 0.6}, orientation: {w: 1.0}}]}"
 ```
+
+`position`의 $(0.30,0,0.6)$ m는 `panda_link0` 기준으로 본 기둥 중심입니다. 이 세 수가 [동차변환행렬의 이동 열](/lessons/homogeneous-transforms#se3)에 들어갑니다. `orientation`의 `w: 1.0`은 나머지 세 성분이 0인 [단위 쿼터니언](/lessons/tf-frames#tf-quaternion)으로, 기둥 축이 받침의 위쪽 축과 나란합니다.
 
 1. RViz2에 초록색 기둥이 나타납니다.
 2. **Joints** 탭에서 `panda_joint1`을 약 $57°$로 옮깁니다.

@@ -15,6 +15,11 @@ import { fisheye } from "./spatial-fisheye"
 import { reward } from "./spatial-reward"
 import { rollout } from "./spatial-rollout"
 import { manipulation } from "./spatial-manipulation"
+import { adjointExperiment } from "./spatial-adjoint"
+import { dhExperiment } from "./spatial-dh"
+import { handEyeExperiment } from "./spatial-hand-eye"
+import { projectiveExperiment } from "./spatial-projective"
+import { tfExperiment } from "./spatial-tf"
 import { frameExperiment } from "./spatial-frame-actions"
 import { px100Experiment } from "./spatial-px100"
 import { triangles } from "./spatial-triangles"
@@ -71,6 +76,11 @@ const experiments = {
   "mppi-rollout": rollout,
   "ros2-names": names,
   manipulation,
+  adjoint: adjointExperiment,
+  "denavit-hartenberg": dhExperiment,
+  "hand-eye-calibration": handEyeExperiment,
+  "projective-transforms": projectiveExperiment,
+  "tf-frames": tfExperiment,
   "homogeneous-transforms": frameExperiment,
   "modern-robotics-course": px100Experiment,
   trigonometry: triangles,

@@ -260,6 +260,8 @@ $$
 
 ### MuJoCo에서 RPP 팔 움직이기
 
+회전판에 레일이 붙어 있습니다. 판을 $90^\circ$ 돌린 뒤 레일을 따라 2 m 가면 월드의 $+y$ 쪽으로 2 m 갑니다. [동차변환행렬의 오른쪽 곱](/lessons/homogeneous-transforms#left-right)으로 직동 joint의 이동을 붙이는 경우입니다. 마지막 수직 이동은 높이만 바꿉니다.
+
 [MuJoCo WebAssembly](/lessons/mujoco-wasm)가 각 자세에서 팔 끝의 위치와 순간 속도를 계산합니다.
 두 직동 joint의 속도는 0이고 회전 속도는 초당 $30^\circ$입니다. **30° 더 돌리기**는 다음 자세를 지정합니다. 가속하거나 물체에 닿는 과정은 생략합니다.
 

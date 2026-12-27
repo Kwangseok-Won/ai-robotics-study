@@ -23,7 +23,7 @@ description: AI 로보틱스 학습 노트의 구성과 읽는 방법을 안내�
 
 - [수학 기초](/lessons/math-basics)에서 **센서가 본 앞과 왼쪽을 지도에 어떻게 옮길까요?** 두 화살표를 더하고 내적과 행렬 곱으로 같은 답을 확인합니다.
 - [삼각함수 입문](/lessons/trigonometry#right-triangle)에서 팔 끝의 좌표를 읽고 사인, 코사인, 탄젠트 법칙으로 삼각형을 풉니다. 같은 길이와 각도에서 답이 두 개 나오는 경우도 확인합니다.
-- [동차변환행렬 입문](/lessons/homogeneous-transforms#why-homogeneous)에서 점의 좌표와 변위의 끝에 각각 1과 0을 붙이는 이유를 확인합니다.
+- [동차변환행렬 입문](/lessons/homogeneous-transforms#why-homogeneous)에서 [점과 변위에 각각 1과 0을 붙이는 이유](/lessons/homogeneous-transforms#point-vector)를 확인합니다. [팔, 카메라, TF, 힘의 문제](/lessons/homogeneous-transforms#frame-problems)에서 상황에 맞는 실습을 고를 수 있습니다.
 - [Modern Robotics 강의와 실습 순서](/lessons/modern-robotics-course#course-map)를 따라가며 PincherX-100의 네 joint를 조작합니다. 손끝의 위치, 방향과 속도를 구한 뒤 반대로 물체를 향해 얼마나 돌아야 하는지 계산합니다.
 - [선형대수학 입문](/lessons/linear-algebra#linear-combination)에서 두 방향으로 얼마씩 움직일지 바꾸고, 세 번째 명령을 추가하면 갈 수 있는 곳이 늘어나는지 확인합니다.
 - [선형대수 기초](/lessons/linear-basics#linear-system)에서 **센서가 두 개인데도 왜 위치를 모를까요?** 축을 돌려 두 측정값에서 어느 좌표를 복원할 수 있는지 확인합니다.
@@ -123,7 +123,7 @@ $$
 
 휴대폰에서도 **Python 코드**를 펼치고 **실행**을 누르면 바로 계산할 수 있습니다. [구면좌표 수업](/lessons/spherical-coordinates#python)에서 먼저 팔 끝의 속력을 확인하세요. **편집**을 누르고 `phi_deg`를 30에서 90으로 바꾼 뒤 다시 실행하면 속력이 두 배가 됩니다. **원본 복원**으로 처음 값으로 돌아갈 수 있습니다.
 
-65개 수업의 Python 예제는 모두 `import numpy as np`로 [NumPy](https://numfocus.org/project/numpy)를 불러옵니다. `np`는 NumPy를 짧게 부르는 이름입니다. 구면좌표 예제의 `np.deg2rad([theta_deg, phi_deg])`는 두 각도를 도 단위에서 라디안 단위로 한 번에 바꿉니다.
+72개 수업의 Python 예제는 모두 `import numpy as np`로 [NumPy](https://numfocus.org/project/numpy)를 불러옵니다. `np`는 NumPy를 짧게 부르는 이름입니다. 구면좌표 예제의 `np.deg2rad([theta_deg, phi_deg])`는 두 각도를 도 단위에서 라디안 단위로 한 번에 바꿉니다.
 
 예제를 처음 실행할 때 같은 사이트에서 [Pyodide](https://pyodide.org/en/stable/)와 실행용 모듈 약 13.5 MB, NumPy 약 3 MB를 받습니다. 합계는 압축 전 약 16.5 MB입니다. 계산은 브라우저에서 하며 매번 새로 시작합니다. 값을 코드에 직접 적고 `print()`로 출력하세요. `input()`과 추가 패키지 설치는 지원하지 않습니다. 실행 시간이 10초를 넘거나 출력이 32 KiB를 넘으면 중지합니다. 신뢰하는 코드만 실행하세요.
 

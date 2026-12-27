@@ -77,6 +77,11 @@ import {
 } from "@workspace/widgets/ode-conditions"
 import { FirstOrderOdeLab } from "@workspace/widgets/first-order-ode"
 import { OdeSystemsLab } from "@workspace/widgets/ode-systems"
+import { AdjointLab } from "@workspace/widgets/adjoint-lab"
+import { DhLab } from "@workspace/widgets/dh-lab"
+import { HandEyeLab } from "@workspace/widgets/hand-eye-lab"
+import { ProjectiveLab } from "@workspace/widgets/projective-lab"
+import { TfLab } from "@workspace/widgets/tf-lab"
 import { HomogeneousLab } from "@workspace/widgets/homogeneous-lab"
 import { PivotSquare } from "@workspace/widgets/pivot-square"
 import { FrameChain } from "@workspace/widgets/frame-chain"
@@ -339,6 +344,11 @@ export default {
   HeatBoundaryLab,
   FirstOrderOdeLab,
   OdeSystemsLab,
+  AdjointLab,
+  DhLab,
+  HandEyeLab,
+  ProjectiveLab,
+  TfLab,
   HomogeneousLab,
   PivotSquare,
   FrameChain,

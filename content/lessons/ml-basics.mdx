@@ -251,7 +251,7 @@ MuJoCo의 위치 센서가 충전대에서 본 로봇의 위치를 알려 줍니
 
 <MujocoExperiment lesson="ml-basics" />
 
-보라색 막대는 같은 신경망에 **충전대 기준의 위치**를 넣은 결과입니다. 충전대의 [월드 좌표](/lessons/math-basics#point-offset)를 $d$라고 하면 입력을 다음처럼 바꿀 수 있습니다.
+보라색 막대는 같은 신경망에 **충전대 기준의 위치**를 넣은 결과입니다. 두 축의 방향이 같으므로 [월드에서 충전대로 가는 역변환](/lessons/homogeneous-transforms#inverse)에서는 원점 위치만 빼면 됩니다. 충전대의 [월드 좌표](/lessons/math-basics#point-offset)를 $d$라고 하면 입력을 다음처럼 바꿀 수 있습니다.
 
 $$
 x_{\rm rel}=x-d

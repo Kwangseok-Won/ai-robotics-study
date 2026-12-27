@@ -22,17 +22,17 @@ description: 점검 로봇이 가장 동쪽에 있을 때 어느 방향으로 �
 
 ## 수식과 기호 읽기
 
-| 기호                    | 이 수업에서의 뜻                                                                                                           |
-| ----------------------- | -------------------------------------------------------------------------------------------------------------------------- |
-| $t,T$                   | 출발 후 지난 시간과 한 바퀴 도는 시간입니다. 단위는 초(s)이고 $T=40$입니다.                                                |
-| $r,\pi$                 | $r=20\,\mathrm{m}$는 원의 반지름입니다. 원주율 $\pi$는 원둘레를 지름으로 나눈 값입니다.                                    |
-| $\psi,\omega$           | 프사이(psi)는 동쪽을 기준으로 반시계 방향으로 잰 로봇의 진행 각도(yaw)입니다. 오메가(omega)는 초당 각도가 변하는 양입니다. |
-| $E,N,U$                 | 출발점에서 동쪽(East), 북쪽(North), 위쪽(Up)으로 잰 좌표입니다. 실습의 평평한 작업장에서는 $U=0$입니다.                    |
-| $\sin,\cos$             | 각도에 따라 반지름을 두 축에 나누어 나타낼 때 쓰는 사인과 코사인입니다.                                                    |
-| $\dot E,\dot N$         | 점은 시간에 따른 변화율입니다. 동쪽과 북쪽으로 움직이는 속도 성분이며 단위는 m/s입니다.                                    |
-| $X,Y,Z$                 | 지구 중심을 원점으로 두고 지구와 함께 회전하는 세 축의 좌표입니다. 단위는 m입니다.                                         |
-| $\lambda,\varphi,h$     | 람다(lambda)는 경도, 파이(phi)는 측지 위도, $h$는 기준 타원체에서 잰 높이입니다.                                           |
-| $R,\mathbf p,\mathbf q$ | $R$은 축 방향을 맞추는 회전행렬, $\mathbf p$는 출발점의 위치 벡터, $\mathbf q$는 로봇의 위치 벡터입니다.                   |
+| 기호                    | 이 수업에서의 뜻                                                                                                                                                 |
+| ----------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| $t,T$                   | 출발 후 지난 시간과 한 바퀴 도는 시간입니다. 단위는 초(s)이고 $T=40$입니다.                                                                                      |
+| $r,\pi$                 | $r=20\,\mathrm{m}$는 원의 반지름입니다. 원주율 $\pi$는 원둘레를 지름으로 나눈 값입니다.                                                                          |
+| $\psi,\omega$           | 프사이(psi)는 동쪽을 기준으로 반시계 방향으로 잰 로봇의 진행 각도(yaw)입니다. 오메가(omega)는 초당 각도가 변하는 양입니다.                                       |
+| $E,N,U$                 | 출발점에서 동쪽(East), 북쪽(North), 위쪽(Up)으로 잰 좌표입니다. 실습의 평평한 작업장에서는 $U=0$입니다.                                                          |
+| $\sin,\cos$             | 각도에 따라 반지름을 두 축에 나누어 나타낼 때 쓰는 사인과 코사인입니다.                                                                                          |
+| $\dot E,\dot N$         | 점은 시간에 따른 변화율입니다. 동쪽과 북쪽으로 움직이는 속도 성분이며 단위는 m/s입니다.                                                                          |
+| $X,Y,Z$                 | 지구 중심을 원점으로 두고 지구와 함께 회전하는 세 축의 좌표입니다. 단위는 m입니다.                                                                               |
+| $\lambda,\varphi,h$     | 람다(lambda)는 경도, 파이(phi)는 측지 위도, $h$는 기준 타원체에서 잰 높이입니다.                                                                                 |
+| $R,\mathbf p,\mathbf q$ | [동차변환행렬](/lessons/homogeneous-transforms#se3)에서 $R$은 축 방향을 맞추는 회전행렬, $\mathbf p$는 출발점의 위치 벡터, $\mathbf q$는 로봇의 위치 벡터입니다. |
 
 ## 원을 도는 로봇의 위치와 방향
 
@@ -71,21 +71,21 @@ $$
 
 지구 중심 지구 고정 [좌표계](/lessons/math-basics#point-offset)(Earth-centered, Earth-fixed, ECEF)에서 $X$축은 적도와 경도 0°가 만나는 곳을, $Y$축은 적도와 동경 90°가 만나는 곳을, $Z$축은 북극 쪽을 향합니다. 작업장 좌표계(ENU)의 동쪽과 북쪽은 이 축들과 방향이 다릅니다.
 
-[Modern Robotics 3.3.1절의 영상과 대본](https://modernrobotics.northwestern.edu/nu-gm-book-resource/3-3-1-homogeneous-transformation-matrices/)에서 한 점의 좌표를 바꾸는 방법을 적용합니다. [2017년 5월 공개본 89쪽 식 (3.62)](https://hades.mech.northwestern.edu/images/7/7f/MR.pdf#page=107)의 [동차변환행렬](/lessons/forward-kinematics-3r#homogeneous-transforms)은 회전 $R$과 평행이동 $\mathbf p$를 묶습니다. [90쪽 식 (3.65)](https://hades.mech.northwestern.edu/images/7/7f/MR.pdf#page=108)를 점에 적용하면 다음 두 단계가 됩니다.
+[Modern Robotics 3.3.1절의 영상과 대본](https://modernrobotics.northwestern.edu/nu-gm-book-resource/3-3-1-homogeneous-transformation-matrices/)에서 한 점의 좌표를 바꾸는 방법을 적용합니다. [2017년 5월 공개본 89쪽 식 (3.62)](https://hades.mech.northwestern.edu/images/7/7f/MR.pdf#page=107)의 [동차변환행렬](/lessons/homogeneous-transforms#se3)은 [3R 로봇 팔](/lessons/forward-kinematics-3r#homogeneous-transforms)에서처럼 회전 $R$과 평행이동 $\mathbf p$를 묶습니다. [90쪽 식 (3.65)](https://hades.mech.northwestern.edu/images/7/7f/MR.pdf#page=108)를 점에 적용하면 다음 두 단계가 됩니다.
 
 <TextbookFigure number="3.14" />
 
-그림 3.14의 점 $v$는 움직이지 않습니다. 좌표계 $b$에서 읽은 수를 $a$ 기준으로 바꾸려면 먼저 화살표 방향을 $a$의 축으로 나타내고 두 원점 사이의 [변위](/lessons/math-basics#distance-vector)를 더합니다. 작업장 원점을 지구 중심 기준으로 옮길 때도 순서가 같습니다.
+[그림 3.14의 점](/lessons/homogeneous-transforms#three-frames) $v$는 움직이지 않습니다. 좌표계 $b$에서 읽은 수를 $a$ 기준으로 바꾸려면 먼저 화살표 방향을 $a$의 축으로 나타내고 두 원점 사이의 [변위](/lessons/math-basics#distance-vector)를 더합니다. 작업장 원점을 지구 중심 기준으로 옮길 때도 순서가 같습니다.
 
 1. 로봇이 출발점에서 얼마나 떨어져 있는지 지구의 축으로 바꾸어 적습니다. 이것이 $R\mathbf q_{\mathrm{ENU}}$입니다.
-2. 지구 중심에서 출발점까지의 벡터 $\mathbf p$를 더합니다. 로봇의 진행 **방향**만 바꿔 적을 때는 이 덧셈을 생략합니다.
+2. 지구 중심에서 출발점까지의 벡터 $\mathbf p$를 더합니다. [로봇의 진행 방향](/lessons/homogeneous-transforms#point-vector)만 옮겨 적을 때는 마지막 성분이 0이므로 이 덧셈을 생략합니다.
 
 $$
 \mathbf q_{\mathrm{ECEF}} =
 \mathbf p + R\mathbf q_{\mathrm{ENU}}
 $$
 
-**식 읽기** 작업장에서 잰 변위를 지구 중심 좌표축에 맞게 돌린 다음 작업장 원점의 지구 기준 위치를 더합니다.
+**식 읽기** 작업장에서 잰 변위를 [지구 중심 좌표축에 맞게 돌린 다음](/lessons/homogeneous-transforms#order) 작업장 원점의 지구 기준 위치를 더합니다.
 
 [CesiumJS의 좌표 변환](https://cesium.com/learn/cesiumjs/ref-doc/Transforms.html#.eastNorthUpToFixedFrame)은 [회전행렬](/lessons/math-basics#matrix-columns)의 열에 동쪽, 북쪽, 위쪽의 단위 벡터를 차례로 놓습니다. 여기서는 $U=0$이므로 처음 두 열만 있으면 됩니다. 아래의 $\mathbf e$와 $\mathbf n$은 각각 동쪽과 북쪽입니다.
 
@@ -154,7 +154,7 @@ $$
 
 **Python 코드**를 펼치고 **실행**을 누릅니다. 이어서 **편집**을 누르고 첫 줄 근처의 `t = 10`을 `t = 5`로 바꾸세요. 진행 방향은 45°이고 동쪽으로 14.1421 m, 북쪽으로 5.8579 m 이동합니다. [평면도](#views)에서 시간을 5초에 맞춰 비교해 보세요.
 
-동쪽과 북쪽의 [단위 벡터](/lessons/directional-derivative#normalization)를 NumPy 배열로 만들고 각각 이동 거리를 곱해 출발점의 ECEF 좌표에 더합니다.
+`e`와 `n`은 [동차변환행렬의 첫 두 열](/lessons/homogeneous-transforms#se3)에서 위 세 수씩 읽은 값입니다. 동쪽과 북쪽의 [단위 벡터](/lessons/directional-derivative#normalization)를 NumPy 배열로 만들고 각각 이동 거리를 곱해 출발점의 ECEF 좌표에 더합니다.
 
 ```python title="content/lessons/code/robot-digital-twin.py"
 # Change t to compare the robot's local and Earth-fixed positions.
@@ -191,7 +191,7 @@ print(f"ECEF = ({x:.4f}, {y:.4f}, {z:.4f}) m")
 
 ## GNU Octave와 Scilab으로 확인하기
 
-기본값 10초에서 두 프로그램의 계산 결과가 일치합니다. 40초로 바꾸면 위치는 출발점으로 돌아오고 누적 회전각은 360°입니다.
+기본값 10초에서 두 프로그램의 계산 결과가 일치합니다. 40초로 바꾸면 위치는 출발점으로 돌아오고 누적 회전각은 360°입니다. 이때 `east`와 `north`가 모두 0이므로 [이동 열](/lessons/homogeneous-transforms#extra-row)에 적은 `x0`, `y0`, `z0`만 남습니다.
 
 ```matlab title="content/lessons/code/robot-digital-twin.m"
 % Change t to compare the robot's local and Earth-fixed positions.

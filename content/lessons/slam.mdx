@@ -66,7 +66,7 @@ A가 오른쪽으로 4 m 떨어져 있을 것으로 예상했는데 3 m로 측�
 | 지도 작성(mapping)      | $x=2$                     | $a=2+4=6$             |
 | SLAM                    | $a-x$를 잰 값과 이동 기록 | $x$와 $a$를 함께 추정 |
 
-마지막 줄에서 한 번의 측정만으로는 답을 정할 수 없습니다. 로봇과 A를 똑같이 1 m씩 옮겨도 상대 위치가 같습니다.
+지도에서 로봇 기준으로 옮기는 [역변환](/lessons/homogeneous-transforms#inverse)은 이 직선에서 $a-x$가 됩니다. 로봇과 지도의 양의 방향이 같으므로 원점 위치만 뺍니다. 마지막 줄에서 한 번의 측정만으로는 답을 정할 수 없습니다. 로봇과 A를 똑같이 1 m씩 옮겨도 상대 위치가 같습니다.
 그래서 실습에서는 **출발 위치 2 m를 기준으로 고정**했습니다.
 일반적인 SLAM에서도 처음 로봇이 있던 위치와 방향을 기준으로 [좌표계](/lessons/math-basics#point-offset)를 정할 수 있습니다.
 출발 위치를 정했다고 해서 왕복한 뒤의 위치까지 정확히 아는 것은 아닙니다.
@@ -324,7 +324,7 @@ $$
 
 - **EKF-SLAM**은 로봇과 랜드마크를 한 상태로 모아 평균과 공분산을 유지합니다.
   회전이나 거리와 방향의 관측처럼 비선형 관계가 있으면 [확장 칼만 필터(EKF)](/lessons/kalman-filter)처럼 현재 추정값 근처에서 선형으로 근사합니다.
-  [극좌표 실습](/lessons/polar-coordinates)에서는 로봇의 방향까지 고려해 랜드마크의 월드 좌표를 계산합니다.
+  [극좌표 실습](/lessons/polar-coordinates)에서는 로봇의 방향까지 고려해 랜드마크의 월드 좌표를 계산합니다. 로봇에서 잰 변위를 [월드 축에 맞춰 돌린 뒤](/lessons/homogeneous-transforms#wrist) 로봇의 위치를 더합니다.
   이번 실습은 직선 위의 이동과 부호가 있는 상대 위치를 사용하므로 선형 칼만 필터로 계산할 수 있습니다.
 - **FastSLAM**은 [파티클 필터](/lessons/particle-filter)의 각 파티클에 이동 경로 하나와 그 경로에서 추정한 지도를 담습니다.
   [UC Berkeley 튜토리얼 6쪽 식 (12)와 그림 4, 5](https://people.eecs.berkeley.edu/~pabbeel/cs287-fa09/readings/Durrant-Whyte_Bailey_SLAM-tutorial-I.pdf#page=6)처럼

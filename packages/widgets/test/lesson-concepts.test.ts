@@ -76,3 +76,51 @@ it("keeps the audited differential-equation explanations in lesson prose", () =>
   }
   expect(reviewed).toEqual(new Set(pages.map(({ file }) => file.slice(0, -4))))
 })
+
+// A page can discuss a transform without naming it (for example the origin of
+// a laser scan). Preserve the links chosen during the manual review and make
+// additions to the curriculum visible in the same checklist.
+it("keeps the homogeneous transform audit aligned with every lesson and guide", () => {
+  const audit = readFileSync(
+    new URL("../../tools/lessons/concepts/homogeneous-transforms.md", lessons),
+    "utf8"
+  )
+  const reviewed = new Set<string>()
+  const primer = "/lessons/homogeneous-transforms"
+  const applications = new Set<string>()
+  const fromPrimer = new Set<string>()
+  for (const line of audit.split("\n")) {
+    const file = line.match(
+      /^\|\s*\[[\w-]+\]\(\.\.\/\.\.\/\.\.\/content\/lessons\/([\w-]+\.mdx?)\)/
+    )?.[1]
+    if (!file) continue
+    expect(reviewed.has(file), file).toBe(false)
+    reviewed.add(file)
+    const columns = line.split("|").map((column) => column.trim())
+    if (columns[2] === "추가") applications.add(file)
+    const { content } = matter(readFileSync(new URL(file, lessons), "utf8"))
+    const actual: string[] = []
+    visit(parser.parse(content), "link", ({ url }) => {
+      if (file === "homogeneous-transforms.mdx") {
+        const target = url.match(/^\/lessons\/([\w-]+)#[\w-]+$/)?.[1]
+        if (target) fromPrimer.add(target + ".mdx")
+      }
+      if (url === primer || url.startsWith(primer + "#")) {
+        const anchor = url.slice(primer.length)
+        expect(anchor, file).toMatch(/^#[a-z0-9-]+$/)
+        actual.push(anchor)
+      }
+    })
+    expect(actual.length, file).toBe(Number(columns[4]))
+    expect(new Set(actual), file).toEqual(
+      new Set(columns[5]?.match(/#[a-z0-9-]+/g) ?? [])
+    )
+    if (["본문", "추가", "안내"].includes(columns[2]!)) {
+      expect(actual.length, file).toBeGreaterThan(0)
+    }
+  }
+  expect(reviewed).toEqual(
+    new Set(readdirSync(lessons).filter((file) => /\.mdx?$/.test(file)))
+  )
+  for (const file of applications) expect(fromPrimer).toContain(file)
+})

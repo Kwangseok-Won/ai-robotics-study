@@ -49,15 +49,15 @@ joint와 링크가 한 줄로 이어진 직렬 로봇(serial robot)입니다.
 두 번째 링크의 길이 $0.8\,\mathrm{m}$에 이 각도의 [사인](/lessons/math-basics#trig)을 곱하면 $0.8\sin 75^\circ\approx 0.7727$입니다.
 즉 세 번째 joint가 두 번째 joint보다 약 $0.7727\,\mathrm{m}$ 높습니다. 기호 $\approx$는 두 값이 거의 같다는 뜻입니다.
 
-| 기호                     | 이 수업에서의 뜻                                                                                                   |
-| ------------------------ | ------------------------------------------------------------------------------------------------------------------ |
-| $i$, $L_i$               | 베이스부터 센 번호가 $i$이고, $L_i$는 $i$번째 링크(link)의 길이입니다. 실습에서는 미터($\mathrm{m}$)로 잽니다.     |
-| $\{0\}$, $\{4\}$         | 첫 번째 joint에 원점을 둔 베이스 좌표계와 세 번째 링크 끝에 붙인 End-effector 좌표계입니다.                        |
-| $\hat{x}_0$, $\hat{y}_0$ | 베이스에서 오른쪽과 위쪽을 가리키는 단위 벡터(unit vector)입니다. 기호 위의 모자는 길이가 1임을 뜻합니다.          |
-| $\theta_i$               | joint $i$가 돈 각도입니다. $\theta_1$은 $\hat{x}_0$ 축에서, $\theta_2$와 $\theta_3$은 앞 링크의 연장선에서 잽니다. |
-| $\cos$, $\sin$           | 링크 길이에 코사인과 사인을 곱하면 각각 가로와 세로로 이동한 양을 얻습니다. 왼쪽과 아래쪽은 음수입니다.            |
-| $(x,y)$, $\phi$          | 베이스에서 본 End-effector의 위치와 방향입니다. $\phi$는 $\hat{x}_0$ 축에서 마지막 링크까지 잰 각도입니다.         |
-| $T_{04}$, $M$            | 위치와 방향을 한 행렬에 담은 값이 $T_{04}$입니다. 세 joint 각도가 모두 0일 때의 값을 $M$으로 씁니다.               |
+| 기호                     | 이 수업에서의 뜻                                                                                                                            |
+| ------------------------ | ------------------------------------------------------------------------------------------------------------------------------------------- |
+| $i$, $L_i$               | 베이스부터 센 번호가 $i$이고, $L_i$는 $i$번째 링크(link)의 길이입니다. 실습에서는 미터($\mathrm{m}$)로 잽니다.                              |
+| $\{0\}$, $\{4\}$         | 첫 번째 joint에 원점을 둔 베이스 좌표계와 세 번째 링크 끝에 붙인 End-effector 좌표계입니다.                                                 |
+| $\hat{x}_0$, $\hat{y}_0$ | 베이스에서 오른쪽과 위쪽을 가리키는 단위 벡터(unit vector)입니다. 기호 위의 모자는 길이가 1임을 뜻합니다.                                   |
+| $\theta_i$               | joint $i$가 돈 각도입니다. $\theta_1$은 $\hat{x}_0$ 축에서, $\theta_2$와 $\theta_3$은 앞 링크의 연장선에서 잽니다.                          |
+| $\cos$, $\sin$           | 링크 길이에 코사인과 사인을 곱하면 각각 가로와 세로로 이동한 양을 얻습니다. 왼쪽과 아래쪽은 음수입니다.                                     |
+| $(x,y)$, $\phi$          | 베이스에서 본 End-effector의 위치와 방향입니다. $\phi$는 $\hat{x}_0$ 축에서 마지막 링크까지 잰 각도입니다.                                  |
+| $T_{04}$, $M$            | [위치와 방향을 한 행렬에 담은 값](/lessons/homogeneous-transforms#se3)이 $T_{04}$입니다. 세 joint 각도가 모두 0일 때의 값을 $M$으로 씁니다. |
 
 모든 좌표계의 $\hat{z}$ 축은 화면 밖을 향합니다. 화면에서 반시계 방향으로 돌면 각도가 양수입니다.
 실습에서 도(°)로 읽은 각도에 $\pi/180$을 곱하면 코드의 삼각함수에 넣을 라디안($\mathrm{rad}$) 값이 됩니다.
@@ -138,12 +138,12 @@ End-effector의 방향 $\phi$는 마지막 링크의 각도이므로 식 (4.3)�
 
 <TextbookFigure number="3.15" />
 
-그림 3.15는 같은 회전과 이동을 어느 축 기준으로 읽느냐에 따라 End-effector의 위치가 달라지는 예입니다. 왼쪽은 고정 축, 오른쪽은 움직이는 물체의 축을 따라갑니다. 팔의 다음 링크를 이어 붙일 때는 바로 앞 링크에 붙은 축을 씁니다.
+그림 3.15는 [같은 회전과 이동을 어느 축 기준으로 읽느냐](/lessons/homogeneous-transforms#left-right)에 따라 End-effector의 위치가 달라지는 예입니다. 왼쪽은 고정 축, 오른쪽은 움직이는 물체의 축을 따라갑니다. 팔의 다음 링크를 이어 붙일 때는 바로 앞 링크에 붙은 축을 씁니다.
 
 3차원 공간에서 움직이는 로봇은 삼각함수만으로 식을 세우기가 금방 어려워집니다.
 더 체계적인 방법은 링크마다 좌표계를 붙이는 것입니다.
 그림 4.1의 링크 좌표계는 $\{1\}$, $\{2\}$, $\{3\}$입니다.
-그러면 정기구학은 동차변환행렬(homogeneous transformation matrix) 네 개의 곱입니다.
+그러면 정기구학은 [동차변환행렬 네 개의 곱](/lessons/homogeneous-transforms#product)입니다. 각 동차변환행렬(homogeneous transformation matrix)은 이웃한 두 좌표계를 잇습니다.
 
 $$
 T_{04} = T_{01}T_{12}T_{23}T_{34} \tag{4.4}
@@ -157,7 +157,7 @@ $T_{ab}$는 좌표계 $\{a\}$에서 본 $\{b\}$의 위치와 방향입니다.
 이어서 $T_{23}$으로 $\{2\}$의 좌표로 바꾸므로 두 [행렬](/lessons/math-basics#matrix-columns)의 곱은 $T_{24}$입니다.
 
 각 행렬은 4행 4열입니다. 왼쪽 위 $3\times 3$ 부분의 세 열은 차례로 $\{b\}$의 세 축 방향을 나타냅니다.
-마지막 열의 위 세 수는 $\{b\}$ 원점의 좌표입니다. 점의 세 좌표 아래에 1을 붙여 열로 세우고 이 행렬을 곱하면 마지막 열의 위치도 더해집니다.
+마지막 열의 위 세 수는 $\{b\}$ 원점의 좌표입니다. [점의 세 좌표 아래에 1을 붙여](/lessons/homogeneous-transforms#point-vector) 열로 세우고 이 행렬을 곱하면 마지막 열의 위치도 더해집니다.
 
 $$
 T_{01} = \begin{bmatrix} \cos\theta_1 & -\sin\theta_1 & 0 & 0 \\ \sin\theta_1 & \cos\theta_1 & 0 & 0 \\ 0 & 0 & 1 & 0 \\ 0 & 0 & 0 & 1 \end{bmatrix},\quad
@@ -178,9 +178,9 @@ $T_{34}$는 마지막 링크를 따라 $L_3$만큼 이동하는 상수 행렬입
 
 위키백과의 Forward kinematics 문서도 직렬 로봇의 정기구학을 joint와 링크의 변환을 차례로 곱한 식으로 씁니다.
 링크 좌표계를 붙이는 규칙으로는 Denavit-Hartenberg 규칙이 널리 쓰입니다.
-DH 파라미터는 [교재 부록 C](https://hades.mech.northwestern.edu/images/7/7f/MR.pdf#page=603)(585쪽)에서 다룹니다.
+[DH 파라미터](/lessons/denavit-hartenberg#dh-parameters)는 축 두 개의 기울기와 간격, 다음 축을 따른 이동량과 회전각입니다. [교재 부록 C](https://hades.mech.northwestern.edu/images/7/7f/MR.pdf#page=603)(585쪽)에서 다룹니다.
 
-평면 운동만 다룰 때는 3×3 행렬로도 충분합니다.
+평면 운동만 다룰 때는 [마지막 행이 $(0,0,1)$인 3×3 행렬](/lessons/homogeneous-transforms#extra-row)로도 충분합니다.
 위키백과의 Kinematics 문서는 평면의 회전과 평행이동을 다음 행렬로 씁니다.
 
 $$
@@ -201,7 +201,7 @@ $$
 
 <TextbookFigure number="4.2" />
 
-그림 4.2의 $M$은 모든 joint 각도가 0일 때 End-effector의 자세입니다. 그림의 곡선 화살표를 따라 끝 링크 쪽부터 밑동 쪽으로 갑니다. 행렬을 열벡터에 적용할 때는 오른쪽 인자가 먼저 작용하므로 최종 곱에서 첫째 축의 행렬이 맨 왼쪽입니다.
+그림 4.2의 $M$은 모든 joint 각도가 0일 때 End-effector의 자세입니다. 그림의 곡선 화살표를 따라 끝 링크 쪽부터 밑동 쪽으로 갑니다. 행렬을 열벡터에 적용할 때는 [오른쪽 인자가 먼저 작용하므로](/lessons/homogeneous-transforms#left-right) 최종 곱에서 첫째 축의 행렬이 맨 왼쪽입니다.
 
 모든 joint 각도가 0인 자세를 홈 자세(home position)라고 합니다.
 교재는 zero position이라고도 부릅니다.
@@ -257,7 +257,7 @@ joint가 $n$개인 직렬 로봇도 같은 형태입니다.
 2. 홈 자세에서 베이스 좌표계로 표현한 스크류 축 $\mathcal{S}_1, \dots, \mathcal{S}_n$
 3. joint 변수 $\theta_1, \dots, \theta_n$
 
-$M\in SE(3)$은 $M$이 3차원 강체 운동을 나타내는 동차변환행렬의 집합 $SE(3)$에 속한다는 뜻입니다.
+$M\in SE(3)$은 $M$이 [3차원 강체 운동을 나타내는 동차변환행렬의 집합](/lessons/homogeneous-transforms#se3) $SE(3)$에 속한다는 뜻입니다.
 아래 식의 $\theta$는 joint 변수 $n$개를 순서대로 모은 벡터입니다. 직동 joint(prismatic joint)의 $\theta_i$에는 이동 거리를 넣습니다.
 $\cdots$는 중간 joint의 행렬 지수도 번호순으로 곱한다는 뜻입니다.
 
@@ -282,7 +282,7 @@ $M$ 자리에 $g_{st}(0)$을, 스크류 축 $\mathcal{S}_i$ 자리에 [트위스
 
 아래 실습에서 각 joint의 각도를 바꿔 보십시오.
 링크 길이는 $L_1 = 1.0$, $L_2 = 0.8$, $L_3 = 0.4$이고 단위는 m입니다.
-표는 같은 자세를 두 방법으로 계산한 값입니다.
+표는 같은 자세를 두 방법으로 계산한 값입니다. [행렬의 마지막 열](/lessons/homogeneous-transforms#extra-row)에서 위 두 수를 읽어 삼각함수로 구한 $x,y$와 맞춰 보세요.
 점선 원은 팔을 끝까지 폈을 때 끝점이 닿는 거리 $L_1+L_2+L_3$입니다.
 
 <Planar3RArm />
@@ -344,6 +344,7 @@ print(f"Final direction = {headings_deg[-1]:g} deg")
 
 교재의 Modern Robotics MATLAB 라이브러리는 GNU Octave에서 그대로 실행됩니다.
 이 저장소의 `third_party/modern-robotics/matlab`에 라이브러리 사본이 있습니다.
+`FKinSpace`가 돌려주는 `T`에서 [첫 열은 방향, 마지막 열은 위치](/lessons/homogeneous-transforms#se3)를 알려 줍니다. 첫 열의 위 두 성분은 $\cos\phi,\sin\phi$입니다.
 저장소 루트에서 아래 파일을 실행하십시오.
 
 ```matlab title="content/lessons/code/fk_planar_3r.m"
@@ -412,7 +413,7 @@ x = 1.4595, y = 1.3763, phi = 15.0 deg
 <details>
 <summary>정답 보기</summary>
 
-$x = L_1+L_2+L_3$, $y = 0$, $\phi = 0$입니다. 이때 $T_{04} = M$입니다.
+$x = L_1+L_2+L_3$, $y = 0$, $\phi = 0$입니다. 이때 $T_{04} = M$입니다. [원점에 이 행렬을 곱하면](/lessons/homogeneous-transforms#wrist) 위치 $(L_1+L_2+L_3,0)$을 다시 얻습니다.
 
 </details>
 
@@ -480,8 +481,8 @@ Octave 출력의 $x$, $y$와 같습니다.
 절마다 화면에서 벡터를 끌어 보는 데모가 있습니다.
 
 - ILA [3.1절](https://textbooks.math.gatech.edu/ila/matrix-transformations.html)의 예제 3.1.21과 [3.2절](https://textbooks.math.gatech.edu/ila/one-to-one-onto.html)의 예제 3.2.4, 3.2.18: 이 수업과 같은 joint가 세 개인 평면 로봇 팔을 joint 각도 $(\theta, \phi, \psi)$에서 손의 위치 $(x, y)$로 가는 변환으로 봅니다. 같은 위치에 닿는 joint 각도가 여럿이고, 아주 먼 점에는 닿지 못한다고 설명합니다. [교재 6장 도입부](https://hades.mech.northwestern.edu/images/7/7f/MR.pdf#page=237)(219쪽)가 다루는 역기구학(inverse kinematics) 해의 개수와 workspace입니다. ILA의 $\phi$는 joint 각도이고, 이 수업의 $\phi$는 End-effector의 방향입니다.
-- ILA [3.4절](https://textbooks.math.gatech.edu/ila/matrix-multiplication.html): 두 변환의 합성(composition) $T \circ U$는 $U$를 먼저 적용합니다. 예제 3.4.13의 데모에서 순서를 바꾸면 결과가 달라지는 것을 볼 수 있습니다. 식 (4.4)의 곱 $T_{01}T_{12}T_{23}T_{34}$도 순서를 바꿀 수 없습니다. 예제 3.4.27은 평면 회전 두 개를 이어 하면 각도를 더한 회전이 된다는 것을 행렬 곱으로 확인합니다.
-- ILA [3.3절](https://textbooks.math.gatech.edu/ila/linear-transformations.html)의 예제 3.3.8: 평행이동(translation)은 원점을 원점으로 보내지 않으므로 선형변환(linear transformation)이 될 수 없습니다. 동차변환행렬은 성분을 하나 늘려서 회전과 평행이동을 행렬 곱 하나로 씁니다.
+- ILA [3.4절](https://textbooks.math.gatech.edu/ila/matrix-multiplication.html): [두 변환의 합성](/lessons/homogeneous-transforms#product)(composition) $T \circ U$는 $U$를 먼저 적용합니다. 예제 3.4.13의 데모에서 순서를 바꾸면 결과가 달라지는 것을 볼 수 있습니다. 식 (4.4)의 곱 $T_{01}T_{12}T_{23}T_{34}$도 순서를 바꿀 수 없습니다. 예제 3.4.27은 평면 회전 두 개를 이어 하면 각도를 더한 회전이 된다는 것을 행렬 곱으로 확인합니다.
+- ILA [3.3절](https://textbooks.math.gatech.edu/ila/linear-transformations.html)의 예제 3.3.8: 평행이동(translation)은 원점을 원점으로 보내지 않으므로 선형변환(linear transformation)이 될 수 없습니다. [동차변환행렬](/lessons/homogeneous-transforms#origin-test)은 성분을 하나 늘려서 회전과 평행이동을 행렬 곱 하나로 씁니다.
 - ILA [5.5절](https://textbooks.math.gatech.edu/ila/complex-eigenvalues.html)의 Note 5.5.13: 벡터의 회전각을 $\tan^{-1}(b/a)$로만 구하면 2사분면과 3사분면에서 틀린다고 경고합니다. 위의 $(-3, 4)$ 예가 이 경우입니다. 교재 219쪽도 사분면을 따지는 atan2를 씁니다.
 - John M. Erdman의 [Exercises and Problems in Linear Algebra](https://web.pdx.edu/~erdman/LINALG/Linalg_licensepage.html) 2.3절 Problem 6: 평면 회전행렬 $A(\theta)$에 대해 $A(\theta_1)A(\theta_2) = A(\theta_1+\theta_2)$를 확인하는 문제입니다. 링크의 각도가 joint 각도의 합이 되는 위의 표와 같은 성질입니다.
 
@@ -490,11 +491,11 @@ Octave 출력의 $x$, $y$와 같습니다.
 - 영문 위키백과의 [Robotics](https://en.wikipedia.org/wiki/Robotics): 로봇의 설계 요소, 응용 분야, 연구 분야를 개관합니다. Research 절은 정기구학을 joint를 손으로 조종해 End-effector를 움직이는 일(manual control of joints)로 설명하고, 동역학을 자연의 힘(natural forces)의 효과로 설명합니다. 교재의 정의와 다르므로 이 수업은 교재를 따릅니다. 정기구학은 joint 좌표로 End-effector 좌표계의 위치와 방향을 구하는 계산이고(137쪽), 동역학은 움직임을 일으키는 힘과 토크까지 따집니다([교재 6쪽](https://hades.mech.northwestern.edu/images/7/7f/MR.pdf#page=24)).
 - MIT 8.286 The Early Universe의 [2018년 가을 강의 노트](https://web.mit.edu/8.286/www/lecn18/) 2와 3: 팽창하는 우주를 노트 2는 기구학으로, 노트 3은 중력(gravity)이 정하는 동역학으로 다룹니다. 노트 2는 움직임을 배율(scale factor) $a(t)$ 하나로 기술하고(14쪽), 노트 3은 그 움직임을 정하는 힘을 다룹니다. 교재도 기구학(4\~6장)을 먼저 다루고 동역학(8장)을 뒤에서 다룹니다.
 
-카메라로 물체의 자세를 알아내는 컴퓨터 비전(computer vision)도 이 수업의 동차변환행렬을 씁니다.
+카메라로 물체의 자세를 알아내는 컴퓨터 비전(computer vision)도 [카메라와 물체 좌표계를 잇는 동차변환행렬](/lessons/homogeneous-transforms#quiz)을 씁니다.
 로봇 비전(robot vision)은 [수업 3](/lessons/robot-vision)에서 다룹니다.
 미리 읽으려면 아래 문서를 봅니다.
 
-- 영문 위키백과의 [Pose (computer vision)](https://en.wikipedia.org/wiki/Pose_%28computer_vision%29): 자세(pose)를 물체의 위치와 방향으로 정의하고, 보통 변환행렬로 저장한다고 씁니다. 이 수업의 $T_{04}$는 $\{0\}$에서 본 End-effector 좌표계 $\{4\}$의 자세입니다. 교재도 동차변환행렬의 첫째 쓰임으로 강체의 위치와 방향을 나타내는 일을 듭니다([3.3.1.2절](https://hades.mech.northwestern.edu/images/7/7f/MR.pdf#page=109), 91쪽). 문서의 Camera pose 절은 Camera resectioning 문서에서 옮겨 온 부분입니다. 카메라의 자세를 외부 파라미터(extrinsic parameters)라고 부르고, 초점거리(focal length) 같은 카메라 자체의 값인 내부 파라미터(intrinsic parameters)와 나눕니다.
+- 영문 위키백과의 [Pose (computer vision)](https://en.wikipedia.org/wiki/Pose_%28computer_vision%29): 자세(pose)를 물체의 위치와 방향으로 정의하고, 보통 변환행렬로 저장한다고 씁니다. 이 수업의 $T_{04}$는 $\{0\}$에서 본 End-effector 좌표계 $\{4\}$의 자세입니다. 교재도 [동차변환행렬의 첫째 쓰임](/lessons/homogeneous-transforms#three-frames)으로 강체의 위치와 방향을 나타내는 일을 듭니다([3.3.1.2절](https://hades.mech.northwestern.edu/images/7/7f/MR.pdf#page=109), 91쪽). 문서의 Camera pose 절은 Camera resectioning 문서에서 옮겨 온 부분입니다. 카메라의 자세를 외부 파라미터(extrinsic parameters)라고 부르고, 초점거리(focal length) 같은 카메라 자체의 값인 내부 파라미터(intrinsic parameters)와 나눕니다.
 - 영문 위키백과의 [Feature (computer vision)](https://en.wikipedia.org/wiki/Feature_%28computer_vision%29) 문서는 이미지(image)에서 edge, corner, blob 같은 특징(feature)을 찾고 기술하는 방법을 정리합니다. 문서의 Representation 절은 edge의 방향을 각도 하나로 나타내면 최댓값에서 최솟값으로 넘어가는 곳에서 값이 끊긴다고 씁니다. 예를 들어 350°와 10°는 20°만 차이 나는 방향이지만, 두 수를 그냥 평균하면 두 방향의 가운데인 0°와 정반대인 180°가 나옵니다. 이 수업의 End-effector 방향 $\phi$도 각도 하나이므로 같은 점을 조심합니다. [교재 2.3.2절](https://hades.mech.northwestern.edu/images/7/7f/MR.pdf#page=45)(27\~28쪽)은 위도와 경도 같은 명시적 매개변수화(explicit parametrization)에 특이점(singularity)이 생기는 이유를 설명합니다. 교재는 회전행렬처럼 제약을 둔 암시적 표현(implicit representation)으로 이 문제를 피합니다.
 - 영문 위키백과의 [Outline of computer vision](https://en.wikipedia.org/wiki/Outline_of_computer_vision): 컴퓨터 비전의 하위 주제를 모은 목록 문서입니다. Pose estimation 묶음에 핀홀 카메라 모델(pinhole camera model), 에피폴라 기하(epipolar geometry), 기초행렬(fundamental matrix), bundle adjustment가 있습니다. 로봇 비전 주제에서 다룰 개념의 목록으로 씁니다.
 

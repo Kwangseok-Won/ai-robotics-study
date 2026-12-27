@@ -86,7 +86,7 @@ $$
 - 현재 각도를 넣으면 그 시각의 위치가 나옵니다. 1초에 세 joint는 약 $35.55^\circ$, $46.30^\circ$, $-58.67^\circ$이므로 첫 두 링크의 방향부터 이미 목표와 다릅니다.
 
 실습에서는 목표점에 이 식을 씁니다. 현재 위치는 MuJoCo가 마지막 링크 끝에 붙인 점(`site`)의 [월드 좌표](/lessons/math-basics#point-offset)를 읽습니다.
-[4.1.1절 영상과 대본](https://modernrobotics.northwestern.edu/nu-gm-book-resource/4-1-1-product-of-exponentials-formula-in-the-space-frame/)에서 설명한 지수 곱 공식으로도 같은 위치를 구할 수 있습니다. 영상의 예는 RPR 팔이고 실습은 회전 joint 세 개인 3R 팔입니다.
+[4.1.1절 영상과 대본](https://modernrobotics.northwestern.edu/nu-gm-book-resource/4-1-1-product-of-exponentials-formula-in-the-space-frame/)에서 설명한 지수 곱 공식으로도 같은 위치를 구할 수 있습니다. 영상의 예는 RPR 팔이고 실습은 회전 joint 세 개인 3R 팔입니다. 각 joint의 [동차변환행렬을 차례로 곱한](/lessons/homogeneous-transforms#product) 뒤 영 자세의 손끝 자세를 나타내는 행렬을 오른쪽에 곱합니다. 마지막 열에서 손끝의 월드 위치를 읽습니다.
 
 ## 실습 2. 하나의 목표만 바꾸기
 
@@ -156,7 +156,7 @@ PC에서 MuJoCo를 실행하거나 원격 접속을 열 필요가 없습니다. 
 1. `MjModel.from_xml_string(xml)`은 위 실습의 XML을 읽어 링크 길이와 질량, joint, [시간 간격](/lessons/control-basics#state)이 담긴 모델을 만듭니다. 이 모델은 외부 파일이 없어 [가상 파일 시스템](https://deepwiki.com/google-deepmind/mujoco/8.2-webassembly-build#asset-management-and-vfs)에 파일을 따로 넣을 필요가 없습니다.
 2. `new mj.MjData(model)`로 시간에 따라 변하는 상태를 보관합니다. `ctrl`에는 목표 각도, `qpos`에는 현재 각도, `qvel`에는 현재 각속도가 들어갑니다.
 3. `mj_step`으로 0.002초씩 진행합니다. 50회면 0.1초, 500회면 1초입니다. 화면을 그리는 횟수와 물리 계산 횟수는 따로 셉니다.
-4. 마지막 스텝 직후 `mj_forward`로 현재 각도에 대응하는 위치를 다시 구합니다. 이 함수는 시간을 진행하지 않습니다. `site_xpos`에서 유일한 점인 `tip`의 $x,y$를 읽습니다.
+4. 마지막 스텝 직후 `mj_forward`로 현재 각도에 대응하는 위치를 다시 구합니다. 이 함수는 시간을 진행하지 않습니다. `site_xpos`에서 유일한 점인 `tip`의 $x,y$를 읽습니다. 마지막 링크에서 본 점을 [월드로 옮긴 결과](/lessons/homogeneous-transforms#wrist-sensors)입니다.
 
 <details>
 <summary>JavaScript로 1초 뒤 위치 구하기</summary>
@@ -248,7 +248,7 @@ print(f"Actuator torque = {torque:.2f} N m")
 
 예제 자세를 목표로 두고 처음부터 실행했을 때의 joint 각도를 가져왔습니다. `samples`의 첫째 열은 초 단위 시간입니다. 나머지 세 열은 각 시점의 `qpos`를 도 단위로 바꾸고 소수점 아래 아홉 자리까지 반올림한 값입니다.
 두 프로그램에서 `cumsum`은 앞에서부터 각도를 더해 각 링크가 월드 $+x$축과 이루는 각도를 구합니다. 그 각도와 링크 길이로 End-effector의 위치를 구합니다. `gap`은 목표점까지 남은 직선거리입니다. m 단위로 계산한 뒤 1000을 곱해 mm로 표시합니다.
-여기서 반복문의 `i`는 측정 시각을 고르는 행 번호입니다. 각 시각의 코사인 세 개와 사인 세 개를 두 행에 적은 $2\times3$ [행렬](/lessons/math-basics#matrix-columns)에 길이를 모은 $3\times1$ [열벡터](/lessons/math-basics#distance-vector)를 곱합니다. 결과의 첫째 행이 $x$, 둘째 행이 $y$입니다. `norm`은 앞에서 본 직선거리를 구합니다.
+여기서 반복문의 `i`는 측정 시각을 고르는 행 번호입니다. 각 시각의 코사인 세 개와 사인 세 개를 두 행에 적은 $2\times3$ [행렬](/lessons/math-basics#matrix-columns)에 길이를 모은 $3\times1$ [열벡터](/lessons/math-basics#distance-vector)를 곱합니다. 결과의 첫째 행이 $x$, 둘째 행이 $y$입니다. `norm`은 앞에서 본 직선거리를 구합니다. [동차변환행렬과 비교](/lessons/homogeneous-transforms#compare)해 보면 이 코드는 방향을 누적한 뒤 각 링크의 변위만 더해 손끝 위치를 구합니다.
 
 ```matlab title="content/lessons/code/mujoco-wasm.m"
 % MuJoCo 4.2.0: time (s) and measured joint angles (deg).

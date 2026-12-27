@@ -26,6 +26,12 @@ import { SVG_DECIMALS } from "../src/svg-number"
 // These models use none of the Math methods patched below. Importing the
 // whole kinematics package used to count an unrelated Math.tan in friction.ts.
 const ARITHMETIC_SVG = {
+  AdjointLab: async () => (await import("../src/adjoint-lab")).AdjointLab,
+  DhLab: async () => (await import("../src/dh-lab")).DhLab,
+  HandEyeLab: async () => (await import("../src/hand-eye-lab")).HandEyeLab,
+  ProjectiveLab: async () =>
+    (await import("../src/projective-lab")).ProjectiveLab,
+  TfLab: async () => (await import("../src/tf-lab")).TfLab,
   FrameChain: async () => (await import("../src/frame-chain")).FrameChain,
   SolutionFamilyLab: async () =>
     (await import("../src/ode-conditions")).SolutionFamilyLab,

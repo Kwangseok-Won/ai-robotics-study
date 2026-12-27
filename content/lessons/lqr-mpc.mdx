@@ -2261,7 +2261,7 @@ $$
 \end{aligned}\tag{13.18}
 $$
 
-**식 읽기** 차체가 향하는 각도 $\phi$를 이용해 전진 속도 하나를 월드 좌표계의 가로 속도와 세로 속도로 나눕니다. 차체 방향과 두 위치를 [같은 시각의 상태로 묶어](/lessons/differential-equations#systems) 적분하면 후보 경로가 나옵니다.
+**식 읽기** 차체가 향하는 각도 $\phi$를 이용해 [차체 기준의 변위와 같은 방식으로](/lessons/homogeneous-transforms#point-vector) 전진 속도 하나를 월드 좌표계의 가로 속도와 세로 속도로 나눕니다. 차체 방향과 두 위치를 [같은 시각의 상태로 묶어](/lessons/differential-equations#systems) 적분하면 후보 경로가 나옵니다.
 
 $\phi(0)=0$에서 일정한 $\omega$로 돌면 $\phi(t)=\omega t$입니다. $v=1$을 넣고 적분합니다. 직진하면 $(x,y)=(t,0)$입니다. $\omega\ne 0$이면 다음과 같습니다.
 
@@ -2387,7 +2387,7 @@ $$
 
 [공개본 3쪽 식 (4)](https://www.researchgate.net/profile/Patrick-Wensing/publication/330591547_Dynamic_Locomotion_in_the_MIT_Cheetah_3_Through_Convex_Model-Predictive_Control/links/5e422789458515072d91a9c8/Dynamic-Locomotion-in-the-MIT-Cheetah-3-Through-Convex-Model-Predictive-Control.pdf#page=3)은 $\tau_i=J_i^\mathsf{T}R_i^\mathsf{T}\mathbf f_i$입니다. 오른쪽부터 읽어 봅시다.
 
-1. **힘을 같은 [좌표계](/lessons/math-basics#point-offset)로 맞춥니다.** 월드 좌표계에서 나타낸 지면 반력 $\mathbf f_i$를 몸체 좌표계로 바꾸면 $\mathbf f_B=R_i^\mathsf{T}\mathbf f_i$입니다.
+1. **힘을 같은 [좌표계](/lessons/math-basics#point-offset)로 맞춥니다.** 월드 좌표계에서 나타낸 지면 반력 $\mathbf f_i$를 몸체 좌표계로 바꾸면 $\mathbf f_B=R_i^\mathsf{T}\mathbf f_i$입니다. [축만 바꿔 읽는 벡터](/lessons/homogeneous-transforms#point-vector)이므로 힘에 원점의 위치를 더하지 않습니다. 다른 원점에 대한 모멘트도 구하려면 [렌치 변환](/lessons/adjoint#wrench)을 씁니다.
 2. **힘이 joint를 어떻게 돌리는지 봅니다.** 몸체 좌표계에서 구한 발 [자코비안](/lessons/jacobian-lab#jacobian-columns)(Jacobian) $J_i$의 전치를 곱합니다. 지면 반력이 각 joint에 만드는 **외력 토크**는 $\tau_{\rm ext}=J_i^\mathsf{T}\mathbf f_B$입니다.
 3. **모터가 어떻게 버티는지 봅니다.** 다리 자체의 무게와 다른 부하를 무시하고 자세를 고정합니다. 정적 평형에서는 두 토크의 합이 0이므로 $\tau_{\rm motor}=-\tau_{\rm ext}$입니다.
 
