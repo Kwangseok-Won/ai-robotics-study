@@ -474,9 +474,9 @@ export const mdxComponents: MDXComponents = {
       <ElbowLab />
     </div>
   ),
-  RotatingFramesLab: () => (
+  RotatingFramesLab: (props: ComponentProps<typeof RotatingFramesLab>) => (
     <div className="not-prose">
-      <RotatingFramesLab />
+      <RotatingFramesLab {...props} />
     </div>
   ),
   AdjointLab: () => (
