@@ -150,6 +150,47 @@ const WIDGETS: Record<string, () => Promise<ComponentType>> = {
     (await import("../src/ode-figures")).TangentExample,
   UniquenessExample: async () =>
     (await import("../src/ode-figures")).UniquenessExample,
+  TrigIdentityLab: async () => {
+    const { TrigIdentityLab } = await import("../src/trig-identities")
+    return () => (
+      <>
+        <TrigIdentityLab />
+        <TrigIdentityLab mode="bearing" />
+        <TrigIdentityLab mode="rotate" />
+        <TrigIdentityLab mode="half" />
+        <TrigIdentityLab mode="solve" />
+      </>
+    )
+  },
+  TrigGeometryLab: async () => {
+    const { TrigGeometryLab } = await import("../src/trig-geometry")
+    return () => (
+      <>
+        <TrigGeometryLab />
+        <TrigGeometryLab mode="secant" />
+        <TrigGeometryLab mode="sphere" />
+      </>
+    )
+  },
+  TrigMotionLab: async () => {
+    const { TrigMotionLab } = await import("../src/trig-motion")
+    return () => (
+      <>
+        <TrigMotionLab />
+        <TrigMotionLab mode="limit" />
+        <TrigMotionLab mode="power" />
+      </>
+    )
+  },
+  MathRouteLab: async () => {
+    const { MathRouteLab } = await import("../src/math-route")
+    return () => (
+      <>
+        <MathRouteLab />
+        <MathRouteLab mode="logs" />
+      </>
+    )
+  },
   TrigCircleLab: async () => (await import("../src/trig-circle")).TrigCircleLab,
   TangentLawLab: async () => (await import("../src/tangent-law")).TangentLawLab,
   ParallaxLab: async () => (await import("../src/parallax")).ParallaxLab,
