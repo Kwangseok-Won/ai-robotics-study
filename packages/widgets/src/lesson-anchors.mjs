@@ -7,6 +7,17 @@ import GithubSlugger from "github-slugger"
 const names = new Map(
   Object.entries({
     // Introductory tutorials
+    "같은-창고에서-어떤-수학을-쓸까요": "math-fields",
+    "특수각의-정확한-값": "exact-values",
+    "사분면을-복원하는-atan2": "atan2",
+    "두-회전을-더하는-덧셈정리": "angle-sum",
+    "기울기로-읽는-탄젠트-반각-공식": "tangent-half-angle",
+    "내접원으로-보는-코탄젠트-법칙": "law-of-cotangents",
+    "접선과-할선의-길이": "tangent-secant",
+    "구면삼각형의-각에서-변-구하기": "half-side",
+    "팔-끝의-높이와-속도를-잇는-미분": "trig-derivatives",
+    "속도-그래프의-넓이로-높이-변화-구하기": "trig-integrals",
+    "속도-제곱의-평균과-두-배-각": "mean-square-speed",
     "직각삼각형의-세-변과-삼각비": "right-triangle",
     "호의-길이와-라디안": "radians",
     "단위원에서-사인과-코사인-읽기": "unit-circle",

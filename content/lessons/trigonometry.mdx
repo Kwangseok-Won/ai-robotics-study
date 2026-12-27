@@ -1,12 +1,14 @@
 ---
 title: 삼각함수 입문, 로봇 팔 끝은 어디에 있을까요?
 sidebar_position: 66
-description: 로봇 팔을 돌려 단위원과 직각삼각형에서 사인과 코사인을 읽습니다. 가로와 세로 좌표로 각도를 되찾고 삼각형의 변과 각을 계산합니다.
+description: 로봇 팔을 돌려 단위원과 직각삼각형에서 사인과 코사인을 읽습니다. 각도를 복원하고 회전을 더합니다. 삼각형과 원으로 거리를 재고 속도 그래프에서 높이 변화를 구합니다.
 ---
 
 # 삼각함수 입문, 로봇 팔 끝은 어디에 있을까요?
 
 길이 2 m인 로봇 팔이 바닥과 평행한 상태에서 위로 30° 돌았습니다. 팔 끝은 회전축보다 1 m 높습니다. 그런데 팔을 150° 위치까지 돌려도 마지막 높이는 똑같습니다. **높이 센서만 읽고 팔이 어느 쪽에 있는지 알 수 있을까요?**
+
+두 가지 방법을 실험합니다. [가로 좌표를 함께 읽으면](#atan2) 지금 방향을 알 수 있습니다. 센서가 높이만 알려 줘도 일정하게 회전 중이라면 [높이가 변하는 속도](#trig-derivatives)가 단서가 됩니다. 거리를 재는 문제는 [삼각형을 푸는 순서](#choosing-a-law)부터 살펴보세요. [수학 기초에서 본 창고](/lessons/math-basics#math-fields)처럼 한 문제에 여러 도구를 쓸 수 있습니다.
 
 ## 직각삼각형의 세 변과 삼각비
 
@@ -53,6 +55,15 @@ $$
 
 30°는 한 바퀴의 $1/12$이므로 $\theta=\pi/6\approx0.524$ rad입니다. 팔이 2 m이면 팔 끝의 이동 거리는 $2\cdot\pi/6\approx1.047$ m입니다. **세로로 오른 높이 1 m**와 **구부러진 길을 따라간 거리 1.047 m**를 구분하세요.
 
+[라디안의 정의 그림](https://en.wikipedia.org/w/index.php?title=Radian&oldid=1391066283#Definition)을 따라 호를 펴 봅시다. 원 둘레는 반지름의 약 6.28배입니다. 한 바퀴 360°를 $2\pi$로 나누면 1 rad은 약 57.30°입니다.
+
+<TrigIdentityLab />
+
+1. **1 rad**을 고르면 아래 눈금에서 호가 정확히 1에 닿습니다. 팔을 2 m로 잡으면 이 호의 길이도 2 m입니다.
+2. <strong>180°</strong>와 <strong>360°</strong>를 차례로 누르세요. 반 바퀴일
+   때는 반지름이 3개 넘게, 한 바퀴일 때는 6개 넘게 들어갑니다. 0°와 360°에서 팔
+   끝은 같은데 색칠한 길이는 다릅니다.
+
 ## 단위원에서 사인과 코사인 읽기
 
 [OpenStax Algebra and Trigonometry 2e 7.3절 그림 2와 3](https://openstax.org/books/algebra-and-trigonometry-2e/pages/7-3-unit-circle)은 반지름 1인 원에서 중심각의 라디안 값과 호의 길이를 나란히 보여 줍니다. 반지름이 1이면 길이에 곱하는 수가 1이기 때문입니다. 아래에서 팔 길이를 1 m로 맞춰 확인하세요.
@@ -92,6 +103,20 @@ y&=r\sin\theta.
 $$
 
 **식 읽기** 2 m에 30°를 넣으면 $x=2\cdot\sqrt3/2=\sqrt3$ m이고 $y=2\cdot1/2=1$ m입니다. 좌표의 부호가 어느 쪽으로 갔는지 알려 줍니다. [로봇 팔의 순기구학](/lessons/forward-kinematics-3r)에서는 이런 이동량을 링크마다 더합니다.
+
+### 특수각의 정확한 값
+
+[자주 쓰는 각도의 값](https://en.wikipedia.org/w/index.php?title=Exact_trigonometric_values&oldid=1372613309#Common_angles)에서 0°부터 90°까지만 골라 정리합니다. 45°에서는 가로와 세로가 같아 $2x^2=1$입니다. 양의 해는 $1/\sqrt2=\sqrt2/2$입니다. 60°는 30°의 점을 대각선 $y=x$에 비춘 모습이므로 두 좌표가 자리를 바꿉니다.
+
+| 각  | 라디안  | 가로 $\cos$ | 세로 $\sin$ | $\tan$     |
+| --- | ------- | ----------- | ----------- | ---------- |
+| 0°  | $0$     | $1$         | $0$         | $0$        |
+| 30° | $\pi/6$ | $\sqrt3/2$  | $1/2$       | $1/\sqrt3$ |
+| 45° | $\pi/4$ | $\sqrt2/2$  | $\sqrt2/2$  | $1$        |
+| 60° | $\pi/3$ | $1/2$       | $\sqrt3/2$  | $\sqrt3$   |
+| 90° | $\pi/2$ | $0$         | $1$         | 정의 안 됨 |
+
+마지막 열은 세로를 가로로 나눈 값입니다. 90°에서 세로는 1이지만 가로가 0이므로 나눗셈을 할 수 없습니다. 표에서 30°와 60°의 마지막 열을 곱하면 왜 1이 될까요? 두 분수의 분자와 분모가 서로 뒤바뀌었기 때문입니다.
 
 ## 사분면과 탄젠트의 부호
 
@@ -149,6 +174,97 @@ $$
    $180^\circ$ 이하인 각을 선택해 $-30^\circ$로 표시합니다. [극좌표에서 방향을
    읽을 때](/lessons/polar-coordinates#cartesian-to-polar)와 같습니다.
 3. 팔 길이를 **0 m**로 줄입니다. 어느 방향을 택해도 끝점은 $(0,0)$입니다. 프로그램이 숫자를 돌려주더라도 원점만으로는 방향이 정해지지 않으므로 실습은 **방향 없음**으로 표시합니다.
+
+[역삼각함수의 주값](https://en.wikipedia.org/w/index.php?title=Inverse_trigonometric_functions&oldid=1392812986#Principal_values)(principal value)은 여러 답 중 계산기가 정해 둔 범위에 드는 값입니다. $\arcsin(\sin150^\circ)$를 안쪽부터 계산해 보세요. 사인을 구한 뒤에는 $1/2$만 남습니다. 아크사인의 범위에 150°는 들어가지 않으므로 30°가 나옵니다.
+
+### 사분면을 복원하는 atan2
+
+[atan2의 도입 예](https://en.wikipedia.org/w/index.php?title=Atan2&oldid=1387751340#Motivation)에서 두 점은 원점의 정반대편에 있습니다. 둘 다 $y/x=1$입니다. **나누기 전에** 두 부호를 따로 읽으면 어느 쪽으로 가야 할지 알 수 있습니다.
+
+<TrigIdentityLab mode="bearing" />
+
+1. <strong>(1, 1)</strong>과 <strong>(−1, −1)</strong>을 번갈아 누르세요.
+   기울기만 쓴 결과는 두 번 모두 45°입니다. 두 좌표를 쓴 결과는 45°와
+   $-135^\circ$로 반 바퀴 차이 납니다.
+2. <strong>(0, 1)</strong>을 고르세요. $x$가 0이어서 $y/x$는 계산할 수 없습니다.
+   그래도 위쪽이라는 방향이 남아 90°를 얻습니다. <strong>(0, 0)</strong>과
+   비교하세요.
+
+이 실습과 Python의 `math.atan2(y, x)`는 세로 좌표를 먼저 받습니다. [프로그램에 따른 인수 순서](https://en.wikipedia.org/w/index.php?title=Atan2&oldid=1387751340#Argument_order)를 보면 Excel은 `ATAN2(x, y)` 순서입니다. 둘 다 반환값은 라디안입니다. 양수인 $x$축의 점 $(1,0)$을 넣어 0이 나오는지 확인하면 순서를 점검할 수 있습니다.
+
+## 두 회전을 더하는 덧셈정리
+
+먼저 로봇 몸체가 $\alpha=45^\circ$ 돌고, 그 위의 카메라가 **몸체를 기준으로** $\beta=30^\circ$ 더 돕니다. 카메라가 바라보는 방향으로 1 m 앞에 표지를 놓으면 좌표가 어떻게 될까요?
+
+[각의 합과 차를 구하는 그림](https://en.wikipedia.org/w/index.php?title=List_of_trigonometric_identities&oldid=1390079999#Angle_sum_and_difference_identities)처럼 한 번 돌아간 방향에 수선을 내립니다. 표지까지 곧장 가는 대신 몸체 앞쪽으로 $\cos\beta$ m, 거기서 왼쪽으로 $\sin\beta$ m를 가도 같은 곳에 도착합니다.
+
+<TrigIdentityLab mode="rotate" />
+
+1. <strong>30°</strong>에서 첫 방향 성분은 약 $(0.612,0.612)$입니다. 그 끝에서
+   왼쪽으로 꺾으면 가로는 0.354 줄고 세로는 0.354 늘어납니다. 반올림 전 두 값을
+   더한 끝점은 약 $(0.259,0.966)$입니다.
+2. <strong>-30°</strong>를 누르세요. 몸체의 방향은 같은데 두 번째 이동이
+   오른쪽으로 바뀝니다. 전체 각이 15°로 줄면서 가로와 세로가 맞바뀝니다.
+
+몸체 앞쪽의 단위벡터는 $(\cos\alpha,\sin\alpha)$입니다. 이 벡터를 왼쪽으로 90° 돌리면 가로와 세로의 자리가 바뀌고 새 가로에 음수가 붙어 $(-\sin\alpha,\cos\alpha)$가 됩니다. 각 방향에 이동한 길이를 곱하고 좌표별로 더합니다.
+
+$$
+\begin{aligned}
+\cos(\alpha+\beta)
+ &=\cos\alpha\cos\beta\\
+ &\quad-\sin\alpha\sin\beta,\\
+\sin(\alpha+\beta)
+ &=\sin\alpha\cos\beta\\
+ &\quad+\cos\alpha\sin\beta.
+\end{aligned}
+$$
+
+**식 읽기** 위 두 줄은 가로, 아래 두 줄은 세로입니다. 75°의 세로 성분은 $(\sqrt2/2)(\sqrt3/2)+(\sqrt2/2)(1/2)$입니다. 묶어 쓰면 $(\sqrt6+\sqrt2)/4$로, 그림에서 본 0.966의 정확한 값입니다. $\beta$를 음수로 바꾸면 사인의 부호만 바뀌어 각의 차도 구할 수 있습니다.
+
+같은 각 $u$만큼 두 번 돌리면 **두 배 각 공식**이 나옵니다. 코사인 식에서 $\sin^2u=1-\cos^2u$를 대입합니다.
+
+$$
+\begin{aligned}
+\sin(2u)&=2\sin u\cos u,\\
+\cos(2u)&=2\cos^2 u-1.
+\end{aligned}
+$$
+
+**식 읽기** 첫 식은 같은 항 두 개를 더합니다. 둘째 식에서 1을 왼쪽으로 넘기면 $1+\cos(2u)=2\cos^2 u$입니다. 다음 절에서 두 식을 나눕니다.
+
+## 기울기로 읽는 탄젠트 반각 공식
+
+단위원 위 점 $P=(x,y)$에서 원의 왼쪽 끝 $L=(-1,0)$까지 선을 그어 봅시다. [탄젠트 반각 공식의 기하학적 증명](https://en.wikipedia.org/w/index.php?title=Tangent_half-angle_formula&oldid=1384014004#Geometric_proofs)에서 쓰는 직선입니다. $L$에서 세로축까지 가로로 정확히 1만큼 가므로 세로축과 만나는 높이 $t$가 곧 기울기입니다.
+
+<TrigIdentityLab mode="half" />
+
+1. **0.5**에서 $P$는 $(0.6,0.8)$입니다. $L$에서 $P$까지 오른쪽으로 1.6, 위로 0.8만큼 움직이므로 기울기는 $0.8/1.6=0.5$입니다.
+2. **-0.5**를 누르면 높이만 음수가 됩니다. **왼쪽 끝**을 고르면 $L$과 $P$가 겹칩니다. 이때는 두 점으로 직선을 정할 수 없습니다.
+
+$P$를 향하는 중심각을 $\theta$라고 하고 앞 절에서 $u=\theta/2$로 정합니다. $P\ne L$이면 다음과 같이 약분할 수 있습니다.
+
+$$
+\begin{aligned}
+t&=\frac{y}{1+x}\\
+ &=\frac{\sin\theta}{1+\cos\theta}\\
+ &=\frac{2\sin u\cos u}{2\cos^2 u}\\
+ &=\tan(\theta/2).
+\end{aligned}
+$$
+
+**식 읽기** 원점에서 잰 가로 좌표가 $x$일 때 $L$에서 잰 가로 거리는 $1+x$입니다. 마지막 줄은 직선의 기울기가 **중심각 절반**의 탄젠트임을 뜻합니다.
+
+거꾸로 기울기만 주어져도 될까요? 직선 $y=t(1+x)$를 원의 식 $x^2+y^2=1$에 넣습니다. $1-x^2=(1-x)(1+x)$로 인수분해한 뒤 양변에서 $1+x$를 약분합니다.
+
+$$
+\begin{aligned}
+1-x&=t^2(1+x),\\
+x&=\frac{1-t^2}{1+t^2},\\
+y&=\frac{2t}{1+t^2}.
+\end{aligned}
+$$
+
+**식 읽기** 첫 줄에서 $x$가 든 항을 모으면 둘째 줄이 됩니다. 이 값을 직선의 식에 넣으면 셋째 줄입니다. $t=1/2$이면 $x=3/5$, $y=4/5$이고 $\theta=2\arctan(1/2)\approx53.13^\circ$입니다. $1+x=0$인 왼쪽 끝은 약분에서 빠졌습니다. [로봇 팔의 반각 치환](/lessons/arm-triangles#half-angle-substitution)에서도 180°를 따로 원식에 넣어 보는 이유입니다.
 
 ## 높이로 유도하는 사인 법칙
 
@@ -389,6 +505,117 @@ $$
 | 두 변과 그중 한 변의 맞은편 각 | 사인 법칙으로 다른 각의 후보를 구합니다.                               | 보각도 확인합니다. 답이 0개, 1개, 2개일 수 있습니다. |
 | 세 변                          | 가장 긴 변의 맞은편 각부터 코사인 법칙                                 | 가장 긴 변이 다른 두 변의 합보다 짧아야 합니다.      |
 
+[평면삼각형을 푸는 순서도](https://en.wikipedia.org/w/index.php?title=Solution_of_triangles&oldid=1388675069#Solving_plane_triangles)의 갈림길을 아래 네 버튼으로 바꿨습니다. **S**는 변(side), **A**는 각(angle)입니다. 예를 들어 SAS에서 가운데 A는 알고 있는 두 변 **사이에 낀** 각입니다.
+
+<TrigIdentityLab mode="solve" />
+
+1. **SSS**에서 $a=3$, $b=4$, $c=5$를 확인하세요. **SAS**에서는 $a$를 가리고 대신 $A$를 줍니다. **ASA**에서는 밑변과 양 끝의 각을 줍니다. 세 경우 모두 같은 크기와 모양을 얻습니다.
+2. **SSA**를 고르면 $b=4$인 변을 고정하고 $C$에서 반지름 3인 원을 그립니다. 밑변과 두 번 만나는 까닭을 구해 봅시다.
+
+$C$에서 밑변으로 내린 수선의 발을 $H$라고 합시다. 앞에서 본 3, 4, 5 삼각형에서 $\cos A=4/5$이고 $\sin A=3/5$입니다.
+
+$$
+\begin{aligned}
+AH &=4\cos A=3.2,\\
+CH &=4\sin A=2.4,\\
+HB &=\sqrt{3^2-2.4^2}=1.8.
+\end{aligned}
+$$
+
+**식 읽기** $AH$는 수선의 발까지의 거리이고 $CH$는 높이입니다. $C$에서 거리가 3이려면 $H$에서 왼쪽 또는 오른쪽으로 1.8만큼 가면 됩니다. 왼쪽 후보는 $3.2-1.8=1.4$, 오른쪽 후보는 $3.2+1.8=5$입니다. 두 점 모두 $A$에서 출발하는 같은 반직선 위에 있습니다.
+
+## 내접원으로 보는 코탄젠트 법칙
+
+세 변의 길이가 3 m, 4 m, 5 m인 삼각형 작업 구역이 있습니다. 세 변 모두에 닿는 원을 그리려면 반지름을 얼마로 해야 할까요?
+
+[영문 위키백과의 코탄젠트 법칙 증명](https://en.wikipedia.org/w/index.php?title=Law_of_cotangents&oldid=1364817618#Proof)에 나오는 두 그림을 한 화면에서 살펴봅시다. 세 각의 이등분선은 **내접원**(incircle)의 중심 $I$에서 만납니다. 원이 변에 닿는 점을 **접점**(point of tangency)이라고 합니다. 접점으로 그은 반지름은 그 변과 수직입니다.
+
+<TrigGeometryLab />
+
+1. **A**에서 중심 $I$까지 이어진 점선을 찾으세요. 그 선 양옆의 직각삼각형은 빗변을 공유하고 반지름도 같습니다. 피타고라스 정리로 남은 변의 길이도 같습니다. 여기서는 $A$에서 두 접점까지 각각 3 m입니다.
+2. **B**와 **C**를 차례로 누르세요. 이번에는 각각 2 m와 1 m가 한 쌍씩 나옵니다. 변 $a$는 $B$와 $C$ 사이이므로 $2+1=3$ m입니다.
+
+둘레의 절반을 **반둘레**(semiperimeter) $s$라고 합니다. 세 쌍에서 하나씩만 더하면 $s=3+2+1=6$ m입니다. 이 합에서 변 $a$를 빼면 $A$에서 접점까지의 길이 $s-a$가 남습니다. 같은 방법으로 다른 두 길이도 구할 수 있습니다.
+
+반지름을 $r$로 씁시다. 세 변을 밑변으로 삼고 중심 $I$를 꼭짓점으로 삼아 큰 삼각형을 세 조각으로 나누면 높이가 모두 $r$입니다. 전체 넓이를 $K$라고 하면 다음과 같습니다.
+
+$$
+\begin{aligned}
+K&=\tfrac12(a+b+c)r=sr,\\
+r&=\frac{K}{s}=\frac{6\,\mathrm{m}^2}{6\,\mathrm m}
+=1\,\mathrm m.
+\end{aligned}
+$$
+
+**식 읽기** $3^2+4^2=5^2$이므로 이 작업 구역은 직각삼각형입니다. 그래서 넓이는 $3\times4/2=6$ m²입니다. 넓이를 반둘레로 나누면 세 변에 모두 닿는 원의 반지름을 얻습니다.
+
+**코탄젠트**(cotangent)는 직각삼각형에서 기준각의 밑변을 높이로 나눈 값입니다. $A$와 중심을 이은 선이 각을 반으로 나누므로 기준각은 $A/2$입니다. 원문에서 $\alpha,\beta,\gamma$로 쓴 세 각을 여기서는 $A,B,C$로 적습니다.
+
+$$
+\begin{aligned}
+\cot\frac A2&=\frac{s-a}{r}=3,\\
+\cot\frac B2&=\frac{s-b}{r}=2,\\
+\cot\frac C2&=\frac{s-c}{r}=1.
+\end{aligned}
+$$
+
+**식 읽기** 첫 줄에서 밑변은 3 m, 높이는 1 m입니다. 역으로 $\tan(A/2)=1/3$이므로 $A=2\arctan(1/3)\approx36.87^\circ$입니다. 직각인 $C$에서는 $45^\circ$의 코탄젠트가 1이 됩니다.
+
+## 접선과 할선의 길이
+
+로봇의 위치 $P$에서 반지름 3 m인 원형 장애물의 중심 $O$까지 거리가 5 m입니다. $P$에서 원에 한 점 $T$로 닿는 직선을 **접선**(tangent), 두 점 $G_1,G_2$에서 가로지르는 직선을 **할선**(secant)이라고 합니다. 여기서는 두 점을 나란히 쓴 $PT$ 등이 선분의 길이입니다.
+
+<TrigGeometryLab mode="secant" />
+
+1. **할선의 기울기 각**을 0°에 두세요. 가까운 점까지는 $5-3=2$ m, 먼 점까지는 $5+3=8$ m입니다. 두 거리 모두 $P$에서 출발해 잽니다.
+2. 30°로 옮기세요. 두 거리가 각각 약 2.67 m와 5.99 m로 달라집니다. 두 값을 반올림하기 전에 곱하면 여전히 16 m²입니다.
+
+[접선과 할선 정리의 증명 그림](https://en.wikipedia.org/w/index.php?title=Tangent%E2%80%93secant_theorem&oldid=1273846552)에서 두 삼각형 $PTG_2$와 $PG_1T$는 $P$의 각을 공유합니다. 접선 $PT$와 현 $TG_1$이 이루는 각은 같은 현을 보는 원주각과 같습니다. 즉 $\angle PTG_1=\angle PG_2T$입니다. 두 각이 각각 같으니 두 삼각형은 닮았습니다.
+
+$$
+\begin{aligned}
+\frac{PT}{PG_2}&=\frac{PG_1}{PT},\\
+PT^2&=PG_1\cdot PG_2=16\,\mathrm{m}^2.
+\end{aligned}
+$$
+
+**식 읽기** 대응하는 변의 길이로 비를 세웠습니다. $PT$는 양수이므로 4 m입니다. 직각삼각형 $PTO$에서도 $\sqrt{5^2-3^2}=4$ m가 나옵니다. 원 안을 통과한 길이 $G_1G_2$를 두 번째 인수로 쓰면 이 값이 나오지 않습니다.
+
+## 구면삼각형의 각에서 변 구하기
+
+**구면삼각형**(spherical triangle)은 구의 중심을 지나는 평면으로 구를 잘라 얻은 원의 호 세 개로 둘러싸인 도형입니다. 북극을 $A$, 적도의 두 지점을 $B,C$로 정하고 두 지점에서 북극으로 가는 자오선을 그어 봅시다. 적도와 자오선은 직각으로 만나므로 $B=C=90^\circ$입니다.
+
+<TrigGeometryLab mode="sphere" />
+
+1. **두 지점의 경도 차**를 60°로 두세요. 북극에서 두 자오선이 60°로 벌어집니다. 세 내각의 합은 240°입니다.
+2. 90°로 옮기세요. 세 각이 모두 직각입니다. 적도에서 빨간 호는 한 바퀴의 4분의 1입니다.
+
+[구면삼각형의 반변 공식](https://en.wikipedia.org/w/index.php?title=Half-side_formula&oldid=1363251009)(half-side formula)은 세 내각으로 맞은편 호의 크기를 구합니다. $a$는 $B,C$를 구의 중심에서 바라본 **중심각**입니다. 각 변은 반 바퀴보다 짧은 호로 잡습니다. 먼저 세 내각의 합을 반으로 나눕니다.
+
+$$
+\begin{aligned}
+S&=\frac{A+B+C}{2},\\
+\tan\frac a2
+&=\sqrt{\frac{-\cos S\,\cos(S-A)}
+{\cos(S-B)\,\cos(S-C)}}.
+\end{aligned}
+$$
+
+**식 읽기** 대문자 $S$는 각을 더해 만든 값입니다. 앞에서 변의 길이를 더한 반둘레 $s$와 구분하세요. $a/2$가 $0^\circ$와 $90^\circ$ 사이이므로 양의 제곱근을 택합니다.
+
+처음의 $A=60^\circ$로 되돌리면 $S=120^\circ$입니다. 분자와 분모를 따로 계산해 봅시다.
+
+$$
+\begin{aligned}
+-\cos120^\circ\cos60^\circ&=\tfrac14,\\
+\cos30^\circ\cos30^\circ&=\tfrac34,\\
+\tan(a/2)&=1/\sqrt3,\\
+a&=60^\circ=\pi/3\ \mathrm{rad}.
+\end{aligned}
+$$
+
+**식 읽기** 이 예에서는 $B,C$가 적도 위에 있고 $A$가 북극이라 $a$와 $A$가 같습니다. 실제 이동 거리는 구의 반지름 $R$에 라디안으로 쓴 $a$를 곱한 $R\pi/3$입니다. 예를 들어 반지름 3 m인 돔에서는 약 3.14 m입니다. [서울과 부산의 대권 거리](/lessons/great-circle#sides-are-angles)에서는 두 지점의 위도도 함께 사용합니다.
+
 ## 강 건너 나무와 가까운 별까지의 거리
 
 [OpenStax Astronomy 2e 19.2절 그림 19.4](https://openstax.org/books/astronomy-2e/pages/19-2-surveying-the-stars)는 강을 건너지 않고 나무까지의 거리를 재는 방법을 보여 줍니다. 같은 강둑의 두 자리 $A,B$에서 나무 $C$를 봅니다. 관측 위치를 옮길 때 물체가 보이는 방향의 차이를 **시차**(parallax)라고 합니다.
@@ -422,6 +649,100 @@ d_{\mathrm{pc}}&\approx\frac{1}{p_{\mathrm{arcsec}}}.
 $$
 
 **식 읽기** 첫 줄은 반지름이 1 천문단위(AU)인 지구 궤도에 앞의 식을 적용한 것입니다. 1 파섹(pc)은 약 206265 AU입니다. 둘째 줄은 작은 각에서 탄젠트가 [라디안](#radians)으로 잰 각과 거의 같다는 점을 썼습니다. $p_{\mathrm{arcsec}}$는 각초로 잰 수치입니다. 나무를 볼 때처럼 각이 크다면 첫 줄의 탄젠트를 그대로 사용하세요.
+
+## 팔 끝의 높이와 속도를 잇는 미분
+
+이제 첫 질문으로 돌아갑니다. 팔 길이는 2 m이고 오른쪽 수평선에서 출발해 초당 1 rad씩 반시계 방향으로 회전합니다. 30°일 때와 150°일 때 높이 센서가 모두 1 m를 가리킵니다. **잠깐 더 기다렸을 때 높이가 증가하는지 감소하는지** 알면 두 자세를 구별할 수 있습니다.
+
+[높이 그래프의 접선 기울기](/lessons/calculus-basics#derivative)가 바로 세로 속도입니다. [영문 위키백과의 사인 미분 유도](https://en.wikipedia.org/w/index.php?title=Differentiation_of_trigonometric_functions&oldid=1391592887#Derivative_of_the_sine_function)에서 얻는 규칙을 팔에 적용합니다.
+
+$$
+\begin{aligned}
+\theta(t)&=\omega t,\\
+y(t)&=r\sin\theta(t),\\
+v_y(t)&=\frac{dy}{dt}\\
+&=r\cos\theta(t)\cdot\omega.
+\end{aligned}
+$$
+
+**식 읽기** $r$은 팔 길이, $t$는 출발한 뒤 지난 시간, $\omega$는 일정한 각속도입니다. 사인을 각도에 대해 미분하면 코사인이 됩니다. 각도도 시간에 따라 변하므로 [연쇄법칙](/lessons/calculus-basics#chain-rule)에 따라 초당 회전각 $\omega$를 곱합니다. 실습에서는 $r=2$, $\omega=1$이므로 초 단위의 시각과 라디안 단위의 각도가 같은 숫자입니다.
+
+<TrigMotionLab />
+
+1. <strong>30°</strong>에서 위 그래프의 접선이 오른쪽으로 올라갑니다. 아래
+   그래프의 같은 시각에서 세로 속도는 $\sqrt{3}\approx1.732$ m/s입니다.
+2. <strong>150°</strong>를 누르세요. 높이는 여전히 1 m인데 세로 속도는 약
+   $-1.732$ m/s입니다. 이때는 왼쪽을 향한 팔이 내려옵니다.
+3. <strong>90°</strong>에서 접선은 수평입니다. 세로 속도만 0입니다. 가로 위치
+   $x=r\cos\theta$를 미분하면 $v_x=-r\omega\sin\theta$이므로 팔 끝은 왼쪽으로
+   초당 2 m씩 움직입니다.
+
+<details>
+<summary>사인을 미분하면 왜 코사인이 될까요?</summary>
+
+[원문의 단위원과 극한 그림](https://en.wikipedia.org/w/index.php?title=Differentiation_of_trigonometric_functions&oldid=1391592887#Proofs_of_derivatives_of_trigonometric_functions)에서 $h$를 조금 더 돌린 각도로 정합니다. $0<h<\pi/2$일 때 반지름 $OA$의 끝에서 접선을 긋습니다. 반지름 $OB$를 연장하면 이 접선과 $C$에서 만납니다.
+
+<TrigMotionLab mode="limit" />
+
+왼쪽 그림에서 삼각형 $OAB$, 부채꼴 $OAB$, 삼각형 $OAC$ 순서로 넓이가 커집니다. 반지름이 1이므로 각 넓이를 두 배 하면 다음 관계를 얻습니다.
+
+$$
+\begin{aligned}
+\sin h&<h<\tan h,\\
+\cos h&<\frac{\sin h}{h}<1.
+\end{aligned}
+$$
+
+**식 읽기** 가운데에 $h$가 들어가는 까닭은 부채꼴 넓이가 라디안으로 $h/2$이기 때문입니다. 첫 줄을 $\sin h$로 나눈 뒤 양수들의 역수를 취하면 부등호 방향이 바뀝니다. 오른쪽 그래프에서 $h$가 0으로 가까워지면 초록 곡선이 1로 올라와 그 사이의 파란 곡선도 1로 모입니다. $h$가 음수일 때도 분자와 분모의 부호가 함께 바뀌어 비율이 같습니다.
+
+이제 덧셈 공식을 써서 사인의 변화량을 추가 각도로 나눕니다.
+
+$$
+\begin{aligned}
+&\frac{\sin(\theta+h)-\sin\theta}{h}\\
+&=\cos\theta\frac{\sin h}{h}\\
+&\quad+\sin\theta\frac{\cos h-1}{h}.
+\end{aligned}
+$$
+
+**식 읽기** 첫 항의 분수는 1에 가까워집니다. 둘째 항의 분수는 분자와 분모에 $1+\cos h$를 곱하면 $-(\sin h/h)\sin h/(1+\cos h)$가 되어 0에 가까워집니다. 그래서 $\cos\theta$만 남습니다. 각도를 도 단위로 넣어 미분하면 라디안으로 바꾸는 계수 $\pi/180$이 한 번 더 붙습니다.
+
+</details>
+
+### 속도 그래프의 넓이로 높이 변화 구하기
+
+실습에서 <strong>180°</strong>를 누르세요. 아래 그래프의 초록 부분은 올라간 양, 빨간 부분은 내려온 양입니다. [세로 속도를 적분](/lessons/calculus-basics#integral)할 때는 시간축 아래의 넓이에 음수 부호를 붙입니다.
+
+[영문 위키백과의 코사인 적분표](https://en.wikipedia.org/w/index.php?title=List_of_integrals_of_trigonometric_functions&oldid=1343468911#Integrands_involving_only_cosine) 첫 줄은 $a\ne0$일 때 $\cos(ax)$의 한 원시함수를 $\sin(ax)/a$로 줍니다. 미분하면서 곱해지는 $a$를 미리 나눈 셈입니다. 여기서는 $a=1$입니다. 두 시각 $t_1,t_2$ 사이의 높이 변화를 구합니다.
+
+$$
+\begin{aligned}
+\Delta y&=\int_{t_1}^{t_2}2\cos t\,dt\\
+&=2\sin t_2-2\sin t_1.
+\end{aligned}
+$$
+
+**식 읽기** 속도에 아주 짧은 시간 $dt$를 곱하면 그동안의 높이 변화가 됩니다. 0초에서 $\pi/2$초까지는 $+2$ m이고, $\pi/2$초에서 $\pi$초까지는 $-2$ m입니다. 출발 높이로 돌아와도 위아래로 움직인 거리를 합하면 4 m입니다. 팔 끝이 그린 반원의 길이는 $2\pi$ m입니다.
+
+### 속도 제곱의 평균과 두 배 각
+
+반 바퀴 동안 세로 속도의 평균은 0입니다. 움직임의 크기를 비교하고 싶다면 속도를 제곱한 뒤 평균을 낼 수 있습니다. 이때 [코사인 제곱을 두 배 각으로 바꾸는 공식](https://en.wikipedia.org/w/index.php?title=List_of_trigonometric_identities&oldid=1390079999#Power-reduction_formula)이 유용합니다.
+
+<TrigMotionLab mode="power" />
+
+길이가 1인 두 선분 $AB$, $BD$가 있습니다. $BD$는 오른쪽 수평선과 $2\theta$를 이룹니다. 이등변삼각형 $ABD$의 꼭지각이 $\pi-2\theta$라서 밑각은 각각 $\theta$입니다. $B$에서 밑변 $AD$에 수선을 내리면 밑변이 반으로 갈라집니다. 절반은 $\cos\theta$이므로 $AD=2\cos\theta$입니다.
+
+$AD$를 가로로 투영한 길이와 $AB$, $BD$의 가로 성분을 더한 값은 같습니다.
+
+$$
+\begin{aligned}
+2\cos^2\theta&=1+\cos(2\theta),\\
+v_y^2&=4\cos^2 t\\
+&=2+2\cos(2t).
+\end{aligned}
+$$
+
+**식 읽기** 첫 줄의 왼쪽은 $AD$에 $\cos\theta$를 한 번 더 곱한 값입니다. 그림에서 $1+\cos 60^\circ=1.5$입니다. 둘째 줄부터는 실습의 세로 속도를 제곱합니다. $t$가 0부터 $\pi$까지 변하면 $2t$는 한 바퀴를 돌아 코사인 항의 적분이 0입니다. 따라서 세로 속도 제곱의 평균은 $2$ m²/s²입니다.
 
 ## MuJoCo에서 팔꿈치 각도 확인하기
 
@@ -480,6 +801,14 @@ $$
 | $M,D$                       | 두 각의 평균 $M=(A+B)/2$와 각도 차의 절반 $D=(A-B)/2$입니다.                                  |
 | $r$                         | 탄젠트 법칙에서는 두 변의 길이 차를 합으로 나눈 $(a-b)/(a+b)$입니다.                          |
 | $p$                         | 두 곳에서 볼 때 대상이 다른 방향에 보이는 시차입니다. 별의 경우 연주시차입니다.               |
+| $\alpha,\beta$              | 덧셈정리에서 몸체를 돌린 첫 각과 몸체 기준으로 카메라를 돌린 각입니다.                        |
+| $L,P,t$                     | 반각 공식에서 원의 왼쪽 끝과 단위원 위의 점, 두 점을 이은 직선의 기울기입니다.                |
+| $I,r,s,K$                   | 내접원의 중심과 반지름, 삼각형 둘레의 절반과 넓이입니다.                                      |
+| $\cot(A/2)$                 | 반으로 나눈 각의 코탄젠트입니다. 내접원 그림에서는 접점까지의 거리를 반지름으로 나눕니다.     |
+| $P,T,G_1,G_2$               | 원 밖의 점과 접점, 할선이 원을 지나는 두 점입니다.                                            |
+| $S,a$                       | 구면삼각형에서 내각의 합을 반으로 나눈 값과 각 $A$ 맞은편 호의 중심각입니다.                  |
+| $t,\omega$                  | 팔의 움직임을 볼 때 출발 후 지난 시간과 1초에 회전하는 각도입니다.                            |
+| $v_y,\Delta y$              | 높이의 순간 변화율과 두 시각 사이의 높이 변화입니다.                                          |
 | AU                          | 지구와 태양 사이의 평균 거리에 가까운 길이 단위인 천문단위입니다.                             |
 | pc                          | 별의 연주시차가 1″일 때의 거리에 해당하는 단위인 파섹입니다.                                  |
 | ″                           | 각도 1°를 3,600등분한 단위인 각초를 표시합니다.                                               |
@@ -607,6 +936,95 @@ Inside = 92.9 deg, joint = 87.1 deg
 
 </details>
 
+마지막으로 같은 3, 4, 5 삼각형을 두 번 씁니다. `Bases`에서는 $A$를 반올림하기 전에 두 밑변을 구합니다. `Inradius`에서는 세 변이 정해진 삼각형의 내접원을 구합니다. 할선의 두 거리는 원의 중심을 할선에 내린 수선의 발까지 거리에서 현 길이의 절반을 빼고 더한 값입니다. 구면삼각형으로 넘어가면서 `A`, `B`, `C`를 새 각으로 바꿉니다. 마지막 줄은 반 바퀴를 같은 시간 간격 1,000개로 나눠 각 구간 시작점에서 세로 속도를 제곱해 평균을 냅니다.
+
+```matlab title="content/lessons/code/trig_identities.m"
+rad = pi / 180;
+printf("Arc at 1 rad = %.3f m, angle = %.2f deg\n", 2, 1/rad);
+printf("Bearing = %.0f deg\n", atan2(-1,-1)/rad);
+alpha = 45*rad; beta = 30*rad;
+x = cos(alpha)*cos(beta) - sin(alpha)*sin(beta);
+y = sin(alpha)*cos(beta) + cos(alpha)*sin(beta);
+printf("Rotated point = (%.3f, %.3f)\n", x, y);
+t = 0.5;
+printf("Half-angle = (%.2f, %.2f)\n", (1-t^2)/(1+t^2), 2*t/(1+t^2));
+a = 3; b = 4; c = 5;
+A = atan2(a,b);
+step = sqrt(a^2 - (b*sin(A))^2);
+printf("Bases = %.1f, %.1f m\n", b*cos(A)-step, b*cos(A)+step);
+s = (a+b+c)/2;
+r = (a*b/2)/s;
+printf("Inradius = %.1f m, cot(A/2) = %.1f\n", r, (s-a)/r);
+angle = 30*rad;
+mid = 5*cos(angle);
+halfchord = sqrt(3^2 - (5*sin(angle))^2);
+printf("Secant product = %.2f m^2\n", (mid-halfchord)*(mid+halfchord));
+A = 60*rad; B = 90*rad; C = 90*rad;
+S = (A+B+C)/2;
+ratio = -cos(S)*cos(S-A)/(cos(S-B)*cos(S-C));
+arc = 2*atan(sqrt(ratio));
+printf("Sphere = %.1f deg, length = %.3f m\n", arc/rad, 3*arc);
+printf("Vertical speeds = %.3f, %.3f m/s\n", 2*cos(30*rad), 2*cos(150*rad));
+up = 2*(sin(pi/2)-sin(0));
+down = 2*(sin(pi)-sin(pi/2));
+printf("Height changes = %.1f, %.1f m\n", up, down);
+times = (0:999)*pi/1000;
+printf("Mean square = %.3f m^2/s^2\n", mean((2*cos(times)).^2));
+```
+
+```scilab title="content/lessons/code/trig_identities.sce"
+rad = %pi / 180;
+mprintf("Arc at 1 rad = %.3f m, angle = %.2f deg\n", 2, 1/rad);
+mprintf("Bearing = %.0f deg\n", atan(-1,-1)/rad);
+alpha = 45*rad; beta = 30*rad;
+x = cos(alpha)*cos(beta) - sin(alpha)*sin(beta);
+y = sin(alpha)*cos(beta) + cos(alpha)*sin(beta);
+mprintf("Rotated point = (%.3f, %.3f)\n", x, y);
+t = 0.5;
+mprintf("Half-angle = (%.2f, %.2f)\n", (1-t^2)/(1+t^2), 2*t/(1+t^2));
+a = 3; b = 4; c = 5;
+A = atan(a,b);
+step = sqrt(a^2 - (b*sin(A))^2);
+mprintf("Bases = %.1f, %.1f m\n", b*cos(A)-step, b*cos(A)+step);
+s = (a+b+c)/2;
+r = (a*b/2)/s;
+mprintf("Inradius = %.1f m, cot(A/2) = %.1f\n", r, (s-a)/r);
+angle = 30*rad;
+mid = 5*cos(angle);
+halfchord = sqrt(3^2 - (5*sin(angle))^2);
+mprintf("Secant product = %.2f m^2\n", (mid-halfchord)*(mid+halfchord));
+A = 60*rad; B = 90*rad; C = 90*rad;
+S = (A+B+C)/2;
+ratio = -cos(S)*cos(S-A)/(cos(S-B)*cos(S-C));
+arc = 2*atan(sqrt(ratio));
+mprintf("Sphere = %.1f deg, length = %.3f m\n", arc/rad, 3*arc);
+mprintf("Vertical speeds = %.3f, %.3f m/s\n", 2*cos(30*rad), 2*cos(150*rad));
+up = 2*(sin(%pi/2)-sin(0));
+down = 2*(sin(%pi)-sin(%pi/2));
+mprintf("Height changes = %.1f, %.1f m\n", up, down);
+times = (0:999)*%pi/1000;
+mprintf("Mean square = %.3f m^2/s^2\n", mean((2*cos(times)).^2));
+```
+
+<details>
+<summary>회전과 거리, 속도를 검산한 GNU Octave 및 Scilab 실행 결과</summary>
+
+```text output="both"
+Arc at 1 rad = 2.000 m, angle = 57.30 deg
+Bearing = -135 deg
+Rotated point = (0.259, 0.966)
+Half-angle = (0.60, 0.80)
+Bases = 1.4, 5.0 m
+Inradius = 1.0 m, cot(A/2) = 3.0
+Secant product = 16.00 m^2
+Sphere = 60.0 deg, length = 3.142 m
+Vertical speeds = 1.732, -1.732 m/s
+Height changes = 2.0, -2.0 m
+Mean square = 2.000 m^2/s^2
+```
+
+</details>
+
 ## 확인 문제
 
 길이 2 m인 팔의 끝이 회전축보다 1 m 위에 있습니다. 0°부터 180°까지 움직일 수 있다면 어떤 측정이 더 필요할까요?
@@ -633,5 +1051,23 @@ Inside = 92.9 deg, joint = 87.1 deg
 <summary>시차의 정의로 확인하기</summary>
 
 연주시차는 0.2″입니다. $1/0.2=5$이므로 약 5 pc입니다. 시차 실습의 **가까운 별**에서 0.2″로 맞춰 보세요.
+
+</details>
+
+단위원에서 기울기 $t=1$로 표현되는 점은 어디일까요? 같은 방식으로 $(-1,0)$도 나타낼 수 있을까요?
+
+<details>
+<summary>반각 공식의 분모로 확인하기</summary>
+
+$x=(1-1)/(1+1)=0$이고 $y=2/(1+1)=1$입니다. $(-1,0)$은 $t=y/(1+x)$의 분모가 0이 됩니다. [반각 실습](#tangent-half-angle)에서 **1**과 **왼쪽 끝**을 비교하세요.
+
+</details>
+
+2 m인 팔이 0°에서 180°까지 돌았습니다. 높이 변화가 0이면 팔 끝이 이동한 거리도 0일까요?
+
+<details>
+<summary>속도 그래프와 원의 호로 확인하기</summary>
+
+[세로 속도 그래프](#trig-derivatives)의 두 부분을 부호까지 더하면 $2-2=0$ m입니다. 위아래로 움직인 거리만 세면 $2+2=4$ m입니다. 가로 운동까지 포함해 실제 팔 끝이 지난 호의 길이는 $2\pi$ m입니다. [호를 펴는 실습](#radians)에서 <strong>180°</strong>를 골라 확인하세요.
 
 </details>

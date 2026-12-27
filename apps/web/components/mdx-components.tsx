@@ -79,6 +79,10 @@ import {
 } from "@workspace/widgets/ode-conditions"
 import { FirstOrderOdeLab } from "@workspace/widgets/first-order-ode"
 import { OdeSystemsLab } from "@workspace/widgets/ode-systems"
+import { TrigIdentityLab } from "@workspace/widgets/trig-identities"
+import { TrigGeometryLab } from "@workspace/widgets/trig-geometry"
+import { TrigMotionLab } from "@workspace/widgets/trig-motion"
+import { MathRouteLab } from "@workspace/widgets/math-route"
 import { TrigCircleLab } from "@workspace/widgets/trig-circle"
 import { TangentLawLab } from "@workspace/widgets/tangent-law"
 import { ParallaxLab } from "@workspace/widgets/parallax"
@@ -431,6 +435,26 @@ export const mdxComponents: MDXComponents = {
   OdeSystemsLab: () => (
     <div className="not-prose">
       <OdeSystemsLab />
+    </div>
+  ),
+  TrigIdentityLab: ({ mode }: ComponentProps<typeof TrigIdentityLab>) => (
+    <div className="not-prose">
+      <TrigIdentityLab mode={mode} />
+    </div>
+  ),
+  TrigGeometryLab: ({ mode }: ComponentProps<typeof TrigGeometryLab>) => (
+    <div className="not-prose">
+      <TrigGeometryLab mode={mode} />
+    </div>
+  ),
+  TrigMotionLab: ({ mode }: ComponentProps<typeof TrigMotionLab>) => (
+    <div className="not-prose">
+      <TrigMotionLab mode={mode} />
+    </div>
+  ),
+  MathRouteLab: ({ mode }: ComponentProps<typeof MathRouteLab>) => (
+    <div className="not-prose">
+      <MathRouteLab mode={mode} />
     </div>
   ),
   TrigCircleLab: () => (
