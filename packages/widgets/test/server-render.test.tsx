@@ -26,6 +26,11 @@ import { SVG_DECIMALS } from "../src/svg-number"
 // These models use none of the Math methods patched below. Importing the
 // whole kinematics package used to count an unrelated Math.tan in friction.ts.
 const ARITHMETIC_SVG = {
+  SolutionFamilyLab: async () =>
+    (await import("../src/ode-conditions")).SolutionFamilyLab,
+  LinearAlgebraLab: async () =>
+    (await import("../src/linear-algebra")).LinearAlgebraLab,
+  RankLab: async () => (await import("../src/linear-algebra")).RankLab,
   CalculusBasicsLab: async () => {
     const { CalculusBasicsLab } = await import("../src/calculus-basics")
     return function Examples() {
@@ -145,6 +150,21 @@ const WIDGETS: Record<string, () => Promise<ComponentType>> = {
     (await import("../src/ode-figures")).TangentExample,
   UniquenessExample: async () =>
     (await import("../src/ode-figures")).UniquenessExample,
+  TrigCircleLab: async () => (await import("../src/trig-circle")).TrigCircleLab,
+  TangentLawLab: async () => (await import("../src/tangent-law")).TangentLawLab,
+  ParallaxLab: async () => (await import("../src/parallax")).ParallaxLab,
+  TriangleLawLab: async () =>
+    (await import("../src/triangle-law")).TriangleLawLab,
+  StabilityLab: async () =>
+    (await import("../src/ode-conditions")).StabilityLab,
+  BoundaryLab: async () => (await import("../src/ode-conditions")).BoundaryLab,
+  HeatBoundaryLab: async () =>
+    (await import("../src/ode-conditions")).HeatBoundaryLab,
+  FirstOrderOdeLab: async () =>
+    (await import("../src/first-order-ode")).FirstOrderOdeLab,
+  OdeSystemsLab: async () => (await import("../src/ode-systems")).OdeSystemsLab,
+  ProjectionLab: async () =>
+    (await import("../src/projection-lab")).ProjectionLab,
   LinearBasicsLab: async () =>
     (await import("../src/linear-basics")).LinearBasicsLab,
   MathBasicsLab: async () => (await import("../src/math-basics")).MathBasicsLab,

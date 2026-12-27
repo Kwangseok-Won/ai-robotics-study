@@ -49,7 +49,7 @@ $$
 
 3단계에서 걸음을 10배씩 줄였습니다. 한 바퀴 뒤에 화살표가 길어진 비율은 71.6 %, 5.6 %, 0.55 %로 약 10배씩 줄어듭니다. 계산은 10배씩 늘어납니다. 그래도 0이 되지는 않습니다.
 
-교재도 같은 방식의 걸음을 씁니다. [Modern Robotics 8.5절](https://hades.mech.northwestern.edu/images/7/7f/MR.pdf#page=317)(299\~300쪽)은 로봇 팔의 움직임을 계산할 때 지금의 [속도](/lessons/physics-basics#velocity-acceleration)에 시간 간격을 곱해서 더합니다. 교재는 이 방법을 1차 오일러 방법(first-order Euler method)이라고 부릅니다. 300쪽은 걸음의 수 $N$이 무한히 커질 때 계산이 참값에 수렴한다고 적습니다. 실습 1의 직각으로 옮기기는 회전에 1차 오일러 방법을 쓴 것입니다. [해밀턴 역학 수업](/lessons/hamiltonian-mechanics#order-of-two-lines)에서는 같은 방법을 명시적 오일러 방법이라고 불렀고, 진자가 저절로 높이 오른 것도 같은 까닭입니다.
+교재도 같은 방식의 걸음을 씁니다. [Modern Robotics 8.5절](https://hades.mech.northwestern.edu/images/7/7f/MR.pdf#page=317)(299\~300쪽)은 로봇 팔의 움직임을 계산할 때 지금의 [속도](/lessons/physics-basics#velocity-acceleration)에 시간 간격을 곱해서 더합니다. 교재는 이 방법을 [1차 오일러 방법](/lessons/differential-equations#euler)(first-order Euler method)이라고 부릅니다. 300쪽은 걸음의 수 $N$이 무한히 커질 때 계산이 참값에 수렴한다고 적습니다. 실습 1의 직각으로 옮기기는 회전에 1차 오일러 방법을 쓴 것입니다. [해밀턴 역학 수업](/lessons/hamiltonian-mechanics#order-of-two-lines)에서는 같은 방법을 명시적 오일러 방법이라고 불렀고, 진자가 저절로 높이 오른 것도 같은 까닭입니다.
 
 ### 길이만 고치면 각도가 남습니다
 
@@ -363,6 +363,8 @@ $$
 ## MuJoCo로 자이로 값 더하기
 
 MuJoCo 안에서 원판 모양의 로봇이 1초에 90°씩 10초 동안 돕니다. 로봇에 붙인 `gyro` 센서가 [각속도](/lessons/physics-basics#rotation)를 알려 주고, 프로그램은 이 값으로 길이 1의 화살표를 돌립니다. 주황색 굵은 선은 로봇이 실제로 향하는 방향이고 파란 화살표는 프로그램이 계산한 방향입니다.
+
+화살표의 두 성분을 $(x,y)$, 자이로가 알려 주는 각속도를 초당 라디안으로 바꾼 값을 $\omega$라고 합시다. 직각으로 옮기기는 $\dot x=-\omega y$, $\dot y=\omega x$라는 [두 식](/lessons/differential-equations#systems)의 오른쪽을 매 걸음의 시작점에서 계산합니다.
 
 1. **MuJoCo 불러오기**를 누릅니다. **1초에 100번**과 **직각으로 옮기기**가 골라져 있습니다. **재생**을 누르면 파란 화살표가 점선 원 밖으로 조금씩 나갑니다. 10초 뒤의 길이는 1.1313이고 각도의 차이는 −0.07°입니다.
 2. **표와 그래프로 살펴보기**를 펼칩니다. 길이는 2.50초에 1.0313, 5.00초에 1.0636입니다.

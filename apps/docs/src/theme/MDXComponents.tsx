@@ -69,6 +69,20 @@ import {
   TangentExample,
   UniquenessExample,
 } from "@workspace/widgets/ode-figures"
+import {
+  SolutionFamilyLab,
+  StabilityLab,
+  BoundaryLab,
+  HeatBoundaryLab,
+} from "@workspace/widgets/ode-conditions"
+import { FirstOrderOdeLab } from "@workspace/widgets/first-order-ode"
+import { OdeSystemsLab } from "@workspace/widgets/ode-systems"
+import { TrigCircleLab } from "@workspace/widgets/trig-circle"
+import { TangentLawLab } from "@workspace/widgets/tangent-law"
+import { ParallaxLab } from "@workspace/widgets/parallax"
+import { TriangleLawLab } from "@workspace/widgets/triangle-law"
+import { LinearAlgebraLab, RankLab } from "@workspace/widgets/linear-algebra"
+import { ProjectionLab } from "@workspace/widgets/projection-lab"
 import { CalculusBasicsLab } from "@workspace/widgets/calculus-basics"
 import { ProbabilityBasicsLab } from "@workspace/widgets/probability-basics"
 import { ControlBasicsLab } from "@workspace/widgets/control-basics"
@@ -306,6 +320,19 @@ export default {
   SlopeExamples,
   TangentExample,
   UniquenessExample,
+  SolutionFamilyLab,
+  StabilityLab,
+  BoundaryLab,
+  HeatBoundaryLab,
+  FirstOrderOdeLab,
+  OdeSystemsLab,
+  TrigCircleLab,
+  TangentLawLab,
+  ParallaxLab,
+  TriangleLawLab,
+  LinearAlgebraLab,
+  RankLab,
+  ProjectionLab,
   CalculusBasicsLab,
   ProbabilityBasicsLab,
   ControlBasicsLab,

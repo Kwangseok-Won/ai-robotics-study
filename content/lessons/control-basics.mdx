@@ -67,6 +67,8 @@ $$
 
 **식 읽기** $\theta_d$는 목표 각도, $\theta$는 현재 각도, $\theta_e$는 두 각도의 차이입니다. 왼쪽의 점 하나는 [각속도](/lessons/physics-basics#rotation)를 뜻합니다. 비례 이득(proportional gain) $K_p$는 같은 오차에 얼마나 큰 속도를 명령할지 정합니다.
 
+목표가 고정되어 있으면 오차의 변화율은 현재 각속도에 음의 부호를 붙인 값입니다. 식 (11.12)를 대입하면 $\dot\theta_e=-K_p\theta_e$입니다. $K_p>0$이면 오차가 [지수 함수에 따라 줄어들어](/lessons/differential-equations#exponential) 목표가 [안정한 평형](/lessons/differential-equations#stability)이 됩니다.
+
 수레에서는 각도 대신 위치를 씁니다. 속도 명령은 $u_k=K_p e_k$입니다. 이득의 단위는 $(\mathrm{m/s})/\mathrm m=1/\mathrm s$입니다. 이득을 $2\,\mathrm{s}^{-1}$로 정하면 다음과 같습니다.
 
 | $k$ | 위치 (m) | 오차 (m) | 속도 명령 (m/s) | 다음 위치 (m) |
@@ -116,7 +118,7 @@ $$
 
 두 수레가 지금 0 m에 있습니다. 한 대는 정지해 있고 다른 한 대는 오른쪽으로 1 m/s로 달립니다. 둘 다 알짜힘이 0이면 0.25초 뒤에 첫 수레는 여전히 0 m에 있고 둘째는 0.25 m에 있습니다. 다음 위치를 구하려면 **위치와 속도 둘 다** 기억해야 합니다.
 
-한 구간 내내 힘이 일정하면 가속도도 일정합니다. 속도는 일정한 비율로 변하므로 구간의 평균 속도는 처음 속도와 마지막 속도의 평균입니다.
+한 구간 내내 힘이 일정하면 가속도도 일정합니다. 이 구간에서 [위치와 속도의 연립 미분방정식](/lessons/differential-equations#systems)은 $\dot x=v$, $\dot v=(u_k-L)/m$입니다. 속도는 일정한 비율로 변하므로 구간의 평균 속도는 처음 속도와 마지막 속도의 평균입니다.
 
 $$
 \begin{aligned}
@@ -132,7 +134,7 @@ $$
 
 ### 두 줄을 한 묶음으로 쓰기
 
-위치와 속도를 위아래로 적은 상태 벡터(state vector)를 $\mathbf x_k$라고 하겠습니다. 가는 글씨 $x_k$는 위치 하나입니다. 아래 [행렬](/lessons/math-basics#matrix-columns)의 첫째 행과 둘째 행은 방금 계산한 위치와 속도를 차례로 나타냅니다.
+위치와 속도를 위아래로 적은 [상태 벡터](/lessons/ode-systems#state-space)(state vector)를 $\mathbf x_k$라고 하겠습니다. 가는 글씨 $x_k$는 위치 하나입니다. 아래 [행렬](/lessons/math-basics#matrix-columns)의 첫째 행과 둘째 행은 방금 계산한 위치와 속도를 차례로 나타냅니다.
 
 $$
 \begin{aligned}

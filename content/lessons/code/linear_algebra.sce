@@ -1,0 +1,12 @@
+c = 2;
+d = 1;
+A = [2, 1; 3, 4; 1, 2];
+B = [A, A(:,1) + A(:,2)];
+p = A * [c; d];
+q = B * [c - 1; d - 1; 1];
+r = rank(B);
+delta = q - p;
+mprintf("Point = %d %d %d\n", p(1), p(2), p(3));
+mprintf("Rank = %d\n", r);
+mprintf("Nullity = %d\n", size(B,2) - r);
+mprintf("Drift = %d %d %d\n", delta(1), delta(2), delta(3));

@@ -219,7 +219,7 @@ $$
 <details>
 <summary>블러와 라플라시안은 어떻게 연결될까요?</summary>
 
-[열이 퍼지는 실습](/lessons/heat-and-waves)은 뜨거운 곳에서 주변으로 열이 퍼지는 모습을 보여 줍니다. 온도 대신 밝기를 써도 됩니다. [평면에서의 열 방정식](https://en.wikipedia.org/w/index.php?title=Laplace_operator&oldid=1388653428#Semigroup_and_heat_kernel)에서 확산 계수를 1로 맞추면 $\partial B/\partial t=\Delta B$입니다. 이 식에서는 $t$가 확산 시간입니다. 밝은 봉우리 한가운데는 라플라시안이 음수이므로 시간이 갈수록 낮아집니다.
+[열이 퍼지는 실습](/lessons/heat-and-waves)은 뜨거운 곳에서 주변으로 열이 퍼지는 모습을 보여 줍니다. 온도 대신 밝기를 써도 됩니다. [평면에서의 열 방정식](https://en.wikipedia.org/w/index.php?title=Laplace_operator&oldid=1388653428#Semigroup_and_heat_kernel)에서 확산 계수를 1로 맞추면 $\partial B/\partial t=\Delta B$입니다. 이 식에서는 $t$가 확산 시간입니다. 구할 밝기 $B(x,y,t)$는 위치와 시간에 따라 달라집니다. 이 [편미분방정식](/lessons/differential-equations#ode-pde)의 왼쪽은 시간에 대한 변화율이고, 오른쪽은 두 공간 방향의 휘어짐을 더한 값입니다. 밝은 봉우리 한가운데는 라플라시안이 음수이므로 시간이 갈수록 낮아집니다.
 
 무한 평면에서 처음 밝기를 표준편차 $\sqrt{2t}$인 가우시안 커널로 평균하면 시간 $t>0$에서의 해를 얻습니다. 앞의 세 칸짜리 필터는 커널 일부만 쓰므로 연속 해와 차이가 납니다.
 

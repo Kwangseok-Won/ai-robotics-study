@@ -57,6 +57,22 @@ const licensed = {
  * to that source: the OSQP paper and the CS237B notes on grasping.
  */
 const rebuilt: Record<string, { widgets: string[]; figures: string[] }> = {
+  "trigonometry.mdx": {
+    widgets: [
+      "TrigCircleLab",
+      "TriangleLawLab",
+      "TangentLawLab",
+      "ParallaxLab",
+    ],
+    figures: ["1", "2", "3", "5", "9", "11", "12", "19.4", "19.6"],
+  },
+  "differential-equations.mdx": {
+    widgets: ["SolutionFamilyLab", "StabilityLab"],
+    figures: ["4.2", "4.3", "2", "6"],
+  },
+  "ode-systems.mdx": { widgets: ["OdeSystemsLab"], figures: ["2.4"] },
+  "boundary-values.mdx": { widgets: ["HeatBoundaryLab"], figures: ["46"] },
+  "linear-basics.mdx": { widgets: ["ProjectionLab"], figures: ["12.1"] },
   "control-basics.mdx": {
     widgets: ['ControlBasicsLab mode="force"'],
     figures: ["11.15"],

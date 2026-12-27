@@ -29,9 +29,9 @@ description: 25 cm 앞의 목표에 다가가는 네 가지 힘 계획을 비교
 
 ## 한 칸씩 계산해서 순위가 바뀌는 지점 찾기
 
-[Modern Robotics 8.5절 298쪽 식 (8.81)](https://hades.mech.northwestern.edu/images/7/7f/MR.pdf#page=316)과 [공식 영상](https://modernrobotics.northwestern.edu/nu-gm-book-resource/8-5-forward-dynamics-of-open-chains/)은 현재 상태와 가한 힘으로 가속도를 구하는 **순동역학**을 설명합니다. 여기서는 직선으로 움직이는 [joint](/lessons/machine-basics#joints) 하나뿐입니다. 가속도는 힘을 질량으로 나눈 $u_k/m$입니다. joint가 둘인 팔의 식은 [라그랑주 역학 수업](/lessons/lagrangian-mechanics)에서 세웁니다.
+[Modern Robotics 8.5절 298쪽 식 (8.81)](https://hades.mech.northwestern.edu/images/7/7f/MR.pdf#page=316)과 [공식 영상](https://modernrobotics.northwestern.edu/nu-gm-book-resource/8-5-forward-dynamics-of-open-chains/)은 현재 상태와 가한 힘으로 가속도를 구하는 **순동역학**을 설명합니다. 여기서는 직선으로 움직이는 [joint](/lessons/machine-basics#joints) 하나뿐입니다. 가속도는 힘을 질량으로 나눈 $u_k/m$입니다. 한 칸 동안 이 힘을 유지하면 물체의 [연립 미분방정식](/lessons/differential-equations#systems)은 $\dot x=v$, $\dot v=u_k/m$입니다. joint가 둘인 팔의 식은 [라그랑주 역학 수업](/lessons/lagrangian-mechanics)에서 세웁니다.
 
-[교재 299쪽](https://hades.mech.northwestern.edu/images/7/7f/MR.pdf#page=317)의 [오일러 방법](/lessons/differential-equations#euler)은 현재 속도로 위치를 계산합니다. 이번에는 MuJoCo의 [반암시적 오일러](/lessons/hamiltonian-mechanics#order-of-two-lines) 방법을 씁니다. **새 속도**를 먼저 구한 뒤 그 속도로 위치를 계산합니다. 오래 계산하면 두 방법의 에너지가 어떻게 달라지는지 [해밀턴 역학 수업](/lessons/hamiltonian-mechanics)에서 비교합니다.
+[교재 299쪽](https://hades.mech.northwestern.edu/images/7/7f/MR.pdf#page=317)의 [오일러 방법](/lessons/differential-equations#euler)은 현재 속도로 위치를 계산합니다. 이번에는 MuJoCo의 [반암시적 오일러](/lessons/hamiltonian-mechanics#order-of-two-lines) 방법을 씁니다. [두 적분법의 차이](/lessons/differential-equations#numerical-methods)는 어느 속도로 위치를 옮기느냐입니다. 이번에는 **새 속도**를 먼저 구한 뒤 그 속도로 위치를 계산합니다. 오래 계산하면 두 방법의 에너지가 어떻게 달라지는지 [해밀턴 역학 수업](/lessons/hamiltonian-mechanics)에서 비교합니다.
 
 $$
 \begin{aligned}

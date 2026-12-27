@@ -121,6 +121,8 @@ $$
 [교재 432쪽 식 (11.39)](https://hades.mech.northwestern.edu/images/7/7f/MR.pdf#page=450)과 [세 번째 영상과 대본](https://modernrobotics.northwestern.edu/nu-gm-book-resource/11-4-motion-control-with-torque-or-force-inputs-part-3-of-3/)은 여러 joint를 다룹니다.
 토크는 joint마다 따로 정해도 링크가 서로 연결되어 있어 한 joint의 [가속도](/lessons/physics-basics#velocity-acceleration)가 다른 joint의 토크에도 영향을 받습니다. 그 크기는 [라그랑주 역학 수업](/lessons/lagrangian-mechanics)에서 구합니다.
 
+각도가 시간에 따라 어떻게 변하는지 알려면 [2계 미분방정식](/lessons/differential-equations#order)을 풉니다. 각 joint마다 각도의 변화율이 각속도이고, 각속도의 변화율이 각가속도입니다. 이처럼 [두 줄로 나누어](/lessons/ode-systems#system) 쓰면 세 joint의 각도 세 개와 각속도 세 개를 한꺼번에 갱신할 수 있습니다.
+
 <TextbookFigure number="11.13" />
 
 그림 11.13은 중력을 받는 한 joint의 예입니다. 왼쪽은 목표까지 남은 각도, 가운데는 각 제어 항의 기여, 오른쪽은 멈춘 자세입니다. PD에서는 무게를 받칠 토크를 얻으려면 오차가 남습니다. PID에서는 누적한 오차가 그 토크를 냅니다. 이 수업의 실습은 수평면에서 움직이는 팔에 PD를 적용하므로 이 그래프와 조건이 다릅니다.

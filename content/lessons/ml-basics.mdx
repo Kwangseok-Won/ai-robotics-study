@@ -231,7 +231,7 @@ $$
 
 훈련할 때는 충전대가 원점에 있었습니다. 이제 충전대를 오른쪽으로 0.5 m 옮겨 봅시다. **새 충전대에 도착했을 때도 신경망은 0을 내놓을까요?**
 
-MuJoCo에서 로봇을 직선으로만 움직이는 slide [joint](/lessons/machine-basics#joints)에 연결합니다. 마찰이 없고 처음 [속도](/lessons/physics-basics#velocity-acceleration)가 오른쪽으로 1 m/s입니다. 로봇은 왼쪽 끝에서 출발해 4초 동안 복도를 통과합니다. 주황색 사각형은 로봇, 붉은 세로선은 충전대입니다. 충전대는 거리 측정을 위한 기준점이므로 로봇을 멈추지 않습니다.
+MuJoCo에서 로봇을 직선으로만 움직이는 slide [joint](/lessons/machine-basics#joints)에 연결합니다. 마찰이 없고 처음 [속도](/lessons/physics-basics#velocity-acceleration)가 오른쪽으로 1 m/s입니다. 로봇은 왼쪽 끝에서 출발해 4초 동안 복도를 통과합니다. 위치를 m, 시간을 초로 재면 [초기값 문제](/lessons/differential-equations#initial-value) $\dot x=1$, $x(0)=-2$의 해가 $x(t)=-2+t$입니다. 처음 학습한 신경망에는 이 위치를 그대로 넣습니다. 주황색 사각형은 로봇, 붉은 세로선은 충전대입니다. 충전대는 거리 측정을 위한 기준점이므로 로봇을 멈추지 않습니다.
 
 MuJoCo의 위치 센서가 충전대에서 본 로봇의 위치를 알려 줍니다. 로봇과 충전대는 같은 직선 위에 있으므로 이 값의 절댓값이 실제 거리입니다. 예측은 앞의 실습에서 학습률 $3/8$로 한 번 학습한 모델을 고정해 계산합니다.
 

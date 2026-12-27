@@ -52,3 +52,27 @@ it.each(primers)("reaches %s from an applied lesson", (primer) => {
     )
   ).toBe(true)
 })
+
+// Each row records the equations and physical models inspected by hand.
+// Require the specific introductory sections at their point of use.
+it("keeps the audited differential-equation explanations in lesson prose", () => {
+  const audit = readFileSync(
+    new URL("../../tools/lessons/concepts/differential-equations.md", lessons),
+    "utf8"
+  )
+  const reviewed = new Set<string>()
+  for (const line of audit.split("\n")) {
+    const slug = line.match(/^\|\s*\[([\w-]+)\]/)?.[1]
+    if (!slug) continue
+    const page = pages.find(({ file }) => file === slug + ".mdx")
+    expect(page, slug).toBeDefined()
+    reviewed.add(slug)
+    if (!/\|\s*(본문|실습|추가)\s*\|/.test(line)) continue
+    const anchors = line.match(/#[a-z0-9-]+/g) ?? []
+    expect(anchors.length, slug).toBeGreaterThan(0)
+    for (const anchor of anchors) {
+      expect(page!.links, slug).toContain("differential-equations" + anchor)
+    }
+  }
+  expect(reviewed).toEqual(new Set(pages.map(({ file }) => file.slice(0, -4))))
+})

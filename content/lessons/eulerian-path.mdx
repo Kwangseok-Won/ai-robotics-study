@@ -345,7 +345,9 @@ $$
 
 <MujocoExperiment lesson="eulerian-path" />
 
-속력을 올리고 낮추는 가속도 $a$는 0.5 m/s²로 두었습니다. 길이가 $s$인 곧은 구간을 최고 속력 $v$로 달리는 시간은 다음과 같습니다.
+속력을 올리고 낮추는 가속도 $a$는 0.5 m/s²로 두었습니다. 곧은 구간에서 출발점부터 간 거리를 $x(t)$라고 합시다. 가속할 때 $\ddot x=a$, 정속일 때 $\ddot x=0$, 감속할 때 $\ddot x=-a$입니다. 구간마다 이 [2계 미분방정식](/lessons/differential-equations#order)을 풀 때 앞 구간의 마지막 위치와 속도를 이어받습니다.
+
+길이가 $s$인 곧은 구간을 최고 속력 $v$로 달리는 시간은 다음과 같습니다.
 
 $$
 t(s)=
@@ -363,7 +365,7 @@ $s/v$는 처음부터 끝까지 최고 속력으로 달리는 시간이고, $v/a
 
 [MIT 6.890의 2014년 강의 노트](https://ocw.mit.edu/courses/6-890-algorithmic-lower-bounds-fun-with-hardness-proofs-fall-2014/55dbe5108d9e5b469c85fac88eb27419_MIT6_890F14_Lec8.pdf#page=9) 9쪽은 꺾는 횟수가 가장 적은 길로 재료를 깎는 문제(minimum-turn milling)를 따로 다룹니다. 길이가 같아도 걸리는 시간이 다르므로, 청소 길을 고를 때는 꺾는 횟수도 셉니다.
 
-시뮬레이션의 시간 간격은 0.005초이고 implicitfast 적분법을 씁니다. 로봇의 몸은 한 변이 0.2 m이고 작은 칸의 한 변은 0.3 m입니다.
+시뮬레이션에서는 [수치 적분](/lessons/differential-equations#numerical-methods)에 `implicitfast`를 쓰고 시간 간격은 0.005초로 둡니다. 로봇의 몸은 한 변이 0.2 m이고 작은 칸의 한 변은 0.3 m입니다.
 
 ## Python으로 직접 실행하기
 

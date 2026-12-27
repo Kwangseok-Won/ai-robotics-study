@@ -35,7 +35,7 @@ description: 같은 봉우리에 열 규칙과 파동 규칙을 적용해서 한
 
 ### 파동에는 처음 속도도 필요합니다
 
-열 규칙은 처음 값만 알면 계산을 시작합니다. 파동 규칙은 처음 값과 처음 속도를 둘 다 알아야 합니다. 5번에서 처음 값은 그대로 두고 속도만 바꿨더니 결과가 달라졌습니다. [UC Santa Barbara의 124A 강의 노트 4.5절](https://web.math.ucsb.edu/~grigoryan/124A.pdf#page=23)(19쪽)도 열에는 처음 온도를, 줄에는 처음 위치와 처음 속도를 준다고 설명합니다. 처음 순간에 주는 이런 정보가 [앞 수업에서 본 초기 조건](/lessons/harmonic-potential#ode-and-pde)입니다.
+열 규칙은 처음 값만 알면 계산을 시작합니다. 파동 규칙은 [처음 값과 처음 속도](/lessons/ode-systems#two-initial-values)를 둘 다 알아야 합니다. 5번에서 처음 값은 그대로 두고 속도만 바꿨더니 결과가 달라졌습니다. [UC Santa Barbara의 124A 강의 노트 4.5절](https://web.math.ucsb.edu/~grigoryan/124A.pdf#page=23)(19쪽)도 열에는 처음 온도를, 줄에는 처음 위치와 처음 속도를 준다고 설명합니다. 처음 순간에 주는 이런 정보가 [앞 수업에서 본 초기 조건](/lessons/harmonic-potential#ode-and-pde)입니다.
 
 멈춘 채 놓은 상자가 절반 높이 두 개로 갈라지는 것도 식으로 나옵니다. [Strang의 MIT 18.086 강의 노트 5.3절](https://math.mit.edu/classes/18.086/2006/am53.pdf#page=2) 식 (5)에서 처음 속도를 0으로 두면, 답은 처음 모양을 왼쪽으로 옮긴 것과 오른쪽으로 옮긴 것의 평균입니다.
 
@@ -111,7 +111,7 @@ description: 같은 봉우리에 열 규칙과 파동 규칙을 적용해서 한
 
 파동 규칙은 한 걸음에 이웃 한 칸까지만 봅니다. $C$가 1보다 크면 진짜 파동은 한 걸음에 한 칸보다 멀리 가므로, 계산이 아직 보지 못한 칸의 정보가 필요합니다. [Strang 5.3절](https://math.mit.edu/classes/18.086/2006/am53.pdf#page=4) 4쪽은 이 조건 $C\le1$을 CFL 조건이라고 부릅니다. 시간 간격(time step)을 이렇게 제한해야 계산이 터지지 않는다는 성질이 수치 안정성(numerical stability)입니다.
 
-실습의 두 규칙은 [해밀턴 역학 수업](/lessons/hamiltonian-mechanics#order-of-two-lines)에서 본 방법입니다. 열 규칙은 지금 값만으로 다음 값을 정하는 [명시적 오일러](/lessons/differential-equations#euler) 방법이고, 파동 규칙은 속도를 먼저 고치고 그 속도로 값을 고치는 반암시적 오일러 방법입니다.
+실습의 두 규칙은 [해밀턴 역학 수업](/lessons/hamiltonian-mechanics#order-of-two-lines)에서 본 방법입니다. 열 규칙은 지금 값만으로 다음 값을 정하는 [명시적 오일러](/lessons/differential-equations#euler) 방법이고, 파동 규칙은 속도를 먼저 고치고 그 속도로 값을 고치는 [반암시적 오일러 방법](/lessons/differential-equations#numerical-methods)입니다.
 
 ## 수식과 기호 읽기
 
@@ -150,7 +150,7 @@ $$
 \frac{\partial u}{\partial t}=\alpha\,\frac{\partial^2u}{\partial x^2}
 $$
 
-**식 읽기** 위치마다 온도 단면이 휘어진 정도에 따라 그 자리의 온도가 얼마나 빨리 변하는지 정해집니다.
+**식 읽기** 위치마다 온도 단면이 휘어진 정도에 따라 그 자리의 온도가 얼마나 빨리 변하는지 정해집니다. 구할 온도 $u(x,t)$가 위치와 시간 두 변수에 달려 있고 둘에 대한 미분이 들어가므로 [편미분방정식](/lessons/differential-equations#ode-pde)입니다.
 
 실습 2는 $\Delta x=0.05$ mm, $\Delta t=6.25$ ms로 계산했습니다. $r=10^{-7}\times0.00625/(5\times10^{-5})^2=0.25$입니다. [영문 위키백과 Parabolic partial differential equation의 Definition 절](https://en.wikipedia.org/w/index.php?title=Parabolic_partial_differential_equation&oldid=1375373907#Definition)은 이 식을 말로 풉니다. 온도는 그 점의 온도와 둘레 평균 온도의 차이에 비례하는 빠르기로 변한다는 것입니다. 실습 1의 이웃 차이입니다.
 
@@ -167,7 +167,7 @@ $$
 
 **식 읽기** 줄 한 조각의 질량에 가속도를 곱하면 양쪽 기울기의 차이로 생기는 [장력](/lessons/machine-basics#lever-arm)의 합력이 됩니다.
 
-양변을 $\mu\Delta x$로 나누고 구슬 간격을 줄이면 파동 방정식(wave equation)입니다.
+구슬마다 위치 $u_j(t)$가 하나씩 있고, 이웃한 두 구슬의 위치가 가운데 구슬의 가속도를 결정합니다. 이 [연립 미분방정식](/lessons/differential-equations#systems)의 양변을 $\mu\Delta x$로 나누고 구슬 간격을 줄이면 파동 방정식(wave equation)입니다.
 
 $$
 \frac{\partial^2u}{\partial t^2}=c^2\,\frac{\partial^2u}{\partial x^2},
@@ -184,7 +184,7 @@ $$
 
 ### 세 가지 편미분 방정식
 
-두 변수의 2차 편미분 방정식은 세 종류로 나눕니다.
+두 변수의 2계 편미분방정식은 세 종류로 나눕니다. 각 예에서 [초기 조건과 경계 조건](/lessons/differential-equations#boundary)을 어디에 주는지도 비교해 보세요. [레일의 온도 그림](/lessons/boundary-values#initial-boundary)에서는 처음 온도를 레일 전체에 주고 양 끝 온도는 시간이 흐르는 동안 계속 지정합니다.
 
 - 타원형(elliptic): 라플라스 방정식. 시간이 없고, [가장자리 전체의 값](/lessons/harmonic-potential#elliptic-whole-boundary)이 필요합니다.
 - 포물형(parabolic): 열 방정식. 처음 값 하나와 양 끝의 경계 조건이 필요합니다. 번지고 흐려집니다.
@@ -254,7 +254,7 @@ $$
 
 <MujocoExperiment lesson="heat-and-waves" />
 
-구슬을 늘릴수록 속력이 $\sqrt{T/\mu}$에 다가갑니다. 구슬 하나하나의 상미분방정식이 모여 파동 방정식이 되는 과정을 본 것입니다. 4번은 실습 4의 $C\le1$이 실제 시뮬레이터에도 있다는 것을 보여 줍니다. 케이블이나 천처럼 잘게 나눈 물체를 넣으면 시간 간격도 그만큼 줄여야 합니다.
+구슬을 늘릴수록 속력이 $\sqrt{T/\mu}$에 다가갑니다. 구슬 하나하나의 [상미분방정식](/lessons/differential-equations#ode-pde)이 모여 파동 방정식이 되는 과정을 본 것입니다. 4번은 실습 4의 $C\le1$이 실제 시뮬레이터에도 있다는 것을 보여 줍니다. 케이블이나 천처럼 잘게 나눈 물체를 넣으면 시간 간격도 그만큼 줄여야 합니다.
 
 ## Python으로 직접 실행하기
 

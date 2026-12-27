@@ -18,7 +18,11 @@ const sensors = () => import("./mj-sensors")
 
 // Only load the selected experiment and its dependencies on demand.
 export const experiments = {
+  "linear-algebra": () => import("./mj-linear-basics"),
   "linear-basics": () => import("./mj-linear-basics"),
+  "ode-systems": () => import("./mj-ode-systems"),
+  "first-order-ode": () => import("./mj-differential-equations"),
+  "boundary-values": () => import("./mj-cable"),
   "differential-equations": () => import("./mj-differential-equations"),
   "calculus-basics": () => import("./mj-calculus-basics"),
   "probability-basics": () => import("./mj-probability-basics"),
@@ -28,6 +32,7 @@ export const experiments = {
   "machine-basics": () => import("./mj-machine-basics"),
   "ml-basics": () => import("./mj-ml-basics"),
   autoware: () => import("./mj-car"),
+  trigonometry: () => import("./mj-triangles"),
   "arm-triangles": () => import("./mj-triangles"),
   triangulation: () => import("./mj-triangulation"),
   "small-rotations": () => import("./mj-gyro"),
