@@ -60,6 +60,15 @@ import {
 } from "@workspace/widgets/orb-slam"
 import { JacobianPatch, DampedVelocity } from "@workspace/widgets/jacobian-lab"
 import { LinearBasicsLab } from "@workspace/widgets/linear-basics"
+import {
+  DifferentialEquationsLab,
+  DifferentialEulerLab,
+} from "@workspace/widgets/differential-equations"
+import {
+  SlopeExamples,
+  TangentExample,
+  UniquenessExample,
+} from "@workspace/widgets/ode-figures"
 import { CalculusBasicsLab } from "@workspace/widgets/calculus-basics"
 import { ProbabilityBasicsLab } from "@workspace/widgets/probability-basics"
 import { ControlBasicsLab } from "@workspace/widgets/control-basics"
@@ -292,6 +301,11 @@ export default {
   JacobianPatch,
   DampedVelocity,
   LinearBasicsLab,
+  DifferentialEquationsLab,
+  DifferentialEulerLab,
+  SlopeExamples,
+  TangentExample,
+  UniquenessExample,
   CalculusBasicsLab,
   ProbabilityBasicsLab,
   ControlBasicsLab,

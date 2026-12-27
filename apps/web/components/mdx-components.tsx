@@ -62,6 +62,15 @@ import {
 } from "@workspace/widgets/orb-slam"
 import { JacobianPatch, DampedVelocity } from "@workspace/widgets/jacobian-lab"
 import { LinearBasicsLab } from "@workspace/widgets/linear-basics"
+import {
+  DifferentialEquationsLab,
+  DifferentialEulerLab,
+} from "@workspace/widgets/differential-equations"
+import {
+  SlopeExamples,
+  TangentExample,
+  UniquenessExample,
+} from "@workspace/widgets/ode-figures"
 import { CalculusBasicsLab } from "@workspace/widgets/calculus-basics"
 import { ProbabilityBasicsLab } from "@workspace/widgets/probability-basics"
 import { ControlBasicsLab } from "@workspace/widgets/control-basics"
@@ -353,6 +362,31 @@ export const mdxComponents: MDXComponents = {
   LinearBasicsLab: () => (
     <div className="not-prose">
       <LinearBasicsLab />
+    </div>
+  ),
+  DifferentialEquationsLab: () => (
+    <div className="not-prose">
+      <DifferentialEquationsLab />
+    </div>
+  ),
+  DifferentialEulerLab: () => (
+    <div className="not-prose">
+      <DifferentialEulerLab />
+    </div>
+  ),
+  SlopeExamples: () => (
+    <div className="not-prose">
+      <SlopeExamples />
+    </div>
+  ),
+  TangentExample: () => (
+    <div className="not-prose">
+      <TangentExample />
+    </div>
+  ),
+  UniquenessExample: () => (
+    <div className="not-prose">
+      <UniquenessExample />
     </div>
   ),
   CalculusBasicsLab: (props: ComponentProps<typeof CalculusBasicsLab>) => (

@@ -136,6 +136,15 @@ const ARITHMETIC_SVG = {
 
 /** The widgets that draw SVG, by the names the lessons use. */
 const WIDGETS: Record<string, () => Promise<ComponentType>> = {
+  DifferentialEquationsLab: async () =>
+    (await import("../src/differential-equations")).DifferentialEquationsLab,
+  DifferentialEulerLab: async () =>
+    (await import("../src/differential-equations")).DifferentialEulerLab,
+  SlopeExamples: async () => (await import("../src/ode-figures")).SlopeExamples,
+  TangentExample: async () =>
+    (await import("../src/ode-figures")).TangentExample,
+  UniquenessExample: async () =>
+    (await import("../src/ode-figures")).UniquenessExample,
   LinearBasicsLab: async () =>
     (await import("../src/linear-basics")).LinearBasicsLab,
   MathBasicsLab: async () => (await import("../src/math-basics")).MathBasicsLab,

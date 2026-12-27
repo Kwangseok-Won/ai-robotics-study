@@ -19,6 +19,7 @@ const sensors = () => import("./mj-sensors")
 // Only load the selected experiment and its dependencies on demand.
 export const experiments = {
   "linear-basics": () => import("./mj-linear-basics"),
+  "differential-equations": () => import("./mj-differential-equations"),
   "calculus-basics": () => import("./mj-calculus-basics"),
   "probability-basics": () => import("./mj-probability-basics"),
   "control-basics": () => import("./mj-control-basics"),

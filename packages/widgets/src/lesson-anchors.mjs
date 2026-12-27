@@ -7,6 +7,20 @@ import GithubSlugger from "github-slugger"
 const names = new Map(
   Object.entries({
     // Introductory tutorials
+    "힘으로-속도의-변화율-구하기": "cart",
+    "미분방정식의-해는-무엇일까요": "solution",
+    "방향장에서-출발점을-고르기": "direction-field",
+    "카트의-초기값과-해곡선": "initial-value",
+    "평형-속도와의-차이로-직접-풀기": "exponential",
+    "질량이나-저항을-바꾸면": "time-constant",
+    "선형과-비선형-구별하기": "linear",
+    "같은-점에서-두-해가-나올-수-있을까요": "uniqueness",
+    "오일러-방법으로-한-걸음씩-예측하기": "euler",
+    "다음-점에서-기울기-다시-계산하기": "euler-table",
+    "카트가-2초-뒤에-얼마나-빠를까요": "cart-euler",
+    "위치로-쓰면-왜-2계일까요": "order",
+    "상미분방정식과-편미분방정식": "ode-pde",
+    "mujoco로-속도-검산하기": "mujoco-cart",
     "수업에서-바로-써-보기": "concepts",
     "지수와-로그로-배율-읽기": "exp-log",
     "표준화한-오차의-제곱-더하기": "chi-square",
