@@ -1,8 +1,8 @@
 "use client"
 
-import { useId, useState, type ReactNode } from "react"
+import { useState } from "react"
 
-import { arrow, RadioChoices, FrictionFigure } from "./friction-shared"
+import { FrictionFigure } from "./friction-shared"
 import {
   contour,
   costProjection,
@@ -14,133 +14,24 @@ import {
   secondLook,
   steeringAngle,
 } from "./nav-source-geometry"
-import { svgLine, svgNum } from "./svg-number"
+import { svgNum } from "./svg-number"
+import {
+  Segment,
+  Tag,
+  Picture,
+  Switch,
+  blue,
+  red,
+  green,
+  muted,
+  faint,
+  ink,
+  type Point,
+} from "./nav-figure-parts"
+import { navComparisons } from "./nav-comparisons"
 import { RebuiltFigure } from "./rebuilt-figure"
 import encoder from "./nav-source-encoder.jpg"
 import bridges from "./nav-source-bridges.png"
-
-const blue = "var(--fr-accent)",
-  red = "var(--fr-force)",
-  green = "var(--fr-stick)",
-  muted = "var(--fr-muted)",
-  faint = "var(--fr-faint)",
-  paper = "var(--fr-gap)",
-  ink = "currentColor"
-type Point = [number, number]
-
-function Segment({
-  a,
-  b,
-  color = muted,
-  dashed = false,
-  tip = false,
-  width = 2,
-}: {
-  a: Point
-  b: Point
-  color?: string
-  dashed?: boolean
-  tip?: boolean
-  width?: number
-}) {
-  const shape = tip ? arrow(a, b, 9) : null
-  const line = shape?.line ?? svgLine(a, b)
-  return (
-    <>
-      <line
-        {...line}
-        stroke={color}
-        strokeWidth={width}
-        strokeDasharray={dashed ? "5 4" : undefined}
-      />
-      {shape && <polygon fill={color} points={shape.head} />}
-    </>
-  )
-}
-
-function Tag({
-  x,
-  y,
-  w = 0,
-  color = ink,
-  children,
-}: {
-  x: number
-  y: number
-  w?: number
-  color?: string
-  children: ReactNode
-}) {
-  return (
-    <g>
-      {w > 0 && (
-        <rect
-          x={svgNum(x - w / 2)}
-          y={svgNum(y - 15)}
-          width={w}
-          height="30"
-          rx="7"
-          fill={paper}
-          stroke={color}
-          strokeWidth="1.5"
-        />
-      )}
-      <text x={svgNum(x)} y={svgNum(y)} dy="0.34em" fill={color}>
-        {children}
-      </text>
-    </g>
-  )
-}
-
-function Picture({
-  height,
-  desc,
-  children,
-}: {
-  height: number
-  desc: string
-  children: ReactNode
-}) {
-  return (
-    <svg
-      role="img"
-      aria-label={desc}
-      viewBox={`0 0 320 ${height}`}
-      textAnchor="middle"
-      fontSize="15"
-      fill={ink}
-      style={{
-        display: "block",
-        margin: "0 auto",
-        width: "100%",
-        maxWidth: "480px",
-      }}
-    >
-      <title>{desc}</title>
-      {children}
-    </svg>
-  )
-}
-
-function Switch({
-  options,
-  value,
-  set,
-}: {
-  options: string[]
-  value: number
-  set: (index: number) => void
-}) {
-  return (
-    <RadioChoices
-      name={useId()}
-      label="비교"
-      options={options.map((label, i) => ({ value: String(i), label }))}
-      value={String(value)}
-      onChange={(v) => set(Number(v))}
-    />
-  )
-}
 
 function Pursuit() {
   const { radius, distance } = pursuitTriangle(4, 2)
@@ -1019,6 +910,7 @@ const orb =
   "https://courses.cs.washington.edu/courses/csep576/21au/resources/ORB-SLAM_A_Versatile_and_Accurate_Monocular_SLAM_System.pdf#page="
 
 const catalog = {
+  ...navComparisons,
   pursuit: {
     title: "회전 중심에서 두 점까지의 길이는 같습니다",
     name: "Coulter, CMU-RI-TR-92-01, 5쪽 그림 1",

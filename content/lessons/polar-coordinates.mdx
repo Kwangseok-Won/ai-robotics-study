@@ -163,6 +163,8 @@ $x=0$이고 $y>0$인 점에서도 `atan2`는 나눗셈 없이 $90^\circ$를 알�
 [3.3.1절 영상과 대본](https://modernrobotics.northwestern.edu/nu-gm-book-resource/3-3-1-homogeneous-transformation-matrices/)에서처럼 점을 먼저 회전시키고 원점의 위치를 더합니다.
 한 시점에 센서가 본 랜드마크에도 이 계산을 적용할 수 있습니다.
 
+<MathSourceFigure id="chassis-frame" />
+
 $(x_0,y_0)$의 아래첨자 0은 센서 원점의 위치를 표시합니다. 월드 $+x$축에서 로봇 전방까지 $\phi$만큼 돌고 전방에서 $\theta$만큼 더 돕니다.
 이렇게 얻은 $\phi+\theta$로 월드 축을 따라 잰 두 성분을 구하고 각각에 원점의 좌표를 더합니다.
 

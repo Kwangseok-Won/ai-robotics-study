@@ -160,6 +160,8 @@ $$
 
 위에서 $\sin\theta$의 [변화율](/lessons/calculus-basics#derivative)을 $\cos\theta$라고 했습니다. 이 식은 각도를 라디안으로 잴 때만 맞습니다. 사인의 미분은 작은 각에서 $\sin\theta/\theta$가 1에 다가간다는 사실에서 나오고, 그 증명은 반지름 1인 부채꼴의 넓이를 $\theta/2$로 씁니다([위키백과의 증명](<https://en.wikipedia.org/w/index.php?title=Differentiation_of_trigonometric_functions&oldid=1391592887#Limit_of_sin(θ)/θ_as_θ_tends_to_0>)). 이 절은 처음에 $\theta$를 라디안으로 두지만, 넓이가 $\theta/2$인 것이 그 덕분이라는 말은 하지 않습니다. 도로 재면 넓이는 $\pi\theta/360$입니다. [Dawkins의 미적분 노트 3.5절](https://tutorial.math.lamar.edu/Classes/CalcI/DiffTrigFcns.aspx)은 "why we always use radians"의 이유가 이 증명이라고 적었습니다.
 
+<RobotSourceFigure id="sector" />
+
 각도를 도로 재면 $\sin(d°)/d$는 $\pi/180=0.0174533$에 다가갑니다. 10°에서 이미 0.0173648입니다. 그래서 60°에서 사인의 기울기는 라디안으로 0.5이고 도로는 1°마다 0.008727입니다.
 
 [행렬식과 기울기 수업](/lessons/determinant-gradient#arm-singularity)은 "미분할 때 각도는 라디안으로 쓰므로"라고만 적었습니다. 그 수업의 팔로 확인합니다. [링크](/lessons/machine-basics#joints)가 1 m와 0.8 m이고 joint 각도가 30°와 60°일 때 [Modern Robotics 172쪽 식 (5.1)](https://hades.mech.northwestern.edu/images/7/7f/MR.pdf#page=190)의 [자코비안](/lessons/jacobian-lab#jacobian-columns)(Jacobian) 첫 열은 (−1.3, 0.866) m입니다. joint 1을 1° 돌리면 손끝은 실제로 (−0.02282, 0.01492) m 움직입니다. 첫 열에 $\pi/180$을 곱하면 (−0.02269, 0.01511) m로 거의 같습니다. 1을 곱하면 (−1.3, 0.866) m가 되어 57.3배 멀리 갑니다.
@@ -258,6 +260,8 @@ pitch를 정하는 화살표는 언제나 1 g입니다. roll을 정하는 화살
 가속도계는 중력과 수레의 가속을 가리지 못합니다. EE 267 노트 1쪽의 식 (2)는 잰 값을 중력에 의한 항과 운동에 의한 항과 잡음의 합으로 적습니다. 위쪽으로 9.81 m/s², 앞쪽으로 1 m/s²인 벡터는 수직에서 $\arctan(1/9.81)=5.82°$ 기울어 있습니다. 판의 각도가 무엇이든 두 축 식은 이만큼 틀립니다. 실습 1에서 본 0.57°의 열 배입니다. 벡터의 길이는 0.5 %만 달라져서 길이로 알아채기도 어렵습니다.
 
 가속도계는 밀릴 때마다 속습니다. 올린 속도는 언젠가 줄여야 하므로 오래 평균 내면 맞습니다. 자이로는 반대입니다. 짧은 시간에는 정확하고 시간이 가면 [드리프트](/lessons/small-rotations#mujoco-gyro)가 쌓입니다. EE 267 노트 3.3절의 식 (9)는 자이로로 이어 간 각도에 $\alpha$를, 가속도계로 구한 각도에 $1-\alpha$를 곱해서 더합니다. [칼만 필터](/lessons/kalman-filter#kalman-gain)는 이 비율을 예측과 관측의 분산으로 매번 다시 정합니다.
+
+<RobotSourceFigure id="drift" />
 
 ## Python으로 직접 실행하기
 

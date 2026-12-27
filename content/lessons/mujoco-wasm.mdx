@@ -197,6 +197,8 @@ async function oneSecond(xml) {
 [스레드 구성](https://deepwiki.com/google-deepmind/mujoco/8.2-webassembly-build#threading-models)에서 설명하는 단일 스레드 버전입니다.
 멀티 스레드 버전 `@mujoco/mujoco/mt`는 메모리를 공유하는 `SharedArrayBuffer`를 쓰므로 [교차 출처 격리 설정](https://github.com/google-deepmind/mujoco/blob/4.2.0/wasm/README.md#threading-models)이 필요합니다.
 
+<RobotSourceFigure id="workers" />
+
 직접 소스에서 빌드할 때는 [4.2.0의 CMake 설정](https://github.com/google-deepmind/mujoco/blob/4.2.0/CMakeLists.txt#L54-L64)에서 `MUJOCO_WASM_THREADS`의 기본값이 `ON`입니다.
 [공식 배포 과정](https://github.com/google-deepmind/mujoco/blob/4.2.0/.github/workflows/build_steps.sh#L567-L631)도 두 버전을 따로 빌드합니다.
 단일 스레드 버전을 만들려면 [준비 과정](https://github.com/google-deepmind/mujoco/blob/4.2.0/wasm/README.md#prerequisites)에 따라 Emscripten SDK 4.0.10과 Node.js 의존성을 준비한 뒤 MuJoCo 소스 최상위 디렉터리에서 다음과 같이 `OFF`를 명시합니다.

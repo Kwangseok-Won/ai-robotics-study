@@ -74,6 +74,10 @@ $$
 
 [교재 3.9.3절](https://www.deeplearningbook.org/contents/prob.html#pfb)에서는 연속적인 오차를 표현할 때 자주 쓰는 [**정규 분포**](/lessons/gaussian-vision#normal-kernel)(normal distribution)를 소개합니다. $\mathcal N(\mu,\sigma^2)$의 종 모양 밀도에서 $\mu$는 봉우리의 위치를, $\sigma$는 퍼짐을 정합니다. 예를 들어 $\mathcal N(100,2)$라면 두 번째 수 2는 분산이고 표준편차는 $\sqrt{2}$입니다. 표에서 얻은 평균과 분산이 이 두 수와 같아도 네 기록만으로 정규 분포라고 판단할 수는 없습니다.
 
+교재 그림 3.1에서는 평균이 0이고 표준편차가 1입니다. 봉우리에서 한 표준편차만큼 떨어진 두 점에서 곡선이 휘는 방향이 바뀝니다. **센서 X**에서 오른쪽 점은 약 101.41 cm입니다. **센서 Y**로 바꾸면 이 점이 102 cm로 멀어집니다. 곡선 아래 전체 넓이는 1로 같아야 하므로 더 넓게 퍼진 쪽은 봉우리가 낮습니다.
+
+<NavSourceFigure id="normal" />
+
 ## 공분산과 상관계수로 두 센서 비교하기
 
 두 센서를 한 로봇에 달면 둘 다 길게 재거나 둘 다 짧게 재는 순간이 있을 수 있습니다. 같은 회차의 편차끼리 곱합니다. 둘 다 음수여도 곱은 양수입니다. 부호가 다르면 곱은 음수입니다. [교재 3.8절의 공분산(covariance)](https://www.deeplearningbook.org/contents/prob.html#pf9)은 이 곱의 평균입니다.

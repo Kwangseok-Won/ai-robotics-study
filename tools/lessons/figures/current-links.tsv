@@ -1,0 +1,696 @@
+주소	조회 결과	HTML 그림 후보 수	PDF 그림 번호 언급 면수	수업과 링크가 지정한 PDF 쪽
+https://hades.mech.northwestern.edu/images/7/7f/MR.pdf	PDF		374	arm-triangles(72,237,238,239,241,267,275) autoware(108,542,543,560) calculus-basics(317,344) chomp(375,409,410) configuration-space-topology(41,377) control-basics(432,440,442,445) cylindrical-coordinates(209) determinant-gradient(190,215) differential-equations(317) eulerian-path(322,382) first-order-ode(317) fisheye-lens(77,145) flow-descriptions(115,117,119) forward-kinematics-3r(24,45,109,155,156,237,603) friction-cone(502) great-circle(93,104,599,600) grid-search-heuristics(382) hamiltonian-mechanics(290,316,317,439,440) harmonic-potential(407,408) heat-and-waves(324) kalman-filter(564,565,566) lagrangian-mechanics(289,290,292,293,294,296,299,300,332,333,447,450) linear-basics(247) lqr-mpc(432,502,544) machine-basics(326,327,328) mahalanobis(564) manipulation(512,513,514,516,517,519) math-basics(108,110) matrix-exponential(97,104,108) mppi-rollout(421,422) mujoco-mpc(316,317) mujoco-wasm(155,156,450) non-euclidean(41,371) ode-systems(317) opennav(388) osqp(432) particle-filter(564,565,566) physics-basics(291) polar-coordinates(237,238,544) reward-design(410,412) riccati(432) robot-digital-twin(107,108) robot-vision(107,113) ros2-names(77,111) rviz-gazebo(107) sensor-angles(106,190,237) slam(564,565,566) small-rotations(88,89,102,267,317,565,566) vibration(424,428,441) virtual-potential-fields(406,407) yolo-robot-arm(52,162,178,237,239,244,246,248,254)
+https://mathcs.clarku.edu/~djoyce/trig/laws.html	HTML	9		arm-triangles triangulation
+https://en.wikipedia.org/w/index.php?title=Law_of_cosines&oldid=1390144288	HTML	18		arm-triangles triangulation trigonometry
+https://en.wikipedia.org/w/index.php?title=Law_of_sines&oldid=1391912097	HTML	9		arm-triangles triangulation trigonometry
+https://en.wikipedia.org/w/index.php?title=Law_of_cotangents&oldid=1364817618	HTML	3		arm-triangles triangulation
+https://en.wikipedia.org/w/index.php?title=List_of_trigonometric_identities&oldid=1390079999	HTML	12		arm-triangles small-rotations vibration
+https://en.wikipedia.org/w/index.php?title=Tangent_half-angle_formula&oldid=1384014004	HTML	3		arm-triangles small-rotations
+https://en.wikipedia.org/w/index.php?title=Unit_circle&oldid=1387386845	HTML	7		arm-triangles small-rotations
+https://en.wikipedia.org/w/index.php?title=Pythagorean_trigonometric_identity&oldid=1371599457	HTML	5		arm-triangles small-rotations
+https://en.wikipedia.org/w/index.php?title=Solution_of_triangles&oldid=1388675069	HTML	17		arm-triangles great-circle triangulation
+https://en.wikipedia.org/w/index.php?title=Law_of_tangents&oldid=1348492199	HTML	2		arm-triangles triangulation trigonometry
+https://modernrobotics.northwestern.edu/nu-gm-book-resource/inverse-kinematics-of-open-chains/	HTML	0		arm-triangles polar-coordinates
+https://docs.autoware.org/	HTML 본문 확인 필요			autoware
+https://docs.autoware.org/main/design/autoware-architecture-v1/interfaces/	HTML	5		autoware
+https://docs.autoware.org/main/design/autoware-architecture-v2/	HTML	2		autoware
+https://github.com/autowarefoundation/autoware_msgs/blob/1.13.0/autoware_control_msgs/msg/Lateral.msg	HTML	0		autoware
+https://modernrobotics.northwestern.edu/nu-gm-book-resource/13-3-1-modeling-of-nonholonomic-wheeled-mobile-robots/	HTML	0		autoware lqr-mpc
+https://en.wikipedia.org/w/index.php?title=Ackermann_steering_geometry&oldid=1392660812	HTML	12		autoware
+https://github.com/autowarefoundation/autoware_launch/blob/0.53.0/vehicle/sample_vehicle_launch/sample_vehicle_description/config/simulator_model.param.yaml	HTML	0		autoware
+https://github.com/autowarefoundation/autoware_universe/blob/0.53.1/control/autoware_pure_pursuit/src/autoware_pure_pursuit/autoware_pure_pursuit_lateral_controller.cpp	HTML	0		autoware
+https://github.com/Kwangseok-Won/ai-robotics-study/blob/main/packages/kinematics/fixtures/make_pure_pursuit_fixtures.m	HTML	0		autoware
+https://www.ri.cmu.edu/pub_files/pub3/coulter_r_craig_1992_1/coulter_r_craig_1992_1.pdf	PDF		5	autoware(10,14,15)
+https://github.com/autowarefoundation/autoware_launch/blob/0.53.0/autoware_universe_launch/autoware_control_config/config/trajectory_follower/lateral/pure_pursuit.param.yaml	HTML	0		autoware
+https://github.com/autowarefoundation/autoware_launch/blob/0.53.0/autoware_universe_launch/autoware_planning_config/config/scenario_planning/common/autoware_velocity_smoother/velocity_smoother.param.yaml	HTML	0		autoware
+https://autowarefoundation.github.io/autoware_universe/main/control/autoware_mpc_lateral_controller/	HTML	0		autoware
+https://docs.autoware.org/main/design/autoware-architecture-v1/components/localization/	HTML	3		autoware
+https://docs.autoware.org/main/contributing/coding-guidelines/ros-nodes/coordinate-system/	HTML	2		autoware
+https://docs.autoware.org/main/design/autoware-architecture-v1/interfaces/components/vehicle-dimensions/	HTML	4		autoware
+https://docs.autoware.org/main/simulation/planning-simulation/	HTML	1		autoware
+https://docs.autoware.org/main/installation/	HTML	0		autoware
+https://docs.autoware.org/main/installation/autoware/docker-installation/	HTML	0		autoware
+https://github.com/autowarefoundation/autoware/blob/2.0.0/docker/examples/demos/planning-simulator/README.md	HTML	0		autoware
+https://docs.autoware.org/main/installation/additional-settings-for-developers/network-configuration/dds-settings/	HTML	0		autoware
+https://docs.autoware.org/main/tutorials/integrating-autoware/launch-autoware/control/	HTML	1		autoware
+https://github.com/Kwangseok-Won/ai-robotics-study/blob/main/tools/autoware/README.md	HTML	0		autoware
+https://github.com/autowarefoundation/autoware-documentation/blob/main/LICENSE	HTML	0		autoware
+https://www.ri.cmu.edu/pub_files/2009/2/Automatic_Steering_Methods_for_Autonomous_Automobile_Path_Tracking.pdf	PDF		46	autoware(15)
+https://modernrobotics.northwestern.edu/nu-gm-book-resource/13-3-4-feedback-control-for-nonholonomic-mobile-robots/	HTML	0		autoware
+https://users.math.msu.edu/users/zwang/ode.pdf	PDF		52	boundary-values(264,265,280,281)
+https://en.wikipedia.org/w/index.php?title=Calculus&oldid=1390622067	HTML (일반 문서)	11		calculus-basics
+https://modernrobotics.northwestern.edu/nu-gm-book-resource/8-5-forward-dynamics-of-open-chains/	HTML	0		calculus-basics differential-equations first-order-ode hamiltonian-mechanics mujoco-mpc ode-systems
+https://en.wikipedia.org/w/index.php?title=Semi-implicit_Euler_method&oldid=1386831255	HTML	1		calculus-basics hamiltonian-mechanics
+https://modernrobotics.northwestern.edu/nu-gm-book-resource/9-1-and-9-2-point-to-point-trajectories-part-1-of-2/	HTML	0		calculus-basics
+https://www.deeplearningbook.org/contents/numerical.html	HTML	18		calculus-basics gaussian-vision
+https://www.ri.cmu.edu/pub_files/2009/5/icra09-chomp.pdf	PDF		6	chomp(2)
+https://personalrobotics-files.cs.washington.edu/zucker2013chomp.pdf	PDF		21	chomp(5,7,9,11,13,27) hamiltonian-mechanics(14)
+https://modernrobotics.northwestern.edu/nu-gm-book-resource/10-7-nonlinear-optimization/	HTML	0		chomp reward-design
+https://moveit.picknik.ai/main/index.html	HTML	0		chomp
+https://github.com/Kwangseok-Won/ai-robotics-study/blob/main/tools/moveit-chomp/README.md	HTML	0		chomp
+https://moveit.picknik.ai/main/doc/how_to_guides/chomp_planner/chomp_planner_tutorial.html	HTML	1		chomp
+https://docs.ros.org/en/melodic/api/moveit_tutorials/html/doc/chomp_planner/chomp_planner_tutorial.html	HTML	1		chomp
+https://modernrobotics.northwestern.edu/nu-gm-book-resource/2-3-1-configuration-space-topology/	HTML	0		configuration-space-topology non-euclidean
+https://modernrobotics.northwestern.edu/nu-gm-book-resource/2-3-2-configuration-space-representation/	HTML	0		configuration-space-topology
+https://modernrobotics.northwestern.edu/nu-gm-book-resource/10-2-c-space-obstacles/	HTML	0		configuration-space-topology non-euclidean
+https://publish.illinois.edu/ece470-intro-robotics/files/2026/08/ECE470FA26Lec2.pdf	PDF		0	configuration-space-topology
+https://en.wikipedia.org/w/index.php?title=3D_rotation_group&oldid=1387252307	HTML	1		configuration-space-topology
+https://en.wikipedia.org/w/index.php?title=Configuration_space_%28physics%29&oldid=1383107182	HTML	0		configuration-space-topology
+https://users.wpi.edu/~zli11/teaching/rbe550_2018/LectureSlide_PDF/L06-Cspace.pdf	PDF		0	configuration-space-topology grid-search-heuristics
+https://publish.illinois.edu/ece470-intro-robotics/files/2026/08/ECE470FA26Lec1.pdf	PDF		0	configuration-space-topology
+https://publish.illinois.edu/ece470-intro-robotics/files/2026/11/ECE470FA26Lec20.pdf	PDF		0	configuration-space-topology grid-search-heuristics
+https://users.wpi.edu/~zli11/teaching/rbe550_2017/slides/3-Cspace.pdf	PDF		0	configuration-space-topology
+https://publish.illinois.edu/ece470-intro-robotics/files/2025/09/ECE470FA25Lec34Ann.pdf	PDF		0	configuration-space-topology
+https://math.uchicago.edu/~may/VIGRE/VIGRE2009/REUPapers/Mackevicius.pdf	PDF		0	configuration-space-topology
+https://en.wikipedia.org/wiki/Configuration_space_(physics)	HTML	0		configuration-space-topology
+https://hades.mech.northwestern.edu/index.php/Modern_Robotics_Errata,_First_Edition_Version_1	HTML	0		configuration-space-topology friction-cone grid-search-heuristics lagrangian-mechanics robot-vision virtual-potential-fields yolo-robot-arm
+https://hades.mech.northwestern.edu/index.php/Modern_Robotics_Errata	HTML	0		configuration-space-topology friction-cone grid-search-heuristics virtual-potential-fields yolo-robot-arm
+https://github.com/NxRLab/ModernRobotics	HTML	0		configuration-space-topology forward-kinematics-3r matrix-exponential robot-vision yolo-robot-arm
+https://modernrobotics.northwestern.edu/nu-gm-book-resource/11-1-control-system-overview/	HTML	0		control-basics mppi-rollout
+https://pasus.tistory.com/m/35	HTML	1		control-basics
+https://modernrobotics.northwestern.edu/nu-gm-book-resource/11-3-motion-control-with-velocity-inputs-part-1-of-3/	HTML	0		control-basics lqr-mpc osqp riccati
+https://modernrobotics.northwestern.edu/nu-gm-book-resource/11-4-motion-control-with-torque-or-force-inputs-part-1-of-3/	HTML	0		control-basics mujoco-wasm
+https://en.wikipedia.org/w/index.php?title=PID_controller&oldid=1385048010	HTML (일반 문서)	15		control-basics
+https://en.wikipedia.org/w/index.php?title=Cylindrical_coordinate_system&oldid=1370094845	HTML	3		cylindrical-coordinates
+https://openstax.org/books/calculus-volume-3/pages/2-7-cylindrical-and-spherical-coordinates	HTML	20		cylindrical-coordinates
+https://tutorial.math.lamar.edu/Classes/CalcIII/CylindricalCoords.aspx	HTML	1		cylindrical-coordinates
+https://math.libretexts.org/Bookshelves/Calculus/Calculus_%28OpenStax%29/12%3A_Vectors_in_Space/12.07%3A_Cylindrical_and_Spherical_Coordinates	HTML	21		cylindrical-coordinates
+https://phys.libretexts.org/Bookshelves/Electricity_and_Magnetism/Electromagnetics_I_(Ellingson)/04%3A_Vector_Analysis/4.03%3A_Cylindrical_Coordinates	HTML	5		cylindrical-coordinates
+https://modernrobotics.northwestern.edu/nu-gm-book-resource/velocity-kinematics-and-statics/	HTML	0		cylindrical-coordinates
+https://modernrobotics.northwestern.edu/nu-gm-book-resource/5-3-singularities/	HTML	0		cylindrical-coordinates jacobian-lab
+https://modernrobotics.northwestern.edu/nu-gm-book-resource/5-4-manipulability/	HTML	0		determinant-gradient
+https://en.wikipedia.org/w/index.php?title=Differential_equation&oldid=1392862986	HTML	0		differential-equations harmonic-potential heat-and-waves vibration
+https://math.libretexts.org/Bookshelves/Differential_Equations	HTML	11		differential-equations
+https://math.libretexts.org/Bookshelves/Differential_Equations/Elementary_Differential_Equations_with_Boundary_Value_Problems_(Trench)/01%3A_Introduction/1.02%3A_Basic_Concepts	HTML	2		differential-equations
+https://math.libretexts.org/Bookshelves/Calculus/Active_Calculus_(Boelkins_et_al.)/07%3A_Differential_Equations/7.01%3A_An_Introduction_to_Differential_Equations	HTML	5		differential-equations
+https://openstax.org/books/calculus-volume-2/pages/4-1-basics-of-differential-equations	HTML	4		differential-equations
+https://math.libretexts.org/Bookshelves/Calculus/Calculus_(OpenStax)/08%3A_Introduction_to_Differential_Equations/8.01%3A_Basics_of_Differential_Equations	HTML	4		differential-equations
+https://ocw.mit.edu/courses/18-03-differential-equations-spring-2010/resources/lecture-1-the-geometrical-view-of-y-f-x-y/	HTML	5		differential-equations
+https://ocw.mit.edu/courses/18-03sc-differential-equations-fall-2011/0eccec5385a788c4359bde0ded7b4227_MIT18_03SCF11_s2_1text.pdf	PDF		0	differential-equations(1)
+https://users.math.msu.edu/users/gnagy/teaching/ode.pdf	PDF		65	differential-equations(293) ode-systems(243)
+https://ocw.mit.edu/courses/18-03-differential-equations-spring-2010/8bb1f3122af8170cb6e480a7b4bdc889_MIT18_03S10_c08.pdf	PDF		0	differential-equations(2)
+https://ocw.mit.edu/courses/es-1803-differential-equations-spring-2024/mites_1803_s24_topic1.pdf	PDF		0	differential-equations(7)
+https://www.math.wichita.edu/math555/ch2/2_4_LinearAndNonlinearEquations.html	HTML	3		differential-equations
+https://ocw.mit.edu/courses/18-03sc-differential-equations-fall-2011/28e86f0df95d073b990667eb2aae49bc_MIT18_03SCF11_s3_1text.pdf	PDF		0	differential-equations(1,3)
+https://ocw.mit.edu/courses/res-18-009-learn-differential-equations-up-close-with-gilbert-strang-and-cleve-moler-fall-2015/resources/classical-runge-kutta-ode4/	HTML	5		differential-equations
+https://www.ocf.berkeley.edu/~chiep/wp-content/uploads/2024/01/Differential-Equations-9th-Ed.pdf	PDF		254	differential-equations(158)
+https://en.wikibooks.org/w/index.php?title=Ordinary_Differential_Equations&oldid=4657232	HTML	2		differential-equations
+https://ocw.mit.edu/courses/18-03-differential-equations-spring-2010/	HTML	6		differential-equations
+https://en.wikiversity.org/w/index.php?title=Differential_equations&oldid=2831842	HTML	3		differential-equations
+https://math.libretexts.org/Bookshelves/Analysis/Supplemental_Modules_(Analysis)/Ordinary_Differential_Equations/2:_First_Order_Differential_Equations/2.2:_Classification_of_Differential_Equations	HTML	0		differential-equations
+https://physicsbook.gatech.edu/Vectors	HTML	15		directional-derivative
+https://en.wikipedia.org/w/index.php?title=Vector_%28mathematics_and_physics%29&oldid=1387411641	HTML	2		directional-derivative
+https://books.physics.oregonstate.edu/GVC/unit.html	HTML	1		directional-derivative
+https://ximera.osu.edu/corela/LinearAlgebraInteractiveIntro/VEC-0036/main	HTML	2		directional-derivative
+https://www.purdue.edu/freeform/statics/wp-content/uploads/sites/13/2018/10/LectureNotes_Period_2-Posted.pdf	PDF		0	directional-derivative(2,4,6)
+https://math.libretexts.org/Bookshelves/Calculus/Map:_Calculus__Early_Transcendentals_(Stewart)/14:_Partial_Derivatives/14.06:_Directional_Derivatives_and_the_Gradient_Vector	HTML	8		directional-derivative
+https://en.wikipedia.org/w/index.php?title=Directional_derivative&oldid=1390484273	HTML	3		directional-derivative
+https://en.wikipedia.org/w/index.php?title=Eulerian_path&oldid=1388275772	HTML	8		eulerian-path
+https://en.wikipedia.org/w/index.php?title=Seven_Bridges_of_K%C3%B6nigsberg&oldid=1382855268	HTML	7		eulerian-path
+https://en.wikipedia.org/w/index.php?title=Chinese_postman_problem&oldid=1388739972	HTML	1		eulerian-path
+https://xlinux.nist.gov/dads/HTML/chinesePostman.html	HTML	1		eulerian-path
+https://arxiv.org/abs/1808.02541	arXiv PDF		7	eulerian-path
+https://en.wikipedia.org/w/index.php?title=Hamiltonian_path&oldid=1361551365	HTML	4		eulerian-path
+https://www.cs.cmu.edu/~motionplanning/papers/sbp_papers/integrated4/gabriely_spanning.pdf	PDF		13	eulerian-path(5)
+https://en.wikipedia.org/w/index.php?title=Gray_code&oldid=1390039053	HTML	16		eulerian-path
+https://en.wikipedia.org/w/index.php?title=Rotary_encoder&oldid=1388869940	HTML	9		eulerian-path
+https://math.libretexts.org/Bookshelves/Combinatorics_and_Discrete_Mathematics/Applied_Discrete_Structures_(Doerr_and_Levasseur)/09%3A_Graph_Theory/9.04%3A_Traversals-_Eulerian_and_Hamiltonian_Graphs	HTML	13		eulerian-path
+https://ocw.mit.edu/courses/6-890-algorithmic-lower-bounds-fun-with-hardness-proofs-fall-2014/55dbe5108d9e5b469c85fac88eb27419_MIT6_890F14_Lec8.pdf	PDF		0	eulerian-path(9)
+https://discrete.openmathbooks.org/dmoi2/sec_paths.html	HTML	16		eulerian-path
+https://discrete.openmathbooks.org/dmoi4/sec_gt-paths.html	HTML	36		eulerian-path
+https://modernrobotics.northwestern.edu/nu-gm-book-resource/10-2-3-graphs-and-trees/	HTML	0		eulerian-path grid-search-heuristics
+https://ocw.mit.edu/courses/2-12-introduction-to-robotics-fall-2005/9158f91fc935aae58345446fc110f6e7_chapter2.pdf	PDF		19	eulerian-path(14)
+https://www.whitman.edu/mathematics/multivariable/multivariable_17_Differential_Equations.pdf	PDF		5	first-order-ode(2,4,12)
+https://www.math.ucdavis.edu/~tracy/courses/math22B/22BBook.pdf	PDF		38	first-order-ode(23,24)
+https://www.math.utah.edu/~gustafso/debook/deBookGG.pdf	PDF		196	first-order-ode(14,18)
+https://math.libretexts.org/Bookshelves/Calculus/Exercises_(Calculus)/Exercises%3A_Calculus_(OpenStax)/08.E%3A_Differential_Equations_(Exercises)	HTML	32		first-order-ode
+https://link.springer.com/content/pdf/10.1007/s11214-020-00765-9.pdf	HTTP 503			fisheye-lens(17)
+https://science.nasa.gov/mars/facts/	HTML	7		fisheye-lens
+https://arxiv.org/pdf/2205.13281v2	PDF		17	fisheye-lens(1,4,11)
+https://en.wikipedia.org/w/index.php?title=Fisheye_lens&oldid=1386674936	HTML	39		fisheye-lens
+https://jinyongjeong.github.io/2020/06/15/Camera_and_distortion_model/	HTML	9		fisheye-lens robot-vision
+https://arxiv.org/pdf/2402.10329v3	PDF		11	fisheye-lens(3,7)
+https://jinyongjeong.github.io/2020/06/19/SLAM-Opencv-Camera-model-%EC%A0%95%EB%A6%AC/	HTML	3		fisheye-lens robot-vision
+https://arxiv.org/pdf/1807.08957v2	PDF		8	fisheye-lens(4,8)
+https://an.rsl.wustl.edu/help/Content/About%20the%20mission/MER/Instruments/MER%20Hazcam.htm	HTML	0		fisheye-lens
+https://modernrobotics.northwestern.edu/nu-gm-book-resource/3-3-1-homogeneous-transformation-matrices/	HTML	0		fisheye-lens math-basics orb-slam polar-coordinates robot-digital-twin ros2-names rviz-gazebo
+https://mujoco.readthedocs.io/en/stable/changelog.html	HTML	36		fisheye-lens
+https://mujoco.readthedocs.io/en/stable/XMLreference.html	HTML	25		fisheye-lens hamiltonian-mechanics ros2-names
+https://en.wikipedia.org/w/index.php?title=Snell%27s_window&oldid=1354659429	HTML	4		fisheye-lens
+https://github.com/Kwangseok-Won/ai-robotics-study/blob/main/tools/fisheye/find_horizon.py	HTML	0		fisheye-lens
+https://science.nasa.gov/photojournal/perseverances-first-full-color-look-at-mars/	HTML	7		fisheye-lens
+https://doi.org/10.1007/s11214-020-00765-9	HTTP 503			fisheye-lens
+https://arxiv.org/abs/2205.13281v2	arXiv PDF		17	fisheye-lens
+https://arxiv.org/abs/1807.08957v2	arXiv PDF		8	fisheye-lens
+https://arxiv.org/abs/2402.10329v3	arXiv PDF		11	fisheye-lens
+https://en.wikipedia.org/w/index.php?title=Lagrangian_and_Eulerian_specification_of_the_flow_field&oldid=1392254987	HTML	2		flow-descriptions
+https://ocw.mit.edu/courses/res-12-001-topics-in-fluid-dynamics-fall-2024/mitres_12_001_f24_essay1_pt1.pdf	PDF		42	flow-descriptions(9,11,28,36)
+https://oceanservice.noaa.gov/education/tutorial_currents/06measure1.html	HTML	6		flow-descriptions
+https://www2.whoi.edu/staff/jprice/wp-content/uploads/sites/199/2022/06/basinmovie.mp4	별도 확인 대상			flow-descriptions
+https://www.ndbc.noaa.gov/faq/measdes.shtml	HTTP 403			flow-descriptions
+https://arxiv.org/abs/2611.25067v1	arXiv PDF		13	flow-descriptions
+https://ocw.mit.edu/courses/16-01-unified-engineering-i-ii-iii-iv-fall-2005-spring-2006/c37f038e7f899163071e1b9914a66f8d_f08_new_fall.pdf	PDF		0	flow-descriptions
+https://visionbook.mit.edu/optical_flow.html	HTML	12		flow-descriptions
+https://en.wikipedia.org/w/index.php?title=Feature_%28computer_vision%29&oldid=1380968617	HTML	4		flow-descriptions forward-kinematics-3r robot-vision
+https://people.csail.mit.edu/mrub/evm/	HTML	11		flow-descriptions
+https://ocw.mit.edu/courses/16-01-unified-engineering-i-ii-iii-iv-fall-2005-spring-2006/4151de0738c5f37b728c261a04fe743c_f10_fall.pdf	PDF		0	flow-descriptions
+https://en.wikipedia.org/w/index.php?title=Material_derivative&oldid=1375981221	HTML	0		flow-descriptions
+https://en.wikipedia.org/w/index.php?title=Optical_flow&oldid=1384537808	HTML	2		flow-descriptions
+https://modernrobotics.northwestern.edu/nu-gm-book-resource/3-3-2-twists-part-1-of-2/	HTML	0		flow-descriptions
+https://mujoco.readthedocs.io/en/stable/computation/fluid.html	HTML	4		flow-descriptions
+https://en.wikipedia.org/w/index.php?title=Streamlines,_streaklines,_and_pathlines&oldid=1392203934	HTML	7		flow-descriptions
+https://youtu.be/hE_Duih_7JE	별도 확인 대상			forward-kinematics-3r
+https://www.youtube.com/playlist?list=PLggLP4f-rq00efLcgMcG1m4k5CKlgRcGh	별도 확인 대상			forward-kinematics-3r
+https://en.wikipedia.org/wiki/Kinematics	HTML	14		forward-kinematics-3r
+https://en.wikipedia.org/wiki/Forward_kinematics	HTML	4		forward-kinematics-3r
+https://ocw.mit.edu/courses/8-01sc-classical-mechanics-fall-2016/pages/week-1-kinematics/3-1-coordinate-system-and-position-vector-in-2d/	HTML	0		forward-kinematics-3r
+https://ocw.mit.edu/courses/8-01sc-classical-mechanics-fall-2016/pages/review-vectors/	HTML	0		forward-kinematics-3r
+https://home.fau.edu/yfily/web/teaching/General%20Physics/PHY2048%20Lecture%20Notes/PHY2048_2-Kinematics.pdf	HTTP 500			forward-kinematics-3r
+https://www.uvm.edu/~ldonfort/P21S20/2_Kinematics.pdf	PDF		9	forward-kinematics-3r
+https://en.wikipedia.org/wiki/Product_of_exponentials_formula	HTML	0		forward-kinematics-3r
+https://ocw.mit.edu/courses/8-01sc-classical-mechanics-fall-2016/pages/week-1-kinematics/	HTML	0		forward-kinematics-3r
+https://textbooks.math.gatech.edu/ila/	HTML	0		forward-kinematics-3r matrix-exponential
+https://textbooks.math.gatech.edu/ila/matrix-transformations.html	HTML	0		forward-kinematics-3r
+https://textbooks.math.gatech.edu/ila/one-to-one-onto.html	HTML	0		forward-kinematics-3r
+https://textbooks.math.gatech.edu/ila/matrix-multiplication.html	HTML	0		forward-kinematics-3r matrix-exponential
+https://textbooks.math.gatech.edu/ila/linear-transformations.html	HTML	0		forward-kinematics-3r
+https://textbooks.math.gatech.edu/ila/complex-eigenvalues.html	HTML	0		forward-kinematics-3r
+https://web.pdx.edu/~erdman/LINALG/Linalg_licensepage.html	HTML	0		forward-kinematics-3r matrix-exponential
+https://en.wikipedia.org/wiki/Robotics	HTML	15		forward-kinematics-3r
+https://web.mit.edu/8.286/www/lecn18/	HTML	1		forward-kinematics-3r
+https://en.wikipedia.org/wiki/Pose_%28computer_vision%29	HTML	0		forward-kinematics-3r
+https://en.wikipedia.org/wiki/Feature_%28computer_vision%29	HTML	4		forward-kinematics-3r robot-vision
+https://en.wikipedia.org/wiki/Outline_of_computer_vision	HTML	0		forward-kinematics-3r
+https://www.deeplearningbook.org/contents/intro.html	HTML	26		forward-kinematics-3r
+https://hades.mech.northwestern.edu/index.php/Modern_Robotics_Videos	HTML	0		forward-kinematics-3r matrix-exponential robot-vision yolo-robot-arm
+https://en.wikipedia.org/w/index.php?title=Kinematics&oldid=1383498860	HTML	14		forward-kinematics-3r
+https://en.wikipedia.org/w/index.php?title=Forward_kinematics&oldid=1384651947	HTML	4		forward-kinematics-3r
+https://en.wikipedia.org/w/index.php?title=Product_of_exponentials_formula&oldid=1356253030	HTML	0		forward-kinematics-3r
+https://en.wikipedia.org/w/index.php?title=Robotics&oldid=1389412634	HTML	15		forward-kinematics-3r
+https://en.wikipedia.org/w/index.php?title=Pose_%28computer_vision%29&oldid=1359658706	HTML	0		forward-kinematics-3r robot-vision
+https://en.wikipedia.org/w/index.php?title=Outline_of_computer_vision&oldid=1349613121	HTML	0		forward-kinematics-3r
+https://en.wikipedia.org/w/index.php?title=Camera_resectioning&oldid=1370686483	HTML	0		forward-kinematics-3r robot-vision
+https://www.deeplearningbook.org/	HTML	0		forward-kinematics-3r robot-vision yolo-robot-arm
+https://ocw.mit.edu/courses/8-01sc-classical-mechanics-fall-2016/	HTML	6		forward-kinematics-3r
+https://modernrobotics.northwestern.edu/nu-gm-book-resource/12-2-1-friction/	HTML	0		friction-cone lqr-mpc
+https://modernrobotics.northwestern.edu/nu-gm-book-resource/12-2-3-force-closure/	HTML	0		friction-cone
+https://modernrobotics.northwestern.edu/nu-gm-book-resource/12-1-7-form-closure/	HTML	0		friction-cone
+https://en.wikipedia.org/w/index.php?title=Friction&oldid=1390799154	HTML	7		friction-cone
+https://web.stanford.edu/class/cs237b/pdfs/lecture/lecture_5.pdf	PDF		5	friction-cone
+https://web.stanford.edu/class/cs237b/pdfs/lecture/cs237b_lecture_7.pdf	PDF		10	friction-cone
+https://web.stanford.edu/class/cs237b/pdfs/slide/lecture_7.pdf	PDF		1	friction-cone
+https://modernrobotics.northwestern.edu/nu-gm-book-resource/12-2-2-planar-graphical-methods/	HTML	0		friction-cone
+https://www.techrraforming.com/lectures/dynamics/friction-contact	HTML 본문 확인 필요			friction-cone
+https://web.stanford.edu/class/cs237b/pdfs/slide/lecture_8.pdf	PDF		1	friction-cone
+https://www.techrraforming.com/lectures/manipulation/grasp-planning	HTML 본문 확인 필요			friction-cone
+https://en.wikipedia.org/w/index.php?title=Normal_distribution&oldid=1390759372	HTML	12		gaussian-vision
+https://www.deeplearningbook.org/contents/prob.html	HTML	27		gaussian-vision mahalanobis probability-basics vector-fields
+https://en.wikipedia.org/w/index.php?title=Gaussian_blur&oldid=1386076028	HTML	5		gaussian-vision
+https://www.deeplearningbook.org/contents/convnets.html	HTML	41		gaussian-vision
+https://en.wikipedia.org/w/index.php?title=Pyramid_(image_processing)&oldid=1387400781	HTML	1		gaussian-vision
+https://math.libretexts.org/Bookshelves/Calculus/Calculus_(Guichard)/14%3A_Partial_Differentiation/14.03%3A_Partial_Differentiation	HTML	4		gaussian-vision
+https://abel.math.harvard.edu/~knill/teaching/summer2024/handouts/lecture09.pdf	PDF		0	gaussian-vision(1)
+https://en.wikipedia.org/w/index.php?title=Partial_derivative&oldid=1392368002	HTML	4		gaussian-vision
+https://en.wikipedia.org/w/index.php?title=Notation_for_differentiation&oldid=1367632262	HTML	0		gaussian-vision
+https://en.wikipedia.org/w/index.php?title=Table_of_derivatives&oldid=1386307402	HTML	1		gaussian-vision
+https://en.wikipedia.org/w/index.php?title=Gradient&oldid=1390347399	HTML	4		gaussian-vision vector-fields
+https://en.wikipedia.org/w/index.php?title=Multivariable_calculus&oldid=1372169504	HTML	6		gaussian-vision
+https://en.wikipedia.org/w/index.php?title=Hessian_matrix&oldid=1389209328	HTML	0		gaussian-vision
+https://en.wikipedia.org/w/index.php?title=Laplace_operator&oldid=1388653428	HTML	0		gaussian-vision vector-fields
+https://en.wikipedia.org/w/index.php?title=Half-side_formula&oldid=1363251009	HTML	1		great-circle
+https://en.wikipedia.org/w/index.php?title=Spherical_trigonometry&oldid=1392510009	HTML	10		great-circle
+https://en.wikipedia.org/w/index.php?title=Spherical_law_of_cosines&oldid=1381118142	HTML	1		great-circle
+https://en.wikipedia.org/w/index.php?title=Hyperbolic_triangle&oldid=1390067861	HTML	3		great-circle non-euclidean
+https://www.youtube.com/playlist?list=PLggLP4f-rq01NLHOh2vVPPJZ0rxkbVFNc	별도 확인 대상			great-circle matrix-exponential robot-vision
+https://dataverse.jpl.nasa.gov/dataset.xhtml?persistentId=hdl:2014/41271	HTML 본문 확인 필요			great-circle
+https://cs.nyu.edu/~visual/home/proj/tiger/gisfaq.html	HTML	0		great-circle
+https://people.eecs.berkeley.edu/~wkahan/Mindless.pdf	PDF		0	great-circle(42)
+https://arxiv.org/abs/1512.04219v1	arXiv PDF		1	great-circle
+https://nssdc.gsfc.nasa.gov/planetary/factsheet/earthfact.html	HTML	7		great-circle
+https://www.ncei.noaa.gov/pub/data/noaa/isd-history.csv	다른 형식			great-circle
+https://modernrobotics.northwestern.edu/nu-gm-book-resource/10-2-4-graph-search/	HTML	0		grid-search-heuristics
+https://modernrobotics.northwestern.edu/nu-gm-book-resource/10-4-grid-methods-for-motion-planning/	HTML	0		grid-search-heuristics opennav
+https://en.wikipedia.org/w/index.php?title=Metric_space&oldid=1382363198	HTML	8		grid-search-heuristics
+https://theory.stanford.edu/~amitp/GameProgramming/Heuristics.html	HTML	9		grid-search-heuristics
+https://en.wikipedia.org/w/index.php?title=Admissible_heuristic&oldid=1376833995	HTML	0		grid-search-heuristics
+https://en.wikipedia.org/w/index.php?title=Consistent_heuristic&oldid=1307549552	HTML	1		grid-search-heuristics
+https://en.wikipedia.org/w/index.php?title=A*_search_algorithm&oldid=1389390175	HTML	7		grid-search-heuristics
+https://en.wikipedia.org/w/index.php?title=Distance_transform&oldid=1330308298	HTML	2		grid-search-heuristics
+https://publish.illinois.edu/ece470-intro-robotics/files/2026/11/ECE470FA26Lec21.pdf	PDF		0	grid-search-heuristics
+https://users.wpi.edu/~zli11/teaching/rbe550_2018/LectureSlide_PDF/L07-DiscretePlanning.pdf	PDF		0	grid-search-heuristics
+https://en.wikipedia.org/w/index.php?title=Heuristic&oldid=1389435946	HTML	3		grid-search-heuristics
+https://en.wikipedia.org/w/index.php?title=Separatrix_%28mathematics%29&oldid=1325538394	HTML	3		hamiltonian-mechanics
+https://en.wikipedia.org/w/index.php?title=Liouville%27s_theorem_%28Hamiltonian%29&oldid=1384972708	HTML	3		hamiltonian-mechanics
+https://en.wikipedia.org/w/index.php?title=Symplectic_integrator&oldid=1341751154	HTML	0		hamiltonian-mechanics
+https://ocw.mit.edu/courses/8-223-classical-mechanics-ii-january-iap-2017/09ab68ae8e7987debc025892e00c0f1f_MIT8_223IAP17_Lec15.pdf	PDF		0	hamiltonian-mechanics(4,7)
+https://astro.pas.rochester.edu/~aquillen/ast233/lectures/ham1.pdf	PDF		25	hamiltonian-mechanics(45)
+https://phys.libretexts.org/Bookshelves/Classical_Mechanics/Classical_Mechanics_(Tatum)/14%3A_Hamiltonian_Mechanics/14.01%3A_Introduction_to_Hamiltonian_Mechanics	HTML	0		hamiltonian-mechanics
+https://arxiv.org/pdf/2412.03462v2	PDF		4	hamiltonian-mechanics(3)
+https://www.mit.edu/~ashrstnv/hamiltonian.html	HTML	0		hamiltonian-mechanics
+https://en.wikipedia.org/w/index.php?title=Hamiltonian_mechanics&oldid=1389596760	HTML	2		hamiltonian-mechanics
+https://mujoco.readthedocs.io/en/stable/computation/index.html	HTML	11		hamiltonian-mechanics lagrangian-mechanics
+https://underactuated.mit.edu/pend.html	HTML	9		hamiltonian-mechanics
+https://ocw.mit.edu/ans7870/18/18.013a/textbook/HTML/chapter16/section03.html	HTML	8		hamiltonian-mechanics
+https://phys.libretexts.org/Bookshelves/Classical_Mechanics/Classical_Mechanics_(Tatum)/14%3A_Hamiltonian_Mechanics	HTML	0		hamiltonian-mechanics
+https://en.wikipedia.org/w/index.php?title=Pendulum_%28mechanics%29&oldid=1391115577	HTML	17		hamiltonian-mechanics
+https://www.cs.cmu.edu/~motionplanning/papers/sbp_papers/integrated1/connolly_harmonic_functions.pdf	PDF		21	harmonic-potential(3,20)
+http://rbr.cs.umass.edu/shlomo/papers/WRGZiros16.pdf	PDF		5	harmonic-potential(3)
+https://arxiv.org/abs/1506.03771v1	arXiv PDF		15	harmonic-potential
+https://en.wikipedia.org/w/index.php?title=Elliptic_partial_differential_equation&oldid=1338226017	HTML	0		harmonic-potential heat-and-waves
+https://math.mit.edu/classes/18.086/2006/am53.pdf	PDF		6	harmonic-potential(4) heat-and-waves(2,4)
+https://fab.cba.mit.edu/classes/864.23/text/Finite_Differences_PDE.pdf	PDF		2	harmonic-potential(12) heat-and-waves(5)
+https://arxiv.org/abs/math/0001057v1	arXiv PDF		71	harmonic-potential
+https://arxiv.org/pdf/math/0001057v1	PDF		71	harmonic-potential(20)
+https://web.math.ucsb.edu/~grigoryan/124A.pdf	PDF		22	heat-and-waves(23,59)
+https://math.mit.edu/classes/18.086/2006/am54.pdf	PDF		2	heat-and-waves(5)
+https://hades.mech.northwestern.edu/index.php?title=Ultrasonic_ranging&oldid=10779	HTTP 403			heat-and-waves
+https://en.wikipedia.org/w/index.php?title=Parabolic_partial_differential_equation&oldid=1375373907	HTML	0		heat-and-waves
+https://fab.cba.mit.edu/classes/864.23/text/Partial_Differential_Equations.pdf	PDF		5	heat-and-waves(3)
+https://en.wikipedia.org/w/index.php?title=Hyperbolic_partial_differential_equation&oldid=1386255177	HTML	1		heat-and-waves
+https://arxiv.org/abs/2611.22231v1	arXiv PDF		6	heat-and-waves
+https://math.libretexts.org/Bookshelves/Differential_Equations/Ordinary_Differential_Equations_(Wiggins)/11%3A_Appendices/11.01%3A_A-_Jacobians_Inverses_of_Matrices_and_Eigenvalues	HTML	0		jacobian-lab
+https://math.libretexts.org/Courses/Monroe_Community_College/MTH_212_Calculus_III/Chapter_14%3A_Multiple_Integration/14.7%3A_Change_of_Variables_in_Multiple_Integrals_(Jacobians)	HTML	14		jacobian-lab
+https://math.libretexts.org/Bookshelves/Calculus/Supplemental_Modules_(Calculus)/Vector_Calculus/3%3A_Multiple_Integrals/3.8%3A_Jacobians	HTML	2		jacobian-lab
+https://en.wikipedia.org/w/index.php?title=Inverse_function_theorem&oldid=1393275948	HTML	2		jacobian-lab
+https://mathweb.ucsd.edu/~sbuss/ResearchWeb/ikmethods/iksurvey.pdf	PDF		1	jacobian-lab(4,7,8,10,12)
+https://modernrobotics.northwestern.edu/nu-gm-book-resource/6-2-numerical-inverse-kinematics-part-1-of-2/	HTML	0		jacobian-lab linear-basics
+https://en.wikipedia.org/w/index.php?title=Kinematic_chain&oldid=1362648205	HTML	4		jacobian-lab
+https://en.wikipedia.org/w/index.php?title=Six_degrees_of_freedom&oldid=1392583979	HTML	3		jacobian-lab
+https://en.wikipedia.org/w/index.php?title=Gimbal_lock&oldid=1392926170	HTML	9		jacobian-lab
+https://en.wikipedia.org/w/index.php?title=Charts_on_SO%283%29&oldid=1334498739	HTML	3		jacobian-lab
+https://en.wikipedia.org/w/index.php?title=Inverse_dynamics&oldid=1381498680	HTML	0		jacobian-lab
+https://modernrobotics.northwestern.edu/nu-gm-book-resource/8-3-newton-euler-inverse-dynamics/	HTML	0		jacobian-lab
+https://publish.illinois.edu/ece470-intro-robotics/files/2026/11/ECE470FA26Lec15_new.pdf	PDF		0	jacobian-lab(5,8,23)
+https://www.me.psu.edu/sommer/me481/notes_08_11.pdf	PDF		0	jacobian-lab(1,6,8)
+https://people.umass.edu/~gc/protected/Robertson_InverseDynamics2D.pdf	별도 확인 대상			jacobian-lab(9,11,14)
+https://youtu.be/eQ9E0Zvp9jw	별도 확인 대상			kalman-filter particle-filter slam small-rotations
+https://modernrobotics.northwestern.edu/nu-gm-book-resource/13-4-odometry/	HTML	0		kalman-filter mahalanobis particle-filter slam
+https://en.wikipedia.org/w/index.php?title=Kalman_filter&oldid=1389837966	HTML	8		kalman-filter
+https://people.eecs.berkeley.edu/~pabbeel/cs287-fa13/slides/EKF_UKF.pdf	PDF		0	kalman-filter(2,7,23,30,32,34)
+https://groups.seas.harvard.edu/courses/cs281/papers/unscented.pdf	PDF		4	kalman-filter(2,3,4)
+https://people.eecs.berkeley.edu/~pabbeel/cs287-fa12/slides/EKF_UKF.pdf	PDF		0	kalman-filter(16,17)
+https://modernrobotics.northwestern.edu/nu-gm-book-resource/8-1-lagrangian-formulation-of-dynamics-part-2-of-2/	HTML	0		lagrangian-mechanics
+https://www.ks.uiuc.edu/Services/Class/PHYS480/qm_PDF/chp1.pdf	PDF		0	lagrangian-mechanics(8)
+https://arxiv.org/abs/2104.07475v1	arXiv PDF		0	lagrangian-mechanics
+https://en.wikipedia.org/w/index.php?title=Lagrangian_mechanics&oldid=1392759292	HTML	8		lagrangian-mechanics
+https://www.math.utah.edu/~cherk/teach/5500-19/3-19.pdf	PDF		0	lagrangian-mechanics(1)
+https://modernrobotics.northwestern.edu/nu-gm-book-resource/chapter-8-1-lagrangian-formulation-of-dynamics-part-1-of-2/	HTML	0		lagrangian-mechanics physics-basics
+https://modernrobotics.northwestern.edu/nu-gm-book-resource/8-1-3-understanding-the-mass-matrix/	HTML	0		lagrangian-mechanics
+https://hades.mech.northwestern.edu/images/e/ef/MR_practice_exercises.pdf	PDF		60	lagrangian-mechanics(59)
+https://phys.libretexts.org/Bookshelves/Classical_Mechanics/Classical_Mechanics_(Tatum)/13%3A_Lagrangian_Mechanics	HTML	0		lagrangian-mechanics
+https://math.mit.edu/~gs/linearalgebra/ila6/Introduction%20to%20Linear%20Algebra%206th%20edition_02.pdf	PDF		0	linear-algebra(2,3,4)
+https://math.emory.edu/~lchen41/teaching/2020_Fall/Nicholson-OpenLAWA-2019A.pdf	PDF		41	linear-algebra(352) linear-basics(333)
+https://textbooks.math.gatech.edu/ila/subspaces.html	HTML	0		linear-algebra
+https://web.stanford.edu/~boyd/vmls/vmls.pdf	PDF		174	linear-algebra(99,101) linear-basics(235,237)
+https://textbooks.math.gatech.edu/ila/dimension.html	HTML	2		linear-algebra
+https://math.mit.edu/~gs/linearalgebra/ila5/linearalgebra5_1-3.pdf	PDF		1	linear-algebra(1)
+https://ocw.mit.edu/courses/18-06sc-linear-algebra-fall-2011/pages/ax-b-and-the-four-subspaces/column-space-and-nullspace/	HTML	1		linear-algebra
+https://www.math.ucdavis.edu/~linear/linear-guest.pdf	PDF		16	linear-basics(40)
+https://www.math.ucdavis.edu/~linear/linear.pdf	PDF		2	linear-basics(22)
+https://en.wikipedia.org/w/index.php?title=Linear_algebra&oldid=1392074793	HTML (일반 문서)	3		linear-basics
+https://en.wikipedia.org/w/index.php?title=Linear%E2%80%93quadratic_regulator&oldid=1390720089	HTML	0		lqr-mpc
+https://en.wikipedia.org/w/index.php?title=Model_predictive_control&oldid=1380354265	HTML	2		lqr-mpc
+https://introcontrol.mit.edu/_static/fall24/lectures/Linear_Quadratic_Regulator.pdf	PDF		0	lqr-mpc(10,16,17,18,19,21,27,38,40,41)
+https://introcontrol.mit.edu/_static/fall24/lectures/Linear_Quadratic_Regulator-handout.pdf	PDF		0	lqr-mpc(14,32)
+https://people.eecs.berkeley.edu/~sastry/pubs/Pdfs%20of%202021/SastryOptimal2021.pdf	PDF		0	lqr-mpc(10,11,12,13)
+https://web.stanford.edu/class/ee364b/lectures/mpc_slides.pdf	PDF		0	lqr-mpc(2,3,4,6,7,11,15,16)
+https://ocw.mit.edu/courses/16-30-feedback-control-systems-fall-2010/55d0aa6e1e4631a0c3366fb68028ae50_MIT16_30F10_lec18.pdf	PDF		3	lqr-mpc(3,4,6)
+https://underactuated.mit.edu/lqr.html	HTML	0		lqr-mpc
+https://courses.cs.washington.edu/courses/cse478/20wi/site/resources/lec15_lqr.pdf	PDF		0	lqr-mpc(19,21,22,23)
+https://lall.stanford.edu/ee266/lectures/lqr.pdf	PDF		0	lqr-mpc(2)
+https://www.cds.caltech.edu/~murray/courses/cds110/wi06/lqr.pdf	PDF		4	lqr-mpc(3)
+https://faculty.eng.ufl.edu/meyn/wp-content/uploads/sites/671/archive/spm_files/Courses/ECE555-2011/555media/PagesFrom515text.pdf	PDF		4	lqr-mpc(2)
+https://arxiv.org/pdf/2212.00541v2	PDF		5	lqr-mpc(3,6,12) mujoco-mpc(2,4,5,6,7,8,9,13,14)
+https://sites.engineering.ucsb.edu/~jbraw/mpc/MPC-book-2nd-edition-4th-printing.pdf	PDF		117	lqr-mpc(146,149,150,152)
+https://engineering.purdue.edu/~zak/Second_ed/MPC_handout.pdf	PDF		10	lqr-mpc(8,9,22,23,24)
+https://ocw.mit.edu/courses/16-323-principles-of-optimal-control-spring-2008/resources/lec16/	HTML	6		lqr-mpc
+https://ocw.mit.edu/courses/16-323-principles-of-optimal-control-spring-2008/d8ed0f43c8fbb7a6ee462942cd1fc511_lec16.pdf	PDF		2	lqr-mpc(3,11)
+https://pages.github.berkeley.edu/ee290-005/sp21-site/assets/lec/LQR_Tomlin.pdf	PDF		0	lqr-mpc(13,14)
+https://web.stanford.edu/class/archive/ee/ee392m/ee392m.1056/Lecture14_MPC.pdf	PDF		0	lqr-mpc(21,25)
+https://ee363.stanford.edu/lectures/019_stoch_lqr.pdf	PDF		0	lqr-mpc(2,3,5)
+https://lucasjanson.fas.harvard.edu/courses/5.pdf	PDF		0	lqr-mpc(18,21,26,28)
+https://en.wikipedia.org/w/index.php?title=Inverted_pendulum&oldid=1381754437	HTML	7		lqr-mpc
+https://lewisgroup.uta.edu/Lectures/lqr.pdf	PDF		0	lqr-mpc(2,5,6,7,8,9,10)
+https://link.springer.com/chapter/10.1007/978-3-032-23361-5_4	HTTP 503			lqr-mpc
+https://people.duke.edu/~hpgavin/MultivariableControl/HJB.pdf	PDF		0	lqr-mpc(5,6)
+https://maeresearch.ucsd.edu/~mdeolive/mae280b/lecture/lecture2.pdf	PDF		0	lqr-mpc(1,2,6,10)
+https://arxiv.org/pdf/2308.15798v1	PDF		5	lqr-mpc(3,9,10)
+https://en.wikipedia.org/w/index.php?title=Linear%E2%80%93quadratic%E2%80%93Gaussian_control&oldid=1337444202	HTML	0		lqr-mpc
+https://ee363.stanford.edu/archive/lectures/lqg.pdf	PDF		0	lqr-mpc(2,5,6)
+https://link.springer.com/chapter/10.1007/978-981-97-8167-6_7	HTTP 503			lqr-mpc
+https://link.springer.com/chapter/10.1007/978-3-030-81843-2_3	HTTP 503			lqr-mpc
+https://link.springer.com/chapter/10.1007/978-3-031-38314-4_4	HTTP 503			lqr-mpc
+https://link.springer.com/article/10.1134/S0005117919100060	HTTP 503			lqr-mpc
+https://www.sciencedirect.com/science/article/pii/B9780128140055000194	응답 없음			lqr-mpc
+https://www.sciencedirect.com/topics/earth-and-planetary-sciences/linear-quadratic-regulator	응답 없음			lqr-mpc
+https://cyberlab.engr.uconn.edu/wp-content/uploads/sites/2576/2018/09/lecture14.pdf	PDF		0	lqr-mpc(3,5,8,16,20,23)
+https://en.wikipedia.org/w/index.php?title=Riccati_equation&oldid=1391088489	HTML	0		lqr-mpc riccati
+https://www.sciencedirect.com/science/article/pii/B9780080471112500236	응답 없음			lqr-mpc
+https://www.sciencedirect.com/topics/mathematics/riccati-equation	응답 없음			lqr-mpc
+https://link.springer.com/chapter/10.1007/978-3-642-58223-3_7	HTTP 503			lqr-mpc
+https://en.wikipedia.org/w/index.php?title=Algebraic_Riccati_equation&oldid=1388308743	HTML	0		lqr-mpc riccati
+https://link.springer.com/chapter/10.1007/978-3-642-58223-3_2	HTTP 503			lqr-mpc
+https://www.sciencedirect.com/science/article/pii/S0090526796800168	응답 없음			lqr-mpc
+https://www.sciencedirect.com/topics/computer-science/riccati-equation	응답 없음			lqr-mpc
+https://experts.illinois.edu/en/publications/aggressive-driving-with-model-predictive-path-integral-control/	HTTP 403			lqr-mpc
+https://sites.gatech.edu/acds/mppi/	HTML	4		lqr-mpc
+https://spectrum.ieee.org/autonomous-mini-rally-car-teaches-itself-to-powerslide	HTML	1		lqr-mpc
+https://news.gatech.edu/news/2016/05/23/new-technique-controls-autonomous-vehicles-extreme-conditions	HTML 본문 확인 필요			lqr-mpc
+https://arxiv.org/pdf/1707.02342v1	PDF		12	lqr-mpc(8,12,17)
+https://www.researchgate.net/profile/Patrick-Wensing/publication/330591547_Dynamic_Locomotion_in_the_MIT_Cheetah_3_Through_Convex_Model-Predictive_Control/links/5e422789458515072d91a9c8/Dynamic-Locomotion-in-the-MIT-Cheetah-3-Through-Convex-Model-Predictive-Control.pdf	PDF		4	lqr-mpc(2,3,4,5,6)
+https://modernrobotics.northwestern.edu/nu-gm-book-resource/5-2-statics-of-open-chains/	HTML	0		lqr-mpc
+https://web.stanford.edu/class/ee364b/lectures.html	HTML	0		lqr-mpc
+https://ee363.stanford.edu/lectures.html	HTML	0		lqr-mpc
+https://ee363.stanford.edu/archive/lectures.html	HTML	0		lqr-mpc
+https://arxiv.org/abs/2308.15798	arXiv PDF		5	lqr-mpc
+https://www.academia.edu/176446648/A_Note_on_Linear_Quadratic_Regulator_and_Kalman_Filter	HTML	2		lqr-mpc
+https://link.springer.com/book/10.1007/978-3-642-58223-3	HTTP 503			lqr-mpc
+https://en.wikipedia.org/w/index.php?title=Mechanical_advantage&oldid=1380910401	HTML (일반 문서)	5		machine-basics
+https://modernrobotics.northwestern.edu/nu-gm-book-resource/8-9-actuation-gearing-and-friction/	HTML	0		machine-basics
+https://en.wikipedia.org/w/index.php?title=Mahalanobis_distance&oldid=1366599290	HTML	1		mahalanobis
+https://vkorotkine.github.io/assets/pdf/notes/mahalanobis_doc.pdf	PDF		2	mahalanobis(1,2,4,5)
+https://people.eecs.berkeley.edu/~pabbeel/cs287-fa09/readings/Durrant-Whyte_Bailey_SLAM-tutorial-I.pdf	PDF		6	mahalanobis(5) slam(5,6)
+https://arxiv.org/pdf/1703.07402	PDF		2	mahalanobis(2)
+https://en.wikipedia.org/w/index.php?title=Stick%E2%80%93slip_phenomenon&oldid=1355833669	HTML	3		manipulation
+https://arxiv.org/abs/2305.17484v2	arXiv PDF		8	manipulation
+https://rapier.rs/	HTML	7		manipulation
+https://r3f.docs.pmnd.rs/	HTML 본문 확인 필요			manipulation
+https://pmndrs.github.io/react-three-rapier/	HTML	5		manipulation
+https://modernrobotics.northwestern.edu/nu-gm-book-resource/12-3-manipulation-and-the-meter-stick-trick/	HTML	0		manipulation
+https://modernrobotics.northwestern.edu/nu-gm-book-resource/12-3-transport-of-an-assembly/	HTML	0		manipulation
+https://github.com/pmndrs/react-three-rapier	HTML	7		manipulation
+https://www.npmjs.com/package/@react-three/rapier	HTTP 403			manipulation
+https://rapier.rs/docs/user_guides/javascript/integration_parameters	HTML	0		manipulation
+https://manipulation.csail.mit.edu/clutter.html	HTML	25		manipulation
+https://www.exploratorium.edu/snacks/center-gravity	HTML	3		manipulation
+https://youtu.be/v_KBHaG0mas	별도 확인 대상			matrix-exponential
+https://youtu.be/WHn9xJl43nY	별도 확인 대상			matrix-exponential
+https://youtu.be/1jYMvm1U2D0	별도 확인 대상			matrix-exponential
+https://en.wikipedia.org/w/index.php?title=Trigonometric_functions_of_matrices&oldid=1391236658	HTML	0		matrix-exponential vibration
+https://en.wikipedia.org/wiki/Rodrigues%27_rotation_formula	HTML	4		matrix-exponential
+https://en.wikipedia.org/wiki/Axis%E2%80%93angle_representation	HTML	2		matrix-exponential
+https://en.wikipedia.org/wiki/Screw_axis	HTML	3		matrix-exponential
+https://textbooks.math.gatech.edu/ila/dot-product.html	HTML	0		matrix-exponential
+https://textbooks.math.gatech.edu/ila/orthogonal-sets.html	HTML	0		matrix-exponential
+https://textbooks.math.gatech.edu/ila/determinants-volumes.html	HTML	0		matrix-exponential
+https://textbooks.math.gatech.edu/ila/projections.html	HTML	0		matrix-exponential
+https://textbooks.math.gatech.edu/ila/similarity.html	HTML	3		matrix-exponential
+https://textbooks.math.gatech.edu/ila/diagonalization.html	HTML	0		matrix-exponential
+https://en.wikipedia.org/wiki/Essential_matrix	HTML	2		matrix-exponential
+https://en.wikipedia.org/wiki/Fundamental_matrix_%28computer_vision%29	HTML	0		matrix-exponential
+https://en.wikipedia.org/w/index.php?title=Rodrigues%27_rotation_formula&oldid=1371698922	HTML	4		matrix-exponential
+https://en.wikipedia.org/w/index.php?title=Axis%E2%80%93angle_representation&oldid=1386424888	HTML	2		matrix-exponential
+https://en.wikipedia.org/w/index.php?title=Screw_axis&oldid=1379477737	HTML	3		matrix-exponential
+https://en.wikipedia.org/w/index.php?title=Essential_matrix&oldid=1388274755	HTML	2		matrix-exponential robot-vision
+https://en.wikipedia.org/w/index.php?title=Fundamental_matrix_%28computer_vision%29&oldid=1388299003	HTML	0		matrix-exponential robot-vision
+https://www.deeplearningbook.org/contents/ml.html	HTML	66		ml-basics
+https://en.wikipedia.org/w/index.php?title=Machine_learning&oldid=1392544201	HTML (일반 문서)	11		ml-basics
+https://www.deeplearningbook.org/contents/mlp.html	HTML	60		ml-basics
+https://en.wikipedia.org/w/index.php?title=Deep_learning&oldid=1392845319	HTML (일반 문서)	6		ml-basics
+https://github.com/Farama-Foundation/Gymnasium	HTML	6		mppi-rollout
+https://gymnasium.farama.org/environments/mujoco/inverted_pendulum/	HTML	1		mppi-rollout
+https://gymnasium.farama.org/tutorials/gymnasium_basics/handling_time_limits/	HTML	0		mppi-rollout
+https://arxiv.org/pdf/2409.10469v1	PDF		6	mppi-rollout(2,4,5)
+https://arxiv.org/abs/2109.01365v6	arXiv PDF		14	mppi-rollout
+https://utw10249.utweb.utexas.edu/edgar_group/che391/Lecture%20Notes/qinbadgwellMPC.pdf	PDF		16	mppi-rollout(26)
+https://github.com/jrapudg/RTWholeBodyMPPI/blob/55e6dc35d042ed5f175ad6ae312c886282f32529/legged_mppi/whole_body_mppi/control/controllers/mppi_locomotion.py	HTML	0		mppi-rollout
+https://arxiv.org/pdf/2109.01365v6	PDF		14	mppi-rollout(13)
+https://docs.astral.sh/uv/	HTML	2		mppi-rollout yolo-robot-arm
+https://mujoco.readthedocs.io/en/stable/python.html	HTML	1		mppi-rollout
+https://colab.research.google.com/github/google-deepmind/mujoco/blob/main/python/rollout.ipynb	별도 확인 대상			mppi-rollout
+https://github.com/Kwangseok-Won/ai-robotics-study/blob/main/tools/rollout/speed.py	HTML	0		mppi-rollout
+https://arxiv.org/abs/2409.10469v1	arXiv PDF		6	mppi-rollout
+https://github.com/jrapudg/RTWholeBodyMPPI	HTML	9		mppi-rollout
+https://ieeexplore.ieee.org/abstract/document/9794477	HTTP 418			mppi-rollout
+https://gymnasium.farama.org/	HTML	2		mppi-rollout
+https://woolimi.github.io/robotics-roadmap/	HTML 본문 확인 필요			mppi-rollout
+https://github.com/google-deepmind/mujoco_mpc	HTML	10		mujoco-mpc
+https://arxiv.org/abs/2212.00541	arXiv PDF		5	mujoco-mpc
+https://github.com/google-deepmind/mujoco_mpc/blob/ff572a21e7c2bf9fda62e1862a758da7e9a8719b/mjpc/spline/spline.cc	HTML	0		mujoco-mpc
+https://github.com/google-deepmind/mujoco_mpc/blob/ff572a21e7c2bf9fda62e1862a758da7e9a8719b/docs/GUI.md	HTML	1		mujoco-mpc
+https://github.com/google-deepmind/mujoco_mpc/blob/ff572a21e7c2bf9fda62e1862a758da7e9a8719b/mjpc/tasks/particle/particle.cc	HTML	0		mujoco-mpc
+https://github.com/google-deepmind/mujoco_mpc/blob/ff572a21e7c2bf9fda62e1862a758da7e9a8719b/mjpc/tasks/particle/task.xml	HTML	0		mujoco-mpc
+https://github.com/google-deepmind/mujoco_mpc/blob/ff572a21e7c2bf9fda62e1862a758da7e9a8719b/mjpc/planners/sampling/planner.cc	HTML	0		mujoco-mpc
+https://modernrobotics.northwestern.edu/nu-gm-book-resource/4-1-1-product-of-exponentials-formula-in-the-space-frame/	HTML	0		mujoco-wasm
+https://modernrobotics.northwestern.edu/nu-gm-book-resource/11-4-motion-control-with-torque-or-force-inputs-part-3-of-3/	HTML	0		mujoco-wasm
+https://github.com/google-deepmind/mujoco/tree/main/wasm	HTML	0		mujoco-wasm
+https://deepwiki.com/google-deepmind/mujoco/8.2-webassembly-build	HTML	0		mujoco-wasm
+https://en.wikipedia.org/w/index.php?title=MuJoCo&oldid=1391433616	HTML	1		mujoco-wasm
+https://github.com/google-deepmind/mujoco/blob/4.2.0/wasm/README.md	HTML	0		mujoco-wasm
+https://github.com/google-deepmind/mujoco/blob/4.2.0/CMakeLists.txt	HTML	0		mujoco-wasm
+https://github.com/google-deepmind/mujoco/blob/4.2.0/.github/workflows/build_steps.sh	HTML	0		mujoco-wasm
+https://groups.csail.mit.edu/robotics-center/public_papers/Cohn24a.pdf	PDF		13	non-euclidean(3,4,7,8,9,22)
+https://arxiv.org/pdf/2305.06341v2	PDF		10	non-euclidean(5,6,14)
+https://ocw.mit.edu/courses/8-286-the-early-universe-fall-2013/resources/lecture-10-introduction-to-non-euclidean-spaces/	HTML	5		non-euclidean
+https://ocw.mit.edu/courses/8-286-the-early-universe-fall-2013/a5797d0353558704dd159fea99440aae_YfbXB_MSkSY.pdf	PDF		1	non-euclidean(17)
+https://www.cs.unm.edu/~joel/NonEuclid/noneuclidean.html	HTML	0		non-euclidean
+https://en.wikipedia.org/w/index.php?title=Non-Euclidean_geometry&oldid=1360873892	HTML	6		non-euclidean
+https://en.wikipedia.org/w/index.php?title=Spherical_trigonometry&oldid=1388600249	HTML	10		non-euclidean
+https://ocw.mit.edu/courses/8-286-the-early-universe-fall-2013/2e8c1c73e91550dada56fff1f3c30e79_MIT8_286F13_lec10.pdf	PDF		0	non-euclidean(6)
+https://en.wikipedia.org/w/index.php?title=Poincar%C3%A9_disk_model&oldid=1334133907	HTML	8		non-euclidean
+https://arxiv.org/abs/2305.06341v2	arXiv PDF		10	non-euclidean
+https://doi.org/10.15607/RSS.2023.XIX.057	PDF		10	non-euclidean
+https://doi.org/10.1177/02783649241302419	HTTP 403			non-euclidean
+https://sites.math.rutgers.edu/~mpc163/Files/EngODE_Book_current.pdf	PDF		102	ode-systems(139,142)
+https://en.wikibooks.org/w/index.php?title=Ordinary_Differential_Equations/Linear_Systems&oldid=4669133	HTML	2		ode-systems
+https://github.com/ros-navigation/navigation2	HTML	227		opennav orb-slam
+https://docs.nav2.org/lyrical/tutorials/general_tutorials/navigation2_with_stvl/	HTML	0		opennav
+https://docs.ros.org/en/lyrical/p/nonpersistent_voxel_layer/	HTML	1		opennav
+https://cvat.ai/	HTML	24		opennav
+https://github.com/CloudCompare/CloudCompare	HTML	2		opennav
+https://docs.cvat.ai/docs/dataset_management/import-datasets/	HTML	4		opennav
+https://docs.cvat.ai/docs/dataset_management/formats/format-cvat/	HTML	0		opennav
+https://www.cloudcompare.org/doc/wiki/index.php/FILE_I/O	HTML	0		opennav
+https://github.com/open-navigation/opennav_coverage	HTML	3		opennav
+https://docs.nav2.org/lyrical/configuration_and_development/configuration_guide/others/configuring_coverage_server/	HTML	0		opennav
+https://github.com/Kwangseok-Won/ai-robotics-study/blob/main/tools/opennav/ros/coverage_goal.yaml	HTML	0		opennav
+https://github.com/Kwangseok-Won/ai-robotics-study/tree/main/tools/opennav/ros	HTML	0		opennav
+https://opennav.org/about/	HTML	11		opennav
+https://docs.nav2.org/lyrical/	HTML	43		opennav
+https://docs.ros.org/en/lyrical/p/slam_toolbox/	HTML	7		opennav
+https://docs.ros.org/en/lyrical/p/robot_localization/	HTML	0		opennav
+https://docs.ros.org/en/lyrical/p/rclcpp/	HTML	0		opennav
+https://docs.ros.org/en/lyrical/p/vision_msgs/	HTML	0		opennav
+https://github.com/ros2-gbp/radar_msgs-release/blob/release/lyrical/radar_msgs/0.2.2-5/msg/RadarReturn.msg	HTML	0		opennav
+https://github.com/ros-perception/perception_pcl	HTML	1		opennav
+https://github.com/ros-perception/perception_open3d	HTML	0		opennav
+https://docs.nav2.org/lyrical/configuration_and_development/configuration_guide/core_servers/map_server/configuring_map_server/	HTML	0		opennav
+https://docs.nav2.org/lyrical/configuration_and_development/simple_commander_api/simple_commander_api/	HTML	1		opennav
+https://github.com/Kwangseok-Won/ai-robotics-study/blob/main/tools/opennav/ros/get_path.py	HTML	0		opennav
+https://docs.nav2.org/lyrical/configuration_and_development/configuration_guide/planners_plugins/configuring_navfn/	HTML	0		opennav
+https://github.com/Kwangseok-Won/ai-robotics-study/tree/main/tools/opennav/perception	HTML	0		opennav
+https://en.wikipedia.org/w/index.php?title=Oriented_FAST_and_rotated_BRIEF&oldid=1378946018	HTML	1		orb-slam
+https://courses.cs.washington.edu/courses/csep576/21au/resources/ORB-SLAM_A_Versatile_and_Accurate_Monocular_SLAM_System.pdf	PDF		10	orb-slam(3,4,5,6,7,8,12,15)
+https://arxiv.org/pdf/1610.06475	PDF		7	orb-slam(4,6)
+https://openslam-org.github.io/orbslam.html	HTML	0		orb-slam
+https://arxiv.org/abs/1502.00956	arXiv PDF		10	orb-slam
+https://github.com/raulmur/ORB_SLAM/blob/ce199650a25653808f96b83557333bce3461d29f/src/Initializer.cc	HTML	0		orb-slam
+https://github.com/UZ-SLAMLab/ORB_SLAM3/blob/4452a3c4ab75b1cde34e5505a36ec3f9edcdc4c4/src/TwoViewReconstruction.cc	HTML	0		orb-slam
+https://github.com/raulmur/ORB_SLAM	HTML	0		orb-slam
+https://arxiv.org/abs/1610.06475	arXiv PDF		7	orb-slam
+https://github.com/UZ-SLAMLab/ORB_SLAM3	HTML	1		orb-slam
+https://github.com/UZ-SLAMLab/ORB_SLAM3/blob/4452a3c4ab75b1cde34e5505a36ec3f9edcdc4c4/src/Atlas.cc	HTML	0		orb-slam
+https://github.com/UZ-SLAMLab/ORB_SLAM3/blob/4452a3c4ab75b1cde34e5505a36ec3f9edcdc4c4/src/LoopClosing.cc	HTML	0		orb-slam
+https://github.com/ros-navigation/navigation2/blob/b0008676498551f7c02bc8c195349b437e5a0323/nav2_amcl/src/amcl_node.cpp	HTML	0		orb-slam
+https://github.com/UZ-SLAMLab/ORB_SLAM3/blob/4452a3c4ab75b1cde34e5505a36ec3f9edcdc4c4/src/System.cc	HTML	0		orb-slam
+https://github.com/UZ-SLAMLab/ORB_SLAM3/blob/4452a3c4ab75b1cde34e5505a36ec3f9edcdc4c4/Examples_old/ROS/ORB_SLAM3/src/ros_stereo.cc	HTML	0		orb-slam
+https://github.com/ros-navigation/navigation2/blob/b0008676498551f7c02bc8c195349b437e5a0323/nav2_bringup/params/nav2_params.yaml	HTML	0		orb-slam
+https://github.com/raulmur/ORB_SLAM/blob/ce199650a25653808f96b83557333bce3461d29f/src/MapPublisher.cc	HTML	0		orb-slam
+https://github.com/ros-navigation/navigation2/blob/b0008676498551f7c02bc8c195349b437e5a0323/nav2_costmap_2d/plugins/static_layer.cpp	HTML	0		orb-slam
+https://github.com/ros-navigation/navigation2/blob/b0008676498551f7c02bc8c195349b437e5a0323/nav2_costmap_2d/plugins/obstacle_layer.cpp	HTML	0		orb-slam
+https://web.stanford.edu/~boyd/papers/osqp.html	HTML	0		osqp
+https://en.wikipedia.org/w/index.php?title=Quadratic_programming&oldid=1386663066	HTML	2		osqp
+https://web.stanford.edu/~boyd/papers/pdf/osqp.pdf	PDF		6	osqp(2,5,6,8,9,10,16,17,25,27,29)
+https://arxiv.org/pdf/1711.08013v4	PDF		8	osqp(8,29)
+https://arxiv.org/abs/1711.08013	arXiv PDF		8	osqp
+https://github.com/Kwangseok-Won/ai-robotics-study/blob/main/tools/osqp/figures.py	HTML	0		osqp
+https://github.com/Kwangseok-Won/ai-robotics-study/blob/main/tools/osqp/verify.py	HTML	0		osqp
+https://web.mit.edu/16.412j/www/html/Advanced%20lectures/Slides/Hsaio_plinval_miller_ParticleFiltersPrint.pdf	PDF		0	particle-filter(5)
+https://publish.illinois.edu/ece470-intro-robotics/files/2020/01/sp2020_04-lecture.pdf	PDF		0	particle-filter(7,37)
+https://people.eecs.berkeley.edu/~pabbeel/cs287-fa19/slides/Lec14-particle-filters.pdf	PDF		0	particle-filter(18,24,28,59)
+https://en.wikipedia.org/wiki/Particle_filter	HTML	3		particle-filter
+https://arxiv.org/pdf/1309.7807v1	PDF		0	particle-filter(4,5)
+https://en.wikipedia.org/w/index.php?title=Polar_coordinate_system&oldid=1382008000	HTML	22		polar-coordinates
+https://digitalcommons.unl.edu/cgi/viewcontent.cgi?article=1011&context=mathmidexppap	PDF		0	polar-coordinates(6,11,28)
+https://math.libretexts.org/Bookshelves/Precalculus/Book%3A_Trigonometry_(Sundstrom_and_Schlicker)/05%3A_Complex_Numbers_and_Polar_Coordinates/5.04%3A_The_Polar_Coordinate_System	HTML	9		polar-coordinates
+https://math.libretexts.org/Bookshelves/Calculus/Calculus_3e_%28Apex%29/09%3A_Curves_in_the_Plane/9.04%3A_Introduction_to_Polar_Coordinates	HTML	16		polar-coordinates
+https://tutorial.math.lamar.edu/Classes/CalcII/PolarCoordinates.aspx	HTML	10		polar-coordinates
+https://en.wikipedia.org/w/index.php?title=Model-free_%28reinforcement_learning%29&oldid=1378653993	HTML	0		policy-gradient
+https://en.wikipedia.org/w/index.php?title=Temporal_difference_learning&oldid=1388737963	HTML	0		policy-gradient
+https://web.archive.org/web/20250106205433if_/https://www.andrew.cmu.edu/course/10-703/textbook/BartoSutton.pdf	별도 확인 대상			policy-gradient(142,351) reward-design(76,77,492)
+https://en.wikipedia.org/w/index.php?title=Policy_gradient_method&oldid=1390804798	HTML	0		policy-gradient
+https://arxiv.org/pdf/1707.06347v2	PDF		6	policy-gradient(2,3,5,6)
+https://en.wikipedia.org/w/index.php?title=Proximal_policy_optimization&oldid=1390804792	HTML	1		policy-gradient
+https://en.wikipedia.org/w/index.php?title=D3.js&oldid=1388570772	HTML	1		policy-gradient
+https://github.com/d3/d3	HTML	1		policy-gradient
+https://d3js.org/	HTML	0		policy-gradient
+https://d3js.org/d3-scale/linear	HTML	0		policy-gradient
+https://d3js.org/d3-shape/line	HTML	0		policy-gradient
+https://en.wikipedia.org/w/index.php?title=Probability&oldid=1393017769	HTML (일반 문서)	8		probability-basics
+https://github.com/janishar/mit-deep-learning-book-pdf/tree/c505d561d8e5a359ff2230baf5558ad0e231e825	HTML	3		probability-basics
+https://openai.com/index/faulty-reward-functions/	HTML	4		reward-design
+https://news.ycombinator.com/item?id=13233864	HTML	14		reward-design
+https://people.eecs.berkeley.edu/~russell/papers/icml99-shaping.pdf	PDF		4	reward-design(2,4,5,6,8)
+https://arxiv.org/pdf/1704.03073v1	PDF		6	reward-design(7)
+https://openai.com/index/learning-from-human-preferences/	HTML	13		reward-design
+https://en.wikipedia.org/w/index.php?title=Goodhart%27s_law&oldid=1391210554	HTML	1		reward-design
+https://ttlab.hopto.org/blog/ai-papers/2026-06-29-imitation-vs-reinforcement-learning-robots	HTML	0		reward-design
+https://en.wikipedia.org/w/index.php?title=Reward_hacking&oldid=1381164044	HTML	1		reward-design
+https://arxiv.org/pdf/1910.07113v1	PDF		31	reward-design(14,44)
+https://arxiv.org/pdf/1606.06565v2	PDF		0	reward-design(7,10)
+https://arxiv.org/abs/1606.06565v2	arXiv PDF		0	reward-design
+https://arxiv.org/abs/1706.03741	arXiv PDF		7	reward-design
+https://arxiv.org/abs/1704.03073v1	arXiv PDF		6	reward-design
+https://arxiv.org/abs/1910.07113v1	arXiv PDF		31	reward-design
+https://arxiv.org/pdf/2502.20688v1	PDF		0	riccati(6,8)
+https://web.archive.org/web/20250124200707id_/https://www.cfm.brown.edu/people/dobrush/am33/Mathematica/ch2/riccati.html	별도 확인 대상			riccati
+https://web.archive.org/web/20200223132651id_/http://www.cfm.brown.edu/people/dobrush/am33/Maple/ch2/riccati.html	별도 확인 대상			riccati
+https://www.cfm.brown.edu/people/dobrush/am33/Mathematica/ch2/riccati.html	HTML	16		riccati
+https://www.cfm.brown.edu/people/dobrush/am33/Maple/ch2/riccati.html	HTML	6		riccati
+https://arxiv.org/abs/2502.20688v1	arXiv PDF		0	riccati
+https://en.wikipedia.org/w/index.php?title=Digital_twin&oldid=1391567383	HTML	3		robot-digital-twin
+https://cesium.com/use-cases/digital-twins/	HTML	7		robot-digital-twin
+https://www.babylonjs.com/	HTML	81		robot-digital-twin
+https://doc.babylonjs.com/features/featuresDeepDive/mesh/transforms/coordinateSystems/	HTML	1		robot-digital-twin
+https://github.com/BabylonJS/Babylon.js	HTML	7		robot-digital-twin
+https://www.npmjs.com/package/cesium	HTTP 403			robot-digital-twin
+https://cesium.com/learn/cesiumjs/ref-doc/Ellipsoid.html	HTML	0		robot-digital-twin
+https://cesium.com/learn/cesiumjs/ref-doc/Transforms.html	HTML	0		robot-digital-twin
+https://cesium.com/learn/cesiumjs/ref-doc/Cartesian3.html	HTML	0		robot-digital-twin
+https://youtu.be/vlb3P7arbkU	별도 확인 대상			robot-vision
+https://visionbook.mit.edu/imaging_geometry.html	HTML	17		robot-vision
+https://en.wikipedia.org/w/index.php?title=Pinhole_camera_model&oldid=1364592852	HTML	5		robot-vision
+https://vnav.mit.edu/material/11-ImageFormation-notes.pdf	PDF		2	robot-vision(2,3)
+https://www.cse.psu.edu/~rtc12/CSE486/lecture14.pdf	PDF		0	robot-vision(20,35)
+https://www.jpl.nasa.gov/edu/resources/project/how-to-make-a-pinhole-camera/	HTML	8		robot-vision
+https://en.wikipedia.org/w/index.php?title=Camera_matrix&oldid=1308050758	HTML	1		robot-vision
+https://web.stanford.edu/class/cs231a/course_notes/01-camera-models.pdf	PDF		8	robot-vision(8)
+https://www.cs.columbia.edu/~allen/F17/NOTES/Lecture_5_rev_3.pdf	PDF		1	robot-vision(48)
+https://courses.grainger.illinois.edu/cs445/sp2025/lectures/Lecture%2012%20-%20Pinhole%20Camera%20Model%20-%20Online.pdf	PDF		0	robot-vision(44)
+https://en.wikipedia.org/w/index.php?title=Perspective-n-Point&oldid=1361824110	HTML	0		robot-vision
+https://visionbook.mit.edu/3d_scene_understanding_stereo.html	HTML	14		robot-vision
+https://www.cs.cmu.edu/~16385/lectures/lecture12.pdf	PDF		0	robot-vision
+https://visionbook.mit.edu/	HTML	2		robot-vision yolo-robot-arm
+https://visionbook.mit.edu/imaging.html	HTML	16		robot-vision
+https://visionbook.mit.edu/homogeneous_coordinates.html	HTML	14		robot-vision
+https://www.cs.cmu.edu/~16385/	HTML	1		robot-vision
+https://www.cs.cmu.edu/~16385/lectures/lecture10.pdf	PDF		0	robot-vision
+https://en.wikipedia.org/wiki/Pinhole_camera_model	HTML	5		robot-vision
+https://en.wikipedia.org/wiki/Camera_matrix	HTML	1		robot-vision
+https://en.wikipedia.org/wiki/Camera_resectioning	HTML	0		robot-vision
+https://en.wikipedia.org/wiki/Epipolar_geometry	HTML	2		robot-vision
+https://en.wikipedia.org/wiki/Perspective-n-Point	HTML	0		robot-vision
+https://en.wikipedia.org/wiki/Eight-point_algorithm	HTML	1		robot-vision
+https://en.wikipedia.org/w/index.php?title=Epipolar_geometry&oldid=1339202506	HTML	2		robot-vision
+https://en.wikipedia.org/w/index.php?title=Eight-point_algorithm&oldid=1379516489	HTML	1		robot-vision
+https://arxiv.org/pdf/2607.01304v1	PDF		4	ros2-names(3,17)
+https://design.ros2.org/articles/static_remapping.html	HTML	0		ros2-names
+https://design.ros2.org/articles/topic_and_service_names.html	HTML	0		ros2-names
+https://docs.ros.org/en/lyrical/p/robot_state_publisher/	HTTP 404			ros2-names
+https://doi.org/10.1109/ACCESS.2024.3470254	HTTP 202			ros2-names
+https://reps.openrobotics.org/rep-0144/	HTML	0		ros2-names
+https://design.ros2.org/articles/per_package_documentation.html	HTML	2		ros2-names
+https://docs.ros.org/en/lyrical/p/turtlesim/	HTML	0		ros2-names
+https://index.ros.org/packages/	HTML 본문 확인 필요			ros2-names
+https://github.com/Kwangseok-Won/ai-robotics-study/blob/main/tools/ros/two_robots.py	HTML	0		ros2-names
+https://w3.cs.jmu.edu/spragunr/CS354_F23/labs/ros_packages/packaging.shtml	HTML	1		ros2-names
+https://arxiv.org/abs/2607.01304v1	arXiv PDF		4	ros2-names
+https://gazebosim.org/	HTML 본문 확인 필요			rviz-gazebo
+https://github.com/ros2/rviz	HTML	0		rviz-gazebo
+https://gazebosim.org/docs/jetty/sensors/	HTML	2		rviz-gazebo
+https://gazebosim.org/docs/jetty/ros2_integration/	HTML	2		rviz-gazebo
+https://docs.ros.org/en/lyrical/p/sensor_msgs/msg/LaserScan.html	HTML	0		rviz-gazebo
+https://docs.ros.org/en/lyrical/Developer-Tools/Visualization/RViz/RViz-User-Guide/RViz-User-Guide.html	HTML	14		rviz-gazebo
+https://gazebosim.org/docs/jetty/ros_installation/	HTML	0		rviz-gazebo
+https://docs.ros.org/en/lyrical/p/ros_gz_bridge/	HTML	1		rviz-gazebo
+https://docs.ros.org/en/lyrical/p/tf2_ros/doc/cli_tools.html	HTML	3		rviz-gazebo
+https://github.com/Kwangseok-Won/ai-robotics-study/blob/main/tools/rviz-gazebo/wall.sdf	HTML	0		rviz-gazebo
+https://github.com/Kwangseok-Won/ai-robotics-study/blob/main/tools/rviz-gazebo/scan.rviz	HTML	0		rviz-gazebo
+https://github.com/Kwangseok-Won/ai-robotics-study/tree/main/tools/rviz-gazebo	HTML	0		rviz-gazebo
+https://stanford.edu/class/ee267/notes/ee267_notes_imu.pdf	PDF (대체 주소)		10	sensor-angles(5)
+https://en.wikipedia.org/w/index.php?title=Inverse_trigonometric_functions&oldid=1392812986	HTML	21		sensor-angles
+https://www.gps.gov/gps-accuracy	HTML	0		sensor-angles triangulation
+https://en.wikipedia.org/w/index.php?title=Differentiation_of_trigonometric_functions&oldid=1391592887	HTML	4		sensor-angles small-rotations
+https://tutorial.math.lamar.edu/Classes/CalcI/DiffTrigFcns.aspx	HTML	1		sensor-angles
+https://web.mit.edu/16.412j/www/html/lectures/L3_Introduction%20to%20SLAM.pdf	PDF		0	slam(3,12,14,17,19)
+https://web.mit.edu/2.166/www/handouts/SLAM_tutorial1.pdf	PDF		7	slam(2,3,4)
+https://en.wikipedia.org/w/index.php?title=Simultaneous_localization_and_mapping&oldid=1391420222	HTML	4		slam
+https://jinyongjeong.github.io/2017/02/26/lec14_Least_square_SLAM_landmark/	HTML	7		slam
+https://en.wikipedia.org/w/index.php?title=Small-angle_approximation&oldid=1354692382	HTML	6		small-rotations
+https://en.wikipedia.org/w/index.php?title=Proofs_of_trigonometric_identities&oldid=1377757985	HTML	3		small-rotations
+https://math.libretexts.org/Bookshelves/Algebra/Algebra_and_Trigonometry_1e_(OpenStax)/09%3A_Trigonometric_Identities_and_Equations/9.03%3A_Double-Angle_Half-Angle_and_Reduction_Formulas	HTML	4		small-rotations
+https://math.libretexts.org/Bookshelves/Calculus/Calculus_(OpenStax)/12:_Vectors_in_Space/12.07:_Cylindrical_and_Spherical_Coordinates	HTML	21		spherical-coordinates
+https://en.wikipedia.org/w/index.php?title=Spherical_coordinate_system&oldid=1383917922	HTML	5		spherical-coordinates
+https://math.libretexts.org/Bookshelves/Linear_Algebra/A_First_Course_in_Linear_Algebra_(Kuttler)/08:_Some_Curvilinear_Coordinate_Systems/8.02:_Spherical_and_Cylindrical_Coordinates	HTML	4		spherical-coordinates
+https://eng.libretexts.org/Bookshelves/Electrical_Engineering/Electro-Optics/Book:_Electromagnetics_I_(Ellingson)/04:_Vector_Analysis/4.04:_Spherical_Coordinates	HTML	4		spherical-coordinates
+https://courses.grainger.illinois.edu/tam212/su2025/rvs.xhtml	HTML	0		spherical-coordinates
+https://tutorial.math.lamar.edu/classes/calciii/sphericalcoords.aspx	HTML	2		spherical-coordinates
+https://phys.libretexts.org/Bookshelves/Electricity_and_Magnetism/Electromagnetics_I_(Ellingson)/04%3A_Vector_Analysis/4.04%3A_Spherical_Coordinates	HTML	4		spherical-coordinates
+https://courses.csail.mit.edu/6.141/spring2014/pub/lectures/Lec12-Localization.pdf	PDF		0	triangulation(8,13)
+https://people.eecs.berkeley.edu/~wkahan/Triangle.pdf	PDF		0	triangulation(6)
+https://en.wikipedia.org/w/index.php?title=Trigonometry&oldid=1385398260	HTML (일반 문서)	14		trigonometry
+https://en.wikiversity.org/w/index.php?title=Trigonometry&oldid=2714105	HTML	7		trigonometry
+https://en.wikibooks.org/w/index.php?title=Trigonometry/Radians&oldid=4648605	HTML	2		trigonometry
+https://openstax.org/books/algebra-and-trigonometry-2e/pages/7-3-unit-circle	HTML	39		trigonometry
+https://en.wikibooks.org/w/index.php?title=Trigonometry/The_Unit_Circle&oldid=3839659	HTML	3		trigonometry
+https://openstax.org/books/precalculus-2e/pages/5-2-unit-circle-sine-and-cosine-functions	HTML	39		trigonometry
+https://openstax.org/books/precalculus-2e/pages/6-3-inverse-trigonometric-functions	HTML	14		trigonometry
+https://math.libretexts.org/Courses/Cosumnes_River_College/Math_375%3A_Pre-Calculus/13%3A_Non-Right_Triangle_Trigonometry/13.01%3A_The_Law_of_Sines	HTML	22		trigonometry
+https://openstax.org/books/precalculus-2e/pages/8-1-non-right-triangles-law-of-sines	HTML	54		trigonometry
+https://math.libretexts.org/Bookshelves/Precalculus/Elementary_Trigonometry_(Corral)/02%3A_General_Triangles/2.01%3A_The_Law_of_Sines	HTML	8		trigonometry
+https://openstax.org/books/precalculus-2e/pages/8-2-non-right-triangles-law-of-cosines	HTML	39		trigonometry
+https://k12.libretexts.org/Bookshelves/Mathematics/Trigonometry/04%3A_Non-Right_Triangle_Trigonometry/4.01%3A_Law_of_Sines_and_Law_of_Cosines/4.1.08%3A_Determination_of_Unknown_Angles_Using_Law_of_Cosines	HTML	8		trigonometry
+https://k12.libretexts.org/Bookshelves/Mathematics/Precalculus/04:_Basic_Triangle_Trigonometry/4.08:_Applications_of_Basic_Triangle_Trigonometry	HTML	4		trigonometry
+https://math.libretexts.org/Bookshelves/Precalculus/Elementary_Trigonometry_(Corral)/02:_General_Triangles/2.03:_The_Law_of_Tangents	HTML	1		trigonometry
+https://en.wikibooks.org/w/index.php?title=Trigonometry/Law_of_Tangents&oldid=3353884	HTML	0		trigonometry
+https://pages.mtu.edu/~shene/VIDEOS/GEOMETRY/GEO-HTML/Tri-Proofs/Law-of-Tangents.html	HTML	2		trigonometry
+https://openstax.org/books/astronomy-2e/pages/19-2-surveying-the-stars	HTML	5		trigonometry
+https://modernrobotics.northwestern.edu/nu-gm-book-resource/10-6-virtual-potential-fields/	HTML	0		vector-fields virtual-potential-fields
+https://en.wikipedia.org/w/index.php?title=Nabla_symbol&oldid=1391288216	HTML	1		vector-fields
+https://en.wikipedia.org/w/index.php?title=Divergence&oldid=1382719366	HTML	2		vector-fields
+https://en.wikipedia.org/w/index.php?title=Curl_(mathematics)&oldid=1377736611	HTML	8		vector-fields
+https://en.wikipedia.org/w/index.php?title=Vector_space&oldid=1386235292	HTML	16		vector-fields
+https://en.wikipedia.org/w/index.php?title=Covariance_and_contravariance_of_vectors&oldid=1386442413	HTML	3		vector-fields
+https://en.wikipedia.org/w/index.php?title=Covariance&oldid=1386634285	HTML	3		vector-fields
+https://en.wikipedia.org/w/index.php?title=Tensor&oldid=1392211614	HTML	4		vector-fields
+https://youtu.be/4zOGHJWuxlg	별도 확인 대상			vibration
+https://en.wikipedia.org/w/index.php?title=Input_shaping&oldid=1326696659	HTML	2		vibration
+https://en.wikipedia.org/w/index.php?title=Sine_and_cosine_transforms&oldid=1381117536	HTML	6		vibration
+https://ocw.mit.edu/courses/res-18-009-learn-differential-equations-up-close-with-gilbert-strang-and-cleve-moler-fall-2015/resources/second-order-systems/	HTML	5		vibration
+https://en.wikipedia.org/w/index.php?title=Trigonometric_integral&oldid=1389058006	HTML	9		vibration
+https://dlmf.nist.gov/6.16	HTML	2		vibration
+https://math.mit.edu/~gs/cse/websections/cse41.pdf	PDF		6	vibration
+https://youtu.be/ddkUszFVTUk	별도 확인 대상			vibration
+https://www.cs.columbia.edu/~allen/F17/NOTES/potentialfield.pdf	PDF		0	virtual-potential-fields(7,13,16)
+https://www.cs.mcgill.ca/~hsafad/robotics/	HTML	28		virtual-potential-fields
+https://en.wikipedia.org/w/index.php?title=Motion_planning&oldid=1389936419	HTML	11		virtual-potential-fields
+https://youtu.be/nin2TbMuhR0	별도 확인 대상			yolo-robot-arm
+https://youtu.be/VhUA0jf7tI8	별도 확인 대상			yolo-robot-arm
+https://youtu.be/24cXvgQl-nk	별도 확인 대상			yolo-robot-arm
+https://youtu.be/hTuW51CpUg4	별도 확인 대상			yolo-robot-arm
+https://www.youtube.com/playlist?list=PLggLP4f-rq01fi62ek1BoV1yiPHLL3Vt-	별도 확인 대상			yolo-robot-arm
+https://slazebni.cs.illinois.edu/spring26/lec12_detection_intro.pdf	PDF		0	yolo-robot-arm
+https://docs.ultralytics.com/modes/predict	HTML	24		yolo-robot-arm
+https://arxiv.org/abs/1506.02640v5	arXiv PDF		6	yolo-robot-arm
+https://docs.ultralytics.com/models/yolo26	HTML	15		yolo-robot-arm
+https://arxiv.org/abs/2606.03748v1	arXiv PDF		11	yolo-robot-arm
+https://arxiv.org/pdf/2606.03748v1	PDF		11	yolo-robot-arm(10)
+https://visionbook.mit.edu/object_recognition_v3.html	HTML	29		yolo-robot-arm
+https://docs.ultralytics.com/guides/end2end-detection	HTML	5		yolo-robot-arm
+https://www.ultralytics.com/blog/iou-threshold-nms	HTML	36		yolo-robot-arm
+https://arxiv.org/abs/1405.0312v3	arXiv PDF		14	yolo-robot-arm
+https://docs.ultralytics.com/datasets/detect/coco	HTML	14		yolo-robot-arm
+https://modernrobotics.northwestern.edu/nu-gm-book-resource/6-2-numerical-inverse-kinematics-part-2-of-2/	HTML	0		yolo-robot-arm
+https://www.ultralytics.com/license	HTML	19		yolo-robot-arm
+https://docs.ultralytics.com/help/privacy	HTML	3		yolo-robot-arm
+https://slazebni.cs.illinois.edu/spring26/	HTML	2		yolo-robot-arm
+https://slazebni.cs.illinois.edu/spring26/lec13_detection.pdf	PDF		0	yolo-robot-arm
+https://visionbook.mit.edu/convolutional_neural_nets.html	HTML	32		yolo-robot-arm
+https://www.ultralytics.com/blog/how-ultralytics-yolo26-trains-smarter-with-progloss-stal-and-musgd	HTML	37		yolo-robot-arm
+https://en.wikipedia.org/wiki/Object_detection	HTML	7		yolo-robot-arm
+https://en.wikipedia.org/wiki/You_Only_Look_Once	HTML	1		yolo-robot-arm
+https://en.wikipedia.org/wiki/Inverse_kinematics	HTML	3		yolo-robot-arm
+https://en.wikipedia.org/w/index.php?title=Object_detection&oldid=1385954532	HTML	7		yolo-robot-arm
+https://en.wikipedia.org/w/index.php?title=You_Only_Look_Once&oldid=1388602079	HTML	1		yolo-robot-arm
+https://en.wikipedia.org/w/index.php?title=Inverse_kinematics&oldid=1380700181	HTML	3		yolo-robot-arm
+https://mujoco.org/	HTML 본문 확인 필요			yolo-robot-arm

@@ -1,3 +1,4 @@
+import { lessonPlots } from "./control-lesson-plots"
 import { jointIterations } from "@workspace/kinematics/osqp"
 import { planWeights, throughKnots } from "@workspace/kinematics/cart-pole-mppi"
 import {
@@ -599,6 +600,7 @@ function Surrogate() {
 }
 
 export const controlDrawings = {
+  ...lessonPlots,
   mix: {
     title: "가장 싼 후보를 뽑을 때와 섞을 때",
     source: {

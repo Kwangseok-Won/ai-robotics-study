@@ -241,6 +241,10 @@ one-to-one 헤드는 정답 물체마다 예측 하나만 맞추도록 학습해
 예를 들어 stride 8이면 한 변에 $640/8=80$개 위치가 있습니다. 가로와 세로를 곱하면 그 피처 맵에 $80^2$개 위치가 있습니다.
 피처 맵과 [컨볼루션](/lessons/gaussian-vision#isolated-dot)(convolution)은 Deep Learning 교재 9장(웹판 326\~366쪽, 2017년 PDF 330\~372쪽)에서 다룹니다.
 
+아래는 한 줄에서 이웃한 두 값을 비교하는 작은 계산입니다. 입력 다섯 칸에서 피처 맵 네 칸을 만들고, 음수를 0으로 바꾼 뒤 두 칸씩 묶어 큰 값 하나를 고릅니다. 여러 단계를 지나면 한 칸이 대표하는 입력 범위가 이렇게 커집니다.
+
+<TextbookFigure number="dl-9.7" />
+
 <RobotSourceFigure id="heads" />
 
 [논문의 배포 경로 그림](https://arxiv.org/pdf/2606.03748v1#page=10)에서 기본 경로는 오른쪽에 해당합니다. 여러 상자가 겹칠 때 고르는 규칙은 왼쪽 경로에서 필요합니다.
@@ -1021,6 +1025,14 @@ apple의 계산에서도 $\gamma = \phi = 28.99^\circ$입니다.
 12강의 AP 예제는 슬라이드에 0.86으로 적혀 있지만, 정확한 값은 $13/15 \approx 0.867$입니다.
 이 사이트는 가끔 JavaScript로 접속을 확인하는 화면을 보여 줍니다. 그때는 잠시 뒤에 다시 여십시오.
 
+슬라이드의 결과를 읽어 봅니다. 신뢰도가 0.99, 0.95인 두 검출로 정답 세 개 중 두 개를 찾았습니다. 0.90과 0.50은 오검출입니다. 두 점은 재현율이 같은 채로 아래로 내려갑니다. 0.10까지 포함해야 세 번째 정답을 찾습니다.
+
+<RobotSourceFigure id="detection" />
+
+13강에서 다룬 앵커 상자는 검출을 시작할 때 미리 정해 둔 상자입니다. 한 지점에 가로세로 비율이 서로 다른 상자를 두면 모양이 다른 물체에 대응할 수 있습니다.
+
+<RobotSourceFigure id="anchors" />
+
 MIT의 [Foundations of Computer Vision](https://visionbook.mit.edu/) [50.4절](https://visionbook.mit.edu/object_recognition_v3.html#object-localization)은 상자의 두 표기, NMS, IoU, AP를 차례로 설명합니다.
 50.4.3절의 재현율 식은 분모가 검출 결과 가운데 맞은 것의 수여서, 임계값을 가장 낮추면 재현율이 언제나 1이 됩니다.
 같은 절의 글과 그림 50.19처럼 재현율은 정답 물체 가운데 찾은 비율이므로, 분모는 놓친 것까지 포함한 정답 상자의 수여야 합니다.
@@ -1037,6 +1049,8 @@ MIT의 [Foundations of Computer Vision](https://visionbook.mit.edu/) [50.4절](h
 이렇게 보간한 곡선 아래의 넓이는 $\mathrm{AP} = 0.25 \times 1 + 0.25 \times 0.5 = 0.375$입니다.
 
 [24장](https://visionbook.mit.edu/convolutional_neural_nets.html) 24.8절은 컨볼루션 신경망(convolutional neural network)이 이미지 전체에 대한 답 하나 대신 위치마다 답을 내도록 만드는 방법을 설명합니다.
+
+<RobotSourceFigure id="responses" />
 
 Ultralytics 문서는 YOLO26과 사용법을 자세히 설명합니다.
 

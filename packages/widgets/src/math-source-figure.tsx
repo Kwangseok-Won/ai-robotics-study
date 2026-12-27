@@ -11,6 +11,7 @@ import {
 } from "@workspace/kinematics/math-source-models"
 import { arrow, FrictionFigure } from "./friction-shared"
 import { mathImages } from "./math-source-images"
+import { sectionDrawings } from "./math-source-sections"
 import { RebuiltFigure } from "./rebuilt-figure"
 import { svgCircle, svgNum, svgPoints } from "./svg-number"
 
@@ -604,6 +605,7 @@ function Area() {
   )
 }
 export const mathDrawings = {
+  ...sectionDrawings,
   area: Area,
   gaussian: () => <Distribution id="gaussian" />,
   sigmoid: () => <Distribution id="sigmoid" />,

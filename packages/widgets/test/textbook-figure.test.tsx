@@ -8,6 +8,12 @@ import { expect, it } from "vitest"
 
 import { ControlBasicsLab } from "../src/control-basics"
 import { remarkLessonFigures } from "../src/remark-lesson-figures"
+import {
+  ControlSourceFigure,
+  type ControlFigureId,
+} from "../src/control-source-figure"
+import { MathSourceFigure, type MathFigureId } from "../src/math-source-figure"
+import { NavSourceFigure, navFigureIds } from "../src/nav-source-figure"
 import { RobotSourceFigure, robotFigureIds } from "../src/robot-source-figure"
 import { TextbookFigure } from "../src/textbook-figure"
 import {
@@ -280,12 +286,30 @@ it("pairs numbered figure citations on each lesson page with local illustrations
       }
     }
     const cited = new Set<string>()
-    for (const id of robotFigureIds) {
-      if (!text.includes(`<RobotSourceFigure id="${id}"`)) continue
-      const html = renderToStaticMarkup(<RobotSourceFigure id={id} />)
+    function collectCitations(html: string) {
       const caption = html.match(/<figcaption[^>]*>(.*?)<\/figcaption>/s)?.[1]
       for (const [citation] of caption?.matchAll(/그림 \d+(?:\.\d+)*/g) ?? [])
         cited.add(citation)
+    }
+    for (const id of robotFigureIds) {
+      if (!text.includes(`<RobotSourceFigure id="${id}"`)) continue
+      collectCitations(renderToStaticMarkup(<RobotSourceFigure id={id} />))
+    }
+    for (const id of navFigureIds) {
+      if (!text.includes(`<NavSourceFigure id="${id}"`)) continue
+      collectCitations(renderToStaticMarkup(<NavSourceFigure id={id} />))
+    }
+    for (const [, id] of text.matchAll(
+      /<ControlSourceFigure\s+id="([^"]+)"/g
+    )) {
+      collectCitations(
+        renderToStaticMarkup(<ControlSourceFigure id={id as ControlFigureId} />)
+      )
+    }
+    for (const [, id] of text.matchAll(/<MathSourceFigure\s+id="([^"]+)"/g)) {
+      collectCitations(
+        renderToStaticMarkup(<MathSourceFigure id={id as MathFigureId} />)
+      )
     }
     const own = rebuilt[file]
     if (own) {

@@ -65,6 +65,8 @@ $$
 
 [**Babylon.js**](https://www.babylonjs.com/)에서는 카메라와 조명, 로봇과 건물을 한 **Scene**에 둡니다. Scene은 함께 그릴 물체와 그 물체를 보는 환경을 담습니다. [기본 좌표계](https://doc.babylonjs.com/features/featuresDeepDive/mesh/transforms/coordinateSystems/#babylonjs-and-gltf-conventions)의 위쪽이 $+y$축이므로 작업장의 $(E,N,U)$를 이 실습에서는 $(x,y,z)=(E,U,N)$에 대응시킵니다. [공식 예제](https://github.com/BabylonJS/Babylon.js#usage)처럼 카메라를 돌리면 보이는 방향이 달라집니다. 로봇의 위치 값은 그대로입니다.
 
+<RobotSourceFigure id="handedness" />
+
 [**CesiumJS**](https://www.npmjs.com/package/cesium)에서는 작업장이 지구 어디에 있는지 정해야 합니다. 지구 모양을 나타내는 [WGS84 기준 타원체](https://cesium.com/learn/cesiumjs/ref-doc/Ellipsoid.html#.WGS84) 위에서 동경 $127^\circ$, 북위 $37^\circ$, 높이 0 m를 가상 출발점으로 정했습니다. 실제 시설을 재현한 위치는 아닙니다. **지구 전체**에서 지름 40 m인 경로는 너무 작아 출발점만 점으로 표시합니다.
 
 지구 중심 지구 고정 [좌표계](/lessons/math-basics#point-offset)(Earth-centered, Earth-fixed, ECEF)에서 $X$축은 적도와 경도 0°가 만나는 곳을, $Y$축은 적도와 동경 90°가 만나는 곳을, $Z$축은 북극 쪽을 향합니다. 작업장 좌표계(ENU)의 동쪽과 북쪽은 이 축들과 방향이 다릅니다.

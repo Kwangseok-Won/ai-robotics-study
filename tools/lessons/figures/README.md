@@ -1,76 +1,95 @@
 # 수업별 참고 그림 조사
 
-2026년 12월 27일, 변경 전 [8c6106b](https://github.com/Kwangseok-Won/ai-robotics-study/tree/8c6106b/content/lessons)의 수업 51개를 기준으로 삼았습니다. 수업에 쓰인 식, 예제와 실험의 출처를 따라가며 독자가 보아야 할 그림이 해당 문단에 있는지 살폈습니다. 본문에서 그림 번호를 생략하고 쪽수나 절만 가리키는 경우도 포함했습니다.
+[조사 시작 시점 b593eb5](https://github.com/Kwangseok-Won/ai-robotics-study/tree/b593eb5/content/lessons)에 있던 수업 65편을 모두 살폈습니다. [첫 조사](initial.md) 뒤에 추가된 14편도 포함합니다. 수업에서 쓴 예제, 식, 실험의 원문을 따라가며 그 대목을 이해하는 데 필요한 그림을 해당 문단에서 볼 수 있는지 확인했습니다. 그림 번호 없이 절이나 쪽수로만 가리킨 설명도 조사했습니다.
 
-## 수업에서 달라진 점
+| 분야별 대조 기록                                 | 조사한 수업 | 보완한 수업 | 추가 위치 |
+| ------------------------------------------------ | ----------: | ----------: | --------: |
+| [수학과 기하](math-current.md)                   |          17 |          15 |        20 |
+| [로봇·카메라·센서와 기계·물리](robot-current.md) |          16 |          16 |        25 |
+| [주행·위치 추정과 학습](nav-current.md)          |          17 |          13 |        17 |
+| [제어·역학과 미분방정식](control-current.md)     |          15 |          12 |        27 |
+| 합계                                             |          65 |          56 |        89 |
 
-- 총 160곳에 그림을 보완했습니다. 97곳은 출처를 표시한 그림·사진, 63곳은 수업용 SVG입니다. 같은 그림을 다른 수업에서도 보여 주면 각각 한 번으로 셉니다. 묶어서 보여 주는 도판은 번호마다 하나로 셉니다. 새로 저장한 이미지 파일은 79개입니다.
-- 안내 문서의 3R 팔 그림, 용어집의 RRRP 팔 그림은 이미 해당 문단에 있습니다. 출처 목록에도 사용 조건을 덧붙였습니다. 이 세 문서는 51개 수업과 따로 셌습니다.
-- 원문의 그림을 쓸 수 있을 때는 서지 정보와 이용 조건을 확인해 발췌했습니다. 재사용 조건이나 원자료가 불분명하면 개념을 설명하는 수업 예시를 새로 계산했습니다. 재구성한 그림에는 출처와 바꾼 조건을 표시했습니다. 원문에 딸린 모든 사진, 성능 평가, 부록, 웹 화면, 영상 프레임을 옮긴 자료는 아닙니다.
+- 71곳에는 수업용 SVG 70종을 새로 만들었습니다. 실험에서 측정한 값, 원문 그래프를 읽은 근삿값, 수업에서 따로 정한 조건을 그림 설명에서 구별했습니다.
+- 15곳에는 《Modern Robotics》의 원본을 출처와 함께 실었습니다. 이 중 네 그림은 이번에 교재에서 새로 발췌했습니다. 나머지 세 곳에는 기존의 합성곱 도해 두 곳과 삼각형 작도 실습 한 곳을 다시 배치했습니다.
+- 같은 자료를 두 수업에 넣으면 두 곳으로 셉니다. 그림을 바꿔 보는 단추나 그래프에 있는 곡선을 따로 세지 않습니다. 기존 설명과 그림으로 해당 예제를 읽을 수 있는 아홉 편은 그대로 두었습니다.
 
-아래 수업 이름을 누르면 본문 소스가 열립니다. 대조 기록에는 확인한 원문 위치와 수업에서 바꾼 부분이 있습니다. 여러 단원에서 함께 쓰는 그림은 [로봇·카메라 기록 끝](robot.md)도 참고하세요.
+## 조회 방법과 한계
 
-## 조사한 링크
+[주소별 조회표](current-links.tsv)는 변경 전 본문의 외부 Markdown 링크 1,628곳을 주소 695개로 묶은 기록입니다. 마지막 열에서 수업 이름으로 찾을 수 있습니다. 괄호 안의 숫자는 링크가 가리키는 PDF 파일의 쪽수입니다. 인쇄된 쪽수와 다를 수 있습니다.
 
-[주소별 조회표](links.tsv)에서 수업 이름을 검색하면 외부 자료와 링크에 명시된 PDF 쪽수를 확인할 수 있습니다. 괄호 안은 파일 쪽수입니다. 교재에 인쇄된 쪽수와 다를 수 있습니다.
+- 기존에 확보한 원문과 새로 조회한 자료를 합쳐 HTML 472개와 PDF 165개에서 본문을 추출했습니다. arXiv 초록 링크는 논문 PDF를, 위키백과의 일부 판본 링크는 일반 문서를 확인했습니다. 과거 판본과 그림이 다를 수 있습니다. 코드 안의 출처와 첨부 자료는 분야별 기록에서 따로 다룹니다.
+- HTML의 그림 후보 수는 본문 이미지와 `figure`를 기준으로 셌습니다. PDF의 면수는 `pdftotext -layout` 결과에 그림 번호가 언급된 페이지 수입니다. 한 그림을 여러 쪽에서 언급할 수도 있고 번호 없는 강의 도해는 빠질 수도 있어 이 숫자로 누락 여부를 판정하지 않았습니다.
+- 나머지 58개에는 영상·소프트웨어·보호 자료, 응답 실패와 본문이 없는 페이지 등이 있습니다. 예를 들어 Maki 외 논문의 출판사 PDF와 일부 Springer 장은 서버 오류로 본문 그림을 재확인할 수 없었습니다. 확인하지 못한 원자료를 추측해 채우지 않았습니다. 이번 기록은 수업에서 다룬 대목에 한정되며 각 참고서 전체의 그림 목록은 아닙니다.
 
-- 수업 본문에 적힌 외부 Markdown 링크는 1,464회 등장하며, `#` 뒤의 위치를 묶으면 629개 주소입니다. 이 중 HTML 425개, PDF 146개에서 본문을 추출했습니다. 나머지 58개는 짧은 응답이나 빈 본문, 영상·보호 자료, 다른 파일 형식, 접속 오류 등을 구분해 기록했습니다.
-- 안내·용어집·출처까지 포함하면 919개 주소입니다. HTML 650개와 PDF 164개에서 검색 가능한 본문을 얻었습니다. HTML 17개는 리다이렉트 안내이거나 본문이 너무 짧았습니다. 별도 확인 대상 36개에는 영상, 아카이브, 접근 제한 자료, 소프트웨어 파일 등이 있습니다. 나머지 52개는 다른 파일 형식, 서버 오류 또는 응답 실패입니다. arXiv의 초록은 해당 PDF를 조회했습니다. 대체 주소라고 표시한 Stanford 자료는 `web.stanford.edu`를 사용했습니다.
-- HTML에서는 본문 `figure`와 그 밖의 이미지가 후보입니다. 작은 아이콘과 수식 등은 일부 제외했습니다. PDF에서는 `pdftotext -layout` 결과에서 Fig. 또는 Figure와 숫자가 함께 나온 페이지 수를 셌습니다. 그림을 언급한 쪽과 그림이 놓인 쪽이 다를 수 있고, 스캔이나 번호 없는 강의 그림은 이 수치에 잡히지 않을 수 있습니다. 0도 그림이 없다는 판정은 아닙니다.
-- 조회표는 변경 전의 Markdown 링크를 기준으로 만든 기록입니다. 위젯 안의 출처와 첨부 파일은 분야별 대조 기록에서 다룹니다. 표의 조회 결과는 응답을 받은 시점의 상태입니다. 로그인 뒤의 본문, 유료 장 전체, 외부 사이트가 스크립트로 불러오는 그림까지 전부 확인했다는 뜻은 아닙니다.
+## 각 수업에 추가한 위치
 
-## 수업별 추가 위치 수
+아래 이름을 누르면 수업 소스가 열립니다. 마지막 열은 본문에서 검색할 수 있는 그림 번호와 컴포넌트 속성값입니다.
 
-| 수업                                                                                                 | 추가 위치 | 대조 기록                     |
-| ---------------------------------------------------------------------------------------------------- | --------: | ----------------------------- |
-| [원통좌표로 로봇 팔의 위치와 속력 구하기](../../../content/lessons/cylindrical-coordinates.mdx)      |         3 | [수학·좌표](math.md)          |
-| [행렬식과 그레이디언트로 로봇 팔의 움직임 읽기](../../../content/lessons/determinant-gradient.mdx)   |         3 | [수학·좌표](math.md)          |
-| [로봇이 어느 쪽으로 가면 가장 빨리 더워질까요?](../../../content/lessons/directional-derivative.mdx) |         1 | [수학·좌표](math.md)          |
-| [줄무늬를 줄이면 왜 회색이 될까요?](../../../content/lessons/gaussian-vision.mdx)                    |         3 | [수학·좌표](math.md)          |
-| [드론은 서울에서 부산까지 어느 방향으로 출발해야 할까요?](../../../content/lessons/great-circle.mdx) |         4 | [수학·좌표](math.md)          |
-| [팔을 펴면 왜 손끝을 오른쪽으로 움직일 수 없을까요?](../../../content/lessons/jacobian-lab.mdx)      |         4 | [수학·좌표](math.md)          |
-| [마할라노비스 거리로 로봇의 관측 확인하기](../../../content/lessons/mahalanobis.mdx)                 |         1 | [수학·좌표](math.md)          |
-| [비유클리드 기하와 로봇의 최단 경로](../../../content/lessons/non-euclidean.mdx)                     |         2 | [수학·좌표](math.md)          |
-| [노름과 그리스 문자, 소프트맥스와 시그모이드](../../../content/lessons/norm-softmax.mdx)             |         2 | [수학·좌표](math.md)          |
-| [극좌표로 로봇이 본 랜드마크의 위치 구하기](../../../content/lessons/polar-coordinates.mdx)          |         1 | [수학·좌표](math.md)          |
-| [구면좌표로 로봇 팔의 방향과 속력 구하기](../../../content/lessons/spherical-coordinates.mdx)        |         3 | [수학·좌표](math.md)          |
-| [네 로봇이 돌면서 서로 멀어질 수 있을까요?](../../../content/lessons/vector-fields.mdx)              |         5 | [수학·좌표](math.md)          |
-| [자율주행차는 앞바퀴를 얼마나 돌릴까요?](../../../content/lessons/autoware.mdx)                      |         4 | [경로 계획·위치 추정](nav.md) |
-| [CHOMP로 장애물에 부딪히는 경로 고치기](../../../content/lessons/chomp.mdx)                          |         1 | [경로 계획·위치 추정](nav.md) |
-| [오일러 경로와 해밀턴 경로로 순찰 길 정하기](../../../content/lessons/eulerian-path.mdx)             |         5 | [경로 계획·위치 추정](nav.md) |
-| [격자 탐색의 휴리스틱과 거리](../../../content/lessons/grid-search-heuristics.mdx)                   |         2 | [경로 계획·위치 추정](nav.md) |
-| [국소 최소점이 없는 지도로 길 찾기](../../../content/lessons/harmonic-potential.mdx)                 |         2 | [경로 계획·위치 추정](nav.md) |
-| [칼만 필터로 로봇 위치 보정하기](../../../content/lessons/kalman-filter.mdx)                         |         2 | [경로 계획·위치 추정](nav.md) |
-| [카트가 보이지 않으면 지나가도 될까요?](../../../content/lessons/opennav.mdx)                        |         2 | [경로 계획·위치 추정](nav.md) |
-| [ORB-SLAM으로 돌아온 복도를 어떻게 알아볼까요?](../../../content/lessons/orb-slam.mdx)               |         4 | [경로 계획·위치 추정](nav.md) |
-| [파티클 필터로 로봇 위치 추정하기](../../../content/lessons/particle-filter.mdx)                     |         1 | [경로 계획·위치 추정](nav.md) |
-| [똑같은 로봇을 한 대 더 켜면 왜 둘 다 움직일까요?](../../../content/lessons/ros2-names.mdx)          |         2 | [경로 계획·위치 추정](nav.md) |
-| [Gazebo에서 잰 벽이 RViz에서 어긋나는 이유](../../../content/lessons/rviz-gazebo.mdx)                |         1 | [경로 계획·위치 추정](nav.md) |
-| [SLAM으로 로봇 위치와 지도 함께 추정하기](../../../content/lessons/slam.mdx)                         |         1 | [경로 계획·위치 추정](nav.md) |
-| [가상 포텐셜 필드로 길 찾기](../../../content/lessons/virtual-potential-fields.mdx)                  |         2 | [경로 계획·위치 추정](nav.md) |
-| [오일러 관점과 라그랑주 관점으로 흐름 읽기](../../../content/lessons/flow-descriptions.mdx)          |         8 | [제어·강화학습](control.md)   |
-| [해밀턴 역학으로 시뮬레이션의 에너지 확인하기](../../../content/lessons/hamiltonian-mechanics.mdx)   |         2 | [제어·강화학습](control.md)   |
-| [열은 왜 번지고 파동은 왜 모양을 지킬까요?](../../../content/lessons/heat-and-waves.mdx)             |         3 | [제어·강화학습](control.md)   |
-| [라그랑주 역학으로 로봇 팔의 토크 구하기](../../../content/lessons/lagrangian-mechanics.mdx)         |         5 | [제어·강화학습](control.md)   |
-| [LQR과 MPC는 언제 같은 입력을 고를까?](../../../content/lessons/lqr-mpc.mdx)                         |         6 | [제어·강화학습](control.md)   |
-| [계획을 많이 비교할수록 막대가 덜 쓰러질까요?](../../../content/lessons/mppi-rollout.mdx)            |         3 | [제어·강화학습](control.md)   |
-| [MuJoCo MPC는 왜 목표에서 더 먼 계획을 고를까요?](../../../content/lessons/mujoco-mpc.mdx)           |         1 | [제어·강화학습](control.md)   |
-| [OSQP는 두 번째 명령을 왜 바꿀까요?](../../../content/lessons/osqp.mdx)                              |         2 | [제어·강화학습](control.md)   |
-| [0점을 받은 로봇도 더 좋은 길을 배울까요?](../../../content/lessons/policy-gradient.mdx)             |         3 | [제어·강화학습](control.md)   |
-| [최고 점수를 받은 보트는 왜 결승선에 가지 않았을까요?](../../../content/lessons/reward-design.mdx)   |         1 | [제어·강화학습](control.md)   |
-| [Riccati 방정식으로 joint의 속도 정하기](../../../content/lessons/riccati.mdx)                       |         1 | [제어·강화학습](control.md)   |
-| [팔이 멈춘 뒤에도 왜 끝이 떨릴까요?](../../../content/lessons/vibration.mdx)                         |         5 | [제어·강화학습](control.md)   |
-| [삼각형으로 로봇 팔의 joint 각도 구하기](../../../content/lessons/arm-triangles.mdx)                 |         9 | [로봇·카메라](robot.md)       |
-| [C-Space의 위상](../../../content/lessons/configuration-space-topology.mdx)                          |         3 | [로봇·카메라](robot.md)       |
-| [로봇의 눈에는 왜 지평선이 휘어 보일까요?](../../../content/lessons/fisheye-lens.mdx)                |         5 | [로봇·카메라](robot.md)       |
-| [평면 3R 로봇 팔의 정기구학](../../../content/lessons/forward-kinematics-3r.mdx)                     |         2 | [로봇·카메라](robot.md)       |
-| [마찰 원뿔과 force closure](../../../content/lessons/friction-cone.mdx)                              |         5 | [로봇·카메라](robot.md)       |
-| [로봇은 물건을 쥐지 않고도 옮길 수 있을까요?](../../../content/lessons/manipulation.mdx)             |         1 | [로봇·카메라](robot.md)       |
-| [회전과 강체 운동의 행렬 지수](../../../content/lessons/matrix-exponential.mdx)                      |         2 | [로봇·카메라](robot.md)       |
-| [브라우저에서 MuJoCo로 3R 로봇 팔 움직이기](../../../content/lessons/mujoco-wasm.mdx)                |         2 | [로봇·카메라](robot.md)       |
-| [디지털 트윈으로 점검 로봇의 위치 읽기](../../../content/lessons/robot-digital-twin.mdx)             |         1 | [로봇·카메라](robot.md)       |
-| [로봇 비전과 카메라 기하](../../../content/lessons/robot-vision.mdx)                                 |        14 | [로봇·카메라](robot.md)       |
-| [센서 값이 1 % 틀리면 각도는 몇 도 틀릴까요?](../../../content/lessons/sensor-angles.mdx)            |         3 | [로봇·카메라](robot.md)       |
-| [작은 걸음으로 돌린 벡터는 왜 점점 길어질까요?](../../../content/lessons/small-rotations.mdx)        |         5 | [로봇·카메라](robot.md)       |
-| [각도 두 개나 거리 세 개로 로봇의 위치 구하기](../../../content/lessons/triangulation.mdx)           |         2 | [로봇·카메라](robot.md)       |
-| [YOLO 객체 검출과 로봇 팔의 역기구학](../../../content/lessons/yolo-robot-arm.mdx)                   |         5 | [로봇·카메라](robot.md)       |
+| 수업                                                                                      | 추가 위치 | 그림 번호 또는 속성값                                    |
+| ----------------------------------------------------------------------------------------- | --------: | -------------------------------------------------------- |
+| [arm-triangles](../../../content/lessons/arm-triangles.mdx)                               |         1 | `ssa`                                                    |
+| [autoware](../../../content/lessons/autoware.mdx)                                         |         1 | `planning`                                               |
+| [boundary-values](../../../content/lessons/boundary-values.mdx)                           |         2 | `bar` `curvature`                                        |
+| [calculus-basics](../../../content/lessons/calculus-basics.mdx)                           |         1 | `joint-path`                                             |
+| [chomp](../../../content/lessons/chomp.mdx)                                               |         1 | `signed`                                                 |
+| [configuration-space-topology](../../../content/lessons/configuration-space-topology.mdx) |         1 | `translation`                                            |
+| [control-basics](../../../content/lessons/control-basics.mdx)                             |         6 | `loops` `decay` `pid` `11.13` `stabilityRoots` `pidLoop` |
+| [cylindrical-coordinates](../../../content/lessons/cylindrical-coordinates.mdx)           |         1 | `cylinder-angles`                                        |
+| [determinant-gradient](../../../content/lessons/determinant-gradient.mdx)                 |         0 | 기존 그림 유지                                           |
+| [differential-equations](../../../content/lessons/differential-equations.mdx)             |         1 | `phaseLine`                                              |
+| [directional-derivative](../../../content/lessons/directional-derivative.mdx)             |         1 | `direction-cosines`                                      |
+| [eulerian-path](../../../content/lessons/eulerian-path.mdx)                               |         1 | `tiles`                                                  |
+| [first-order-ode](../../../content/lessons/first-order-ode.mdx)                           |         1 | `cooling`                                                |
+| [fisheye-lens](../../../content/lessons/fisheye-lens.mdx)                                 |         2 | `kb` `corners`                                           |
+| [flow-descriptions](../../../content/lessons/flow-descriptions.mdx)                       |         1 | `drifter`                                                |
+| [forward-kinematics-3r](../../../content/lessons/forward-kinematics-3r.mdx)               |         1 | `components`                                             |
+| [friction-cone](../../../content/lessons/friction-cone.mdx)                               |         1 | `limited`                                                |
+| [gaussian-vision](../../../content/lessons/gaussian-vision.mdx)                           |         1 | `mixed-difference`                                       |
+| [great-circle](../../../content/lessons/great-circle.mdx)                                 |         1 | `3.13`                                                   |
+| [grid-search-heuristics](../../../content/lessons/grid-search-heuristics.mdx)             |         1 | `lowerBound`                                             |
+| [hamiltonian-mechanics](../../../content/lessons/hamiltonian-mechanics.mdx)               |         3 | `decelerate` `orbit` `returnMap`                         |
+| [harmonic-potential](../../../content/lessons/harmonic-potential.mdx)                     |         1 | `circuit`                                                |
+| [heat-and-waves](../../../content/lessons/heat-and-waves.mdx)                             |         3 | `waveStep` `domains` `winding`                           |
+| [jacobian-lab](../../../content/lessons/jacobian-lab.mdx)                                 |         2 | `periodic-map` `shoulder-load`                           |
+| [kalman-filter](../../../content/lessons/kalman-filter.mdx)                               |         0 | 기존 그림 유지                                           |
+| [lagrangian-mechanics](../../../content/lessons/lagrangian-mechanics.mdx)                 |         2 | `tracking` `torqueLoop`                                  |
+| [linear-algebra](../../../content/lessons/linear-algebra.mdx)                             |         1 | `subspace-origin`                                        |
+| [linear-basics](../../../content/lessons/linear-basics.mdx)                               |         2 | `6.7` `orthogonal-residual`                              |
+| [lqr-mpc](../../../content/lessons/lqr-mpc.mdx)                                           |         2 | `predict` `bodyAxes`                                     |
+| [machine-basics](../../../content/lessons/machine-basics.mdx)                             |         1 | `lever`                                                  |
+| [mahalanobis](../../../content/lessons/mahalanobis.mdx)                                   |         1 | `tracking-box`                                           |
+| [manipulation](../../../content/lessons/manipulation.mdx)                                 |         1 | `slip`                                                   |
+| [math-basics](../../../content/lessons/math-basics.mdx)                                   |         0 | 기존 그림 유지                                           |
+| [matrix-exponential](../../../content/lessons/matrix-exponential.mdx)                     |         1 | `parallel`                                               |
+| [ml-basics](../../../content/lessons/ml-basics.mdx)                                       |         1 | `capacity`                                               |
+| [mppi-rollout](../../../content/lessons/mppi-rollout.mdx)                                 |         4 | `policy` `rates` `samplingCosts` `stepUp`                |
+| [mujoco-mpc](../../../content/lessons/mujoco-mpc.mdx)                                     |         0 | 기존 그림 유지                                           |
+| [mujoco-wasm](../../../content/lessons/mujoco-wasm.mdx)                                   |         1 | `workers`                                                |
+| [non-euclidean](../../../content/lessons/non-euclidean.mdx)                               |         2 | `torus-edges` `joint-sweep`                              |
+| [norm-softmax](../../../content/lessons/norm-softmax.mdx)                                 |         1 | `5.3`                                                    |
+| [ode-systems](../../../content/lessons/ode-systems.mdx)                                   |         1 | `springPeriod`                                           |
+| [opennav](../../../content/lessons/opennav.mdx)                                           |         3 | `10.10(a)` `10.10(b)` `10.10(c)`                         |
+| [orb-slam](../../../content/lessons/orb-slam.mdx)                                         |         3 | `parallax` `adjustment` `closeLoop`                      |
+| [osqp](../../../content/lessons/osqp.mdx)                                                 |         0 | 기존 그림 유지                                           |
+| [particle-filter](../../../content/lessons/particle-filter.mdx)                           |         1 | `wheel`                                                  |
+| [physics-basics](../../../content/lessons/physics-basics.mdx)                             |         1 | `balance`                                                |
+| [polar-coordinates](../../../content/lessons/polar-coordinates.mdx)                       |         1 | `chassis-frame`                                          |
+| [policy-gradient](../../../content/lessons/policy-gradient.mdx)                           |         0 | 기존 그림 유지                                           |
+| [probability-basics](../../../content/lessons/probability-basics.mdx)                     |         1 | `normal`                                                 |
+| [reward-design](../../../content/lessons/reward-design.mdx)                               |         1 | `quarterTurn`                                            |
+| [riccati](../../../content/lessons/riccati.mdx)                                           |         0 | 기존 그림 유지                                           |
+| [robot-digital-twin](../../../content/lessons/robot-digital-twin.mdx)                     |         1 | `handedness`                                             |
+| [robot-vision](../../../content/lessons/robot-vision.mdx)                                 |         3 | `extrinsic` `matches` `dl-9.7`                           |
+| [ros2-names](../../../content/lessons/ros2-names.mdx)                                     |         0 | 기존 그림 유지                                           |
+| [rviz-gazebo](../../../content/lessons/rviz-gazebo.mdx)                                   |         0 | 기존 그림 유지                                           |
+| [sensor-angles](../../../content/lessons/sensor-angles.mdx)                               |         2 | `sector` `drift`                                         |
+| [slam](../../../content/lessons/slam.mdx)                                                 |         1 | `matrix`                                                 |
+| [small-rotations](../../../content/lessons/small-rotations.mdx)                           |         3 | `sector` `errors` `stack`                                |
+| [spherical-coordinates](../../../content/lessons/spherical-coordinates.mdx)               |         1 | `sphere-heights`                                         |
+| [triangulation](../../../content/lessons/triangulation.mdx)                               |         1 | `bearings`                                               |
+| [trigonometry](../../../content/lessons/trigonometry.mdx)                                 |         3 | `tree-height` `inverse-ranges` `inverse-mirror`          |
+| [vector-fields](../../../content/lessons/vector-fields.mdx)                               |         1 | `rotation-field`                                         |
+| [vibration](../../../content/lessons/vibration.mdx)                                       |         1 | `decay`                                                  |
+| [virtual-potential-fields](../../../content/lessons/virtual-potential-fields.mdx)         |         1 | `escape`                                                 |
+| [yolo-robot-arm](../../../content/lessons/yolo-robot-arm.mdx)                             |         4 | `dl-9.7` `detection` `anchors` `responses`               |

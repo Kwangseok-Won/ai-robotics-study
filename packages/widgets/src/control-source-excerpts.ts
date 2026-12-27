@@ -1,3 +1,7 @@
+import torqueLoop from "./control-source-assets/control-source-torqueLoop.png"
+import tracking from "./control-source-assets/control-source-tracking.png"
+import pidLoop from "./control-source-assets/control-source-pidLoop.png"
+import stabilityRoots from "./control-source-assets/control-source-stabilityRoots.png"
 import twist from "./control-source-assets/control-source-twist.png"
 import car from "./control-source-assets/control-source-car.png"
 import arm from "./control-source-assets/control-source-arm.png"
@@ -83,6 +87,46 @@ const sources = {
 }
 // Original illustrations only. Dimensions are the actual PNG sizes at 288 dpi.
 export const controlExcerpts = {
+  torqueLoop: {
+    image: torqueLoop,
+    width: 1428,
+    height: 996,
+    source: sources.book,
+    page: 449,
+    label: "431쪽, 그림 11.20",
+    alt: "반복문 안에서 목표 가속도와 오차 보정을 먼저 더하고 추정 관성과 나머지 힘을 이용해 토크를 계산합니다.",
+    note: "qddotd는 목표 가속도입니다. 보정값을 더한 뒤 추정 관성을 곱합니다. 앞의 그림 11.18에서 합과 곱이 나오는 순서를 이 줄과 맞춰 보세요.",
+  },
+  tracking: {
+    image: tracking,
+    width: 1428,
+    height: 404,
+    source: sources.book,
+    page: 448,
+    label: "430쪽, 그림 11.19",
+    alt: "왼쪽은 모델이 불완전한 한 링크 팔, 가운데는 각도 추종, 오른쪽은 제어 토크 제곱의 누적값입니다.",
+    note: "가운데에서 목표 각도와 가장 가까운 ff+fb 곡선을 찾으세요. 오른쪽에서 같은 이름의 선은 토크 제곱을 누적한 값입니다. 이 예에서 피드백만 쓴 fb보다 작습니다.",
+  },
+  pidLoop: {
+    image: pidLoop,
+    width: 1428,
+    height: 992,
+    source: sources.book,
+    page: 445,
+    label: "427쪽, 그림 11.15",
+    alt: "이전 각도와 측정 각도로 속도를 추정하고 누적 오차를 갱신한 다음 토크를 보내는 PID 반복문입니다.",
+    note: "eint는 누적 오차입니다. 중간의 eint = eint + e*dt가 tau를 계산하는 줄보다 위에 있어 이번 오차가 곧바로 토크에 들어갑니다.",
+  },
+  stabilityRoots: {
+    image: stabilityRoots,
+    width: 860,
+    height: 816,
+    source: sources.book,
+    page: 444,
+    label: "426쪽, 그림 11.14",
+    alt: "실수축의 두 근은 만나서 위아래로 갈라지고, 허수축을 지나 오른쪽으로 이동합니다. 나머지 한 근은 왼쪽으로 갑니다.",
+    note: "이 그림에서는 가로축이 시간과 무관합니다. 오른쪽 반평면으로 넘어간 근이 있으면 시간이 지날수록 오차가 커집니다. 가로축은 근의 실수부, 세로축은 허수부입니다.",
+  },
   twist: {
     image: twist,
     width: 1220,
@@ -161,7 +205,7 @@ export const controlExcerpts = {
     page: 423,
     label: "405쪽, 그림 11.1",
     alt: "위 그림에는 증폭기와 구동기 사이의 짧은 되먹임 경로와 센서를 거치는 긴 경로가 있습니다. 아래 그림에는 긴 경로만 있습니다.",
-    note: "짧은 경로가 요구한 토크를 빠르게 맞춘다고 가정하면 아래처럼 단순화할 수 있습니다. 공장의 상위 MPC와 하위 제어기도 맡은 일이 다릅니다.",
+    note: "짧은 경로가 요구한 토크를 빠르게 맞춘다고 가정하면 아래처럼 단순화할 수 있습니다. 위치 센서에서 왼쪽으로 돌아가는 긴 선이 다음 명령에 쓰일 측정값을 보냅니다.",
   },
   settling: {
     image: settling,
@@ -221,7 +265,7 @@ export const controlExcerpts = {
     page: 441,
     label: "423쪽, 그림 11.12",
     alt: "목표와 측정 각도의 차이가 비례, 적분, 미분 세 경로를 지나고 각 출력의 합이 토크로 들어갑니다.",
-    note: "가운데 적분 경로의 이득을 0으로 놓으면 아래에서 다루는 PD 제어입니다. 위 경로는 위치 오차를, 아래 경로는 오차의 변화율을 읽습니다.",
+    note: "가운데 적분 경로의 이득을 0으로 놓으면 PD 제어입니다. 위 경로는 위치 오차를, 아래 경로는 오차의 변화율을 읽습니다.",
   },
   computed: {
     image: computed,
