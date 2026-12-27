@@ -98,6 +98,21 @@ it("uses ASCII fragments in every lesson, including links to another page", () =
   }
 })
 
+it("keeps the Korean secant heading and indexes the preferred trigonometry terms", () => {
+  const section = index.find(
+    ({ slug, anchor }) => slug === "trigonometry" && anchor === "tangent-secant"
+  )
+  expect(section?.heading).toBe("접선과 할선의 길이")
+  expect(section?.text).toContain("secant")
+  const inverseNames = /(?:역|아크)(?:사인|코사인|탄젠트)/
+  for (const { slug, anchor, heading, text } of index) {
+    const key = slug + "#" + anchor
+    expect(text, key).not.toContain("할선")
+    expect(heading, key).not.toMatch(inverseNames)
+    expect(text, key).not.toMatch(inverseNames)
+  }
+})
+
 it("indexes lesson prose, glossary tables, citations and example code", () => {
   const pages = new Map(index.map((s) => [s.slug + "#" + s.anchor, s]))
   expect(pages.size).toBe(index.length)

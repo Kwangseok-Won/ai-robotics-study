@@ -205,17 +205,17 @@ function Secant() {
     g2 = along(far)
   return (
     <RebuiltFigure
-      title="할선을 기울여도 두 거리의 곱은 같습니다"
-      label="원 바깥에서 그은 접선과 할선"
+      title="secant를 기울여도 두 거리의 곱은 같습니다"
+      label="원 바깥에서 그은 접선과 secant"
       source={{
-        name: "영문 위키백과, 접선과 할선 정리의 닮음 증명",
+        name: "영문 위키백과, 접선과 secant 정리의 닮음 증명",
         href: "https://en.wikipedia.org/w/index.php?title=Tangent%E2%80%93secant_theorem&oldid=1273846552",
       }}
       note="원의 반지름을 3 m, 중심까지의 거리를 5 m로 정했습니다. 실선은 두 거리의 출발점 P에서 뻗고 점선은 닮은 삼각형의 나머지 변입니다."
     >
       <RangeField
         id={useId()}
-        label="할선의 기울기 각"
+        label="secant의 기울기 각"
         value={tilt}
         min={0}
         max={30}

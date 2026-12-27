@@ -85,6 +85,10 @@ WikiDocs 책 5942는 아직 더하지 않았습니다.
 - **Configuration Space**는 로봇이 취할 수 있는 모든 형상(configuration)을 모은 공간입니다. 줄여서 **C-Space**라고 씁니다. 기존의 구성 공간, 형성 공간, 형상공간은 띄어쓰기와 관계없이 C-Space 또는 Configuration Space로 표기합니다.
 - [2R 로봇 팔 실습](/lessons/configuration-space-topology)에서 두 joint 각도로 정한 한 가지 형상은 C-Space의 한 점입니다. 로봇이 장애물과 충돌하는 형상에 해당하는 점들을 모은 영역은 **C-Space 장애물**(C-obstacle)입니다.
 
+[접선과 두 교점 실습](/lessons/trigonometry#tangent-secant)에서는 원과 두 점에서 만나는 직선을 **secant**라고 합니다. 문단 제목에서만 한국어로 씁니다. [방향 미분 실습](/lessons/directional-derivative#secant)에서는 곡선 위 두 점을 잇는 secant의 기울기를 구합니다.
+
+[역삼각함수와 atan2](/lessons/trigonometry#inverse-trig)에서 사인, 코사인, 탄젠트 값으로 각을 구하는 함수는 차례로 **arcsin**, **arccos**, **arctan**으로 씁니다. 두 좌표의 부호까지 보고 방향을 구하는 함수는 **atan2**입니다.
+
 2026년 12월 26일에 학습자가 지정한 **Gimbal lock** 표기를 우선합니다. 회전축 두 개가 같은 직선에 놓여 한 방향의 회전을 순간적으로 만들 수 없는 현상입니다. [카메라의 회전축 실습](/lessons/jacobian-lab#gimbal-lock)에서 피치를 90°로 바꿔 확인합니다.
 
 2026년 12월 19일에 학습자가 지정한 **Kalman gain** 표기도 용례 집계보다 우선합니다. 측정값에서 예상값을 뺀 차이에 Kalman gain을 곱하면 추정값을 얼마나 고칠지 알 수 있습니다.
