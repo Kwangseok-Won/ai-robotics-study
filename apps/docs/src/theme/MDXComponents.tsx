@@ -85,6 +85,10 @@ import { TrigCircleLab } from "@workspace/widgets/trig-circle"
 import { TangentLawLab } from "@workspace/widgets/tangent-law"
 import { ParallaxLab } from "@workspace/widgets/parallax"
 import { TriangleLawLab } from "@workspace/widgets/triangle-law"
+import { PlaneIntersectionLab } from "@workspace/widgets/plane-intersection"
+import { RowColumnLab } from "@workspace/widgets/row-column"
+import { MatrixOrderLab } from "@workspace/widgets/matrix-order"
+import { LaserSpacesLab } from "@workspace/widgets/laser-spaces"
 import { LinearAlgebraLab, RankLab } from "@workspace/widgets/linear-algebra"
 import { ProjectionLab } from "@workspace/widgets/projection-lab"
 import { CalculusBasicsLab } from "@workspace/widgets/calculus-basics"
@@ -338,6 +342,10 @@ export default {
   TangentLawLab,
   ParallaxLab,
   TriangleLawLab,
+  PlaneIntersectionLab,
+  RowColumnLab,
+  MatrixOrderLab,
+  LaserSpacesLab,
   LinearAlgebraLab,
   RankLab,
   ProjectionLab,

@@ -8,7 +8,7 @@
     "lessons": {
       "math-basics": "벡터와 내적 · 행렬 곱 · 로그 · 경로 수와 확률",
       "trigonometry": "단위원 · 역삼각함수 · 덧셈정리와 반각 · 삼각형 · 시차 · 미적분",
-      "linear-algebra": "선형결합 · 기저 · 열공간 · 영공간",
+      "linear-algebra": "연립방정식 · 선형결합과 기저 · 행렬곱 · 네 기본 부분 공간 · 정사영",
       "linear-basics": "가우스 소거 · 역행렬 · 정사영 · 고유값",
       "calculus-basics": "미적분 · 순간 속도 · 적분 · 연쇄법칙",
       "differential-equations": "미분방정식 · 방향장 · 초기값 · 오일러 방법",

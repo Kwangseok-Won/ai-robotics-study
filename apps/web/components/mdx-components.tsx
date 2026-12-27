@@ -87,6 +87,10 @@ import { TrigCircleLab } from "@workspace/widgets/trig-circle"
 import { TangentLawLab } from "@workspace/widgets/tangent-law"
 import { ParallaxLab } from "@workspace/widgets/parallax"
 import { TriangleLawLab } from "@workspace/widgets/triangle-law"
+import { PlaneIntersectionLab } from "@workspace/widgets/plane-intersection"
+import { RowColumnLab } from "@workspace/widgets/row-column"
+import { MatrixOrderLab } from "@workspace/widgets/matrix-order"
+import { LaserSpacesLab } from "@workspace/widgets/laser-spaces"
 import { LinearAlgebraLab, RankLab } from "@workspace/widgets/linear-algebra"
 import { ProjectionLab } from "@workspace/widgets/projection-lab"
 import { CalculusBasicsLab } from "@workspace/widgets/calculus-basics"
@@ -475,6 +479,26 @@ export const mdxComponents: MDXComponents = {
   TriangleLawLab: ({ mode }: ComponentProps<typeof TriangleLawLab>) => (
     <div className="not-prose">
       <TriangleLawLab mode={mode} />
+    </div>
+  ),
+  PlaneIntersectionLab: () => (
+    <div className="not-prose">
+      <PlaneIntersectionLab />
+    </div>
+  ),
+  RowColumnLab: () => (
+    <div className="not-prose">
+      <RowColumnLab />
+    </div>
+  ),
+  MatrixOrderLab: (props: ComponentProps<typeof MatrixOrderLab>) => (
+    <div className="not-prose">
+      <MatrixOrderLab {...props} />
+    </div>
+  ),
+  LaserSpacesLab: (props: ComponentProps<typeof LaserSpacesLab>) => (
+    <div className="not-prose">
+      <LaserSpacesLab {...props} />
     </div>
   ),
   LinearAlgebraLab: () => (

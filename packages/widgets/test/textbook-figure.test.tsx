@@ -63,6 +63,20 @@ const licensed = {
  * to that source: the OSQP paper and the CS237B notes on grasping.
  */
 const rebuilt: Record<string, { widgets: string[]; figures: string[] }> = {
+  "linear-algebra.mdx": {
+    widgets: [
+      "RowColumnLab",
+      'MathSourceFigure id="three-planes"',
+      "PlaneIntersectionLab",
+      "MatrixOrderLab",
+      'MatrixOrderLab mode="product"',
+      'LaserSpacesLab mode="factor"',
+      "LaserSpacesLab",
+      'LaserSpacesLab mode="command"',
+      'LaserSpacesLab mode="projection"',
+    ],
+    figures: ["1", "2", "6", "7", "9"],
+  },
   "trigonometry.mdx": {
     widgets: [
       "TrigCircleLab",

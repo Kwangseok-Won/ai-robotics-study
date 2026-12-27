@@ -28,6 +28,15 @@ import { SVG_DECIMALS } from "../src/svg-number"
 const ARITHMETIC_SVG = {
   SolutionFamilyLab: async () =>
     (await import("../src/ode-conditions")).SolutionFamilyLab,
+  MatrixOrderLab: async () => {
+    const { MatrixOrderLab } = await import("../src/matrix-order")
+    return () => (
+      <>
+        <MatrixOrderLab />
+        <MatrixOrderLab mode="product" />
+      </>
+    )
+  },
   LinearAlgebraLab: async () =>
     (await import("../src/linear-algebra")).LinearAlgebraLab,
   RankLab: async () => (await import("../src/linear-algebra")).RankLab,
@@ -150,6 +159,20 @@ const WIDGETS: Record<string, () => Promise<ComponentType>> = {
     (await import("../src/ode-figures")).TangentExample,
   UniquenessExample: async () =>
     (await import("../src/ode-figures")).UniquenessExample,
+  PlaneIntersectionLab: async () =>
+    (await import("../src/plane-intersection")).PlaneIntersectionLab,
+  RowColumnLab: async () => (await import("../src/row-column")).RowColumnLab,
+  LaserSpacesLab: async () => {
+    const { LaserSpacesLab } = await import("../src/laser-spaces")
+    return () => (
+      <>
+        <LaserSpacesLab />
+        <LaserSpacesLab mode="factor" />
+        <LaserSpacesLab mode="command" />
+        <LaserSpacesLab mode="projection" />
+      </>
+    )
+  },
   TrigIdentityLab: async () => {
     const { TrigIdentityLab } = await import("../src/trig-identities")
     return () => (

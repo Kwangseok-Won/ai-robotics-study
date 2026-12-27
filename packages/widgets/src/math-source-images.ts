@@ -1,3 +1,4 @@
+import planes from "./math-source-assets/math-source-Linear_subspaces_with_shading.png"
 import vectorNorms from "./math-source-assets/math-source-Vector_norms2.png"
 import cylinderComponents from "./math-source-assets/math-source-4632.png"
 import cylinderBelow from "./math-source-assets/math-source-4633.png"
@@ -49,6 +50,19 @@ const monroe = "LibreTexts, Monroe Community College"
 const monroePage =
   "https://math.libretexts.org/Courses/Monroe_Community_College/MTH_212_Calculus_III/Chapter_14%3A_Multiple_Integration/14.7%3A_Change_of_Variables_in_Multiple_Integrals_(Jacobians)"
 export const mathImages = {
+  "three-planes": {
+    image: planes,
+    width: 975,
+    height: 708,
+    author: "Alksentrs (Jakob.scholbach의 Linearsubspace.svg 기반)",
+    source: "Wikimedia Commons, Linear subspaces with shading",
+    href: "https://commons.wikimedia.org/wiki/File:Linear_subspaces_with_shading.svg",
+    license: bySa3,
+    alt: "초록색과 노란색 두 평면의 교선이 파란 직선입니다. 회색 평면은 이 직선과 한 점에서 만납니다.",
+    guide:
+      "두 평면이 만나는 파란 선을 따라가세요. 회색 평면까지 지나는 한 점이 세 식을 모두 만족합니다.",
+    converted: true,
+  },
   "vector-norms": {
     image: vectorNorms,
     width: 750,
