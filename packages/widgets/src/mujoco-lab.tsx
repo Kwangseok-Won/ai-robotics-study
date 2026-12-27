@@ -1,5 +1,7 @@
 "use client"
 
+import { bodyPoe } from "@workspace/kinematics/body-poe"
+
 import { lazy, useCallback, useEffect, useMemo, useState } from "react"
 import {
   planar3rJointPoints,
@@ -150,6 +152,22 @@ function ArmView({ frame, target }: { frame: ArmFrame; target: JointAngles }) {
         strokeWidth="3"
       />
     </svg>
+  )
+}
+
+function PoseCheck({ angles }: { angles: JointAngles }) {
+  const [a, b, c] = angles
+  const { body, space } = bodyPoe([radToDeg(a), radToDeg(b), radToDeg(c)])
+  return (
+    <details>
+      <summary>현재 각도로 지수 곱 검산하기</summary>
+      <div>공간 기준 {pair(space)}</div>
+      <div>손끝 기준 {pair(body)}</div>
+      <small>
+        두 식 모두 현재 각도를 반올림하기 전에 사용합니다. 결과는 월드
+        좌표입니다.
+      </small>
+    </details>
   )
 }
 
@@ -372,6 +390,7 @@ export function MujocoLab({ baseUrl = "/" }: { baseUrl?: string }) {
           highlight="min"
         />
       )}
+      <PoseCheck angles={frame.angles} />
       <details>
         <summary>실습에 쓰인 MJCF 모델 보기</summary>
         <pre>

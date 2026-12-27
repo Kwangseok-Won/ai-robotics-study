@@ -373,6 +373,8 @@ it.each([
     "Acceleration = -2.00 2.00 m/s^2",
     "Acceleration = -2.00 -2.00 m/s^2",
   ],
+  ["urdf", "cases = [(0, -90)]", "1.0000  0.8000", "1.0000 -0.8000"],
+  ["body-poe", "cases = [(0, 0, 90)]", "3.2000 -1.0000", "1.8000  0.4000"],
   ["adjoint", "rate = 1.0", "Power = 4.0 4.0 W", "Power = 2.0 2.0 W"],
   [
     "projective-transforms",

@@ -25,6 +25,36 @@ it("moves the last two links together about joint 2 of the 3R arm", () => {
   }
 })
 
+it("distinguishes the elbow radius from the distance to the home tip", () => {
+  const { at, presets } = arms["body-poe"]
+  const home = at(0).focus
+  expect(home).toEqual([2.2, 0, 0].map(close))
+  const offset = 1.2 / Math.sqrt(2)
+  expect(at(45).focus).toEqual([1 + offset, offset, 0].map(close))
+  for (const angle of presets) {
+    const { strokes, dots, focus, radius, result } = at(angle)
+    const links = strokes.find((s) => s.kind === "link")!.points
+    expect(links[1]).toEqual([1, 0, 0])
+    expect(links.at(-1)).toEqual(focus)
+    const lengths = links
+      .slice(1)
+      .map(([x, y], i) => Math.hypot(x - links[i]![0], y - links[i]![1]))
+    expect(lengths).toEqual([1, 0.8, 0.4].map(close))
+    expect(dots.find((d) => d.tone === "violet")!.at).toEqual(home.map(close))
+    expect(strokes.find((s) => s.tone === "teal")!.points).toContainEqual(
+      focus.map(close)
+    )
+    expect(result).toContain("둘째 joint에서 1.2000 m")
+    expect(radius / 4).toBeCloseTo(0.35, 12)
+    if (Math.abs(angle) === 90) {
+      const [x, y] = focus
+      expect(x).toBeCloseTo(1, 12)
+      expect(y).toBeCloseTo(Math.sign(angle) * 1.2, 12)
+      expect(Math.hypot(x - home[0], y - home[1]).toFixed(4)).toBe("1.6971")
+    }
+  }
+})
+
 it("matches the first column of Octave MatrixExp3 in both directions", () => {
   const { at } = arms["matrix-exponential"]
   for (const angle of [-30, 0, 30]) {

@@ -85,6 +85,10 @@ import { DhLab } from "@workspace/widgets/dh-lab"
 import { HandEyeLab } from "@workspace/widgets/hand-eye-lab"
 import { ProjectiveLab } from "@workspace/widgets/projective-lab"
 import { TfLab } from "@workspace/widgets/tf-lab"
+import { BodyPoe } from "@workspace/widgets/body-poe"
+import { PoeAxes, PoeRail } from "@workspace/widgets/poe-axes"
+import { UrdfLab } from "@workspace/widgets/urdf-lab"
+import { UrdfTree, Ur5Home } from "@workspace/widgets/urdf-figures"
 import { HomogeneousLab } from "@workspace/widgets/homogeneous-lab"
 import { PivotSquare } from "@workspace/widgets/pivot-square"
 import { FrameChain } from "@workspace/widgets/frame-chain"
@@ -357,6 +361,12 @@ export default {
   HandEyeLab,
   ProjectiveLab,
   TfLab,
+  BodyPoe,
+  PoeAxes,
+  PoeRail,
+  UrdfLab,
+  UrdfTree,
+  Ur5Home,
   HomogeneousLab,
   PivotSquare,
   FrameChain,

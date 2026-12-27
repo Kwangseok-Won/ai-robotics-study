@@ -6,6 +6,22 @@ import GithubSlugger from "github-slugger"
 // Keep these public names stable even when the Korean wording changes.
 const names = new Map(
   Object.entries({
+    "한-축을-두-원점에서-읽기": "two-frames",
+    "공간-팔의-부호를-검산하기": "sign-check",
+    "손끝에서-측정한-세-축": "body-axes",
+    "홈-자세-행렬을-옮기는-법": "change-basis",
+    "둘째-축만-돌려서-검산하기": "elbow-check",
+    "회전과-직동이-섞인-팔": "rpr",
+    "mujoco의-현재-각도로-두-식-비교하기": "motion-check",
+    "손끝-기준으로-지수-곱-계산하기": "body-form",
+    "로봇을-트리로-읽는-법": "link-tree",
+    "팔꿈치와-카메라의-다른-경로": "branches",
+    "축-방향과-영점-읽기": "joint-origin",
+    "ur5의-이동량을-바로-더할-수-없는-이유": "ur5",
+    "두-경로를-손으로-검산하기": "solve-branches",
+    "mujoco로-urdf-파일-읽기": "load-urdf",
+    "질량중심과-joint-원점": "inertia",
+    "실습에서-읽은-urdf-원문": "model",
     "좌표를-바꾸고-힘을-계산하는-순서": "frame-roadmap",
     "첫-단계-미끄럼-한계-구하기": "slip-limit",
     "둘째-단계-들림-한계-구하기": "tip-limit",

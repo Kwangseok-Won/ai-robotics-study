@@ -26,6 +26,11 @@ import { SVG_DECIMALS } from "../src/svg-number"
 // These models use none of the Math methods patched below. Importing the
 // whole kinematics package used to count an unrelated Math.tan in friction.ts.
 const ARITHMETIC_SVG = {
+  UrdfLab: async () => (await import("../src/urdf-lab")).UrdfLab,
+  UrdfTree: async () => (await import("../src/urdf-figures")).UrdfTree,
+  Ur5Home: async () => (await import("../src/urdf-figures")).Ur5Home,
+  PoeAxes: async () => (await import("../src/poe-axes")).PoeAxes,
+  PoeRail: async () => (await import("../src/poe-axes")).PoeRail,
   ForcePairs: async () => (await import("../src/force-pairs")).ForcePairs,
   SpringBalance: async () => (await import("../src/force-pairs")).SpringBalance,
   TruckLab: async () => (await import("../src/dynamics-lab")).TruckLab,
@@ -186,6 +191,7 @@ const WIDGETS: Record<string, () => Promise<ComponentType>> = {
       </>
     )
   },
+  BodyPoe: async () => (await import("../src/body-poe")).BodyPoe,
   HomogeneousLab: async () =>
     (await import("../src/homogeneous-lab")).HomogeneousLab,
   PivotSquare: async () => (await import("../src/pivot-square")).PivotSquare,

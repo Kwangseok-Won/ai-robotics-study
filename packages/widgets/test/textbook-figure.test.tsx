@@ -67,6 +67,14 @@ const rebuilt: Record<string, { widgets: string[]; figures: string[] }> = {
     widgets: ["TruckLab", "ForcePairs", "SpringBalance"],
     figures: ["1", "2", "3", "4.1", "6", "7", "8"],
   },
+  "urdf.mdx": {
+    widgets: ["UrdfLab", "UrdfTree", "Ur5Home"],
+    figures: ["4.10", "4.11"],
+  },
+  "body-poe.mdx": {
+    widgets: ["BodyPoe", "PoeAxes", "PoeRail"],
+    figures: ["4.3"],
+  },
   "newton-euler.mdx": { widgets: ["ElbowLab"], figures: [] },
   "adjoint.mdx": { widgets: ["AdjointLab"], figures: ["3.18"] },
   "projective-transforms.mdx": {

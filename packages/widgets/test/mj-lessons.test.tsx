@@ -16,7 +16,9 @@ it("connects each MuJoCo exercise to the model for its own lesson", () => {
   )) {
     const source = readFileSync(new URL(file, lessons), "utf8")
     const slug = file.slice(0, -4)
-    const isArm = slug === "forward-kinematics-3r" || slug === "mujoco-wasm"
+    const isArm = ["forward-kinematics-3r", "body-poe", "mujoco-wasm"].includes(
+      slug
+    )
     const tags = source.match(/<Mujoco(?:Lab|Experiment)\b[^>]*\/>/g)
     expect(source.includes("시간에 따른 운동 보기"), file).toBe(
       Object.hasOwn(motionTrials, slug)

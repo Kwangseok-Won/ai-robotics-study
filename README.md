@@ -34,6 +34,8 @@ Modern Robotics(Northwestern University)와 Deep Learning(deeplearningbook.org)�
 - 소개: `content/lessons/intro.md`
 - 평면 3R 로봇 팔의 정기구학(forward kinematics): `content/lessons/forward-kinematics-3r.mdx`
 - 회전과 강체 운동의 행렬 지수(matrix exponential): `content/lessons/matrix-exponential.mdx`
+- 손끝에서 읽은 회전축과 지수 곱 공식(body form of PoE): `content/lessons/body-poe.mdx`
+- URDF 입문, 팔꿈치를 돌리면 카메라도 움직일까요? `content/lessons/urdf.mdx`
 - 로봇 비전(robot vision)과 카메라 기하: `content/lessons/robot-vision.mdx`
 - YOLO 객체 검출(object detection)과 로봇 팔의 역기구학(inverse kinematics): `content/lessons/yolo-robot-arm.mdx`
 - [행렬식과 그레이디언트](content/lessons/determinant-gradient.mdx)에서는 같은 점에서의 예측과 실제 변화, 2R 팔이 만들 수 있는 속도를 비교합니다.
@@ -343,7 +345,7 @@ git config --get core.hooksPath
 
 ### 2.9 작업장과 지구에서 3D로 살펴보기
 
-작업장의 물체를 다루는 63개 수업에서는 **평면도**, **Babylon.js**, **Rapier**로 같은 위치를 볼 수 있습니다. 처음에는 평면도만 엽니다. 오른쪽이 동쪽(E), 화면 위가 북쪽(N)입니다. 3D에서 옆으로 돌리면 높이(U)도 보입니다. 보기를 바꿔도 슬라이더 값은 유지됩니다.
+지구본을 쓰는 두 수업을 제외한 각 수업에서는 **평면도**, **Babylon.js**, **Rapier**로 같은 위치를 볼 수 있습니다. 처음에는 평면도만 엽니다. 오른쪽이 동쪽(E), 화면 위가 북쪽(N)입니다. 3D에서 옆으로 돌리면 높이(U)도 보입니다. 보기를 바꿔도 슬라이더 값은 유지됩니다.
 
 **확대**와 **축소**로 크기를 맞춥니다. **회전 중심 이동**의 화살표로 살펴볼 부분을 화면 가운데에 놓고 그림을 드래그해 그 주위를 돌려 보세요. Rapier에서 **표시점 중심**을 누르면 현재 주황색 점을 중심으로 돌릴 수 있습니다. **시점 복원**을 누르면 수업의 설정값을 유지한 채 처음 시점으로 돌아갑니다.
 

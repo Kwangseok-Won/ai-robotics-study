@@ -87,6 +87,10 @@ import { DhLab } from "@workspace/widgets/dh-lab"
 import { HandEyeLab } from "@workspace/widgets/hand-eye-lab"
 import { ProjectiveLab } from "@workspace/widgets/projective-lab"
 import { TfLab } from "@workspace/widgets/tf-lab"
+import { BodyPoe } from "@workspace/widgets/body-poe"
+import { PoeAxes, PoeRail } from "@workspace/widgets/poe-axes"
+import { UrdfLab } from "@workspace/widgets/urdf-lab"
+import { UrdfTree, Ur5Home } from "@workspace/widgets/urdf-figures"
 import { HomogeneousLab } from "@workspace/widgets/homogeneous-lab"
 import { PivotSquare } from "@workspace/widgets/pivot-square"
 import { FrameChain } from "@workspace/widgets/frame-chain"
@@ -502,6 +506,36 @@ export const mdxComponents: MDXComponents = {
   TfLab: (props: { tree?: boolean }) => (
     <div className="not-prose">
       <TfLab {...props} />
+    </div>
+  ),
+  BodyPoe: () => (
+    <div className="not-prose">
+      <BodyPoe />
+    </div>
+  ),
+  PoeAxes: () => (
+    <div className="not-prose">
+      <PoeAxes />
+    </div>
+  ),
+  PoeRail: () => (
+    <div className="not-prose">
+      <PoeRail />
+    </div>
+  ),
+  UrdfLab: () => (
+    <div className="not-prose">
+      <UrdfLab />
+    </div>
+  ),
+  UrdfTree: () => (
+    <div className="not-prose">
+      <UrdfTree />
+    </div>
+  ),
+  Ur5Home: () => (
+    <div className="not-prose">
+      <Ur5Home />
     </div>
   ),
   HomogeneousLab: () => (
