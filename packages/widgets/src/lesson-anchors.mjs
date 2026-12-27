@@ -6,6 +6,25 @@ import GithubSlugger from "github-slugger"
 // Keep these public names stable even when the Korean wording changes.
 const names = new Map(
   Object.entries({
+    // Homogeneous transformations
+    "mujoco로-두-표식의-좌표-검산하기": "wrist-sensors",
+    "회전행렬만으로-어디까지-될까요": "why-homogeneous",
+    "손으로-먼저-계산하기": "wrist",
+    "평행이동에-한-칸이-필요한-이유": "origin-test",
+    "마지막-열과-마지막-행-만들기": "extra-row",
+    "점에는-1을-붙이고-변위에는-0을-붙이는-이유": "point-vector",
+    "마지막-수가-2일-때": "scale",
+    "회전과-이동의-순서를-바꾸면": "order",
+    "원점-밖의-핀을-중심으로-돌리기": "pivot",
+    "손목과-도구-사이의-두-변환-잇기": "compose",
+    "회전과-이동을-따로-계산하기": "separate",
+    "두-변환을-한-행렬로-합성하기": "product",
+    "상황에-맞는-방법-고르기": "compare",
+    "역변환에서-이동량도-회전하는-이유": "inverse",
+    "평면의-세-칸에서-공간의-네-칸으로": "se3",
+    "강의-5의-세-좌표계를-숫자로-풀기": "three-frames",
+    "왼쪽-곱과-오른쪽-곱의-차이": "left-right",
+    "동차변환행렬과-좌표계의-자료": "homogeneous-sources",
     // Modern Robotics and the PincherX-100
     "팔꿈치와-손목의-회전이-상쇄되면": "px-lab",
     "강의와-실습을-연결하는-순서": "course-map",

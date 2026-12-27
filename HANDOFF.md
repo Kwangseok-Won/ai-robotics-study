@@ -2,6 +2,10 @@
 
 마지막 갱신: 2026-12-27 KST. 작업자: Codex 클라우드 세션.
 
+## 동차변환행렬 입문
+
+- [동차변환행렬](content/lessons/homogeneous-transforms.mdx)에서 손목과 도구 좌표로 합성과 역변환을 비교합니다. Modern Robotics 그림 3.14와 3.15, 강의 위키 Lesson 5와 사용자가 지정한 보충 자료를 대조했습니다. 아이오와주립대의 정사각형 회전과 2R 팔을 SVG로 재구성했습니다. MuJoCo는 5° 간격으로 자세를 지정해 두 점의 위치를 측정합니다. GNU Octave와 Scilab, NumPy에서 검산한 결과가 21줄 모두 같습니다.
+
 ## Modern Robotics 강의와 PincherX-100
 
 - [새 수업](content/lessons/modern-robotics-course.mdx)에 Madi Babaiasl 교수의 강의 위키 29개 문서를 여섯 질문에 맞춰 연결했습니다. Lab 5·6과 Lab 9에서 자세를 읽고, 프로젝트 1의 공간 twist를 손끝 속도로 바꾸고, 프로젝트 2의 카메라 좌표에서 허리 각도를 구합니다.

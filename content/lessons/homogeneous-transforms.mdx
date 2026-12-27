@@ -1,0 +1,778 @@
+---
+title: 동차변환행렬 입문, 왜 한 줄을 더 쓸까요?
+sidebar_position: 68
+description: 손목에서 2 cm 떨어진 점을 찾습니다. 회전과 평행이동을 따로 계산하고 동차좌표로 합성한 뒤 역변환으로 검산합니다. 같은 숫자가 점과 변위에서 달라지는 이유도 살펴봅니다.
+---
+
+# 동차변환행렬 입문, 왜 한 줄을 더 쓸까요?
+
+탁자 위에서 로봇 손목은 오른쪽으로 3 cm, 위로 1 cm인 곳에 있습니다. 손목의 정면은 위쪽입니다. 정면으로 2 cm 뻗은 도구의 끝은 어디일까요?
+
+**답은 $(3,3)$ cm입니다.** 손목에서 위로 두 칸을 더 가면 됩니다. 그런데 로봇에 기록된 두 좌표 $(3,1)$과 $(2,0)$을 더하면 $(5,1)$이 나옵니다. 탁자에서 말하는 ‘오른쪽’과 손목에서 말하는 ‘앞쪽’이 어긋났습니다.
+
+동차변환행렬(homogeneous transformation matrix)은 **축의 방향과 원점의 위치를 한 행렬에 적어 두는 방법**입니다. 한 점을 찾을 때는 돌리고 더하면 충분합니다. 손목에 도구를 달고 그 위에 센서를 달면 매번 어느 축으로 얼마나 옮겨야 할지 추적해야 합니다. 이때 행렬 곱이 그 일을 어떻게 해 주는지 알아봅니다.
+
+## 회전행렬만으로 어디까지 될까요
+
+**예제 1.** 탁자에 고정한 월드 좌표계 $\{s\}$와 손목에 붙인 좌표계 $\{b\}$를 씁니다. 탁자를 위에서 내려다볼 때 오른쪽이 $+x_s$, 위쪽이 $+y_s$입니다. 손목의 앞쪽은 $+x_b$입니다. 손목의 위치와 방향을 합쳐 자세(pose)라고 합니다.
+
+아래 그림에서 한 칸은 1 cm입니다. 원문의 [Modern Robotics 3.3.1절 영상과 대본](https://modernrobotics.northwestern.edu/nu-gm-book-resource/3-3-1-homogeneous-transformation-matrices/)에서 회전한 뒤 평행이동하는 과정을 평면에 옮겼습니다. 숫자는 손으로 계산하기 쉽게 정했습니다.
+
+<HomogeneousLab />
+
+1. **점 (w=1)**, **p = (3, 1)**, 90°에서 시작하세요. 빈 원 $(2,0)$이 원호를 따라 $(0,2)$가 됩니다. 이어서 점선을 따라 오른쪽 3칸, 위 1칸 가면 $(3,3)$입니다.
+2. <strong>변위 (w=0)</strong>를 누르세요. 손목에서 도구 끝까지 어느 방향으로 몇
+   칸 가야 하는지 읽습니다. 답은 위로 2칸입니다. [점과 변위의
+   차이](#point-vector)를 곧 계산합니다.
+3. **순서 바꾸기**를 누르세요. 다시 점을 다룹니다. 먼저 $(3,1)$만큼 옮겨 $(5,1)$에 도착한 뒤 원점 주위로 돌립니다. 결과는 $(-1,5)$입니다.
+4. <strong>p = (0, 0)</strong>으로 바꿔 점과 순서 바꾸기를 비교하세요. 이동이
+   사라지면 두 결과가 같습니다. 다시 <strong>p = (3, 1)</strong>로 놓고 회전각을
+   0°로 맞춰도 같습니다.
+
+### 손으로 먼저 계산하기
+
+이 수업은 열벡터를 사용합니다. 본문에서 $(2,0)$처럼 옆으로 쓴 두 수도 계산할 때는 위아래로 세웁니다. $R_{sb}$의 첫 열은 손목의 $+x_b$가 월드에서 가리키는 방향, 둘째 열은 $+y_b$가 가리키는 방향입니다. 반시계로 90° 돌렸으므로 각각 위쪽과 왼쪽입니다.
+
+$$
+R_{sb}=\begin{bmatrix}0&-1\\1&0\end{bmatrix},
+\quad p_{sb}=\begin{bmatrix}3\\1\end{bmatrix}
+$$
+
+**식 읽기** 아래첨자 $sb$는 오른쪽 $b$에서 읽은 값을 왼쪽 $s$ 기준으로 바꾼다는 뜻입니다. $p_{sb}$는 손목의 원점을 월드에서 잰 위치입니다. [일리노이대 SE 423 강의 노트 2쪽](https://coecsl.ece.illinois.edu/se423/lecturenotes/coordinatetransformations.pdf#page=2)의 방법대로 첫 번째 열에 해당하는 축을 실제로 그려 보면 회전 방향을 확인할 수 있습니다.
+
+먼저 손목에서 도구 끝 $P$로 가는 두 칸을 월드의 축으로 읽습니다. 그다음 손목 위치를 더합니다.
+
+$$
+\begin{aligned}
+R_{sb}\begin{bmatrix}2\\0\end{bmatrix}
+&=\begin{bmatrix}0\cdot2-1\cdot0\\1\cdot2+0\cdot0\end{bmatrix}\\
+&=\begin{bmatrix}0\\2\end{bmatrix}\\[3pt]
+P_s&=\begin{bmatrix}0\\2\end{bmatrix}
++\begin{bmatrix}3\\1\end{bmatrix}
+=\begin{bmatrix}3\\3\end{bmatrix}
+\end{aligned}
+$$
+
+**식 읽기** 첫 연산에서는 손목에서 출발하는 화살표를 월드 축으로 읽습니다. 두 번째 연산에서 화살표의 꼬리를 손목에 놓습니다. 실제 도구는 가만히 있습니다. 그림의 두 단계는 같은 점의 좌표를 계산한 순서입니다.
+
+### 평행이동에 한 칸이 필요한 이유
+
+[NYU의 Denis Zorin 강의 자료 8쪽](https://mrl.cs.nyu.edu/~dzorin/ig04/lecture05/lecture05.pdf#page=8)과 [Nicolas Holzschuch의 2D 변환 강의 10쪽](https://cis.temple.edu/~latecki/Courses/CIS581-02/MatCIS581-02/LectureHolzschuch/2Dtransform.pdf#page=10)은 평행이동만 덧셈으로 남는 문제를 제기합니다. 손목의 **원점**을 넣으면 평범한 행렬 곱만으로 해결할 수 없는 이유가 보입니다.
+
+$$
+\begin{aligned}
+\begin{bmatrix}a&b\\c&d\end{bmatrix}
+\begin{bmatrix}0\\0\end{bmatrix}
+&=\begin{bmatrix}0\\0\end{bmatrix}\\
+R_{sb}\begin{bmatrix}0\\0\end{bmatrix}+p_{sb}
+&=\begin{bmatrix}3\\1\end{bmatrix}
+\end{aligned}
+$$
+
+**식 읽기** 첫 줄은 $a,b,c,d$에 무엇을 넣어도 두 열에 모두 0을 곱합니다. 둘째 줄은 손목의 원점을 월드에서 $(3,1)$로 표시합니다. 따라서 원래의 두 좌표에 $2\times2$ 행렬 하나만 곱해서는 0이 아닌 평행이동을 표현할 수 없습니다. 3차원에서도 $3\times3$ 행렬에 영벡터를 넣으면 같은 문제가 생깁니다.
+
+[변환행렬의 선형변환과 아핀 변환 구분](https://en.wikipedia.org/w/index.php?title=Transformation_matrix&oldid=1379255550)을 이 예에 적용하면 $x\mapsto Rx$는 선형변환입니다. $x\mapsto Rx+p$는 아핀변환(affine transformation)입니다. $p\ne0$이면 원점이 바뀌므로 선형성 조건을 만족하지 않습니다.
+
+## 마지막 열과 마지막 행 만들기
+
+**마지막 열**부터 만듭니다. 각 행에서 $3$과 $1$을 상수로 더하려면 그 수에 항상 1을 곱하도록 하면 됩니다. [아이오와주립대 Yan-Bin Jia의 동차좌표 강의 노트 8쪽](https://faculty.sites.iastate.edu/jia/files/inline-files/homogeneous-coords.pdf#page=8)에서 다루는 연속 변환 문제를 한 단계씩 풉니다.
+
+$$
+\begin{bmatrix}
+0&-1&3\\1&0&1
+\end{bmatrix}
+\begin{bmatrix}x\\y\\1\end{bmatrix}
+=\begin{bmatrix}-y+3\\x+1\end{bmatrix}
+$$
+
+**식 읽기** 첫 줄은 $0x-y+3\cdot1$입니다. 원래 좌표가 모두 0이어도 $3\cdot1$이 살아남습니다. 이때 $(0,0,1)$은 평면의 원점을 나타냅니다.
+
+**이미 답이 나왔는데 왜 한 줄을 더 쓸까요?** 방금 쓴 $2\times3$ 행렬은 수 세 개를 받아 두 개를 내보냅니다. 같은 모양의 행렬을 한 번 더 적용하려면 출력에 1을 다시 붙여야 합니다. 두 행렬끼리도 안쪽 크기 3과 2가 달라 곱할 수 없습니다.
+
+**마지막 행**을 $(0,0,1)$로 정하면 세 번째 값이 그대로 다음 계산에 넘어갑니다. [Modern Robotics 2017년 5월 공개본 90쪽 식 (3.63)](https://hades.mech.northwestern.edu/images/7/7f/MR.pdf#page=108)에 손목 예제의 값을 넣습니다.
+
+$$
+T_{sb}=
+\begin{bmatrix}
+0&-1&3\\
+1&0&1\\
+0&0&1
+\end{bmatrix}
+$$
+
+**식 읽기** 처음 두 열의 위쪽은 회전 $R_{sb}$, 세 번째 열의 위쪽은 이동 $p_{sb}$입니다. 마지막 행은 $0x+0y+1w=w$를 계산합니다. 새로 붙인 수 $w$는 높이를 나타내는 $z$와 구별합니다.
+
+도구 끝의 동차좌표(homogeneous coordinates)를 넣고 세 행을 각각 계산합니다.
+
+$$
+\begin{aligned}
+T_{sb}\begin{bmatrix}2\\0\\1\end{bmatrix}
+&=\begin{bmatrix}
+0-0+3\\
+2+0+1\\
+0+0+1
+\end{bmatrix}
+=\begin{bmatrix}3\\3\\1\end{bmatrix}
+\end{aligned}
+$$
+
+**식 읽기** 위 두 성분은 앞에서 따로 계산한 $(3,3)$입니다. 마지막 1이 보존되므로 이 열을 다음 변환의 입력으로 바로 쓸 수 있습니다.
+
+## 점에는 1을 붙이고 변위에는 0을 붙이는 이유
+
+손목 원점 $O$와 도구 끝 $P$를 같은 만큼 옮기면 두 점을 잇는 화살표는 그대로입니다. [일리노이대 ECE 470의 점과 벡터 그림](https://publish.illinois.edu/ece470-intro-robotics/files/2026/09/ECE470FA26Lec5-1.pdf#page=5)을 위 실습의 두 점으로 계산합니다.
+
+$$
+\begin{aligned}
+\widetilde P_b-\widetilde O_b
+&=\begin{bmatrix}2\\0\\1\end{bmatrix}
+-\begin{bmatrix}0\\0\\1\end{bmatrix}
+=\begin{bmatrix}2\\0\\0\end{bmatrix}\\
+T_{sb}\begin{bmatrix}2\\0\\0\end{bmatrix}
+&=\begin{bmatrix}0\\2\\0\end{bmatrix}
+\end{aligned}
+$$
+
+**식 읽기** 물결표는 마지막 성분을 붙인 열을 뜻합니다. 두 점을 빼면 $1-1=0$이 됩니다. 마지막 열의 이동량에 0이 곱해져 [변위](/lessons/directional-derivative#displacement)에는 회전만 작용합니다. 월드에서 직접 빼도 $(3,3)-(3,1)=(0,2)$입니다.
+
+| 질문                                 | 손목 기준 입력 | 월드 기준 답 |
+| ------------------------------------ | -------------- | ------------ |
+| 손목은 어디에 있나요?                | $(0,0,1)$      | $(3,1,1)$    |
+| 끝점은 어디에 있나요?                | $(2,0,1)$      | $(3,3,1)$    |
+| 끝점까지 어느 방향으로 몇 칸 가나요? | $(2,0,0)$      | $(0,2,0)$    |
+
+[Madi Babaiasl 교수의 Lesson 5, 변환행렬의 두 번째 용도](https://github.com/madibabaiasl/modern-robotics-course/wiki/Lesson-5:-Pose-in-Robotics-%E2%80%90-Homogeneous-Transformation-Matrices#uses-of-homogeneous-transformation-matrices)에는 ‘free vector’라는 말과 함께 1을 붙인 식이 나옵니다. 그 식은 **점의 위치**를 바꿀 때 적용합니다. [CS 418의 평행이동 설명](https://cs418.cs.illinois.edu/website/text/math2.html#translation)처럼 출발 위치와 무관한 방향이나 변위에는 0을 붙입니다. 이 구별은 기호가 $v$인지 $p$인지보다 중요합니다.
+
+### 마지막 수가 2일 때
+
+[동차좌표의 정의](https://en.wikipedia.org/w/index.php?title=Homogeneous_coordinates&oldid=1391471086)에서는 유한한 점을 나타내는 모든 성분에 같은 0이 아닌 수를 곱해도 같은 점입니다. [Jia의 4절](https://faculty.sites.iastate.edu/jia/files/inline-files/homogeneous-coords.pdf#page=9)처럼 끝의 수로 나눠 1을 복원해 봅니다.
+
+$$
+\begin{aligned}
+T_{sb}(4,0,2)^{\mathsf T}
+&=(6,6,2)^{\mathsf T}\\
+(6/2,6/2)&=(3,3)
+\end{aligned}
+$$
+
+**식 읽기** $(4,0,2)$는 $(2,0,1)$을 두 배 한 표현입니다. 평면의 점을 읽으려면 앞 두 수를 $w$로 나눕니다. $w=0$에는 이 나눗셈을 쓸 수 없습니다. 사영기하에서 0이 아닌 $(x,y,0)$은 무한원점으로 방향을 표시합니다. 로봇의 변위로 쓸 때는 길이도 중요하므로 $(2,0,0)$과 $(4,0,0)$을 구별합니다.
+
+## 회전과 이동의 순서를 바꾸면
+
+**예제 2.** 이번에는 월드의 한 점 $q=(2,0)$ 자체를 움직입니다. 원점 주위로 90° 돌리는 명령을 $A$, 오른쪽 3 cm와 위쪽 1 cm만큼 옮기는 명령을 $D$라고 부릅니다. 두 명령의 기준축은 처음부터 끝까지 월드에 고정합니다.
+
+| 명령 순서         | 중간 좌표       | 다음 계산        | 답       |
+| ----------------- | --------------- | ---------------- | -------- |
+| 회전 후 이동 $DA$ | $(2,0)\to(0,2)$ | $(0+3,2+1)$      | $(3,3)$  |
+| 이동 후 회전 $AD$ | $(2,0)\to(5,1)$ | $(5,1)\to(-1,5)$ | $(-1,5)$ |
+
+[NYU 강의 자료 15쪽](https://mrl.cs.nyu.edu/~dzorin/ig04/lecture05/lecture05.pdf#page=15)의 [행렬 곱 순서](/lessons/linear-algebra#matrix-order)를 따라 열벡터와 가까운 오른쪽 명령부터 실행합니다. 이동 후 회전하면 처음에 옮긴 거리까지 회전합니다.
+
+$$
+\begin{aligned}
+DA\,\widetilde q &\longrightarrow Rq+p\\
+AD\,\widetilde q &\longrightarrow Rq+Rp
+\end{aligned}
+$$
+
+**식 읽기** 화살표 오른쪽에는 마지막 1을 떼고 쓴 평면 좌표가 있습니다. 위쪽의 $p=(3,1)$과 아래쪽의 $Rp=(-1,3)$이 다릅니다. 두 결과의 차이는 $p-Rp=(4,-2)$입니다. 출발점 $q$를 바꿔도 이 차이는 같습니다.
+
+### 원점 밖의 핀을 중심으로 돌리기
+
+**예제 3.** [아이오와주립대 강의 노트 3쪽 예제 2와 그림 1](https://faculty.sites.iastate.edu/jia/files/inline-files/homogeneous-transform.pdf#page=3)은 한 변이 1인 정사각형을 꼭짓점 $p_2=(2,1)$ 둘레로 45° 돌립니다. $p_4=(1,2)$는 어디로 갈까요?
+
+<PivotSquare />
+
+1. <strong>0°</strong>에서 핀 $p_2$를 출발점으로 잡습니다. $p_4$는 한 칸 왼쪽,
+   한 칸 위에 있습니다.
+2. <strong>45°</strong>를 눌러 $p_4$의 높이가 핀의 높이와 같아지는지 확인하세요.
+3. <strong>90°</strong>에서 $p_4$가 $(1,0)$으로 오고 $p_2$는 그대로인지
+   확인하세요.
+
+**풀이.** [Holzschuch의 17쪽](https://cis.temple.edu/~latecki/Courses/CIS581-02/MatCIS581-02/LectureHolzschuch/2Dtransform.pdf#page=17)처럼 핀을 잠시 원점에 놓습니다. $D(c)$를 벡터 $c$만큼의 평행이동, $A$를 원점 주위의 회전으로 씁니다. $c=p_2$입니다.
+
+$$
+T=D(c)\,A\,D(-c)
+$$
+
+**식 읽기** 오른쪽부터 핀의 위치를 빼고, 돌리고, 핀의 위치를 더합니다. 이 순서가 타당한지 보려면 핀 자체를 넣어 봅니다. $c-c=0$이므로 아무리 돌려도 다시 $c$에 놓입니다.
+
+45°의 사인과 코사인은 모두 $h=\sqrt{2}/2$입니다. 먼저 핀에서 출발하는 화살표만 돌립니다.
+
+$$
+\begin{aligned}
+p_4-c&=(-1,1)^{\mathsf T}\\
+\begin{bmatrix}h&-h\\h&h\end{bmatrix}
+\begin{bmatrix}-1\\1\end{bmatrix}
+&=\begin{bmatrix}-2h\\0\end{bmatrix}
+\end{aligned}
+$$
+
+**식 읽기** 가로 성분에서는 $-h-h$가 더해지고 세로 성분에서는 $-h+h$가 지워집니다. 대각선 길이 $\sqrt{2}$가 전부 왼쪽을 향합니다.
+
+**해답.** 핀의 위치를 다시 더해 $p'_4=(2-\sqrt{2},1)\approx(0.5858,1)$을 얻습니다. 다른 세 점도 같은 행렬로 구할 수 있습니다.
+
+| 꼭짓점 | 처음    | 45° 회전 후 |
+| ------ | ------- | ----------- |
+| $p_1$  | $(1,1)$ | $(2-h,1-h)$ |
+| $p_2$  | $(2,1)$ | $(2,1)$     |
+| $p_3$  | $(2,2)$ | $(2-h,1+h)$ |
+| $p_4$  | $(1,2)$ | $(2-2h,1)$  |
+
+## 손목과 도구 사이의 두 변환 잇기
+
+**예제 4.** 예제 1로 돌아갑니다. 손목 $\{b\}$의 앞쪽 2 cm에 있던 점 $P$에 도구 좌표계 $\{e\}$의 원점을 놓습니다. 도구가 손목에 대해 시계 방향으로 90° 꺾여 있습니다. 도구의 앞쪽으로 1 cm인 곳에 새 표식 $Q$를 붙였습니다. 탁자에서 $Q$는 어디일까요?
+
+[아이오와주립대의 두 링크 로봇 팔 예제 3과 그림 7](https://faculty.sites.iastate.edu/jia/files/inline-files/homogeneous-coords.pdf#page=6)에서 첫 링크의 길이는 $d$, 회전각은 $\theta_1$입니다. 두 번째 각도 $\theta_2$는 첫 링크에서부터 잽니다. 여기서는 이 [두 회전 joint](/lessons/machine-basics#joints)를 손목과 도구에 배치했습니다. $d=2$ cm, $\theta_1=90^\circ$, $\theta_2=-90^\circ$입니다.
+
+<FrameChain />
+
+1. **도구 e**에서 $Q$는 도구 앞쪽으로 1칸입니다.
+2. **손목 b**를 고르세요. 손목의 $+x_b$가 위, $+y_b$가 왼쪽이어서 오른쪽 한 칸은 $y_b=-1$입니다.
+3. **월드 s**를 고르세요. 표식이 움직이지 않아도 읽는 수는 바뀝니다. [기저에 따라 달라지는 좌표](/lessons/linear-algebra#coordinates)에 원점의 차이까지 더한 경우입니다.
+
+### 회전과 이동을 따로 계산하기
+
+손목 기준으로 도구의 방향은 $-90^\circ$, 위치는 $(2,0)$입니다. 도구에서 읽은 $Q_e=(1,0)$을 손목으로, 이어서 월드로 옮깁니다.
+
+$$
+\begin{aligned}
+Q_b&=R_{be}Q_e+p_{be}\\
+&=(0,-1)^{\mathsf T}+(2,0)^{\mathsf T}\\
+&=(2,-1)^{\mathsf T}\\[3pt]
+Q_s&=R_{sb}Q_b+p_{sb}\\
+&=(1,2)^{\mathsf T}+(3,1)^{\mathsf T}\\
+&=(4,3)^{\mathsf T}
+\end{aligned}
+$$
+
+**식 읽기** 시계 방향 90° 회전은 $(x,y)$를 $(y,-x)$로 바꿉니다. 반시계 방향 90° 회전은 $(-y,x)$로 바꿉니다. 두 번째 회전에서 $(2,-1)$의 두 성분이 모두 쓰입니다.
+
+더 많은 표식에 같은 계산을 하려면 두 줄을 하나로 정리해 두면 편합니다. 첫 식을 둘째 식에 대입합니다.
+
+$$
+\begin{aligned}
+Q_s&=R_{sb}(R_{be}Q_e+p_{be})+p_{sb}\\
+&=(R_{sb}R_{be})Q_e\\
+&\quad+R_{sb}p_{be}+p_{sb}
+\end{aligned}
+$$
+
+**식 읽기** 괄호를 풀면 $R_{sb}$가 $p_{be}$에도 곱해집니다. 이 항을 빼먹고 두 이동량을 곧장 더하면 도구 원점이 $(5,1)$이라고 잘못 계산합니다. 손목의 두 칸을 월드의 위쪽 두 칸으로 바꿔야 합니다.
+
+### 두 변환을 한 행렬로 합성하기
+
+아래첨자를 $e\to b\to s$로 따라가면 $T_{se}=T_{sb}T_{be}$입니다. 가운데의 $b$ 두 개는 앞 변환의 출력과 다음 변환의 입력이 맞는다는 표시입니다.
+
+$$
+\begin{aligned}
+T_{se}
+&=\begin{bmatrix}0&-1&3\\1&0&1\\0&0&1\end{bmatrix}
+  \begin{bmatrix}0&1&2\\-1&0&0\\0&0&1\end{bmatrix}\\
+&=\begin{bmatrix}1&0&3\\0&1&3\\0&0&1\end{bmatrix}
+\end{aligned}
+$$
+
+**식 읽기** 첫 두 열에서는 $90^\circ$와 $-90^\circ$가 상쇄됩니다. 마지막 열의 위 두 수는 각각 $0\cdot2-1\cdot0+3=3$, $1\cdot2+0\cdot0+1=3$입니다. 앞에서 따로 챙겼던 이동량의 회전까지 이 곱에 들어 있습니다.
+
+**해답.** 도구와 월드의 축이 나란하고 도구의 원점은 $(3,3)$입니다. 새 표식 $Q$는 거기서 오른쪽으로 1 cm 더 나갑니다.
+
+$$
+T_{se}\begin{bmatrix}1\\0\\1\end{bmatrix}
+=\begin{bmatrix}4\\3\\1\end{bmatrix}
+$$
+
+**식 읽기** 표식이 하나 더 있다면 같은 $T_{se}$에 그 표식의 좌표만 바꿔 넣습니다. 점마다 두 번씩 좌표를 바꾸는 과정을 한 번으로 줄였습니다.
+
+### 상황에 맞는 방법 고르기
+
+| 방법                   | 편리한 상황                                          | 다음 단계에서 챙길 일                                                                                |
+| ---------------------- | ---------------------------------------------------- | ---------------------------------------------------------------------------------------------------- |
+| 삼각함수로 길이 더하기 | 링크가 두세 개인 평면 팔을 손으로 풀 때              | 각 링크의 방향을 누적하고 각 성분을 따로 더합니다. 3차원에서는 어느 축을 먼저 돌렸는지도 구별합니다. |
+| 회전행렬 $R$만 쓰기    | 물체의 방향이나 두 점 사이의 차이를 바꿔 읽을 때     | 위치를 구하려면 원점의 좌표도 따로 알아야 합니다.                                                    |
+| $(R,p)$ 쌍 유지하기    | 한 번의 변환을 계산하거나 저장 공간을 아끼고 싶을 때 | 합성할 때 $R_1p_2+p_1$, 되돌릴 때 $-R^{\mathsf T}p$를 구현합니다.                                    |
+| 동차변환행렬 $T$       | 센서, 도구, 손목, 베이스를 연달아 거칠 때            | 곱하는 순서, 축의 기준, 길이 단위와 $w$를 확인합니다.                                                |
+
+$(R,p)$ 쌍으로도 같은 계산을 미리 합쳐 둘 수 있습니다. 라이브러리가 합성 규칙을 제공한다면 쌍으로 구현해도 편합니다. $T$를 쓰는 장점은 회전과 이동의 합성 규칙을 보통의 행렬 곱 하나로 표현하고, 중간 결과도 같은 모양으로 얻는 데 있습니다. 마지막 행까지 저장하고 전부 곱하면 연산량은 오히려 늘 수 있습니다.
+
+## MuJoCo로 두 표식의 좌표 검산하기
+
+예제 4의 도구가 손목에 고정된 채로 손목 각도만 0°에서 90°로 바뀝니다. $P$는 도구의 원점, $Q$는 도구 앞쪽의 표식입니다. MuJoCo가 각 자세에서 두 점의 월드 좌표를 계산합니다. 5°마다 정해 둔 자세를 순서대로 보여 주므로 재생 속도는 모터의 회전 속도를 뜻하지 않습니다.
+
+<MujocoExperiment lesson="homogeneous-transforms" />
+
+1. **MuJoCo 불러오기**를 누르세요. 처음에는 손목이 오른쪽을 보고, 도구는 거기서 시계 방향으로 90° 꺾여 아래를 봅니다. $P=(5,1)$이고 $Q=(5,0)$입니다.
+2. **표와 그래프로 살펴보기**에서 45°에 해당하는 행을 고르세요. $P$에서 $Q$로 가는 방향은 월드에서 $45^\circ-90^\circ=-45^\circ$입니다. 오른쪽으로 약 0.707 cm, 아래로 약 0.707 cm 움직인 값이 나옵니다.
+3. 재생 위치를 끝까지 옮기세요. 90°에서 $P=(3,3)$, $Q=(4,3)$입니다. 행렬로 예측한 값과 비교하세요.
+
+중간에 두 점 사이 거리가 늘어났을까요? 45°에서 두 좌표를 빼면 $(\sqrt{2}/2,-\sqrt{2}/2)$입니다. 두 성분의 제곱을 더하면 $1/2+1/2=1$이므로 거리는 여전히 1 cm입니다. [교재 91쪽 명제 3.18](https://hades.mech.northwestern.edu/images/7/7f/MR.pdf#page=109)은 강체 변환을 거쳐도 두 점 사이의 거리와 두 변 사이의 각도가 보존된다는 내용입니다.
+
+## 역변환에서 이동량도 회전하는 이유
+
+**예제 5.** 탁자에서 본 표식 $Q_s=(4,3)$을 손목에서 읽은 좌표로 되돌립니다. 먼저 손목의 원점 $(3,1)$을 빼고, 손목 축에 맞게 시계 방향으로 90° 돌립니다.
+
+$$
+\begin{aligned}
+Q_s-p_{sb}&=(1,2)^{\mathsf T}\\
+Q_b&=R_{sb}^{\mathsf T}(Q_s-p_{sb})\\
+&=(2,-1)^{\mathsf T}
+\end{aligned}
+$$
+
+**식 읽기** 회전행렬의 열들은 길이가 1이고 서로 직각입니다. 그래서 [전치](/lessons/linear-basics#quadratic-form)하면 역회전이 됩니다. 원래 식 $Q_s=R_{sb}Q_b+p_{sb}$에서 마지막에 한 덧셈부터 취소합니다.
+
+[교재 90쪽 식 (3.64)](https://hades.mech.northwestern.edu/images/7/7f/MR.pdf#page=108)와 [일리노이대 ECE 470 강의 자료 2쪽](https://publish.illinois.edu/ece470-intro-robotics/files/2023/09/ECE470Lec5-2.pdf#page=2)의 역변환을 얻으려면 방금 식의 괄호를 풉니다.
+
+$$
+T^{-1}=\begin{bmatrix}
+ R^{\mathsf T}&-R^{\mathsf T}p\\
+ 0&1
+\end{bmatrix}\tag{3.64}
+$$
+
+**식 읽기** 오른쪽 위의 열은 원점을 되돌리는 $-p$를 새 좌표의 축으로 바꾼 값입니다. 왼쪽 아래의 $0$은 회전행렬의 열 수만큼 0을 나열한 행입니다.
+
+**검산.** $R_{sb}^{\mathsf T}p_{sb}=(1,-3)$이므로 역변환의 이동 열은 $(-1,3)$입니다. 월드에서 본 손목 원점 $(3,1)$을 넣으면 $(1,-3)+(-1,3)=(0,0)$이 됩니다. 이동 열에 $-p_{sb}=(-3,-1)$만 쓰면 $(-2,-4)$가 나와 원점 검사에서 틀린 것을 알 수 있습니다.
+
+[역행렬](/lessons/linear-basics#inverse)의 정의대로 두 변환을 곱해도 확인됩니다. 회전 부분은 $R^{\mathsf T}R=I$이고 이동 부분은 $R^{\mathsf T}p-R^{\mathsf T}p=0$입니다. 이 간단한 역변환 공식은 회전과 평행이동을 다루는 강체 변환에 씁니다. 늘리거나 기울이는 일반 행렬에는 전치만으로 역행렬을 구할 수 없습니다.
+
+## 평면의 세 칸에서 공간의 네 칸으로
+
+[Lesson 5의 공간 자세와 평면 자세](https://github.com/madibabaiasl/modern-robotics-course/wiki/Lesson-5:-Pose-in-Robotics-%E2%80%90-Homogeneous-Transformation-Matrices#robots-pose-in-space)를 구별하는 가장 간단한 방법은 **마지막 성분 $w$ 앞에 좌표가 몇 개 있는지 보는 것**입니다. 평면에서는 $(x,y,w)$, 공간에서는 $(x,y,z,w)$입니다. 공간의 회전행렬은 세 축이 어디를 가리키는지 세 열로 나타냅니다.
+
+[교재 89쪽 정의 3.13](https://hades.mech.northwestern.edu/images/7/7f/MR.pdf#page=107)은 강체의 방향과 위치를 다음처럼 한 행렬에 담습니다.
+
+$$
+T_{sb}=
+\begin{bmatrix}
+R_{sb}&p_{sb}\\
+0&1
+\end{bmatrix}\tag{3.62}
+$$
+
+**식 읽기** 공간에서는 $R_{sb}$가 $3\times3$, $p_{sb}$가 $3\times1$, 아래의 $0$이 $1\times3$입니다. 전체는 $4\times4$입니다. 아래 행이 붙어도 물리적 공간은 여전히 3차원입니다.
+
+예제 1의 손목을 높이 0에 두고, $z$축을 탁자에서 천장 쪽으로 잡습니다. $z$축을 중심으로 돌리면 높이는 변하지 않습니다.
+
+$$
+T_{sb}=
+\begin{bmatrix}
+0&-1&0&3\\
+1&0&0&1\\
+0&0&1&0\\
+0&0&0&1
+\end{bmatrix}
+$$
+
+**식 읽기** 셋째 행은 높이 $z$를, 넷째 행은 $w$를 그대로 출력합니다. $\widetilde P_b=(2,0,0,1)$을 넣으면 $\widetilde P_s=(3,3,0,1)$을 얻습니다. 코드에서 0이 하나 더 보이는 이유입니다.
+
+공간에서 길이와 각도를 지키며 거울 반사를 하지 않는 회전은 $R^{\mathsf T}R=I$, $\det R=1$을 만족합니다. 이런 회전의 집합이 $SO(3)$입니다. 이 회전과 임의의 평행이동으로 만든 위 형태의 행렬 전체를 $SE(3)$라고 씁니다. 평면의 경우는 $SE(2)$입니다.
+
+**16칸을 쓰면 자유도도 16일까요?** 마지막 행 네 칸은 고정입니다. 회전 부분의 아홉 수에는 각 축 길이가 1이라는 조건 세 개, 축끼리 직각이라는 조건 세 개가 있습니다. 오른손 방향을 고르면 회전에 세 자유도가 남습니다. 이동 세 개를 합쳐 여섯입니다.
+
+## 강의 5의 세 좌표계를 숫자로 풀기
+
+**예제 6.** 이번부터는 [강의 5의 세 좌표계 예제](https://github.com/madibabaiasl/modern-robotics-course/wiki/Lesson-5:-Pose-in-Robotics-%E2%80%90-Homogeneous-Transformation-Matrices#uses-of-homogeneous-transformation-matrices)와 [교재 그림 3.14](https://hades.mech.northwestern.edu/images/7/7f/MR.pdf#page=110)의 수치를 사용합니다. 앞의 손목 예제와 별개입니다. $\{a\}$는 월드 $\{s\}$와 겹칩니다. $\{b\}$는 이제 옆으로 누워 있습니다.
+
+<TextbookFigure number="3.14" />
+
+**문제.** 그림 속 검은 점의 좌표가 $v_b=(0,0,1.5)$일 때 $v_s$를 구합니다. 이어서 좌표계 $\{c\}$를 $\{b\}$ 기준으로 나타내는 $T_{bc}$도 구합니다.
+
+**주어진 값.** 아래 두 행렬에서 마지막 열을 읽어 두 원점을 찾아보세요.
+
+$$
+\begin{aligned}
+T_{sb}&=\begin{bmatrix}
+0&0&1&0\\0&-1&0&-2\\1&0&0&0\\0&0&0&1
+\end{bmatrix}\\[4pt]
+T_{sc}&=\begin{bmatrix}
+-1&0&0&-1\\0&0&1&1\\0&1&0&0\\0&0&0&1
+\end{bmatrix}
+\end{aligned}
+$$
+
+**식 읽기** $b$의 원점은 $(0,-2,0)$, $c$의 원점은 $(-1,1,0)$입니다. $T_{sb}$의 셋째 열을 보면 $b$의 $+z_b$가 월드의 $+x_s$입니다. 따라서 검은 점은 $b$의 원점에서 월드의 $+x_s$ 방향으로 1.5만큼 떨어져 있습니다.
+
+**풀이 1.** 검은 점 $v$는 위치를 묻고 있으므로 끝에 1을 붙입니다. [교재 90쪽 식 (3.65)](https://hades.mech.northwestern.edu/images/7/7f/MR.pdf#page=108)를 적용합니다.
+
+$$
+\begin{aligned}
+v_s&=R_{sb}v_b+p_{sb}\\
+&=1.5\begin{bmatrix}1\\0\\0\end{bmatrix}
++\begin{bmatrix}0\\-2\\0\end{bmatrix}
+=\begin{bmatrix}1.5\\-2\\0\end{bmatrix}
+\end{aligned}
+$$
+
+**식 읽기** 입력의 처음 두 성분이 0이므로 셋째 열을 1.5배 하고 마지막 열을 더합니다. 같은 세 수를 변위로 해석하면 $(1.5,0,0)$만 남습니다.
+
+**풀이 2.** $c\to s\to b$ 경로를 택합니다. 월드에서 본 두 원점의 차이를 먼저 구하고 $b$의 축으로 읽습니다.
+
+$$
+\begin{aligned}
+T_{bc}&=T_{sb}^{-1}T_{sc}\\
+p_{bc}&=R_{sb}^{\mathsf T}(p_{sc}-p_{sb})\\
+&=R_{sb}^{\mathsf T}(-1,3,0)^{\mathsf T}\\
+&=(0,-3,-1)^{\mathsf T}
+\end{aligned}
+$$
+
+**식 읽기** $b$의 세 축은 월드에서 각각 $+z_s,-y_s,+x_s$입니다. 그래서 월드의 $(-1,3,0)$을 순서대로 읽으면 $0,-3,-1$입니다. 회전도 $R_{sb}^{\mathsf T}R_{sc}$로 구합니다. 예를 들어 $c$의 첫 축 $-x_s$는 $b$에서 $-z_b$가 됩니다.
+
+**해답.** 첫 열에 $(0,0,-1)$을 넣고 나머지 두 축과 원점 좌표를 붙입니다.
+
+$$
+T_{bc}=\begin{bmatrix}
+0&1&0&0\\
+0&0&-1&-3\\
+-1&0&0&-1\\
+0&0&0&1
+\end{bmatrix}
+$$
+
+**식 읽기** $c$의 원점 $(0,0,0,1)$을 넣으면 마지막 열이 그대로 나옵니다. 이것을 $T_{sb}$에 넣으면 $(-1,1,0,1)$이 됩니다. 처음에 읽은 $T_{sc}$의 마지막 열과 같습니다. [저자 정오표 3장, 92쪽](https://hades.mech.northwestern.edu/index.php/Modern_Robotics_Errata,_First_Edition_Version_1#Chapter_3)도 $T_{bc}$를 **b 기준으로 본 c의 자세**로 바로잡았습니다.
+
+## 왼쪽 곱과 오른쪽 곱의 차이
+
+지금까지는 주로 같은 점을 다른 기준으로 읽었습니다. 이제 **좌표계 자체를 움직입니다.** [교재 그림 3.15](https://hades.mech.northwestern.edu/images/7/7f/MR.pdf#page=112), [Northwestern 영상의 마지막 실험](https://modernrobotics.northwestern.edu/nu-gm-book-resource/3-3-1-homogeneous-transformation-matrices/)과 [일리노이대 ECE 470 강의 8쪽](https://publish.illinois.edu/ece470-intro-robotics/files/2023/09/ECE470Lec5-2.pdf#page=8)을 한 번에 비교합니다.
+
+<TextbookFigure number="3.15" />
+
+**예제 7.** 방금 사용한 $T_{sb}$에 같은 변환 $D$를 곱합니다. $D$의 회전 $R$은 $z$축 둘레로 90°, 이동 $p$는 $(0,2,0)$입니다. 어느 쪽에 곱해야 원점이 어디로 갈까요?
+
+**왼쪽 곱 $D T_{sb}$.** 월드 축을 사용합니다. 원래 원점도 월드 원점 주위로 회전합니다. 그다음 월드의 $+y_s$로 두 칸 옮깁니다.
+
+$$
+\begin{aligned}
+p_{\rm left}&=R p_{sb}+p\\
+&=(2,0,0)^{\mathsf T}+(0,2,0)^{\mathsf T}\\
+&=(2,2,0)^{\mathsf T}
+\end{aligned}
+$$
+
+**식 읽기** 출발점 $(0,-2,0)$을 위에서 보고 반시계로 90° 돌리면 $(2,0,0)$입니다. 물체의 방향도 월드 축을 따라 돌아 $R R_{sb}$가 됩니다.
+
+**오른쪽 곱 $T_{sb}D$.** 물체에 붙은 축을 사용합니다. 먼저 물체의 $+y_b$로 두 칸 옮긴 뒤 옮겨진 물체의 $z_b$축 둘레로 돕니다.
+
+$$
+\begin{aligned}
+p_{\rm right}&=p_{sb}+R_{sb}p\\
+&=(0,-2,0)^{\mathsf T}+(0,-2,0)^{\mathsf T}\\
+&=(0,-4,0)^{\mathsf T}
+\end{aligned}
+$$
+
+**식 읽기** $+y_b$가 월드의 $-y_s$이므로 원점이 아래로 두 칸 갑니다. 이어서 자기 원점을 축으로 돌기 때문에 원점은 그 자리에 남고 방향은 $R_{sb}R$이 됩니다.
+
+여기서 말하는 ‘먼저 이동’은 움직이는 물체 축을 따라 두 동작을 시연하는 순서입니다. $T_{sb}D$를 한 점의 열벡터에 적용할 때는 여전히 오른쪽 행렬 $D$부터 계산합니다.
+
+## Babylon.js와 React Three Rapier로 비교하기
+
+그림 3.15의 한 단위를 1 m로 정했습니다. 파란 경로는 왼쪽 곱, 보라색 경로는 오른쪽 곱입니다. 각 화살표는 움직이는 물체의 $+y$축입니다. 두 동작에 각각 진행률의 절반을 배정했습니다.
+
+<SpatialLab lesson="homogeneous-transforms" />
+
+1. <strong>0%</strong>에서 두 원점과 화살표가 겹칩니다. <strong>50%</strong>에서
+   왼쪽 곱은 회전을 마쳐 $(2,0)$에 있고, 오른쪽 곱은 이동을 마쳐 $(0,-4)$에
+   있습니다.
+2. **Babylon.js**에서 옆으로 돌리고 <strong>100%</strong>로 바꾸세요. 보라색 화살표가 아래를 향합니다. 위에서 봤을 때 화살표가 짧아 보이는 이유입니다. 파란 경로의 원점은 $(2,2)$에 도착합니다.
+3. **Rapier**에서 <strong>0%</strong>를 고르고 **기준점 찍기**를 누른 뒤 <strong>100%</strong>를 누르세요. 노란 점의 시작과 끝 사이 직선거리는 $\sqrt{2^2+4^2}=\sqrt{20}\approx4.4721$ m입니다. 실제로 따라간 원호와 직선의 길이 합과 구별하세요.
+
+두 자세는 행렬 곱으로 정합니다. Rapier는 기준점과의 거리와 감지 구역 진입을 확인합니다. 이 실습에서는 힘이나 모터 토크를 계산하지 않습니다.
+
+## 수식과 기호 읽기
+
+| 표기                     | 이 수업에서의 뜻                                                                  |
+| ------------------------ | --------------------------------------------------------------------------------- |
+| $\{s\},\{b\},\{e\}$      | 첫 예제의 월드, 손목, 도구에 붙은 좌표계입니다.                                   |
+| $P_b,Q_e$                | 점 $P$를 $b$에서, 점 $Q$를 $e$에서 읽은 좌표입니다.                               |
+| $\widetilde P,w$         | 동차좌표로 쓴 점과 그 마지막 성분입니다. 보통 점은 1, 변위는 0을 붙입니다.        |
+| $R_{sb},p_{sb}$          | $b$의 축들이 가리키는 방향과 원점 위치를 $s$에서 읽은 값입니다.                   |
+| $T_{sb}$                 | $b$의 자세를 $s$ 기준으로 기록합니다. $b$ 좌표의 점에 곱하면 $s$ 좌표가 나옵니다. |
+| $I,R^{\mathsf T},T^{-1}$ | 입력을 보존하는 단위행렬, 행과 열을 바꾼 회전행렬, 변환을 되돌리는 역행렬입니다.  |
+| $T_{sb}T_{be}$           | 도구에서 손목을 거쳐 월드로 가는 변환입니다.                                      |
+| $SE(2),SE(3)$            | 각각 평면과 공간에서 회전과 평행이동을 합친 강체 변환 전체입니다.                 |
+
+코드의 `t_sb`는 $T_{sb}$를 나타냅니다. 손으로 계산할 때 높이를 생략한 손목 예제에는 $z=0$을 넣었습니다. [참고 자료와 정오표](/lessons/sources#homogeneous-sources)에서 원문의 표기도 확인할 수 있습니다.
+
+## Python으로 직접 실행하기
+
+`pose`는 회전행렬 오른쪽에 이동량을 한 열로 붙이고 맨 아래에 `[0, 0, 0, 1]`을 붙입니다. NumPy의 `@`는 행렬 곱을 뜻합니다. `t_sb @ np.r_[q_b, 1]`에서는 `q_b` 끝에 1을 붙인 뒤 그 네 성분을 열벡터로 곱합니다.
+
+1. **Python 코드**를 펼치고 **실행**을 누르세요. 처음 세 줄에서 점 $P$, 변위, 이동 후 회전한 점의 좌표를 비교합니다. 마지막 숫자는 $w$입니다.
+2. **편집**에서 `p_sb = np.array([0, 0, 0])`으로 바꾸고 다시 실행하세요. 이동량이 0이면 두 순서 모두 $(0,2,0)$ cm에 도착합니다. 변위도 앞 세 성분이 같지만 끝에는 0이 남습니다.
+3. **원본 복원**을 누르고 `q_e = np.array([0, 0, 0, 1])`로 바꾸세요. 두 번째 점 $Q$가 도구 원점에 놓입니다. 월드 좌표 $(3,3,0)$ cm를 `T_se`의 마지막 열에서 찾아보세요.
+4. 3차원 예제는 교재 그림 3.14의 좌표를 독립적으로 사용합니다. `v_b = np.array([0, 0, 1.5, 0])`으로 바꾸면 어떤 성분이 달라질까요? 변위로 계산하므로 $y$에 $-2$가 더해지지 않습니다. `3D v in S` 줄은 `1.5 0 0 0`으로 끝납니다.
+5. 정사각형 예제에서 `degrees = 90`으로 바꾸세요. 마지막 줄의 $p_4$는 $(1,0)$으로 옮겨집니다. 평면의 점을 세 성분 $(x,y,w)$으로 썼으므로 세 번째 수는 여전히 1입니다.
+
+```python title="content/lessons/code/homogeneous-transforms.py"
+import numpy as np
+
+
+def pose(rotation, offset):
+    top = np.column_stack((rotation, offset))
+    return np.vstack((top, [0, 0, 0, 1]))
+
+
+# Distances in cm. S is the world, B the wrist, E the tool.
+r_sb = np.array([[0, -1, 0], [1, 0, 0], [0, 0, 1]])
+p_sb = np.array([3, 1, 0])
+t_sb = pose(r_sb, p_sb)
+q_b = np.array([2, 0, 0])
+print("Point P in S =", *(t_sb @ np.r_[q_b, 1]))
+print("Displacement in S =", *(t_sb @ np.r_[q_b, 0]))
+print("Move then turn =", *(r_sb @ (q_b + p_sb)), 1)
+
+# Track a second marker Q from E through B to S.
+r_be = np.array([[0, 1, 0], [-1, 0, 0], [0, 0, 1]])
+t_be = pose(r_be, [2, 0, 0])
+t_se = t_sb @ t_be
+print("T_se =")
+for row in t_se:
+    print(*row)
+q_e = np.array([1, 0, 0, 1])
+q_s = t_se @ q_e
+print("Q in B =", *(t_be @ q_e))
+print("Q via B =", *(t_sb @ (t_be @ q_e)))
+print("Q in S =", *q_s)
+
+r_se = t_se[:3, :3]
+p_se = t_se[:3, 3]
+t_es = pose(r_se.T, -r_se.T @ p_se)
+print("Q back in E =", *(t_es @ q_s))
+
+# Independent 3D example in the book's length units.
+t_sb = np.array([[0, 0, 1, 0], [0, -1, 0, -2],
+                 [1, 0, 0, 0], [0, 0, 0, 1]])
+t_sc = np.array([[-1, 0, 0, -1], [0, 0, 1, 1],
+                 [0, 1, 0, 0], [0, 0, 0, 1]])
+t_bc = np.linalg.inv(t_sb) @ t_sc
+print("3D T_bc =")
+for row in t_bc:
+    print("%g %g %g %g" % tuple(row))
+v_b = np.array([0, 0, 1.5, 1])
+print("3D v in S = %g %g %g %g" % tuple(t_sb @ v_b))
+
+# Figure 3.15: compare the origins in the last columns.
+d = np.array([[0, -1, 0, 0], [1, 0, 0, 2],
+              [0, 0, 1, 0], [0, 0, 0, 1]])
+print("Origin of D T_sb =", *(d @ t_sb)[:, 3])
+print("Origin of T_sb D =", *(t_sb @ d)[:, 3])
+
+# Jia, Example 2: move the pivot to the origin, rotate and move it back.
+degrees = 45
+angle = np.deg2rad(degrees)
+c, s = np.cos(angle), np.sin(angle)
+spin = np.array([[c, -s, 0], [s, c, 0], [0, 0, 1]])
+shift = np.array([[1, 0, 2], [0, 1, 1], [0, 0, 1]])
+p4 = shift @ spin @ np.linalg.inv(shift) @ [1, 2, 1]
+print("Rotated p4 = %.4f %.4f %g" % tuple(p4))
+```
+
+## GNU Octave와 Scilab으로 확인하기
+
+`[q_b; 1]`과 `[q_b; 0]`은 맨 아래에 한 성분을 덧붙인 열벡터입니다. 출력에서는 각 열벡터를 한 줄에 가로로 적었습니다. 첫 예제의 좌표 단위는 cm입니다. `3D`로 시작하는 부분은 교재 그림 3.14의 길이 단위를 그대로 씁니다.
+
+```matlab title="content/lessons/code/homogeneous_transforms.m"
+% Distances in cm. S is the world, B the wrist, E the tool.
+R_sb = [0 -1 0; 1 0 0; 0 0 1];
+p_sb = [3; 1; 0];
+T_sb = [R_sb p_sb; 0 0 0 1];
+q_b = [2; 0; 0];
+printf("Point P in S = %g %g %g %g\n", T_sb * [q_b; 1]);
+printf("Displacement in S = %g %g %g %g\n", T_sb * [q_b; 0]);
+printf("Move then turn = %g %g %g %g\n", [R_sb * (q_b + p_sb); 1]);
+
+% Track a second marker Q from E through B to S.
+R_be = [0 1 0; -1 0 0; 0 0 1];
+p_be = [2; 0; 0];
+T_be = [R_be p_be; 0 0 0 1];
+T_se = T_sb * T_be;
+printf("T_se =\n");
+for k = 1:4
+    printf("%g %g %g %g\n", T_se(k,:));
+end
+q_e = [1; 0; 0; 1];
+q_s = T_se * q_e;
+printf("Q in B = %g %g %g %g\n", T_be * q_e);
+printf("Q via B = %g %g %g %g\n", T_sb * (T_be * q_e));
+printf("Q in S = %g %g %g %g\n", q_s);
+
+R_se = T_se(1:3,1:3);
+p_se = T_se(1:3,4);
+T_es = [R_se' -R_se'*p_se; 0 0 0 1];
+printf("Q back in E = %g %g %g %g\n", T_es * q_s);
+
+% Independent 3D example in the book's length units.
+T_sb = [0 0 1 0; 0 -1 0 -2; 1 0 0 0; 0 0 0 1];
+T_sc = [-1 0 0 -1; 0 0 1 1; 0 1 0 0; 0 0 0 1];
+T_bc = inv(T_sb) * T_sc;
+printf("3D T_bc =\n");
+for k = 1:4
+    printf("%g %g %g %g\n", T_bc(k,:));
+end
+v_b = [0; 0; 1.5; 1];
+printf("3D v in S = %g %g %g %g\n", T_sb * v_b);
+
+% Figure 3.15: compare the origins in the last columns.
+D = [0 -1 0 0; 1 0 0 2; 0 0 1 0; 0 0 0 1];
+fixed_frame = D * T_sb;
+body_frame = T_sb * D;
+printf("Origin of D T_sb = %g %g %g %g\n", fixed_frame(:,4));
+printf("Origin of T_sb D = %g %g %g %g\n", body_frame(:,4));
+
+% Jia, Example 2: move the pivot to the origin, rotate and move it back.
+degrees = 45;
+angle = degrees * pi / 180;
+c = cos(angle);
+s = sin(angle);
+spin = [c -s 0; s c 0; 0 0 1];
+shift = [1 0 2; 0 1 1; 0 0 1];
+p4 = shift * spin * inv(shift) * [1; 2; 1];
+printf("Rotated p4 = %.4f %.4f %g\n", p4);
+```
+
+```scilab title="content/lessons/code/homogeneous_transforms.sce"
+// Distances in cm. S is the world, B the wrist, E the tool.
+R_sb = [0 -1 0; 1 0 0; 0 0 1];
+p_sb = [3; 1; 0];
+T_sb = [R_sb p_sb; 0 0 0 1];
+q_b = [2; 0; 0];
+mprintf("Point P in S = %g %g %g %g\n", (T_sb * [q_b; 1])');
+mprintf("Displacement in S = %g %g %g %g\n", (T_sb * [q_b; 0])');
+mprintf("Move then turn = %g %g %g %g\n", ([R_sb * (q_b + p_sb); 1])');
+
+// Track a second marker Q from E through B to S.
+R_be = [0 1 0; -1 0 0; 0 0 1];
+p_be = [2; 0; 0];
+T_be = [R_be p_be; 0 0 0 1];
+T_se = T_sb * T_be;
+mprintf("T_se =\n");
+for k = 1:4
+    mprintf("%g %g %g %g\n", T_se(k,:));
+end
+q_e = [1; 0; 0; 1];
+q_s = T_se * q_e;
+mprintf("Q in B = %g %g %g %g\n", (T_be * q_e)');
+mprintf("Q via B = %g %g %g %g\n", (T_sb * (T_be * q_e))');
+mprintf("Q in S = %g %g %g %g\n", (q_s)');
+
+R_se = T_se(1:3,1:3);
+p_se = T_se(1:3,4);
+T_es = [R_se' -R_se'*p_se; 0 0 0 1];
+mprintf("Q back in E = %g %g %g %g\n", (T_es * q_s)');
+
+// Independent 3D example in the book's length units.
+T_sb = [0 0 1 0; 0 -1 0 -2; 1 0 0 0; 0 0 0 1];
+T_sc = [-1 0 0 -1; 0 0 1 1; 0 1 0 0; 0 0 0 1];
+T_bc = inv(T_sb) * T_sc;
+mprintf("3D T_bc =\n");
+for k = 1:4
+    mprintf("%g %g %g %g\n", T_bc(k,:));
+end
+v_b = [0; 0; 1.5; 1];
+mprintf("3D v in S = %g %g %g %g\n", (T_sb * v_b)');
+
+// Figure 3.15: compare the origins in the last columns.
+D = [0 -1 0 0; 1 0 0 2; 0 0 1 0; 0 0 0 1];
+fixed_frame = D * T_sb;
+body_frame = T_sb * D;
+mprintf("Origin of D T_sb = %g %g %g %g\n", (fixed_frame(:,4))');
+mprintf("Origin of T_sb D = %g %g %g %g\n", (body_frame(:,4))');
+
+// Jia, Example 2: move the pivot to the origin, rotate and move it back.
+degrees = 45;
+angle = degrees * %pi / 180;
+c = cos(angle);
+s = sin(angle);
+spin = [c -s 0; s c 0; 0 0 1];
+shift = [1 0 2; 0 1 1; 0 0 1];
+p4 = shift * spin * inv(shift) * [1; 2; 1];
+mprintf("Rotated p4 = %.4f %.4f %g\n", (p4)');
+```
+
+<details>
+<summary>GNU Octave와 Scilab의 실행 결과</summary>
+
+```text output="both"
+Point P in S = 3 3 0 1
+Displacement in S = 0 2 0 0
+Move then turn = -1 5 0 1
+T_se =
+1 0 0 3
+0 1 0 3
+0 0 1 0
+0 0 0 1
+Q in B = 2 -1 0 1
+Q via B = 4 3 0 1
+Q in S = 4 3 0 1
+Q back in E = 1 0 0 1
+3D T_bc =
+0 1 0 0
+0 0 -1 -3
+-1 0 0 -1
+0 0 0 1
+3D v in S = 1.5 -2 0 1
+Origin of D T_sb = 2 2 0 1
+Origin of T_sb D = 0 -4 0 1
+Rotated p4 = 0.5858 1.0000 1
+```
+
+</details>
+
+`Q via B`는 손목 좌표계를 거쳐 한 단계씩 계산한 값이고, `Q in S`는 두 변환을 미리 곱해 한 번에 구한 값입니다. 두 줄 모두 $(4,3,0)$ cm입니다. `Q back in E`에서 역변환을 적용한 결과가 처음 입력했던 $(1,0,0)$ cm와 같은지도 확인하세요.
+
+교재 그림 3.15의 두 원점은 `Origin` 두 줄에 나옵니다. $D$를 왼쪽에 곱하면 $(2,2,0)$, 오른쪽에 곱하면 $(0,-4,0)$입니다. 정사각형의 마지막 줄에서는 `shift`가 $(2,1)$만큼 옮기는 행렬입니다. 오른쪽의 `inv(shift)`부터 읽으면 회전 중심을 원점에 맞추는 단계가 보입니다.
+
+## 확인 문제
+
+**1.** 3차원 동차변환행렬에 $(0,0,0,1)$과 $(0,0,0,0)$을 넣습니다. 두 결과가 왜 다를까요?
+
+<details>
+<summary>마지막 열로 확인하기</summary>
+
+첫 번째 입력은 원점입니다. 행렬의 마지막 열을 한 번 더해 $(p_x,p_y,p_z,1)$이 됩니다. 두 번째 열벡터는 길이가 0인 변위입니다. 모든 열을 0배 하므로 결과도 영벡터입니다. 사영기하에서는 이 영벡터로 점을 표시할 수 없습니다.
+
+</details>
+
+**2.** [첫 실습](#why-homogeneous)에서 이동은 $(3,1)$로 두고 회전각을 $-90^\circ$로 바꿉니다. 점, 변위, 순서 바꾸기의 결과를 각각 예상해 보세요.
+
+<details>
+<summary>세 좌표와 풀이 보기</summary>
+
+시계 방향 90° 회전은 $(x,y)$를 $(y,-x)$로 보냅니다. $(2,0)$이 $(0,-2)$가 됩니다.
+
+- 점은 $(0,-2)+(3,1)=(3,-1)$ cm입니다.
+- 변위는 $(0,-2)$ cm입니다.
+- 먼저 옮기면 $(5,1)$이므로 돌린 뒤에는 $(1,-5)$ cm입니다.
+
+</details>
+
+**3.** 예제 4의 도구가 그대로 있을 때 탁자에서 $(2,5)$ cm에 있는 다른 표식은 도구 기준으로 어디에 있을까요?
+
+<details>
+<summary>역변환과 검산 보기</summary>
+
+두 회전이 상쇄되어 $R_{se}=I$입니다. 도구 원점 $(3,3)$만 빼면 $(-1,2)$ cm입니다. 도구에서 왼쪽 한 칸, 위 두 칸입니다. 다시 $(3,3)$을 더하면 $(2,5)$가 됩니다. 이 예에서 이동량의 부호만 바꿔도 되는 이유는 회전 부분이 단위행렬이기 때문입니다.
+
+</details>
+
+**4.** 천장 카메라 $d$가 로봇 베이스 $b$와 물체 $e$를 보고 있습니다. 손 $c$에서 본 물체 자세가 필요합니다. 카메라가 $T_{db},T_{de}$를 주고 로봇이 $T_{bc}$를 알려 줄 때, 어떤 순서로 곱해야 할까요?
+
+<TextbookFigure number="3.16" />
+
+<details>
+<summary>좌표계 경로와 해답 보기</summary>
+
+[교재 95쪽 예제 3.19](https://hades.mech.northwestern.edu/images/7/7f/MR.pdf#page=113)와 [ECE 470 강의 자료 9쪽과 10쪽](https://publish.illinois.edu/ece470-intro-robotics/files/2023/09/ECE470Lec5-2.pdf#page=9)의 문제입니다. 이 문제에서는 $e$가 물체, $c$가 손을 나타냅니다. 물체에서 출발해 $e\to d\to b\to c$로 따라갑니다.
+
+$$
+\begin{aligned}
+T_{ce}&=T_{cb}T_{bd}T_{de}\\
+&=T_{bc}^{-1}T_{db}^{-1}T_{de}
+\end{aligned}
+$$
+
+**식 읽기** 물체를 카메라 기준으로 읽은 값은 그대로 씁니다. 카메라에서 베이스로, 베이스에서 손으로 가는 두 행렬은 주어진 방향을 뒤집습니다. 방에 고정한 좌표계를 거치지 않아도 됩니다. [로봇 비전의 수치 풀이](/lessons/robot-vision#camera-pose)에서 네 행과 네 열의 결과를 확인할 수 있습니다.
+
+</details>

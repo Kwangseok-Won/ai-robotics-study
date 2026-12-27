@@ -63,6 +63,10 @@ const licensed = {
  * to that source: the OSQP paper and the CS237B notes on grasping.
  */
 const rebuilt: Record<string, { widgets: string[]; figures: string[] }> = {
+  "homogeneous-transforms.mdx": {
+    widgets: ["PivotSquare", "FrameChain"],
+    figures: ["1", "7"],
+  },
   "linear-algebra.mdx": {
     widgets: [
       "RowColumnLab",
