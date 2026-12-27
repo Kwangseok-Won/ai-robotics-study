@@ -158,7 +158,7 @@ export default function SpatialRapier({
             <color attach="background" args={[palette.bg]} />
             <hemisphereLight
               color="white"
-              groundColor="#aec4d5"
+              groundColor={palette.grid}
               intensity={1.85 * palette.brightness}
             />
             <directionalLight

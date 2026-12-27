@@ -11,6 +11,7 @@ import type {
 } from "three"
 import { expect, it, vi } from "vitest"
 import { ArchBodies } from "../src/arch-tray-scene"
+import RrrpScene from "../src/mj-rrrp-scene"
 import PotentialStartsScene from "../src/potential-traps-scene"
 import { RapierWorld } from "../src/rapier-stage"
 import * as store from "../src/scene-palette"
@@ -109,6 +110,28 @@ it("recolours the landscape, stripes, stones and ruler without resetting their g
     expect(
       "#" + (ticks.material as LineBasicMaterial).color.getHexString()
     ).toBe(dark.ink)
+  } finally {
+    await view.unmount()
+  }
+})
+
+it("separates the RRRP table and cup from their backgrounds", async () => {
+  const changePalette = mockScenePalette()
+  const view = await create(
+    <RrrpScene joints={[0, 0, 0, 0]} goal={[0, 0, 0]} />
+  )
+  try {
+    const material = (name: string) =>
+      (view.scene.instance.getObjectByName(name) as Mesh)
+        .material as MeshStandardMaterial
+    const table = material("tabletop")
+    const day = table.color.clone()
+    const night = { ...dark, "orange-soft": "#1f160c", line: "#989da4" }
+    await changePalette(night)
+    expect(material("tabletop")).toBe(table)
+    expect(table.color.r).toBeLessThan(day.r)
+    expect(table.color.r).toBeGreaterThan(0.1)
+    expect("#" + material("cup rim").color.getHexString()).toBe(night.line)
   } finally {
     await view.unmount()
   }

@@ -2,6 +2,7 @@
 
 import { useScenePalette } from "./use-scene-palette"
 import { memo } from "react"
+import { Color } from "three"
 import type { RrrpJoints, Vec3 } from "@workspace/kinematics"
 import { ModelViewport } from "./model-viewport"
 import { ARM, scene } from "./yolo-arm-data"
@@ -22,11 +23,16 @@ const position = ([x, y, z]: Vec3): Vec3 => [-y, z, -x]
 
 const Table = memo(function Table() {
   const palette = useScenePalette()
+  // The pale 2D fill alone nearly disappears against the black backdrop.
+  const wood = new Color(palette["orange-soft"]).lerp(
+    new Color(palette.orange),
+    0.22
+  )
   return (
     <>
-      <mesh position={[0, -0.02, -0.4]}>
+      <mesh name="tabletop" position={[0, -0.02, -0.4]}>
         <boxGeometry args={[0.8, 0.04, 0.9]} />
-        <meshStandardMaterial color={palette["orange-soft"]} />
+        <meshStandardMaterial color={wood} />
       </mesh>
       <mesh position-y={0.075}>
         <cylinderGeometry args={[0.06, 0.06, 0.15, 24]} />
@@ -48,6 +54,16 @@ const Table = memo(function Table() {
             <sphereGeometry args={[graspPoint[2], 20, 12]} />
           )}
           <meshStandardMaterial color={colors[name]} />
+          {name === "cup" && (
+            <mesh
+              name="cup rim"
+              position-y={graspPoint[2] + 0.0005}
+              rotation-x={-Math.PI / 2}
+            >
+              <ringGeometry args={[0.029, 0.04, 20]} />
+              <meshBasicMaterial color={palette.line} />
+            </mesh>
+          )}
         </mesh>
       ))}
     </>
