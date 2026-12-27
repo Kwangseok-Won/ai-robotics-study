@@ -318,6 +318,7 @@ it.each([
     "Posterior: 0.5000",
     "Posterior: 0.9000",
   ],
+  ["differential-equations", "v0 = 4.0", "v(1) = 1.264241", "v(1) = 2.735759"],
   [
     "calculus-basics",
     "steps = 8",

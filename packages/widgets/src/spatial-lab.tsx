@@ -17,6 +17,7 @@ import { rollout } from "./spatial-rollout"
 import { manipulation } from "./spatial-manipulation"
 import { triangles } from "./spatial-triangles"
 import { linearExperiment } from "./spatial-linear-basics"
+import { differentialEquationsExperiment } from "./spatial-differential-equations"
 import { calculusExperiment } from "./spatial-calculus-basics"
 import { probabilityExperiment } from "./spatial-probability-basics"
 import { controlExperiment } from "./spatial-control-basics"
@@ -44,6 +45,7 @@ import styles from "./robot-digital-twin.module.css"
 
 const experiments = {
   "linear-basics": linearExperiment,
+  "differential-equations": differentialEquationsExperiment,
   "calculus-basics": calculusExperiment,
   "probability-basics": probabilityExperiment,
   "control-basics": controlExperiment,

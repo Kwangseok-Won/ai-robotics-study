@@ -111,7 +111,7 @@ description: 같은 봉우리에 열 규칙과 파동 규칙을 적용해서 한
 
 파동 규칙은 한 걸음에 이웃 한 칸까지만 봅니다. $C$가 1보다 크면 진짜 파동은 한 걸음에 한 칸보다 멀리 가므로, 계산이 아직 보지 못한 칸의 정보가 필요합니다. [Strang 5.3절](https://math.mit.edu/classes/18.086/2006/am53.pdf#page=4) 4쪽은 이 조건 $C\le1$을 CFL 조건이라고 부릅니다. 시간 간격(time step)을 이렇게 제한해야 계산이 터지지 않는다는 성질이 수치 안정성(numerical stability)입니다.
 
-실습의 두 규칙은 [해밀턴 역학 수업](/lessons/hamiltonian-mechanics#order-of-two-lines)에서 본 방법입니다. 열 규칙은 지금 값만으로 다음 값을 정하는 [명시적 오일러](/lessons/calculus-basics#euler) 방법이고, 파동 규칙은 속도를 먼저 고치고 그 속도로 값을 고치는 반암시적 오일러 방법입니다.
+실습의 두 규칙은 [해밀턴 역학 수업](/lessons/hamiltonian-mechanics#order-of-two-lines)에서 본 방법입니다. 열 규칙은 지금 값만으로 다음 값을 정하는 [명시적 오일러](/lessons/differential-equations#euler) 방법이고, 파동 규칙은 속도를 먼저 고치고 그 속도로 값을 고치는 반암시적 오일러 방법입니다.
 
 ## 수식과 기호 읽기
 
