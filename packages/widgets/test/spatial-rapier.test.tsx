@@ -1,12 +1,16 @@
 import { act, create } from "@react-three/test-renderer"
 import { Physics } from "@react-three/rapier"
 import { renderToStaticMarkup } from "react-dom/server"
+import { type Mesh, MeshStandardMaterial } from "three"
 import { expect, it, vi } from "vitest"
+import * as store from "../src/scene-palette"
 import { Probe } from "../src/spatial-rapier"
 import { SpatialLab } from "../src/spatial-lab"
 import { RobotDigitalTwin } from "../src/robot-digital-twin"
 import { fieldOrbit } from "../src/spatial-fields"
 import type { Diagram, Point } from "../src/spatial-types"
+
+import { mockScenePalette } from "./change-palette"
 
 globalThis.IS_REACT_ACT_ENVIRONMENT = true
 
@@ -42,6 +46,7 @@ it("moves a kinematic centre through a spherical sensor without displacing it", 
       />
     </Physics>
   )
+  const changePalette = mockScenePalette()
   const renderer = await create(render(orbit.at(90), null))
   try {
     await vi.waitFor(
@@ -53,6 +58,23 @@ it("moves a kinematic centre through a spherical sensor without displacing it", 
       },
       { timeout: 8000 }
     )
+    const marker = renderer.scene
+      .findAllByType("Mesh")
+      .map(({ instance }) => (instance as Mesh).material)
+      .find((material) => material instanceof MeshStandardMaterial)
+    expect("#" + marker?.emissive.getHexString()).toBe(
+      store.serverPalette().orange
+    )
+    // Repaint the marker in place, without moving the probe or taking a physics step.
+    onStatus.mockClear()
+    const dimmed = {
+      brightness: 0.6,
+      orange: "#da9c76",
+    }
+    await changePalette(dimmed)
+    expect("#" + marker?.color.getHexString()).toBe(dimmed.orange)
+    expect("#" + marker?.emissive.getHexString()).toBe(dimmed.orange)
+    expect(onStatus).not.toHaveBeenCalled()
     expect(report).not.toHaveBeenCalled()
     for (const degrees of [90, 95, 110, 115, 180, 270, 90]) {
       const frame = orbit.at(degrees)

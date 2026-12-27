@@ -61,13 +61,13 @@ function Ruler() {
     <>
       <mesh castShadow>
         <boxGeometry args={[STICK_LENGTH, STICK.height, STICK.depth]} />
-        <meshStandardMaterial color="#e8c98f" roughness={0.7} />
+        <meshStandardMaterial color={palette["yellow-soft"]} roughness={0.7} />
       </mesh>
       <lineSegments>
         <bufferGeometry>
           <bufferAttribute attach="attributes-position" args={[ticks, 3]} />
         </bufferGeometry>
-        <lineBasicMaterial color="#6b4a1f" />
+        <lineBasicMaterial color={palette.ink} toneMapped={false} />
       </lineSegments>
       <mesh>
         <boxGeometry args={[0.012, STICK.height + 1e-3, STICK.depth + 1e-3]} />

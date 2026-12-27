@@ -263,8 +263,8 @@ function Position({ rho, theta, phi }: Coordinates) {
           <sphereGeometry args={[0.275, 28, 20]} />
           <meshStandardMaterial
             color={palette.orange}
-            emissive="#a52a00"
-            emissiveIntensity={0.35}
+            emissive={palette.orange}
+            emissiveIntensity={0.35 * palette.brightness}
             transparent
             depthTest={false}
           />

@@ -3,7 +3,7 @@
 /** The arch of Example 12.11 in Rapier, on a tray that accelerates to the left. */
 
 import { useScenePalette } from "./use-scene-palette"
-import { useRef } from "react"
+import { useMemo, useRef } from "react"
 import {
   ConvexHullCollider,
   CuboidCollider,
@@ -13,7 +13,7 @@ import {
   type RapierRigidBody,
 } from "@react-three/rapier"
 import {
-  DataTexture,
+  Color,
   ExtrudeGeometry,
   RepeatWrapping,
   Shape,
@@ -39,17 +39,37 @@ const LOST = 0.02
 
 /** Width of the striped ground, in metres. A light and a dark stripe take 20 cm. */
 const ROAD = 18
-const stripes = new DataTexture(
-  new Uint8Array([221, 231, 239, 255, 184, 202, 216, 255]),
-  2,
-  1
-)
-stripes.colorSpace = SRGBColorSpace
-stripes.wrapS = RepeatWrapping
-stripes.repeat.x = ROAD / 0.2
-stripes.needsUpdate = true
 
-const COLORS = ["#c98a4b", "#c98a4b", "#e3b34f"]
+function StripedGround() {
+  const palette = useScenePalette()
+  // The pattern moves past the tray in 20 cm periods, even after a colour change.
+  const stripes = useMemo(() => {
+    const bytes = new Uint8Array(8)
+    const pixels = new DataView(bytes.buffer)
+    pixels.setUint32(0, new Color(palette["blue-soft"]).getHex() * 256 + 255)
+    pixels.setUint32(4, new Color(palette.grid).getHex() * 256 + 255)
+    return bytes
+  }, [palette])
+  return (
+    <mesh
+      receiveShadow
+      rotation={[-Math.PI / 2, 0, 0]}
+      position={[0, -TRAY.above + 1e-3, 0]}
+    >
+      <planeGeometry args={[ROAD, ROAD]} />
+      <meshStandardMaterial>
+        <dataTexture
+          attach="map"
+          args={[stripes, 2, 1]}
+          colorSpace={SRGBColorSpace}
+          wrapS={RepeatWrapping}
+          repeat-x={ROAD / 0.2}
+          needsUpdate
+        />
+      </meshStandardMaterial>
+    </mesh>
+  )
+}
 
 /** Shape of each stone about its centre of mass. */
 const STONES = ARCH.map(({ corners, center }) => {
@@ -151,7 +171,10 @@ export function ArchBodies({
             friction={mu}
           />
           <mesh castShadow receiveShadow geometry={geometry}>
-            <meshStandardMaterial color={COLORS[i]} roughness={0.85} />
+            <meshStandardMaterial
+              color={i === 2 ? palette.yellow : palette.orange}
+              roughness={0.85}
+            />
           </mesh>
         </RigidBody>
       ))}
@@ -167,14 +190,7 @@ export function ArchBodies({
         </mesh>
       </RigidBody>
       <Floor y={-TRAY.above} half={ROAD / 2} friction={0.5} />
-      <mesh
-        receiveShadow
-        rotation={[-Math.PI / 2, 0, 0]}
-        position={[0, -TRAY.above + 1e-3, 0]}
-      >
-        <planeGeometry args={[ROAD, ROAD]} />
-        <meshStandardMaterial map={stripes} />
-      </mesh>
+      <StripedGround />
     </>
   )
 }

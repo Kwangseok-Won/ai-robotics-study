@@ -53,7 +53,7 @@ import { svgCircle, svgNum, svgPoints } from "./svg-number"
 import { EarthPosition, TwinPanel, type Mount } from "./twin-panel"
 import styles from "./robot-digital-twin.module.css"
 
-const experiments = {
+export const experiments = {
   "linear-algebra": linearExperiment,
   "linear-basics": linearExperiment,
   "ode-systems": odeSystemsExperiment,

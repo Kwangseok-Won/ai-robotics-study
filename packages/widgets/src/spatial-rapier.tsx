@@ -86,8 +86,8 @@ export function Probe({
           <sphereGeometry args={[0.065, 24, 16]} />
           <meshStandardMaterial
             color={palette.orange}
-            emissive="#ba4a00"
-            emissiveIntensity={0.3}
+            emissive={palette.orange}
+            emissiveIntensity={0.15}
           />
         </mesh>
         <mesh>
@@ -156,8 +156,15 @@ export default function SpatialRapier({
             camera={{ fov: 43, near: 0.01, far: 40 }}
           >
             <color attach="background" args={[palette.bg]} />
-            <hemisphereLight args={["#ffffff", "#aec4d5", 1.85]} />
-            <directionalLight position={[3, 6, 4]} intensity={2.25} />
+            <hemisphereLight
+              color="white"
+              groundColor="#aec4d5"
+              intensity={1.85 * palette.brightness}
+            />
+            <directionalLight
+              position={[3, 6, 4]}
+              intensity={2.25 * palette.brightness}
+            />
             <OrbitCamera
               command={command}
               label={label}

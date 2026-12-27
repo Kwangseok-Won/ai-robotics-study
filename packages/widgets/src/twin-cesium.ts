@@ -26,32 +26,53 @@ import type {
 
 declare const Cesium: typeof import("cesium")
 
+// Keep the Natural Earth hues. At 100% use the same night-time intensity
+// as the lesson's photos, then allow the full range of the brightness slider.
+export function globeBrightness({ bg, brightness }: ScenePalette) {
+  const [red, green, blue] = [1, 3, 5].map((i) =>
+    Number.parseInt(bg.slice(i, i + 2), 16)
+  )
+  const dark = 0.2126 * red + 0.7152 * green + 0.0722 * blue < 128
+  return brightness * (dark ? 0.8 : 1)
+}
+
 // The chassis faces +X. All parts share one rigid transform and draw call.
-function makeRover() {
+export function makeRover(recolor: Site["recolor"]) {
   const { Cartesian3: V, Matrix4, PerInstanceColorAppearance } = Cesium
-  function box(center: Cartesian3, size: Cartesian3, color: string) {
+  function box(
+    center: Cartesian3,
+    size: Cartesian3,
+    role: Exclude<keyof ScenePalette, "brightness">
+  ) {
+    const color = new Cesium.ColorGeometryInstanceAttribute()
+    const id = recolor.length
+    recolor.push((palette) => {
+      const bytes = Cesium.ColorGeometryInstanceAttribute.toValue(
+        Cesium.Color.fromCssColorString(palette[role])
+      )
+      // Cesium releases the source geometries after the first draw.
+      if (rover.ready) rover.getGeometryInstanceAttributes(id).color = bytes
+      else color.value = bytes
+    })
     return new Cesium.GeometryInstance({
       geometry: Cesium.BoxGeometry.fromDimensions({
         dimensions: size,
         vertexFormat: PerInstanceColorAppearance.FLAT_VERTEX_FORMAT,
       }),
       modelMatrix: Matrix4.fromTranslation(center),
-      attributes: {
-        color: Cesium.ColorGeometryInstanceAttribute.fromColor(
-          Cesium.Color.fromCssColorString(color)
-        ),
-      },
+      id,
+      attributes: { color },
     })
   }
-  return new Cesium.Primitive({
+  const rover = new Cesium.Primitive({
     geometryInstances: [
-      box(new V(0, 0, 0.65), new V(3.15, 1.78, 0.8), "#f38a19"),
-      box(new V(0, 0, 1.16), new V(3.08, 2.38, 0.3), "#ffb733"),
-      box(new V(0.72, 0, 1.35), new V(0.5, 1.55, 0.15), "#15283a"),
-      box(new V(-0.72, 0, 1.58), new V(0.89, 0.89, 0.54), "#ffffff"),
+      box(new V(0, 0, 0.65), new V(3.15, 1.78, 0.8), "orange"),
+      box(new V(0, 0, 1.16), new V(3.08, 2.38, 0.3), "yellow"),
+      box(new V(0.72, 0, 1.35), new V(0.5, 1.55, 0.15), "ink"),
+      box(new V(-0.72, 0, 1.58), new V(0.89, 0.89, 0.54), "cyan"),
       ...[-1, 1].flatMap((x) =>
         [-1, 1].map((y) =>
-          box(new V(x, y * 1.1, 0.5), new V(1, 0.45, 1), "#7f94aa")
+          box(new V(x, y * 1.1, 0.5), new V(1, 0.45, 1), "muted")
         )
       ),
     ],
@@ -63,6 +84,7 @@ function makeRover() {
     asynchronous: false,
     allowPicking: false,
   })
+  return rover
 }
 
 function line(
@@ -189,7 +211,7 @@ function drawRover(site: Site) {
   labels.add({ ...labelStyle, text: "10초", position: new V(26.5, 20) })
   labels.add({ ...labelStyle, text: "20초", position: new V(0, 45) })
   labels.add({ ...labelStyle, text: "30초", position: new V(-26.5, 20) })
-  const rover = yard.add(makeRover())
+  const rover = yard.add(makeRover(site.recolor))
   const arrow = yard.add(new Cesium.PolylineCollection())
   const tip = new V(7, 0, 1)
   fixedLine(site, arrow, [new V(2, 0, 1), tip], 3, "orange")
@@ -458,7 +480,6 @@ function createSite<F extends Diagram | TwinFrame>(
     marker.add({
       position: origin,
       pixelSize: 13,
-      color: Color.ORANGE,
       outlineWidth: 3,
       outlineColor: scene.backgroundColor,
     })
@@ -481,7 +502,7 @@ function createSite<F extends Diagram | TwinFrame>(
             credit: "Natural Earth",
           })
         )
-        widget.imageryLayers.get(0).brightness = scenePalette().brightness
+        widget.imageryLayers.get(0).brightness = globeBrightness(scenePalette())
       }
       const { home } = site
       yard.show = !show
@@ -514,7 +535,7 @@ function createSite<F extends Diagram | TwinFrame>(
       marker.get(0).color = Color.fromCssColorString(p.orange)
       marker.get(0).outlineColor = scene.backgroundColor
       if (widget.imageryLayers.length)
-        widget.imageryLayers.get(0).brightness = p.brightness
+        widget.imageryLayers.get(0).brightness = globeBrightness(p)
       update(latest)
       scene.requestRender()
     }
