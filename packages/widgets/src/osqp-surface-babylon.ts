@@ -1,10 +1,11 @@
 import type { ArcRotateCamera } from "@babylonjs/core/Cameras/arcRotateCamera"
 import { StandardMaterial } from "@babylonjs/core/Materials/standardMaterial"
 import { DynamicTexture } from "@babylonjs/core/Materials/Textures/dynamicTexture"
-import { Color3, Color4 } from "@babylonjs/core/Maths/math.color"
+import { Color3 } from "@babylonjs/core/Maths/math.color"
 import { Matrix, Vector3 } from "@babylonjs/core/Maths/math.vector"
 import { Viewport } from "@babylonjs/core/Maths/math.viewport"
 import { Mesh } from "@babylonjs/core/Meshes/mesh"
+import type { ScenePalette } from "./scene-palette"
 import type { Scene } from "@babylonjs/core/scene"
 import {
   beta,
@@ -22,7 +23,6 @@ export function buildCostSurface(
   camera: ArcRotateCamera,
   labels: HTMLElement
 ) {
-  scene.clearColor = new Color4(0.95, 0.97, 0.99, 1)
   const mesh = new Mesh("Joint cost", scene)
   const { positions, indices, uvs } = surfaceGrid(1)
   mesh.setVerticesData("position", positions)
@@ -38,6 +38,8 @@ export function buildCostSurface(
   const world = Matrix.Identity()
   const rect = new Viewport(0, 0, 1, 1)
   let state: SurfaceFrame
+  let palette: ScenePalette
+  let dirty = true
   scene.onAfterRenderObservable.add(() => {
     positionLabels(labels, state, (pair) => {
       const p = Vector3.Project(
@@ -55,10 +57,24 @@ export function buildCostSurface(
     minZoom: 0.55,
     focus: () => new Vector3(...vertex(state.current, 1)),
     maxBeta: 1.32,
+    setPalette(next: ScenePalette) {
+      palette = next
+      dirty = true
+    },
     update(frame: SurfaceFrame) {
-      if (!state || state.limit !== frame.limit || state.hard !== frame.hard) {
-        paintSurface(texture.getContext() as CanvasRenderingContext2D, frame)
+      if (
+        dirty ||
+        !state ||
+        state.limit !== frame.limit ||
+        state.hard !== frame.hard
+      ) {
+        paintSurface(
+          texture.getContext() as CanvasRenderingContext2D,
+          frame,
+          palette
+        )
         texture.update()
+        dirty = false
       }
       state = frame
     },

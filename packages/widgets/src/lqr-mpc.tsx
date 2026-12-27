@@ -228,8 +228,8 @@ export function LqrMpc() {
       <style jsx>{`
         .control {
           --line: color-mix(in srgb, currentColor 22%, transparent);
-          --a: #854014;
-          --b: #006969;
+          --a: var(--study-orange);
+          --b: var(--study-cyan);
           --wash: color-mix(in srgb, var(--b) 8%, transparent);
           padding: clamp(10px, 2.5vw, 20px);
           margin: 1.25rem 0;
@@ -238,11 +238,6 @@ export function LqrMpc() {
           font-size: 0.94rem;
           line-height: 1.55;
           font-variant-numeric: tabular-nums;
-        }
-        :global(.dark) .control,
-        :global([data-theme="dark"]) .control {
-          --a: #ffbb7d;
-          --b: #5ee1d1;
         }
         figcaption {
           font-weight: 700;

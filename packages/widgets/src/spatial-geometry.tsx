@@ -12,7 +12,9 @@ import {
   SRGBColorSpace,
   Vector3,
 } from "three"
-import type { Diagram, Point, Tone } from "./spatial-types"
+import { useScenePalette } from "./use-scene-palette"
+import { diagramColors, type ScenePalette } from "./scene-palette"
+import type { Diagram, Point } from "./spatial-types"
 
 /** East, north, up in metres to a right-handed Three.js scene with unit radius. */
 export function scenePoint(
@@ -25,17 +27,6 @@ export function scenePoint(
     (center[1] - north) / radius,
   ]
 }
-
-const colors = {
-  teal: new Color("#007f80"),
-  blue: new Color("#3268b7"),
-  red: new Color("#c94242"),
-  slate: new Color("#526a83"),
-  violet: new Color("#8151bd"),
-  amber: new Color("#ffad13"),
-  ink: new Color("#142f49"),
-  ice: new Color("#dcf7ff"),
-} satisfies Record<Tone | "ink" | "ice", Color>
 
 const shapes = {
   rod: <cylinderGeometry args={[0.5, 0.5, 1, 12]} />,
@@ -82,7 +73,18 @@ function Batch({ shape, parts }: { shape: Shape; parts: Part[] }) {
   )
 }
 
-function buildParts(diagram: Diagram) {
+function buildParts(diagram: Diagram, palette: ScenePalette) {
+  const tones = diagramColors(palette)
+  const colors = {
+    teal: new Color(tones.teal),
+    blue: new Color(tones.blue),
+    red: new Color(tones.red),
+    slate: new Color(tones.slate),
+    violet: new Color(tones.violet),
+    amber: new Color(tones.amber),
+    ink: new Color(tones.ink),
+    ice: new Color(tones.ice),
+  }
   const point = (p: Point) => new Vector3(...scenePoint(p, diagram))
   const batches: Record<Shape, Part[]> = {
     rod: [],
@@ -230,24 +232,25 @@ function buildParts(diagram: Diagram) {
 
 // Axis labels face the reader when the camera orbits the workshop.
 function Direction({ name }: { name: "E" | "N" }) {
+  const palette = useScenePalette()
   const image = useMemo(() => {
     const canvas = document.createElement("canvas")
     canvas.width = canvas.height = 96
     const ctx = canvas.getContext("2d")!
     ctx.beginPath()
     ctx.arc(48, 48, 44, 0, 2 * Math.PI)
-    ctx.fillStyle = "#f8fcff"
+    ctx.fillStyle = palette.bg
     ctx.fill()
-    ctx.strokeStyle = "#95b1c8"
+    ctx.strokeStyle = palette.line
     ctx.lineWidth = 4
     ctx.stroke()
-    ctx.fillStyle = "#183f5b"
+    ctx.fillStyle = palette.ink
     ctx.font = "bold 60px sans-serif"
     ctx.textAlign = "center"
     ctx.textBaseline = "middle"
     ctx.fillText(name, 48, 51)
     return canvas
-  }, [name])
+  }, [name, palette])
   return (
     <sprite
       position={name === "E" ? [0.96, 0.035, 0] : [0, 0.035, -0.96]}
@@ -266,6 +269,7 @@ function Direction({ name }: { name: "E" | "N" }) {
 
 // Keep the ground transparent for lessons with negative elevations.
 function Workshop({ floor }: { floor: number }) {
+  const palette = useScenePalette()
   const image = useMemo(() => {
     if (typeof document === "undefined") return null
     const canvas = document.createElement("canvas")
@@ -274,8 +278,8 @@ function Workshop({ floor }: { floor: number }) {
     if (!ctx) return null
     ctx.translate(512, 512)
     const fade = ctx.createRadialGradient(0, 0, 180, 0, 0, 500)
-    fade.addColorStop(0, "rgba(76,111,139,0.4)")
-    fade.addColorStop(1, "rgba(76,111,139,0)")
+    fade.addColorStop(0, "rgba(255,255,255,0.4)")
+    fade.addColorStop(1, "rgba(255,255,255,0)")
     ctx.fillStyle = fade
     // A grid interval equals a quarter of the diagram radius.
     for (let i = -7; i <= 7; i++) {
@@ -287,7 +291,10 @@ function Workshop({ floor }: { floor: number }) {
   }, [])
   if (!image)
     return (
-      <gridHelper args={[3.5, 14, "#849eb5", "#b4cbdc"]} position-y={floor} />
+      <gridHelper
+        args={[3.5, 14, palette.line, palette.grid]}
+        position-y={floor}
+      />
     )
   return (
     <group position-y={floor}>
@@ -296,6 +303,7 @@ function Workshop({ floor }: { floor: number }) {
       <mesh rotation-x={-Math.PI / 2}>
         <planeGeometry args={[4, 4]} />
         <meshBasicMaterial
+          color={palette.muted}
           transparent
           depthWrite={false}
           side={DoubleSide}
@@ -314,7 +322,11 @@ function Workshop({ floor }: { floor: number }) {
 
 /** The focus marker belongs to the Rapier body and moves independently. */
 export function SpatialGeometry({ diagram }: { diagram: Diagram }) {
-  const batches = useMemo(() => buildParts(diagram), [diagram])
+  const palette = useScenePalette()
+  const batches = useMemo(
+    () => buildParts(diagram, palette),
+    [diagram, palette]
+  )
   return (
     <>
       <Workshop floor={-diagram.center[2] / diagram.radius} />

@@ -72,15 +72,19 @@ export function TrigCircleLab() {
           margin: "auto",
         }}
       >
-        <rect width="326" height="326" rx="14" fill="#f5f9fc" />
-        <circle {...svgCircle(origin, 122)} fill="#ebf1f7" stroke="#cddbe9" />
+        <rect width="326" height="326" rx="14" fill="var(--study-panel)" />
+        <circle
+          {...svgCircle(origin, 122)}
+          fill="var(--study-panel)"
+          stroke="var(--study-grid)"
+        />
         <circle
           {...svgCircle(origin, 61)}
-          fill="#fff"
-          stroke="#8276be"
+          fill="var(--study-bg)"
+          stroke="var(--study-violet)"
           strokeWidth="1.5"
         />
-        <g textAnchor="middle" fill="#5a6e84" fontSize={14}>
+        <g textAnchor="middle" fill="var(--study-muted)" fontSize={14}>
           <text x="270" y="42">
             Ⅰ
           </text>
@@ -100,7 +104,7 @@ export function TrigCircleLab() {
             +y
           </text>
         </g>
-        <g stroke="#71859a">
+        <g stroke="var(--study-line)">
           <line {...svgLine(xy(-2.35, 0), xy(2.35, 0))} />
           <line {...svgLine(xy(0, -2.35), xy(0, 2.35))} />
           {[-2, -1, 1, 2].map((i) => (
@@ -112,32 +116,40 @@ export function TrigCircleLab() {
         </g>
         <polygon
           points={svgPoints([origin, foot, tip])}
-          fill="#69bbce"
+          fill="var(--study-cyan)"
           fillOpacity="0.18"
         />
         {atThirty && (
           <polygon
             points={svgPoints([origin, unit, mirror])}
-            stroke="#716396"
+            stroke="var(--study-line)"
             strokeDasharray="4 3"
             strokeWidth="1.5"
-            fill="#9584cc"
+            fill="var(--study-violet)"
             fillOpacity=".13"
           />
         )}
         <line
           {...svgLine(origin, unit)}
-          stroke="#6954aa"
+          stroke="var(--study-violet)"
           strokeDasharray="4 3"
         />
         <polyline
           points={svgPoints(arc.slice(0, 1 + degrees / 3))}
           strokeWidth={4}
-          stroke="#7953bd"
+          stroke="var(--study-violet)"
           fill="none"
         />
-        <line {...svgLine(origin, foot)} stroke="#185ca8" strokeWidth={5} />
-        <line {...svgLine(foot, tip)} stroke="#c05109" strokeWidth={5} />
+        <line
+          {...svgLine(origin, foot)}
+          stroke="var(--study-blue)"
+          strokeWidth={5}
+        />
+        <line
+          {...svgLine(foot, tip)}
+          stroke="var(--study-orange)"
+          strokeWidth={5}
+        />
         {sx !== 0 && sy !== 0 && (
           <polyline
             points={svgPoints([
@@ -145,25 +157,29 @@ export function TrigCircleLab() {
               xy(q.x - 0.1 * sx, 0.1 * sy),
               xy(q.x, 0.1 * sy),
             ])}
-            stroke="#374a62"
+            stroke="var(--study-muted)"
             fill="none"
           />
         )}
         <line
           {...svgLine(origin, tip)}
-          stroke="#112746"
+          stroke="var(--study-ink)"
           strokeWidth={sx && sy ? 4 : 2}
           strokeLinecap="round"
         />
-        <circle {...svgCircle(origin, 4.5)} fill="#112746" />
-        <circle {...svgCircle(unit, 4)} fill="#7953bd" stroke="#fff" />
+        <circle {...svgCircle(origin, 4.5)} fill="var(--study-ink)" />
+        <circle
+          {...svgCircle(unit, 4)}
+          fill="var(--study-violet)"
+          stroke="var(--study-bg)"
+        />
         <circle
           {...svgCircle(tip, 7)}
           fill="none"
-          stroke="#00806b"
+          stroke="var(--study-cyan)"
           strokeWidth="3"
         />
-        <g fontSize={13} fill="#51667f">
+        <g fontSize={13} fill="var(--study-muted)">
           <text x={12} y={315}>
             한 칸 1 m
           </text>

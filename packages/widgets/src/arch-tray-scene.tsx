@@ -2,6 +2,7 @@
 
 /** The arch of Example 12.11 in Rapier, on a tray that accelerates to the left. */
 
+import { useScenePalette } from "./use-scene-palette"
 import { useRef } from "react"
 import {
   ConvexHullCollider,
@@ -96,6 +97,7 @@ export function ArchBodies({
   tray: React.RefObject<RapierRigidBody | null>
   onStep: (sample: ArchSample) => void
 }) {
+  const palette = useScenePalette()
   const stones = useRef<(RapierRigidBody | null)[]>([])
   const step = useRef(0)
   const speed = useRef(0)
@@ -161,7 +163,7 @@ export function ArchBodies({
         />
         <mesh castShadow receiveShadow position={[0, -TRAY.height / 2, 0]}>
           <boxGeometry args={[2 * TRAY.half, TRAY.height, TRAY.depth]} />
-          <meshStandardMaterial color="#41617d" roughness={0.6} />
+          <meshStandardMaterial color={palette.muted} roughness={0.6} />
         </mesh>
       </RigidBody>
       <Floor y={-TRAY.above} half={ROAD / 2} friction={0.5} />

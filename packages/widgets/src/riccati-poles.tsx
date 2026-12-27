@@ -122,9 +122,9 @@ export function RiccatiPoles() {
       </dl>
       <style jsx>{`
         section {
-          --ink: #165e9f;
-          --ring: #b54607;
-          --active: #fff;
+          --ink: var(--study-ink);
+          --ring: var(--study-orange);
+          --active: var(--study-cyan);
           --edge: color-mix(in srgb, currentColor 23%, transparent);
           margin: 1.25rem 0;
           padding: 1rem;
@@ -133,12 +133,6 @@ export function RiccatiPoles() {
           font-variant-numeric: tabular-nums;
           line-height: 1.5;
           word-break: keep-all;
-        }
-        :global(.dark) section,
-        :global([data-theme="dark"]) section {
-          --ink: #89c8ff;
-          --ring: #ffad75;
-          --active: #122f4b;
         }
         div[role="group"] {
           display: flex;

@@ -1425,7 +1425,7 @@ export const figures = {
       name: "CC BY-SA 3.0",
       href: "https://creativecommons.org/licenses/by-sa/3.0/",
     },
-    note: "원본 SVG의 내용을 그대로 사용했습니다. 각도 기호 φ는 본문의 θ와 같습니다.",
+    note: "화면 설정에 맞춰 SVG의 색상만 조정했습니다. 같은 CC BY-SA 3.0을 적용합니다. 각도 기호 φ는 본문의 θ와 같습니다.",
     panels: [
       {
         image: wikiPolar,

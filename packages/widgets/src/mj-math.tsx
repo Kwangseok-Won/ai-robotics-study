@@ -10,9 +10,9 @@ import { useMjModel } from "./mj-shared"
 import { formatValue } from "./sample-data"
 import { svgLine, svgNum, svgPoints } from "./svg-number"
 
-const ink = "#214263"
-const blue = "#125cb1"
-const rust = "#af400b"
+const ink = "var(--study-ink)"
+const blue = "var(--study-blue)"
+const rust = "var(--study-orange)"
 const velocityColumns = [
   { label: "joint 2", unit: "°", digits: 0 },
   { label: "det J", digits: 4 },
@@ -64,7 +64,7 @@ function BasisVelocities({ mj }: { mj: MainModule }) {
         role="img"
         aria-label={`월드 좌표계에서 잰 두 속도 ${vector(a)}, ${vector(b)} m/s. 평행사변형의 넓이는 ${formatValue(Math.abs(det), 4)}입니다.`}
       >
-        <g stroke="#d6e3ef">
+        <g stroke="var(--study-grid)">
           {[-2, -1, 1].map((x) => (
             <line key={x} {...svgLine(plot([x, -0.9]), plot([x, 2.6]))} />
           ))}
@@ -72,7 +72,7 @@ function BasisVelocities({ mj }: { mj: MainModule }) {
             <line key={y} {...svgLine(plot([-2.5, y]), plot([1.45, y]))} />
           ))}
         </g>
-        <path d="M25 227 H327 M216 20 V294" stroke="#69849d" />
+        <path d="M25 227 H327 M216 20 V294" stroke="var(--study-line)" />
         <g fill={ink} fontSize="14">
           <text x="16" y="22">
             속도 (m/s)
@@ -96,13 +96,13 @@ function BasisVelocities({ mj }: { mj: MainModule }) {
         </g>
         <polygon
           points={svgPoints([origin, plot(a), sum, plot(b)])}
-          fill="#97ddd4"
+          fill="var(--study-green-soft)"
           fillOpacity=".5"
         />
         <polyline
           points={svgPoints([plot(a), sum, plot(b)])}
           fill="none"
-          stroke="#207769"
+          stroke="var(--study-green)"
           strokeDasharray="5 4"
           strokeWidth="2"
         />
@@ -194,7 +194,7 @@ function Occupancy({ mj }: { mj: MainModule }) {
           y="22"
           width="48"
           height="96"
-          fill={box ? "#ffdaac" : "#edf5fd"}
+          fill={box ? "var(--study-orange-soft)" : "var(--study-panel)"}
           stroke={box ? rust : ink}
           strokeWidth="2"
           strokeDasharray={box ? undefined : "4 4"}
@@ -219,7 +219,14 @@ function Occupancy({ mj }: { mj: MainModule }) {
             1.5 m부터 2 m까지
           </text>
         </g>
-        <rect x="20" y="153" width="300" height="15" rx="3" fill="#d7e3f1" />
+        <rect
+          x="20"
+          y="153"
+          width="300"
+          height="15"
+          rx="3"
+          fill="var(--study-grid)"
+        />
         <rect
           x="20"
           y="153"

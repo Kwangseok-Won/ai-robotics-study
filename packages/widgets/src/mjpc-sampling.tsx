@@ -18,9 +18,9 @@ import { svgPoints, svgNum } from "./svg-number"
 
 type Round = ReturnType<typeof runParticle>[number]
 const time = (i: number) => (i * dt).toFixed(1)
-const teal = "#007562"
-const navy = "#173350"
-const orange = "#a9470b"
+const teal = "var(--study-green)"
+const ink = "var(--study-ink)"
+const orange = "var(--study-orange)"
 
 function Predictions({ frame }: { frame: Round }) {
   const { state, best, candidates } = frame
@@ -39,7 +39,7 @@ function Predictions({ frame }: { frame: Round }) {
       role="img"
       aria-label={`현재 위치 ${formatValue(state.x)} m에서 출발한 후보 ${candidates.length}개. 선택한 ${best.index}번의 첫 구간 뒤에는 ${formatValue(first.x)} m입니다.`}
     >
-      <g fontSize="13" fill={navy}>
+      <g fontSize="13" fill={ink}>
         <text x="12" y="22" fontWeight="700">
           위치 (m)
         </text>
@@ -59,10 +59,22 @@ function Predictions({ frame }: { frame: Round }) {
         <text x="240" y="22">
           기준 0번
         </text>
-        <rect x="50" y="39" width="52" height="165" fill="#def5ef" />
+        <rect
+          x="50"
+          y="39"
+          width="52"
+          height="165"
+          fill="var(--study-green-soft)"
+        />
         {[low, (low + high) / 2, high].map((x) => (
           <g key={x}>
-            <line x1="50" x2="310" y1={y(x)} y2={y(x)} stroke="#cbdae7" />
+            <line
+              x1="50"
+              x2="310"
+              y1={y(x)}
+              y2={y(x)}
+              stroke="var(--study-grid)"
+            />
             <text x="44" y={y(x) + 4} textAnchor="end">
               {formatValue(x, 2)}
             </text>
@@ -75,7 +87,7 @@ function Predictions({ frame }: { frame: Round }) {
               x2={px(i)}
               y1="39"
               y2="204"
-              stroke="#c7d6e0"
+              stroke="var(--study-grid)"
               strokeDasharray="3 4"
             />
             <text x={px(i)} y="222" textAnchor="middle">
@@ -88,7 +100,7 @@ function Predictions({ frame }: { frame: Round }) {
             key={c.index}
             points={path(c)}
             fill="none"
-            stroke="#71879e"
+            stroke="var(--study-muted)"
             opacity=".45"
             strokeWidth="1.25"
           />
@@ -98,7 +110,7 @@ function Predictions({ frame }: { frame: Round }) {
           x2="310"
           y1={y(goal)}
           y2={y(goal)}
-          stroke="#6d45aa"
+          stroke="var(--study-violet)"
           strokeWidth="1.6"
           strokeDasharray="3 3"
         />
@@ -116,14 +128,14 @@ function Predictions({ frame }: { frame: Round }) {
           strokeWidth="3"
           strokeLinejoin="round"
         />
-        <circle cx="50" cy={y(state.x)} r="5" fill={navy} />
+        <circle cx="50" cy={y(state.x)} r="5" fill={ink} />
         {best.steps.map((s, i) => (
           <circle
             key={i}
             cx={px(i + 1)}
             cy={y(s.x)}
             r={i === 0 ? 5 : 3.5}
-            fill={i === 0 ? teal : "white"}
+            fill={i === 0 ? teal : "var(--study-bg)"}
             stroke={teal}
             strokeWidth="2"
           />
@@ -139,14 +151,14 @@ function Predictions({ frame }: { frame: Round }) {
           x2="75"
           y1="265"
           y2="265"
-          stroke="#6d45aa"
+          stroke="var(--study-violet)"
           strokeWidth="2"
           strokeDasharray="3 3"
         />
-        <text x="81" y="270" fill="#6d45aa">
+        <text x="81" y="270" fill="var(--study-violet)">
           목표 {goal} m
         </text>
-        <text x="310" y="270" textAnchor="end" fill="#435d76">
+        <text x="310" y="270" textAnchor="end" fill="var(--study-muted)">
           회색은 다른 후보
         </text>
       </g>

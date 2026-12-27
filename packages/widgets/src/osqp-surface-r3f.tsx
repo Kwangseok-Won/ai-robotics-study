@@ -3,6 +3,7 @@
 import { useEffect, useMemo, type RefObject } from "react"
 import { Canvas, useFrame, useThree } from "@react-three/fiber"
 import { CanvasTexture, DoubleSide, SRGBColorSpace, Vector3 } from "three"
+import { useScenePalette } from "./use-scene-palette"
 import { OrbitCamera } from "./orbit-camera"
 import type { CameraAction } from "./camera-key"
 import {
@@ -23,6 +24,7 @@ type Props = {
 }
 
 function Bowl({ frame, labels, command }: Props) {
+  const palette = useScenePalette()
   const { camera, invalidate, size } = useThree()
   const graph = useMemo(() => {
     const { positions, indices, uvs } = surfaceGrid(-1)
@@ -42,10 +44,14 @@ function Bowl({ frame, labels, command }: Props) {
     invalidate()
   }, [frame, invalidate])
   useEffect(() => {
-    paintSurface(graph.texture.image.getContext("2d")!, { limit, hard })
+    paintSurface(
+      graph.texture.image.getContext("2d")!,
+      { limit, hard },
+      palette
+    )
     graph.texture.needsUpdate = true
     invalidate()
-  }, [limit, hard, graph, invalidate])
+  }, [limit, hard, graph, invalidate, palette])
   useEffect(() => () => graph.texture.dispose(), [graph])
   useFrame(() => {
     if (!labels.current) return

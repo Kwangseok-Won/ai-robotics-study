@@ -1,30 +1,9 @@
-/*
- * Robot vision widgets (pinhole camera, epipolar geometry). The root element also
- * carries .root from exp-widgets.module.css for the shared layout, controls, readouts
- * and background, so this .root sets no background of its own. Colours are variables
- * on .root here; dark themes override them on `:global(.dark) .root` (Next.js,
- * next-themes) and `:global([data-theme="dark"]) .root` (Docusaurus), as the comment
- * at the top of exp-widgets.module.css describes.
- *
- * Camera 1 and the point use the Tailwind 700 shades in the light theme: in the
- * pinhole camera's top view they are drawn over the floor area (.floor) and the
- * cube's footprint (.cubeFloor), and with the 600 shades and stronger tints they fell
- * below 3:1 there at low brightness. packages/display/test/contrast.test.ts checks
- * these layers (DRAWN_OVER) at every brightness of both themes.
- */
+/* Semantic colours track the lesson palette in both site shells. */
 .root {
-  --vis-cam1: #1d4ed8;
-  --vis-cam2: #c2410c;
-  --vis-point: #b91c1c;
-  --vis-epi: #9333ea;
-}
-
-:global(.dark) .root,
-:global([data-theme="dark"]) .root {
-  --vis-cam1: #60a5fa;
-  --vis-cam2: #fb923c;
-  --vis-point: #f87171;
-  --vis-epi: #c084fc;
+  --vis-cam1: var(--study-blue);
+  --vis-cam2: var(--study-orange);
+  --vis-point: var(--study-red);
+  --vis-epi: var(--study-violet);
 }
 
 .views {
@@ -230,7 +209,8 @@
 }
 
 .select option {
-  color: initial;
+  color: var(--study-ink);
+  background: var(--study-bg);
 }
 
 .note {

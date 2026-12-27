@@ -68,19 +68,22 @@ function Plan({
           <rect x="40" y="24" width="264" height="264" />
         </clipPath>
       </defs>
-      <rect width="344" height="330" rx="12" fill="#f4f8fc" />
-      <rect x="40" y="24" width="264" height="264" fill="white" />
+      <rect width="344" height="330" rx="12" fill="var(--study-panel)" />
+      <rect x="40" y="24" width="264" height="264" fill="var(--study-bg)" />
       <rect
         x={304 - side}
         y="24"
         width={side}
         height={side}
-        fill={hard ? "#edf2f7" : "#ccf1e8"}
+        fill={hard ? "var(--study-blue-soft)" : "var(--study-green-soft)"}
       />
-      <g fontSize="12.5" fill="#253953" textAnchor="middle">
+      <g fontSize="12.5" fill="var(--study-ink)" textAnchor="middle">
         {ticks.map((t) => (
           <g key={t}>
-            <path stroke="#cedae5" d={`M${xPos(t)} 24v264M40 ${yPos(t)}h264`} />
+            <path
+              stroke="var(--study-blue-soft)"
+              d={`M${xPos(t)} 24v264M40 ${yPos(t)}h264`}
+            />
             <text x={xPos(t)} y="306">
               {t}
             </text>
@@ -101,7 +104,7 @@ function Plan({
           <polyline
             key={level}
             points={contour(level)}
-            stroke="#7592b3"
+            stroke="var(--study-line)"
             strokeWidth="1.25"
           />
         ))}
@@ -109,7 +112,7 @@ function Plan({
       <path
         d={`M${304 - side} 24v${side}h${side}`}
         fill="none"
-        stroke={hard ? "#526679" : "#04766d"}
+        stroke={hard ? "var(--study-muted)" : "var(--study-green)"}
         strokeWidth="2"
       />
       {hard && (
@@ -118,7 +121,7 @@ function Plan({
           y1="112"
           x2="216"
           y2="288"
-          stroke="#a63626"
+          stroke="var(--study-red)"
           strokeDasharray="5 4"
           strokeWidth="2"
         />
@@ -129,7 +132,7 @@ function Plan({
           y1={yPos(limit - 4)}
           x2={xPos(limit - 4)}
           y2={24 + side}
-          stroke="#038876"
+          stroke="var(--study-cyan)"
           strokeWidth="6"
           strokeLinecap="round"
         />
@@ -137,7 +140,7 @@ function Plan({
       <polyline
         points={svgPoints(trace.slice(0, step + 1).map((row) => point(row.x)))}
         fill="none"
-        stroke="#974010"
+        stroke="var(--study-orange)"
         strokeWidth="2"
         strokeDasharray="4 3"
       />
@@ -146,21 +149,21 @@ function Plan({
         y={svgNum(py - 7)}
         width="14"
         height="14"
-        fill="#116873"
-        stroke="white"
+        fill="var(--study-cyan)"
+        stroke="var(--study-bg)"
         strokeWidth="1.5"
       />
       <circle
         {...svgCircle(point(current.x), 4)}
-        fill="#ed790d"
-        stroke="#622600"
+        fill="var(--study-orange)"
+        stroke="var(--study-orange)"
         strokeWidth="1.5"
       />
       {solution && (
         <circle
           {...svgCircle(point(solution), 11)}
           fill="none"
-          stroke="#6f32a6"
+          stroke="var(--study-violet)"
           strokeWidth="3"
         />
       )}

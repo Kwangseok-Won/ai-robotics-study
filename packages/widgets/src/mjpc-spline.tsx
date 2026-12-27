@@ -28,8 +28,8 @@ export function forceAt(time: number) {
 
 const knots = forces.map((u, i) => [x(times[i]!), y(u)] as const)
 const linearPath = svgPoints([...knots, [x(duration), y(forces[last]!)]])
-const teal = "#00685f"
-const orange = "#bd4907"
+const teal = "var(--study-cyan)"
+const orange = "var(--study-orange)"
 
 export function MjpcSpline() {
   const [time, setTime] = useState(0.3)
@@ -55,15 +55,15 @@ export function MjpcSpline() {
         </span>
       </div>
       <svg viewBox="0 0 352 218" role="img" aria-label={reading}>
-        <rect width="352" height="218" rx="10" fill="#fff" />
+        <rect width="352" height="218" rx="10" fill="var(--study-bg)" />
         <rect
           x={x(start)}
           y="27"
           width={svgNum(x(finish) - x(start))}
           height="146"
-          fill="#e1f2f5"
+          fill="var(--study-cyan-soft)"
         />
-        <g fontSize="13" fill="#253953">
+        <g fontSize="13" fill="var(--study-ink)">
           <text x="12" y="18">
             힘 (N)
           </text>
@@ -73,7 +73,7 @@ export function MjpcSpline() {
           </text>
           {times.map((t) => (
             <g key={t}>
-              <path d={`M${x(t)} 27v146`} stroke="#cfdce4" />
+              <path d={`M${x(t)} 27v146`} stroke="var(--study-grid)" />
               <text x={x(t)} y="190" textAnchor="middle">
                 {t.toFixed(1)}
               </text>
@@ -83,7 +83,7 @@ export function MjpcSpline() {
             <g key={u}>
               <path
                 d={`M40 ${y(u)}h288`}
-                stroke={u === 0 ? "#879caf" : "#cfdce4"}
+                stroke={u === 0 ? "var(--study-line)" : "var(--study-grid)"}
               />
               <text x="30" y={y(u) + 4} textAnchor="end">
                 {u}
@@ -109,7 +109,7 @@ export function MjpcSpline() {
                 cx={x(times[k + 1]!)}
                 cy={cy}
                 r="3.5"
-                fill="white"
+                fill="var(--study-bg)"
                 stroke={teal}
                 strokeWidth="2"
               />
@@ -129,13 +129,13 @@ export function MjpcSpline() {
             cx={cx}
             cy={cy}
             r="4.5"
-            stroke="white"
-            fill="#253953"
+            stroke="var(--study-bg)"
+            fill="var(--study-ink)"
           />
         ))}
         <path
           d={`M${x(time)} 27v146`}
-          stroke="#253953"
+          stroke="var(--study-ink)"
           strokeDasharray="3 3"
           strokeWidth="1.5"
         />
@@ -146,7 +146,7 @@ export function MjpcSpline() {
           height="14"
           rx="2"
           fill={teal}
-          stroke="white"
+          stroke="var(--study-bg)"
           strokeWidth="1.5"
         />
         <circle
@@ -154,7 +154,7 @@ export function MjpcSpline() {
           cy={y(linear)}
           r="4.5"
           fill={orange}
-          stroke="white"
+          stroke="var(--study-bg)"
           strokeWidth="1.5"
         />
       </svg>
@@ -208,12 +208,12 @@ export function MjpcSpline() {
         i {
           display: inline-block;
           width: 1.6rem;
-          border-top: 3px solid #00887b;
+          border-top: 3px solid var(--study-cyan);
           vertical-align: middle;
           margin-right: 0.4rem;
         }
         i.dashed {
-          border-top: 3px dashed #db641f;
+          border-top: 3px dashed var(--study-orange);
         }
         svg {
           display: block;

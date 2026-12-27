@@ -26,7 +26,7 @@ function TruckView({ frame, height }: { frame: TableFrame; height: number }) {
       viewBox="0 0 310 196"
       role="img"
       aria-label={`트럭에서 본 탁자. ${fmt(t, 2)}초에 질량중심의 위치는 (${fmt(x, 3)}, ${fmt(z, 3)}) m, 회전각은 ${fmt(angle, 1)}°입니다.`}
-      fill="#19364c"
+      fill="var(--study-ink)"
       fontSize="14"
     >
       <text x="12" y="22">
@@ -35,14 +35,18 @@ function TruckView({ frame, height }: { frame: TableFrame; height: number }) {
       <text x="298" y="22" textAnchor="end">
         {fmt(t, 2)}초
       </text>
-      <path d="M0 164H310" stroke="#526880" strokeWidth="3" />
+      <path d="M0 164H310" stroke="var(--study-muted)" strokeWidth="3" />
       {Array.from({ length: 7 }, (_, i) => {
         const px = svgNum(origin + i * 75)
         if (px < 21 || px > 289) return null
         return (
           <g key={i} transform={`translate(${px} 164)`}>
-            <path d="M0 0V-132" stroke="#d4dce6" strokeDasharray="4 4" />
-            <path d="M0 0V6" stroke="#526880" strokeWidth="2" />
+            <path
+              d="M0 0V-132"
+              stroke="var(--study-grid)"
+              strokeDasharray="4 4"
+            />
+            <path d="M0 0V6" stroke="var(--study-muted)" strokeWidth="2" />
             <text y="24" textAnchor="middle">
               {i / 2} m
             </text>
@@ -52,16 +56,21 @@ function TruckView({ frame, height }: { frame: TableFrame; height: number }) {
       <g transform={pose}>
         <path
           d="M-33 -3H33"
-          stroke="#213c58"
+          stroke="var(--study-ink)"
           strokeWidth="6"
           strokeLinecap="round"
         />
-        <circle r="5" fill="#ffd86c" stroke="#173350" strokeWidth="2" />
+        <circle
+          r="5"
+          fill="var(--study-yellow)"
+          stroke="var(--study-bg)"
+          strokeWidth="2"
+        />
         {([-22.5, 22.5] as const).map((dx, i) => (
           <g
             key={dx}
             transform={`translate(${dx} 0)`}
-            color={i === 0 ? "#245dae" : "#b64c0b"}
+            color={i === 0 ? "var(--study-blue)" : "var(--study-orange)"}
           >
             <path
               d={`M0 0V${foot}`}
@@ -73,7 +82,12 @@ function TruckView({ frame, height }: { frame: TableFrame; height: number }) {
               transform={`translate(0 ${svgNum(foot - 14)}) rotate(${svgNum(angle)})`}
             >
               <circle r="10" fill="currentColor" />
-              <text y="5" fill="white" fontWeight="bold" textAnchor="middle">
+              <text
+                y="5"
+                fill="var(--study-bg)"
+                fontWeight="bold"
+                textAnchor="middle"
+              >
                 {i === 0 ? "A" : "B"}
               </text>
             </g>

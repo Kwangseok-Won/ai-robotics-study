@@ -31,10 +31,10 @@ export default function Lab({ mj }: { mj: MainModule }) {
   const f = frames[step]
   if (!f) return null
   const distances = [
-    ["센서", f.actual, "#ffa79a"],
-    ["직선", f.line, "#93c5fd"],
-    ["ReLU", f.relu, "#4debd6"],
-    ["상대 위치", f.relative, "#e5b8ff"],
+    ["센서", f.actual, "var(--study-red)"],
+    ["직선", f.line, "var(--study-blue)"],
+    ["ReLU", f.relu, "var(--study-cyan)"],
+    ["상대 위치", f.relative, "var(--study-violet)"],
   ] as const
   return (
     <>
@@ -59,30 +59,47 @@ export default function Lab({ mj }: { mj: MainModule }) {
         role="img"
         aria-label={`위치 ${metres(f.x)}, 충전대 ${metres(dock)}. ${distances.map(([label, v]) => label + " " + metres(v)).join(", ")}`}
       >
-        <rect x={3} y={3} width={314} height={244} rx={10} fill="#101d35" />
-        <g fontSize={13} fill="#edf5ff" textAnchor="middle">
+        <rect
+          x={3}
+          y={3}
+          width={314}
+          height={244}
+          rx={10}
+          fill="var(--study-bg)"
+        />
+        <g fontSize={13} fill="var(--study-ink)" textAnchor="middle">
           <text x={18} y={25} textAnchor="start">
             위치 {metres(f.x)}
           </text>
           <text x={301} y={25} textAnchor="end">
             충전대 {metres(dock)}
           </text>
-          <path d="M32 60H288" stroke="#8097b6" strokeWidth={3} />
+          <path d="M32 60H288" stroke="var(--study-line)" strokeWidth={3} />
           {[-2, -1, 0, 1, 2].map((p) => (
             <g key={p}>
-              <line x1={px(p)} y1={54} x2={px(p)} y2={69} stroke="#8097b6" />
+              <line
+                x1={px(p)}
+                y1={54}
+                x2={px(p)}
+                y2={69}
+                stroke="var(--study-line)"
+              />
               <text x={px(p)} y={87}>
                 {p}
               </text>
             </g>
           ))}
-          <path d={`M${px(dock)} 36v36`} stroke="#ffa79a" strokeWidth={3} />
+          <path
+            d={`M${px(dock)} 36v36`}
+            stroke="var(--study-red)"
+            strokeWidth={3}
+          />
           <line
             x1={px(f.x)}
             y1={45}
             x2={px(dock)}
             y2={45}
-            stroke="#ffa79a"
+            stroke="var(--study-red)"
             strokeWidth={2}
             strokeDasharray="4 3"
           />
@@ -92,9 +109,9 @@ export default function Lab({ mj }: { mj: MainModule }) {
             width={18}
             height={14}
             rx={3}
-            fill="#ffba55"
+            fill="var(--study-orange)"
           />
-          <path d="M20 100H300" stroke="#49627b" />
+          <path d="M20 100H300" stroke="var(--study-grid)" />
           {distances.map(([name, value, color], index) => (
             <g
               key={name}
@@ -105,7 +122,7 @@ export default function Lab({ mj }: { mj: MainModule }) {
               </text>
               <path
                 d="M82 0H242"
-                stroke="#304660"
+                stroke="var(--study-grid)"
                 strokeWidth={8}
                 strokeLinecap="round"
               />

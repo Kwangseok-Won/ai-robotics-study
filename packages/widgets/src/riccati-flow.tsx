@@ -141,8 +141,8 @@ export function RiccatiFlow() {
       </button>
       <style jsx>{`
         figure {
-          --curve: #076960;
-          --tangent: #ac4515;
+          --curve: var(--study-green);
+          --tangent: var(--study-orange);
           --rule: color-mix(in srgb, currentColor 18%, transparent);
           border: 1px solid var(--rule);
           border-radius: 14px;
@@ -152,11 +152,6 @@ export function RiccatiFlow() {
           font-variant-numeric: tabular-nums;
           line-height: 1.5;
           word-break: keep-all;
-        }
-        :global(.dark) figure,
-        :global([data-theme="dark"]) figure {
-          --curve: #60ddcb;
-          --tangent: #ffb187;
         }
         figcaption {
           font-size: 1.05rem;

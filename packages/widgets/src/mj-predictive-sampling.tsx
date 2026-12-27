@@ -85,7 +85,7 @@ export function PredictiveSampling({ mj, sim }: { mj: MainModule; sim: Sim }) {
         role="img"
         aria-label={`시간에 따른 joint 오차. 선택한 ${best.index}번의 1초 뒤 오차는 ${best.q1.toFixed(3)}도, 2초 뒤 오차는 ${best.q2.toFixed(3)}도입니다.`}
       >
-        <g fill="#445464" fontSize="13">
+        <g fill="var(--study-muted)" fontSize="13">
           <text x="34" y="18">
             오차 (°)
           </text>
@@ -99,14 +99,18 @@ export function PredictiveSampling({ mj, sim }: { mj: MainModule; sim: Sim }) {
                 x2="302"
                 y1={y(q)}
                 y2={y(q)}
-                stroke={q === 0 ? "#517383" : "#dce6ef"}
+                stroke={q === 0 ? "var(--study-muted)" : "var(--study-grid)"}
               />
               <text x="26" y={y(q) + 4} textAnchor="end">
                 {q}
               </text>
             </g>
           ))}
-          <path d="M168 30V190" stroke="#9bb1c5" strokeDasharray="2 3" />
+          <path
+            d="M168 30V190"
+            stroke="var(--study-grid)"
+            strokeDasharray="2 3"
+          />
           {[0, 1, 2].map((t) => (
             <text key={t} x={34 + 134 * t} y="206" textAnchor="middle">
               {t}초
@@ -120,24 +124,24 @@ export function PredictiveSampling({ mj, sim }: { mj: MainModule; sim: Sim }) {
               <polyline
                 key={row.index}
                 points={line(row.angles)}
-                stroke="#8da3b8"
+                stroke="var(--study-line)"
                 strokeWidth="1.5"
               />
             ))}
           <polyline
             points={line(best.angles)}
-            stroke="#1159a9"
+            stroke="var(--study-blue)"
             strokeWidth="3.5"
           />
           <polyline
             points={line(nominal.angles)}
-            stroke="#b14e09"
+            stroke="var(--study-orange)"
             strokeWidth="2"
             strokeDasharray="5 4"
           />
         </g>
-        <circle {...svgCircle([168, y(best.q1)], 4)} fill="#1159a9" />
-        <circle {...svgCircle([302, y(best.q2)], 4)} fill="#1159a9" />
+        <circle {...svgCircle([168, y(best.q1)], 4)} fill="var(--study-blue)" />
+        <circle {...svgCircle([302, y(best.q2)], 4)} fill="var(--study-blue)" />
       </svg>
       <div className="mj-readout" role="status">
         <strong>
@@ -197,12 +201,12 @@ export function PredictiveSampling({ mj, sim }: { mj: MainModule; sim: Sim }) {
           margin: 0;
           border-collapse: collapse;
           font-size: clamp(0.78rem, 2.9vw, 0.9rem);
-          background: white;
-          color: #173350;
+          background: var(--study-bg);
+          color: var(--study-ink);
         }
         .ps-lab caption {
           caption-side: top;
-          color: #254764;
+          color: var(--study-ink);
           padding: 0 0 0.3rem;
           text-align: left;
         }
@@ -211,20 +215,20 @@ export function PredictiveSampling({ mj, sim }: { mj: MainModule; sim: Sim }) {
           padding: 0.4rem 0.12rem;
           text-align: center;
           border: 0;
-          border-bottom: 1px solid #c9d8e5;
+          border-bottom: 1px solid var(--study-grid);
           color: inherit;
           background: none;
         }
         .ps-lab tr {
-          background: white;
+          background: var(--study-bg);
           border: 0;
         }
         .ps-lab thead tr {
-          background: #e0ecf7;
+          background: var(--study-soft);
         }
         .ps-lab tr.picked {
-          background: #1555a1;
-          color: white;
+          background: var(--study-accent);
+          color: var(--study-on-accent);
           font-weight: 700;
         }
       `}</style>

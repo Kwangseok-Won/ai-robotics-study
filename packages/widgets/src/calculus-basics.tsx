@@ -18,8 +18,8 @@ const counts = ["4", "8", "16", "32", "64"]
 function TimeGrid({ velocity = false }: { velocity?: boolean }) {
   const levels = velocity ? [-2, -1, 0, 1, 2] : [-0.5, 0, 0.5, 1]
   return (
-    <g fontSize="13" fill="#203b58">
-      <rect width="336" height="246" rx="10" fill="#f6f9fc" />
+    <g fontSize="13" fill="var(--study-ink)">
+      <rect width="336" height="246" rx="10" fill="var(--study-panel)" />
       <text x="12" y="20">
         {velocity ? "속도 (m/s)" : "위치 (m)"}
       </text>
@@ -28,7 +28,10 @@ function TimeGrid({ velocity = false }: { velocity?: boolean }) {
       </text>
       {times.map((t) => (
         <g key={t} transform={`translate(${timeX(t)} 0)`}>
-          <path d="M0 34V216" stroke={t === 0 ? "#758699" : "#d1dce9"} />
+          <path
+            d="M0 34V216"
+            stroke={t === 0 ? "var(--study-line)" : "var(--study-grid)"}
+          />
           <text textAnchor="middle" y="236">
             {t}
           </text>
@@ -39,7 +42,10 @@ function TimeGrid({ velocity = false }: { velocity?: boolean }) {
           key={value}
           transform={`translate(0 ${svgNum(velocity ? 125 - 44 * value : 164 - 104 * value)})`}
         >
-          <path d="M44 0H308" stroke={value === 0 ? "#758699" : "#d1dce9"} />
+          <path
+            d="M44 0H308"
+            stroke={value === 0 ? "var(--study-line)" : "var(--study-grid)"}
+          />
           <text x="36" y="5" textAnchor="end">
             {value}
           </text>
@@ -86,22 +92,22 @@ function SlopePlot() {
         <path
           d="M44 60 Q176 268 308 60"
           fill="none"
-          stroke="#1552a7"
+          stroke="var(--study-blue)"
           strokeWidth="3"
         />
-        <line {...line(f.v)} stroke="#03766f" strokeWidth="3.5" />
+        <line {...line(f.v)} stroke="var(--study-cyan)" strokeWidth="3.5" />
         <line
           {...line(f.mean!)}
-          stroke="#b83e06"
+          stroke="var(--study-orange)"
           strokeWidth="2.5"
           strokeDasharray="5 3"
         />
-        <circle {...svgCircle(at(t, f.x), 4.5)} fill="#102638" />
+        <circle {...svgCircle(at(t, f.x), 4.5)} fill="var(--study-ink)" />
         <circle
           {...svgCircle(at(next.t, next.x), 4)}
-          stroke="#b83e06"
+          stroke="var(--study-orange)"
           strokeWidth="2"
-          fill="white"
+          fill="var(--study-bg)"
         />
       </svg>
       <p>
@@ -164,8 +170,8 @@ function AreaPlot() {
         aria-label={`왼쪽 끝에서 속도를 읽은 직사각형 ${n}개의 부호 있는 넓이 합은 ${last.eulerX - 1} m입니다. 정확한 변위는 0 m입니다.`}
       >
         <TimeGrid velocity />
-        <path d="M44 125V213L176 125Z" fill="#ffd0aa" />
-        <path d="M176 125L308 37V125Z" fill="#94e4d6" />
+        <path d="M44 125V213L176 125Z" fill="var(--study-orange-soft)" />
+        <path d="M176 125L308 37V125Z" fill="var(--study-cyan)" />
         {frames.slice(0, -1).map((f) => (
           <rect
             key={f.t}
@@ -173,20 +179,20 @@ function AreaPlot() {
             y={svgNum(125 - 44 * Math.max(f.v, 0))}
             width={svgNum(132 * h)}
             height={svgNum(44 * Math.abs(f.v))}
-            fill="#493078"
+            fill="var(--study-violet)"
             fillOpacity="0.085"
-            stroke="#644297"
+            stroke="var(--study-violet)"
             strokeWidth="1.3"
           />
         ))}
-        <path d="M44 213L308 37" stroke="#15395a" strokeWidth="2.5" />
+        <path d="M44 213L308 37" stroke="var(--study-ink)" strokeWidth="2.5" />
         {frames.slice(0, -1).map((f) => (
           <circle
             key={f.t}
             cx={timeX(f.t)}
             cy={svgNum(125 - 44 * f.v)}
             r="1.9"
-            fill="#482079"
+            fill="var(--study-violet)"
           />
         ))}
       </svg>
@@ -236,14 +242,14 @@ function LossPlot() {
         role="img"
         aria-label={`로봇 위치 ${f.x} m, 목표 위치 ${f.target} m입니다.`}
       >
-        <rect width="336" height="130" rx="10" fill="#f6f9fc" />
-        <g fontSize="13" fill="#203b58">
+        <rect width="336" height="130" rx="10" fill="var(--study-panel)" />
+        <g fontSize="13" fill="var(--study-ink)">
           <text x="12" y="20">
             위치 (m)
           </text>
           {times.map((x) => (
             <g key={x} transform={`translate(${along(x)} 0)`}>
-              <path d="M0 31V98" stroke="#c3d4e5" />
+              <path d="M0 31V98" stroke="var(--study-blue-soft)" />
               <text y="117" textAnchor="middle">
                 {x}
               </text>
@@ -256,21 +262,25 @@ function LossPlot() {
             목표
           </text>
         </g>
-        <path d="M44 44H308M44 84H308" stroke="#a3b6cd" strokeWidth="2" />
+        <path
+          d="M44 44H308M44 84H308"
+          stroke="var(--study-border)"
+          strokeWidth="2"
+        />
         <path
           d={`M${along(f.x)} 44V64H${along(f.target)}V84`}
           fill="none"
-          stroke="#564286"
+          stroke="var(--study-violet)"
           strokeWidth="2"
           strokeDasharray="4 2"
         />
-        <circle cx={along(f.x)} cy="44" r="6" fill="#1552a7" />
+        <circle cx={along(f.x)} cy="44" r="6" fill="var(--study-blue)" />
         <rect
           x={along(f.target) - 5}
           y="79"
           width="10"
           height="10"
-          fill="#b83e06"
+          fill="var(--study-orange)"
         />
       </svg>
       <Choices

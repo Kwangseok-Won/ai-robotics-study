@@ -15,12 +15,12 @@ import { Choices, RangeField } from "./friction-shared"
 import { RebuiltFigure } from "./rebuilt-figure"
 import { svgCircle, svgLine, svgPoints, svgNum } from "./svg-number"
 
-const blue = "#1654aa",
-  red = "#b24211",
-  teal = "#007469",
-  ink = "#29455e"
+const blue = "var(--study-blue)",
+  red = "var(--study-orange)",
+  teal = "var(--study-cyan)",
+  ink = "var(--study-ink)"
 const paper = {
-  background: "#f7fafc",
+  background: "var(--study-panel)",
   width: "100%",
   maxWidth: 450,
   display: "block",
@@ -75,7 +75,7 @@ function Graph({
             <g key={x}>
               <line
                 {...svgLine(point(x, ys[0]), point(x, ys[1]))}
-                stroke={x === 0 ? "#8499ac" : "#d9e4ed"}
+                stroke={x === 0 ? "var(--study-line)" : "var(--study-grid)"}
               />
               <text x={svgNum(point(x, 0)[0])} y="209">
                 {label}
@@ -87,7 +87,7 @@ function Graph({
           <g key={y}>
             <line
               {...svgLine(point(xs[0], y), point(xs[1], y))}
-              stroke={y === 0 ? "#8499ac" : "#d9e4ed"}
+              stroke={y === 0 ? "var(--study-line)" : "var(--study-grid)"}
             />
             <text x="28" textAnchor="end" y={svgNum(point(0, y)[1])} dy="5">
               {y}
@@ -169,7 +169,7 @@ export function SolutionFamilyLab() {
           <polyline
             key={b}
             fill="none"
-            stroke="#8298ae"
+            stroke="var(--study-line)"
             strokeWidth="1.5"
             points={area.line((t) => fn(t, b))}
           />
@@ -298,7 +298,7 @@ export function BoundaryLab() {
           <polyline
             key={b}
             fill="none"
-            stroke="#8298ae"
+            stroke="var(--study-line)"
             strokeWidth="1.35"
             points={area.line((t) => boundaryCurve(t, b))}
           />
@@ -369,7 +369,7 @@ export function HeatBoundaryLab() {
           <path
             d="M58 12V112H248V12"
             stroke={teal}
-            fill="#e5f2f3"
+            fill="var(--study-cyan-soft)"
             strokeWidth="3"
           />
           <path d="M58 112H248" stroke={blue} strokeWidth="4" />

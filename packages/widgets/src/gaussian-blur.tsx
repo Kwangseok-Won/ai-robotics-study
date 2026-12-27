@@ -159,7 +159,7 @@ function Preview({
           width={1}
           height={1}
           fill="none"
-          stroke="#f97316"
+          stroke="var(--study-orange)"
           strokeWidth={2}
           vectorEffect="non-scaling-stroke"
         />

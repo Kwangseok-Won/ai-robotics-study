@@ -80,7 +80,7 @@ export function FrameSensors({
         role="img"
         aria-label={title + " · " + label}
         fontSize="13"
-        fill="#153650"
+        fill="var(--study-ink)"
         textAnchor="middle"
       >
         <text x="151" y="19">
@@ -91,17 +91,20 @@ export function FrameSensors({
             <text x="21" y={y(n) + 4}>
               {n}
             </text>
-            <path d={`M42 ${y(n)}h224`} stroke="#c2d3e3" />
+            <path d={`M42 ${y(n)}h224`} stroke="var(--study-grid)" />
           </g>
         ))}
         <path
           d={`M${svgNum(x(step))} 31V169`}
-          stroke="#47596a"
+          stroke="var(--study-muted)"
           strokeDasharray="3 3"
         />
         {([1, 2] as const).map((j) =>
           board && j === 1 ? null : (
-            <g key={j} stroke={j === 1 ? "#175dac" : "#ae4313"}>
+            <g
+              key={j}
+              stroke={j === 1 ? "var(--study-blue)" : "var(--study-orange)"}
+            >
               <polyline
                 points={svgPoints(rows.map((r, i) => [x(i), y(r[j])]))}
                 strokeWidth={2}
@@ -111,7 +114,7 @@ export function FrameSensors({
                 cx={svgNum(x(step))}
                 cy={svgNum(y(row[j]))}
                 r={4}
-                fill="white"
+                fill="var(--study-bg)"
                 strokeWidth={2}
               />
             </g>

@@ -27,17 +27,12 @@ const scale = 54
 const x = (meters: number) => svgNum(48 + scale * meters)
 const y = (meters: number) => svgNum(126 - scale * meters)
 
-function Grid({ frame, dark = false }: { frame: FixedFrame; dark?: boolean }) {
-  const ink = dark ? "#c1dbe7" : "#3a5365"
-  const line = dark ? "#304c63" : "#c6d9de"
+function Grid({ frame }: { frame: FixedFrame }) {
+  const ink = "var(--study-muted)"
+  const line = "var(--study-grid)"
   return (
     <g fontSize="13" fill={ink} textAnchor="middle">
-      <rect
-        width="336"
-        height="264"
-        rx="12"
-        fill={dark ? "#0d2336" : "#f1f8f9"}
-      />
+      <rect width="336" height="264" rx="12" fill="var(--study-panel)" />
       {[0, 1, 2, 3, 4].map((i) => (
         <g key={i}>
           <line x1={x(i)} x2={x(i)} y1="18" y2="234" stroke={i ? line : ink} />
@@ -89,15 +84,27 @@ function Scene({
       aria-label="위에서 본 로봇입니다. 로봇 앞쪽 센서에서 다섯 방향으로 쏜 광선이 x가 4 m인 벽에 닿습니다."
     >
       <Grid frame="world" />
-      <rect x={x(wallX)} y="18" width="6" height="216" fill="#99623c" />
-      <text x="280" y="131" fill="#704425" fontWeight="bold" fontSize="14">
+      <rect
+        x={x(wallX)}
+        y="18"
+        width="6"
+        height="216"
+        fill="var(--study-orange)"
+      />
+      <text
+        x="280"
+        y="131"
+        fill="var(--study-orange)"
+        fontWeight="bold"
+        fontSize="14"
+      >
         벽
       </text>
       {rays.map((r, i) => (
         <line
           key={i}
           {...svgLine(origin, [x(wallX), y(r.world[1] - 1)])}
-          stroke={i === selected ? "#bc4607" : "#127a82"}
+          stroke={i === selected ? "var(--study-orange)" : "var(--study-cyan)"}
           strokeWidth={i === selected ? 3.5 : 1.6}
         />
       ))}
@@ -108,25 +115,25 @@ function Scene({
           width="32.4"
           height="24.3"
           rx="4"
-          fill="#175079"
+          fill="var(--study-blue)"
         />
         <path
           d="M-9 0H4m-5 -5 5 5-5 5"
           fill="none"
-          stroke="white"
+          stroke="var(--study-bg)"
           strokeWidth="2"
         />
       </g>
       <circle
         {...svgCircle(origin, 4.5)}
-        fill="#122030"
-        stroke="#fff"
+        fill="var(--study-ink)"
+        stroke="var(--study-bg)"
         strokeWidth="2"
       />
       <circle
         {...svgCircle([x(wallX), y(rays[selected]!.world[1] - 1)], 5.5)}
-        fill="#bc4607"
-        stroke="#fff"
+        fill="var(--study-orange)"
+        stroke="var(--study-bg)"
         strokeWidth="2"
       />
     </svg>
@@ -150,14 +157,14 @@ function Scan({
       role="img"
       aria-label={`RViz의 ${frame} 좌표계에 표시되는 점 ${display.points.length}개`}
     >
-      <Grid frame={frame} dark />
+      <Grid frame={frame} />
       {offset && (
         <line
           x1={x(wallX)}
           x2={x(wallX)}
           y1="18"
           y2="234"
-          stroke="#d3e4ec"
+          stroke="var(--study-muted)"
           strokeWidth="2"
           strokeDasharray="5 5"
         />
@@ -169,14 +176,16 @@ function Scan({
             {i === selected && (
               <circle
                 {...svgCircle(center, 8)}
-                stroke="#ffbf62"
+                stroke="var(--study-orange)"
                 strokeWidth="2"
                 fill="none"
               />
             )}
             <circle
               {...svgCircle(center, 4)}
-              fill={i === selected ? "#ffbf62" : "#57ebd7"}
+              fill={
+                i === selected ? "var(--study-orange)" : "var(--study-cyan)"
+              }
             />
           </g>
         )
@@ -188,15 +197,15 @@ function Scan({
             y="104"
             width="162"
             height="44"
-            fill="#0d2336"
-            stroke="#ffbf62"
+            fill="var(--study-bg)"
+            stroke="var(--study-orange)"
             rx="8"
           />
           <text
             textAnchor="middle"
             x="168"
             y="132"
-            fill="#ffdf9b"
+            fill="var(--study-orange)"
             fontSize="16"
           >
             {display.status === "no-scan" ? "/scan 수신 없음" : "TF 누락"}

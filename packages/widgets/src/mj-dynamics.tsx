@@ -89,7 +89,7 @@ function Sweep({ mj, arm }: { mj: MainModule; arm: boolean }) {
         viewBox="0 0 310 201"
         role="img"
         aria-label={title + " · " + label}
-        fill="#153650"
+        fill="var(--study-ink)"
         fontSize="13"
         textAnchor="middle"
       >
@@ -101,12 +101,19 @@ function Sweep({ mj, arm }: { mj: MainModule; arm: boolean }) {
             <text x="21" y={y(n)}>
               {n}
             </text>
-            <path d={`M46 ${y(n)}h216`} stroke="#b7c9db" />
+            <path d={`M46 ${y(n)}h216`} stroke="var(--study-grid)" />
           </g>
         ))}
-        <path d={`M${x(step)} 32v126`} stroke="#445c76" strokeDasharray="3 3" />
+        <path
+          d={`M${x(step)} 32v126`}
+          stroke="var(--study-muted)"
+          strokeDasharray="3 3"
+        />
         {([1, 2] as const).map((j) => (
-          <g key={j} color={j === 1 ? "#245dae" : "#b64c0b"}>
+          <g
+            key={j}
+            color={j === 1 ? "var(--study-blue)" : "var(--study-orange)"}
+          >
             <polyline
               points={rows.map((r, i) => x(i) + "," + y(r[j])).join(" ")}
               stroke="currentColor"

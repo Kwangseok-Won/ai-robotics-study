@@ -32,7 +32,7 @@ const unitCircle = Array.from({ length: 180 }, (_, i) => unitRates(2 * i))
 
 function Axes({ x, y }: { x: string; y: string }) {
   return (
-    <g stroke="#adc0d4" fill="#173350" fontSize="19">
+    <g stroke="var(--study-border)" fill="var(--study-ink)" fontSize="19">
       <path d="M 16 110 H 204 M 110 16 V 204" />
       <text x="216" y="99" textAnchor="end" stroke="none">
         {x}
@@ -93,8 +93,11 @@ export function ManipulabilityLab() {
             role="img"
             aria-label={`joint 2의 각도가 ${theta}°일 때 End-effector 위치는 ${pair(tip)} m입니다.`}
           >
-            <path d="M 12 148 H 206 M 28 10 V 184" stroke="#adc0d4" />
-            <g fill="#173350" fontSize="18">
+            <path
+              d="M 12 148 H 206 M 28 10 V 184"
+              stroke="var(--study-border)"
+            />
+            <g fill="var(--study-ink)" fontSize="18">
               <text x="200" y="169">
                 x
               </text>
@@ -105,37 +108,37 @@ export function ManipulabilityLab() {
             <circle
               {...svgCircle(armPoint(elbow), 96 * 0.8)}
               fill="none"
-              stroke="#819ab6"
+              stroke="var(--study-line)"
               strokeDasharray="4 4"
             />
             <line
               {...svgLine(armPoint([0, 0]), armPoint(elbow))}
-              stroke="#214266"
+              stroke="var(--study-ink)"
               strokeWidth="14"
               strokeLinecap="round"
             />
             <line
               {...svgLine(armPoint(elbow), armPoint(tip))}
-              stroke="#188682"
+              stroke="var(--study-cyan)"
               strokeWidth="9"
               strokeLinecap="round"
             />
             <circle
               {...svgCircle(armPoint([0, 0]), 8)}
-              fill="#fff"
-              stroke="#214266"
+              fill="var(--study-bg)"
+              stroke="var(--study-ink)"
               strokeWidth="4"
             />
             <circle
               {...svgCircle(armPoint(elbow), 6)}
-              fill="#fff"
-              stroke="#214266"
+              fill="var(--study-bg)"
+              stroke="var(--study-ink)"
               strokeWidth="4"
             />
             <circle
               {...svgCircle(armPoint(tip), 8)}
-              fill="#b34b0b"
-              stroke="#fff"
+              fill="var(--study-orange)"
+              stroke="var(--study-bg)"
               strokeWidth="2"
             />
           </svg>
@@ -210,20 +213,20 @@ export function ManipulabilityLab() {
             <Axes x="q̇₁" y="q̇₂" />
             <circle
               {...svgCircle(origin, 80)}
-              stroke="#155dab"
+              stroke="var(--study-blue)"
               strokeWidth="3"
-              fill="#155dab"
+              fill="var(--study-blue)"
               fillOpacity="0.1"
             />
             <line
               {...svgLine(origin, inputPoint(rates))}
-              stroke="#155dab"
+              stroke="var(--study-blue)"
               strokeWidth="4"
             />
             <circle
               {...svgCircle(inputPoint(rates), 8)}
-              fill="#155dab"
-              stroke="#fff"
+              fill="var(--study-blue)"
+              stroke="var(--study-bg)"
               strokeWidth="2"
             />
           </svg>
@@ -241,28 +244,28 @@ export function ManipulabilityLab() {
               <circle
                 key={r}
                 {...svgCircle(origin, r)}
-                stroke="#819ab6"
+                stroke="var(--study-line)"
                 strokeDasharray="4 4"
                 fill="none"
               />
             ))}
             <polygon
               points={svgPoints(unitCircle.map(projection))}
-              fill="#188682"
+              fill="var(--study-cyan)"
               fillOpacity="0.15"
-              stroke="#087571"
+              stroke="var(--study-cyan)"
               strokeWidth="3"
               strokeLinejoin="round"
             />
             <line
               {...svgLine(origin, outputPoint(velocity))}
-              stroke="#b34b0b"
+              stroke="var(--study-orange)"
               strokeWidth="4"
             />
             <circle
               {...svgCircle(outputPoint(velocity), 8)}
-              fill="#b34b0b"
-              stroke="#fff"
+              fill="var(--study-orange)"
+              stroke="var(--study-bg)"
               strokeWidth="2"
             />
           </svg>
@@ -305,7 +308,7 @@ export function ManipulabilityLab() {
           gap: 0.5rem;
         }
         .panel {
-          background: white;
+          background: var(--study-bg);
           border-radius: 0.8rem;
           padding: 0.55rem 0.25rem;
           text-align: center;
@@ -315,7 +318,7 @@ export function ManipulabilityLab() {
           justify-content: center;
         }
         .panel b {
-          color: #13497f;
+          color: var(--study-blue);
         }
         dl {
           gap: 0.5rem;
@@ -327,7 +330,7 @@ export function ManipulabilityLab() {
         dd {
           margin: 0;
           font-weight: 700;
-          color: #13497f;
+          color: var(--study-blue);
         }
         svg {
           display: block;

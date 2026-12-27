@@ -1206,15 +1206,10 @@ export function GraspWrenchHull() {
       </div>
       <style jsx>{`
         .hull-lab {
-          --c1: #2563eb;
-          --c2: #ea580c;
-          --c3: #0d9488;
-          --ball: #be185d;
-        }
-        :global(.dark) .hull-lab,
-        :global([data-theme="dark"]) .hull-lab {
-          --c1: #3b82f6;
-          --ball: #ec4899;
+          --c1: var(--study-blue);
+          --c2: var(--study-orange);
+          --c3: var(--study-cyan);
+          --ball: var(--study-pink);
         }
         .layout {
           display: grid;

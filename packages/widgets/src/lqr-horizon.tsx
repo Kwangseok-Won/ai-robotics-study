@@ -180,8 +180,8 @@ export function LqrHorizon() {
       </button>
       <style jsx>{`
         .horizon {
-          --ink: #076960;
-          --ref: #97401c;
+          --ink: var(--study-ink);
+          --ref: var(--study-orange);
           --stroke: color-mix(in srgb, currentColor 20%, transparent);
           border: 1px solid var(--stroke);
           border-radius: 14px;
@@ -190,11 +190,6 @@ export function LqrHorizon() {
           font-size: 0.94rem;
           line-height: 1.55;
           font-variant-numeric: tabular-nums;
-        }
-        :global(.dark) .horizon,
-        :global([data-theme="dark"]) .horizon {
-          --ink: #60ddcb;
-          --ref: #ffb783;
         }
         figcaption {
           font-weight: 700;

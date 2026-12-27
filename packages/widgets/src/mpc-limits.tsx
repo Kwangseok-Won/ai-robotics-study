@@ -197,9 +197,9 @@ export function MpcLimits() {
       </div>
       <style jsx>{`
         .limits {
-          --blue: #15669d;
-          --orange: #a94317;
-          --point: #06705b;
+          --blue: var(--study-blue);
+          --orange: var(--study-orange);
+          --point: var(--study-cyan);
           --stroke: color-mix(in srgb, currentColor 21%, transparent);
           border: 1px solid var(--stroke);
           border-radius: 14px;
@@ -209,12 +209,6 @@ export function MpcLimits() {
           line-height: 1.55;
           font-size: 0.94rem;
           font-variant-numeric: tabular-nums;
-        }
-        :global(.dark) .limits,
-        :global([data-theme="dark"]) .limits {
-          --blue: #84cfff;
-          --orange: #ffb187;
-          --point: #64e9bf;
         }
         figcaption {
           font-size: 1.06rem;
@@ -318,7 +312,7 @@ export function MpcLimits() {
         }
         .optimum {
           fill: var(--point);
-          stroke: white;
+          stroke: var(--study-bg);
           stroke-width: 1.5;
         }
         .legend {

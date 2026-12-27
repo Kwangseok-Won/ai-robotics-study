@@ -123,26 +123,13 @@ function CodeSample(props: LessonCodeProps & { runner?: Runner }) {
         .code-panel {
           box-sizing: border-box;
           max-width: 100%;
-          --sample-accent: #075e87;
-          --sample-muted: #506274;
-          --sample-bg: #f7f9fc;
-          --sample-border: color-mix(in srgb, currentColor 19%, transparent);
-          --sample-keyword: #7131a3;
-          --sample-string: #096443;
           padding: 0;
-          border: 1px solid var(--sample-border);
+          border: 1px solid var(--study-border);
           border-radius: 10px;
-          background: transparent;
+          background: var(--study-bg);
+          color: var(--study-ink);
           font-size: 0.94rem;
           line-height: 1.5;
-        }
-        :global(.dark) .code-panel,
-        :global([data-theme="dark"]) .code-panel {
-          --sample-accent: #7dd3fc;
-          --sample-bg: #151e2c;
-          --sample-muted: #afbed1;
-          --sample-keyword: #ddaaff;
-          --sample-string: #7de6ba;
         }
         details.sample {
           margin: 0;
@@ -151,10 +138,10 @@ function CodeSample(props: LessonCodeProps & { runner?: Runner }) {
           background: transparent;
         }
         summary:focus-visible {
-          outline: 2px solid var(--sample-accent);
+          outline: 2px solid var(--study-accent);
         }
         summary:hover .language {
-          color: var(--sample-accent);
+          color: var(--study-accent);
         }
         summary {
           display: flex;
@@ -175,8 +162,8 @@ function CodeSample(props: LessonCodeProps & { runner?: Runner }) {
           content: "";
           width: 8px;
           height: 8px;
-          border-right: 2px solid var(--sample-accent);
-          border-bottom: 2px solid var(--sample-accent);
+          border-right: 2px solid var(--study-accent);
+          border-bottom: 2px solid var(--study-accent);
           transform: rotate(-45deg);
         }
         .sample[open] summary::before {
@@ -186,7 +173,7 @@ function CodeSample(props: LessonCodeProps & { runner?: Runner }) {
           font-family: ui-monospace, monospace;
           font-weight: 400;
           font-size: 0.84rem;
-          color: var(--sample-muted);
+          color: var(--study-muted);
           overflow-wrap: anywhere;
           margin-left: auto;
         }
@@ -356,7 +343,7 @@ function EditorPanel({
           align-items: center;
           gap: 6px;
           padding: 8px 12px;
-          border-top: 1px solid var(--sample-border);
+          border-top: 1px solid var(--study-border);
         }
         .tools.result {
           border-top: 0;
@@ -368,17 +355,17 @@ function EditorPanel({
           display: flex;
           align-items: center;
           justify-content: space-between;
-          border-top: 1px solid var(--sample-border);
+          border-top: 1px solid var(--study-border);
         }
         .resize-bar button {
           border: 0;
           padding: 5px 12px;
           font-size: 0.8rem;
-          color: var(--sample-muted);
+          color: var(--study-muted);
         }
         .resize-bar button:hover {
-          color: var(--sample-accent);
-          background: var(--sample-bg);
+          color: var(--study-accent);
+          background: var(--study-panel);
         }
         .grip {
           display: flex;
@@ -408,25 +395,25 @@ function EditorPanel({
           min-height: 38px;
           border-radius: 7px;
           cursor: pointer;
-          border: 1px solid var(--sample-border);
+          border: 1px solid var(--study-line);
           background: transparent;
         }
         button:focus-visible {
-          outline: 2px solid var(--sample-accent);
+          outline: 2px solid var(--study-accent);
           outline-offset: 2px;
         }
         button:hover {
-          border-color: var(--sample-accent);
+          border-color: var(--study-accent);
         }
         button.run {
           min-width: 6rem;
           min-height: 44px;
-          background: var(--sample-accent);
-          color: var(--sample-bg);
+          background: var(--study-accent);
+          color: var(--study-on-accent);
           font-weight: 600;
         }
         .tools span {
-          color: var(--sample-accent);
+          color: var(--study-accent);
         }
         p,
         .tools span {
@@ -447,13 +434,15 @@ function EditorPanel({
           white-space: pre-wrap;
           overflow-wrap: anywhere;
           color: inherit;
-          background: var(--sample-bg);
+          background: var(--study-panel);
         }
         pre.output {
           white-space: pre;
           overflow-wrap: normal;
         }
         pre code {
+          color: inherit;
+          background: transparent;
           font-family: ui-monospace, monospace;
           font-size: 0.9rem;
         }

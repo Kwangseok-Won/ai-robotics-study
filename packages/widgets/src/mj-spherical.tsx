@@ -21,10 +21,10 @@ const columns = [
     digits: 4,
   })),
 ]
-const blue = "#185bb0"
-const green = "#007265"
-const orange = "#c4480a"
-const ink = "#214263"
+const blue = "var(--study-blue)"
+const green = "var(--study-green)"
+const orange = "var(--study-orange)"
+const ink = "var(--study-ink)"
 const coords = (v: Vec3) =>
   "(" + v.map((n) => formatValue(n, 4)).join(", ") + ")"
 
@@ -78,13 +78,13 @@ function Diagram({
           r
         </text>
       </g>
-      <g stroke="#d0dfef" fill="none">
+      <g stroke="var(--study-grid)" fill="none">
         {[1, 2, 3, 4, 5].map((r) => (
           <circle key={r} {...svgCircle(top, scale * r)} />
         ))}
         <path
           d="M7 127 H183 M95 41 V213 M232 41 V213 M218 127 H317"
-          stroke="#829ab2"
+          stroke="var(--study-line)"
         />
         <path d="M209 8 V217" />
       </g>
@@ -107,7 +107,7 @@ function Diagram({
         <circle {...svgCircle(top, 4)} />
         <circle {...svgCircle(side, 4)} />
       </g>
-      <g fill={orange} stroke="white" strokeWidth="1.5">
+      <g fill={orange} stroke="var(--study-bg)" strokeWidth="1.5">
         <circle {...svgCircle(xy, 5)} />
         <circle {...svgCircle(rz, 5)} />
       </g>

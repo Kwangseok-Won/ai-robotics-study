@@ -310,3 +310,72 @@ mjx-container:not([display]) > svg {
     position: static;
   }
 }
+
+/* Match the icon, border and text of a callout to its role at every brightness. */
+.theme-admonition.alert {
+  --study-callout: var(--study-blue);
+  --ifm-alert-foreground-color: var(--study-ink);
+  --ifm-alert-border-color: var(--study-callout);
+  --ifm-alert-background-color: color-mix(
+    in srgb,
+    var(--study-callout) 8%,
+    var(--study-bg)
+  );
+  color: var(--ifm-alert-foreground-color);
+  background: var(--ifm-alert-background-color);
+}
+
+.theme-admonition.alert--secondary {
+  --study-callout: var(--study-muted);
+}
+
+.theme-admonition.alert--success {
+  --study-callout: var(--study-green);
+}
+
+.theme-admonition.alert--warning {
+  --study-callout: var(--study-orange);
+}
+
+.theme-admonition.alert--danger {
+  --study-callout: var(--study-red);
+}
+
+.theme-admonition > div:first-child > span > svg {
+  fill: var(--study-callout);
+}
+
+/* Prism sets theme-specific foreground and background colours inline. */
+.theme-code-block {
+  --prism-background-color: var(--study-panel);
+}
+
+pre.prism-code {
+  background-color: var(--study-panel) !important;
+  color: var(--study-ink) !important;
+}
+
+.prism-code .token-line,
+.prism-code .token {
+  color: var(--study-ink) !important;
+}
+
+.prism-code :is(.comment, .prolog, .doctype) {
+  color: var(--study-muted) !important;
+}
+
+.prism-code :is(.keyword, .operator, .tag) {
+  color: var(--study-red) !important;
+}
+
+.prism-code :is(.function, .class-name, .builtin) {
+  color: var(--study-violet) !important;
+}
+
+.prism-code :is(.string, .attr-value, .char) {
+  color: var(--study-green) !important;
+}
+
+.prism-code :is(.number, .boolean, .property, .constant, .variable) {
+  color: var(--study-blue) !important;
+}

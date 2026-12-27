@@ -125,41 +125,43 @@ function Diagram({ pass, step }: { pass: Pass; step: number }) {
       fontSize="16"
       fontWeight="600"
     >
-      <rect width="348" height="264" rx="12" fill="#fff" />
-      <text x="174" y="23" fill="#006356">
+      <rect width="348" height="264" rx="12" fill="var(--study-bg)" />
+      <text x="174" y="23" fill="var(--study-cyan)">
         ← 끝에서 처음으로 이득 구하기
       </text>
-      <text x="174" y="119" fill="#154d91">
+      <text x="174" y="119" fill="var(--study-blue)">
         처음부터 입력 적용하기 →
       </text>
       {rows.map((r, k) => (
         <g key={k} transform={`translate(${54 + 120 * k} 0)`}>
-          <g fill={r.planned ? "#005c4d" : "#546273"}>
+          <g fill={r.planned ? "var(--study-cyan)" : "var(--study-muted)"}>
             <rect
               x="-48"
               y="34"
               width="96"
               height="58"
               rx="8"
-              stroke={r.planned ? "#006356" : "#8793a1"}
+              stroke={r.planned ? "var(--study-cyan)" : "var(--study-line)"}
               strokeDasharray={r.planned ? undefined : "4 3"}
               strokeWidth={step === 2 - k ? 3 : 1}
-              fill={r.planned ? "#d8f4ec" : "#f5f7fa"}
+              fill={
+                r.planned ? "var(--study-green-soft)" : "var(--study-panel)"
+              }
             />
             <text y="57">{r.coefficient}</text>
             <text y="80">{r.gain}</text>
           </g>
-          <g fill={r.arrived ? "#154d91" : "#546273"}>
+          <g fill={r.arrived ? "var(--study-blue)" : "var(--study-muted)"}>
             <rect
               x="-48"
               y="130"
               width="96"
               height="58"
               rx="8"
-              stroke={r.arrived ? "#235c9f" : "#8793a1"}
+              stroke={r.arrived ? "var(--study-blue)" : "var(--study-line)"}
               strokeDasharray={r.arrived ? undefined : "4 3"}
               strokeWidth={step === 3 + k ? 3 : 1}
-              fill={r.arrived ? "#e1eeff" : "#f5f7fa"}
+              fill={r.arrived ? "var(--study-blue-soft)" : "var(--study-panel)"}
             />
             <text y="153">{r.state}</text>
             <text y="176">{r.command}</text>
@@ -173,16 +175,23 @@ function Diagram({ pass, step }: { pass: Pass; step: number }) {
             >
               <path
                 d="M68 63H52l6 -6M52 63l6 6"
-                stroke={r.planned ? "#006356" : "#8793a1"}
+                stroke={r.planned ? "var(--study-cyan)" : "var(--study-line)"}
               />
               <path
                 d="M52 159H68l-6 -6M68 159l-6 6"
-                stroke={r.moved ? "#235c9f" : "#8793a1"}
+                stroke={r.moved ? "var(--study-blue)" : "var(--study-line)"}
               />
             </g>
           )}
-          <rect x="-48" y="200" width="96" height="56" rx="8" fill="#fff1d6" />
-          <g fill="#80410a">
+          <rect
+            x="-48"
+            y="200"
+            width="96"
+            height="56"
+            rx="8"
+            fill="var(--study-orange-soft)"
+          />
+          <g fill="var(--study-orange)">
             <text y="221" fontSize="13">
               {r.label}
             </text>

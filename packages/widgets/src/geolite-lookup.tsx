@@ -209,8 +209,8 @@ export function GeoLiteLookup({ baseUrl = "/" }: { baseUrl?: string }) {
           font-size: 1rem;
         }
         option {
-          color: CanvasText;
-          background: Canvas;
+          color: var(--study-ink);
+          background: var(--study-bg);
         }
         .fields + label {
           margin-top: 1rem;
@@ -230,8 +230,8 @@ export function GeoLiteLookup({ baseUrl = "/" }: { baseUrl?: string }) {
           cursor: pointer;
         }
         .primary {
-          color: white;
-          background: #075e87;
+          color: var(--study-on-accent);
+          background: var(--study-blue);
         }
         [role="status"]:not(:empty) {
           margin-top: 0.75rem;

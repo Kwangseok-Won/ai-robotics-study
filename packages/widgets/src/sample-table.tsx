@@ -149,14 +149,14 @@ export default function SampleTable({
           width: 100%;
           max-width: 32rem;
           margin: 0.625rem auto 0;
-          color: #173350;
-          background: white;
+          color: var(--study-ink);
+          background: var(--study-bg);
           font-size: 0.875rem;
           font-variant-numeric: tabular-nums;
           line-height: 1.3;
         }
         caption {
-          color: #173350;
+          color: var(--study-ink);
           text-align: left;
           font-weight: 700;
           padding-bottom: 0.4rem;
@@ -172,10 +172,10 @@ export default function SampleTable({
           vertical-align: middle;
         }
         .summary tbody tr {
-          border-top: 1px solid #d3e2ef;
+          border-top: 1px solid var(--study-border);
         }
         .summary tbody tr.selected {
-          background: #dcecff;
+          background: var(--study-soft);
           font-weight: 700;
         }
         .summary button {
@@ -183,7 +183,8 @@ export default function SampleTable({
           min-height: 2.25rem;
           border: 0;
           padding: 0.2rem 0;
-          background: #edf5fd;
+          background: var(--study-panel);
+          color: var(--study-accent);
           font-size: inherit;
         }
         .summary[data-servo] th:nth-child(2) {
@@ -201,13 +202,14 @@ export default function SampleTable({
           line-height: 1;
         }
         .summary th[aria-sort] button {
-          background: #c9e2fc;
+          color: var(--study-ink);
+          background: var(--study-soft);
         }
         .summary button[aria-current],
         .summary th[aria-sort] button:hover,
         .summary button:hover {
-          background: #175dac;
-          color: white;
+          background: var(--study-accent);
+          color: var(--study-on-accent);
         }
       `}</style>
     </>

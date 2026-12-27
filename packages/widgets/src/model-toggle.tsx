@@ -52,9 +52,9 @@ export function ModelToggle({ children }: { children: ReactNode }) {
         }
         button:hover,
         button[aria-expanded="true"] {
-          color: white;
-          background: #195db2;
-          border-color: #195db2;
+          color: var(--study-on-accent);
+          background: var(--study-blue);
+          border-color: var(--study-blue);
         }
       `}</style>
     </div>

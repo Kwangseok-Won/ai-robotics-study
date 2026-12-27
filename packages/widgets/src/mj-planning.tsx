@@ -26,8 +26,8 @@ import {
 } from "./mj-planning-model"
 import { svgCircle, svgNum, svgPoints } from "./svg-number"
 
-const red = "#b7331e"
-const blue = "#155cb1"
+const red = "var(--study-red)"
+const blue = "var(--study-blue)"
 type Engine = { mj: MainModule }
 type Pose = ReturnType<typeof inspectPose>
 
@@ -56,7 +56,10 @@ function Arm({ pose, zoom = false }: { pose: Pose; zoom?: boolean }) {
         role="img"
         aria-label={`2R 로봇 팔 (${a}°, ${b}°), ${status}`}
       >
-        <path d={`M0 ${origin[1]}h320 M${origin[0]} 0v280`} stroke="#b8cad9" />
+        <path
+          d={`M0 ${origin[1]}h320 M${origin[0]} 0v280`}
+          stroke="var(--study-grid)"
+        />
         {CSPACE_OBSTACLES.map(({ x, y, r, name }, i) => {
           const center = xy([x, y])
           const hit = distances[i]! <= 0
@@ -65,8 +68,10 @@ function Arm({ pose, zoom = false }: { pose: Pose; zoom?: boolean }) {
             <g key={name}>
               <circle
                 {...svgCircle(center, r * scale - stroke / 2)}
-                fill={hit ? "#ffc0ae" : "#fce2b3"}
-                stroke={hit ? red : "#996020"}
+                fill={
+                  hit ? "var(--study-red-soft)" : "var(--study-orange-soft)"
+                }
+                stroke={hit ? red : "var(--study-orange)"}
                 strokeWidth={stroke}
               />
               <text
@@ -75,7 +80,7 @@ function Arm({ pose, zoom = false }: { pose: Pose; zoom?: boolean }) {
                 textAnchor="end"
                 fontWeight="bold"
                 fontSize="15"
-                fill={hit ? red : "#735221"}
+                fill={hit ? red : "var(--study-orange)"}
               >
                 {name}
               </text>
@@ -94,8 +99,8 @@ function Arm({ pose, zoom = false }: { pose: Pose; zoom?: boolean }) {
           <circle
             key={i}
             {...svgCircle(point, i === 2 ? 3 : 5)}
-            fill="#fff"
-            stroke="#173350"
+            fill="var(--study-bg)"
+            stroke="var(--study-ink)"
             strokeWidth="2"
           />
         ))}
@@ -257,8 +262,12 @@ function Edges({ mj }: Engine) {
               width={svgNum(width - 2)}
               height="20"
               rx="2"
-              fill={p.collision ? red : "#a1d4eb"}
-              stroke={i === step ? "#172637" : "none"}
+              fill={
+                p.collision
+                  ? red
+                  : "color-mix(in srgb, var(--study-blue) 40%, var(--study-bg))"
+              }
+              stroke={i === step ? "var(--study-ink)" : "none"}
               strokeWidth="3"
             />
           )
@@ -303,7 +312,7 @@ function Corridor({ mj }: Engine) {
         role="img"
         aria-label={`${time.toFixed(1)}초에 통로를 지나는 점의 위치와 이동 기록, x = ${x.toFixed(3)} m`}
       >
-        <path d="M18 60H300" stroke="#829dad" strokeDasharray="3 3" />
+        <path d="M18 60H300" stroke="var(--study-line)" strokeDasharray="3 3" />
         {[-1, 1].map((sign) => (
           <circle
             key={sign}
@@ -311,25 +320,28 @@ function Corridor({ mj }: Engine) {
               [horizontal(fieldCenterX), 60 + 23 * sign * (fieldRadius + 0.3)],
               23 * fieldRadius
             )}
-            fill="#fce2b3"
-            stroke="#996020"
+            fill="var(--study-orange-soft)"
+            stroke="var(--study-orange)"
           />
         ))}
         <circle
           cx={horizontal(fieldGoalX)}
           cy="60"
           r="9"
-          stroke="#007969"
+          stroke="var(--study-green)"
           strokeWidth="3"
           fill="none"
         />
         <circle cx={horizontal(x)} cy="60" r="6" fill={blue} />
-        <path d="M41 124V250H305" fill="none" stroke="#8aa5b6" />
+        <path d="M41 124V250H305" fill="none" stroke="var(--study-line)" />
         {[fieldCenterX, fieldGoalX].map((level, i) => (
-          <g key={level} fill={i ? "#007969" : "#996020"}>
+          <g
+            key={level}
+            fill={i ? "var(--study-green)" : "var(--study-orange)"}
+          >
             <path
               d={`M41 ${height(level)}H305`}
-              stroke={i ? "#007969" : "#996020"}
+              stroke={i ? "var(--study-green)" : "var(--study-orange)"}
               strokeDasharray="4 3"
             />
             <text x="34" y={height(level) + 5} fontSize="14" textAnchor="end">
@@ -337,7 +349,7 @@ function Corridor({ mj }: Engine) {
             </text>
           </g>
         ))}
-        <g fontSize="14" fill="#173350">
+        <g fontSize="14" fill="var(--study-ink)">
           <text x={horizontal(fieldGoalX)} y="39" textAnchor="middle">
             목표
           </text>

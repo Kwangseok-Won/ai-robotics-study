@@ -1,12 +1,12 @@
 "use client"
 
+import { useScenePalette } from "./use-scene-palette"
 import { memo } from "react"
 import { planar3rTrig, type JointAngles } from "@workspace/kinematics/planar3r"
 import { Grid, ModelViewport } from "./model-viewport"
 import { lengths } from "./mujoco-model"
 
 const quarterTurn = Math.PI / 2
-const steel = "#293f57"
 const shoulder = -0.12
 const rise = 0.15
 
@@ -26,6 +26,7 @@ function Axis({ color }: { color: string }) {
 }
 
 const Base = memo(function Base() {
+  const palette = useScenePalette()
   const grid: number[] = []
   for (let i = -2.5; i <= 2.5; i += 0.5) {
     if (i === 0) continue
@@ -34,18 +35,18 @@ const Base = memo(function Base() {
   }
   return (
     <group position-y={-0.37}>
-      <Grid segments={grid} color="#c2d3e0" />
-      <Axis color="#c44952" />
+      <Grid segments={grid} color={palette.grid} />
+      <Axis color={palette.red} />
       <group rotation-y={quarterTurn}>
-        <Axis color="#038168" />
+        <Axis color={palette.green} />
       </group>
       <mesh position-y={0.04}>
         <cylinderGeometry args={[0.29, 0.31, 0.08, 32]} />
-        <meshStandardMaterial color={steel} />
+        <meshStandardMaterial color={palette.ink} />
       </mesh>
       <mesh position-y={0.16}>
         <cylinderGeometry args={[0.16, 0.24, 0.16, 32]} />
-        <meshStandardMaterial color="#a2b9ca" />
+        <meshStandardMaterial color={palette.line} />
       </mesh>
     </group>
   )
@@ -53,23 +54,24 @@ const Base = memo(function Base() {
 
 // Offset the links vertically on their shafts so they can fold over each other.
 const Link = memo(function Link({ length }: { length: number }) {
+  const palette = useScenePalette()
   return (
     <>
       <mesh position-x={length / 2}>
         <boxGeometry args={[length, 0.12, 0.17]} />
-        <meshStandardMaterial color="#6197b7" />
+        <meshStandardMaterial color={palette.blue} />
       </mesh>
       <mesh position={[length / 2, 0.062, 0]}>
         <boxGeometry args={[length, 0.012, 0.09]} />
-        <meshStandardMaterial color="#dff5ff" />
+        <meshStandardMaterial color={palette["cyan-soft"]} />
       </mesh>
       <mesh position-y={-0.07}>
         <cylinderGeometry args={[0.13, 0.13, 0.32, 24]} />
-        <meshStandardMaterial color={steel} />
+        <meshStandardMaterial color={palette.ink} />
       </mesh>
       <mesh position-y={0.1}>
         <cylinderGeometry args={[0.076, 0.085, 0.025, 24]} />
-        <meshStandardMaterial color="#c5dce9" />
+        <meshStandardMaterial color={palette["blue-soft"]} />
       </mesh>
     </>
   )
@@ -82,6 +84,7 @@ export default function MujocoArmScene({
   angles: JointAngles
   target: JointAngles
 }) {
+  const palette = useScenePalette()
   const { x, y } = planar3rTrig(lengths, target)
   // MuJoCo (x, y, z) maps to Three.js (x, z, -y). Each angle is relative
   // to the preceding link, so the child transforms accumulate the rotations.
@@ -107,7 +110,7 @@ export default function MujocoArmScene({
               <Link length={lengths[2]} />
               <mesh position-x={lengths[2]} renderOrder={2}>
                 <sphereGeometry args={[0.1, 20, 16]} />
-                <meshBasicMaterial color="#155ecc" depthTest={false} />
+                <meshBasicMaterial color={palette.blue} depthTest={false} />
               </mesh>
             </group>
           </group>
@@ -118,7 +121,7 @@ export default function MujocoArmScene({
           renderOrder={1}
         >
           <torusGeometry args={[0.18, 0.031, 8, 40]} />
-          <meshBasicMaterial color="#db5500" depthTest={false} />
+          <meshBasicMaterial color={palette.orange} depthTest={false} />
         </mesh>
       </group>
     </ModelViewport>

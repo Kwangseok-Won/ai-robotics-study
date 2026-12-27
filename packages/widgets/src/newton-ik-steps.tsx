@@ -539,16 +539,12 @@ export function NewtonIkSteps() {
       </div>
       <style jsx>{`
         .newton {
-          --arm: #2563eb;
-          --goal: #ea580c;
+          --arm: var(--study-blue);
+          --goal: var(--study-orange);
           display: grid;
           grid-template-columns: minmax(0, 1fr);
           grid-template-areas: "drawing" "side" "caption";
           gap: 0.75rem 1.25rem;
-        }
-        :global(.dark) .newton,
-        :global([data-theme="dark"]) .newton {
-          --arm: #3b82f6;
         }
         @container (min-width: 640px) {
           .newton {

@@ -1,5 +1,6 @@
 "use client"
 
+import { useScenePalette } from "./use-scene-palette"
 import { DoubleSide, type Vector3 } from "three"
 import {
   brightness,
@@ -21,6 +22,7 @@ function surface(u: number, v: number, target: Vector3) {
   target.set(...point(5 * u - 2.5, 5 * v - 2.5))
 }
 export default function SpotSurface({ x, y }: { x: number; y: number }) {
+  const palette = useScenePalette()
   const { value, dx } = derivativesAt(x, y, 1)
   return (
     <ModelViewport
@@ -40,7 +42,7 @@ export default function SpotSurface({ x, y }: { x: number; y: number }) {
       <mesh>
         <SurfaceGeometry args={[surface, 64, 64]} />
         <meshStandardMaterial
-          color="#40bbb1"
+          color={palette["cyan-soft"]}
           transparent
           opacity={0.54}
           side={DoubleSide}
@@ -50,24 +52,24 @@ export default function SpotSurface({ x, y }: { x: number; y: number }) {
       {[-2, -1, 0, 1, 2].map((t) => (
         <Curve
           key={t}
-          color="#26837d"
+          color={palette.cyan}
           radius={0.009}
           points={samples((u) => point(t, 5 * u - 2.5))}
         />
       ))}
       <Curve
-        color="#1849ba"
+        color={palette.blue}
         radius={0.023}
         points={samples((u) => point(5 * u - 2.5, y))}
       />
       <Curve
-        color="#bf154d"
+        color={palette.pink}
         radius={0.026}
         points={samples((u) => point(x + u - 0.5, y, value + dx * (u - 0.5)))}
       />
       <mesh position={point(x, y)}>
         <sphereGeometry args={[0.09, 24, 16]} />
-        <meshBasicMaterial color="#ff9e2c" />
+        <meshBasicMaterial color={palette.orange} />
       </mesh>
     </ModelViewport>
   )

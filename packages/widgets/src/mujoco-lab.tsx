@@ -65,9 +65,12 @@ function ArmView({ frame, target }: { frame: ArmFrame; target: JointAngles }) {
       aria-label={`평면 3R 로봇 팔. 현재 ${pair(frame.tip)}, 목표 ${pair(goalPoint(target))}`}
       viewBox="0 0 360 360"
     >
-      <rect width="360" height="360" rx="12" fill="#fff" />
+      <rect width="360" height="360" rx="12" fill="var(--study-bg)" />
       {Array.from({ length: 9 }, (_, i) => 40 + i * 35).map((c) => (
-        <g key={c} stroke={c === 180 ? "#889eb4" : "#e1eaf3"}>
+        <g
+          key={c}
+          stroke={c === 180 ? "var(--study-line)" : "var(--study-grid)"}
+        >
           <line x1={c} x2={c} y1="16" y2="344" />
           <line y1={c} y2={c} x1="16" x2="344" />
         </g>
@@ -77,10 +80,10 @@ function ArmView({ frame, target }: { frame: ArmFrame; target: JointAngles }) {
         cy="180"
         r="154"
         fill="none"
-        stroke="#b9cadd"
+        stroke="var(--study-grid)"
         strokeDasharray="4 5"
       />
-      <g fontSize="14" fill="#385571">
+      <g fontSize="14" fill="var(--study-muted)">
         <text x="319" y="135">
           x (m)
         </text>
@@ -101,27 +104,27 @@ function ArmView({ frame, target }: { frame: ArmFrame; target: JointAngles }) {
       <polyline
         fill="none"
         points={svgPoints(goal)}
-        stroke="#c75409"
+        stroke="var(--study-orange)"
         strokeWidth="3"
         strokeDasharray="6 4"
       />
       <polyline
         fill="none"
         points={svgPoints(frame.trail.map(xy))}
-        stroke="#007969"
+        stroke="var(--study-green)"
         strokeWidth="3"
       />
       <polyline
         fill="none"
         points={svgPoints(points)}
-        stroke="#1c385e"
+        stroke="var(--study-ink)"
         strokeWidth="13"
         strokeLinejoin="round"
       />
       <polyline
         fill="none"
         points={svgPoints(points)}
-        stroke="#8cbbdf"
+        stroke="color-mix(in srgb, var(--study-blue) 40%, var(--study-bg))"
         strokeWidth="7"
         strokeLinejoin="round"
       />
@@ -129,21 +132,21 @@ function ArmView({ frame, target }: { frame: ArmFrame; target: JointAngles }) {
         <circle
           key={i}
           {...svgCircle(p, i ? 7 : 10)}
-          fill="#fff"
-          stroke="#1c385e"
+          fill="var(--study-bg)"
+          stroke="var(--study-ink)"
           strokeWidth="4"
         />
       ))}
       <circle
         {...svgCircle(points[3]!, 6)}
-        fill="#155ecc"
-        stroke="#fff"
+        fill="var(--study-blue)"
+        stroke="var(--study-bg)"
         strokeWidth="2"
       />
       <circle
         {...svgCircle(goal[3]!, 10)}
         fill="none"
-        stroke="#c75409"
+        stroke="var(--study-orange)"
         strokeWidth="3"
       />
     </svg>
@@ -380,13 +383,12 @@ export function MujocoLab({ baseUrl = "/" }: { baseUrl?: string }) {
       </a>
       <style jsx>{`
         .mujoco {
-          border: 1px solid #c4d6e7;
-          background: #f1f6fb;
+          border: 1px solid var(--study-border);
+          background: var(--study-panel);
           border-radius: 1rem;
           padding: clamp(0.65rem, 2vw, 1rem);
           margin: 1.25rem 0;
-          color: #173350;
-          color-scheme: light;
+          color: var(--study-ink);
           font-size: 0.94rem;
           font-variant-numeric: tabular-nums;
           line-height: 1.6;
@@ -419,13 +421,13 @@ export function MujocoLab({ baseUrl = "/" }: { baseUrl?: string }) {
           gap: 1rem;
           margin-top: 0.35rem;
           font-size: 0.9rem;
-          color: #1553ae;
+          color: var(--study-blue);
         }
         .legend span:nth-child(2) {
-          color: #a74309;
+          color: var(--study-orange);
         }
         .legend span:last-child {
-          color: #006858;
+          color: var(--study-green);
         }
         .row {
           margin: 0.65rem 0;
@@ -440,29 +442,33 @@ export function MujocoLab({ baseUrl = "/" }: { baseUrl?: string }) {
           margin-right: auto;
         }
         button {
-          border: 1px solid #96b7da;
-          background: #fff;
+          border: 1px solid var(--study-line);
+          background: var(--study-bg);
           border-radius: 0.55rem;
           font: inherit;
           font-weight: 600;
           cursor: pointer;
-          color: #164a83;
+          color: var(--study-accent);
           padding: 0.45rem 0.65rem;
         }
         button:hover {
-          background: #e2efff;
+          background: var(--study-soft);
         }
         button.primary {
-          background: #185caf;
-          color: white;
-          border-color: #185caf;
+          background: var(--study-accent);
+          color: var(--study-on-accent);
+          border-color: var(--study-accent);
         }
         button.primary:hover {
-          background: #0f4b94;
+          background: color-mix(
+            in srgb,
+            var(--study-accent) 80%,
+            var(--study-ink)
+          );
         }
         button:disabled {
-          color: #4f667c;
-          background: #e6eef6;
+          color: var(--study-muted);
+          background: var(--study-soft);
           cursor: default;
         }
         label {
@@ -471,23 +477,23 @@ export function MujocoLab({ baseUrl = "/" }: { baseUrl?: string }) {
         }
         b {
           float: right;
-          color: #185caf;
+          color: var(--study-accent);
         }
         input {
-          accent-color: #185caf;
+          accent-color: var(--study-accent);
           width: 100%;
           min-height: 1.9rem;
           margin: 0;
           display: block;
         }
         .reading {
-          background: white;
+          background: var(--study-bg);
           border-radius: 0.7rem;
           padding: 0.6rem 0.75rem;
           margin-top: 0.5rem;
         }
         .reading strong {
-          color: #1553ae;
+          color: var(--study-blue);
         }
         [role="status"],
         a {
@@ -504,8 +510,8 @@ export function MujocoLab({ baseUrl = "/" }: { baseUrl?: string }) {
         pre {
           font-size: 0.82rem;
           overflow: auto;
-          background: #152c45;
-          color: #f1f6fb;
+          background: var(--study-bg);
+          color: var(--study-ink);
           padding: 0.8rem;
           max-height: 22rem;
           white-space: pre;
@@ -517,7 +523,7 @@ export function MujocoLab({ baseUrl = "/" }: { baseUrl?: string }) {
           padding: 0;
         }
         a {
-          color: #114f96;
+          color: var(--study-accent);
           text-decoration: underline;
         }
       `}</style>

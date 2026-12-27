@@ -13,8 +13,8 @@ import { svgCircle, svgLine, svgNum, svgPoints } from "./svg-number"
 const course =
   "https://ocw.mit.edu/courses/18-03sc-differential-equations-fall-2011/pages/unit-i-first-order-differential-equations/"
 const plot = { display: "block", width: "100%", maxWidth: 480, margin: "auto" }
-const blue = "#1452b2"
-const orange = "#b53a00"
+const blue = "var(--study-blue)"
+const orange = "var(--study-orange)"
 
 function axes(seconds: number, speed: number) {
   const x = (t: number) => svgNum(36 + (264 * t) / seconds)
@@ -39,8 +39,8 @@ function VelocityGrid({
     return point(t, cartSolution(t, initial).v)
   })
   return (
-    <g fontSize="14" fill="#203b58" textAnchor="middle">
-      <rect width="320" height="252" rx="10" fill="#f6f9fc" />
+    <g fontSize="14" fill="var(--study-ink)" textAnchor="middle">
+      <rect width="320" height="252" rx="10" fill="var(--study-panel)" />
       <text x="12" y="21" textAnchor="start">
         속도 (m/s)
       </text>
@@ -49,7 +49,10 @@ function VelocityGrid({
       </text>
       {Array.from({ length: 2 * seconds + 1 }, (_, i) => (
         <g key={i} transform={`translate(${x(i / 2)} 0)`}>
-          <path d="M0 40V220" stroke={i ? "#d5e0eb" : "#728496"} />
+          <path
+            d="M0 40V220"
+            stroke={i ? "var(--study-grid)" : "var(--study-line)"}
+          />
           <text y="242">{i / 2}</text>
         </g>
       ))}
@@ -57,7 +60,10 @@ function VelocityGrid({
         const v = (i * speed) / 4
         return (
           <g key={i} transform={`translate(0 ${y(v)})`}>
-            <path d="M36 0H300" stroke={i ? "#d5e0eb" : "#728496"} />
+            <path
+              d="M36 0H300"
+              stroke={i ? "var(--study-grid)" : "var(--study-line)"}
+            />
             <text x="28" y="5" textAnchor="end">
               {v}
             </text>
@@ -79,7 +85,7 @@ function DirectionField({ atEquilibrium }: { atEquilibrium: boolean }) {
   // The same speed gives the same slope at every time for this cart.
   const { point, y } = field
   return (
-    <g stroke="#6d8298" strokeWidth="1.8" strokeLinecap="round">
+    <g stroke="var(--study-line)" strokeWidth="1.8" strokeLinecap="round">
       {Array.from({ length: 9 }, (_, i) => {
         const v = i / 2
         const a = cartSolution(0, v).a
@@ -91,7 +97,7 @@ function DirectionField({ atEquilibrium }: { atEquilibrium: boolean }) {
               x2="300"
               y1={y(v)}
               y2={y(v)}
-              stroke="#00766e"
+              stroke="var(--study-cyan)"
               strokeDasharray="6 5"
               strokeWidth={atEquilibrium ? 7 : 2.5}
             />
@@ -187,11 +193,16 @@ export function DifferentialEquationsLab() {
         <VelocityGrid scale={field} initial={initial} />
         <line
           {...svgLine(point(t, 0), point(t, v))}
-          stroke="#203b58"
+          stroke="var(--study-ink)"
           strokeDasharray="3 3"
         />
         <circle {...svgCircle(point(0, initial), 4.5)} fill={blue} />
-        <line {...slope} stroke="white" strokeWidth="6" strokeLinecap="round" />
+        <line
+          {...slope}
+          stroke="var(--study-bg)"
+          strokeWidth="6"
+          strokeLinecap="round"
+        />
         <line
           {...slope}
           stroke={orange}
@@ -200,7 +211,7 @@ export function DifferentialEquationsLab() {
         />
         <circle
           {...svgCircle(point(t, v), 5)}
-          fill="white"
+          fill="var(--study-bg)"
           stroke={orange}
           strokeWidth="3"
         />
@@ -320,12 +331,12 @@ export function DifferentialEulerLab() {
         ))}
         <line
           {...svgLine(point(t, 0), point(t, estimate))}
-          stroke="#203b58"
+          stroke="var(--study-ink)"
           strokeDasharray="3 3"
         />
         <line
           {...svgLine(point(t, exact), point(t, estimate))}
-          stroke="#203b58"
+          stroke="var(--study-ink)"
           strokeWidth="2"
         />
         <rect
@@ -335,7 +346,7 @@ export function DifferentialEulerLab() {
           height="12"
           stroke={orange}
           strokeWidth="2.5"
-          fill="white"
+          fill="var(--study-bg)"
         />
         <circle {...svgCircle(point(t, exact), 4)} fill={blue} />
       </svg>

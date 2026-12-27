@@ -35,7 +35,7 @@ export const springResponses = [
   {
     name: "A",
     poles: "−2.58 ± 2.77j",
-    color: "#00685f",
+    color: "var(--study-cyan)",
     ...response(
       (t) =>
         Math.exp(-2.58 * t) *
@@ -45,7 +45,7 @@ export const springResponses = [
   {
     name: "B",
     poles: "−5, −5.5",
-    color: "#bd4907",
+    color: "var(--study-orange)",
     ...response((t) => 11 * Math.exp(-5 * t) - 10 * Math.exp(-5.5 * t)),
   },
 ] as const
@@ -88,8 +88,8 @@ export function LqrSpring() {
         ))}
       </div>
       <svg viewBox="0 0 320 320" role="img" aria-label={reading}>
-        <rect width="320" height="320" rx="10" fill="#fff" />
-        <g fontSize="14" fill="#253953">
+        <rect width="320" height="320" rx="10" fill="var(--study-bg)" />
+        <g fontSize="14" fill="var(--study-ink)">
           <text x="12" y="20" fontWeight="bold">
             위치 y
           </text>
@@ -104,7 +104,10 @@ export function LqrSpring() {
           </text>
           {[0, 50, 100, 150, 200].map((i) => (
             <g key={i}>
-              <path d={`M${x(i)} 28V138M${x(i)} 174V274`} stroke="#d7e1e9" />
+              <path
+                d={`M${x(i)} 28V138M${x(i)} 174V274`}
+                stroke="var(--study-grid)"
+              />
               <text x={x(i)} y="294" textAnchor="middle">
                 {i / 100}
               </text>
@@ -115,7 +118,11 @@ export function LqrSpring() {
               <g key={y(v)}>
                 <path
                   d={`M32 ${y(v)}h268`}
-                  stroke={y === positionY && v === 1 ? "#52677c" : "#c6d4df"}
+                  stroke={
+                    y === positionY && v === 1
+                      ? "var(--study-muted)"
+                      : "var(--study-border)"
+                  }
                 />
                 <text x="25" y={y(v) + 5} textAnchor="end">
                   {v}
@@ -138,7 +145,7 @@ export function LqrSpring() {
         ))}
         <path
           d={`M${cursor} 28V138M${cursor} 174V274`}
-          stroke="#253953"
+          stroke="var(--study-ink)"
           strokeDasharray="3 3"
           strokeWidth="1.5"
         />
@@ -155,7 +162,7 @@ export function LqrSpring() {
           </g>
         ))}
         {current.map(({ name, position, squared, color }) => (
-          <g key={name} fill={color} stroke="white" strokeWidth="1.2">
+          <g key={name} fill={color} stroke="var(--study-bg)" strokeWidth="1.2">
             {[positionY(position), errorY(squared)].map((y) =>
               name === "A" ? (
                 <rect
@@ -236,12 +243,12 @@ export function LqrSpring() {
           display: inline-block;
           width: 1.2rem;
           margin-right: 0.3rem;
-          border-top: 3px solid #00887b;
+          border-top: 3px solid var(--study-cyan);
           vertical-align: middle;
         }
         .legend span + span b::before,
         .readings div + div b::before {
-          border-top: 3px dashed #db641f;
+          border-top: 3px dashed var(--study-orange);
         }
         svg {
           display: block;
@@ -301,8 +308,22 @@ export function LqrSpringPair() {
         <path d="M15 10v30m-5-24 5-6 5 6m-10 18 5 6 5-6" />
         <path d="M24 195H320" strokeDasharray="4 6" />
       </g>
-      <rect x="35" y="74" width="80" height="28" rx="4" fill="#1d5796" />
-      <rect x="35" y="152" width="80" height="28" rx="4" fill="#984410" />
+      <rect
+        x="35"
+        y="74"
+        width="80"
+        height="28"
+        rx="4"
+        fill="var(--study-blue)"
+      />
+      <rect
+        x="35"
+        y="152"
+        width="80"
+        height="28"
+        rx="4"
+        fill="var(--study-orange)"
+      />
       <g fill="currentColor" fontSize="14">
         <text x="140" y="29">
           움직이는 지지점 u = x₀

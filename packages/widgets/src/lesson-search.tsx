@@ -333,7 +333,7 @@ export function LessonSearch({
           overflow: hidden;
         }
         dialog {
-          --search-accent: var(--ifm-color-primary, #1d4ed8);
+          --search-accent: var(--ifm-color-primary, var(--study-blue));
           --line: color-mix(in srgb, currentColor 16%, transparent);
           --hint: var(--ifm-color-content-secondary, var(--muted-foreground));
           width: min(39rem, calc(100vw - 1.5rem));
@@ -350,9 +350,6 @@ export function LessonSearch({
           overflow: hidden;
           line-height: 1.5;
           font-size: 1rem;
-        }
-        :global(.dark) dialog {
-          --search-accent: #93c5fd;
         }
         dialog::backdrop {
           background: rgba(10, 20, 38, 0.48);

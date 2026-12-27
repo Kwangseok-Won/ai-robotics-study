@@ -8,8 +8,8 @@ import { releaseFrames, releaseXml, type Rail } from "./mj-slide-release-model"
 import { svgCircle, svgLine, svgPoints } from "./svg-number"
 
 const plan = (x: number, y: number) => [44 + 84 * x, 215 - 84 * y] as const
-const blue = "#185bb0",
-  orange = "#b73f08"
+const blue = "var(--study-blue)",
+  orange = "var(--study-orange)"
 const origin = plan(0, 0)
 
 export function SlideRelease({ mj, rail }: { mj: MainModule; rail: Rail }) {
@@ -59,16 +59,16 @@ export function SlideRelease({ mj, rail }: { mj: MainModule; rail: Rail }) {
         role="img"
         aria-label={`위에서 본 두 경로. 고정한 쪽의 반지름은 2 m, 풀어 준 쪽은 ${point.radius.toFixed(3)} m입니다.`}
       >
-        <g stroke="#d0deec" fill="none">
+        <g stroke="var(--study-grid)" fill="none">
           <path d="M44 47H261 M44 131H261 M128 24V215 M212 24V215" />
-          <path d="M44 24V215H261" stroke="#637f98" />
+          <path d="M44 24V215H261" stroke="var(--study-line)" />
           <path
             d="M212 215A168 168 0 0 0 44 47"
             strokeDasharray="4 4"
             fill="none"
           />
         </g>
-        <g fontSize="14" fill="#214263">
+        <g fontSize="14" fill="var(--study-ink)">
           <text x="12" y="17">
             y (m)
           </text>
@@ -113,11 +113,11 @@ export function SlideRelease({ mj, rail }: { mj: MainModule; rail: Rail }) {
           stroke={orange}
           strokeWidth="3"
         />
-        <circle {...svgCircle(origin, 4)} fill="#214263" />
+        <circle {...svgCircle(origin, 4)} fill="var(--study-ink)" />
         <circle
           {...svgCircle(a, 8)}
           stroke={blue}
-          fill="white"
+          fill="var(--study-bg)"
           strokeWidth="3"
         />
         <circle {...svgCircle(b, 5)} fill={orange} />

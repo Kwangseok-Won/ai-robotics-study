@@ -12,10 +12,10 @@ const source = {
   href: "https://math.libretexts.org/Bookshelves/Precalculus/Elementary_Trigonometry_(Corral)/02:_General_Triangles/2.03:_The_Law_of_Tangents",
   name: "Michael Corral, Elementary Trigonometry 2.3절 예제 2.10",
 }
-const blue = "#1554a6"
-const red = "#a53d14"
-const ink = "#17324c"
-const green = "#076653"
+const blue = "var(--study-blue)"
+const red = "var(--study-orange)"
+const ink = "var(--study-ink)"
+const green = "var(--study-green)"
 const degree = (value: number) => fmt(value) + "°"
 
 function AngleSplit({ a, b, c, A, B, C, D, M }: ReturnType<typeof tangentLaw>) {
@@ -38,7 +38,7 @@ function AngleSplit({ a, b, c, A, B, C, D, M }: ReturnType<typeof tangentLaw>) {
         width: "100%",
         maxWidth: 428,
         margin: "0.75rem auto",
-        background: "#f4f8fd",
+        background: "var(--study-panel)",
         borderRadius: 10,
       }}
       viewBox="0 0 320 274"
@@ -54,7 +54,10 @@ function AngleSplit({ a, b, c, A, B, C, D, M }: ReturnType<typeof tangentLaw>) {
       }
     >
       <g textAnchor="middle" fontSize={15} fill={ink} fontWeight="600">
-        <polygon fill="#fff" points={svgPoints([left, top, right])} />
+        <polygon
+          fill="var(--study-bg)"
+          points={svgPoints([left, top, right])}
+        />
         <polygon
           fill={blue}
           points={svgPoints(wedge(left, (-A * DEG) / 2, (A * DEG) / 2, 28))}
@@ -122,7 +125,7 @@ function AngleSplit({ a, b, c, A, B, C, D, M }: ReturnType<typeof tangentLaw>) {
           height={14}
           fill={red}
         />
-        <path d="M160 203V246" stroke="white" strokeWidth={4} />
+        <path d="M160 203V246" stroke="var(--study-bg)" strokeWidth={4} />
         <path
           d="M160 203V246"
           stroke={ink}

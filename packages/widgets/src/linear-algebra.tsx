@@ -36,9 +36,9 @@ export function LinearAlgebraLab() {
     second = xy(u, v),
     target = xy(c, d)
   const legs = [
-    { color: "#185ca8", vector: arrow(from, first, 10) },
-    { color: "#b94a05", vector: arrow(first, second, 10) },
-    { color: "#7f36b0", vector: arrow(second, target, 10) },
+    { color: "var(--study-blue)", vector: arrow(from, first, 10) },
+    { color: "var(--study-orange)", vector: arrow(first, second, 10) },
+    { color: "var(--study-violet)", vector: arrow(second, target, 10) },
   ]
   return (
     <RebuiltFigure
@@ -78,15 +78,15 @@ export function LinearAlgebraLab() {
           margin: "0 auto",
         }}
       >
-        <rect width="330" height="278" rx="12" fill="#f6f9fc" />
+        <rect width="330" height="278" rx="12" fill="var(--study-panel)" />
         <polygon
           points={svgPoints([xy(-2, -2), xy(2, -2), xy(2, 2), xy(-2, 2)])}
-          fill="#e2f2ef"
+          fill="var(--study-green-soft)"
         />
         {grid.map((i) => (
           <g
             key={i}
-            stroke={i === 0 ? "#7692a1" : "#c3d6de"}
+            stroke={i === 0 ? "var(--study-line)" : "var(--study-grid)"}
             strokeWidth={i === 0 ? 1.5 : 1}
           >
             <line {...svgLine(xy(-3, i), xy(2, i))} />
@@ -94,19 +94,19 @@ export function LinearAlgebraLab() {
           </g>
         ))}
         <g fontSize="14" fontWeight={600} textAnchor="middle">
-          <text x="290" y="109" fill="#185ca8">
+          <text x="290" y="109" fill="var(--study-blue)">
             a₁
           </text>
-          <text x="211" y="23" fill="#b94a05">
+          <text x="211" y="23" fill="var(--study-orange)">
             a₂
           </text>
-          <text x="170" y="135" fill="#35455e">
+          <text x="170" y="135" fill="var(--study-ink)">
             O
           </text>
         </g>
         <line
           {...svgLine(from, target)}
-          stroke="#047268"
+          stroke="var(--study-green)"
           strokeWidth="2"
           strokeDasharray="5 4"
         />
@@ -119,12 +119,12 @@ export function LinearAlgebraLab() {
               </g>
             )
         )}
-        <circle {...svgCircle(from, 3.5)} fill="#253558" />
+        <circle {...svgCircle(from, 3.5)} fill="var(--study-ink)" />
         <circle
           {...svgCircle(target, 7)}
           fill="none"
           strokeWidth="3"
-          stroke="#047268"
+          stroke="var(--study-green)"
         />
       </svg>
       <p>
@@ -208,15 +208,15 @@ export function RankLab() {
           margin: "auto",
         }}
       >
-        <rect rx="10" width="312" height="208" fill="#f5f8fc" />
+        <rect rx="10" width="312" height="208" fill="var(--study-panel)" />
         {rank === 2 ? (
           <>
             <polygon
               points={svgPoints([at(-1, -1), at(1, -1), at(1, 1), at(-1, 1)])}
-              fill="#c6ede4"
+              fill="var(--study-green-soft)"
             />
             {scaleSteps.map((i) => (
-              <g key={i} stroke="#4d968b" strokeWidth="1.2">
+              <g key={i} stroke="var(--study-cyan)" strokeWidth="1.2">
                 <line {...svgLine(at(-1, i), at(1, i))} />
                 <line {...svgLine(at(i, -1), at(i, 1))} />
               </g>
@@ -225,25 +225,25 @@ export function RankLab() {
         ) : (
           <line
             {...svgLine(at(-1, -1), at(1, 1))}
-            stroke="#147665"
+            stroke="var(--study-green)"
             strokeWidth={5}
           />
         )}
-        <line {...a.line} stroke="#185ca8" strokeWidth={6} />
-        <polygon points={a.head} fill="#185ca8" />
+        <line {...a.line} stroke="var(--study-blue)" strokeWidth={6} />
+        <polygon points={a.head} fill="var(--study-blue)" />
         <line
           {...b.line}
-          stroke="#cd5008"
+          stroke="var(--study-orange)"
           strokeWidth={3}
           strokeDasharray="6 3"
         />
-        <polygon points={b.head} fill="#cd5008" />
-        <circle {...svgCircle(at(0, 0), 4)} fill="#112744" />
+        <polygon points={b.head} fill="var(--study-orange)" />
+        <circle {...svgCircle(at(0, 0), 4)} fill="var(--study-ink)" />
         <g fontSize={16} fontWeight={600} textAnchor="middle">
-          <text x="218" y="119" fill="#185ca8">
+          <text x="218" y="119" fill="var(--study-blue)">
             a₁
           </text>
-          <text x={at(0, 1)[0]} y={at(0, 1)[1] - 10} fill="#a74208">
+          <text x={at(0, 1)[0]} y={at(0, 1)[1] - 10} fill="var(--study-orange)">
             b₂
           </text>
         </g>

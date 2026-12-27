@@ -327,13 +327,13 @@ export function SlamLab() {
       )}
       <style jsx>{`
         .slam {
-          --paper: #fff;
-          --ink: #172e42;
-          --green: #00735d;
-          --amber: #ae4b04;
-          --blue: #195db2;
-          --rule: #c5d5df;
-          --wash: #eef5fa;
+          --paper: var(--study-bg);
+          --ink: var(--study-ink);
+          --green: var(--study-green);
+          --amber: var(--study-orange);
+          --blue: var(--study-blue);
+          --rule: var(--study-blue);
+          --wash: var(--study-panel);
           color: var(--ink);
           background: var(--paper);
           margin: 1.5rem 0;
@@ -344,16 +344,6 @@ export function SlamLab() {
           line-height: 1.5;
           font-variant-numeric: tabular-nums;
           container-type: inline-size;
-        }
-        :global(.dark) .slam,
-        :global([data-theme="dark"]) .slam {
-          --ink: #e3edf8;
-          --paper: #101e30;
-          --blue: #92c3ff;
-          --amber: #ffb875;
-          --green: #66ddc6;
-          --rule: #455e79;
-          --wash: #1b3046;
         }
         .top,
         .settings span {

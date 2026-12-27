@@ -19,11 +19,11 @@ import {
 import { formatValue } from "./sample-data"
 import { svgCircle, svgLine, svgNum, svgPoints } from "./svg-number"
 
-const blue = "#155ecc"
-const orange = "#b55309"
-const ink = "#183956"
-const soft = "#445464"
-const grid = "#d1dce6"
+const blue = "var(--study-blue)"
+const orange = "var(--study-orange)"
+const ink = "var(--study-ink)"
+const soft = "var(--study-muted)"
+const grid = "var(--study-grid)"
 const DEG = Math.PI / 180
 const columns = [
   { label: "시간", unit: "초", digits: 2 },
@@ -132,7 +132,7 @@ function Picture({ sample, label }: { sample: TiltSample; label: string }) {
           board(34, 4),
           board(-34, 4),
         ])}
-        fill="#ffffff"
+        fill="var(--study-bg)"
         stroke={ink}
         strokeWidth="2"
       />
@@ -233,11 +233,11 @@ export default function TiltOnCart({ mj }: { mj: MainModule }) {
           font-size: 0.88rem;
         }
         .measured {
-          color: #b55309;
+          color: var(--study-orange);
           font-weight: 600;
         }
         .normal {
-          color: #155ecc;
+          color: var(--study-blue);
           font-weight: 600;
         }
         dl {

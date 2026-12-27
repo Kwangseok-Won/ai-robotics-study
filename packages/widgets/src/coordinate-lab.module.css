@@ -1,14 +1,14 @@
 .root {
-  --radius-text: #006459;
-  --theta-text: #6732a3;
-  --height-text: #154e98;
-  --point-text: #a53507;
-  --grid-faint: #dde6ed;
-  --axis: #566b80;
-  --panel-bg: #ffffff;
-  --selected-bg: #dbeafe;
-  --panel-border: #aec5d9;
-  --lab-surface: #eff5f9;
+  --radius-text: var(--study-cyan);
+  --theta-text: var(--study-violet);
+  --height-text: var(--study-blue);
+  --point-text: var(--study-orange);
+  --grid-faint: var(--study-grid);
+  --axis: var(--study-line);
+  --panel-bg: var(--study-bg);
+  --selected-bg: var(--study-soft);
+  --panel-border: var(--study-border);
+  --lab-surface: var(--study-panel);
   background: var(--lab-surface);
   border: 1px solid var(--panel-border);
   border-radius: 1rem;
@@ -18,19 +18,6 @@
   font-variant-numeric: tabular-nums;
   line-height: 1.5;
   word-break: keep-all;
-}
-:global(.dark) .root,
-:global([data-theme="dark"]) .root {
-  --radius-text: #5eead4;
-  --theta-text: #d8b4fe;
-  --height-text: #93c5fd;
-  --point-text: #fdba74;
-  --grid-faint: #314259;
-  --axis: #98aec6;
-  --panel-bg: #131f2e;
-  --selected-bg: #223e62;
-  --panel-border: #587089;
-  --lab-surface: #182636;
 }
 .layout {
   display: grid;

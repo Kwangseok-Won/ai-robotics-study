@@ -12,9 +12,9 @@ import styles from "./mujoco-experiment.module.css"
 import { formatValue } from "./sample-data"
 import { svgCircle, svgLine, svgNum, svgPoints } from "./svg-number"
 
-const blue = "#1257a2"
-const orange = "#b43f0c"
-const ink = "#173350"
+const blue = "var(--study-blue)"
+const orange = "var(--study-orange)"
+const ink = "var(--study-ink)"
 const presets = [
   ["예제", 0.1, -0.1],
   ["최대 증가", 0.4, 0.1],
@@ -62,12 +62,12 @@ function Contours({ sample }: { sample: ReturnType<typeof atDisplacement> }) {
       fontSize="14"
       fill={ink}
     >
-      <path d="M34 28V268H274" fill="none" stroke="#627a94" />
+      <path d="M34 28V268H274" fill="none" stroke="var(--study-line)" />
       {[0, 1, 2].map((t) => (
         <g key={t}>
           <path
             d={`M${34 + 120 * t} 268v5 M29 ${268 - 120 * t}h5`}
-            stroke="#627a94"
+            stroke="var(--study-line)"
           />
           <text x={34 + 120 * t} y="289" textAnchor="middle">
             {t}
@@ -87,7 +87,7 @@ function Contours({ sample }: { sample: ReturnType<typeof atDisplacement> }) {
       </text>
       <path
         d="M34 148H154V268"
-        stroke="#a4b4c6"
+        stroke="var(--study-border)"
         strokeDasharray="2 4"
         fill="none"
       />
@@ -95,7 +95,7 @@ function Contours({ sample }: { sample: ReturnType<typeof atDisplacement> }) {
         <g key={c}>
           <path
             d={contour(c)}
-            stroke={c === 5 ? "#08796f" : "#a8c8d1"}
+            stroke={c === 5 ? "var(--study-cyan)" : "var(--study-border)"}
             strokeWidth={c === 5 ? 3 : 1.5}
             fill="none"
           />
@@ -104,7 +104,7 @@ function Contours({ sample }: { sample: ReturnType<typeof atDisplacement> }) {
               x={svgNum(point(Math.sqrt(c - 4) / 2, 2)[0])}
               y="21"
               textAnchor="middle"
-              fill={c === 5 ? "#08655c" : ink}
+              fill={c === 5 ? "var(--study-cyan)" : ink}
               fontWeight="600"
             >
               f={c}
@@ -141,7 +141,7 @@ function Contours({ sample }: { sample: ReturnType<typeof atDisplacement> }) {
           <circle
             {...svgCircle(point(x, y), 5)}
             fill={orange}
-            stroke="white"
+            stroke="var(--study-bg)"
             strokeWidth="1.6"
           />
         </g>
@@ -149,7 +149,7 @@ function Contours({ sample }: { sample: ReturnType<typeof atDisplacement> }) {
       <circle
         {...svgCircle(start, 4.2)}
         fill={ink}
-        stroke="white"
+        stroke="var(--study-bg)"
         strokeWidth="1.5"
       />
     </svg>
@@ -182,7 +182,7 @@ function Iterates({
         <g key={v}>
           <path
             d={`M40 ${py(v)}H294`}
-            stroke={v === 0 ? "#73879c" : "#cedeea"}
+            stroke={v === 0 ? "var(--study-line)" : "var(--study-grid)"}
           />
           <text x="32" y={py(v) + 5} textAnchor="end">
             {v}
@@ -191,7 +191,7 @@ function Iterates({
       ))}
       <path
         d={`M${px(k)} 14V196`}
-        stroke="#65788b"
+        stroke="var(--study-muted)"
         strokeWidth="2"
         strokeDasharray="3 3"
       />
@@ -225,7 +225,7 @@ function Iterates({
               <circle
                 key={i}
                 {...svgCircle([px(i), py(row[col])], radius)}
-                stroke="white"
+                stroke="var(--study-bg)"
                 strokeWidth="1.5"
               />
             )
@@ -427,16 +427,16 @@ export function GradientLab() {
         .rule {
           margin-top: 0.35rem;
           padding-top: 0.35rem;
-          border-top: 1px solid #c2d4e8;
+          border-top: 1px solid var(--study-border);
         }
         label {
           display: block;
         }
         .blue {
-          color: #1257a2;
+          color: var(--study-blue);
         }
         .orange {
-          color: #a7370a;
+          color: var(--study-orange);
         }
       `}</style>
     </section>

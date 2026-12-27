@@ -49,11 +49,11 @@ const style = EditorView.theme({
   "&": {
     height: "var(--sample-height, auto)",
     fontSize: "0.9rem",
-    backgroundColor: "var(--sample-bg)",
-    color: "inherit",
+    backgroundColor: "var(--study-panel)",
+    color: "var(--study-ink)",
   },
   "&.cm-focused": {
-    outline: "2px solid var(--sample-accent)",
+    outline: "2px solid var(--study-accent)",
     outlineOffset: "-2px",
   },
   ".cm-scroller": {
@@ -62,17 +62,21 @@ const style = EditorView.theme({
     maxHeight: "var(--sample-height, min(55vh, 32rem))",
   },
   ".cm-content": { caretColor: "currentColor", padding: "10px 0" },
+  ".cm-content ::selection": {
+    color: "var(--study-on-accent)",
+    backgroundColor: "var(--study-accent)",
+  },
   ".cm-line": { padding: "0 10px" },
   ".cm-gutters": {
-    backgroundColor: "var(--sample-bg)",
-    color: "var(--sample-muted)",
-    borderColor: "var(--sample-border)",
+    backgroundColor: "var(--study-bg)",
+    color: "var(--study-muted)",
+    borderColor: "var(--study-border)",
   },
   ".cm-lineNumbers .cm-gutterElement": { padding: "0 8px" },
-  ".tok-comment": { color: "var(--sample-muted)" },
-  ".tok-keyword, .tok-variableName2": { color: "var(--sample-keyword)" },
-  ".tok-number, .tok-atom": { color: "var(--sample-accent)" },
-  ".tok-string": { color: "var(--sample-string)" },
+  ".tok-comment": { color: "var(--study-muted)" },
+  ".tok-keyword, .tok-variableName2": { color: "var(--study-violet)" },
+  ".tok-number, .tok-atom": { color: "var(--study-blue)" },
+  ".tok-string": { color: "var(--study-green)" },
 })
 
 export function createLessonEditor(

@@ -5,15 +5,15 @@ import { Choices } from "./friction-shared"
 import { RebuiltFigure } from "./rebuilt-figure"
 import { svgCircle, svgLine, svgPoints } from "./svg-number"
 
-const blue = "#134eac"
-const rust = "#aa3b0b"
-const green = "#00716a"
+const blue = "var(--study-blue)"
+const rust = "var(--study-orange)"
+const green = "var(--study-cyan)"
 const paper = {
   display: "block",
   width: "100%",
   maxWidth: 420,
   margin: "0.6rem auto",
-  background: "#f6f9fc",
+  background: "var(--study-panel)",
   borderRadius: 10,
 }
 const notes =
@@ -79,16 +79,16 @@ export function SlopeExamples() {
             : "세로줄마다 기울기가 같은 방향장에 포물선 두 개가 놓입니다."
         }
       >
-        <g fill="#263f57" textAnchor="middle" fontSize="14">
+        <g fill="var(--study-ink)" textAnchor="middle" fontSize="14">
           {ticks.map((i) => (
             <g key={i}>
               <line
                 {...svgLine(xy(i, -1), xy(i, 4))}
-                stroke={i ? "#d4e1ec" : "#778c9e"}
+                stroke={i ? "var(--study-grid)" : "var(--study-line)"}
               />
               <line
                 {...svgLine(xy(-1, i), xy(4, i))}
-                stroke={i ? "#d4e1ec" : "#778c9e"}
+                stroke={i ? "var(--study-grid)" : "var(--study-line)"}
               />
               <text x={xy(i, 0)[0]} y="277">
                 {i}
@@ -105,7 +105,7 @@ export function SlopeExamples() {
             y
           </text>
         </g>
-        <g stroke="#5c7389" strokeWidth="1.6" strokeLinecap="round">
+        <g stroke="var(--study-muted)" strokeWidth="1.6" strokeLinecap="round">
           {Array.from({ length: 121 }, (_, i) => {
             const x = (i % 11) / 2 - 1,
               y = Math.floor(i / 11) / 2 - 1,
@@ -182,10 +182,13 @@ export function TangentExample() {
         role="img"
         aria-label="점 (0, 1)을 지나는 주황색 접선보다 파란색 지수 함수가 더 빠르게 증가합니다."
       >
-        <g fill="#263f57" textAnchor="middle" fontSize="14">
+        <g fill="var(--study-ink)" textAnchor="middle" fontSize="14">
           {[1, 1.5, 2, 2.5, 3].map((y) => (
             <g key={y}>
-              <line {...svgLine(xy(0, y), xy(1, y))} stroke="#d4e1ec" />
+              <line
+                {...svgLine(xy(0, y), xy(1, y))}
+                stroke="var(--study-grid)"
+              />
               <text x="15" y={xy(0, y)[1] + 5}>
                 {y}
               </text>
@@ -193,7 +196,10 @@ export function TangentExample() {
           ))}
           {[0, 0.5, 1].map((x) => (
             <g key={x}>
-              <line {...svgLine(xy(x, 1), xy(x, 3))} stroke="#d4e1ec" />
+              <line
+                {...svgLine(xy(x, 1), xy(x, 3))}
+                stroke="var(--study-grid)"
+              />
               <text x={xy(x, 1)[0]} y="200">
                 {x}
               </text>
@@ -213,7 +219,7 @@ export function TangentExample() {
         <line
           strokeWidth="2"
           strokeDasharray="3 2"
-          stroke="#243951"
+          stroke="var(--study-ink)"
           {...svgLine(xy(h, h + 1), xy(h, Math.exp(h)))}
         />
         <circle fill={blue} {...svgCircle(xy(h, Math.exp(h)), 5)} />
@@ -261,10 +267,13 @@ export function UniquenessExample() {
         role="img"
         aria-label={`시각 ${wait}까지 세 해가 0에서 겹치고 그 뒤에는 위와 아래로 갈라지는 두 해와 계속 0인 해가 있습니다.`}
       >
-        <g fill="#263f57" textAnchor="middle" fontSize="14">
+        <g fill="var(--study-ink)" textAnchor="middle" fontSize="14">
           {[-1, 0, 1].map((y) => (
             <g key={y}>
-              <line stroke="#c5d6e4" {...svgLine(xy(0, y), xy(2, y))} />
+              <line
+                stroke="var(--study-border)"
+                {...svgLine(xy(0, y), xy(2, y))}
+              />
               <text x="17" y={xy(0, y)[1] + 5}>
                 {y}
               </text>
@@ -272,7 +281,10 @@ export function UniquenessExample() {
           ))}
           {[0, 1, 2].map((t) => (
             <g key={t}>
-              <line stroke="#c5d6e4" {...svgLine(xy(t, -1.6), xy(t, 1.6))} />
+              <line
+                stroke="var(--study-border)"
+                {...svgLine(xy(t, -1.6), xy(t, 1.6))}
+              />
               <text x={xy(t, 0)[0]} y="232">
                 {t}
               </text>
@@ -297,7 +309,7 @@ export function UniquenessExample() {
           strokeDasharray="6 4"
           {...svgLine(xy(0, 0), xy(2, 0))}
         />
-        <circle fill="#152e47" {...svgCircle(xy(wait, 0), 4)} />
+        <circle fill="var(--study-ink)" {...svgCircle(xy(wait, 0), 4)} />
       </svg>
       <div aria-live="polite">
         {wait === 2

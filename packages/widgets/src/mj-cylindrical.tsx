@@ -21,10 +21,10 @@ const columns = [
   })),
 ]
 
-const blue = "#185bb0"
-const teal = "#007265"
-const orange = "#c4480a"
-const ink = "#214263"
+const blue = "var(--study-blue)"
+const teal = "var(--study-green)"
+const orange = "var(--study-orange)"
+const ink = "var(--study-ink)"
 const coords = (v: Vec3) =>
   "(" + v.map((n) => formatValue(n, 4)).join(", ") + ")"
 const center: Vec2 = [125, 145]
@@ -58,11 +58,11 @@ function Diagram({ point, rail }: { point: Reading; rail: Vec3 }) {
           z (m)
         </text>
       </g>
-      <g stroke="#d0dfef" fill="none">
+      <g stroke="var(--study-grid)" fill="none">
         {[1, 2, 3, 4].map((r) => (
           <circle key={r} {...svgCircle(center, r * 24)} />
         ))}
-        <path d="M14 145 H236 M125 34 V256" stroke="#859db7" />
+        <path d="M14 145 H236 M125 34 V256" stroke="var(--study-line)" />
         <path d="M265 10 V255" />
       </g>
       <circle
@@ -81,20 +81,20 @@ function Diagram({ point, rail }: { point: Reading; rail: Vec3 }) {
       <circle {...svgCircle(center, 6)} fill={ink} />
       <path
         d="M286 49 V241"
-        stroke="#d0dfef"
+        stroke="var(--study-grid)"
         strokeWidth="7"
         strokeLinecap="round"
       />
       {[-2, -1, 0, 1, 2].map((value) => (
         <g key={value} transform={`translate(286 ${145 - 48 * value})`}>
-          <path d="M-8 0 H8" stroke="#859db7" strokeWidth="1.5" />
+          <path d="M-8 0 H8" stroke="var(--study-line)" strokeWidth="1.5" />
           <text x="14" y="5" fill={ink} fontSize="14">
             {value}
           </text>
         </g>
       ))}
       <line x1="286" x2="286" y1="145" y2={z} stroke={orange} strokeWidth="4" />
-      <g fill={orange} stroke="white" strokeWidth="1.5">
+      <g fill={orange} stroke="var(--study-bg)" strokeWidth="1.5">
         <circle cx="286" cy={z} r="6" />
         <circle {...svgCircle(p, 6)} />
       </g>

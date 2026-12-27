@@ -69,8 +69,8 @@ function Diagram({
       role="img"
       aria-label={`RRRP 로봇 팔을 위에서 본 모습과 End-effector 높이. 현재 ${coords(tip)}, 목표 ${coords(goal)}`}
     >
-      <rect width="340" height="282" rx="12" fill="#fff" />
-      <g fill="#274b68" fontSize="14">
+      <rect width="340" height="282" rx="12" fill="var(--study-bg)" />
+      <g fill="var(--study-ink)" fontSize="14">
         <text x="10" y="23">
           +x ↑
         </text>
@@ -93,27 +93,27 @@ function Diagram({
         width="136"
         height="153"
         rx="4"
-        fill="#f9efe0"
-        stroke="#d5b78d"
+        fill="var(--study-orange-soft)"
+        stroke="color-mix(in srgb, var(--study-orange) 67%, var(--study-bg))"
       />
       <circle
         {...svgCircle(plan([0, 0]), reach * 170)}
         fill="none"
-        stroke="#6f8fac"
+        stroke="var(--study-muted)"
         strokeDasharray="4 4"
       />
       {scene.objects.map((obj) => (
         <circle
           key={obj.name}
           {...svgCircle(plan(obj.graspPoint), 5)}
-          fill="#c5b091"
+          fill="color-mix(in srgb, var(--study-orange) 47%, var(--study-bg))"
         />
       ))}
       {command && (
         <polyline
           points={svgPoints(links(command))}
           fill="none"
-          stroke="#ba5600"
+          stroke="var(--study-orange)"
           strokeDasharray="5 3"
           strokeWidth="2.5"
         />
@@ -121,20 +121,20 @@ function Diagram({
       <polyline
         points={svgPoints(frames.slice(0, step + 1).map((f) => plan(f.tip)))}
         fill="none"
-        stroke="#058279"
+        stroke="var(--study-green)"
         strokeWidth="2.5"
       />
       <polyline
         points={svgPoints(arm)}
         fill="none"
-        stroke="#274b68"
+        stroke="var(--study-ink)"
         strokeWidth="10"
         strokeLinejoin="round"
       />
       <polyline
         points={svgPoints(arm)}
         fill="none"
-        stroke="#9accf0"
+        stroke="color-mix(in srgb, var(--study-blue) 40%, var(--study-bg))"
         strokeWidth="5"
         strokeLinejoin="round"
       />
@@ -142,24 +142,28 @@ function Diagram({
         <circle
           key={i}
           {...svgCircle(p, i ? 5 : 8)}
-          fill="#fff"
-          stroke="#274b68"
+          fill="var(--study-bg)"
+          stroke="var(--study-ink)"
           strokeWidth="3"
         />
       ))}
-      <path d="M250 75H280 M250 245H280" stroke="#6f8fac" strokeWidth="2" />
+      <path
+        d="M250 75H280 M250 245H280"
+        stroke="var(--study-muted)"
+        strokeWidth="2"
+      />
       <path
         d={`M265 40 V${z - 22} M251 ${z} v-22 h28 v22`}
-        stroke="#274b68"
+        stroke="var(--study-ink)"
         strokeWidth="5"
         strokeLinejoin="round"
         fill="none"
       />
-      <g fill="#155ecc" stroke="#fff" strokeWidth="1.5">
+      <g fill="var(--study-blue)" stroke="var(--study-bg)" strokeWidth="1.5">
         <circle {...svgCircle(plan(tip), 5.5)} />
         <circle cx="265" cy={z} r="5.5" />
       </g>
-      <g stroke="#c75409" fill="none" strokeWidth="2.5">
+      <g stroke="var(--study-orange)" fill="none" strokeWidth="2.5">
         <circle {...svgCircle(plan(goal), 9)} />
         <circle cx="265" cy={height(goal[2])} r="9" />
       </g>

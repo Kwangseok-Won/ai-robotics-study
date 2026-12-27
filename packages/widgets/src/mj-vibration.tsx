@@ -19,11 +19,11 @@ import { useMjModel, usePlayback } from "./mj-shared"
 import { formatValue } from "./sample-data"
 import { svgCircle, svgLine, svgNum, svgPoints } from "./svg-number"
 
-const blue = "#155ecc"
-const orange = "#b55309"
-const ink = "#183956"
-const grid = "#8aa3b8"
-const faint = "#d1dce6"
+const blue = "var(--study-blue)"
+const orange = "var(--study-orange)"
+const ink = "var(--study-ink)"
+const grid = "var(--study-line)"
+const faint = "var(--study-grid)"
 const DEG = Math.PI / 180
 const choices: { value: Plan; label: string }[] = [
   { value: "once", label: "한 번에 60°" },
@@ -178,7 +178,7 @@ function Picture({
       <circle
         {...svgCircle([px(now.time), py(now.tool)], 5)}
         fill={orange}
-        stroke="#fff"
+        stroke="var(--study-bg)"
         strokeWidth="1.5"
       />
     </svg>
@@ -264,11 +264,11 @@ export default function ShaftCommand({ mj }: { mj: MainModule }) {
           font-size: 0.88rem;
         }
         .tool {
-          color: #b55309;
+          color: var(--study-orange);
           font-weight: 600;
         }
         .arm {
-          color: #155ecc;
+          color: var(--study-blue);
           font-weight: 600;
         }
         dl {

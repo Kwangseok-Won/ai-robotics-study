@@ -112,12 +112,12 @@ const mountLesson: Mount<Diagram> = (renderer, host, diagram, assets) =>
   renderer.createLessonView(host, diagram, assets)
 
 const colors: Record<Tone, string> = {
-  teal: "#007f80",
-  blue: "#3268b7",
-  red: "#c94242",
-  slate: "#526a83",
-  violet: "#8151bd",
-  amber: "#ffad13",
+  teal: "var(--study-cyan)",
+  blue: "var(--study-blue)",
+  red: "var(--study-red)",
+  slate: "var(--study-muted)",
+  violet: "var(--study-violet)",
+  amber: "var(--study-orange)",
 }
 
 function Plan({
@@ -138,12 +138,17 @@ function Plan({
   const [x, y] = project(focus)
   return (
     <svg viewBox="0 0 320 288" role="img" aria-label={description}>
-      <g stroke="#cedfe5" strokeWidth="0.9">
+      <g stroke="var(--study-grid)" strokeWidth="0.9">
         {Array.from({ length: 11 }, (_, i) => (
           <path key={i} d={`M${10 + 30 * i} 0v288 M0 ${i * 30 - 6}h320`} />
         ))}
       </g>
-      <g fill="#193047" fontWeight="600" fontSize="12" textAnchor="middle">
+      <g
+        fill="var(--study-ink)"
+        fontWeight="600"
+        fontSize="12"
+        textAnchor="middle"
+      >
         <path d="M21 13l-5 15 5-3 5 3z M49 40l-12-5v10z" />
         <text x="21" y="44">
           N
@@ -154,7 +159,7 @@ function Plan({
         <path
           d="M12 261v5h60v-5"
           fill="none"
-          stroke="#193047"
+          stroke="var(--study-ink)"
           strokeWidth="2"
         />
         <text x="42" y="282">
@@ -194,13 +199,23 @@ function Plan({
           key={i}
           {...svgCircle(project(at), kind === "joint" ? 6 : 4.5)}
           fill={colors[tone]}
-          stroke="white"
+          stroke="var(--study-bg)"
           strokeWidth="1.5"
         />
       ))}
       <g transform={`translate(${svgNum(x)} ${svgNum(y)})`}>
-        <circle r="9" stroke="#fff" fill={colors.amber} strokeWidth="3" />
-        <circle r="7.5" stroke="#663900" fill="none" strokeWidth="2" />
+        <circle
+          r="9"
+          stroke="var(--study-bg)"
+          fill={colors.amber}
+          strokeWidth="3"
+        />
+        <circle
+          r="7.5"
+          stroke="var(--study-orange)"
+          fill="none"
+          strokeWidth="2"
+        />
       </g>
     </svg>
   )
@@ -293,7 +308,7 @@ function Lesson({
             cy="10"
             r="8"
             fill={colors.amber}
-            stroke="#663900"
+            stroke="var(--study-orange)"
             strokeWidth="2"
           />
         </svg>

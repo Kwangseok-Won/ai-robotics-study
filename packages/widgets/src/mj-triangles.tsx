@@ -24,9 +24,9 @@ import { useMjModel, usePlayback } from "./mj-shared"
 import { formatValue } from "./sample-data"
 import { svgCircle, svgNum, svgPoints } from "./svg-number"
 
-const blue = "#155ecc"
-const orange = "#b55309"
-const ink = "#183956"
+const blue = "var(--study-blue)"
+const orange = "var(--study-orange)"
+const ink = "var(--study-ink)"
 const sides: { value: Side; label: string }[] = [
   { value: "righty", label: "오른쪽 (righty)" },
   { value: "lefty", label: "왼쪽 (lefty)" },
@@ -112,7 +112,7 @@ export default function TwoPostures({ mj }: { mj: MainModule }) {
         <g fill="none" strokeLinecap="round" strokeLinejoin="round">
           <polyline
             points={svgPoints([[0, 0], start.hand].map(at))}
-            stroke="#d1dce6"
+            stroke="var(--study-grid)"
             strokeWidth="3"
           />
           <polyline
@@ -148,13 +148,13 @@ export default function TwoPostures({ mj }: { mj: MainModule }) {
         </g>
         <circle
           {...svgCircle(at(post), SCALE * POST_RADIUS)}
-          fill={touching ? "#f6c1bb" : "#d5dfe8"}
-          stroke={touching ? "#b42318" : "#445464"}
+          fill={touching ? "var(--study-red-soft)" : "var(--study-soft)"}
+          stroke={touching ? "var(--study-red)" : "var(--study-muted)"}
           strokeWidth="2"
         />
         <circle
           {...svgCircle(at(cup), 9)}
-          fill="#f3d9c2"
+          fill="var(--study-orange-soft)"
           stroke={orange}
           strokeWidth="2"
         />
@@ -162,7 +162,7 @@ export default function TwoPostures({ mj }: { mj: MainModule }) {
           <circle
             key={i}
             {...svgCircle(at(joint), 4)}
-            fill="white"
+            fill="var(--study-bg)"
             stroke={ink}
             strokeWidth="2"
           />
@@ -178,7 +178,7 @@ export default function TwoPostures({ mj }: { mj: MainModule }) {
           cx="27"
           cy="300"
           r="9"
-          fill="#f3d9c2"
+          fill="var(--study-orange-soft)"
           stroke={orange}
           strokeWidth="2"
         />
@@ -189,8 +189,8 @@ export default function TwoPostures({ mj }: { mj: MainModule }) {
           cx="207"
           cy="300"
           r="9"
-          fill="#d5dfe8"
-          stroke="#445464"
+          fill="var(--study-soft)"
+          stroke="var(--study-muted)"
           strokeWidth="2"
         />
         <text x="230" y="305">

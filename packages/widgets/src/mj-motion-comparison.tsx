@@ -43,13 +43,17 @@ export function MotionComparison<T extends Pose>({
         viewBox={railEnd ? "0 0 310 196" : "0 0 310 270"}
         role="img"
         aria-label={title + " · " + now}
-        fill="#153650"
+        fill="var(--study-ink)"
         fontSize="14"
       >
         <text x="14" y="21">
           {now}
         </text>
-        <path d={`M24 36V${origin[1]}H296`} fill="none" stroke="#abbdcc" />
+        <path
+          d={`M24 36V${origin[1]}H296`}
+          fill="none"
+          stroke="var(--study-line)"
+        />
         <text x="9" y="44">
           y
         </text>
@@ -60,7 +64,7 @@ export function MotionComparison<T extends Pose>({
           <line
             {...svgLine(origin, project(railEnd))}
             strokeWidth="10"
-            stroke="#c4d3df"
+            stroke="var(--study-grid)"
           />
         )}
         {runs.map(([name, frames], i) => {
@@ -70,7 +74,7 @@ export function MotionComparison<T extends Pose>({
           return (
             <g
               key={name}
-              stroke={dashed ? "#a14210" : "#125cb1"}
+              stroke={dashed ? "var(--study-orange)" : "var(--study-blue)"}
               fill="none"
               strokeDasharray={dashed ? "5 4" : undefined}
             >
@@ -88,7 +92,7 @@ export function MotionComparison<T extends Pose>({
                   />
                   <circle
                     {...svgCircle(project(elbow), 5)}
-                    fill="#fff"
+                    fill="var(--study-bg)"
                     strokeDasharray="none"
                     strokeWidth="2"
                   />
@@ -98,7 +102,7 @@ export function MotionComparison<T extends Pose>({
                 {...svgCircle(point, dashed ? 9 : 5)}
                 strokeWidth="3"
                 strokeDasharray="none"
-                fill={dashed ? "none" : "#125cb1"}
+                fill={dashed ? "none" : "var(--study-blue)"}
               />
             </g>
           )
@@ -107,7 +111,12 @@ export function MotionComparison<T extends Pose>({
       </svg>
       <div className="mj-readout">
         {runs.map(([name, frames], i) => (
-          <div key={name} style={{ color: i === 1 ? "#a14210" : "#125cb1" }}>
+          <div
+            key={name}
+            style={{
+              color: i === 1 ? "var(--study-orange)" : "var(--study-blue)",
+            }}
+          >
             <b>
               {name} ({i === 1 ? "점선" : "실선"})
             </b>

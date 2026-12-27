@@ -5,6 +5,7 @@
  * fixed steps, so a run gives the same numbers on every device and in the tests.
  */
 
+import { useScenePalette } from "./use-scene-palette"
 import { useRef, useState, type ReactNode, type RefObject } from "react"
 import { Canvas, useFrame } from "@react-three/fiber"
 import {
@@ -77,12 +78,13 @@ export function Floor({
   half?: number
   friction: number
 }) {
+  const palette = useScenePalette()
   return (
     <RigidBody type="fixed" colliders={false} position={[0, y - 0.05, 0]}>
       <CuboidCollider args={[half, 0.05, half]} friction={friction} />
       <mesh receiveShadow>
         <boxGeometry args={[2 * half, 0.1, 2 * half]} />
-        <meshStandardMaterial color="#d5e0e9" />
+        <meshStandardMaterial color={palette["blue-soft"]} />
       </mesh>
     </RigidBody>
   )
@@ -100,6 +102,7 @@ interface View {
 
 /** Comes after the clock in the tree, so it sees the bodies where the last step put them. */
 function Lamp({ light, follow }: View) {
+  const palette = useScenePalette()
   const group = useRef<Group>(null)
   useFrame(() => {
     const x = follow?.current?.translation().x ?? 0
@@ -114,7 +117,7 @@ function Lamp({ light, follow }: View) {
         ref={aim}
         castShadow
         position={light.position}
-        intensity={2.4}
+        intensity={2.4 * palette.brightness}
         shadow-mapSize={[1024, 1024]}
         shadow-camera-left={-light.reach}
         shadow-camera-right={light.reach}
@@ -133,6 +136,7 @@ export function RapierStage({
   rate,
   ...view
 }: WorldProps & View & { /** For screen readers. */ label: string }) {
+  const palette = useScenePalette()
   const [available, setAvailable] = useState(webGLAvailable)
   const command = useRef<OrbitCommand | null>(null)
   if (!available)
@@ -160,9 +164,11 @@ export function RapierStage({
             )
           }}
         >
-          <color attach="background" args={["#eef4f8"]} />
-          <fog attach="fog" args={["#eef4f8", 3 * distance, 5 * distance]} />
-          <hemisphereLight args={["#ffffff", "#b8c7d3", 1.9]} />
+          <color attach="background" args={[palette.bg]} />
+          <fog attach="fog" args={[palette.bg, 3 * distance, 5 * distance]} />
+          <hemisphereLight
+            args={["#ffffff", "#b8c7d3", 1.9 * palette.brightness]}
+          />
           <RapierWorld run={run} running={running} rate={rate}>
             {children}
             <Lamp {...view} />

@@ -90,7 +90,24 @@ export async function loadLesson(slug: string): Promise<{
     rehypePlugins: [
       rehypeLessonAliases,
       () => withLessonMath(rehypeMathjax()),
-      [rehypeShiki, { themes: { light: "github-light", dark: "github-dark" } }],
+      [
+        rehypeShiki,
+        {
+          // Emit semantic CSS variables so static snippets follow live brightness changes.
+          theme: "github-light",
+          colorReplacements: {
+            "#fff": "var(--study-panel)",
+            "#24292e": "var(--study-ink)",
+            "#005cc5": "var(--study-blue)",
+            "#032f62": "var(--study-cyan)",
+            "#d73a49": "var(--study-red)",
+            "#6f42c1": "var(--study-violet)",
+            "#e36209": "var(--study-orange)",
+            "#6a737d": "var(--study-muted)",
+            "#22863a": "var(--study-green)",
+          },
+        },
+      ],
     ],
   })
   return { meta, Content, toc }

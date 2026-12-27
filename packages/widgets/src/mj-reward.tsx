@@ -192,20 +192,20 @@ function Photo({
           margin: 0 auto;
           border: 2px solid var(--fr-faint);
           border-radius: 0.25rem;
-          background: #cbd5e1;
+          background: var(--study-soft);
         }
         .used {
           border-color: var(--fr-accent);
         }
         .table {
-          fill: #f5f5f4;
+          fill: var(--study-bg);
         }
         line {
-          stroke: #d6d3d1;
+          stroke: var(--study-grid);
           stroke-width: 1px;
         }
         .sight {
-          stroke: #be185d;
+          stroke: var(--study-pink);
           stroke-width: 1.5px;
           stroke-dasharray: 5 4;
         }
@@ -215,24 +215,24 @@ function Photo({
           stroke-linejoin: round;
         }
         .block {
-          fill: #ea580c;
-          stroke: #7c2d12;
+          fill: var(--study-orange);
+          stroke: var(--study-ink);
         }
         .hand {
-          fill: #0369a1;
-          stroke: #082f49;
+          fill: var(--study-blue);
+          stroke: var(--study-ink);
         }
         .block.top {
-          fill: #fdba74;
+          fill: color-mix(in srgb, var(--study-orange) 45%, var(--study-bg));
         }
         .block.beside {
-          fill: #f97316;
+          fill: color-mix(in srgb, var(--study-orange) 76%, var(--study-bg));
         }
         .hand.top {
-          fill: #7dd3fc;
+          fill: color-mix(in srgb, var(--study-blue) 45%, var(--study-bg));
         }
         .hand.beside {
-          fill: #0284c7;
+          fill: color-mix(in srgb, var(--study-blue) 76%, var(--study-bg));
         }
       `}</style>
     </div>

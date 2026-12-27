@@ -6,11 +6,11 @@ import { RebuiltFigure } from "./rebuilt-figure"
 import { svgCircle, svgLine, svgNum, svgPoints } from "./svg-number"
 
 type Point = [number, number]
-const blue = "#1556a2",
-  warm = "#b53e09",
-  teal = "#006c60",
-  ink = "#172d49",
-  guide = "#75869a"
+const blue = "var(--study-blue)",
+  warm = "var(--study-orange)",
+  teal = "var(--study-green)",
+  ink = "var(--study-ink)",
+  guide = "var(--study-line)"
 const mr = "https://hades.mech.northwestern.edu/images/7/7f/MR.pdf#page="
 const cohn =
   "https://groups.csail.mit.edu/robotics-center/public_papers/Cohn24a.pdf#page=13"
@@ -47,7 +47,7 @@ function panel(
         fontSize="16"
         fill={ink}
       >
-        <rect width={300} height={height} fill="#f6f9ff" rx="10" />
+        <rect width={300} height={height} fill="var(--study-panel)" rx="10" />
         {children}
       </svg>
     </RebuiltFigure>
@@ -192,7 +192,11 @@ function AngleRanges() {
               ? [from, to].map((a) => (
                   <g key={a}>{line([x(a), 18], [x(a), 104], guide, true)}</g>
                 ))
-              : curve(144, (s) => point(lo + (hi - lo) * s), "#a2afc2")}
+              : curve(
+                  144,
+                  (s) => point(lo + (hi - lo) * s),
+                  "var(--study-border)"
+                )}
             {curve(120, (s) =>
               point(
                 Math.max(lo, from) + s * (Math.min(hi, to) - Math.max(lo, from))
@@ -474,7 +478,7 @@ function Subspaces() {
         <g key={i} transform={"translate(0 " + dy + ")"}>
           <path
             d="M27 78L114 35H275L188 78Z"
-            fill={i ? "#d6ebff" : "#ffebda"}
+            fill={i ? "var(--study-blue-soft)" : "var(--study-orange-soft)"}
             stroke={i ? blue : warm}
             strokeWidth="1.8"
           />
@@ -559,7 +563,7 @@ function JointPath() {
     <>
       <circle
         {...svgCircle([194, 159], 224 * Math.cos(75 * DEG))}
-        fill="#ffe3d7"
+        fill="var(--study-orange-soft)"
         stroke={warm}
         strokeDasharray="3 3"
       />
@@ -580,7 +584,13 @@ function JointPath() {
       {label(150, 278, "θ₁ = 30° → 150°   ·   θ₂ = 120°", blue)}
       {line([20, 293], [280, 293])}
       {label(150, 316, "두 joint 각도 (C-Space)")}
-      <rect x={65} y={324} width={206} height={13} fill="#ffe3d7" />
+      <rect
+        x={65}
+        y={324}
+        width={206}
+        height={13}
+        fill="var(--study-orange-soft)"
+      />
       {line([65, 337], [271, 337], warm, true)}
       {line([65, 324], [65, 442])}
       {curve(120, inverse, warm)}
@@ -607,15 +617,18 @@ function Torus() {
     "원문과 같은 단위 정사각형입니다. 장애물과 두 점은 새로 정했습니다. 옅은 하늘색 두 띠는 경계를 넘나드는 하나의 안전한 영역입니다. 위아래 변도 이어져 있지만 이 경로에서는 세로 좌표를 0.5로 유지합니다.",
     262,
     <>
-      <path d="M42 25H258V241H42Z" fill="white" stroke={guide} />
-      <path d="M42 93H96V174H42Z M258 93H204V174H258Z" fill="#dbeefb" />
+      <path d="M42 25H258V241H42Z" fill="var(--study-bg)" stroke={guide} />
+      <path
+        d="M42 93H96V174H42Z M258 93H204V174H258Z"
+        fill="var(--study-blue-soft)"
+      />
       <path d="M42 25V241 M258 25V241" stroke={teal} strokeWidth="4" />
       <rect
         x="108"
         y="82"
         width="84"
         height="80"
-        fill="#ffdfd1"
+        fill="var(--study-orange-soft)"
         stroke={warm}
       />
       {label(150, 111, "장애물", warm)}
@@ -663,7 +676,7 @@ function Sweep() {
           centre,
           Math.hypot(end[0] - centre[0], end[1] - centre[1])
         )}
-        fill="#dbeefb"
+        fill="var(--study-blue-soft)"
         stroke={guide}
         strokeDasharray="4 4"
       />
@@ -819,7 +832,7 @@ function TrackingBox() {
         y="52"
         width="84"
         height="168"
-        fill="#deedff"
+        fill="var(--study-blue-soft)"
         stroke={blue}
         strokeWidth="2"
       />
@@ -828,7 +841,7 @@ function TrackingBox() {
         y="69"
         width="61"
         height="126"
-        fill="#067657"
+        fill="var(--study-cyan)"
         fillOpacity={0.16}
         stroke={teal}
         strokeWidth="2"

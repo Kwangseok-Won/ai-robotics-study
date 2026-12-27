@@ -179,12 +179,12 @@ function Drawing({
           stroke-width: 0.4;
         }
         .stick {
-          fill: #e8c98f;
-          stroke: #8a6530;
+          fill: var(--study-orange);
+          stroke: var(--study-orange);
           stroke-width: 0.4;
         }
         .tick {
-          stroke: #6b4a1f;
+          stroke: var(--study-orange);
           stroke-width: 0.4;
         }
         .center {

@@ -137,8 +137,8 @@ export function RiccatiClock() {
       </div>
       <style jsx>{`
         figure {
-          --gain: #07685f;
-          --angle: #a04012;
+          --gain: var(--study-cyan);
+          --angle: var(--study-orange);
           --line: color-mix(in srgb, currentColor 24%, transparent);
           margin: 1.25rem 0;
           padding: 0.85rem;
@@ -147,11 +147,6 @@ export function RiccatiClock() {
           font-variant-numeric: tabular-nums;
           line-height: 1.5;
           word-break: keep-all;
-        }
-        :global(.dark) figure,
-        :global([data-theme="dark"]) figure {
-          --gain: #76e3d0;
-          --angle: #ffb079;
         }
         figcaption {
           font-weight: 700;

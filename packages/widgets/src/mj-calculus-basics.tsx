@@ -18,9 +18,9 @@ export default function CalculusSimulation({ mj }: { mj: MainModule }) {
   const frame = frames[step]
   if (!frame) return null
   const lanes = [
-    { name: "명시적 오일러", x: frame.eulerX, color: "#ffbd6d" },
-    { name: "정확한 위치", x: frame.x, color: "#ffffff" },
-    { name: "MuJoCo", x: frame.mjX, color: "#67efcd" },
+    { name: "명시적 오일러", x: frame.eulerX, color: "var(--study-orange)" },
+    { name: "정확한 위치", x: frame.x, color: "var(--study-ink)" },
+    { name: "MuJoCo", x: frame.mjX, color: "var(--study-cyan)" },
   ]
   return (
     <>
@@ -54,11 +54,19 @@ export default function CalculusSimulation({ mj }: { mj: MainModule }) {
           .map((l) => l.name + " " + fmt(l.x, 3) + " m")
           .join(", ")}
       >
-        <rect width="328" height="222" rx="10" fill="#101d35" />
+        <rect width="328" height="222" rx="10" fill="var(--study-bg)" />
         {[-0.5, 0, 0.5, 1, 1.5, 2].map((x) => (
           <g key={x} transform={`translate(${along(x)} 0)`}>
-            <path d="M0 36V58 M0 98V120 M0 160V182" stroke="#7792ae" />
-            <text y="207" textAnchor="middle" fontSize="13" fill="#cedfed">
+            <path
+              d="M0 36V58 M0 98V120 M0 160V182"
+              stroke="var(--study-grid)"
+            />
+            <text
+              y="207"
+              textAnchor="middle"
+              fontSize="13"
+              fill="var(--study-muted)"
+            >
               {x}
             </text>
           </g>
@@ -71,9 +79,13 @@ export default function CalculusSimulation({ mj }: { mj: MainModule }) {
             <text x="312" y="23" fontSize="14" textAnchor="end">
               {fmt(x)} m
             </text>
-            <path d="M24 47H304" stroke="#89a4c5" strokeWidth="2" />
+            <path d="M24 47H304" stroke="var(--study-muted)" strokeWidth="2" />
             <rect x={along(x) - 10} y="38" width="20" height="18" rx="4" />
-            <path d={`M${along(x)} 38v18`} stroke="#101d35" strokeWidth="2" />
+            <path
+              d={`M${along(x)} 38v18`}
+              stroke="var(--study-bg)"
+              strokeWidth="2"
+            />
           </g>
         ))}
       </svg>

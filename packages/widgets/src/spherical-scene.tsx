@@ -1,5 +1,6 @@
 "use client"
 
+import { useScenePalette } from "./use-scene-palette"
 import { memo, useMemo } from "react"
 import { DoubleSide, SRGBColorSpace } from "three"
 import { Grid, ModelViewport } from "./model-viewport"
@@ -13,17 +14,15 @@ type Coordinates = {
 
 const quarter = Math.PI / 2
 const limit = 5
-const teal = "#007e75"
-const violet = "#7540c9"
-const blue = "#1765c7"
 
 function Axis({ label, color }: { label: string; color: string }) {
+  const palette = useScenePalette()
   // A sprite keeps each axis label upright while the reader rotates the model.
   const image = useMemo(() => {
     const canvas = document.createElement("canvas")
     canvas.width = canvas.height = 96
     const ctx = canvas.getContext("2d")!
-    ctx.fillStyle = "#ffffff"
+    ctx.fillStyle = palette.bg
     ctx.beginPath()
     ctx.arc(48, 48, 47, 0, 2 * Math.PI)
     ctx.fill()
@@ -32,7 +31,7 @@ function Axis({ label, color }: { label: string; color: string }) {
     ctx.fillStyle = color
     ctx.fillText(label, 48, 66)
     return canvas
-  }, [color, label])
+  }, [color, label, palette.bg])
   return (
     <>
       <mesh>
@@ -57,6 +56,7 @@ function Axis({ label, color }: { label: string; color: string }) {
 }
 
 const Frame = memo(function Frame() {
+  const palette = useScenePalette()
   const grid: number[] = []
   for (let i = 1 - limit; i < limit; i++) {
     if (i === 0) continue
@@ -65,17 +65,17 @@ const Frame = memo(function Frame() {
   }
   return (
     <>
-      <Grid segments={grid} color="#b8cddd" />
+      <Grid segments={grid} color={palette.grid} />
       <group rotation-z={-quarter}>
-        <Axis label="x" color="#b7414e" />
+        <Axis label="x" color={palette.red} />
       </group>
-      <Axis label="y" color="#287249" />
+      <Axis label="y" color={palette.green} />
       <group rotation-x={quarter}>
-        <Axis label="z" color="#38588d" />
+        <Axis label="z" color={palette.blue} />
       </group>
       <mesh>
         <sphereGeometry args={[0.14, 16, 12]} />
-        <meshBasicMaterial color="#1c3349" />
+        <meshBasicMaterial color={palette.ink} />
       </mesh>
     </>
   )
@@ -94,6 +94,7 @@ function Tint({ color }: { color: string }) {
 }
 
 function Surface({ rho, theta, phi, surface }: Coordinates) {
+  const palette = useScenePalette()
   if (surface === "none") return null
   if (surface === "rho") {
     // The point marker itself represents the entire locus for zero radius.
@@ -103,7 +104,7 @@ function Surface({ rho, theta, phi, surface }: Coordinates) {
         <mesh>
           <sphereGeometry args={[1, 64, 40]} />
           <meshStandardMaterial
-            color="#38b4a6"
+            color={palette.cyan}
             transparent
             opacity={0.27}
             depthWrite={false}
@@ -111,13 +112,13 @@ function Surface({ rho, theta, phi, surface }: Coordinates) {
         </mesh>
         <mesh>
           <torusGeometry args={[1, 0.007, 8, 96]} />
-          <meshBasicMaterial color={teal} />
+          <meshBasicMaterial color={palette.cyan} />
         </mesh>
         {[0, quarter].map((angle) => (
           <group key={angle} rotation-z={angle}>
             <mesh rotation-x={quarter}>
               <torusGeometry args={[1, 0.006, 8, 96]} />
-              <meshBasicMaterial color="#52a99e" />
+              <meshBasicMaterial color={palette.cyan} />
             </mesh>
           </group>
         ))}
@@ -131,11 +132,11 @@ function Surface({ rho, theta, phi, surface }: Coordinates) {
         <group rotation-x={quarter}>
           <mesh>
             <circleGeometry args={[limit, 96, -quarter, Math.PI]} />
-            <Tint color={violet} />
+            <Tint color={palette.violet} />
           </mesh>
           <mesh rotation-z={-quarter}>
             <torusGeometry args={[limit, 0.035, 8, 96, Math.PI]} />
-            <meshBasicMaterial color={violet} />
+            <meshBasicMaterial color={palette.violet} />
           </mesh>
         </group>
       </group>
@@ -146,11 +147,11 @@ function Surface({ rho, theta, phi, surface }: Coordinates) {
       <group rotation-x={phi === 0 ? quarter : -quarter}>
         <mesh position-y={limit / 2}>
           <cylinderGeometry args={[0.075, 0.075, limit, 12]} />
-          <meshBasicMaterial color={blue} />
+          <meshBasicMaterial color={palette.blue} />
         </mesh>
         <mesh position-y={limit + 0.18}>
           <coneGeometry args={[0.17, 0.36, 16]} />
-          <meshBasicMaterial color={blue} />
+          <meshBasicMaterial color={palette.blue} />
         </mesh>
       </group>
     )
@@ -162,7 +163,7 @@ function Surface({ rho, theta, phi, surface }: Coordinates) {
       {height === 0 ? (
         <mesh>
           <circleGeometry args={[limit, 96]} />
-          <Tint color={blue} />
+          <Tint color={palette.blue} />
         </mesh>
       ) : (
         // The apex stays at the origin. Only one side of the xy plane is used.
@@ -171,12 +172,12 @@ function Surface({ rho, theta, phi, surface }: Coordinates) {
           rotation-x={height > 0 ? -quarter : quarter}
         >
           <coneGeometry args={[radius, Math.abs(height), 96, 1, true]} />
-          <Tint color={blue} />
+          <Tint color={palette.blue} />
         </mesh>
       )}
       <mesh position-z={height}>
         <torusGeometry args={[radius, 0.03, 8, 96]} />
-        <meshBasicMaterial color={blue} />
+        <meshBasicMaterial color={palette.blue} />
       </mesh>
     </>
   )
@@ -212,6 +213,7 @@ function Arc({
 }
 
 function Position({ rho, theta, phi }: Coordinates) {
+  const palette = useScenePalette()
   const r = phi === Math.PI ? 0 : rho * Math.sin(phi)
   const z = phi === quarter ? 0 : rho * Math.cos(phi)
   const projection: number[] = []
@@ -224,7 +226,11 @@ function Position({ rho, theta, phi }: Coordinates) {
   }
   return (
     <>
-      <Arc radius={Math.min(1.65, r * 0.7)} angle={theta} color={violet} />
+      <Arc
+        radius={Math.min(1.65, r * 0.7)}
+        angle={theta}
+        color={palette.violet}
+      />
       {/* At the south pole draw the semicircle in a fixed reference plane. */}
       <group rotation-z={r === 0 ? 0 : theta}>
         <group rotation-x={quarter}>
@@ -232,16 +238,16 @@ function Position({ rho, theta, phi }: Coordinates) {
             <Arc
               radius={Math.min(2.35, rho * 0.67)}
               angle={-phi}
-              color={blue}
+              color={palette.blue}
             />
           </group>
         </group>
         {projection.length > 0 && (
           <>
-            <Grid segments={projection} color="#334765" />
+            <Grid segments={projection} color={palette.muted} />
             <mesh position-x={r}>
               <sphereGeometry args={[0.14, 16, 12]} />
-              <meshBasicMaterial color="#334765" />
+              <meshBasicMaterial color={palette.muted} />
             </mesh>
           </>
         )}
@@ -249,14 +255,14 @@ function Position({ rho, theta, phi }: Coordinates) {
           <group rotation-y={phi}>
             <mesh position-z={rho / 2} rotation-x={quarter} scale-y={rho}>
               <cylinderGeometry args={[0.088, 0.088, 1, 12]} />
-              <meshBasicMaterial color={teal} />
+              <meshBasicMaterial color={palette.cyan} />
             </mesh>
           </group>
         )}
         <mesh position={[r, 0, z]} renderOrder={2}>
           <sphereGeometry args={[0.275, 28, 20]} />
           <meshStandardMaterial
-            color="#ff6812"
+            color={palette.orange}
             emissive="#a52a00"
             emissiveIntensity={0.35}
             transparent

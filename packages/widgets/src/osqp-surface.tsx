@@ -120,9 +120,9 @@ function Renderer({
         .plot {
           height: clamp(280px, 84vw, 400px);
           position: relative;
-          background: #f2f7fc;
+          background: var(--study-bg);
           border-radius: 0.75rem;
-          color: #183450;
+          color: var(--study-ink);
           overflow: hidden;
           margin: 0.55rem 0;
         }
@@ -136,7 +136,7 @@ function Renderer({
           cursor: grab;
         }
         .host:focus-within {
-          outline: 3px solid #2067b0;
+          outline: 3px solid var(--study-accent);
           outline-offset: -3px;
         }
         .cost {
@@ -144,7 +144,7 @@ function Renderer({
           top: 0.55rem;
           left: 0.65rem;
           padding: 2px 8px;
-          background: #ffffffdc;
+          background: var(--study-panel);
           border-radius: 4px;
           font-weight: 700;
           font-variant-numeric: tabular-nums;
@@ -165,7 +165,7 @@ function Renderer({
           font-size: 12px;
           white-space: nowrap;
           font-weight: 700;
-          background: #f5faffee;
+          background: var(--study-panel);
           border-radius: 3px;
           padding: 1px 4px;
         }
@@ -174,27 +174,27 @@ function Renderer({
           height: 11px;
           box-sizing: border-box;
           border-radius: 50%;
-          background: #ed790d;
-          border: 2px solid #fff;
-          box-shadow: 0 0 0 1px #953e00;
+          background: var(--study-orange);
+          border: 2px solid var(--study-bg);
+          box-shadow: 0 0 0 1px var(--study-orange);
         }
         .overlay i[data-point="projected"] {
           width: 17px;
           height: 17px;
           border-radius: 0;
           background: transparent;
-          border: 2px solid #005963;
-          box-shadow: 0 0 0 1px #fff;
+          border: 2px solid var(--study-cyan);
+          box-shadow: 0 0 0 1px var(--study-bg);
         }
         .overlay i[data-point="solution"] {
           width: 28px;
           height: 28px;
           background: transparent;
-          border: 3px solid #6f32a6;
-          box-shadow: 0 0 0 1.5px #fff;
+          border: 3px solid var(--study-violet);
+          box-shadow: 0 0 0 1.5px var(--study-bg);
         }
         .overlay i.single {
-          outline: 2px solid #006e5e;
+          outline: 2px solid var(--study-green);
           outline-offset: 2px;
         }
       `}</style>
@@ -303,8 +303,8 @@ export function OsqpSurface({
           font-size: 0.87rem;
         }
         .options button[aria-pressed="true"] {
-          background: #c8f1e4;
-          color: #004d42;
+          background: var(--study-green-soft);
+          color: var(--study-green);
           box-shadow: inset 0 0 0 1px currentColor;
         }
         .legend {
@@ -324,19 +324,19 @@ export function OsqpSurface({
           box-sizing: border-box;
         }
         .current {
-          background: #ed790d;
+          background: var(--study-orange);
           border-radius: 50%;
         }
         .projected {
-          border: 2px solid #148890;
+          border: 2px solid var(--study-cyan);
         }
         .solution {
-          border: 3px solid #8c52c5;
+          border: 3px solid var(--study-violet);
           border-radius: 50%;
         }
         .allowed {
-          background: #4bc3a6;
-          border: 1px solid #005d57;
+          background: var(--study-green-soft);
+          border: 1px solid var(--study-green);
         }
       `}</style>
     </div>

@@ -2,6 +2,7 @@ import type { Metadata } from "next"
 import localFont from "next/font/local"
 
 import "@workspace/ui/globals.css"
+import "@workspace/display/study.css"
 import { StyledJsxRegistry } from "@/components/styled-jsx-registry"
 import { ThemeProvider } from "@/components/theme-provider"
 import { displayInlineScript } from "@workspace/display"

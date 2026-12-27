@@ -18,10 +18,10 @@ import { useMjModel, usePlayback } from "./mj-shared"
 import { formatValue } from "./sample-data"
 import { svgLine, svgNum, svgPoints } from "./svg-number"
 
-const blue = "#155ecc"
-const green = "#0b7a53"
-const ink = "#183956"
-const grid = "#a9bccb"
+const blue = "var(--study-blue)"
+const green = "var(--study-green)"
+const ink = "var(--study-ink)"
+const grid = "var(--study-grid)"
 const accelerations = [0, 2, 3, 6]
 const frictions = [0, 0.4, 1]
 const columns = [
@@ -83,7 +83,7 @@ function Picture({ now, label }: { now: Sample; label: string }) {
             )
           )
         )}
-        fill="#dbe7f1"
+        fill="var(--study-soft)"
         stroke={ink}
         strokeWidth="1.5"
       />

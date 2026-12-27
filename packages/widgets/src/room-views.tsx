@@ -128,38 +128,38 @@ function Picture({ lens, wide }: { lens: Mapping; wide: number }) {
           width: 100%;
           border: 1px solid var(--fr-faint);
           border-radius: 0.25rem;
-          background: #cbd5e1;
+          background: var(--study-blue-soft);
         }
         polygon {
-          stroke: #334155;
+          stroke: var(--study-ink);
           stroke-width: 1px;
           stroke-linejoin: round;
         }
         polyline {
           fill: none;
-          stroke: #78716c;
+          stroke: var(--study-line);
           stroke-width: 1px;
         }
         .ceiling {
-          fill: #f8fafc;
+          fill: var(--study-panel);
         }
         .floor {
-          fill: #d6d3d1;
+          fill: var(--study-grid);
         }
         .wall {
-          fill: #e2e8f0;
+          fill: var(--study-grid);
         }
         .end {
-          fill: #bfdbfe;
+          fill: var(--study-blue-soft);
         }
         .door {
-          fill: #0f766e;
+          fill: var(--study-cyan);
         }
         .crate {
-          fill: #ea580c;
+          fill: var(--study-orange);
         }
         .lid {
-          fill: #fdba74;
+          fill: var(--study-orange);
         }
       `}</style>
     </svg>

@@ -4,32 +4,20 @@
   padding: clamp(0.65rem, 2vw, 1rem);
   border: 1px solid var(--frame-border);
   border-radius: 1rem;
-  --panel-bg: #ffffff;
-  --selected-bg: #e6f1ff;
-  --track-bg: #e6edf5;
-  --badge-bg: #d4f6ea;
-  --badge-text: #005a48;
-  --accent-text: #134b8b;
-  --detail-bg: #e1ecf6;
-  --frame-border: #a0b6ce;
-  --root-bg: #f1f6fb;
+  --panel-bg: var(--study-bg);
+  --selected-bg: var(--study-soft);
+  --track-bg: var(--study-grid);
+  --badge-bg: var(--study-green-soft);
+  --badge-text: var(--study-cyan);
+  --accent-text: var(--study-accent);
+  --detail-bg: var(--study-blue-soft);
+  --frame-border: var(--study-border);
+  --root-bg: var(--study-panel);
   background: var(--root-bg);
   font-size: 0.94rem;
   line-height: 1.45;
   font-variant-numeric: tabular-nums;
   word-break: keep-all;
-}
-:global(.dark) .root,
-:global([data-theme="dark"]) .root {
-  --panel-bg: #132436;
-  --selected-bg: #1b3551;
-  --track-bg: #253751;
-  --badge-bg: #0d3d34;
-  --badge-text: #85f3ce;
-  --accent-text: #95ccff;
-  --detail-bg: #1a2d42;
-  --frame-border: #536882;
-  --root-bg: #101e30;
 }
 .root button {
   padding: 0.38rem 0.65rem;
@@ -122,7 +110,7 @@
   width: 1.75rem;
   height: 1.75rem;
   border-radius: 0.45rem;
-  color: white;
+  color: var(--study-on-accent);
 }
 .track,
 .track span {
@@ -131,10 +119,7 @@
   background: var(--track-bg);
   height: 0.65rem;
 }
-:global(.dark) .track span,
-:global([data-theme="dark"]) .track span {
-  filter: brightness(1.7);
-}
+
 .value {
   display: flex;
   align-items: center;

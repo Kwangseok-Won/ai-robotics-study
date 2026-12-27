@@ -11,22 +11,10 @@ import { CreateTorus } from "@babylonjs/core/Meshes/Builders/torusBuilder.pure"
 import type { Mesh } from "@babylonjs/core/Meshes/mesh"
 import "@babylonjs/core/Meshes/thinInstanceMesh"
 import type { Scene } from "@babylonjs/core/scene"
-import type { Diagram, Dot, Point, Stroke, Tone } from "./spatial-types"
+import { diagramColors, type ScenePalette } from "./scene-palette"
+import type { Diagram, Dot, Point, Stroke } from "./spatial-types"
 
-const rgba = (hex: string) => Color4.FromHexString(hex + "ff").asArray()
-const colors = {
-  teal: rgba("#007f80"),
-  blue: rgba("#3268b7"),
-  red: rgba("#c94242"),
-  slate: rgba("#526a83"),
-  violet: rgba("#8151bd"),
-  amber: rgba("#ffad13"),
-  ink: rgba("#172e46"),
-  ice: rgba("#e4f7fa"),
-  axis: rgba("#a2b9cc"),
-} satisfies Record<Tone | "ink" | "ice" | "axis", number[]>
-type Paint = keyof typeof colors
-
+type Paint = keyof ReturnType<typeof diagramColors>
 const up = Vector3.Up()
 const enu = ([east, north, height]: Point) => new Vector3(east, height, north)
 const along = (direction: Vector3) =>
@@ -38,7 +26,6 @@ function makeGrid(scene: Scene) {
   const grid = CreateGround("East / North", { width: 4, height: 4 }, scene)
   const ink = new StandardMaterial("Grid", scene)
   ink.disableLighting = true
-  ink.emissiveColor = Color3.FromHexString("#536f8a")
   const mask = new DynamicTexture("Metre grid", 1024, scene, true)
   const c = mask.getContext() as CanvasRenderingContext2D
   c.translate(512, 512)
@@ -60,7 +47,7 @@ function makeGrid(scene: Scene) {
   mask.update()
   ink.opacityTexture = mask
   grid.material = ink
-  return grid
+  return { grid, ink }
 }
 
 // All strokes and symbols share five unit solids. Slider changes only upload
@@ -68,8 +55,8 @@ function makeGrid(scene: Scene) {
 export function buildDiagram(scene: Scene, camera: ArcRotateCamera) {
   if (!scene.getEngine().getCaps().instancedArrays)
     throw new Error("Babylon.js requires instanced drawing for this view.")
-  scene.clearColor = new Color4(0.936, 0.96, 0.978, 1)
-  const grid = makeGrid(scene)
+  const { grid, ink } = makeGrid(scene)
+  const colors = new Map<Paint, number[]>()
   const paint = new StandardMaterial("Matte", scene)
   paint.specularColor = new Color3(0.09, 0.09, 0.09)
   const rod = CreateCylinder("Rods", { height: 1, tessellation: 16 }, scene)
@@ -106,7 +93,7 @@ export function buildDiagram(scene: Scene, camera: ArcRotateCamera) {
       at
     )
     const slot = mesh.thinInstanceAdd(matrix, false)
-    mesh.thinInstanceSetAttributeAt("color", slot, colors[color], false)
+    mesh.thinInstanceSetAttributeAt("color", slot, colors.get(color)!, false)
   }
 
   function segment(
@@ -238,6 +225,12 @@ export function buildDiagram(scene: Scene, camera: ArcRotateCamera) {
     maxBeta: 1.46,
     initialBeta: 0.86,
     focus: () => focus.clone(),
+    setPalette(palette: ScenePalette) {
+      ink.emissiveColor = Color3.FromHexString(palette.muted)
+      const tones = diagramColors(palette)
+      for (const key of Object.keys(tones) as Paint[])
+        colors.set(key, Color4.FromHexString(tones[key] + "ff").asArray())
+    },
     update(diagram: Diagram) {
       center = enu(diagram.center)
       focus = enu(diagram.focus)

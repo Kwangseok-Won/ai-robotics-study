@@ -58,7 +58,7 @@ export default function PathMotion({
     `(${fmt(toDisplay(x), 2)}, ${fmt(toDisplay(y), 2)}) ${base ? "m" : "°"}`
   const actual = pair(f.actual)
   const status = f.braking ? "접촉 후 제동" : "경로 추종"
-  const color = f.braking ? "#b33719" : "#195bb1"
+  const color = f.braking ? "var(--study-red)" : "var(--study-blue)"
   const tip = project(f.tip)
   const [x, y] = base ? ["x", "y"] : ["joint 1", "joint 2"]
   const unit = base ? "m" : "°"
@@ -93,21 +93,27 @@ export default function PathMotion({
       <svg
         className="mj-plot"
         viewBox="0 0 320 266"
-        fill="#19374f"
+        fill="var(--study-ink)"
         fontSize="14"
         role="img"
         aria-label={`${fmt(f.t, 3)}초 · ${status} · 명령 ${pair(f.target)} · 실제 ${actual}`}
       >
         {base ? (
           <g textAnchor="middle">
-            <rect x="10" y="35" width="300" height="210" fill="#f3f7fb" />
+            <rect
+              x="10"
+              y="35"
+              width="300"
+              height="210"
+              fill="var(--study-panel)"
+            />
             <rect
               x="130"
               y="95"
               width="60"
               height="90"
-              fill="#c1d7f2"
-              stroke="#175aac"
+              fill="var(--study-blue-soft)"
+              stroke="var(--study-blue)"
             />
             <text x="160" y="146">
               선반
@@ -117,8 +123,8 @@ export default function PathMotion({
               y="65"
               width="30"
               height="30"
-              fill="#ffcd7b"
-              stroke="#944b00"
+              fill="color-mix(in srgb, var(--study-orange) 47%, var(--study-bg))"
+              stroke="var(--study-orange)"
             />
             <text x="145" y="57">
               카트
@@ -137,8 +143,8 @@ export default function PathMotion({
               <g key={disk.name}>
                 <circle
                   {...svgCircle(center, scale * disk.r)}
-                  fill="#ffdc9d"
-                  stroke="#944b00"
+                  fill="color-mix(in srgb, var(--study-orange) 32%, var(--study-bg))"
+                  stroke="var(--study-orange)"
                 />
                 <text
                   x={svgNum(center[0])}
@@ -154,7 +160,7 @@ export default function PathMotion({
         <polyline
           points={svgPoints(trail.map(project))}
           fill="none"
-          stroke="#117562"
+          stroke="var(--study-green)"
           strokeDasharray="5 3"
           strokeWidth="3"
         />
@@ -178,14 +184,14 @@ export default function PathMotion({
             />
             <circle
               {...svgCircle(origin, 5)}
-              fill="white"
-              stroke="#123650"
+              fill="var(--study-bg)"
+              stroke="var(--study-ink)"
               strokeWidth="2"
             />
             <circle
               {...svgCircle(project(f.elbow), 4)}
-              fill="white"
-              stroke="#123650"
+              fill="var(--study-bg)"
+              stroke="var(--study-ink)"
               strokeWidth="2"
             />
           </>
@@ -197,7 +203,7 @@ export default function PathMotion({
             base ? scale * radius : 6
           )}
           fill="none"
-          stroke="#11624d"
+          stroke="var(--study-green)"
           strokeWidth="2"
         />
         <text x="12" y="21">

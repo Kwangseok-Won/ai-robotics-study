@@ -11,13 +11,13 @@ const background = {
   width: "100%",
   maxWidth: 435,
   margin: "0.7rem auto",
-  background: "#f4f8fd",
+  background: "var(--study-panel)",
   borderRadius: 10,
 }
-const ink = "#17324c"
-const blue = "#1554a6"
-const red = "#ad3a12"
-const green = "#076653"
+const ink = "var(--study-ink)"
+const blue = "var(--study-blue)"
+const red = "var(--study-orange)"
+const green = "var(--study-green)"
 
 type Vertex = "A" | "B" | "C"
 const vertices: Vertex[] = ["A", "B", "C"]
@@ -84,7 +84,7 @@ function Incircle() {
         <g textAnchor="middle" fontSize="16" fill={ink} fontWeight="600">
           <circle
             {...svgCircle(center, 55)}
-            fill="#fff"
+            fill="var(--study-bg)"
             stroke={ink}
             strokeWidth="1.6"
           />
@@ -99,7 +99,7 @@ function Incircle() {
               <g key={v}>
                 <line
                   {...svgLine(pair.at, center)}
-                  stroke={v === vertex ? pair.color : "#9aaaba"}
+                  stroke={v === vertex ? pair.color : "var(--study-border)"}
                   strokeWidth={v === vertex ? 2.4 : 1.3}
                   strokeDasharray="5 4"
                 />
@@ -119,7 +119,7 @@ function Incircle() {
             <g key={i}>
               <line
                 {...svgLine(center, p)}
-                stroke={feet.includes(p) ? color : "#8c9fb6"}
+                stroke={feet.includes(p) ? color : "var(--study-border)"}
                 strokeWidth={feet.includes(p) ? 2.5 : 1.4}
               />
               <circle {...svgCircle(p, 4)} fill={ink} />
@@ -131,7 +131,11 @@ function Incircle() {
             stroke={ink}
             strokeWidth="1.5"
           />
-          <circle {...svgCircle(center, 10)} fill="white" stroke={ink} />
+          <circle
+            {...svgCircle(center, 10)}
+            fill="var(--study-bg)"
+            stroke={ink}
+          />
           <text x={110} y={144}>
             I
           </text>
@@ -238,7 +242,7 @@ function Secant() {
         <g textAnchor="middle" fontSize="16" fontWeight="600" fill={ink}>
           <circle
             {...svgCircle(O, 96)}
-            fill="white"
+            fill="var(--study-bg)"
             stroke={ink}
             strokeWidth="2"
           />
@@ -255,7 +259,7 @@ function Secant() {
           <path
             d="M30 123 H190 L132.4 46.2 M122.8 53.4 L130 63 L139.6 55.8"
             fill="none"
-            stroke="#687e93"
+            stroke="var(--study-line)"
             strokeWidth="1.5"
           />
           <polyline
@@ -375,7 +379,7 @@ function Sphere() {
             cx="160"
             cy="124"
             r="99"
-            fill="#eaf2fb"
+            fill="var(--study-blue-soft)"
             stroke={ink}
             strokeWidth="1.8"
           />
@@ -385,7 +389,7 @@ function Sphere() {
             rx="99"
             ry={svgNum(99 * Math.sin(26 * DEG))}
             fill="none"
-            stroke="#7790aa"
+            stroke="var(--study-line)"
             strokeDasharray="4 4"
           />
           <polygon

@@ -12,9 +12,9 @@ import {
   type SensorLesson,
 } from "./mj-sensor-motion-model"
 
-const blue = "#125aaa"
-const orange = "#ae420f"
-const guide = "#b4c8da"
+const blue = "var(--study-blue)"
+const orange = "var(--study-orange)"
+const guide = "var(--study-grid)"
 const fmt = (n: number) => formatValue(n, 2)
 const titles = {
   "robot-vision": "공을 위로 던졌을 때",
@@ -67,7 +67,7 @@ function View({ p, history }: { p: SensorFrame; history: SensorFrame[] }) {
           width="128"
           height="96"
           stroke={guide}
-          fill="#f1f6fb"
+          fill="var(--study-panel)"
         />
         <path d="M239 65V161M175 113H303" stroke={guide} />
         <line
@@ -248,7 +248,7 @@ function View({ p, history }: { p: SensorFrame; history: SensorFrame[] }) {
         x2={wall}
         y1="27"
         y2="196"
-        stroke="#58738b"
+        stroke="var(--study-muted)"
         strokeWidth="6"
       />
       <text x={wall + 38} y="42">
@@ -261,7 +261,7 @@ function View({ p, history }: { p: SensorFrame; history: SensorFrame[] }) {
           y={y(p.boxY + 0.5)}
           width="22.5"
           height="45"
-          fill="#d5e5f7"
+          fill="var(--study-blue-soft)"
           stroke={blue}
         />
       ) : (
@@ -271,7 +271,7 @@ function View({ p, history }: { p: SensorFrame; history: SensorFrame[] }) {
           width="28"
           height="24"
           rx="4"
-          fill="#d5e5f7"
+          fill="var(--study-blue-soft)"
           stroke={blue}
         />
       )}
@@ -340,7 +340,7 @@ export default function SensorMotion({
         viewBox="0 0 320 210"
         role="img"
         aria-label={titles[key] + " · " + label}
-        fill="#173350"
+        fill="var(--study-ink)"
         textAnchor="middle"
         fontSize="13"
       >

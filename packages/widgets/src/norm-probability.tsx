@@ -12,9 +12,9 @@ import {
 import { LessonData } from "./lesson-data"
 import { svgCircle, svgLine, svgNum, svgPoints } from "./svg-number"
 
-const blue = "#175dac"
-const teal = "#007167"
-const orange = "#ac400a"
+const blue = "var(--study-blue)"
+const teal = "var(--study-cyan)"
+const orange = "var(--study-orange)"
 
 function Lab({ title, children }: { title: string; children: ReactNode }) {
   return (
@@ -24,10 +24,9 @@ function Lab({ title, children }: { title: string; children: ReactNode }) {
       <style jsx>{`
         .lab {
           margin: 1.2rem 0;
-          border: 1px solid #c2d4e8;
-          background: #f1f6fb;
-          color: #173350;
-          color-scheme: light;
+          border: 1px solid var(--study-border);
+          background: var(--study-panel);
+          color: var(--study-ink);
           border-radius: 1rem;
           padding: clamp(0.6rem, 2vw, 1rem);
           font-size: 0.95rem;
@@ -38,7 +37,7 @@ function Lab({ title, children }: { title: string; children: ReactNode }) {
         }
         strong {
           display: block;
-          color: #114d90;
+          color: var(--study-blue);
           margin-bottom: 0.6rem;
         }
         .lab :global(.split) {
@@ -56,7 +55,7 @@ function Lab({ title, children }: { title: string; children: ReactNode }) {
           max-width: 25rem;
           margin-inline: auto;
           border-radius: 0.75rem;
-          background: white;
+          background: var(--study-bg);
         }
         .lab :global(.choices) {
           display: flex;
@@ -69,26 +68,26 @@ function Lab({ title, children }: { title: string; children: ReactNode }) {
           min-height: 44px;
           font: inherit;
           font-weight: 600;
-          color: #13497f;
-          background: white;
-          border: 1px solid #8baecc;
+          color: var(--study-blue);
+          background: var(--study-bg);
+          border: 1px solid var(--study-border);
           border-radius: 0.5rem;
           padding: 0.35rem;
           cursor: pointer;
         }
         .lab :global(.choices button[aria-pressed="true"]) {
-          background: #175dac;
-          color: white;
-          border-color: #175dac;
+          background: var(--study-blue);
+          color: var(--study-on-accent);
+          border-color: var(--study-blue);
         }
         .lab :global(.choices button:focus-visible),
         .lab :global(input[type="range"]:focus-visible) {
-          outline: 3px solid #9f4e00;
+          outline: 3px solid var(--study-orange);
           outline-offset: 2px;
         }
         .lab :global(.readout) {
           margin-top: 0.65rem;
-          background: white;
+          background: var(--study-bg);
           padding: 0.65rem;
           border-radius: 0.7rem;
         }
@@ -131,14 +130,14 @@ function Slider({
         }
         b {
           float: right;
-          color: #175dac;
+          color: var(--study-blue);
         }
         input {
           margin: 0;
           display: block;
           width: 100%;
           min-height: 2.25rem;
-          accent-color: #175dac;
+          accent-color: var(--study-blue);
           cursor: pointer;
         }
       `}</style>
@@ -177,10 +176,10 @@ export function NormLab() {
           role="img"
           aria-label={`반지름이 모두 ${r}인 세 노름의 경계와 점 (${x}, ${y})`}
         >
-          <g fill="#3a5069" fontSize="15">
+          <g fill="var(--study-muted)" fontSize="15">
             {Array.from({ length: 11 }, (_, i) => i - 5).map((n) => (
               <g key={n}>
-                <g stroke={n === 0 ? "#7b8ea3" : "#e0e8f0"}>
+                <g stroke={n === 0 ? "var(--study-line)" : "var(--study-grid)"}>
                   <line {...svgLine(point(n, -5), point(n, 5))} />
                   <line {...svgLine(point(-5, n), point(5, n))} />
                 </g>
@@ -228,10 +227,14 @@ export function NormLab() {
               fill={orange}
             />
           </g>
-          <g fill="#112841" stroke="#112841">
+          <g fill="var(--study-ink)" stroke="var(--study-ink)">
             <circle {...svgCircle(center, 3)} />
             <line {...svgLine(center, tip)} strokeWidth="2.5" />
-            <circle {...svgCircle(tip, 6)} stroke="white" strokeWidth="2" />
+            <circle
+              {...svgCircle(tip, 6)}
+              stroke="var(--study-bg)"
+              strokeWidth="2"
+            />
           </g>
         </svg>
         <div>
@@ -306,7 +309,7 @@ export function NormLab() {
           padding-block: 0.25rem;
         }
         .measure + .measure {
-          border-top: 1px solid #dce6ef;
+          border-top: 1px solid var(--study-border);
         }
         .tip {
           margin-top: 0.65rem;
@@ -364,13 +367,13 @@ function Bars({
             x2={94 + 156 * n}
             y1="55"
             y2="266"
-            stroke="#d0dbe6"
+            stroke="var(--study-blue-soft)"
             strokeDasharray="3 3"
           />
           <text
             x={94 + 156 * n}
             y="49"
-            fill="#405570"
+            fill="var(--study-muted)"
             fontSize="14"
             textAnchor="middle"
           >
@@ -380,10 +383,10 @@ function Bars({
       ))}
       {choices.map((name, i) => (
         <g key={name} transform={`translate(0 ${64 + 72 * i})`} fontSize="16">
-          <text x="12" y="17" fill="#173350" fontWeight="700">
+          <text x="12" y="17" fill="var(--study-ink)" fontWeight="700">
             {name}
           </text>
-          <text x="12" y="39" fill="#405570">
+          <text x="12" y="39" fill="var(--study-muted)">
             {scores[i]}
           </text>
           {[probabilities[i]!, independent[i]!].map((p, k) => (
@@ -394,7 +397,7 @@ function Bars({
                 width={156}
                 height="18"
                 rx="4"
-                fill="#eef3f8"
+                fill="var(--study-blue-soft)"
               />
               <rect
                 x="94"

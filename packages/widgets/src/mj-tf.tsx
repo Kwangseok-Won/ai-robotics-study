@@ -28,7 +28,7 @@ export default function TfSensor({ mj }: { mj: MainModule }) {
         role="img"
         aria-label={status}
         fontSize="13"
-        fill="#183956"
+        fill="var(--study-ink)"
       >
         {[0, 1, 2, 3, 4, 5].map((m) => (
           <g key={m}>
@@ -37,7 +37,7 @@ export default function TfSensor({ mj }: { mj: MainModule }) {
               x2={x(m)}
               y1={12}
               y2={143}
-              stroke={m === 4 ? "#43596c" : "#d2e0ef"}
+              stroke={m === 4 ? "var(--study-muted)" : "var(--study-grid)"}
               strokeWidth={m === 4 ? 4 : 1}
             />
             <text x={x(m)} y={158} textAnchor="middle">
@@ -50,7 +50,7 @@ export default function TfSensor({ mj }: { mj: MainModule }) {
         </text>
         {[live, stale].map((hit, i) => {
           const y = 50 + i * 65
-          const color = i ? "#ae4313" : "#175dac"
+          const color = i ? "var(--study-orange)" : "var(--study-blue)"
           return (
             <g key={i}>
               <text x={15} y={y - 17} fill={color}>

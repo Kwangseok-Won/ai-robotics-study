@@ -6,6 +6,7 @@
  * drawing of the widget and turning the model shows the depth that it leaves out.
  */
 
+import { useScenePalette } from "./use-scene-palette"
 import { useMemo, useState } from "react"
 import { DoubleSide, Quaternion, SRGBColorSpace, Vector3 } from "three"
 import {
@@ -19,13 +20,11 @@ import {
 import { fmt } from "./friction-shared"
 import { Grid, ModelViewport } from "./model-viewport"
 
-const CONTACT_COLORS: Record<SquareContact, string> = {
-  1: "#2563eb",
-  2: "#ea580c",
-  3: "#0d9488",
-}
-const BALL = "#be185d"
-const INK = "#1c3349"
+const contactColors = {
+  1: "blue",
+  2: "orange",
+  3: "cyan",
+} as const satisfies Record<SquareContact, string>
 
 /** Half the length of the axes, in model units. */
 const REACH = 2.35
@@ -46,15 +45,16 @@ const place = (w: Vec3, scale: number): Vec3 => [
 
 /** The name of an axis, a letter with a subscript that always faces the reader. */
 function AxisName({ at, base, sub }: { at: Vec3; base: string; sub: string }) {
+  const palette = useScenePalette()
   const image = useMemo(() => {
     const canvas = document.createElement("canvas")
     canvas.width = canvas.height = 96
     const ctx = canvas.getContext("2d")!
-    ctx.fillStyle = INK
-    ctx.strokeStyle = "#ffffff"
+    ctx.fillStyle = palette.ink
+    ctx.strokeStyle = palette.bg
     ctx.lineWidth = 10
     ctx.lineJoin = "round"
-    // The white edge keeps the letters legible in front of the ball.
+    // The contrasting edge keeps the letters legible in front of the ball.
     const write = (text: string, align: "left" | "right", size: number) => {
       ctx.textAlign = align
       ctx.font = `bold ${size}px sans-serif`
@@ -65,7 +65,7 @@ function AxisName({ at, base, sub }: { at: Vec3; base: string; sub: string }) {
     write(base, "right", 58)
     write(sub, "left", 40)
     return canvas
-  }, [base, sub])
+  }, [base, sub, palette])
   return (
     <sprite position={at} scale={0.62}>
       <spriteMaterial depthTest={false} depthWrite={false} toneMapped={false}>
@@ -203,6 +203,7 @@ export default function GraspWrenchHullScene({
   ids: readonly SquareContact[]
   analysis: GraspAnalysis
 }) {
+  const palette = useScenePalette()
   const [shows, setShows] = useState<"hull" | "space">("hull")
   const { edges, hull, space, quality, touches } = analysis
   const whole = shows === "space"
@@ -250,7 +251,7 @@ export default function GraspWrenchHullScene({
       }
     >
       <Grid
-        color="#5d7488"
+        color={palette.muted}
         segments={[
           ...[-REACH, 0, 0, REACH, 0, 0],
           ...[0, -REACH, 0, 0, REACH, 0],
@@ -260,17 +261,17 @@ export default function GraspWrenchHullScene({
       <AxisName at={[REACH + 0.28, 0, 0]} base="f" sub="y" />
       <AxisName at={[0, REACH + 0.28, 0]} base="m" sub="z" />
       <AxisName at={[0, 0, REACH + 0.28]} base="f" sub="x" />
-      <Dot at={[0, 0, 0]} color={INK} r={0.07} />
+      <Dot at={[0, 0, 0]} color={palette.ink} r={0.07} />
       {quality > 0 && (
         <mesh scale={quality * scale}>
           <sphereGeometry args={[1, 40, 28]} />
-          <meshStandardMaterial color={BALL} roughness={0.55} />
+          <meshStandardMaterial color={palette.pink} roughness={0.55} />
         </mesh>
       )}
       {touches.map((touch, i) => (
         <group key={i}>
-          <Dot at={place(touch, scale)} color={INK} r={0.06} />
-          <Arrow along={place(touch, -1)} length={scale} color={BALL} />
+          <Dot at={place(touch, scale)} color={palette.ink} r={0.06} />
+          <Arrow along={place(touch, -1)} length={scale} color={palette.pink} />
         </group>
       ))}
       {whole && (
@@ -278,29 +279,34 @@ export default function GraspWrenchHullScene({
           <Skin
             faces={space.faces}
             scale={scale}
-            color="#93a4b4"
+            color={palette.line}
             opacity={0.16}
           />
           <Frame
             faces={space.faces}
             points={space.points}
             scale={scale}
-            color="#8797a6"
+            color={palette.line}
           />
         </>
       )}
-      <Skin faces={hull.faces} scale={scale} color="#6fa8d6" opacity={0.34} />
+      <Skin
+        faces={hull.faces}
+        scale={scale}
+        color={palette.blue}
+        opacity={0.34}
+      />
       <Frame
         faces={hull.faces}
         points={hull.points}
         scale={scale}
-        color={INK}
+        color={palette.ink}
       />
       {edges.map((w, i) => (
         <Dot
           key={i}
           at={place(w, scale)}
-          color={CONTACT_COLORS[ids[Math.floor(i / 2)]!]}
+          color={palette[contactColors[ids[Math.floor(i / 2)]!]]}
           r={0.095}
         />
       ))}

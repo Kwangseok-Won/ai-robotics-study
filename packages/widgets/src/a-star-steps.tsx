@@ -745,15 +745,9 @@ export function AStarSteps() {
       </div>
       <style jsx>{`
         .a-star {
-          --open: #7dd3fc;
-          --closed: #fcd34d;
-          --path: #be185d;
-        }
-        :global(.dark) .a-star,
-        :global([data-theme="dark"]) .a-star {
-          --open: #0369a1;
-          --closed: #b45309;
-          --path: #f472b6;
+          --open: var(--study-blue-soft);
+          --closed: var(--study-yellow-soft);
+          --path: var(--study-pink);
         }
         .layout {
           display: grid;

@@ -5,11 +5,11 @@ import { MAPPINGS, radius } from "@workspace/kinematics/fisheye"
 import { svgNum } from "./svg-number"
 import { RebuiltFigure } from "./rebuilt-figure"
 
-const blue = "#1556a3"
-const ink = "#152943"
-const rust = "#ad390b"
-const teal = "#007261"
-const grid = "#697991"
+const blue = "var(--study-blue)"
+const ink = "var(--study-ink)"
+const rust = "var(--study-orange)"
+const teal = "var(--study-green)"
+const grid = "var(--study-line)"
 const camera = "https://visionbook.mit.edu/imaging_geometry.html#fig-"
 const stereo =
   "https://visionbook.mit.edu/3d_scene_understanding_stereo.html#fig-"
@@ -80,7 +80,13 @@ function HalfAngle() {
         aria-label="원의 왼쪽 끝에서 원 위의 점을 이은 직선과 세로축의 교점"
         viewBox="0 0 320 204"
       >
-        <circle cx={110} cy={124} r={65} fill="#eaf5ff" stroke={grid} />
+        <circle
+          cx={110}
+          cy={124}
+          r={65}
+          fill="var(--study-panel)"
+          stroke={grid}
+        />
         {line("M20 124H202 M110 10V194")}
         {line("M110 124L" + x + " " + y, blue)}
         {line(
@@ -268,7 +274,7 @@ const diagrams = {
               cy={140}
               r={10}
               stroke={rust}
-              fill="white"
+              fill="var(--study-bg)"
               strokeWidth={2}
             />
             {label(x, 145, "×", rust)}
@@ -333,19 +339,19 @@ const diagrams = {
           d="M23 171H163V31Z"
           stroke={rust}
           strokeWidth={2}
-          fill="#ffe9dd"
+          fill="var(--study-orange-soft)"
         />
         <path
           d="M23 171H163A140 140 0 0 0 122 72Z"
           stroke={teal}
           strokeWidth={2}
-          fill="#c4f2dd"
+          fill="var(--study-green-soft)"
         />
         <path
           d="M23 171H163L122 72Z"
           stroke={blue}
           strokeWidth={2}
-          fill="#c8e3ff"
+          fill="var(--study-blue-soft)"
         />
         {line("M122 72V171", blue, true)}
         {label(22, 191, "O")}
@@ -547,7 +553,10 @@ const diagrams = {
           <g key={name} transform={"translate(" + (31 + 157 * i) + ",48)"}>
             {label(50, -23, name)}
             {panel(0, 0, 100, 100)}
-            <path d="M0 0H50V50H0Z M50 50H100V100H50Z" fill="#b6cadd" />
+            <path
+              d="M0 0H50V50H0Z M50 50H100V100H50Z"
+              fill="var(--study-border)"
+            />
             {[0, 50, 100].flatMap((x) =>
               [0, 50, 100].map((y) => {
                 const corner = x === 0 && y === 100
@@ -557,7 +566,7 @@ const diagrams = {
                       cx={x}
                       cy={y}
                       r="6"
-                      fill="white"
+                      fill="var(--study-bg)"
                       stroke={ink}
                       strokeWidth={2}
                     />
@@ -652,7 +661,11 @@ const diagrams = {
                 width="40"
                 height="37"
                 rx="3"
-                fill={i === 2 || i === 3 ? "#faac69" : "#ccdcf2"}
+                fill={
+                  i === 2 || i === 3
+                    ? "var(--study-orange)"
+                    : "var(--study-blue-soft)"
+                }
               />
               {line("M" + x + " 60v16l-4 -6m4 6l4 -6", grid)}
               {panel(x - 20, 86, 40, 36, blue)}
@@ -793,7 +806,7 @@ const diagrams = {
           cy="117"
           r="44"
           stroke={teal}
-          fill="#dcf7ee"
+          fill="var(--study-cyan-soft)"
           strokeWidth={2}
         />
         {line("M228 161L96 117V161", rust)}
@@ -952,7 +965,7 @@ const diagrams = {
         {label(103, 187, "30°")}
         {label(176, 187, "60°")}
         {MAPPINGS.map((model, i) => {
-          const color = [blue, rust, teal, "#83419c", ink][i]!
+          const color = [blue, rust, teal, "var(--study-violet)", ink][i]!
           const values = Array.from({ length: 61 }, (_, a) =>
             radius(model, (a * Math.PI) / 180)!
           )
@@ -1008,7 +1021,7 @@ const diagrams = {
               }
               stroke={i ? blue : teal}
               strokeWidth={2}
-              fill={i ? "#cee2ff" : "#cdf5e9"}
+              fill={i ? "var(--study-blue-soft)" : "var(--study-cyan-soft)"}
             />
           )
         })}
@@ -1031,8 +1044,14 @@ const diagrams = {
     "공기와 물의 굴절률을 각각 1과 1.33으로 두었습니다. 수면을 스치듯 오는 두 광선의 물속 각도는 수직선 양쪽으로 약 48.75°씩입니다. 주황 선 밖에서는 물속이 반사되어 보입니다. 초록 점선은 그 방향의 예입니다.",
     () => (
       <>
-        <rect x="0" y="52" width="320" height="152" fill="#dfeeff" />
-        <path d="M160 164L32.28 52H287.72Z" fill="#fff9de" />
+        <rect
+          x="0"
+          y="52"
+          width="320"
+          height="152"
+          fill="var(--study-blue-soft)"
+        />
+        <path d="M160 164L32.28 52H287.72Z" fill="var(--study-yellow-soft)" />
         {line("M0 52H320", blue)}
         {line("M160 164V30", grid, true)}
         {line("M5 51H32.28L160 164L287.72 51H315", rust)}
@@ -1058,7 +1077,7 @@ const diagrams = {
           {line("M-98 0H110", blue)}
           <path
             d="M-17 -1V-52L-8 -62V-77H8V-62L17 -52V-1Z"
-            fill="#cce8fc"
+            fill="var(--study-blue-soft)"
             stroke={ink}
             strokeWidth={2}
           />
@@ -1355,7 +1374,7 @@ export function RobotSourceFigure({ id }: { id: Id }) {
       <div
         data-robot-figure={id}
         style={{
-          background: "#f8fafc",
+          background: "var(--study-panel)",
           color: ink,
           margin: "auto",
           maxWidth: "31rem",

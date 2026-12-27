@@ -23,19 +23,19 @@ function YardPlan({ frame }: { frame: TwinFrame }) {
       role="img"
       aria-label={`점검 경로를 위에서 본 모습. 동쪽 ${fmt(frame.east)} m, 북쪽 ${fmt(frame.north)} m. 진행 방향 ${fmt(degrees(frame))}도.`}
     >
-      <rect width="320" height="290" fill="#edf4f5" />
-      <g stroke="#d7e5e9" strokeWidth="0.85">
+      <rect width="320" height="290" fill="var(--study-panel)" />
+      <g stroke="var(--study-grid)" strokeWidth="0.85">
         {Array.from({ length: 13 }, (_, i) => (
           <path key={i} d={`M${10 + 25 * i} 0v290 M0 ${19 + i * 25}h320`} />
         ))}
       </g>
-      <path d="M160 27V244H300" stroke="#668590" fill="none" />
+      <path d="M160 27V244H300" stroke="var(--study-line)" fill="none" />
       <circle
         cx="160"
         cy="144"
         r="100"
         fill="none"
-        stroke="#c1d3dc"
+        stroke="var(--study-border)"
         strokeWidth="17"
       />
       <circle
@@ -43,7 +43,7 @@ function YardPlan({ frame }: { frame: TwinFrame }) {
         cy="144"
         r="100"
         fill="none"
-        stroke="#fff"
+        stroke="var(--study-bg)"
         strokeWidth="2"
         strokeDasharray="5 5"
       />
@@ -52,7 +52,7 @@ function YardPlan({ frame }: { frame: TwinFrame }) {
         cy="144"
         r="100"
         fill="none"
-        stroke="#007366"
+        stroke="var(--study-green)"
         strokeWidth="5"
         transform="rotate(90 160 144) scale(1 -1) translate(0 -288)"
         pathLength="40"
@@ -60,20 +60,29 @@ function YardPlan({ frame }: { frame: TwinFrame }) {
       />
       <path
         d={`M160 244 H${x} V${y}`}
-        stroke="#315d83"
+        stroke="var(--study-blue)"
         strokeWidth="2"
         strokeDasharray="4 3"
         fill="none"
       />
-      <path d={`M160 144 L${x} ${y}`} stroke="#668590" strokeWidth="1.5" />
-      <g fill="#173951" fontSize="13" fontWeight="600" textAnchor="middle">
+      <path
+        d={`M160 144 L${x} ${y}`}
+        stroke="var(--study-line)"
+        strokeWidth="1.5"
+      />
+      <g
+        fill="var(--study-ink)"
+        fontSize="13"
+        fontWeight="600"
+        textAnchor="middle"
+      >
         <circle cx="160" cy="144" r="3" />
         <circle
           cx="160"
           cy="244"
           r="4.5"
-          fill="#fff"
-          stroke="#173951"
+          fill="var(--study-bg)"
+          stroke="var(--study-ink)"
           strokeWidth="2"
         />
         <text x="160" y="278">
@@ -97,7 +106,7 @@ function YardPlan({ frame }: { frame: TwinFrame }) {
         </text>
         <path
           d="M15 247v6h50v-6"
-          stroke="#173951"
+          stroke="var(--study-ink)"
           strokeWidth="2"
           fill="none"
         />
@@ -108,30 +117,37 @@ function YardPlan({ frame }: { frame: TwinFrame }) {
       <g transform={`translate(${x} ${y}) rotate(${svgNum(-degrees(frame))})`}>
         <path
           d="M14 -7 L26 0 L14 7 Z"
-          fill="#b24408"
-          stroke="white"
+          fill="var(--study-orange)"
+          stroke="var(--study-bg)"
           strokeWidth="1.7"
         />
-        <rect x="-11" y="-11" width="21" height="22" rx="3" fill="#102d42" />
+        <rect
+          x="-11"
+          y="-11"
+          width="21"
+          height="22"
+          rx="3"
+          fill="var(--study-ink)"
+        />
         <rect
           x="-13"
           y="-8"
           width="26"
           height="16"
           rx="4"
-          fill="#ffb733"
-          stroke="#632f00"
+          fill="var(--study-yellow)"
+          stroke="var(--study-orange)"
           strokeWidth="1.5"
         />
         <circle
           cx="-3"
           cy="0"
           r="4.5"
-          fill="#fff"
-          stroke="#173951"
+          fill="var(--study-bg)"
+          stroke="var(--study-ink)"
           strokeWidth="1.7"
         />
-        <path d="M8 -4V4" stroke="#173951" strokeWidth="3" />
+        <path d="M8 -4V4" stroke="var(--study-ink)" strokeWidth="3" />
       </g>
     </svg>
   )

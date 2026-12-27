@@ -29,7 +29,7 @@ export function ForcePairs() {
             stroke="currentColor"
             strokeDasharray="4 4"
           />
-          <path d="M14 146H296" stroke="#228ca1" strokeWidth="3" />
+          <path d="M14 146H296" stroke="var(--study-cyan)" strokeWidth="3" />
           {[85, 155, 225].map((x) => {
             const y = 34 + (x - 155) ** 2 / 196
             const dy = (28 * (x - 155)) / 98
@@ -40,13 +40,13 @@ export function ForcePairs() {
                 <path
                   d={`M0 0L28 ${dy}l-8 ${svgNum(-rise - 4)}m8 ${svgNum(rise + 4)}l-8 ${svgNum(-rise + 4)}`}
                   fill="none"
-                  stroke="#3478eb"
+                  stroke="var(--study-blue)"
                   strokeWidth="2.6"
                 />
                 <path
                   d="M0 0v53l-5 -9m5 9l5 -9"
                   fill="none"
-                  stroke="#d33970"
+                  stroke="var(--study-pink)"
                   strokeWidth="2.6"
                 />
               </g>
@@ -83,11 +83,11 @@ export function ForcePairs() {
           </text>
           <g fill="none" strokeWidth="2.6">
             <path
-              stroke="#3478eb"
+              stroke="var(--study-blue)"
               d="M76 72V28l-5 9m5 -9l5 9M232 100v42l-5 -9m5 9l5 -9"
             />
-            <path stroke="#d33970" d="M76 100v42l-5 -9m5 9l5 -9" />
-            <path stroke="#16947d" d="M232 72V28l-5 9m5 -9l5 9" />
+            <path stroke="var(--study-pink)" d="M76 100v42l-5 -9m5 9l5 -9" />
+            <path stroke="var(--study-cyan)" d="M232 72V28l-5 9m5 -9l5 9" />
             <rect
               x="42"
               y="72"
@@ -154,12 +154,12 @@ export function SpringBalance() {
           width="58"
           height="49"
           rx="5"
-          fill="#3478eb"
+          fill="var(--study-blue)"
           opacity=".28"
         />
         <path
           d="M196 80H124l9 -5m-9 5l9 5M196 80v-59l-5 8m5 -8l5 8M196 80v59l-5 -8m5 8l5 -8"
-          stroke="#d33970"
+          stroke="var(--study-pink)"
           strokeWidth="2.4"
           fill="none"
         />
@@ -175,7 +175,7 @@ export function SpringBalance() {
         <circle cx="196" cy="167" r="5" />
         <path
           d="M196 167H122l9 -5m-9 5l9 5"
-          stroke="#3478eb"
+          stroke="var(--study-blue)"
           strokeWidth="2.4"
           fill="none"
         />

@@ -577,7 +577,8 @@ function colorOf(node: Node, currentColor?: Rgba): ColorValue {
     const sum = p1 + p2!
     const alphaScale = sum < 100 ? sum / 100 : 1
     const w1 = p1 / sum
-    const w2 = p2! / sum
+    // Keep the alpha of two opaque paints exactly 1 at fractional brightness.
+    const w2 = 1 - w1
     // Premultiplied interpolation, CSS Color 5.
     const ca = a.color.rgba
     const cb = b.color.rgba

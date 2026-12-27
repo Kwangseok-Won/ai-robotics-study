@@ -9,9 +9,9 @@ import { useMjModel } from "./mj-shared"
 import { formatValue } from "./sample-data"
 import { svgCircle, svgLine, svgNum } from "./svg-number"
 
-const blue = "#135dbc"
-const orange = "#b94805"
-const ink = "#203d5c"
+const blue = "var(--study-blue)"
+const orange = "var(--study-orange)"
+const ink = "var(--study-ink)"
 const columns = [
   { label: "방향", unit: "°", digits: 0 },
   ...["MuJoCo 거리", "계산한 거리", "월드 x", "월드 y", "월드 z"].map(
@@ -38,13 +38,19 @@ export default function Laser({ mj }: { mj: MainModule }) {
         role="img"
         aria-label={`위에서 본 다섯 광선. 센서 x 좌표는 ${formatValue(origin[0], 2)} m이고 ${expected.angleDeg}° 방향에서 벽까지 거리는 ${distance} m입니다.`}
       >
-        <rect x="40" y="26" width="256" height="256" fill="#f5f9fd" />
+        <rect
+          x="40"
+          y="26"
+          width="256"
+          height="256"
+          fill="var(--study-panel)"
+        />
         <g fill={ink} fontSize="14" textAnchor="middle">
           {[0, 1, 2, 3, 4].map((i) => (
             <g key={i}>
               <path
                 d={`M${40 + i * 64} 26v256 M40 ${26 + i * 64}h256`}
-                stroke="#ccddec"
+                stroke="var(--study-grid)"
               />
               <text x={40 + i * 64} y="303">
                 {i}
@@ -74,19 +80,31 @@ export default function Laser({ mj }: { mj: MainModule }) {
             rx="3"
             fill={ink}
           />
-          <path d="M-5 0h10 M0 -5v10" stroke="white" strokeWidth="2" />
+          <path
+            d="M-5 0h10 M0 -5v10"
+            stroke="var(--study-bg)"
+            strokeWidth="2"
+          />
         </g>
         {readings.map((ray, i) => (
-          <g key={i} stroke={i === step ? blue : "#7f9fbf"}>
+          <g key={i} stroke={i === step ? blue : "var(--study-line)"}>
             <line
               {...svgLine(top(origin), top(ray.hit))}
               strokeWidth={i === step ? 3 : 1.5}
             />
-            <circle {...svgCircle(top(ray.hit), 3)} fill="white" />
+            <circle {...svgCircle(top(ray.hit), 3)} fill="var(--study-bg)" />
           </g>
         ))}
-        <circle {...svgCircle(top(origin), 5)} fill="#ffc048" stroke={ink} />
-        <circle {...svgCircle(top(hit), 5)} fill={blue} stroke="white" />
+        <circle
+          {...svgCircle(top(origin), 5)}
+          fill="var(--study-orange)"
+          stroke={ink}
+        />
+        <circle
+          {...svgCircle(top(hit), 5)}
+          fill={blue}
+          stroke="var(--study-bg)"
+        />
         <circle
           {...svgCircle(top(expected.world), 8)}
           fill="none"

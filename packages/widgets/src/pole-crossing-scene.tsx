@@ -4,6 +4,7 @@
  * The globe of PoleCrossing in 3D: the great circle, the point on it and the meridian
  * through the point. Three.js y points to the north pole and z to longitude 0.
  */
+import { useScenePalette } from "./use-scene-palette"
 import { memo, type ReactNode } from "react"
 
 import {
@@ -15,8 +16,6 @@ import type { Vec3 } from "@workspace/kinematics/se3"
 import { Curve, Grid, ModelViewport, samples } from "./model-viewport"
 
 const RADIUS = 2.6
-const BLUE = "#1d4ed8"
-const PINK = "#be185d"
 
 /** A point of the unit sphere (pole on z) in the scene, a little above the surface. */
 const place = ([x, y, z]: Vec3, lift = 1): Vec3 => [
@@ -31,6 +30,7 @@ const onGlobe = (lat: number, lon: number): Vec3 => [
 ]
 
 const Globe = memo(function Globe() {
+  const palette = useScenePalette()
   const segments: number[] = []
   const add = (a: Vec3, b: Vec3) =>
     segments.push(...place(a, 1.002), ...place(b, 1.002))
@@ -50,12 +50,12 @@ const Globe = memo(function Globe() {
     <>
       <mesh>
         <sphereGeometry args={[RADIUS, 64, 40]} />
-        <meshStandardMaterial color="#cfe6f3" roughness={0.8} />
+        <meshStandardMaterial color={palette["blue-soft"]} roughness={0.8} />
       </mesh>
-      <Grid segments={segments} color="#7f9fb3" />
+      <Grid segments={segments} color={palette.line} />
       <mesh position={[0, RADIUS + 0.17, 0]}>
         <cylinderGeometry args={[0.035, 0.035, 0.34, 12]} />
-        <meshStandardMaterial color="#172e42" />
+        <meshStandardMaterial color={palette.ink} />
       </mesh>
     </>
   )
@@ -70,6 +70,7 @@ export default function PoleCrossingScene({
   s: number
   header: ReactNode
 }) {
+  const palette = useScenePalette()
   const { lon } = crossingLatLon(eps, s)
   const quarter = Math.PI / 2
   return (
@@ -90,19 +91,19 @@ export default function PoleCrossingScene({
         points={samples((t) =>
           place(crossingPoint(eps, (2 * t - 1) * quarter), 1.01)
         )}
-        color={PINK}
+        color={palette.pink}
         radius={0.025}
       />
       {lon !== null && (
         <Curve
           points={samples((t) => place(onGlobe(quarter * (1 - t), lon), 1.012))}
-          color={BLUE}
+          color={palette.blue}
           radius={0.035}
         />
       )}
       <mesh position={place(crossingPoint(eps, s), 1.02)}>
         <sphereGeometry args={[0.11, 24, 16]} />
-        <meshStandardMaterial color={PINK} roughness={0.4} />
+        <meshStandardMaterial color={palette.pink} roughness={0.4} />
       </mesh>
     </ModelViewport>
   )

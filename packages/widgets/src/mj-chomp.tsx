@@ -9,9 +9,9 @@ import { useMjModel, usePlayback } from "./mj-shared"
 import { formatValue } from "./sample-data"
 import { svgCircle, svgNum, svgPoints } from "./svg-number"
 
-const blue = "#155ecc"
-const orange = "#b55309"
-const ink = "#183956"
+const blue = "var(--study-blue)"
+const orange = "var(--study-orange)"
+const ink = "var(--study-ink)"
 const updateChoices = [0, 5, 10]
 const secondChoices = [1, 4]
 const columns = [
@@ -96,8 +96,8 @@ export default function FoldingArm({ mj }: { mj: MainModule }) {
       >
         <circle
           {...svgCircle(at([pole.x, pole.y]), SCALE * pole.r)}
-          fill={touched ? "#f6c1bb" : "#d5dfe8"}
-          stroke={touched ? "#b42318" : "#445464"}
+          fill={touched ? "var(--study-red-soft)" : "var(--study-soft)"}
+          stroke={touched ? "var(--study-red)" : "var(--study-muted)"}
           strokeWidth="2"
         />
         <text
@@ -147,7 +147,7 @@ export default function FoldingArm({ mj }: { mj: MainModule }) {
             <circle
               key={i}
               {...svgCircle(at(joint), 4)}
-              fill="white"
+              fill="var(--study-bg)"
               stroke={ink}
               strokeWidth="2"
             />

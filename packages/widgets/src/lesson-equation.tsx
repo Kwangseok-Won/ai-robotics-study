@@ -224,7 +224,8 @@ export function LessonEquation() {
           word-break: keep-all;
           overflow-wrap: anywhere;
           overflow-x: auto;
-          border-inline-start: 3px solid var(--ifm-color-primary, #0d9488);
+          border-inline-start: 3px solid
+            var(--ifm-color-primary, var(--study-cyan));
           background: color-mix(in srgb, currentColor 4%, transparent);
         }
         :global(article p[data-equation-reading] > strong:first-child) {

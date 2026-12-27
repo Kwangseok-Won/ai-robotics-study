@@ -66,7 +66,8 @@ function Original({ id }: { id: keyof typeof mathImages }) {
           display: block;
           width: 100%;
           height: auto;
-          background: #fff;
+          background: white;
+          filter: brightness(var(--study-paper));
           padding: 5px;
           box-sizing: border-box;
           border-radius: 6px;

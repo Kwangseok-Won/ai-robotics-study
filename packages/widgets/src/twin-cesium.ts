@@ -5,6 +5,12 @@ import type {
   Scene,
   PrimitiveCollection,
 } from "cesium"
+import {
+  diagramColors,
+  scenePalette,
+  subscribeScenePalette,
+  type ScenePalette,
+} from "./scene-palette"
 import type { TwinFrame, TwinView } from "./twin-types"
 
 import { cameraKey, type CameraAction } from "./camera-key"
@@ -67,7 +73,7 @@ function line(
   arrow = false
 ) {
   const { Material, Color } = Cesium
-  collection.add({
+  return collection.add({
     positions,
     width,
     material: Material.fromType(arrow ? "PolylineArrow" : "Color", {
@@ -87,6 +93,7 @@ function makeLabelStyle(scene: Scene) {
 }
 
 interface Site {
+  recolor: Array<(palette: ScenePalette) => void>
   yard: PrimitiveCollection
   // The route of a lesson on the real globe, and the point the camera starts above.
   // Without a route the whole Earth shows the mark of the workshop.
@@ -96,13 +103,45 @@ interface Site {
   scene: Scene
 }
 
-function drawRover({ yard, enu, scene }: Site) {
+// Retain static geometry, the current view pivot and the globe's loaded tiles.
+function fixedLine(
+  site: Site,
+  collection: PolylineCollection,
+  positions: Cartesian3[],
+  width: number,
+  role: Exclude<keyof ScenePalette, "brightness">
+) {
+  const stroke = line(collection, positions, width, scenePalette()[role])
+  site.recolor.push((p) => {
+    stroke.material.uniforms.color = Cesium.Color.fromCssColorString(p[role])
+  })
+}
+
+function fixedLabels(site: Site, collection: import("cesium").LabelCollection) {
+  site.recolor.push((p) => {
+    for (let i = 0; i < collection.length; i++) {
+      const label = collection.get(i)
+      label.fillColor = Cesium.Color.fromCssColorString(p.ink)
+      label.outlineColor = site.scene.backgroundColor
+    }
+  })
+}
+
+function drawRover(site: Site) {
+  const { yard, enu, scene } = site
   const { Cartesian3: V, Matrix4 } = Cesium
   const lines = yard.add(new Cesium.PolylineCollection({ modelMatrix: enu }))
   for (let i = -105; i <= 105; i += 5) {
-    const color = i % 10 === 0 ? "#2b485e" : "#18354c"
-    line(lines, [new V(i, -85, -0.15), new V(i, 125, -0.15)], 1, color)
-    line(
+    const color = i % 10 === 0 ? "line" : "grid"
+    fixedLine(
+      site,
+      lines,
+      [new V(i, -85, -0.15), new V(i, 125, -0.15)],
+      1,
+      color
+    )
+    fixedLine(
+      site,
       lines,
       [new V(-105, 20 + i, -0.15), new V(105, 20 + i, -0.15)],
       1,
@@ -114,17 +153,35 @@ function drawRover({ yard, enu, scene }: Site) {
     const a = (i * Math.PI) / 120
     return new V(20 * Math.sin(a), 20 * (1 - Math.cos(a)), 0)
   })
-  line(lines, route, 4, "#2dd4bf")
-  line(lines, [new V(0, 36), new V(0, 20), new V(20, 20)], 2, "#809fb7")
-  line(lines, [new V(-1, 34), new V(0, 36), new V(1, 34)], 2, "#b4deff")
-  line(lines, [new V(14, 21), new V(16, 20), new V(14, 19)], 2, "#b4deff")
+  fixedLine(site, lines, route, 4, "cyan")
+  fixedLine(
+    site,
+    lines,
+    [new V(0, 36), new V(0, 20), new V(20, 20)],
+    2,
+    "muted"
+  )
+  fixedLine(site, lines, [new V(-1, 34), new V(0, 36), new V(1, 34)], 2, "blue")
+  fixedLine(
+    site,
+    lines,
+    [new V(14, 21), new V(16, 20), new V(14, 19)],
+    2,
+    "blue"
+  )
   const points = yard.add(
     new Cesium.PointPrimitiveCollection({ modelMatrix: enu })
   )
   points.add({ position: new V(0, 0, 0), pixelSize: 10 })
   points.add({ position: new V(0, 20, 0), pixelSize: 7 })
+  site.recolor.push((p) => {
+    points.get(0).color = points.get(1).color = Cesium.Color.fromCssColorString(
+      p.ink
+    )
+  })
   const labelStyle = makeLabelStyle(scene)
   const labels = yard.add(new Cesium.LabelCollection({ modelMatrix: enu }))
+  fixedLabels(site, labels)
   labels.add({ ...labelStyle, text: "N", position: new V(-4, 34) })
   labels.add({ ...labelStyle, text: "E", position: new V(15, 15.5) })
   labels.add({ ...labelStyle, text: "20 m", position: new V(9, 22) })
@@ -135,8 +192,14 @@ function drawRover({ yard, enu, scene }: Site) {
   const rover = yard.add(makeRover())
   const arrow = yard.add(new Cesium.PolylineCollection())
   const tip = new V(7, 0, 1)
-  line(arrow, [new V(2, 0, 1), tip], 3, "#ffbe42")
-  line(arrow, [new V(5, 1.5, 1), tip, new V(5, -1.5, 1)], 3, "#ffbe42")
+  fixedLine(site, arrow, [new V(2, 0, 1), tip], 3, "orange")
+  fixedLine(
+    site,
+    arrow,
+    [new V(5, 1.5, 1), tip, new V(5, -1.5, 1)],
+    3,
+    "orange"
+  )
   function update({ east, north, yaw }: TwinFrame) {
     const local = Matrix4.fromRotationTranslation(
       Cesium.Matrix3.fromRotationZ(yaw),
@@ -158,17 +221,6 @@ export function createView(
   return createSite(host, frame, assetBase, [0, 20, 0], 28, drawRover)
 }
 
-// Use bright strokes on the dark globe canvas. Each position is specified
-// in meters, in the same tangent frame as the original inspection robot.
-const palette: Record<Tone, string> = {
-  teal: "#2dd4bf",
-  blue: "#70baff",
-  red: "#ff7373",
-  slate: "#a4bbcc",
-  violet: "#c399ff",
-  amber: "#ffad13",
-}
-
 // Straight pieces between neighbouring points would cut through the ground.
 const LIFT = 3e4
 
@@ -177,10 +229,6 @@ function drawRoute({ earth, scene }: Site) {
   const lines = earth.add(new Cesium.PolylineCollection())
   const points = earth.add(new Cesium.PointPrimitiveCollection())
   const labels = earth.add(new Cesium.LabelCollection())
-  const style = {
-    ...makeLabelStyle(scene),
-    disableDepthTestDistance: Number.POSITIVE_INFINITY,
-  }
   // The globe would cut a name at its edge in half. Show the whole name while its
   // point is on the near side, and none of it behind the globe.
   scene.preRender.addEventListener(() => {
@@ -195,6 +243,13 @@ function drawRoute({ earth, scene }: Site) {
     }
   })
   return function draw(route: Earth) {
+    const p = scenePalette()
+    const palette = diagramColors(p)
+    const style = {
+      ...makeLabelStyle(scene),
+      fillColor: Color.fromCssColorString(p.ink),
+      disableDepthTestDistance: Number.POSITIVE_INFINITY,
+    }
     lines.removeAll()
     points.removeAll()
     labels.removeAll()
@@ -245,13 +300,26 @@ function drawLesson(site: Site, { center: [e, n], radius }: Diagram) {
   // height it would obscure parts of horizontal links as the camera turns.
   const h = -radius * 0.01
   for (let i = -16; i <= 16; i++) {
-    const color = i % 4 === 0 ? "#304f66" : "#18354c"
+    const color = i % 4 === 0 ? "line" : "grid"
     const x = e + i * step,
       y = n + i * step
-    line(grid, [new V(x, n - span, h), new V(x, n + span, h)], 1, color)
-    line(grid, [new V(e - span, y, h), new V(e + span, y, h)], 1, color)
+    fixedLine(
+      site,
+      grid,
+      [new V(x, n - span, h), new V(x, n + span, h)],
+      1,
+      color
+    )
+    fixedLine(
+      site,
+      grid,
+      [new V(e - span, y, h), new V(e + span, y, h)],
+      1,
+      color
+    )
   }
   const labels = yard.add(new Cesium.LabelCollection({ modelMatrix: enu }))
+  fixedLabels(site, labels)
   const style = makeLabelStyle(scene)
   labels.add({ ...style, text: "N", position: new V(e, n + radius * 1.05) })
   labels.add({ ...style, text: "E", position: new V(e + radius * 1.04, n) })
@@ -259,6 +327,10 @@ function drawLesson(site: Site, { center: [e, n], radius }: Diagram) {
   const points = yard.add(
     new Cesium.PointPrimitiveCollection({ modelMatrix: enu })
   )
+  let palette = diagramColors(scenePalette())
+  site.recolor.push((p) => {
+    palette = diagramColors(p)
+  })
   function mark(at: Point, tone: Tone, size: number) {
     points.add({
       position: new V(...at),
@@ -348,13 +420,13 @@ function createSite<F extends Diagram | TwinFrame>(
     targetFrameRate: 30,
     showRenderLoopErrors: false,
   })
+  let unsubscribe: (() => void) | undefined
   try {
     const { scene } = widget
     const { camera, screenSpaceCameraController: controls } = scene
     camera.constrainedAxis = V.UNIT_Z
     controls.inertiaSpin = 0.4
     controls.inertiaZoom = 0.4
-    scene.backgroundColor = Color.fromCssColorString("#0c1a2d")
     const origin = V.fromDegrees(127, 37, 0)
     const enu = Cesium.Transforms.eastNorthUpToFixedFrame(origin)
     let pivot = new V(...focus)
@@ -367,7 +439,7 @@ function createSite<F extends Diagram | TwinFrame>(
     }
     const yard = scene.primitives.add(new Cesium.PrimitiveCollection())
     const earth = scene.primitives.add(new Cesium.PrimitiveCollection())
-    const site: Site = { yard, earth, enu, scene }
+    const site: Site = { yard, earth, enu, scene, recolor: [] }
     // In the local frame Cesium orbits freely, even through the ground plane.
     scene.postUpdate.addEventListener(() => {
       if (!yard.show) return
@@ -409,6 +481,7 @@ function createSite<F extends Diagram | TwinFrame>(
             credit: "Natural Earth",
           })
         )
+        widget.imageryLayers.get(0).brightness = scenePalette().brightness
       }
       const { home } = site
       yard.show = !show
@@ -434,7 +507,20 @@ function createSite<F extends Diagram | TwinFrame>(
       }
       scene.requestRender()
     }
-    update(frame)
+    function repaint() {
+      const p = scenePalette()
+      scene.backgroundColor = Color.fromCssColorString(p.bg)
+      for (const apply of site.recolor) apply(p)
+      marker.get(0).color = Color.fromCssColorString(p.orange)
+      marker.get(0).outlineColor = scene.backgroundColor
+      if (widget.imageryLayers.length)
+        widget.imageryLayers.get(0).brightness = p.brightness
+      update(latest)
+      scene.requestRender()
+    }
+    fixedLabels(site, coords)
+    unsubscribe = subscribeScenePalette(repaint)
+    repaint()
     setGlobe(false)
     function command(action: CameraAction) {
       if (action === "reset") return setGlobe(false)
@@ -514,10 +600,12 @@ function createSite<F extends Diagram | TwinFrame>(
       dispose() {
         canvas.removeEventListener("keydown", keydown)
         observer.disconnect()
+        unsubscribe?.()
         widget.destroy()
       },
     }
   } catch (error) {
+    unsubscribe?.()
     widget.destroy()
     throw error
   }

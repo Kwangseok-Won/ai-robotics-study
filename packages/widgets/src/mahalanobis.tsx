@@ -84,12 +84,15 @@ export function MahalanobisLab() {
             aria-label={`${white ? "백색화한 좌표" : "예측과의 차이"} (${a.toFixed(3)}, ${b.toFixed(3)})가 파란색 95% ${white ? "원" : "타원"} ${inside ? "안" : "밖"}에 있습니다.`}
           >
             {ticks.map((i) => (
-              <g key={i} stroke={i === 0 ? "#697b92" : "#d8e2ef"}>
+              <g
+                key={i}
+                stroke={i === 0 ? "var(--study-line)" : "var(--study-grid)"}
+              >
                 <line x1={196 + 48 * i} x2={196 + 48 * i} y1="24" y2="312" />
                 <line x1="52" x2="340" y1={168 + 48 * i} y2={168 + 48 * i} />
               </g>
             ))}
-            <g fill="#40546d" fontSize="17" textAnchor="middle">
+            <g fill="var(--study-muted)" fontSize="17" textAnchor="middle">
               {[-2, 0, 2].map((i) => (
                 <g key={i}>
                   <text x={196 + 48 * i} y="338">
@@ -109,37 +112,37 @@ export function MahalanobisLab() {
             </g>
             <polygon
               points={svgPoints(contour)}
-              stroke="#1963bf"
+              stroke="var(--study-blue)"
               strokeWidth="3"
-              fill="#459afa"
+              fill="var(--study-blue)"
               fillOpacity="0.17"
             />
             <line
               {...svgLine(origin, point)}
-              stroke="#ae460a"
+              stroke="var(--study-orange)"
               strokeWidth="3"
               strokeDasharray="6 4"
             />
-            <circle {...svgCircle(origin, 4)} fill="#152d4b" />
+            <circle {...svgCircle(origin, 4)} fill="var(--study-ink)" />
             <circle
               {...svgCircle(point, 8)}
-              stroke="white"
+              stroke="var(--study-bg)"
               strokeWidth="2"
-              fill="#c54b08"
+              fill="var(--study-orange)"
             />
-            <g fontSize="17" fill="#40546d">
+            <g fontSize="17" fill="var(--study-muted)">
               <line
                 x1="156"
                 y1="12"
                 x2="181"
                 y2="12"
-                stroke="#1963bf"
+                stroke="var(--study-blue)"
                 strokeWidth="3"
               />
               <text x="188" y="18">
                 95% 경계
               </text>
-              <circle cx="294" cy="12" r="6" fill="#c54b08" />
+              <circle cx="294" cy="12" r="6" fill="var(--study-orange)" />
               <text x="307" y="18">
                 관측 차이
               </text>
@@ -204,15 +207,14 @@ export function MahalanobisLab() {
         .mahal {
           margin: 1.25rem 0;
           padding: clamp(0.5rem, 2vw, 1rem);
-          background: #f3f7fc;
-          color: #1c344f;
-          border: 1px solid #cad8e9;
+          background: var(--study-panel);
+          color: var(--study-ink);
+          border: 1px solid var(--study-border);
           border-radius: 1rem;
           font-size: 0.95rem;
           font-variant-numeric: tabular-nums;
           line-height: 1.55;
           word-break: keep-all;
-          color-scheme: light;
         }
         .lab {
           display: grid;
@@ -234,25 +236,25 @@ export function MahalanobisLab() {
           font: inherit;
           font-weight: 600;
           line-height: 1.3;
-          color: #194d85;
-          border: 1px solid #9fb8d4;
+          color: var(--study-blue);
+          border: 1px solid var(--study-border);
           border-radius: 0.6rem;
           padding: 0.6rem;
-          background: white;
+          background: var(--study-bg);
         }
         button:hover {
-          background: #e6f0ff;
+          background: var(--study-blue-soft);
         }
         button[aria-pressed="true"] {
-          background: #195db2;
-          border-color: #195db2;
-          color: white;
+          background: var(--study-blue);
+          border-color: var(--study-blue);
+          color: var(--study-on-accent);
         }
         button.reset {
           margin-left: auto;
         }
         .plot {
-          background: white;
+          background: var(--study-bg);
           border-radius: 0.75rem;
           padding: 0.5rem 0 0.75rem;
         }
@@ -275,18 +277,18 @@ export function MahalanobisLab() {
         }
         b {
           float: right;
-          color: #184e90;
+          color: var(--study-blue);
         }
         input {
           width: 100%;
           display: block;
           margin: 0;
           min-height: 2rem;
-          accent-color: #195db2;
+          accent-color: var(--study-blue);
           cursor: pointer;
         }
         .readout {
-          background: white;
+          background: var(--study-bg);
           padding: 0.75rem;
           border-radius: 0.75rem;
         }
@@ -300,10 +302,10 @@ export function MahalanobisLab() {
           margin-top: 0.25rem;
         }
         .keep {
-          color: #00654d;
+          color: var(--study-cyan);
         }
         .exclude {
-          color: #a1370a;
+          color: var(--study-orange);
         }
       `}</style>
     </section>

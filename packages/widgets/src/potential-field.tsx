@@ -254,7 +254,7 @@ export function PotentialField() {
                 <path
                   d="M0 40V0H40"
                   fill="none"
-                  stroke="#324b63"
+                  stroke="var(--study-grid)"
                   strokeWidth="1.4"
                 />
               </pattern>
@@ -264,21 +264,25 @@ export function PotentialField() {
                 height="8"
                 patternUnits="userSpaceOnUse"
               >
-                <rect width="8" height="8" fill="#513a30" />
-                <path d="M0 8L8 0" stroke="#805540" strokeWidth="1.8" />
+                <rect width="8" height="8" fill="var(--study-orange-soft)" />
+                <path
+                  d="M0 8L8 0"
+                  stroke="var(--study-orange)"
+                  strokeWidth="1.8"
+                />
               </pattern>
             </defs>
             <rect width="408" height="316" fill={"url(#" + id + "grid)"} />
             <path
               d={arrows}
-              stroke="#86a9c4"
+              stroke="var(--study-line)"
               opacity=".68"
               strokeWidth="1.3"
               strokeLinecap="round"
               strokeLinejoin="round"
               fill="none"
             />
-            <g fill="#c0d6e4" fontSize="14" textAnchor="middle">
+            <g fill="var(--study-muted)" fontSize="14" textAnchor="middle">
               {[-3, 0, 3].map((y) => (
                 <text key={y} x="13" y={py(y) + 5}>
                   {y}
@@ -302,7 +306,7 @@ export function PotentialField() {
                   cx={px(fieldCenterX)}
                   cy={py(y)}
                   r={svgNum(40 * fieldRadius)}
-                  stroke="#ffb573"
+                  stroke="var(--study-orange)"
                   strokeWidth="2"
                   fill={"url(#" + id + "stripes)"}
                 />
@@ -311,7 +315,7 @@ export function PotentialField() {
                   y={py(y) + 5}
                   fontSize="15"
                   textAnchor="middle"
-                  fill="#fff3e2"
+                  fill="var(--study-orange)"
                 >
                   장애물
                 </text>
@@ -319,7 +323,7 @@ export function PotentialField() {
             ))}
             <polyline
               points={svgPoints(points.slice(0, step + 1).map(project))}
-              stroke="#63f0d6"
+              stroke="var(--study-cyan)"
               strokeWidth="4"
               strokeLinecap="round"
               strokeLinejoin="round"
@@ -329,16 +333,16 @@ export function PotentialField() {
               cx={px(1)}
               cy={py(0)}
               r="5"
-              fill="#122337"
-              stroke="#9ffeed"
+              fill="var(--study-bg)"
+              stroke="var(--study-cyan)"
               strokeWidth="2.5"
             />
             <circle
               cx={goalX}
               cy={goalTop}
               r="12"
-              fill="#1b354d"
-              stroke="#ffdc76"
+              fill="var(--study-panel)"
+              stroke="var(--study-yellow)"
               strokeWidth="2.5"
             />
             <path
@@ -353,24 +357,24 @@ export function PotentialField() {
                 (goalTop - 6) +
                 "v12"
               }
-              stroke="#ffdc76"
+              stroke="var(--study-yellow)"
               strokeWidth="2.5"
             />
             <g
               fontWeight="bold"
               fontSize="16"
               textAnchor="middle"
-              stroke="#122337"
+              stroke="var(--study-bg)"
               strokeWidth="5"
               paintOrder="stroke"
             >
-              <text x={px(1)} y="139" fill="#c4fff6">
+              <text x={px(1)} y="139" fill="var(--study-cyan)">
                 출발
               </text>
               <text
                 x={goalX}
                 y={goalTop + (goalY >= 2 ? 32 : -21)}
-                fill="#ffdf84"
+                fill="var(--study-yellow)"
               >
                 목표
               </text>
@@ -379,8 +383,8 @@ export function PotentialField() {
               cx={px(q[0])}
               cy={py(q[1])}
               r="7"
-              fill="#63f0d6"
-              stroke="#122337"
+              fill="var(--study-cyan)"
+              stroke="var(--study-bg)"
               strokeWidth="2"
             />
           </svg>
@@ -456,8 +460,8 @@ export function PotentialField() {
       )}
       <style jsx>{`
         .field {
-          --path: #08675e;
-          --surface: #fff;
+          --path: var(--study-cyan);
+          --surface: var(--study-bg);
           --edge: color-mix(in srgb, currentColor 20%, transparent);
           background: var(--surface);
           border: 1px solid var(--edge);
@@ -468,12 +472,6 @@ export function PotentialField() {
           line-height: 1.5;
           font-variant-numeric: tabular-nums;
           container-type: inline-size;
-        }
-        :global(.dark) .field,
-        :global([data-theme="dark"]) .field {
-          --path: #68e0ca;
-          --surface: #141e28;
-          color: #f1f6fa;
         }
         figcaption {
           font-weight: 700;
@@ -560,7 +558,7 @@ export function PotentialField() {
           color: var(--surface);
         }
         .map {
-          background: #122337;
+          background: var(--study-bg);
           display: block;
           border-radius: 11px;
         }

@@ -115,14 +115,14 @@ export function CameraToolbar({
           font-weight: 600;
         }
         .camera button {
-          background: var(--button-bg, transparent);
-          color: inherit;
+          background: var(--button-bg, var(--study-bg));
+          color: var(--study-ink);
           font: inherit;
           font-weight: 600;
           min-width: 44px;
           min-height: 44px;
           padding: 0.35rem 0.6rem;
-          border: 1px solid var(--panel-border, currentColor);
+          border: 1px solid var(--panel-border, var(--study-line));
           border-radius: 0.5rem;
           cursor: pointer;
           touch-action: manipulation;

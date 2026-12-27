@@ -1,5 +1,6 @@
 "use client"
 
+import { useScenePalette } from "./use-scene-palette"
 import { memo, useState } from "react"
 import { DoubleSide, type Vector3 } from "three"
 import {
@@ -18,23 +19,20 @@ import {
 } from "@workspace/kinematics/figure-models"
 import type { Vec3 } from "@workspace/kinematics/se3"
 
-const blue = "#195db2"
-const green = "#00735d"
-const orange = "#c04c06"
-
 function Dot({
   at,
-  color = orange,
+  color,
   radius = 0.105,
 }: {
   at: Vec3
   color?: string
   radius?: number
 }) {
+  const palette = useScenePalette()
   return (
     <mesh position={at}>
       <sphereGeometry args={[radius, 24, 16]} />
-      <meshStandardMaterial color={color} roughness={0.4} />
+      <meshStandardMaterial color={color ?? palette.orange} roughness={0.4} />
     </mesh>
   )
 }
@@ -107,6 +105,7 @@ const SurfaceMesh = memo(function SurfaceMesh({
 }: {
   shape: Space | CriticalPoint
 }) {
+  const palette = useScenePalette()
   let point: Surface
   if (shape === "maximum" || shape === "saddle" || shape === "minimum") {
     point = (u, v) => {
@@ -145,7 +144,7 @@ const SurfaceMesh = memo(function SurfaceMesh({
         />
         <meshStandardMaterial
           side={DoubleSide}
-          color="#b5ddef"
+          color={palette["blue-soft"]}
           polygonOffset
           polygonOffsetFactor={1}
           polygonOffsetUnits={1}
@@ -154,8 +153,8 @@ const SurfaceMesh = memo(function SurfaceMesh({
       <Grid segments={segments} />
       {(shape === "maximum" || shape === "saddle" || shape === "minimum") && (
         <>
-          <Curve color={blue} points={samples((t) => point(t, 0.5))} />
-          <Curve color={green} points={samples((t) => point(0.5, t))} />
+          <Curve color={palette.blue} points={samples((t) => point(t, 0.5))} />
+          <Curve color={palette.green} points={samples((t) => point(0.5, t))} />
           <Dot at={[0, 0, 0]} />
         </>
       )}
@@ -172,18 +171,19 @@ const Configuration = memo(function Configuration({
   u: number
   v: number
 }) {
+  const palette = useScenePalette()
   const { a, b } = spaces[space]
   return (
     <>
       <SurfaceMesh shape={space} />
       {(space !== "sphere" || Math.abs(v) !== 90) && (
         <Curve
-          color={blue}
+          color={palette.blue}
           points={samples((t) => configurationPoint(space, value(a, t), v))}
         />
       )}
       <Curve
-        color={green}
+        color={palette.green}
         points={samples((t) => configurationPoint(space, u, value(b, t)))}
       />
       <Dot at={configurationPoint(space, u, v)} />
@@ -192,6 +192,7 @@ const Configuration = memo(function Configuration({
 })
 
 const Projection = memo(function Projection({ depth }: { depth: number }) {
+  const palette = useScenePalette()
   const { x, y } = imageCoordinates(depth)
   const segments: number[] = []
   for (let i = -3; i <= 3; i++) segments.push(i, -2, -2, i, 2, -2)
@@ -204,7 +205,7 @@ const Projection = memo(function Projection({ depth }: { depth: number }) {
         <planeGeometry args={[6, 4]} />
         <meshBasicMaterial
           side={DoubleSide}
-          color="#73bfeb"
+          color={palette["blue-soft"]}
           transparent
           opacity={0.28}
           depthWrite={false}
@@ -212,16 +213,16 @@ const Projection = memo(function Projection({ depth }: { depth: number }) {
       </mesh>
       <Grid segments={segments} />
       <Curve
-        color="#718395"
+        color={palette.muted}
         points={[
           [0, 0, 0],
           [0, 0, -depth],
         ]}
       />
-      <Curve color={orange} points={[[0, 0, 0], point]} />
-      <Dot at={[0, 0, 0]} color="#172e42" radius={0.18} />
+      <Curve color={palette.orange} points={[[0, 0, 0], point]} />
+      <Dot at={[0, 0, 0]} color={palette.ink} radius={0.18} />
       <Dot at={[-x, y, -2]} radius={0.2} />
-      <Dot at={point} color={blue} radius={0.22} />
+      <Dot at={point} color={palette.blue} radius={0.22} />
     </group>
   )
 })
@@ -267,7 +268,7 @@ function Slider({
           width: 100%;
           height: 1.75rem;
           margin: 0;
-          accent-color: #195db2;
+          accent-color: var(--study-accent);
         }
       `}</style>
     </label>

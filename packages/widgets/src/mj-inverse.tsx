@@ -33,9 +33,9 @@ function Rod({ sample }: { sample: RodSample }) {
   const { degrees, x, y, torque } = sample
   const cx = 160 + 132 * x,
     cy = 154 - 132 * y
-  const orange = "#b34510",
-    ink = "#183956",
-    blue = "#155ecc"
+  const orange = "var(--study-orange)",
+    ink = "var(--study-ink)",
+    blue = "var(--study-blue)"
   const instruction = `막대 ${degrees}°. 질량 중심의 가로 위치 ${text(x, 3)} m. 모터 토크 ${text(torque)} N·m.`
   return (
     <RebuiltFigure
@@ -57,8 +57,8 @@ function Rod({ sample }: { sample: RodSample }) {
       >
         <path
           d="M28 154a132 132 0 0 1 264 0Z"
-          fill="#f1f6fb"
-          stroke="#c2d4e8"
+          fill="var(--study-panel)"
+          stroke="var(--study-line)"
         />
         <text x={8} y={21} fill={blue}>
           {degrees}°
@@ -82,13 +82,13 @@ function Rod({ sample }: { sample: RodSample }) {
           cx={160}
           cy={154}
           r={7}
-          fill="white"
+          fill="var(--study-bg)"
           stroke={ink}
           strokeWidth={3}
         />
         <line
           {...svgLine([cx, cy], [cx, cy + 32])}
-          stroke="white"
+          stroke="var(--study-bg)"
           strokeWidth={6}
         />
         <line
@@ -107,7 +107,7 @@ function Rod({ sample }: { sample: RodSample }) {
         <circle
           {...svgCircle([cx, cy], 5)}
           fill={orange}
-          stroke="white"
+          stroke="var(--study-bg)"
           strokeWidth={2}
         />
         <g stroke={orange} strokeWidth={3}>
@@ -119,7 +119,14 @@ function Rod({ sample }: { sample: RodSample }) {
           가로 위치 {text(x, 3)} m
         </text>
         <g transform="translate(160,251)">
-          <rect x={-134} y={-4} width={268} height={8} fill="#e3ebf5" rx={4} />
+          <rect
+            x={-134}
+            y={-4}
+            width={268}
+            height={8}
+            fill="var(--study-grid)"
+            rx={4}
+          />
           <rect
             x={svgNum(Math.min(0, torque * 8))}
             y={-5}
@@ -191,41 +198,47 @@ function RodMotion({ mj, start }: { mj: MainModule; start: RodSample }) {
         viewBox="0 0 300 262"
         role="img"
         aria-label={`막대 각도 ${angle(frame.q)}, 목표 ${angle(frame.goal)}`}
-        fill="#183956"
+        fill="var(--study-ink)"
         fontSize="14"
       >
         <text x={12} y={20}>
           {text(frame.time)} s
         </text>
-        <text x={288} y={20} textAnchor="end" fill="#9b4513">
+        <text x={288} y={20} textAnchor="end" fill="var(--study-orange)">
           점선 · 목표
         </text>
-        <circle cx={150} cy={130} r={105} stroke="#a4b9cb" fill="none" />
-        <path d="M30 130H270M150 24V236" stroke="#d3dfed" />
+        <circle
+          cx={150}
+          cy={130}
+          r={105}
+          stroke="var(--study-grid)"
+          fill="none"
+        />
+        <path d="M30 130H270M150 24V236" stroke="var(--study-grid)" />
         <polyline
           points={svgPoints(frames.slice(0, step + 1).map((f) => tip(f.q)))}
-          stroke="#1465bd"
+          stroke="var(--study-blue)"
           strokeWidth={3}
           fill="none"
         />
         <line
           {...svgLine([150, 130], position)}
-          stroke="#1456a0"
+          stroke="var(--study-blue)"
           strokeWidth={9}
           strokeLinecap="round"
         />
         <line
           {...svgLine([150, 130], tip(frame.goal))}
-          stroke="#a34712"
+          stroke="var(--study-orange)"
           strokeWidth={3}
           strokeDasharray="6 4"
         />
         <circle cx={150} cy={130} r={7} />
-        <circle {...svgCircle(position, 6)} fill="#1456a0" />
+        <circle {...svgCircle(position, 6)} fill="var(--study-blue)" />
         <circle
           {...svgCircle(tip(frame.goal), 9)}
           fill="none"
-          stroke="#a34712"
+          stroke="var(--study-orange)"
           strokeWidth={2}
         />
       </svg>

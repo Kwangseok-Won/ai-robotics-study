@@ -35,7 +35,7 @@ export default function RailSensors({ mj }: { mj: MainModule }) {
       <svg
         className="mj-plot"
         viewBox="0 0 310 210"
-        fill="#183956"
+        fill="var(--study-ink)"
         fontSize="13"
         textAnchor="middle"
         role="img"
@@ -49,7 +49,13 @@ export default function RailSensors({ mj }: { mj: MainModule }) {
             <text x="21" y={y(a) + 4}>
               {a}
             </text>
-            <line x1={x(-1)} x2={x(1)} y1={y(a)} y2={y(a)} stroke="#bed2df" />
+            <line
+              x1={x(-1)}
+              x2={x(1)}
+              y1={y(a)}
+              y2={y(a)}
+              stroke="var(--study-grid)"
+            />
           </g>
         ))}
         <line
@@ -57,11 +63,14 @@ export default function RailSensors({ mj }: { mj: MainModule }) {
           x2={x(speed)}
           y1="31"
           y2="163"
-          stroke="#4f6575"
+          stroke="var(--study-muted)"
           strokeDasharray="4 3"
         />
         {(["ax", "ay"] as const).map((k) => (
-          <g key={k} stroke={k === "ax" ? "#175dac" : "#ae4313"}>
+          <g
+            key={k}
+            stroke={k === "ax" ? "var(--study-blue)" : "var(--study-orange)"}
+          >
             <polyline
               points={svgPoints(frames.map((f) => [x(f.speed), y(f[k])]))}
               fill="none"
@@ -72,7 +81,7 @@ export default function RailSensors({ mj }: { mj: MainModule }) {
               cy={y(frame[k])}
               r={k === "ax" ? 6 : 3}
               strokeWidth="2"
-              fill="white"
+              fill="var(--study-bg)"
             />
           </g>
         ))}

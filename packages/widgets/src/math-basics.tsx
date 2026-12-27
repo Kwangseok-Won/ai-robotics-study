@@ -28,20 +28,20 @@ export function PointPlot({
       aria-label={`센서 (2, 1)에서 출발한 두 성분의 합이 (${fmt(x, 2)}, ${fmt(y, 2)})에 닿습니다.`}
       style={{ width: "100%", maxWidth: 460, display: "block", margin: "auto" }}
     >
-      <rect width="336" height="284" rx="10" fill="#f6f9fc" />
+      <rect width="336" height="284" rx="10" fill="var(--study-panel)" />
       {ticks.map((i) => (
-        <g key={i} stroke={i === 0 ? "#62738b" : "#d6e2eb"}>
+        <g key={i} stroke={i === 0 ? "var(--study-line)" : "var(--study-grid)"}>
           <line
             {...svgLine(at(i + 2, -5), at(i + 2, 7))}
-            stroke={i === -2 ? "#62738b" : "#d6e2eb"}
+            stroke={i === -2 ? "var(--study-line)" : "var(--study-grid)"}
           />
           <line
             {...svgLine(at(-4, i + 1), at(8, i + 1))}
-            stroke={i === -1 ? "#62738b" : "#d6e2eb"}
+            stroke={i === -1 ? "var(--study-line)" : "var(--study-grid)"}
           />
         </g>
       ))}
-      <g fill="#304760" fontSize="13" textAnchor="middle">
+      <g fill="var(--study-ink)" fontSize="13" textAnchor="middle">
         <text x="128" y="278">
           0
         </text>
@@ -63,7 +63,7 @@ export function PointPlot({
       </g>
       <line
         {...svgLine(p, b)}
-        stroke="#435a78"
+        stroke="var(--study-muted)"
         strokeWidth="2"
         strokeDasharray="4 3"
       />
@@ -74,19 +74,22 @@ export function PointPlot({
         const shape = arrow(from!, to!, 11)
         return (
           shape && (
-            <g key={index} color={index ? "#af460a" : "#1450a9"}>
+            <g
+              key={index}
+              color={index ? "var(--study-orange)" : "var(--study-blue)"}
+            >
               <line {...shape.line} stroke="currentColor" strokeWidth="3" />
               <polygon points={shape.head} fill="currentColor" />
             </g>
           )
         )
       })}
-      <circle {...svgCircle(p, 5)} fill="#18283b" />
+      <circle {...svgCircle(p, 5)} fill="var(--study-ink)" />
       <circle
         {...svgCircle(b, 4)}
-        stroke="#00695d"
+        stroke="var(--study-cyan)"
         strokeWidth="2.5"
-        fill="#ffffff"
+        fill="var(--study-bg)"
       />
     </svg>
   )

@@ -179,8 +179,8 @@ export function LqrFeedback() {
       </button>
       <style jsx>{`
         .feedback {
-          --ink: #076960;
-          --ref: #97401c;
+          --ink: var(--study-ink);
+          --ref: var(--study-orange);
           --line: color-mix(in srgb, currentColor 20%, transparent);
           --tint: color-mix(in srgb, var(--ink) 9%, transparent);
           margin: 1.25rem 0;
@@ -190,11 +190,6 @@ export function LqrFeedback() {
           font-size: 0.94rem;
           font-variant-numeric: tabular-nums;
           line-height: 1.5;
-        }
-        :global(.dark) .feedback,
-        :global([data-theme="dark"]) .feedback {
-          --ink: #60ddcb;
-          --ref: #ffb783;
         }
         figcaption {
           font-size: 1.06rem;

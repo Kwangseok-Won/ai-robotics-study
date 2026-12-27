@@ -2,6 +2,7 @@
 
 /** The stick on two fingers of Example 12.10 in Rapier. Metres, seconds, kilograms. */
 
+import { useScenePalette } from "./use-scene-palette"
 import { useMemo, useRef, type RefObject } from "react"
 import {
   CapsuleCollider,
@@ -44,6 +45,7 @@ export interface StickSample {
 export type Drive = { speed: number } | { hand: RefObject<number> }
 
 function Ruler() {
+  const palette = useScenePalette()
   const ticks = useMemo(() => {
     const { height, depth } = STICK
     const lines: number[] = []
@@ -69,7 +71,7 @@ function Ruler() {
       </lineSegments>
       <mesh>
         <boxGeometry args={[0.012, STICK.height + 1e-3, STICK.depth + 1e-3]} />
-        <meshStandardMaterial color="#dc2626" />
+        <meshStandardMaterial color={palette.red} />
       </mesh>
     </>
   )
@@ -112,6 +114,7 @@ export function StickBodies({
   drive: Drive
   onStep: (sample: StickSample) => void
 }) {
+  const palette = useScenePalette()
   const stick = useRef<RapierRigidBody>(null)
   const finger = useRef<RapierRigidBody>(null)
   const step = useRef(0)
@@ -170,8 +173,8 @@ export function StickBodies({
         />
         <Ruler />
       </RigidBody>
-      <Finger x={STICK_START.left} color="#2563eb" />
-      <Finger x={STICK_START.right} color="#c026d3" body={finger} />
+      <Finger x={STICK_START.left} color={palette.blue} />
+      <Finger x={STICK_START.right} color={palette.violet} body={finger} />
       <Floor y={FLOOR} friction={FRICTION} />
     </>
   )

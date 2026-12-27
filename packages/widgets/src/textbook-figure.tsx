@@ -1,6 +1,8 @@
 "use client"
 
-import { lazy } from "react"
+import { lazy, useEffect, useMemo, useRef, useState } from "react"
+import { themeIllustration } from "./illustration-palette"
+import { useScenePalette } from "./use-scene-palette"
 import { ModelToggle } from "./model-toggle"
 import {
   figures,
@@ -9,6 +11,66 @@ import {
 } from "./textbook-figures"
 
 const SpaceView = lazy(() => import("./figure-space"))
+
+// SVG files loaded as <img> do not inherit page styles. Keep the static URL
+// for SSR and native lazy loading, then colour the loaded drawing as an image.
+// Its markup is never inserted into the page. This also preserves the preview.
+function Drawing({
+  src,
+  width,
+  height,
+  alt,
+}: {
+  src: string
+  width: number
+  height: number
+  alt: string
+}) {
+  const img = useRef<HTMLImageElement>(null)
+  const [source, setSource] = useState("")
+  const palette = useScenePalette()
+  useEffect(() => {
+    const el = img.current
+    if (!el) return
+    const controller = new AbortController()
+    const read = async () => {
+      try {
+        const response = await fetch(src, { signal: controller.signal })
+        if (!response.ok) return
+        const svg = await response.text()
+        if (!controller.signal.aborted && /^\s*<svg\b/.test(svg)) setSource(svg)
+      } catch {
+        // Keep the original if offline or if navigation cancels the request.
+      }
+    }
+    if (el.complete) void read()
+    else el.addEventListener("load", read, { once: true })
+    return () => {
+      el.removeEventListener("load", read)
+      controller.abort()
+    }
+  }, [src])
+  const url = useMemo(
+    () =>
+      source
+        ? "data:image/svg+xml;charset=utf-8," +
+          encodeURIComponent(themeIllustration(source, palette))
+        : src,
+    [source, palette, src]
+  )
+  return (
+    <img
+      ref={img}
+      src={url}
+      alt={alt}
+      width={width}
+      height={height}
+      loading="lazy"
+      tabIndex={0}
+      data-drawing=""
+    />
+  )
+}
 
 function Illustration({ number }: { number: FigureNumber }) {
   const item: FigureEntry = figures[number]
@@ -21,17 +83,28 @@ function Illustration({ number }: { number: FigureNumber }) {
   return (
     <figure data-figure={number} className="illustration">
       <div className={wide ? "panels wide" : "panels"}>
-        {panels.map(({ image, width, height, alt }, index) => (
-          <img
-            tabIndex={0}
-            key={index}
-            src={typeof image === "string" ? image : image.src}
-            width={width}
-            height={height}
-            alt={alt}
-            loading="lazy"
-          />
-        ))}
+        {panels.map(({ image, width, height, alt }, index) => {
+          const src = typeof image === "string" ? image : image.src
+          return item.illustration || number === "wiki-polar" ? (
+            <Drawing
+              key={src}
+              src={src}
+              width={width}
+              height={height}
+              alt={alt}
+            />
+          ) : (
+            <img
+              tabIndex={0}
+              key={index}
+              src={src}
+              width={width}
+              height={height}
+              alt={alt}
+              loading="lazy"
+            />
+          )
+        })}
       </div>
       {(number === "table-2.2" ||
         number === "columbia-4.2" ||
@@ -76,12 +149,16 @@ function Illustration({ number }: { number: FigureNumber }) {
         [data-figure="10.10(b)"] .panels {
           max-width: 12rem;
         }
-        .panels img {
+        .panels :global(img) {
           display: block;
           width: 100%;
           height: auto;
           margin: 0;
+          background: var(--study-bg);
+        }
+        .panels img {
           background: white;
+          filter: brightness(var(--study-paper));
         }
         figcaption {
           font-size: 0.875rem;

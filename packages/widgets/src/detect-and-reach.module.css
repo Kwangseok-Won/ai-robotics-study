@@ -8,24 +8,16 @@
  *   keep 3:1 against the surface at every brightness. The arm, the estimate and the
  *   true points are also drawn over the table and the camera's floor area (.table,
  *   .seen); packages/display/test/contrast.test.ts checks those layers (DRAWN_OVER).
- * - Boxes and labels drawn over the rendered camera image do not change with the
- *   theme, because the image does not. Their names end in -bg, which the contrast test
- *   skips; the test checks the white label text on them instead (CHIPS).
+ * - Box labels also adapt. Keep opposite-polarity outlines on the camera image.
+ *   Check each chip/label pair independently of the photograph (CHIPS).
  */
 .root {
-  --ya-arm: #334155;
-  --ya-estimate: #a21caf;
-  --ya-truth: #166534;
-  --ya-box-bg: #1d4ed8;
-  --ya-pick-bg: #a21caf;
-  --ya-truth-bg: #15803d;
-}
-
-:global(.dark) .root,
-:global([data-theme="dark"]) .root {
-  --ya-arm: #cbd5e1;
-  --ya-estimate: #e879f9;
-  --ya-truth: #4ade80;
+  --ya-arm: var(--study-muted);
+  --ya-estimate: var(--study-violet);
+  --ya-truth: var(--study-green);
+  --ya-box-bg: var(--study-blue);
+  --ya-pick-bg: var(--study-violet);
+  --ya-truth-bg: var(--study-green);
 }
 
 .views {
@@ -94,7 +86,7 @@
 
 .boxHalo {
   fill: transparent;
-  stroke: #ffffff;
+  stroke: var(--study-bg);
   stroke-width: 4.5px;
 }
 
@@ -119,7 +111,7 @@
 }
 
 .chipText {
-  fill: #ffffff;
+  fill: var(--study-bg);
   font-family: inherit;
   font-weight: 600;
 }
@@ -147,7 +139,7 @@
 
 .truthDot {
   fill: var(--ya-truth-bg);
-  stroke: #ffffff;
+  stroke: var(--study-bg);
   stroke-width: 1.5px;
 }
 
@@ -158,7 +150,7 @@
 }
 
 .centerHalo {
-  stroke: #ffffff;
+  stroke: var(--study-bg);
   stroke-width: 5.5px;
   stroke-linecap: round;
 }
@@ -268,7 +260,8 @@
 }
 
 .select option {
-  color: initial;
+  color: var(--study-ink);
+  background: var(--study-bg);
 }
 
 .choice {

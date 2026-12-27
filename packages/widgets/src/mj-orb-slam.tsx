@@ -7,8 +7,8 @@ import { measureStereo, stereoXml } from "./mj-orb-slam-model"
 import { useMjModel } from "./mj-shared"
 import { svgNum } from "./svg-number"
 
-const blue = "#135caa"
-const orange = "#a8440a"
+const blue = "var(--study-blue)"
+const orange = "var(--study-orange)"
 // Enlarge the same crop on each image row. One pixel spans five SVG units.
 const position = (u: number) => svgNum(76 + (u - 312) * 5)
 
@@ -25,7 +25,7 @@ function ImageRows({
       viewBox="0 0 344 172"
       role="img"
       aria-label={`왼쪽 ${left.toFixed(0)} px, 오른쪽 ${right.toFixed(0)} px. 시차 ${disparity.toFixed(0)} px.`}
-      fill="#1b3855"
+      fill="var(--study-ink)"
       fontSize="14"
     >
       <text x="12" y="22">
@@ -33,17 +33,21 @@ function ImageRows({
       </text>
       {[312, 324, 336, 348, 360].map((u) => (
         <g key={u}>
-          <path d={`M${position(u)} 44V156`} stroke="#d4e2ef" />
+          <path d={`M${position(u)} 44V156`} stroke="var(--study-grid)" />
           <text x={position(u)} y="39" textAnchor="middle" fontSize="13">
             {u}
           </text>
         </g>
       ))}
-      <path d="M62 61H330 M62 145H330" stroke="#91aac1" strokeWidth="2" />
+      <path
+        d="M62 61H330 M62 145H330"
+        stroke="var(--study-line)"
+        strokeWidth="2"
+      />
       <path
         d={`M${l} 61V103H${r}V145`}
         fill="none"
-        stroke="#486789"
+        stroke="var(--study-muted)"
         strokeWidth="2"
         strokeDasharray="4 3"
       />
@@ -64,7 +68,7 @@ function ImageRows({
       {disparity > 0 && (
         <path
           d={`M${r} 96v14m0 -7H${l}m0 -7v14`}
-          stroke="#173e63"
+          stroke="var(--study-ink)"
           strokeWidth="2.5"
         />
       )}
