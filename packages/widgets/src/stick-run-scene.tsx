@@ -181,6 +181,7 @@ export function StickBodies({
 }
 
 export default function StickScene({
+  onReady,
   run,
   running,
   rate,
@@ -188,6 +189,7 @@ export default function StickScene({
   label,
   onStep,
 }: {
+  onReady: () => void
   run: number
   running: boolean
   rate: number
@@ -197,6 +199,7 @@ export default function StickScene({
 }) {
   return (
     <RapierStage
+      onReady={onReady}
       label={label}
       run={run}
       running={running}

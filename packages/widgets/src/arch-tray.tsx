@@ -269,6 +269,7 @@ export function ArchTray({ baseUrl }: { baseUrl?: string }) {
         ]}
       />
       <RapierLoader
+        reset={() => reset(false)}
         baseUrl={baseUrl}
         load={load}
         scene={{

@@ -196,6 +196,7 @@ export function ArchBodies({
 }
 
 export default function ArchScene({
+  onReady,
   run,
   running,
   rate,
@@ -204,6 +205,7 @@ export default function ArchScene({
   label,
   onStep,
 }: {
+  onReady: () => void
   run: number
   running: boolean
   rate: number
@@ -215,6 +217,7 @@ export default function ArchScene({
   const tray = useRef<RapierRigidBody>(null)
   return (
     <RapierStage
+      onReady={onReady}
       label={label}
       run={run}
       running={running}
