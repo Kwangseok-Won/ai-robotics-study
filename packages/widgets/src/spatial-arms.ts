@@ -1,3 +1,5 @@
+import { urdfPose } from "@workspace/kinematics/urdf"
+import { bodyPoe } from "@workspace/kinematics/body-poe"
 import {
   armDiskClearance,
   CSPACE_K,
@@ -106,6 +108,74 @@ export const arms = {
         strokes: [link(...points), arc("teal", center, reach)],
         dots: points.slice(0, 3).map(joint),
         result: `끝점 ${xy(focus)} · 마지막 링크 방향 ${30 + angle - 60}°`,
+      }
+    },
+  },
+  urdf: {
+    title: "위팔에 고정한 카메라와 손끝",
+    target: "손끝",
+    control: "J2 각도",
+    unit: "°",
+    min: -90,
+    max: 90,
+    step: 1,
+    initial: 0,
+    presets: [0, 45, 90, -90],
+    at(angle) {
+      const pose = urdfPose(0, angle)
+      const center: Point = [...pose.elbow, 0]
+      const focus: Point = [...pose.tip, 0]
+      const mount: Point = [...pose.camera, 0]
+      return {
+        center,
+        radius: 1.2,
+        focus,
+        strokes: [
+          link(origin, center, focus),
+          { tone: "violet", kind: "link", points: [[0.5, 0, 0], mount] },
+          arc("teal", center, 0.8, -90, 180),
+        ],
+        dots: [
+          joint(origin),
+          joint(center),
+          { at: mount, tone: "violet", kind: "camera" },
+        ],
+        result: `손끝 ${xy(focus)} · 카메라 ${xy(mount)}`,
+      }
+    },
+  },
+  "body-poe": {
+    title: "둘째 joint를 중심으로 도는 End-effector",
+    target: "End-effector",
+    control: "둘째 joint 각도",
+    unit: "°",
+    min: -90,
+    max: 90,
+    step: 1,
+    initial: 0,
+    presets: [0, 45, 90, -90],
+    at(angle) {
+      const center: Point = [1, 0, 0]
+      const a = degToRad(angle)
+      const wrist: Point = [1 + 0.8 * Math.cos(a), 0.8 * Math.sin(a), 0]
+      const [x, y] = bodyPoe([0, angle, 0]).body
+      const focus: Point = [x, y, 0]
+      const reach = Math.hypot(x - center[0], y - center[1])
+      return {
+        center,
+        radius: 1.4,
+        focus,
+        strokes: [
+          arc("teal", center, 1.2, -90, 180),
+          link(origin, center, wrist, focus),
+        ],
+        dots: [
+          joint(origin),
+          joint(center),
+          joint(wrist),
+          { at: [2.2, 0, 0], tone: "violet" },
+        ],
+        result: `끝점 ${xy(focus)} · 둘째 joint에서 ${fmt(reach)} m`,
       }
     },
   },

@@ -1,4 +1,5 @@
 import loadMujoco from "@mujoco/mujoco"
+import { bodyPoe } from "@workspace/kinematics/body-poe"
 import { radToDeg } from "@workspace/kinematics/planar3r"
 import { beforeAll, afterEach, describe, expect, it } from "vitest"
 import reference from "../../kinematics/fixtures/mujoco.json"
@@ -38,6 +39,10 @@ describe("MuJoCo WASM planar arm", () => {
       expect(frame.time).toBeCloseTo(sample.time, 10)
       expect(frame.angles.map(radToDeg)).toEqual(sample.thetaDeg.map(close))
       expect(frame.tip).toEqual(sample.tip.map(close))
+      const [a, b, c] = frame.angles
+      const tips = bodyPoe([radToDeg(a), radToDeg(b), radToDeg(c)])
+      expect(tips.space).toEqual(sample.tip.map(close))
+      expect(tips.body).toEqual(sample.tip.map(close))
       expect(gapMillimetres(frame.tip, goal)).toBeCloseTo(
         sample.error * 1000,
         8

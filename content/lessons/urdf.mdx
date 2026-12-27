@@ -1,0 +1,335 @@
+---
+title: URDF 입문, 팔꿈치를 돌리면 카메라도 움직일까요?
+sidebar_position: 78
+description: 링크가 갈라지는 팔에서 기준점부터 손끝과 카메라까지 서로 다른 경로를 찾습니다. URDF의 origin과 axis를 읽고 MuJoCo가 계산한 위치로 확인합니다.
+---
+
+# URDF 입문, 팔꿈치를 돌리면 카메라도 움직일까요?
+
+위팔에 카메라를 붙이고 손목에 펜을 꽂았습니다. 어깨를 멈춘 채 팔꿈치만 굽히면 펜은 움직입니다. 카메라는 어떻게 될까요? 펜과 카메라가 모두 로봇에 달려 있다는 설명만으로는 답하기 어렵습니다. **각 부품이 어느 링크에 붙었는지** 알아야 합니다.
+
+[앞 수업](/lessons/body-poe#body-form)에서는 홈 자세와 스크류 축을 미리 알았습니다. 이번에는 설계 파일에서 연결 관계와 영점을 직접 읽습니다. URDF(Universal Robot Description Format)는 로봇의 링크와 joint를 XML 태그로 기록하는 형식입니다. [Modern Robotics 2017년판 4.2절, 152쪽부터](https://hades.mech.northwestern.edu/images/7/7f/MR.pdf#page=170)와 [ROS 2의 가동 모델 수업](https://docs.ros.org/en/lyrical/Capabilities/Simulation/URDF/Building-a-Movable-Robot-Model-with-URDF.html)을 따라갑니다.
+
+## 로봇을 트리로 읽는 법
+
+한 덩어리로 움직이는 부품이 링크(link)입니다. 한 링크에서 다음 링크로 넘어갈 때 어떤 운동을 허용하는지 joint가 정합니다. 트리(tree)에서는 출발점인 루트(root)를 제외한 각 링크에 부모가 하나씩 있습니다.
+
+<UrdfTree />
+
+[교재 154쪽 그림 4.10](https://hades.mech.northwestern.edu/images/7/7f/MR.pdf#page=172)의 받침은 L0입니다. 원 안의 L은 링크, 선 위의 J는 joint입니다. 손가락으로 L0부터 L4까지 따라가면 J1, J2, J3, J4를 지납니다. L5로 가면 J1, J2, J5를 지납니다. J3만 돌리면 L4는 움직이지만 L5로 가는 길에는 바뀐 값이 없습니다.
+
+한 링크에서 여러 자식으로 갈라질 수 있습니다. 두 경로가 같은 자식으로 다시 이어지는 폐루프(closed loop)는 기본 URDF 트리 하나로 표현하기 어렵습니다. [ROS 2 TF 트리](/lessons/tf-frames#tf-tree)에서 좌표 변환을 따라갈 때도 먼저 두 프레임을 잇는 경로를 찾습니다.
+
+## 팔꿈치와 카메라의 다른 경로
+
+다음은 수업용으로 만든 더 작은 팔입니다. 위팔 `upper`는 1 m, 아래팔 `forearm`은 0.8 m입니다. 위팔에서 앞쪽으로 0.5 m, 그 왼쪽으로 0.2 m 간 자리에 카메라를 고정했습니다. `tip`은 펜 끝의 좌표계입니다.
+
+팔을 위에서 보세요. 위팔이 오른쪽 수평선과 이루는 각이 $a$일 때 [단위원에서 읽은 가로와 세로](/lessons/trigonometry#unit-circle)에 위팔 길이 1 m를 곱하면 팔꿈치 위치가 됩니다. 아래팔은 이 점에서 출발합니다.
+
+<UrdfLab />
+
+1. **홈 자세**에서 **추적할 링크**를 `tip`으로 고르세요. 펜은 $(1.8,0)$ m, 카메라는 $(0.5,0.2)$ m에 있습니다.
+2. **J2만 90°** 버튼을 누르세요. 펜은 $(1,0.8)$ m로 갑니다. 이제 `camera`를 고르면 `upper`에서 바로 카메라로 가는 길이 표시됩니다. J2는 그 경로에 없습니다.
+3. **J1 90°, J2 −90°** 버튼을 누르세요. 펜은 $(0.8,1)$ m, 카메라는 $(-0.2,0.5)$ m입니다. 이번에는 두 경로에 공통인 J1의 값이 바뀌었습니다.
+
+**고정**이라는 말은 부모에서 볼 때 장착 위치와 방향이 일정하다는 뜻입니다. 어깨를 돌리면 카메라도 위팔을 따라갑니다.
+
+## 축 방향과 영점 읽기
+
+실습 파일에서 팔꿈치 한 곳만 꺼내 봅니다.
+
+```xml
+<joint name="J2" type="continuous">
+  <parent link="upper"/>
+  <child link="forearm"/>
+  <origin xyz="1 0 0"/>
+  <axis xyz="0 0 1"/>
+</joint>
+```
+
+| 항목         | 좌표를 읽는 곳 | 이 팔에서의 뜻                                                                  |
+| ------------ | -------------- | ------------------------------------------------------------------------------- |
+| `parent`     | 부모 링크      | 기준은 위팔입니다.                                                              |
+| `child`      | 자식 링크      | 아래팔이 J2를 중심으로 돕니다.                                                  |
+| `origin xyz` | 부모 좌표계    | 영점의 J2 원점이 위팔의 $+x$ 방향으로 1 m 떨어져 있습니다.                      |
+| `axis xyz`   | joint 좌표계   | $+z$축을 따라 오른손 엄지를 놓으면 나머지 손가락이 감기는 쪽이 양의 회전입니다. |
+
+여기서 `origin`에 `rpy`를 생략했으므로 영점에서 두 좌표계의 방향은 같습니다. `1 0 0`은 위팔 원점에서 팔꿈치까지의 이동입니다. 아래팔의 길이 0.8 m는 그다음 연결인 `tip_mount`에서 읽습니다.
+
+[ROS 2 Lyrical 실습의 세 예](https://docs.ros.org/en/lyrical/Capabilities/Simulation/URDF/Building-a-Movable-Robot-Model-with-URDF.html#the-head)는 허용하는 운동을 다르게 설정합니다.
+
+| `type`       | 어떤 값을 입력할까요    | 예제에서 확인할 점                                                                      |
+| ------------ | ----------------------- | --------------------------------------------------------------------------------------- |
+| `continuous` | 회전각(rad)             | `head_swivel`은 받침의 위쪽 0.3 m에서 $z$축 둘레로 돕니다. 각도 상한과 하한이 없습니다. |
+| `revolute`   | 범위가 있는 회전각(rad) | 왼쪽 집게는 0부터 0.548 rad까지 열립니다.                                               |
+| `prismatic`  | 직선 변위(m)            | 집게를 내미는 축의 위치 범위는 −0.38 m부터 0 m까지입니다.                               |
+| `fixed`      | 입력 없음               | 이 수업의 `camera_mount`는 카메라와 위팔 사이의 변환을 고정합니다.                      |
+
+우리 팔의 J1과 J2는 `continuous`입니다. 화면의 슬라이더 범위는 관찰하기 편하게 정했습니다.
+
+## 두 경로를 손으로 검산하기
+
+J1의 각도를 $a$, J2의 각도를 $b$라고 씁니다. $R(a)$는 반시계 방향 회전행렬입니다. 받침 좌표계에서 팔꿈치 $E$를 먼저 찾고, 거기서 펜 끝 $P$로 갑니다.
+
+$$
+\begin{aligned}
+E&=R(a)\begin{bmatrix}1\\0\end{bmatrix},\\
+P&=E+R(a+b)\begin{bmatrix}0.8\\0\end{bmatrix},\\
+C&=R(a)\begin{bmatrix}0.5\\0.2\end{bmatrix}.
+\end{aligned}
+$$
+
+**식 읽기** $E$까지는 위팔 방향을 따릅니다. $P$까지의 마지막 0.8 m는 두 회전이 더해진 방향입니다. 카메라 $C$에는 위팔 방향만 들어갑니다. [동차변환행렬의 곱](/lessons/homogeneous-transforms#product)을 이동과 회전으로 풀어 쓴 식입니다.
+
+$a=90^\circ$, $b=-90^\circ$를 넣어 봅니다. 90° 회전은 $(x,y)$를 $(-y,x)$로 바꿉니다. 따라서 $E=(0,1)$이고 $C=(-0.2,0.5)$입니다. 아래팔의 절대 방향은 $a+b=0$이므로 $P=(0,1)+(0.8,0)=(0.8,1)$입니다.
+
+**왜 J2의 원점은 J2를 돌려도 움직이지 않을까요?** 위팔 좌표로 점을 옮기는 순서를 보면 알 수 있습니다.
+
+$$
+T_{uf}(b)=
+\begin{bmatrix}
+\cos b&-\sin b&1\\
+\sin b&\cos b&0\\
+0&0&1
+\end{bmatrix}.
+$$
+
+**식 읽기** 아래팔 $f$의 좌표를 위팔 $u$의 좌표로 바꿉니다. 마지막 열은 J2의 원점입니다. $b$는 왼쪽 두 열에만 들어가므로 원점은 항상 $(1,0)$입니다. [회전과 이동의 순서](/lessons/homogeneous-transforms#left-right)를 바꿔 마지막 열까지 돌리면 팔꿈치도 위팔에서 떨어져 움직입니다.
+
+## UR5의 이동량을 바로 더할 수 없는 이유
+
+[교재 155쪽 그림 4.11과 156쪽의 UR5 파일](https://hades.mech.northwestern.edu/images/7/7f/MR.pdf#page=173)에는 joint가 모두 0인 자세에서도 좌표축의 방향이 바뀌는 곳이 있습니다. 아래 도식의 값은 파일에 있는 m를 mm로 바꾼 것입니다. 교재의 로봇 모델로 계산하며 실제 로봇의 보정값은 쓰지 않습니다.
+
+<Ur5Home />
+
+1. **J2와 J4의 고정 pitch 적용**을 끄세요. 각 부모 좌표계의 `xyz`를 그대로 더하면 수직 성분이 1001.059 mm입니다.
+2. 다시 켜고 앞에서 본 그림의 2번에서 3번으로 이동해 보세요. URDF에 적힌 425 mm가 가로 방향을 향합니다. 이번에는 도구가 받침보다 5.491 mm 낮습니다.
+3. 위에서 본 그림에서는 번호가 겹치는 곳이 다릅니다. 5번과 6번은 같은 $x,y$에서 높이만 달라집니다.
+
+`rpy`는 roll, pitch, yaw 순으로 적는 세 각도입니다. 부모에 고정한 $x,y,z$축을 기준으로 차례로 돌리므로 열벡터에 작용하는 회전행렬은 $R_z(\gamma)R_y(\beta)R_x(\alpha)$입니다. $\alpha,\beta,\gamma$가 각각 roll, pitch, yaw입니다. UR5 파일의 J2와 J4에는 pitch가 1.570796325 rad로 적혀 있습니다. 실습에서는 정확한 90°로 둡니다.
+
+J2의 원점은 이미 받침에서 $(0,135.85,89.159)$ mm에 있습니다. 다음 원점까지의 이동은 J2 좌표로 $(0,-119.7,425)$ mm입니다.
+
+$$
+\begin{aligned}
+R_y(90^\circ)(x,y,z)&=(z,y,-x),\\
+p_3&=(0,135.85,89.159)\\
+&\quad +(425,-119.7,0)\\
+&=(425,16.15,89.159).
+\end{aligned}
+$$
+
+**식 읽기** 첫 줄은 $+y$축 둘레로 90° 돌리면 $+z$가 $+x$를 향한다는 뜻입니다. 이동 벡터를 받침 좌표계의 방향으로 바꾼 뒤 J2 위치에 더하면 J3의 위치 $p_3$가 나옵니다.
+
+| 도착점 | 부모 기준 이동 (mm) | 받침 기준으로 바꾼 이동 (mm) |
+| ------ | ------------------- | ---------------------------- |
+| J1     | $(0,0,89.159)$      | $(0,0,89.159)$               |
+| J2     | $(0,135.85,0)$      | $(0,135.85,0)$               |
+| J3     | $(0,-119.7,425)$    | $(425,-119.7,0)$             |
+| J4     | $(0,0,392.25)$      | $(392.25,0,0)$               |
+| J5     | $(0,93,0)$          | $(0,93,0)$                   |
+| J6     | $(0,0,94.65)$       | $(0,0,-94.65)$               |
+| 도구   | $(0,82.3,0)$        | $(0,82.3,0)$                 |
+
+J4의 위치를 더한 뒤 J4에서 두 번째 90° 회전이 반영됩니다. 이때부터 로컬 $+z$는 받침의 $-z$입니다. 도구 위치는 마지막 열의 합 $(817.25,191.45,-5.491)$ mm입니다. 끝의 고정 회전은 도구 축의 방향을 정합니다.
+
+## 질량중심과 joint 원점
+
+교재 153쪽의 링크 설명과 [157쪽의 link2](https://hades.mech.northwestern.edu/images/7/7f/MR.pdf#page=175)에는 질량 8.393 kg, `inertial` 안의 `origin xyz="0.0 0.0 0.28"`이 나옵니다. 이 0.28 m는 link2의 좌표계에서 질량중심까지 잰 거리입니다. 다음 joint로 가는 길이에 더하면 안 됩니다.
+
+- `joint` 안의 `origin`은 두 링크의 영점 관계를 정합니다.
+- `inertial` 안의 `origin`은 링크에서 질량중심까지의 위치와 관성 좌표계의 방향을 정합니다.
+- `inertia`에는 대칭인 관성행렬의 대각 성분 세 개와 나머지 독립 성분 세 개를 적습니다. 단위는 $\mathrm{kg\,m^2}$입니다.
+
+## MuJoCo로 URDF 파일 읽기
+
+아래 실험에서는 카메라를 달았던 작은 팔로 돌아갑니다. 브라우저 안에서 MuJoCo가 바로 아래 절의 **URDF 원문**을 읽습니다. 각도를 지정하고 `mj_forward`를 호출한 뒤 링크 원점의 월드 좌표인 `xpos`를 읽습니다. 모터가 그 위치로 이동하는 시간을 측정하는 실험은 앞 수업의 [각도 추적](/lessons/body-poe#motion-check)에서 해 볼 수 있습니다.
+
+<MujocoExperiment lesson="urdf" />
+
+1. **MuJoCo 불러오기**를 누르세요. J1은 0°로 고정합니다.
+2. 45°를 고르세요. 손끝은 $(1.5657,0.5657)$ m입니다. $0.8/\sqrt 2$가 가로와 세로에 한 번씩 더해집니다.
+3. 90°를 고르고 `camera`가 여전히 $(0.5000,0.2000)$ m인지 확인하세요. 표의 19개 자세에서 바뀌지 않는 두 열을 찾아보세요.
+
+## 실습에서 읽은 URDF 원문
+
+<details>
+<summary>위팔과 아래팔, 두 장착점이 들어 있는 XML 펼치기</summary>
+
+```xml
+<robot name="branched_arm">
+  <mujoco>
+    <compiler fusestatic="false"/>
+  </mujoco>
+  <link name="base"/>
+  <link name="upper">
+    <inertial>
+      <origin xyz="0.5 0 0"/>
+      <mass value="1"/>
+      <inertia ixx="0.001" iyy="0.084" izz="0.084" ixy="0" ixz="0" iyz="0"/>
+    </inertial>
+  </link>
+  <link name="forearm">
+    <inertial>
+      <origin xyz="0.4 0 0"/>
+      <mass value="1"/>
+      <inertia ixx="0.001" iyy="0.054" izz="0.054" ixy="0" ixz="0" iyz="0"/>
+    </inertial>
+  </link>
+  <link name="tip"/>
+  <link name="camera"/>
+  <joint name="J1" type="continuous">
+    <parent link="base"/>
+    <child link="upper"/>
+    <origin xyz="0 0 0"/>
+    <axis xyz="0 0 1"/>
+  </joint>
+  <joint name="J2" type="continuous">
+    <parent link="upper"/>
+    <child link="forearm"/>
+    <origin xyz="1 0 0"/>
+    <axis xyz="0 0 1"/>
+  </joint>
+  <joint name="tip_mount" type="fixed">
+    <parent link="forearm"/>
+    <child link="tip"/>
+    <origin xyz="0.8 0 0"/>
+  </joint>
+  <joint name="camera_mount" type="fixed">
+    <parent link="upper"/>
+    <child link="camera"/>
+    <origin xyz="0.5 0.2 0"/>
+  </joint>
+</robot>
+```
+
+</details>
+
+`fusestatic="false"`는 MuJoCo용 설정입니다. 고정 링크를 부모에 합치지 않고 이름을 남겨 `tip`과 `camera`를 각각 찾습니다. 두 링크의 질량과 관성은 이 예제용으로 정했습니다. 화면의 선과 점은 읽어 온 위치를 나타냅니다. 로봇의 외관을 만드는 `visual`과 충돌을 위한 `collision`은 이 예제에서 생략했습니다.
+
+## Babylon.js와 React Three Rapier로 비교하기
+
+<SpatialLab lesson="urdf" />
+
+1. **Babylon.js**에서 J2 각도를 바꾸며 보라색 카메라와 손끝을 비교하세요. 화면을 돌려도 카메라와 위팔의 간격은 그대로입니다.
+2. **Rapier**에서 0°일 때 **기준점 찍기**를 누르고 90°로 바꾸세요. 각도에 따른 위치는 위 식으로 정하고 Rapier는 두 손끝 위치 사이의 직선거리를 계산합니다.
+3. 가로 0.8 m, 세로 0.8 m만큼 달라졌습니다. 센서가 읽는 $0.8\sqrt{2}\approx1.1314$ m와 비교하세요.
+
+## 수식과 기호 읽기
+
+| 기호     | 이 수업에서의 뜻과 단위                                               |
+| -------- | --------------------------------------------------------------------- |
+| $a,b$    | 어깨와 팔꿈치의 상대 회전각입니다. 화면에는 °, URDF에는 rad를 씁니다. |
+| $E,P,C$  | 받침에서 본 팔꿈치, 펜 끝, 카메라의 위치(m)입니다.                    |
+| $R_y$    | 오른손 법칙에 따라 $y$축 둘레로 돌리는 행렬입니다.                    |
+| $T_{uf}$ | 아래팔에서 읽은 점을 위팔 좌표로 바꾸는 동차변환행렬입니다.           |
+| $p_3$    | 받침 좌표에서 읽은 셋째 joint의 위치입니다.                           |
+
+## Python으로 직접 실행하기
+
+**실행**을 누른 뒤 `cases`에 `(0, -90)`을 추가합니다. 손끝의 두 번째 좌표가 −0.8 m로 바뀌어도 카메라의 위치가 그대로인지 확인하세요.
+
+```python title="content/lessons/code/urdf.py"
+import numpy as np
+
+
+def joint(x, degrees):
+    t = np.deg2rad(degrees)
+    c, s = np.cos(t), np.sin(t)
+    return np.array([[c, -s, x], [s, c, 0], [0, 0, 1]])
+
+
+# Base coordinates in metres. The camera branches off the upper link.
+print(" a   b     elbow (m)         tip (m)       camera (m)")
+cases = [(0, 0), (0, 90), (90, -90), (30, 60)]
+for a, b in cases:
+    upper = joint(0, a)
+    forearm = upper @ joint(1, b)
+    elbow = forearm @ [0, 0, 1]
+    tip = forearm @ [0.8, 0, 1]
+    camera = upper @ [0.5, 0.2, 1]
+    points = [elbow, tip, camera]
+    print(f"{a:2d} {b:3d}", *[f"{x:7.4f} {y:7.4f}" for x, y, _ in points])
+```
+
+## GNU Octave와 Scilab으로 확인하기
+
+두 코드에서 `upper`는 공통 경로입니다. 펜 끝으로 갈 때는 `forearm`을 쓰고 카메라로 갈 때는 `upper`에서 바로 장착 위치로 갑니다.
+
+```matlab title="content/lessons/code/urdf.m"
+% Base coordinates in metres. The camera branches off the upper link.
+joint = @(x, t) [cos(t), -sin(t), x; sin(t), cos(t), 0; 0, 0, 1];
+cases = [0 0; 0 90; 90 -90; 30 60];
+printf(" a   b     elbow (m)         tip (m)       camera (m)\n");
+for k = 1:rows(cases)
+    a = cases(k, 1);
+    b = cases(k, 2);
+    upper = joint(0, a * pi / 180);
+    forearm = upper * joint(1, b * pi / 180);
+    elbow = forearm * [0; 0; 1];
+    tip = forearm * [0.8; 0; 1];
+    camera = upper * [0.5; 0.2; 1];
+    printf("%2d %3d", a, b);
+    printf(" %7.4f %7.4f", elbow(1:2), tip(1:2), camera(1:2));
+    printf("\n");
+end
+```
+
+```scilab title="content/lessons/code/urdf.sce"
+// Base coordinates in metres. The camera branches off the upper link.
+function pose = joint(x, t)
+    pose = [cos(t), -sin(t), x; sin(t), cos(t), 0; 0, 0, 1];
+endfunction
+cases = [0 0; 0 90; 90 -90; 30 60];
+mprintf(" a   b     elbow (m)         tip (m)       camera (m)\n");
+for k = 1:size(cases, 1)
+    a = cases(k, 1);
+    b = cases(k, 2);
+    upper = joint(0, a * %pi / 180);
+    forearm = upper * joint(1, b * %pi / 180);
+    elbow = forearm * [0; 0; 1];
+    tip = forearm * [0.8; 0; 1];
+    camera = upper * [0.5; 0.2; 1];
+    mprintf("%2d %3d", a, b);
+    for p = [elbow, tip, camera]
+        mprintf(" %7.4f %7.4f", p(1), p(2));
+    end
+    mprintf("\n");
+end
+```
+
+<details>
+<summary>GNU Octave와 Scilab의 실행 결과</summary>
+
+```text output="both"
+ a   b     elbow (m)         tip (m)       camera (m)
+ 0   0  1.0000  0.0000  1.8000  0.0000  0.5000  0.2000
+ 0  90  1.0000  0.0000  1.0000  0.8000  0.5000  0.2000
+90 -90  0.0000  1.0000  0.8000  1.0000 -0.2000  0.5000
+30  60  0.8660  0.5000  0.8660  1.3000  0.3330  0.4232
+```
+
+</details>
+
+## 확인 문제
+
+<details>
+<summary>펜과 카메라가 항상 같이 움직이게 하려면 어느 줄을 고칠까요?</summary>
+
+`camera_mount`의 부모를 `forearm`으로 바꾸면 두 점 모두 아래팔에 고정됩니다. 원래의 홈 자세에서 카메라 위치도 보존하려면 장착 위치를 다시 계산해야 합니다. 팔꿈치의 $x$ 좌표가 1 m이므로 새 `xyz`는 `-0.5 0.2 0`입니다.
+
+</details>
+
+<details>
+<summary>팔꿈치를 돌릴 때 펜은 움직이는데 카메라 각도도 달라질까요?</summary>
+
+원래 파일에서는 J1을 고정하면 카메라의 위치와 방향이 모두 그대로입니다. 카메라 영상 속 펜의 위치는 달라질 수 있습니다. 펜이 움직였기 때문입니다.
+
+</details>
+
+<details>
+<summary>UR5 파일에서 J2의 pitch를 0으로 바꾸면 J2의 원점도 달라질까요?</summary>
+
+J2까지의 이동은 J1 좌표로 적혀 있어 그대로입니다. J2 좌표계를 기준으로 읽는 다음 링크의 이동이 달라집니다. J3부터 다시 계산합니다.
+
+</details>

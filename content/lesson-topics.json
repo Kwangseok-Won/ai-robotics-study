@@ -53,6 +53,8 @@
       "homogeneous-transforms": "점과 변위 · 회전과 이동 순서 · 합성 · 역변환",
       "denavit-hartenberg": "DH 파라미터 · 링크의 네 값 · 축의 순서",
       "forward-kinematics-3r": "링크 길이 · 누적 각도 · 손끝 위치",
+      "body-poe": "지수 곱 · 홈 자세 · 손끝 기준 스크류 축",
+      "urdf": "URDF · 링크 트리 · 회전축과 장착 위치",
       "arm-triangles": "코사인 법칙 · 역기구학의 두 해",
       "configuration-space-topology": "자유도 · 원과 토러스 · 연결성",
       "jacobian-lab": "자코비안 · 특이점 · 역함수",
