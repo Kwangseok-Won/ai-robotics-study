@@ -172,3 +172,17 @@ it("changes the sign of the holding torque across the shoulder height", () => {
     ])
   }
 })
+
+it("collapses the velocity ellipse to a vertical segment at both singular postures", () => {
+  const { at } = arms.manipulability
+  for (const b of [0, 180]) {
+    const { focus, strokes } = at(b)
+    const segment = strokes[1]!.points
+    expect(segment).toHaveLength(2)
+    expect(segment.map((p) => p[0])).toEqual([focus[0], focus[0]])
+    expect(segment[0]![1]).toBeCloseTo(-0.4 * Math.hypot(focus[0], 0.8), 11)
+  }
+  const ellipse = at(90).strokes[1]!.points
+  expect(ellipse[0]).toEqual([close(0.68), close(1.2), 0])
+  expect(ellipse[18]).toEqual([close(0.68), close(0.8), 0])
+})

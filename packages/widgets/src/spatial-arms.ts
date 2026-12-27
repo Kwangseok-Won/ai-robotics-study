@@ -1,3 +1,4 @@
+import { velocityEllipse } from "@workspace/kinematics/velocity-ellipse"
 import { armStatics } from "@workspace/kinematics/arm-statics"
 import { twistJacobians } from "@workspace/kinematics/twist-jacobians"
 import { urdfPose } from "@workspace/kinematics/urdf"
@@ -175,6 +176,45 @@ export const arms = {
           },
         ],
         result: `오른쪽 2 N · J1 ${fmt(torques[0])} N·m · J2 ${fmt(torques[1])} N·m`,
+      }
+    },
+  },
+  manipulability: {
+    title: "펜 끝에서 본 속도 타원",
+    target: "펜",
+    control: "J2 각도",
+    min: 0,
+    max: 180,
+    unit: "°",
+    step: 1,
+    initial: 90,
+    presets: [90, 0, 45, 135, 180],
+    at(angle) {
+      const { tip, point, major, minor, rank } = velocityEllipse(angle, 0)
+      const center: Point = [1, 0, 0]
+      const focus: Point = [...tip, 0]
+      const curve: Point[] =
+        rank === 1
+          ? [
+              [tip[0], -0.4 * major, 0],
+              [tip[0], 0.4 * major, 0],
+            ]
+          : Array.from({ length: 73 }, (_, i): Point => {
+              const t = degToRad(i * 5)
+              const offset = ([a, b]: [number, number]) =>
+                0.4 * (a * Math.cos(t) + b * Math.sin(t))
+              return [tip[0] + offset(point[0]), tip[1] + offset(point[1]), 0]
+            })
+      return {
+        center,
+        radius: 1.62,
+        focus,
+        dots: [joint(origin), joint(center)],
+        strokes: [
+          link(origin, center, focus),
+          { tone: "amber", kind: "line", points: curve },
+        ],
+        result: `랭크 ${rank} · 반축 ${fmt(major)}, ${fmt(minor)} m/s`,
       }
     },
   },

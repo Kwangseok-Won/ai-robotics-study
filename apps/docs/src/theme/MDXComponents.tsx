@@ -92,6 +92,7 @@ import { UrdfTree, Ur5Home } from "@workspace/widgets/urdf-figures"
 import { TwistJacobians } from "@workspace/widgets/twist-jacobians"
 import { AxisDependency } from "@workspace/widgets/axis-dependency"
 import { ArmStatics } from "@workspace/widgets/arm-statics"
+import { Manipulability } from "@workspace/widgets/manipulability"
 import { HomogeneousLab } from "@workspace/widgets/homogeneous-lab"
 import { PivotSquare } from "@workspace/widgets/pivot-square"
 import { FrameChain } from "@workspace/widgets/frame-chain"
@@ -373,6 +374,7 @@ export default {
   TwistJacobians,
   AxisDependency,
   ArmStatics,
+  Manipulability,
   HomogeneousLab,
   PivotSquare,
   FrameChain,

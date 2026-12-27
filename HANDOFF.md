@@ -2,6 +2,12 @@
 
 마지막 갱신: 2026-12-28 KST. 작업자: Codex 클라우드 세션.
 
+## Modern Robotics 5.3절과 5.4절, 특이점과 조작성
+
+- [속도 타원 실습](content/lessons/manipulability.mdx)은 2R 팔에서 출력으로 펜의 평면 속도를 고릅니다. 같은 넓이 배율인 45°와 135°를 비교합니다. 단위원을 쓴 경우와 두 모터에 개별 제한을 둔 경우를 구분합니다.
+- 교재 173쪽과 174쪽의 도해를 재구성했습니다. 기준값은 Modern Robotics와 GNU Octave의 특이값 분해로 구한 100개입니다. MuJoCo에서 두 열로 만드는 평행사변형의 넓이를 여섯 자세에서 확인합니다. 5장의 6R 특이 자세별 증명과 전체 연습문제는 다루지 않습니다.
+- 다음은 6장 역기구학입니다. [기존 평면 2R 실습](content/lessons/jacobian-lab.mdx)과 [삼각형 풀이](content/lessons/arm-triangles.mdx)를 확인한 뒤 해석적 풀이와 수치적 풀이를 잇습니다.
+
 ## Modern Robotics 5.2절, 팔의 정역학
 
 - [펜과 턱의 반작용](content/lessons/arm-statics.mdx)을 이용해 가상 일로 식 (5.26)을 유도합니다. 펜이 환경에 주는 힘을 양의 입력으로 사용합니다. 추가 모멘트 유무와 축 방향 힘을 비교합니다. URDF의 펜 원점에 가한 반작용은 MuJoCo mj_applyFT로 검산합니다. 마찰과 충돌은 이 실습의 범위 밖입니다.

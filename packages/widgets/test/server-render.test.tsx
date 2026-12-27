@@ -197,6 +197,8 @@ const WIDGETS: Record<string, () => Promise<ComponentType>> = {
   AxisDependency: async () =>
     (await import("../src/axis-dependency")).AxisDependency,
   ArmStatics: async () => (await import("../src/arm-statics")).ArmStatics,
+  Manipulability: async () =>
+    (await import("../src/manipulability")).Manipulability,
   HomogeneousLab: async () =>
     (await import("../src/homogeneous-lab")).HomogeneousLab,
   PivotSquare: async () => (await import("../src/pivot-square")).PivotSquare,
