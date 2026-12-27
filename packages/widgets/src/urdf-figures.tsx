@@ -110,11 +110,11 @@ export function Ur5Home() {
   const [pitch, setPitch] = useState(true)
   const points = homePath(pitch)
   const end = points[7]!
-  const scale = pitch ? 0.304 : 0.116
+  const scale = pitch ? 0.304 : 0.09
   const map = ([x, y, z]: readonly [number, number, number], view: number) =>
     [
       36 + x * scale,
-      view ? 222 - y * 0.44 : 124 - z * (pitch ? 0.87 : scale),
+      view ? 290 - y * 0.44 : 124 - z * (pitch ? 0.87 : scale),
     ] as const
   // Label coincident projected origins together.
   return (
@@ -136,7 +136,7 @@ export function Ur5Home() {
         J2와 J4의 고정 pitch 적용
       </label>
       <svg
-        viewBox="0 0 320 263"
+        viewBox="0 0 320 331"
         width="100%"
         role="img"
         aria-label={
@@ -152,11 +152,11 @@ export function Ur5Home() {
           const [x, y] = projected[7]!
           return (
             <g key={view}>
-              <text x="10" y={view ? 157 : 17}>
+              <text x="10" y={view ? 171 : 17}>
                 {view ? "위에서 · x, y" : "앞에서 · x, z"}
               </text>
               <path
-                d={view ? "M20 222H310" : "M20 124H310"}
+                d={view ? "M20 290H310" : "M20 124H310"}
                 stroke="var(--fr-faint)"
                 strokeDasharray="4 3"
               />
@@ -180,20 +180,20 @@ export function Ur5Home() {
               ))}
               {pitch && (
                 <g>
-                  <text x="42" y={view ? 217 : 119}>
+                  <text x="42" y={view ? 284 : 119}>
                     {view ? "0, 1" : "0"}
                   </text>
-                  <text x="43" y={view ? 156 : 39}>
+                  <text x="43" y={view ? 219 : 39}>
                     {view ? "2" : "1, 2"}
                   </text>
-                  <text x="165" y={view ? 205 : 36} textAnchor="middle">
+                  <text x="165" y={view ? 274 : 36} textAnchor="middle">
                     3
                   </text>
-                  <text x="276" y={view ? 216 : 36} textAnchor="end">
+                  <text x="276" y={view ? 286 : 36} textAnchor="end">
                     {view ? "4" : "4, 5"}
                   </text>
                   {view && (
-                    <text x="276" y="178" textAnchor="end">
+                    <text x="276" y="246" textAnchor="end">
                       5, 6
                     </text>
                   )}
@@ -201,7 +201,7 @@ export function Ur5Home() {
               )}
               <text
                 x={(x + (pitch ? -11 : 14)).toFixed(2)}
-                y={(y + 4).toFixed(2)}
+                y={(y + (pitch && !view ? -9 : 4)).toFixed(2)}
                 textAnchor={pitch ? "end" : "start"}
                 fill="var(--fr-tangent)"
               >
@@ -210,7 +210,7 @@ export function Ur5Home() {
             </g>
           )
         })}
-        <text x="160" y="250" textAnchor="middle">
+        <text x="160" y="318" textAnchor="middle">
           0은 받침, 1부터 6은 joint 원점
         </text>
       </svg>
