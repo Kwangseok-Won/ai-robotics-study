@@ -1,3 +1,4 @@
+import { svgNum } from "./svg-number"
 import { RebuiltFigure } from "./rebuilt-figure"
 
 const style = { display: "block", width: "100%", maxWidth: 430, margin: "auto" }
@@ -32,11 +33,12 @@ export function ForcePairs() {
           {[85, 155, 225].map((x) => {
             const y = 34 + (x - 155) ** 2 / 196
             const dy = (28 * (x - 155)) / 98
+            const rise = (dy * 8) / 28
             return (
               <g key={x} transform={`translate(${x} ${y})`}>
                 <circle r="4" />
                 <path
-                  d={`M0 0L28 ${dy}l-8 ${(-dy * 8) / 28 - 4}m8 ${(dy * 8) / 28 + 4}l-8 ${(-dy * 8) / 28 + 4}`}
+                  d={`M0 0L28 ${dy}l-8 ${svgNum(-rise - 4)}m8 ${svgNum(rise + 4)}l-8 ${svgNum(-rise + 4)}`}
                   fill="none"
                   stroke="#3478eb"
                   strokeWidth="2.6"
