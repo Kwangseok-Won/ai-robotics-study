@@ -154,3 +154,21 @@ it("draws the 2R pen velocity tangent to the elbow circle at half scale", () => 
   }
   expect(lab.at(90).result).toContain("(-0.8000, 0.0000)")
 })
+
+it("changes the sign of the holding torque across the shoulder height", () => {
+  const { at } = arms["arm-statics"]
+  for (const [a, value] of [
+    [-90, "1.6000"],
+    [0, "0.0000"],
+    [90, "-1.6000"],
+  ] as const) {
+    const pose = at(a)
+    expect(pose.result).toContain("J1 " + value + " N·m · J2 " + value + " N·m")
+    const [x, y] = pose.focus
+    expect(pose.strokes.find((s) => s.kind === "arrow")!.points[1]).toEqual([
+      x + 0.5,
+      y,
+      0,
+    ])
+  }
+})

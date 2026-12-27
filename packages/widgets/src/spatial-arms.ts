@@ -1,3 +1,4 @@
+import { armStatics } from "@workspace/kinematics/arm-statics"
 import { twistJacobians } from "@workspace/kinematics/twist-jacobians"
 import { urdfPose } from "@workspace/kinematics/urdf"
 import { bodyPoe } from "@workspace/kinematics/body-poe"
@@ -142,6 +143,38 @@ export const arms = {
           { tone: "amber", kind: "arrow", points: [focus, end] },
         ],
         result: `펜 속도 (${fmt(vx)}, ${fmt(vy)}) m/s · 화살표 0.4 m`,
+      }
+    },
+  },
+  "arm-statics": {
+    title: "오른쪽 힘이 두 모터에 만드는 토크",
+    target: "펜",
+    control: "J2 각도",
+    min: -90,
+    max: 90,
+    unit: "°",
+    step: 1,
+    initial: 0,
+    presets: [0, 45, 90, -90],
+    at(angle) {
+      const { elbow, tip, torques } = armStatics(0, angle, 2, 0, 0)
+      const center: Point = [...elbow, 0]
+      const focus: Point = [...tip, 0]
+      return {
+        center,
+        radius: 1.51,
+        focus,
+        dots: [joint(origin), joint(center)],
+        strokes: [
+          link(origin, center, focus),
+          { tone: "teal", kind: "line", points: [[0, tip[1], 0], focus] },
+          {
+            tone: "amber",
+            kind: "arrow",
+            points: [focus, [tip[0] + 0.5, tip[1], 0]],
+          },
+        ],
+        result: `오른쪽 2 N · J1 ${fmt(torques[0])} N·m · J2 ${fmt(torques[1])} N·m`,
       }
     },
   },

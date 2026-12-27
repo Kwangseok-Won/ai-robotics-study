@@ -47,6 +47,7 @@ export const experiments = {
   "projective-transforms": () => import("./mj-projective"),
   "tf-frames": () => import("./mj-tf"),
   "twist-jacobians": () => import("./mj-jacobians"),
+  "arm-statics": () => import("./mj-arm-statics"),
   urdf: () => import("./mj-urdf"),
   "homogeneous-transforms": () => import("./mj-homogeneous"),
   trigonometry: () => import("./mj-triangles"),

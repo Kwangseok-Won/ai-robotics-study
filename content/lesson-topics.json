@@ -56,6 +56,7 @@
       "body-poe": "지수 곱 · 홈 자세 · 손끝 기준 스크류 축",
       "urdf": "URDF · 링크 트리 · 회전축과 장착 위치",
       "twist-jacobians": "공간 자코비안 · 물체 자코비안 · 손끝 속도 · 속도 역기구학",
+      "arm-statics": "정역학 · 힘의 작용선 · 가상 일 · 자코비안 전치",
       "arm-triangles": "코사인 법칙 · 역기구학의 두 해",
       "configuration-space-topology": "자유도 · 원과 토러스 · 연결성",
       "jacobian-lab": "자코비안 · 특이점 · 역함수",
