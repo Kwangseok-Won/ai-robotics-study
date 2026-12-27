@@ -1,0 +1,480 @@
+---
+title: Modern Robotics 실습, PincherX-100의 손끝 찾기
+sidebar_position: 67
+description: 네 joint가 있는 PX100의 위치와 방향을 두 그림으로 읽고, 지수 곱 공식과 자코비안, 카메라 보정과 역기구학을 한 로봇 팔로 연결합니다.
+---
+
+# Modern Robotics 실습, PincherX-100의 손끝 찾기
+
+로봇 팔의 팔꿈치를 90° 굽히면서 손목을 반대로 90° 돌렸습니다. 손에 든 컵의 방향은 그대로입니다. **컵도 제자리에 있을까요?** 두 회전축 사이의 거리 100 mm가 답을 가릅니다.
+
+이 수업은 Saint Louis University의 Madi Babaiasl 교수가 만든 [Modern Robotics 강의 위키](https://github.com/madibabaiasl/modern-robotics-course/wiki)를 따라갑니다. [어디서부터 공부할지](#course-map) 골라도 되고, 아래에서 먼저 조작해도 됩니다. 실물이나 ROS 2 설치 없이 브라우저에서 계산합니다. [Lab 9의 각도](https://github.com/madibabaiasl/modern-robotics-course/wiki/Lab-9:-PincherX-100-Robot-Arm's-Forward-Kinematics-Using-Screw-Theory)와 [Interbotix가 공개한 PX100 모형](https://github.com/Interbotix/interbotix_ros_toolboxes/blob/27f7628eb4116e1b5179e6b5a1c44a0f95d0389f/interbotix_xs_toolbox/interbotix_xs_modules/interbotix_xs_modules/xs_robot/mr_descriptions.py#L65-L74)을 사용해 그림과 풀이를 새로 만들었습니다.
+
+## 팔꿈치와 손목의 회전이 상쇄되면
+
+[링크를 잇는 회전축](/lessons/machine-basics#joints)을 joint라고 합니다. 허리, 어깨, 팔꿈치, 손목 순서로 각도를 읽습니다. 여기서 손끝은 손가락 사이에 정한 도구 좌표계(End-effector)의 원점입니다. 두 손가락의 벌어진 폭은 바꾸지 않습니다.
+
+<Px100Lab />
+
+1. **영 자세**에서 팔을 옆에서 봅니다. 팔꿈치에서 손목까지 오른쪽으로 100 mm 가는 구간을 찾으세요. 손끝은 $(248.575,0,193.1)$ mm입니다.
+2. **Lab 9**를 누릅니다. 원문의 각도 $(0^\circ,0^\circ,-90^\circ,90^\circ)$를 넣었습니다. 앞의 100 mm 구간이 수직으로 섭니다. 손끝은 $(148.575,0,293.1)$ mm입니다. 앞쪽으로 100 mm 짧아진 만큼 높아졌습니다.
+3. <strong>Lab 9 + 90°</strong>에서 위 그림과 옆 그림을 비교하세요. 허리만
+   돌리면 옆에서 읽은 길이와 높이는 같습니다. 위에서 보면 앞쪽 거리 148.575 mm가
+   $x$에서 $y$로 옮겨 갑니다.
+4. 다시 **영 자세**를 누르고 팔꿈치만 $-90^\circ$로 바꿉니다. 손목을 천천히 $90^\circ$까지 올리세요. 도구의 앞쪽이 처음 방향으로 돌아오는 동안 손끝은 손목 주위로 원호를 그립니다.
+
+**왜 위치가 달라질까요?** 문을 열고 같은 경첩에서 닫으면 손잡이가 제자리로 돌아옵니다. 여기서는 첫 번째 회전이 두 번째 회전의 중심인 손목까지 옮겼습니다. 손목을 돌려도 손목 자체가 옛 위치로 돌아오지는 않습니다.
+
+## 강의와 실습을 연결하는 순서
+
+위키의 강의 10개와 실습 9개를 여섯 질문으로 묶었습니다. 번호는 원 강의의 번호입니다. 본문의 계산은 이 수업용이며, 위키 과제의 실물 측정값이나 제출용 답안은 아닙니다.
+
+1. **무엇을 읽고 무엇을 움직이나요?** [강의 1](https://github.com/madibabaiasl/modern-robotics-course/wiki/Lesson-1:-Introduction)과 [Lab 1](https://github.com/madibabaiasl/modern-robotics-course/wiki/Lab-1:-Introducing-the-PincherX-100-Robot-Arm-and-Vision-Kit)에서 센서와 구동기를 구별합니다. 모터에 보낸 목표 각도와 엔코더가 읽은 현재 각도는 다를 수 있습니다. [ROS 2 준비](https://github.com/madibabaiasl/modern-robotics-course/wiki/Prerequisite-1:-Introduction-to-Robot-Operating-System-ROS2)와 [Lab 2](https://github.com/madibabaiasl/modern-robotics-course/wiki/Lab-2:-ROS2-Humble-Interface-Installation-&-Running-the-Robot-in-Simulation-&-Reality)에서는 [RViz에 표시한 값의 출처](/lessons/rviz-gazebo#ros2-desktop)를 확인하세요. [과제 1](https://github.com/madibabaiasl/modern-robotics-course/wiki/HW-1:-Introduction-to-Robot-Operating-System-ROS2)의 통신 방식을 예로 들면 매 순간의 각도는 토픽, 한 번의 설정 조회는 서비스, 중간에 취소할 수 있는 이동은 액션에 어울립니다.
+2. **몇 개의 수를 줘야 하나요?** [Python 준비](https://github.com/madibabaiasl/modern-robotics-course/wiki/Prerequisite-2:-Introduction-to-Python-Programming-with-Emphasis-on-Robotics-Applications)와 [Lab 3](https://github.com/madibabaiasl/modern-robotics-course/wiki/Lab-3:-Working-with-Python%E2%80%90ROS-API-and-a-Simple-Pick%E2%80%90and%E2%80%90Place-Task)의 각도 목록을 [강의 2](https://github.com/madibabaiasl/modern-robotics-course/wiki/Lesson-2:-Degrees-of-Freedom-DOF-in-Robotics), [Lab 4](https://github.com/madibabaiasl/modern-robotics-course/wiki/Lab-4:-Exploring-DOFs-and-Joint-Types-in-the-PincherX-100-Robot-Arm-plus-DOFs-Practice-Questions), [과제 2](https://github.com/madibabaiasl/modern-robotics-course/wiki/HW-2:-Degrees-of-Freedom-DOF-in-Robotics)의 자유도와 연결합니다. 아래에서 [네 각을 세는 법](#arm-dof)을 확인하세요. Python의 삼각함수에는 90 대신 [라디안](/lessons/trigonometry#radians) $\pi/2$를 넣습니다.
+3. **어느 쪽을 보나요?** [강의 3](https://github.com/madibabaiasl/modern-robotics-course/wiki/Lesson-3:-Orientation-in-Robotics-%E2%80%90-Rotation-Matrices), [Lab 5](https://github.com/madibabaiasl/modern-robotics-course/wiki/Lab-5:-Tool-Orientation-of-PincherX-100-Robot-Arm-Using-Rotation-Matrices), [과제 3](https://github.com/madibabaiasl/modern-robotics-course/wiki/HW-3:-Orientation-in-Robotics-%E2%80%90-Rotation-Matrices)의 회전행렬을 [강의 4](https://github.com/madibabaiasl/modern-robotics-course/wiki/Lesson-4:-Orientation-in-Robotics-%E2%80%90-Exponential-Coordinates,-and-Euler-Angles), [Lab 6](https://github.com/madibabaiasl/modern-robotics-course/wiki/Lab-6:-Tool-Orientation-of-PincherX-100-Robot-Arm-Using-Exponential-Coordinates-and-Euler-Angles-Exercise-Question), [과제 4](https://github.com/madibabaiasl/modern-robotics-course/wiki/HW-4:-Orientation-in-Robotics-%E2%80%90-Exponential-Coordinates,-and-Euler-Angles)의 축과 회전각으로 다시 읽습니다. [같은 방향을 만드는 두 자세](#same-orientation)에서 행렬의 첫째 열을 찾아보세요.
+4. **어디까지 닿나요?** [강의 5](https://github.com/madibabaiasl/modern-robotics-course/wiki/Lesson-5:-Pose-in-Robotics-%E2%80%90-Homogeneous-Transformation-Matrices)와 [Lab 7](https://github.com/madibabaiasl/modern-robotics-course/wiki/Lab-7:-Pincherx-100-Robot-Arm's-Pose-in-Its-Zero-Position-and-Transformation-Matrices-for-Kinova's-Gen3-Robot-Arm)에서 방향 옆에 위치를 붙입니다. [강의 6](https://github.com/madibabaiasl/modern-robotics-course/wiki/Lesson-6:-Pose-in-Robotics-%E2%80%90-Exponential-Coordinates-of-Robot-Motions)과 [Lab 8](https://github.com/madibabaiasl/modern-robotics-course/wiki/Lab-8:-Python-Code-for-All-the-Math-from-Lesson-3-up-to-Lesson-6)에서 한 축의 회전을 행렬로 바꾸고, [강의 7](https://github.com/madibabaiasl/modern-robotics-course/wiki/Lesson-7:-Forward-Kinematics-of-Robot-Arms-Using-Screw-Theory)과 [Lab 9](https://github.com/madibabaiasl/modern-robotics-course/wiki/Lab-9:-PincherX-100-Robot-Arm's-Forward-Kinematics-Using-Screw-Theory)에서 [네 회전을 곱합니다](#px-poe). [과제 5](https://github.com/madibabaiasl/modern-robotics-course/wiki/HW-5:-Forward-Kinematics-of-Kinova's-Gen-3-6DOF-Robot-Arm-Using-Screw-Theory-and-Verifying-Using-RoboDK)의 Kinova Gen3 6축 팔에 옮겨 가면 축 여섯 개와 영 자세를 그 팔에서 새로 재야 합니다.
+5. **어느 쪽으로 얼마나 빠르게 움직이나요?** [강의 8](https://github.com/madibabaiasl/modern-robotics-course/wiki/Lesson-8:-Robot-Velocities-%E2%80%90-Angular-Velocities-&-Twists)과 [강의 9](https://github.com/madibabaiasl/modern-robotics-course/wiki/Lesson-9:-Robot-Velocity-Kinematics-Using-Screw-Theory-%E2%80%90-Jacobian-Matrix)에서 각속도와 자코비안을 배웁니다. [프로젝트 1](https://github.com/madibabaiasl/modern-robotics-course/wiki/Project-1:-Computation-of-PincherX-100-End%E2%80%90effector-Twist-Using-ROS-2-Utilities-and-The-Derived-Jacobian-%E2%80%90-Did-someone-say-a-dancing-robot-arm%3F)의 속도 비교를 [허리만 도는 경우](#tool-speed)로 줄여 풀고 MuJoCo 센서값과 대조합니다.
+6. **거꾸로 손끝 위치를 주면요?** [강의 10](https://github.com/madibabaiasl/modern-robotics-course/wiki/Lesson-10:-Robot-Inverse-Kinematics-Using-Screw-Theory-%E2%80%90-Analytical-and-Numerical-Approaches)과 [프로젝트 2 전반](https://github.com/madibabaiasl/modern-robotics-course/wiki/Project-2-%E2%80%90-Part-1:-Inverse-Kinematics-of-the-PX100-robot-arm-Using-both-Geometric-and-Numerical-Approaches)에서 각도를 찾습니다. [프로젝트 2 후반](https://github.com/madibabaiasl/modern-robotics-course/wiki/Project-2-%E2%80%90-Part-2:-Vision%E2%80%90Aided-Numerical-Inverse-Kinematics-of-the-PX100-Robot-Arm)처럼 카메라가 물체를 찾았다면 먼저 [로봇 기준 위치로 바꿔야](#camera-to-arm) 합니다.
+
+## 네 개의 각도와 자유도
+
+손가락을 고정한 PX100의 몸체부터 도구까지 한 길을 따라가 보세요. 베이스와 회전하는 부분 네 개를 합쳐 강체 다섯 개입니다. 각 joint는 이웃한 두 강체 사이에서 회전 한 가지를 허용합니다. 이렇게 독립적으로 바꿀 수 있는 수의 개수를 [자유도](/lessons/configuration-space-topology#c-space-and-dof)라고 합니다.
+
+[강의 2의 Grübler 공식](https://github.com/madibabaiasl/modern-robotics-course/wiki/Lesson-2:-Degrees-of-Freedom-DOF-in-Robotics)을 이 열린 사슬에 적용해 봅니다. 공간에서 자유로운 강체 하나는 세 방향 이동과 세 방향 회전이 가능합니다. 베이스를 고정하면 움직일 강체는 네 개이고, 회전 joint마다 여섯 운동 중 다섯 가지를 제한합니다.
+
+$$
+\begin{aligned}
+F &=6(5-1)-5\cdot4\\
+  &=24-20=4.
+\end{aligned}
+$$
+
+**식 읽기** $F$는 팔의 자유도입니다. 첫 괄호에서 고정한 베이스 하나를 뺐습니다. 여기서는 제약이 서로 독립입니다. 고리 모양 기구에서는 같은 제약을 두 번 세지 않았는지 확인해야 합니다.
+
+컵의 위치를 나타내는 세 수와 방향을 나타내는 세 각을 모두 마음대로 정하려면 일반적으로 여섯 자유도가 필요합니다. 이 팔에서는 허리를 돌리면 컵이 있는 수직면과 도구가 바라보는 수평 방향이 함께 바뀝니다. [역기구학](#px-ik)에서 위치와 방향이 서로 맞는지 먼저 확인하는 이유입니다.
+
+## 방향이 같아도 위치는 다릅니다
+
+베이스에서 앞쪽이 $+x$, 왼쪽이 $+y$, 위가 $+z$입니다. 처음에는 도구의 세 축도 나란합니다. [Lab 5](https://github.com/madibabaiasl/modern-robotics-course/wiki/Lab-5:-Tool-Orientation-of-PincherX-100-Robot-Arm-Using-Rotation-Matrices)는 회전행렬을 곱하고 [Lab 6](https://github.com/madibabaiasl/modern-robotics-course/wiki/Lab-6:-Tool-Orientation-of-PincherX-100-Robot-Arm-Using-Exponential-Coordinates-and-Euler-Angles-Exercise-Question)은 같은 동작을 [축과 회전각](/lessons/matrix-exponential#rodrigues-formula)으로 나타냅니다. 원문의 네 각은 $(90^\circ,-45^\circ,0^\circ,45^\circ)$입니다.
+
+허리 회전 $w$는 $z$축 둘레입니다. 그 뒤의 어깨 $a$, 팔꿈치 $b$, 손목 $c$는 허리와 함께 돌아간 평행한 세 축 둘레로 돕니다. **방향만** 계산할 때는 뒤 세 각을 더해도 됩니다.
+
+$$
+\begin{aligned}
+R &= R_z(w)R_y(a+b+c)\\
+  &= R_z(90^\circ)R_y(0^\circ)\\
+  &=\begin{bmatrix}
+  0&-1&0\\ 1&0&0\\ 0&0&1
+  \end{bmatrix}.
+\end{aligned}
+$$
+
+**식 읽기** $R$의 열은 도구의 세 축을 베이스에서 본 방향입니다. 첫째 열 $(0,1,0)$은 앞쪽이 왼쪽을 향한다는 뜻입니다. 둘째 열 $(-1,0,0)$은 도구의 왼쪽이 베이스 뒤쪽을 향한다는 뜻입니다. 셋째 열은 위쪽입니다.
+
+[행렬 곱의 순서](/lessons/linear-algebra#matrix-order)를 지켜 도구 기준의 벡터에 오른쪽부터 적용합니다. Lab 6의 지수 표기 $e^{[\hat z]w}$도 바로 $R_z(w)$입니다. 대괄호는 축과의 외적을 계산하는 행렬이고, 지수에 넣는 $w$는 라디안입니다.
+
+**실습의 두 번째 자세**로 $(90^\circ,0^\circ,-90^\circ,90^\circ)$를 택합시다. Lab 9에서 허리를 90° 더 돌린 자세입니다. 뒤 세 각의 합이 다시 0°여서 방향은 같습니다. 손끝 위치는 다음처럼 달라집니다.
+
+| 자세                 | $y$ (mm) | 높이 $z$ (mm) |
+| -------------------- | -------: | ------------: |
+| Lab 5와 6            |  138.324 |       259.270 |
+| Lab 9에서 허리만 90° |  148.575 |       293.100 |
+
+두 자세 모두 $x=0$입니다. 어깨에서 팔꿈치로 가는 대각선과 팔꿈치에서 손목으로 가는 막대의 방향이 달라져서 $y$와 높이가 바뀝니다.
+
+## Babylon.js와 React Three Rapier로 비교하기
+
+파란 막대가 현재 팔이고 회색 선이 Lab 5의 자세입니다. 빨간 화살표가 가리키는 도구 앞쪽은 내내 $+y$입니다. 위에서 본 그림에서 오른쪽을 $+x$, 위쪽을 $+y$로 정했습니다.
+
+1. **Babylon.js**에서 옆으로 돌려 보세요. 진행률을 0%, 50%, 100%로 바꾸면 어깨는 $-45^\circ$에서 0°로, 팔꿈치는 0°에서 $-90^\circ$로, 손목은 45°에서 90°로 변합니다. 허리는 90°로 고정했습니다. 50%에서 허리가 바라보는 $+y$ 방향과 반대쪽으로 팔꿈치가 살짝 넘어갑니다. 이때 팔꿈치의 $y$ 좌표는 약 $-5.93$ mm입니다.
+2. **Rapier**에서 0%를 고르고 **기준점 찍기**를 누른 뒤 100%로 옮깁니다. 두 손끝의 직선거리는 약 0.0353 m입니다. 위에서 본 $y$ 차이 약 10.25 mm 외에 높이 차이 약 33.83 mm도 들어갑니다.
+
+손끝 위치는 아래의 기구학 식으로 계산합니다. Rapier는 기준점에서의 거리와 감지 구역 안에 들어왔는지를 확인합니다. 이동 중에 물체를 떨어뜨릴지는 이 계산으로 알 수 없습니다.
+
+<SpatialLab lesson="modern-robotics-course" />
+
+## 영 자세에서 길이를 어떻게 재나요
+
+[Lab 7의 첫 질문](https://github.com/madibabaiasl/modern-robotics-course/wiki/Lab-7:-Pincherx-100-Robot-Arm's-Pose-in-Its-Zero-Position-and-Transformation-Matrices-for-Kinova's-Gen3-Robot-Arm)은 각도가 모두 0일 때 도구 좌표계가 어디에 있느냐는 것입니다. [제조사 로봇 설명 파일](https://github.com/Interbotix/interbotix_ros_manipulators/blob/01c557d65f781697c3a05bffebafbd3404e03eab/interbotix_ros_xsarms/interbotix_xsarm_descriptions/urdf/px100.urdf.xacro)의 `base_link`에서 `ee_gripper_link`까지 따라갑니다. 아래 값은 **각 축에서 다음 축까지의 이동량**입니다. 앞의 옆면도에서 점선이 이 경로입니다.
+
+| 다음 지점 | 앞쪽 (mm) | 위쪽 (mm) |
+| --------- | --------: | --------: |
+| 어깨      |         0 |    93.100 |
+| 팔꿈치    |        35 |       100 |
+| 손목      |       100 |         0 |
+| 손끝      |   113.575 |         0 |
+| 합        |   248.575 |   193.100 |
+
+손목에서 손끝까지는 $63+23+27.575=113.575$ mm입니다. 손가락 끝이나 모터 중심을 재면 값이 달라집니다. [강의 5](https://github.com/madibabaiasl/modern-robotics-course/wiki/Lesson-5:-Pose-in-Robotics-%E2%80%90-Homogeneous-Transformation-Matrices)와 [Lab 8](https://github.com/madibabaiasl/modern-robotics-course/wiki/Lab-8:-Python-Code-for-All-the-Math-from-Lesson-3-up-to-Lesson-6)에서 위치 $p$와 방향 $R$을 [동차변환행렬](/lessons/forward-kinematics-3r#homogeneous-transforms) 하나에 넣습니다. 영 자세의 이 행렬을 $M$이라고 씁니다.
+
+$$
+M=\begin{bmatrix}
+1&0&0&248.575\\
+0&1&0&0\\
+0&0&1&193.1\\
+0&0&0&1
+\end{bmatrix}.
+$$
+
+**식 읽기** 왼쪽 위의 세 열은 도구의 세 방향이 베이스와 같다는 뜻입니다. 맨 오른쪽의 위 세 칸은 위치 $p$입니다. 끝에 1을 붙인 점에 이 행렬을 곱하면 위치를 더하고, 0을 붙인 방향에는 위치가 더해지지 않습니다. [제조사 행렬](https://github.com/Interbotix/interbotix_ros_toolboxes/blob/27f7628eb4116e1b5179e6b5a1c44a0f95d0389f/interbotix_xs_toolbox/interbotix_xs_modules/interbotix_xs_modules/xs_robot/mr_descriptions.py#L65-L74)은 m 단위여서 오른쪽 위의 248.575가 0.248575로 적혀 있습니다.
+
+## 각도에서 손끝으로 가는 두 가지 계산
+
+[정기구학](/lessons/forward-kinematics-3r#forward-kinematics)은 joint 각도를 알고 위치와 방향을 구하는 일입니다. [영문 위키백과의 직렬 사슬](https://en.wikipedia.org/w/index.php?title=Forward_kinematics&oldid=1384651947)처럼 이웃한 부품 사이의 변환을 차례로 적용할 수 있습니다. 우선 그림에서 길이를 더해 보겠습니다.
+
+### 옆면도에서 막대 세 개 더하기
+
+허리와 함께 도는 평면에서 앞쪽을 $r$, 위쪽을 $z$로 놓습니다. $r$은 축보다 뒤로 가면 음수도 됩니다. 허리와 함께 돌아간 좌표계의 $+y$축 주위를 양의 방향으로 돌리면 앞쪽은 아래로 기울고, 위쪽은 앞쪽으로 기웁니다. 따라서 어깨에서 앞쪽 35 mm, 위쪽 100 mm에 있던 팔꿈치는 다음과 같이 이동합니다.
+
+$$
+\begin{aligned}
+r_e&=35\cos a+100\sin a,\\
+z_e&=93.1+100\cos a\\
+   &\quad-35\sin a .
+\end{aligned}
+$$
+
+**식 읽기** 아래첨자 $e$는 팔꿈치입니다. $a=0$이면 사인 항이 사라져서 $r_e=35$, $z_e=193.1$입니다. 어깨 높이 93.1 mm는 회전시켜 더하는 막대에 포함되지 않습니다.
+
+[합차공식](/lessons/trigonometry#angle-sum)처럼 앞에서 돈 각도가 다음 링크의 방향에도 남습니다. 팔꿈치까지 더한 각을 $u=a+b$, 손목까지 더한 각을 $v=a+b+c$로 둡니다.
+
+$$
+\begin{aligned}
+r &=r_e+100\cos u\\
+  &\quad+113.575\cos v,\\
+z &=z_e-100\sin u\\
+  &\quad-113.575\sin v,\\
+x &=r\cos w,\quad y=r\sin w .
+\end{aligned}
+$$
+
+**식 읽기** 처음 두 식은 각각 팔꿈치에서 손목까지, 손목에서 손끝까지의 성분을 더합니다. 마지막 식은 허리 각 $w$로 위에서 본 두 좌표를 구합니다. Lab 9에서는 $u=-90^\circ$, $v=0^\circ$입니다. 따라서 $r=35+0+113.575$, $z=193.1+100-0$입니다. 첫 그림의 두 값이 나옵니다.
+
+### 같은 자세를 지수 곱 공식으로 구하기
+
+[강의 6의 스크류 축](https://github.com/madibabaiasl/modern-robotics-course/wiki/Lesson-6:-Pose-in-Robotics-%E2%80%90-Exponential-Coordinates-of-Robot-Motions)과 [강의 7의 지수 곱](https://github.com/madibabaiasl/modern-robotics-course/wiki/Lesson-7:-Forward-Kinematics-of-Robot-Arms-Using-Screw-Theory)으로 계산하면 축이 서로 평행하지 않은 팔에도 같은 순서를 쓸 수 있습니다. [Lynch와 Park의 Modern Robotics 4.1.1절, 2017년 5월 공개본 141쪽](https://hades.mech.northwestern.edu/images/7/7f/MR.pdf#page=159)과 [공간 좌표계의 지수 곱 영상](https://modernrobotics.northwestern.edu/nu-gm-book-resource/4-1-1-product-of-exponentials-formula-in-the-space-frame/)의 방법입니다.
+
+회전축의 단위 방향을 $\omega$, 그 축 위의 한 점을 $q$라고 합시다. [스크류 축](/lessons/matrix-exponential#screw-axis) $S$의 위 세 칸은 $\omega$, 아래 세 칸은 $-\omega\times q$입니다. 예를 들어 영 자세에서 팔꿈치 축은 $+y$를 향하며 점 $(35,0,193.1)$을 지납니다.
+
+$$
+\begin{aligned}
+-\omega\times q
+ &=-(0,1,0)\times(35,0,193.1)\\
+ &=(-193.1,0,35).
+\end{aligned}
+$$
+
+**식 읽기** $\times$는 두 벡터의 외적입니다. 아래 세 칸은 축이 원점에서 얼마나 떨어졌는지 회전 방향과 함께 담습니다. 축 위의 점에서는 회전 항 $\omega\times q$와 방금 구한 항이 상쇄되어 그 점이 움직이지 않습니다.
+
+| 축     | 방향 | 아래 세 칸 (mm)  |
+| ------ | ---- | ---------------- |
+| 허리   | $+z$ | $(0,0,0)$        |
+| 어깨   | $+y$ | $(-93.1,0,0)$    |
+| 팔꿈치 | $+y$ | $(-193.1,0,35)$  |
+| 손목   | $+y$ | $(-193.1,0,135)$ |
+
+네 축을 모두 **영 자세의 베이스 좌표계**에서 구했으므로 첫 축부터 순서대로 곱하고 맨 오른쪽에 $M$을 놓습니다.
+
+$$
+\begin{aligned}
+A&=e^{[S_1]w}e^{[S_2]a},\\
+B&=e^{[S_3]b}e^{[S_4]c},\\
+T&=ABM .
+\end{aligned}
+$$
+
+**식 읽기** $[S_i]$는 스크류 축의 여섯 수를 [행렬 지수](/lessons/matrix-exponential#rigid-motion-exponential)에 쓸 수 있게 배열한 행렬입니다. 한 지수는 한 축 주위의 회전과 그에 따른 위치 변화를 만듭니다. $A,B$는 긴 식을 둘로 나눈 것입니다. 네 각이 모두 0이면 두 행렬 모두 단위행렬이 되어 $T=M$입니다.
+
+**Lab 9 검산**에서는 $A$가 단위행렬입니다. $B$ 안의 두 회전 각도는 반대인데 두 축의 아래 세 칸이 다릅니다. 두 회전을 합하면 방향은 그대로이고 손끝은 $(-100,0,100)$ mm 옮겨집니다. 영 자세의 마지막 열에 이 이동량을 더해 보세요.
+
+## 허리가 돌 때 손끝 속도 읽기
+
+[강의 8의 twist](https://github.com/madibabaiasl/modern-robotics-course/wiki/Lesson-8:-Robot-Velocities-%E2%80%90-Angular-Velocities-&-Twists)는 각속도와 병진 성분을 여섯 수로 묶습니다. [강의 9의 자코비안](https://github.com/madibabaiasl/modern-robotics-course/wiki/Lesson-9:-Robot-Velocity-Kinematics-Using-Screw-Theory-%E2%80%90-Jacobian-Matrix)은 각 joint가 이 여섯 수에 얼마나 기여하는지 열 하나씩 모읍니다. [교재 5.1.1절 178쪽](https://hades.mech.northwestern.edu/images/7/7f/MR.pdf#page=196)의 공간 자코비안 $J_s$와 [손끝 위치의 자코비안](/lessons/jacobian-lab#jacobian-columns)은 읽는 값이 다릅니다.
+
+[프로젝트 1](https://github.com/madibabaiasl/modern-robotics-course/wiki/Project-1:-Computation-of-PincherX-100-End%E2%80%90effector-Twist-Using-ROS-2-Utilities-and-The-Derived-Jacobian-%E2%80%90-Did-someone-say-a-dancing-robot-arm%3F)에서는 좌표계의 움직임을 관찰해 자코비안으로 구한 값과 대조합니다. 여기서는 허리만 초당 1 rad로 돌립니다. 나머지 세 joint는 허리에 대해 고정하므로 첫째 열만 남습니다.
+
+$$
+\begin{aligned}
+V_s&=J_s\dot{\theta}=(\omega_s,v_s),\\
+\omega_s&=(0,0,1),\quad v_s=(0,0,0),\\
+\dot p&=\omega_s\times p+v_s\\
+      &=(-y,x,0).
+\end{aligned}
+$$
+
+**식 읽기** 위 점은 [시간에 따른 변화율](/lessons/physics-basics#velocity-acceleration)입니다. $v_s$는 이 순간 팔 끝에 붙은 좌표계의 운동을 베이스 원점까지 연장했을 때 그곳의 속도입니다. 원점은 허리 축 위에 있어서 0입니다. 손끝의 속도 $\dot p$를 구하려면 손끝 위치 $p$에서의 회전 효과를 더해야 합니다.
+
+**예제** Lab 9에서 손끝은 $(148.575,0,293.1)$ mm입니다. $x,y$를 위 식에 넣으면 속도는 $(0,148.575,0)$ mm/s입니다. 허리를 90° 더 돌린 순간에는 $(-148.575,0,0)$ mm/s입니다. 원의 반지름은 같아도 접선 방향은 변합니다.
+
+**시간이 흐르면 어떻게 될까요?** 허리의 각속도를 계속 1 rad/s로 유지하면 $\dot x=-y$, $\dot y=x$입니다. [두 상태가 함께 변하는 미분방정식](/lessons/differential-equations#systems)입니다. 반지름의 제곱 $x^2+y^2$을 시간으로 미분하면 $2x(-y)+2yx=0$입니다. 손끝은 축에서 멀어지지도 가까워지지도 않습니다.
+
+## MuJoCo에서 위치와 속도 대조하기
+
+모형에 네 회전축과 손끝의 측정점 하나를 넣었습니다. MuJoCo WebAssembly가 베이스 기준 위치와 선속도를 센서 두 개로 계산합니다. 관측할 각도와 각속도를 직접 지정했습니다. 모터가 실제로 그 속도를 낼 수 있는지 또는 다른 물체와 부딪히는지 시험하는 실습은 아닙니다.
+
+1. **MuJoCo 불러오기**를 누르세요. 파란 선은 허리에서 손끝까지의 수평 거리이고 주황 화살표는 속도 방향입니다.
+2. **재생**을 눌러 선과 화살표가 직각을 유지하는지 보세요. 허리 각도 0°에서 90°까지 5° 간격으로 뽑은 19개 표본입니다. 재생은 관찰을 위해 느리게 했습니다.
+3. **표와 그래프로 살펴보기**를 누르고 재생 위치를 45°에 맞추세요. $x=y$이므로 두 속도 성분은 크기가 같고 부호가 반대입니다. 그래프에서 허리 각도가 커질수록 $x$ 방향 속도가 어떻게 되는지 확인하세요.
+
+<MujocoExperiment lesson="modern-robotics-course" />
+
+## 카메라 좌표를 로봇 기준으로 바꾸기
+
+[프로젝트 2 후반의 Guide 6과 7](https://github.com/madibabaiasl/modern-robotics-course/wiki/Project-2-%E2%80%90-Part-2:-Vision%E2%80%90Aided-Numerical-Inverse-Kinematics-of-the-PX100-Robot-Arm)에서 카메라는 로봇에 붙인 AprilTag 표식을 보고 두 좌표계의 관계를 구합니다. 물체의 Point Cloud에서 위치를 얻어도 곧바로 로봇의 목표 위치로 쓸 수 없습니다. 줄자의 영점과 눈금이 향하는 쪽부터 맞춰야 합니다.
+
+아래는 [카메라의 자세](/lessons/robot-vision#camera-pose)를 이미 안다고 가정한 **수업용 수치**입니다. 두 배치에서 모두 물체는 카메라의 수평 기준축을 따라 앞으로 120 mm, 왼쪽으로 10 mm입니다. 카메라는 베이스 앞 100 mm에 있습니다. 깊이까지 얻은 좌표를 수평면에 그렸으므로 화면의 픽셀 두 개를 길이로 읽으면 안 됩니다.
+
+<Px100Vision />
+
+1. <strong>90°</strong>에서 카메라의 앞 방향은 베이스의 왼쪽입니다. 카메라
+   기준으로 왼쪽 10 mm가 베이스에서는 뒤쪽 10 mm입니다.
+2. <strong>0°</strong>를 누르면 카메라와 물체가 함께 돌아간 두 번째 배치입니다.
+   두 좌표계의 앞 방향이 나란합니다. 이제 앞쪽 거리 120 mm를 그대로 더할 수
+   있습니다.
+
+90°일 때는 방향을 먼저 바꾸고 카메라 원점의 위치를 더합니다.
+
+$$
+\begin{aligned}
+p_B &= R_{BC}p_C+t_{BC}\\
+ &=\begin{bmatrix}0&-1\\1&0\end{bmatrix}
+   \begin{bmatrix}120\\10\end{bmatrix}
+   +\begin{bmatrix}100\\0\end{bmatrix}\\
+ &=\begin{bmatrix}90\\120\end{bmatrix}\ \mathrm{mm}.
+\end{aligned}
+$$
+
+**식 읽기** $B$는 베이스, $C$는 카메라입니다. $R_{BC}$가 카메라 기준의 변위를 베이스 축으로 표현합니다. $t_{BC}$는 베이스에서 본 카메라 원점입니다. 0°에서는 회전행렬이 단위행렬이므로 결과는 $(220,10)$ mm입니다.
+
+## 손끝 위치에서 허리 각도 찾기
+
+[강의 10의 해석적 방법과 수치적 방법](https://github.com/madibabaiasl/modern-robotics-course/wiki/Lesson-10:-Robot-Inverse-Kinematics-Using-Screw-Theory-%E2%80%90-Analytical-and-Numerical-Approaches)을 같은 한 문제에 적용합니다. [프로젝트 2 전반](https://github.com/madibabaiasl/modern-robotics-course/wiki/Project-2-%E2%80%90-Part-1:-Inverse-Kinematics-of-the-PX100-robot-arm-Using-both-Geometric-and-Numerical-Approaches)에서는 집고 놓는 자세 전체를 구합니다. 여기서는 팔이 앞으로 뻗는 경우에 **우선 허리를 얼마나 돌릴지** 구합니다.
+
+**직접 구하기** 목표까지 수평 거리는 $r=\sqrt{90^2+120^2}=150$ mm입니다. 허리 각도는 양쪽 좌표의 부호를 살리는 [atan2](/lessons/trigonometry#atan2)로 구합니다.
+
+$$
+\begin{aligned}
+w&=\operatorname{atan2}(y,x)\\
+ &=\operatorname{atan2}(120,90)\\
+ &\approx 53.130^\circ .
+\end{aligned}
+$$
+
+**식 읽기** 세로 좌표 $y$가 먼저 들어갑니다. $\cos w=90/150$, $\sin w=120/150$이므로 다시 곱하면 원래 위치가 나옵니다. 목표가 허리 축 바로 위라면 두 수가 모두 0이고 위치만으로 허리 방향을 정할 수 없습니다.
+
+**조금씩 고치기** 처음에 허리가 0°를 본다고 가정합니다. 지금 정면에서 보아 물체가 왼쪽에 얼마나 남아 있는지를 $f(w)$라고 합시다. 이 값이 0이면서 물체가 앞에 오도록 각을 고칩니다. [교재 6.2절의 Newton 방법](https://hades.mech.northwestern.edu/images/7/7f/MR.pdf#page=245)을 회전 한 개로 줄인 예입니다.
+
+$$
+\begin{aligned}
+f(w)&=-x\sin w+y\cos w,\\
+d(w)&=x\cos w+y\sin w,\\
+f'(w)&=-d(w),\\
+w_{\rm new}&=w+\frac{f(w)}{d(w)} .
+\end{aligned}
+$$
+
+**식 읽기** $d$는 정면으로 잰 거리입니다. [미분](/lessons/calculus-basics#derivative)으로 얻은 기울기 $f'$를 써서 $w-f/f'$를 계산했습니다. 보정량은 라디안입니다. $d$가 0에 가까우면 너무 큰 보정이 생깁니다. 아래 코드는 앞쪽 성분이 충분히 크지 않을 때 시작 각을 바꾸라고 알려 줍니다.
+
+처음에는 왼쪽 오차 120을 정면 거리 90으로 나눈 $4/3$ rad만큼 돌아 76.394°가 됩니다. 지나쳤으니 이번에는 왼쪽 오차가 음수입니다. 한 번 더 고치면 51.761°, 그다음에는 약 53.130°입니다.
+
+**허리를 돌렸는데 왜 아직 안 닿을까요?** Lab 9의 손끝 반지름은 148.575 mm라서 목표까지 1.425 mm 부족합니다. 높이와 도구 기울기까지 정하고 [손목 위치와 두 링크의 삼각형](/lessons/arm-triangles#reach-triangle)을 풀어야 합니다. 팔을 거의 펴면 [자코비안이 한 방향을 잃는 현상](/lessons/jacobian-lab#straight-arm)에도 주의하세요.
+
+## 수식과 기호 읽기
+
+| 기호             | 이 수업에서의 뜻                                                  |
+| ---------------- | ----------------------------------------------------------------- |
+| $w,a,b,c$        | 허리, 어깨, 팔꿈치, 손목의 회전각입니다.                          |
+| $u,v$            | 팔꿈치와 손목까지 누적한 기울기입니다.                            |
+| $r,z$            | 옆면도에서의 가로 좌표와 베이스 기준 높이입니다.                  |
+| $R,p$            | 도구의 방향을 담은 세 열과 원점의 위치입니다.                     |
+| $M,T$            | 영 자세와 현재 자세를 나타내는 변환행렬입니다.                    |
+| $\omega,q,S_i$   | 축의 단위 방향, 축 위의 점, 이 둘로 만든 $i$번째 스크류 축입니다. |
+| $\dot\theta,J_s$ | 네 joint의 각속도와 이를 공간 twist로 바꾸는 자코비안입니다.      |
+| $V_s,v_s,\dot p$ | 공간 twist, 그 아래 세 성분, 손끝 원점의 속도입니다.              |
+| $R_{BC},t_{BC}$  | 카메라 축 방향과 원점의 위치를 베이스에서 읽은 값입니다.          |
+| $f,d$            | 허리에서 본 목표의 왼쪽 성분과 정면 성분입니다.                   |
+
+## Python으로 직접 실행하기
+
+1. **실행**을 누르면 카메라 예제의 좌표를 검산하고, 같은 목표를 바라보는 허리 각도를 두 방법으로 구합니다. `Step`은 Newton 방법으로 한 번씩 고친 결과입니다.
+2. **편집**에서 `target = np.array([220.0, 10.0])`으로 바꾸세요. 두 방법 모두 2.603°로 바뀝니다. 첫 줄의 보정 예제는 비교할 수 있게 90°로 고정했습니다.
+3. 목표를 `[0.0, 120.0]`으로 바꾸면 atan2로는 90°가 나오지만 Newton 방법은 정면 거리가 0이어서 첫 계산을 멈춥니다.
+
+```python title="content/lessons/code/modern-robotics-course.py"
+import numpy as np
+
+target = np.array([90.0, 120.0])
+camera = np.array([120.0, 10.0])
+turn = np.array([[0, -1], [1, 0]])
+print("Calibrated example:", turn @ camera + [100.0, 0.0])
+
+x, y = target
+radius = np.hypot(x, y)
+if radius == 0:
+    print("No unique bearing")
+else:
+    print("Radius = %.3f mm" % radius)
+    print("atan2 = %.3f deg" % np.rad2deg(np.arctan2(y, x)))
+    # The point on the horizontal circle should face the target.
+    w = 0.0
+    for step in range(10):
+        along = x * np.cos(w) + y * np.sin(w)
+        left = -x * np.sin(w) + y * np.cos(w)
+        if along <= 1e-9 * radius:
+            print("Choose a closer initial angle")
+            break
+        if abs(left) < 1e-8 * radius:
+            print("Newton = %.3f deg" % np.rad2deg(w))
+            break
+        w += left / along
+        print("Step %d = %.3f deg" % (step + 1, np.rad2deg(w)))
+    else:
+        print("Iteration limit reached")
+```
+
+## GNU Octave와 Scilab으로 확인하기
+
+`poses`의 한 행은 허리, 어깨, 팔꿈치, 손목 순으로 적은 네 joint의 각도입니다. 도 단위 입력에 $\pi/180$을 곱해 라디안으로 바꿉니다. `a`, `b`, `c`는 옆에서 본 어깨 각, 팔꿈치까지 더한 각, 손목까지 더한 각입니다. `r`은 허리와 함께 도는 평면의 가로 좌표이고 `z`는 높이입니다.
+
+출력의 `tip`은 End-effector 원점의 위치, `tool x`는 도구의 $x$축이 가리키는 단위벡터입니다. 둘 다 베이스 좌표계에서 읽습니다. `v`는 허리만 초당 1 rad로 돌 때 그 원점이 움직이는 속도입니다. 각 행은 서로 다른 자세에서 계산한 순간값입니다.
+
+**위치 변화로 속도 검산하기** 현재 시각의 $h$초 전과 $h$초 후 위치를 각각 구합니다. 두 번째 위치에서 첫 번째 위치를 빼고 걸린 시간 $2h$로 나누면 그 구간의 평균 속도입니다. 여기서는 $h=10^{-5}$초로 두고 수평면의 평균 속도와 순간 속도의 차이가 $10^{-6}$ mm/s 이내인지 검사합니다. 허리만 돌리므로 높이는 그대로입니다.
+
+```matlab title="content/lessons/code/px100_pose.m"
+% PX100 (Interbotix). Each row gives waist, shoulder, elbow, wrist in degrees.
+poses = [0 0   0  0;
+         0 0 -90 90;
+        90 0 -90 90;
+        30 0   0  0];
+omega = 1;  % Only the waist turns, in rad/s.
+for k = 1:size(poses, 1)
+    q = poses(k, :) * pi / 180;
+    yaw = q(1);
+    a = q(2);
+    b = a + q(3);
+    c = b + q(4);
+
+    % Side view in mm. At zero the upper arm goes 35 out and 100 up.
+    r = 35*cos(a) + 100*sin(a) + 100*cos(b) + 113.575*cos(c);
+    z = 93.1 - 35*sin(a) + 100*cos(a) - 100*sin(b) - 113.575*sin(c);
+    x = r*cos(yaw);
+    y = r*sin(yaw);
+    tip = [x, y, z];
+    tool_x = [cos(yaw)*cos(c), sin(yaw)*cos(c), -sin(c)];
+    velocity = omega * [-y, x, 0];
+
+    % Compare with the change in position over 2*h seconds.
+    h = 1e-5;
+    angles = yaw + omega * [-h, h];
+    xy = r * [cos(angles); sin(angles)];
+    estimate = (xy(:, 2) - xy(:, 1)) / (2*h);
+    if norm(estimate - velocity(1:2)') > 1e-6
+        error("Velocity check failed");
+    end
+
+    % Hide round-off near zero only in the printed values.
+    data = [tip; tool_x; velocity];
+    data(abs(data) < 1e-10) = 0;
+    printf("q (deg) = %g %g %g %g\n", poses(k, :));
+    printf("  tip (mm) = %.4f %.4f %.4f\n", data(1, :));
+    printf("  tool x = %.6f %.6f %.6f\n", data(2, :));
+    printf("  v (mm/s) = %.4f %.4f %.4f\n", data(3, :));
+end
+```
+
+```scilab title="content/lessons/code/px100_pose.sce"
+// PX100 (Interbotix). Each row gives waist, shoulder, elbow, wrist in degrees.
+poses = [0 0   0  0;
+         0 0 -90 90;
+        90 0 -90 90;
+        30 0   0  0];
+omega = 1;  // Only the waist turns, in rad/s.
+for k = 1:size(poses, 1)
+    q = poses(k, :) * %pi / 180;
+    yaw = q(1);
+    a = q(2);
+    b = a + q(3);
+    c = b + q(4);
+
+    // Side view in mm. At zero the upper arm goes 35 out and 100 up.
+    r = 35*cos(a) + 100*sin(a) + 100*cos(b) + 113.575*cos(c);
+    z = 93.1 - 35*sin(a) + 100*cos(a) - 100*sin(b) - 113.575*sin(c);
+    x = r*cos(yaw);
+    y = r*sin(yaw);
+    tip = [x, y, z];
+    tool_x = [cos(yaw)*cos(c), sin(yaw)*cos(c), -sin(c)];
+    velocity = omega * [-y, x, 0];
+
+    // Compare with the change in position over 2*h seconds.
+    h = 1e-5;
+    angles = yaw + omega * [-h, h];
+    xy = r * [cos(angles); sin(angles)];
+    estimate = (xy(:, 2) - xy(:, 1)) / (2*h);
+    if norm(estimate - velocity(1:2)') > 1e-6 then
+        error("Velocity check failed");
+    end
+
+    // Hide round-off near zero only in the printed values.
+    data = [tip; tool_x; velocity];
+    data(abs(data) < 1e-10) = 0;
+    mprintf("q (deg) = %g %g %g %g\n", poses(k, :));
+    mprintf("  tip (mm) = %.4f %.4f %.4f\n", data(1, :));
+    mprintf("  tool x = %.6f %.6f %.6f\n", data(2, :));
+    mprintf("  v (mm/s) = %.4f %.4f %.4f\n", data(3, :));
+end
+```
+
+<details>
+<summary>GNU Octave와 Scilab의 실행 결과</summary>
+
+```text output="both"
+q (deg) = 0 0 0 0
+  tip (mm) = 248.5750 0.0000 193.1000
+  tool x = 1.000000 0.000000 0.000000
+  v (mm/s) = 0.0000 248.5750 0.0000
+q (deg) = 0 0 -90 90
+  tip (mm) = 148.5750 0.0000 293.1000
+  tool x = 1.000000 0.000000 0.000000
+  v (mm/s) = 0.0000 148.5750 0.0000
+q (deg) = 90 0 -90 90
+  tip (mm) = 0.0000 148.5750 293.1000
+  tool x = 0.000000 1.000000 0.000000
+  v (mm/s) = -148.5750 0.0000 0.0000
+q (deg) = 30 0 0 0
+  tip (mm) = 215.2723 124.2875 193.1000
+  tool x = 0.866025 0.500000 0.000000
+  v (mm/s) = -124.2875 215.2723 0.0000
+```
+
+</details>
+
+둘째 행과 셋째 행의 결과를 비교하세요. 허리를 90° 돌리면 도구의 앞쪽은 양의 $x$ 방향에서 양의 $y$ 방향으로 바뀝니다. 같은 속도로 허리를 계속 돌린다면 끝점은 그 순간 어느 쪽으로 움직일까요? 셋째 결과에서 `v`의 첫 성분이 $-148.575$ mm/s이므로 음의 $x$ 방향입니다.
+
+## 확인 문제
+
+**1.** Lab 9의 네 각에서 마지막 손목 각만 0°로 만들면 손끝은 어느 방향을 보고 높이는 얼마일까요?
+
+<details>
+<summary>열어서 계산 확인하기</summary>
+
+팔꿈치와 손목까지 더한 기울기가 모두 $-90^\circ$입니다. 손목에서 손끝으로 가는 구간도 위를 향합니다. 따라서 높이는 $193.1+100+113.575=406.675$ mm입니다. [첫 실습](#px-lab)에서 손목을 0°로 옮겨 보세요.
+
+</details>
+
+**2.** 허리만 초당 1 rad로 돌리고 있는데 공간 twist의 아래 세 수가 모두 0입니다. 센서가 고장 났을까요?
+
+<details>
+<summary>속도를 읽는 위치 확인하기</summary>
+
+허리 축이 베이스 원점을 지나기 때문에 그 원점에서 읽은 $v_s$는 0입니다. [손끝 속도](#tool-speed)는 여기에 $\omega_s\times p$를 더한 값입니다. Lab 9에서는 초당 148.575 mm로 움직입니다.
+
+</details>
+
+**3.** 카메라가 왼쪽으로 90° 돌아 있는데 카메라 좌표에 이동량만 더하면 허리 각도를 얼마나 잘못 잡을까요?
+
+<details>
+<summary>두 방향 비교하기</summary>
+
+올바른 각은 약 53.13°이고 회전을 빠뜨리면 약 2.60°입니다. 차이는 약 50.53°입니다. [카메라 원점](#camera-to-arm)이 허리 축과 떨어져 있어서 카메라가 돌아간 90°와 이 차이가 같지 않습니다.
+
+</details>

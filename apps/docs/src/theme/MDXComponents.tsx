@@ -77,6 +77,8 @@ import {
 } from "@workspace/widgets/ode-conditions"
 import { FirstOrderOdeLab } from "@workspace/widgets/first-order-ode"
 import { OdeSystemsLab } from "@workspace/widgets/ode-systems"
+import { Px100Lab } from "@workspace/widgets/px100-lab"
+import { Px100Vision } from "@workspace/widgets/px100-vision"
 import { TrigIdentityLab } from "@workspace/widgets/trig-identities"
 import { TrigGeometryLab } from "@workspace/widgets/trig-geometry"
 import { TrigMotionLab } from "@workspace/widgets/trig-motion"
@@ -334,6 +336,8 @@ export default {
   HeatBoundaryLab,
   FirstOrderOdeLab,
   OdeSystemsLab,
+  Px100Lab,
+  Px100Vision,
   TrigIdentityLab,
   TrigGeometryLab,
   TrigMotionLab,

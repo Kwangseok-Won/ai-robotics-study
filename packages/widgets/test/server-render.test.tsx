@@ -173,6 +173,8 @@ const WIDGETS: Record<string, () => Promise<ComponentType>> = {
       </>
     )
   },
+  Px100Lab: async () => (await import("../src/px100-lab")).Px100Lab,
+  Px100Vision: async () => (await import("../src/px100-vision")).Px100Vision,
   TrigIdentityLab: async () => {
     const { TrigIdentityLab } = await import("../src/trig-identities")
     return () => (

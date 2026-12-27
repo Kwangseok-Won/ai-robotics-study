@@ -6,6 +6,19 @@ import GithubSlugger from "github-slugger"
 // Keep these public names stable even when the Korean wording changes.
 const names = new Map(
   Object.entries({
+    // Modern Robotics and the PincherX-100
+    "팔꿈치와-손목의-회전이-상쇄되면": "px-lab",
+    "강의와-실습을-연결하는-순서": "course-map",
+    "네-개의-각도와-자유도": "arm-dof",
+    "방향이-같아도-위치는-다릅니다": "same-orientation",
+    "영-자세에서-길이를-어떻게-재나요": "zero-pose",
+    "각도에서-손끝으로-가는-두-가지-계산": "px-fk",
+    "옆면도에서-막대-세-개-더하기": "side-view",
+    "같은-자세를-지수-곱-공식으로-구하기": "px-poe",
+    "허리가-돌-때-손끝-속도-읽기": "tool-speed",
+    "mujoco에서-위치와-속도-대조하기": "mujoco-px",
+    "카메라-좌표를-로봇-기준으로-바꾸기": "camera-to-arm",
+    "손끝-위치에서-허리-각도-찾기": "px-ik",
     // Introductory tutorials
     "같은-창고에서-어떤-수학을-쓸까요": "math-fields",
     "특수각의-정확한-값": "exact-values",

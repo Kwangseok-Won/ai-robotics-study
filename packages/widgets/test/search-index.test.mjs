@@ -300,6 +300,15 @@ it("indexes lesson prose, glossary tables, citations and example code", () => {
   expect(pages.get("jacobian-lab#damped-least-squares")?.text).toContain(
     "감쇠 최소제곱법"
   )
+  expect(pages.get("modern-robotics-course#course-map")?.text).toContain(
+    "프로젝트 2"
+  )
+  expect(pages.get("modern-robotics-course#tool-speed")?.text).toContain(
+    "148.575"
+  )
+  expect(pages.get("modern-robotics-course#px-poe")?.text).toContain(
+    "스크류 축"
+  )
   expect(pages.get("trigonometry#sum-difference")?.text).toContain("합차공식")
   expect(pages.get("trigonometry#double-angle")?.text).toContain("이등변삼각형")
   expect(pages.get("trigonometry#half-angle")?.text).toContain("제2사분면")

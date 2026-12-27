@@ -13,6 +13,10 @@ description: 수업을 만들 때 참고한 사이트를 도메인별로 모으�
 
 ## 기초 개념 수업의 자료
 
+- [Modern Robotics 실습](/lessons/modern-robotics-course#course-map)은 Madi Babaiasl 교수와 Saint Louis University의 [Modern Robotics 강의 위키](https://github.com/madibabaiasl/modern-robotics-course/wiki)를 따릅니다. 2026년 12월 27일 Git으로 받은 위키 판 `deca71e`에서 학기를 특정하지 않아 수업 번호로 구별했습니다. 교육용 사용 시 출처 표시를 요청한 자료입니다. 강의 1–10, 준비 자료 2편, Lab 1–9, 과제 1–5, 프로젝트 문서 3편의 링크를 본문에 연결했습니다.
+  - Lab 5·6과 Lab 9의 각도를 사용했습니다. [제조사 좌표계와 링크 길이](https://github.com/Interbotix/interbotix_ros_manipulators/blob/01c557d65f781697c3a05bffebafbd3404e03eab/interbotix_ros_xsarms/interbotix_xsarm_descriptions/urdf/px100.urdf.xacro)를 [공식 PX100 스크류 축과 영 자세](https://github.com/Interbotix/interbotix_ros_toolboxes/blob/27f7628eb4116e1b5179e6b5a1c44a0f95d0389f/interbotix_xs_toolbox/interbotix_xs_modules/interbotix_xs_modules/xs_robot/mr_descriptions.py#L65-L74)에 대조했습니다. 도구 원점을 `ee_gripper_link`로 정하고 m를 mm로 바꾸었습니다. 두 자세 사이를 잇는 방법과 카메라 예제 수치는 이 수업에서 정했습니다.
+  - [프로젝트 1](https://github.com/madibabaiasl/modern-robotics-course/wiki/Project-1:-Computation-of-PincherX-100-End%E2%80%90effector-Twist-Using-ROS-2-Utilities-and-The-Derived-Jacobian-%E2%80%90-Did-someone-say-a-dancing-robot-arm%3F)에서 구하는 공간 twist의 아래 세 성분과 손끝 원점의 속도를 구분했습니다. [교재 5.1.1절](https://hades.mech.northwestern.edu/images/7/7f/MR.pdf#page=196)의 공간 자코비안에서 출발해 베이스 기준 손끝 속도로 바꾼 뒤 MuJoCo와 대조합니다. 실물의 작동이나 오차를 검증한 결과는 포함하지 않습니다.
+
 - [수학 기초](/lessons/math-basics)에서는 [Modern Robotics 3.3.1절 식 (3.65)와 그림 3.14](https://hades.mech.northwestern.edu/images/7/7f/MR.pdf#page=108)의 좌표 변환을 평면에 적용했습니다. 센서와 상자의 위치는 실습용으로 정했습니다. 아래의 세 좌표계에서 같은 점을 읽을 때 축의 방향과 원점의 위치가 모두 달라집니다.
 
   ![세 좌표계 a, b, c의 원점 사이 변위와 좌표를 바꿔 읽을 한 점 v를 표시합니다.](../../packages/widgets/src/modern-robotics/figure-3-14.webp "figure:3.14")

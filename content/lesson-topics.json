@@ -48,6 +48,7 @@
   {
     "label": "로봇 팔과 기구학",
     "lessons": {
+      "modern-robotics-course": "PX100 · 자유도 · 자세 · 정기구학 · 속도 · 역기구학",
       "forward-kinematics-3r": "링크 길이 · 누적 각도 · 손끝 위치",
       "arm-triangles": "코사인 법칙 · 역기구학의 두 해",
       "configuration-space-topology": "자유도 · 원과 토러스 · 연결성",

@@ -141,6 +141,8 @@ $$
 
 ## 실습 2. 같은 손끝 속도에 필요한 모터 속도
 
+[PincherX-100의 허리 회전](/lessons/modern-robotics-course#tool-speed)에서는 공간 자코비안으로 계산한 twist에서 손끝 속도를 얻는 과정을 MuJoCo 센서로 확인할 수 있습니다.
+
 ### 다 편 팔로 손을 당길 때
 
 [Modern Robotics 5.3절 영상](https://modernrobotics.northwestern.edu/nu-gm-book-resource/5-3-singularities/)에서는 로봇 팔을 펴기 전후에 만들 수 있는 손끝 속도를 비교합니다. [Buss의 보고서 4쪽 식 (2)와 (4)](https://mathweb.ucsd.edu/~sbuss/ResearchWeb/ikmethods/iksurvey.pdf#page=4)를 보면 위치 변화에는 근삿값을 쓰지만 **순간 속도**는 정확히 다음과 같습니다. 점 하나는 시간으로 한 번 미분한다는 뜻입니다.

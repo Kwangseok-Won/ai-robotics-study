@@ -79,6 +79,8 @@ import {
 } from "@workspace/widgets/ode-conditions"
 import { FirstOrderOdeLab } from "@workspace/widgets/first-order-ode"
 import { OdeSystemsLab } from "@workspace/widgets/ode-systems"
+import { Px100Lab } from "@workspace/widgets/px100-lab"
+import { Px100Vision } from "@workspace/widgets/px100-vision"
 import { TrigIdentityLab } from "@workspace/widgets/trig-identities"
 import { TrigGeometryLab } from "@workspace/widgets/trig-geometry"
 import { TrigMotionLab } from "@workspace/widgets/trig-motion"
@@ -439,6 +441,16 @@ export const mdxComponents: MDXComponents = {
   OdeSystemsLab: () => (
     <div className="not-prose">
       <OdeSystemsLab />
+    </div>
+  ),
+  Px100Lab: () => (
+    <div className="not-prose">
+      <Px100Lab />
+    </div>
+  ),
+  Px100Vision: () => (
+    <div className="not-prose">
+      <Px100Vision />
     </div>
   ),
   TrigIdentityLab: ({ mode }: ComponentProps<typeof TrigIdentityLab>) => (
