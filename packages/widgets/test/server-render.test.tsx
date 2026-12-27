@@ -180,6 +180,8 @@ const WIDGETS: Record<string, () => Promise<ComponentType>> = {
         <TrigIdentityLab />
         <TrigIdentityLab mode="bearing" />
         <TrigIdentityLab mode="rotate" />
+        <TrigIdentityLab mode="area" />
+        <TrigIdentityLab mode="signs" />
         <TrigIdentityLab mode="half" />
         <TrigIdentityLab mode="solve" />
       </>

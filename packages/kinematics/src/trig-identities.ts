@@ -11,6 +11,20 @@ export function sumRotation(alpha: number, beta: number) {
   return { base, offset, x: base[0] + offset[0], y: base[1] + offset[1] }
 }
 
+// Halve the angle before trigCircle wraps its direction. A complete turn
+// in the input moves the half-angle point to the other end of a diameter.
+export function angleSigns(theta: number) {
+  function point(degrees: number) {
+    const { cos, sin, tan } = trigCircle(degrees, 1)
+    return { degrees, cos, sin, tan }
+  }
+  return {
+    half: point(theta / 2),
+    original: point(theta),
+    double: point(2 * theta),
+  }
+}
+
 // The line through (-1, 0) and (0, t) meets the unit circle again here.
 // Null designates the omitted point, which has no finite slope.
 export function halfAnglePoint(t: number | null) {

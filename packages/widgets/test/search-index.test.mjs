@@ -300,6 +300,10 @@ it("indexes lesson prose, glossary tables, citations and example code", () => {
   expect(pages.get("jacobian-lab#damped-least-squares")?.text).toContain(
     "감쇠 최소제곱법"
   )
+  expect(pages.get("trigonometry#sum-difference")?.text).toContain("합차공식")
+  expect(pages.get("trigonometry#double-angle")?.text).toContain("이등변삼각형")
+  expect(pages.get("trigonometry#half-angle")?.text).toContain("제2사분면")
+  expect(pages.get("trigonometry#trig-cheatsheet")?.text).toContain("A4 공식표")
   expect(pages.get("jacobian-lab#gimbal-lock")?.text).toContain("Gimbal lock")
   expect(pages.get("jacobian-lab#inverse-dynamics")?.text).toContain("역동역학")
   expect(pages.get("directional-derivative#normalization")?.text).toContain(
