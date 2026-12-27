@@ -356,6 +356,8 @@ $$
 
 원판 로봇은 점을 미는 쪽으로 그대로 옮기면 됩니다. 로봇 팔은 joint만 돌릴 수 있습니다. 그래서 팔 위의 한 점을 미는 힘에 [자코비안](/lessons/jacobian-lab#jacobian-columns)(Jacobian)의 전치 $J^\top$를 곱해 joint를 미는 양으로 바꿉니다. 식 (12)의 맨 앞에도 $J^\top$가 있습니다.
 
+힘과 토크를 잇는 [가상 일의 계산](/lessons/arm-statics#virtual-work)에서도 같은 전치행렬이 나옵니다. 여기서는 비용을 줄이는 방향을 구하기 위해 씁니다.
+
 어깨가 $(0,0)$, 팔꿈치가 $(0,1)$, End-effector가 $(-1,1)$에 있는 팔을 생각합니다. End-effector를 아래쪽 $(0,-1)$로 밀면 다음과 같습니다. $J$의 두 열은 어깨와 팔꿈치를 1 rad/s로 돌릴 때 End-effector의 속도입니다.
 
 $$

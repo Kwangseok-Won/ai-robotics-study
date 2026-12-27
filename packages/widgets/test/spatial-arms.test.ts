@@ -140,3 +140,35 @@ it("matches the Octave spherical motion on both sides of the equator and at the 
     expect(pose.result).toContain(`${Math.hypot(...velocity).toFixed(4)} m/s`)
   }
 })
+
+it("draws the 2R pen velocity tangent to the elbow circle at half scale", () => {
+  const lab = arms["twist-jacobians"]
+  for (const a of lab.presets) {
+    const {
+      focus: [x, y],
+      strokes,
+    } = lab.at(a)
+    const [ex, ey] = strokes.find((s) => s.kind === "arrow")!.points[1]!
+    expect(Math.hypot(x - 1, y)).toBeCloseTo(0.8, 11)
+    expect([ex - x, ey - y]).toEqual([close(-y * 0.5), close((x - 1) * 0.5)])
+  }
+  expect(lab.at(90).result).toContain("(-0.8000, 0.0000)")
+})
+
+it("changes the sign of the holding torque across the shoulder height", () => {
+  const { at } = arms["arm-statics"]
+  for (const [a, value] of [
+    [-90, "1.6000"],
+    [0, "0.0000"],
+    [90, "-1.6000"],
+  ] as const) {
+    const pose = at(a)
+    expect(pose.result).toContain("J1 " + value + " N·m · J2 " + value + " N·m")
+    const [x, y] = pose.focus
+    expect(pose.strokes.find((s) => s.kind === "arrow")!.points[1]).toEqual([
+      x + 0.5,
+      y,
+      0,
+    ])
+  }
+})

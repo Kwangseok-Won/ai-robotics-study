@@ -67,6 +67,10 @@ const rebuilt: Record<string, { widgets: string[]; figures: string[] }> = {
     widgets: ["TruckLab", "ForcePairs", "SpringBalance"],
     figures: ["1", "2", "3", "4.1", "6", "7", "8"],
   },
+  "twist-jacobians.mdx": {
+    widgets: ["TwistJacobians", "AxisDependency"],
+    figures: ["5.1", "5.9"],
+  },
   "urdf.mdx": {
     widgets: ["UrdfLab", "UrdfTree", "Ur5Home"],
     figures: ["4.10", "4.11"],

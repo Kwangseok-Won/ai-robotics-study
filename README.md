@@ -36,6 +36,8 @@ Modern Robotics(Northwestern University)와 Deep Learning(deeplearningbook.org)�
 - 회전과 강체 운동의 행렬 지수(matrix exponential): `content/lessons/matrix-exponential.mdx`
 - 손끝에서 읽은 회전축과 지수 곱 공식(body form of PoE): `content/lessons/body-poe.mdx`
 - URDF 입문, 팔꿈치를 돌리면 카메라도 움직일까요? `content/lessons/urdf.mdx`
+- 손끝이 움직이는데 공간 트위스트의 선속도는 왜 0일까요? `content/lessons/twist-jacobians.mdx`
+- 펜으로 물체를 밀 때 모터가 버텨야 하는 토크 `content/lessons/arm-statics.mdx`
 - 로봇 비전(robot vision)과 카메라 기하: `content/lessons/robot-vision.mdx`
 - YOLO 객체 검출(object detection)과 로봇 팔의 역기구학(inverse kinematics): `content/lessons/yolo-robot-arm.mdx`
 - [행렬식과 그레이디언트](content/lessons/determinant-gradient.mdx)에서는 같은 점에서의 예측과 실제 변화, 2R 팔이 만들 수 있는 속도를 비교합니다.
