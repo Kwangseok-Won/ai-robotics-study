@@ -29,6 +29,34 @@ export function remarkLessonHeadings(options?: { toc: TocItem[] }) {
       if (old.length) properties.dataLegacyId = old.join(" ")
       if (depth === 2 || depth === 3) options?.toc.push({ depth, text, id })
     })
+    // Point to the actual instructions, without fetching the engine on load.
+    // Only top-level headings count: a solution can have its own subheadings.
+    const title = tree.children.findIndex(
+      (node) => node.type === "heading" && node.depth === 1
+    )
+    if (title < 0) return
+    let section: unknown
+    for (const node of tree.children.slice(title + 1)) {
+      if (node.type === "heading") section = node.data?.hProperties?.id
+      if (
+        node.type === "mdxJsxFlowElement" &&
+        (node.name === "MujocoExperiment" || node.name === "MujocoLab") &&
+        typeof section === "string"
+      ) {
+        tree.children.splice(title + 1, 0, {
+          type: "paragraph",
+          data: { hProperties: { className: ["mj-shortcut"] } },
+          children: [
+            {
+              type: "link",
+              url: "#" + section,
+              children: [{ type: "text", value: "MuJoCo 실습으로 이동" }],
+            },
+          ],
+        })
+        break
+      }
+    }
   }
 }
 

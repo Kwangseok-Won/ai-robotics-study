@@ -3,7 +3,14 @@
 import * as React from "react"
 import { ThemeProvider as NextThemesProvider, useTheme } from "next-themes"
 
-import { THEME_STORAGE_KEY, syncBrightnessAcrossTabs } from "@workspace/display"
+import {
+  THEME_STORAGE_KEY,
+  THEME_MODES,
+  THEME_NAMES,
+  applyPalette,
+  isThemeChoice,
+  syncBrightnessAcrossTabs,
+} from "@workspace/display"
 
 function ThemeProvider({
   children,
@@ -13,6 +20,8 @@ function ThemeProvider({
     <NextThemesProvider
       attribute="class"
       defaultTheme="system"
+      themes={THEME_NAMES}
+      value={THEME_MODES}
       enableSystem
       disableTransitionOnChange
       // Shared with the Docusaurus site (packages/display).
@@ -28,6 +37,10 @@ function ThemeProvider({
 
 /** Follow brightness changes made in other tabs of either site. */
 function BrightnessSync() {
+  const { theme } = useTheme()
+  React.useLayoutEffect(() => {
+    if (isThemeChoice(theme)) applyPalette(theme)
+  }, [theme])
   React.useEffect(() => syncBrightnessAcrossTabs(), [])
   return null
 }
@@ -66,7 +79,7 @@ function ThemeHotkey() {
         return
       }
 
-      setTheme(resolvedTheme === "dark" ? "light" : "dark")
+      setTheme(resolvedTheme === "light" ? "dark" : "light")
     }
 
     window.addEventListener("keydown", onKeyDown)

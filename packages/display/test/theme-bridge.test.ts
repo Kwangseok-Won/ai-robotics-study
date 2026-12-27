@@ -134,6 +134,19 @@ describe("bridgeThemeChoice", () => {
     ])
   })
 
+  it("preserves two different palettes using the same dark colour mode", () => {
+    browser.writeFromOtherTab(THEME_STORAGE_KEY, "black")
+    expect(browser.storage.getItem(THEME_STORAGE_KEY)).toBe("black")
+    expect(document.documentElement.dataset.palette).toBe("black")
+    browser.writeFromOtherTab(THEME_STORAGE_KEY, "cappuccin")
+    expect(slot.get()).toBe("dark")
+    expect(document.documentElement.dataset.palette).toBe("cappuccin")
+    expect(provider).toEqual(["dark"])
+    browser.writeFromOtherTab(THEME_STORAGE_KEY, "system")
+    expect(slot.get()).toBeNull()
+    expect(document.documentElement.dataset.palette).toBeUndefined()
+  })
+
   it("ignores other keys", () => {
     browser.writeFromOtherTab("unrelated", "dark")
     expect(slot.get()).toBeNull()

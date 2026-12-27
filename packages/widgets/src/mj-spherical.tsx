@@ -4,6 +4,7 @@ import { useMemo, useState } from "react"
 import type { MainModule } from "@mujoco/mujoco"
 import type { Vec2, Vec3 } from "@workspace/kinematics"
 import { LessonData } from "./lesson-data"
+import { SlideRelease } from "./mj-slide-release"
 import { useMjModel } from "./mj-shared"
 import { polarSweep, xml, type Reading } from "./mj-spherical-model"
 import { formatValue } from "./sample-data"
@@ -235,6 +236,7 @@ export default function Spherical({ mj }: { mj: MainModule }) {
         step={phi}
         onSeek={setPhi}
       />
+      <SlideRelease mj={mj} rail="inclined" />
     </>
   )
 }

@@ -187,3 +187,11 @@
   position: absolute;
   scroll-margin-top: inherit;
 }
+
+:root[data-palette="cappuccin"] .lesson {
+  --tw-prose-body: var(--foreground);
+  --tw-prose-links: var(--primary);
+  --tw-prose-headings: var(--foreground);
+  --tw-prose-bold: var(--foreground);
+  --tw-prose-code: var(--primary);
+}

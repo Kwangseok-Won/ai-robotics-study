@@ -1,7 +1,8 @@
 "use client"
 import { useMemo } from "react"
 import type { MainModule } from "@mujoco/mujoco"
-import { railSweep, railXml } from "./mj-rotating-frames-model"
+import { MotionComparison } from "./mj-motion-comparison"
+import { railRun, railSweep, railXml } from "./mj-rotating-frames-model"
 import { useMjModel, usePlayback } from "./mj-shared"
 import { LessonData } from "./lesson-data"
 import { svgNum, svgPoints } from "./svg-number"
@@ -12,12 +13,20 @@ const y = (a: number) => svgNum(99 - 28 * a)
 export default function RailSensors({ mj }: { mj: MainModule }) {
   const sim = useMjModel(mj, railXml)
   const frames = useMemo(() => (sim ? railSweep(mj, sim) : []), [mj, sim])
+  const runs = useMemo(
+    () =>
+      sim && {
+        driven: railRun(mj, sim, true),
+        free: railRun(mj, sim, false),
+      },
+    [mj, sim]
+  )
   const { step, setStep, controls } = usePlayback(
     Math.max(0, frames.length - 1),
     0.35
   )
   const frame = frames[step]
-  if (!frame) return null
+  if (!frame || !runs) return null
   const { speed, vx, vy, ax, ay } = frame
   const label = `속도 (${vx.toFixed(3)}, ${vy.toFixed(2)}) m/s · 가속도 가로 ${ax.toFixed(2)} m/s² · 세로 ${ay.toFixed(2)} m/s²`
   return (
@@ -92,6 +101,17 @@ export default function RailSensors({ mj }: { mj: MainModule }) {
         rows={frames.map((f) => [f.speed, f.vx, f.vy, f.ax, f.ay])}
         step={step}
         onSeek={setStep}
+      />
+      <MotionComparison
+        title="시간에 따른 슬라이더의 움직임"
+        question="모터가 안쪽으로 당기는 힘을 끄면 어떻게 될까요?"
+        runs={[
+          ["속도 유지", runs.driven],
+          ["자유 이동", runs.free],
+        ]}
+        describe={(f) =>
+          `반지름 ${f.radius.toFixed(2)} m · 상대 속도 ${f.speed.toFixed(2)} m/s · 모터 힘 ${f.force.toFixed(2)} N`
+        }
       />
     </>
   )

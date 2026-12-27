@@ -130,6 +130,8 @@ MuJoCo의 거리 센서(`rangefinder`) 다섯 개를 같은 위치에 놓고 방
 
 <MujocoExperiment lesson="rviz-gazebo" />
 
+**시간에 따른 운동 보기**를 열고 **재생**을 누르세요. 로봇 중심은 $x=1$ m에서 초당 2 m씩 전진합니다. MuJoCo가 다섯 방향으로 광선을 쏘아 벽에 닿은 점을 찾습니다. 1초 동안 정면 거리는 2.75 m에서 0.75 m로 줄어듭니다. 주황색 다섯 점은 벽 위에 그대로 모여 있을까요? 벽까지 가까워질수록 같은 각도 차이가 더 짧은 간격으로 나타납니다.
+
 ## PC에서 Gazebo와 RViz 실행하기
 
 같은 리눅스 환경에 [ROS 2 Lyrical과 Gazebo Jetty](https://gazebosim.org/docs/jetty/ros_installation/), [ros_gz_bridge](https://docs.ros.org/en/lyrical/p/ros_gz_bridge/), [tf2_ros](https://docs.ros.org/en/lyrical/p/tf2_ros/doc/cli_tools.html), [RViz2](https://docs.ros.org/en/lyrical/Developer-Tools/Visualization/RViz/RViz-User-Guide/RViz-User-Guide.html)가 필요합니다. Windows에서는 GUI 창과 3D 렌더링이 가능한 WSL 환경을 사용하세요. [wall.sdf](https://github.com/Kwangseok-Won/ai-robotics-study/blob/main/tools/rviz-gazebo/wall.sdf)와 [scan.rviz](https://github.com/Kwangseok-Won/ai-robotics-study/blob/main/tools/rviz-gazebo/scan.rviz)를 같은 폴더에 둡니다. [준비 상태 확인과 문제 해결](https://github.com/Kwangseok-Won/ai-robotics-study/tree/main/tools/rviz-gazebo)도 참고하세요.

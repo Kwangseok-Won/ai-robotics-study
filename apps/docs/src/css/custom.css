@@ -196,6 +196,53 @@
   );
 }
 
+/* Keep Infima's dark controls while selecting a distinct palette. */
+:root[data-palette="black"] {
+  --brightness: var(--brightness-black, 1);
+  --ifm-background-color: #000;
+  --ifm-background-surface-color: oklch(calc(0.16 * var(--surface-scale)) 0 0);
+  --ifm-color-emphasis-100: oklch(calc(0.18 * var(--surface-scale)) 0 0);
+  --ifm-color-emphasis-200: oklch(calc(0.26 * var(--surface-scale)) 0 0);
+}
+:root[data-palette="cappuccin"] {
+  --brightness: var(--brightness-cappuccin, 1);
+  --text-shift: calc(0.08 * var(--brightness) - 0.08);
+  --surface-scale: calc(0.5 + 0.5 * var(--brightness));
+  --ifm-background-color: oklch(calc(0.243 * var(--surface-scale)) 0.031 284);
+  --ifm-background-surface-color: oklch(
+    calc(0.216 * var(--surface-scale)) 0.025 284
+  );
+  --ifm-color-primary: oklch(calc(0.786 + var(--text-shift)) 0.11 304);
+  --ifm-color-primary-light: #b4befe;
+  --ifm-color-primary-dark: #b58ce2;
+  --ifm-color-emphasis-100: oklch(calc(0.275 * var(--surface-scale)) 0.035 282);
+  --ifm-color-emphasis-200: oklch(calc(0.326 * var(--surface-scale)) 0.035 282);
+  --ifm-color-emphasis-300: oklch(calc(0.412 * var(--surface-scale)) 0.037 278);
+  --ifm-color-emphasis-900: oklch(calc(0.878 + var(--text-shift)) 0.037 271);
+  --ifm-color-emphasis-1000: oklch(calc(0.878 + var(--text-shift)) 0.037 271);
+  --ifm-font-color-base: var(--ifm-color-emphasis-900);
+  --ifm-heading-color: var(--ifm-color-emphasis-900);
+  --ifm-menu-color-active: var(--ifm-color-primary);
+  --ifm-link-color: var(--ifm-color-primary);
+}
+
+/* Make room for the two touch targets without hiding the settings button. */
+@media (max-width: 600px) {
+  .navbar {
+    --ifm-navbar-padding-horizontal: 0.5rem;
+  }
+  .navbar__items:not(.navbar__items--right),
+  .navbar__brand {
+    min-width: 0;
+  }
+  .navbar__brand {
+    margin-right: 0;
+  }
+  .navbar__title {
+    font-size: 0.9rem;
+  }
+}
+
 /* Korean line breaking: break between words, never inside a word. */
 .markdown,
 .table-of-contents,
@@ -254,4 +301,12 @@ mjx-container:not([display]) > svg {
 .legacy-anchor {
   position: absolute;
   scroll-margin-top: inherit;
+}
+
+/* Docusaurus positions search over the last control at the mobile breakpoint.
+   Leave it next to the always-visible theme trigger in the navbar's flex row. */
+@media (max-width: 996px) {
+  .navbar__items--right > div:has([data-lesson-search]) {
+    position: static;
+  }
 }

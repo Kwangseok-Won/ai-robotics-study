@@ -122,11 +122,12 @@ function webPage(
   percent: number,
   other: "min" | "max" = "min"
 ): Page {
-  const dark = theme === "dark"
+  const dark = theme !== "light"
   const root = new Scope(
     cascade(
       declarationsFor(globals, ":root"),
       dark ? declarationsFor(globals, ".dark") : NONE,
+      declarationsFor(globals, `:root[data-palette="${theme}"]`),
       inlineStyle(theme, percent, other)
     )
   )
@@ -135,7 +136,8 @@ function webPage(
   const content = new Scope(
     cascade(
       declarationsFor(lessonCss, ".lesson"),
-      dark ? declarationsFor(lessonCss, ".dark .lesson") : NONE
+      dark ? declarationsFor(lessonCss, ".dark .lesson") : NONE,
+      declarationsFor(lessonCss, `:root[data-palette="${theme}"] .lesson`)
     ),
     root
   )
@@ -147,7 +149,7 @@ function docsPage(
   percent: number,
   other: "min" | "max" = "min"
 ): Page {
-  const dark = theme === "dark"
+  const dark = theme !== "light"
   // Infima sits in a cascade layer; custom.css does not, so it wins.
   const root = new Scope(
     cascade(
@@ -155,6 +157,7 @@ function docsPage(
       dark ? declarationsFor(infima, 'html[data-theme="dark"]') : NONE,
       declarationsFor(custom, ":root"),
       dark ? declarationsFor(custom, '[data-theme="dark"]') : NONE,
+      declarationsFor(custom, `:root[data-palette="${theme}"]`),
       inlineStyle(theme, percent, other)
     )
   )
@@ -416,7 +419,7 @@ function rootDeclarations(
 ): Map<string, string> {
   return cascade(
     declarationsFor(rules, ".root"),
-    theme === "dark" ? declarationsFor(rules, ...DARK_ROOT) : NONE
+    theme !== "light" ? declarationsFor(rules, ...DARK_ROOT) : NONE
   )
 }
 
@@ -639,7 +642,8 @@ const SHADCN_NEUTRAL = parseRules(`
 `)
 
 /** The colours apps/docs set itself before the brightness setting. */
-const DOCS_BEFORE: Record<ThemeName, Map<string, string>> = {
+const ORIGINAL = ["light", "dark"] as const
+const DOCS_BEFORE: Record<(typeof ORIGINAL)[number], Map<string, string>> = {
   light: new Map([["--ifm-color-primary", "#2563eb"]]),
   dark: new Map([["--ifm-color-primary", "#60a5fa"]]),
 }
@@ -657,7 +661,7 @@ function colorNames(declared: Map<string, string>, scope: Scope): string[] {
 }
 
 describe("at 100 % each theme keeps its original colours", () => {
-  it.each(THEME_NAMES)("web, %s", (theme) => {
+  it.each(ORIGINAL)("web, %s", (theme) => {
     const page = webPage(theme, 100)
     const canvas = theme === "light" ? WHITE : DARK_CANVAS
     const before = new Scope(
@@ -694,7 +698,7 @@ describe("at 100 % each theme keeps its original colours", () => {
     expect(mismatches).toEqual([])
   })
 
-  it.each(THEME_NAMES)("docs, %s", (theme) => {
+  it.each(ORIGINAL)("docs, %s", (theme) => {
     const page = docsPage(theme, 100)
     const canvas = theme === "light" ? WHITE : DARK_CANVAS
     const before = new Scope(
