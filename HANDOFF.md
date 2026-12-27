@@ -2,6 +2,11 @@
 
 마지막 갱신: 2026-12-27 KST. 작업자: Codex 클라우드 세션.
 
+## 좌표 변환 응용과 기계 동역학
+
+- [점검표](tools/lessons/concepts/applied-frames.md)에 기존 수업 72편과 새 수업 3편, 안내, 용어집, 참고 자료를 기록했습니다. 기존 수업 67편에 응용 수업 문단 링크 102개와 동역학 수업 문단 링크 75개를 추가했습니다.
+- [기계공학과 동역학](content/lessons/engineering-dynamics.mdx)에서 미끄럼 전에 한쪽 받침이 뜨는지 확인합니다. [회전하는 레일](content/lessons/rotating-frames.mdx)은 속도와 가속도를, [뉴턴-오일러 계산](content/lessons/newton-euler.mdx)은 두 막대의 토크를 비교합니다. 세 MuJoCo 실습은 각 조건에서 순간값을 구합니다. 트럭 실습은 엔진이 계산한 합력과 모멘트에서 두 수직항력을 분리합니다.
+
 ## 좌표 변환을 사용하는 수업 점검
 
 - [점검표](tools/lessons/concepts/homogeneous-transforms.md)는 본문, 예제와 실습에서 어떤 좌표계를 사용했는지 구분합니다. 기존 수업 67편과 안내, 용어집, 참고 자료에서 출발했습니다. 링크의 방향과 교재의 기호를 확인하며 DH 파라미터, 손과 카메라의 보정, TF, 트위스트와 렌치의 수반 표현, 평면 호모그래피와 닮음 변환을 별도 수업으로 연결합니다.

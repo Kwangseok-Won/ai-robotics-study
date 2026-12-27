@@ -29,7 +29,7 @@ description: 25 cm 앞의 목표에 다가가는 네 가지 힘 계획을 비교
 
 ## 한 칸씩 계산해서 순위가 바뀌는 지점 찾기
 
-[Modern Robotics 8.5절 298쪽 식 (8.81)](https://hades.mech.northwestern.edu/images/7/7f/MR.pdf#page=316)과 [공식 영상](https://modernrobotics.northwestern.edu/nu-gm-book-resource/8-5-forward-dynamics-of-open-chains/)은 현재 상태와 가한 힘으로 가속도를 구하는 **순동역학**을 설명합니다. 여기서는 직선으로 움직이는 [joint](/lessons/machine-basics#joints) 하나뿐입니다. 가속도는 힘을 질량으로 나눈 $u_k/m$입니다. 한 칸 동안 이 힘을 유지하면 물체의 [연립 미분방정식](/lessons/differential-equations#systems)은 $\dot x=v$, $\dot v=u_k/m$입니다. joint가 둘인 팔의 식은 [라그랑주 역학 수업](/lessons/lagrangian-mechanics)에서 세웁니다.
+[Modern Robotics 8.5절 298쪽 식 (8.81)](https://hades.mech.northwestern.edu/images/7/7f/MR.pdf#page=316)과 [공식 영상](https://modernrobotics.northwestern.edu/nu-gm-book-resource/8-5-forward-dynamics-of-open-chains/)은 현재 상태와 가한 힘으로 가속도를 구하는 [**순동역학**](/lessons/engineering-dynamics#forward-inverse)을 설명합니다. 여기서는 직선으로 움직이는 [joint](/lessons/machine-basics#joints) 하나뿐입니다. 가속도는 힘을 질량으로 나눈 $u_k/m$입니다. 한 칸 동안 이 힘을 유지하면 물체의 [연립 미분방정식](/lessons/differential-equations#systems)은 $\dot x=v$, $\dot v=u_k/m$입니다. joint가 둘인 팔의 식은 [라그랑주 역학 수업](/lessons/lagrangian-mechanics)에서 세웁니다.
 
 [교재 299쪽](https://hades.mech.northwestern.edu/images/7/7f/MR.pdf#page=317)의 [오일러 방법](/lessons/differential-equations#euler)은 현재 속도로 위치를 계산합니다. 이번에는 MuJoCo의 [반암시적 오일러](/lessons/hamiltonian-mechanics#order-of-two-lines) 방법을 씁니다. [두 적분법의 차이](/lessons/differential-equations#numerical-methods)는 어느 속도로 위치를 옮기느냐입니다. 이번에는 **새 속도**를 먼저 구한 뒤 그 속도로 위치를 계산합니다. 오래 계산하면 두 방법의 에너지가 어떻게 달라지는지 [해밀턴 역학 수업](/lessons/hamiltonian-mechanics)에서 비교합니다.
 
@@ -40,7 +40,7 @@ x_{k+1}&=x_k+\Delta t\,v_{k+1}.
 \end{aligned}
 $$
 
-**식 읽기** 힘 $u_k$를 질량 $m$으로 나눠 가속도를 구합니다. [시간 간격](/lessons/control-basics#state)만큼 속도를 먼저 갱신한 뒤 새 속도로 위치를 갱신합니다.
+**식 읽기** 힘 $u_k$를 질량 $m$으로 나눠 가속도를 구합니다. [시간 간격](/lessons/control-basics#state)만큼 속도를 먼저 갱신한 뒤 새 속도로 위치를 갱신합니다. [여러 joint를 가진 로봇의 순동역학](/lessons/newton-euler#forward-dynamics)에서는 이 나눗셈 대신 관성행렬이 들어간 연립방정식을 풉니다.
 
 처음에는 $x_0=v_0=0$입니다. A와 B 모두 첫 힘이 1 N이므로 $v_1=0.2$ m/s, $x_1=0.2\times0.2=0.04$ m입니다. 실제로 일정한 힘을 연속해서 가한 정확한 해는 첫 0.2초에 0.02 m입니다. 실습에서는 두 계산법의 차이가 보이도록 시간 간격을 크게 잡았습니다.
 

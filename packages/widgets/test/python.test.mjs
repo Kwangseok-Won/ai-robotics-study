@@ -355,6 +355,24 @@ it.each([
     "Marker = 2.0000 -1.0000 1.0000",
     "Marker = 3.0000 -1.0000 0.0000",
   ],
+  [
+    "engineering-dynamics",
+    "height = 0.3",
+    "Limit = 2.50 m/s^2",
+    "Limit = 3.00 m/s^2",
+  ],
+  [
+    "newton-euler",
+    "degrees = 90",
+    "Torques = 13.00 4.50 Nm",
+    "Torques = 7.00 3.00 Nm",
+  ],
+  [
+    "rotating-frames",
+    "speed = -1.0",
+    "Acceleration = -2.00 2.00 m/s^2",
+    "Acceleration = -2.00 -2.00 m/s^2",
+  ],
   ["adjoint", "rate = 1.0", "Power = 4.0 4.0 W", "Power = 2.0 2.0 W"],
   [
     "projective-transforms",

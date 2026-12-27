@@ -33,6 +33,13 @@ export const experiments = {
   "ml-basics": () => import("./mj-ml-basics"),
   autoware: () => import("./mj-car"),
   "modern-robotics-course": () => import("./mj-px100"),
+  "engineering-dynamics": async () => ({
+    default: (await import("./mj-dynamics")).TruckSweep,
+  }),
+  "newton-euler": async () => ({
+    default: (await import("./mj-dynamics")).ElbowSweep,
+  }),
+  "rotating-frames": () => import("./mj-rotating-frames"),
   adjoint: () => import("./mj-adjoint"),
   "denavit-hartenberg": () => import("./mj-dh"),
   "hand-eye-calibration": () => import("./mj-hand-eye"),

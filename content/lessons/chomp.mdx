@@ -364,9 +364,9 @@ J^\top\begin{bmatrix}0\\-1\end{bmatrix}
 =\begin{bmatrix}1\\1\end{bmatrix}
 $$
 
-**식 읽기** 각 열을 아래쪽 힘과 내적하면 해당 joint가 받는 [토크](/lessons/machine-basics#lever-arm)를 얻습니다. 두 열의 세로 성분이 모두 −1이어서 같은 값이 나옵니다.
+**식 읽기** 각 열을 아래쪽 힘과 내적하면 해당 joint가 받는 [토크](/lessons/machine-basics#lever-arm)를 얻습니다. 두 열의 세로 성분이 모두 −1이어서 같은 값이 나옵니다. 아래로 미는 힘이 지나는 직선은 $x=-1$입니다. 두 joint의 $x$좌표가 모두 0이므로 [힘의 모멘트](/lessons/adjoint#wrench)를 구할 때 쓰는 수직 거리가 같습니다.
 
-두 joint를 시계 반대 방향으로 똑같이 밀라는 뜻입니다. 팔 위에 점을 여러 개 정해 점마다 이 계산을 하고 모두 더합니다. [Modern Robotics 391쪽](https://hades.mech.northwestern.edu/images/7/7f/MR.pdf#page=409)이 포텐셜 필드에서 쓰는 방법과 같습니다. 거리를 작업공간에서 재므로 [C-Space 장애물](/lessons/configuration-space-topology#c-space-obstacles)의 모양을 몰라도 됩니다. [전치](/lessons/linear-basics#quadratic-form)를 곱하는 이유는 [자코비안 수업](/lessons/determinant-gradient#joint-torques)에 있습니다.
+두 joint를 시계 반대 방향으로 똑같이 밀라는 뜻입니다. [일률로 검산](/lessons/adjoint#power-check)해 보세요. 두 joint를 동시에 1 rad/s로 돌리면 손끝의 세로 속도는 $-2$입니다. 힘과 속도의 내적은 $(-1)\times(-2)=2$이고 두 joint 쪽에서도 $1+1=2$입니다. 팔 위에 점을 여러 개 정해 점마다 이 계산을 하고 모두 더합니다. [Modern Robotics 391쪽](https://hades.mech.northwestern.edu/images/7/7f/MR.pdf#page=409)이 포텐셜 필드에서 쓰는 방법과 같습니다. 거리를 작업공간에서 재므로 [C-Space 장애물](/lessons/configuration-space-topology#c-space-obstacles)의 모양을 몰라도 됩니다. [전치](/lessons/linear-basics#quadratic-form)를 곱하는 이유는 [자코비안 수업](/lessons/determinant-gradient#joint-torques)에 있습니다.
 
 ## Babylon.js와 React Three Rapier로 비교하기
 
@@ -390,7 +390,7 @@ $$
 
 <MujocoExperiment lesson="chomp" />
 
-그림의 주황색 점선은 End-effector가 지나야 할 길이고 파란 선은 실제로 지나간 길입니다. 파란 선이 안쪽으로 들어옵니다. 모터는 명령한 각도와 지금 각도의 차이가 있어야 힘을 내므로 팔은 명령보다 늦습니다. 1초에 움직일 때는 24.0°까지, 4초에 움직일 때는 6.0°까지 뒤처집니다.
+주황색 점선은 각 순간의 목표 각도로 [두 링크를 차례로 이어서](/lessons/denavit-hartenberg#dh-chain) 구한 End-effector의 경로입니다. 파란 선은 [모터 토크로 팔의 가속도를 계산](/lessons/newton-euler#forward-dynamics)하고 속도와 위치를 갱신한 실제 경로입니다. 파란 선이 안쪽으로 들어옵니다. 모터는 명령한 각도와 지금 각도의 차이가 있어야 힘을 내므로 팔은 명령보다 늦습니다. 1초에 움직일 때는 24.0°까지, 4초에 움직일 때는 6.0°까지 뒤처집니다.
 
 다섯 번 고친 경로에서 어깨 joint는 120°에서 88.6°까지 갔다가 120°로 되돌아와야 합니다. 1초에 움직이면 팔이 88.6°에 닿기 전에 명령이 먼저 되돌아갑니다. 뒤따르던 어깨는 91.8°에서 방향을 바꿉니다. 이렇게 경로의 굽은 곳을 질러가서 기둥에 닿습니다. 4초에 움직이면 89.0°까지 갑니다.
 

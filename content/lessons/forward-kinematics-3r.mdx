@@ -18,7 +18,7 @@ description: Modern Robotics 4장 도입부의 평면 3R 로봇 팔을 삼각함
 
 ## 정기구학이란
 
-기구학(kinematics)은 물체의 움직임을 기하학적으로 기술하는 분야입니다.
+기구학(kinematics)은 [물체의 움직임을 기하학적으로 기술하는](/lessons/engineering-dynamics#forward-inverse) 분야입니다.
 움직임을 일으키는 [힘](/lessons/physics-basics#net-force)은 따지지 않습니다.
 힘이 움직임에 주는 영향은 [동역학(dynamics)](/lessons/lagrangian-mechanics)에서 다룹니다.
 영문 위키백과의 [Kinematics](https://en.wikipedia.org/wiki/Kinematics) 문서는 로봇 팔처럼 여러 부품이 joint로 이어진 시스템의 움직임을 기술하는 데도 기구학을 쓴다고 설명합니다.
@@ -178,7 +178,7 @@ $T_{34}$는 마지막 링크를 따라 $L_3$만큼 이동하는 상수 행렬입
 
 위키백과의 Forward kinematics 문서도 직렬 로봇의 정기구학을 joint와 링크의 변환을 차례로 곱한 식으로 씁니다.
 링크 좌표계를 붙이는 규칙으로는 Denavit-Hartenberg 규칙이 널리 쓰입니다.
-[DH 파라미터](/lessons/denavit-hartenberg#dh-parameters)는 축 두 개의 기울기와 간격, 다음 축을 따른 이동량과 회전각입니다. [교재 부록 C](https://hades.mech.northwestern.edu/images/7/7f/MR.pdf#page=603)(585쪽)에서 다룹니다.
+[DH 파라미터](/lessons/denavit-hartenberg#dh-parameters)는 축 두 개의 기울기와 간격, 다음 축을 따른 이동량과 회전각입니다. [교재 부록 C](https://hades.mech.northwestern.edu/images/7/7f/MR.pdf#page=603)(585쪽)에서 다룹니다. [한 행을 행렬로 바꾸는 순서](/lessons/denavit-hartenberg#dh-matrix)와 [표를 적는 규칙](/lessons/denavit-hartenberg#dh-conventions)을 함께 확인하세요.
 
 평면 운동만 다룰 때는 [마지막 행이 $(0,0,1)$인 3×3 행렬](/lessons/homogeneous-transforms#extra-row)로도 충분합니다.
 위키백과의 Kinematics 문서는 평면의 회전과 평행이동을 다음 행렬로 씁니다.
@@ -227,7 +227,7 @@ $$
 \mathcal{S}_3 = (0, 0, 1, 0, -(L_1+L_2), 0)
 $$
 
-**식 읽기** 각 묶음의 다섯째 수에 주목하세요. 홈 자세에서 회전축이 원점에서 오른쪽으로 멀어질수록 그 수는 더 큰 음수가 됩니다.
+**식 읽기** 각 묶음의 다섯째 수에 주목하세요. 홈 자세에서 회전축이 원점에서 오른쪽으로 멀어질수록 그 수는 더 큰 음수가 됩니다. 축에서 멀어질수록 [회전 때문에 생기는 속도](/lessons/adjoint#two-origins)가 커지기 때문입니다.
 
 joint $i$의 축 위의 한 점을 $q_i$라고 하면 $v_i = -\omega_i \times q_i$입니다.
 $q_i$는 베이스 원점에서 그 점까지의 벡터입니다. $\times$는 두 벡터의 [외적](/lessons/friction-cone#forces-and-wrenches)(cross product)이고 앞의 빼기 부호는 결과의 방향을 뒤집습니다.
@@ -305,7 +305,7 @@ $M$ 자리에 $g_{st}(0)$을, 스크류 축 $\mathcal{S}_i$ 자리에 [트위스
 2. **1초 진행**을 네 번 더 누르세요. 현재 위치가 위 표의 목표 위치 $(1.4595, 1.3763)$ m에 얼마나 가까워졌는지 **남은 거리**를 읽어 보세요.
 3. **표와 그래프로 살펴보기**에서 **전체 101행 보기**를 누르세요. 1.00초 행을 고르면 팔이 그때의 자세로 돌아갑니다. 이때 End-effector의 위치 $(1.2947, 1.5308)$ m와 목표 위치를 비교하세요. 표를 옆으로 밀어 세 joint의 각도도 확인하세요.
 
-정기구학에는 매 순간의 각도를 넣습니다. MuJoCo는 모터 토크로 각가속도를 구한 뒤 [각속도와 각도를 함께 갱신](/lessons/differential-equations#systems)합니다. 목표가 같아도 움직이는 동안에는 각도가 달라집니다. [MuJoCo 수업](/lessons/mujoco-wasm)에서 각도가 바뀌는 과정과 [토크](/lessons/machine-basics#lever-arm)를 살펴봅니다.
+정기구학에는 매 순간의 각도를 넣습니다. MuJoCo는 [모터 토크로 각가속도를 구한 뒤](/lessons/newton-euler#forward-dynamics) [각속도와 각도를 함께 갱신](/lessons/differential-equations#systems)합니다. 목표가 같아도 움직이는 동안에는 각도가 달라집니다. [MuJoCo 수업](/lessons/mujoco-wasm)에서 각도가 바뀌는 과정과 [토크](/lessons/machine-basics#lever-arm)를 살펴봅니다.
 
 ## Babylon.js와 React Three Rapier로 비교하기
 
@@ -491,7 +491,7 @@ Octave 출력의 $x$, $y$와 같습니다.
 - 영문 위키백과의 [Robotics](https://en.wikipedia.org/wiki/Robotics): 로봇의 설계 요소, 응용 분야, 연구 분야를 개관합니다. Research 절은 정기구학을 joint를 손으로 조종해 End-effector를 움직이는 일(manual control of joints)로 설명하고, 동역학을 자연의 힘(natural forces)의 효과로 설명합니다. 교재의 정의와 다르므로 이 수업은 교재를 따릅니다. 정기구학은 joint 좌표로 End-effector 좌표계의 위치와 방향을 구하는 계산이고(137쪽), 동역학은 움직임을 일으키는 힘과 토크까지 따집니다([교재 6쪽](https://hades.mech.northwestern.edu/images/7/7f/MR.pdf#page=24)).
 - MIT 8.286 The Early Universe의 [2018년 가을 강의 노트](https://web.mit.edu/8.286/www/lecn18/) 2와 3: 팽창하는 우주를 노트 2는 기구학으로, 노트 3은 중력(gravity)이 정하는 동역학으로 다룹니다. 노트 2는 움직임을 배율(scale factor) $a(t)$ 하나로 기술하고(14쪽), 노트 3은 그 움직임을 정하는 힘을 다룹니다. 교재도 기구학(4\~6장)을 먼저 다루고 동역학(8장)을 뒤에서 다룹니다.
 
-카메라로 물체의 자세를 알아내는 컴퓨터 비전(computer vision)도 [카메라와 물체 좌표계를 잇는 동차변환행렬](/lessons/homogeneous-transforms#quiz)을 씁니다.
+카메라로 물체의 자세를 알아내는 컴퓨터 비전(computer vision)도 [카메라와 물체 좌표계를 잇는 동차변환행렬](/lessons/homogeneous-transforms#quiz)을 씁니다. 손끝에 카메라를 고정했다면 [카메라가 움직인 양과 손끝이 움직인 양](/lessons/hand-eye-calibration#hand-motion)을 연결할 수 있습니다.
 로봇 비전(robot vision)은 [수업 3](/lessons/robot-vision)에서 다룹니다.
 미리 읽으려면 아래 문서를 봅니다.
 

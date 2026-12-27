@@ -63,6 +63,9 @@
   {
     "label": "운동과 역학",
     "lessons": {
+      "engineering-dynamics": "기계공학 · 뉴턴 법칙 · 자유물체도 · 전도와 미끄럼 · 진동",
+      "rotating-frames": "상대 운동 · 수송 정리 · 구심 가속도 · 코리올리 가속도",
+      "newton-euler": "순동역학 · 역동역학 · 가속도와 렌치 · 질량행렬",
       "lagrangian-mechanics": "운동에너지 · 위치에너지 · 토크",
       "hamiltonian-mechanics": "운동량 · 에너지 보존 · 수치 적분",
       "vibration": "고유진동수 · 진동 모드",

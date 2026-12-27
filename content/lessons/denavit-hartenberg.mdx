@@ -8,7 +8,7 @@ description: 두 joint 사이의 거리와 축 방향을 네 값으로 적습니
 
 로봇 팔의 설명서에 $90^\circ$, 2 cm, 1 cm, $90^\circ$가 한 줄에 적혀 있습니다. 두 각 중 어느 쪽을 바꾸면 모터가 돌아갈까요? 1 cm를 움직이면 위로 갈까요?
 
-이 네 수는 **DH 파라미터**(Denavit-Hartenberg parameters)입니다. 이웃한 두 [joint](/lessons/machine-basics#joints)에 좌표계를 붙이고 두 좌표계 사이의 [동차변환행렬](/lessons/homogeneous-transforms#se3)을 만드는 재료입니다. 이 수업은 [Modern Robotics 부록 C의 2017년 5월 공개본](https://hades.mech.northwestern.edu/images/7/7f/MR.pdf#page=603)을 따릅니다. 숫자와 표식은 수업용으로 정했습니다.
+이 네 수는 **DH 파라미터**(Denavit-Hartenberg parameters)입니다. 이웃한 두 [joint](/lessons/machine-basics#joints)에 좌표계를 붙이고 두 좌표계 사이의 [동차변환행렬](/lessons/homogeneous-transforms#se3)을 만드는 재료입니다. 이 수업은 [Modern Robotics 부록 C의 2017년 5월 공개본](https://hades.mech.northwestern.edu/images/7/7f/MR.pdf#page=603)을 따릅니다. 숫자와 표식은 수업용으로 정했습니다. 움직이는 joint를 사이에 둔 두 좌표계의 관계는 [시각에 따라 바뀌는 변환](/lessons/tf-frames#tf-static)입니다.
 
 ## 두 joint 사이에서 네 값을 읽는 법
 
@@ -122,7 +122,7 @@ $$
 
 예를 들어 $a=2$ cm, $\phi=90^\circ$이고 나머지가 0이면 $D_x(2)R_z(90^\circ)$의 원점은 $(2,0,0)$입니다. 같은 숫자를 순서만 바꾼 $R_z(90^\circ)D_x(2)$에 넣으면 $(0,2,0)$이 됩니다. [회전과 이동의 순서 실습](/lessons/homogeneous-transforms#order)으로 차이를 확인하세요. 같은 팔을 다른 규칙으로 옮길 때는 각 좌표계부터 다시 정합니다.
 
-**교재를 읽을 때** [저자 정오표 부록 C](https://hades.mech.northwestern.edu/index.php/Modern_Robotics_Errata,_First_Edition_Version_1#Appendix_C)에 따라 식 (C.5)의 $\phi_{i-1}$을 $\phi_i$로 고쳐 읽습니다. 지금 움직이는 joint의 각입니다. [교재 595쪽과 596쪽](https://hades.mech.northwestern.edu/images/7/7f/MR.pdf#page=613)은 거의 평행한 두 축의 방향이 조금만 바뀌어도 두 축에 모두 수직인 선분의 위치가 크게 달라질 수 있다고 설명합니다. [지수 곱 공식 영상](https://youtu.be/hE_Duih_7JE)에서는 영 자세와 회전축들로 같은 정기구학 문제를 풉니다. 이때 각 축의 운동을 공통 기준으로 바꾸는 방법이 [트위스트의 좌표 변환](/lessons/adjoint#twist)입니다.
+**교재를 읽을 때** [저자 정오표 부록 C](https://hades.mech.northwestern.edu/index.php/Modern_Robotics_Errata,_First_Edition_Version_1#Appendix_C)에 따라 식 (C.5)의 $\phi_{i-1}$을 $\phi_i$로 고쳐 읽습니다. 지금 움직이는 joint의 각입니다. [교재 595쪽과 596쪽](https://hades.mech.northwestern.edu/images/7/7f/MR.pdf#page=613)은 거의 평행한 두 축의 방향이 조금만 바뀌어도 두 축에 모두 수직인 선분의 위치가 크게 달라질 수 있다고 설명합니다. [지수 곱 공식 영상](https://youtu.be/hE_Duih_7JE)에서는 영 자세와 회전축들로 같은 정기구학 문제를 풉니다. 이때 각 축의 운동을 공통 기준으로 바꾸는 방법이 [트위스트의 좌표 변환](/lessons/adjoint#twist)입니다. [뉴턴·오일러 방법의 바깥쪽 계산](/lessons/newton-euler#outward)은 이웃한 링크의 좌표와 joint 속도, 가속도를 함께 사용합니다.
 
 ## 수식과 기호 읽기
 

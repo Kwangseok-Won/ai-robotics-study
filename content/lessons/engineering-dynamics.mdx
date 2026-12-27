@@ -1,0 +1,253 @@
+---
+title: 기계공학과 동역학 입문, 탁자를 실은 트럭은 얼마나 빨리 출발해도 될까요?
+sidebar_position: 75
+description: 뉴턴의 세 법칙에서 출발해 자유물체도를 그립니다. 탁자가 미끄러지는 한계와 기울어지는 한계를 비교하고 로봇의 선회와 진동까지 계산합니다.
+---
+
+# 기계공학과 동역학 입문, 탁자를 실은 트럭은 얼마나 빨리 출발해도 될까요?
+
+트럭에 탁자를 얹고 왼쪽으로 출발합니다. 기사가 가속 페달을 더 밟으면 탁자는 바닥에서 미끄러질까요? 한쪽 다리가 먼저 들릴까요? **마찰력이 충분해도 넘어질 수 있습니다.** 이 수업에서는 두 다리에 걸리는 힘을 따로 구해 그 이유를 찾습니다.
+
+## 기계공학에서 운동을 공부하는 이유
+
+[기계공학(mechanical engineering)](https://en.wikipedia.org/wiki/Mechanical_engineering)에서는 기계를 설계하고 해석하고 제작한 뒤 실제로 운용합니다. 운반 로봇을 만든다면 모터의 크기, 프레임의 강도, 배터리와 모터의 발열, 짐을 싣고도 안전한 출발 명령을 함께 검토합니다. [동역학(dynamics)](<https://en.wikipedia.org/wiki/Dynamics_(mechanics)>)은 그중에서 **힘과 운동이 어떻게 연결되는가**를 다룹니다.
+
+언제나 서 있는 탁자라면 무게와 두 받침의 힘이 균형을 이루는 정역학(statics) 문제입니다. 출발할 때는 바닥이 탁자를 옆으로 밀어야 합니다. 그 힘이 어디에 작용하는지에 따라 두 다리의 부담이 달라집니다. 트럭의 왼쪽을 앞이라고 정하고, 이번에는 도로에 서 있는 관찰자가 봅니다.
+
+## 기구학과 순동역학, 역동역학
+
+[공학 입문 EGR 1010의 14.11.2절](https://eng.libretexts.org/Bookshelves/Introductory_Engineering/EGR_1010%3A_Introduction_to_Engineering_for_Engineers_and_Scientists/14%3A_Fundamentals_of_Engineering/14.11%3A_Mechanics/14.11.02%3A_Dynamics)은 동역학을 기구학(kinematics)과 힘을 고려하는 운동 해석(kinetics)으로 나눕니다. 로봇에서는 주어진 양에 따라 다음과 같이 질문을 고를 수 있습니다.
+
+| 이미 아는 값                                        | 구할 값                    | 계산                       |
+| --------------------------------------------------- | -------------------------- | -------------------------- |
+| 정지 상태에서 2초 동안 일정하게 2 m/s²로 가속       | 마지막 속력은 4 m/s        | 기구학                     |
+| 100 kg 탁자에 작용하는 수평 알짜힘이 왼쪽으로 200 N | 가속도는 왼쪽으로 2 m/s²   | 순동역학(forward dynamics) |
+| 질량 100 kg과 목표 가속도 2 m/s²                    | 필요한 수평 알짜힘은 200 N | 역동역학(inverse dynamics) |
+
+로봇 팔의 [정기구학](/lessons/denavit-hartenberg#dh-chain)은 각도로 손끝 **위치**를 구합니다. 손끝까지 같은 경로로 움직여도 더 짧은 시간에 출발하려면 보통 모터 토크가 더 필요합니다. [두 모터의 역동역학](/lessons/newton-euler#recursive-inverse)에서는 같은 자세에 서로 다른 가속도를 지정해 봅니다.
+
+## 뉴턴의 세 법칙을 읽는 순서
+
+[OpenStax College Physics 2e 4장 도입](https://openstax.org/books/college-physics-2e/pages/4-introduction-to-dynamics-newtons-laws-of-motion)은 물 위로 튀어 오르는 돌고래의 사진에서 출발합니다. 물과 접촉하는 동안 돌고래는 물을 밀어 속도를 얻습니다. 공중에서는 공기 저항을 무시하면 지구가 당기는 힘 하나만 남습니다. 정점에서 세로 속도가 잠깐 0이 되는 순간에도 중력은 작용합니다.
+
+1. **관성의 법칙**을 씁니다. 관성계에서 알짜힘이 0이면 정지해 있던 물체는 그대로 있고, 움직이던 물체의 질량중심은 같은 속도로 직진합니다.
+2. **운동의 법칙**으로 [알짜힘](/lessons/physics-basics#net-force)을 가속도와 연결합니다. 질량이 일정한 경우 $1$ N은 $1$ kg에 $1$ m/s²의 가속도를 주는 힘입니다.
+3. **작용과 반작용**을 찾습니다. 줄이 손을 위로 당기면 손은 줄을 같은 크기로 아래로 당깁니다. 이 두 힘의 작용 대상은 서로 다릅니다.
+
+## 자유물체도에서 남길 화살표
+
+[Lumen의 줄을 타고 오르는 아이 예제](<https://phys.libretexts.org/Bookshelves/University_Physics/University_Physics_(Lumen)/01%3A_Model_1/1.02%3A_Dynamics>)에서 먼저 사람만 떼어 그리고 줄과 지구가 사람에게 가하는 힘을 표시합니다. 이를 **자유물체도**(free-body diagram)라고 합니다. 아래 첫 그림은 돌고래를 한 점으로 줄인 것이고, 둘째 그림은 줄과 사람을 따로 떼어 본 것입니다.
+
+<ForcePairs />
+
+위쪽을 양으로 정하고 30 kg인 사람이 위로 1 m/s²로 가속한다고 합시다. 계산을 쉽게 하려고 이 수업에서는 지표면 중력가속도의 크기 $g$를 10 m/s²로 둡니다. 필요한 줄의 장력 $T$를 구해 봅니다.
+
+$$
+\begin{aligned}
+T-mg &= ma\\
+T &=30(10+1)\\
+  &=330\ \mathrm N
+\end{aligned}
+$$
+
+**식 읽기** 사람에게 작용하는 두 힘은 위로 330 N, 아래로 300 N입니다. 그 차이 30 N이 사람을 위로 가속합니다. 사람이 줄에 가하는 330 N은 오른쪽 그림에 들어갑니다. 화살표 길이는 설명용입니다.
+
+[MIT 2.003SC 4주차](https://ocw.mit.edu/courses/2-003sc-engineering-dynamics-fall-2011/pages/free-body-diagrams-and-fictitious-forces/)는 자유물체도와 가속하는 좌표계의 관성력을 다룹니다. 엘리베이터 안에서 저울 위에 선 사람도 같은 방식으로 풉니다. 위 식의 $T$를 저울이 미는 힘 $N$으로 바꾸세요. 같은 질량이라도 위로 가속하면 330 N, 등속이면 300 N입니다. 엘리베이터 안에서 정지했다고 계산하려면 아래로 30 N의 관성력까지 넣어야 합니다. 아래에서는 계속 지면 기준을 사용합니다.
+
+## 강체의 병진과 회전
+
+**강체**(rigid body)는 움직여도 내부 두 점 사이의 거리가 일정한 물체입니다. 도로에서 탁자가 통째로 이동하는 병진과, 한쪽이 들리며 도는 회전을 따로 살핍니다. [MIT 2.032 강의 노트 8강](https://ocw.mit.edu/courses/2-032-dynamics-fall-2004/pages/lecture-notes/) [1쪽부터 3쪽](https://ocw.mit.edu/courses/2-032-dynamics-fall-2004/2169caf3c80389065d40d2acb55c0b27_session_8.pdf#page=1)에서 질량중심을 $C$로 표시하고 선운동량과 각운동량을 각각 구합니다. 여기서는 탁자 그림에 맞춰 그 점을 $G$라고 하겠습니다.
+
+$$
+\begin{aligned}
+\mathbf P &= m\mathbf v_G\\
+\sum \mathbf F &= \dot{\mathbf P}=m\mathbf a_G\\
+H_G &= I_G\omega\\
+\sum M_G &= \dot H_G=I_G\alpha
+\end{aligned}
+$$
+
+**식 읽기** 점 하나는 시간에 대한 미분입니다. 위쪽 두 줄에서 바깥 힘의 합은 질량중심의 속도 $\mathbf v_G$를 바꿉니다. 아래쪽 두 줄은 평면 운동에서 그 면에 수직인 축을 사용합니다. $I_G$는 질량이 축에서 얼마나 멀리 분포하는지를 반영하는 관성모멘트입니다. 축에 대한 모멘트의 합이 각속도 $\omega$를 바꾸며, 그 변화율이 각가속도 $\alpha$입니다.
+
+같은 힘도 [작용선과 축 사이 거리](/lessons/machine-basics#lever-arm)가 길수록 잘 돌립니다. 힘과 모멘트를 묶은 [렌치](/lessons/adjoint#wrench)는 모멘트를 잰 기준점까지 함께 확인해야 합니다.
+
+## 탁자가 미끄러질까요, 먼저 기울까요?
+
+[Cal Poly Humboldt 3장의 트럭 예제](https://eng.libretexts.org/Courses/California_State_Polytechnic_University_Humboldt/Introduction_to_Mechanical_Engineering/Chapter_3%3A_Dynamics_and_Vibrations) 그림 1, 2, 3은 실물 배치, 외력, 운동을 나누어 보여 줍니다. 탁자 질량 $m=100$ kg, 정지 마찰 계수 $\mu_s=0.3$입니다. 모멘트 식에 나오는 높이 $h=0.60$ m와 좌우 거리 $b=0.15$ m를 사용합니다. 왼쪽 받침을 A, 오른쪽을 B라고 부릅니다. 두 발은 붙어 있지 않고 수평 바닥 위에 얹혀 있습니다.
+
+<TruckLab />
+
+1. **0**을 누릅니다. 양쪽 받침이 무게 1,000 N을 절반씩 맡습니다.
+2. 높이 **0.6**에서 가속도를 **2**로 올립니다. 마찰력은 왼쪽으로 작용합니다. 수직항력은 어느 쪽에서 작아질까요?
+3. **2.5**와 **3**을 비교합니다. 마지막에 보이는 음수는 두 발이 모두 바닥에 닿아 있다는 가정이 깨졌다는 표시입니다.
+4. 높이를 **0.3**으로 내립니다. 같은 가속도에서 한계에 먼저 이르는 원인이 바뀝니다.
+
+### 첫 단계. 미끄럼 한계 구하기
+
+오른쪽을 양으로 잡고 왼쪽 가속도의 **크기**를 $a$라고 씁니다. 트럭과 함께 가려면 왼쪽으로 필요한 마찰력의 크기 $f$는 다음 조건을 만족해야 합니다.
+
+$$
+\begin{aligned}
+-f&=-ma\\
+N_A+N_B&=mg\\
+f&\leq \mu_s(N_A+N_B)\\
+a&\leq 0.3\times10=3
+\end{aligned}
+$$
+
+**식 읽기** $N_A,N_B$는 바닥이 각각의 다리를 위로 미는 힘입니다. [정지 마찰](/lessons/friction-cone#coulomb-friction)은 필요한 만큼만 작용합니다. 원문에서 $\mu_s N$을 넣은 식은 미끄럼 직전의 조건입니다. 실제로 그때까지 두 발이 닿아 있을지 확인해야 합니다.
+
+### 둘째 단계. 들림 한계 구하기
+
+반시계 방향을 양으로 정합니다. 왼쪽 마찰력은 $G$ 아래에서 당기므로 시계 방향으로 돌립니다. 수평을 유지하려면 오른쪽 받침이 더 세게 밀어야 합니다.
+
+$$
+\begin{aligned}
+0&=bN_B-bN_A-hf\\
+N_B-N_A&=\frac{hma}{b}\\
+N_A&=\frac{mg-hma/b}{2}\\
+N_B&=mg-N_A
+\end{aligned}
+$$
+
+**식 읽기** 위에서 구한 합과 여기서 구한 차를 [연립방정식](/lessons/linear-basics#linear-system)으로 풉니다. $a=2$이면 두 힘의 차이는 $0.60\times200/0.15=800$ N입니다. 합은 1,000 N이므로 A에 100 N, B에 900 N이 걸립니다.
+
+바닥은 다리를 아래로 잡아당길 수 없습니다. $N_A$가 0이 되는 가속도가 들림 한계입니다.
+
+$$
+\begin{aligned}
+a_{\rm tip}&=\frac{bg}{h}\\
+ &=\frac{0.15\times10}{0.60}=2.5\\
+a_{\rm lim}&=\min(3,2.5)=2.5
+\end{aligned}
+$$
+
+**식 읽기** 가속도의 단위는 m/s²입니다. $a=3$을 억지로 넣으면 $N_A=-100$ N이므로 **미끄럼보다 들림이 먼저**입니다. 낮은 탁자라면 들림 한계는 5로 올라가고 미끄럼 한계 3이 먼저 옵니다. 계산한 값은 이상적인 경계입니다. 실제 주행 명령에는 노면 변화와 짐의 흔들림을 고려해 여유를 둡니다.
+
+## 선회 속도의 한계
+
+반지름 10 m인 평평한 원형 경로에서 속력은 일정해도 속도의 방향은 계속 바뀝니다. [구심 가속도](/lessons/rotating-frames#centripetal)를 만들어 주는 힘은 여기서는 바닥의 마찰력입니다. 진행 방향에 수직인 단면도 같은 폭과 높이라고 가정합니다.
+
+$$
+\begin{aligned}
+a &= v^2/R\\
+v &\leq \sqrt{R a_{\rm lim}}\\
+  &=\sqrt{10\times 2.5}=5\ \mathrm{m/s}
+\end{aligned}
+$$
+
+**식 읽기** $R$은 곡선 반지름입니다. 폭이 충분해 미끄럼만 고려하면 $\sqrt{30}\approx5.48$ m/s이지만 이 탁자는 이미 5 m/s에서 안쪽 받침이 뜨기 시작합니다. 동시에 제동하면 마찰력 일부가 감속에 쓰이므로 이 한계를 그대로 쓸 수 없습니다.
+
+## 스프링과 진동 모델
+
+같은 [3장 뒷부분](https://eng.libretexts.org/Courses/California_State_Polytechnic_University_Humboldt/Introduction_to_Mechanical_Engineering/Chapter_3%3A_Dynamics_and_Vibrations) 그림 6, 7, 8의 스프링에 달린 질량을 운반 로봇의 센서 받침으로 생각해 봅니다. 오른쪽으로 밀었다 놓으면 평형점으로 당기는 복원력이 생깁니다. 이번에는 수평 마찰과 감쇠를 무시합니다.
+
+<SpringBalance />
+
+평형 위치에서 오른쪽으로 $x$만큼 늘어났을 때 힘을 적습니다.
+
+$$
+\begin{aligned}
+m\ddot x &= -kx\\
+\ddot x &= -\frac{k}{m}x\\
+\omega_n &=\sqrt{k/m}
+\end{aligned}
+$$
+
+**식 읽기** $\ddot x$는 가속도, $k$는 스프링을 1 m 늘리는 데 필요한 힘을 나타내는 강성입니다. [2계 미분방정식](/lessons/differential-equations#order)에 $x=A\cos(\omega_n t)$를 대입하면 두 번 미분할 때 $-\omega_n^2$가 곱해져 위 식과 일치합니다.
+
+예를 들어 $m=2$ kg, $k=8$ N/m, $x=0.5$ m이면 복원력은 $-4$ N, 가속도는 $-2$ m/s²입니다. 고유 각진동수는 2 rad/s이고 한 주기는 $2\pi/2\approx3.14$초입니다. [감쇠비 실습](/lessons/vibration#overshoot-lab)에서는 흔들림이 얼마나 오래 남는지도 바꿔 봅니다.
+
+## MuJoCo로 두 받침의 하중 검산하기
+
+<MujocoExperiment lesson="engineering-dynamics" />
+
+1. **MuJoCo 불러오기**를 누릅니다. 100 kg 강체에 수평·수직 이동과 회전 자유도를 줍니다. 수평 가속도만 지정하고 나머지 가속도는 0으로 둡니다.
+2. **한 칸 진행** 또는 **재생**으로 가속도를 높입니다. $a=2.5$에서 A가 0 N, B가 1,000 N인지 확인합니다.
+
+MuJoCo의 `mj_inverse`가 질량중심에 필요한 합력과 모멘트를 계산합니다. 두 받침의 힘은 그 결과를 위의 합과 차로 나누어 구했습니다. 각 칸은 독립된 조건입니다. 들린 뒤 탁자가 넘어지는 과정은 계산 범위에서 제외합니다.
+
+## Babylon.js와 React Three Rapier로 비교하기
+
+<SpatialLab lesson="engineering-dynamics" />
+
+1. **Babylon.js**에서 옆면을 봅니다. 빨강은 무게, 파랑은 두 수직항력을 한 힘으로 합친 결과입니다. 가속도를 올리면 파란 화살표가 B 쪽으로 옮겨 갑니다.
+2. **Rapier**에서 0을 고르고 **기준점 찍기**를 누릅니다. 2.5를 고르면 작용점이 오른쪽으로 0.15 m 움직입니다. 위치는 위 식으로 정하고 Rapier로 두 점 사이 거리를 잽니다.
+
+## 수식과 기호 읽기
+
+| 기호         | 이 수업에서의 뜻                                         |
+| ------------ | -------------------------------------------------------- |
+| $m,g$        | 질량(kg)과 중력가속도의 크기(m/s²)입니다.                |
+| $G,h,b$      | 질량중심, 그 높이, 양쪽 지지점까지의 수평 거리입니다.    |
+| $f,\mu_s,N$  | 마찰력의 크기, 정지 마찰 계수, 수직항력입니다.           |
+| $I_G,\alpha$ | 질량중심을 지나는 축에 대한 관성모멘트와 각가속도입니다. |
+| $\sum M_G$   | 반시계 방향을 양으로 더한 힘의 모멘트입니다.             |
+| $k,\omega_n$ | 스프링의 강성(N/m)과 고유 각진동수(rad/s)입니다.         |
+
+## Python으로 직접 실행하기
+
+**실행**을 누르고 `height = 0.3`으로 바꿔 보세요. `solve`로 두 반력을 구합니다. `Trial`은 가정한 두 접촉이 가능한지 알아보는 시험 계산입니다. 한계는 2.50에서 3.00 m/s²로 바뀝니다.
+
+```python title="content/lessons/code/engineering-dynamics.py"
+import numpy as np
+
+height = 0.6
+mass, g, mu, b = 100.0, 10.0, 0.3, 0.15
+for a in [2.0, 2.5, 3.0]:
+    normals = np.linalg.solve([[1, 1], [-b, b]], [mass * g, mass * a * height])
+    print("Trial %.1f: A = %.0f N, B = %.0f N" % (a, normals[0], normals[1]))
+print("Limit = %.2f m/s^2" % min(mu * g, b * g / height))
+```
+
+## GNU Octave와 Scilab으로 확인하기
+
+같은 조건에서 두 프로그램의 출력을 비교합니다.
+
+```matlab title="content/lessons/code/engineering_dynamics.m"
+height = 0.6;
+mass = 100; g = 10; mu = 0.3; b = 0.15;
+for a = [2, 2.5, 3]
+    normals = [1 1; -b b] \ [mass*g; mass*a*height];
+    printf("Trial %.1f: A = %.0f N, B = %.0f N\n", a, normals(1), normals(2));
+end
+printf("Limit = %.2f m/s^2\n", min(mu*g, b*g/height));
+```
+
+```scilab title="content/lessons/code/engineering_dynamics.sce"
+height = 0.6;
+mass = 100; g = 10; mu = 0.3; b = 0.15;
+for a = [2, 2.5, 3]
+    normals = [1 1; -b b] \ [mass*g; mass*a*height];
+    mprintf("Trial %.1f: A = %.0f N, B = %.0f N\n", a, normals(1), normals(2));
+end
+mprintf("Limit = %.2f m/s^2\n", min(mu*g, b*g/height));
+```
+
+<details>
+<summary>GNU Octave와 Scilab의 실행 결과</summary>
+
+```text output="both"
+Trial 2.0: A = 100 N, B = 900 N
+Trial 2.5: A = 0 N, B = 1000 N
+Trial 3.0: A = -100 N, B = 1100 N
+Limit = 2.50 m/s^2
+```
+
+</details>
+
+## 확인 문제
+
+<details>
+<summary>두 다리에 미끄럼 방지 패드를 붙여 마찰 계수를 0.6으로 높이면 한계도 두 배가 될까요?</summary>
+
+높이 0.60 m에서는 여전히 2.5 m/s²에서 한쪽 다리가 뜹니다. 마찰 계수를 바꿔도 $bg/h$는 그대로입니다. 받침 간격을 넓히거나 질량중심을 낮추면 들림 한계가 올라갑니다.
+
+</details>
+
+<details>
+<summary>오른쪽으로 출발하면 어느 쪽이 먼저 뜰까요?</summary>
+
+마찰 방향이 바뀌어 이번에는 B가 먼저 뜹니다. 대칭인 두 다리의 역할이 바뀌므로 한계의 크기는 같습니다.
+
+</details>

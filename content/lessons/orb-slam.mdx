@@ -70,7 +70,7 @@ $$
 ### MuJoCo에서 카메라 간격을 바꿔 보기
 
 1. **MuJoCo 불러오기**를 누릅니다. 간격 12 cm, 깊이 4 m에서 오른쪽 좌표는 348픽셀입니다.
-2. **24 cm**를 누르면 336픽셀입니다. 이제 **8 m**를 누르면 348픽셀로 돌아옵니다. 간격과 깊이가 함께 두 배가 되어 비율이 같습니다.
+2. **24 cm**를 누르면 336픽셀입니다. 이제 **8 m**를 누르면 348픽셀로 돌아옵니다. [간격과 깊이가 함께 두 배](/lessons/projective-transforms#similarity)가 되어 비율이 같습니다.
 3. **0 cm**를 누르고 깊이를 바꿉니다. 두 카메라 중심이 겹치므로 양쪽에서 360픽셀로 보입니다. 두 사진만으로 깊이를 정할 수 없습니다.
 
 <MujocoExperiment lesson="orb-slam" />
@@ -234,7 +234,7 @@ $$
 
 [ORB-SLAM3의 TrackStereo](https://github.com/UZ-SLAMLab/ORB_SLAM3/blob/4452a3c4ab75b1cde34e5505a36ec3f9edcdc4c4/src/System.cc#L316-L325)가 돌려주는 $T_{cw}$는 월드 좌표를 카메라 좌표로 옮깁니다. 지도에 카메라를 놓으려면 [역변환](https://github.com/UZ-SLAMLab/ORB_SLAM3/blob/4452a3c4ab75b1cde34e5505a36ec3f9edcdc4c4/src/System.cc#L617-L621)이 필요합니다. 예를 들어 회전 없이 카메라가 오른쪽 1 m에 있다면 월드 원점은 카메라의 왼쪽 1 m에 보입니다. $T_{cw}$의 이동 성분은 이때 $-1$ m입니다.
 
-미터 단위가 확보된 상태에서 [SLAM](/lessons/slam#mapping-and-localization)의 월드 좌표계 $w$를 지도에 맞춘 변환 $T_{mw}$와 카메라 장착 자세 $T_{bc}$를 알면 다음 순서로 연결합니다.
+미터 단위가 확보된 상태에서 [SLAM](/lessons/slam#mapping-and-localization)의 월드 좌표계 $w$를 지도에 맞춘 변환 $T_{mw}$와 [카메라 장착 자세](/lessons/tf-frames#tf-static) $T_{bc}$를 알면 다음 순서로 연결합니다.
 
 $$
 T_{mb}=T_{mw}\,T_{cw}^{-1}\,T_{bc}^{-1}.
@@ -243,6 +243,8 @@ $$
 **식 읽기** 오른쪽부터 로봇 본체에서 카메라로, 카메라에서 시각 지도로, 마지막에 내비게이션 지도로 좌표를 옮깁니다.
 
 오른쪽부터 **로봇 → 카메라 → 월드 → 지도**입니다. 카메라를 비스듬히 달았다면 장착 자세에 그 기울기도 넣습니다. 각 변환을 [하나씩 합성](/lessons/homogeneous-transforms#product)할 때 이어지는 두 아래첨자가 같아야 합니다. 단안 영상만 사용해 축척이 정해지지 않았다면 먼저 실제로 잰 거리 등으로 길이 단위를 맞춰야 합니다.
+
+**장착 높이도 주행 기록으로 구할 수 있을까요?** 몸통과 카메라의 움직임을 각각 측정할 수 있으면 [손과 카메라를 보정하는 두 경로](/lessons/hand-eye-calibration#ax-xb)에서 손을 몸통으로 바꿔 생각할 수 있습니다. 평지에서 수직축으로만 돌면 [축 방향의 장착 위치](/lessons/hand-eye-calibration#two-axes)는 정해지지 않습니다. 카메라를 더 높이 달아도 평면 안의 상대 이동은 같기 때문입니다.
 
 ### Babylon.js와 React Three Rapier로 비교하기
 

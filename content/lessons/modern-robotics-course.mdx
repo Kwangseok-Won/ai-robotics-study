@@ -122,7 +122,7 @@ $$
 
 ## 각도에서 손끝으로 가는 두 가지 계산
 
-[정기구학](/lessons/forward-kinematics-3r#forward-kinematics)은 joint 각도를 알고 위치와 방향을 구하는 일입니다. [영문 위키백과의 직렬 사슬](https://en.wikipedia.org/w/index.php?title=Forward_kinematics&oldid=1384651947)처럼 [이웃한 부품 사이의 변환을 차례로 적용](/lessons/homogeneous-transforms#compose)할 수 있습니다. 우선 그림에서 길이를 더해 보겠습니다.
+[정기구학](/lessons/forward-kinematics-3r#forward-kinematics)은 joint 각도를 알고 위치와 방향을 구하는 일입니다. [영문 위키백과의 직렬 사슬](https://en.wikipedia.org/w/index.php?title=Forward_kinematics&oldid=1384651947)처럼 [이웃한 부품 사이의 변환을 차례로 적용](/lessons/homogeneous-transforms#compose)할 수 있습니다. 우선 그림에서 길이를 더해 보겠습니다. 두 축 사이의 거리와 기울기를 한 줄에 쓰는 방법이 [DH 표](/lessons/denavit-hartenberg#dh-parameters)입니다.
 
 ### 옆면도에서 막대 세 개 더하기
 
@@ -191,7 +191,7 @@ $$
 
 ## 허리가 돌 때 손끝 속도 읽기
 
-[강의 8의 twist](https://github.com/madibabaiasl/modern-robotics-course/wiki/Lesson-8:-Robot-Velocities-%E2%80%90-Angular-Velocities-&-Twists)는 각속도와 병진 성분을 여섯 수로 묶습니다. [강의 9의 자코비안](https://github.com/madibabaiasl/modern-robotics-course/wiki/Lesson-9:-Robot-Velocity-Kinematics-Using-Screw-Theory-%E2%80%90-Jacobian-Matrix)은 각 joint가 이 여섯 수에 얼마나 기여하는지 열 하나씩 모읍니다. [교재 5.1.1절 178쪽](https://hades.mech.northwestern.edu/images/7/7f/MR.pdf#page=196)의 공간 자코비안 $J_s$와 [손끝 위치의 자코비안](/lessons/jacobian-lab#jacobian-columns)은 읽는 값이 다릅니다.
+[강의 8의 twist](https://github.com/madibabaiasl/modern-robotics-course/wiki/Lesson-8:-Robot-Velocities-%E2%80%90-Angular-Velocities-&-Twists)는 [각속도와 병진 성분을 여섯 수로 묶습니다](/lessons/adjoint#twist). [강의 9의 자코비안](https://github.com/madibabaiasl/modern-robotics-course/wiki/Lesson-9:-Robot-Velocity-Kinematics-Using-Screw-Theory-%E2%80%90-Jacobian-Matrix)은 각 joint가 이 여섯 수에 얼마나 기여하는지 열 하나씩 모읍니다. [교재 5.1.1절 178쪽](https://hades.mech.northwestern.edu/images/7/7f/MR.pdf#page=196)의 공간 자코비안 $J_s$와 [손끝 위치의 자코비안](/lessons/jacobian-lab#jacobian-columns)은 읽는 값이 다릅니다.
 
 [프로젝트 1](https://github.com/madibabaiasl/modern-robotics-course/wiki/Project-1:-Computation-of-PincherX-100-End%E2%80%90effector-Twist-Using-ROS-2-Utilities-and-The-Derived-Jacobian-%E2%80%90-Did-someone-say-a-dancing-robot-arm%3F)에서는 좌표계의 움직임을 관찰해 자코비안으로 구한 값과 대조합니다. 여기서는 허리만 초당 1 rad로 돌립니다. 나머지 세 joint는 허리에 대해 고정하므로 첫째 열만 남습니다.
 
@@ -222,9 +222,12 @@ $$
 
 ## 카메라 좌표를 로봇 기준으로 바꾸기
 
-[프로젝트 2 후반의 Guide 6과 7](https://github.com/madibabaiasl/modern-robotics-course/wiki/Project-2-%E2%80%90-Part-2:-Vision%E2%80%90Aided-Numerical-Inverse-Kinematics-of-the-PX100-Robot-Arm)에서 카메라는 로봇에 붙인 AprilTag 표식을 보고 두 좌표계의 관계를 구합니다. 물체의 Point Cloud에서 위치를 얻어도 곧바로 로봇의 목표 위치로 쓸 수 없습니다. 줄자의 영점과 눈금이 향하는 쪽부터 맞춰야 합니다. 손목에 카메라를 달고 여러 자세를 재서 장착 위치를 알아내는 경우는 [손과 카메라의 두 경로](/lessons/hand-eye-calibration#ax-xb)에서 풉니다.
+[프로젝트 2 후반의 Guide 6과 7](https://github.com/madibabaiasl/modern-robotics-course/wiki/Project-2-%E2%80%90-Part-2:-Vision%E2%80%90Aided-Numerical-Inverse-Kinematics-of-the-PX100-Robot-Arm)에서 카메라는 로봇에 붙인 AprilTag 표식을 보고 두 좌표계의 관계를 구합니다. 물체의 Point Cloud에서 위치를 얻어도 곧바로 로봇의 목표 위치로 쓸 수 없습니다. 줄자의 영점과 눈금이 향하는 쪽부터 맞춰야 합니다.
 
-아래는 [카메라의 자세](/lessons/robot-vision#camera-pose)를 이미 안다고 가정한 **수업용 수치**입니다. 두 배치에서 모두 물체는 카메라의 수평 기준축을 따라 앞으로 120 mm, 왼쪽으로 10 mm입니다. 카메라는 베이스 앞 100 mm에 있습니다. 깊이까지 얻은 좌표를 수평면에 그렸으므로 화면의 픽셀 두 개를 길이로 읽으면 안 됩니다.
+- 카메라가 베이스에 고정되어 있으면 [베이스와 카메라 사이의 변환](/lessons/tf-frames#tf-static)은 팔을 움직여도 같습니다.
+- 손목에 카메라를 고정하면 손목과 카메라 사이의 변환이 일정합니다. [손과 카메라의 두 경로](/lessons/hand-eye-calibration#ax-xb)를 비교해 장착 위치를 구할 때는 [회전축을 바꿔 한 번 더 측정하는 이유](/lessons/hand-eye-calibration#two-axes)도 확인하세요.
+
+아래는 [카메라의 자세](/lessons/robot-vision#camera-pose)를 이미 안다고 가정한 **수업용 수치**입니다. 두 배치에서 모두 물체는 카메라의 수평 기준축을 따라 앞으로 120 mm, 왼쪽으로 10 mm입니다. 카메라는 베이스 앞 100 mm에 있습니다. 깊이까지 얻은 좌표를 수평면에 그렸으므로 [화면의 픽셀 두 개를 길이로 읽으면 안 됩니다](/lessons/projective-transforms#similarity).
 
 <Px100Vision />
 

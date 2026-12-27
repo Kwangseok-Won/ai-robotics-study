@@ -89,7 +89,7 @@ A가 오른쪽으로 4 m 떨어져 있을 것으로 예상했는데 3 m로 측�
 
 [교재 547쪽 식 (13.34)](https://hades.mech.northwestern.edu/images/7/7f/MR.pdf#page=565)는
 왼쪽과 오른쪽 바퀴의 회전각 차이로 차체의 회전을, 두 각도의 평균으로 전진 운동을 구합니다.
-양쪽이 똑같이 구르면 차체는 회전하지 않습니다.
+양쪽이 똑같이 구르면 차체는 회전하지 않습니다. 한쪽이 더 많이 구르면 차체가 돕니다. 이때는 [차체 중심과 앞쪽 센서의 속도](/lessons/adjoint#two-origins)가 달라집니다.
 [548쪽 식 (13.35)](https://hades.mech.northwestern.edu/images/7/7f/MR.pdf#page=566)의 직진 조건에서
 반지름이 0.1 m인 두 바퀴가 각각 30 rad만큼 구르면 이동 거리는 $0.1\times30=3$ m입니다.
 반대로 각각 $-30$ rad만큼 구르면 3 m를 후진합니다. 이때 위치의 변화량인 [변위](/lessons/math-basics#distance-vector)(displacement)는 $-3$ m입니다.
@@ -324,7 +324,7 @@ $$
 
 - **EKF-SLAM**은 로봇과 랜드마크를 한 상태로 모아 평균과 공분산을 유지합니다.
   회전이나 거리와 방향의 관측처럼 비선형 관계가 있으면 [확장 칼만 필터(EKF)](/lessons/kalman-filter)처럼 현재 추정값 근처에서 선형으로 근사합니다.
-  [극좌표 실습](/lessons/polar-coordinates)에서는 로봇의 방향까지 고려해 랜드마크의 월드 좌표를 계산합니다. 로봇에서 잰 변위를 [월드 축에 맞춰 돌린 뒤](/lessons/homogeneous-transforms#wrist) 로봇의 위치를 더합니다.
+  [극좌표 실습](/lessons/polar-coordinates)에서는 로봇의 방향까지 고려해 랜드마크의 월드 좌표를 계산합니다. 로봇에서 잰 변위를 [월드 축에 맞춰 돌린 뒤](/lessons/homogeneous-transforms#wrist) 로봇의 위치를 더합니다. 센서가 차체 앞에 달렸다면 [센서에서 몸통을 거쳐 지도까지](/lessons/tf-frames#tf-lab) 옮깁니다.
   이번 실습은 직선 위의 이동과 부호가 있는 상대 위치를 사용하므로 선형 칼만 필터로 계산할 수 있습니다.
 - **FastSLAM**은 [파티클 필터](/lessons/particle-filter)의 각 파티클에 이동 경로 하나와 그 경로에서 추정한 지도를 담습니다.
   [UC Berkeley 튜토리얼 6쪽 식 (12)와 그림 4, 5](https://people.eecs.berkeley.edu/~pabbeel/cs287-fa09/readings/Durrant-Whyte_Bailey_SLAM-tutorial-I.pdf#page=6)처럼

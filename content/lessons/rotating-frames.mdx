@@ -1,0 +1,247 @@
+---
+title: 회전하는 레일에서 속도와 가속도 구하기
+sidebar_position: 74
+description: 로봇 팔이 돌면서 길어질 때 레일을 따라가는 속도와 월드 속도를 구별합니다. 움직이는 축을 미분하고 코리올리 항이 두 번 생기는 이유를 계산합니다.
+---
+
+# 회전하는 레일에서 속도와 가속도 구하기
+
+로봇 팔을 일정한 각속도로 돌리면서 슬라이더를 일정한 속도로 밀어냅니다. 회전 모터와 직선 모터의 속도계 눈금은 각각 일정합니다. 그런데 **슬라이더에 붙인 가속도계는 왜 0을 가리키지 않을까요?** 수평면에서 오른쪽을 $+x$, 위쪽을 $+y$로 보고 중력은 계산에서 뺍니다.
+
+## 회전하는 레일에서 잰 상대 운동
+
+회전축 $O$ 위에 놓인 카메라가 레일과 함께 돕니다. 바깥쪽으로 움직이는 슬라이더 $P$를 찍으면 레일을 따라 똑바로 갑니다. 천장에 고정한 카메라로 보면 같은 슬라이더가 곡선을 그립니다. 두 관측자가 쓰는 **축의 방향**이 달라서입니다.
+
+[두 점의 속도](/lessons/adjoint#two-origins)에서 차체에 고정된 점은 차체 위에서 제자리에 있습니다. 여기서는 [회전 joint와 직선 joint](/lessons/machine-basics#joints)를 하나씩 씁니다. 레일 위에서도 $P$가 움직입니다. 회전축에서 잰 거리 $r$의 변화율 $\dot r$을 레일을 따라가는 **상대 속도**의 부호 있는 성분으로 씁니다.
+
+| 카메라      | 레일이 오른쪽을 볼 때 측정한 속도 | 어떤 움직임을 보나요?            |
+| ----------- | --------------------------------- | -------------------------------- |
+| 레일에 고정 | 바깥쪽 1 m/s                      | 밀려나는 움직임                  |
+| 천장에 고정 | 오른쪽 1 m/s, 위쪽 2 m/s          | 밀려나면서 축 주위를 도는 움직임 |
+
+이 예에서 $r=2$ m, [각속도](/lessons/physics-basics#rotation) $\omega=1$ rad/s입니다. 레일 위에서 $P$와 순간적으로 겹치는 점은 한 바퀴에 반지름의 $2\pi$배를 갑니다. 1 rad만큼 돌 때는 반지름만큼 가므로 위쪽 속도는 $r\omega=2$ m/s입니다.
+
+## 움직이는 축을 미분하는 수송 정리
+
+[MIT 2.032 강의 7의 노트 3쪽](https://ocw.mit.edu/courses/2-032-dynamics-fall-2004/f448dbceb480502ba767ba96937f4f33_session_7.pdf#page=3) 위 그림에는 공간에 고정된 축과 물체에 붙은 축이 따로 있습니다. 물체에 붙은 축을 따라 벡터를 세 성분으로 나누면, 각 성분의 값과 축의 방향이 모두 바뀔 수 있습니다. 여기서는 원점을 고정하고 축 두 개로 직접 확인합니다.
+
+<RotatingFramesLab basis />
+
+1. 각도가 0°일 때 파란 화살표는 오른쪽을, 분홍 화살표는 위쪽을 가리킵니다. 두 화살표의 길이는 각각 1입니다.
+2. **45°**, **90°** 순으로 누르세요. 파란 화살표의 끝이 원을 그립니다. 그 끝에서 원을 따라가는 방향이 매 순간 분홍 화살표와 나란합니다.
+
+[극좌표의 각도](/lessons/polar-coordinates#polar-axis) $\theta$를 오른쪽에서 반시계 방향으로 잽니다. 레일 바깥쪽을 가리키는 단위벡터를 $\mathbf e_r$, 이를 반시계 방향으로 90° 돌린 단위벡터를 $\mathbf e_\theta$라고 씁니다.
+
+$$
+\begin{aligned}
+\mathbf e_r&=(\cos\theta,\sin\theta)\\
+\mathbf e_\theta&=(-\sin\theta,\cos\theta)
+\end{aligned}
+$$
+
+**식 읽기** 첫 줄의 두 수가 각각 파란 화살표의 가로와 세로 성분입니다. 가로와 세로를 맞바꾸고 새 가로 성분의 부호를 바꾸면 둘째 줄이 됩니다.
+
+$\omega=\dot\theta$로 놓고 [사인과 코사인의 시간 미분](/lessons/trigonometry#trig-derivatives)을 적용합니다.
+
+$$
+\begin{aligned}
+\dot{\mathbf e}_r&=\omega\mathbf e_\theta\\
+\dot{\mathbf e}_\theta&=-\omega\mathbf e_r
+\end{aligned}
+$$
+
+**식 읽기** 첫 화살표가 오른쪽일 때 각속도가 양수이면 화살표 끝은 위쪽으로 갑니다. 동시에 위를 가리키던 둘째 화살표의 끝은 왼쪽으로 갑니다. 둘째 줄의 음수는 그 방향입니다.
+
+이것이 **수송 정리**(transport theorem)의 출발점입니다. 같은 벡터 $\mathbf b$를 월드에서 미분한 값은 회전 좌표계에서 본 변화와 축 자체의 회전에 따른 변화의 합입니다. 모두 같은 축으로 표현해 더합니다.
+
+$$
+\left(\frac{d\mathbf b}{dt}\right)_W
+=\left(\frac{d\mathbf b}{dt}\right)_R
++\boldsymbol\omega\times\mathbf b
+$$
+
+**식 읽기** $W$는 월드, $R$은 레일을 따라 도는 좌표계입니다. $\boldsymbol\omega$는 회전축 방향의 각속도 벡터입니다. 이 평면 문제에서 외적 $\boldsymbol\omega\times\mathbf b$는 평면 위의 $\mathbf b$를 반시계 방향으로 90° 돌린 다음 부호가 있는 $\omega$를 곱한 값입니다.
+
+$O$에서 $P$로 가는 벡터 $\mathbf p=r\mathbf e_r$에 적용합니다.
+
+$$
+\mathbf v_P=\dot r\mathbf e_r+r\omega\mathbf e_\theta
+$$
+
+**식 읽기** 레일에서 보면 길이 $r$만 변합니다. 월드에서는 축도 돌기 때문에 둘째 항이 붙습니다. 회전축 자체가 움직일 때에는 그 축의 원점 속도도 더합니다. [Modern Robotics 3.3.2절의 트위스트](/lessons/adjoint#twist)는 레일 자체의 움직임을 나타냅니다. [강의 영상](https://modernrobotics.northwestern.edu/nu-gm-book-resource/3-3-2-twists-part-2-of-2/)에서 다루는 강체 위 점과 비교할 때 이 예에서는 $\dot r\mathbf e_r$을 따로 더해야 합니다.
+
+## 구심 가속도가 생기는 이유
+
+먼저 슬라이더를 레일에 고정합니다. $r$과 $\omega$가 일정하면 속력 $r|\omega|$도 일정합니다. [속도 벡터를 미분](/lessons/physics-basics#velocity-acceleration)하면 접선 방향이 바뀌는 효과가 남습니다.
+
+$$
+\begin{aligned}
+\mathbf a_P &=r\omega\dot{\mathbf e}_\theta\\
+&=-r\omega^2\mathbf e_r
+\end{aligned}
+$$
+
+**식 읽기** 음수는 중심을 향한다는 뜻입니다. 이것을 구심 가속도(centripetal acceleration)라고 합니다. 각속도가 $1$ rad/s인 경우와 $-1$ rad/s인 경우의 제곱값은 같습니다. 반지름 2 m라면 어느 쪽으로 돌든 중심 쪽으로 $2$ m/s²입니다.
+
+## 코리올리 가속도에 2가 붙는 이유
+
+이제 슬라이더가 레일을 따라 움직입니다. $\alpha=\dot\omega$를 각가속도로 놓고 속도 식의 두 항을 한 줄씩 미분합니다.
+
+$$
+\begin{aligned}
+\frac{d}{dt}(\dot r\mathbf e_r)
+&=\ddot r\mathbf e_r\\
+&\quad+\dot r\omega\mathbf e_\theta\\[4pt]
+\frac{d}{dt}(r\omega\mathbf e_\theta)
+&=\dot r\omega\mathbf e_\theta\\
+&\quad+r\alpha\mathbf e_\theta\\
+&\quad-r\omega^2\mathbf e_r
+\end{aligned}
+$$
+
+**식 읽기** 위쪽 계산에서 상대 속도 화살표가 레일과 함께 돌아서 $\dot r\omega\mathbf e_\theta$가 생깁니다. 아래쪽 계산에서는 더 먼 곳으로 갈수록 회전에 따른 속도 $r\omega$가 커져서 똑같은 항이 생깁니다. 그래서 둘을 합하면 계수가 2입니다.
+
+$$
+\begin{aligned}
+a_r &=\ddot r-r\omega^2\\
+a_\theta&=r\alpha+2\dot r\omega
+\end{aligned}
+$$
+
+**식 읽기** $a_r$과 $a_\theta$는 월드에서 본 가속도를 현재 레일 방향과 그에 수직인 방향으로 나눈 값입니다. 둘째 줄의 $2\dot r\omega$가 코리올리(Coriolis) 가속도 성분입니다. 회전 좌표계에 머물러 운동방정식을 쓸 때는 이 항을 힘 쪽으로 옮겨 질량을 곱하므로 부호가 반대로 나타납니다.
+
+### 관 안의 사탕과 모터로 미는 슬라이더
+
+[MIT 2.003SC 강의 4의 사탕 발사기 예제](https://ocw.mit.edu/courses/2-003sc-engineering-dynamics-fall-2011/009aa15348fd7fa7c277418e7e9ec93e_iMz0LiqjFmE.pdf#page=12) 녹취록 12쪽부터 15쪽에서는 수평으로 도는 관에 사탕을 넣습니다. 마찰을 무시하면 관 벽은 사탕을 옆으로만 밉니다. 관을 따라 작용하는 힘이 0인데도 사탕은 왜 점점 빨리 바깥으로 나갈까요?
+
+관을 따라 작용하는 알짜힘이 0이면 [뉴턴의 제2법칙](/lessons/engineering-dynamics#newton-laws)에 따라 $a_r=0$입니다. 따라서 $\ddot r=r\omega^2$입니다. 각속도가 일정하다면 거리를 두 번 미분한 값이 거리 자체에 비례하는 [2계 미분방정식](/lessons/differential-equations#order)입니다. 거리의 두 번째 미분값이 양수가 되어 회전에 따른 구심 항을 상쇄합니다. **거리를 두 번 미분한 값**과 **월드 가속도의 반지름 성분**이 서로 다릅니다.
+
+수업 실습에서는 사탕 대신 질량 1 kg의 슬라이더를 모터로 밀어 $\dot r=1$ m/s를 유지합니다. $r=2$ m, $\omega=1$ rad/s, $\ddot r=\alpha=0$을 대입합니다.
+
+$$
+\begin{aligned}
+a_r&=0-2\times 1^2=-2\\
+a_\theta&=0+2\times 1\times 1=2
+\end{aligned}
+$$
+
+**식 읽기** 단위는 m/s²입니다. 레일이 오른쪽을 가리키면 왼쪽으로 2 N, 위쪽으로 2 N의 힘이 필요합니다. 슬라이더가 바깥쪽으로 움직이는 동안에도 모터는 안쪽으로 당겨야 지정한 속도를 유지합니다. [자유물체도](/lessons/engineering-dynamics#free-body)에 그릴 수평 힘은 모터가 당기는 힘과 레일 벽이 옆으로 미는 힘입니다.
+
+## 회전과 미끄럼을 바꿔 보기
+
+<RotatingFramesLab />
+
+1. 처음에는 위쪽의 파란 속도 화살표와 아래쪽의 분홍 가속도 화살표가 서로 다른 쪽을 가리킵니다. 두 그림 모두 같은 순간입니다.
+2. 상대 속도를 **0**으로 바꿉니다. 분홍 화살표가 회전축을 향합니다. 각속도도 **0**으로 바꾸면 두 화살표 모두 사라집니다.
+3. 각속도를 **1**로 되돌리고 상대 속도를 **-1**로 바꿉니다. 구심 성분은 그대로이고 코리올리 성분만 아래쪽으로 바뀝니다. 각 선택은 서로 다른 운전 조건을 비교합니다. 속도를 바꾸는 도중의 가속도는 포함하지 않습니다.
+
+## MuJoCo로 슬라이더의 속도 재기
+
+<MujocoExperiment lesson="rotating-frames" />
+
+1. **MuJoCo 불러오기**를 누르세요. 가로는 레일을 따라가는 상대 속도, 세로는 슬라이더의 월드 가속도 성분입니다.
+2. **재생**으로 상대 속도 $-1$에서 $1$ m/s까지 살펴보세요. 주황 선은 $-2$에서 $2$ m/s²로 올라가고 파란 선은 $-2$ m/s²에 머뭅니다.
+3. 재생 위치를 가운데로 옮겨 **상대 속도 0**의 결과를 확인하세요. 월드 속도는 위쪽으로 2 m/s입니다.
+
+모형은 회전축의 hinge joint와 레일의 slide joint를 씁니다. 매번 같은 자세에서 두 joint의 속도를 정하고, 두 속도가 유지되도록 MuJoCo가 계산한 보상 토크와 힘을 가합니다. 슬라이더 중심에 붙인 센서가 속도와 가속도를 읽습니다. 시간에 따라 한 대를 가속하는 실험과 구분해 주세요.
+
+## Babylon.js와 React Three Rapier로 비교하기
+
+<SpatialLab lesson="rotating-frames" />
+
+1. **Babylon.js**에서 레일을 위에서 내려다보세요. 슬라이더에서 시작한 보라색 가속도 화살표의 끝을 주황색으로 표시했습니다. 가속도 1 m/s²를 길이 0.5 m로 그립니다.
+2. **Rapier**에서 상대 속도 **-1**을 고르고 **기준점 찍기**를 누르세요. 상대 속도 **1**을 고르면 두 끝점은 2 m 떨어집니다. 세로 가속도 차이 4 m/s²에 배율을 곱한 결과입니다. 수업 식이 화살표를 정하고 Rapier는 두 위치 사이의 거리를 잽니다.
+
+## 수식과 기호 읽기
+
+| 기호                           | 이 수업에서의 뜻                                                   |
+| ------------------------------ | ------------------------------------------------------------------ |
+| $r,\theta$                     | 회전축에서 슬라이더까지의 거리(m)와 레일이 돌아간 각도(rad)입니다. |
+| $\dot r,\ddot r$               | 거리를 한 번, 두 번 미분한 값입니다.                               |
+| $\omega,\alpha$                | 각속도(rad/s)와 각가속도(rad/s²)입니다.                            |
+| $\mathbf e_r,\mathbf e_\theta$ | 바깥 방향과 양의 회전 방향을 나타내는 단위벡터입니다.              |
+| $a_r,a_\theta$                 | 두 방향으로 읽은 월드 가속도의 성분입니다.                         |
+
+## Python으로 직접 실행하기
+
+**실행**을 누른 뒤 `speed = -1.0`으로 바꾸어 다시 실행하세요. 세로 가속도가 $2$에서 $-2$ m/s²로 바뀝니다. 행렬 `turn`은 평면 벡터를 90° 돌립니다. 두 번 적용하면 반대 방향이 됩니다.
+
+```python title="content/lessons/code/rotating-frames.py"
+import numpy as np
+
+speed = 1.0
+rate = 1.0
+radius = 2.0
+alpha = 0.0
+radial_acc = 0.0
+turn = np.array([[0.0, -1.0], [1.0, 0.0]])
+p = np.array([radius, 0.0])
+relative = np.array([speed, 0.0])
+velocity = relative + rate * (turn @ p)
+acc = np.array([radial_acc, 0.0]) + alpha * (turn @ p)
+acc += rate**2 * (turn @ turn @ p) + 2 * rate * (turn @ relative)
+print("Velocity = %.2f %.2f m/s" % tuple(velocity))
+print("Acceleration = %.2f %.2f m/s^2" % tuple(acc))
+```
+
+## GNU Octave와 Scilab으로 확인하기
+
+같은 초기 조건을 열벡터로 넣고 비교합니다. `radial_acc`는 $\ddot r$입니다. 이 값만 2로 바꾸면 마찰을 무시한 관 속 사탕의 예처럼 가로 가속도가 0이 됩니다.
+
+```matlab title="content/lessons/code/rotating_frames.m"
+speed = 1;
+rate = 1;
+radius = 2;
+alpha = 0;
+radial_acc = 0;
+turn = [0 -1; 1 0];
+p = [radius; 0];
+relative = [speed; 0];
+velocity = relative + rate*turn*p;
+acc = [radial_acc; 0] + alpha*turn*p;
+acc = acc + rate^2*turn*turn*p + 2*rate*turn*relative;
+printf("Velocity = %.2f %.2f m/s\n", velocity(1), velocity(2));
+printf("Acceleration = %.2f %.2f m/s^2\n", acc(1), acc(2));
+```
+
+```scilab title="content/lessons/code/rotating_frames.sce"
+speed = 1;
+rate = 1;
+radius = 2;
+alpha = 0;
+radial_acc = 0;
+turn = [0 -1; 1 0];
+p = [radius; 0];
+relative = [speed; 0];
+velocity = relative + rate*turn*p;
+acc = [radial_acc; 0] + alpha*turn*p;
+acc = acc + rate^2*turn*turn*p + 2*rate*turn*relative;
+mprintf("Velocity = %.2f %.2f m/s\n", velocity(1), velocity(2));
+mprintf("Acceleration = %.2f %.2f m/s^2\n", acc(1), acc(2));
+```
+
+<details>
+<summary>GNU Octave와 Scilab의 실행 결과</summary>
+
+```text output="both"
+Velocity = 1.00 2.00 m/s
+Acceleration = -2.00 2.00 m/s^2
+```
+
+</details>
+
+## 확인 문제
+
+<details>
+<summary>각속도와 상대 속도를 동시에 반대로 바꾸면 코리올리 성분도 거꾸로 될까요?</summary>
+
+두 음수를 곱하면 양수입니다. 레일이 오른쪽을 향하는 순간을 비교하면 $2(-1)(-1)=2$ m/s²로 같습니다. 이때 속도 벡터는 반대로 바뀝니다.
+
+</details>
+
+<details>
+<summary>상대 속도가 0이어도 레일이 슬라이더를 옆으로 밀 수 있을까요?</summary>
+
+각속도가 변하면 가능합니다. $r=1$ m, $\alpha=1$ rad/s²라면 $r\alpha=1$ m/s²입니다. 이때 코리올리 성분은 0입니다.
+
+</details>

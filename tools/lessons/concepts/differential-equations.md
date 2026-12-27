@@ -2,7 +2,7 @@
 
 기준은 [041e81d](https://github.com/Kwangseok-Won/ai-robotics-study/tree/041e81d/content/lessons)의 수업 60편입니다. 줄 번호는 링크 추가 전의 위치입니다. 미분방정식을 직접 제시하거나, 힘 또는 속도가 주어져 시각별 상태를 계산하는 실습을 포함했습니다. MuJoCo의 mj_step으로 시간을 전진하는지 모델 구현도 확인했습니다. 주어진 자세나 속도에서 mj_forward로 순간 센서값만 구하는 경우, 점 하나의 기울기, 이산 업데이트 자체, 수식 안의 적분 기호, 차수나 오일러라는 이름만으로는 연결하지 않았습니다.
 
-본문에서 식을 쓰는 수업 25편과 시간에 따른 운동을 실습하는 수업 20편을 입문 편의 해당 문단으로 연결했습니다. 입문 편 자체와 별도 연결이 필요 없는 14편도 기록했습니다. 표 끝의 열두 편은 이후에 추가한 수업입니다. 목록, 용어집, 출처 페이지는 수업 편수에서 제외했습니다. 용어집에는 미분방정식과 관련된 개념을 별도로 연결했습니다.
+본문에서 식을 쓰는 수업 25편과 시간에 따른 운동을 실습하는 수업 20편을 입문 편의 해당 문단으로 연결했습니다. 입문 편 자체와 별도 연결이 필요 없는 14편도 기록했습니다. 표 끝의 열다섯 편은 이후에 추가한 수업입니다. 목록, 용어집, 출처 페이지는 수업 편수에서 제외했습니다. 용어집에는 미분방정식과 관련된 개념을 별도로 연결했습니다.
 
 오른쪽 열은 [미분방정식 입문](../../../content/lessons/differential-equations.mdx) 본문으로 연결되는 문단 주소입니다. 같은 주소는 수업별로 한 번만 적었습니다.
 
@@ -80,3 +80,6 @@
 | [hand-eye-calibration](../../../content/lessons/hand-eye-calibration.mdx)                 | 제외 | 두 자세에서 측정한 표적을 비교합니다.                                                                                                                | 없음                                                                                                             |
 | [projective-transforms](../../../content/lessons/projective-transforms.mdx)               | 제외 | 평면의 네 점을 카메라에 투영합니다.                                                                                                                  | 없음                                                                                                             |
 | [tf-frames](../../../content/lessons/tf-frames.mdx)                                       | 제외 | 두 시각에 주어진 자세와 거리로 같은 벽의 위치를 비교합니다.                                                                                          | 없음                                                                                                             |
+| [engineering-dynamics](../../../content/lessons/engineering-dynamics.mdx)                 | 추가 | 스프링의 복원력에 따른 2계 미분방정식을 풉니다.                                                                                                      | `#order`                                                                                                         |
+| [rotating-frames](../../../content/lessons/rotating-frames.mdx)                           | 추가 | 등속으로 회전하는 관을 따라 사탕이 움직이는 2계 미분방정식을 씁니다.                                                                                 | `#order`                                                                                                         |
+| [newton-euler](../../../content/lessons/newton-euler.mdx)                                 | 제외 | 멈춘 자세에서 각가속도와 토크를 계산하고 시간을 진행하지 않습니다.                                                                                   | 없음                                                                                                             |

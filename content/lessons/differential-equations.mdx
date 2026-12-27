@@ -19,7 +19,7 @@ description: 카트에 작용하는 힘을 속도의 변화율로 바꿉니다. 
 - 오른쪽을 양의 방향으로 잡습니다. 카트의 [질량](/lessons/physics-basics#net-force)은 $m=2$ kg, 모터의 추진력은 $F=4$ N입니다.
 - [속도](/lessons/physics-basics#velocity-acceleration)를 $v$라고 씁니다. 점성 저항력은 $-bv$이고 저항 계수 $b$는 2 kg/s입니다. 오른쪽으로 1 m/s 더 빠르게 달릴 때마다 왼쪽으로 당기는 힘이 2 N씩 커집니다.
 
-가속도는 속도의 [순간 변화율](/lessons/calculus-basics#derivative)입니다. 질량에 가속도를 곱하면 알짜힘이 됩니다.
+가속도는 속도의 [순간 변화율](/lessons/calculus-basics#derivative)입니다. [질량에 가속도를 곱하면 알짜힘](/lessons/engineering-dynamics#newton-laws)이 됩니다.
 
 $$
 \begin{aligned}
@@ -361,7 +361,7 @@ $$
 
 **식 읽기** 가장 높은 도함수가 $\ddot x$이므로 **2계**(second order)입니다. 속도를 미지수로 쓰면 $\dot v$가 가장 높아 1계였습니다. 위치를 예측하려면 어디에서 출발했는지와 어느 속도로 출발했는지를 둘 다 알아야 합니다.
 
-[Modern Robotics 8.5절 299쪽](https://hades.mech.northwestern.edu/images/7/7f/MR.pdf#page=317)에서는 로봇의 [joint](/lessons/machine-basics#joints) 위치를 $q_1=\theta$, 속도를 $q_2=\dot\theta$로 놓습니다. 첫 식은 $\dot q_1=q_2$입니다. 둘째 식에서는 현재 위치와 속도, 모터의 힘과 [토크](/lessons/machine-basics#lever-arm), 끝에 작용하는 외력으로 가속도 $\dot q_2$를 계산합니다. [같은 절 영상](https://modernrobotics.northwestern.edu/nu-gm-book-resource/8-5-forward-dynamics-of-open-chains/)은 모터 토크를 0으로 둔 6R 로봇 팔이 중력으로 움직이는 과정을 보여 줍니다.
+[Modern Robotics 8.5절 299쪽](https://hades.mech.northwestern.edu/images/7/7f/MR.pdf#page=317)에서는 로봇의 [joint](/lessons/machine-basics#joints) 위치를 $q_1=\theta$, 속도를 $q_2=\dot\theta$로 놓습니다. 첫 식은 $\dot q_1=q_2$입니다. 둘째 식에서는 현재 위치와 속도, 모터의 힘과 [토크](/lessons/machine-basics#lever-arm), 끝에 작용하는 외력으로 [가속도 $\dot q_2$를 계산합니다](/lessons/newton-euler#forward-dynamics). [같은 절 영상](https://modernrobotics.northwestern.edu/nu-gm-book-resource/8-5-forward-dynamics-of-open-chains/)은 모터 토크를 0으로 둔 6R 로봇 팔이 중력으로 움직이는 과정을 보여 줍니다.
 
 ### 여러 상태가 함께 변할 때
 

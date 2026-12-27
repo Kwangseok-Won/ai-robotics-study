@@ -56,7 +56,7 @@ Autoware에서는 조향 방법으로 [MPC](/lessons/lqr-mpc#prediction-horizon)
 
 ### 두 앞바퀴의 각도가 다른 이유
 
-바퀴가 옆으로 미끄러지지 않으려면 네 바퀴의 축을 늘인 선이 한 점에서 만나야 합니다. 이 점이 회전 중심(center of rotation, CoR)입니다. 뒷바퀴는 방향이 고정되어 있어서 회전 중심은 뒷바퀴 축을 늘인 선 위에 놓입니다. 안쪽 앞바퀴는 회전 중심에 더 가까우므로 더 많이 돌려야 합니다. 두 앞바퀴의 각도를 이렇게 맞추는 방식을 Ackermann 조향(Ackermann steering)이라고 합니다. 교재의 그림 13.10에서 네 바퀴의 점선이 CoR에서 만나는지 확인해 보세요.
+바퀴가 옆으로 미끄러지지 않으려면 네 바퀴의 축을 늘인 선이 한 점에서 만나야 합니다. 이 점이 회전 중심(center of rotation, CoR)입니다. 차체에서 [회전 중심까지의 거리가 다른 두 점](/lessons/adjoint#two-origins)은 같은 각속도로 돌아도 속력이 다릅니다. 뒷바퀴는 방향이 고정되어 있어서 회전 중심은 뒷바퀴 축을 늘인 선 위에 놓입니다. 안쪽 앞바퀴는 회전 중심에 더 가까우므로 더 많이 돌려야 합니다. 두 앞바퀴의 각도를 이렇게 맞추는 방식을 Ackermann 조향(Ackermann steering)이라고 합니다. 교재의 그림 13.10에서 네 바퀴의 점선이 CoR에서 만나는지 확인해 보세요.
 
 <TextbookFigure number="13.10" />
 
@@ -150,7 +150,7 @@ $$
 
 ### 모퉁이 앞에서 먼저 속력을 줄입니다
 
-원을 따라 돌면 원의 중심을 향해 $v^2/R$의 가속도가 생깁니다. 반지름 10 m인 모퉁이를 8 m/s로 돌면 6.4 m/s²입니다. [Autoware의 계획](https://github.com/autowarefoundation/autoware_launch/blob/0.53.0/autoware_universe_launch/autoware_planning_config/config/scenario_planning/common/autoware_velocity_smoother/velocity_smoother.param.yaml)은 이 값을 1.0 m/s²로 제한합니다. 같은 모퉁이에서 이 제한을 지키려면 속력을 다음 값까지 낮춰야 합니다.
+원을 따라 돌면 [원의 중심을 향한 가속도](/lessons/rotating-frames#centripetal)가 생깁니다. 크기는 $v^2/R$입니다. 반지름 10 m인 모퉁이를 8 m/s로 돌면 6.4 m/s²입니다. [Autoware의 계획](https://github.com/autowarefoundation/autoware_launch/blob/0.53.0/autoware_universe_launch/autoware_planning_config/config/scenario_planning/common/autoware_velocity_smoother/velocity_smoother.param.yaml)은 이 값을 1.0 m/s²로 제한합니다. 같은 모퉁이에서 이 제한을 지키려면 속력을 다음 값까지 낮춰야 합니다.
 
 $$
 v=\sqrt{1.0\times10}\approx3.16\ \mathrm{m/s}
@@ -274,7 +274,7 @@ $$
 
 ## Babylon.js와 React Three Rapier로 비교하기
 
-[Autoware의 좌표계 문서](https://docs.autoware.org/main/contributing/coding-guidelines/ros-nodes/coordinate-system/)에서 `map`은 지도에 고정한 [좌표계](/lessons/math-basics#point-offset)입니다. x축은 동쪽, y축은 북쪽을 향합니다. `base_link`는 차에 고정한 좌표계입니다. [원점은 뒷바퀴 축의 가운데를 바닥에 내린 점](https://docs.autoware.org/main/design/autoware-architecture-v1/interfaces/components/vehicle-dimensions/)이고 x축은 앞쪽, y축은 왼쪽입니다. 여기서는 목표점을 지도의 $(8,0)$ m에 고정하고 차의 방향만 바꿉니다.
+[Autoware의 좌표계 문서](https://docs.autoware.org/main/contributing/coding-guidelines/ros-nodes/coordinate-system/)에서 `map`은 지도에 고정한 [좌표계](/lessons/math-basics#point-offset)입니다. x축은 동쪽, y축은 북쪽을 향합니다. `base_link`는 차에 고정한 좌표계입니다. 차가 달리면 [지도에서 본 차체의 자세](/lessons/tf-frames#tf-static)는 시각에 따라 바뀝니다. [원점은 뒷바퀴 축의 가운데를 바닥에 내린 점](https://docs.autoware.org/main/design/autoware-architecture-v1/interfaces/components/vehicle-dimensions/)이고 x축은 앞쪽, y축은 왼쪽입니다. 여기서는 목표점을 지도의 $(8,0)$ m에 고정하고 차의 방향만 바꿉니다.
 
 1. **Babylon.js**에서 **-30°** 버튼을 누릅니다. 차가 시계 방향으로 30° 돌아섭니다. 지도에서 움직이지 않은 목표점이 차에서는 앞 6.93 m, 왼쪽 4.00 m에 있습니다. 앞바퀴는 왼쪽으로 19.2° 돌립니다.
 2. **30°** 버튼을 누릅니다. 앞쪽 거리는 같고 목표점과 앞바퀴의 방향만 오른쪽으로 바뀝니다.
@@ -306,7 +306,7 @@ $\phi=-30^\circ$, $\Delta x=8$ m, $\Delta y=0$ m를 넣으면 $x=8\cos30^\circ\a
 
 <MujocoExperiment lesson="autoware" />
 
-반지름 $R$인 원을 도는 데 필요한 힘은 바퀴의 마찰에서 나옵니다. 질량이 $m$인 차에 필요한 힘 $mv^2/R$이 마찰로 낼 수 있는 가장 큰 힘 $\mu mg$보다 크면 원을 따라가지 못합니다. 양쪽을 $mg$로 나누면 필요한 마찰 계수가 나옵니다.
+반지름 $R$인 원을 도는 데 필요한 힘은 [바퀴의 마찰](/lessons/engineering-dynamics#turn-limit)에서 나옵니다. 질량이 $m$인 차에 필요한 힘 $mv^2/R$이 마찰로 낼 수 있는 가장 큰 힘 $\mu mg$보다 크면 원을 따라가지 못합니다. 양쪽을 $mg$로 나누면 필요한 마찰 계수가 나옵니다.
 
 $$
 \mu\ge\frac{v^2}{gR}

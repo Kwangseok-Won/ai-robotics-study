@@ -130,3 +130,53 @@ it("keeps the homogeneous transform audit aligned with every lesson and guide", 
   expect(reviewed).toEqual(new Set(allPages.map(({ file }) => file)))
   for (const file of applications) expect(fromPrimer).toContain(file)
 })
+
+// Read the destination list from the audit's summary table, then compare
+// the reviewed links with the parsed document links for each page.
+it("preserves the applied frame and dynamics links at their points of use", () => {
+  const audit = readFileSync(
+    new URL("../../tools/lessons/concepts/applied-frames.md", lessons),
+    "utf8"
+  )
+  const targets = new Set(
+    [
+      ...audit
+        .split("\n## ")[0]!
+        .matchAll(/content\/lessons\/([\w-]+)\.mdx\)/g),
+    ].map((match) => match[1]!)
+  )
+  expect([...targets].sort()).toEqual([
+    "adjoint",
+    "denavit-hartenberg",
+    "engineering-dynamics",
+    "hand-eye-calibration",
+    "newton-euler",
+    "projective-transforms",
+    "rotating-frames",
+    "tf-frames",
+  ])
+  const reviewed = new Set<string>()
+  for (const line of audit.split("\n")) {
+    const file = line.match(
+      /^\|\s*\[[\w-]+\]\(\.\.\/\.\.\/\.\.\/content\/lessons\/([\w-]+\.mdx?)\)/
+    )?.[1]
+    if (!file) continue
+    expect(reviewed.has(file), file).toBe(false)
+    reviewed.add(file)
+    const page = allPages.find((candidate) => candidate.file === file)
+    expect(page, file).toBeDefined()
+    const actual: string[] = []
+    for (const url of page!.urls) {
+      const link = url.match(/^\/lessons\/([\w-]+)\/?(?:#([\w-]+))?$/)
+      if (!link || !targets.has(link[1]!)) continue
+      expect(link[2], file + " " + url).toBeTruthy()
+      actual.push(link[1] + "#" + link[2])
+    }
+    const columns = line.split("|")
+    expect(actual.length, file).toBe(Number(columns[3]))
+    expect(new Set(actual), file).toEqual(
+      new Set(columns[4]?.match(/[\w-]+#[\w-]+/g) ?? [])
+    )
+  }
+  expect(reviewed).toEqual(new Set(allPages.map(({ file }) => file)))
+})

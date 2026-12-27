@@ -307,7 +307,7 @@ $$
 
 **식 읽기** 모터를 꺼도 회전 중에는 에너지가 줄어듭니다. 각속도를 두 배로 하면 마찰이 빼앗는 [일률](/lessons/machine-basics#shaft-power)은 네 배가 됩니다.
 
-$\tau\dot\theta$는 모터가 1초에 넣는 에너지, 곧 일률(W)입니다. [Modern Robotics 8.1절 272쪽](https://hades.mech.northwestern.edu/images/7/7f/MR.pdf#page=290)도 토크와 각속도의 곱을 일률로 읽습니다. $b\dot\theta^2$은 마찰이 1초에 빼내는 에너지입니다. 토크 1 N·m로 3 rad/s인 joint를 밀고 마찰이 0.1 N·m·s라면 $1\times3-0.1\times3^2=2.1$ W씩 늘어납니다.
+$\tau\dot\theta$는 모터가 1초에 넣는 에너지, 곧 일률(W)입니다. [Modern Robotics 8.1절 272쪽](https://hades.mech.northwestern.edu/images/7/7f/MR.pdf#page=290)도 토크와 각속도의 곱을 일률로 읽습니다. $b\dot\theta^2$은 마찰이 1초에 빼내는 에너지입니다. 토크 1 N·m로 3 rad/s인 joint를 밀고 마찰이 0.1 N·m·s라면 $1\times3-0.1\times3^2=2.1$ W씩 늘어납니다. [트위스트와 렌치로 계산한 일률](/lessons/adjoint#power-check)을 구할 때 고정된 회전축 위에 원점을 놓으면 그 점의 속도는 0이므로 회전에 의한 항만 남습니다.
 
 모터를 켠 시뮬레이션도 이 식으로 검사합니다. 늘어난 에너지가 모터가 한 일에서 마찰로 잃은 양을 뺀 값과 같아야 합니다.
 
@@ -402,9 +402,9 @@ $$
 <details>
 <summary>Hamiltonian이 에너지와 다를 때도 있습니다</summary>
 
-모터가 수평 막대를 2 rad/s로 일정하게 돌립니다. 막대에는 1 kg 구슬이 마찰 없이 끼워져 있고, 축에서 0.1 m 떨어진 곳에서 출발해 바깥으로 미끄러집니다. 구슬의 Hamiltonian은 −0.02 J로 변하지 않습니다. 그런데 에너지는 0.02 J에서 1초 뒤 0.55 J로 늘어납니다. 늘어난 0.53 J은 막대가 느려지지 않도록 모터가 한 일입니다.
+모터가 수평 막대를 2 rad/s로 일정하게 돌립니다. 막대에는 1 kg 구슬이 마찰 없이 끼워져 있고, 축에서 0.1 m 떨어진 곳에서 출발해 [바깥으로 미끄러집니다](/lessons/rotating-frames#relative-motion). 구슬의 Hamiltonian은 −0.02 J로 변하지 않습니다. 그런데 에너지는 0.02 J에서 1초 뒤 0.55 J로 늘어납니다. 늘어난 0.53 J은 막대가 느려지지 않도록 모터가 한 일입니다.
 
-구슬의 위치를 정하는 식에 시간에 따라 도는 막대의 각도가 들어 있어서 두 값이 갈라집니다. [MIT 8.223의 15강 7쪽](https://ocw.mit.edu/courses/8-223-classical-mechanics-ii-january-iap-2017/09ab68ae8e7987debc025892e00c0f1f_MIT8_223IAP17_Lec15.pdf#page=7)도 회전하는 [좌표계](/lessons/math-basics#point-offset)를 이런 예로 듭니다. 바닥에 고정된 로봇 팔을 joint 각도로 나타내면 Hamiltonian이 곧 에너지입니다.
+구슬의 위치를 정하는 식에 시간에 따라 도는 막대의 각도가 들어 있어서 두 값이 갈라집니다. [MIT 8.223의 15강 7쪽](https://ocw.mit.edu/courses/8-223-classical-mechanics-ii-january-iap-2017/09ab68ae8e7987debc025892e00c0f1f_MIT8_223IAP17_Lec15.pdf#page=7)도 회전하는 [좌표계](/lessons/math-basics#point-offset)를 이런 예로 듭니다. 바닥에 고정된 로봇 팔을 joint 각도로 나타내면 Hamiltonian이 곧 에너지입니다. 막대와 함께 도는 쪽에서 구슬을 관찰할 때 [코리올리 항](/lessons/rotating-frames#coriolis)은 구슬이 막대를 따라 미끄러지는 속도와 막대의 각속도에 따라 달라집니다.
 
 </details>
 

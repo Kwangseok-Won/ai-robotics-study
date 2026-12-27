@@ -100,7 +100,7 @@ ROS 2 Python의 [lookup_transform](https://docs.ros.org/en/lyrical/p/tf2_ros_py/
 
 [tf2에서 고정 변환을 다루는 이유](https://docs.ros.org/en/lyrical/ROS-Framework/interfaces/Working-with-interfaces/About-Tf2/About-Tf2.html#tutorials)는 시간에 따라 달라지지 않는 위치와 방향의 기록을 계속 쌓을 필요가 없기 때문입니다.
 
-- **고정 변환(static transform)**. 몸통에 볼트로 고정한 라이다의 $T_{BL}$은 로봇이 달려도 같습니다. 센서를 떼어 다른 위치에 설치하면 이 값을 다시 정해야 합니다.
+- **고정 변환(static transform)**. 몸통에 볼트로 고정한 라이다의 $T_{BL}$은 로봇이 달려도 같습니다. 센서를 떼어 다른 위치에 설치하면 이 값을 다시 정해야 합니다. 손에 카메라를 고정한 경우에 이 값을 찾는 방법은 [장착 위치 맞추기](/lessons/hand-eye-calibration#mount-offset)에서 연습합니다.
 - **동적 변환(dynamic transform)**. 이동하는 몸통의 $T_{MB}(t)$는 시각에 따라 다릅니다. 센서가 회전하는 받침에 달리면 몸통과 센서 사이의 관계도 변합니다.
 
 고정된 장착 위치를 0.25 m 빠뜨린 경우에는 로봇을 멈춰도 오차가 남습니다. 앞에서처럼 시각을 잘못 고른 경우에는 두 시각 사이에 로봇이 움직이지 않으면 오차가 사라집니다. 이 차이로 원인을 좁힐 수 있습니다.
@@ -126,7 +126,7 @@ $$
 | 1         | $(0,0,0,1)$은 회전 없음            | $(0,0,0,1)$은 원점                                            |
 | 0         | $(0,0,1,0)$은 $z$축 둘레 180° 회전 | $(0,0,1,0)$은 위로 한 단위인 변위                             |
 
-쿼터니언은 동차변환행렬의 회전 부분 $R$을 정합니다. 점이나 변위의 마지막 수는 그 행렬의 이동 열을 더할지 결정합니다. 예를 들어 [라이다의 광선 방향](/lessons/rviz-gazebo#wall-scan)만 지도에서 읽으려면 이동 열은 필요 없습니다. 로봇의 각속도와 선속도를 묶어 기준을 바꾸는 계산은 [트위스트의 변환](/lessons/adjoint#twist)에서 다룹니다.
+쿼터니언은 동차변환행렬의 회전 부분 $R$을 정합니다. 점이나 변위의 마지막 수는 그 행렬의 이동 열을 더할지 결정합니다. 예를 들어 [라이다의 광선 방향](/lessons/rviz-gazebo#wall-scan)만 지도에서 읽으려면 이동 열은 필요 없습니다. 로봇의 각속도와 선속도를 묶어 기준을 바꾸는 계산은 [트위스트의 변환](/lessons/adjoint#twist)에서 다룹니다. 특히 로봇이 몸통 중심을 축으로 제자리에서 돌면 그 중심은 멈춰 있어도 앞쪽에 붙인 [센서의 속도](/lessons/adjoint#two-origins)는 0이 아닙니다.
 
 ## Babylon.js와 React Three Rapier로 비교하기
 

@@ -153,8 +153,8 @@ $$
 
 **식 읽기** 기본 자세 행렬의 마지막 열에서 팔 끝 위치를 읽습니다. 처음 세 축은 수직축 회전이고 마지막 축은 아래로 미는 이동입니다.
 
-[정기구학](/lessons/forward-kinematics-3r#forward-kinematics)은 지수 곱 공식(product of exponentials formula, PoE)의 공간 형식으로 씁니다.
-스크류 축(screw axis) $\mathcal S_i$는 $i$번 joint가 단위 [속도](/lessons/physics-basics#velocity-acceleration)로 움직일 때의 각속도 세 성분과 선속도 세 성분을 묶은 값입니다. 예를 들어 $\mathcal S_4$의 마지막 $-1$은 아래로 움직인다는 뜻입니다.
+[정기구학](/lessons/forward-kinematics-3r#forward-kinematics)은 지수 곱 공식(product of exponentials formula, PoE)의 공간 형식으로 씁니다. [DH 방식](/lessons/denavit-hartenberg#dh-chain)에서는 이웃한 링크 사이의 변환을 차례로 곱합니다. 이 팔의 PoE 식에서는 각 축을 모두 탁자 기준으로 적습니다.
+스크류 축(screw axis) $\mathcal S_i$는 $i$번 joint가 단위 [속도](/lessons/physics-basics#velocity-acceleration)로 움직일 때의 [각속도 세 성분과 선속도 세 성분을 묶은 값](/lessons/adjoint#twist)입니다. 예를 들어 $\mathcal S_4$의 마지막 $-1$은 아래로 움직인다는 뜻입니다.
 $[\mathcal S_i]$는 이 여섯 값을 $4\times4$ 행렬로 쓴 것입니다. 행렬 지수(matrix exponential) $e^{[\mathcal S_i]\theta_i}$는 $i$번 joint 하나의 움직임을 나타냅니다.
 
 $$
@@ -404,7 +404,7 @@ $$
 $t$가 0보다 큰 모든 점이 같은 픽셀에 찍힙니다.
 카메라의 원점에서 나가는 이 반직선을 광선(ray)이라고 부릅니다.
 로봇 비전 실습 1의 수평 카메라를 예로 들어 봅시다. 확인 문제 3은 카메라 좌표가 $(-0.25, 0.3, 2)$ m인 꼭짓점과 그 두 배인 $(-0.5, 0.6, 4)$ m의 점이 각각 어디에 찍히는지 묻습니다.
-두 점 모두 깊이로 나누면 $(x_c/z_c, y_c/z_c) = (-0.125, 0.15)$이므로 같은 픽셀 $(257.5, 315)$에 찍힙니다.
+[두 점의 좌표를 각각 깊이로 나누면](/lessons/projective-transforms#similarity) $(x_c/z_c, y_c/z_c) = (-0.125, 0.15)$이므로 같은 픽셀 $(257.5, 315)$에 찍힙니다.
 분자에 쓴 $x_c$와 $y_c$는 각각 카메라 좌표의 첫째 값과 둘째 값입니다.
 그래서 이 수업에서는 물체의 높이를 조건으로 더해 광선 위의 점 하나를 고릅니다.
 
@@ -412,7 +412,7 @@ $t$가 0보다 큰 모든 점이 같은 픽셀에 찍힙니다.
 
 ### 높이를 알면 점이 정해집니다
 
-로봇이 물체의 높이 $h$를 안다면, 광선이 평면 $z_s = h$와 만나는 점이 답입니다.
+로봇이 물체의 높이 $h$를 안다면, 광선이 평면 $z_s = h$와 만나는 점이 답입니다. 잡을 점의 높이가 모두 같다면 [한 평면과 사진 사이의 호모그래피](/lessons/projective-transforms#homography)를 거꾸로 적용해도 됩니다. 높이를 바꾸면 대응하는 평면도 달라집니다.
 이 절에서 $p_z$는 카메라 위치 $p_{sc}$의 셋째 값이고, $d_z$는 방향 $d$의 셋째 값입니다. 깊이가 $t$만큼 늘어나면 높이가 $t\,d_z$만큼 바뀝니다.
 $p_z + t\, d_z = h$에서 $t$를 구합니다.
 
@@ -562,7 +562,7 @@ $$
 <TextbookFigure number="6.7" />
 
 231쪽은 같은 방법을 공간 좌표계의 자코비안 $J_s$와 [트위스트](/lessons/matrix-exponential#screw-axis)(twist) $\mathcal{V}_s$로도 쓸 수 있다고 적었습니다.
-Modern Robotics 라이브러리의 `IKinSpace`가 이 형식입니다.
+Modern Robotics 라이브러리의 `IKinSpace`가 이 형식입니다. 계산한 오차를 손끝 기준에서 탁자 기준으로 바꿀 때는 [트위스트의 수반 표현](/lessons/adjoint#twist)을 씁니다.
 오차 트위스트 $\mathcal{V}_s$로 $\theta^{i+1} = \theta^i + J_s^{\dagger}(\theta^i)\mathcal{V}_s$를 계산하고, 오차가 허용값보다 작아지면 멈춥니다.
 여기서 위첨자 $i$는 반복 횟수이고 아래첨자 $s$는 탁자에 고정한 좌표계입니다. $\mathcal V_s$는 회전과 평행이동 오차를 각각 세 성분으로 나타냅니다.
 이 팔의 $J_s$는 joint마다 한 열씩 있는 $6\times4$ 행렬입니다. $4\times6$ 행렬 $J_s^\dagger$를 여섯 성분의 오차에 곱하면 네 joint에 더할 값이 하나씩 나옵니다.
@@ -618,7 +618,7 @@ MuJoCo가 계산한 End-effector 끝의 위치와 역투영으로 구한 점 $p$
 위 사진에서는 계산한 자세를 바로 보여 줍니다. 이번에는 접은 자세에서 출발합니다. 저장한 YOLO 검출 결과에서 물체를 고르면 역기구학으로 네 joint의 목표값을 구합니다.
 [MuJoCo 실습](/lessons/mujoco-wasm)처럼 각 액추에이터가 목표값과 현재 값의 차이에 따라 팔을 움직입니다. [중력](/lessons/physics-basics#momentum)과 충돌은 끄고 End-effector가 목표에 접근하는 과정만 봅니다. 물체를 집어 올리지는 않습니다.
 
-목표 자세가 정해져도 End-effector가 그곳에 도착하기까지는 시간이 걸립니다. MuJoCo는 모터의 힘과 토크로 가속도를 구해 [네 joint의 위치와 속도](/lessons/differential-equations#systems)를 함께 갱신합니다. 앞의 세 joint에서는 각도가, 마지막 직선 joint에서는 이동 거리가 위치에 해당합니다.
+목표 자세가 정해져도 End-effector가 그곳에 도착하기까지는 시간이 걸립니다. MuJoCo는 [모터의 힘과 토크로 가속도를 구해](/lessons/newton-euler#forward-dynamics) [네 joint의 위치와 속도](/lessons/differential-equations#systems)를 함께 갱신합니다. 앞의 세 joint에서는 각도가, 마지막 직선 joint에서는 이동 거리가 위치에 해당합니다.
 
 왼쪽은 위에서 본 탁자입니다. 큰 점선 원은 팔을 끝까지 폈을 때 닿는 경계입니다. 오른쪽은 높이를 확대해 보여 줍니다. 파란 점은 현재 위치이고 주황색 고리는 목표입니다.
 

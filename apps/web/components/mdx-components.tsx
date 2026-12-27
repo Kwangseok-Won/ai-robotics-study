@@ -79,6 +79,9 @@ import {
 } from "@workspace/widgets/ode-conditions"
 import { FirstOrderOdeLab } from "@workspace/widgets/first-order-ode"
 import { OdeSystemsLab } from "@workspace/widgets/ode-systems"
+import { ForcePairs, SpringBalance } from "@workspace/widgets/force-pairs"
+import { TruckLab, ElbowLab } from "@workspace/widgets/dynamics-lab"
+import { RotatingFramesLab } from "@workspace/widgets/rotating-frames-lab"
 import { AdjointLab } from "@workspace/widgets/adjoint-lab"
 import { DhLab } from "@workspace/widgets/dh-lab"
 import { HandEyeLab } from "@workspace/widgets/hand-eye-lab"
@@ -449,6 +452,31 @@ export const mdxComponents: MDXComponents = {
   OdeSystemsLab: () => (
     <div className="not-prose">
       <OdeSystemsLab />
+    </div>
+  ),
+  ForcePairs: () => (
+    <div className="not-prose">
+      <ForcePairs />
+    </div>
+  ),
+  SpringBalance: () => (
+    <div className="not-prose">
+      <SpringBalance />
+    </div>
+  ),
+  TruckLab: () => (
+    <div className="not-prose">
+      <TruckLab />
+    </div>
+  ),
+  ElbowLab: () => (
+    <div className="not-prose">
+      <ElbowLab />
+    </div>
+  ),
+  RotatingFramesLab: () => (
+    <div className="not-prose">
+      <RotatingFramesLab />
     </div>
   ),
   AdjointLab: () => (
