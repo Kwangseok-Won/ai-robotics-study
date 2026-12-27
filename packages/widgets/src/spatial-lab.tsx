@@ -15,6 +15,7 @@ import { fisheye } from "./spatial-fisheye"
 import { reward } from "./spatial-reward"
 import { rollout } from "./spatial-rollout"
 import { manipulation } from "./spatial-manipulation"
+import { frameExperiment } from "./spatial-frame-actions"
 import { px100Experiment } from "./spatial-px100"
 import { triangles } from "./spatial-triangles"
 import { linearExperiment } from "./spatial-linear-basics"
@@ -70,6 +71,7 @@ const experiments = {
   "mppi-rollout": rollout,
   "ros2-names": names,
   manipulation,
+  "homogeneous-transforms": frameExperiment,
   "modern-robotics-course": px100Experiment,
   trigonometry: triangles,
   "arm-triangles": triangles,

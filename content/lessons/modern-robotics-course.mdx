@@ -95,6 +95,8 @@ $$
 
 ## 영 자세에서 길이를 어떻게 재나요
 
+[강의 5의 동차변환행렬 입문](/lessons/homogeneous-transforms#why-homogeneous)에서 손목과 도구를 평면 위에 놓고, 행렬 맨 아래에 한 줄을 더 쓰는 이유부터 살펴볼 수 있습니다.
+
 [Lab 7의 첫 질문](https://github.com/madibabaiasl/modern-robotics-course/wiki/Lab-7:-Pincherx-100-Robot-Arm's-Pose-in-Its-Zero-Position-and-Transformation-Matrices-for-Kinova's-Gen3-Robot-Arm)은 각도가 모두 0일 때 도구 좌표계가 어디에 있느냐는 것입니다. [제조사 로봇 설명 파일](https://github.com/Interbotix/interbotix_ros_manipulators/blob/01c557d65f781697c3a05bffebafbd3404e03eab/interbotix_ros_xsarms/interbotix_xsarm_descriptions/urdf/px100.urdf.xacro)의 `base_link`에서 `ee_gripper_link`까지 따라갑니다. 아래 값은 **각 축에서 다음 축까지의 이동량**입니다. 앞의 옆면도에서 점선이 이 경로입니다.
 
 | 다음 지점 | 앞쪽 (mm) | 위쪽 (mm) |
