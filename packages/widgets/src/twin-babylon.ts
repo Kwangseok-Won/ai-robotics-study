@@ -42,15 +42,17 @@ function makeYardTexture(scene: Scene) {
   const ground = CreateGround("Yard", { width: span, height: span }, scene)
   ground.position.z = radius
   const floor = new StandardMaterial("Pavement", scene)
-  floor.diffuseTexture = texture
-  floor.specularColor = Color3.Black()
+  // The texture already includes the brightness of the selected palette.
+  floor.disableLighting = true
+  floor.diffuseColor = Color3.Black()
+  floor.emissiveTexture = texture
   ground.material = floor
   c.translate(size / 2, size / 2)
   c.scale(size / span, size / span)
   return { c, texture }
 }
 
-function paintYard(c: CanvasRenderingContext2D, palette: ScenePalette) {
+export function paintYard(c: CanvasRenderingContext2D, palette: ScenePalette) {
   const span = 90
   const { ink, cyan: teal } = palette
   c.save()
@@ -63,14 +65,14 @@ function paintYard(c: CanvasRenderingContext2D, palette: ScenePalette) {
   }
   c.fillStyle = palette.line
   c.fillRect(-45, 29, span, 9)
-  c.fillStyle = white
+  c.fillStyle = palette.bg
   for (let i = -45; i < 45; i += 5) c.fillRect(i, 33.4, 2.6, 0.2)
   for (let i = -4; i <= 4; i++) c.fillRect(i * 0.94, 29, 0.5, 9)
   // Painted loading bays and keep-clear stripes by the roll-up doors.
-  c.fillStyle = white
+  c.fillStyle = palette.muted
   for (let i = -4; i <= 2; i++) c.fillRect(i * 5, -36, 0.16, 12)
   for (const x of [-26, 26]) {
-    c.strokeStyle = white
+    c.strokeStyle = palette.muted
     c.lineWidth = 0.15
     c.strokeRect(x - 2, -18, 4, 36)
     for (let i = -17; i < 18; i++) {
@@ -89,8 +91,8 @@ function paintYard(c: CanvasRenderingContext2D, palette: ScenePalette) {
   }
   ring(radius, 6.6, palette.muted)
   ring(radius, 6, palette.grid)
-  ring(radius - 2.65, 0.15, white)
-  ring(radius + 2.65, 0.15, white)
+  ring(radius - 2.65, 0.15, ink)
+  ring(radius + 2.65, 0.15, ink)
   ring(radius, 0.88, palette.bg)
   ring(radius, 0.59, teal)
   ring(10, 0.1, palette.grid)
@@ -103,14 +105,14 @@ function paintYard(c: CanvasRenderingContext2D, palette: ScenePalette) {
       c.moveTo(0.8, -radius - 1.15)
       c.lineTo(-0.95, -radius)
       c.lineTo(0.8, -radius + 1.15)
-      c.strokeStyle = white
+      c.strokeStyle = ink
       c.lineWidth = 0.48
       c.stroke()
     }
     c.rotate(pi / 20)
   }
   c.restore()
-  c.fillStyle = white
+  c.fillStyle = ink
   c.fillRect(-0.18, radius - 2.7, 0.36, 5.4)
   c.font = "bold 2.7px sans-serif"
   c.textAlign = "center"
@@ -130,7 +132,7 @@ function paintYard(c: CanvasRenderingContext2D, palette: ScenePalette) {
     c.fill()
     c.rotate(pi)
   }
-  ring(0.58, 0.32, white)
+  ring(0.58, 0.32, palette.bg)
   c.restore()
 }
 
@@ -298,8 +300,6 @@ function buildYard(scene: Scene, camera: ArcRotateCamera) {
       c.fillStyle = "rgba(0,0,0,0.19)"
       c.fill(shadows)
       texture.update()
-      // Physical pigments (tyres, crates, painted robot) stay recognizable.
-      paint.diffuseColor = Color3.White().scale(palette.brightness)
     },
     update(next: TwinFrame) {
       // Babylon is left-handed here. +X points east, +Z north and +Y up.
@@ -404,10 +404,9 @@ function mountViewer<T>(
     scene.detachControl()
     const camera = new ArcRotateCamera("Orbit", 0, 1, 50, Vector3.Zero(), scene)
     const sky = new HemisphericLight("Sky", Vector3.Up(), scene)
-    sky.intensity = 0.69
+    sky.specular = Color3.Black()
     sky.groundColor = new Color3(0.53, 0.59, 0.69)
     const sun = new DirectionalLight("Sun", new Vector3(0.55, -1, 0.4), scene)
-    sun.intensity = 0.37
     const subject = build(scene, camera)
     const { signal } = events
     let latest = initial
@@ -567,6 +566,11 @@ function mountViewer<T>(
     function repaint() {
       const palette = scenePalette()
       scene.clearColor = Color4.FromHexString(palette.bg + "ff")
+      // Keep pigments recognizable even at 140%. Diffuse light peaks at
+      // 0.96, leaving room for the sun's specular highlight (at most 0.032).
+      const light = 0.65 + 0.25 * palette.brightness
+      sky.intensity = 0.64 * light
+      sun.intensity = 0.32 * light
       subject.setPalette(palette)
       update(latest)
     }

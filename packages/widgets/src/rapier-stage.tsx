@@ -167,7 +167,9 @@ export function RapierStage({
           <color attach="background" args={[palette.bg]} />
           <fog attach="fog" args={[palette.bg, 3 * distance, 5 * distance]} />
           <hemisphereLight
-            args={["#ffffff", "#b8c7d3", 1.9 * palette.brightness]}
+            color="white"
+            groundColor={palette.grid}
+            intensity={1.9 * palette.brightness}
           />
           <RapierWorld run={run} running={running} rate={rate}>
             {children}
@@ -192,8 +194,13 @@ export function RapierStage({
         .stage {
           height: clamp(13rem, 60cqi, 22rem);
           overflow: hidden;
+          background: var(--study-bg);
           border: 1px solid var(--fr-border);
           border-radius: 0.5rem;
+        }
+        .stage:focus-within {
+          outline: 3px solid var(--study-accent);
+          outline-offset: -3px;
         }
       `}</style>
     </>

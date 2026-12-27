@@ -6,7 +6,8 @@
  * upper side is drawn, so the near rim of the bowl never hides the paths.
  */
 import { useScenePalette } from "./use-scene-palette"
-import { memo, useMemo } from "react"
+import { memo, useLayoutEffect, useMemo } from "react"
+import { useThree } from "@react-three/fiber"
 import {
   BufferAttribute,
   BufferGeometry,
@@ -40,13 +41,12 @@ const onSurface = (q: FieldPoint, lift = 0): Vector3Tuple => [
 
 const Landscape = memo(function Landscape() {
   const palette = useScenePalette()
-  const geometry = useMemo(() => {
+  const invalidate = useThree((state) => state.invalidate)
+  const { geometry, levels, colors } = useMemo(() => {
     const n = 160
     const positions: number[] = []
-    const colors: number[] = []
+    const levels: number[] = []
     const index: number[] = []
-    const low = new Color("#0b5570")
-    const high = new Color("#f3dfae")
     const cutOff = (q: FieldPoint) => heightAt(q) >= CUT
     const nearDisk = (q: FieldPoint) =>
       startDisks.some(
@@ -57,8 +57,7 @@ const Landscape = memo(function Landscape() {
       for (let i = 0; i <= n; i++) {
         const q: FieldPoint = [-5 + (10 * i) / n, -5 + (10 * j) / n]
         positions.push(...onSurface(q))
-        const c = low.clone().lerp(high, heightAt(q) / CUT)
-        colors.push(c.r, c.g, c.b)
+        levels.push(heightAt(q) / CUT)
         // Leave out the flat corners outside the bowl, where the height is cut off.
         if (i < n && j < n && !(cutOff(q) && !nearDisk(q))) {
           const a = j * (n + 1) + i
@@ -70,11 +69,29 @@ const Landscape = memo(function Landscape() {
       "position",
       new BufferAttribute(new Float32Array(positions), 3)
     )
-    g.setAttribute("color", new BufferAttribute(new Float32Array(colors), 3))
+    const colors = new BufferAttribute(new Float32Array(3 * levels.length), 3)
+    g.setAttribute("color", colors)
     g.setIndex(index)
     g.computeVertexNormals()
-    return g
+    return { geometry: g, levels, colors }
   }, [])
+  // Update only the colour buffer. The sampled potential and the camera stay put.
+  useLayoutEffect(() => {
+    // Always make the summit lighter than the basin. On dark themes lift
+    // the summit instead of brightening the low regions around the goal.
+    const low = new Color(palette["cyan-soft"])
+    const high = new Color(palette["yellow-soft"])
+    if (new Color(palette.bg).r < 0.5)
+      high.lerp(new Color(palette.yellow), 0.12)
+    else low.lerp(new Color(palette.cyan), 0.28)
+    const c = new Color()
+    levels.forEach((height, i) => {
+      c.lerpColors(low, high, height)
+      colors.setXYZ(i, c.r, c.g, c.b)
+    })
+    colors.needsUpdate = true
+    invalidate()
+  }, [colors, levels, palette, invalidate])
   const contours = useMemo(
     () =>
       startContours(LEVELS)
