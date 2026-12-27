@@ -14,7 +14,7 @@ description: 표지판 영상으로 정규 분포와 가우시안 피라미드�
 
 영상을 빨리 처리하려고 한 열씩 건너뛰어 봅시다. 왼쪽 끝 열을 0번으로 세면 짝수 열에 흰 줄만 있습니다. 홀수 열을 남기면 검은 줄만 보입니다. 같은 표지판에서 출발했는데 서로 정반대의 영상이 됩니다. 촘촘한 줄무늬가 단색처럼 보이는 현상은 aliasing의 한 예입니다.
 
-줄무늬를 원래대로 보여 주기에는 픽셀이 부족합니다. 그래도 넓게 보았을 때의 평균 밝기 0.5를 남길 수 있을까요?
+줄무늬를 원래대로 보여 주기에는 픽셀이 부족합니다. 그래도 넓게 보았을 때의 [평균](/lessons/probability-basics#variance) 밝기 0.5를 남길 수 있을까요?
 
 ### 정규 분포에서 가중치 세 개 구하기
 
@@ -28,14 +28,14 @@ $$
 
 **식 읽기** 평균 $\mu$에서 표준편차 몇 배 떨어졌는지 제곱합니다. 평균에서 같은 거리만큼 떨어진 두 점의 확률밀도는 같습니다.
 
-$\mu$는 평균입니다. 중심 픽셀에서 잰 가로 거리 $t$를 쓰므로 $\mu=0$으로 둡니다. 표준편차 $\sigma>0$은 곡선의 폭을 정하며 단위는 픽셀(px)입니다. 분산은 $\sigma^2$입니다. $\exp(z)$는 $e^z$입니다. 연속 분포에서는 구간 아래의 넓이가 그 구간에 들어갈 확률입니다.
+$\mu$는 평균입니다. 중심 픽셀에서 잰 가로 거리 $t$를 쓰므로 $\mu=0$으로 둡니다. 표준편차 $\sigma>0$은 곡선의 폭을 정하며 단위는 픽셀(px)입니다. 분산은 $\sigma^2$입니다. $\exp(z)$는 $e^z$입니다. 연속 분포에서는 구간 아래의 넓이가 그 구간에 들어갈 [확률](/lessons/probability-basics#distribution)입니다.
 
 <MathSourceFigure id="gaussian" />
 
 여기서는 세 위치의 **높이 비율**이 필요합니다. 원래 픽셀의 밝기가 정규 분포를 따른다고 가정할 필요는 없습니다. [Gaussian blur의 Implementation 절](https://en.wikipedia.org/w/index.php?title=Gaussian_blur&oldid=1386076028#Implementation)처럼 각 픽셀 중심에서 높이를 읽고 합이 1이 되도록 나눕니다.
 
 1. 가운데 높이 $p(0)$로 나눕니다. 왼쪽, 가운데, 오른쪽의 상대 높이는 $(a,1,a)$이고 $a=\exp(-1/(2\sigma^2))$입니다.
-2. 옆 높이가 가운데의 절반이 되도록 $a=1/2$로 정합니다. 양변에 자연로그를 취하면 $1/(2\sigma^2)=\ln 2$입니다. 따라서 $\sigma=1/\sqrt{2\ln 2}\approx0.84932$ px입니다.
+2. 옆 높이가 가운데의 절반이 되도록 $a=1/2$로 정합니다. 양변에 [자연로그](/lessons/math-basics#exp-log)를 취하면 $1/(2\sigma^2)=\ln 2$입니다. 따라서 $\sigma=1/\sqrt{2\ln 2}\approx0.84932$ px입니다.
 3. 세 높이의 합 $1/2+1+1/2=2$로 나눕니다. 세 가중치는 $(w_{-1},w_0,w_1)=(1,2,1)/4$입니다.
 
 흰 줄을 중심으로 한 세 값은 $(0,1,0)$입니다. 검은 줄을 중심으로 하면 $(1,0,1)$입니다. 각각 곱해서 더해 봅시다.
@@ -76,7 +76,7 @@ $$
 
 **식 읽기** 각 위치의 화소값에 필터 가중치를 곱한 뒤 두 방향의 모든 항을 더해 출력 화소 하나를 만듭니다.
 
-[바로 다음 식 (9.6), 웹판 329쪽](https://www.deeplearningbook.org/contents/convnets.html#pf4)(2017년 PDF 333쪽)은 $I(x+m,y+n)$을 씁니다. 이 연산을 cross-correlation이라고 합니다. 위 커널은 180도 돌려도 같아서 두 결과가 같습니다. 한쪽에서 다른 쪽을 빼는 미분 필터는 뒤집으면 부호가 바뀔 수 있습니다.
+[바로 다음 식 (9.6), 웹판 329쪽](https://www.deeplearningbook.org/contents/convnets.html#pf4)(2017년 PDF 333쪽)은 $I(x+m,y+n)$을 씁니다. 이 연산을 cross-correlation이라고 합니다. 위 커널은 180도 돌려도 같아서 두 결과가 같습니다. 한쪽에서 다른 쪽을 빼는 [미분](/lessons/calculus-basics#derivative) 필터는 뒤집으면 부호가 바뀔 수 있습니다.
 
 <MathSourceFigure id="correlation" />
 
@@ -113,7 +113,7 @@ $$
 
 <MathSourceFigure id="bowl-slice" />
 
-[하버드 Math S-21A 9.1절과 9.2절](https://abel.math.harvard.edu/~knill/teaching/summer2024/handouts/lecture09.pdf#page=1)의 방법으로 밝기 봉우리도 잘라 봅시다. $y$를 고정하고 $x$만 움직여 얻는 기울기가 가로 **편미분**(partial derivative)입니다. [편미분의 정의](https://en.wikipedia.org/w/index.php?title=Partial_derivative&oldid=1392368002#Definition)에서 $h$는 가로 이동량입니다.
+[하버드 Math S-21A 9.1절과 9.2절](https://abel.math.harvard.edu/~knill/teaching/summer2024/handouts/lecture09.pdf#page=1)의 방법으로 밝기 봉우리도 잘라 봅시다. $y$를 고정하고 $x$만 움직여 얻는 기울기가 가로 [**편미분**](/lessons/calculus-basics#gradient)(partial derivative)입니다. [편미분의 정의](https://en.wikipedia.org/w/index.php?title=Partial_derivative&oldid=1392368002#Definition)에서 $h$는 가로 이동량입니다.
 
 $$
 B_x(x,y)=\frac{\partial B}{\partial x}
@@ -135,16 +135,16 @@ $$
 
 **식 읽기** 지수함수를 미분할 때 원래 밝기에 지수 부분의 기울기를 곱합니다. 가로 방향이면 그 기울기가 $-x$입니다.
 
-두 편미분을 [직교 좌표계의 그레이디언트(gradient)](https://en.wikipedia.org/w/index.php?title=Gradient&oldid=1390347399#Cartesian_coordinates)로 모읍니다. 기호 $\nabla$는 나블라(nabla)라고 읽습니다.
+두 편미분을 [직교 좌표계의 그레이디언트(gradient)](https://en.wikipedia.org/w/index.php?title=Gradient&oldid=1390347399#Cartesian_coordinates)로 모읍니다. 기호 $\nabla$는 [나블라](/lessons/vector-fields#nabla)(nabla)라고 읽습니다.
 
 $$
 \nabla B=\begin{bmatrix}B_x\\B_y\end{bmatrix}
 =-B\begin{bmatrix}x\\y\end{bmatrix}.
 $$
 
-**식 읽기** 양수인 밝기에 위치 벡터의 반대 방향을 곱했습니다. 중심 밖에서는 가장 밝아지는 방향이 중심을 향합니다.
+**식 읽기** 양수인 밝기에 위치 [벡터](/lessons/math-basics#distance-vector)의 반대 방향을 곱했습니다. 중심 밖에서는 가장 밝아지는 방향이 중심을 향합니다.
 
-$(1,0)$에서는 $(-0.60653,0)$입니다. 이곳에서는 왼쪽으로 향할 때 가장 빠르게 밝아집니다. [다변수 미적분의 방향 미분 식 (14)](https://en.wikipedia.org/w/index.php?title=Multivariable_calculus&oldid=1372169504#Directional_derivative)처럼 방향을 길이 1인 벡터로 정합니다. 왼쪽 $(-1,0)$과 그레이디언트의 내적은 $+0.60653$입니다. 위쪽 $(0,1)$으로 계산한 값은 0입니다.
+$(1,0)$에서는 $(-0.60653,0)$입니다. 이곳에서는 왼쪽으로 향할 때 가장 빠르게 밝아집니다. [다변수 미적분의 방향 미분 식 (14)](https://en.wikipedia.org/w/index.php?title=Multivariable_calculus&oldid=1372169504#Directional_derivative)처럼 방향을 길이 1인 벡터로 정합니다. 왼쪽 $(-1,0)$과 그레이디언트의 [내적](/lessons/math-basics#dot-projection)은 $+0.60653$입니다. 위쪽 $(0,1)$으로 계산한 값은 0입니다.
 
 위로 한 칸 가도 밝기가 같을까요? $B(1,1)=e^{-1}\approx0.36788$입니다. 출발점의 순간 기울기가 0이어도 가는 동안 기울기가 달라집니다. [한 걸음에서의 평균과 순간 변화율](/lessons/directional-derivative)을 비교해 보세요.
 
@@ -188,7 +188,7 @@ $$
 
 ### 다섯 위치의 밝기로 라플라시안 구하기
 
-[라플라시안(Laplacian)](https://en.wikipedia.org/w/index.php?title=Laplace_operator&oldid=1388653428#Two_dimensions)은 이 직교 좌표계에서 헤시안의 대각 성분을 더한 값입니다.
+[라플라시안(Laplacian)](https://en.wikipedia.org/w/index.php?title=Laplace_operator&oldid=1388653428#Two_dimensions)은 이 직교 [좌표계](/lessons/math-basics#point-offset)에서 헤시안의 대각 성분을 더한 값입니다.
 
 $$
 \Delta B=B_{xx}+B_{yy}=(x^2+y^2-2)B.
@@ -229,7 +229,7 @@ $$
 
 한쪽 끝에 빛 센서가 달린 길이 1 m의 막대를 돌립니다. 바닥에서 동쪽 1 m를 영상 오른쪽 1 px, 북쪽 1 m를 위쪽 1 px로 옮겨 그리는 수업용 축척입니다. 회전축은 $(1,0)$ m이고 출발할 때 센서는 $(2,0)$ m에 있습니다. 회전각 $q$는 동쪽에서 반시계 방향으로 잽니다.
 
-[자코비안 수업의 손끝 속도](/lessons/jacobian-lab#joint-velocity)처럼 위치를 시간으로 미분합니다. 각속도 $\dot q=1$ rad/s이므로 초당 센서 위치의 변화는 다음과 같습니다.
+[자코비안 수업의 손끝 속도](/lessons/jacobian-lab#joint-velocity)처럼 위치를 시간으로 미분합니다. [각속도](/lessons/physics-basics#rotation) $\dot q=1$ rad/s이므로 초당 센서 위치의 변화는 다음과 같습니다.
 
 $$
 \begin{aligned}
@@ -243,7 +243,7 @@ $$
 
 마지막 줄은 $-B[(1+\cos q)(-\sin q)+\sin q\cos q]$에서 두 항이 지워진 결과입니다. 영상이 그대로여도 센서가 움직이면 읽는 값이 달라집니다.
 
-1. **MuJoCo 불러오기**를 누릅니다. `0°`에서 속력은 1 m/s이고 센서는 북쪽으로 향합니다. 밝은 점에 가까워지는 방향의 속도는 이 순간 0입니다.
+1. **MuJoCo 불러오기**를 누릅니다. `0°`에서 [속력](/lessons/physics-basics#velocity-acceleration)은 1 m/s이고 센서는 북쪽으로 향합니다. 밝은 점에 가까워지는 방향의 속도는 이 순간 0입니다.
 2. `90°`에서 $(1,1)$을 지나 왼쪽으로 갑니다. 밝기는 $e^{-1}$이고 초당 약 0.3679만큼 증가합니다.
 3. `180°`에서는 밝기가 최대인 1입니다. `270°`에서 밝기는 90° 때와 같습니다. 어느 쪽에서 밝기가 줄어드나요?
 
@@ -312,7 +312,7 @@ print(f"Five points: {(neighbors - 4 * value) / h**2:.5f}")
 
 ## GNU Octave와 Scilab으로 확인하기
 
-`weights' * weights`는 세로 가중치와 가로 가중치를 곱해 3행 3열 커널을 만듭니다. `p * p'`는 좌표 두 개의 곱을 네 칸에 놓습니다. `eye(2, 2)`는 대각 성분만 1인 단위행렬이고 `trace`는 대각 성분을 더합니다.
+`weights' * weights`는 세로 가중치와 가로 가중치를 곱해 3행 3열 커널을 만듭니다. `p * p'`는 좌표 두 개의 곱을 네 칸에 놓습니다. `eye(2, 2)`는 대각 성분만 1인 [단위행렬](/lessons/linear-basics#inverse)이고 `trace`는 대각 성분을 더합니다.
 
 ```matlab title="content/lessons/code/gaussian_vision.m"
 sigma = 1 / sqrt(2 * log(2));

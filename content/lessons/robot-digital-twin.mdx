@@ -51,7 +51,7 @@ $$
 
 **식 읽기** 북쪽 좌표에 반지름을 더해 원의 중심을 북쪽으로 옮겼습니다. 출발 순간의 동쪽과 북쪽 좌표는 모두 0입니다.
 
-10초에는 $\psi=\pi/2$입니다. 사인은 1이고 코사인은 0이므로 $E=20$, $N=20$입니다. 중심에서 로봇으로 향한 선은 동쪽을 가리키지만 로봇은 그 선과 직각인 **북쪽**으로 움직입니다. [극좌표 수업](/lessons/polar-coordinates)에서 다룬 각도와 이번 수업의 진행 각도가 가리키는 선을 구분하세요.
+10초에는 $\psi=\pi/2$입니다. [사인](/lessons/math-basics#trig)은 1이고 코사인은 0이므로 $E=20$, $N=20$입니다. 중심에서 로봇으로 향한 선은 동쪽을 가리키지만 로봇은 그 선과 직각인 **북쪽**으로 움직입니다. [극좌표 수업](/lessons/polar-coordinates)에서 다룬 각도와 이번 수업의 진행 각도가 가리키는 선을 구분하세요.
 
 | 시각 | 위치 $(E,N)$, m | 진행 각도   | 로봇 정면 |
 | ---- | --------------- | ----------- | --------- |
@@ -67,13 +67,13 @@ $$
 
 [**CesiumJS**](https://www.npmjs.com/package/cesium)에서는 작업장이 지구 어디에 있는지 정해야 합니다. 지구 모양을 나타내는 [WGS84 기준 타원체](https://cesium.com/learn/cesiumjs/ref-doc/Ellipsoid.html#.WGS84) 위에서 동경 $127^\circ$, 북위 $37^\circ$, 높이 0 m를 가상 출발점으로 정했습니다. 실제 시설을 재현한 위치는 아닙니다. **지구 전체**에서 지름 40 m인 경로는 너무 작아 출발점만 점으로 표시합니다.
 
-지구 중심 지구 고정 좌표계(Earth-centered, Earth-fixed, ECEF)에서 $X$축은 적도와 경도 0°가 만나는 곳을, $Y$축은 적도와 동경 90°가 만나는 곳을, $Z$축은 북극 쪽을 향합니다. 작업장 좌표계(ENU)의 동쪽과 북쪽은 이 축들과 방향이 다릅니다.
+지구 중심 지구 고정 [좌표계](/lessons/math-basics#point-offset)(Earth-centered, Earth-fixed, ECEF)에서 $X$축은 적도와 경도 0°가 만나는 곳을, $Y$축은 적도와 동경 90°가 만나는 곳을, $Z$축은 북극 쪽을 향합니다. 작업장 좌표계(ENU)의 동쪽과 북쪽은 이 축들과 방향이 다릅니다.
 
-[Modern Robotics 3.3.1절의 영상과 대본](https://modernrobotics.northwestern.edu/nu-gm-book-resource/3-3-1-homogeneous-transformation-matrices/)에서 한 점의 좌표를 바꾸는 방법을 적용합니다. [2017년 5월 공개본 89쪽 식 (3.62)](https://hades.mech.northwestern.edu/images/7/7f/MR.pdf#page=107)의 동차변환행렬은 회전 $R$과 평행이동 $\mathbf p$를 묶습니다. [90쪽 식 (3.65)](https://hades.mech.northwestern.edu/images/7/7f/MR.pdf#page=108)를 점에 적용하면 다음 두 단계가 됩니다.
+[Modern Robotics 3.3.1절의 영상과 대본](https://modernrobotics.northwestern.edu/nu-gm-book-resource/3-3-1-homogeneous-transformation-matrices/)에서 한 점의 좌표를 바꾸는 방법을 적용합니다. [2017년 5월 공개본 89쪽 식 (3.62)](https://hades.mech.northwestern.edu/images/7/7f/MR.pdf#page=107)의 [동차변환행렬](/lessons/forward-kinematics-3r#homogeneous-transforms)은 회전 $R$과 평행이동 $\mathbf p$를 묶습니다. [90쪽 식 (3.65)](https://hades.mech.northwestern.edu/images/7/7f/MR.pdf#page=108)를 점에 적용하면 다음 두 단계가 됩니다.
 
 <TextbookFigure number="3.14" />
 
-그림 3.14의 점 $v$는 움직이지 않습니다. 좌표계 $b$에서 읽은 수를 $a$ 기준으로 바꾸려면 먼저 화살표 방향을 $a$의 축으로 나타내고 두 원점 사이의 변위를 더합니다. 작업장 원점을 지구 중심 기준으로 옮길 때도 순서가 같습니다.
+그림 3.14의 점 $v$는 움직이지 않습니다. 좌표계 $b$에서 읽은 수를 $a$ 기준으로 바꾸려면 먼저 화살표 방향을 $a$의 축으로 나타내고 두 원점 사이의 [변위](/lessons/math-basics#distance-vector)를 더합니다. 작업장 원점을 지구 중심 기준으로 옮길 때도 순서가 같습니다.
 
 1. 로봇이 출발점에서 얼마나 떨어져 있는지 지구의 축으로 바꾸어 적습니다. 이것이 $R\mathbf q_{\mathrm{ENU}}$입니다.
 2. 지구 중심에서 출발점까지의 벡터 $\mathbf p$를 더합니다. 로봇의 진행 **방향**만 바꿔 적을 때는 이 덧셈을 생략합니다.
@@ -85,7 +85,7 @@ $$
 
 **식 읽기** 작업장에서 잰 변위를 지구 중심 좌표축에 맞게 돌린 다음 작업장 원점의 지구 기준 위치를 더합니다.
 
-[CesiumJS의 좌표 변환](https://cesium.com/learn/cesiumjs/ref-doc/Transforms.html#.eastNorthUpToFixedFrame)은 회전행렬의 열에 동쪽, 북쪽, 위쪽의 단위 벡터를 차례로 놓습니다. 여기서는 $U=0$이므로 처음 두 열만 있으면 됩니다. 아래의 $\mathbf e$와 $\mathbf n$은 각각 동쪽과 북쪽입니다.
+[CesiumJS의 좌표 변환](https://cesium.com/learn/cesiumjs/ref-doc/Transforms.html#.eastNorthUpToFixedFrame)은 [회전행렬](/lessons/math-basics#matrix-columns)의 열에 동쪽, 북쪽, 위쪽의 단위 벡터를 차례로 놓습니다. 여기서는 $U=0$이므로 처음 두 열만 있으면 됩니다. 아래의 $\mathbf e$와 $\mathbf n$은 각각 동쪽과 북쪽입니다.
 
 $$
 \mathbf e =
@@ -131,7 +131,7 @@ $$
 
 ## 실습 2. MuJoCo로 속도 확인하기
 
-위치 식을 시간에 대해 미분하면 속도를 얻습니다. 원둘레 $2\pi r$를 40초 동안 움직이므로 속력 $r\omega$는 $\pi$ m/s입니다.
+위치 식을 시간에 대해 미분하면 [속도](/lessons/physics-basics#velocity-acceleration)를 얻습니다. 원둘레 $2\pi r$를 40초 동안 움직이므로 속력 $r\omega$는 $\pi$ m/s입니다.
 
 $$
 \dot E=r\omega\cos\psi,\qquad
@@ -140,7 +140,7 @@ $$
 
 **식 읽기** 두 위치 성분을 시간으로 미분했습니다. 출발 시각에는 동쪽 속도만 있고 두 성분을 합친 속력은 일정합니다.
 
-1. **MuJoCo 불러오기**를 누릅니다. 회전이 가능한 연결부인 joint에 막대를 붙이고 그 끝이 로봇의 경로를 그리게 합니다.
+1. **MuJoCo 불러오기**를 누릅니다. 회전이 가능한 연결부인 [joint](/lessons/machine-basics#joints)에 막대를 붙이고 그 끝이 로봇의 경로를 그리게 합니다.
 2. **10초**에서 동쪽 속도는 0, 북쪽 속도는 약 3.142 m/s입니다. **표와 그래프로 살펴보기**를 열고 동쪽 좌표 그래프의 꼭대기를 찾으세요.
 3. 세로축을 **북쪽 N**으로 바꿉니다. 이번에는 **20초**에서 꼭대기에 도달합니다. 그 순간에도 로봇은 서쪽으로 움직입니다.
 
@@ -150,7 +150,7 @@ $$
 
 **Python 코드**를 펼치고 **실행**을 누릅니다. 이어서 **편집**을 누르고 첫 줄 근처의 `t = 10`을 `t = 5`로 바꾸세요. 진행 방향은 45°이고 동쪽으로 14.1421 m, 북쪽으로 5.8579 m 이동합니다. [평면도](#views)에서 시간을 5초에 맞춰 비교해 보세요.
 
-동쪽과 북쪽의 단위 벡터를 NumPy 배열로 만들고 각각 이동 거리를 곱해 출발점의 ECEF 좌표에 더합니다.
+동쪽과 북쪽의 [단위 벡터](/lessons/directional-derivative#normalization)를 NumPy 배열로 만들고 각각 이동 거리를 곱해 출발점의 ECEF 좌표에 더합니다.
 
 ```python title="content/lessons/code/robot-digital-twin.py"
 # Change t to compare the robot's local and Earth-fixed positions.

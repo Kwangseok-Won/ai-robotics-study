@@ -10,6 +10,12 @@ description: 수업에서 쓰는 한국어 용어와 그 표기를 고른 근거
 Scene, joint, End-effector, Point Cloud, C-Space(Configuration Space), Kalman gain, Gimbal lock은 학습자가 지정한 영어 표기를 씁니다. 월드 좌표계도 학습자가 정한 표기입니다. 그 밖의 용어는 아래 자료에서 실제 쓰임을 조사해 정했습니다.
 한국어로 쓰는 용어는 처음 나올 때 영어 용어를 괄호 안에 함께 적습니다.
 
+## 수업에서 바로 써 보기
+
+- 수학에서 [벡터의 길이](/lessons/math-basics#distance-vector), [역행렬](/lessons/linear-basics#inverse), [연쇄법칙](/lessons/calculus-basics#chain-rule), [조건부확률](/lessons/probability-basics#conditional)을 수로 확인합니다.
+- 로봇을 움직일 때 [알짜힘](/lessons/physics-basics#net-force), [토크](/lessons/machine-basics#lever-arm), [피드백](/lessons/control-basics#feedback)이 하는 일을 구별합니다.
+- 학습에서는 [회귀와 분류](/lessons/ml-basics#classification), [역전파](/lessons/ml-basics#backpropagation), [강화학습](/lessons/ml-basics#reinforcement)의 예제를 비교합니다.
+
 ## 조사한 자료
 
 표 아래에서 **표와 그래프로 살펴보기**를 누르고 Py와 CV의 막대를 비교해 보세요.

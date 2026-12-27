@@ -6,6 +6,7 @@ import * as runtime from "react/jsx-runtime"
 import { renderToStaticMarkup } from "react-dom/server"
 import { expect, it } from "vitest"
 
+import { ControlBasicsLab } from "../src/control-basics"
 import { remarkLessonFigures } from "../src/remark-lesson-figures"
 import { RobotSourceFigure, robotFigureIds } from "../src/robot-source-figure"
 import { TextbookFigure } from "../src/textbook-figure"
@@ -56,6 +57,10 @@ const licensed = {
  * to that source: the OSQP paper and the CS237B notes on grasping.
  */
 const rebuilt: Record<string, { widgets: string[]; figures: string[] }> = {
+  "control-basics.mdx": {
+    widgets: ['ControlBasicsLab mode="force"'],
+    figures: ["11.15"],
+  },
   "jacobian-lab.mdx": { widgets: ["JacobianPatch"], figures: ["4"] },
   "directional-derivative.mdx": {
     widgets: ["UnitVector", "DirectionSections", "DirectionLimit"],
@@ -207,6 +212,14 @@ it("groups marked Markdown images while preserving ordinary images and surroundi
   expect(html).toContain("228쪽, 그림 6.7")
   expect(html).toContain('alt="unmarked"')
   expect(html).toContain("See <img")
+})
+
+it("compares PID update orders next to the force exercise in Figure 11.15", () => {
+  const html = renderToStaticMarkup(<ControlBasicsLab mode="force" />)
+  expect(html).toContain("427쪽 그림 11.15")
+  expect(html).toContain("MR.pdf#page=445")
+  expect(html).toContain("교재 순서는 누적 0.25 m·s 뒤 요청 4.5 N")
+  expect(html).toContain("실습 순서는 요청 4 N 뒤 누적 0.25 m·s")
 })
 
 it("pairs numbered figure citations on each lesson page with local illustrations", () => {

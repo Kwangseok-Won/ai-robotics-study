@@ -6,7 +6,7 @@ description: 2초 뒤에 남은 오차의 비용을 바꿔 가며 joint의 속�
 
 # Riccati 방정식으로 joint의 속도 정하기
 
-로봇 팔의 회전 joint가 목표 각도를 4° 지나쳤습니다. 앞으로 **2초 동안** 오차를 줄입니다.
+로봇 팔의 [회전 joint](/lessons/machine-basics#joints)가 목표 각도를 4° 지나쳤습니다. 앞으로 **2초 동안** 오차를 줄입니다.
 모터를 빠르게 돌리면 비용이 많이 듭니다. 2초가 끝났을 때 남은 오차에도 비용을 매길 수 있습니다.
 
 **끝에 남은 오차에 비용을 매기지 않으면 처음부터 가만히 있을까요?**
@@ -19,9 +19,9 @@ $$
 v(t)=-K(t)x(t)
 $$
 
-**식 읽기** 이득 $K(t)$가 양수이면 목표를 지나친 오차 $x(t)>0$에 대해 속도 명령 $v(t)$는 음수가 됩니다.
+**식 읽기** 이득 $K(t)$가 양수이면 목표를 지나친 오차 $x(t)>0$에 대해 [속도](/lessons/physics-basics#velocity-acceleration) 명령 $v(t)$는 음수가 됩니다.
 
-현재 각도 오차에 그 순간의 이득(gain)을 곱하고 부호를 바꿔 각속도를 정합니다.
+[피드백 제어](/lessons/control-basics#feedback)에서는 현재 각도 오차에 그 순간의 이득(gain)을 곱하고 부호를 바꿔 [각속도](/lessons/physics-basics#rotation)를 정합니다.
 괄호 안의 $t$는 값을 읽는 시각입니다. 예를 들어 실습 2에서 끝 가중치를 $p=\sqrt 2$로 바꾸면 출발할 때 이득은 $K(0)=1/\sqrt 2$입니다.
 오차 $x(0)=4^\circ$를 넣으면 $v(0)=-4/\sqrt 2\approx-2.828$입니다. 처음에 각도를 줄이는 방향으로 초당 약 2.828°를 움직이라는 명령입니다.
 
@@ -36,7 +36,7 @@ $$
 | $y(s),\ y'(s)$      | 실습 1의 가로축 위치 $s$에서 읽은 곡선의 높이와 기울기입니다.                        |
 | $\sqrt 2,\ \approx$ | $\sqrt 2$는 제곱하면 2가 되는 양수입니다. $\approx$는 두 값이 거의 같다는 뜻입니다.  |
 
-[Modern Robotics 11.3.1.2절 414쪽](https://hades.mech.northwestern.edu/images/7/7f/MR.pdf#page=432)과 [공식 영상 11.3 첫 편](https://modernrobotics.northwestern.edu/nu-gm-book-resource/11-3-motion-control-with-velocity-inputs-part-1-of-3/)의 P 제어(proportional control)에서 출발합니다.
+[Modern Robotics 11.3.1.2절 414쪽](https://hades.mech.northwestern.edu/images/7/7f/MR.pdf#page=432)과 [공식 영상 11.3 첫 편](https://modernrobotics.northwestern.edu/nu-gm-book-resource/11-3-motion-control-with-velocity-inputs-part-1-of-3/)의 [P 제어](/lessons/control-basics#stability)(proportional control)에서 출발합니다.
 목표 각도 $\theta_d$가 일정할 때, 교재는 목표까지 남은 각도에 일정한 이득 $K_p$를 곱해 각속도를 정합니다.
 
 $$
@@ -45,7 +45,7 @@ $$
 
 **식 읽기** 목표를 향해 남은 각도가 절반으로 줄면 같은 $K_p$에서 실제 각속도도 절반으로 줄어듭니다.
 
-$\dot\theta$에서 점은 시간에 대한 미분을 뜻합니다. 목표가 고정되어 있으므로 각도와 오차의 변화율이 같습니다.
+$\dot\theta$에서 점은 시간에 대한 [미분](/lessons/calculus-basics#derivative)을 뜻합니다. 목표가 고정되어 있으므로 각도와 오차의 변화율이 같습니다.
 [LQR과 MPC 수업](/lessons/lqr-mpc)과 같이 목표를 **지나친** 각도를 $x=\theta-\theta_d$로 쓰면 $\theta_d-\theta=-x$입니다.
 각속도 명령 $v=-K_p x$에서 $K_p$를 시간에 따라 바꾸면 위에서 읽은 식이 됩니다.
 
@@ -53,7 +53,7 @@ $\dot\theta$에서 점은 시간에 대한 미분을 뜻합니다. 목표가 고
 
 ## 실습 1. 기울기가 0이면 무엇이 멈출까?
 
-곡선의 높이와 그 지점의 기울기를 한 식으로 연결한 것이 미분방정식(differential equation)입니다. 기울기를 알면 오른쪽으로 조금 움직였을 때 곡선이 올라갈지 내려갈지 예상할 수 있습니다.
+곡선의 높이와 그 지점의 기울기를 한 식으로 연결한 것이 [미분방정식](/lessons/calculus-basics#euler)(differential equation)입니다. 기울기를 알면 오른쪽으로 조금 움직였을 때 곡선이 올라갈지 내려갈지 예상할 수 있습니다.
 [Riccati equation](https://en.wikipedia.org/w/index.php?title=Riccati_equation&oldid=1391088489)의 첫 식에서는 위치 $s$, 높이 $y$와 그 제곱으로 기울기를 정합니다. $y'$은 $y$를 $s$에 대해 미분한 값입니다.
 
 $$
@@ -96,7 +96,7 @@ $$
 
 원래 식 $y'=1-y^2$와 비교하면 양쪽에 있던 $-y^2$가 지워지고 $u''=u$만 남습니다.
 처음에 $u(0)=1$, $u'(0)=a$로 잡으면 비율도 $a$입니다. 두 번 미분해도 그대로인 $e^s$와 $e^{-s}$를 이용합니다.
-여기서 $e$는 자연로그의 밑이고 $e^{-s}=1/e^s$입니다. $e^s$와 $e^{-s}$의 합과 차를 각각 2로 나눈 함수가 $\cosh s$와 $\sinh s$입니다.
+여기서 $e$는 [자연로그](/lessons/math-basics#exp-log)의 밑이고 $e^{-s}=1/e^s$입니다. $e^s$와 $e^{-s}$의 합과 차를 각각 2로 나눈 함수가 $\cosh s$와 $\sinh s$입니다.
 
 $$
 \begin{aligned}
@@ -304,13 +304,13 @@ $$
 
 다시 로봇으로 돌아갑니다. 이제 $x(t)$는 목표를 지나친 각도입니다. 시간 단위는 초, 각도 단위는 도(°)입니다.
 이상적인 joint가 속도 명령을 즉시 따르면 $\dot x=v$입니다. $x(0)=4$이고 종료 시각 $T=2$입니다.
-LQR(linear quadratic regulator)은 아래 비용이 가장 작아지도록 명령을 고릅니다.
+[LQR](/lessons/lqr-mpc#lqr-half-error)(linear quadratic regulator)은 아래 비용이 가장 작아지도록 명령을 고릅니다.
 
 $$
 J=\int_0^T (x^2+2v^2)\,dt+p\,x(T)^2
 $$
 
-**식 읽기** 적분 안에서는 오차와 속도에 매 순간 비용을 매깁니다. 시각 $T$에 남은 오차에는 한 번 더 가중치 $p$를 적용합니다.
+**식 읽기** [적분](/lessons/calculus-basics#integral) 안에서는 오차와 속도에 매 순간 비용을 매깁니다. 시각 $T$에 남은 오차에는 한 번 더 가중치 $p$를 적용합니다.
 
 $J$는 전체 비용입니다. $\int_0^T$는 출발부터 종료까지의 적분(integral)입니다.
 짧은 시간 $dt$마다 괄호 안의 값에 그 시간을 곱해 모두 더한다고 읽습니다. 적분 밖의 $x(T)$는 종료 시각의 오차입니다.
@@ -432,8 +432,8 @@ $u'$은 $s$에 대한 미분입니다. 예를 들어 $p=\sqrt 2$이면 $a=1$이�
 <details>
 <summary>MuJoCo에서는 무엇을 더 계산합니까?</summary>
 
-회전 관성은 $1\,\mathrm{kg\,m^2}$이고 속도 서보의 이득은 $4\,\mathrm{N\,m\,s/rad}$입니다. 중력과 추가 마찰은 없습니다.
-엔진은 라디안으로 계산하고 화면은 도로 표시합니다. 각속도를 $\omega$라고 하면 이 모델의 수치식은 다음과 같습니다.
+회전 관성은 $1\,\mathrm{kg\,m^2}$이고 속도 서보의 이득은 $4\,\mathrm{N\,m\,s/rad}$입니다. [중력](/lessons/physics-basics#momentum)과 추가 마찰은 없습니다.
+엔진은 [라디안](/lessons/math-basics#trig)으로 계산하고 화면은 도로 표시합니다. 각속도를 $\omega$라고 하면 이 모델의 수치식은 다음과 같습니다.
 
 $$
 \dot x=\omega,\qquad \dot\omega=4(v-\omega).
@@ -442,7 +442,7 @@ $$
 **식 읽기** 첫 식은 실제 각속도로 각도가 변한다는 뜻입니다. 둘째 식은 명령과 실제 속도가 같아지는 순간 가속도가 0임을 보여 줍니다.
 
 $v-\omega$는 명령과 실제 각속도의 차이입니다. 여기에 서보 이득을 회전 관성으로 나눈 $4\,\mathrm{s}^{-1}$을 곱하면 각가속도 $\dot\omega$가 됩니다.
-각 구간에서 $v$를 0.01초 동안 유지합니다. 실제 움직임과 이상적 예측 사이에는 관성과 명령을 갱신하는 시간 간격의 영향이 모두 있습니다.
+각 구간에서 $v$를 0.01초 동안 유지합니다. 실제 움직임과 이상적 예측 사이에는 관성과 명령을 갱신하는 [시간 간격](/lessons/control-basics#state)의 영향이 모두 있습니다.
 위의 제어 이득은 $\dot x=v$를 가정해 구했습니다. 관성까지 고려한 최적 제어를 구하려면 각속도도 상태에 포함해야 합니다.
 
 </details>
@@ -500,8 +500,8 @@ $$
 <summary>상태가 여러 개일 때의 두 식</summary>
 
 [두 행렬 방정식의 원문](https://en.wikipedia.org/w/index.php?title=Algebraic_Riccati_equation&oldid=1388308743)을 같은 기호로 비교합니다.
-$A$는 상태의 변화, $B$는 입력의 영향을 나타냅니다. 상태와 입력의 비용을 정하는 대칭행렬은 각각 $Q\succeq0$, $R\succ0$입니다.
-상태가 $n$개, 입력이 $m$개이면 $A,P,Q$는 $n\times n$, $B$는 $n\times m$, $R$은 $m\times m$ 행렬입니다.
+$A$는 상태의 변화, $B$는 입력의 영향을 나타냅니다. 상태와 입력의 비용을 정하는 [대칭행렬](/lessons/linear-basics#quadratic-form)은 각각 $Q\succeq0$, $R\succ0$입니다.
+상태가 $n$개, 입력이 $m$개이면 $A,P,Q$는 $n\times n$, $B$는 $n\times m$, $R$은 $m\times m$ [행렬](/lessons/math-basics#matrix-columns)입니다.
 위첨자 $\mathsf T$는 행과 열을 바꾸는 전치(transpose)입니다. $Q\succeq0$이면 모든 상태에서 $x^{\mathsf T}Qx\ge0$입니다.
 $R\succ0$이면 0이 아닌 모든 입력에서 $v^{\mathsf T}Rv>0$입니다. 이때 $R^{-1}$은 $R$과 곱하면 단위행렬이 되는 역행렬입니다.
 아래 두 모델에서 $A,B$는 각각의 시간 기준으로 정합니다.
@@ -526,7 +526,7 @@ $$
 
 **식 읽기** 지금의 상태 비용에 다음 단계 비용을 더한 뒤 입력을 잘 골라 줄일 수 있는 만큼을 마지막 줄에서 뺍니다.
 
-$(R+B^{\mathsf T}PB)^{-1}$은 괄호 안의 행렬을 먼저 더한 뒤 그 합의 역행렬을 구하라는 뜻입니다.
+$(R+B^{\mathsf T}PB)^{-1}$은 괄호 안의 행렬을 먼저 더한 뒤 그 합의 [역행렬](/lessons/linear-basics#inverse)을 구하라는 뜻입니다.
 1초씩 움직이는 joint에서는 $A=1$, $B=1$, $Q=1$, $R=2$입니다. 이 값을 넣으면 $P=1+P-P^2/(2+P)$로 앞에서 푼 식과 같습니다.
 행렬을 쓸 때는 곱하는 순서를 지킵니다. 일반적인 문제에서 안정화 해가 존재하는지는 모델과 비용에 달려 있습니다.
 
@@ -584,7 +584,7 @@ $$
 
 가운데 $2\times 2$ 행렬은 위아래 값을 맞바꿉니다. 첫 줄은 $u$의 미분이 $u'$이라는 뜻이고 둘째 줄은 $u'$의 미분이 $u$라는 뜻입니다.
 [수업 2의 행렬 지수](/lessons/matrix-exponential)를 이용해 두 값을 한꺼번에 구합니다.
-코드의 **expm**은 행렬 지수를 계산합니다. 출력에서 **du**는 $u'$이고 **n**은 이산시간에서 남은 구간 수입니다.
+코드의 **expm**은 [행렬 지수](/lessons/matrix-exponential#exponential-ode)를 계산합니다. 출력에서 **du**는 $u'$이고 **n**은 이산시간에서 남은 구간 수입니다.
 마지막 시각의 **v**는 종료 직전의 명령입니다.
 
 ```matlab title="content/lessons/code/riccati.m"

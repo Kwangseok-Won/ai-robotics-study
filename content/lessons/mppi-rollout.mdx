@@ -8,13 +8,13 @@ description: 수레 위의 막대를 MPPI로 세웁니다. 후보 계획을 시�
 
 수레 위에 막대를 세웠습니다. 가만히 두면 1초도 안 되어 쓰러집니다. 수레를 좌우로 밀어 막대를 계속 세워 두려고 합니다. 지금 어느 쪽으로 얼마나 밀어야 할까요?
 
-MPPI(model predictive path integral) 제어는 시뮬레이션으로 답을 찾습니다. 앞으로 0.4초 동안 수레를 미는 계획을 여러 개 만들고, 계획마다 막대가 어떻게 움직일지 계산합니다. 결과가 좋은 계획일수록 많이 반영해 하나로 섞은 다음, 그 계획의 첫 힘만 수레에 줍니다. 그리고 처음부터 다시 합니다. 계획을 많이 비교할수록 더 좋은 힘을 찾습니다. **그렇다면 막대도 덜 쓰러질까요?** 계산하는 동안에도 막대는 계속 기웁니다.
+MPPI(model predictive path integral) 제어는 시뮬레이션으로 답을 찾습니다. 앞으로 0.4초 동안 수레를 미는 계획을 여러 개 만들고, 계획마다 막대가 어떻게 움직일지 계산합니다. 결과가 좋은 계획일수록 많이 반영해 하나로 섞은 다음, 그 계획의 첫 [힘](/lessons/physics-basics#net-force)만 수레에 줍니다. 그리고 처음부터 다시 합니다. 계획을 많이 비교할수록 더 좋은 힘을 찾습니다. **그렇다면 막대도 덜 쓰러질까요?** 계산하는 동안에도 막대는 계속 기웁니다.
 
 [LQR과 MPC 수업](/lessons/lqr-mpc#mppi-corner)에서는 정해진 후보 세 개를 한 번 섞었습니다. 여기서는 후보를 직접 뽑고, 0.01초마다 다시 계산하고, 계산에 걸리는 시간까지 넣습니다.
 
 ## 실습 1. 막대를 직접 세워 보기
 
-[Gymnasium](https://github.com/Farama-Foundation/Gymnasium)은 강화학습(reinforcement learning) 연구에서 널리 쓰는 Python 라이브러리입니다. 로봇이 풀 문제를 **환경**(environment)이라고 부르고, 어떤 환경이든 같은 함수로 다루게 해 줍니다. 여기서는 MuJoCo로 계산하는 수레와 막대인 [`InvertedPendulum-v5`](https://gymnasium.farama.org/environments/mujoco/inverted_pendulum/) 환경을 씁니다.
+[Gymnasium](https://github.com/Farama-Foundation/Gymnasium)은 [강화학습](/lessons/reward-design#learn-the-way)(reinforcement learning) 연구에서 널리 쓰는 Python 라이브러리입니다. 로봇이 풀 문제를 **환경**(environment)이라고 부르고, 어떤 환경이든 같은 함수로 다루게 해 줍니다. 여기서는 MuJoCo로 계산하는 수레와 막대인 [`InvertedPendulum-v5`](https://gymnasium.farama.org/environments/mujoco/inverted_pendulum/) 환경을 씁니다.
 
 함수 두 개만 알면 됩니다. `reset()`은 막대를 처음 상태로 되돌립니다. `step()`은 행동(action) 하나를 받아 0.04초 동안 수레를 밀고 결과를 돌려줍니다. 시작해서 끝날 때까지를 에피소드(episode)라고 합니다.
 
@@ -22,7 +22,7 @@ MPPI(model predictive path integral) 제어는 시뮬레이션으로 답을 찾�
 2. **reset**을 누른 뒤 두 방향을 번갈아 눌러 막대를 세워 봅니다. 한 번에 100 N으로 밀기 때문에 손으로는 오래 버티기 어렵습니다.
 3. **밀지 않기**를 누릅니다. 처음에는 0.26°만 기울어 있었는데 24번, 곧 0.96초 만에 쓰러집니다.
 4. **규칙 1: 기운 쪽으로**를 누릅니다. 막대의 각도에 10을 곱한 만큼 밉니다. 118번까지 버티지만 흔들림이 점점 커집니다.
-5. **규칙 2: 속도와 위치도**를 누릅니다. 막대가 기우는 속도, 수레의 위치와 속도도 더해서 밉니다. 1,000번을 채웁니다. 이번에는 `truncated`가 True입니다.
+5. **규칙 2: 속도와 위치도**를 누릅니다. 막대가 기우는 속도, 수레의 위치와 [속도](/lessons/physics-basics#velocity-acceleration)도 더해서 밉니다. 1,000번을 채웁니다. 이번에는 `truncated`가 True입니다.
 
 <PoleGym />
 
@@ -86,11 +86,11 @@ MPPI(model predictive path integral) 제어는 시뮬레이션으로 답을 찾�
 |    0.1 |             20번 |               2.4° |                     5 N |
 |      1 |              5번 |               3.7° |                     4 N |
 
-끝까지 버틴 시험만 모아 제곱의 평균에 제곱근을 씌운 값(RMS)입니다. 온도가 아주 낮으면 그때그때 비용이 가장 낮은 후보 하나를 따라갑니다. 후보가 바뀔 때마다 힘이 크게 바뀌므로 실제 로봇이라면 덜덜 떨립니다. 온도가 높으면 힘은 부드럽지만 막대를 놓칩니다. MPPI로 사족보행 로봇(quadruped robot)을 걷게 한 [논문 5쪽](https://arxiv.org/pdf/2409.10469v1#page=5)은 시뮬레이션과 실제 로봇에서 모두 0.1 근처가 가장 좋았다고 적었습니다. 이 수업도 0.1을 씁니다.
+끝까지 버틴 시험만 모아 제곱의 [평균](/lessons/probability-basics#variance)에 제곱근을 씌운 값(RMS)입니다. 온도가 아주 낮으면 그때그때 비용이 가장 낮은 후보 하나를 따라갑니다. 후보가 바뀔 때마다 힘이 크게 바뀌므로 실제 로봇이라면 덜덜 떨립니다. 온도가 높으면 힘은 부드럽지만 막대를 놓칩니다. MPPI로 사족보행 로봇(quadruped robot)을 걷게 한 [논문 5쪽](https://arxiv.org/pdf/2409.10469v1#page=5)은 시뮬레이션과 실제 로봇에서 모두 0.1 근처가 가장 좋았다고 적었습니다. 이 수업도 0.1을 씁니다.
 
 ## 실습 3. 계산하는 동안에도 막대는 기웁니다
 
-지금까지는 계산에 시간이 들지 않는다고 보았습니다. [Modern Robotics 11.1절 404쪽](https://hades.mech.northwestern.edu/images/7/7f/MR.pdf#page=422)도 계산하는 간격을 무시하고, 제어기가 쉬지 않고 힘을 바꾼다고 봅니다. 실제로는 시간이 걸립니다. 아래 표의 시간은 학습자의 PC에서 직접 쟀습니다. MuJoCo로 사람 모양 로봇의 후보를 40칸씩 계산했습니다. 스레드(thread)는 계산을 나눠 맡는 일꾼이라고 생각하면 됩니다. 스레드가 12개면 후보 12개를 한꺼번에 계산합니다.
+지금까지는 계산에 시간이 들지 않는다고 보았습니다. [Modern Robotics 11.1절 404쪽](https://hades.mech.northwestern.edu/images/7/7f/MR.pdf#page=422)도 계산하는 간격을 무시하고, [제어기](/lessons/control-basics#feedback)가 쉬지 않고 힘을 바꾼다고 봅니다. 실제로는 시간이 걸립니다. 아래 표의 시간은 학습자의 PC에서 직접 쟀습니다. MuJoCo로 사람 모양 로봇의 후보를 40칸씩 계산했습니다. 스레드(thread)는 계산을 나눠 맡는 일꾼이라고 생각하면 됩니다. 스레드가 12개면 후보 12개를 한꺼번에 계산합니다.
 
 제어기는 막대의 상태를 재고, 계획을 계산하고, 새 힘을 보냅니다. 힘은 10 ms(0.01초)마다 바꿀 수 있습니다. 계산에 28 ms가 걸리면 30 ms 뒤에야 새 힘을 보내고, 그동안은 앞서 정한 힘으로 계속 밉니다. 2초에는 누군가 막대를 톡 칩니다.
 
@@ -163,13 +163,13 @@ $$
 
 ## 화학 공장은 1분에 한 번 계산합니다
 
-앞날을 예측해 계획을 세우고 첫 명령만 쓰는 방법을 모델 예측 제어(model predictive control, MPC)라고 합니다. MPPI도 MPC의 하나입니다. MPC는 발전소와 정유 공장에서 시작했습니다. [Qin과 Badgwell의 2003년 조사](https://utw10249.utweb.utexas.edu/edgar_group/che391/Lecture%20Notes/qinbadgwellMPC.pdf#page=26)는 1999년까지 제품을 적용한 사례를 4,600건 넘게 집계했습니다(758쪽).
+앞날을 예측해 계획을 세우고 첫 명령만 쓰는 방법을 [모델 예측 제어](/lessons/lqr-mpc#prediction-horizon)(model predictive control, MPC)라고 합니다. MPPI도 MPC의 하나입니다. MPC는 발전소와 정유 공장에서 시작했습니다. [Qin과 Badgwell의 2003년 조사](https://utw10249.utweb.utexas.edu/edgar_group/che391/Lecture%20Notes/qinbadgwellMPC.pdf#page=26)는 1999년까지 제품을 적용한 사례를 4,600건 넘게 집계했습니다(758쪽).
 
 <ControlRates />
 
 다시 계산하는 간격을 제어 주기(control period)라고 합니다. 공장의 MPC는 1분, 사족보행 로봇의 MPPI는 10 ms입니다. 6,000배 차이입니다. 공장의 온도와 압력은 천천히 변하므로 1분을 써도 늦지 않습니다. 이 수업의 막대는 0.15초마다 두 배로 기울기 때문에 1분 뒤의 힘은 쓸모가 없습니다. 얼마나 자주 계산해야 하는지는 제어할 대상이 정합니다.
 
-그림의 맨 아래에는 간단한 제어기가 있습니다. 사족보행 로봇에서는 MPPI가 joint의 목표 각도를 10 ms마다 정하고, PD 제어기가 그 각도를 0.05 ms마다 맞춥니다. 오래 걸리는 계획과 빨리 끝나는 계산을 나눈 구조입니다. 공장의 MPC와 PID도 이렇게 나뉘어 있습니다. 로봇 팔도 비슷합니다. [Modern Robotics 11.1절의 영상](https://modernrobotics.northwestern.edu/nu-gm-book-resource/11-1-control-system-overview/)에서는 제어기가 1초에 약 1,000번 토크를 정하고, 모터마다 있는 안쪽 제어기가 1초에 수만 번 전류를 맞춥니다.
+그림의 맨 아래에는 간단한 제어기가 있습니다. 사족보행 로봇에서는 MPPI가 [joint](/lessons/machine-basics#joints)의 목표 각도를 10 ms마다 정하고, [PD 제어기](/lessons/control-basics#pid)가 그 각도를 0.05 ms마다 맞춥니다. 오래 걸리는 계획과 빨리 끝나는 계산을 나눈 구조입니다. 공장의 MPC와 PID도 이렇게 나뉘어 있습니다. 로봇 팔도 비슷합니다. [Modern Robotics 11.1절의 영상](https://modernrobotics.northwestern.edu/nu-gm-book-resource/11-1-control-system-overview/)에서는 제어기가 1초에 약 1,000번 토크를 정하고, 모터마다 있는 안쪽 제어기가 1초에 수만 번 전류를 맞춥니다.
 
 <ControlSourceFigure id="loops" />
 
@@ -257,9 +257,9 @@ $$
 \end{aligned}
 $$
 
-**식 읽기** 첫 줄은 위치와 기울기, 두 변화율, 힘에 매긴 비용을 40번 더합니다. 마지막 상태 $x_{40}$에는 남은 오차의 영향도 반영합니다.
+**식 읽기** 첫 줄은 위치와 기울기, 두 [변화율](/lessons/calculus-basics#derivative), 힘에 매긴 비용을 40번 더합니다. 마지막 상태 $x_{40}$에는 남은 오차의 영향도 반영합니다.
 
-첫 줄은 40칸을 지나는 동안의 비용입니다. $p_t$와 $\theta_t$는 힘 $u_t$를 준 뒤의 값입니다. 둘째 줄은 마지막 상태 $x_{40}=(p,\theta,\dot p,\dot\theta)$에서 막대를 계속 세우는 데 앞으로 들 비용입니다. 행렬 $P$는 [Riccati 방정식](/lessons/riccati)을 풀어 구합니다.
+첫 줄은 40칸을 지나는 동안의 비용입니다. $p_t$와 $\theta_t$는 힘 $u_t$를 준 뒤의 값입니다. 둘째 줄은 마지막 상태 $x_{40}=(p,\theta,\dot p,\dot\theta)$에서 막대를 계속 세우는 데 앞으로 들 비용입니다. [행렬](/lessons/math-basics#matrix-columns) $P$는 [Riccati 방정식](/lessons/riccati)을 풀어 구합니다.
 
 둘째 줄을 빼면 0.4초만 버티고 그 뒤에 쓰러질 계획도 좋아 보입니다. 후보 30개로 0.01초마다 계획하는 시험에서 이 줄을 빼면 20번 모두 쓰러집니다.
 
@@ -278,7 +278,7 @@ $$
 
 <SpatialLab lesson="mppi-rollout" />
 
-원을 도는 데 필요한 가속도는 $v^2/R$이고, 중력을 이기는 데는 $g$가 필요합니다. 두 방향이 서로 수직이므로 기울기 $\phi$와 추력 $F$는 다음과 같습니다. 드론의 질량 $m$은 0.75 kg이고 공기의 저항은 뺐습니다.
+원을 도는 데 필요한 가속도는 $v^2/R$이고, [중력](/lessons/physics-basics#momentum)을 이기는 데는 $g$가 필요합니다. 두 방향이 서로 수직이므로 기울기 $\phi$와 추력 $F$는 다음과 같습니다. 드론의 질량 $m$은 0.75 kg이고 공기의 저항은 뺐습니다.
 
 $$
 \tan\phi=\frac{v^2}{gR},\qquad F=m\sqrt{\left(\frac{v^2}{R}\right)^2+g^2}

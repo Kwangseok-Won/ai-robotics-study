@@ -12,16 +12,16 @@ description: 네 로봇의 속도장에서 발산과 curl을 구합니다. 눈�
 
 바닥에 원점을 표시합니다. 원점에서 동서남북으로 1 m씩 떨어진 곳에 이동 로봇을 한 대씩 놓습니다. 네 점을 이으면 두 대각선의 길이가 각각 2 m인 정사각형이 됩니다. 넓이는 $2\times2/2=2$ m²입니다.
 
-[Modern Robotics 10.6절 영상](https://modernrobotics.northwestern.edu/nu-gm-book-resource/10-6-virtual-potential-fields/)에서 위치마다 목표를 향한 화살표를 그립니다. 로봇의 속도를 직접 정할 수 있으면 그 화살표를 따라가게 할 수 있습니다. 여기서는 바닥의 어느 방향으로나 움직일 수 있고 명령한 속도를 곧바로 내는 로봇을 가정합니다. 네 대에 똑같은 규칙을 줍니다.
+[Modern Robotics 10.6절 영상](https://modernrobotics.northwestern.edu/nu-gm-book-resource/10-6-virtual-potential-fields/)에서 위치마다 목표를 향한 화살표를 그립니다. 로봇의 [속도](/lessons/physics-basics#velocity-acceleration)를 직접 정할 수 있으면 그 화살표를 따라가게 할 수 있습니다. 여기서는 바닥의 어느 방향으로나 움직일 수 있고 명령한 속도를 곧바로 내는 로봇을 가정합니다. 네 대에 똑같은 규칙을 줍니다.
 
 $$
 F(x,y)=(P,Q)=\underbrace{a(x,y)}_{\text{바깥 또는 안쪽}}
 +\underbrace{b(-y,x)}_{\text{원 둘레 방향}}.
 $$
 
-**식 읽기** 첫 벡터는 원점에서 바깥으로, 둘째 벡터는 그 방향에서 직각으로 돌아 있습니다. 두 계수의 부호가 각각 진행 방향을 정합니다.
+**식 읽기** 첫 [벡터](/lessons/math-basics#distance-vector)는 원점에서 바깥으로, 둘째 벡터는 그 방향에서 직각으로 돌아 있습니다. 두 계수의 부호가 각각 진행 방향을 정합니다.
 
-이렇게 위치를 넣으면 벡터 하나를 돌려주는 함수를 **벡터장**(vector field)이라고 합니다. 여기서는 위치 $(x,y)$를 m로 넣으면 오른쪽 속도 $P=ax-by$와 위쪽 속도 $Q=bx+ay$가 m/s로 나옵니다. $a$는 팽창 계수이고 $b$는 원점 둘레를 도는 각속도입니다. $(-y,x)$는 $(x,y)$를 반시계 방향으로 90° 돌린 벡터입니다.
+이렇게 위치를 넣으면 벡터 하나를 돌려주는 함수를 **벡터장**(vector field)이라고 합니다. 여기서는 위치 $(x,y)$를 m로 넣으면 오른쪽 속도 $P=ax-by$와 위쪽 속도 $Q=bx+ay$가 m/s로 나옵니다. $a$는 팽창 계수이고 $b$는 원점 둘레를 도는 [각속도](/lessons/physics-basics#rotation)입니다. $(-y,x)$는 $(x,y)$를 반시계 방향으로 90° 돌린 벡터입니다.
 
 $a=0.5$ s⁻¹, $b=1$ rad/s를 넣어 봅시다.
 
@@ -31,7 +31,7 @@ $a=0.5$ s⁻¹, $b=1$ rad/s를 넣어 봅시다.
 
 ### 나블라 기호 읽기
 
-[나블라(nabla)의 쓰임](https://en.wikipedia.org/w/index.php?title=Nabla_symbol&oldid=1391288216#Modern_uses)을 봅시다. 평면 직교좌표에서 $\nabla=(\partial_x,\partial_y)$로 씁니다. $\partial_x$는 $y$를 고정하고 $x$로 편미분하라는 뜻입니다. 기호 뒤에 오는 대상과 연산에 따라 결과가 달라집니다.
+[나블라(nabla)의 쓰임](https://en.wikipedia.org/w/index.php?title=Nabla_symbol&oldid=1391288216#Modern_uses)을 봅시다. 평면 [직교좌표](/lessons/polar-coordinates#sensor-coordinates)에서 $\nabla=(\partial_x,\partial_y)$로 씁니다. $\partial_x$는 $y$를 고정하고 $x$로 편미분하라는 뜻입니다. 기호 뒤에 오는 대상과 연산에 따라 결과가 달라집니다.
 
 | 식               | 무엇을 넣고 어떤 결과를 얻을까요?                                                  |
 | ---------------- | ---------------------------------------------------------------------------------- |
@@ -96,7 +96,7 @@ $$
 \end{aligned}
 $$
 
-**식 읽기** 지수항이 원점까지의 거리를 정하고 삼각함수 안의 $bt$가 회전각을 정합니다. 아래 줄은 반 초 뒤의 위치입니다.
+**식 읽기** 지수항이 원점까지의 거리를 정하고 [삼각함수](/lessons/math-basics#trig) 안의 $bt$가 회전각을 정합니다. 아래 줄은 반 초 뒤의 위치입니다.
 
 시간으로 미분해 보면 $\dot x=ax-by$, $\dot y=bx+ay$입니다. 위치가 바뀔 때마다 화살표도 달라집니다.
 
@@ -111,7 +111,7 @@ $$
 \Delta f=\nabla\cdot(\nabla f)=\partial_{xx} f+\partial_{yy} f=2a.
 $$
 
-**식 읽기** 그레이디언트의 발산을 구하면 두 방향의 이차 편미분이 더해집니다. 이것이 이 함수의 라플라시안입니다.
+**식 읽기** [그레이디언트](/lessons/calculus-basics#gradient)의 발산을 구하면 두 방향의 이차 편미분이 더해집니다. 이것이 이 함수의 라플라시안입니다.
 
 $\partial_{xx}f$는 $x$로 두 번 미분하라는 뜻입니다. [라플라시안(Laplacian)의 정의](https://en.wikipedia.org/w/index.php?title=Laplace_operator&oldid=1388653428#Definition)처럼 두 축의 이계 편미분을 더해도, 그레이디언트의 발산을 구해도 결과가 같습니다. [가우시안 영상 실습](/lessons/gaussian-vision)에서는 $f$ 자리에 밝기가 들어갑니다.
 
@@ -128,7 +128,7 @@ $$
 
 **식 읽기** 각도가 초당 1 rad씩 증가하면 위치의 두 성분을 서로 바꾸고 첫 성분의 부호를 뒤집어 접선 속도를 얻습니다.
 
-초당 1 rad씩 돌기 때문에 각도 $q$를 라디안으로 읽으면 경과 시간의 초 단위 숫자와 같습니다. $p$와 $\dot p$의 내적 $-xy+yx$는 0입니다. 움직이는 방향이 항상 막대에 수직이므로 길이가 변하지 않습니다.
+초당 1 rad씩 돌기 때문에 각도 $q$를 라디안으로 읽으면 경과 시간의 초 단위 숫자와 같습니다. $p$와 $\dot p$의 [내적](/lessons/math-basics#dot-projection) $-xy+yx$는 0입니다. 움직이는 방향이 항상 막대에 수직이므로 길이가 변하지 않습니다.
 
 1. **MuJoCo 불러오기**를 누릅니다. `0°`에서 위치 $(1,0)$ m, 속도 $(0,1)$ m/s인지 확인합니다.
 2. `90°`에서 센서는 북쪽에 있고 서쪽으로 움직입니다. 위치와 속도의 내적은 계속 0입니다.
@@ -176,7 +176,7 @@ $$
 
 **식 읽기** 한 칸의 길이를 $s$배로 늘리면 같은 이동을 나타내는 첫 번째 좌표는 원래의 $1/s$배가 됩니다.
 
-따라서 이동을 칸 수로 적은 열벡터는 $v=(2,1)^{\mathsf T}$에서 $v'=(2/s,1)^{\mathsf T}$로 바뀝니다. 위첨자 $\mathsf T$는 행과 열을 바꾸는 전치입니다. 가로 한 칸이 2 m이면 가로로는 한 칸만 갑니다. 기저가 커진 만큼 성분이 작아지는 [반변 변환(contravariant transformation)](https://en.wikipedia.org/w/index.php?title=Covariance_and_contravariance_of_vectors&oldid=1386442413#Contravariant_transformation)입니다.
+따라서 이동을 칸 수로 적은 열벡터는 $v=(2,1)^{\mathsf T}$에서 $v'=(2/s,1)^{\mathsf T}$로 바뀝니다. 위첨자 $\mathsf T$는 행과 열을 바꾸는 [전치](/lessons/linear-basics#quadratic-form)입니다. 가로 한 칸이 2 m이면 가로로는 한 칸만 갑니다. 기저가 커진 만큼 성분이 작아지는 [반변 변환(contravariant transformation)](https://en.wikipedia.org/w/index.php?title=Covariance_and_contravariance_of_vectors&oldid=1386442413#Contravariant_transformation)입니다.
 
 <MathSourceFigure id="vector-basis" />
 
@@ -205,7 +205,7 @@ $$
 <details>
 <summary>그레이디언트도 가로 성분이 3s가 될까요?</summary>
 
-두 기저벡터가 서로 수직이고 길이가 각각 1인 좌표계에서는 미분 $dT$를 행으로 적고 그레이디언트 $\nabla T$를 열로 적으면 두 성분의 숫자가 같습니다. [기저 길이가 다를 때의 관계](https://en.wikipedia.org/w/index.php?title=Covariance_and_contravariance_of_vectors&oldid=1386442413#Covariant_and_contravariant_components_of_a_vector_with_a_metric)를 적용해 봅시다.
+두 기저벡터가 서로 수직이고 길이가 각각 1인 [좌표계](/lessons/math-basics#point-offset)에서는 미분 $dT$를 행으로 적고 그레이디언트 $\nabla T$를 열로 적으면 두 성분의 숫자가 같습니다. [기저 길이가 다를 때의 관계](https://en.wikipedia.org/w/index.php?title=Covariance_and_contravariance_of_vectors&oldid=1386442413#Covariant_and_contravariant_components_of_a_vector_with_a_metric)를 적용해 봅시다.
 
 그레이디언트는 벡터이므로 새 기저에서 성분은 $(3/s,-2)^{\mathsf T}$입니다. 실제 길이를 반영해 내적을 계산할 때는 가로 성분을 **두 벡터에서 각각** $s$배 합니다. 그래서 가로 항에는 $s^2$이 붙습니다.
 
@@ -221,7 +221,7 @@ $s=2$이면 그레이디언트의 가로 성분은 $1.5$입니다. 미분을 적
 
 ## 위치 오차가 온도에 미치는 영향
 
-로봇이 실제 위치를 잘못 추정하면 지도에서 읽은 온도가 달라집니다. 가로와 세로의 위치 오차를 각각 $X,Y$라 합시다. 아래 네 경우만 가능하고 각각의 확률은 $1/4$입니다.
+로봇이 실제 위치를 잘못 추정하면 지도에서 읽은 온도가 달라집니다. 가로와 세로의 위치 오차를 각각 $X,Y$라 합시다. 아래 네 경우만 가능하고 각각의 [확률](/lessons/probability-basics#distribution)은 $1/4$입니다.
 
 | $X$ (m) | $Y$ (m) | $XY$ (m²) | 온도 오차 $3X-2Y$ (°C) |
 | ------: | ------: | --------: | ---------------------: |
@@ -230,7 +230,7 @@ $s=2$이면 그레이디언트의 가로 성분은 $1.5$입니다. 미분을 적
 |       1 |       0 |         0 |                      3 |
 |    $-1$ |       0 |         0 |                   $-3$ |
 
-[확률에서 공분산(covariance)](https://en.wikipedia.org/w/index.php?title=Covariance&oldid=1386634285#Discrete_random_variables)은 두 값이 각자 평균에서 얼마나 벗어났는지 곱한 뒤 그 평균을 냅니다. $\mathbb E$는 확률로 가중한 평균입니다. 여기서는 $\mathbb E[X]=\mathbb E[Y]=0$이므로 바로 $XY$ 열을 평균 내면 됩니다.
+[확률에서 공분산(covariance)](https://en.wikipedia.org/w/index.php?title=Covariance&oldid=1386634285#Discrete_random_variables)은 두 값이 각자 [평균](/lessons/probability-basics#variance)에서 얼마나 벗어났는지 곱한 뒤 그 평균을 냅니다. $\mathbb E$는 확률로 가중한 평균입니다. 여기서는 $\mathbb E[X]=\mathbb E[Y]=0$이므로 바로 $XY$ 열을 평균 내면 됩니다.
 
 $$
 \operatorname{Cov}(X,Y)=\frac{1+1+0+0}{4}=0.5\ \mathrm{m^2}.
@@ -240,7 +240,7 @@ $$
 
 <MathSourceFigure id="covariance" />
 
-[Deep Learning 3.8절 식 (3.14)와 (3.15)](https://www.deeplearningbook.org/contents/prob.html#pfa)(웹판 60쪽, 2017년 PDF 62쪽, 뷰어 77쪽)는 두 성분의 공분산을 행렬에 넣습니다. 대각선에는 각 성분과 자기 자신의 공분산인 분산이 들어갑니다. $X^2$은 네 번 모두 1이고 $Y^2$은 두 번만 1입니다.
+[Deep Learning 3.8절 식 (3.14)와 (3.15)](https://www.deeplearningbook.org/contents/prob.html#pfa)(웹판 60쪽, 2017년 PDF 62쪽, 뷰어 77쪽)는 두 성분의 [공분산](/lessons/probability-basics#covariance)을 행렬에 넣습니다. 대각선에는 각 성분과 자기 자신의 공분산인 분산이 들어갑니다. $X^2$은 네 번 모두 1이고 $Y^2$은 두 번만 1입니다.
 
 $$
 \Sigma=
@@ -282,7 +282,7 @@ $$
 <details>
 <summary>온도 오차의 분산을 행렬로도 구할 수 있나요?</summary>
 
-온도 오차 $3X-2Y$를 제곱하면 $9X^2-12XY+4Y^2$입니다. 평균을 내면 가운데 항에 공분산이 들어갑니다. 행과 행렬을 곱해도 같은 결과가 나옵니다.
+온도 오차 $3X-2Y$를 제곱하면 $9X^2-12XY+4Y^2$입니다. 평균을 내면 가운데 항에 공분산이 들어갑니다. 행과 [행렬](/lessons/math-basics#matrix-columns)을 곱해도 같은 결과가 나옵니다.
 
 $$
 \begin{aligned}
@@ -350,7 +350,7 @@ print(f"Temperature variance: {row @ cov @ row.T:.2f}")
 
 ## GNU Octave와 Scilab으로 확인하기
 
-`basis \ [2; 1]`과 같은 왼쪽 나눗셈은 연립방정식을 풉니다. 여기서는 `basis`에 새 눈금으로 잰 이동을 곱해서 원래 이동이 되도록 칸 수를 구합니다. 네 오차의 평균이 0이므로 `samples * samples'`를 4로 나누면 공분산 행렬입니다.
+`basis \ [2; 1]`과 같은 왼쪽 나눗셈은 [연립방정식](/lessons/linear-basics#linear-system)을 풉니다. 여기서는 `basis`에 새 눈금으로 잰 이동을 곱해서 원래 이동이 되도록 칸 수를 구합니다. 네 오차의 평균이 0이므로 `samples * samples'`를 4로 나누면 공분산 행렬입니다.
 
 ```matlab title="content/lessons/code/vector_fields.m"
 a = 0.5;

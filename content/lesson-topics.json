@@ -7,8 +7,12 @@
     "label": "기초 개념",
     "lessons": {
       "math-basics": "수학 · 벡터와 내적 · 행렬 곱",
+      "linear-basics": "선형대수 · 역행렬 · 최소제곱 · 고유값",
+      "calculus-basics": "미적분 · 순간 속도 · 적분 · 연쇄법칙",
+      "probability-basics": "확률 · 분산과 공분산 · 베이즈 정리",
       "physics-basics": "물리 · 가속도 · 힘과 에너지",
       "machine-basics": "기계 · 지레팔 · 감속비와 효율",
+      "control-basics": "제어 · 피드백 · 안정성 · PID 제어",
       "ml-basics": "ML/DL · 지도 학습 · ReLU · 역전파"
     }
   },

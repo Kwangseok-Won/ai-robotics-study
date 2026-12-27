@@ -12,7 +12,7 @@ description: 바퀴로 계산한 위치는 4 m이고 벽까지 잰 거리는 3 m
 - 센서로 왼쪽 벽까지 재니 **3 m**입니다.
 
 두 값의 중간인 3.5 m를 고르면 될까요?
-바퀴로 예측한 위치의 오차는 표준편차가 1 m이고, 센서 오차는 표준편차가 0.5 m라고 합시다.
+바퀴로 예측한 위치의 오차는 [표준편차](/lessons/probability-basics#variance)가 1 m이고, 센서 오차는 표준편차가 0.5 m라고 합시다.
 이때 **칼만 필터**(Kalman filter, KF)는 센서 쪽에 더 무게를 두어 **3.2 m**를 고릅니다.
 어떻게 이 숫자가 나오는지 확인해 봅시다.
 
@@ -56,8 +56,8 @@ $$
 
 ## 바퀴로 예측한 4 m는 어디에서 왔을까요?
 
-[Modern Robotics 13.4절 첫 문단](https://hades.mech.northwestern.edu/images/7/7f/MR.pdf#page=564)은 바퀴가 구른 양으로 이동을 추정하는 **오도메트리**(odometry)를 소개합니다.
-바퀴가 헛돌면 오차가 쌓이므로 거리 센서 같은 외부 관측을 칼만 필터나 파티클 필터로 함께 사용합니다.
+[Modern Robotics 13.4절 첫 문단](https://hades.mech.northwestern.edu/images/7/7f/MR.pdf#page=564)은 바퀴가 구른 양으로 이동을 추정하는 [**오도메트리**](/lessons/small-rotations#wheel-angles-to-motion)(odometry)를 소개합니다.
+바퀴가 헛돌면 오차가 쌓이므로 거리 센서 같은 외부 관측을 칼만 필터나 [파티클 필터](/lessons/particle-filter#particle-resampling)로 함께 사용합니다.
 [13.4절 영상](https://youtu.be/eQ9E0Zvp9jw)과 [대본](https://modernrobotics.northwestern.edu/nu-gm-book-resource/13-4-odometry/)에서 설명하는 두 바퀴를 보십시오.
 
 <TextbookFigure number="13.22" />
@@ -85,7 +85,7 @@ $$
 [영문 위키백과의 예측 식](https://en.wikipedia.org/w/index.php?title=Kalman_filter&oldid=1389837966#Predict)과
 [UC Berkeley 2013년 강의 2\~3쪽](https://people.eecs.berkeley.edu/~pabbeel/cs287-fa13/slides/EKF_UKF.pdf#page=2)을 따라
 이동 오차의 분산을 $Q$, 측정 오차의 분산을 $R$로 씁니다.
-이후의 계산에서는 출발 위치와 두 오차가 서로 독립인 정규 분포(normal distribution)를 따르고 두 오차의 평균은 0이라고 가정합니다.
+이후의 계산에서는 출발 위치와 두 오차가 서로 독립인 [정규 분포](/lessons/gaussian-vision#normal-kernel)(normal distribution)를 따르고 두 오차의 평균은 0이라고 가정합니다.
 
 아래에서 위쪽 화살표는 바퀴로 읽은 이동량이 현재 위치에 어떤 영향을 주는지 나타냅니다. 현재 위치를 알면 아래쪽 화살표를 따라 센서가 어떤 값을 읽을지 예상할 수 있습니다. 필터는 거꾸로 센서가 읽은 값을 보고 현재 위치의 추정치를 고칩니다.
 
@@ -133,7 +133,7 @@ $P^+$의 단위를 확인하세요. 가로 막대의 한쪽 길이는 $\sqrt{0.2
 ### MuJoCo 실습. 보정한 위치를 실제 위치와 비교하기
 
 이번에는 MuJoCo에서 로봇의 **실제 출발 위치**를 2 m로 정합니다. 필터는 여전히 출발 위치의 평균을 3 m로 보고 바퀴로 읽은 이동 거리 1 m를 더합니다.
-로봇은 정한 속력으로 1초 동안 직진합니다. 왼쪽 벽까지 센서가 잰 거리를 그대로 필터에 넣습니다. 이 실습에서는 바퀴의 회전을 계산하지 않고 센서에 잡음을 더하지 않습니다.
+로봇은 정한 [속력](/lessons/physics-basics#velocity-acceleration)으로 1초 동안 직진합니다. 왼쪽 벽까지 센서가 잰 거리를 그대로 필터에 넣습니다. 이 실습에서는 바퀴의 회전을 계산하지 않고 센서에 잡음을 더하지 않습니다.
 
 <MujocoExperiment lesson="kalman-filter" />
 
@@ -150,7 +150,7 @@ $P^+$의 단위를 확인하세요. 가로 막대의 한쪽 길이는 $\sqrt{0.2
 ## 랜드마크까지의 거리로 바꾸면 왜 어려워질까요?
 
 [파티클 필터 수업](/lessons/particle-filter)에서 복도 가운데 5 m 지점에 둔 랜드마크를 이번에는 센서보다 1 m 높게 옮깁니다.
-가로 거리가 $\lvert x-5\rvert$ m이고 높이 차가 1 m이므로 피타고라스 정리로 예상 거리를 구합니다.
+가로 거리가 $\lvert x-5\rvert$ m이고 높이 차가 1 m이므로 [피타고라스 정리](/lessons/math-basics#distance-vector)로 예상 거리를 구합니다.
 
 $$
 h(x)=\sqrt{(x-5)^2+1}.
@@ -171,7 +171,7 @@ $\lvert x-5\rvert$는 로봇과 랜드마크의 가로 좌표 차이에서 부�
 
 - $\hat z$는 센서가 읽을 것으로 예상하는 거리입니다.
 - $S$는 실제 측정값과 예상값의 차이인 innovation의 분산입니다. 센서의 오차 분산 $R$도 포함합니다.
-- $C$는 위치와 관측값이 함께 변하는 방향과 크기를 나타내는 공분산(covariance)입니다.
+- $C$는 위치와 관측값이 함께 변하는 방향과 크기를 나타내는 [공분산](/lessons/probability-basics#covariance)(covariance)입니다.
   랜드마크 왼쪽에서는 오른쪽으로 가면 거리가 줄어들므로 $C$가 음수입니다.
 
 $$
@@ -202,12 +202,12 @@ $C$와 $S$의 단위는 모두 m²입니다. $S$가 양수이므로 $K$의 부�
 <RangeDistribution />
 
 1. 처음 설정에서 두 분포를 비교합니다. 거리의 평균은 곡선으로 구하면 1.624 m이고 접선으로 구하면 1.414 m입니다. 랜드마크 바로 아래에서는 곡선이 평평해서 많은 위치가 1 m에 가까운 거리로 모입니다. 그래서 파란 분포는 1 m에서 그림 밖까지 솟습니다.
-2. 랜드마크가 1 m 위에 있으므로 거리는 1 m보다 짧을 수 없습니다. 접선의 분포는 그런 거리에도 27.9%의 확률을 줍니다. 주황색으로 칠한 부분입니다.
+2. 랜드마크가 1 m 위에 있으므로 거리는 1 m보다 짧을 수 없습니다. 접선의 분포는 그런 거리에도 27.9%의 [확률](/lessons/probability-basics#distribution)을 줍니다. 주황색으로 칠한 부분입니다.
 3. **위치의 표준편차**를 0.3 m로 줄였다가 1.5 m로 키웁니다. 두 평균의 차이가 0.02 m에서 0.45 m로 커집니다. 위치가 넓게 퍼질수록 접선과 곡선이 벌어진 곳까지 쓰기 때문입니다.
 4. 표준편차를 1 m로 되돌리고 **위치의 평균**을 5 m로 옮깁니다. 접선이 수평이어서 접선으로 구한 분산은 0입니다. 곡선으로 구하면 0.165 m²입니다.
 
 이제 접선을 식으로 구합니다. 실습의 처음 설정에서 **높은 랜드마크**를 누르면 예측 위치 $\mu^-=4$ m입니다.
-이곳에서 주황색 접선의 기울기 $H$를 구합니다. 여러 변수에 대한 기울기를 모은 자코비안(Jacobian)이 여기서는 숫자 하나입니다.
+이곳에서 주황색 접선의 기울기 $H$를 구합니다. 여러 변수에 대한 기울기를 모은 [자코비안](/lessons/jacobian-lab#jacobian-columns)(Jacobian)이 여기서는 숫자 하나입니다.
 거리 함수 $h$를 미분하면 $h'(x)=(x-5)/h(x)$입니다. 여기에 예측 위치 4 m를 대입한 값이 $h'(4)$입니다.
 오른쪽으로 조금 움직였을 때 거리의 변화량을 위치의 변화량으로 나눈 비율이 이 기울기에 가까워집니다.
 
@@ -494,7 +494,7 @@ EKF 2  1.00000  0.25000   0.00000  5.00000  1.00000
 UKF 2  1.41421  0.59315   0.00000  5.00000  1.00000
 ```
 
-[창고의 위치 추정 실습](/lessons/opennav#mapping)에서는 ROS 2의 `robot_localization`으로 바퀴 속도와 관성 센서의 각속도를 결합합니다.
+[창고의 위치 추정 실습](/lessons/opennav#mapping)에서는 ROS 2의 `robot_localization`으로 바퀴 속도와 관성 센서의 [각속도](/lessons/physics-basics#rotation)를 결합합니다.
 
 ## 확인 문제
 

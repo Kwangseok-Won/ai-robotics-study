@@ -36,7 +36,7 @@ STVL 안내서는 RViz에서 작은 상자를 켜서 관측이 남은 높이를 
 
 ## 실습 2. 이미지와 Point Cloud를 같은 지도에 놓기
 
-천장에서 내려다본 합성 이미지(image)에 [CVAT](https://cvat.ai/)로 표시할 경계 상자(bounding box) 두 개를 준비했습니다. [CloudCompare](https://github.com/CloudCompare/CloudCompare)로 열 수 있는 Point Cloud는 같은 물체 표면에서 뽑은 3차원 점들의 모음입니다. 두 자료는 서로 다른 질문에 답합니다. 이미지의 상자는 물체의 종류와 이미지에서의 위치를 알려 줍니다. 3차원 점에서는 높이를 잴 수 있습니다.
+천장에서 내려다본 합성 이미지(image)에 [CVAT](https://cvat.ai/)로 표시할 [경계 상자](/lessons/yolo-robot-arm#detector-output)(bounding box) 두 개를 준비했습니다. [CloudCompare](https://github.com/CloudCompare/CloudCompare)로 열 수 있는 Point Cloud는 같은 물체 표면에서 뽑은 3차원 점들의 모음입니다. 두 자료는 서로 다른 질문에 답합니다. 이미지의 상자는 물체의 종류와 이미지에서의 위치를 알려 줍니다. 3차원 점에서는 높이를 잴 수 있습니다.
 
 **PC 실습 전체**를 받으면 이미지, 주석, Point Cloud, 지도, ROS 2 소스와 설정이 들어 있습니다. 휴대폰에서는 XML과 PLY를 각각 내려받아 아래 파일 검사에 그대로 넣어 볼 수 있습니다.
 
@@ -44,7 +44,7 @@ STVL 안내서는 RViz에서 작은 상자를 켜서 관측이 남은 높이를 
 
 ### CVAT에서 카트 상자 확인하기
 
-1. 새 이미지 작업(task)을 만들고 직사각형 라벨 `shelf`와 `cart`를 추가합니다. `warehouse.png` 한 장을 넣습니다. **기존 작업에 적용하면 주석을 덮어쓸 수 있습니다.** [가져오기 안내](https://docs.cvat.ai/docs/dataset_management/import-datasets/)에 따라 빈 작업에서 연습하세요.
+1. 새 이미지 작업(task)을 만들고 직사각형 [라벨](/lessons/ml-basics#classification) `shelf`와 `cart`를 추가합니다. `warehouse.png` 한 장을 넣습니다. **기존 작업에 적용하면 주석을 덮어쓸 수 있습니다.** [가져오기 안내](https://docs.cvat.ai/docs/dataset_management/import-datasets/)에 따라 빈 작업에서 연습하세요.
 2. **Upload annotations**에서 **CVAT 1.1**을 선택해 `annotations.xml`을 불러옵니다. 선반은 파란색이고 카트는 주황색입니다. 카트 상자의 오른쪽 변을 조금 옮겨 보세요.
 3. **CVAT for images 1.1**로 내보낸 ZIP을 풀고 `annotations.xml`을 위에서 검사합니다. 원래 경계와 비교해 가장 많이 움직인 변의 차이를 픽셀로 알려 줍니다. 별도로 제공한 **CVAT 데이터셋** ZIP에는 처음 이미지와 주석이 함께 있습니다.
 
@@ -83,9 +83,9 @@ $$
 
 **식 읽기** 가로는 100화소가 1 m입니다. 세로는 영상 아래로 갈수록 화소 번호가 커지므로 700에서 빼서 위쪽을 양수로 바꿉니다.
 
-카트 중심은 두 모서리의 평균인 $(450,150)$ px입니다. 지도에서는 $(4.5,5.5)$ m입니다. 이 식을 비스듬히 촬영한 실제 사진에 그대로 쓰면 위치가 어긋납니다. [로봇 비전](/lessons/robot-vision)에서처럼 카메라의 위치와 방향, 물체가 놓인 평면을 알아야 합니다.
+카트 중심은 두 모서리의 [평균](/lessons/probability-basics#variance)인 $(450,150)$ px입니다. 지도에서는 $(4.5,5.5)$ m입니다. 이 식을 비스듬히 촬영한 실제 사진에 그대로 쓰면 위치가 어긋납니다. [로봇 비전](/lessons/robot-vision)에서처럼 카메라의 위치와 방향, 물체가 놓인 평면을 알아야 합니다.
 
-원점이 $(0,0)$이고 회전이 없는 지도에서 칸의 중심은 다음과 같습니다.
+[원점](/lessons/math-basics#point-offset)이 $(0,0)$이고 회전이 없는 지도에서 칸의 중심은 다음과 같습니다.
 
 $$
 (x,y)=((i+0.5)r,\,(j+0.5)r).
@@ -107,7 +107,7 @@ $$
 
 <TextbookFigure number="10.11" />
 
-로봇이 동쪽을 보는 출발점에서 카트는 앞으로 3 m, 왼쪽으로 1 m 떨어져 있습니다. 이 위치를 모의 레이더 메시지에 담을 때는 [극좌표](/lessons/polar-coordinates)를 씁니다. 먼저 직각삼각형의 빗변을 구하면 카트까지의 직선거리가 나옵니다.
+로봇이 동쪽을 보는 출발점에서 카트는 앞으로 3 m, 왼쪽으로 1 m 떨어져 있습니다. 이 위치를 모의 레이더 메시지에 담을 때는 [극좌표](/lessons/polar-coordinates)를 씁니다. 먼저 [직각삼각형](/lessons/math-basics#distance-vector)의 빗변을 구하면 카트까지의 직선거리가 나옵니다.
 
 $$
 D=\sqrt{3^2+1^2}\approx3.162\ \mathrm m.
@@ -115,7 +115,7 @@ $$
 
 **식 읽기** 두 축을 따라 각각 3 m와 1 m 떨어진 두 점을 바로 이으면 이 직각삼각형의 빗변이 됩니다.
 
-`atan2`에 왼쪽 변위와 앞쪽 변위를 차례로 넣으면 두 값의 부호까지 고려해 방위각을 구합니다. 여기서는 정면에서 왼쪽으로 약 $18.4^\circ$입니다.
+`atan2`에 왼쪽 변위와 앞쪽 변위를 차례로 넣으면 두 값의 부호까지 고려해 [방위각](/lessons/polar-coordinates#sensor-coordinates)을 구합니다. 여기서는 정면에서 왼쪽으로 약 $18.4^\circ$입니다.
 
 $$
 \theta=\operatorname{atan2}(1,3)\approx0.322\ \mathrm{rad}.
@@ -194,7 +194,7 @@ cd /mnt/c/opt/hermes/study/tools/opennav/ros
 ros2 launch "$PWD/plan.launch.py"
 ```
 
-**둘째 터미널**에서 다음 명령을 실행합니다. [get_path.py](https://github.com/Kwangseok-Won/ai-robotics-study/blob/main/tools/opennav/ros/get_path.py)는 `getPath(start, goal, planner_id="GridBased", use_start=True)`로 (8.5, 4.5) m까지의 경로를 한 번 요청합니다. 속도 명령을 보내지 않습니다.
+**둘째 터미널**에서 다음 명령을 실행합니다. [get_path.py](https://github.com/Kwangseok-Won/ai-robotics-study/blob/main/tools/opennav/ros/get_path.py)는 `getPath(start, goal, planner_id="GridBased", use_start=True)`로 (8.5, 4.5) m까지의 경로를 한 번 요청합니다. [속도](/lessons/physics-basics#velocity-acceleration) 명령을 보내지 않습니다.
 
 ```bash
 timeout 30s python3 get_path.py
@@ -212,7 +212,7 @@ Y range: 4.440 to 5.736 m
 
 웹에서는 1 m씩 상하좌우로만 움직입니다. NavFn은 0.1 m 격자에서 장애물 주변 비용을 반영해 비스듬히 지나가는 경로도 만듭니다. 위 길이는 반환된 지점 사이의 거리를 더한 값입니다. 첫 지점도 요청한 $(1.5,4.5)$ m에서 두 축으로 약 0.05 m씩 어긋나 있습니다. 설정과 버전에 따라 수치는 달라질 수 있습니다.
 
-[추가 실습](https://github.com/Kwangseok-Won/ai-robotics-study/tree/main/tools/opennav/ros)에서는 카트 관측이 사라진 뒤 STVL과 NPVL에 장애물 표시가 얼마나 남는지 비교합니다. 가상 센서 또는 기록한 센서값으로 EKF와 SLAM Toolbox를 실행해 지도를 저장하거나, 선반 왼쪽 구역의 작업 줄을 계산하는 방법도 확인할 수 있습니다.
+[추가 실습](https://github.com/Kwangseok-Won/ai-robotics-study/tree/main/tools/opennav/ros)에서는 카트 관측이 사라진 뒤 STVL과 NPVL에 장애물 표시가 얼마나 남는지 비교합니다. 가상 센서 또는 기록한 센서값으로 [EKF](/lessons/kalman-filter#ekf-tangent)와 SLAM Toolbox를 실행해 지도를 저장하거나, 선반 왼쪽 구역의 작업 줄을 계산하는 방법도 확인할 수 있습니다.
 
 실제로 두 레이어를 각각 실행하고 `watch_cart.py`로 메시지의 시각을 비교했습니다. **카트가 보인 마지막 28점 메시지**를 0초로 맞췄습니다. 두 경우 모두 1초 뒤에 선반만 보이는 24점 메시지가 왔습니다.
 
@@ -261,7 +261,7 @@ Perception Open3D의 `open3d_conversions`까지 별도로 빌드해 환경에 �
 
 경로계획 서버와 관측 노드를 먼저 종료하세요. 두 예제가 동시에 로봇 위치를 보내면 기준 좌표가 서로 충돌합니다. [가상 센서 실행 순서](https://github.com/Kwangseok-Won/ai-robotics-study/tree/main/tools/opennav/ros)에 따라 컴퓨터 시계를 사용해 EKF와 SLAM Toolbox를 켠 다음 `ros` 폴더에서 `python3 synthetic.py`를 실행합니다.
 
-가상 로봇은 4초간 정지한 뒤 10초 동안 매초 0.15 m씩 직진해 총 1.5 m를 이동합니다. 카트를 뺀 창고에서 정면의 선반까지 잰 거리는 2.5 m에서 1 m로 줄어듭니다. [확장 칼만 필터(EKF)](/lessons/kalman-filter)는 바퀴의 전진 속도와 관성 센서의 회전 속도를 결합합니다. [SLAM Toolbox](/lessons/slam)는 이 이동 기록과 여러 시점의 레이저 스캔을 맞춰 지도를 만듭니다. 이때 시작점을 기준으로 추정한 좌표는 제공한 정적 지도의 절대 좌표와 다를 수 있습니다.
+가상 로봇은 4초간 정지한 뒤 10초 동안 매초 0.15 m씩 직진해 총 1.5 m를 이동합니다. 카트를 뺀 창고에서 정면의 선반까지 잰 거리는 2.5 m에서 1 m로 줄어듭니다. [확장 칼만 필터(EKF)](/lessons/kalman-filter)는 바퀴의 전진 속도와 관성 센서의 [회전 속도](/lessons/physics-basics#rotation)를 결합합니다. [SLAM Toolbox](/lessons/slam)는 이 이동 기록과 여러 시점의 레이저 스캔을 맞춰 지도를 만듭니다. 이때 시작점을 기준으로 추정한 좌표는 제공한 정적 지도의 절대 좌표와 다를 수 있습니다.
 
 이 조건에서 지도 저장 명령을 실행해 한 칸이 0.1 m인 가로 100칸, 세로 70칸의 지도를 얻었습니다. 지도의 크기가 같아도 선반에 가려서 센서가 보지 못한 곳은 미확인 영역으로 남습니다.
 

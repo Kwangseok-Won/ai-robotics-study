@@ -16,6 +16,10 @@ import { reward } from "./spatial-reward"
 import { rollout } from "./spatial-rollout"
 import { manipulation } from "./spatial-manipulation"
 import { triangles } from "./spatial-triangles"
+import { linearExperiment } from "./spatial-linear-basics"
+import { calculusExperiment } from "./spatial-calculus-basics"
+import { probabilityExperiment } from "./spatial-probability-basics"
+import { controlExperiment } from "./spatial-control-basics"
 import { pointExperiment } from "./spatial-math-basics"
 import { brakingExperiment } from "./spatial-physics-basics"
 import { liftExperiment } from "./spatial-machine-basics"
@@ -39,6 +43,10 @@ import { EarthPosition, TwinPanel, type Mount } from "./twin-panel"
 import styles from "./robot-digital-twin.module.css"
 
 const experiments = {
+  "linear-basics": linearExperiment,
+  "calculus-basics": calculusExperiment,
+  "probability-basics": probabilityExperiment,
+  "control-basics": controlExperiment,
   "math-basics": pointExperiment,
   "physics-basics": brakingExperiment,
   "machine-basics": liftExperiment,

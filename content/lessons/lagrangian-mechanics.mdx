@@ -6,13 +6,13 @@ description: 링크가 두 개인 로봇 팔을 돌려 보며 가만히 있는 j
 
 # 라그랑주 역학으로 로봇 팔의 토크 구하기
 
-책상 위에 로봇 팔을 눕혀 놓았습니다. 길이 1 m인 링크(link) 두 개로 된 팔이고, 어깨에 joint 1이, 팔꿈치에 joint 2가 있습니다. joint는 로봇의 관절이고 모터가 하나씩 달려 있습니다. 팔꿈치에는 1 kg짜리 추 1이, 팔 끝의 End-effector(말단장치)에는 1 kg짜리 추 2가 있습니다. 링크의 무게는 무시합니다.
+책상 위에 로봇 팔을 눕혀 놓았습니다. 길이 1 m인 [링크](/lessons/machine-basics#joints)(link) 두 개로 된 팔이고, 어깨에 joint 1이, 팔꿈치에 joint 2가 있습니다. joint는 로봇의 관절이고 모터가 하나씩 달려 있습니다. 팔꿈치에는 1 kg짜리 추 1이, 팔 끝의 End-effector(말단장치)에는 1 kg짜리 추 2가 있습니다. 링크의 무게는 무시합니다.
 
-joint 1은 1초에 1 rad(약 57°)씩 일정한 속도로 돕니다. joint 2는 90°로 굽힌 채 움직이지 않습니다. 마찰은 없고, 누워 있는 팔이라 중력도 joint를 돌리지 않습니다. **지금 힘을 쓰고 있는 모터는 어느 쪽일까요?**
+joint 1은 1초에 1 rad(약 57°)씩 일정한 [속도](/lessons/physics-basics#velocity-acceleration)로 돕니다. joint 2는 90°로 굽힌 채 움직이지 않습니다. 마찰은 없고, 누워 있는 팔이라 [중력](/lessons/physics-basics#momentum)도 joint를 돌리지 않습니다. **지금 힘을 쓰고 있는 모터는 어느 쪽일까요?**
 
 <ControlSourceFigure id="arm" />
 
-모터는 토크(torque)로 joint를 돌립니다. 토크는 힘에 거리를 곱한 값이고 단위는 N·m입니다. 토크가 모자라면 팔은 시킨 자세를 지키지 못합니다. 두 모터 중 하나를 골라 두고 실습 1에서 확인하세요.
+모터는 토크(torque)로 joint를 돌립니다. 토크는 [힘](/lessons/physics-basics#net-force)에 거리를 곱한 값이고 단위는 N·m입니다. 토크가 모자라면 팔은 시킨 자세를 지키지 못합니다. 두 모터 중 하나를 골라 두고 실습 1에서 확인하세요.
 
 토크를 구하는 방법은 두 가지입니다. 첫 번째는 추마다 걸리는 힘을 찾아 거리를 곱합니다. 두 번째는 팔의 에너지가 각도와 속도에 따라 얼마나 변하는지 봅니다. 두 번째 방법이 라그랑주 역학(Lagrangian mechanics)입니다. 이 수업은 같은 토크를 두 방법으로 구합니다.
 
@@ -30,7 +30,7 @@ joint 1은 1초에 1 rad(약 57°)씩 일정한 속도로 돕니다. joint 2는 
 
 ### 힘의 선이 joint를 지나가면 토크는 0입니다
 
-줄에 매달아 돌리던 돌은 줄을 놓으면 곧게 날아갑니다. 원을 그리며 돌게 하려면 중심 쪽으로 계속 당겨야 합니다. 이 힘이 구심력(centripetal force)입니다. 질량이 $\mathfrak m$인 추가 반지름 $r$인 원을 각속도 $\omega$로 돌 때 구심력의 크기는 $\mathfrak m r\omega^2$입니다. 추 2는 joint 1에서 $\sqrt{1^2+1^2}\approx1.41$ m 떨어져 있으므로 $1\times1.41\times1^2=1.41$ N으로 당겨야 합니다.
+줄에 매달아 돌리던 돌은 줄을 놓으면 곧게 날아갑니다. 원을 그리며 돌게 하려면 중심 쪽으로 계속 당겨야 합니다. 이 힘이 구심력(centripetal force)입니다. 질량이 $\mathfrak m$인 추가 반지름 $r$인 원을 [각속도](/lessons/physics-basics#rotation) $\omega$로 돌 때 구심력의 크기는 $\mathfrak m r\omega^2$입니다. 추 2는 joint 1에서 $\sqrt{1^2+1^2}\approx1.41$ m 떨어져 있으므로 $1\times1.41\times1^2=1.41$ N으로 당겨야 합니다.
 
 토크를 구할 때 곱하는 거리는 joint에서 힘의 선까지 잰 가장 짧은 거리입니다. 힘의 선을 교과서에서는 작용선(line of action)이라고 합니다. 추 2를 당기는 힘은 원의 중심인 joint 1을 향합니다. 선이 joint 1을 지나가므로 거리는 0 m이고 토크도 0입니다. joint 2에서는 선까지 0.71 m 떨어져 있습니다. $1.41\times0.71\approx1.00$ N·m를 joint 2의 모터가 냅니다. 추 1을 당기는 힘은 링크 1을 따라 두 joint를 모두 지나가므로 토크를 만들지 않습니다. joint 2만 돌리면 반대입니다. 힘이 joint 2를 향하므로 joint 2의 모터는 쉬고, 선에서 1 m 떨어진 joint 1의 모터가 버팁니다.
 
@@ -112,7 +112,7 @@ $$
 
 추 1은 joint 1에서 늘 1 m 떨어져 있으므로 빨리 돌 때만 값이 커집니다. 추 2는 팔꿈치가 접힐수록 joint 1에 가까워집니다. 다 접히면 joint 1 위에 놓여 몫이 0입니다. 추 2가 내놓은 만큼을 추 1이 받으려면 joint 1이 빨라져야 합니다. 팔을 오므린 스케이트 선수에게 일어나는 일입니다.
 
-합을 바꾸는 것은 바깥에서 joint 1을 돌리는 토크뿐입니다. [교재 276쪽](https://hades.mech.northwestern.edu/images/7/7f/MR.pdf#page=294)은 토크를 각운동량의 변화율로 정의합니다. 모터 1은 책상에 붙은 받침을 딛고 팔을 돌리므로 합을 바꿉니다. 모터 2는 두 링크를 서로 반대쪽으로 밉니다. 두 추의 몫을 옮길 수는 있어도 합은 바꾸지 못합니다.
+합을 바꾸는 것은 바깥에서 joint 1을 돌리는 토크뿐입니다. [교재 276쪽](https://hades.mech.northwestern.edu/images/7/7f/MR.pdf#page=294)은 토크를 각운동량의 [변화율](/lessons/calculus-basics#derivative)로 정의합니다. 모터 1은 책상에 붙은 받침을 딛고 팔을 돌리므로 합을 바꿉니다. 모터 2는 두 링크를 서로 반대쪽으로 밉니다. 두 추의 몫을 옮길 수는 있어도 합은 바꾸지 못합니다.
 
 ### 무엇이 변하지 않는지 Lagrangian에서 찾기
 
@@ -176,7 +176,7 @@ $$
 \end{aligned}
 $$
 
-**식 읽기** 적분 기호는 1초 동안 매 순간의 에너지에 짧은 시간을 곱해 더한다는 뜻입니다. 최고 높이 $h$를 두 배로 하면 위 결과는 네 배, 아래 결과는 두 배가 됩니다.
+**식 읽기** [적분](/lessons/calculus-basics#integral) 기호는 1초 동안 매 순간의 에너지에 짧은 시간을 곱해 더한다는 뜻입니다. 최고 높이 $h$를 두 배로 하면 위 결과는 네 배, 아래 결과는 두 배가 됩니다.
 
 작용은 $\frac83h^2-6.54h$이고 기울기는 $\frac{16}3h-6.54$입니다. 기울기가 0인 높이는 $h=6.54\times\frac3{16}\approx1.23$ m입니다. 0.5초 동안 떨어지는 거리 $\frac12\times9.81\times0.5^2\approx1.23$ m와 같습니다.
 
@@ -236,7 +236,7 @@ $$
 
 ### 두 링크의 에너지
 
-추 1의 빠르기는 $L_1\dot\theta_1$입니다. 추 2의 속도는 화살표 두 개를 더해 구합니다. 하나는 팔꿈치가 움직이는 $L_1\dot\theta_1$이고, 다른 하나는 팔꿈치를 중심으로 링크 2가 도는 $L_2(\dot\theta_1+\dot\theta_2)$입니다. 두 화살표 사이의 각은 $\theta_2$입니다. 화살표를 이어 붙인 삼각형에서는 안쪽 각이 $180^\circ-\theta_2$이므로 코사인 법칙의 셋째 항에 $+$가 붙습니다.
+추 1의 빠르기는 $L_1\dot\theta_1$입니다. 추 2의 속도는 화살표 두 개를 더해 구합니다. 하나는 팔꿈치가 움직이는 $L_1\dot\theta_1$이고, 다른 하나는 팔꿈치를 중심으로 링크 2가 도는 $L_2(\dot\theta_1+\dot\theta_2)$입니다. 두 화살표 사이의 각은 $\theta_2$입니다. 화살표를 이어 붙인 삼각형에서는 안쪽 각이 $180^\circ-\theta_2$이므로 [코사인 법칙](/lessons/arm-triangles#law-of-cosines-derivation)의 셋째 항에 $+$가 붙습니다.
 
 $$
 \begin{aligned}
@@ -245,7 +245,7 @@ v_2^2={}&L_1^2\dot\theta_1^2+L_2^2(\dot\theta_1+\dot\theta_2)^2\\
 \end{aligned}
 $$
 
-**식 읽기** 두 번째 추의 속도에는 어깨와 팔꿈치의 회전이 함께 들어갑니다. 팔꿈치가 직각일 때는 코사인이 0이라 두 속도를 곱한 항이 사라집니다.
+**식 읽기** 두 번째 추의 속도에는 어깨와 팔꿈치의 회전이 함께 들어갑니다. 팔꿈치가 직각일 때는 [코사인](/lessons/math-basics#trig)이 0이라 두 속도를 곱한 항이 사라집니다.
 
 실습 3의 처음 상태를 넣으면 $v_2^2=1+1+2\times0=2$이고 $v_2\approx1.41$ m/s입니다. 이제 [교재 274쪽](https://hades.mech.northwestern.edu/images/7/7f/MR.pdf#page=292)의 두 에너지를 씁니다.
 
@@ -395,7 +395,7 @@ $M$에는 $\cos\theta_2$가 들어 있어서 팔꿈치 각도마다 값이 다�
 
 <ControlSourceFigure id="friction" />
 
-제어기는 목표 각도와 실제 각도의 차이로 PID(비례·적분·미분) 보정을 구해 목표 가속도에 더합니다. 이 가속도와 지금의 각도, 속도를 식 (8.10)에 넣어 모터가 낼 토크를 구합니다. 이런 제어기를 computed torque controller라고 합니다([교재 429쪽 식 (11.35)](https://hades.mech.northwestern.edu/images/7/7f/MR.pdf#page=447), joint가 여럿이면 [432쪽 식 (11.37)](https://hades.mech.northwestern.edu/images/7/7f/MR.pdf#page=450)). 토크의 대부분을 모델이 미리 계산하므로 PID는 남은 오차만 고칩니다.
+[제어기](/lessons/control-basics#feedback)는 목표 각도와 실제 각도의 차이로 [PID](/lessons/control-basics#pid)(비례·적분·미분) 보정을 구해 목표 가속도에 더합니다. 이 가속도와 지금의 각도, 속도를 식 (8.10)에 넣어 모터가 낼 토크를 구합니다. 이런 제어기를 computed torque controller라고 합니다([교재 429쪽 식 (11.35)](https://hades.mech.northwestern.edu/images/7/7f/MR.pdf#page=447), joint가 여럿이면 [432쪽 식 (11.37)](https://hades.mech.northwestern.edu/images/7/7f/MR.pdf#page=450)). 토크의 대부분을 모델이 미리 계산하므로 PID는 남은 오차만 고칩니다.
 
 <ControlSourceFigure id="computed" />
 
