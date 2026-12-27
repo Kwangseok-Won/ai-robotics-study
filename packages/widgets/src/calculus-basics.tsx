@@ -67,7 +67,7 @@ function SlopePlot() {
   }
   return (
     <RebuiltFigure
-      label="위치 그래프의 할선과 접선"
+      label="위치 그래프의 secant와 접선"
       title="측정 간격을 줄이면 두 기울기가 어떻게 달라질까요?"
       source={{
         name: "Calculus의 Differential calculus 절",

@@ -239,10 +239,10 @@ $$
 반지름 $R$인 원을 속력 $v$로 돌면 방향은 1초에 $v/R=v\kappa$만큼 변합니다. 두 식을 같게 놓으면 $v$가 양쪽에서 지워집니다.
 
 $$
-\tan\psi=\ell\kappa,\qquad \psi=\tan^{-1}(\ell\kappa)
+\tan\psi=\ell\kappa,\qquad \psi=\arctan(\ell\kappa)
 $$
 
-**식 읽기** 원하는 곡률에 축간거리를 곱한 뒤 [역탄젠트](/lessons/polar-coordinates#cartesian-to-polar)로 앞바퀴 각도를 구합니다.
+**식 읽기** 원하는 곡률에 축간거리를 곱한 뒤 [arctan](/lessons/polar-coordinates#cartesian-to-polar)으로 앞바퀴 각도를 구합니다.
 
 Snider의 기호로는 축간거리가 $L$, 조향각이 $\delta$입니다. 두 바퀴와 회전 중심을 이으면 회전 중심 쪽 각도의 [탄젠트](/lessons/math-basics#trig)는 $L/R$입니다. 이 각도는 앞바퀴를 돌린 각도 $\delta$와 같습니다. 두 각을 이루는 선이 각각 서로 직각이기 때문입니다.
 
@@ -256,8 +256,8 @@ Snider의 기호로는 축간거리가 $L$, 조향각이 $\delta$입니다. 두 
 
 $$
 \begin{aligned}
-\psi_{\text{왼쪽}}&=\tan^{-1}\frac{2.79}{8.33-0.82}\approx20.4^\circ\\
-\psi_{\text{오른쪽}}&=\tan^{-1}\frac{2.79}{8.33+0.82}\approx17.0^\circ
+\psi_{\text{왼쪽}}&=\arctan\frac{2.79}{8.33-0.82}\approx20.4^\circ\\
+\psi_{\text{오른쪽}}&=\arctan\frac{2.79}{8.33+0.82}\approx17.0^\circ
 \end{aligned}
 $$
 
@@ -603,7 +603,7 @@ Look 15.0 m ahead: 2.56 m off the path at most
 <details>
 <summary>답 보기</summary>
 
-1. $\kappa=2\times2/10^2=0.04$ 1/m이므로 $\psi=\tan^{-1}(2.79\times0.04)\approx6.4^\circ$입니다. 실습 2에서 두 값을 맞춰 확인합니다.
+1. $\kappa=2\times2/10^2=0.04$ 1/m이므로 $\psi=\arctan(2.79\times0.04)\approx6.4^\circ$입니다. 실습 2에서 두 값을 맞춰 확인합니다.
 2. 잦아들지 않습니다. $5/8\approx0.63$초 앞이므로 경계인 0.90초보다 짧습니다. 실습 3에서는 6.6초에 경로를 잃습니다.
 3. $2.4\times4-120/20=3.6$ m입니다. 벗어난 거리가 0.5 m보다 작아 마지막 항은 더하지 않습니다. 가장 짧은 값보다 작으므로 4.35 m를 씁니다.
 4. $v=\sqrt{0.3\times9.81\times10}\approx5.4$ m/s입니다. MuJoCo 실습에서 마찰 계수를 **0.3**으로 두면 5 m/s로는 따라가고 8 m/s로는 경로를 잃습니다.

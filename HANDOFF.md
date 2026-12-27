@@ -2,6 +2,10 @@
 
 마지막 갱신: 2026-12-27 KST. 작업자: Codex 클라우드 세션.
 
+## 삼각함수 용어 정리
+
+- [삼각함수 입문](content/lessons/trigonometry.mdx)의 절 제목과 기존 주소를 유지했습니다. 본문과 실습에서 두 점을 잇는 직선은 secant로, 역삼각함수는 arcsin, arccos, arctan으로 표기합니다. [용어집](content/lessons/glossary.md)과 공통 지침에도 반영했습니다.
+
 ## 선형대수학 입문 보강
 
 - [선형대수학 입문](content/lessons/linear-algebra.mdx)의 레이저 점 문제에 행과 열로 연립방정식을 보는 방법, 행렬 곱의 순서, 네 기본 부분 공간과 가장 가까운 점을 연결했습니다. 기존 수업 주소와 절 링크를 유지했습니다.
@@ -86,7 +90,7 @@
 
 [벡터와 방향 미분 수업](content/lessons/directional-derivative.mdx)은 온도 지도를 지나는 로봇으로 미터당 변화율, 초당 변화율과 한 걸음의 평균을 비교합니다. 변위 (3, 4) m를 1초에 직진하면 출발 순간 4.4 °C/m와 22 °C/s를 얻습니다. 처음 1 m 구간의 평균은 6.04 °C/m입니다.
 
-- 단위벡터와 방향 코사인, 방향을 눌러 확인하는 내적, 거리를 줄여 보는 할선과 접선을 두 사이트에 넣었습니다. 수업의 온도 식으로 3D 단면을 그립니다. [출처](content/lessons/sources.md)에 퍼듀대와 LibreTexts의 오기 및 미분 가능 조건을 적었습니다.
+- 단위벡터와 방향 코사인, 방향을 눌러 확인하는 내적, 거리를 줄여 보는 secant와 접선을 두 사이트에 넣었습니다. 수업의 온도 식으로 3D 단면을 그립니다. [출처](content/lessons/sources.md)에 퍼듀대와 LibreTexts의 오기 및 미분 가능 조건을 적었습니다.
 - MuJoCo는 수평면의 마찰 없는 센서 위치를 계산합니다. 온도는 시간에 따라 변하지 않는 이차식에 위치를 대입해서 얻습니다. 중앙 차분이 어느 간격에서나 정확한 이유도 이차식에 있습니다.
 - [GNU Octave 기준값](packages/kinematics/fixtures/make_directional_derivative_fixtures.m)에서 193개 수치를 확인했습니다. Python, GNU Octave, Scilab은 기본 변위, 길이 두 배, 등온선 접선, 영벡터에서 같은 결과를 냅니다.
 

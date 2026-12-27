@@ -633,11 +633,11 @@ export function DirectionLimit() {
         <div className={styles.key}>
           <span style={{ color: blue }}>온도 곡선</span>
           <span style={{ color: red }}>접선 (점선)</span>
-          <span style={{ color: teal }}>앞쪽 할선</span>
+          <span style={{ color: teal }}>앞쪽 secant</span>
         </div>
         <p>
           빈 원은 뒤쪽, 검은색 또는 흰색 점은 출발점, 초록색 점은 앞쪽입니다.
-          출발점과 앞쪽 점을 이은 선이 할선입니다.
+          출발점과 앞쪽 점을 이은 직선이 secant입니다.
         </p>
         <div aria-live="polite">
           <Values

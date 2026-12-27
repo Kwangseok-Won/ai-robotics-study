@@ -73,7 +73,7 @@ it("recovers the equatorial arc and satisfies the spherical cosine rule for uneq
 it("renders self-contained examples with the source revision and initial values", () => {
   for (const [mode, revision, label, value] of [
     ["incircle", "1364817618", "꼭짓점", "36.87°"],
-    ["secant", "1273846552", "할선의 기울기 각", "16 m²"],
+    ["secant", "1273846552", "secant의 기울기 각", "16 m²"],
     ["sphere", "1363251009", "두 지점의 경도 차", "3.14 m"],
   ] as const) {
     const html = renderToStaticMarkup(<TrigGeometryLab mode={mode} />)
