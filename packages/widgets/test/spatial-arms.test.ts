@@ -140,3 +140,17 @@ it("matches the Octave spherical motion on both sides of the equator and at the 
     expect(pose.result).toContain(`${Math.hypot(...velocity).toFixed(4)} m/s`)
   }
 })
+
+it("draws the 2R pen velocity tangent to the elbow circle at half scale", () => {
+  const lab = arms["twist-jacobians"]
+  for (const a of lab.presets) {
+    const {
+      focus: [x, y],
+      strokes,
+    } = lab.at(a)
+    const [ex, ey] = strokes.find((s) => s.kind === "arrow")!.points[1]!
+    expect(Math.hypot(x - 1, y)).toBeCloseTo(0.8, 11)
+    expect([ex - x, ey - y]).toEqual([close(-y * 0.5), close((x - 1) * 0.5)])
+  }
+  expect(lab.at(90).result).toContain("(-0.8000, 0.0000)")
+})

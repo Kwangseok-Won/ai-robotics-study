@@ -46,6 +46,7 @@ export const experiments = {
   "hand-eye-calibration": () => import("./mj-hand-eye"),
   "projective-transforms": () => import("./mj-projective"),
   "tf-frames": () => import("./mj-tf"),
+  "twist-jacobians": () => import("./mj-jacobians"),
   urdf: () => import("./mj-urdf"),
   "homogeneous-transforms": () => import("./mj-homogeneous"),
   trigonometry: () => import("./mj-triangles"),

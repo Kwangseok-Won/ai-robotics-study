@@ -1,3 +1,4 @@
+import { twistJacobians } from "@workspace/kinematics/twist-jacobians"
 import { urdfPose } from "@workspace/kinematics/urdf"
 import { bodyPoe } from "@workspace/kinematics/body-poe"
 import {
@@ -108,6 +109,39 @@ export const arms = {
         strokes: [link(...points), arc("teal", center, reach)],
         dots: points.slice(0, 3).map(joint),
         result: `끝점 ${xy(focus)} · 마지막 링크 방향 ${30 + angle - 60}°`,
+      }
+    },
+  },
+  "twist-jacobians": {
+    title: "팔꿈치만 돌릴 때 펜이 향하는 접선",
+    target: "펜",
+    control: "J2 각도",
+    min: -90,
+    max: 90,
+    unit: "°",
+    step: 1,
+    initial: 0,
+    presets: [0, 45, 90, -90],
+    at(angle) {
+      const {
+        elbow,
+        tip,
+        velocity: [vx, vy],
+      } = twistJacobians(0, angle, 0, 1)
+      const center: Point = [...elbow, 0]
+      const focus: Point = [...tip, 0]
+      const end: Point = [tip[0] + 0.5 * vx, tip[1] + 0.5 * vy, 0]
+      return {
+        center,
+        radius: 1.25,
+        focus,
+        dots: [joint(origin), joint(center)],
+        strokes: [
+          link(origin, center, focus),
+          arc("teal", center, 0.8, -90, 180),
+          { tone: "amber", kind: "arrow", points: [focus, end] },
+        ],
+        result: `펜 속도 (${fmt(vx)}, ${fmt(vy)}) m/s · 화살표 0.4 m`,
       }
     },
   },
