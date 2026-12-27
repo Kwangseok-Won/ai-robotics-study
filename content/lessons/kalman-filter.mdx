@@ -133,7 +133,7 @@ $P^+$의 단위를 확인하세요. 가로 막대의 한쪽 길이는 $\sqrt{0.2
 ### MuJoCo 실습. 보정한 위치를 실제 위치와 비교하기
 
 이번에는 MuJoCo에서 로봇의 **실제 출발 위치**를 2 m로 정합니다. 필터는 여전히 출발 위치의 평균을 3 m로 보고 바퀴로 읽은 이동 거리 1 m를 더합니다.
-로봇은 정한 [속력](/lessons/physics-basics#velocity-acceleration)으로 1초 동안 직진합니다. 속력을 $v$라고 하면 MuJoCo가 푸는 [초기값 문제](/lessons/differential-equations#initial-value)는 $\dot x=v$, $x(0)=2$입니다. 실제 위치 $x(t)=2+vt$가 정해지면 왼쪽 벽까지 센서가 잰 거리를 필터에 넣습니다. 이 실습에서는 바퀴의 회전을 계산하지 않고 센서에 잡음을 더하지 않습니다.
+로봇은 정한 [속력](/lessons/physics-basics#velocity-acceleration)으로 1초 동안 직진합니다. 속력을 $v$라고 하면 MuJoCo가 푸는 [초기값 문제](/lessons/differential-equations#initial-value)는 $\dot x=v$, $x(0)=2$입니다. 실제 위치 $x(t)=2+vt$가 정해지면 왼쪽 벽까지 센서가 잰 거리를 필터에 넣습니다. 이때 센서값과 비교할 예측 위치도 [거리를 잰 시각](/lessons/tf-frames#tf-time)에 맞춥니다. 이 실습에서는 바퀴의 회전을 계산하지 않고 센서에 잡음을 더하지 않습니다.
 
 <MujocoExperiment lesson="kalman-filter" />
 

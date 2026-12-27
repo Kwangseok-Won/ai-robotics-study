@@ -1,0 +1,13 @@
+speed = 1;
+rate = 1;
+radius = 2;
+alpha = 0;
+radial_acc = 0;
+turn = [0 -1; 1 0];
+p = [radius; 0];
+relative = [speed; 0];
+velocity = relative + rate*turn*p;
+acc = [radial_acc; 0] + alpha*turn*p;
+acc = acc + rate^2*turn*turn*p + 2*rate*turn*relative;
+printf("Velocity = %.2f %.2f m/s\n", velocity(1), velocity(2));
+printf("Acceleration = %.2f %.2f m/s^2\n", acc(1), acc(2));

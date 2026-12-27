@@ -257,7 +257,7 @@ $$
 
 <MujocoExperiment lesson="policy-gradient" />
 
-[질량](/lessons/physics-basics#net-force) 1 kg인 운반대가 수평으로 움직입니다. MuJoCo는 두 축의 모터가 목표 위치를 따라가며 만든 운동을 계산합니다. 각 축에서 모터의 힘이 가속도를 정하고, 그 가속도에 따라 [속도와 위치가 함께 변합니다](/lessons/differential-equations#systems). 첫 구간이 끝나면 [속도](/lessons/physics-basics#velocity-acceleration)를 유지한 채 목표만 바뀝니다. 정책은 출발할 때 한 번 길을 정합니다. 여기서는 정책 두 개를 비교하며 보상을 받아 다시 학습하는 과정은 생략합니다.
+[질량](/lessons/physics-basics#net-force) 1 kg인 운반대가 수평으로 움직입니다. MuJoCo는 두 축의 모터가 목표 위치를 따라가며 만든 운동을 계산합니다. 각 축에서 [모터의 힘이 가속도를 정합니다](/lessons/engineering-dynamics#newton-laws). 그 가속도에 따라 [속도와 위치가 함께 변합니다](/lessons/differential-equations#systems). 첫 구간이 끝나면 [속도](/lessons/physics-basics#velocity-acceleration)를 유지한 채 목표만 바뀝니다. 정책은 출발할 때 한 번 길을 정합니다. 여기서는 정책 두 개를 비교하며 보상을 받아 다시 학습하는 과정은 생략합니다.
 
 ## Babylon.js와 React Three Rapier로 비교하기
 

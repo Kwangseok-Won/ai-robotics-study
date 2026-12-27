@@ -298,7 +298,7 @@ $$
 
 ### 자세를 기록할 때와 모터를 움직일 때
 
-카메라가 자유롭게 떠 있다면 어느 자세에서든 세 방향으로 돌 수 있습니다. 여기서는 자세를 세 각으로 읽는 방법에 한계가 있습니다. 피치가 $90^\circ$이면 요와 롤에 같은 각을 더해도 자세가 같습니다. 이때 회전행렬은 여전히 $R^{\mathsf T}R=I$와 $\det R=1$을 만족합니다. 행렬 $A$의 행렬식과 구분해 보세요.
+카메라가 자유롭게 떠 있다면 어느 자세에서든 세 방향으로 돌 수 있습니다. 여기서는 자세를 세 각으로 읽는 방법에 한계가 있습니다. 피치가 $90^\circ$이면 요와 롤에 같은 각을 더해도 자세가 같습니다. 이때 회전행렬은 여전히 $R^{\mathsf T}R=I$와 $\det R=1$을 만족합니다. 행렬 $A$의 행렬식과 구분해 보세요. [단위 쿼터니언](/lessons/tf-frames#tf-quaternion)으로도 이 자세를 기록할 수 있습니다.
 
 이런 회전행렬 전체를 $SO(3)$라고 합니다. [국소 좌표계(chart)](https://en.wikipedia.org/w/index.php?title=Charts_on_SO%283%29&oldid=1334498739#Problems_of_the_parametrizations)는 그중 한 자세 근처에 좌표를 붙이는 방법입니다. 지구의 북극에서 경도를 하나로 정할 수 없는 경우를 떠올려 보세요. 회전행렬 자체를 저장하면 같은 자세를 나타내는 여러 각 중 하나를 고를 필요가 없습니다. 실제로 세 회전 joint를 조립한 장치라면 두 축이 겹칠 때 모터가 만들 수 있는 각속도에도 제한이 생깁니다. 이때는 저장 방식을 바꿔도 축의 배치가 그대로입니다.
 
@@ -306,7 +306,7 @@ $$
 
 로봇 팔을 수평으로 멈춰 놓습니다. 이제 같은 자세에서 위로 가속합니다. 두 순간 모두 각속도는 0일 수 있지만 두 번째 순간에는 팔을 들어 올릴 토크가 더 필요합니다. 이처럼 운동, [질량](/lessons/physics-basics#net-force)과 관성, 외부에서 받는 힘을 알 때 필요한 joint 토크를 구하는 계산이 [역동역학(inverse dynamics)](https://en.wikipedia.org/w/index.php?title=Inverse_dynamics&oldid=1381498680#Applications)입니다.
 
-[Modern Robotics 8.3절 영상과 대본](https://modernrobotics.northwestern.edu/nu-gm-book-resource/8-3-newton-euler-inverse-dynamics/)에서는 로봇 팔을 두 번 따라갑니다. 어깨에서 손끝까지 가며 각 링크의 속도와 가속도를 구합니다. 손끝에서 어깨로 돌아오며 힘과 토크를 구합니다. 팔꿈치 모터를 돌리면 두 번째 링크에 토크가 걸리고 첫 번째 링크에는 반대 토크가 걸리기 때문입니다.
+[Modern Robotics 8.3절 영상과 대본](https://modernrobotics.northwestern.edu/nu-gm-book-resource/8-3-newton-euler-inverse-dynamics/)에서는 로봇 팔을 두 번 따라갑니다. 어깨에서 손끝까지 가며 [각 링크의 속도와 가속도](/lessons/newton-euler#outward)를 구합니다. 손끝에서 어깨로 돌아오며 [힘과 토크](/lessons/newton-euler#inward)를 구합니다. 팔꿈치 모터를 돌리면 두 번째 링크에 토크가 걸리고 첫 번째 링크에는 [반대 토크](/lessons/engineering-dynamics#free-body)가 걸리기 때문입니다.
 
 ### 팔꿈치에서 막대를 돌리는 데 필요한 토크
 

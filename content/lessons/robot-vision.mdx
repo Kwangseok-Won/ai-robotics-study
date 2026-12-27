@@ -149,7 +149,7 @@ MIT의 교재 [Foundations of Computer Vision](https://visionbook.mit.edu/imagin
 - (c)에서는 Python의 이미지 배열이나 OpenCV처럼 왼쪽 위가 원점입니다. 위로 갈수록 행 번호가 작아지므로 $(n,m)=(3-2,2-1)=(1,1)$입니다.
 
 **3D로 살펴보기**에서 깊이 $Z$를 6에서 10으로 늘리세요. 이미지 평면의 주황색 점은 중심에 가까워집니다.
-$P$의 가로와 세로 좌표가 그대로여도 $2/Z$가 작아지기 때문입니다. 모형을 옆으로 돌려 핀홀과 두 점이 한 직선 위에 있는지 확인하세요.
+$P$의 가로와 세로 좌표가 그대로여도 $2/Z$가 작아지기 때문입니다. 모형을 옆으로 돌려 핀홀과 두 점이 한 직선 위에 있는지 확인하세요. 이번에는 점 두 개를 잇는 선분을 생각해 보세요. [같은 길이의 선분을 가까이 놓을 때와 멀리 놓을 때](/lessons/projective-transforms#perspective-lab) 사진에서 차지하는 픽셀 수가 달라집니다.
 
 (c)에서는 파란색 두 축이 각각 초록색 축과 반대 방향입니다.
 그래서 MIT 교재에서 $f_x$, $f_y$에 해당하는 값 $a$, $b$가 음수입니다.
@@ -224,7 +224,7 @@ $(u, v, 1)$처럼 끝에 1을 붙이고 배율이 달라도 같은 점으로 보
 이 식에서 중요한 성질이 하나 나옵니다.
 $\lambda > 0$일 때 $\lambda x_c$는 $x_c$와 같은 픽셀에 찍힙니다.
 $\lambda$는 세 좌표에 공통으로 곱하는 양수입니다. 가로와 깊이를 동시에 $\lambda$배 하면 분자와 분모의 $\lambda$가 약분됩니다. 세로도 마찬가지입니다.
-원점에서 나가는 한 광선(ray) 위의 점은 모두 같은 픽셀에 찍히고, 이미지 한 장에서는 깊이(depth) $z_c$를 알 수 없습니다.
+원점에서 나가는 한 광선(ray) 위의 점은 모두 같은 픽셀에 찍힙니다. [물체의 크기와 거리를 함께 두 배로 늘려도](/lessons/projective-transforms#similarity) 사진은 같습니다. 이미지 한 장만으로는 깊이(depth) $z_c$를 알 수 없습니다.
 크기와 모양을 아는 물체를 찍거나(자세 추정 절), 카메라를 한 대 더 두면(에피폴라 기하 절, epipolar geometry) 깊이를 구할 수 있습니다.
 
 ## 종이 두 장으로 만드는 핀홀 카메라
@@ -448,7 +448,7 @@ $\alpha_x = f m_x$에서 $f$는 길이로 잰 초점거리이고, $m_x$는 픽�
 그래서 많은 캘리브레이션 방법은 왜곡을 나타내는 값도 다른 내부 파라미터와 함께 추정합니다.
 문서가 소개하는 Zhang의 방법은 캘리브레이션 무늬를 적어도 세 장 찍어야 하고, 내부 파라미터 가운데 일부를 알면 두 장으로 줄일 수 있습니다.
 
-무늬가 한 평면에 있으면 [평면에서 사진으로 가는 호모그래피](/lessons/projective-transforms#homography)로 무늬의 좌표와 화소를 이을 수 있습니다. 카메라를 손에 달았을 때 손과 카메라 사이의 고정된 자세는 [두 동작의 비교](/lessons/hand-eye-calibration#ax-xb)로 구합니다.
+무늬가 한 평면에 있으면 [평면에서 사진으로 가는 호모그래피](/lessons/projective-transforms#homography)로 무늬의 좌표와 화소를 이을 수 있습니다. 카메라를 손에 달았을 때 [손과 카메라 사이의 고정된 자세](/lessons/tf-frames#tf-static)는 [두 동작의 비교](/lessons/hand-eye-calibration#ax-xb)로 구합니다. 이때 [회전축을 바꾸는 이유](/lessons/hand-eye-calibration#two-axes)는 한 축으로만 돌리면 그 축을 따라 떨어진 거리를 알 수 없기 때문입니다.
 
 <RobotSourceFigure id="calibration" />
 
@@ -1102,7 +1102,7 @@ Jinyong Jeong의 [Camera Models and distortion](https://jinyongjeong.github.io/2
 - [Perspective-n-Point](https://en.wikipedia.org/wiki/Perspective-n-Point): P3P, EPnP, SQPnP 같은 방법을 소개합니다. EPnP 절에는 카메라 좌표계의 3차원 점을 이미지의 점이라고 부르는 등 틀린 곳이 있습니다. 틀린 곳은 [참고 자료 명단](/lessons/sources)에 모았습니다.
 - [Eight-point algorithm](https://en.wikipedia.org/wiki/Eight-point_algorithm): 대응하는 점 8쌍 이상으로 $E$나 $F$를 구합니다. 이 문서는 $X_R = R(X_L - T)$, $E = R[T]_\times$로 씁니다. 수업의 기호로는 $p = -RT$이고, 이때 $[p]R = -R[T]_\times$이므로 두 $E$는 같은 조건을 줍니다. Step 2의 오른쪽 특이벡터(right singular vector)는 바로 다음 문장처럼 왼쪽 특이벡터(left singular vector)가 맞습니다.
 
-Zhang의 두 조건에서 $h_1,h_2$는 평면 위의 점을 이미지에 대응시키는 행렬(homography)의 첫 두 열입니다. $\omega=K^{-\mathsf T}K^{-1}$로 두면 두 조건을 쉽게 읽을 수 있습니다.
+Zhang의 두 조건에서 $h_1,h_2$는 [평면 위의 점을 이미지에 대응시키는 행렬](/lessons/projective-transforms#homography)(homography)의 첫 두 열입니다. $\omega=K^{-\mathsf T}K^{-1}$로 두면 두 조건을 쉽게 읽을 수 있습니다.
 두 열에 각각 $K^{-1}$을 곱해 얻은 벡터가 서로 수직이라는 것이 첫 조건이고, 길이가 같다는 것이 둘째 조건입니다.
 
 Eight-point algorithm의 $X_L,X_R$은 같은 점을 왼쪽과 오른쪽 카메라에서 각각 본 좌표입니다. $T$는 왼쪽에서 본 오른쪽 카메라의 위치이고 $[T]_\times$는 $T$와의 외적을 계산하는 행렬입니다. $E$의 부호가 바뀌어도 식의 양변에 $-1$을 곱한 셈이므로 결과는 여전히 0입니다.

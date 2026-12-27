@@ -38,6 +38,12 @@ description: AI 로보틱스 학습 노트의 구성과 읽는 방법을 안내�
 - [제어 기초](/lessons/control-basics#feedback)에서 **왜 로봇이 목표를 지나칠까요?** 오차를 명령으로 바꾸는 비율을 바꿔 봅니다.
 - [머신러닝과 딥러닝 기초](/lessons/ml-basics)에서 **위치만 보고 복귀 거리를 배울 수 있을까요?** 직선과 신경망의 예측을 훈련에 쓰지 않은 위치에서 비교합니다.
 
+### 좌표를 바꾸고 힘을 계산하는 순서
+
+- **팔을 움직이려면** [DH 표의 네 값](/lessons/denavit-hartenberg#dh-parameters)으로 자세를 정한 뒤 [상대 속도](/lessons/rotating-frames#relative-motion)를 읽고 [어깨와 팔꿈치의 토크](/lessons/newton-euler#inward)를 구합니다.
+- **카메라로 본 위치가 어긋나면** [평면의 원근 효과](/lessons/projective-transforms#perspective-lab), [손목의 장착 위치](/lessons/hand-eye-calibration#mount-offset), [TF의 측정 시각](/lessons/tf-frames#tf-time)을 차례로 확인합니다.
+- **짐이 움직인 까닭을 찾으려면** [자유물체도](/lessons/engineering-dynamics#free-body)에서 출발해 [렌치의 기준점](/lessons/adjoint#wrench)을 고르고 [미끄럼과 들림 한계](/lessons/engineering-dynamics#truck-lab)를 비교합니다.
+
 ## 수식 읽기와 복사
 
 한 줄을 따로 차지하는 수식 바로 아래의 **식 읽기**에서 기호의 역할이나 계산 순서를 확인합니다. 수식을 확대해도 같은 설명이 보입니다. 본문에서 점선이 그어진 기호에 마우스를 올리거나 휴대폰에서 가볍게 누르면 이 수업에서 쓰는 뜻이 나옵니다.

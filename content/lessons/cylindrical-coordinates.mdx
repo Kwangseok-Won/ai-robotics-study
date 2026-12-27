@@ -238,7 +238,7 @@ r\dot\theta\,\mathbf e_\theta+
 \dot z\,\mathbf e_z.
 $$
 
-**식 읽기** [속도](/lessons/physics-basics#velocity-acceleration)를 바깥쪽, 회전 접선, 높이 방향으로 나눕니다. [각속도](/lessons/physics-basics#rotation)에 반지름을 곱해야 접선 속력이 됩니다.
+**식 읽기** [속도](/lessons/physics-basics#velocity-acceleration)를 바깥쪽, 회전 접선, 높이 방향으로 나눕니다. [각속도](/lessons/physics-basics#rotation)에 반지름을 곱해야 접선 속력이 됩니다. 레일을 따라 움직이는 물체라면 [레일 자체가 도는 효과와 레일 위의 상대 운동](/lessons/rotating-frames#relative-motion)이 함께 나타납니다.
 
 세 항은 각각 레일을 따라가는 속도, 회전으로 생기는 속도, 위아래 속도입니다.
 회전만 시키면 $\dot r=\dot z=0$입니다. 이때 속력은 $r|\dot\theta|$입니다. 절댓값을 쓰므로 시계 방향으로 돌아도 속력은 양수이거나 0입니다.
@@ -260,10 +260,10 @@ $$
 
 ### MuJoCo에서 RPP 팔 움직이기
 
-회전판에 레일이 붙어 있습니다. 판을 $90^\circ$ 돌린 뒤 레일을 따라 2 m 가면 월드의 $+y$ 쪽으로 2 m 갑니다. [동차변환행렬의 오른쪽 곱](/lessons/homogeneous-transforms#left-right)으로 직동 joint의 이동을 붙이는 경우입니다. 마지막 수직 이동은 높이만 바꿉니다.
+회전판에 레일이 붙어 있습니다. 판을 $90^\circ$ 돌린 뒤 레일을 따라 2 m 가면 월드의 $+y$ 쪽으로 2 m 갑니다. [동차변환행렬의 오른쪽 곱](/lessons/homogeneous-transforms#left-right)으로 직동 joint의 이동을 붙이는 경우입니다. 마지막 수직 이동은 높이만 바꿉니다. [DH 표에 기록하는 값](/lessons/denavit-hartenberg#dh-parameters) 가운데 이 팔에서는 회전각 하나와 직선 이동량 두 개가 변합니다.
 
 [MuJoCo WebAssembly](/lessons/mujoco-wasm)가 각 자세에서 팔 끝의 위치와 순간 속도를 계산합니다.
-두 직동 joint의 속도는 0이고 회전 속도는 초당 $30^\circ$입니다. **30° 더 돌리기**는 다음 자세를 지정합니다. 가속하거나 물체에 닿는 과정은 생략합니다.
+두 직동 joint의 속도는 0이고 회전 속도는 초당 $30^\circ$입니다. **30° 더 돌리기**는 다음 자세를 지정합니다. 가속하거나 물체에 닿는 과정은 생략합니다. [축과 끝점의 속도 차이](/lessons/adjoint#two-origins)에는 이 순간 회전만 기여합니다.
 
 <MujocoExperiment lesson="cylindrical-coordinates" />
 

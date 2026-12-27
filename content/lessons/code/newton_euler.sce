@@ -1,0 +1,11 @@
+degrees = 0;
+angle = degrees * acos(-1) / 180;
+c = cos(angle); s = sin(angle);
+a2 = [0;1] + 1.5*[-s;c];
+force = 3*a2;
+t2 = 0.25*3 + 0.5*(c*force(2) - s*force(1));
+t1 = 0.25 + 0.75 + t2 + force(2);
+M = [5+3*c, 1+1.5*c; 1+1.5*c, 1];
+alpha = M \ [t1;t2];
+mprintf("Torques = %.2f %.2f Nm\n", t1, t2);
+mprintf("Accelerations = %.2f %.2f rad/s^2\n", alpha(1), alpha(2));

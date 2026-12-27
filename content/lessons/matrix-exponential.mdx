@@ -330,7 +330,7 @@ $R_N$의 아래 첨자 $N$은 마지막으로 더한 항의 차수입니다. $I$
 
 그림 3.19의 $q$는 나사가 지나는 축 위의 한 점이고 $\hat{s}$는 축의 방향입니다. 한 라디안 돌 때 축을 따라 $h$만큼 나아갑니다. 피치(pitch) $h$를 0으로 두면 제자리에서 회전합니다.
 
-지난 수업에서는 회전 joint의 축을 스크류 축(screw axis) $\mathcal{S} = (\omega, v)$로 나타냈습니다.
+지난 수업에서는 회전 joint의 축을 스크류 축(screw axis) $\mathcal{S} = (\omega, v)$로 나타냈습니다. 회전 joint라면 이 여섯 수에 그 순간의 각속도 $\dot\theta$를 곱해 [트위스트](/lessons/adjoint#twist)를 얻습니다.
 교재 정의 3.24에 따르면 스크류 축은 다음 두 경우 중 하나입니다.
 
 1. $\lVert\omega\rVert = 1$인 경우입니다. 축 위의 한 점을 $q$, 피치(pitch)를 $h$라고 하면 $v = -\omega \times q + h\omega$입니다. 피치는 축을 중심으로 1 rad 돌 때 축 방향으로 나아가는 거리입니다. 회전 joint는 피치가 0이므로 $v = -\omega \times q$입니다. $v$가 어느 점의 속도인지는 [흐름을 읽는 두 관점 수업](/lessons/flow-descriptions)에서 그려 봅니다.
@@ -397,7 +397,7 @@ $$
 식 (3.88)이 스크류 운동(screw motion)을 나타내는지 기하학으로 확인할 수 있습니다.
 축은 점 $q$를 지나고 방향이 $\hat{s} = \omega$입니다.
 점 $x$를 이 축 둘레로 $\theta$만큼 돌리고 축 방향으로 $h\theta$만큼 옮기면 $x$는 $R(x - q) + q + h\theta\hat{s}$로 갑니다.
-[정사각형을 핀 둘레로 돌릴 때](/lessons/homogeneous-transforms#pivot)처럼 먼저 $q$를 빼서 회전축 위의 점을 기준으로 삼습니다. 그 벡터를 $R = e^{[\omega]\theta}$로 돌린 뒤 $q$를 더해 원래 기준으로 돌아옵니다.
+[정사각형을 핀 둘레로 돌릴 때](/lessons/homogeneous-transforms#pivot)처럼 먼저 $q$를 빼서 [회전축 위의 점](/lessons/adjoint#two-origins)을 기준으로 삼습니다. 그 벡터를 $R = e^{[\omega]\theta}$로 돌린 뒤 $q$를 더해 원래 기준으로 돌아옵니다.
 마지막으로 피치 $h$($\mathrm{m/rad}$)에 회전각을 곱해 얻은 거리만큼 축 방향으로 옮깁니다.
 따라서 변환의 위치 부분은 $(I - R)q + h\theta\hat{s}$이고, 이 값은 식 (3.88)의 $G(\theta)v$와 같습니다.
 아래 실습 2는 두 값을 계속 비교합니다.
@@ -734,7 +734,7 @@ $$
 **식 읽기** 왼쪽은 두 카메라에서 관측한 점이 같은 공간점에서 왔다면 만족할 조건입니다. 마지막 0은 한 평면 안의 벡터와 그 평면의 법선 벡터를 내적한 결과입니다.
 
 $p \times Rx_{c_1}$은 $Rx_{c_1}$과 $p$에 모두 수직이기 때문입니다.
-카메라 앞의 점을 [동차좌표로 읽으면](/lessons/homogeneous-transforms#scale) 깊이 $z > 0$으로 나눠도 식이 그대로이므로, 카메라가 찍은 점의 정규화 이미지 좌표(normalized image coordinates)에도 같은 식이 성립합니다.
+카메라 앞의 점을 [동차좌표로 읽으면](/lessons/homogeneous-transforms#scale) [깊이 $z > 0$으로 나눠도](/lessons/projective-transforms#homography) 식이 그대로이므로, 카메라가 찍은 점의 정규화 이미지 좌표(normalized image coordinates)에도 같은 식이 성립합니다.
 행렬 $E = [p]R$을 본질행렬(essential matrix)이라고 합니다.
 $p \ne 0$이면 $[p]y = p \times y$가 0이 되는 $y$는 $p$와 평행한 벡터뿐입니다. [영공간](/lessons/linear-algebra#null-space)이 한 방향을 차지하므로 $[p]$의 [랭크](/lessons/linear-algebra#rank)(rank)는 2입니다.
 회전행렬을 곱해도 랭크는 그대로이므로 $E$의 랭크도 2입니다.

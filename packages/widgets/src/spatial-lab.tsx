@@ -15,6 +15,8 @@ import { fisheye } from "./spatial-fisheye"
 import { reward } from "./spatial-reward"
 import { rollout } from "./spatial-rollout"
 import { manipulation } from "./spatial-manipulation"
+import { truckExperiment, elbowExperiment } from "./spatial-dynamics"
+import { rotatingFramesExperiment } from "./spatial-rotating-frames"
 import { adjointExperiment } from "./spatial-adjoint"
 import { dhExperiment } from "./spatial-dh"
 import { handEyeExperiment } from "./spatial-hand-eye"
@@ -76,6 +78,9 @@ const experiments = {
   "mppi-rollout": rollout,
   "ros2-names": names,
   manipulation,
+  "engineering-dynamics": truckExperiment,
+  "newton-euler": elbowExperiment,
+  "rotating-frames": rotatingFramesExperiment,
   adjoint: adjointExperiment,
   "denavit-hartenberg": dhExperiment,
   "hand-eye-calibration": handEyeExperiment,

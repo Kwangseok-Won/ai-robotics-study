@@ -265,7 +265,7 @@ $$
 
 첫 줄은 40칸을 지나는 동안의 비용입니다. $p_t$와 $\theta_t$는 힘 $u_t$를 준 뒤의 값입니다. 둘째 줄은 마지막 상태 $x_{40}=(p,\theta,\dot p,\dot\theta)$에서 막대를 계속 세우는 데 앞으로 들 비용입니다. [행렬](/lessons/math-basics#matrix-columns) $P$는 [Riccati 방정식](/lessons/riccati)을 풀어 구합니다.
 
-비용을 더하기에 앞서 힘을 받는 동안의 운동부터 계산합니다. 수레의 위치와 속도, 막대의 각도와 각속도가 함께 변합니다. 힘의 후보마다 이 [연립 미분방정식](/lessons/differential-equations#systems)을 같은 출발 상태에서 다시 풉니다.
+비용을 더하기에 앞서 [힘을 받는 동안의 운동](/lessons/engineering-dynamics#forward-inverse)부터 계산합니다. 수레의 위치와 속도, 막대의 각도와 각속도가 함께 변합니다. 힘의 후보마다 이 [연립 미분방정식](/lessons/differential-equations#systems)을 같은 출발 상태에서 다시 풉니다.
 
 둘째 줄을 빼면 0.4초만 버티고 그 뒤에 쓰러질 계획도 좋아 보입니다. 후보 30개로 0.01초마다 계획하는 시험에서 이 줄을 빼면 20번 모두 쓰러집니다.
 
