@@ -2,6 +2,10 @@
 
 마지막 갱신: 2026-12-28 KST. 작업자: Codex 클라우드 세션.
 
+## 딥러닝 주교재 변경
+
+딥러닝 수업은 [Dive into Deep Learning(D2L)](https://d2l.ai/) 영문 웹판의 순서를 따릅니다. [참고 자료 명단](content/lessons/sources.md)에 D2L의 절과 기존 로봇 실습을 연결했습니다. Goodfellow 등의 《Deep Learning》 웹판과 2017년 PDF 인쇄본은 보충 자료로 사용합니다. 기존 그림, 식과 예제에는 원래 출처를 유지합니다. 로봇공학 주교재와 6장 진도는 그대로입니다.
+
 ## Modern Robotics 5.3절과 5.4절, 특이점과 조작성
 
 - [속도 타원 실습](content/lessons/manipulability.mdx)은 2R 팔에서 출력으로 펜의 평면 속도를 고릅니다. 같은 넓이 배율인 45°와 135°를 비교합니다. 단위원을 쓴 경우와 두 모터에 개별 제한을 둔 경우를 구분합니다.
@@ -727,7 +731,7 @@ GNU Octave 9.4.0과 Scilab 2024.1.0의 실행 결과가 일치했습니다. 두 
 14. 휴대폰에서 GNU Octave, Scilab Xcos, MuJoCo를 원격 제어할 수 있는지 확인합니다. 2026-12-04 오후에 Claude Code 클라우드 세션에서 확인했고, 사용법을 README.md 4.4절에 적었습니다. 완료했습니다.
 15. 만든 학습 자료를 미리 빌드해 두고 휴대폰에서 원격으로 바로 볼 수 있게 합니다. 학습자 원문: "제작된 학습자료를 미리 Transpile 해 놓아, 모바일에서 원격으로 바로 조회할 수 있어야 한다". 두 사이트를 GitHub Pages에 올렸습니다. 완료했습니다.
 16. 학습 자료를 만들 때 영문 위키백과("학습자료를 제작할 때 영문 wikipedia.org도 참고한다")와 다른 .edu 강의 자료도 참고합니다. 수업에 쓴 도메인은 다음 주제를 준비할 때 찾아볼 명단으로 관리합니다. MIT OCW는 "모든 진도가 올라와 있으면서 내용이 정확한 것 중에서 가장 최근 학기 자료 위주로" 씁니다. fau.edu는 Retrieval fallback이 필요할 수 있습니다. 명단, 수업 보강, AGENTS.md 반영을 마쳤습니다. 완료했습니다.
-17. 용어 규칙 사이트(3번)에 세 곳을 추가합니다. 핵심 교재(Modern Robotics, Deep Learning)의 내용이 틀렸거나, 빠졌거나, 어려워서 선행지식이 필요하면 용어 규칙 사이트의 내용도 학습 자료에 결합합니다. compmath.korea.ac.kr도 학습 참고 자료로 명단에 넣습니다. 학습자 원문: "용어규칙 사이트에 들어있는 내용 또한 학습자료 생성에 결합한다", "https://compmath.korea.ac.kr 도 학습 참고자료로써 .ac.kr 규칙에 따라 관리목록에 넣는다". 규칙과 명단 반영은 완료했습니다. 새 사이트 가운데 클라우드에서 열리는 두 곳의 확인과 재집계는 18번에서 했습니다. WikiDocs 책 5942는 남았습니다.
+17. 용어 규칙 사이트(3번)에 세 곳을 추가합니다. 핵심 교재(Modern Robotics, Dive into Deep Learning)의 내용이 틀렸거나, 빠졌거나, 어려워서 선행지식이 필요하면 용어 규칙 사이트의 내용도 학습 자료에 결합합니다. compmath.korea.ac.kr도 학습 참고 자료로 명단에 넣습니다. 학습자 원문: "용어규칙 사이트에 들어있는 내용 또한 학습자료 생성에 결합한다", "https://compmath.korea.ac.kr 도 학습 참고자료로써 .ac.kr 규칙에 따라 관리목록에 넣는다". 규칙과 명단 반영은 완료했습니다. 새 사이트 가운데 클라우드에서 열리는 두 곳의 확인과 재집계는 18번에서 했습니다. WikiDocs 책 5942는 남았습니다.
 18. 학습자가 클라우드 환경의 네트워크를 모든 호스트 허용으로 바꿨습니다. MIT OCW 18.06 Linear Algebra(2010년 봄)를 선행지식 보충 자료 후보로, Jinyong Jeong의 블로그를 보충 자료이자 용어 자료로 추가합니다. 학습자 원문: "잠재적 선행 보충 자료 https://ocw.mit.edu/courses/18-06-linear-algebra-spring-2010/", "보충 및 용어자료 https://jinyongjeong.github.io/about/". 명단 반영과 용어 재집계는 완료했습니다. WikiDocs 책 5942는 학습자 PC에서 셉니다.
 19. wikidocs.net의 Cloudflare 확인 화면을 우회해 WikiDocs 책 5942를 받아 봅니다. 학습자 원문: "wikidocs.net에 우회 시도". 사이트의 보호 장치를 무력화하지 않는 경로는 클라우드에서 모두 막혀 있었습니다. 웹 검색으로 제목만 확인했습니다. 책 내용은 학습자 PC에서 받습니다.
 20. 다음 페이지를 학습 보강 자료로 씁니다. 학습자 원문: "아래의 내용도 학습 보강 자료로 사용". 명단과 수업 1, 2에 반영했습니다. 24번에서 PR #3으로 main에 합쳤습니다.
@@ -746,7 +750,7 @@ GNU Octave 9.4.0과 Scilab 2024.1.0의 실행 결과가 일치했습니다. 두 
     - 참고만 하는 자료: https://azure.microsoft.com/en-us/resources/cloud-computing-dictionary/what-is-computer-vision/
     - 참고만 하는 자료: https://aws.amazon.com/what-is/computer-vision/
     - 참고만 하는 자료: https://www.intel.com/content/www/us/en/learn/what-is-computer-vision.html
-22. Deep Learning 교재의 웹판(https://www.deeplearningbook.org/)과 함께 GitHub 저장소 https://github.com/janishar/mit-deep-learning-book-pdf 도 핵심 학습 자료로 씁니다. 학습자 원문: "https://www.deeplearningbook.org/ 과 더불어 https://github.com/janishar/mit-deep-learning-book-pdf도 핵심 학습 자료로 취급". 명단, AGENTS.md, 수업 1에 반영했습니다. 24번에서 PR #3으로 main에 합쳤습니다.
+22. 2026년 12월 5일에는 《Deep Learning》 웹판과 2017년 PDF 인쇄본을 함께 주교재로 지정했습니다. 24번에서 PR #3으로 반영했습니다. 12월 28일부터 두 판 모두 보충 자료로 옮기고 딥러닝 주교재를 D2L로 바꿨습니다.
 23. Turborepo(https://turborepo.dev/)를 적용해도 지장이 없으면 프로젝트에 설치합니다. 학습자 원문: "https://turborepo.dev/ 적용해도 지장 없으면 프로젝트에 설치". turbo 2.11.11은 이미 설치되어 있었습니다(shadcn/ui 모노레포 템플릿). 지장이 없음을 확인하고 최신판 2.11.13으로 올렸습니다. 24번에서 PR #3으로 main에 합쳤습니다.
 24. Turborepo와 Next.js의 익명 사용 통계(telemetry)를 끕니다. 그리고 20번부터 23번까지의 작업을 PR로 만들어 main에 합치고 GitHub Pages 배포를 확인합니다. 21번의 컴퓨터 비전 학습 자료도 여기에 들어 있습니다. 학습자 원문: "`pnpm exec turbo telemetry disable`", "https://nextjs.org/telemetry#how-do-i-opt-out", "Computer Vision 학습 자료도 PR -> merge -> GitHub Pages 배포". PR #3으로 합쳤고 Pages 배포를 확인했습니다. 학습자 PC의 통계 끄기(다음 단계 18)와 Codex Cloud의 변수(다음 단계 19)가 남았습니다.
 25. 다음 주제인 로봇 비전(robot vision) 수업을 만들고, PR로 main에 합친 뒤 배포합니다. 두 사이트에 다크 테마(dark theme)를 넣고 밝기도 조절할 수 있게 합니다. 학습자 원문: "다음 주제인 로봇 비전(robot vision) 제작 - PR - merge - 배포", "다크 테마를 추가하되, 밝기 조절도 할 수 있도록". PR #4로 합쳤고 Pages 배포를 확인했습니다.

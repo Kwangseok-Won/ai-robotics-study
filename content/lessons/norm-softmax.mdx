@@ -172,7 +172,7 @@ $\pi$와 $\phi$도 구두로 헷갈리기 쉬우므로 글자와 식을 함께 �
 
 로봇이 잡을 물체 후보 A, B, C에 대해 모델이 낸 점수는 $\mathbf z=(2,1,0.1)$입니다. 아직 확률로 바꾸기 전의 입력을 로짓(logit)이라고 부릅니다.
 
-**한 번에 하나만 고릅니다.** 세 후보를 서로 배타적인 선택지로 두고 소프트맥스(softmax)를 적용합니다. 온도 $T$는 양수입니다.
+**한 번에 하나만 고릅니다.** 세 후보를 서로 배타적인 선택지로 두고 [D2L 3.1.1.3절의 소프트맥스](https://d2l.ai/chapter_linear-classification/softmax-regression.html#sec-softmax-operation)(softmax)를 적용합니다. 이 수업에서는 점수를 양수인 온도 $T$로 먼저 나눕니다. $T=1$이면 원래 점수를 그대로 사용합니다.
 
 $$
 s_i=\frac{\exp(z_i/T)}{\sum_j \exp(z_j/T)}.

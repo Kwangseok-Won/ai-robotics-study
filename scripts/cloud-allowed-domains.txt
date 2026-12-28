@@ -5,6 +5,7 @@
 en.wikipedia.org
 arxiv.org
 *.arxiv.org
+d2l.ai
 deeplearningbook.org
 *.deeplearningbook.org
 youtube.com

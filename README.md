@@ -1,6 +1,8 @@
 # AI 로보틱스 학습 저장소
 
-Modern Robotics(Northwestern University)와 Deep Learning(deeplearningbook.org)을 따라가는 입문자용 학습 노트입니다. 75개 수업에서 로봇 모형을 움직이고 브라우저에서 Python과 NumPy로 직접 계산할 수 있습니다. 같은 주제의 GNU Octave와 Scilab 예제도 제공합니다.
+로봇공학은 [Modern Robotics](https://modernrobotics.northwestern.edu/), 딥러닝은 [Dive into Deep Learning(D2L)](https://d2l.ai/)을 주교재로 공부하는 입문자용 학습 노트입니다. Goodfellow, Bengio, Courville의 [Deep Learning](https://www.deeplearningbook.org/)은 보충 참고서입니다.
+
+수업에서 로봇 모형을 움직이고 브라우저에서 Python과 NumPy로 직접 계산할 수 있습니다. 같은 주제의 GNU Octave와 Scilab 예제도 제공합니다.
 
 - GitHub: https://github.com/Kwangseok-Won/ai-robotics-study
 - 휴대폰에서 보기: https://kwangseok-won.github.io/ai-robotics-study/ (1.1절)

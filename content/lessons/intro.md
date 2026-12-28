@@ -7,8 +7,9 @@ description: AI 로보틱스 학습 노트의 구성과 읽는 방법을 안내�
 
 # AI 로보틱스 학습 노트
 
-이 사이트는 Modern Robotics와 Deep Learning 교재를 따라가는 학습 노트입니다.
-수업마다 교재 원문을 끝까지 읽고 정리합니다.
+로봇공학의 주교재는 [Modern Robotics](https://modernrobotics.northwestern.edu/), 딥러닝의 주교재는 [Dive into Deep Learning(D2L)](https://d2l.ai/)입니다.
+
+[D2L과 연결된 수업](/lessons/sources#dive-into-deep-learning)을 처음 공부한다면 [센서 경보와 확률](/lessons/probability-basics#conditional)부터 시작하세요. 다음에는 [복귀 거리를 예측하는 직선](/lessons/ml-basics#fit-line)을 학습시킨 뒤 [신경망과 예측 오차](/lessons/ml-basics#compare-loss)를 비교합니다.
 
 링크나 그림에 마우스를 잠시 올리거나 **Tab** 키로 이동하면 미리보기가 열립니다.
 수업 링크에서는 제목과 요약을, 교재 그림에서는 확대된 그림과 설명을 볼 수 있습니다.
@@ -236,5 +237,5 @@ $$
 
 ## 참고 자료
 
-수업은 교재를 중심으로 쓰고, 영문 위키백과와 대학 강의 자료로 보충합니다.
+Goodfellow, Bengio, Courville의 [《Deep Learning》](https://www.deeplearningbook.org/) 웹판과 2017년 PDF 인쇄본은 보충 자료입니다. 이 책에서 가져온 식과 그림에는 해당 판의 번호를 표시합니다. 영문 위키백과와 대학 강의 자료도 함께 참고합니다.
 자료를 고른 이유와 읽은 판은 [참고 자료 명단](/lessons/sources)에 있습니다.

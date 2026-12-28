@@ -23,7 +23,7 @@ description: 네 번 잰 거리에서 평균과 분산을 구하고 두 센서�
 
 이 표에서 각 줄이 **같은 확률로** 뽑히도록 한 줄을 고릅니다. 각 줄을 뽑을 확률(probability)은 $1/4$입니다. 뽑힌 줄에서 첫 센서가 가리킨 수를 $X$라고 합니다. 어떤 줄을 뽑느냐에 따라 값이 정해지는 $X$가 **확률변수**(random variable)입니다. 소문자 $x$는 98처럼 그 변수가 가질 수 있는 값입니다.
 
-[《Deep Learning》 3.2절과 3.3절](https://www.deeplearningbook.org/contents/prob.html#pf4)에서는 가능한 값을 정한 다음, 각 값이 나올 확률을 정합니다. 이렇게 값과 확률을 대응시킨 것이 이산 확률분포(discrete probability distribution)입니다. 위 표에서 직접 센 비율을 쓰면 [경험 분포(empirical distribution)](https://www.deeplearningbook.org/contents/prob.html#pfe)가 됩니다.
+[《Dive into Deep Learning》(D2L) 1.6절](https://d2l.ai/chapter_preliminaries/probability.html)과 [참고서 《Deep Learning》 3.2절과 3.3절](https://www.deeplearningbook.org/contents/prob.html#pf4)에서는 가능한 값을 정한 다음, 각 값이 나올 확률을 정합니다. 이렇게 값과 확률을 대응시킨 것이 이산 확률분포(discrete probability distribution)입니다. 위 표에서 직접 센 비율을 쓰면 [경험 분포(empirical distribution)](https://www.deeplearningbook.org/contents/prob.html#pfe)가 됩니다.
 
 | $x$ (cm) | 해당 회차 | $P(X=x)$ |
 | -------: | --------- | -------: |
@@ -37,13 +37,13 @@ description: 네 번 잰 거리에서 평균과 분산을 구하고 두 센서�
 
 이 계산으로 정확히 아는 값은 **표에서 한 줄을 뽑을 때**의 확률입니다. 실제 센서가 다음 측정에서 100을 표시할 확률을 알아내려면 같은 조건에서 더 많은 기록을 모아 추정해야 합니다.
 
-**연속적인 거리는 어떻게 다룰까요?** [교재 3.3.2절](https://www.deeplearningbook.org/contents/prob.html#pf6)의 균등분포(uniform distribution)는 구간의 길이가 $b-a$이면 그 안에서 확률밀도(probability density)가 $1/(b-a)$입니다. 예를 들어 반올림하기 전의 값이 99 cm부터 101 cm까지 고르게 퍼져 있다고 가정합니다. 밀도는 cm당 $1/2$입니다. 99.5 cm부터 100.5 cm까지의 폭은 1 cm이므로 그 구간의 확률은 $1\times 1/2=0.5$입니다.
+**연속적인 거리는 어떻게 다룰까요?** [《Deep Learning》 3.3.2절](https://www.deeplearningbook.org/contents/prob.html#pf6)의 균등분포(uniform distribution)는 구간의 길이가 $b-a$이면 그 안에서 확률밀도(probability density)가 $1/(b-a)$입니다. 예를 들어 반올림하기 전의 값이 99 cm부터 101 cm까지 고르게 퍼져 있다고 가정합니다. 밀도는 cm당 $1/2$입니다. 99.5 cm부터 100.5 cm까지의 폭은 1 cm이므로 그 구간의 확률은 $1\times 1/2=0.5$입니다.
 
 밀도가 있는 연속 분포에서는 **곡선 아래의 넓이**가 확률입니다. 정확히 한 점은 폭이 없어 확률이 0입니다. 반면 센서 화면의 정수 100은 반올림 전의 구간 전체를 나타낼 수 있습니다. 방금 쓴 균등분포는 이 차이를 설명하기 위한 별도 가정입니다.
 
 ## 평균과 분산으로 오차 구별하기
 
-표에서 $X$가 100일 확률은 98일 확률의 두 배입니다. 평균(mean)을 낼 때도 100을 두 배로 반영합니다. [교재 3.8절](https://www.deeplearningbook.org/contents/prob.html#pf8)의 기댓값(expected value)에서 함수 $f(x)$에 $x$ 자체를 넣습니다.
+표에서 $X$가 100일 확률은 98일 확률의 두 배입니다. 평균(mean)을 낼 때도 100을 두 배로 반영합니다. [《Deep Learning》 3.8절](https://www.deeplearningbook.org/contents/prob.html#pf8)의 기댓값(expected value)에서 함수 $f(x)$에 $x$ 자체를 넣습니다.
 
 $$
 \mu_X=E[X]=\sum_x xP(X=x) \tag{3.9}
@@ -60,7 +60,7 @@ $Y$의 평균도 100 cm입니다. 하지만 $Y$는 네 번 모두 100에서 2 cm
 |    3 |            0 |            2 |
 |    4 |            2 |            2 |
 
-각 열의 편차를 더하면 양수와 음수가 상쇄됩니다. [교재 3.8절의 분산(variance)](https://www.deeplearningbook.org/contents/prob.html#pf9)은 편차를 제곱한 뒤 평균을 냅니다.
+각 열의 편차를 더하면 양수와 음수가 상쇄됩니다. [《Deep Learning》 3.8절의 분산(variance)](https://www.deeplearningbook.org/contents/prob.html#pf9)은 편차를 제곱한 뒤 평균을 냅니다.
 
 $$
 \sigma_X^2=\operatorname{Var}(X)=E[(X-\mu_X)^2] \tag{3.12}
@@ -72,15 +72,15 @@ $$
 
 **분산이 작으면 실제 거리도 잘 맞힐까요?** $X$의 네 값에 3 cm를 더하면 평균은 103 cm가 됩니다. 평균에서 떨어진 거리는 그대로이므로 분산도 그대로입니다. 이때 평균과 실제 거리의 차이는 $+3$ cm입니다. 센서가 한쪽으로 치우치는 편향(bias)과 측정할 때마다 달라지는 잡음(noise)을 따로 점검하는 이유입니다.
 
-[교재 3.9.3절](https://www.deeplearningbook.org/contents/prob.html#pfb)에서는 연속적인 오차를 표현할 때 자주 쓰는 [**정규 분포**](/lessons/gaussian-vision#normal-kernel)(normal distribution)를 소개합니다. $\mathcal N(\mu,\sigma^2)$의 종 모양 밀도에서 $\mu$는 봉우리의 위치를, $\sigma$는 퍼짐을 정합니다. 예를 들어 $\mathcal N(100,2)$라면 두 번째 수 2는 분산이고 표준편차는 $\sqrt{2}$입니다. 표에서 얻은 평균과 분산이 이 두 수와 같아도 네 기록만으로 정규 분포라고 판단할 수는 없습니다.
+[《Deep Learning》 3.9.3절](https://www.deeplearningbook.org/contents/prob.html#pfb)에서는 연속적인 오차를 표현할 때 자주 쓰는 [**정규 분포**](/lessons/gaussian-vision#normal-kernel)(normal distribution)를 소개합니다. $\mathcal N(\mu,\sigma^2)$의 종 모양 밀도에서 $\mu$는 봉우리의 위치를, $\sigma$는 퍼짐을 정합니다. 예를 들어 $\mathcal N(100,2)$라면 두 번째 수 2는 분산이고 표준편차는 $\sqrt{2}$입니다. 표에서 얻은 평균과 분산이 이 두 수와 같아도 네 기록만으로 정규 분포라고 판단할 수는 없습니다.
 
-교재 그림 3.1에서는 평균이 0이고 표준편차가 1입니다. 봉우리에서 한 표준편차만큼 떨어진 두 점에서 곡선이 휘는 방향이 바뀝니다. **센서 X**에서 오른쪽 점은 약 101.41 cm입니다. **센서 Y**로 바꾸면 이 점이 102 cm로 멀어집니다. 곡선 아래 전체 넓이는 1로 같아야 하므로 더 넓게 퍼진 쪽은 봉우리가 낮습니다.
+《Deep Learning》 그림 3.1에서는 평균이 0이고 표준편차가 1입니다. 봉우리에서 한 표준편차만큼 떨어진 두 점에서 곡선이 휘는 방향이 바뀝니다. **센서 X**에서 오른쪽 점은 약 101.41 cm입니다. **센서 Y**로 바꾸면 이 점이 102 cm로 멀어집니다. 곡선 아래 전체 넓이는 1로 같아야 하므로 더 넓게 퍼진 쪽은 봉우리가 낮습니다.
 
 <NavSourceFigure id="normal" />
 
 ## 공분산과 상관계수로 두 센서 비교하기
 
-두 센서를 한 로봇에 달면 둘 다 길게 재거나 둘 다 짧게 재는 순간이 있을 수 있습니다. 같은 회차의 편차끼리 곱합니다. 둘 다 음수여도 곱은 양수입니다. 부호가 다르면 곱은 음수입니다. [교재 3.8절의 공분산(covariance)](https://www.deeplearningbook.org/contents/prob.html#pf9)은 이 곱의 평균입니다.
+두 센서를 한 로봇에 달면 둘 다 길게 재거나 둘 다 짧게 재는 순간이 있을 수 있습니다. 같은 회차의 편차끼리 곱합니다. 둘 다 음수여도 곱은 양수입니다. 부호가 다르면 곱은 음수입니다. [《Deep Learning》 3.8절의 공분산(covariance)](https://www.deeplearningbook.org/contents/prob.html#pf9)은 이 곱의 평균입니다.
 
 $$
 \operatorname{Cov}(X,Y)=E[(X-\mu_X)(Y-\mu_Y)] \tag{3.13}
@@ -88,7 +88,7 @@ $$
 
 **식 읽기** 첫 줄에서는 $(-2)\times(-2)=4$입니다. 가운데 두 줄에서는 $X$의 편차가 0입니다. 마지막 줄에서는 $2\times2=4$입니다. 따라서 공분산은 $(4+0+0+4)/4=2$ cm²입니다.
 
-[교재가 두 성분의 공분산을 정리하는 방법](https://www.deeplearningbook.org/contents/prob.html#pfa)을 적용하면 **공분산 행렬**(covariance matrix)을 만들 수 있습니다. 행과 열을 모두 $X,Y$ 순서로 둡니다.
+[《Deep Learning》에서 두 성분의 공분산을 정리하는 방법](https://www.deeplearningbook.org/contents/prob.html#pfa)을 적용하면 **공분산 행렬**(covariance matrix)을 만들 수 있습니다. 행과 열을 모두 $X,Y$ 순서로 둡니다.
 
 $$
 \Sigma=\begin{bmatrix}2&2\\2&4\end{bmatrix}\ \mathrm{cm}^2
@@ -115,7 +115,7 @@ $$
 
 **상관계수 0과 독립은 어떻게 다를까요?** 두 변수가 [독립(independent)](https://www.deeplearningbook.org/contents/prob.html#pf8)이면 하나를 알아도 다른 하나의 분포가 그대로입니다. 마지막 실험에서 $Y=98$인 줄은 전체의 절반입니다. 그런데 $X=100$인 두 줄에서 $Y$는 항상 98입니다. 따라서 두 변수는 독립이 아닙니다.
 
-[교재 3.8절의 반례](https://www.deeplearningbook.org/contents/prob.html#pfa)도 같은 구별을 합니다. $x$를 $-1$과 $1$ 사이에서 균일하게 뽑고, 독립적으로 부호 $s$를 같은 확률로 골라 $y=sx$로 둡니다. 부호에 따라 $xy$가 $x^2$ 또는 $-x^2$이 되어 평균을 내면 상쇄됩니다. 두 평균도 0이어서 공분산은 0입니다. 그래도 $x$를 알면 $y$의 절댓값을 확실히 압니다. 실습에서는 $X$가 양 끝인지 가운데인지에 따라 $Y$를 정해 공분산이 0인 다른 예를 만들었습니다.
+[《Deep Learning》 3.8절의 반례](https://www.deeplearningbook.org/contents/prob.html#pfa)도 같은 구별을 합니다. $x$를 $-1$과 $1$ 사이에서 균일하게 뽑고, 독립적으로 부호 $s$를 같은 확률로 골라 $y=sx$로 둡니다. 부호에 따라 $xy$가 $x^2$ 또는 $-x^2$이 되어 평균을 내면 상쇄됩니다. 두 평균도 0이어서 공분산은 0입니다. 그래도 $x$를 알면 $y$의 절댓값을 확실히 압니다. 실습에서는 $X$가 양 끝인지 가운데인지에 따라 $Y$를 정해 공분산이 0인 다른 예를 만들었습니다.
 
 ### 표준화한 오차의 제곱 더하기
 
@@ -124,6 +124,8 @@ $$
 **독립인 표준정규변수** $k$개를 각각 제곱해 더한 값의 분포를 **자유도 $k$인 카이제곱 분포**(chi-square distribution)라고 합니다. 여기서 자유도는 합에 들어간 독립적인 표준정규변수의 수입니다. 두 센서의 오차에 상관이 있다면 각각 표준화해도 독립이 보장되지 않습니다. [마할라노비스 거리의 백색화](/lessons/mahalanobis#whitening)에서는 두 오차가 함께 정규 분포를 따르고 공분산 행렬이 [양의 정부호](/lessons/linear-basics#quadratic-form)일 때 상관까지 제거합니다. 위의 네 번 잰 표만으로 정규성을 가정하지는 않습니다.
 
 ## 조건부확률에서 분모 찾기
+
+[D2L 1.6.5.2절의 진단 검사](https://d2l.ai/chapter_preliminaries/probability.html#sec-probability-hiv-app)는 질환이 있는 사람 중 양성인 비율과 양성인 사람 중 질환이 있는 비율을 구분합니다. 첫 번째 비율의 분모는 질환이 있는 사람 수이고, 두 번째 비율의 분모는 양성 판정을 받은 사람 수입니다. 이 차이를 장애물과 경보로 바꿔 봅시다.
 
 이번에는 거리 대신 경보 여부를 기록합니다. 로봇이 복도 앞쪽을 1,000번 검사했습니다. 다른 방법으로 장애물의 실제 유무도 확인했습니다. 아래 기록에서 장애물이 있는 사건을 $O$, 없는 사건을 $\bar O$, 경보가 울리는 사건을 $A$라고 합니다.
 
@@ -227,7 +229,7 @@ $$
 
 ## 수식과 기호 읽기
 
-[《Deep Learning》 웹판](https://www.deeplearningbook.org/contents/prob.html#pf7)과 [2017년 PDF](https://github.com/janishar/mit-deep-learning-book-pdf/tree/c505d561d8e5a359ff2230baf5558ad0e231e825)에서 같은 번호의 식을 찾을 수 있습니다. 조건부확률부터 공분산 행렬까지는 웹판 57\~60쪽, PDF 59\~62쪽입니다. 베이즈 정리는 웹판 68쪽, PDF 70쪽입니다. 교재의 확률변수는 이 수업에서 대문자로 바꾸고, 기댓값과 분산을 구할 때 함수의 입력값을 그대로 썼습니다.
+[《Deep Learning》 웹판](https://www.deeplearningbook.org/contents/prob.html#pf7)과 [2017년 PDF](https://github.com/janishar/mit-deep-learning-book-pdf/tree/c505d561d8e5a359ff2230baf5558ad0e231e825)에서 같은 번호의 식을 찾을 수 있습니다. 조건부확률부터 공분산 행렬까지는 웹판 57\~60쪽, PDF 59\~62쪽입니다. 베이즈 정리는 웹판 68쪽, PDF 70쪽입니다. 이 책의 확률변수는 이 수업에서 대문자로 바꾸고, 기댓값과 분산을 구할 때 함수의 입력값을 그대로 썼습니다.
 
 | 기호                             | 이 수업에서의 뜻                                                            |
 | -------------------------------- | --------------------------------------------------------------------------- |

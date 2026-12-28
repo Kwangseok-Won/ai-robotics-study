@@ -156,7 +156,7 @@ function styledJsx(): Plugin {
 
 const config: Config = {
   title: "AI 로보틱스 학습 노트",
-  tagline: "Modern Robotics와 Deep Learning을 따라가는 학습 노트",
+  tagline: "Modern Robotics와 Dive into Deep Learning을 따라가는 학습 노트",
   favicon: "img/favicon.ico",
 
   customFields: {

@@ -25,7 +25,7 @@ export const metadata: Metadata = {
     default: "AI 로보틱스 학습 노트",
     template: "%s | AI 로보틱스 학습 노트",
   },
-  description: "Modern Robotics와 Deep Learning을 따라가는 학습 노트",
+  description: "Modern Robotics와 Dive into Deep Learning을 따라가는 학습 노트",
 }
 
 export default function RootLayout({
