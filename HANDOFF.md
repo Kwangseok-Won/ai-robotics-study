@@ -1,6 +1,11 @@
 # HANDOFF
 
-마지막 갱신: 2026-12-28 KST. 작업자: Codex 클라우드 세션.
+마지막 갱신: 2026-12-29 KST. 작업자: Codex 클라우드 세션.
+
+## 다음 자습서 제작 순서
+
+- Modern Robotics는 6.1절의 PUMA형 팔과 스탠퍼드형 팔의 위치 해를 먼저 다룹니다. 손목 방향까지 맞춘 뒤 6.2절에서 초기 추정값에 따른 수치 해를 비교합니다.
+- [D2L 자습서 제작 계획](tools/lessons/d2l.md)을 병행합니다. 첫 작업은 [1.1절](https://d2l.ai/chapter_preliminaries/ndarray.html)의 텐서와 축을 [거리 센서 기록](content/lessons/probability-basics.mdx)으로 조작하는 수업입니다. 첫 다섯 편의 예제와 검산값은 계획에 있습니다. PR #114에서 연결한 기존 실습과 새로 만들 D2L 전용 자습서의 진도를 구분합니다.
 
 ## 딥러닝 주교재 변경
 
