@@ -500,7 +500,7 @@ Octave 출력의 $x$, $y$와 같습니다.
 - 영문 위키백과의 [Feature (computer vision)](https://en.wikipedia.org/wiki/Feature_%28computer_vision%29) 문서는 이미지(image)에서 edge, corner, blob 같은 특징(feature)을 찾고 기술하는 방법을 정리합니다. 문서의 Representation 절은 edge의 방향을 각도 하나로 나타내면 최댓값에서 최솟값으로 넘어가는 곳에서 값이 끊긴다고 씁니다. 예를 들어 350°와 10°는 20°만 차이 나는 방향이지만, 두 수를 그냥 평균하면 두 방향의 가운데인 0°와 정반대인 180°가 나옵니다. 이 수업의 End-effector 방향 $\phi$도 각도 하나이므로 같은 점을 조심합니다. [교재 2.3.2절](https://hades.mech.northwestern.edu/images/7/7f/MR.pdf#page=45)(27\~28쪽)은 위도와 경도 같은 명시적 매개변수화(explicit parametrization)에 특이점(singularity)이 생기는 이유를 설명합니다. 교재는 회전행렬처럼 제약을 둔 암시적 표현(implicit representation)으로 이 문제를 피합니다.
 - 영문 위키백과의 [Outline of computer vision](https://en.wikipedia.org/wiki/Outline_of_computer_vision): 컴퓨터 비전의 하위 주제를 모은 목록 문서입니다. Pose estimation 묶음에 핀홀 카메라 모델(pinhole camera model), 에피폴라 기하(epipolar geometry), 기초행렬(fundamental matrix), bundle adjustment가 있습니다. 로봇 비전 주제에서 다룰 개념의 목록으로 씁니다.
 
-_Deep Learning_ 교재의 [그림 1.2](https://www.deeplearningbook.org/contents/intro.html)(6쪽)는 모델이 이미지에서 어떤 특징을 찾는지 보여 줍니다.
+참고서 《Deep Learning》의 [그림 1.2](https://www.deeplearningbook.org/contents/intro.html)(6쪽)는 모델이 이미지에서 어떤 특징을 찾는지 보여 줍니다.
 아래 예에서 트럭을 분류하는 과정을 위에서 아래로 따라가세요. 첫 은닉층(hidden layer)은 짧은 선(edge)을, 둘째는 모서리(corner)와 윤곽(contour)을, 셋째는 바퀴와 창문 같은 물체의 부분을 찾습니다.
 
 <TextbookFigure number="dl-1.2" />

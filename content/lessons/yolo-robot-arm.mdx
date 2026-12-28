@@ -11,7 +11,7 @@ description: MuJoCo로 그린 탁자 Scene에서 Ultralytics YOLO26이 COCO 클�
 - 교재: Modern Robotics 6장 도입부 219\~221쪽과 그림 6.1(220쪽), 6.2절 226\~232쪽, 예제 2.9(34쪽)와 그림 2.13(35쪽), 예제 4.2(144쪽), 연습문제 4.2와 그림 4.12(160\~161쪽), 연습문제 6.1(236쪽) (2017년 5월 공개본)
 - 영상: [Chapter 6: Inverse Kinematics of Open Chains](https://youtu.be/nin2TbMuhR0) (4분 3초), [Chapter 6.2: Numerical Inverse Kinematics (Part 1 of 2)](https://youtu.be/VhUA0jf7tI8) (5분 4초), [Part 2 of 2](https://youtu.be/24cXvgQl-nk) (4분 47초), [Chapter 2.5: Task Space and Workspace](https://youtu.be/hTuW51CpUg4) (1분 35초)
 - 6장 재생목록: [Chapter 6: Inverse Kinematics](https://www.youtube.com/playlist?list=PLggLP4f-rq01fi62ek1BoV1yiPHLL3Vt-) (모두 13분 54초)
-- 객체 검출(object detection)은 교재에 없습니다. YOLO와 COCO의 논문, Ultralytics 문서, 일리노이 대학교의 CS 444 강의, MIT의 교재 Foundations of Computer Vision, 영문 위키백과로 보충합니다.
+- 객체 검출(object detection)은 [D2L 20.3절](https://d2l.ai/chapter_computer-vision/bounding-box.html)에서 물체 종류와 위치를 함께 찾는 문제로 다룹니다. YOLO와 COCO의 논문, Ultralytics 문서, 일리노이 대학교의 CS 444 강의, MIT의 교재 Foundations of Computer Vision, 영문 위키백과로 보충합니다.
 
 :::
 
@@ -177,7 +177,7 @@ COCO 논문은 물체를 검출한다는 것을 두 가지로 설명합니다(Li
 위치는 보통 경계 상자로 나타냅니다.
 일리노이 대학교 CS 444의 [12강](https://slazebni.cs.illinois.edu/spring26/lec12_detection_intro.pdf) 슬라이드 3도 검출기의 출력을 경계 상자, 클래스 이름, 신뢰도 세 가지로 정리합니다.
 
-이 수업의 상자는 $(x_1, y_1, x_2, y_2)$로 씁니다.
+[D2L 20.3.1절](https://d2l.ai/chapter_computer-vision/bounding-box.html#bounding-boxes)은 같은 상자를 두 꼭짓점으로 표시하거나 중심과 너비, 높이로 표시합니다. 이 수업의 상자는 두 꼭짓점 $(x_1, y_1, x_2, y_2)$로 씁니다.
 $(x_1, y_1)$은 왼쪽 위 꼭짓점, $(x_2, y_2)$는 오른쪽 아래 꼭짓점입니다.
 좌표는 로봇 비전 수업의 픽셀 좌표와 같아서, $u$는 오른쪽으로, $v$는 아래로 커집니다.
 Ultralytics의 [Predict 문서](https://docs.ultralytics.com/modes/predict)는 이 값을 `boxes.xyxy`, 신뢰도를 `boxes.conf`, 클래스 번호를 `boxes.cls`로 돌려준다고 설명합니다.
@@ -239,7 +239,7 @@ $N$은 한 번에 넣은 이미지 수이고 $n_c$는 클래스 수입니다. �
 one-to-one 헤드는 정답 물체마다 예측 하나만 맞추도록 학습해서 NMS 없이 쓸 수 있습니다.
 8400은 stride 8, 16, 32인 피처 맵의 크기 $80^2 + 40^2 + 20^2$입니다. 이 계산은 수업에서 덧붙였습니다.
 예를 들어 stride 8이면 한 변에 $640/8=80$개 위치가 있습니다. 가로와 세로를 곱하면 그 피처 맵에 $80^2$개 위치가 있습니다.
-피처 맵과 [컨볼루션](/lessons/gaussian-vision#isolated-dot)(convolution)은 Deep Learning 교재 9장(웹판 326\~366쪽, 2017년 PDF 330\~372쪽)에서 다룹니다.
+피처 맵과 [컨볼루션](/lessons/gaussian-vision#isolated-dot)(convolution)은 [D2L 6.2절](https://d2l.ai/chapter_convolutional-neural-networks/conv-layer.html)과 참고서 《Deep Learning》 9장(웹판 326\~366쪽, 2017년 PDF 330\~372쪽)에서 다룹니다.
 
 아래는 한 줄에서 이웃한 두 값을 비교하는 작은 계산입니다. 입력 다섯 칸에서 피처 맵 네 칸을 만들고, 음수를 0으로 바꾼 뒤 두 칸씩 묶어 큰 값 하나를 고릅니다. 여러 단계를 지나면 한 칸이 대표하는 입력 범위가 이렇게 커집니다.
 

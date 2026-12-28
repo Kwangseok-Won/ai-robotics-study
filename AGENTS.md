@@ -14,8 +14,7 @@ The learner's words: "나는 초보 입문자이기 때문에 최대한 정확�
   - https://modernrobotics.northwestern.edu/
   - https://hades.mech.northwestern.edu/
   - https://youtube.com/playlist?list=PLggLP4f-rq02vX0OQQ5vrCxbJrzamYDfx
-- https://www.deeplearningbook.org/
-  - https://github.com/janishar/mit-deep-learning-book-pdf, added by the learner on 2026-12-05 as core material next to the web edition: "https://www.deeplearningbook.org/ 과 더불어 https://github.com/janishar/mit-deep-learning-book-pdf 도 핵심 학습 자료로 취급". It holds Chrome prints of the web edition made in April 2017: 800 pages, where a viewer page is the printed page + 15 (the tablet file has no page numbers). Section, figure and equation numbers match the current web edition, but the page numbers differ after page 10 of chapter 1 (chapter 9 starts on page 330 there, 326 on the web), the wording predates later copyedits, and the web edition has since fixed errors that the PDF keeps. Keep citing the web edition and add the PDF page wherever a lesson sends the learner to a page; `content/lessons/sources.md` maps the pages cited so far and lists the errors in both..
+- [Dive into Deep Learning (D2L)](https://d2l.ai/) is the primary textbook for deep learning. Follow the current English web edition for the sequence, explanations and examples. Link to the relevant section and check its title and number in that edition.
 
 ### Robotics study sets
 
@@ -25,6 +24,7 @@ kinematics, MuJoCo, ROS 2, URDF, sensors and the Kalman filter, robot vision, hu
 
 - The course material above is the core. Build each topic on it first.
 - Add supplementary material only from:
+  - Goodfellow, Bengio and Courville, [Deep Learning](https://www.deeplearningbook.org/) and its [2017 PDF print](https://github.com/janishar/mit-deep-learning-book-pdf) are supplementary references. Keep their original citations for material drawn from them. The 2017 print predates corrections and its page numbers differ from the web edition. For page citations give both numbers using the comparison and errata in `content/lessons/sources.md`. Add 15 to the printed number for the PDF viewer page.
   - sites under the `.edu`, `.gov`, `.mil` and `.ac.kr` domains
   - arXiv: https://arxiv.org
   - English Wikipedia (https://en.wikipedia.org/), added by the learner on 2026-12-04: "학습자료를 제작할 때 영문 wikipedia.org도 참고한다". Read the article on each lesson's topic to its end, for example https://en.wikipedia.org/wiki/Kinematics for kinematics, and cite the revision you read with its `oldid` permanent link. On 2026-12-05 the learner added four computer vision articles as learning material ("학습 자료 추가"): Outline of computer vision, Pose (computer vision), Fundamental matrix (computer vision) and Feature (computer vision).
@@ -63,7 +63,7 @@ The learner chose these sites for Korean terminology (HANDOFF.md request 3) and 
 - the English tutorial series "Robotics with Python Raspberry Pi and GoPiGo": https://pythonprogramming.net/robotics-raspberry-pi-tutorial-gopigo-introduction/
 - Jinyong Jeong's blog, its SLAM, Math and Paper Review tags: https://jinyongjeong.github.io/about/
 
-Besides deciding terms, their content goes into a lesson wherever the core material (Modern Robotics and the Deep Learning book) is wrong, leaves something out, or is hard enough to need prerequisite knowledge. The learner's words: "용어규칙 사이트에 들어있는 내용 또한 학습자료 생성에 결합한다".
+Besides deciding terms, their content goes into a lesson wherever the core material (Modern Robotics and Dive into Deep Learning) is wrong, leaves something out, or is hard enough to need prerequisite knowledge. The learner's words: "용어규칙 사이트에 들어있는 내용 또한 학습자료 생성에 결합한다".
 
 - The core material stays the backbone. Say which section, page, equation or video the added content corrects, completes or prepares for.
 - Before calling the textbook wrong, compare the passage with the errata for the edition the lesson cites. The lessons cite the May 2017 preprint (https://hades.mech.northwestern.edu/index.php/Modern_Robotics_Errata,_First_Edition_Version_1); the wiki now offers the December 2019 updated first edition (https://hades.mech.northwestern.edu/index.php/Modern_Robotics_Errata).

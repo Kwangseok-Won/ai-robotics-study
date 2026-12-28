@@ -22,14 +22,14 @@ description: 수업을 만들 때 참고한 사이트를 도메인별로 모으�
   ![세 좌표계 a, b, c의 원점 사이 변위와 좌표를 바꿔 읽을 한 점 v를 표시합니다.](../../packages/widgets/src/modern-robotics/figure-3-14.webp "figure:3.14")
 
 - [창고에서 쓸 수학 고르기](/lessons/math-basics#math-fields)는 [영문 위키백과 수학 포털](https://en.wikipedia.org/w/index.php?title=Portal:Mathematics&oldid=1338430455#Topics_in_mathematics)의 분야 구분을 따릅니다. 직선거리 5 m와 격자 위 최단 경로 35가지는 수업용 예입니다. 포털의 추천 글은 같은 판을 열어도 달라질 수 있습니다. 열람 당시 추천 글의 로그 그림(`Logarithm_plots.png`)을 센서 신호의 배율로 다시 그렸습니다. 밑이 2, e, 10인 세 곡선은 모두 (1, 0)에서 만납니다.
-- [물리 기초](/lessons/physics-basics)에서는 [같은 책 8.1절 식 (8.4)와 (8.5)](https://hades.mech.northwestern.edu/images/7/7f/MR.pdf#page=291)의 질점을 수평으로 달리는 카트로 바꾸었습니다.
+- [물리 기초](/lessons/physics-basics)에서는 [Modern Robotics 8.1절 식 (8.4)와 (8.5)](https://hades.mech.northwestern.edu/images/7/7f/MR.pdf#page=291)의 질점을 수평으로 달리는 카트로 바꾸었습니다.
 - [기계 기초](/lessons/machine-basics)에서는 [같은 책 8.9.1절](https://hades.mech.northwestern.edu/images/7/7f/MR.pdf#page=326)과 영문 위키백과 [Mechanical advantage](https://en.wikipedia.org/w/index.php?title=Mechanical_advantage&oldid=1380910401)를 참고해 드럼과 기어의 힘과 속력을 계산했습니다.
-- [머신러닝과 딥러닝 기초](/lessons/ml-basics)에서는 Goodfellow, Bengio, Courville의 Deep Learning(MIT Press, 2016) [5장](https://www.deeplearningbook.org/contents/ml.html)과 [6장](https://www.deeplearningbook.org/contents/mlp.html)에서 회귀와 신경망을 공부합니다. 복귀 거리 기록은 이 수업의 예시입니다. 영문 위키백과의 [Machine learning](https://en.wikipedia.org/w/index.php?title=Machine_learning&oldid=1392544201)과 [Deep learning](https://en.wikipedia.org/w/index.php?title=Deep_learning&oldid=1392845319)도 함께 확인했습니다.
+- [머신러닝과 딥러닝 기초](/lessons/ml-basics)에서는 D2L 2장과 4장을 따라 회귀와 신경망을 공부합니다. 참고서 《Deep Learning》의 [5장](https://www.deeplearningbook.org/contents/ml.html)과 [6장](https://www.deeplearningbook.org/contents/mlp.html)에서 선형 회귀 그림과 XOR 예제를 가져왔습니다. 복귀 거리 기록은 이 수업의 예시입니다. 영문 위키백과의 [Machine learning](https://en.wikipedia.org/w/index.php?title=Machine_learning&oldid=1392544201)과 [Deep learning](https://en.wikipedia.org/w/index.php?title=Deep_learning&oldid=1392845319)도 함께 확인했습니다.
 - [선형대수 기초](/lessons/linear-basics#least-squares)는 [Modern Robotics 6.2절 229쪽](https://hades.mech.northwestern.edu/images/7/7f/MR.pdf#page=247)의 의사역행렬과 [Linear algebra](https://en.wikipedia.org/w/index.php?title=Linear_algebra&oldid=1392074793)의 고유값 정의를 두 센서의 측정 문제에 적용합니다. 대칭행렬의 고유값과 방향은 실수 범위에서 살펴봅니다.
 - [미분방정식 입문](/lessons/differential-equations#solution)은 [영문 위키백과의 낙하 예제](https://en.wikipedia.org/wiki/Differential_equation)에서 공의 무게와 공기 저항을 카트의 추진력과 점성 저항으로 바꿨습니다. [LibreTexts 미분방정식 서가](https://math.libretexts.org/Bookshelves/Differential_Equations)의 [Trench 1.2절](<https://math.libretexts.org/Bookshelves/Differential_Equations/Elementary_Differential_Equations_with_Boundary_Value_Problems_(Trench)/01%3A_Introduction/1.02%3A_Basic_Concepts>)에서 해를 구간 전체에서 확인하는 예를 골랐습니다.
 - [MIT 18.03](https://ocw.mit.edu/courses/18-03-differential-equations-spring-2010/)의 첫 강의와 [18.03SC](https://ocw.mit.edu/courses/18-03sc-differential-equations-fall-2011/)의 Unit I에 나오는 방향장과 접선 그림을 식에서 다시 계산했습니다. [위치타주립대 M555 2.4절](https://www.math.wichita.edu/math555/ch2/2_4_LinearAndNonlinearEquations.html)의 예제 2.4.3은 같은 점에서 출발하는 해가 갈라지는 시각을 바꿔 볼 수 있게 했습니다.
 - [미적분 기초](/lessons/calculus-basics#derivative)는 [Calculus](https://en.wikipedia.org/w/index.php?title=Calculus&oldid=1390622067)의 두 점 사이 기울기와 직사각형 넓이의 합, [Modern Robotics 9.1절 식 (9.1)](https://hades.mech.northwestern.edu/images/7/7f/MR.pdf#page=344)의 시간에 따른 경로 변화를 왕복 운동으로 설명합니다.
-- [확률 기초](/lessons/probability-basics#variance)는 [Deep Learning 3장](https://www.deeplearningbook.org/contents/prob.html)의 분산과 베이즈 정리를 센서 자료에 적용합니다. [Probability](https://en.wikipedia.org/w/index.php?title=Probability&oldid=1393017769)의 경우의 수 비율은 각 경우의 확률이 같을 때만 씁니다.
+- [확률 기초](/lessons/probability-basics#variance)는 D2L 1.6절의 확률 모형과 [참고서 《Deep Learning》 3장](https://www.deeplearningbook.org/contents/prob.html)의 분산과 베이즈 정리를 센서 자료에 적용합니다. [Probability](https://en.wikipedia.org/w/index.php?title=Probability&oldid=1393017769)의 경우의 수 비율은 각 경우의 확률이 같을 때만 씁니다.
 - [제어 기초](/lessons/control-basics#saturation)는 [PID controller](https://en.wikipedia.org/w/index.php?title=PID_controller&oldid=1385048010#Integral_windup)의 적분 오차가 쌓일 때의 대처법을 참고했습니다. 비례 제어에서 오차가 남는지는 정지에 필요한 입력에 따라 달라집니다. 의사 코드 끝에 나온 미분항의 임의 배율은 사용하지 않습니다.
 
 위 네 수업의 영문 위키백과 자료는 2026년 12월 27일 공개 HTML로 확인했습니다.
@@ -112,7 +112,7 @@ description: 수업을 만들 때 참고한 사이트를 도메인별로 모으�
 
 ## 찾는 순서
 
-1. 교재의 해당 절을 끝까지 읽습니다. 교재는 Modern Robotics와 Deep Learning(deeplearningbook.org 웹판과 그 PDF 인쇄본)입니다.
+1. 로봇공학은 [Modern Robotics](https://modernrobotics.northwestern.edu/), 딥러닝은 [Dive into Deep Learning(D2L)](https://d2l.ai/)을 주교재로 삼아 해당 절을 끝까지 읽습니다.
 2. 영문 위키백과(en.wikipedia.org)에서 같은 주제의 문서를 찾아 끝까지 읽습니다. 문서는 계속 고쳐지므로 읽은 판의 고정 링크(oldid)를 이 명단에 적습니다.
 3. 아래 강의 자료 도메인에서 같은 주제를 찾습니다. 같은 강의가 여러 학기에 있으면, 모든 진도의 자료가 올라와 있고 내용이 정확한 학기 가운데 가장 최근 학기를 고릅니다. 학습자가 학기를 정한 강의는 그 학기를 씁니다.
 4. 교재의 내용이 틀렸거나, 빠졌거나, 어려워서 선행지식이 필요하면 아래 용어 규칙 사이트에서 같은 주제를 찾아 그 내용도 수업에 넣습니다. 수업에는 교재의 어느 절, 쪽, 식을 고치거나 채우거나 준비하는 내용인지 적고, 가져온 페이지의 주소를 붙입니다. 교재가 틀렸다고 쓰기 전에 아래 교재 절의 정오표(errata)를 확인합니다.
@@ -141,14 +141,27 @@ description: 수업을 만들 때 참고한 사이트를 도메인별로 모으�
 
 ## 교재
 
-| 도메인                          | 자료                                                                 | 쓴 수업                               |
-| ------------------------------- | -------------------------------------------------------------------- | ------------------------------------- |
-| hades.mech.northwestern.edu     | Modern Robotics 교재 PDF(2017년 5월 공개본), 영상 목록, 정오표       | 수업 1, 2, 3, 4, 5, 6, 7 및 보충 수업 |
-| modernrobotics.northwestern.edu | Modern Robotics 강의 사이트(영상마다 대본이 있음)                    | 수업 4, 5, 6, 7 및 보충 수업          |
-| www.youtube.com, youtu.be       | Modern Robotics 강의 영상(Northwestern 공식 재생목록)                | 수업 1, 2, 3, 4                       |
-| github.com                      | Modern Robotics 라이브러리(NxRLab/ModernRobotics, MIT 라이선스)      | 수업 1, 2, 3, 4, 5, 6, 7 및 보충 수업 |
-| www.deeplearningbook.org        | Deep Learning 교재                                                   | 수업 1, 3, 4                          |
-| github.com                      | Deep Learning 교재의 PDF 인쇄본(janishar/mit-deep-learning-book-pdf) | 수업 1, 3, 4                          |
+| 도메인                          | 자료                                                            | 쓴 수업                                          |
+| ------------------------------- | --------------------------------------------------------------- | ------------------------------------------------ |
+| hades.mech.northwestern.edu     | Modern Robotics 교재 PDF(2017년 5월 공개본), 영상 목록, 정오표  | 수업 1, 2, 3, 4, 5, 6, 7 및 보충 수업            |
+| modernrobotics.northwestern.edu | Modern Robotics 강의 사이트(영상마다 대본이 있음)               | 수업 4, 5, 6, 7 및 보충 수업                     |
+| www.youtube.com, youtu.be       | Modern Robotics 강의 영상(Northwestern 공식 재생목록)           | 수업 1, 2, 3, 4                                  |
+| github.com                      | Modern Robotics 라이브러리(NxRLab/ModernRobotics, MIT 라이선스) | 수업 1, 2, 3, 4, 5, 6, 7 및 보충 수업            |
+| d2l.ai                          | [Dive into Deep Learning](https://d2l.ai/) 영문 웹판            | 확률, 머신러닝과 딥러닝, 소프트맥스, 컴퓨터 비전 |
+
+### Dive into Deep Learning
+
+딥러닝 주교재인 [Dive into Deep Learning(D2L)](https://d2l.ai/)의 각 절을 아래 실습과 연결했습니다. 절 번호는 2026년 12월 28일에 curl로 확인한 영문 2판 웹사이트를 따릅니다. 수업에 쓰는 복도, 거리 센서와 로봇 팔의 수치는 실습을 위해 정했습니다.
+
+| D2L에서 읽을 곳                                                                                                                                                              | 수업에서 확인할 내용                                                                                                                                       |
+| ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| [1.6절 확률과 통계](https://d2l.ai/chapter_preliminaries/probability.html)                                                                                                   | [센서가 울린 기록](/lessons/probability-basics#conditional)만 모으면 장애물이 있는 비율이 어떻게 바뀔까요?                                                 |
+| [2.1절 선형 회귀](https://d2l.ai/chapter_linear-regression/linear-regression.html)와 [2.6절 일반화](https://d2l.ai/chapter_linear-regression/generalization.html)            | [직선의 절편](/lessons/ml-basics#update-bias)을 바꿀 때 [훈련 오차와 검증 오차](/lessons/ml-basics#compare-loss)가 함께 줄어들까요?                        |
+| [3.1절 소프트맥스 회귀](https://d2l.ai/chapter_linear-classification/softmax-regression.html)                                                                                | [세 후보의 점수](/lessons/norm-softmax#softmax-and-sigmoid)를 합이 1인 확률로 바꿉니다.                                                                    |
+| [4.1절 다층 퍼셉트론](https://d2l.ai/chapter_multilayer-perceptrons/mlp.html)과 [4.3절 역전파](https://d2l.ai/chapter_multilayer-perceptrons/backprop.html)                  | [은닉층의 출력](/lessons/ml-basics#hidden-layer)을 계산하고 [첫 층의 가중치](/lessons/ml-basics#backpropagation)까지 기울기를 거슬러 올라갑니다.           |
+| [6.2절 영상의 컨볼루션](https://d2l.ai/chapter_convolutional-neural-networks/conv-layer.html)과 [20.3절 객체 검출](https://d2l.ai/chapter_computer-vision/bounding-box.html) | [필터를 뒤집었을 때](/lessons/gaussian-vision#isolated-dot)의 차이를 보고 [사과의 경계 상자](/lessons/yolo-robot-arm#detector-output)에서 중심을 구합니다. |
+
+### Modern Robotics
 
 - 판: 수업의 쪽수와 PDF 링크는 2017년 5월 3일 공개본(`MR.pdf`) 기준입니다. 위키의 [Modern Robotics](https://hades.mech.northwestern.edu/index.php/Modern_Robotics) 페이지가 지금 내려받게 하는 판은 2019년 12월 30일 개정판(`MR-v2.pdf`)입니다. 2026년 12월 4일에 수업 1, 2가 인용한 곳을 두 판에서 비교했습니다. 절, 식, 예제 번호와 PDF의 쪽 번호는 같습니다. 인쇄된 쪽 번호는 개정판이 2쪽 작습니다. 예를 들어 식 (4.14)는 2017년판 142쪽, 개정판 140쪽에 있습니다. 두 판의 목차(항목 200개)를 비교하면 쪽 차이는 위치마다 다릅니다. 3장부터 8.7절까지는 개정판이 2쪽 작습니다(8.4절만 1쪽). 8.8절부터는 개정판이 1\~2쪽 크고, 9장부터 13장까지는 2쪽 큽니다. 예를 들어 10.7절은 2017년판 392쪽, 개정판 394쪽입니다. 9장부터는 PDF의 쪽 번호도 4쪽 차이가 납니다. 그래서 쪽수를 다른 판으로 옮길 때는 그 판의 목차에서 다시 찾습니다.
 - 정오표: 2017년판은 [Modern Robotics Errata, First Edition Version 1](https://hades.mech.northwestern.edu/index.php/Modern_Robotics_Errata,_First_Edition_Version_1), 개정판은 [Modern Robotics Errata](https://hades.mech.northwestern.edu/index.php/Modern_Robotics_Errata)입니다. 수업 1, 2가 인용한 식과 예제에 해당하는 항목은 없습니다. 수업 3이 인용한 예제 3.19에는 항목이 있습니다. 2017년판 97쪽의 $T_{ce}$는 셋째 행 넷째 열을 $130/\sqrt{2}$로 적었고, 정오표는 $160/\sqrt{2}$가 맞다고 적습니다. 정오표는 이 예제에 $T_{ad}$가 필요 없다는 점도 덧붙입니다. 2026년 12월 5일에 Octave로 다시 계산해 $160/\sqrt{2}$를 얻었고, 개정판 95쪽은 고쳐져 있습니다.
@@ -270,9 +283,16 @@ description: 수업을 만들 때 참고한 사이트를 도메인별로 모으�
 - [열과 파동 수업](/lessons/heat-and-waves)은 2017년판 [8.9.1절 306쪽](https://hades.mech.northwestern.edu/images/7/7f/MR.pdf#page=324)에서 모터의 권선이 내는 열 $I^2R$과 연속 토크의 한계를 가져왔습니다. [309쪽의 모터 작동 영역](https://hades.mech.northwestern.edu/images/7/7f/MR.pdf#page=327)을 발췌했습니다. 원문 설명에서 두 영역의 명암이 뒤바뀌었습니다. [2017년판 정오표](https://hades.mech.northwestern.edu/index.php/Modern_Robotics_Errata,_First_Edition_Version_1)에 따라 연한 회색은 잠시 쓸 수 있는 범위, 가운데 진한 회색은 연속 운전이 가능한 범위로 읽습니다. 음속 $331.5+0.6T$ m/s는 같은 사이트의 메카트로닉스 위키에 있는 [Ultrasonic ranging](https://hades.mech.northwestern.edu/index.php?title=Ultrasonic_ranging&oldid=10779)의 식입니다. 0\~40 °C에서 제곱근 식과 0.1 % 안에서 같습니다. 2026년 12월 23일에 끝까지 읽었습니다.
 
 - 선행지식: 위키의 Prerequisites 절에 교재를 읽는 데 필요한 배경 지식이 있습니다. 위키는 선형대수 복습 부록(Modern Robotics Linear Algebra Review)도 함께 제공합니다.
-- Deep Learning 교재: 쪽수는 deeplearningbook.org 웹판(HTML)에 찍힌 쪽 번호입니다. 2026년 12월 5일에 1장, 9장, 12장을 받아 쪽 번호를 확인했습니다. 9장은 326\~366쪽, 12장은 438\~481쪽이고, 12.2절(Computer Vision)은 447쪽에서 시작합니다. 수업 1의 더 읽을거리에 그림 1.2(6쪽)를 넣었습니다. 9.1절(328쪽)은 아래 위키백과 Feature (computer vision) 문서의 메모에서 인용합니다. 아래 참고만 하는 자료의 설명을 대조할 때도 이 교재를 썼습니다. 같은 곳의 PDF 인쇄본 쪽은 아래 표에 있습니다.
+
+## 보충 자료
+
+### Deep Learning
+
+Goodfellow, Bengio, Courville의 [《Deep Learning》](https://www.deeplearningbook.org/)(MIT Press, 2016)은 수식과 그림을 더 살펴볼 때 쓰는 참고서입니다. 웹판과 2017년 PDF 인쇄본의 쪽수가 달라 두 판을 함께 기록합니다.
+
+- 웹판의 쪽수는 HTML에 찍힌 쪽 번호입니다. 2026년 12월 5일에 1장, 9장, 12장을 받아 쪽 번호를 확인했습니다. 9장은 326\~366쪽, 12장은 438\~481쪽이고, 12.2절(Computer Vision)은 447쪽에서 시작합니다. 수업 1의 더 읽을거리에 그림 1.2(6쪽)를 넣었습니다. 9.1절(328쪽)은 아래 위키백과 Feature (computer vision) 문서의 메모에서 인용합니다. 아래 참고만 하는 자료의 설명을 대조할 때도 이 책을 썼습니다. 같은 곳의 PDF 인쇄본 쪽은 아래 표에 있습니다.
 - 틀린 곳: Deep Learning 웹판에서 식 (9.10) 바로 아래 문장(347쪽)은 "where percent is the modulo operation"입니다. 식 (9.10)의 %는 modulo operation을 나타내는 기호이므로 "where % is the modulo operation"이 맞습니다. 2017년 PDF 인쇄본(356쪽)은 그렇게 적었습니다. 웹판은 2017년 4월 뒤에 본문의 %를 percent로 바꾸었습니다. 9.11절의 "10 percent"(365쪽)가 그 예입니다. 같은 교정이 기호를 설명하는 이 문장에도 들어간 것으로 보입니다. 저자의 정오표 문서는 웹판의 오류를 기록하지 않고 발견하는 대로 고친다고 씁니다. 그래서 이 항목은 정오표에 없습니다(2026년 12월 5일 확인).
-- Deep Learning 교재의 PDF 인쇄본: 학습자가 2026년 12월 5일에 웹판과 함께 핵심 학습 자료로 정했습니다. 학습자 원문: "https://www.deeplearningbook.org/ 과 더불어 https://github.com/janishar/mit-deep-learning-book-pdf도 핵심 학습 자료로 취급".
+- 2017년 PDF 인쇄본을 대조할 때는 다음 차이를 확인합니다.
   - 자료: [janishar/mit-deep-learning-book-pdf](https://github.com/janishar/mit-deep-learning-book-pdf)는 저자가 아닌 사람이 웹판을 Chrome으로 인쇄해 묶은 PDF를 올린 저장소입니다. 읽은 판은 커밋(commit) [c505d56](https://github.com/janishar/mit-deep-learning-book-pdf/tree/c505d561d8e5a359ff2230baf5558ad0e231e825)(2026-02-04)입니다. 책 전체 PDF는 네 개입니다. 북마크(bookmark) 194개가 있는 것, 북마크가 없는 것, 파일 이름에 저자가 들어간 것(북마크 29개), 태블릿용(북마크 없음)입니다. 장별 PDF는 28개입니다. PDF의 메타데이터는 모두 Chrome 57이 2017년 4월 7일에 만든 파일이라고 적습니다. 저장소에 라이선스 파일은 없습니다.
   - 저자의 안내: 웹사이트 첫 화면의 FAQ는 인쇄할 때 Chrome을 쓰라고 권하고, README는 이 문장을 인쇄의 근거로 듭니다. 그래서 수업의 링크와 쪽 번호는 웹판을 기준으로 합니다.
   - 쪽 번호: 2026년 12월 5일에 책 전체 PDF 800쪽을 모두 확인했습니다. 앞쪽 15쪽(제목 1쪽과 로마 숫자 i\~xiv)이 있어서, 뷰어에 보이는 PDF 쪽은 인쇄된 쪽에 15를 더한 값입니다. 본문 1\~785쪽은 빠지거나 겹친 쪽 없이 이어집니다. 장별 PDF 28개를 차례로 합치면 책 전체 PDF와 같은 800쪽이 됩니다. 태블릿용 PDF는 여백을 잘라서 쪽 머리말과 쪽 번호가 없습니다. 지금 웹판의 목차(웹사이트의 front_matter.pdf)와 이 PDF의 목차를 맞추면 부, 장, 절, Bibliography, Index 189개 항목의 첫 쪽이 두 판에서 나옵니다. 이 PDF 목차의 쪽을 같은 항목의 북마크 189개와 비교했고, 다른 곳은 Index 하나입니다(아래 본문에서 틀린 곳). PDF의 첫 쪽에서 웹판의 첫 쪽을 뺀 값은 1.2절의 −1부터 9.9절의 7까지이고, 항목의 대부분은 2\~5입니다.
@@ -283,7 +303,7 @@ description: 수업을 만들 때 참고한 사이트를 도메인별로 모으�
 
 [마할라노비스 거리 실습](/lessons/mahalanobis)에는 [3.8절의 공분산 행렬](https://www.deeplearningbook.org/contents/prob.html#pfa)과 [3.9.3절의 다변량 정규 분포](https://www.deeplearningbook.org/contents/prob.html#pfc)를 사용했습니다. 2026년 12월 18일에 curl로 받은 웹판과 2017년 PDF의 수식과 쪽 번호를 대조했습니다. 두 판에서 아래 세 식이 일치합니다.
 
-이 명단과 수업이 인용한 Deep Learning 교재의 쪽을 두 판에서 찾은 결과입니다. 2017년 PDF의 쪽은 인쇄된 쪽 번호이고, 뷰어의 쪽은 여기에 15를 더합니다.
+이 명단과 수업이 인용한 《Deep Learning》의 쪽을 두 판에서 찾은 결과입니다. 2017년 PDF의 쪽은 인쇄된 쪽 번호이고, 뷰어의 쪽은 여기에 15를 더합니다.
 표 아래에서 **표와 그래프로 살펴보기**를 누르세요. 웹판 133쪽과 347쪽의 점을 차례로 고르고 두 판의 쪽 번호 차이를 비교해 보세요.
 점이 가까이 있어 고르기 어려우면 **전체 21행 보기**를 누르세요. **웹판 검색**에 60을 입력하고 해당 행을 누르면 식 (3.14)와 (3.15)를 인용한 쪽이 표시됩니다.
 
@@ -320,8 +340,6 @@ description: 수업을 만들 때 참고한 사이트를 도메인별로 모으�
 ![위의 기준 필터에서 한 번에 한 값만 바꿉니다. 중심을 옮기거나 줄을 기울이고, 감싸는 영역을 가로 또는 세로로 좁힙니다. 주파수를 높이면 줄 간격이 줄고 위상을 반 주기 옮기면 밝고 어두운 부분이 뒤바뀝니다.](../../packages/widgets/src/diagrams/dl-9-18.svg "figure:dl-9.18")
 ![직접 만든 예에서 왼쪽이 0, 오른쪽이 1인 두 줄의 입력에 세로 경계를 찾는 커널을 적용하면 2, 가로 경계를 찾는 커널을 적용하면 0입니다. 빨강과 파랑의 차이로 만든 입력에서는 세로 경계의 반응이 4입니다.](../../packages/widgets/src/diagrams/dl-9-19.svg "figure:dl-9.19")
 ![밝기가 100, 120, 140인 구간이 세 칸씩 있습니다. 전체 평균을 기준으로 정규화하면 세 구간의 밝기가 달라집니다. 이웃 세 칸을 기준으로 정규화하면 밝기가 일정한 곳은 회색이고 경계 양옆은 어둡거나 밝아집니다.](../../packages/widgets/src/diagrams/dl-12-2.svg "figure:dl-12.2")
-
-## 보충 자료
 
 ### en.wikipedia.org
 
@@ -469,7 +487,7 @@ description: 수업을 만들 때 참고한 사이트를 도메인별로 모으�
   - 틀린 곳: "Derivation of the fundamental matrix using coplanarity condition" 절은 유도 없이 참고 문헌 하나(Ohio State University 학위 논문, 2011)만 가리킵니다.
   - 틀린 곳: Projective reconstruction theorem 절의 Proof는 한쪽 방향만 보입니다. 공간을 homography $H$로 바꾸고 카메라 행렬을 $PH^{-1}$, $P'H^{-1}$로 바꿔도 같은 이미지 점이 나온다는 것입니다. 정리의 내용인 반대 방향, 곧 같은 $F$에서 얻은 reconstruction은 모두 실제 Scene과 projective transformation만큼만 다르다는 것은 증명하지 않습니다.
 - Feature (computer vision): 이미지의 내용에 관한 정보 조각을 특징(feature)이라고 하고, 정확한 정의는 문제마다 다르다고 씁니다. 종류로 edge, corner(interest point), blob, ridge를 들고, 특징을 찾는 방법("feature detector": Canny, Sobel, Harris, Shi-Tomasi, FAST, LoG, DoG, MSER 등)마다 어떤 종류를 찾는지 표로 정리합니다. 특징 주변을 나타내는 값을 "feature descriptor"나 "feature vector"라고 하고, 여러 이미지의 descriptor를 맞춰 서로 대응하는 점을 찾습니다(Matching 절). Fundamental matrix 문서가 쓰는 점의 짝이 이 단계에서 나옵니다.
-  - Deep Learning 교재와 이어지는 곳: 그림 1.2(웹판 6쪽)는 딥러닝(deep learning) 모델의 첫 은닉층(hidden layer)이 edge를, 둘째가 corner와 contour를, 셋째가 물체의 부분을 찾는 모습으로 그립니다. 9.1절(328쪽)은 컨볼루션(convolution)의 출력을 피처 맵(feature map)이라고 부릅니다. 이 문서의 특징 이미지(feature image)와 비슷한 개념입니다.
+  - 참고서 《Deep Learning》과 이어지는 곳: 그림 1.2(웹판 6쪽)는 딥러닝(deep learning) 모델의 첫 은닉층(hidden layer)이 edge를, 둘째가 corner와 contour를, 셋째가 물체의 부분을 찾는 모습으로 그립니다. 9.1절(328쪽)은 컨볼루션(convolution)의 출력을 피처 맵(feature map)이라고 부릅니다. 이 문서의 특징 이미지(feature image)와 비슷한 개념입니다.
 
     ![세 개의 은닉층이 짧은 선, 모서리와 윤곽, 바퀴와 창문 같은 부분을 차례로 찾습니다. 출력층은 그림 속 물체를 트럭으로 분류합니다.](../../packages/widgets/src/diagrams/dl-1-2.svg "figure:dl-1.2")
 
@@ -1067,7 +1085,7 @@ MIT OpenCourseWare입니다.
   - 21강 Eigenvalues and eigenvectors, 22강 Diagonalization and powers of A, 23강 Differential equations and exp(At): 3.2.3.1절의 식 (3.40)\~(3.45), 80\~81쪽. 수업 2의 행렬 지수가 이 절에서 시작합니다.
   - 25강 Symmetric matrices and positive definiteness, 27강 Positive definite matrices and minima: 5.4절 Manipulability에서 식 (5.27) 다음 문단, 197쪽. 교재는 선형대수 교재를 찾아보면 된다고 쓰고 결과만 가져옵니다.
   - 16강 Projection matrices and least squares, 33강 Left and right inverses; pseudoinverse: 6.2절 Numerical Inverse Kinematics의 Moore-Penrose pseudoinverse, 229쪽.
-  - Deep Learning 교재 2장도 선형대수를 처음 배우면 선형대수만 다루는 자료를 함께 보라고 권합니다(웹판 29쪽). 2.7절 Eigendecomposition, 2.8절 Singular Value Decomposition(29강), 2.9절 The Moore-Penrose Pseudoinverse(33강)가 이어집니다.
+  - 《Deep Learning》 2장도 선형대수를 처음 배우면 선형대수만 다루는 자료를 함께 보라고 권합니다(웹판 29쪽). 2.7절 Eigendecomposition, 2.8절 Singular Value Decomposition(29강), 2.9절 The Moore-Penrose Pseudoinverse(33강)가 이어집니다.
 
 6.801/6.866 Machine Vision은 수업 3을 준비하며 2026년 12월 5일에 대조했습니다. 수업에는 링크하지 않았습니다.
 
@@ -1665,7 +1683,7 @@ Florida Atlantic University입니다.
 - 구성: 첫 페이지가 사이트 맵입니다. 2018년부터 2026년까지 연도별 강의 자료와 프로그래밍 언어(파이썬, 자바스크립트, 리액트 네이티브) 자료를 링크합니다. 확인한 강의 자료의 저작권 표시는 Daeki Yoon입니다.
 - [딥러닝 개론 및 연습](https://compmath.korea.ac.kr/deeplearning/index.html): 사이트 맵의 2023년과 2024년에 있습니다. 강의 목표는 파이썬 프로그래밍과 머신러닝에 필요한 수학적 배경 지식을 익히는 것입니다. 파이썬과 NumPy, 퍼셉트론(perceptron), 신경망, 경사하강법, 역전파, 컨볼루션 신경망을 다룹니다. 참고 문서로 "밑바닥부터 시작하는 딥러닝"과 오일석의 "기계학습"을 적었습니다. 사이트 맵에는 응용수학(딥러닝 기초) 2019년, 2021년, 2022년 자료도 있습니다. 2022년 자료의 목차는 딥러닝 개론 및 연습과 같습니다.
 - [데이터과학](https://compmath.korea.ac.kr/data-science/index.html): 사이트 맵의 2025년과 2026년에 있습니다. 파이썬 기초, 함수, NumPy 배열 연산과 그래프 그리기, 무작위수를 다룹니다.
-- 쓰는 곳: Deep Learning 교재의 앞부분(파이썬, NumPy, 신경망 기초)을 준비할 때 찾아봅니다. 아직 쓴 수업은 없습니다.
+- 쓰는 곳: D2L의 기초 내용(파이썬, NumPy, 신경망 기초)을 준비할 때 찾아봅니다. 아직 쓴 수업은 없습니다.
 - 가져오는 방법: 2026년 12월 4일 클라우드 세션에서 curl로 바로 받았습니다.
 
 ### jinyongjeong.github.io
@@ -2102,13 +2120,13 @@ PickNik Robotics가 관리하는 MoveIt 2의 공식 문서입니다. [CHOMP 수�
   - 참고: 필터를 옮겨 가며 곱해 더하는 연산을 컨볼루션이라고 부릅니다. 교재 식 (9.6)(329쪽)은 이 연산을 cross-correlation이라고 하고, 많은 머신러닝 라이브러리가 cross-correlation을 컨볼루션이라고 부르며 교재도 이 관례를 따른다고 씁니다.
 - azure.microsoft.com: 개요, 기능, 쓰임, 앞으로의 흐름, FAQ로 이루어진 소개 글입니다.
   - 부정확한 곳: 딥러닝 시스템은 데이터를 계속 처리하면서 나아지고, 이미지를 많이 분석할수록 정확해진다고 적었습니다. 모델의 가중치는 학습할 때 바뀌고, 이미지를 분석하는 동안(inference)에는 바뀌지 않습니다. 그래서 분석한 이미지가 늘어나는 것만으로 정확해지지 않고, 새 데이터로 다시 학습하거나 미세 조정(fine-tuning)해야 합니다. 같은 날 읽은 Intel 페이지도 학습 단계와 배포 후의 추론(inference)을 나누고, 모델은 필요하면 미세 조정하거나 다시 학습한다고 씁니다.
-  - 보충: 딥러닝을 "a subset of AI"라고만 씁니다. 교재 그림 1.4(9쪽)는 딥러닝을 표현 학습(representation learning)의 한 종류로, 표현 학습을 머신러닝의 한 종류로 그립니다.
+  - 보충: 딥러닝을 "a subset of AI"라고만 씁니다. 《Deep Learning》 그림 1.4(9쪽)는 딥러닝을 표현 학습(representation learning)의 한 종류로, 표현 학습을 머신러닝의 한 종류로 그립니다.
 
     ![인공지능 안에 머신러닝이, 그 안에 표현 학습이, 표현 학습 안에 딥러닝이 있습니다. 깊은 신경망은 여러 단계의 표현을 학습합니다.](../../packages/widgets/src/diagrams/dl-1-4.svg "figure:dl-1.4")
 
 - aws.amazon.com: 학습의 흐름(data gathering, preprocessing, model selection, model training), 쓰임, 이미지 처리(image processing)와의 차이, 과제를 다룹니다.
   - 틀린 곳: 한 페이지에서 "visual transformers (ViTs)"와 "vision transformers (ViTs)"를 섞어 씁니다. ViT라는 이름을 붙인 논문은 Vision Transformer라고 씁니다(Dosovitskiy 외, [arXiv:2010.11929](https://arxiv.org/abs/2010.11929), v2 2021년 6월 3일). 같은 논문은 이미지를 작은 조각(patch)으로 나눠 차례로 늘어놓은 뒤 transformer에 넣습니다. 이 페이지는 ViT가 이미지 전체를 한 번에 처리한다고만 씁니다.
-  - 틀린 곳: CNN이 윤곽과 질감을 먼저 찾은 뒤 색 같은 세부를 예측한다고 적었습니다. 교재 그림 9.19(365쪽)는 첫 layer에서 배운 kernel이 edge나 특정한 색의 edge를 검출한다고 설명합니다. 색은 첫 layer에서 이미 쓰입니다.
+  - 틀린 곳: CNN이 윤곽과 질감을 먼저 찾은 뒤 색 같은 세부를 예측한다고 적었습니다. 《Deep Learning》 그림 9.19(365쪽)는 첫 layer에서 배운 kernel이 edge나 특정한 색의 edge를 검출한다고 설명합니다. 색은 첫 layer에서 이미 쓰입니다.
 
     ![직접 만든 예에서 왼쪽이 0, 오른쪽이 1인 두 줄의 입력에 세로 경계를 찾는 커널을 적용하면 2, 가로 경계를 찾는 커널을 적용하면 0입니다. 빨강과 파랑의 차이로 만든 입력에서는 세로 경계의 반응이 4입니다.](../../packages/widgets/src/diagrams/dl-9-19.svg "figure:dl-9.19")
 

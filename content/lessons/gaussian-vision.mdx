@@ -76,7 +76,7 @@ $$
 
 **식 읽기** 각 위치의 화소값에 필터 가중치를 곱한 뒤 두 방향의 모든 항을 더해 출력 화소 하나를 만듭니다.
 
-[바로 다음 식 (9.6), 웹판 329쪽](https://www.deeplearningbook.org/contents/convnets.html#pf4)(2017년 PDF 333쪽)은 $I(x+m,y+n)$을 씁니다. 이 연산을 cross-correlation이라고 합니다. 위 커널은 180도 돌려도 같아서 두 결과가 같습니다. 한쪽에서 다른 쪽을 빼는 [미분](/lessons/calculus-basics#derivative) 필터는 뒤집으면 부호가 바뀔 수 있습니다.
+[D2L 6.2.1절](https://d2l.ai/chapter_convolutional-neural-networks/conv-layer.html#cross-correlation)에서는 필터를 뒤집지 않고 영상 위에 포갠 뒤 같은 위치의 값끼리 곱해 더합니다. [《Deep Learning》 식 (9.6), 웹판 329쪽](https://www.deeplearningbook.org/contents/convnets.html#pf4)(2017년 PDF 333쪽)은 $I(x+m,y+n)$을 씁니다. 이 연산을 cross-correlation이라고 합니다. 위 커널은 180도 돌려도 같아서 두 결과가 같습니다. 한쪽에서 다른 쪽을 빼는 [미분](/lessons/calculus-basics#derivative) 필터는 뒤집으면 부호가 바뀔 수 있습니다.
 
 <MathSourceFigure id="correlation" />
 
