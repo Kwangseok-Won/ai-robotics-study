@@ -7,6 +7,7 @@
 - GitHub: https://github.com/Kwangseok-Won/ai-robotics-study
 - 휴대폰에서 보기: https://kwangseok-won.github.io/ai-robotics-study/ (1.1절)
 - 진행 상황과 다음 할 일: [HANDOFF.md](HANDOFF.md)
+- [D2L 자습서 제작 계획](tools/lessons/d2l.md)
 - 에이전트가 따르는 작업 규칙: [AGENTS.md](AGENTS.md)
 
 두 사이트의 수업 목록은 [분야와 부제](content/lesson-topics.json)를 공유합니다. 새 수업을 만들 때 해당 분야에 파일 이름에서 확장자를 뺀 값과 본문에서 다루는 핵심 주제를 적습니다. [기초 개념](content/lessons/intro.md#기초-개념부터-시작하기)에서 수학, 선형대수, 미적분, 미분방정식, 확률, 물리, 기계, 제어, 머신러닝과 딥러닝을 따로 공부할 수 있습니다. 수업 본문의 용어를 누르면 그 개념을 설명하는 문단으로 이동합니다. [수업별 연결 점검표](tools/lessons/concepts/README.md)에서 연결한 용어를 찾을 수 있습니다.
